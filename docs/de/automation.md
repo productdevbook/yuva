@@ -120,12 +120,16 @@ Adresse oder Domain eine Priorität oder ein Label setzen, und gleichen Sie die 
 | `add_note` | `body` (bis zu 10000 Zeichen) | Fügt eine interne Notiz hinzu. |
 | `send_reply` | `canned_reply_id` | Sendet den Text der Textvorlage an den Kontakt, siehe [Antworten](#6-antworten). |
 | `send_webhook` | `webhook_id` | Sendet [`automation.triggered`](#8-webhook-aktion) an diesen Endpunkt. |
+| `add_contact_tags`, `remove_contact_tags` | `tag_ids` (1 bis 20) | Gibt dem Kontakt der Unterhaltung [Tags](contacts.md#9-tags) oder nimmt sie ihm; seine übrigen Tags bleiben. Sie dürfen kein Tag teilen. |
 
 Jeder Typ kommt in einer Regel höchstens einmal vor, nur mit seinen eigenen Feldern (sonst `400 validation_failed`).
 `set_status` und `snooze` schließen sich aus, ebenso `assign_member`, `assign_pool` und `unassign`.
+Die Tag-Aktionen gibt es in Workspace-Regeln, Posteingangsregeln und den Filtern eines geteilten Mail-Posteingangs; der
+Filter eines persönlichen Postfachs nimmt sie nicht an. Ein Kontakt, dessen Tags sich ändern, sendet `contact.updated`,
+und das startet keine Regel.
 
-Innerhalb einer Regel laufen die Aktionen in fester Reihenfolge, gleich wie Sie sie auflisten: Notiz, Antwort, dann
-Labels, Zuweisung, Team, Priorität und Status oder Zurückstellung gemeinsam, zuletzt der Webhook. Alles, was eine
+Innerhalb einer Regel laufen die Aktionen in fester Reihenfolge, gleich wie Sie sie auflisten: Notiz, Antwort, die Tags
+des Kontakts, dann Labels, Zuweisung, Team, Priorität und Status oder Zurückstellung gemeinsam, zuletzt der Webhook. Alles, was eine
 Regel an einer Unterhaltung tut, steht im Verlauf mit dem Autor `system`, und jede Nachricht trägt `rule` mit `id` und
 `name` der Regel zu diesem Zeitpunkt. Ein Lauf fügt außerdem ein `rule_applied`-Ereignis mit den Aktionen und ihren
 Ergebnissen hinzu.
@@ -196,7 +200,7 @@ Neueste zuerst, mit `limit` und `next_cursor` zum Blättern. `outcome` filtert n
 | `not_matched` | Die Bedingungen trafen nicht zu. Keine Aktionen. |
 
 Jeder Lauf hat `conversation_id`, `trigger` und `actions`: je Aktion ein `type` und `result`. Ein Ergebnis ist
-`applied`, `unchanged` (die Unterhaltung war schon so), `skipped` (nur in alten Läufen) oder `not_run` (der Lauf schlug fehl).
+`applied`, `unchanged` (die Unterhaltung oder ihr Kontakt war schon so), `skipped` (nur in alten Läufen) oder `not_run` (der Lauf schlug fehl).
 
 Häufige `error`-Werte:
 
@@ -208,9 +212,10 @@ Häufige `error`-Werte:
 | `team_access`, `validation_failed` | Das Team hat keinen Zugriff auf den Posteingang, oder das Mitglied hat keinen. |
 | `email_undeliverable`, `email_not_configured` | Die Antwort ließ sich nicht per E-Mail senden. |
 | `canned_reply_inbox` | Die Textvorlage wird im Posteingang dieser Unterhaltung nicht angeboten. |
-| `label_gone`, `canned_reply_gone`, `webhook_unavailable` | Das von der Aktion Genannte wurde gelöscht, oder der Endpunkt ist deaktiviert oder auf einen anderen Posteingang beschränkt. |
+| `limit_reached` | Der Kontakt käme über 20 Tags. |
+| `label_gone`, `tag_gone`, `canned_reply_gone`, `webhook_unavailable` | Das von der Aktion Genannte wurde gelöscht, oder der Endpunkt ist deaktiviert oder auf einen anderen Posteingang beschränkt. |
 
-Eine Regel, die ein gelöschtes Label, Mitglied, Team, eine gelöschte Textvorlage oder einen gelöschten Endpunkt nennt,
+Eine Regel, die ein gelöschtes Label, Tag, Mitglied, Team, eine gelöschte Textvorlage oder einen gelöschten Endpunkt nennt,
 wird nicht verändert: Die Aktionen, die es brauchen, schlagen fehl. Eine Bedingung auf ein gelöschtes Label oder
 Team trifft nie zu (`in`) oder immer zu (`not_in`). Das Löschen eines Posteingangs löscht dessen Regeln.
 
@@ -228,6 +233,11 @@ im Protokoll nur Läufe in seinen eigenen Posteingängen.
 Posteingangs, neueste zuerst, und antwortet mit `count`, `scanned` und den ersten 50 Treffern: `conversation_id`,
 `message_id` (nicht bei `conversation_created`) und `at`. Es kommen nur IDs zurück, nie Kundentext. Nichts wird
 geschrieben, und keine Aktion läuft.
+
+Senden Sie auch die `actions` der Regel, führt jeder Treffer sie mit `type` und `result` auf: `applied`, wenn die Aktion
+die Unterhaltung oder ihren Kontakt im jetzigen Zustand ändern würde, sonst `unchanged`. Sie werden wie beim Speichern
+der Regel geprüft. Was einen Lauf scheitern lassen kann, etwa ein Pflichtfeld oder die 20 Tags eines Kontakts, wird
+nicht ausprobiert.
 
 | Auslöser | Probiert die Bedingungen an |
 |---|---|

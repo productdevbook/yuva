@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"mime/multipart"
 	"net/http"
@@ -234,4 +235,189 @@ func TestListImportConstantsLimitsAndSize(t *testing.T) {
 	if r := other.owner.uploadImport(base, csv, consent(mapping(nil))); r.status != http.StatusNotFound {
 		t.Fatalf("upload to another workspace's list: %d %s", r.status, r.raw)
 	}
+}
+
+func TestImportFindsATagBehindTheCountedNames(t *testing.T) {
+	h := newHarnessWith(t, func(d *api.Deps) { d.Imports.Resolver = importMX{} })
+	tm := newTeam(t, h)
+	vip := tm.newTag("VIP")
+	var csv strings.Builder
+	csv.WriteString("email,Tags\n")
+	for row := range 100 {
+		fmt.Fprintf(&csv, "p%d@example.test,x%d", row, row*100)
+		for n := range 99 {
+			fmt.Fprintf(&csv, ";x%d", row*100+n+1)
+		}
+		csv.WriteString("\n")
+	}
+	csv.WriteString("last@example.test,vip\n")
+	up := tm.owner.uploadImport("/v1/contact-imports", csv.String(), nil)
+	if up.status != http.StatusAccepted {
+		t.Fatalf("upload: %d %s", up.status, up.raw)
+	}
+	path := "/v1/contact-imports/" + up.str("id")
+	runListImports(t, h, tm.ws)
+	tm.owner.expect(http.StatusAccepted, "POST", path+"/start", nil)
+	runListImports(t, h, tm.ws)
+	if done := tm.owner.expect(http.StatusOK, "GET", path, nil); done.str("state") != "done" || done.body["counts"].(map[string]any)["unknown_tags"] != 10000.0 {
+		t.Fatalf("done: %s", done.raw)
+	}
+	found := items(tm.owner.expect(http.StatusOK, "GET", "/v1/contacts?q=last@example.test", nil))
+	if len(found) != 1 {
+		t.Fatalf("contacts: %v", found)
+	}
+	expectTags(t, tagsIn(found[0]["tag_ids"]), vip)
+}
+
+func TestImportsAddContactTags(t *testing.T) {
+	h := newHarnessWith(t, func(d *api.Deps) { d.Imports.Resolver = importMX{} })
+	tm := newTeam(t, h)
+	list := tm.owner.expect(http.StatusCreated, "POST", "/v1/lists", map[string]any{"inbox_id": tm.inbox, "name": "News", "double_opt_in": false}).str("id")
+	vip, lead, keep := tm.newTag("VIP"), tm.newTag("Lead"), tm.newTag("Keep")
+	newTeam(t, h).newTag("Nope")
+	many := tm.newTags("many", 19)
+	csv := "email,Tags\n" +
+		"ada@example.test,\" vip ; LEAD;vip;nope;Nope;;\"\n" +
+		"bora@example.test,lead;gone\n" +
+		"cem@example.test,\n" +
+		"full@example.test,Keep;VIP;Lead\n" +
+		"not-an-address,refused\n"
+
+	tagsByEmail := func(email string) []string {
+		t.Helper()
+		found := items(tm.owner.expect(http.StatusOK, "GET", "/v1/contacts?q="+url.QueryEscape(email), nil))
+		if len(found) != 1 {
+			t.Fatalf("contacts for %s: %v", email, found)
+		}
+		return tagsIn(found[0]["tag_ids"])
+	}
+	for name, c := range map[string]struct {
+		base   string
+		fields map[string]string
+	}{
+		"contacts": {"/v1/contact-imports", nil},
+		"list":     {"/v1/lists/" + list + "/imports", map[string]string{"attestation": "They agreed.", "consent_source": "Fair"}},
+	} {
+		file := strings.ReplaceAll(csv, "@", "@"+name+".")
+		tm.newContact(map[string]any{"name": "Bora", "emails": []string{"bora@" + name + ".example.test"}, "tag_ids": []string{keep}})
+		tm.newContact(map[string]any{"name": "Full", "emails": []string{"full@" + name + ".example.test"}, "tag_ids": many})
+		up := tm.owner.uploadImport(c.base, file, c.fields)
+		if up.status != http.StatusAccepted {
+			t.Fatalf("%s: upload %d %s", name, up.status, up.raw)
+		}
+		path := c.base + "/" + up.str("id")
+		runListImports(t, h, tm.ws)
+		ready := tm.owner.expect(http.StatusOK, "GET", path, nil)
+		counts := ready.body["counts"].(map[string]any)
+		if ready.str("state") != "ready" || ready.body["columns"].([]any)[1].(map[string]any)["field"] != "tags" || counts["unknown_tags"] != 2.0 {
+			t.Fatalf("%s: validated %s", name, ready.raw)
+		}
+		late := tm.newTag("gone")
+		seen := lastEvent(tm.owner)
+		if started := tm.owner.expect(http.StatusAccepted, "POST", path+"/start", nil); started.body["counts"].(map[string]any)["unknown_tags"] != 2.0 {
+			t.Fatalf("%s: started %s", name, started.raw)
+		}
+		runListImports(t, h, tm.ws)
+		done := tm.owner.expect(http.StatusOK, "GET", path, nil)
+		if done.str("state") != "done" || done.body["counts"].(map[string]any)["unknown_tags"] != 1.0 {
+			t.Fatalf("%s: done %s", name, done.raw)
+		}
+		expectTags(t, tagsByEmail("ada@"+name+".example.test"), lead, vip)
+		expectTags(t, tagsByEmail("bora@"+name+".example.test"), late, keep, lead)
+		expectTags(t, tagsByEmail("cem@"+name+".example.test"))
+		expectTags(t, tagsByEmail("full@"+name+".example.test"), append([]string{keep}, many...)...)
+		if n := len(updatedContacts(tm.owner, seen)); n != 0 {
+			t.Fatalf("%s: %d contact.updated for an import", name, n)
+		}
+		tm.owner.expect(http.StatusNoContent, "DELETE", "/v1/contact-tags/"+late, nil)
+	}
+	if n := len(items(tm.owner.expect(http.StatusOK, "GET", "/v1/contact-tags", nil))); n != 22 {
+		t.Fatalf("an import created tags: %d", n)
+	}
+}
+
+func TestImportTagsOnlyContactsTheStarterSees(t *testing.T) {
+	h := newHarnessWith(t, func(d *api.Deps) { d.Imports.Resolver = importMX{} })
+	tm := newTeam(t, h)
+	vip := tm.newTag("VIP")
+	other := tm.newInbox(unique("other"))
+	list := tm.owner.expect(http.StatusCreated, "POST", "/v1/lists", map[string]any{"inbox_id": tm.inbox, "name": "News", "double_opt_in": false}).str("id")
+	key := func(scopes ...string) *client {
+		c := h.client()
+		c.bearer = tm.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": unique("key"), "inbox_ids": []string{tm.inbox}, "scopes": scopes}).str("secret")
+		return c
+	}
+	full := key("lists:read", "lists:write", "contacts:read", "contacts:write")
+	tagsOf := func(email string) []string {
+		t.Helper()
+		found := items(tm.owner.expect(http.StatusOK, "GET", "/v1/contacts?q="+url.QueryEscape(email), nil))
+		if len(found) != 1 {
+			t.Fatalf("contacts for %s: %v", email, found)
+		}
+		return tagsIn(found[0]["tag_ids"])
+	}
+	consent := map[string]string{"attestation": "They agreed.", "consent_source": "Fair"}
+	lists := "/v1/lists/" + list + "/imports"
+	for name, c := range map[string]struct {
+		base   string
+		fields map[string]string
+		upload *client
+		start  *client
+		hidden bool
+	}{
+		"contacts": {"/v1/contact-imports", nil, full, full, true},
+		"started":  {"/v1/contact-imports", nil, tm.owner, full, true},
+		"list":     {lists, consent, full, full, true},
+		"owner":    {lists, consent, full, tm.owner, false},
+	} {
+		at := "@" + name + ".example.test"
+		for who, inbox := range map[string]string{"hidden": other, "seen": tm.inbox} {
+			tm.newContact(map[string]any{"name": who, "emails": []string{who + at}, "external_ids": []map[string]any{{"inbox_id": inbox, "external_id": who + name}}})
+		}
+		up := c.upload.uploadImport(c.base, "email,Tags\nhidden"+at+",vip\nseen"+at+",vip\nnew"+at+",vip\nplain"+at+",\n", c.fields)
+		if up.status != http.StatusAccepted {
+			t.Fatalf("%s: upload %d %s", name, up.status, up.raw)
+		}
+		path := c.base + "/" + up.str("id")
+		runListImports(t, h, tm.ws)
+		c.start.expect(http.StatusAccepted, "POST", path+"/start", nil)
+		runListImports(t, h, tm.ws)
+		done := tm.owner.expect(http.StatusOK, "GET", path, nil)
+		want, hidden := 0.0, []string{vip}
+		if c.hidden {
+			want, hidden = 1.0, nil
+		}
+		if done.str("state") != "done" || done.body["counts"].(map[string]any)["not_tagged"] != want {
+			t.Fatalf("%s: done %s", name, done.raw)
+		}
+		expectTags(t, tagsOf("hidden"+at), hidden...)
+		expectTags(t, tagsOf("seen"+at), vip)
+		expectTags(t, tagsOf("new"+at), vip)
+		rows := string(tm.owner.do("GET", path+"/errors", nil).raw)
+		if got := strings.Contains(rows, "hidden"+at) && strings.Contains(rows, "not_tagged"); got != c.hidden || strings.Contains(rows, "seen"+at) {
+			t.Fatalf("%s: errors %s", name, rows)
+		}
+	}
+
+	narrow := key("lists:read", "lists:write")
+	mapped := map[string]string{"mapping": `{"columns":[{"index":0,"field":"email"},{"index":1,"field":"tags"}]}`}
+	for k, v := range consent {
+		mapped[k] = v
+	}
+	csv := "email,Tags\nlast@example.test,vip\n"
+	if r := narrow.uploadImport(lists, csv, mapped); r.status != http.StatusForbidden || r.str("code") != "insufficient_scope" {
+		t.Fatalf("tags mapped without contacts:write: %d %s", r.status, r.raw)
+	}
+	up := narrow.uploadImport(lists, csv, consent)
+	if up.status != http.StatusAccepted {
+		t.Fatalf("upload: %d %s", up.status, up.raw)
+	}
+	path := lists + "/" + up.str("id")
+	runListImports(t, h, tm.ws)
+	narrow.expectProblem(http.StatusForbidden, "insufficient_scope", "POST", path+"/start", nil)
+	narrow.expect(http.StatusOK, "PATCH", path, map[string]any{"columns": []map[string]any{{"index": 0, "field": "email"}}})
+	runListImports(t, h, tm.ws)
+	narrow.expect(http.StatusAccepted, "POST", path+"/start", nil)
+	runListImports(t, h, tm.ws)
+	expectTags(t, tagsOf("last@example.test"))
 }

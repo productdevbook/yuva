@@ -68,6 +68,7 @@ var (
 	errBroadcastsDraftsOnly = problem(http.StatusForbidden, "broadcasts_by_keys_disabled", "this connection was approved to write drafts only; a member schedules or resumes the broadcast")
 	errBroadcastNotDraft    = problem(http.StatusConflict, "not_draft", "only a draft can be changed or scheduled")
 	errBroadcastActive      = problem(http.StatusConflict, "broadcast_active", "the broadcast is scheduled or sending; cancel it first")
+	errTimezoneKept         = problem(http.StatusConflict, "invalid_state", "the time zone stays as the broadcast started with until its audience is complete")
 	errBroadcastState       = problem(http.StatusConflict, "invalid_state", "the broadcast is not in a state that allows this")
 	errAlreadyStarted       = problem(http.StatusConflict, "already_started", "sending has started; pause or cancel it instead")
 	errSenderNotReady       = problem(http.StatusConflict, "sender_not_ready", "the broadcast's e-mail channel cannot send: choose one with an SMTP account and an address to send from")
@@ -241,12 +242,37 @@ type bcCondition struct {
 type bcAudience struct {
 	ListIDs    []uuid.UUID   `json:"list_ids"`
 	Conditions []bcCondition `json:"conditions"`
-	Locales    []string      `json:"locales"`
+	// Left out when empty so the revision of a sign-off asked for before rules existed stays the same.
+	Rules   []bcRule `json:"rules,omitempty"`
+	Locales []string `json:"locales"`
+	// An older server copied the audience and dropped its rules; it matches nobody until it is saved again.
+	rulesLost bool
+}
+
+// opHasRules marks a stored audience that has rules. A server from before rules drops them, and its
+// broadcast_audience_matches answers false to an op it does not know, so it mails nobody.
+const opHasRules = "has_rules"
+
+func conditionsJSON(a bcAudience, marked bool) []byte {
+	if marked {
+		a.Conditions = append(slices.Clip(a.Conditions), bcCondition{Op: opHasRules})
+	}
+	return mustJSON(a.Conditions)
+}
+
+func audienceJSON(a bcAudience) []byte {
+	return mustJSON(struct {
+		bcAudience
+		Conditions json.RawMessage `json:"conditions"`
+	}{a, conditionsJSON(a, len(a.Rules) > 0 || a.rulesLost)})
 }
 
 func parseAudience(raw []byte) bcAudience {
 	var a bcAudience
 	_ = json.Unmarshal(raw, &a)
+	stored := len(a.Conditions)
+	a.Conditions = slices.DeleteFunc(a.Conditions, func(c bcCondition) bool { return c.Op == opHasRules })
+	a.rulesLost = len(a.Rules) == 0 && len(a.Conditions) < stored
 	if a.ListIDs == nil {
 		a.ListIDs = []uuid.UUID{}
 	}
@@ -327,18 +353,27 @@ func conditionBody(c bcCondition) oas.BroadcastCondition {
 	return out
 }
 
-func (s *Server) broadcastBody(b store.Broadcast) oas.Broadcast {
-	a := parseAudience(b.Audience)
-	aud := oas.BroadcastAudience{ListIds: a.ListIDs, Conditions: make([]oas.BroadcastCondition, len(a.Conditions)), Locales: make([]oas.LanguageTag, len(a.Locales))}
+func audienceBody(a bcAudience) oas.BroadcastAudience {
+	aud := oas.BroadcastAudience{
+		ListIds: a.ListIDs, Conditions: make([]oas.BroadcastCondition, len(a.Conditions)), Rules: make([]oas.BroadcastAudienceRule, len(a.Rules)),
+		Locales: make([]oas.LanguageTag, len(a.Locales)),
+	}
 	for i, c := range a.Conditions {
 		aud.Conditions[i] = conditionBody(c)
+	}
+	for i, r := range a.Rules {
+		aud.Rules[i] = ruleBody(r)
 	}
 	for i, l := range a.Locales {
 		aud.Locales[i] = oas.LanguageTag(l)
 	}
+	return aud
+}
+
+func (s *Server) broadcastBody(b store.Broadcast) oas.Broadcast {
 	out := oas.Broadcast{
 		Id: b.ID, InboxId: b.InboxID, ChannelId: b.ChannelID, Name: b.Name, Subject: b.Subject, Preheader: b.Preheader,
-		Translations: translationsBody(b.Translations), DesignId: b.DesignID, DesignVersion: b.DesignVersion, Audience: aud, ClickTracking: b.ClickTracking, Utm: b.Utm, UtmCampaign: b.UtmCampaign,
+		Translations: translationsBody(b.Translations), DesignId: b.DesignID, DesignVersion: b.DesignVersion, Audience: audienceBody(parseAudience(b.Audience)), ClickTracking: b.ClickTracking, Utm: b.Utm, UtmCampaign: b.UtmCampaign,
 		State: oas.BroadcastState(b.State), StateDetail: b.StateDetail, ScheduledAt: b.ScheduledAt, WaitingUntil: b.WaitingUntil,
 		StartedAt: b.StartedAt, FinishedAt: b.FinishedAt, LastTestAt: b.LastTestAt, Counts: parseCounts(b.Counts).body(b.State, b.Kind == bcTriggered),
 		CreatedBy: b.CreatedBy, ScheduledBy: b.ScheduledBy, ScheduledByApiKey: b.ScheduledByKey, ChangelogEntryId: b.ChangelogEntryID, GoalId: b.GoalID, CreatedAt: b.CreatedAt, UpdatedAt: b.UpdatedAt,
@@ -558,7 +593,7 @@ func checkBroadcastCondition(c oas.BroadcastCondition, field string) (bcConditio
 		return bcCondition{}, errValidation(field + ": attribute must be 1 to 64 letters, digits, '_', '.' or '-'")
 	}
 	if !c.Op.Valid() {
-		return bcCondition{}, errValidation(field + ": op must be eq, neq, exists, not_exists, contains, gt, lt or in")
+		return bcCondition{}, errValidation(field + ": op must be eq, neq, exists, not_exists, contains, gt, lt, in, before, after, in_last_days or not_in_last_days")
 	}
 	bc := bcCondition{Attribute: c.Attribute, Op: string(c.Op)}
 	switch c.Op {
@@ -568,6 +603,12 @@ func checkBroadcastCondition(c oas.BroadcastCondition, field string) (bcConditio
 			return bcCondition{}, errValidation(field + ": in needs 1 to 50 values")
 		}
 		bc.Values = slices.Clone(*c.Values)
+	case oas.ConditionBefore, oas.ConditionAfter, oas.ConditionInLastDays, oas.ConditionNotInLastDays:
+		v, err := checkDayValue(field, bc.Op, c.Value)
+		if err != nil {
+			return bcCondition{}, err
+		}
+		bc.Value = v
 	default:
 		if c.Value == nil || len([]rune(*c.Value)) > 500 {
 			return bcCondition{}, errValidation(field + ": " + string(c.Op) + " needs a value of at most 500 characters")
@@ -618,6 +659,13 @@ func checkAudience(ctx context.Context, q *store.Queries, ws, inboxID uuid.UUID,
 			}
 			out.Conditions = append(out.Conditions, bc)
 		}
+	}
+	if in.Rules != nil {
+		rules, err := checkAudienceRules(ctx, q, ws, inboxID, *in.Rules)
+		if err != nil {
+			return out, err
+		}
+		out.Rules = rules
 	}
 	if in.Locales != nil {
 		if len(*in.Locales) > 20 {
@@ -854,7 +902,7 @@ func (s *Server) insertBroadcast(ctx context.Context, q *store.Queries, p princi
 	}
 	params := store.CreateBroadcastParams{
 		ID: d.id, WorkspaceID: p.workspaceID, InboxID: in.ID, ChannelID: b.ChannelId, Name: d.name, Subject: d.subject,
-		Preheader: d.preheader, Translations: translationsJSON(d.translations), DesignID: b.DesignId, Audience: mustJSON(aud), ClickTracking: boolOr(b.ClickTracking, false),
+		Preheader: d.preheader, Translations: translationsJSON(d.translations), DesignID: b.DesignId, Audience: audienceJSON(aud), ClickTracking: boolOr(b.ClickTracking, false),
 		Utm: boolOr(b.Utm, true), UtmCampaign: d.campaign, CreatedBy: p.memberRef(), PacePerHour: d.pace.hour,
 		PacePerDay: d.pace.day, PacePerMonth: d.pace.month, Timezone: tz, ChangelogEntryID: entry, Now: s.now(),
 		Kind: t.kind, DelayMinutes: t.delay, GoalID: b.GoalId,
@@ -888,7 +936,7 @@ func (s *Server) saveBroadcast(ctx context.Context, q *store.Queries, b store.Br
 		Translations: b.Translations, DesignID: b.DesignID, DesignVersion: b.DesignVersion, Document: b.Document, Audience: b.Audience, ClickTracking: b.ClickTracking,
 		Utm: b.Utm, UtmCampaign: b.UtmCampaign, State: b.State, PauseReason: b.PauseReason, StateDetail: b.StateDetail, ScheduledAt: b.ScheduledAt, WaitingUntil: b.WaitingUntil,
 		StartedAt: b.StartedAt, ResumedAt: b.ResumedAt, FinishedAt: b.FinishedAt, LastTestAt: b.LastTestAt,
-		SnapshotAfter: b.SnapshotAfter, SnapshotDone: b.SnapshotDone, SenderFailingSince: b.SenderFailingSince,
+		SnapshotAfter: b.SnapshotAfter, SnapshotDone: b.SnapshotDone, AudienceAt: b.AudienceAt, SenderFailingSince: b.SenderFailingSince,
 		ScheduledBy: b.ScheduledBy, ScheduledByKey: b.ScheduledByKey, Trigger: b.Trigger, DelayMinutes: b.DelayMinutes, Basis: b.Basis,
 		BackfillDays: b.BackfillDays, ServiceConfirmedBy: b.ServiceConfirmedBy, ServiceConfirmedByKey: b.ServiceConfirmedByKey,
 		ServiceConfirmedAt: b.ServiceConfirmedAt, Now: s.now(),
@@ -955,6 +1003,9 @@ func (s *Server) UpdateBroadcast(ctx context.Context, req oas.UpdateBroadcastReq
 			next, err := sendTimeUpdate(b, body)
 			if err != nil {
 				return err
+			}
+			if b.State != bcScheduled && !b.SnapshotDone && next.Timezone != b.Timezone {
+				return errTimezoneKept
 			}
 			pace := paceOf(b)
 			if body.Pace != nil {
@@ -1023,7 +1074,7 @@ func (s *Server) UpdateBroadcast(ctx context.Context, req oas.UpdateBroadcastReq
 			if err != nil {
 				return err
 			}
-			b.Audience = mustJSON(aud)
+			b.Audience = audienceJSON(aud)
 		}
 		if err := updateTriggeredDraft(ctx, q, &b, body.Trigger, body.Audience != nil); err != nil {
 			return err
@@ -1168,12 +1219,18 @@ func (r audienceRow) sendable() bool {
 const audiencePage = 1000
 
 // audiencePageAfter reads the next page of the broadcast's audience after the contact id `after`.
-func (s *Server) audiencePageAfter(ctx context.Context, q *store.Queries, ws uuid.UUID, a bcAudience, after uuid.UUID) ([]audienceRow, error) {
+func (s *Server) audiencePageAfter(ctx context.Context, q *store.Queries, b store.Broadcast, a bcAudience, after uuid.UUID) ([]audienceRow, error) {
 	if len(a.ListIDs) == 0 {
 		return nil, nil
 	}
+	ws, now := b.WorkspaceID, s.now()
+	measured := now
+	if b.AudienceAt != nil {
+		measured = *b.AudienceAt
+	}
 	rows, err := q.BroadcastAudiencePage(ctx, store.BroadcastAudiencePageParams{
-		WorkspaceID: ws, ListIds: a.ListIDs, Conditions: mustJSON(a.Conditions), Locales: a.Locales, After: after, Lim: audiencePage,
+		WorkspaceID: ws, ListIds: a.ListIDs, Conditions: conditionsJSON(a, a.rulesLost), Rules: rulesJSON(a), Locales: a.Locales, Timezone: b.Timezone,
+		MeasuredAt: measured, Now: now, After: after, Lim: audiencePage,
 	})
 	if err != nil || len(rows) == 0 {
 		return nil, err
@@ -1270,7 +1327,7 @@ func (s *Server) countAudience(ctx context.Context, q *store.Queries, b store.Br
 	byList := map[uuid.UUID]int64{}
 	after := uuid.Nil()
 	for {
-		rows, err := s.audiencePageAfter(ctx, q, b.WorkspaceID, a, after)
+		rows, err := s.audiencePageAfter(ctx, q, b, a, after)
 		if err != nil {
 			return out, err
 		}

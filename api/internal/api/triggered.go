@@ -331,7 +331,7 @@ func (s *Server) updateStartedTriggered(ctx context.Context, q *store.Queries, p
 		if !slices.Equal(aud.ListIDs, parseAudience(b.Audience).ListIDs) {
 			return b, errBroadcastState
 		}
-		b.Audience = mustJSON(aud)
+		b.Audience = audienceJSON(aud)
 	}
 	if body.ClickTracking != nil {
 		b.ClickTracking = *body.ClickTracking
@@ -408,7 +408,7 @@ func (s *Server) attributesWritten(ctx context.Context, q *store.Queries, events
 		via = []uuid.UUID{}
 	}
 	rows, err := q.ListAttributeTriggered(ctx, store.ListAttributeTriggeredParams{
-		WorkspaceID: ws, Attributes: attrs, Previous: previous, ViaInboxes: via, ContactID: contactID,
+		WorkspaceID: ws, Attributes: attrs, Previous: previous, ViaInboxes: via, ContactID: contactID, Now: s.now(),
 	})
 	if err != nil || len(rows) == 0 {
 		return err
@@ -567,8 +567,13 @@ func (s *Server) ProcessTriggered(ctx context.Context, ws, id uuid.UUID, budget 
 			if len(rows) == 0 {
 				return s.syncEnrollmentCounts(ctx, q, cur, nil)
 			}
-			n, err := s.decideEnrollments(ctx, q, cur, rows, doc, domain, now)
+			n, broken, err := s.decideEnrollments(ctx, q, cur, rows, doc, domain, now)
 			if err != nil {
+				return err
+			}
+			if broken != "" {
+				done = true
+				_, err := s.pauseBroadcast(ctx, q, events, id, ws, oas.BroadcastPauseReasonAudienceRules, broken)
 				return err
 			}
 			if n > 0 {
@@ -606,19 +611,25 @@ func (s *Server) ProcessTriggered(ctx context.Context, ws, id uuid.UUID, budget 
 	return max(paceWake(next.TriggeredAt.Add(delayOf(cur)), now).Sub(now), time.Second), nil
 }
 
-// The skip reasons are checked in the order docs/architecture.md lists them.
-func (s *Server) decideEnrollments(ctx context.Context, q *store.Queries, b store.Broadcast, rows []store.LockDueEnrollmentsRow, doc design.Document, domain string, now time.Time) (int64, error) {
+// The skip reasons are checked in the order docs/architecture.md lists them. It decides nothing and
+// names the rule when a clicked rule can no longer be answered.
+func (s *Server) decideEnrollments(ctx context.Context, q *store.Queries, b store.Broadcast, rows []store.LockDueEnrollmentsRow, doc design.Document, domain string, now time.Time) (int64, string, error) {
 	ws := b.WorkspaceID
 	a := parseAudience(b.Audience)
 	ids := make([]uuid.UUID, len(rows))
+	due := make([]time.Time, len(rows))
 	for i, r := range rows {
-		ids[i] = r.ContactID
+		ids[i], due[i] = r.ContactID, enrollmentDue(b, r.TriggeredAt, r.Source)
 	}
 	cands, err := q.TriggeredCandidates(ctx, store.TriggeredCandidatesParams{
-		WorkspaceID: ws, InboxID: b.InboxID, ListIds: a.ListIDs, Conditions: mustJSON(a.Conditions), Locales: a.Locales, ContactIds: ids,
+		WorkspaceID: ws, InboxID: b.InboxID, ListIds: a.ListIDs, Conditions: conditionsJSON(a, a.rulesLost), Rules: rulesJSON(a), Locales: a.Locales, ContactIds: ids,
+		DueAts: due, Timezone: b.Timezone, Now: now,
 	})
 	if err != nil {
-		return 0, err
+		return 0, "", err
+	}
+	if broken, err := s.audienceRuleProblem(ctx, q, b); err != nil || broken != "" {
+		return 0, broken, err
 	}
 	byID := make(map[uuid.UUID]store.TriggeredCandidatesRow, len(cands))
 	addrOf := func(c store.TriggeredCandidatesRow) string {
@@ -639,18 +650,18 @@ func (s *Server) decideEnrollments(ctx context.Context, q *store.Queries, b stor
 	if len(emails) > 0 {
 		found, err := q.SuppressedEmailsIn(ctx, store.SuppressedEmailsInParams{WorkspaceID: ws, Emails: emails})
 		if err != nil {
-			return 0, err
+			return 0, "", err
 		}
 		for _, e := range found {
 			suppressed[e] = true
 		}
 		hashes, err := s.optOutHashes(ctx, q, ws, emails...)
 		if err != nil {
-			return 0, err
+			return 0, "", err
 		}
 		hit, err := q.ListOptOutHashes(ctx, store.ListOptOutHashesParams{WorkspaceID: ws, Hashes: hashes})
 		if err != nil {
-			return 0, err
+			return 0, "", err
 		}
 		set := map[string]bool{}
 		for _, h := range hit {
@@ -705,21 +716,21 @@ func (s *Server) decideEnrollments(ctx context.Context, q *store.Queries, b stor
 	if len(skip.ContactIds) > 0 {
 		skip.WorkspaceID, skip.BroadcastID, skip.Now = ws, b.ID, now
 		if err := q.SkipEnrollments(ctx, skip); err != nil {
-			return 0, err
+			return 0, "", err
 		}
 	}
 	if len(ins.Ids) == 0 {
-		return 0, nil
+		return 0, "", nil
 	}
 	ins.WorkspaceID, ins.BroadcastID, ins.Now = ws, b.ID, now
 	n, err := q.InsertBroadcastDeliveries(ctx, ins)
 	if err != nil {
-		return 0, err
+		return 0, "", err
 	}
 	if err := q.QueueEnrollments(ctx, store.QueueEnrollmentsParams{WorkspaceID: ws, BroadcastID: b.ID, ContactIds: ins.ContactIds, Now: now}); err != nil {
-		return 0, err
+		return 0, "", err
 	}
-	return n, nil
+	return n, "", nil
 }
 
 func (s *Server) backfillTriggered(ctx context.Context, ws, id uuid.UUID, deadline time.Time) (time.Duration, error) {

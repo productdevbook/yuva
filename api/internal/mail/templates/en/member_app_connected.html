@@ -1,0 +1,4 @@
+{{template "heading" "New device signed in"}}
+<p style="margin:0 0 16px 0;">{{if .Device}}The device <strong>{{.Device}}</strong>{{else}}A device{{end}} signed in to the workspace <strong>{{.Workspace}}</strong> with {{.App}}, as your Yuva account <strong>{{.Email}}</strong>. It reads and answers conversations as you until it is signed out.</p>
+<p style="margin:0 0 8px 0;">If this was not you, open your profile, sign out of the other devices, which signs the apps out too, and look at your passkeys.</p>
+{{template "button" (button .URL "Open your devices")}}

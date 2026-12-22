@@ -411,7 +411,11 @@ while it is on; a reopened conversation gets no new resolution target.
   is still open or pending and not spam. `conversations.snooze_rule_id` records the rule that set a
   snooze, and its wake triggers no rule. The idle sweep runs every 5 minutes over open and pending
   conversations quiet for the rule's minutes (a window of 15 minutes, 2000 per value per sweep).
-  Inside one rule: note, reply, one conversation change, then the webhook. The rate limit is taken
+  Inside one rule: note, reply, the contact's tags, one conversation change, then the webhook. A rule with
+  `add_contact_tags` or `remove_contact_tags` (#345; not in a personal mailbox's filter) that matches locks the
+  conversation's contact and then the conversation, in the order of a contact merge. A message being sent takes them the
+  other way round, so the rule never waits for the conversation while it holds the contact: when the conversation is
+  taken, or has moved to another contact by then, it lets go, waits for the conversation alone and starts over. The rate limit is taken
   per rule before its transaction, all or nothing, only for rules that will apply; a refused job
   snoozes until the window ends and resumes from that rule. Deleted references are not stripped:
   an action needing one fails the run; deleting an inbox deletes its rules. Conditions include
@@ -621,7 +625,7 @@ body, the changes it would apply and what it would skip, and writes nothing.
 
 **Automation preview (M45 API, package L).** `AutomationRule.runs` (last run and outcome, applied and failed
 in 30 days) is one grouped read over the 30-day run log. `POST /v1/automation-rules/preview` evaluates a
-trigger and conditions with the rule engine's own code on the last 30 days of trigger messages in one
+trigger and conditions, and what `actions` would change on each match, with the rule engine's own code on the last 30 days of trigger messages in one
 inbox, newest first, at most 1,000 scanned and 50 returned, with the access of creating that rule (a
 personal mailbox: its owner only; `automations:read`). It returns counts and conversation and message ids,
 never customer text, and writes nothing and runs no action.
@@ -1036,7 +1040,7 @@ addresses, conversations, messages, notes, tags, subscriptions, sessions, delive
 recipients are contacts like any others and are seen workspace-wide, as contacts are (Team mail);
 the draft itself, its subject, body and that it exists stay its author's. Its stored lists
 come back as `recipients` on the message in `/v1` answers only, never in events, with `bcc` empty
-for API keys other than the draft's author and for OAuth tokens. A draft is
+for API keys other than the draft's author and for OAuth tokens other than a member app's. A draft is
 discarded with `DELETE /v1/messages/{id}`; both answer `409 not_a_draft` for anything else.
 `POST /v1/messages/{id}/send` delivers it: the message becomes a normal outgoing message with the
 send time as its time, `sent_by` the member who sent it, and the draft author kept as author.
@@ -1055,7 +1059,7 @@ panel); `total` counts the matches over all pages for a badge. Keys and tokens c
 (a sent draft keeps its id), plus `conversation.updated`, `conversation.moved` and
 `inbox_access.changed`.
 
-**Send later.** A member session (keys and tokens get 400; MCP has no tool for it) passes `send_at`
+**Send later.** A member session or a member app (keys and other tokens get 400; MCP has no tool for it) passes `send_at`
 (RFC 3339, at least 1 minute and at most 366 days ahead, else `400 invalid_send_at`) on a new
 message, a new mail or `POST /v1/messages/{id}/send`. A scheduled message is the member's own draft
 with `scheduled_at` and `scheduled_by`; the Cc, Bcc and `from_address` given for its send are kept
@@ -1173,7 +1177,7 @@ with the server URL as a variable and the stdio bridge as a package.
 ### OAuth and MCP
 
 **Authorization server.** Yuva is its own OAuth 2.1 authorization server, for MCP clients and for
-the native member apps planned in M10. Authorization code with PKCE (`S256` only), no implicit or password grant.
+Yuva's native member apps (M54, `docs/specs/m54-member-apps.md`). Authorization code with PKCE (`S256` only), no implicit or password grant.
 Client metadata must list `authorization_code` among its `grant_types`; other types it lists are
 ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yuva offers.
 - Metadata: `/.well-known/oauth-authorization-server` (RFC 8414) and
@@ -1200,15 +1204,17 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   with a member session; a pending request lives 10 minutes and is used once. Every redirect back
   carries `state` and `iss` (RFC 9207).
 - `POST /oauth/token`: `authorization_code` and `refresh_token`. Access tokens are opaque, 1 hour;
-  refresh tokens 30 days, rotated on every use, and reusing a rotated one revokes the grant, as does
-  using a code twice. Both are stored as hashes (`yuva_at_…`, `yuva_rt_…`) and looked up by hash
+  refresh tokens 30 days (90 for a first-party client), rotated on every use, and reusing a rotated one
+  revokes the grant, as does using a code twice. A first-party client whose answer was lost may repeat the
+  refresh within 60 seconds: while the successor (`oauth_tokens.successor_id`) is unused, it is deleted with
+  its access token and a new pair is issued. A refresh locks the grant, then the token, as a revocation does. Both are stored as hashes (`yuva_at_…`, `yuva_rt_…`) and looked up by hash
   alone, like API keys. `POST /oauth/revoke` (RFC 7009): a refresh token revokes the grant, an
   access token only itself.
 - Resource indicators (RFC 8707) are required. `<YUVA_PUBLIC_URL>/mcp` gives a token for `/mcp`
   only; `<YUVA_PUBLIC_URL>` gives one for `/v1`, `/v1/realtime` and `/mcp`, and only to the
-  server's own member apps: the client ids (for the apps, their Client ID Metadata Document URLs)
-  listed in `YUVA_OAUTH_FIRST_PARTY_CLIENTS` (comma- or space-separated, matched exactly, empty by
-  default) (#186). Any other client asking for it gets `error=invalid_target` on the redirect, never
+  member apps: the built-in clients (below) and the client ids listed in
+  `YUVA_OAUTH_FIRST_PARTY_CLIENTS` (comma- or space-separated, matched exactly, empty by default)
+  (#186). Any other client asking for it gets `error=invalid_target` on the redirect, never
   a silent downgrade to `/mcp`. A trailing `/` is ignored. A `/mcp`-only token on `/v1` gets `401 token_wrong_resource`; an expired
   one `401 token_expired`.
   Accepting a `/v1` token at `/mcp` is intentional: MCP acts as the member with the same scopes.
@@ -1216,15 +1222,49 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   allow, narrowed by the granted scopes, never more. A member who leaves or is removed loses every
   grant. Management scopes a member's role cannot use are not offered on the consent page: agents
   are not offered `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage`,
-  `workspace:manage` and `migrations:manage`, and nobody `feedback:write` (API keys only). A token may call exactly the
-  operations an API key may; the rest (read state, typing, notification settings, `/v1/me`,
-  members, keys, Connected apps, the consent endpoints) need a member session, and a token never
-  changes `bots_may_send`.
-- A grant is one member, one workspace and one client; approving the same client again in that
+  `workspace:manage` and `migrations:manage`, and nobody `feedback:write` (API keys only). An assistant's token may
+  call exactly the operations an API key may; the rest (read state, typing, notification settings, `/v1/me`,
+  members, keys, Connected apps, the consent endpoints) need a member session or, for some, a member app's token
+  (next), and a token never changes `bots_may_send`.
+- **Member apps (#364).** `yuva_client_ios` and `yuva_client_android` are built-in clients
+  (`oauth_clients.kind = 'builtin'`, migration 00208, redirect `yuva://oauth/callback`), so a server needs no
+  setup but `YUVA_MEMBER_APPS=on` and the cleanup of unused clients keeps them. The switch is off by default
+  until the consent page names the device and warns (#368): another app can claim the scheme and pose as
+  Yuva's, and only that page tells the member. Off refuses them at authorize, approval
+  and the token endpoint and answers their tokens `403 member_apps_disabled`; a refused refresh token is not
+  spent. They ask for `memberAppScopes` whatever `scope` says, none of them a manager scope: a phone's token
+  never holds configuration rights. An approval that leaves one out is `400`, since the app cannot work with
+  part of them and the server grants no more than was allowed. A listed client keeps the scopes chosen at consent. A `<YUVA_PUBLIC_URL>`
+  token of either acts as the member like a session (`principal.memberApp`): it also calls
+  `memberAppOperations` (the person, read state, pin, star, typing, unscheduling, mentions, the feed, notification settings,
+  signatures, the list of own addresses, the person's member apps), those that show conversations with `conversations:read`, signature changes with `messages:write`, and its
+  `Idempotency-Key`s are claimed as the member. Credentials, members, invites, SSO, sessions, consent and
+  deleting the account or workspace stay with sessions. It carries the grant's single sign-on settings, so a
+  grant approved from such a session is held to its workspace as the session is. Approving a member app with
+  `drafts_only` or `inbox_ids` is `400`; a grant narrowed before that stays an assistant. `device_name` and
+  `workspace_id` on `/oauth/authorize` are kept on the request for the consent page. The token response names
+  `workspace_id` and `member_id`, and `GET /v1/version` has `member_apps` while the apps are on and the panel is
+  served.
+- **A grant per device (#365).** Each approval of a first-party client makes its own grant
+  (`oauth_grants.per_device`, `device_name`, migration 00209), so signing out on one device, or a refresh
+  gone wrong there, leaves the others alone. A member has at most 20 live ones in a workspace; the next one
+  revokes the least recently used (serialized per member by an advisory lock). Each mails the person
+  `member_app_connected` (en, tr, de) with a link to their devices. `GET /v1/me/apps` lists the person's
+  first-party grants in every workspace, `DELETE /v1/me/apps/{grantId}` revokes one; both take a member
+  session or a member app's token (a listed client revokes only its own grant), and a single sign-on caller sees only its workspace. A device grant stays
+  in that list when the operator no longer lists its client. `DELETE /v1/me/sessions` and removing a passkey
+  revoke them all, with one `oauth_grant.revoked` in each workspace: they take the lock of each of the person's
+  memberships, by workspace id, before they read the grants, and an approval checks under its lock that the
+  approving session still exists, so neither misses the other. A refresh token sent again within 60 seconds
+  replaces its unused successor: the successor is marked used without a successor of its own, so presenting it
+  is reuse and revokes the grant. A device grant made through single sign-on ends `sessionTTL` (30 days) after
+  its approval, as such a session does; the provider is not asked again before. The hourly event cleanup revokes device
+  grants older than an hour with no unexpired refresh token.
+- Any other grant is one member, one workspace and one client; approving the same client again in that
   workspace replaces the grant's scopes and resource, and its live tokens follow. The 600 requests a
   minute are counted per grant (its tokens rotate hourly), in the process like the other rate
   limits, before scope checks. Settings → Connected apps lists a member's
-  own grants (client, scopes, created, last used, request count this month) and revokes them;
+  own grants (client, device of a member app, scopes, created, last used, request count this month) and revokes them;
   owners and admins see and revoke every grant in the workspace.
 - Registered clients and Client ID Metadata Documents belong to no workspace (a client is used by
   many); they are the exception to the `workspace_id` rule, as are pending authorization requests,
@@ -1232,8 +1272,9 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
 
 **Writes through a client.** Everything a token writes records the client: messages, notes,
 drafts and conversation events get `via` (the client name at the time), and the timeline shows
-"Ayşe via Claude Code". `via` is on the message's `author`, and a draft sent with a token also gets
-it on `sent_by`. Delivery from every OAuth token follows `bots_may_send` like an API key (off, an
+"Ayşe via Claude Code". A member app writes no `via`, its replies are the member's own; the audit log and
+the consent proof of a subscription still name it. `via` is on the message's `author`, and a draft sent
+with a token also gets it on `sent_by`. Delivery from every OAuth token follows `bots_may_send` like an API key (off, an
 outgoing message must be a draft), except a `<YUVA_PUBLIC_URL>` token of a first-party client,
 which sends as the member (`deliversAsBot`: an API key, a `/mcp`-only token, or a grant whose client
 is not first-party). This covers every sending path (REST sends and draft sends, forwards, linked
@@ -1288,8 +1329,10 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   `greeting_translations`, `reply_preview`, `reply_sound`, `transcript` and `pre_chat` changed),
   `list_proactive_messages`, `create_proactive_message`, `update_proactive_message` and `delete_proactive_message`
   (the operations of the same names),
-  `create_app_channel` (`CreateChannel` with kind `app`; platforms both and anonymous off unless given),
-  `update_app_channel` (`GetChannel`, then `UpdateChannel` with name, platforms and anonymous as given) and
+  `create_app_channel` (`CreateChannel` with kind `app`; platforms both, anonymous off and
+  `ask_email_offline` on unless given),
+  `update_app_channel` (`GetChannel`, then `UpdateChannel` with name, platforms, anonymous and
+  `ask_email_offline` as given) and
   `get_install_snippet` (`GetChannel`; the code for `html`, `react`, `nextjs`, `nuxt`, `vue`,
   `astro`, `shadcn`, the `docs-` variants and the `subscribe-` variants for `html`, `react`, `nuxt` and
   `shadcn` with `list_ids` (public lists of the channel's inbox), filled with `YUVA_PUBLIC_URL` and
@@ -1301,7 +1344,7 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
 - Broadcast tools: `list_mailing_lists`, `list_broadcasts`, `get_broadcast` (with the review and the
   audience for a draft) and `get_broadcast_report` are listed by scope (`lists:read`,
   `broadcasts:read`); `list_email_templates` and `preview_design` (the HTML as an embedded resource)
-  with `broadcasts:read`, and `create_design`, `update_design` (with `base_version`),
+  and `list_broadcast_audiences` with `broadcasts:read`, and `create_design`, `update_design` (with `base_version`),
   `create_broadcast_draft`, `update_broadcast` (the draft's fields or a running broadcast's pace; it
   answers with the review again) and `send_test_broadcast` with `broadcasts:write`, are listed only to
   owners, admins and keys. A test through an OAuth token goes to the caller only; keys name members. `schedule_broadcast` is listed only to principals
@@ -2292,8 +2335,13 @@ inline thread inside a product's own panel.
   channel lists the platforms it ships on. Native apps send no `Origin`, so app keys are not tied to
   origins and skip the origin check (a browser on an origin no chat channel allows is still
   refused by CORS). App channels share the chat channels' settings table, with no origins.
+  `ask_email_offline` is a setting of both kinds, on by default; an app channel keeps it when an update leaves it
+  out. While it is off the app does not ask for an address and `PUT /client/v1/contact/email` is `403 forbidden`.
 - The host app gets an identity token from its own backend and opens Yuva's screens or drives its
   own UI from the client.
+- `GET /client/v1/unread` answers `{conversations}`: how many of the contact's conversations in the session's
+  inbox, feedback included and trash left out, have `unread` set, for a badge without paging through the
+  list. It counts conversations, not messages, with the query that also sets a push's badge.
 - The SDKs send the app's and device's details as `client_info` with the session and refresh them
   on later conversations and messages; see "Client details" under Feedback.
 - Push: Yuva sends `message.created` webhooks to the host backend, which already holds the device
@@ -2747,8 +2795,9 @@ remote images, http(s)):
 - Sign-in sessions (#192): `sessions.user_agent` (migration 00119) names the device.
   `GET /v1/me/sessions` lists the person's sessions (method, `current`, device, created, last seen,
   expiry), most recently seen first; `DELETE /v1/me/sessions` ends every other session with its
-  push subscriptions and reader tokens (their realtime streams close at the next 30 s re-check), and
-  removing a passkey does the same in its transaction. Both need a member session.
+  push subscriptions and reader tokens (their realtime streams close at the next 30 s re-check) and signs
+  the person's member apps out, answering `revoked` and `apps_revoked`, and removing a passkey does the same
+  in its transaction. Both need a member session.
 - Sign-in with an e-mailed one-time code and passkeys. Sign-up is a server setting,
   `YUVA_SIGNUP`, reported to the panel without sign-in on `GET /v1/version` (`signup`). `invite`
   (the default): the first owner is created with `yuva bootstrap`, everyone else is invited, and
@@ -3654,6 +3703,31 @@ Decisions:
   blocks. So a draft of basis `marketing` may have no lists: `PATCH` checks the lists against the basis only
   when it changes the audience or the trigger. No event and no audit entry, as for creating. The panel offers it to
   whoever may create one and first saves the draft's pending changes, so the copy has them.
+- **Audience rules (M52).** Attribute conditions take `before`, `after`, `in_last_days` and `not_in_last_days`, and
+  `audience.rules` (up to 10, all must match) narrows by `first_seen`, `last_active` and by `clicked` or `not_clicked` of
+  an earlier click-tracked broadcast of the inbox (`not_clicked`: was sent it and clicked nothing). Matching is SQL
+  (`broadcast_audience_matches_at`, `broadcast_rules_match`); `broadcast_audience_matches` stays for servers of the
+  release before while a deploy rolls. Such a server drops `rules`, so a stored audience that has them also holds a
+  condition with the op `has_rules`, to which its function answers false: it mails nobody instead of everyone the lists
+  and conditions match. Reading takes the marker out, and no answer shows it. A marker without rules is a copy an older
+  server made; it matches nobody and `audience_rules` blocks until the audience is saved again. Days are whole
+  days in the broadcast's zone, counted back from `broadcasts.audience_at`, set with the first page of the audience so that one taken across midnight keeps one day (`in_last_days` on an
+  attribute also ends there, while activity after it still counts as recent), and
+  for a triggered e-mail from the contact's due time. A click rule can be answered while its source exists and finished
+  at most 400 days ago, as deliveries are purged by finish. The review's `audience_rules` item, listed when there are
+  rules, blocks otherwise. A contact merge, also of a visitor who signs in, moves the source's deliveries to the target;
+  where both were on a broadcast the target's stays and takes over `sent_at` and `clicked_at` it lacks. A mail
+  still queued moves only with its enrollment, so a contact taken off a waiting list gets none through a merge. The zone cannot
+  change from the start until the audience is complete (`409 invalid_state`). Taking the audience checks again after reading each page, in its transaction and without
+  locking the source, and pauses with `audience_rules` before anyone is added, so the audience never widens. Misses count
+  as `excluded.filtered` and `not_matching`. No open tracking.
+  A `tag` rule (`has` any of 1 to 10 contact tags, `has_not` none) follows the same path: deleting a tag does not touch
+  audiences, and a rule that names a deleted one blocks and pauses, since `has_not` would otherwise match more people.
+- **Saved audiences (M52).** `/v1/broadcast-audiences` keeps up to 100 named audiences per inbox
+  (`broadcast_audiences`, names unique ignoring case, counted under an advisory lock of the inbox), checked as a
+  broadcast's audience. A broadcast gets a copy, never a link, so its review and sign-off stay about what was reviewed;
+  there is no "use" endpoint, the caller sends the `audience` back. Owners, admins and keys, reading too: agents get
+  `403`. No events and no audit entry. MCP `list_broadcast_audiences` lists them.
 - **Recipients as CSV (M52).** `GET /v1/broadcasts/{id}/deliveries/export` streams the deliveries the list's filters
   keep, in the list's order, by keyset pages with formula-safe cells. Owners, admins and keys or grants not limited to
   inboxes, `broadcasts:read` and `contacts:read`; not an MCP tool. `clicked_at` is a column only when click tracking is
@@ -3739,6 +3813,11 @@ have an open conversation, with search over names, addresses and external ids.
   to the assignments without events and takes the tag out of contact views: writers hold the tag's row, so the
   deletion comes before or after them, never between. Locks go contacts in ascending id, then tags, then views; a
   visitor's merge locks both contacts before it writes or copies anything.
+  Automation rules add and remove tags through the same code. A
+  CSV import's `tags` column adds the existing tags it names, ignoring case, up to 20 on a contact and without events;
+  `counts.unknown_tags` counts the different names no tag has. It follows direct tagging: a `tags` column needs
+  `contacts:write`, also in a list import, and an existing contact that whoever started the import does not see gets none
+  (`counts.not_tagged`, and `not_tagged` in the errors file); the job carries who started it.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only
@@ -4922,7 +5001,8 @@ posts, votes, follows, moderation, reader accounts, rendering and notifications 
       `Conversation` carries `idea` (`id`, `title`, `stage`) when linked.
     - Replies: `POST /v1/discussions/{id}/linked-replies` and `GET …/linked-replies/{replyId}`, the
       incident schemas made shared (`LinkedReplyCreate`, `LinkedReply`, `LinkedReplyTarget`).
-  - **Client**, for `chat` keys:
+  - **Client**, for `chat` and `app` keys (an `app` key needs no `Origin` and reads ideas only: a page
+    thread is `404 not_found`, and page ratings and reader tokens stay `chat` only):
     - `GET /client/v1/channels/{channel_key}/roadmap` returns the board: name, description, URL,
       `suggestions` and counts per public stage.
     - The existing `GET …/discussions` and `…/discussions/{id}` take `kind=idea` with `stage`, `sort`
@@ -5076,8 +5156,13 @@ posts, votes, follows, moderation, reader accounts, rendering and notifications 
   `roadmap:stage`, and it answers `409 confirm_mismatch` unless `confirm_linked` equals the
   `would_change` count for that stage), resource `yuva://roadmap/{board_id}`, prompt
   `link_feedback_to_ideas`; `list_feedback` takes `without_idea`. Idea text is under `customer_content`.
-- **Not in M21.** Merging duplicate ideas, a `<yuva-roadmap>` web component, the roadmap in the Swift and
-  Kotlin SDKs, own domains, and private boards visible to signed-in customers.
+- **Not in M21.** Merging duplicate ideas, a `<yuva-roadmap>` web component, own domains, and
+  private boards visible to signed-in customers.
+- **In apps (M51).** M21 left the roadmap out of the Swift and Kotlin SDKs, and the client reads refused an
+  `app` key. Reversed: `ClientInbox.roadmap` was already sent to app sessions, so an app was told of a board
+  it could not read. The three reads now take an `app` key; the SDK screens are in
+  `docs/specs/m51-mobile-sdks.md`. Writing needs a session with an identity token
+  (`403 sign_in_required` otherwise), since the SDKs have no reader sign-in window.
 - **Order of work.**
   Each step is one agent. Changes to the contract, the migration and permissions go through
   `/code-review` before commit.
@@ -5318,8 +5403,10 @@ appear in help search. Writing, rendering and translating are M20's.
   `announce_updates` to the chat channel settings. Add `/changelog/{slug}` to the API surfaces table.
   Under "Images", say entries keep their images.
 - **Not in M22.** Reactions or comments on entries, per-contact read state on the server, linking entries
-  to shipped ideas, What's new screens in the Swift and Kotlin SDKs, own domains, and mailing without the
-  broadcast composer.
+  to shipped ideas, own domains, and mailing without the broadcast composer.
+- **In apps (M51).** M22 left What's new screens out of the Swift and Kotlin SDKs. Reversed:
+  `ClientInbox.whats_new` and both client reads already serve `app` keys, so only the screens are missing;
+  they are in `docs/specs/m51-mobile-sdks.md`.
 - **As built (steps 1 and 2).** Where the build differs from the text above, this wins.
   - **Contract.** `renderMarkdown` at `POST /v1/markdown/render` is new and shared (any member, key with
     `help:write` or `changelog:write`); `renderHelpMarkdown` stays because the panel uses it. The
@@ -6271,10 +6358,11 @@ they belong to no channel. (#136, migration 00095)
     these rows belong to a person (or, for `login_codes`, an e-mail address before sign-in), not
     to a workspace. Their queries are scoped by the person id, the e-mail address or a secret
     hash instead; everything a person may do in a workspace goes through their `members` row.
-  - The member account endpoints (`/v1/me/invites`, `/v1/me/memberships`, `/v1/me/sessions`):
+  - The member account endpoints (`/v1/me/invites`, `/v1/me/memberships`, `/v1/me/sessions`, `/v1/me/apps`):
     an invite is found by the invitee's address before they are a member of its workspace
     (`ListInvitesForEmail`, `LockInviteForEmail`, which also require a live workspace), and the
-    figures of each membership (`Membership*`) and ending one session (`DeletePersonSession`)
+    figures of each membership (`Membership*`), the person's OAuth grants (`ListPersonGrants`; each is
+    revoked within its workspace) and ending one session (`DeletePersonSession`)
     read or delete only the person's own rows, through their `members` rows or `sessions.person_id`.
     Everything an accepted or declined invite does after the lookup is scoped by its workspace.
   - The reader account endpoints (`/v1/account/*`) list a person's discussions, follows and

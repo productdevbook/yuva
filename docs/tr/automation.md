@@ -118,12 +118,16 @@ eşleşsin.
 | `add_note` | `body` (en fazla 10000 karakter) | İç not ekler. |
 | `send_reply` | `canned_reply_id` | Hazır yanıtın metnini kişiye gönderir, bkz. [yanıtlar](#6-yanıtlar). |
 | `send_webhook` | `webhook_id` | O uç noktaya [`automation.triggered`](#8-webhook-eylemi) gönderir. |
+| `add_contact_tags`, `remove_contact_tags` | `tag_ids` (1 ile 20 arası) | Konuşmanın kişisine [kişi etiketleri](contacts.md#9-etiketler) ekler ya da onları kaldırır; kişinin diğer etiketleri kalır. Aynı etiketi paylaşamazlar. |
 
 Her tür bir kuralda en fazla bir kez, yalnızca kendi alanlarıyla yer alır (aksi hâlde `400 validation_failed`).
 `set_status` ile `snooze` birbirini dışlar; `assign_member`, `assign_pool` ve `unassign` da öyle.
+Kişi etiketi eylemleri çalışma alanı kurallarında, gelen kutusu kurallarında ve paylaşılan bir posta kutusunun
+filtrelerinde çalışır; kişisel bir posta kutusunun filtresi onları kabul etmez. Etiketleri değişen kişi `contact.updated`
+gönderir ve bu hiçbir kuralı başlatmaz.
 
-Bir kuralın içinde eylemler, siz hangi sırayla yazarsanız yazın sabit bir sırayla çalışır: not, yanıt, ardından
-etiketler, atanan, ekip, öncelik ve durum ya da erteleme birlikte, en sonda webhook. Bir kuralın bir konuşmada yaptığı
+Bir kuralın içinde eylemler, siz hangi sırayla yazarsanız yazın sabit bir sırayla çalışır: not, yanıt, kişinin
+etiketleri, ardından konuşma etiketleri, atanan, ekip, öncelik ve durum ya da erteleme birlikte, en sonda webhook. Bir kuralın bir konuşmada yaptığı
 her şey zaman çizelgesine `system` yazarıyla yazılır ve her mesaj o andaki kuralın `id` ve `name` değerlerini
 taşıyan `rule` alanını içerir. Bir çalıştırma ayrıca eylemleri ve sonuçlarını listeleyen bir `rule_applied` olayı ekler.
 
@@ -191,7 +195,7 @@ En yeni önce; sayfalama için `limit` ve `next_cursor`. `outcome` tek bir değe
 | `not_matched` | Koşullar eşleşmedi. Eylem yok. |
 
 Her çalıştırmada `conversation_id`, `trigger` ve `actions` vardır: eylem başına bir `type` ve `result`. Sonuç
-`applied`, `unchanged` (konuşma zaten öyleydi), `skipped` (yalnızca eski çalıştırmalarda) ya da `not_run` (çalıştırma başarısız oldu) olur.
+`applied`, `unchanged` (konuşma ya da kişisi zaten öyleydi), `skipped` (yalnızca eski çalıştırmalarda) ya da `not_run` (çalıştırma başarısız oldu) olur.
 
 Sık görülen `error` değerleri:
 
@@ -203,9 +207,10 @@ Sık görülen `error` değerleri:
 | `team_access`, `validation_failed` | Ekibin gelen kutusuna erişimi yok ya da üyenin yok. |
 | `email_undeliverable`, `email_not_configured` | Yanıt e-postayla gönderilemedi. |
 | `canned_reply_inbox` | Hazır yanıt bu konuşmanın gelen kutusunda sunulmuyor. |
-| `label_gone`, `canned_reply_gone`, `webhook_unavailable` | Eylemin adını verdiği şey silindi ya da uç nokta kapalı veya başka bir gelen kutusuyla sınırlı. |
+| `limit_reached` | Kişi 20 etiketi aşacaktı. |
+| `label_gone`, `tag_gone`, `canned_reply_gone`, `webhook_unavailable` | Eylemin adını verdiği şey silindi ya da uç nokta kapalı veya başka bir gelen kutusuyla sınırlı. |
 
-Silinmiş bir etiketi, üyeyi, ekibi, hazır yanıtı ya da uç noktayı anan bir kural değiştirilmez: onu gerektiren
+Silinmiş bir etiketi, kişi etiketini, üyeyi, ekibi, hazır yanıtı ya da uç noktayı anan bir kural değiştirilmez: onu gerektiren
 eylemleri başarısız olur. Silinmiş bir etiket veya ekip üzerindeki koşul hiç eşleşmez (`in`) ya da her zaman eşleşir
 (`not_in`). Bir gelen kutusunu silmek onun kurallarını da siler.
 
@@ -223,6 +228,10 @@ gelen kutularındaki çalıştırmaları görür.
 gününde, en yeni önce denetler ve `count`, `scanned` ile ilk 50 eşleşmeyi döner: `conversation_id`, `message_id`
 (`conversation_created` için yok) ve `at`. Yalnızca kimlikler döner, müşteri metni asla. Hiçbir şey yazılmaz ve hiçbir
 eylem çalışmaz.
+
+Kuralın `actions` değerini de gönderirseniz her eşleşme onları `type` ve `result` ile listeler: eylem konuşmayı ya da
+kişisini şimdiki hâline göre değiştirecekse `applied`, değiştirmeyecekse `unchanged`. Eylemler kural kaydedilirken olduğu
+gibi denetlenir. Zorunlu bir alan ya da kişinin 20 etiketi gibi bir çalıştırmayı başarısız kılabilecek şeyler denenmez.
 
 | Tetikleyici | Koşulların denendiği şey |
 |---|---|

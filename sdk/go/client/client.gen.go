@@ -2048,27 +2048,31 @@ func (e AuthorType) Valid() bool {
 
 // Defines values for AutomationActionType.
 const (
-	AutomationActionAddLabels       AutomationActionType = "add_labels"
-	AutomationActionAddNote         AutomationActionType = "add_note"
-	AutomationActionArchive         AutomationActionType = "archive"
-	AutomationActionAssignMember    AutomationActionType = "assign_member"
-	AutomationActionAssignPool      AutomationActionType = "assign_pool"
-	AutomationActionAssignTeam      AutomationActionType = "assign_team"
-	AutomationActionForwardToMember AutomationActionType = "forward_to_member"
-	AutomationActionRemoveLabels    AutomationActionType = "remove_labels"
-	AutomationActionSendReply       AutomationActionType = "send_reply"
-	AutomationActionSendWebhook     AutomationActionType = "send_webhook"
-	AutomationActionSetPriority     AutomationActionType = "set_priority"
-	AutomationActionSetStatus       AutomationActionType = "set_status"
-	AutomationActionSnooze          AutomationActionType = "snooze"
-	AutomationActionStar            AutomationActionType = "star"
-	AutomationActionTrash           AutomationActionType = "trash"
-	AutomationActionUnassign        AutomationActionType = "unassign"
+	AutomationActionAddContactTags    AutomationActionType = "add_contact_tags"
+	AutomationActionAddLabels         AutomationActionType = "add_labels"
+	AutomationActionAddNote           AutomationActionType = "add_note"
+	AutomationActionArchive           AutomationActionType = "archive"
+	AutomationActionAssignMember      AutomationActionType = "assign_member"
+	AutomationActionAssignPool        AutomationActionType = "assign_pool"
+	AutomationActionAssignTeam        AutomationActionType = "assign_team"
+	AutomationActionForwardToMember   AutomationActionType = "forward_to_member"
+	AutomationActionRemoveContactTags AutomationActionType = "remove_contact_tags"
+	AutomationActionRemoveLabels      AutomationActionType = "remove_labels"
+	AutomationActionSendReply         AutomationActionType = "send_reply"
+	AutomationActionSendWebhook       AutomationActionType = "send_webhook"
+	AutomationActionSetPriority       AutomationActionType = "set_priority"
+	AutomationActionSetStatus         AutomationActionType = "set_status"
+	AutomationActionSnooze            AutomationActionType = "snooze"
+	AutomationActionStar              AutomationActionType = "star"
+	AutomationActionTrash             AutomationActionType = "trash"
+	AutomationActionUnassign          AutomationActionType = "unassign"
 )
 
 // Valid indicates whether the value is a known member of the AutomationActionType enum.
 func (e AutomationActionType) Valid() bool {
 	switch e {
+	case AutomationActionAddContactTags:
+		return true
 	case AutomationActionAddLabels:
 		return true
 	case AutomationActionAddNote:
@@ -2082,6 +2086,8 @@ func (e AutomationActionType) Valid() bool {
 	case AutomationActionAssignTeam:
 		return true
 	case AutomationActionForwardToMember:
+		return true
+	case AutomationActionRemoveContactTags:
 		return true
 	case AutomationActionRemoveLabels:
 		return true
@@ -2391,6 +2397,66 @@ func (e BroadcastActivityKind) Valid() bool {
 	}
 }
 
+// Defines values for BroadcastAudienceRuleOp.
+const (
+	RuleAfter         BroadcastAudienceRuleOp = "after"
+	RuleBefore        BroadcastAudienceRuleOp = "before"
+	RuleInLastDays    BroadcastAudienceRuleOp = "in_last_days"
+	RuleNotInLastDays BroadcastAudienceRuleOp = "not_in_last_days"
+	RuleOpClicked     BroadcastAudienceRuleOp = "clicked"
+	RuleOpHas         BroadcastAudienceRuleOp = "has"
+	RuleOpHasNot      BroadcastAudienceRuleOp = "has_not"
+	RuleOpNotClicked  BroadcastAudienceRuleOp = "not_clicked"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastAudienceRuleOp enum.
+func (e BroadcastAudienceRuleOp) Valid() bool {
+	switch e {
+	case RuleAfter:
+		return true
+	case RuleBefore:
+		return true
+	case RuleInLastDays:
+		return true
+	case RuleNotInLastDays:
+		return true
+	case RuleOpClicked:
+		return true
+	case RuleOpHas:
+		return true
+	case RuleOpHasNot:
+		return true
+	case RuleOpNotClicked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastAudienceRuleType.
+const (
+	RuleClicked    BroadcastAudienceRuleType = "clicked"
+	RuleFirstSeen  BroadcastAudienceRuleType = "first_seen"
+	RuleLastActive BroadcastAudienceRuleType = "last_active"
+	RuleTag        BroadcastAudienceRuleType = "tag"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastAudienceRuleType enum.
+func (e BroadcastAudienceRuleType) Valid() bool {
+	switch e {
+	case RuleClicked:
+		return true
+	case RuleFirstSeen:
+		return true
+	case RuleLastActive:
+		return true
+	case RuleTag:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BroadcastBasis.
 const (
 	BasisMarketing BroadcastBasis = "marketing"
@@ -2426,19 +2492,27 @@ func (e BroadcastBulkChangeAction) Valid() bool {
 
 // Defines values for BroadcastConditionOp.
 const (
-	ConditionContains  BroadcastConditionOp = "contains"
-	ConditionEq        BroadcastConditionOp = "eq"
-	ConditionExists    BroadcastConditionOp = "exists"
-	ConditionGt        BroadcastConditionOp = "gt"
-	ConditionIn        BroadcastConditionOp = "in"
-	ConditionLt        BroadcastConditionOp = "lt"
-	ConditionNeq       BroadcastConditionOp = "neq"
-	ConditionNotExists BroadcastConditionOp = "not_exists"
+	ConditionAfter         BroadcastConditionOp = "after"
+	ConditionBefore        BroadcastConditionOp = "before"
+	ConditionContains      BroadcastConditionOp = "contains"
+	ConditionEq            BroadcastConditionOp = "eq"
+	ConditionExists        BroadcastConditionOp = "exists"
+	ConditionGt            BroadcastConditionOp = "gt"
+	ConditionIn            BroadcastConditionOp = "in"
+	ConditionInLastDays    BroadcastConditionOp = "in_last_days"
+	ConditionLt            BroadcastConditionOp = "lt"
+	ConditionNeq           BroadcastConditionOp = "neq"
+	ConditionNotExists     BroadcastConditionOp = "not_exists"
+	ConditionNotInLastDays BroadcastConditionOp = "not_in_last_days"
 )
 
 // Valid indicates whether the value is a known member of the BroadcastConditionOp enum.
 func (e BroadcastConditionOp) Valid() bool {
 	switch e {
+	case ConditionAfter:
+		return true
+	case ConditionBefore:
+		return true
 	case ConditionContains:
 		return true
 	case ConditionEq:
@@ -2449,11 +2523,15 @@ func (e BroadcastConditionOp) Valid() bool {
 		return true
 	case ConditionIn:
 		return true
+	case ConditionInLastDays:
+		return true
 	case ConditionLt:
 		return true
 	case ConditionNeq:
 		return true
 	case ConditionNotExists:
+		return true
+	case ConditionNotInLastDays:
 		return true
 	default:
 		return false
@@ -2525,6 +2603,7 @@ func (e BroadcastKind) Valid() bool {
 
 // Defines values for BroadcastPauseReason.
 const (
+	BroadcastPauseReasonAudienceRules      BroadcastPauseReason = "audience_rules"
 	BroadcastPauseReasonBounceRate         BroadcastPauseReason = "bounce_rate"
 	BroadcastPauseReasonComplaintRate      BroadcastPauseReason = "complaint_rate"
 	BroadcastPauseReasonMember             BroadcastPauseReason = "member"
@@ -2537,6 +2616,8 @@ const (
 // Valid indicates whether the value is a known member of the BroadcastPauseReason enum.
 func (e BroadcastPauseReason) Valid() bool {
 	switch e {
+	case BroadcastPauseReasonAudienceRules:
+		return true
 	case BroadcastPauseReasonBounceRate:
 		return true
 	case BroadcastPauseReasonComplaintRate:
@@ -2575,6 +2656,7 @@ func (e BroadcastProgressEventType) Valid() bool {
 const (
 	BroadcastReviewKeyApproval         BroadcastReviewKey = "approval"
 	BroadcastReviewKeyAudienceNonempty BroadcastReviewKey = "audience_nonempty"
+	BroadcastReviewKeyAudienceRules    BroadcastReviewKey = "audience_rules"
 	BroadcastReviewKeyBasis            BroadcastReviewKey = "basis"
 	BroadcastReviewKeyClickTracking    BroadcastReviewKey = "click_tracking"
 	BroadcastReviewKeyDailyCap         BroadcastReviewKey = "daily_cap"
@@ -2603,6 +2685,8 @@ func (e BroadcastReviewKey) Valid() bool {
 	case BroadcastReviewKeyApproval:
 		return true
 	case BroadcastReviewKeyAudienceNonempty:
+		return true
+	case BroadcastReviewKeyAudienceRules:
 		return true
 	case BroadcastReviewKeyBasis:
 		return true
@@ -5866,6 +5950,7 @@ const (
 	ListImportFieldLocale     ListImportField = "locale"
 	ListImportFieldName       ListImportField = "name"
 	ListImportFieldSkip       ListImportField = "skip"
+	ListImportFieldTags       ListImportField = "tags"
 )
 
 // Valid indicates whether the value is a known member of the ListImportField enum.
@@ -5886,6 +5971,8 @@ func (e ListImportField) Valid() bool {
 	case ListImportFieldName:
 		return true
 	case ListImportFieldSkip:
+		return true
+	case ListImportFieldTags:
 		return true
 	default:
 		return false
@@ -12515,6 +12602,10 @@ type AppChannel struct {
 	// AllowAnonymous Users without an identity token may write.
 	AllowAnonymous bool `json:"allow_anonymous"`
 
+	// AskEmailOffline The app asks users without an identity token for an e-mail address when nobody is
+	// available. While it is off, `PUT /client/v1/contact/email` answers `403 forbidden`.
+	AskEmailOffline bool `json:"ask_email_offline"`
+
 	// Platforms The platforms the app ships on, for the panel.
 	Platforms []AppPlatform `json:"platforms"`
 
@@ -12540,6 +12631,9 @@ type AppChannel struct {
 type AppChannelInput struct {
 	// AllowAnonymous Defaults to false.
 	AllowAnonymous *bool `json:"allow_anonymous,omitempty"`
+
+	// AskEmailOffline Defaults to true; absent on an update keeps the stored value.
+	AskEmailOffline *bool `json:"ask_email_offline,omitempty"`
 
 	// Platforms Defaults to both.
 	Platforms *[]AppPlatform `json:"platforms,omitempty"`
@@ -12830,7 +12924,11 @@ type Attributes map[string]interface{}
 //     since the person is not a member): `email`.
 //   - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 //     `api_key.revoked`: `name`, `prefix`.
-//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
+//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`, and `device` for a member app.
+//     `oauth_grant.revoked`: `client`, and `device` for a member app. When a person signs all their
+//     member apps out (`DELETE /v1/me/sessions`, removing a passkey) each workspace gets one entry:
+//     it names the most recently used app, with `grants_revoked` (how many) and `devices` when
+//     there were several.
 //   - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 //     `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 //     `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
@@ -13013,7 +13111,11 @@ type AuditEntry struct {
 	//   since the person is not a member): `email`.
 	// - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 	//   `api_key.revoked`: `name`, `prefix`.
-	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
+	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`, and `device` for a member app.
+	//   `oauth_grant.revoked`: `client`, and `device` for a member app. When a person signs all their
+	//   member apps out (`DELETE /v1/me/sessions`, removing a passkey) each workspace gets one entry:
+	//   it names the most recently used app, with `grants_revoked` (how many) and `devices` when
+	//   there were several.
 	// - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 	//   `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 	//   `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
@@ -13190,8 +13292,8 @@ type AuthorType string
 // AutomationAction Each type at most once per rule, and only the fields its type uses (`400
 // validation_failed` otherwise); `set_status` and `snooze` exclude each other, as do
 // `assign_member`, `assign_pool` and `unassign`, `archive` excludes `set_status` and
-// `snooze`, `forward_to_member` excludes `trash`, and `add_labels` and `remove_labels`
-// share no label.
+// `snooze`, `forward_to_member` excludes `trash`, `add_labels` and `remove_labels`
+// share no label, and `add_contact_tags` and `remove_contact_tags` share no tag.
 type AutomationAction struct {
 	Body          *string             `json:"body,omitempty"`
 	CannedReplyId *uuid.UUID          `json:"canned_reply_id,omitempty"`
@@ -13201,6 +13303,7 @@ type AutomationAction struct {
 	Priority      *Priority           `json:"priority,omitempty"`
 	SnoozeMinutes *int32              `json:"snooze_minutes,omitempty"`
 	Status        *ConversationStatus `json:"status,omitempty"`
+	TagIds        *[]uuid.UUID        `json:"tag_ids,omitempty"`
 	TeamId        *uuid.UUID          `json:"team_id,omitempty"`
 
 	// Type - `add_labels`, `remove_labels` (`label_ids`).
@@ -13216,6 +13319,10 @@ type AutomationAction struct {
 	//   automatic reply (`Auto-Submitted: auto-replied` by e-mail); see `AutomationRuleAuthor`
 	//   for `bots_may_send`.
 	// - `send_webhook` (`webhook_id`): `automation.triggered` to that endpoint.
+	// - `add_contact_tags`, `remove_contact_tags` (`tag_ids`, contact tags): on the
+	//   conversation's contact, who keeps their other tags. A contact whose tags change sends
+	//   `contact.updated`. A tag deleted since fails the run with `tag_gone`, a contact who
+	//   would pass 20 tags with `limit_reached`.
 	// - `mail_received` only: `star` (`member_ids`, members who read the inbox; on a personal
 	//   mailbox it may be left out and then means its owner), `archive` (status `closed`, the
 	//   Archive folder), `trash` (as `POST /v1/conversations/{id}/trash`), `forward_to_member`
@@ -13241,6 +13348,10 @@ type AutomationAction struct {
 //     automatic reply (`Auto-Submitted: auto-replied` by e-mail); see `AutomationRuleAuthor`
 //     for `bots_may_send`.
 //   - `send_webhook` (`webhook_id`): `automation.triggered` to that endpoint.
+//   - `add_contact_tags`, `remove_contact_tags` (`tag_ids`, contact tags): on the
+//     conversation's contact, who keeps their other tags. A contact whose tags change sends
+//     `contact.updated`. A tag deleted since fails the run with `tag_gone`, a contact who
+//     would pass 20 tags with `limit_reached`.
 //   - `mail_received` only: `star` (`member_ids`, members who read the inbox; on a personal
 //     mailbox it may be left out and then means its owner), `archive` (status `closed`, the
 //     Archive folder), `trash` (as `POST /v1/conversations/{id}/trash`), `forward_to_member`
@@ -13414,6 +13525,8 @@ type AutomationRuleOrder struct {
 
 // AutomationRulePreview defines model for AutomationRulePreview.
 type AutomationRulePreview struct {
+	// Actions The rule's actions, to see on each match what they would change.
+	Actions    *[]AutomationAction    `json:"actions,omitempty"`
 	Conditions *[]AutomationCondition `json:"conditions,omitempty"`
 	InboxId    uuid.UUID              `json:"inbox_id"`
 
@@ -13431,6 +13544,10 @@ type AutomationRulePreview struct {
 
 // AutomationRulePreviewMatch defines model for AutomationRulePreviewMatch.
 type AutomationRulePreviewMatch struct {
+	// Actions Only when the request has `actions`: each of them in the same order, `applied` or
+	// `unchanged` as on the conversation and its contact now.
+	Actions *[]AutomationRunAction `json:"actions,omitempty"`
+
 	// At When the trigger happened.
 	At             time.Time `json:"at"`
 	ConversationId uuid.UUID `json:"conversation_id"`
@@ -13508,8 +13625,8 @@ type AutomationRun struct {
 	// customer (an automatic reply or bounce, e-mail that did not pass DMARC, a blocked
 	// contact, spam, a rule reply in the last hour or three in the last day),
 	// `bot_sending_disabled` (see
-	// `AutomationRuleAuthor`), `label_gone`,
-	// `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
+	// `AutomationRuleAuthor`), `label_gone`, `tag_gone`, `limit_reached` (the contact would
+	// pass 20 tags), `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
 	// conversation's inbox), `webhook_unavailable`, `no_access` (a member a filter stars for,
 	// assigns or notifies no longer reads the inbox).
 	Error   *string              `json:"error,omitempty"`
@@ -13531,7 +13648,7 @@ type AutomationRun struct {
 
 // AutomationRunAction defines model for AutomationRunAction.
 type AutomationRunAction struct {
-	// Result `applied`; `unchanged` when the conversation already was that way; `not_run` in a
+	// Result `applied`; `unchanged` when the conversation or its contact already was that way; `not_run` in a
 	// failed run. `skipped` is not used any more; runs written before automatic assignment
 	// existed list `assign_pool` with it.
 	Result AutomationRunActionResult `json:"result"`
@@ -13549,6 +13666,10 @@ type AutomationRunAction struct {
 	//   automatic reply (`Auto-Submitted: auto-replied` by e-mail); see `AutomationRuleAuthor`
 	//   for `bots_may_send`.
 	// - `send_webhook` (`webhook_id`): `automation.triggered` to that endpoint.
+	// - `add_contact_tags`, `remove_contact_tags` (`tag_ids`, contact tags): on the
+	//   conversation's contact, who keeps their other tags. A contact whose tags change sends
+	//   `contact.updated`. A tag deleted since fails the run with `tag_gone`, a contact who
+	//   would pass 20 tags with `limit_reached`.
 	// - `mail_received` only: `star` (`member_ids`, members who read the inbox; on a personal
 	//   mailbox it may be left out and then means its owner), `archive` (status `closed`, the
 	//   Archive folder), `trash` (as `POST /v1/conversations/{id}/trash`), `forward_to_member`
@@ -13560,7 +13681,7 @@ type AutomationRunAction struct {
 	Type AutomationActionType `json:"type"`
 }
 
-// AutomationRunActionResult `applied`; `unchanged` when the conversation already was that way; `not_run` in a
+// AutomationRunActionResult `applied`; `unchanged` when the conversation or its contact already was that way; `not_run` in a
 // failed run. `skipped` is not used any more; runs written before automatic assignment
 // existed list `assign_pool` with it.
 type AutomationRunActionResult string
@@ -13664,7 +13785,9 @@ type Broadcast struct {
 	// too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
 	// workspace was suspended from sending. `operator`: the server's operator paused it.
 	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-	// `state_detail` says which.
+	// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+	// `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+	// names was deleted; `state_detail` names the rule.
 	PauseReason *BroadcastPauseReason `json:"pause_reason,omitempty"`
 
 	// Preheader The preview text after the subject; the design's own when empty.
@@ -13804,7 +13927,9 @@ type BroadcastActivityDetail struct {
 	// too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
 	// workspace was suspended from sending. `operator`: the server's operator paused it.
 	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-	// `state_detail` says which.
+	// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+	// `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+	// names was deleted; `state_detail` names the rule.
 	Reason     *BroadcastPauseReason `json:"reason,omitempty"`
 	Recipients *int64                `json:"recipients,omitempty"`
 	SendAt     *time.Time            `json:"send_at,omitempty"`
@@ -13843,6 +13968,9 @@ type BroadcastAudience struct {
 
 	// Locales Keep only contacts whose language is one of these (`tr` also matches `tr-TR`); empty keeps every language.
 	Locales []LanguageTag `json:"locales"`
+
+	// Rules Every rule must match, beside the conditions.
+	Rules []BroadcastAudienceRule `json:"rules"`
 }
 
 // BroadcastAudienceCount For a triggered e-mail, `recipients` is `backfill` plus the contacts waiting now, and the
@@ -13862,7 +13990,7 @@ type BroadcastAudienceCount struct {
 
 	// Excluded Contacts of the lists who would not get the mail: only `unsubscribed` or only `pending` on
 	// the lists, `suppressed` (the address bounced or complained), `opted_out` (objected to all
-	// mail from the workspace), `blocked` contacts, `filtered` (a condition or language does not
+	// mail from the workspace), `blocked` contacts, `filtered` (a condition, rule or language does not
 	// match) and `duplicate` (subscriptions beyond the one mail a contact gets).
 	Excluded BroadcastAudienceExcluded `json:"excluded"`
 
@@ -13873,7 +14001,7 @@ type BroadcastAudienceCount struct {
 
 // BroadcastAudienceExcluded Contacts of the lists who would not get the mail: only `unsubscribed` or only `pending` on
 // the lists, `suppressed` (the address bounced or complained), `opted_out` (objected to all
-// mail from the workspace), `blocked` contacts, `filtered` (a condition or language does not
+// mail from the workspace), `blocked` contacts, `filtered` (a condition, rule or language does not
 // match) and `duplicate` (subscriptions beyond the one mail a contact gets).
 type BroadcastAudienceExcluded struct {
 	Blocked      int64 `json:"blocked"`
@@ -13892,7 +14020,48 @@ type BroadcastAudienceInput struct {
 	// ListIds Lists of the broadcast's inbox; a status page's list (`kind` `status`) is refused with `400 validation_failed`.
 	ListIds []uuid.UUID    `json:"list_ids"`
 	Locales *[]LanguageTag `json:"locales,omitempty"`
+
+	// Rules Every rule must match, beside the conditions; none when absent.
+	Rules *[]BroadcastAudienceRule `json:"rules,omitempty"`
 }
+
+// BroadcastAudienceRule defines model for BroadcastAudienceRule.
+type BroadcastAudienceRule struct {
+	// BroadcastId `clicked` only: a broadcast or triggered e-mail of the same inbox that was sent with click
+	// tracking (`400 click_rule_invalid` otherwise). Who clicked is known for 400 days.
+	BroadcastId *uuid.UUID `json:"broadcast_id,omitempty"`
+
+	// Op `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
+	// `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
+	// `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
+	// clicked nothing; who was not sent it does not match), with `broadcast_id`. `tag` takes `has`
+	// (carries at least one of `tag_ids`) and `has_not` (carries none of them).
+	Op BroadcastAudienceRuleOp `json:"op"`
+
+	// TagIds `tag` only: 1 to 10 of the workspace's contact tags (`GET /v1/contact-tags`). When one of
+	// them is deleted later, the rule can no longer be answered.
+	TagIds *[]uuid.UUID `json:"tag_ids,omitempty"`
+
+	// Type `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
+	// seen, else when it was created. `clicked`: clicks on an earlier broadcast. `tag`: the
+	// contact's tags.
+	Type BroadcastAudienceRuleType `json:"type"`
+
+	// Value `before`, `after`: a date, `YYYY-MM-DD`. `in_last_days`, `not_in_last_days`: 1 to 3650.
+	Value *string `json:"value,omitempty"`
+}
+
+// BroadcastAudienceRuleOp `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
+// `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
+// `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
+// clicked nothing; who was not sent it does not match), with `broadcast_id`. `tag` takes `has`
+// (carries at least one of `tag_ids`) and `has_not` (carries none of them).
+type BroadcastAudienceRuleOp string
+
+// BroadcastAudienceRuleType `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
+// seen, else when it was created. `clicked`: clicks on an earlier broadcast. `tag`: the
+// contact's tags.
+type BroadcastAudienceRuleType string
 
 // BroadcastBasis Why the person may get the mail, chosen when the triggered e-mail is created and fixed after
 // the draft. `marketing`: only contacts subscribed to one of `audience.list_ids` (1 to 10) at
@@ -13937,6 +14106,14 @@ type BroadcastCondition struct {
 	// ignoring case) and `gt`, `lt` (as numbers when both sides are numbers, else as text) with
 	// `value`; `in` with any of `values`; `exists` and `not_exists` with nothing. A contact
 	// without the attribute matches only `neq` and `not_exists`.
+	//
+	// `before` and `after` (`value` a date, `YYYY-MM-DD`, itself not included) and `in_last_days`
+	// and `not_in_last_days` (`value` a number of days, 1 to 3650) read the attribute as a date:
+	// text that is `YYYY-MM-DD` or an RFC 3339 time, whose day is taken in the broadcast's
+	// `timezone`. Anything else matches none of the four. `in_last_days` keeps today and the
+	// given number of days before it; `not_in_last_days` keeps every other date, later ones too.
+	// Today is the day the audience is taken, for a count the day it is asked for and for a
+	// triggered e-mail the day the contact's mail is due.
 	Op     BroadcastConditionOp `json:"op"`
 	Value  *string              `json:"value,omitempty"`
 	Values *[]string            `json:"values,omitempty"`
@@ -13946,6 +14123,14 @@ type BroadcastCondition struct {
 // ignoring case) and `gt`, `lt` (as numbers when both sides are numbers, else as text) with
 // `value`; `in` with any of `values`; `exists` and `not_exists` with nothing. A contact
 // without the attribute matches only `neq` and `not_exists`.
+//
+// `before` and `after` (`value` a date, `YYYY-MM-DD`, itself not included) and `in_last_days`
+// and `not_in_last_days` (`value` a number of days, 1 to 3650) read the attribute as a date:
+// text that is `YYYY-MM-DD` or an RFC 3339 time, whose day is taken in the broadcast's
+// `timezone`. Anything else matches none of the four. `in_last_days` keeps today and the
+// given number of days before it; `not_in_last_days` keeps every other date, later ones too.
+// Today is the day the audience is taken, for a count the day it is asked for and for a
+// triggered e-mail the day the contact's mail is due.
 type BroadcastConditionOp string
 
 // BroadcastCounts `recipients` is the audience taken when sending started; `queued` the mails still to go
@@ -13978,7 +14163,7 @@ type BroadcastCounts struct {
 	//
 	// A triggered e-mail adds the contacts it decided not to mail at their due time:
 	// `no_address` (no e-mail address), `blocked`, `not_subscribed` (marketing: on none of the
-	// lists), `not_matching` (a condition or language does not match), `late` (due more than 7
+	// lists), `not_matching` (a condition, rule or language does not match), `late` (due more than 7
 	// days before it could be processed), `removed` (taken off the waiting list), `stopped`
 	// (service: the person stopped the inbox's mail like this). Its `suppressed` and `opted_out`
 	// count both enrollments and deliveries.
@@ -14254,7 +14439,9 @@ type BroadcastPage struct {
 // too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
 // workspace was suspended from sending. `operator`: the server's operator paused it.
 // `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-// `state_detail` says which.
+// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+// `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+// names was deleted; `state_detail` names the rule.
 type BroadcastPauseReason string
 
 // BroadcastProblem defines model for BroadcastProblem.
@@ -14507,7 +14694,10 @@ type BroadcastReviewItem struct {
 	// Detail What is wrong or what to know, in English.
 	Detail *string `json:"detail,omitempty"`
 
-	// Key `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+	// Key `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
+	// `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
+	// are no longer kept, or when a tag a `tag` rule names was deleted.
+	// `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
 	// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
 	// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 	// a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
@@ -14525,7 +14715,10 @@ type BroadcastReviewItem struct {
 	Status BroadcastReviewStatus `json:"status"`
 }
 
-// BroadcastReviewKey `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+// BroadcastReviewKey `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
+// `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
+// are no longer kept, or when a tag a `tag` rule names was deleted.
+// `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
 // listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
 // Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 // a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
@@ -14706,7 +14899,7 @@ type BroadcastSkipReason string
 //
 // A triggered e-mail adds the contacts it decided not to mail at their due time:
 // `no_address` (no e-mail address), `blocked`, `not_subscribed` (marketing: on none of the
-// lists), `not_matching` (a condition or language does not match), `late` (due more than 7
+// lists), `not_matching` (a condition, rule or language does not match), `late` (due more than 7
 // days before it could be processed), `removed` (taken off the waiting list), `stopped`
 // (service: the person stopped the inbox's mail like this). Its `suppressed` and `opted_out`
 // count both enrollments and deliveries.
@@ -17238,6 +17431,12 @@ type ClientTypingEvent struct {
 // ClientTypingEventType defines model for ClientTypingEvent.Type.
 type ClientTypingEventType string
 
+// ClientUnread defines model for ClientUnread.
+type ClientUnread struct {
+	// Conversations The contact's conversations with `unread` set, conversations and feedback together.
+	Conversations int32 `json:"conversations"`
+}
+
 // ClientWhatsNew defines model for ClientWhatsNew.
 type ClientWhatsNew struct {
 	Changelog ClientChangelog       `json:"changelog"`
@@ -17323,7 +17522,7 @@ type ComposeMail struct {
 	Html    *string   `json:"html,omitempty"`
 	InboxId uuid.UUID `json:"inbox_id"`
 
-	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
+	// SendAt Member sessions and member apps only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -19968,7 +20167,7 @@ type DraftPage struct {
 // DraftRecipients The To, Cc and Bcc a new mail draft (`POST /v1/conversations/mail` with `draft: true`) is
 // stored with, changed with `PATCH /v1/messages/{id}`. Only on composed drafts, and only in
 // answers to `/v1` requests: never in events or webhooks. `bcc` is empty for API keys other
-// than the one that wrote the draft and for OAuth tokens.
+// than the one that wrote the draft and for OAuth tokens other than a member app's.
 type DraftRecipients struct {
 	Bcc []Email `json:"bcc"`
 	Cc  []Email `json:"cc"`
@@ -23926,7 +24125,8 @@ type ListImport struct {
 	// importing, `added` and `created_contacts`. In a contact import `valid` counts new
 	// contacts, `existing` addresses that already belong to a contact, and `added` and
 	// `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-	// stay 0.
+	// stay 0. `unknown_tags` counts names, not rows. `not_tagged` counts rows that were imported
+	// without their tags, so they are in the other counts too.
 	Counts    ListImportCounts `json:"counts"`
 	CreatedAt time.Time        `json:"created_at"`
 
@@ -23978,8 +24178,12 @@ type ListImportColumn struct {
 	Attribute *string `json:"attribute,omitempty"`
 
 	// Field What a column holds. `name` is the full name; `first_name` and `last_name` are joined into
-	// it. `attribute` fills the contact attribute named by `attribute`; `skip` ignores the
-	// column.
+	// it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
+	// added to new and existing contacts and none is removed; a name no tag has is ignored and
+	// counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
+	// contact attribute named by `attribute`; `skip` ignores the column. A `tags` column needs the
+	// scope `contacts:write` when the import is made, mapped and started (`403 insufficient_scope`),
+	// and tags only the contacts that whoever starts it sees (`not_tagged` counts the others).
 	Field ListImportField `json:"field"`
 
 	// Header The column's name in the header row.
@@ -23995,8 +24199,12 @@ type ListImportColumnMapping struct {
 	Attribute *string `json:"attribute,omitempty"`
 
 	// Field What a column holds. `name` is the full name; `first_name` and `last_name` are joined into
-	// it. `attribute` fills the contact attribute named by `attribute`; `skip` ignores the
-	// column.
+	// it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
+	// added to new and existing contacts and none is removed; a name no tag has is ignored and
+	// counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
+	// contact attribute named by `attribute`; `skip` ignores the column. A `tags` column needs the
+	// scope `contacts:write` when the import is made, mapped and started (`403 insufficient_scope`),
+	// and tags only the contacts that whoever starts it sees (`not_tagged` counts the others).
 	Field ListImportField `json:"field"`
 	Index int32           `json:"index"`
 }
@@ -24016,7 +24224,8 @@ type ListImportConstant struct {
 // importing, `added` and `created_contacts`. In a contact import `valid` counts new
 // contacts, `existing` addresses that already belong to a contact, and `added` and
 // `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-// stay 0.
+// stay 0. `unknown_tags` counts names, not rows. `not_tagged` counts rows that were imported
+// without their tags, so they are in the other counts too.
 type ListImportCounts struct {
 	Added           int64 `json:"added"`
 	CreatedContacts int64 `json:"created_contacts"`
@@ -24028,11 +24237,19 @@ type ListImportCounts struct {
 
 	// NoMailDomain The address's domain has no MX, A or AAAA record, or a null MX.
 	NoMailDomain int64 `json:"no_mail_domain"`
-	OptedOut     int64 `json:"opted_out"`
+
+	// NotTagged Rows whose contact existed and is outside the inboxes of whoever started the import: like
+	// `POST /v1/contacts/tags`, the import puts no tags on it. Counted while importing.
+	NotTagged int64 `json:"not_tagged"`
+	OptedOut  int64 `json:"opted_out"`
 
 	// RoleAddress Such as `postmaster@`, `abuse@`, `noreply@`.
 	RoleAddress int64 `json:"role_address"`
 	Suppressed  int64 `json:"suppressed"`
+
+	// UnknownTags Different names in the `tags` column that no contact tag has, at most 10,000: found by the
+	// validation and counted again when the import ends.
+	UnknownTags int64 `json:"unknown_tags"`
 
 	// Unsubscribed The address unsubscribed from this list.
 	Unsubscribed int64 `json:"unsubscribed"`
@@ -24058,8 +24275,12 @@ type ListImportEvent struct {
 type ListImportEventType string
 
 // ListImportField What a column holds. `name` is the full name; `first_name` and `last_name` are joined into
-// it. `attribute` fills the contact attribute named by `attribute`; `skip` ignores the
-// column.
+// it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
+// added to new and existing contacts and none is removed; a name no tag has is ignored and
+// counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
+// contact attribute named by `attribute`; `skip` ignores the column. A `tags` column needs the
+// scope `contacts:write` when the import is made, mapped and started (`403 insufficient_scope`),
+// and tags only the contacts that whoever starts it sees (`not_tagged` counts the others).
 type ListImportField string
 
 // ListImportLimits The server's limits on imports.
@@ -24109,7 +24330,8 @@ type ListImportProgress struct {
 	// importing, `added` and `created_contacts`. In a contact import `valid` counts new
 	// contacts, `existing` addresses that already belong to a contact, and `added` and
 	// `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-	// stay 0.
+	// stay 0. `unknown_tags` counts names, not rows. `not_tagged` counts rows that were imported
+	// without their tags, so they are in the other counts too.
 	Counts    ListImportCounts `json:"counts"`
 	Id        uuid.UUID        `json:"id"`
 	ListId    uuid.UUID        `json:"list_id"`
@@ -24661,6 +24883,39 @@ type MemberAddressVerify struct {
 	Code string `json:"code"`
 }
 
+// MemberApp A member app signed in on one device to one workspace.
+type MemberApp struct {
+	// ClientName The app, such as `Yuva for iOS`.
+	ClientName string    `json:"client_name"`
+	CreatedAt  time.Time `json:"created_at"`
+
+	// Current The app making this request.
+	Current bool `json:"current"`
+
+	// DeviceName The device the app named when it signed in; the app's name when it named none.
+	DeviceName string    `json:"device_name"`
+	Id         uuid.UUID `json:"id"`
+
+	// LastUsedAt Absent when the app has made no request yet.
+	LastUsedAt    *time.Time `json:"last_used_at,omitempty"`
+	WorkspaceId   uuid.UUID  `json:"workspace_id"`
+	WorkspaceName string     `json:"workspace_name"`
+}
+
+// MemberAppList defines model for MemberAppList.
+type MemberAppList struct {
+	Items []MemberApp `json:"items"`
+}
+
+// MemberAppsSupport What this server offers Yuva's own iOS and Android apps.
+type MemberAppsSupport struct {
+	// Api The version of the member app contract, 1.
+	Api int `json:"api"`
+
+	// Push Whether the server sends push notifications to the apps.
+	Push bool `json:"push"`
+}
+
 // MemberList defines model for MemberList.
 type MemberList struct {
 	Items []Member `json:"items"`
@@ -24886,7 +25141,7 @@ type Message struct {
 	// Recipients The To, Cc and Bcc a new mail draft (`POST /v1/conversations/mail` with `draft: true`) is
 	// stored with, changed with `PATCH /v1/messages/{id}`. Only on composed drafts, and only in
 	// answers to `/v1` requests: never in events or webhooks. `bcc` is empty for API keys other
-	// than the one that wrote the draft and for OAuth tokens.
+	// than the one that wrote the draft and for OAuth tokens other than a member app's.
 	Recipients *DraftRecipients `json:"recipients,omitempty"`
 
 	// RedactedAt When its content was removed (`POST /v1/messages/{id}/redact`); absent otherwise. A
@@ -25023,7 +25278,7 @@ type MessageCreate struct {
 	// see `createMessage`.
 	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
 
-	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
+	// SendAt Member sessions and member apps only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -25405,7 +25660,7 @@ type MessageSend struct {
 	// in the conversation's inbox answers `409 macro_inbox`.
 	MacroId *uuid.UUID `json:"macro_id,omitempty"`
 
-	// SendAt Member sessions only: schedule the draft instead of sending it now, at least 1 minute
+	// SendAt Member sessions and member apps only: schedule the draft instead of sending it now, at least 1 minute
 	// and at most 366 days ahead (`400 invalid_send_at`); `to`, `cc`, `bcc` and `from_address` are
 	// kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
 	SendAt *time.Time `json:"send_at,omitempty"`
@@ -25471,7 +25726,7 @@ type MessageUpdate struct {
 	// Html Sanitized before it is stored; `null` removes it.
 	Html nullable.Nullable[string] `json:"html,omitempty"`
 
-	// SendAt Member sessions only: schedule the draft or move its time, at least 1 minute and at
+	// SendAt Member sessions and member apps only: schedule the draft or move its time, at least 1 minute and at
 	// most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -26978,6 +27233,9 @@ type OAuthGrant struct {
 	Client    OAuthClient `json:"client"`
 	CreatedAt time.Time   `json:"created_at"`
 
+	// DeviceName The device of a member app's sign-in; each device has its own grant. Absent for other clients.
+	DeviceName *string `json:"device_name,omitempty"`
+
 	// DraftsOnly The client only writes drafts (`OAuthApproval.drafts_only`).
 	DraftsOnly bool      `json:"drafts_only"`
 	Id         uuid.UUID `json:"id"`
@@ -27017,10 +27275,15 @@ type OAuthRedirect struct {
 
 // OAuthRequest defines model for OAuthRequest.
 type OAuthRequest struct {
-	Client    OAuthClient `json:"client"`
-	ExpiresAt time.Time   `json:"expires_at"`
+	Client OAuthClient `json:"client"`
 
-	// FirstParty The client is one of the server's own member apps, which the operator lists; every other client is an assistant or integration.
+	// DeviceName The device named by the authorization request, or the client's name.
+	//
+	// Examples: Ayşe's iPhone
+	DeviceName string    `json:"device_name"`
+	ExpiresAt  time.Time `json:"expires_at"`
+
+	// FirstParty The client is a member app: one of Yuva's own apps (built in) or one the operator lists. It signs in as the person and takes neither `drafts_only` nor `inbox_ids`. Every other client is an assistant or integration.
 	FirstParty bool      `json:"first_party"`
 	Id         uuid.UUID `json:"id"`
 
@@ -27033,6 +27296,9 @@ type OAuthRequest struct {
 
 	// Resource `mcp` for a `<public URL>/mcp` token, `api` for a `<public URL>` token (`/v1`, `/v1/realtime` and `/mcp`), which only the server's own member apps may ask for.
 	Resource OAuthResource `json:"resource"`
+
+	// WorkspaceId The workspace to preselect, named by the authorization request; absent when it is none of `workspaces`.
+	WorkspaceId *uuid.UUID `json:"workspace_id,omitempty"`
 
 	// Workspaces The person's workspaces; for a session made through single sign-on only the workspace
 	// that made it.
@@ -27088,12 +27354,18 @@ type OAuthTokenResponse struct {
 	AccessToken string `json:"access_token"`
 	ExpiresIn   int    `json:"expires_in"`
 
-	// RefreshToken `yuva_rt_<secret>`, valid 30 days and once.
+	// MemberId The membership in `GET /v1/me` the tokens act as. Member apps only.
+	MemberId *uuid.UUID `json:"member_id,omitempty"`
+
+	// RefreshToken `yuva_rt_<secret>`, valid 30 days (90 for member apps) and once.
 	RefreshToken string `json:"refresh_token"`
 
 	// Scope The granted scopes, space-separated.
 	Scope     string                      `json:"scope"`
 	TokenType OAuthTokenResponseTokenType `json:"token_type"`
+
+	// WorkspaceId The grant's workspace. Member apps only.
+	WorkspaceId *uuid.UUID `json:"workspace_id,omitempty"`
 }
 
 // OAuthTokenResponseTokenType defines model for OAuthTokenResponse.TokenType.
@@ -28273,6 +28545,34 @@ type RoadmapSuggestions string
 // Role defines model for Role.
 type Role string
 
+// SavedAudience defines model for SavedAudience.
+type SavedAudience struct {
+	Audience  BroadcastAudience `json:"audience"`
+	CreatedAt time.Time         `json:"created_at"`
+	Id        uuid.UUID         `json:"id"`
+	InboxId   uuid.UUID         `json:"inbox_id"`
+	Name      string            `json:"name"`
+	UpdatedAt time.Time         `json:"updated_at"`
+}
+
+// SavedAudienceCreate defines model for SavedAudienceCreate.
+type SavedAudienceCreate struct {
+	Audience BroadcastAudienceInput `json:"audience"`
+	InboxId  uuid.UUID              `json:"inbox_id"`
+	Name     string                 `json:"name"`
+}
+
+// SavedAudienceList defines model for SavedAudienceList.
+type SavedAudienceList struct {
+	Items []SavedAudience `json:"items"`
+}
+
+// SavedAudienceUpdate defines model for SavedAudienceUpdate.
+type SavedAudienceUpdate struct {
+	Audience *BroadcastAudienceInput `json:"audience,omitempty"`
+	Name     *string                 `json:"name,omitempty"`
+}
+
 // SavedFile A file a canned reply or macro holds.
 type SavedFile struct {
 	ContentType string `json:"content_type"`
@@ -28458,6 +28758,9 @@ type SessionList struct {
 
 // SessionsRevoked defines model for SessionsRevoked.
 type SessionsRevoked struct {
+	// AppsRevoked How many member apps were signed out, in every workspace.
+	AppsRevoked int `json:"apps_revoked"`
+
 	// Revoked How many sessions ended.
 	Revoked int `json:"revoked"`
 }
@@ -30965,6 +31268,9 @@ type Version struct {
 	// Examples: example.com
 	LocaleCookieDomain *string `json:"locale_cookie_domain,omitempty"`
 
+	// MemberApps Present only while Yuva's own apps can sign in, so only with `YUVA_MEMBER_APPS=on` and not with `YUVA_PANEL=off`.
+	MemberApps *MemberAppsSupport `json:"member_apps,omitempty"`
+
 	// Signup `invite`: only people with an invite (or an existing account) can sign in to the panel.
 	// `open`: anyone can sign in with an e-mailed code and create a workspace
 	// (`POST /v1/workspaces`). Set with `YUVA_SIGNUP`.
@@ -31950,6 +32256,9 @@ type DocsDays = int32
 // DocsSiteFilter Examples: https://docs.example.com
 type DocsSiteFilter = string
 
+// GrantId defines model for GrantId.
+type GrantId = uuid.UUID
+
 // HelpArticleId defines model for HelpArticleId.
 type HelpArticleId = uuid.UUID
 
@@ -32094,6 +32403,9 @@ type ReportTo = openapi_types.Date
 
 // RoadmapBoardId defines model for RoadmapBoardId.
 type RoadmapBoardId = uuid.UUID
+
+// SavedAudienceId defines model for SavedAudienceId.
+type SavedAudienceId = uuid.UUID
 
 // SavedFileId defines model for SavedFileId.
 type SavedFileId = uuid.UUID
@@ -32962,6 +33274,41 @@ type ListAutomationRunsParams struct {
 	// Limit Page size, 1 to 100; 25 by default.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListBroadcastAudiencesParams defines parameters for ListBroadcastAudiences.
+type ListBroadcastAudiencesParams struct {
+	InboxId uuid.UUID `form:"inbox_id" json:"inbox_id"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateBroadcastAudienceParams defines parameters for CreateBroadcastAudience.
+type CreateBroadcastAudienceParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteBroadcastAudienceParams defines parameters for DeleteBroadcastAudience.
+type DeleteBroadcastAudienceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetBroadcastAudienceParams defines parameters for GetBroadcastAudience.
+type GetBroadcastAudienceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateBroadcastAudienceParams defines parameters for UpdateBroadcastAudience.
+type UpdateBroadcastAudienceParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -38205,6 +38552,12 @@ type PreviewAutomationRuleJSONRequestBody = AutomationRulePreview
 
 // UpdateAutomationRuleJSONRequestBody defines body for UpdateAutomationRule for application/json ContentType.
 type UpdateAutomationRuleJSONRequestBody = AutomationRuleUpdate
+
+// CreateBroadcastAudienceJSONRequestBody defines body for CreateBroadcastAudience for application/json ContentType.
+type CreateBroadcastAudienceJSONRequestBody = SavedAudienceCreate
+
+// UpdateBroadcastAudienceJSONRequestBody defines body for UpdateBroadcastAudience for application/json ContentType.
+type UpdateBroadcastAudienceJSONRequestBody = SavedAudienceUpdate
 
 // CreateBroadcastJSONRequestBody defines body for CreateBroadcast for application/json ContentType.
 type CreateBroadcastJSONRequestBody = BroadcastCreate
@@ -43636,14 +43989,17 @@ type ClientInterface interface {
 	// title search (at most 200 characters, 30 a minute per address and channel). It answers
 	// `404 roadmap_off` without a public board, whatever the channel's `discussions` setting.
 	//
+	// An `app` channel's key reads ideas only and needs no origin; without `kind=idea` it answers
+	// `404 not_found`, since apps have no pages.
+	//
 	// Authors are shown by display name and initials only. Without `Authorization` the answer may
 	// be cached for a minute (`Cache-Control: public, max-age=60`). With a reader token or a contact
 	// session of this channel the caller's own threads still waiting for a member are included and
 	// `mine`, `voted` and `following` are filled in; that answer is not cached (`private, no-store`).
 	// An unknown or expired token answers `401`.
 	//
-	// Browsers must call from one of the channel's allowed origins (`403 origin_not_allowed`).
-	// Rate limited per IP address (`429 rate_limited`). An `app` channel's key answers `404`.
+	// For a `chat` channel, browsers must call from one of its allowed origins
+	// (`403 origin_not_allowed`). Rate limited per IP address (`429 rate_limited`).
 	//
 	// Corresponds with GET /client/v1/channels/{channel_key}/discussions (the `ListClientDiscussions` operationId).
 	ListClientDiscussions(ctx context.Context, channelKey ChannelKey, params *ListClientDiscussionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -43655,7 +44011,9 @@ type ClientInterface interface {
 	// replies: the accepted answer first, then oldest first; replies to replies carry
 	// `parent_post_id`. Deleted posts that still have replies stay as `deleted: true` without a
 	// body. Caching, authentication and errors as for the list; with a token the caller's own
-	// pending posts (and their own pending thread) are included.
+	// pending posts (and their own pending thread) are included. An `app` channel's key reads ideas
+	// only; a page thread answers it `404`. An idea answers `404 roadmap_off` while its board is not
+	// public.
 	//
 	// Corresponds with GET /client/v1/channels/{channel_key}/discussions/{discussionId} (the `GetClientDiscussion` operationId).
 	GetClientDiscussion(ctx context.Context, channelKey ChannelKey, discussionId DiscussionId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -43816,15 +44174,15 @@ type ClientInterface interface {
 
 	// GetClientRoadmap The inbox's roadmap board
 	//
-	// The public roadmap board of the inbox of a `chat` channel, without a session: its name,
+	// The public roadmap board of the inbox of a `chat` or `app` channel, without a session: its name,
 	// description, public URL, whether and how readers may suggest ideas, and how many ideas sit in
 	// each public stage (`closed` ideas are not listed publicly). Read the ideas with
 	// `listClientDiscussions` and `kind=idea`. Nothing is created.
 	//
-	// Browsers must call from one of the channel's allowed origins (`403 origin_not_allowed`).
+	// For a `chat` channel, browsers must call from one of its allowed origins
+	// (`403 origin_not_allowed`); an `app` channel's key needs no origin.
 	// `404 roadmap_off` when the inbox has no public board (also on a server with
-	// `YUVA_ROADMAP=off`) and for an `app` channel's key. Rate limited per IP address
-	// (`429 rate_limited`). Sent with `Cache-Control: public, max-age=60`.
+	// `YUVA_ROADMAP=off`). Rate limited per IP address (`429 rate_limited`). Sent with `Cache-Control: public, max-age=60`.
 	//
 	// Corresponds with GET /client/v1/channels/{channel_key}/roadmap (the `GetClientRoadmap` operationId).
 	GetClientRoadmap(ctx context.Context, channelKey ChannelKey, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -44682,6 +45040,16 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /client/v1/subscriptions/{listId} (the `SubscribeClient` operationId).
 	SubscribeClient(ctx context.Context, listId ListId, params *SubscribeClientParams, body SubscribeClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetClientUnread Count the contact's unread conversations
+	//
+	// For a badge, in one request: how many of the contact's conversations in the session's inbox,
+	// on any channel and of both kinds, have `unread` set in `GET /client/v1/conversations`.
+	// Several unread replies in one conversation count once. Conversations in the trash are not
+	// counted. Reading the number marks nothing read.
+	//
+	// Corresponds with GET /client/v1/unread (the `GetClientUnread` operationId).
+	GetClientUnread(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetHealthz Liveness
 	//
@@ -46444,13 +46812,14 @@ type ClientInterface interface {
 	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-	// customer text.
+	// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+	// what they would change; what makes a run fail (a required field, a held-back reply, a
+	// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 	//
 	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
-	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-	// rate_limited`).
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+	// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+	// (`429 rate_limited`).
 	//
 	// Scopes: `automations:read` and `conversations:read`.
 	//
@@ -46468,13 +46837,14 @@ type ClientInterface interface {
 	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-	// customer text.
+	// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+	// what they would change; what makes a run fail (a required field, a held-back reply, a
+	// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 	//
 	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
-	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-	// rate_limited`).
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+	// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+	// (`429 rate_limited`).
 	//
 	// Scopes: `automations:read` and `conversations:read`.
 	//
@@ -46547,6 +46917,88 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/automation-rules/{automationRuleId}/runs (the `ListAutomationRuns` operationId).
 	ListAutomationRuns(ctx context.Context, automationRuleId AutomationRuleId, params *ListAutomationRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListBroadcastAudiences List saved audiences
+	//
+	// The audiences saved for an inbox, by name; at most 100, without pages. A broadcast does not
+	// link to one: to use it, send its `audience` as the `audience` of `POST` or
+	// `PATCH /v1/broadcasts`. What it names may have been deleted since it was saved; the broadcast
+	// then refuses it as it refuses any other audience.
+	//
+	// Owners, admins and API keys; an inbox the caller cannot see is `404 not_found`. Scope:
+	// `broadcasts:read`.
+	//
+	// Corresponds with GET /v1/broadcast-audiences (the `ListBroadcastAudiences` operationId).
+	ListBroadcastAudiences(ctx context.Context, params *ListBroadcastAudiencesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateBroadcastAudienceWithBody Save an audience
+	//
+	// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+	// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+	// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+	// changing and deleting answer `403 broadcasts_disabled`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+	CreateBroadcastAudienceWithBody(ctx context.Context, params *CreateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateBroadcastAudience Save an audience
+	//
+	// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+	// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+	// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+	// changing and deleting answer `403 broadcasts_disabled`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+	CreateBroadcastAudience(ctx context.Context, params *CreateBroadcastAudienceParams, body CreateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteBroadcastAudience Delete a saved audience
+	//
+	// Broadcasts and triggered e-mails that took a copy of it stay as they are.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Corresponds with DELETE /v1/broadcast-audiences/{audienceId} (the `DeleteBroadcastAudience` operationId).
+	DeleteBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *DeleteBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetBroadcastAudience A saved audience
+	//
+	// Owners, admins and API keys; one of an inbox the caller cannot see is `404 not_found`.
+	// Scope: `broadcasts:read`.
+	//
+	// Corresponds with GET /v1/broadcast-audiences/{audienceId} (the `GetBroadcastAudience` operationId).
+	GetBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *GetBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateBroadcastAudienceWithBody Change a saved audience
+	//
+	// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+	// stay as they are. Errors as for saving one.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+	UpdateBroadcastAudienceWithBody(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateBroadcastAudience Change a saved audience
+	//
+	// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+	// stay as they are. Errors as for saving one.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+	UpdateBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, body UpdateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListBroadcasts List broadcasts
 	//
 	// Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
@@ -46565,9 +47017,11 @@ type ClientInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-	// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-	// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+	// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 	// missing before it can be scheduled.
 	//
 	// `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -46591,9 +47045,11 @@ type ClientInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-	// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-	// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+	// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 	// missing before it can be scheduled.
 	//
 	// `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -46700,7 +47156,9 @@ type ClientInterface interface {
 	// `409 invalid_state` once it finished); a change applies to the next mail, and
 	// `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 	// change under which the mail still to go out would take more than 365 days. Changing
-	// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+	// `timezone` never moves `scheduled_at`; once a one-off broadcast has started it cannot change until
+	// its audience is complete (`409 invalid_state`), also while paused, since the audience's days are
+	// counted in it. While the workspace's `broadcasts.require_signoff`
 	// is on, a scheduled one-off broadcast that has not started keeps what was approved:
 	// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
 	//
@@ -46710,13 +47168,14 @@ type ClientInterface interface {
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 	// `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-	// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-	// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+	// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+	// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 	// and `channel_id` never change after the draft, and other fields answer
 	// `409 invalid_state`.
 	//
 	// `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 	// shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+	// `400 click_rule_invalid`: a `clicked` rule as for creating.
 	//
 	// `goal_id` changes in every state, alone or with the fields the state allows: it only
 	// measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -46738,7 +47197,9 @@ type ClientInterface interface {
 	// `409 invalid_state` once it finished); a change applies to the next mail, and
 	// `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 	// change under which the mail still to go out would take more than 365 days. Changing
-	// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+	// `timezone` never moves `scheduled_at`; once a one-off broadcast has started it cannot change until
+	// its audience is complete (`409 invalid_state`), also while paused, since the audience's days are
+	// counted in it. While the workspace's `broadcasts.require_signoff`
 	// is on, a scheduled one-off broadcast that has not started keeps what was approved:
 	// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
 	//
@@ -46748,13 +47209,14 @@ type ClientInterface interface {
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 	// `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-	// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-	// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+	// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+	// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 	// and `channel_id` never change after the draft, and other fields answer
 	// `409 invalid_state`.
 	//
 	// `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 	// shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+	// `400 click_rule_invalid`: a `clicked` rule as for creating.
 	//
 	// `goal_id` changes in every state, alone or with the fields the state allows: it only
 	// measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -46783,7 +47245,7 @@ type ClientInterface interface {
 	//
 	// Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
 	// of its lists (the address of the first list in the broadcast's order), matching every
-	// condition and language, and the contacts left out by reason. `missing_merge_fields` counts,
+	// condition, rule and language, and the contacts left out by reason. `missing_merge_fields` counts,
 	// per merge field without a fallback, the recipients for whom it would be empty. Nothing is
 	// stored; the audience is taken again when sending starts.
 	//
@@ -46996,7 +47458,8 @@ type ClientInterface interface {
 	// while the workspace is suspended or keys may not schedule (`403`), `409 invalid_state`
 	// when it is not paused, and `409 ses_tenant_blocked` while the review item `ses_tenant`
 	// would block it (the inbox's Amazon SES tenant is paused, or its channel lost its tenant
-	// isolation).
+	// isolation). While its audience is not fully taken, the review item `audience_rules` must
+	// not block either (`409 review_failed` with the item).
 	//
 	// A triggered e-mail becomes `active` again: the review runs again (`409 review_failed`
 	// with the blocking `items`) and the design as saved now is frozen, so mail still queued
@@ -47025,7 +47488,9 @@ type ClientInterface interface {
 	// versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
 	// worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
 	// `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
-	// which schedules the broadcast.
+	// which schedules the broadcast. `audience_rules` (listed only when the audience has
+	// `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
+	// than 400 days ago, or a tag a `tag` rule names was deleted.
 	//
 	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 	//
@@ -48159,8 +48624,9 @@ type ClientInterface interface {
 	// (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
 	// the same file rules, limits and one import per workspace at a time (`409
 	// import_running`). Rows are found by e-mail address: an address that belongs to a contact
-	// counts as `existing` and only fills that contact's missing name, locale and attributes;
-	// any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+	// counts as `existing`, only fills that contact's missing name, locale and attributes and adds
+	// the tags of a `tags` column; any other valid address creates a contact (`valid`, then
+	// `added` and `created_contacts`).
 	// Invalid, repeated and role addresses and domains that take no mail are refused as in a
 	// list import; suppressed and opted-out addresses are not refused, since nothing is sent.
 	// An `external_id` column is ignored: an external id belongs to an inbox and a contact
@@ -48272,7 +48738,8 @@ type ClientInterface interface {
 	// DeleteContactTag Delete a contact tag
 	//
 	// Takes it off every contact, without a `contact.updated` for each, and out of every saved
-	// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+	// view's filters. Broadcast audiences whose rules name it keep it, and those broadcasts are not
+	// sent until the rule changes (review item `audience_rules`). Recorded in the audit log as `contact_tag.deleted`.
 	//
 	// Owners, admins and API keys. Scope: `contacts:write`.
 	//
@@ -49293,7 +49760,7 @@ type ClientInterface interface {
 	// anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 	// sending emits `conversation.created` before `message.created`.
 	//
-	// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+	// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 	// `POST /v1/messages/{id}/send` with `send_at` describes.
 	//
 	// `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -49388,7 +49855,7 @@ type ClientInterface interface {
 	// anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 	// sending emits `conversation.created` before `message.created`.
 	//
-	// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+	// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 	// `POST /v1/messages/{id}/send` with `send_at` describes.
 	//
 	// `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -49984,7 +50451,7 @@ type ClientInterface interface {
 	// draft is seen only by its author; one written with an API key by every member who sees the
 	// conversation.
 	//
-	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+	// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 	// `POST /v1/messages/{id}/send`.
 	//
@@ -50170,7 +50637,7 @@ type ClientInterface interface {
 	// draft is seen only by its author; one written with an API key by every member who sees the
 	// conversation.
 	//
-	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+	// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 	// `POST /v1/messages/{id}/send`.
 	//
@@ -50442,7 +50909,7 @@ type ClientInterface interface {
 	//
 	// Takes the calling member's pin away; unpinning a conversation that is not pinned changes
 	// nothing. A `conversation.pin` event reaches the member's connections when a pin was
-	// removed. Member sessions only.
+	// removed. Member sessions and member apps only.
 	//
 	// Corresponds with DELETE /v1/conversations/{conversationId}/pin (the `UnpinConversation` operationId).
 	UnpinConversation(ctx context.Context, conversationId ConversationId, params *UnpinConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -50451,7 +50918,7 @@ type ClientInterface interface {
 	//
 	// Pins the conversation to the top of the calling member's lists; nobody else sees it.
 	// Pinning a pinned conversation keeps its `pinned_at`. A `conversation.pin` event reaches the
-	// member's connections. Member sessions only.
+	// member's connections. Member sessions and member apps only.
 	//
 	// Corresponds with PUT /v1/conversations/{conversationId}/pin (the `PinConversation` operationId).
 	PinConversation(ctx context.Context, conversationId ConversationId, params *PinConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -50462,7 +50929,7 @@ type ClientInterface interface {
 	// event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 	// where it is. When it moves, a `conversation.read` event reaches the member's other
 	// connections. Posting a message or note moves the author's cursor the same way. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -50475,7 +50942,7 @@ type ClientInterface interface {
 	// event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 	// where it is. When it moves, a `conversation.read` event reaches the member's other
 	// connections. Posting a message or note moves the author's cursor the same way. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -50581,7 +51048,7 @@ type ClientInterface interface {
 	// UnstarConversation Remove a star
 	//
 	// Takes the calling member's star away; unstarring a conversation that is not starred
-	// changes nothing. Events as for starring. Member sessions only.
+	// changes nothing. Events as for starring. Member sessions and member apps only.
 	//
 	// Corresponds with DELETE /v1/conversations/{conversationId}/star (the `UnstarConversation` operationId).
 	UnstarConversation(ctx context.Context, conversationId ConversationId, params *UnstarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -50591,7 +51058,7 @@ type ClientInterface interface {
 	// Stars the conversation for the calling member; nobody else sees it. Starring a starred
 	// conversation changes nothing. The member's own connections get a `conversation.updated`
 	// event with `starred` when it changes; nobody else does, and no webhook is sent. Member
-	// sessions only (`403 member_session_required` for API keys and OAuth tokens).
+	// sessions and member apps only (`403 member_session_required` for API keys and OAuth tokens).
 	//
 	// Corresponds with PUT /v1/conversations/{conversationId}/star (the `StarConversation` operationId).
 	StarConversation(ctx context.Context, conversationId ConversationId, params *StarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -50657,7 +51124,7 @@ type ClientInterface interface {
 	// `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 	// (not a note), at most every few seconds; clients stop showing the indicator after about
 	// 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -50671,7 +51138,7 @@ type ClientInterface interface {
 	// `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 	// (not a note), at most every few seconds; clients stop showing the indicator after about
 	// 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -50683,7 +51150,7 @@ type ClientInterface interface {
 	// Marks the conversation unread for the calling member, wherever their read cursor is: it is
 	// `unread` in their lists until they read it again (`POST .../read`, or a message or note
 	// of their own). Others are not affected. A `conversation.read` event with `unread: true`
-	// reaches the member's connections. Member sessions only.
+	// reaches the member's connections. Member sessions and member apps only.
 	//
 	// Corresponds with POST /v1/conversations/{conversationId}/unread (the `MarkConversationUnread` operationId).
 	MarkConversationUnread(ctx context.Context, conversationId ConversationId, params *MarkConversationUnreadParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -53574,7 +54041,8 @@ type ClientInterface interface {
 	// A CSV file with one row per refused row of the file: `row` (the line the row starts on,
 	// the header being line 1), `email` as written in the file and `reason`: `invalid_email`,
 	// `no_mail_domain`, `role_address`, `duplicate`, `suppressed`, `opted_out` or `unsubscribed`.
-	// Cells are quoted and formula-like values defused as in the consent export. Filled while
+	// A row with `not_tagged` was imported, but its tags were left out: whoever started the import
+	// does not see its contact. Cells are quoted and formula-like values defused as in the consent export. Filled while
 	// the import runs; `404` once it is 7 days past its end.
 	//
 	// Scope: `lists:read`.
@@ -53999,7 +54467,8 @@ type ClientInterface interface {
 	// GetMe The signed-in person
 	//
 	// The person behind the session and the workspaces they belong to; for a session made through
-	// single sign-on only the workspace that made it.
+	// single sign-on, or a member app approved with one, only the workspace that made it. A member
+	// app's token belongs to the membership its token response named (`member_id`).
 	//
 	// Corresponds with GET /v1/me (the `GetMe` operationId).
 	GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54052,7 +54521,7 @@ type ClientInterface interface {
 	//
 	// The addresses the calling member added to send mail from, verified or waiting for their
 	// code, oldest first. A verified address lists in `usable_channel_ids` the e-mail channels of
-	// inboxes the member can see that may send from it. Member sessions only.
+	// inboxes the member can see that may send from it. Member sessions and member apps only.
 	//
 	// Corresponds with GET /v1/me/addresses (the `ListMyAddresses` operationId).
 	ListMyAddresses(ctx context.Context, params *ListMyAddressesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54143,6 +54612,30 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/me/addresses/{memberAddressId}/verify (the `VerifyMyAddress` operationId).
 	VerifyMyAddress(ctx context.Context, memberAddressId MemberAddressId, params *VerifyMyAddressParams, body VerifyMyAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListMyApps List signed-in member apps
+	//
+	// The signed-in person's member apps in every workspace, most recently used first: Yuva's iOS and
+	// Android apps and the clients the server's operator lists. Each sign-in on a device is its own
+	// entry, at most 20 per member and workspace: the next one signs the least recently used out.
+	// With a member session or a member app's token; `current` marks the app making this request.
+	// A session or app made through single sign-on lists only its workspace. API keys and other
+	// connected apps get `403 member_session_required`.
+	//
+	// Corresponds with GET /v1/me/apps (the `ListMyApps` operationId).
+	ListMyApps(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeMyApp Sign a member app out
+	//
+	// Signs one of the signed-in person's member apps out: its tokens stop working at once and its
+	// live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
+	// member session or a member app's token, which may sign itself out; an app the operator lists
+	// signs out only itself (`403 member_session_required`). An app that is not the person's, is signed out already or, for a session or app made through single sign-on, is in
+	// another workspace is `404 not_found`. API keys and other connected apps get
+	// `403 member_session_required`.
+	//
+	// Corresponds with DELETE /v1/me/apps/{grantId} (the `RevokeMyApp` operationId).
+	RevokeMyApp(ctx context.Context, grantId GrantId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteMyAvatar Remove the signed-in person's avatar
 	//
 	// Removes the avatar and deletes its file; `204` also when there is none. A session made
@@ -54194,7 +54687,7 @@ type ClientInterface interface {
 	// An item is read once the member reads its conversation past it (`POST
 	// /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
 	// Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
-	// gets focus or a minute has passed. Member sessions only.
+	// gets focus or a minute has passed. Member sessions and member apps only.
 	//
 	// Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
 	ListFeed(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54204,7 +54697,7 @@ type ClientInterface interface {
 	// The calling member's counts over the items `GET /v1/me/feed` would list without filters:
 	// unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
 	// items in `inbox` per event and per inbox (only events and inboxes with unread items are
-	// listed). Member sessions only.
+	// listed). Member sessions and member apps only.
 	//
 	// Corresponds with GET /v1/me/feed/counts (the `GetFeedCounts` operationId).
 	GetFeedCounts(ctx context.Context, params *GetFeedCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54216,7 +54709,7 @@ type ClientInterface interface {
 	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -54230,7 +54723,7 @@ type ClientInterface interface {
 	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -54243,7 +54736,7 @@ type ClientInterface interface {
 	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 	// Exactly one of the three. It changes the notifications only, not the conversations' read
 	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -54256,7 +54749,7 @@ type ClientInterface interface {
 	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 	// Exactly one of the three. It changes the notifications only, not the conversations' read
 	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -54273,7 +54766,7 @@ type ClientInterface interface {
 	//
 	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 	// job checks every minute. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -54290,7 +54783,7 @@ type ClientInterface interface {
 	//
 	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 	// job checks every minute. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -54365,7 +54858,7 @@ type ClientInterface interface {
 	// of its text and its author), the conversation, and `seen`: whether the member has read the
 	// conversation up to the note (`POST /v1/conversations/{id}/read`, or writing in it). The
 	// page carries `unseen`, the number of unseen mentions over all pages, for a badge. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Realtime: a new mention arrives as `message.created` with `kind: note` and the member in
 	// `mentions`; `conversation.read` changes `seen`; `conversation.moved` and
@@ -54379,7 +54872,7 @@ type ClientInterface interface {
 	// Marks every mention `GET /v1/me/mentions` would list as unseen for the calling member as
 	// seen, without opening the conversations. It records the mentions only: the read cursors
 	// and "marked unread" flags of the conversations stay as they are, so messages around a
-	// mention stay unread. Nothing is sent over realtime. Member sessions only.
+	// mention stay unread. Nothing is sent over realtime. Member sessions and member apps only.
 	//
 	// Corresponds with POST /v1/me/mentions/seen (the `MarkMentionsSeen` operationId).
 	MarkMentionsSeen(ctx context.Context, params *MarkMentionsSeenParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54391,14 +54884,14 @@ type ClientInterface interface {
 	// Answers `404 not_found` when the note does not mention the member, was written by the
 	// member, or is in a conversation the member cannot see or in another workspace.
 	// Opening the conversation still marks its mentions seen through the read cursor. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Corresponds with POST /v1/me/mentions/{noteId}/seen (the `MarkMentionSeen` operationId).
 	MarkMentionSeen(ctx context.Context, noteId uuid.UUID, params *MarkMentionSeenParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetNotificationSettings Your notification settings
 	//
-	// The calling member's notification settings in the workspace. Member sessions only.
+	// The calling member's notification settings in the workspace. Member sessions and member apps only.
 	//
 	// Corresponds with GET /v1/me/notifications (the `GetNotificationSettings` operationId).
 	GetNotificationSettings(ctx context.Context, params *GetNotificationSettingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54406,7 +54899,7 @@ type ClientInterface interface {
 	// UpdateNotificationSettingsWithBody Change your notification settings
 	//
 	// Each event sent replaces that event's channels; events not sent keep theirs. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -54416,7 +54909,7 @@ type ClientInterface interface {
 	// UpdateNotificationSettings Change your notification settings
 	//
 	// Each event sent replaces that event's channels; events not sent keep theirs. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -54425,7 +54918,7 @@ type ClientInterface interface {
 
 	// DeleteInboxNotifications Remove your override for one inbox
 	//
-	// The inbox follows the workspace-wide settings again. Member sessions only.
+	// The inbox follows the workspace-wide settings again. Member sessions and member apps only.
 	//
 	// Corresponds with DELETE /v1/me/notifications/inboxes/{inboxId} (the `DeleteInboxNotifications` operationId).
 	DeleteInboxNotifications(ctx context.Context, inboxId InboxId, params *DeleteInboxNotificationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54433,7 +54926,7 @@ type ClientInterface interface {
 	// SetInboxNotificationsWithBody Override your notifications for one inbox
 	//
 	// Replaces the member's override for the inbox: the events sent here win over the
-	// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+	// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -54443,7 +54936,7 @@ type ClientInterface interface {
 	// SetInboxNotifications Override your notifications for one inbox
 	//
 	// Replaces the member's override for the inbox: the events sent here win over the
-	// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+	// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -54488,8 +54981,8 @@ type ClientInterface interface {
 
 	// DeletePasskey Remove a passkey
 	//
-	// Removes the passkey and ends every other session of the signed-in person, as `DELETE
-	// /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
+	// Removes the passkey, ends every other session of the signed-in person and signs their member
+	// apps out, as `DELETE /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
 	// through single sign-on is refused with `403 sso_session_scope`.
 	//
 	// Corresponds with DELETE /v1/me/passkeys/{passkeyId} (the `DeletePasskey` operationId).
@@ -54611,8 +55104,10 @@ type ClientInterface interface {
 	// DeleteOtherSessions Sign out everywhere else
 	//
 	// Ends every session of the signed-in person except the one making this request, with their
-	// push subscriptions and reader tokens; their live updates close within a minute. Needs a member
-	// session: keys and tokens get `403 member_session_required`. Removing a passkey does the same.
+	// push subscriptions and reader tokens, and signs their member apps out in every workspace
+	// (`GET /v1/me/apps`); live updates close within a minute. Each workspace that loses an app
+	// records one `oauth_grant.revoked`. Needs a member session: keys and tokens get
+	// `403 member_session_required`. Removing a passkey does the same.
 	// A session made through single sign-on is refused with `403 sso_session_scope`.
 	//
 	// Corresponds with DELETE /v1/me/sessions (the `DeleteOtherSessions` operationId).
@@ -54620,8 +55115,8 @@ type ClientInterface interface {
 
 	// ListSessions List sign-in sessions
 	//
-	// The signed-in person's live sessions in the panel and the member apps, most recently seen
-	// first. `current` marks the one making this request. Needs a member session: keys and tokens get
+	// The signed-in person's live sessions in the panel, most recently seen first; `GET /v1/me/apps`
+	// lists their signed-in member apps. `current` marks the one making this request. Needs a member session: keys and tokens get
 	// `403 member_session_required`. A session made through single sign-on lists only itself.
 	//
 	// Corresponds with GET /v1/me/sessions (the `ListSessions` operationId).
@@ -54642,14 +55137,15 @@ type ClientInterface interface {
 	// ListMySignatures Your signatures
 	//
 	// The calling member's signature in every inbox they can see: their own, or the inbox's
-	// default (`Inbox.signature`) when they have none, rendered for them. Member sessions only.
+	// default (`Inbox.signature`) when they have none, rendered for them. Member sessions and member apps only.
 	//
 	// Corresponds with GET /v1/me/signatures (the `ListMySignatures` operationId).
 	ListMySignatures(ctx context.Context, params *ListMySignaturesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteMySignature Remove your signature for one inbox
 	//
-	// The member signs with the inbox's default again. Member sessions only.
+	// The member signs with the inbox's default again. Member sessions and member apps only, an app
+	// with `messages:write`.
 	//
 	// Corresponds with DELETE /v1/me/signatures/{inboxId} (the `DeleteMySignature` operationId).
 	DeleteMySignature(ctx context.Context, inboxId InboxId, params *DeleteMySignatureParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54657,7 +55153,8 @@ type ClientInterface interface {
 	// SetMySignatureWithBody Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions only.
+	// stored before keep the signature they were written with. Member sessions and member apps only,
+	// an app with `messages:write`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -54667,7 +55164,8 @@ type ClientInterface interface {
 	// SetMySignature Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions only.
+	// stored before keep the signature they were written with. Member sessions and member apps only,
+	// an app with `messages:write`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -54859,7 +55357,7 @@ type ClientInterface interface {
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+	// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
 	// `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -54872,7 +55370,7 @@ type ClientInterface interface {
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
-	// Scope: `messages:write`.
+	// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -54884,7 +55382,7 @@ type ClientInterface interface {
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+	// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
 	// `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -54897,7 +55395,7 @@ type ClientInterface interface {
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
-	// Scope: `messages:write`.
+	// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -55007,7 +55505,7 @@ type ClientInterface interface {
 	// scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 	// another member's draft answers `404`.
 	//
-	// Member sessions only.
+	// Member sessions and member apps only.
 	//
 	// Corresponds with DELETE /v1/messages/{messageId}/schedule (the `UnscheduleMessage` operationId).
 	UnscheduleMessage(ctx context.Context, messageId MessageId, params *UnscheduleMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -55048,7 +55546,7 @@ type ClientInterface interface {
 	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
-	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+	// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 	// can still change, gets
@@ -55104,7 +55602,7 @@ type ClientInterface interface {
 	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
-	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+	// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 	// can still change, gets
@@ -55902,7 +56400,8 @@ type ClientInterface interface {
 	// can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
 	// `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
 	// grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
-	// unknown id, `404 not_found`.
+	// unknown id, `404 not_found`. A built-in client is offered its fixed scopes, whatever it asked
+	// for.
 	//
 	// Corresponds with GET /v1/oauth/requests/{oauthRequestId} (the `GetOAuthRequest` operationId).
 	GetOAuthRequest(ctx context.Context, oauthRequestId OAuthRequestId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -55917,7 +56416,10 @@ type ClientInterface interface {
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
-	// (`400 validation_failed`).
+	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+	// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+	// offered (`400 validation_failed` names a missing one). It is refused with
+	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -55934,7 +56436,10 @@ type ClientInterface interface {
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
-	// (`400 validation_failed`).
+	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+	// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+	// offered (`400 validation_failed` names a missing one). It is refused with
+	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -57652,6 +58157,7 @@ type ClientInterface interface {
 	// The version of the running server build and whether anyone may sign up (`signup`), so a
 	// sign-in page can offer "Create an account" or say that the server is invite only. While
 	// analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
+	// `member_apps` tells Yuva's iOS and Android apps that they can sign in here.
 	//
 	// Corresponds with GET /v1/version (the `GetVersion` operationId).
 	GetVersion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -58541,14 +59047,17 @@ func (c *Client) GetClientChannel(ctx context.Context, channelKey string, reqEdi
 // title search (at most 200 characters, 30 a minute per address and channel). It answers
 // `404 roadmap_off` without a public board, whatever the channel's `discussions` setting.
 //
+// An `app` channel's key reads ideas only and needs no origin; without `kind=idea` it answers
+// `404 not_found`, since apps have no pages.
+//
 // Authors are shown by display name and initials only. Without `Authorization` the answer may
 // be cached for a minute (`Cache-Control: public, max-age=60`). With a reader token or a contact
 // session of this channel the caller's own threads still waiting for a member are included and
 // `mine`, `voted` and `following` are filled in; that answer is not cached (`private, no-store`).
 // An unknown or expired token answers `401`.
 //
-// Browsers must call from one of the channel's allowed origins (`403 origin_not_allowed`).
-// Rate limited per IP address (`429 rate_limited`). An `app` channel's key answers `404`.
+// For a `chat` channel, browsers must call from one of its allowed origins
+// (`403 origin_not_allowed`). Rate limited per IP address (`429 rate_limited`).
 //
 // Corresponds with GET /client/v1/channels/{channel_key}/discussions (the `ListClientDiscussions` operationId).
 func (c *Client) ListClientDiscussions(ctx context.Context, channelKey ChannelKey, params *ListClientDiscussionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -58570,7 +59079,9 @@ func (c *Client) ListClientDiscussions(ctx context.Context, channelKey ChannelKe
 // replies: the accepted answer first, then oldest first; replies to replies carry
 // `parent_post_id`. Deleted posts that still have replies stay as `deleted: true` without a
 // body. Caching, authentication and errors as for the list; with a token the caller's own
-// pending posts (and their own pending thread) are included.
+// pending posts (and their own pending thread) are included. An `app` channel's key reads ideas
+// only; a page thread answers it `404`. An idea answers `404 roadmap_off` while its board is not
+// public.
 //
 // Corresponds with GET /client/v1/channels/{channel_key}/discussions/{discussionId} (the `GetClientDiscussion` operationId).
 func (c *Client) GetClientDiscussion(ctx context.Context, channelKey ChannelKey, discussionId DiscussionId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -58851,15 +59362,15 @@ func (c *Client) CreatePageRating(ctx context.Context, channelKey ChannelKey, bo
 
 // GetClientRoadmap The inbox's roadmap board
 //
-// The public roadmap board of the inbox of a `chat` channel, without a session: its name,
+// The public roadmap board of the inbox of a `chat` or `app` channel, without a session: its name,
 // description, public URL, whether and how readers may suggest ideas, and how many ideas sit in
 // each public stage (`closed` ideas are not listed publicly). Read the ideas with
 // `listClientDiscussions` and `kind=idea`. Nothing is created.
 //
-// Browsers must call from one of the channel's allowed origins (`403 origin_not_allowed`).
+// For a `chat` channel, browsers must call from one of its allowed origins
+// (`403 origin_not_allowed`); an `app` channel's key needs no origin.
 // `404 roadmap_off` when the inbox has no public board (also on a server with
-// `YUVA_ROADMAP=off`) and for an `app` channel's key. Rate limited per IP address
-// (`429 rate_limited`). Sent with `Cache-Control: public, max-age=60`.
+// `YUVA_ROADMAP=off`). Rate limited per IP address (`429 rate_limited`). Sent with `Cache-Control: public, max-age=60`.
 //
 // Corresponds with GET /client/v1/channels/{channel_key}/roadmap (the `GetClientRoadmap` operationId).
 func (c *Client) GetClientRoadmap(ctx context.Context, channelKey ChannelKey, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -60238,6 +60749,26 @@ func (c *Client) SubscribeClientWithBody(ctx context.Context, listId ListId, par
 // Corresponds with PUT /client/v1/subscriptions/{listId} (the `SubscribeClient` operationId).
 func (c *Client) SubscribeClient(ctx context.Context, listId ListId, params *SubscribeClientParams, body SubscribeClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSubscribeClientRequest(c.Server, listId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetClientUnread Count the contact's unread conversations
+//
+// For a badge, in one request: how many of the contact's conversations in the session's inbox,
+// on any channel and of both kinds, have `unread` set in `GET /client/v1/conversations`.
+// Several unread replies in one conversation count once. Conversations in the trash are not
+// counted. Reading the number marks nothing read.
+//
+// Corresponds with GET /client/v1/unread (the `GetClientUnread` operationId).
+func (c *Client) GetClientUnread(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetClientUnreadRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -63239,13 +63770,14 @@ func (c *Client) OrderAutomationRules(ctx context.Context, params *OrderAutomati
 // evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 // conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 // conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-// customer text.
+// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+// what they would change; what makes a run fail (a required field, a held-back reply, a
+// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 //
 // The same access as creating a rule in that inbox: owners, admins and API keys not limited
-// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-// rate_limited`).
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+// (`429 rate_limited`).
 //
 // Scopes: `automations:read` and `conversations:read`.
 //
@@ -63273,13 +63805,14 @@ func (c *Client) PreviewAutomationRuleWithBody(ctx context.Context, params *Prev
 // evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 // conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 // conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-// customer text.
+// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+// what they would change; what makes a run fail (a required field, a held-back reply, a
+// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 //
 // The same access as creating a rule in that inbox: owners, admins and API keys not limited
-// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-// rate_limited`).
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+// (`429 rate_limited`).
 //
 // Scopes: `automations:read` and `conversations:read`.
 //
@@ -63412,6 +63945,158 @@ func (c *Client) ListAutomationRuns(ctx context.Context, automationRuleId Automa
 	return c.Client.Do(req)
 }
 
+// ListBroadcastAudiences List saved audiences
+//
+// The audiences saved for an inbox, by name; at most 100, without pages. A broadcast does not
+// link to one: to use it, send its `audience` as the `audience` of `POST` or
+// `PATCH /v1/broadcasts`. What it names may have been deleted since it was saved; the broadcast
+// then refuses it as it refuses any other audience.
+//
+// Owners, admins and API keys; an inbox the caller cannot see is `404 not_found`. Scope:
+// `broadcasts:read`.
+//
+// Corresponds with GET /v1/broadcast-audiences (the `ListBroadcastAudiences` operationId).
+func (c *Client) ListBroadcastAudiences(ctx context.Context, params *ListBroadcastAudiencesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBroadcastAudiencesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateBroadcastAudienceWithBody Save an audience
+//
+// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+// changing and deleting answer `403 broadcasts_disabled`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+func (c *Client) CreateBroadcastAudienceWithBody(ctx context.Context, params *CreateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateBroadcastAudienceRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateBroadcastAudience Save an audience
+//
+// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+// changing and deleting answer `403 broadcasts_disabled`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+func (c *Client) CreateBroadcastAudience(ctx context.Context, params *CreateBroadcastAudienceParams, body CreateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateBroadcastAudienceRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteBroadcastAudience Delete a saved audience
+//
+// Broadcasts and triggered e-mails that took a copy of it stay as they are.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Corresponds with DELETE /v1/broadcast-audiences/{audienceId} (the `DeleteBroadcastAudience` operationId).
+func (c *Client) DeleteBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *DeleteBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteBroadcastAudienceRequest(c.Server, audienceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetBroadcastAudience A saved audience
+//
+// Owners, admins and API keys; one of an inbox the caller cannot see is `404 not_found`.
+// Scope: `broadcasts:read`.
+//
+// Corresponds with GET /v1/broadcast-audiences/{audienceId} (the `GetBroadcastAudience` operationId).
+func (c *Client) GetBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *GetBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBroadcastAudienceRequest(c.Server, audienceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateBroadcastAudienceWithBody Change a saved audience
+//
+// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+// stay as they are. Errors as for saving one.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+func (c *Client) UpdateBroadcastAudienceWithBody(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateBroadcastAudienceRequestWithBody(c.Server, audienceId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateBroadcastAudience Change a saved audience
+//
+// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+// stay as they are. Errors as for saving one.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+func (c *Client) UpdateBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, body UpdateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateBroadcastAudienceRequest(c.Server, audienceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListBroadcasts List broadcasts
 //
 // Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
@@ -63440,9 +64125,11 @@ func (c *Client) ListBroadcasts(ctx context.Context, params *ListBroadcastsParam
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
+// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 // missing before it can be scheduled.
 //
 // `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -63476,9 +64163,11 @@ func (c *Client) CreateBroadcastWithBody(ctx context.Context, params *CreateBroa
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
+// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 // missing before it can be scheduled.
 //
 // `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -63645,7 +64334,9 @@ func (c *Client) GetBroadcast(ctx context.Context, broadcastId BroadcastId, para
 // `409 invalid_state` once it finished); a change applies to the next mail, and
 // `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 // change under which the mail still to go out would take more than 365 days. Changing
-// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+// `timezone` never moves `scheduled_at`; once a one-off broadcast has started it cannot change until
+// its audience is complete (`409 invalid_state`), also while paused, since the audience's days are
+// counted in it. While the workspace's `broadcasts.require_signoff`
 // is on, a scheduled one-off broadcast that has not started keeps what was approved:
 // `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
 //
@@ -63655,13 +64346,14 @@ func (c *Client) GetBroadcast(ctx context.Context, broadcastId BroadcastId, para
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 // `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 // and `channel_id` never change after the draft, and other fields answer
 // `409 invalid_state`.
 //
 // `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 // shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+// `400 click_rule_invalid`: a `clicked` rule as for creating.
 //
 // `goal_id` changes in every state, alone or with the fields the state allows: it only
 // measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -63693,7 +64385,9 @@ func (c *Client) UpdateBroadcastWithBody(ctx context.Context, broadcastId Broadc
 // `409 invalid_state` once it finished); a change applies to the next mail, and
 // `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 // change under which the mail still to go out would take more than 365 days. Changing
-// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+// `timezone` never moves `scheduled_at`; once a one-off broadcast has started it cannot change until
+// its audience is complete (`409 invalid_state`), also while paused, since the audience's days are
+// counted in it. While the workspace's `broadcasts.require_signoff`
 // is on, a scheduled one-off broadcast that has not started keeps what was approved:
 // `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
 //
@@ -63703,13 +64397,14 @@ func (c *Client) UpdateBroadcastWithBody(ctx context.Context, broadcastId Broadc
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 // `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 // and `channel_id` never change after the draft, and other fields answer
 // `409 invalid_state`.
 //
 // `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 // shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+// `400 click_rule_invalid`: a `clicked` rule as for creating.
 //
 // `goal_id` changes in every state, alone or with the fields the state allows: it only
 // measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -63758,7 +64453,7 @@ func (c *Client) ListBroadcastActivity(ctx context.Context, broadcastId Broadcas
 //
 // Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
 // of its lists (the address of the first list in the broadcast's order), matching every
-// condition and language, and the contacts left out by reason. `missing_merge_fields` counts,
+// condition, rule and language, and the contacts left out by reason. `missing_merge_fields` counts,
 // per merge field without a fallback, the recipients for whom it would be empty. Nothing is
 // stored; the audience is taken again when sending starts.
 //
@@ -64101,7 +64796,8 @@ func (c *Client) GetBroadcastReport(ctx context.Context, broadcastId BroadcastId
 // while the workspace is suspended or keys may not schedule (`403`), `409 invalid_state`
 // when it is not paused, and `409 ses_tenant_blocked` while the review item `ses_tenant`
 // would block it (the inbox's Amazon SES tenant is paused, or its channel lost its tenant
-// isolation).
+// isolation). While its audience is not fully taken, the review item `audience_rules` must
+// not block either (`409 review_failed` with the item).
 //
 // A triggered e-mail becomes `active` again: the review runs again (`409 review_failed`
 // with the blocking `items`) and the design as saved now is frozen, so mail still queued
@@ -64140,7 +64836,9 @@ func (c *Client) ResumeBroadcast(ctx context.Context, broadcastId BroadcastId, p
 // versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
 // worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
 // `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
-// which schedules the broadcast.
+// which schedules the broadcast. `audience_rules` (listed only when the audience has
+// `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
+// than 400 days ago, or a tag a `tag` rule names was deleted.
 //
 // Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 //
@@ -66014,8 +66712,9 @@ func (c *Client) ListContactImports(ctx context.Context, params *ListContactImpo
 // (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
 // the same file rules, limits and one import per workspace at a time (`409
 // import_running`). Rows are found by e-mail address: an address that belongs to a contact
-// counts as `existing` and only fills that contact's missing name, locale and attributes;
-// any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+// counts as `existing`, only fills that contact's missing name, locale and attributes and adds
+// the tags of a `tags` column; any other valid address creates a contact (`valid`, then
+// `added` and `created_contacts`).
 // Invalid, repeated and role addresses and domains that take no mail are refused as in a
 // list import; suppressed and opted-out addresses are not refused, since nothing is sent.
 // An `external_id` column is ignored: an external id belongs to an inbox and a contact
@@ -66227,7 +66926,8 @@ func (c *Client) CreateContactTag(ctx context.Context, params *CreateContactTagP
 // DeleteContactTag Delete a contact tag
 //
 // Takes it off every contact, without a `contact.updated` for each, and out of every saved
-// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+// view's filters. Broadcast audiences whose rules name it keep it, and those broadcasts are not
+// sent until the rule changes (review item `audience_rules`). Recorded in the audit log as `contact_tag.deleted`.
 //
 // Owners, admins and API keys. Scope: `contacts:write`.
 //
@@ -67808,7 +68508,7 @@ func (c *Client) DeleteConversations(ctx context.Context, params *DeleteConversa
 // anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 // sending emits `conversation.created` before `message.created`.
 //
-// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 // `POST /v1/messages/{id}/send` with `send_at` describes.
 //
 // `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -67913,7 +68613,7 @@ func (c *Client) ComposeMailWithBody(ctx context.Context, params *ComposeMailPar
 // anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 // sending emits `conversation.created` before `message.created`.
 //
-// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 // `POST /v1/messages/{id}/send` with `send_at` describes.
 //
 // `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -68739,7 +69439,7 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // draft is seen only by its author; one written with an API key by every member who sees the
 // conversation.
 //
-// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 // with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 // `POST /v1/messages/{id}/send`.
 //
@@ -68935,7 +69635,7 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // draft is seen only by its author; one written with an API key by every member who sees the
 // conversation.
 //
-// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 // with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 // `POST /v1/messages/{id}/send`.
 //
@@ -69277,7 +69977,7 @@ func (c *Client) RemoveConversationParticipant(ctx context.Context, conversation
 //
 // Takes the calling member's pin away; unpinning a conversation that is not pinned changes
 // nothing. A `conversation.pin` event reaches the member's connections when a pin was
-// removed. Member sessions only.
+// removed. Member sessions and member apps only.
 //
 // Corresponds with DELETE /v1/conversations/{conversationId}/pin (the `UnpinConversation` operationId).
 func (c *Client) UnpinConversation(ctx context.Context, conversationId ConversationId, params *UnpinConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -69296,7 +69996,7 @@ func (c *Client) UnpinConversation(ctx context.Context, conversationId Conversat
 //
 // Pins the conversation to the top of the calling member's lists; nobody else sees it.
 // Pinning a pinned conversation keeps its `pinned_at`. A `conversation.pin` event reaches the
-// member's connections. Member sessions only.
+// member's connections. Member sessions and member apps only.
 //
 // Corresponds with PUT /v1/conversations/{conversationId}/pin (the `PinConversation` operationId).
 func (c *Client) PinConversation(ctx context.Context, conversationId ConversationId, params *PinConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -69317,7 +70017,7 @@ func (c *Client) PinConversation(ctx context.Context, conversationId Conversatio
 // event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 // where it is. When it moves, a `conversation.read` event reaches the member's other
 // connections. Posting a message or note moves the author's cursor the same way. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -69340,7 +70040,7 @@ func (c *Client) MarkConversationReadWithBody(ctx context.Context, conversationI
 // event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 // where it is. When it moves, a `conversation.read` event reaches the member's other
 // connections. Posting a message or note moves the author's cursor the same way. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -69486,7 +70186,7 @@ func (c *Client) SplitConversation(ctx context.Context, conversationId Conversat
 // UnstarConversation Remove a star
 //
 // Takes the calling member's star away; unstarring a conversation that is not starred
-// changes nothing. Events as for starring. Member sessions only.
+// changes nothing. Events as for starring. Member sessions and member apps only.
 //
 // Corresponds with DELETE /v1/conversations/{conversationId}/star (the `UnstarConversation` operationId).
 func (c *Client) UnstarConversation(ctx context.Context, conversationId ConversationId, params *UnstarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -69506,7 +70206,7 @@ func (c *Client) UnstarConversation(ctx context.Context, conversationId Conversa
 // Stars the conversation for the calling member; nobody else sees it. Starring a starred
 // conversation changes nothing. The member's own connections get a `conversation.updated`
 // event with `starred` when it changes; nobody else does, and no webhook is sent. Member
-// sessions only (`403 member_session_required` for API keys and OAuth tokens).
+// sessions and member apps only (`403 member_session_required` for API keys and OAuth tokens).
 //
 // Corresponds with PUT /v1/conversations/{conversationId}/star (the `StarConversation` operationId).
 func (c *Client) StarConversation(ctx context.Context, conversationId ConversationId, params *StarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -69602,7 +70302,7 @@ func (c *Client) SendConversationTranscript(ctx context.Context, conversationId 
 // `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 // (not a note), at most every few seconds; clients stop showing the indicator after about
 // 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -69626,7 +70326,7 @@ func (c *Client) SetMemberTypingWithBody(ctx context.Context, conversationId Con
 // `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 // (not a note), at most every few seconds; clients stop showing the indicator after about
 // 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -69648,7 +70348,7 @@ func (c *Client) SetMemberTyping(ctx context.Context, conversationId Conversatio
 // Marks the conversation unread for the calling member, wherever their read cursor is: it is
 // `unread` in their lists until they read it again (`POST .../read`, or a message or note
 // of their own). Others are not affected. A `conversation.read` event with `unread: true`
-// reaches the member's connections. Member sessions only.
+// reaches the member's connections. Member sessions and member apps only.
 //
 // Corresponds with POST /v1/conversations/{conversationId}/unread (the `MarkConversationUnread` operationId).
 func (c *Client) MarkConversationUnread(ctx context.Context, conversationId ConversationId, params *MarkConversationUnreadParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -74449,7 +75149,8 @@ func (c *Client) UpdateListImport(ctx context.Context, listId ListId, importId I
 // A CSV file with one row per refused row of the file: `row` (the line the row starts on,
 // the header being line 1), `email` as written in the file and `reason`: `invalid_email`,
 // `no_mail_domain`, `role_address`, `duplicate`, `suppressed`, `opted_out` or `unsubscribed`.
-// Cells are quoted and formula-like values defused as in the consent export. Filled while
+// A row with `not_tagged` was imported, but its tags were left out: whoever started the import
+// does not see its contact. Cells are quoted and formula-like values defused as in the consent export. Filled while
 // the import runs; `404` once it is 7 days past its end.
 //
 // Scope: `lists:read`.
@@ -75154,7 +75855,8 @@ func (c *Client) DeleteMe(ctx context.Context, body DeleteMeJSONRequestBody, req
 // GetMe The signed-in person
 //
 // The person behind the session and the workspaces they belong to; for a session made through
-// single sign-on only the workspace that made it.
+// single sign-on, or a member app approved with one, only the workspace that made it. A member
+// app's token belongs to the membership its token response named (`member_id`).
 //
 // Corresponds with GET /v1/me (the `GetMe` operationId).
 func (c *Client) GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75237,7 +75939,7 @@ func (c *Client) UpdateMe(ctx context.Context, body UpdateMeJSONRequestBody, req
 //
 // The addresses the calling member added to send mail from, verified or waiting for their
 // code, oldest first. A verified address lists in `usable_channel_ids` the e-mail channels of
-// inboxes the member can see that may send from it. Member sessions only.
+// inboxes the member can see that may send from it. Member sessions and member apps only.
 //
 // Corresponds with GET /v1/me/addresses (the `ListMyAddresses` operationId).
 func (c *Client) ListMyAddresses(ctx context.Context, params *ListMyAddressesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75388,6 +76090,50 @@ func (c *Client) VerifyMyAddress(ctx context.Context, memberAddressId MemberAddr
 	return c.Client.Do(req)
 }
 
+// ListMyApps List signed-in member apps
+//
+// The signed-in person's member apps in every workspace, most recently used first: Yuva's iOS and
+// Android apps and the clients the server's operator lists. Each sign-in on a device is its own
+// entry, at most 20 per member and workspace: the next one signs the least recently used out.
+// With a member session or a member app's token; `current` marks the app making this request.
+// A session or app made through single sign-on lists only its workspace. API keys and other
+// connected apps get `403 member_session_required`.
+//
+// Corresponds with GET /v1/me/apps (the `ListMyApps` operationId).
+func (c *Client) ListMyApps(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMyAppsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeMyApp Sign a member app out
+//
+// Signs one of the signed-in person's member apps out: its tokens stop working at once and its
+// live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
+// member session or a member app's token, which may sign itself out; an app the operator lists
+// signs out only itself (`403 member_session_required`). An app that is not the person's, is signed out already or, for a session or app made through single sign-on, is in
+// another workspace is `404 not_found`. API keys and other connected apps get
+// `403 member_session_required`.
+//
+// Corresponds with DELETE /v1/me/apps/{grantId} (the `RevokeMyApp` operationId).
+func (c *Client) RevokeMyApp(ctx context.Context, grantId GrantId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeMyAppRequest(c.Server, grantId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DeleteMyAvatar Remove the signed-in person's avatar
 //
 // Removes the avatar and deletes its file; `204` also when there is none. A session made
@@ -75459,7 +76205,7 @@ func (c *Client) SetMyAvatarWithBody(ctx context.Context, contentType string, bo
 // An item is read once the member reads its conversation past it (`POST
 // /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
 // Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
-// gets focus or a minute has passed. Member sessions only.
+// gets focus or a minute has passed. Member sessions and member apps only.
 //
 // Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
 func (c *Client) ListFeed(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75479,7 +76225,7 @@ func (c *Client) ListFeed(ctx context.Context, params *ListFeedParams, reqEditor
 // The calling member's counts over the items `GET /v1/me/feed` would list without filters:
 // unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
 // items in `inbox` per event and per inbox (only events and inboxes with unread items are
-// listed). Member sessions only.
+// listed). Member sessions and member apps only.
 //
 // Corresponds with GET /v1/me/feed/counts (the `GetFeedCounts` operationId).
 func (c *Client) GetFeedCounts(ctx context.Context, params *GetFeedCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75501,7 +76247,7 @@ func (c *Client) GetFeedCounts(ctx context.Context, params *GetFeedCountsParams,
 // snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 // back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 // `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -75525,7 +76271,7 @@ func (c *Client) MarkFeedDoneWithBody(ctx context.Context, params *MarkFeedDoneP
 // snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 // back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 // `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -75548,7 +76294,7 @@ func (c *Client) MarkFeedDone(ctx context.Context, params *MarkFeedDoneParams, b
 // conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 // Exactly one of the three. It changes the notifications only, not the conversations' read
 // cursors. Ids of items that are not the member's, or already read, are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -75571,7 +76317,7 @@ func (c *Client) MarkFeedReadWithBody(ctx context.Context, params *MarkFeedReadP
 // conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 // Exactly one of the three. It changes the notifications only, not the conversations' read
 // cursors. Ids of items that are not the member's, or already read, are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -75598,7 +76344,7 @@ func (c *Client) MarkFeedRead(ctx context.Context, params *MarkFeedReadParams, b
 //
 // When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 // job checks every minute. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -75625,7 +76371,7 @@ func (c *Client) SnoozeFeedWithBody(ctx context.Context, params *SnoozeFeedParam
 //
 // When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 // job checks every minute. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -75760,7 +76506,7 @@ func (c *Client) LeaveWorkspace(ctx context.Context, workspaceId MembershipWorks
 // of its text and its author), the conversation, and `seen`: whether the member has read the
 // conversation up to the note (`POST /v1/conversations/{id}/read`, or writing in it). The
 // page carries `unseen`, the number of unseen mentions over all pages, for a badge. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Realtime: a new mention arrives as `message.created` with `kind: note` and the member in
 // `mentions`; `conversation.read` changes `seen`; `conversation.moved` and
@@ -75784,7 +76530,7 @@ func (c *Client) ListMentions(ctx context.Context, params *ListMentionsParams, r
 // Marks every mention `GET /v1/me/mentions` would list as unseen for the calling member as
 // seen, without opening the conversations. It records the mentions only: the read cursors
 // and "marked unread" flags of the conversations stay as they are, so messages around a
-// mention stay unread. Nothing is sent over realtime. Member sessions only.
+// mention stay unread. Nothing is sent over realtime. Member sessions and member apps only.
 //
 // Corresponds with POST /v1/me/mentions/seen (the `MarkMentionsSeen` operationId).
 func (c *Client) MarkMentionsSeen(ctx context.Context, params *MarkMentionsSeenParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75806,7 +76552,7 @@ func (c *Client) MarkMentionsSeen(ctx context.Context, params *MarkMentionsSeenP
 // Answers `404 not_found` when the note does not mention the member, was written by the
 // member, or is in a conversation the member cannot see or in another workspace.
 // Opening the conversation still marks its mentions seen through the read cursor. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Corresponds with POST /v1/me/mentions/{noteId}/seen (the `MarkMentionSeen` operationId).
 func (c *Client) MarkMentionSeen(ctx context.Context, noteId uuid.UUID, params *MarkMentionSeenParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75823,7 +76569,7 @@ func (c *Client) MarkMentionSeen(ctx context.Context, noteId uuid.UUID, params *
 
 // GetNotificationSettings Your notification settings
 //
-// The calling member's notification settings in the workspace. Member sessions only.
+// The calling member's notification settings in the workspace. Member sessions and member apps only.
 //
 // Corresponds with GET /v1/me/notifications (the `GetNotificationSettings` operationId).
 func (c *Client) GetNotificationSettings(ctx context.Context, params *GetNotificationSettingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75841,7 +76587,7 @@ func (c *Client) GetNotificationSettings(ctx context.Context, params *GetNotific
 // UpdateNotificationSettingsWithBody Change your notification settings
 //
 // Each event sent replaces that event's channels; events not sent keep theirs. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -75861,7 +76607,7 @@ func (c *Client) UpdateNotificationSettingsWithBody(ctx context.Context, params 
 // UpdateNotificationSettings Change your notification settings
 //
 // Each event sent replaces that event's channels; events not sent keep theirs. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -75880,7 +76626,7 @@ func (c *Client) UpdateNotificationSettings(ctx context.Context, params *UpdateN
 
 // DeleteInboxNotifications Remove your override for one inbox
 //
-// The inbox follows the workspace-wide settings again. Member sessions only.
+// The inbox follows the workspace-wide settings again. Member sessions and member apps only.
 //
 // Corresponds with DELETE /v1/me/notifications/inboxes/{inboxId} (the `DeleteInboxNotifications` operationId).
 func (c *Client) DeleteInboxNotifications(ctx context.Context, inboxId InboxId, params *DeleteInboxNotificationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -75898,7 +76644,7 @@ func (c *Client) DeleteInboxNotifications(ctx context.Context, inboxId InboxId, 
 // SetInboxNotificationsWithBody Override your notifications for one inbox
 //
 // Replaces the member's override for the inbox: the events sent here win over the
-// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -75918,7 +76664,7 @@ func (c *Client) SetInboxNotificationsWithBody(ctx context.Context, inboxId Inbo
 // SetInboxNotifications Override your notifications for one inbox
 //
 // Replaces the member's override for the inbox: the events sent here win over the
-// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -76013,8 +76759,8 @@ func (c *Client) BeginPasskeyRegistration(ctx context.Context, reqEditors ...Req
 
 // DeletePasskey Remove a passkey
 //
-// Removes the passkey and ends every other session of the signed-in person, as `DELETE
-// /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
+// Removes the passkey, ends every other session of the signed-in person and signs their member
+// apps out, as `DELETE /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
 // through single sign-on is refused with `403 sso_session_scope`.
 //
 // Corresponds with DELETE /v1/me/passkeys/{passkeyId} (the `DeletePasskey` operationId).
@@ -76236,8 +76982,10 @@ func (c *Client) SendReportSummary(ctx context.Context, params *SendReportSummar
 // DeleteOtherSessions Sign out everywhere else
 //
 // Ends every session of the signed-in person except the one making this request, with their
-// push subscriptions and reader tokens; their live updates close within a minute. Needs a member
-// session: keys and tokens get `403 member_session_required`. Removing a passkey does the same.
+// push subscriptions and reader tokens, and signs their member apps out in every workspace
+// (`GET /v1/me/apps`); live updates close within a minute. Each workspace that loses an app
+// records one `oauth_grant.revoked`. Needs a member session: keys and tokens get
+// `403 member_session_required`. Removing a passkey does the same.
 // A session made through single sign-on is refused with `403 sso_session_scope`.
 //
 // Corresponds with DELETE /v1/me/sessions (the `DeleteOtherSessions` operationId).
@@ -76255,8 +77003,8 @@ func (c *Client) DeleteOtherSessions(ctx context.Context, reqEditors ...RequestE
 
 // ListSessions List sign-in sessions
 //
-// The signed-in person's live sessions in the panel and the member apps, most recently seen
-// first. `current` marks the one making this request. Needs a member session: keys and tokens get
+// The signed-in person's live sessions in the panel, most recently seen first; `GET /v1/me/apps`
+// lists their signed-in member apps. `current` marks the one making this request. Needs a member session: keys and tokens get
 // `403 member_session_required`. A session made through single sign-on lists only itself.
 //
 // Corresponds with GET /v1/me/sessions (the `ListSessions` operationId).
@@ -76297,7 +77045,7 @@ func (c *Client) DeleteSession(ctx context.Context, sessionId SessionId, reqEdit
 // ListMySignatures Your signatures
 //
 // The calling member's signature in every inbox they can see: their own, or the inbox's
-// default (`Inbox.signature`) when they have none, rendered for them. Member sessions only.
+// default (`Inbox.signature`) when they have none, rendered for them. Member sessions and member apps only.
 //
 // Corresponds with GET /v1/me/signatures (the `ListMySignatures` operationId).
 func (c *Client) ListMySignatures(ctx context.Context, params *ListMySignaturesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -76314,7 +77062,8 @@ func (c *Client) ListMySignatures(ctx context.Context, params *ListMySignaturesP
 
 // DeleteMySignature Remove your signature for one inbox
 //
-// The member signs with the inbox's default again. Member sessions only.
+// The member signs with the inbox's default again. Member sessions and member apps only, an app
+// with `messages:write`.
 //
 // Corresponds with DELETE /v1/me/signatures/{inboxId} (the `DeleteMySignature` operationId).
 func (c *Client) DeleteMySignature(ctx context.Context, inboxId InboxId, params *DeleteMySignatureParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -76332,7 +77081,8 @@ func (c *Client) DeleteMySignature(ctx context.Context, inboxId InboxId, params 
 // SetMySignatureWithBody Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions only.
+// stored before keep the signature they were written with. Member sessions and member apps only,
+// an app with `messages:write`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -76352,7 +77102,8 @@ func (c *Client) SetMySignatureWithBody(ctx context.Context, inboxId InboxId, pa
 // SetMySignature Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions only.
+// stored before keep the signature they were written with. Member sessions and member apps only,
+// an app with `messages:write`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -76704,7 +77455,7 @@ func (c *Client) DeleteMessage(ctx context.Context, messageId MessageId, params 
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 // once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 // a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
 // `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -76717,7 +77468,7 @@ func (c *Client) DeleteMessage(ctx context.Context, messageId MessageId, params 
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
 //
-// Scope: `messages:write`.
+// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -76739,7 +77490,7 @@ func (c *Client) UpdateMessageWithBody(ctx context.Context, messageId MessageId,
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 // once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 // a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
 // `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -76752,7 +77503,7 @@ func (c *Client) UpdateMessageWithBody(ctx context.Context, messageId MessageId,
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
 //
-// Scope: `messages:write`.
+// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -76922,7 +77673,7 @@ func (c *Client) RetryMessage(ctx context.Context, messageId MessageId, params *
 // scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 // another member's draft answers `404`.
 //
-// Member sessions only.
+// Member sessions and member apps only.
 //
 // Corresponds with DELETE /v1/messages/{messageId}/schedule (the `UnscheduleMessage` operationId).
 func (c *Client) UnscheduleMessage(ctx context.Context, messageId MessageId, params *UnscheduleMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -76973,7 +77724,7 @@ func (c *Client) UnscheduleMessage(ctx context.Context, messageId MessageId, par
 // is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
-// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 // `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 // can still change, gets
@@ -77039,7 +77790,7 @@ func (c *Client) SendMessageWithBody(ctx context.Context, messageId MessageId, p
 // is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
-// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 // `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 // can still change, gets
@@ -78227,7 +78978,8 @@ func (c *Client) RevokeOAuthGrant(ctx context.Context, oauthGrantId OAuthGrantId
 // can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
 // `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
 // grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
-// unknown id, `404 not_found`.
+// unknown id, `404 not_found`. A built-in client is offered its fixed scopes, whatever it asked
+// for.
 //
 // Corresponds with GET /v1/oauth/requests/{oauthRequestId} (the `GetOAuthRequest` operationId).
 func (c *Client) GetOAuthRequest(ctx context.Context, oauthRequestId OAuthRequestId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -78252,7 +79004,10 @@ func (c *Client) GetOAuthRequest(ctx context.Context, oauthRequestId OAuthReques
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
-// (`400 validation_failed`).
+// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+// offered (`400 validation_failed` names a missing one). It is refused with
+// `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes any type of body and a specified content type.
 //
@@ -78279,7 +79034,10 @@ func (c *Client) ApproveOAuthRequestWithBody(ctx context.Context, oauthRequestId
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
-// (`400 validation_failed`).
+// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+// offered (`400 validation_failed` names a missing one). It is refused with
+// `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -81197,6 +81955,7 @@ func (c *Client) GetUsage(ctx context.Context, params *GetUsageParams, reqEditor
 // The version of the running server build and whether anyone may sign up (`signup`), so a
 // sign-in page can offer "Create an account" or say that the server is invite only. While
 // analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
+// `member_apps` tells Yuva's iOS and Android apps that they can sign in here.
 //
 // Corresponds with GET /v1/version (the `GetVersion` operationId).
 func (c *Client) GetVersion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -84643,6 +85402,33 @@ func NewSubscribeClientRequestWithBody(server string, listId ListId, params *Sub
 			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
+	}
+
+	return req, nil
+}
+
+// NewGetClientUnreadRequest constructs an http.Request for the GetClientUnread method
+func NewGetClientUnreadRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/client/v1/unread")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
 	}
 
 	return req, nil
@@ -90191,6 +90977,297 @@ func NewListAutomationRunsRequest(server string, automationRuleId AutomationRule
 	if err != nil {
 		return nil, err
 	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBroadcastAudiencesRequest constructs an http.Request for the ListBroadcastAudiences method
+func NewListBroadcastAudiencesRequest(server string, params *ListBroadcastAudiencesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcast-audiences")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inbox_id", params.InboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateBroadcastAudienceRequest calls the generic CreateBroadcastAudience builder with application/json body
+func NewCreateBroadcastAudienceRequest(server string, params *CreateBroadcastAudienceParams, body CreateBroadcastAudienceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateBroadcastAudienceRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateBroadcastAudienceRequestWithBody constructs an http.Request for the CreateBroadcastAudience method, with any body, and a specified content type
+func NewCreateBroadcastAudienceRequestWithBody(server string, params *CreateBroadcastAudienceParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcast-audiences")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteBroadcastAudienceRequest constructs an http.Request for the DeleteBroadcastAudience method
+func NewDeleteBroadcastAudienceRequest(server string, audienceId SavedAudienceId, params *DeleteBroadcastAudienceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "audienceId", audienceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcast-audiences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetBroadcastAudienceRequest constructs an http.Request for the GetBroadcastAudience method
+func NewGetBroadcastAudienceRequest(server string, audienceId SavedAudienceId, params *GetBroadcastAudienceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "audienceId", audienceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcast-audiences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateBroadcastAudienceRequest calls the generic UpdateBroadcastAudience builder with application/json body
+func NewUpdateBroadcastAudienceRequest(server string, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, body UpdateBroadcastAudienceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateBroadcastAudienceRequestWithBody(server, audienceId, params, "application/json", bodyReader)
+}
+
+// NewUpdateBroadcastAudienceRequestWithBody constructs an http.Request for the UpdateBroadcastAudience method, with any body, and a specified content type
+func NewUpdateBroadcastAudienceRequestWithBody(server string, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "audienceId", audienceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcast-audiences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -112092,6 +113169,67 @@ func NewVerifyMyAddressRequestWithBody(server string, memberAddressId MemberAddr
 	return req, nil
 }
 
+// NewListMyAppsRequest constructs an http.Request for the ListMyApps method
+func NewListMyAppsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/apps")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRevokeMyAppRequest constructs an http.Request for the RevokeMyApp method
+func NewRevokeMyAppRequest(server string, grantId GrantId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "grantId", grantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/apps/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewDeleteMyAvatarRequest constructs an http.Request for the DeleteMyAvatar method
 func NewDeleteMyAvatarRequest(server string) (*http.Request, error) {
 	var err error
@@ -124465,14 +125603,17 @@ type ClientWithResponsesInterface interface {
 	// title search (at most 200 characters, 30 a minute per address and channel). It answers
 	// `404 roadmap_off` without a public board, whatever the channel's `discussions` setting.
 	//
+	// An `app` channel's key reads ideas only and needs no origin; without `kind=idea` it answers
+	// `404 not_found`, since apps have no pages.
+	//
 	// Authors are shown by display name and initials only. Without `Authorization` the answer may
 	// be cached for a minute (`Cache-Control: public, max-age=60`). With a reader token or a contact
 	// session of this channel the caller's own threads still waiting for a member are included and
 	// `mine`, `voted` and `following` are filled in; that answer is not cached (`private, no-store`).
 	// An unknown or expired token answers `401`.
 	//
-	// Browsers must call from one of the channel's allowed origins (`403 origin_not_allowed`).
-	// Rate limited per IP address (`429 rate_limited`). An `app` channel's key answers `404`.
+	// For a `chat` channel, browsers must call from one of its allowed origins
+	// (`403 origin_not_allowed`). Rate limited per IP address (`429 rate_limited`).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -124486,7 +125627,9 @@ type ClientWithResponsesInterface interface {
 	// replies: the accepted answer first, then oldest first; replies to replies carry
 	// `parent_post_id`. Deleted posts that still have replies stay as `deleted: true` without a
 	// body. Caching, authentication and errors as for the list; with a token the caller's own
-	// pending posts (and their own pending thread) are included.
+	// pending posts (and their own pending thread) are included. An `app` channel's key reads ideas
+	// only; a page thread answers it `404`. An idea answers `404 roadmap_off` while its board is not
+	// public.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -124659,15 +125802,15 @@ type ClientWithResponsesInterface interface {
 
 	// GetClientRoadmapWithResponse The inbox's roadmap board
 	//
-	// The public roadmap board of the inbox of a `chat` channel, without a session: its name,
+	// The public roadmap board of the inbox of a `chat` or `app` channel, without a session: its name,
 	// description, public URL, whether and how readers may suggest ideas, and how many ideas sit in
 	// each public stage (`closed` ideas are not listed publicly). Read the ideas with
 	// `listClientDiscussions` and `kind=idea`. Nothing is created.
 	//
-	// Browsers must call from one of the channel's allowed origins (`403 origin_not_allowed`).
+	// For a `chat` channel, browsers must call from one of its allowed origins
+	// (`403 origin_not_allowed`); an `app` channel's key needs no origin.
 	// `404 roadmap_off` when the inbox has no public board (also on a server with
-	// `YUVA_ROADMAP=off`) and for an `app` channel's key. Rate limited per IP address
-	// (`429 rate_limited`). Sent with `Cache-Control: public, max-age=60`.
+	// `YUVA_ROADMAP=off`). Rate limited per IP address (`429 rate_limited`). Sent with `Cache-Control: public, max-age=60`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -125563,6 +126706,18 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /client/v1/subscriptions/{listId} (the `SubscribeClient` operationId).
 	SubscribeClientWithResponse(ctx context.Context, listId ListId, params *SubscribeClientParams, body SubscribeClientJSONRequestBody, reqEditors ...RequestEditorFn) (*SubscribeClientResponse, error)
+
+	// GetClientUnreadWithResponse Count the contact's unread conversations
+	//
+	// For a badge, in one request: how many of the contact's conversations in the session's inbox,
+	// on any channel and of both kinds, have `unread` set in `GET /client/v1/conversations`.
+	// Several unread replies in one conversation count once. Conversations in the trash are not
+	// counted. Reading the number marks nothing read.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /client/v1/unread (the `GetClientUnread` operationId).
+	GetClientUnreadWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetClientUnreadResponse, error)
 
 	// GetHealthzWithResponse Liveness
 	//
@@ -127431,13 +128586,14 @@ type ClientWithResponsesInterface interface {
 	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-	// customer text.
+	// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+	// what they would change; what makes a run fail (a required field, a held-back reply, a
+	// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 	//
 	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
-	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-	// rate_limited`).
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+	// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+	// (`429 rate_limited`).
 	//
 	// Scopes: `automations:read` and `conversations:read`.
 	//
@@ -127455,13 +128611,14 @@ type ClientWithResponsesInterface interface {
 	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-	// customer text.
+	// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+	// what they would change; what makes a run fail (a required field, a held-back reply, a
+	// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 	//
 	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
-	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-	// rate_limited`).
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+	// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+	// (`429 rate_limited`).
 	//
 	// Scopes: `automations:read` and `conversations:read`.
 	//
@@ -127540,6 +128697,94 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/automation-rules/{automationRuleId}/runs (the `ListAutomationRuns` operationId).
 	ListAutomationRunsWithResponse(ctx context.Context, automationRuleId AutomationRuleId, params *ListAutomationRunsParams, reqEditors ...RequestEditorFn) (*ListAutomationRunsResponse, error)
 
+	// ListBroadcastAudiencesWithResponse List saved audiences
+	//
+	// The audiences saved for an inbox, by name; at most 100, without pages. A broadcast does not
+	// link to one: to use it, send its `audience` as the `audience` of `POST` or
+	// `PATCH /v1/broadcasts`. What it names may have been deleted since it was saved; the broadcast
+	// then refuses it as it refuses any other audience.
+	//
+	// Owners, admins and API keys; an inbox the caller cannot see is `404 not_found`. Scope:
+	// `broadcasts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/broadcast-audiences (the `ListBroadcastAudiences` operationId).
+	ListBroadcastAudiencesWithResponse(ctx context.Context, params *ListBroadcastAudiencesParams, reqEditors ...RequestEditorFn) (*ListBroadcastAudiencesResponse, error)
+
+	// CreateBroadcastAudienceWithBodyWithResponse Save an audience
+	//
+	// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+	// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+	// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+	// changing and deleting answer `403 broadcasts_disabled`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+	CreateBroadcastAudienceWithBodyWithResponse(ctx context.Context, params *CreateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBroadcastAudienceResponse, error)
+
+	// CreateBroadcastAudienceWithResponse Save an audience
+	//
+	// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+	// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+	// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+	// changing and deleting answer `403 broadcasts_disabled`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+	CreateBroadcastAudienceWithResponse(ctx context.Context, params *CreateBroadcastAudienceParams, body CreateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateBroadcastAudienceResponse, error)
+
+	// DeleteBroadcastAudienceWithResponse Delete a saved audience
+	//
+	// Broadcasts and triggered e-mails that took a copy of it stay as they are.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/broadcast-audiences/{audienceId} (the `DeleteBroadcastAudience` operationId).
+	DeleteBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *DeleteBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*DeleteBroadcastAudienceResponse, error)
+
+	// GetBroadcastAudienceWithResponse A saved audience
+	//
+	// Owners, admins and API keys; one of an inbox the caller cannot see is `404 not_found`.
+	// Scope: `broadcasts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/broadcast-audiences/{audienceId} (the `GetBroadcastAudience` operationId).
+	GetBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *GetBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*GetBroadcastAudienceResponse, error)
+
+	// UpdateBroadcastAudienceWithBodyWithResponse Change a saved audience
+	//
+	// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+	// stay as they are. Errors as for saving one.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+	UpdateBroadcastAudienceWithBodyWithResponse(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateBroadcastAudienceResponse, error)
+
+	// UpdateBroadcastAudienceWithResponse Change a saved audience
+	//
+	// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+	// stay as they are. Errors as for saving one.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+	UpdateBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, body UpdateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateBroadcastAudienceResponse, error)
+
 	// ListBroadcastsWithResponse List broadcasts
 	//
 	// Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
@@ -127560,9 +128805,11 @@ type ClientWithResponsesInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-	// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-	// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+	// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 	// missing before it can be scheduled.
 	//
 	// `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -127586,9 +128833,11 @@ type ClientWithResponsesInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-	// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-	// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+	// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 	// missing before it can be scheduled.
 	//
 	// `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -127701,7 +128950,9 @@ type ClientWithResponsesInterface interface {
 	// `409 invalid_state` once it finished); a change applies to the next mail, and
 	// `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 	// change under which the mail still to go out would take more than 365 days. Changing
-	// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+	// `timezone` never moves `scheduled_at`; once a one-off broadcast has started it cannot change until
+	// its audience is complete (`409 invalid_state`), also while paused, since the audience's days are
+	// counted in it. While the workspace's `broadcasts.require_signoff`
 	// is on, a scheduled one-off broadcast that has not started keeps what was approved:
 	// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
 	//
@@ -127711,13 +128962,14 @@ type ClientWithResponsesInterface interface {
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 	// `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-	// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-	// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+	// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+	// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 	// and `channel_id` never change after the draft, and other fields answer
 	// `409 invalid_state`.
 	//
 	// `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 	// shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+	// `400 click_rule_invalid`: a `clicked` rule as for creating.
 	//
 	// `goal_id` changes in every state, alone or with the fields the state allows: it only
 	// measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -127739,7 +128991,9 @@ type ClientWithResponsesInterface interface {
 	// `409 invalid_state` once it finished); a change applies to the next mail, and
 	// `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 	// change under which the mail still to go out would take more than 365 days. Changing
-	// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+	// `timezone` never moves `scheduled_at`; once a one-off broadcast has started it cannot change until
+	// its audience is complete (`409 invalid_state`), also while paused, since the audience's days are
+	// counted in it. While the workspace's `broadcasts.require_signoff`
 	// is on, a scheduled one-off broadcast that has not started keeps what was approved:
 	// `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
 	//
@@ -127749,13 +129003,14 @@ type ClientWithResponsesInterface interface {
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 	// `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-	// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-	// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+	// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+	// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 	// and `channel_id` never change after the draft, and other fields answer
 	// `409 invalid_state`.
 	//
 	// `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 	// shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+	// `400 click_rule_invalid`: a `clicked` rule as for creating.
 	//
 	// `goal_id` changes in every state, alone or with the fields the state allows: it only
 	// measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -127786,7 +129041,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
 	// of its lists (the address of the first list in the broadcast's order), matching every
-	// condition and language, and the contacts left out by reason. `missing_merge_fields` counts,
+	// condition, rule and language, and the contacts left out by reason. `missing_merge_fields` counts,
 	// per merge field without a fallback, the recipients for whom it would be empty. Nothing is
 	// stored; the audience is taken again when sending starts.
 	//
@@ -128017,7 +129272,8 @@ type ClientWithResponsesInterface interface {
 	// while the workspace is suspended or keys may not schedule (`403`), `409 invalid_state`
 	// when it is not paused, and `409 ses_tenant_blocked` while the review item `ses_tenant`
 	// would block it (the inbox's Amazon SES tenant is paused, or its channel lost its tenant
-	// isolation).
+	// isolation). While its audience is not fully taken, the review item `audience_rules` must
+	// not block either (`409 review_failed` with the item).
 	//
 	// A triggered e-mail becomes `active` again: the review runs again (`409 review_failed`
 	// with the blocking `items`) and the design as saved now is frozen, so mail still queued
@@ -128048,7 +129304,9 @@ type ClientWithResponsesInterface interface {
 	// versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
 	// worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
 	// `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
-	// which schedules the broadcast.
+	// which schedules the broadcast. `audience_rules` (listed only when the audience has
+	// `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
+	// than 400 days ago, or a tag a `tag` rule names was deleted.
 	//
 	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 	//
@@ -129242,8 +130500,9 @@ type ClientWithResponsesInterface interface {
 	// (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
 	// the same file rules, limits and one import per workspace at a time (`409
 	// import_running`). Rows are found by e-mail address: an address that belongs to a contact
-	// counts as `existing` and only fills that contact's missing name, locale and attributes;
-	// any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+	// counts as `existing`, only fills that contact's missing name, locale and attributes and adds
+	// the tags of a `tags` column; any other valid address creates a contact (`valid`, then
+	// `added` and `created_contacts`).
 	// Invalid, repeated and role addresses and domains that take no mail are refused as in a
 	// list import; suppressed and opted-out addresses are not refused, since nothing is sent.
 	// An `external_id` column is ignored: an external id belongs to an inbox and a contact
@@ -129365,7 +130624,8 @@ type ClientWithResponsesInterface interface {
 	// DeleteContactTagWithResponse Delete a contact tag
 	//
 	// Takes it off every contact, without a `contact.updated` for each, and out of every saved
-	// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+	// view's filters. Broadcast audiences whose rules name it keep it, and those broadcasts are not
+	// sent until the rule changes (review item `audience_rules`). Recorded in the audit log as `contact_tag.deleted`.
 	//
 	// Owners, admins and API keys. Scope: `contacts:write`.
 	//
@@ -130446,7 +131706,7 @@ type ClientWithResponsesInterface interface {
 	// anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 	// sending emits `conversation.created` before `message.created`.
 	//
-	// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+	// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 	// `POST /v1/messages/{id}/send` with `send_at` describes.
 	//
 	// `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -130541,7 +131801,7 @@ type ClientWithResponsesInterface interface {
 	// anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 	// sending emits `conversation.created` before `message.created`.
 	//
-	// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+	// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 	// `POST /v1/messages/{id}/send` with `send_at` describes.
 	//
 	// `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -131153,7 +132413,7 @@ type ClientWithResponsesInterface interface {
 	// draft is seen only by its author; one written with an API key by every member who sees the
 	// conversation.
 	//
-	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+	// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 	// `POST /v1/messages/{id}/send`.
 	//
@@ -131339,7 +132599,7 @@ type ClientWithResponsesInterface interface {
 	// draft is seen only by its author; one written with an API key by every member who sees the
 	// conversation.
 	//
-	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+	// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 	// `POST /v1/messages/{id}/send`.
 	//
@@ -131615,7 +132875,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Takes the calling member's pin away; unpinning a conversation that is not pinned changes
 	// nothing. A `conversation.pin` event reaches the member's connections when a pin was
-	// removed. Member sessions only.
+	// removed. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131626,7 +132886,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Pins the conversation to the top of the calling member's lists; nobody else sees it.
 	// Pinning a pinned conversation keeps its `pinned_at`. A `conversation.pin` event reaches the
-	// member's connections. Member sessions only.
+	// member's connections. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131639,7 +132899,7 @@ type ClientWithResponsesInterface interface {
 	// event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 	// where it is. When it moves, a `conversation.read` event reaches the member's other
 	// connections. Posting a message or note moves the author's cursor the same way. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131652,7 +132912,7 @@ type ClientWithResponsesInterface interface {
 	// event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 	// where it is. When it moves, a `conversation.read` event reaches the member's other
 	// connections. Posting a message or note moves the author's cursor the same way. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131760,7 +133020,7 @@ type ClientWithResponsesInterface interface {
 	// UnstarConversationWithResponse Remove a star
 	//
 	// Takes the calling member's star away; unstarring a conversation that is not starred
-	// changes nothing. Events as for starring. Member sessions only.
+	// changes nothing. Events as for starring. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131772,7 +133032,7 @@ type ClientWithResponsesInterface interface {
 	// Stars the conversation for the calling member; nobody else sees it. Starring a starred
 	// conversation changes nothing. The member's own connections get a `conversation.updated`
 	// event with `starred` when it changes; nobody else does, and no webhook is sent. Member
-	// sessions only (`403 member_session_required` for API keys and OAuth tokens).
+	// sessions and member apps only (`403 member_session_required` for API keys and OAuth tokens).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131840,7 +133100,7 @@ type ClientWithResponsesInterface interface {
 	// `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 	// (not a note), at most every few seconds; clients stop showing the indicator after about
 	// 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131854,7 +133114,7 @@ type ClientWithResponsesInterface interface {
 	// `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 	// (not a note), at most every few seconds; clients stop showing the indicator after about
 	// 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131866,7 +133126,7 @@ type ClientWithResponsesInterface interface {
 	// Marks the conversation unread for the calling member, wherever their read cursor is: it is
 	// `unread` in their lists until they read it again (`POST .../read`, or a message or note
 	// of their own). Others are not affected. A `conversation.read` event with `unread: true`
-	// reaches the member's connections. Member sessions only.
+	// reaches the member's connections. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -134929,7 +136189,8 @@ type ClientWithResponsesInterface interface {
 	// A CSV file with one row per refused row of the file: `row` (the line the row starts on,
 	// the header being line 1), `email` as written in the file and `reason`: `invalid_email`,
 	// `no_mail_domain`, `role_address`, `duplicate`, `suppressed`, `opted_out` or `unsubscribed`.
-	// Cells are quoted and formula-like values defused as in the consent export. Filled while
+	// A row with `not_tagged` was imported, but its tags were left out: whoever started the import
+	// does not see its contact. Cells are quoted and formula-like values defused as in the consent export. Filled while
 	// the import runs; `404` once it is 7 days past its end.
 	//
 	// Scope: `lists:read`.
@@ -135376,7 +136637,8 @@ type ClientWithResponsesInterface interface {
 	// GetMeWithResponse The signed-in person
 	//
 	// The person behind the session and the workspaces they belong to; for a session made through
-	// single sign-on only the workspace that made it.
+	// single sign-on, or a member app approved with one, only the workspace that made it. A member
+	// app's token belongs to the membership its token response named (`member_id`).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -135431,7 +136693,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// The addresses the calling member added to send mail from, verified or waiting for their
 	// code, oldest first. A verified address lists in `usable_channel_ids` the e-mail channels of
-	// inboxes the member can see that may send from it. Member sessions only.
+	// inboxes the member can see that may send from it. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -135526,6 +136788,34 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/me/addresses/{memberAddressId}/verify (the `VerifyMyAddress` operationId).
 	VerifyMyAddressWithResponse(ctx context.Context, memberAddressId MemberAddressId, params *VerifyMyAddressParams, body VerifyMyAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyMyAddressResponse, error)
 
+	// ListMyAppsWithResponse List signed-in member apps
+	//
+	// The signed-in person's member apps in every workspace, most recently used first: Yuva's iOS and
+	// Android apps and the clients the server's operator lists. Each sign-in on a device is its own
+	// entry, at most 20 per member and workspace: the next one signs the least recently used out.
+	// With a member session or a member app's token; `current` marks the app making this request.
+	// A session or app made through single sign-on lists only its workspace. API keys and other
+	// connected apps get `403 member_session_required`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/me/apps (the `ListMyApps` operationId).
+	ListMyAppsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyAppsResponse, error)
+
+	// RevokeMyAppWithResponse Sign a member app out
+	//
+	// Signs one of the signed-in person's member apps out: its tokens stop working at once and its
+	// live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
+	// member session or a member app's token, which may sign itself out; an app the operator lists
+	// signs out only itself (`403 member_session_required`). An app that is not the person's, is signed out already or, for a session or app made through single sign-on, is in
+	// another workspace is `404 not_found`. API keys and other connected apps get
+	// `403 member_session_required`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/me/apps/{grantId} (the `RevokeMyApp` operationId).
+	RevokeMyAppWithResponse(ctx context.Context, grantId GrantId, reqEditors ...RequestEditorFn) (*RevokeMyAppResponse, error)
+
 	// DeleteMyAvatarWithResponse Remove the signed-in person's avatar
 	//
 	// Removes the avatar and deletes its file; `204` also when there is none. A session made
@@ -135579,7 +136869,7 @@ type ClientWithResponsesInterface interface {
 	// An item is read once the member reads its conversation past it (`POST
 	// /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
 	// Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
-	// gets focus or a minute has passed. Member sessions only.
+	// gets focus or a minute has passed. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -135591,7 +136881,7 @@ type ClientWithResponsesInterface interface {
 	// The calling member's counts over the items `GET /v1/me/feed` would list without filters:
 	// unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
 	// items in `inbox` per event and per inbox (only events and inboxes with unread items are
-	// listed). Member sessions only.
+	// listed). Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -135605,7 +136895,7 @@ type ClientWithResponsesInterface interface {
 	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135619,7 +136909,7 @@ type ClientWithResponsesInterface interface {
 	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135632,7 +136922,7 @@ type ClientWithResponsesInterface interface {
 	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 	// Exactly one of the three. It changes the notifications only, not the conversations' read
 	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135645,7 +136935,7 @@ type ClientWithResponsesInterface interface {
 	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 	// Exactly one of the three. It changes the notifications only, not the conversations' read
 	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135662,7 +136952,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 	// job checks every minute. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135679,7 +136969,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 	// job checks every minute. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135760,7 +137050,7 @@ type ClientWithResponsesInterface interface {
 	// of its text and its author), the conversation, and `seen`: whether the member has read the
 	// conversation up to the note (`POST /v1/conversations/{id}/read`, or writing in it). The
 	// page carries `unseen`, the number of unseen mentions over all pages, for a badge. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Realtime: a new mention arrives as `message.created` with `kind: note` and the member in
 	// `mentions`; `conversation.read` changes `seen`; `conversation.moved` and
@@ -135776,7 +137066,7 @@ type ClientWithResponsesInterface interface {
 	// Marks every mention `GET /v1/me/mentions` would list as unseen for the calling member as
 	// seen, without opening the conversations. It records the mentions only: the read cursors
 	// and "marked unread" flags of the conversations stay as they are, so messages around a
-	// mention stay unread. Nothing is sent over realtime. Member sessions only.
+	// mention stay unread. Nothing is sent over realtime. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -135790,7 +137080,7 @@ type ClientWithResponsesInterface interface {
 	// Answers `404 not_found` when the note does not mention the member, was written by the
 	// member, or is in a conversation the member cannot see or in another workspace.
 	// Opening the conversation still marks its mentions seen through the read cursor. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -135799,7 +137089,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetNotificationSettingsWithResponse Your notification settings
 	//
-	// The calling member's notification settings in the workspace. Member sessions only.
+	// The calling member's notification settings in the workspace. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -135809,7 +137099,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateNotificationSettingsWithBodyWithResponse Change your notification settings
 	//
 	// Each event sent replaces that event's channels; events not sent keep theirs. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135819,7 +137109,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateNotificationSettingsWithResponse Change your notification settings
 	//
 	// Each event sent replaces that event's channels; events not sent keep theirs. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135828,7 +137118,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteInboxNotificationsWithResponse Remove your override for one inbox
 	//
-	// The inbox follows the workspace-wide settings again. Member sessions only.
+	// The inbox follows the workspace-wide settings again. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -135838,7 +137128,7 @@ type ClientWithResponsesInterface interface {
 	// SetInboxNotificationsWithBodyWithResponse Override your notifications for one inbox
 	//
 	// Replaces the member's override for the inbox: the events sent here win over the
-	// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+	// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135848,7 +137138,7 @@ type ClientWithResponsesInterface interface {
 	// SetInboxNotificationsWithResponse Override your notifications for one inbox
 	//
 	// Replaces the member's override for the inbox: the events sent here win over the
-	// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+	// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135897,8 +137187,8 @@ type ClientWithResponsesInterface interface {
 
 	// DeletePasskeyWithResponse Remove a passkey
 	//
-	// Removes the passkey and ends every other session of the signed-in person, as `DELETE
-	// /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
+	// Removes the passkey, ends every other session of the signed-in person and signs their member
+	// apps out, as `DELETE /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
 	// through single sign-on is refused with `403 sso_session_scope`.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -136032,8 +137322,10 @@ type ClientWithResponsesInterface interface {
 	// DeleteOtherSessionsWithResponse Sign out everywhere else
 	//
 	// Ends every session of the signed-in person except the one making this request, with their
-	// push subscriptions and reader tokens; their live updates close within a minute. Needs a member
-	// session: keys and tokens get `403 member_session_required`. Removing a passkey does the same.
+	// push subscriptions and reader tokens, and signs their member apps out in every workspace
+	// (`GET /v1/me/apps`); live updates close within a minute. Each workspace that loses an app
+	// records one `oauth_grant.revoked`. Needs a member session: keys and tokens get
+	// `403 member_session_required`. Removing a passkey does the same.
 	// A session made through single sign-on is refused with `403 sso_session_scope`.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -136043,8 +137335,8 @@ type ClientWithResponsesInterface interface {
 
 	// ListSessionsWithResponse List sign-in sessions
 	//
-	// The signed-in person's live sessions in the panel and the member apps, most recently seen
-	// first. `current` marks the one making this request. Needs a member session: keys and tokens get
+	// The signed-in person's live sessions in the panel, most recently seen first; `GET /v1/me/apps`
+	// lists their signed-in member apps. `current` marks the one making this request. Needs a member session: keys and tokens get
 	// `403 member_session_required`. A session made through single sign-on lists only itself.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -136069,7 +137361,7 @@ type ClientWithResponsesInterface interface {
 	// ListMySignaturesWithResponse Your signatures
 	//
 	// The calling member's signature in every inbox they can see: their own, or the inbox's
-	// default (`Inbox.signature`) when they have none, rendered for them. Member sessions only.
+	// default (`Inbox.signature`) when they have none, rendered for them. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -136078,7 +137370,8 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMySignatureWithResponse Remove your signature for one inbox
 	//
-	// The member signs with the inbox's default again. Member sessions only.
+	// The member signs with the inbox's default again. Member sessions and member apps only, an app
+	// with `messages:write`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -136088,7 +137381,8 @@ type ClientWithResponsesInterface interface {
 	// SetMySignatureWithBodyWithResponse Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions only.
+	// stored before keep the signature they were written with. Member sessions and member apps only,
+	// an app with `messages:write`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -136098,7 +137392,8 @@ type ClientWithResponsesInterface interface {
 	// SetMySignatureWithResponse Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions only.
+	// stored before keep the signature they were written with. Member sessions and member apps only,
+	// an app with `messages:write`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -136304,7 +137599,7 @@ type ClientWithResponsesInterface interface {
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+	// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
 	// `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -136317,7 +137612,7 @@ type ClientWithResponsesInterface interface {
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
-	// Scope: `messages:write`.
+	// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -136329,7 +137624,7 @@ type ClientWithResponsesInterface interface {
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+	// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
 	// `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -136342,7 +137637,7 @@ type ClientWithResponsesInterface interface {
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
-	// Scope: `messages:write`.
+	// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -136462,7 +137757,7 @@ type ClientWithResponsesInterface interface {
 	// scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 	// another member's draft answers `404`.
 	//
-	// Member sessions only.
+	// Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -136505,7 +137800,7 @@ type ClientWithResponsesInterface interface {
 	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
-	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+	// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 	// can still change, gets
@@ -136561,7 +137856,7 @@ type ClientWithResponsesInterface interface {
 	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
-	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+	// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 	// can still change, gets
@@ -137397,7 +138692,8 @@ type ClientWithResponsesInterface interface {
 	// can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
 	// `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
 	// grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
-	// unknown id, `404 not_found`.
+	// unknown id, `404 not_found`. A built-in client is offered its fixed scopes, whatever it asked
+	// for.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -137414,7 +138710,10 @@ type ClientWithResponsesInterface interface {
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
-	// (`400 validation_failed`).
+	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+	// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+	// offered (`400 validation_failed` names a missing one). It is refused with
+	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -137431,7 +138730,10 @@ type ClientWithResponsesInterface interface {
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
-	// (`400 validation_failed`).
+	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+	// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+	// offered (`400 validation_failed` names a missing one). It is refused with
+	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -139267,6 +140569,7 @@ type ClientWithResponsesInterface interface {
 	// The version of the running server build and whether anyone may sign up (`signup`), so a
 	// sign-in page can offer "Create an account" or say that the server is invite only. While
 	// analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
+	// `member_apps` tells Yuva's iOS and Android apps that they can sign in here.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -143354,6 +144657,61 @@ func (r SubscribeClientResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SubscribeClientResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetClientUnreadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClientUnread
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetClientUnreadResponse) GetJSON200() *ClientUnread {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetClientUnreadResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetClientUnreadResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetClientUnreadResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetClientUnreadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetClientUnreadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetClientUnreadResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -149324,6 +150682,344 @@ func (r ListAutomationRunsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListAutomationRunsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBroadcastAudiencesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SavedAudienceList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListBroadcastAudiencesResponse) GetJSON200() *SavedAudienceList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListBroadcastAudiencesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListBroadcastAudiencesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListBroadcastAudiencesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListBroadcastAudiencesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListBroadcastAudiencesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBroadcastAudiencesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBroadcastAudiencesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBroadcastAudiencesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateBroadcastAudienceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SavedAudience
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateBroadcastAudienceResponse) GetJSON201() *SavedAudience {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateBroadcastAudienceResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateBroadcastAudienceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateBroadcastAudienceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateBroadcastAudienceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateBroadcastAudienceResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateBroadcastAudienceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateBroadcastAudienceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateBroadcastAudienceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateBroadcastAudienceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteBroadcastAudienceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteBroadcastAudienceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteBroadcastAudienceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteBroadcastAudienceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteBroadcastAudienceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteBroadcastAudienceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteBroadcastAudienceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteBroadcastAudienceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetBroadcastAudienceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SavedAudience
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetBroadcastAudienceResponse) GetJSON200() *SavedAudience {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetBroadcastAudienceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetBroadcastAudienceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetBroadcastAudienceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetBroadcastAudienceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetBroadcastAudienceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBroadcastAudienceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetBroadcastAudienceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateBroadcastAudienceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SavedAudience
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateBroadcastAudienceResponse) GetJSON200() *SavedAudience {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateBroadcastAudienceResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateBroadcastAudienceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateBroadcastAudienceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateBroadcastAudienceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateBroadcastAudienceResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateBroadcastAudienceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateBroadcastAudienceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateBroadcastAudienceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateBroadcastAudienceResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -171379,6 +173075,116 @@ func (r VerifyMyAddressResponse) ContentType() string {
 	return ""
 }
 
+type ListMyAppsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MemberAppList
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListMyAppsResponse) GetJSON200() *MemberAppList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListMyAppsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListMyAppsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListMyAppsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMyAppsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMyAppsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMyAppsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeMyAppResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r RevokeMyAppResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r RevokeMyAppResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r RevokeMyAppResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeMyAppResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeMyAppResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeMyAppResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeMyAppResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteMyAvatarResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -184743,14 +186549,17 @@ func (c *ClientWithResponses) GetClientChannelWithResponse(ctx context.Context, 
 // title search (at most 200 characters, 30 a minute per address and channel). It answers
 // `404 roadmap_off` without a public board, whatever the channel's `discussions` setting.
 //
+// An `app` channel's key reads ideas only and needs no origin; without `kind=idea` it answers
+// `404 not_found`, since apps have no pages.
+//
 // Authors are shown by display name and initials only. Without `Authorization` the answer may
 // be cached for a minute (`Cache-Control: public, max-age=60`). With a reader token or a contact
 // session of this channel the caller's own threads still waiting for a member are included and
 // `mine`, `voted` and `following` are filled in; that answer is not cached (`private, no-store`).
 // An unknown or expired token answers `401`.
 //
-// Browsers must call from one of the channel's allowed origins (`403 origin_not_allowed`).
-// Rate limited per IP address (`429 rate_limited`). An `app` channel's key answers `404`.
+// For a `chat` channel, browsers must call from one of its allowed origins
+// (`403 origin_not_allowed`). Rate limited per IP address (`429 rate_limited`).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -184770,7 +186579,9 @@ func (c *ClientWithResponses) ListClientDiscussionsWithResponse(ctx context.Cont
 // replies: the accepted answer first, then oldest first; replies to replies carry
 // `parent_post_id`. Deleted posts that still have replies stay as `deleted: true` without a
 // body. Caching, authentication and errors as for the list; with a token the caller's own
-// pending posts (and their own pending thread) are included.
+// pending posts (and their own pending thread) are included. An `app` channel's key reads ideas
+// only; a page thread answers it `404`. An idea answers `404 roadmap_off` while its board is not
+// public.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -185015,15 +186826,15 @@ func (c *ClientWithResponses) CreatePageRatingWithResponse(ctx context.Context, 
 
 // GetClientRoadmapWithResponse The inbox's roadmap board
 //
-// The public roadmap board of the inbox of a `chat` channel, without a session: its name,
+// The public roadmap board of the inbox of a `chat` or `app` channel, without a session: its name,
 // description, public URL, whether and how readers may suggest ideas, and how many ideas sit in
 // each public stage (`closed` ideas are not listed publicly). Read the ideas with
 // `listClientDiscussions` and `kind=idea`. Nothing is created.
 //
-// Browsers must call from one of the channel's allowed origins (`403 origin_not_allowed`).
+// For a `chat` channel, browsers must call from one of its allowed origins
+// (`403 origin_not_allowed`); an `app` channel's key needs no origin.
 // `404 roadmap_off` when the inbox has no public board (also on a server with
-// `YUVA_ROADMAP=off`) and for an `app` channel's key. Rate limited per IP address
-// (`429 rate_limited`). Sent with `Cache-Control: public, max-age=60`.
+// `YUVA_ROADMAP=off`). Rate limited per IP address (`429 rate_limited`). Sent with `Cache-Control: public, max-age=60`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -186236,6 +188047,24 @@ func (c *ClientWithResponses) SubscribeClientWithResponse(ctx context.Context, l
 		return nil, err
 	}
 	return ParseSubscribeClientResponse(rsp)
+}
+
+// GetClientUnreadWithResponse Count the contact's unread conversations
+//
+// For a badge, in one request: how many of the contact's conversations in the session's inbox,
+// on any channel and of both kinds, have `unread` set in `GET /client/v1/conversations`.
+// Several unread replies in one conversation count once. Conversations in the trash are not
+// counted. Reading the number marks nothing read.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /client/v1/unread (the `GetClientUnread` operationId).
+func (c *ClientWithResponses) GetClientUnreadWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetClientUnreadResponse, error) {
+	rsp, err := c.GetClientUnread(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetClientUnreadResponse(rsp)
 }
 
 // GetHealthzWithResponse Liveness
@@ -188843,13 +190672,14 @@ func (c *ClientWithResponses) OrderAutomationRulesWithResponse(ctx context.Conte
 // evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 // conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 // conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-// customer text.
+// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+// what they would change; what makes a run fail (a required field, a held-back reply, a
+// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 //
 // The same access as creating a rule in that inbox: owners, admins and API keys not limited
-// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-// rate_limited`).
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+// (`429 rate_limited`).
 //
 // Scopes: `automations:read` and `conversations:read`.
 //
@@ -188873,13 +190703,14 @@ func (c *ClientWithResponses) PreviewAutomationRuleWithBodyWithResponse(ctx cont
 // evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 // conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 // conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-// customer text.
+// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+// what they would change; what makes a run fail (a required field, a held-back reply, a
+// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 //
 // The same access as creating a rule in that inbox: owners, admins and API keys not limited
-// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-// rate_limited`).
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+// (`429 rate_limited`).
 //
 // Scopes: `automations:read` and `conversations:read`.
 //
@@ -188994,6 +190825,136 @@ func (c *ClientWithResponses) ListAutomationRunsWithResponse(ctx context.Context
 	return ParseListAutomationRunsResponse(rsp)
 }
 
+// ListBroadcastAudiencesWithResponse List saved audiences
+//
+// The audiences saved for an inbox, by name; at most 100, without pages. A broadcast does not
+// link to one: to use it, send its `audience` as the `audience` of `POST` or
+// `PATCH /v1/broadcasts`. What it names may have been deleted since it was saved; the broadcast
+// then refuses it as it refuses any other audience.
+//
+// Owners, admins and API keys; an inbox the caller cannot see is `404 not_found`. Scope:
+// `broadcasts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/broadcast-audiences (the `ListBroadcastAudiences` operationId).
+func (c *ClientWithResponses) ListBroadcastAudiencesWithResponse(ctx context.Context, params *ListBroadcastAudiencesParams, reqEditors ...RequestEditorFn) (*ListBroadcastAudiencesResponse, error) {
+	rsp, err := c.ListBroadcastAudiences(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBroadcastAudiencesResponse(rsp)
+}
+
+// CreateBroadcastAudienceWithBodyWithResponse Save an audience
+//
+// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+// changing and deleting answer `403 broadcasts_disabled`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+func (c *ClientWithResponses) CreateBroadcastAudienceWithBodyWithResponse(ctx context.Context, params *CreateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBroadcastAudienceResponse, error) {
+	rsp, err := c.CreateBroadcastAudienceWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateBroadcastAudienceResponse(rsp)
+}
+
+// CreateBroadcastAudienceWithResponse Save an audience
+//
+// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+// changing and deleting answer `403 broadcasts_disabled`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+func (c *ClientWithResponses) CreateBroadcastAudienceWithResponse(ctx context.Context, params *CreateBroadcastAudienceParams, body CreateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateBroadcastAudienceResponse, error) {
+	rsp, err := c.CreateBroadcastAudience(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateBroadcastAudienceResponse(rsp)
+}
+
+// DeleteBroadcastAudienceWithResponse Delete a saved audience
+//
+// Broadcasts and triggered e-mails that took a copy of it stay as they are.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/broadcast-audiences/{audienceId} (the `DeleteBroadcastAudience` operationId).
+func (c *ClientWithResponses) DeleteBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *DeleteBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*DeleteBroadcastAudienceResponse, error) {
+	rsp, err := c.DeleteBroadcastAudience(ctx, audienceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteBroadcastAudienceResponse(rsp)
+}
+
+// GetBroadcastAudienceWithResponse A saved audience
+//
+// Owners, admins and API keys; one of an inbox the caller cannot see is `404 not_found`.
+// Scope: `broadcasts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/broadcast-audiences/{audienceId} (the `GetBroadcastAudience` operationId).
+func (c *ClientWithResponses) GetBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *GetBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*GetBroadcastAudienceResponse, error) {
+	rsp, err := c.GetBroadcastAudience(ctx, audienceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBroadcastAudienceResponse(rsp)
+}
+
+// UpdateBroadcastAudienceWithBodyWithResponse Change a saved audience
+//
+// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+// stay as they are. Errors as for saving one.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+func (c *ClientWithResponses) UpdateBroadcastAudienceWithBodyWithResponse(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateBroadcastAudienceResponse, error) {
+	rsp, err := c.UpdateBroadcastAudienceWithBody(ctx, audienceId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateBroadcastAudienceResponse(rsp)
+}
+
+// UpdateBroadcastAudienceWithResponse Change a saved audience
+//
+// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+// stay as they are. Errors as for saving one.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+func (c *ClientWithResponses) UpdateBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, body UpdateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateBroadcastAudienceResponse, error) {
+	rsp, err := c.UpdateBroadcastAudience(ctx, audienceId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateBroadcastAudienceResponse(rsp)
+}
+
 // ListBroadcastsWithResponse List broadcasts
 //
 // Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
@@ -189020,9 +190981,11 @@ func (c *ClientWithResponses) ListBroadcastsWithResponse(ctx context.Context, pa
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
+// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 // missing before it can be scheduled.
 //
 // `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -189052,9 +191015,11 @@ func (c *ClientWithResponses) CreateBroadcastWithBodyWithResponse(ctx context.Co
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
+// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 // missing before it can be scheduled.
 //
 // `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -189203,7 +191168,9 @@ func (c *ClientWithResponses) GetBroadcastWithResponse(ctx context.Context, broa
 // `409 invalid_state` once it finished); a change applies to the next mail, and
 // `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 // change under which the mail still to go out would take more than 365 days. Changing
-// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+// `timezone` never moves `scheduled_at`; once a one-off broadcast has started it cannot change until
+// its audience is complete (`409 invalid_state`), also while paused, since the audience's days are
+// counted in it. While the workspace's `broadcasts.require_signoff`
 // is on, a scheduled one-off broadcast that has not started keeps what was approved:
 // `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
 //
@@ -189213,13 +191180,14 @@ func (c *ClientWithResponses) GetBroadcastWithResponse(ctx context.Context, broa
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 // `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 // and `channel_id` never change after the draft, and other fields answer
 // `409 invalid_state`.
 //
 // `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 // shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+// `400 click_rule_invalid`: a `clicked` rule as for creating.
 //
 // `goal_id` changes in every state, alone or with the fields the state allows: it only
 // measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -189247,7 +191215,9 @@ func (c *ClientWithResponses) UpdateBroadcastWithBodyWithResponse(ctx context.Co
 // `409 invalid_state` once it finished); a change applies to the next mail, and
 // `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
 // change under which the mail still to go out would take more than 365 days. Changing
-// `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+// `timezone` never moves `scheduled_at`; once a one-off broadcast has started it cannot change until
+// its audience is complete (`409 invalid_state`), also while paused, since the audience's days are
+// counted in it. While the workspace's `broadcasts.require_signoff`
 // is on, a scheduled one-off broadcast that has not started keeps what was approved:
 // `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
 //
@@ -189257,13 +191227,14 @@ func (c *ClientWithResponses) UpdateBroadcastWithBodyWithResponse(ctx context.Co
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 // `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 // and `channel_id` never change after the draft, and other fields answer
 // `409 invalid_state`.
 //
 // `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 // shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+// `400 click_rule_invalid`: a `clicked` rule as for creating.
 //
 // `goal_id` changes in every state, alone or with the fields the state allows: it only
 // measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -189306,7 +191277,7 @@ func (c *ClientWithResponses) ListBroadcastActivityWithResponse(ctx context.Cont
 //
 // Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
 // of its lists (the address of the first list in the broadcast's order), matching every
-// condition and language, and the contacts left out by reason. `missing_merge_fields` counts,
+// condition, rule and language, and the contacts left out by reason. `missing_merge_fields` counts,
 // per merge field without a fallback, the recipients for whom it would be empty. Nothing is
 // stored; the audience is taken again when sending starts.
 //
@@ -189615,7 +191586,8 @@ func (c *ClientWithResponses) GetBroadcastReportWithResponse(ctx context.Context
 // while the workspace is suspended or keys may not schedule (`403`), `409 invalid_state`
 // when it is not paused, and `409 ses_tenant_blocked` while the review item `ses_tenant`
 // would block it (the inbox's Amazon SES tenant is paused, or its channel lost its tenant
-// isolation).
+// isolation). While its audience is not fully taken, the review item `audience_rules` must
+// not block either (`409 review_failed` with the item).
 //
 // A triggered e-mail becomes `active` again: the review runs again (`409 review_failed`
 // with the blocking `items`) and the design as saved now is frozen, so mail still queued
@@ -189652,7 +191624,9 @@ func (c *ClientWithResponses) ResumeBroadcastWithResponse(ctx context.Context, b
 // versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
 // worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
 // `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
-// which schedules the broadcast.
+// which schedules the broadcast. `audience_rules` (listed only when the audience has
+// `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
+// than 400 days ago, or a tag a `tag` rule names was deleted.
 //
 // Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 //
@@ -191290,8 +193264,9 @@ func (c *ClientWithResponses) ListContactImportsWithResponse(ctx context.Context
 // (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
 // the same file rules, limits and one import per workspace at a time (`409
 // import_running`). Rows are found by e-mail address: an address that belongs to a contact
-// counts as `existing` and only fills that contact's missing name, locale and attributes;
-// any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+// counts as `existing`, only fills that contact's missing name, locale and attributes and adds
+// the tags of a `tags` column; any other valid address creates a contact (`valid`, then
+// `added` and `created_contacts`).
 // Invalid, repeated and role addresses and domains that take no mail are refused as in a
 // list import; suppressed and opted-out addresses are not refused, since nothing is sent.
 // An `external_id` column is ignored: an external id belongs to an inbox and a contact
@@ -191473,7 +193448,8 @@ func (c *ClientWithResponses) CreateContactTagWithResponse(ctx context.Context, 
 // DeleteContactTagWithResponse Delete a contact tag
 //
 // Takes it off every contact, without a `contact.updated` for each, and out of every saved
-// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+// view's filters. Broadcast audiences whose rules name it keep it, and those broadcasts are not
+// sent until the rule changes (review item `audience_rules`). Recorded in the audit log as `contact_tag.deleted`.
 //
 // Owners, admins and API keys. Scope: `contacts:write`.
 //
@@ -192890,7 +194866,7 @@ func (c *ClientWithResponses) DeleteConversationsWithResponse(ctx context.Contex
 // anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 // sending emits `conversation.created` before `message.created`.
 //
-// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 // `POST /v1/messages/{id}/send` with `send_at` describes.
 //
 // `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -192991,7 +194967,7 @@ func (c *ClientWithResponses) ComposeMailWithBodyWithResponse(ctx context.Contex
 // anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 // sending emits `conversation.created` before `message.created`.
 //
-// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 // `POST /v1/messages/{id}/send` with `send_at` describes.
 //
 // `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -193741,7 +195717,7 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // draft is seen only by its author; one written with an API key by every member who sees the
 // conversation.
 //
-// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 // with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 // `POST /v1/messages/{id}/send`.
 //
@@ -193933,7 +195909,7 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // draft is seen only by its author; one written with an API key by every member who sees the
 // conversation.
 //
-// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 // with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 // `POST /v1/messages/{id}/send`.
 //
@@ -194251,7 +196227,7 @@ func (c *ClientWithResponses) RemoveConversationParticipantWithResponse(ctx cont
 //
 // Takes the calling member's pin away; unpinning a conversation that is not pinned changes
 // nothing. A `conversation.pin` event reaches the member's connections when a pin was
-// removed. Member sessions only.
+// removed. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -194268,7 +196244,7 @@ func (c *ClientWithResponses) UnpinConversationWithResponse(ctx context.Context,
 //
 // Pins the conversation to the top of the calling member's lists; nobody else sees it.
 // Pinning a pinned conversation keeps its `pinned_at`. A `conversation.pin` event reaches the
-// member's connections. Member sessions only.
+// member's connections. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -194287,7 +196263,7 @@ func (c *ClientWithResponses) PinConversationWithResponse(ctx context.Context, c
 // event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 // where it is. When it moves, a `conversation.read` event reaches the member's other
 // connections. Posting a message or note moves the author's cursor the same way. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -194306,7 +196282,7 @@ func (c *ClientWithResponses) MarkConversationReadWithBodyWithResponse(ctx conte
 // event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 // where it is. When it moves, a `conversation.read` event reaches the member's other
 // connections. Posting a message or note moves the author's cursor the same way. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -194438,7 +196414,7 @@ func (c *ClientWithResponses) SplitConversationWithResponse(ctx context.Context,
 // UnstarConversationWithResponse Remove a star
 //
 // Takes the calling member's star away; unstarring a conversation that is not starred
-// changes nothing. Events as for starring. Member sessions only.
+// changes nothing. Events as for starring. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -194456,7 +196432,7 @@ func (c *ClientWithResponses) UnstarConversationWithResponse(ctx context.Context
 // Stars the conversation for the calling member; nobody else sees it. Starring a starred
 // conversation changes nothing. The member's own connections get a `conversation.updated`
 // event with `starred` when it changes; nobody else does, and no webhook is sent. Member
-// sessions only (`403 member_session_required` for API keys and OAuth tokens).
+// sessions and member apps only (`403 member_session_required` for API keys and OAuth tokens).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -194542,7 +196518,7 @@ func (c *ClientWithResponses) SendConversationTranscriptWithResponse(ctx context
 // `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 // (not a note), at most every few seconds; clients stop showing the indicator after about
 // 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -194562,7 +196538,7 @@ func (c *ClientWithResponses) SetMemberTypingWithBodyWithResponse(ctx context.Co
 // `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 // (not a note), at most every few seconds; clients stop showing the indicator after about
 // 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -194580,7 +196556,7 @@ func (c *ClientWithResponses) SetMemberTypingWithResponse(ctx context.Context, c
 // Marks the conversation unread for the calling member, wherever their read cursor is: it is
 // `unread` in their lists until they read it again (`POST .../read`, or a message or note
 // of their own). Others are not affected. A `conversation.read` event with `unread: true`
-// reaches the member's connections. Member sessions only.
+// reaches the member's connections. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -198789,7 +200765,8 @@ func (c *ClientWithResponses) UpdateListImportWithResponse(ctx context.Context, 
 // A CSV file with one row per refused row of the file: `row` (the line the row starts on,
 // the header being line 1), `email` as written in the file and `reason`: `invalid_email`,
 // `no_mail_domain`, `role_address`, `duplicate`, `suppressed`, `opted_out` or `unsubscribed`.
-// Cells are quoted and formula-like values defused as in the consent export. Filled while
+// A row with `not_tagged` was imported, but its tags were left out: whoever started the import
+// does not see its contact. Cells are quoted and formula-like values defused as in the consent export. Filled while
 // the import runs; `404` once it is 7 days past its end.
 //
 // Scope: `lists:read`.
@@ -199404,7 +201381,8 @@ func (c *ClientWithResponses) DeleteMeWithResponse(ctx context.Context, body Del
 // GetMeWithResponse The signed-in person
 //
 // The person behind the session and the workspaces they belong to; for a session made through
-// single sign-on only the workspace that made it.
+// single sign-on, or a member app approved with one, only the workspace that made it. A member
+// app's token belongs to the membership its token response named (`member_id`).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -199477,7 +201455,7 @@ func (c *ClientWithResponses) UpdateMeWithResponse(ctx context.Context, body Upd
 //
 // The addresses the calling member added to send mail from, verified or waiting for their
 // code, oldest first. A verified address lists in `usable_channel_ids` the e-mail channels of
-// inboxes the member can see that may send from it. Member sessions only.
+// inboxes the member can see that may send from it. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -199608,6 +201586,46 @@ func (c *ClientWithResponses) VerifyMyAddressWithResponse(ctx context.Context, m
 	return ParseVerifyMyAddressResponse(rsp)
 }
 
+// ListMyAppsWithResponse List signed-in member apps
+//
+// The signed-in person's member apps in every workspace, most recently used first: Yuva's iOS and
+// Android apps and the clients the server's operator lists. Each sign-in on a device is its own
+// entry, at most 20 per member and workspace: the next one signs the least recently used out.
+// With a member session or a member app's token; `current` marks the app making this request.
+// A session or app made through single sign-on lists only its workspace. API keys and other
+// connected apps get `403 member_session_required`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/me/apps (the `ListMyApps` operationId).
+func (c *ClientWithResponses) ListMyAppsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyAppsResponse, error) {
+	rsp, err := c.ListMyApps(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMyAppsResponse(rsp)
+}
+
+// RevokeMyAppWithResponse Sign a member app out
+//
+// Signs one of the signed-in person's member apps out: its tokens stop working at once and its
+// live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
+// member session or a member app's token, which may sign itself out; an app the operator lists
+// signs out only itself (`403 member_session_required`). An app that is not the person's, is signed out already or, for a session or app made through single sign-on, is in
+// another workspace is `404 not_found`. API keys and other connected apps get
+// `403 member_session_required`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/me/apps/{grantId} (the `RevokeMyApp` operationId).
+func (c *ClientWithResponses) RevokeMyAppWithResponse(ctx context.Context, grantId GrantId, reqEditors ...RequestEditorFn) (*RevokeMyAppResponse, error) {
+	rsp, err := c.RevokeMyApp(ctx, grantId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeMyAppResponse(rsp)
+}
+
 // DeleteMyAvatarWithResponse Remove the signed-in person's avatar
 //
 // Removes the avatar and deletes its file; `204` also when there is none. A session made
@@ -199673,7 +201691,7 @@ func (c *ClientWithResponses) SetMyAvatarWithBodyWithResponse(ctx context.Contex
 // An item is read once the member reads its conversation past it (`POST
 // /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
 // Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
-// gets focus or a minute has passed. Member sessions only.
+// gets focus or a minute has passed. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -199691,7 +201709,7 @@ func (c *ClientWithResponses) ListFeedWithResponse(ctx context.Context, params *
 // The calling member's counts over the items `GET /v1/me/feed` would list without filters:
 // unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
 // items in `inbox` per event and per inbox (only events and inboxes with unread items are
-// listed). Member sessions only.
+// listed). Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -199711,7 +201729,7 @@ func (c *ClientWithResponses) GetFeedCountsWithResponse(ctx context.Context, par
 // snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 // back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 // `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -199731,7 +201749,7 @@ func (c *ClientWithResponses) MarkFeedDoneWithBodyWithResponse(ctx context.Conte
 // snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 // back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 // `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -199750,7 +201768,7 @@ func (c *ClientWithResponses) MarkFeedDoneWithResponse(ctx context.Context, para
 // conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 // Exactly one of the three. It changes the notifications only, not the conversations' read
 // cursors. Ids of items that are not the member's, or already read, are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -199769,7 +201787,7 @@ func (c *ClientWithResponses) MarkFeedReadWithBodyWithResponse(ctx context.Conte
 // conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 // Exactly one of the three. It changes the notifications only, not the conversations' read
 // cursors. Ids of items that are not the member's, or already read, are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -199792,7 +201810,7 @@ func (c *ClientWithResponses) MarkFeedReadWithResponse(ctx context.Context, para
 //
 // When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 // job checks every minute. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -199815,7 +201833,7 @@ func (c *ClientWithResponses) SnoozeFeedWithBodyWithResponse(ctx context.Context
 //
 // When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 // job checks every minute. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -199932,7 +201950,7 @@ func (c *ClientWithResponses) LeaveWorkspaceWithResponse(ctx context.Context, wo
 // of its text and its author), the conversation, and `seen`: whether the member has read the
 // conversation up to the note (`POST /v1/conversations/{id}/read`, or writing in it). The
 // page carries `unseen`, the number of unseen mentions over all pages, for a badge. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Realtime: a new mention arrives as `message.created` with `kind: note` and the member in
 // `mentions`; `conversation.read` changes `seen`; `conversation.moved` and
@@ -199954,7 +201972,7 @@ func (c *ClientWithResponses) ListMentionsWithResponse(ctx context.Context, para
 // Marks every mention `GET /v1/me/mentions` would list as unseen for the calling member as
 // seen, without opening the conversations. It records the mentions only: the read cursors
 // and "marked unread" flags of the conversations stay as they are, so messages around a
-// mention stay unread. Nothing is sent over realtime. Member sessions only.
+// mention stay unread. Nothing is sent over realtime. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -199974,7 +201992,7 @@ func (c *ClientWithResponses) MarkMentionsSeenWithResponse(ctx context.Context, 
 // Answers `404 not_found` when the note does not mention the member, was written by the
 // member, or is in a conversation the member cannot see or in another workspace.
 // Opening the conversation still marks its mentions seen through the read cursor. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -199989,7 +202007,7 @@ func (c *ClientWithResponses) MarkMentionSeenWithResponse(ctx context.Context, n
 
 // GetNotificationSettingsWithResponse Your notification settings
 //
-// The calling member's notification settings in the workspace. Member sessions only.
+// The calling member's notification settings in the workspace. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -200005,7 +202023,7 @@ func (c *ClientWithResponses) GetNotificationSettingsWithResponse(ctx context.Co
 // UpdateNotificationSettingsWithBodyWithResponse Change your notification settings
 //
 // Each event sent replaces that event's channels; events not sent keep theirs. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -200021,7 +202039,7 @@ func (c *ClientWithResponses) UpdateNotificationSettingsWithBodyWithResponse(ctx
 // UpdateNotificationSettingsWithResponse Change your notification settings
 //
 // Each event sent replaces that event's channels; events not sent keep theirs. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -200036,7 +202054,7 @@ func (c *ClientWithResponses) UpdateNotificationSettingsWithResponse(ctx context
 
 // DeleteInboxNotificationsWithResponse Remove your override for one inbox
 //
-// The inbox follows the workspace-wide settings again. Member sessions only.
+// The inbox follows the workspace-wide settings again. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -200052,7 +202070,7 @@ func (c *ClientWithResponses) DeleteInboxNotificationsWithResponse(ctx context.C
 // SetInboxNotificationsWithBodyWithResponse Override your notifications for one inbox
 //
 // Replaces the member's override for the inbox: the events sent here win over the
-// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -200068,7 +202086,7 @@ func (c *ClientWithResponses) SetInboxNotificationsWithBodyWithResponse(ctx cont
 // SetInboxNotificationsWithResponse Override your notifications for one inbox
 //
 // Replaces the member's override for the inbox: the events sent here win over the
-// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -200147,8 +202165,8 @@ func (c *ClientWithResponses) BeginPasskeyRegistrationWithResponse(ctx context.C
 
 // DeletePasskeyWithResponse Remove a passkey
 //
-// Removes the passkey and ends every other session of the signed-in person, as `DELETE
-// /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
+// Removes the passkey, ends every other session of the signed-in person and signs their member
+// apps out, as `DELETE /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
 // through single sign-on is refused with `403 sso_session_scope`.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -200342,8 +202360,10 @@ func (c *ClientWithResponses) SendReportSummaryWithResponse(ctx context.Context,
 // DeleteOtherSessionsWithResponse Sign out everywhere else
 //
 // Ends every session of the signed-in person except the one making this request, with their
-// push subscriptions and reader tokens; their live updates close within a minute. Needs a member
-// session: keys and tokens get `403 member_session_required`. Removing a passkey does the same.
+// push subscriptions and reader tokens, and signs their member apps out in every workspace
+// (`GET /v1/me/apps`); live updates close within a minute. Each workspace that loses an app
+// records one `oauth_grant.revoked`. Needs a member session: keys and tokens get
+// `403 member_session_required`. Removing a passkey does the same.
 // A session made through single sign-on is refused with `403 sso_session_scope`.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -200359,8 +202379,8 @@ func (c *ClientWithResponses) DeleteOtherSessionsWithResponse(ctx context.Contex
 
 // ListSessionsWithResponse List sign-in sessions
 //
-// The signed-in person's live sessions in the panel and the member apps, most recently seen
-// first. `current` marks the one making this request. Needs a member session: keys and tokens get
+// The signed-in person's live sessions in the panel, most recently seen first; `GET /v1/me/apps`
+// lists their signed-in member apps. `current` marks the one making this request. Needs a member session: keys and tokens get
 // `403 member_session_required`. A session made through single sign-on lists only itself.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -200397,7 +202417,7 @@ func (c *ClientWithResponses) DeleteSessionWithResponse(ctx context.Context, ses
 // ListMySignaturesWithResponse Your signatures
 //
 // The calling member's signature in every inbox they can see: their own, or the inbox's
-// default (`Inbox.signature`) when they have none, rendered for them. Member sessions only.
+// default (`Inbox.signature`) when they have none, rendered for them. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -200412,7 +202432,8 @@ func (c *ClientWithResponses) ListMySignaturesWithResponse(ctx context.Context, 
 
 // DeleteMySignatureWithResponse Remove your signature for one inbox
 //
-// The member signs with the inbox's default again. Member sessions only.
+// The member signs with the inbox's default again. Member sessions and member apps only, an app
+// with `messages:write`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -200428,7 +202449,8 @@ func (c *ClientWithResponses) DeleteMySignatureWithResponse(ctx context.Context,
 // SetMySignatureWithBodyWithResponse Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions only.
+// stored before keep the signature they were written with. Member sessions and member apps only,
+// an app with `messages:write`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -200444,7 +202466,8 @@ func (c *ClientWithResponses) SetMySignatureWithBodyWithResponse(ctx context.Con
 // SetMySignatureWithResponse Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions only.
+// stored before keep the signature they were written with. Member sessions and member apps only,
+// an app with `messages:write`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -200746,7 +202769,7 @@ func (c *ClientWithResponses) DeleteMessageWithResponse(ctx context.Context, mes
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 // once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 // a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
 // `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -200759,7 +202782,7 @@ func (c *ClientWithResponses) DeleteMessageWithResponse(ctx context.Context, mes
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
 //
-// Scope: `messages:write`.
+// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -200777,7 +202800,7 @@ func (c *ClientWithResponses) UpdateMessageWithBodyWithResponse(ctx context.Cont
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 // once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 // a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
 // `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -200790,7 +202813,7 @@ func (c *ClientWithResponses) UpdateMessageWithBodyWithResponse(ctx context.Cont
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
 //
-// Scope: `messages:write`.
+// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -200946,7 +202969,7 @@ func (c *ClientWithResponses) RetryMessageWithResponse(ctx context.Context, mess
 // scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 // another member's draft answers `404`.
 //
-// Member sessions only.
+// Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -200995,7 +203018,7 @@ func (c *ClientWithResponses) UnscheduleMessageWithResponse(ctx context.Context,
 // is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
-// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 // `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 // can still change, gets
@@ -201057,7 +203080,7 @@ func (c *ClientWithResponses) SendMessageWithBodyWithResponse(ctx context.Contex
 // is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
-// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 // `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 // can still change, gets
@@ -202127,7 +204150,8 @@ func (c *ClientWithResponses) RevokeOAuthGrantWithResponse(ctx context.Context, 
 // can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
 // `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
 // grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
-// unknown id, `404 not_found`.
+// unknown id, `404 not_found`. A built-in client is offered its fixed scopes, whatever it asked
+// for.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -202150,7 +204174,10 @@ func (c *ClientWithResponses) GetOAuthRequestWithResponse(ctx context.Context, o
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
-// (`400 validation_failed`).
+// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+// offered (`400 validation_failed` names a missing one). It is refused with
+// `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -202173,7 +204200,10 @@ func (c *ClientWithResponses) ApproveOAuthRequestWithBodyWithResponse(ctx contex
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
-// (`400 validation_failed`).
+// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+// A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+// offered (`400 validation_failed` names a missing one). It is refused with
+// `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -204729,6 +206759,7 @@ func (c *ClientWithResponses) GetUsageWithResponse(ctx context.Context, params *
 // The version of the running server build and whether anyone may sign up (`signup`), so a
 // sign-in page can offer "Create an account" or say that the server is invite only. While
 // analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
+// `member_apps` tells Yuva's iOS and Android apps that they can sign in here.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -208311,6 +210342,46 @@ func ParseSubscribeClientResponse(rsp *http.Response) (*SubscribeClientResponse,
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetClientUnreadResponse parses an HTTP response from a GetClientUnreadWithResponse call
+func ParseGetClientUnreadResponse(rsp *http.Response) (*GetClientUnreadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetClientUnreadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientUnread
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
 
 	}
 
@@ -213006,6 +215077,272 @@ func ParseListAutomationRunsResponse(rsp *http.Response) (*ListAutomationRunsRes
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBroadcastAudiencesResponse parses an HTTP response from a ListBroadcastAudiencesWithResponse call
+func ParseListBroadcastAudiencesResponse(rsp *http.Response) (*ListBroadcastAudiencesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBroadcastAudiencesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SavedAudienceList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateBroadcastAudienceResponse parses an HTTP response from a CreateBroadcastAudienceWithResponse call
+func ParseCreateBroadcastAudienceResponse(rsp *http.Response) (*CreateBroadcastAudienceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateBroadcastAudienceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SavedAudience
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteBroadcastAudienceResponse parses an HTTP response from a DeleteBroadcastAudienceWithResponse call
+func ParseDeleteBroadcastAudienceResponse(rsp *http.Response) (*DeleteBroadcastAudienceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteBroadcastAudienceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetBroadcastAudienceResponse parses an HTTP response from a GetBroadcastAudienceWithResponse call
+func ParseGetBroadcastAudienceResponse(rsp *http.Response) (*GetBroadcastAudienceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBroadcastAudienceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SavedAudience
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateBroadcastAudienceResponse parses an HTTP response from a UpdateBroadcastAudienceWithResponse call
+func ParseUpdateBroadcastAudienceResponse(rsp *http.Response) (*UpdateBroadcastAudienceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateBroadcastAudienceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SavedAudience
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	}
 
@@ -230522,6 +232859,89 @@ func ParseVerifyMyAddressResponse(rsp *http.Response) (*VerifyMyAddressResponse,
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListMyAppsResponse parses an HTTP response from a ListMyAppsWithResponse call
+func ParseListMyAppsResponse(rsp *http.Response) (*ListMyAppsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMyAppsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemberAppList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeMyAppResponse parses an HTTP response from a RevokeMyAppWithResponse call
+func ParseRevokeMyAppResponse(rsp *http.Response) (*RevokeMyAppResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeMyAppResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 

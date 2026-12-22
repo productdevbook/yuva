@@ -15,6 +15,7 @@ import (
 const (
 	maxContactTags       = 200
 	maxTagsPerContact    = 20
+	maxContactTagName    = 64
 	maxTagFilters        = 10
 	contactTagParam      = "tag_id"
 	contactTagsSeparator = ","
@@ -48,7 +49,7 @@ func (s *Server) CreateContactTag(ctx context.Context, req oas.CreateContactTagR
 	if err := requireManagerOrKey(p); err != nil {
 		return nil, err
 	}
-	name, err := trimmed(req.Body.Name, 1, 64, "name")
+	name, err := trimmed(req.Body.Name, 1, maxContactTagName, "name")
 	if err != nil {
 		return nil, err
 	}
@@ -92,7 +93,7 @@ func (s *Server) UpdateContactTag(ctx context.Context, req oas.UpdateContactTagR
 	}
 	arg := store.UpdateContactTagParams{WorkspaceID: p.workspaceID, ID: req.TagId}
 	if req.Body.Name != nil {
-		name, err := trimmed(*req.Body.Name, 1, 64, "name")
+		name, err := trimmed(*req.Body.Name, 1, maxContactTagName, "name")
 		if err != nil {
 			return nil, err
 		}
@@ -279,39 +280,51 @@ func (s *Server) tagContact(ctx context.Context, p principal, id uuid.UUID, add,
 		if err := lockContactTags(ctx, q, p.workspaceID, remove, "remove"); err != nil {
 			return err
 		}
-		rows, err := q.ListTagsOfContacts(ctx, store.ListTagsOfContactsParams{WorkspaceID: p.workspaceID, ContactIds: []uuid.UUID{id}})
-		if err != nil {
-			return err
-		}
-		has := make(map[uuid.UUID]bool, len(rows))
-		for _, r := range rows {
-			has[r.TagID] = true
-		}
-		missing := slices.DeleteFunc(slices.Clone(add), func(t uuid.UUID) bool { return has[t] })
-		gone := slices.DeleteFunc(slices.Clone(remove), func(t uuid.UUID) bool { return !has[t] })
-		if len(missing) == 0 && len(gone) == 0 {
-			return nil
-		}
-		if len(missing) > 0 && len(rows)+len(missing)-len(gone) > maxTagsPerContact {
-			return errTooManyOnContact
-		}
-		if err := q.RemoveTagsFromContact(ctx, store.RemoveTagsFromContactParams{WorkspaceID: p.workspaceID, ContactID: id, TagIds: gone}); err != nil {
-			return err
-		}
-		if err := q.AddTagsToContact(ctx, store.AddTagsToContactParams{WorkspaceID: p.workspaceID, ContactID: id, TagIds: missing}); err != nil {
-			return err
-		}
-		r, err := q.UpdateContact(ctx, store.UpdateContactParams{
-			WorkspaceID: p.workspaceID, ID: id, Name: cur.Name, Attributes: cur.Attributes, Blocked: cur.Blocked, Now: s.now(),
-		})
-		if err != nil {
-			return err
-		}
-		if _, err := s.contactBodyAndEvent(ctx, q, p, events, contactRow(r)); err != nil {
-			return err
-		}
-		changed = true
-		return nil
+		added, removed, err := s.changeContactTags(ctx, q, events, p, cur, add, remove)
+		changed = added || removed
+		return err
 	})
 	return changed && err == nil, err
+}
+
+// changeContactTags adds and removes tags of a contact the transaction has locked, and tells which
+// of the two changed anything; the caller holds the tags.
+func (s *Server) changeContactTags(ctx context.Context, q *store.Queries, events *eventBatch, p principal, cur store.LockContactRow, add, remove []uuid.UUID) (added, removed bool, err error) {
+	has, err := q.ListTagsOfContacts(ctx, store.ListTagsOfContactsParams{WorkspaceID: p.workspaceID, ContactIds: []uuid.UUID{cur.ID}})
+	if err != nil {
+		return false, false, err
+	}
+	missing, gone := contactTagChanges(has, add, remove)
+	if len(missing) == 0 && len(gone) == 0 {
+		return false, false, nil
+	}
+	if len(missing) > 0 && len(has)+len(missing)-len(gone) > maxTagsPerContact {
+		return false, false, errTooManyOnContact
+	}
+	if err := q.RemoveTagsFromContact(ctx, store.RemoveTagsFromContactParams{WorkspaceID: p.workspaceID, ContactID: cur.ID, TagIds: gone}); err != nil {
+		return false, false, err
+	}
+	if err := q.AddTagsToContact(ctx, store.AddTagsToContactParams{WorkspaceID: p.workspaceID, ContactID: cur.ID, TagIds: missing}); err != nil {
+		return false, false, err
+	}
+	r, err := q.UpdateContact(ctx, store.UpdateContactParams{
+		WorkspaceID: p.workspaceID, ID: cur.ID, Name: cur.Name, Attributes: cur.Attributes, Blocked: cur.Blocked, Now: s.now(),
+	})
+	if err != nil {
+		return false, false, err
+	}
+	if _, err := s.contactBodyAndEvent(ctx, q, p, events, contactRow(r)); err != nil {
+		return false, false, err
+	}
+	return len(missing) > 0, len(gone) > 0, nil
+}
+
+// contactTagChanges returns the tags of add the contact lacks and the tags of remove it has.
+func contactTagChanges(has []store.ListTagsOfContactsRow, add, remove []uuid.UUID) (missing, gone []uuid.UUID) {
+	carries := func(id uuid.UUID) bool {
+		return slices.ContainsFunc(has, func(r store.ListTagsOfContactsRow) bool { return r.TagID == id })
+	}
+	missing = slices.DeleteFunc(slices.Clone(add), carries)
+	gone = slices.DeleteFunc(slices.Clone(remove), func(id uuid.UUID) bool { return !carries(id) })
+	return missing, gone
 }

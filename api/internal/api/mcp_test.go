@@ -54,7 +54,8 @@ func (h *harness) oauthTokenVia(member *client, workspace, clientName, resource 
 	return h.oauthTokenApproving(member, workspace, clientName, resource, scopes, registeredURI, redirect, nil)
 }
 
-// oauthTokenApproving runs the flow with extra fields in the approval, such as drafts_only.
+// oauthTokenApproving runs the flow with extra fields in the approval, such as drafts_only. A member
+// app takes no such limit, so a limited grant of one is approved while the client is not yet listed.
 func (h *harness) oauthTokenApproving(member *client, workspace, clientName, resource string, scopes []string, registeredURI, redirect string, extra map[string]any) string {
 	h.t.Helper()
 	ip := h.client().ip
@@ -104,7 +105,13 @@ func (h *harness) oauthTokenApproving(member *client, workspace, clientName, res
 	}
 	approval := map[string]any{"workspace_id": workspace, "scopes": scopes}
 	maps.Copy(approval, extra)
+	if extra != nil {
+		h.firstParty.Delete(registered.ClientID)
+	}
 	approved := member.expect(http.StatusOK, "POST", "/v1/oauth/requests/"+consent.Query().Get("request")+"/approve", approval)
+	if resource == testOrigin {
+		h.firstParty.Store(registered.ClientID, true)
+	}
 	back, err := url.Parse(approved.str("redirect_url"))
 	if err != nil || back.Query().Get("code") == "" {
 		h.t.Fatalf("approve: %s", approved.raw)

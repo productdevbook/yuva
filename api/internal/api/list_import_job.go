@@ -5,8 +5,11 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"iter"
 	"log/slog"
+	"math"
 	"net"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -28,6 +31,8 @@ const (
 	importDNSWorkers   = 16
 	importAttempts     = 10
 	importAttrMaxRunes = 500
+	importMaxTagNames  = 10000
+	importTagSeparator = ";"
 
 	reasonInvalidEmail = "invalid_email"
 	reasonNoMailDomain = "no_mail_domain"
@@ -36,6 +41,7 @@ const (
 	reasonSuppressed   = "suppressed"
 	reasonOptedOut     = "opted_out"
 	reasonUnsubscribed = "unsubscribed"
+	reasonNotTagged    = "not_tagged"
 )
 
 var roleLocalParts = map[string]bool{"abuse": true, "postmaster": true, "noreply": true, "no-reply": true, "mailer-daemon": true}
@@ -43,6 +49,29 @@ var roleLocalParts = map[string]bool{"abuse": true, "postmaster": true, "noreply
 type ListImportArgs struct {
 	WorkspaceID uuid.UUID `json:"workspace_id"`
 	ImportID    uuid.UUID `json:"import_id"`
+	// StartedBy is who started the import: its tags go only on contacts they see.
+	StartedBy *importStarter `json:"started_by,omitempty"`
+}
+
+type importStarter struct {
+	KeyID    uuid.UUID `json:"key_id"`
+	GrantID  uuid.UUID `json:"grant_id"`
+	MemberID uuid.UUID `json:"member_id"`
+	Role     string    `json:"role,omitempty"`
+	Limited  bool      `json:"limited,omitempty"`
+}
+
+func importStarterOf(p principal) *importStarter {
+	return &importStarter{KeyID: p.keyID, GrantID: p.grantID, MemberID: p.memberID, Role: p.role, Limited: p.limited}
+}
+
+// starter sees no contact when the job does not name one.
+func (a ListImportArgs) starter() principal {
+	if a.StartedBy == nil {
+		return principal{workspaceID: a.WorkspaceID, limited: true}
+	}
+	by := *a.StartedBy
+	return principal{workspaceID: a.WorkspaceID, keyID: by.KeyID, grantID: by.GrantID, memberID: by.MemberID, role: by.Role, limited: by.Limited}
 }
 
 func (ListImportArgs) Kind() string { return "list_import" }
@@ -92,7 +121,7 @@ func (s *Server) RunListImport(ctx context.Context, a ListImportArgs, budget tim
 	case importValidating:
 		return s.validateListImport(ctx, imp, deadline)
 	case importImporting:
-		return s.importListImport(ctx, imp, deadline)
+		return s.importListImport(ctx, imp, a.starter(), deadline)
 	}
 	return true, nil
 }
@@ -229,6 +258,7 @@ type importRow struct {
 	name       string
 	locale     string
 	externalID string
+	tags       string
 	attrs      map[string]any
 	reason     string
 	existing   bool
@@ -261,6 +291,7 @@ func importRows(f csvimport.File, cols []oas.ListImportColumn, constants []oas.L
 	at := func(field oas.ListImportField) int { return importColumn(cols, field) }
 	emailCol, nameCol, firstCol, lastCol := at(oas.ListImportFieldEmail), at(oas.ListImportFieldName), at(oas.ListImportFieldFirstName), at(oas.ListImportFieldLastName)
 	localeCol, extCol := at(oas.ListImportFieldLocale), at(oas.ListImportFieldExternalId)
+	tagsCol := at(oas.ListImportFieldTags)
 	seen := make(map[string]bool, len(f.Rows))
 	out := make([]importRow, len(f.Rows))
 	for i, r := range f.Rows {
@@ -291,6 +322,7 @@ func importRows(f csvimport.File, cols []oas.ListImportColumn, constants []oas.L
 			if ext := cell(r.Fields, extCol); len([]rune(ext)) <= 200 {
 				row.externalID = ext
 			}
+			row.tags = cell(r.Fields, tagsCol)
 			for _, c := range cols {
 				if c.Field != oas.ListImportFieldAttribute || c.Attribute == nil {
 					continue
@@ -517,6 +549,7 @@ func (s *Server) validateListImport(ctx context.Context, imp store.ListImport, d
 			return false, s.st.SaveListImportDomains(ctx, store.SaveListImportDomainsParams{WorkspaceID: ws, ID: imp.ID, Domains: mustJSON(domains)})
 		}
 		rows = importRows(f, cols, nil, domains)
+		named := importTagNames(rows, importMaxTagNames)
 		for start := 0; start < len(rows); start += importBatch {
 			batch := make([]*importRow, 0, importBatch)
 			for i := start; i < min(start+importBatch, len(rows)); i++ {
@@ -530,6 +563,9 @@ func (s *Server) validateListImport(ctx context.Context, imp store.ListImport, d
 			if err != nil {
 				return false, err
 			}
+		}
+		if counts.UnknownTags, err = unknownImportTags(ctx, s.st.Queries, ws, named); err != nil {
+			return false, err
 		}
 		for _, r := range rows {
 			switch {
@@ -562,7 +598,7 @@ func (s *Server) validateListImport(ctx context.Context, imp store.ListImport, d
 }
 
 // importListImport adds the rows 1,000 per transaction from rows_done on, until deadline.
-func (s *Server) importListImport(ctx context.Context, imp store.ListImport, deadline time.Time) (bool, error) {
+func (s *Server) importListImport(ctx context.Context, imp store.ListImport, by principal, deadline time.Time) (bool, error) {
 	ws := imp.WorkspaceID
 	f, reason, err := s.importFile(ctx, imp)
 	if err != nil {
@@ -578,8 +614,9 @@ func (s *Server) importListImport(ctx context.Context, imp store.ListImport, dea
 	domains := map[string]bool{}
 	_ = json.Unmarshal(imp.Domains, &domains)
 	rows := importRows(f, cols, importConstants(imp.Constants), domains)
+	named := importTagNames(rows, importMaxTagNames)
 	if imp.ListID == nil {
-		return s.importContactRows(ctx, imp, rows, deadline)
+		return s.importContactRows(ctx, imp, by, rows, named, deadline)
 	}
 	list, err := s.st.GetMailingList(ctx, store.GetMailingListParams{WorkspaceID: ws, ID: *imp.ListID})
 	if store.IsNotFound(err) {
@@ -616,8 +653,13 @@ func (s *Server) importListImport(ctx context.Context, imp store.ListImport, dea
 			}
 			end := min(start+importBatch, len(rows))
 			counts := importCounts(cur.Counts)
-			if err := s.importBatch(ctx, q, events, list, cur, pr, rows[start:end], &counts); err != nil {
+			if err := s.importBatch(ctx, q, events, list, cur, by, pr, rows[start:end], &counts); err != nil {
 				return err
+			}
+			if end == len(rows) {
+				if counts.UnknownTags, err = unknownImportTags(ctx, q, ws, named); err != nil {
+					return err
+				}
 			}
 			cur, err = q.SaveListImportProgress(ctx, store.SaveListImportProgressParams{WorkspaceID: ws, ID: imp.ID, RowsDone: int32(end), Counts: mustJSON(counts), Now: s.now()})
 			return err
@@ -642,7 +684,7 @@ func (s *Server) importListImport(ctx context.Context, imp store.ListImport, dea
 	}
 }
 
-func (s *Server) importBatch(ctx context.Context, q *store.Queries, events *eventBatch, list store.MailingList, imp store.ListImport, pr consentProof, rows []importRow, counts *oas.ListImportCounts) error {
+func (s *Server) importBatch(ctx context.Context, q *store.Queries, events *eventBatch, list store.MailingList, imp store.ListImport, by principal, pr consentProof, rows []importRow, counts *oas.ListImportCounts) error {
 	ws := imp.WorkspaceID
 	batch := make([]*importRow, len(rows))
 	for i := range rows {
@@ -653,6 +695,10 @@ func (s *Server) importBatch(ctx context.Context, q *store.Queries, events *even
 		return err
 	}
 	fieldDefs, err := contactFieldDefs(ctx, q, ws)
+	if err != nil {
+		return err
+	}
+	tags, err := lockImportTags(ctx, q, ws, rows)
 	if err != nil {
 		return err
 	}
@@ -683,6 +729,7 @@ func (s *Server) importBatch(ctx context.Context, q *store.Queries, events *even
 		refused.emails = append(refused.emails, r.raw)
 		refused.reasons = append(refused.reasons, reason)
 	}
+	var untagged []*importRow
 	for _, r := range batch {
 		if r.reason != "" {
 			refuse(r, r.reason)
@@ -717,6 +764,14 @@ func (s *Server) importBatch(ctx context.Context, q *store.Queries, events *even
 			if err := s.fillContactAttributes(ctx, q, ws, contactID, r.attrs); err != nil {
 				return err
 			}
+		}
+		tagged, err := s.addImportedTags(ctx, q, by, contactID, created, tags, r.tags)
+		if err != nil {
+			return err
+		}
+		if !tagged {
+			counts.NotTagged++
+			untagged = append(untagged, r)
 		}
 		cur, err := q.LockSubscriptionByEmail(ctx, store.LockSubscriptionByEmailParams{WorkspaceID: ws, ListID: list.ID, Email: email})
 		if err != nil && !store.IsNotFound(err) {
@@ -765,10 +820,124 @@ func (s *Server) importBatch(ctx context.Context, q *store.Queries, events *even
 		}
 		counts.Added++
 	}
+	for _, r := range untagged {
+		if !slices.Contains(refused.rows, int32(r.line)) {
+			refused.rows = append(refused.rows, int32(r.line))
+			refused.emails = append(refused.emails, r.raw)
+			refused.reasons = append(refused.reasons, reasonNotTagged)
+		}
+	}
 	if len(refused.rows) == 0 {
 		return nil
 	}
 	return q.AddListImportErrors(ctx, store.AddListImportErrorsParams{WorkspaceID: ws, ImportID: imp.ID, Rows: refused.rows, Emails: refused.emails, Reasons: refused.reasons})
+}
+
+// eachImportTag yields the names in a cell of the tags column, cut past the length no tag can have.
+func eachImportTag(cell string) iter.Seq[string] {
+	return func(yield func(string) bool) {
+		for name := range strings.SplitSeq(cell, importTagSeparator) {
+			if name = strings.TrimSpace(name); name != "" && !yield(truncateRunes(name, maxContactTagName+1)) {
+				return
+			}
+		}
+	}
+}
+
+// importTagNames are the different names in the tags column, at most limit of them.
+func importTagNames(rows []importRow, limit int) []string {
+	seen := map[string]bool{}
+	names := []string{}
+	for _, r := range rows {
+		for name := range eachImportTag(r.tags) {
+			if seen[name] {
+				continue
+			}
+			if len(names) == limit {
+				return names
+			}
+			seen[name] = true
+			names = append(names, name)
+		}
+	}
+	return names
+}
+
+func unknownImportTags(ctx context.Context, q *store.Queries, ws uuid.UUID, names []string) (int64, error) {
+	if len(names) == 0 {
+		return 0, nil
+	}
+	return q.CountUnknownContactTags(ctx, store.CountUnknownContactTagsParams{WorkspaceID: ws, Names: names})
+}
+
+// lockImportTags finds the tags a batch names and holds them until it is written.
+func lockImportTags(ctx context.Context, q *store.Queries, ws uuid.UUID, rows []importRow) (map[string]uuid.UUID, error) {
+	names := importTagNames(rows, math.MaxInt)
+	if len(names) == 0 {
+		return nil, nil
+	}
+	found, err := q.LockContactTagsByName(ctx, store.LockContactTagsByNameParams{WorkspaceID: ws, Names: names})
+	if err != nil {
+		return nil, err
+	}
+	out := make(map[string]uuid.UUID, len(found))
+	for _, t := range found {
+		out[t.Name] = t.ID
+	}
+	return out, nil
+}
+
+// requireImportTags asks for what tagging a contact asks for when a column holds tags.
+func requireImportTags(p principal, cols []oas.ListImportColumn) error {
+	if importColumn(cols, oas.ListImportFieldTags) < 0 {
+		return nil
+	}
+	if err := requireScope(p, oas.ContactsWrite); err != nil {
+		e := errInsufficientScope(oas.ContactsWrite)
+		e.Detail = "adding the tags of a tags column needs the scope contacts:write; without it, skip the column"
+		return e
+	}
+	return nil
+}
+
+// addImportedTags adds the tags a cell names in its order, up to the contact's limit. It answers false,
+// with none added, for a contact that existed and that by does not see.
+func (s *Server) addImportedTags(ctx context.Context, q *store.Queries, by principal, contactID uuid.UUID, created bool, tags map[string]uuid.UUID, cell string) (bool, error) {
+	ws := by.workspaceID
+	var add []uuid.UUID
+	for name := range eachImportTag(cell) {
+		if id, ok := tags[name]; ok && !slices.Contains(add, id) {
+			add = append(add, id)
+		}
+	}
+	if len(add) == 0 {
+		return true, nil
+	}
+	c, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: contactID})
+	if err != nil {
+		return false, err
+	}
+	if !created {
+		if err := visibleContact(ctx, q, by, contactID); errors.Is(err, errContactGone) {
+			return false, nil
+		} else if err != nil {
+			return false, err
+		}
+	}
+	has, err := q.ListTagsOfContacts(ctx, store.ListTagsOfContactsParams{WorkspaceID: ws, ContactIds: []uuid.UUID{contactID}})
+	if err != nil {
+		return false, err
+	}
+	missing, _ := contactTagChanges(has, add, nil)
+	missing = missing[:min(len(missing), max(0, maxTagsPerContact-len(has)))]
+	if len(missing) == 0 {
+		return true, nil
+	}
+	if err := q.AddTagsToContact(ctx, store.AddTagsToContactParams{WorkspaceID: ws, ContactID: contactID, TagIds: missing}); err != nil {
+		return false, err
+	}
+	_, err = q.UpdateContact(ctx, store.UpdateContactParams{WorkspaceID: ws, ID: c.ID, Name: c.Name, Attributes: c.Attributes, Blocked: c.Blocked, Now: s.now()})
+	return err == nil, err
 }
 
 // fillContactAttributes adds the keys a contact does not have yet; an import never overwrites what

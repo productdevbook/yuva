@@ -717,6 +717,7 @@ type Broadcast struct {
 	ServiceConfirmedByKey *uuid.UUID
 	ServiceConfirmedAt    *time.Time
 	GoalID                *uuid.UUID
+	AudienceAt            *time.Time
 }
 
 type BroadcastActivity struct {
@@ -731,6 +732,16 @@ type BroadcastActivity struct {
 	Body        string
 	Detail      []byte
 	CreatedAt   time.Time
+}
+
+type BroadcastAudience struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Name        string
+	Audience    []byte
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
 }
 
 type BroadcastClick struct {
@@ -2436,6 +2447,8 @@ type OauthGrant struct {
 	SsoSettingsID *uuid.UUID
 	DraftsOnly    bool
 	InboxLimited  bool
+	PerDevice     bool
+	DeviceName    *string
 }
 
 type OauthGrantInbox struct {
@@ -2455,6 +2468,8 @@ type OauthRequest struct {
 	CreatedAt       time.Time
 	ExpiresAt       time.Time
 	RedirectUriSent bool
+	DeviceName      *string
+	WorkspaceHint   *uuid.UUID
 }
 
 type OauthToken struct {
@@ -2466,6 +2481,7 @@ type OauthToken struct {
 	CreatedAt   time.Time
 	ExpiresAt   time.Time
 	UsedAt      *time.Time
+	SuccessorID *uuid.UUID
 }
 
 type OperatorNotice struct {

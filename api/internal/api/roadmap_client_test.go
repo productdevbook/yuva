@@ -307,3 +307,191 @@ func TestIdeasAreNotPageThreads(t *testing.T) {
 		t.Fatalf("the reader account lists ideas as page threads: %v", got)
 	}
 }
+
+func (rt roadmapTeam) app(t *testing.T) appTeam {
+	t.Helper()
+	ch := rt.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+rt.chatInbox+"/channels", map[string]any{"kind": "app", "name": "iOS and Android", "app": map[string]any{"allow_anonymous": true}})
+	return appTeam{team: rt.team, appInbox: rt.chatInbox, secret: rt.secret, channel: ch.str("id"), key: ch.body["app"].(map[string]any)["public_key"].(string)}
+}
+
+func (at appTeam) anonymous(h *harness) contactSession {
+	h.t.Helper()
+	c := h.client()
+	r := c.expect(http.StatusCreated, "POST", "/client/v1/session", map[string]any{"channel_key": at.key})
+	c.bearer = r.str("token")
+	return contactSession{client: c, token: c.bearer, contactID: r.body["contact"].(map[string]any)["id"].(string), body: r.body}
+}
+
+func refusedAs(t *testing.T, c *client, status int, code, message, method, path string, body any) {
+	t.Helper()
+	r := c.do(method, path, body)
+	if r.status != status || r.str("code") != code || r.str("detail") != message {
+		t.Fatalf("%s %s: %d %s, want %d %s %q", method, path, r.status, r.raw, status, code, message)
+	}
+}
+
+func TestAppKeyReadsRoadmap(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	rt := newRoadmapTeam(t, h, true)
+	at := rt.app(t)
+	base := "/client/v1/channels/" + at.key
+	ideas, public := base+"/discussions?kind=idea", h.client()
+	dark, export := rt.idea(rt.owner, "Dark mode"), rt.idea(rt.owner, "Export to CSV")
+	rt.owner.expect(http.StatusOK, "POST", "/v1/discussions/"+export+"/stage", map[string]any{"stage": "planned"})
+
+	board := public.expect(http.StatusOK, "GET", base+"/roadmap", nil)
+	if st := board.body["stages"].(map[string]any); board.str("name") != "Acme roadmap" || st["ideas"] != float64(1) || st["planned"] != float64(1) || board.header.Get("Cache-Control") != "public, max-age=60" {
+		t.Fatalf("app board %s %v", board.raw, board.header)
+	}
+	list := public.expect(http.StatusOK, "GET", ideas, nil)
+	if len(items(list)) != 2 || list.header.Get("Cache-Control") != "public, max-age=60" {
+		t.Fatalf("app ideas %s %v", list.raw, list.header)
+	}
+	for query, want := range map[string]string{"&stage=planned": export, "&q=dark": dark} {
+		if got := items(public.expect(http.StatusOK, "GET", ideas+query, nil)); len(got) != 1 || got[0]["id"] != want {
+			t.Fatalf("%s: %v", query, got)
+		}
+	}
+	first := public.expect(http.StatusOK, "GET", ideas+"&sort=top&limit=1", nil)
+	second := public.expect(http.StatusOK, "GET", ideas+"&sort=top&limit=1&cursor="+url.QueryEscape(first.str("next_cursor")), nil)
+	if a, b := items(first), items(second); len(a) != 1 || len(b) != 1 || a[0]["id"] == b[0]["id"] || second.body["next_cursor"] != nil {
+		t.Fatalf("app idea pages %s %s", first.raw, second.raw)
+	}
+	one := public.expect(http.StatusOK, "GET", base+"/discussions/"+dark, nil)
+	if one.body["discussion"].(map[string]any)["title"] != "Dark mode" || one.header.Get("Cache-Control") != "public, max-age=60" {
+		t.Fatalf("app idea %s %v", one.raw, one.header)
+	}
+
+	user := at.session(h, "user-1")
+	mine := user.expect(http.StatusCreated, "POST", "/client/v1/discussions", map[string]any{"kind": "idea", "title": "Offline mode", "body": "On the train."})
+	if mine.str("state") != "published" {
+		t.Fatalf("an identified app user publishes at once: %s", mine.raw)
+	}
+	opening := one.body["discussion"].(map[string]any)["opening_post_id"].(string)
+	user.expect(http.StatusOK, "PUT", "/client/v1/discussion-posts/"+opening+"/vote", nil)
+	rt.owner.expect(http.StatusOK, "POST", "/v1/discussion-posts/"+mine.str("opening_post_id")+"/spam", nil)
+	waiting := user.expect(http.StatusCreated, "POST", "/client/v1/discussions", map[string]any{"kind": "idea", "title": "Widgets", "body": "On the home screen."})
+	reply := user.expect(http.StatusCreated, "POST", "/client/v1/discussions/"+dark+"/posts", map[string]any{"body": "At night, please."})
+	if waiting.str("state") != "pending" || reply.str("state") != "pending" {
+		t.Fatalf("posts of an author marked as spam: %s %s", waiting.raw, reply.raw)
+	}
+
+	own := user.expect(http.StatusOK, "GET", ideas, nil)
+	seen := map[any]map[string]any{}
+	for _, it := range items(own) {
+		seen[it["id"]] = it
+	}
+	if w := seen[waiting.str("id")]; w == nil || w["state"] != "pending" || w["mine"] != true || own.header.Get("Cache-Control") != "private, no-store" {
+		t.Fatalf("the author's list %s %v", own.raw, own.header)
+	}
+	if d := seen[dark]; d["voted"] != true || d["following"] != true || d["mine"] == true {
+		t.Fatalf("a voted idea %v", d)
+	}
+	detail := user.expect(http.StatusOK, "GET", base+"/discussions/"+dark, nil)
+	if !strings.Contains(string(detail.raw), reply.str("id")) || detail.header.Get("Cache-Control") != "private, no-store" {
+		t.Fatalf("the author's waiting reply %s %v", detail.raw, detail.header)
+	}
+	user.expect(http.StatusOK, "GET", base+"/discussions/"+waiting.str("id"), nil)
+
+	for who, c := range map[string]*client{"no session": public, "another user": at.session(h, "user-2").client} {
+		if got := items(c.expect(http.StatusOK, "GET", ideas, nil)); len(got) != 2 {
+			t.Fatalf("%s sees %v", who, got)
+		}
+		if d := c.expect(http.StatusOK, "GET", base+"/discussions/"+dark, nil); strings.Contains(string(d.raw), reply.str("id")) {
+			t.Fatalf("%s sees a waiting reply: %s", who, d.raw)
+		}
+		refusedAs(t, c, http.StatusNotFound, "not_found", "no such discussion", "GET", base+"/discussions/"+waiting.str("id"), nil)
+	}
+	refusedAs(t, user.client, http.StatusNotFound, "not_found", "no such discussion", "POST", "/client/v1/discussions/"+rt.board+"/posts", map[string]any{"body": "x"})
+
+	bad := h.client()
+	bad.bearer = "yuva_cs_nope"
+	bad.expectProblem(http.StatusUnauthorized, "unauthenticated", "GET", ideas, nil)
+	site := rt.member(h, "user-3")
+	site.expectProblem(http.StatusUnauthorized, "unauthenticated", "GET", ideas, nil)
+	user.origin = rt.origin
+	user.expectProblem(http.StatusUnauthorized, "unauthenticated", "GET", rt.ideasPath(""), nil)
+}
+
+func TestAppKeyHasNoPageThreads(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	rt := newRoadmapTeam(t, h, true)
+	at := rt.app(t)
+	page := rt.origin + "/guide/install"
+	thread := rt.owner.expect(http.StatusCreated, "POST", "/v1/discussions", map[string]any{"channel_id": rt.channel, "page_url": page, "title": "A page thread", "body": "x"}).str("id")
+	base := "/client/v1/channels/" + at.key
+	const noKey = "no chat or app channel has this key"
+	for who, c := range map[string]*client{"no session": h.client(), "a user": at.session(h, "user-1").client} {
+		t.Log(who)
+		refusedAs(t, c, http.StatusNotFound, "not_found", noKey, "GET", base+"/discussions", nil)
+		refusedAs(t, c, http.StatusNotFound, "not_found", noKey, "GET", base+"/discussions?page="+url.QueryEscape(page), nil)
+		refusedAs(t, c, http.StatusNotFound, "not_found", noKey, "GET", base+"/discussions?kind=page&page="+url.QueryEscape(page), nil)
+		refusedAs(t, c, http.StatusNotFound, "not_found", "no such discussion", "GET", base+"/discussions/"+thread, nil)
+		refusedAs(t, c, http.StatusNotFound, "not_found", "no such discussion", "GET", base+"/discussions/"+rt.board, nil)
+	}
+	refusedAs(t, h.client(), http.StatusNotFound, "not_found", noKey, "POST", base+"/page-ratings", map[string]any{"page": page, "rating": "up"})
+	refusedAs(t, h.client(), http.StatusNotFound, "not_found", noKey, "GET", "/client/v1/channels/yuva_pk_nope/roadmap", nil)
+	ada := newReader(h, rt.chatTeam, "Ada")
+	ada.expectProblem(http.StatusNotFound, "not_found", "POST", "/v1/account/reader-tokens", map[string]any{"channel_key": at.key, "origin": rt.origin})
+}
+
+func TestAnonymousAppSessionOnlyReadsRoadmap(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	rt := newRoadmapTeam(t, h, true)
+	at := rt.app(t)
+	idea := rt.idea(rt.owner, "Dark mode")
+	anon := at.anonymous(h)
+	one := anon.expect(http.StatusOK, "GET", "/client/v1/channels/"+at.key+"/discussions/"+idea, nil)
+	if one.header.Get("Cache-Control") != "private, no-store" {
+		t.Fatalf("an answer to a session %v", one.header)
+	}
+	opening := one.body["discussion"].(map[string]any)["opening_post_id"].(string)
+	const signIn = "sign in to write in discussions"
+	refusedAs(t, anon.client, http.StatusForbidden, "sign_in_required", signIn, "POST", "/client/v1/discussions", map[string]any{"kind": "idea", "title": "Export to CSV", "body": "x"})
+	refusedAs(t, anon.client, http.StatusForbidden, "sign_in_required", signIn, "POST", "/client/v1/discussions/"+idea+"/posts", map[string]any{"body": "x"})
+	refusedAs(t, anon.client, http.StatusForbidden, "sign_in_required", signIn, "PUT", "/client/v1/discussion-posts/"+opening+"/vote", nil)
+	refusedAs(t, anon.client, http.StatusForbidden, "sign_in_required", signIn, "DELETE", "/client/v1/discussion-posts/"+opening+"/vote", nil)
+	if n := h.count("SELECT count(*) FROM discussions WHERE workspace_id = $1", rt.ws) + h.count("SELECT vote_count FROM discussions WHERE id = $1", idea); n != 1 {
+		t.Fatalf("a refused write left something: %d", n)
+	}
+}
+
+func TestAppKeyWithoutPublicBoard(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	rt := newRoadmapTeam(t, h, false)
+	at := rt.app(t)
+	idea := rt.idea(rt.owner, "Dark mode")
+	const none = "this inbox has no public roadmap board"
+	refused := func(key, idea string, c *client) {
+		t.Helper()
+		base := "/client/v1/channels/" + key
+		refusedAs(t, c, http.StatusNotFound, "roadmap_off", none, "GET", base+"/roadmap", nil)
+		refusedAs(t, c, http.StatusNotFound, "roadmap_off", none, "GET", base+"/discussions?kind=idea", nil)
+		if idea != "" {
+			refusedAs(t, c, http.StatusNotFound, "roadmap_off", none, "GET", base+"/discussions/"+idea, nil)
+		}
+	}
+	refused(at.key, idea, h.client())
+
+	rt.owner.expect(http.StatusOK, "PATCH", "/v1/roadmap-boards/"+rt.board, map[string]any{"public": true})
+	h.client().expect(http.StatusOK, "GET", "/client/v1/channels/"+at.key+"/discussions/"+idea, nil)
+	in := rt.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Second app", "slug": "second", "mode": "async"})
+	second := rt.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+in.body["inbox"].(map[string]any)["id"].(string)+"/channels", map[string]any{"kind": "app", "name": "Second"}).body["app"].(map[string]any)["public_key"].(string)
+	for _, key := range []string{second, newAppTeam(t, h, false).key} {
+		refused(key, "", h.client())
+		refusedAs(t, h.client(), http.StatusNotFound, "not_found", "no such discussion", "GET", "/client/v1/channels/"+key+"/discussions/"+idea, nil)
+	}
+	other := newRoadmapTeam(t, h, true)
+	otherApp := other.app(t)
+	refusedAs(t, h.client(), http.StatusNotFound, "not_found", "no such discussion", "GET", "/client/v1/channels/"+otherApp.key+"/discussions/"+idea, nil)
+	if got := items(h.client().expect(http.StatusOK, "GET", "/client/v1/channels/"+otherApp.key+"/discussions?kind=idea", nil)); len(got) != 0 {
+		t.Fatalf("another workspace's ideas: %v", got)
+	}
+
+	off := newHarnessWith(t, func(d *api.Deps) { d.Roadmap = api.RoadmapSettings{Off: true} })
+	refused(newAppTeam(t, off, false).key, "", off.client())
+}

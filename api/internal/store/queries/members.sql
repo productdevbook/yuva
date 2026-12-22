@@ -81,7 +81,8 @@ WHERE m.workspace_id = @workspace_id AND m.id = ANY(@ids::uuid[]);
 
 -- name: ListPersonMembers :many
 SELECT m.workspace_id, m.id FROM members m JOIN workspaces w ON w.id = m.workspace_id
-WHERE m.person_id = $1 AND w.deleted_at IS NULL;
+WHERE m.person_id = $1 AND w.deleted_at IS NULL
+ORDER BY m.workspace_id;
 
 -- The figures of GET /v1/me's memberships, read across the person's own members rows.
 -- name: MembershipMemberCounts :many

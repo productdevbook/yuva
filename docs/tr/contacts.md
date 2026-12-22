@@ -106,6 +106,14 @@ hiçbir şey gönderilmez. `external_id` sütunu yok sayılır; harici kimlik bi
 1.000 olarak yazılır; satır başına `contact.updated` olayı ya da webhook ve [tetiklenen e-posta](broadcasts.md#8-tetiklenen-e-postalar)
 yoktur; ilerlemeyi görmek için içe aktarmayı sorgulayın.
 
+`tags` sütunu, burada ve [abone içe aktarırken](importing.md), `;` ile ayrılmış [etiket](#9-etiketler) adları taşır,
+örneğin `vip; partner`. Büyük küçük harf fark etmez. Yeni ve var olan kişiler bu etiketleri alır, kendi etiketleri de kalır;
+boş bir hücre hiçbir etiketi kaldırmaz. Yalnızca var olan etiketler eklenir: hiçbir etikete ait olmayan bir ad yok sayılır
+ve `counts.unknown_tags` bunların kaç farklı ad olduğunu söyler. Eksik etiketleri içe aktarmayı başlatmadan önce
+oluşturursanız onlar da eklenir. Bir kişide en çok 20 etiket olur; bu sayıya ulaşınca satırdaki diğer etiketler dışarıda
+kalır. İçe aktaran anahtarın erişmediği gelen kutularındaki var olan bir kişi, doğrudan etiketlerken olduğu gibi etiket almaz:
+`counts.not_tagged` bu satırları sayar ve reddedilen satırların dosyası onları `not_tagged` olarak listeler. `mapping` içinde sütunun `field` değeri `tags` olur.
+
 ## 6. Tek bir özniteliği değiştirme
 
 `attributes` ile `PATCH /v1/contacts/{contactId}` özniteliklerin hepsini değiştirir. Bazılarını değiştirip kalanını,
@@ -241,5 +249,8 @@ Yanıtta kaç kişinin değiştiğini veren `changed` ve `contact_id`, `code` il
 görmediğiniz bir kişi için `not_found`, 20 etiketi aşacak bir kişi için `limit_reached`. Diğerleri yazılır. Var olmayan
 bir etiketi ya da aynı etiketi hem `add` hem `remove` içinde vermek `400 validation_failed` döner ve hiçbir şeyi değiştirmez.
 
-Etiketleri değişen her kişi `contact.updated` gönderir; bir etiketi silmek göndermez. İki kişiyi birleştirmek, 20'yi aşsa
+[Otomasyon kuralları](automation.md#4-eylemler) ve [içe aktarmalar](#5-kişi-içe-aktarma) da kişileri etiketleyebilir. Silinmiş
+bir etiketi anan kural değiştirilmez ve çalıştırmaları başarısız olur.
+
+Etiketleri değişen her kişi, içe aktarma dışında, `contact.updated` gönderir; bir etiketi silmek göndermez. İki kişiyi birleştirmek, 20'yi aşsa
 da ikisinin etiketlerini korur. Asistanlar [MCP](mcp.md) üzerinden `list_contact_tags` ve `tag_contacts` kullanır.

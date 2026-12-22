@@ -50,7 +50,8 @@ Press "Upload and check". The file is read and every address checked, and nothin
 Yuva guesses what each column holds from its header. Check it: exactly one column is the e-mail
 address; the others can be the name (or first and last name), language, an external id, an attribute
 you name (letters, digits, dots, dashes and underscores, up to 64), or skipped. Attributes only fill
-keys a contact does not have yet, so an import never overwrites what you already know. An attribute named like a contact [custom field](custom-fields.md) is read as the field's type, and left out when the value does not fit. Change a column
+keys a contact does not have yet, so an import never overwrites what you already know. An attribute named like a contact [custom field](custom-fields.md) is read as the field's type, and left out when the value does not fit. A column of
+[people tags](contacts.md#5-import-contacts), names separated by `;`, adds your existing tags and removes none. Change a column
 and press "Check again with these columns".
 
 **Constant attributes.** To give everyone in the file the same attribute, such as `source` = `webinar-2026`, add up
@@ -105,6 +106,7 @@ started is cancelled after 7 days.
 | `suppressed` | Bounced or reported as spam before. |
 | `opted_out` | Unsubscribed from everything or asked to be forgotten. |
 | `unsubscribed` | Unsubscribed from this list. |
+| `not_tagged` | The row was imported, but its tags were left out: whoever started the import does not see the contact. |
 
 A file that is not text answers `415 not_csv`, one over the size limit `413 file_too_large`. A file
 over the row limit fails and nothing is added.
@@ -113,7 +115,8 @@ over the row limit fails and nothing is added.
 
 For a few people at a time, or sign-ups as they happen, use
 [`POST /v1/lists/{listId}/subscriptions`](lists.md#5-add-subscribers-from-your-backend). For a file,
-the import has the same steps over the API. The key needs `lists:write`.
+the import has the same steps over the API. The key needs `lists:write`,
+and `contacts:write` too when a column holds [tags](contacts.md#9-tags).
 
 ```sh
 curl -X POST https://support.example.com/v1/lists/LIST-ID/imports \

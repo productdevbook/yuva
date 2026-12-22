@@ -48,7 +48,7 @@ gelen kutusunda gönderebilen bir e-posta kanalı gerekir.
 Yuva her sütunda ne olduğunu başlığından tahmin eder. Denetleyin: tam olarak bir sütun e-posta adresi olmalı;
 diğerleri ad (ya da ad ve soyad), dil, dış kimlik, adlandırdığınız bir özellik (harf, rakam, nokta, tire ve
 alt çizgi; en fazla 64 karakter) olabilir ya da atlanır. Özellikler yalnızca kişide henüz olmayan anahtarları
-doldurur; yani içe aktarma, bildiğiniz bir şeyin üzerine yazmaz. Bir kişi [özel alanıyla](custom-fields.md) aynı adı taşıyan özellik alanın türüne göre okunur, değer uymuyorsa dışarıda bırakılır. Bir sütunu değiştirin ve "Bu sütunlarla yeniden
+doldurur; yani içe aktarma, bildiğiniz bir şeyin üzerine yazmaz. Bir kişi [özel alanıyla](custom-fields.md) aynı adı taşıyan özellik alanın türüne göre okunur, değer uymuyorsa dışarıda bırakılır. `;` ile ayrılmış adlardan oluşan bir [kişi etiketleri](contacts.md#5-kişi-içe-aktarma) sütunu var olan etiketlerinizi ekler, hiçbirini kaldırmaz. Bir sütunu değiştirin ve "Bu sütunlarla yeniden
 denetle"ye basın.
 
 **Sabit öznitelikler.** Dosyadaki herkese aynı özniteliği, örneğin `source` = `webinar-2026`, vermek için sabit değerli en fazla 10 öznitelik
@@ -103,6 +103,7 @@ iptal edilir.
 | `suppressed` | Daha önce geri döndü ya da spam olarak bildirildi. |
 | `opted_out` | Her şeyden ayrıldı ya da silinmeyi istedi. |
 | `unsubscribed` | Bu listeden ayrıldı. |
+| `not_tagged` | Satır içe aktarıldı ama etiketleri dışarıda kaldı: içe aktarmayı başlatan kişiyi görmüyor. |
 
 Metin olmayan bir dosya `415 not_csv`, boyut sınırını aşan `413 file_too_large` yanıtı alır. Satır sınırını
 aşan dosya başarısız olur ve hiçbir şey eklenmez.
@@ -111,7 +112,8 @@ aşan dosya başarısız olur ve hiçbir şey eklenmez.
 
 Bir seferde birkaç kişi ya da kayıt olurken eklenenler için
 [`POST /v1/lists/{listId}/subscriptions`](lists.md#5-arka-uçtan-abone-ekleyin) kullanın. Bir dosya için içe
-aktarmanın aynı adımları API ile de vardır. Anahtarın `lists:write` kapsamı olmalıdır.
+aktarmanın aynı adımları API ile de vardır. Anahtarın `lists:write` kapsamı olmalıdır;
+bir sütun [etiket](contacts.md#9-etiketler) taşıyorsa `contacts:write` da gerekir.
 
 ```sh
 curl -X POST https://support.example.com/v1/lists/LIST-ID/imports \

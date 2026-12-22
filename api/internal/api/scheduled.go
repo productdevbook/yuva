@@ -26,7 +26,7 @@ const (
 
 var (
 	errInvalidSendAt     = problem(http.StatusBadRequest, "invalid_send_at", "send_at must be at least 1 minute and at most 366 days ahead")
-	errSendAtNeedsMember = errValidation("send_at needs a member session")
+	errSendAtNeedsMember = errValidation("send_at needs a member session or a member app")
 	errScheduleNotOwn    = errValidation("only your own draft can be scheduled")
 	errScheduleStale     = errors.New("the scheduled send was moved, cancelled or done")
 )
@@ -38,7 +38,7 @@ type scheduledSendCtx int
 const scheduledSendKey scheduledSendCtx = 0
 
 func (s *Server) checkSendAt(p principal, at time.Time) (time.Time, error) {
-	if p.scoped() || p.memberRef() == nil {
+	if (p.scoped() && !p.memberApp()) || p.memberRef() == nil {
 		return time.Time{}, errSendAtNeedsMember
 	}
 	now := s.now()

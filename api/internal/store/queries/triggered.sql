@@ -15,9 +15,9 @@ SELECT EXISTS (
 SELECT b.id, b.delay_minutes::integer AS delay_minutes FROM broadcasts b
 WHERE b.workspace_id = @workspace_id AND b.kind = 'triggered' AND b.state IN ('active', 'paused')
   AND b.trigger ->> 'event' = 'attribute_changed'
-  AND broadcast_audience_matches(@attributes::jsonb, NULL, jsonb_build_array(b.trigger -> 'condition'), '{}'::text[])
+  AND broadcast_audience_matches_at(@attributes::jsonb, NULL, jsonb_build_array(b.trigger -> 'condition'), '{}'::text[], b.timezone, @now::timestamptz, @now::timestamptz)
   AND (sqlc.narg(previous)::jsonb IS NULL
-       OR NOT broadcast_audience_matches(sqlc.narg(previous)::jsonb, NULL, jsonb_build_array(b.trigger -> 'condition'), '{}'::text[]))
+       OR NOT broadcast_audience_matches_at(sqlc.narg(previous)::jsonb, NULL, jsonb_build_array(b.trigger -> 'condition'), '{}'::text[], b.timezone, @now::timestamptz, @now::timestamptz))
   AND (b.inbox_id = ANY(@via_inboxes::uuid[])
        OR EXISTS (SELECT 1 FROM contact_external_ids x
                   WHERE x.workspace_id = b.workspace_id AND x.inbox_id = b.inbox_id AND x.contact_id = @contact_id)
@@ -84,14 +84,17 @@ ORDER BY triggered_at, contact_id
 LIMIT @lim
 FOR UPDATE SKIP LOCKED;
 
+-- due_ats holds each contact's due time, in the order of contact_ids.
 -- name: TriggeredCandidates :many
 SELECT c.id AS contact_id, c.name, c.attributes, c.blocked, c.locale,
        coalesce((SELECT e.email FROM contact_emails e WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id
                  ORDER BY e.position LIMIT 1), '')::text AS email,
        EXISTS (SELECT 1 FROM inbox_mail_optouts o WHERE o.workspace_id = c.workspace_id AND o.inbox_id = @inbox_id AND o.contact_id = c.id)::bool AS stopped,
        coalesce(sub.list_id, '00000000-0000-0000-0000-000000000000'::uuid)::uuid AS list_id, coalesce(sub.email, '')::text AS list_email,
-       broadcast_audience_matches(c.attributes, c.locale, @conditions::jsonb, @locales::text[])::bool AS matches
+       (broadcast_audience_matches_at(c.attributes, c.locale, @conditions::jsonb, @locales::text[], @timezone::text, due.at, @now::timestamptz)
+        AND broadcast_rules_match(c.workspace_id, c.id, c.created_at, c.last_active_at, @rules::jsonb, @timezone::text, due.at, @now::timestamptz))::bool AS matches
 FROM contacts c
+CROSS JOIN LATERAL (SELECT (@due_ats::timestamptz[])[array_position(@contact_ids::uuid[], c.id)] AS at) due
 LEFT JOIN LATERAL (
     SELECT s.list_id, s.email FROM list_subscriptions s
     WHERE s.workspace_id = c.workspace_id AND s.contact_id = c.id AND s.list_id = ANY(@list_ids::uuid[]) AND s.state = 'subscribed'

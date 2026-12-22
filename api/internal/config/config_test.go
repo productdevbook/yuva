@@ -186,6 +186,17 @@ func TestAIMaxDocuments(t *testing.T) {
 	}
 }
 
+func TestMemberAppsAreOffByDefault(t *testing.T) {
+	t.Setenv("YUVA_PUBLIC_URL", "http://localhost:8809")
+	t.Setenv("YUVA_MASTER_KEY", devSecrets["YUVA_MASTER_KEY"])
+	for value, want := range map[string]bool{"": false, "off": false, "on": true} {
+		t.Setenv("YUVA_MEMBER_APPS", value)
+		if c, err := Load("test"); err != nil || c.MemberApps != want {
+			t.Errorf("YUVA_MEMBER_APPS=%q: %v, %v", value, c.MemberApps, err)
+		}
+	}
+}
+
 func TestAIStubNeedsClosedSignup(t *testing.T) {
 	t.Setenv("YUVA_PUBLIC_URL", "http://localhost:8809")
 	t.Setenv("YUVA_MASTER_KEY", devSecrets["YUVA_MASTER_KEY"])

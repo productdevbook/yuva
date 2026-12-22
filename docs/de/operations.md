@@ -123,6 +123,11 @@ Migrationen laufen beim Start; der Server ist bereit, wenn `/readyz` mit `200` a
 während des Updates nur einen Serverprozess laufen. Um zurückzugehen, spielen Sie das Backup aus
 Schritt 2 wieder ein.
 
+Wenn Sie den Server anders betreiben, stoppen Sie den alten, bevor Sie diese Version starten. Ein älterer
+Server, der nach den Migrationen noch läuft, antwortet mit `500`, wenn ein Mitglied einen Assistenten oder
+eine App über OAuth freigibt, bis es das auf der neuen Version erneut versucht. Broadcasts und ausgelöste
+E-Mails mit Aktivitätsregeln sendet er an niemanden.
+
 ## Backups
 
 Ein vollständiges Backup hat drei Teile: die Datenbank, die Anhänge und den Master-Key.

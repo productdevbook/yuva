@@ -28,6 +28,9 @@ func (c *client) putAvatar(data []byte) response {
 	req, _ := http.NewRequest("PUT", c.h.url+"/v1/me/avatar", &buf)
 	req.Header.Set("Content-Type", w.FormDataContentType())
 	req.Header.Set("X-Forwarded-For", c.ip)
+	if c.bearer != "" {
+		req.Header.Set("Authorization", "Bearer "+c.bearer)
+	}
 	res, err := c.http.Do(req)
 	if err != nil {
 		c.h.t.Fatal(err)

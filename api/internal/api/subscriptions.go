@@ -215,8 +215,8 @@ func principalProof(p principal, source string) consentProof {
 	} else {
 		pr.memberID = &p.memberID
 	}
-	if p.via != "" {
-		pr.detail["oauth_client"] = p.via
+	if p.client != "" {
+		pr.detail["oauth_client"] = p.client
 	}
 	return pr
 }

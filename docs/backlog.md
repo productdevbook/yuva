@@ -2748,12 +2748,12 @@ apps. Design: `docs/specs/m54-member-apps.md`.
 - **Acceptance**
   - Migration member_app_clients adds oauth_clients kind builtin with yuva_client_ios and
     yuva_client_android and redirect yuva://oauth/callback; DeleteUnusedOAuthClients keeps them
-  - YUVA_MEMBER_APPS=on|off (default on); off: authorize answers 'invalid_client: member apps are turned off
+  - YUVA_MEMBER_APPS=on|off (default off until Y-368); off: authorize answers 'invalid_client: member apps are turned off
     on this server' and existing tokens get 403 member_apps_disabled 'member apps are turned off on this
     server'
   - A built-in client is granted exactly memberAppScopes (conversations:read, conversations:write,
     messages:write, messages:redact, drafts:send, notes:write, contacts:read, contacts:write, inboxes:read)
-    whatever scope asks
+    whatever scope asks; an approval that leaves one out is 400 validation_failed
   - Approving a first-party request with drafts_only or inbox_ids answers 400 validation_failed 'a member
     app signs in as you; it cannot be limited to inboxes or to drafts'
   - A first-party /v1 token gets 2xx from each operation in memberAppOperations; API keys, /mcp-only tokens
@@ -2769,7 +2769,7 @@ apps. Design: `docs/specs/m54-member-apps.md`.
   - api/internal/api/member_app_test.go covers every token type against every operation class
   - openapi, headless.md and configuration.md (en, tr, de) and architecture.md updated in the same change; a
     fresh-context security review passes before commit
-- **Decision** The official apps are built-in clients with a fixed, non-manager scope set, on by default; redirect stays
+- **Decision** The official apps are built-in clients with a fixed, non-manager scope set, off by default until Y-368; redirect stays
   yuva://oauth/callback. Confirm or revert.
 
 ### Y-365 · Each phone has its own grant, survives a lost refresh response and can be signed out when lost
@@ -2783,8 +2783,9 @@ apps. Design: `docs/specs/m54-member-apps.md`.
   - Migration member_app_grants adds oauth_grants.per_device and device_name, oauth_tokens.successor_id, and
     makes the unique index apply only to non per-device grants
   - Two sign-ins of one member with yuva_client_ios give two grants; revoking one leaves the other working
-  - First-party refresh tokens live 90 days; reuse within 60 s with an unused successor issues a new pair
-    and deletes the successor; later reuse answers invalid_grant and revokes
+  - First-party refresh tokens live 90 days, but a grant made through single sign-on ends after 30; reuse
+    within 60 s with an unused successor issues a new pair and replaces the successor; later reuse, or
+    presenting the replaced token, answers invalid_grant and revokes
   - The 21st live device grant of a member in a workspace revokes the least recently used
   - GET /v1/me/apps lists first-party grants across workspaces {id, client_name, device_name, workspace_id,
     workspace_name, created_at, last_used_at, current}; DELETE /v1/me/apps/{grantId} is 204 or 404 not_found
@@ -2858,7 +2859,10 @@ apps. Design: `docs/specs/m54-member-apps.md`.
 - **Acceptance**
   - A first-party request shows 'Sign in to the Yuva app', the device name, the preselected workspace and
     the warning to continue only for a sign-in just started; no scope, product or drafts-only controls;
-    works at 390px
+    works at 390px; it approves with every scope the workspace offers, as the server refuses fewer
+  - In the same change YUVA_MEMBER_APPS becomes on by default (api/internal/config, its test, openapi,
+    configuration.md and headless.md in en, tr, de, architecture.md, the spec): it is off until this page
+    exists, because another app can claim yuva:// and pose as the Yuva app
   - Settings > Notifications lists member devices with test and remove, with loading, empty and error states
   - Settings > Sessions and the account page list signed-in apps with Sign out; 'sign out everywhere else'
     says apps are signed out too

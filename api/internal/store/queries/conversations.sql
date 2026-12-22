@@ -25,6 +25,10 @@ LIMIT 1;
 -- name: LockConversation :one
 SELECT * FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
 
+-- No row when another transaction holds the conversation.
+-- name: LockFreeConversation :one
+SELECT * FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE SKIP LOCKED;
+
 -- Taken before a read position is looked up, so a split or merge cannot move that message meanwhile;
 -- messages being added are not kept waiting.
 -- name: LockConversationForRead :one

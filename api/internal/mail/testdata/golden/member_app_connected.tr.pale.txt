@@ -1,0 +1,9 @@
+Bir cihaz Yuva for iOS ile Acme Support çalışma alanına giriş yaptı
+
+"Hello, my invoice is wrong." cihazı, Yuva for iOS ile Acme Support çalışma alanına Yuva hesabınızla
+(ayse@example.com) giriş yaptı. Çıkış yapılana kadar konuşmaları sizin adınıza okur ve yanıtlar.
+
+Bunu siz yapmadıysanız profilinizi açın, diğer cihazlardan çıkış yapın (uygulamalardan da çıkış
+yapılır) ve geçiş anahtarlarınıza bakın.
+
+https://yuva.example.com/settings/profile?workspace=1

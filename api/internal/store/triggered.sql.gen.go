@@ -353,22 +353,23 @@ const listAttributeTriggered = `-- name: ListAttributeTriggered :many
 SELECT b.id, b.delay_minutes::integer AS delay_minutes FROM broadcasts b
 WHERE b.workspace_id = $1 AND b.kind = 'triggered' AND b.state IN ('active', 'paused')
   AND b.trigger ->> 'event' = 'attribute_changed'
-  AND broadcast_audience_matches($2::jsonb, NULL, jsonb_build_array(b.trigger -> 'condition'), '{}'::text[])
-  AND ($3::jsonb IS NULL
-       OR NOT broadcast_audience_matches($3::jsonb, NULL, jsonb_build_array(b.trigger -> 'condition'), '{}'::text[]))
-  AND (b.inbox_id = ANY($4::uuid[])
+  AND broadcast_audience_matches_at($2::jsonb, NULL, jsonb_build_array(b.trigger -> 'condition'), '{}'::text[], b.timezone, $3::timestamptz, $3::timestamptz)
+  AND ($4::jsonb IS NULL
+       OR NOT broadcast_audience_matches_at($4::jsonb, NULL, jsonb_build_array(b.trigger -> 'condition'), '{}'::text[], b.timezone, $3::timestamptz, $3::timestamptz))
+  AND (b.inbox_id = ANY($5::uuid[])
        OR EXISTS (SELECT 1 FROM contact_external_ids x
-                  WHERE x.workspace_id = b.workspace_id AND x.inbox_id = b.inbox_id AND x.contact_id = $5)
+                  WHERE x.workspace_id = b.workspace_id AND x.inbox_id = b.inbox_id AND x.contact_id = $6)
        OR EXISTS (SELECT 1 FROM conversations cv
-                  WHERE cv.workspace_id = b.workspace_id AND cv.inbox_id = b.inbox_id AND cv.contact_id = $5)
+                  WHERE cv.workspace_id = b.workspace_id AND cv.inbox_id = b.inbox_id AND cv.contact_id = $6)
        OR EXISTS (SELECT 1 FROM list_subscriptions s
                   JOIN mailing_lists l ON l.workspace_id = s.workspace_id AND l.id = s.list_id
-                  WHERE s.workspace_id = b.workspace_id AND s.contact_id = $5 AND s.state = 'subscribed' AND l.inbox_id = b.inbox_id))
+                  WHERE s.workspace_id = b.workspace_id AND s.contact_id = $6 AND s.state = 'subscribed' AND l.inbox_id = b.inbox_id))
 `
 
 type ListAttributeTriggeredParams struct {
 	WorkspaceID uuid.UUID
 	Attributes  []byte
+	Now         time.Time
 	Previous    []byte
 	ViaInboxes  []uuid.UUID
 	ContactID   uuid.UUID
@@ -384,6 +385,7 @@ func (q *Queries) ListAttributeTriggered(ctx context.Context, arg ListAttributeT
 	rows, err := q.db.Query(ctx, listAttributeTriggered,
 		arg.WorkspaceID,
 		arg.Attributes,
+		arg.Now,
 		arg.Previous,
 		arg.ViaInboxes,
 		arg.ContactID,
@@ -784,24 +786,30 @@ SELECT c.id AS contact_id, c.name, c.attributes, c.blocked, c.locale,
                  ORDER BY e.position LIMIT 1), '')::text AS email,
        EXISTS (SELECT 1 FROM inbox_mail_optouts o WHERE o.workspace_id = c.workspace_id AND o.inbox_id = $1 AND o.contact_id = c.id)::bool AS stopped,
        coalesce(sub.list_id, '00000000-0000-0000-0000-000000000000'::uuid)::uuid AS list_id, coalesce(sub.email, '')::text AS list_email,
-       broadcast_audience_matches(c.attributes, c.locale, $2::jsonb, $3::text[])::bool AS matches
+       (broadcast_audience_matches_at(c.attributes, c.locale, $2::jsonb, $3::text[], $4::text, due.at, $5::timestamptz)
+        AND broadcast_rules_match(c.workspace_id, c.id, c.created_at, c.last_active_at, $6::jsonb, $4::text, due.at, $5::timestamptz))::bool AS matches
 FROM contacts c
+CROSS JOIN LATERAL (SELECT ($7::timestamptz[])[array_position($8::uuid[], c.id)] AS at) due
 LEFT JOIN LATERAL (
     SELECT s.list_id, s.email FROM list_subscriptions s
-    WHERE s.workspace_id = c.workspace_id AND s.contact_id = c.id AND s.list_id = ANY($4::uuid[]) AND s.state = 'subscribed'
-    ORDER BY array_position($4::uuid[], s.list_id)
+    WHERE s.workspace_id = c.workspace_id AND s.contact_id = c.id AND s.list_id = ANY($9::uuid[]) AND s.state = 'subscribed'
+    ORDER BY array_position($9::uuid[], s.list_id)
     LIMIT 1
 ) sub ON true
-WHERE c.workspace_id = $5 AND c.id = ANY($6::uuid[])
+WHERE c.workspace_id = $10 AND c.id = ANY($8::uuid[])
 `
 
 type TriggeredCandidatesParams struct {
 	InboxID     uuid.UUID
 	Conditions  []byte
 	Locales     []string
+	Timezone    string
+	Now         time.Time
+	Rules       []byte
+	DueAts      []time.Time
+	ContactIds  []uuid.UUID
 	ListIds     []uuid.UUID
 	WorkspaceID uuid.UUID
-	ContactIds  []uuid.UUID
 }
 
 type TriggeredCandidatesRow struct {
@@ -817,14 +825,19 @@ type TriggeredCandidatesRow struct {
 	Matches    bool
 }
 
+// due_ats holds each contact's due time, in the order of contact_ids.
 func (q *Queries) TriggeredCandidates(ctx context.Context, arg TriggeredCandidatesParams) ([]TriggeredCandidatesRow, error) {
 	rows, err := q.db.Query(ctx, triggeredCandidates,
 		arg.InboxID,
 		arg.Conditions,
 		arg.Locales,
+		arg.Timezone,
+		arg.Now,
+		arg.Rules,
+		arg.DueAts,
+		arg.ContactIds,
 		arg.ListIds,
 		arg.WorkspaceID,
-		arg.ContactIds,
 	)
 	if err != nil {
 		return nil, err

@@ -92,6 +92,12 @@ step that you control.
   The assistant fixes design problems with `update_design` and everything else on the draft (subject,
   preheader, channel, lists, click tracking, UTM tags, pace) with `update_broadcast`, which answers with
   the review again. Approval and the channel's domain checks stay with you.
+- `create_broadcast_draft`, `update_broadcast` and `create_triggered_email` take `conditions` on contact attributes, also
+  by date, and `rules` on when contacts were first seen, last active, whether they clicked an earlier broadcast and which
+  tags they carry ([Activity rules](broadcasts.md#activity-rules)). In `update_broadcast` they replace the audience together with
+  `list_ids`, so conditions, rules and languages left out are removed.
+- `list_broadcast_audiences` lists an inbox's [saved audiences](broadcasts.md#saved-audiences). The assistant passes one's
+  `list_ids`, `conditions`, `rules` and `locales` to those tools, which copy it; saving and changing one is done through the API.
 - A test sent through a connected assistant goes only to you. An API key names the members who get it.
 - `schedule_broadcast` is listed only when the key or token has `broadcasts:send` **and** an owner or
   admin has switched on "Keys and assistants may send broadcasts" ([Keys and
@@ -204,7 +210,7 @@ with the role and scope each tool names in the [table below](#tools). Tools you 
   of its own, named with `name` or "(copy)". See [Duplicate a broadcast](broadcasts.md#duplicate-a-broadcast) for what
   is copied.
 - **Running broadcasts.** `pause_broadcast`, `resume_broadcast`, `unschedule_broadcast` and `cancel_broadcast` are
-- **Triggered e-mails.** `create_triggered_email` makes a draft [triggered e-mail](broadcasts.md#8-triggered-e-mails) for an inbox: an `event` (`contact_identified`, `subscribed` with `trigger_list_id`, or `attribute_changed` with `trigger_condition`; imports never trigger `subscribed` and `attribute_changed` has no back-fill), a `delay` with `delay_unit` (`minutes`, `hours` or `days`, at most 365 days) and a `basis`, `service` or `marketing` (`list_ids` only for `marketing`). Optional are languages, conditions, click tracking, the time zone and the sending hours. `update_broadcast` also takes `delay`, `delay_unit` and `backfill_days`. `get_broadcast` and `list_broadcasts` (with `kind`) show the `trigger`, the review and, for a started one, `enrolled`, `waiting` and `skipped_triggered`. Nothing is sent and nobody is enrolled until `schedule_broadcast` starts it, under the same rule as for broadcasts; then `confirm_recipients` is the back-fill count (0 without `backfill_days`) and a `service` one needs `confirm_service: true`, which you give only after the person you work for confirmed that the mail is about using the product and not advertising. `list_triggered_waiting` lists who waits, with when their mail goes out (`state` also `queued`, `skipped` or `cancelled`), and `remove_triggered_contact` takes one waiting contact off for good, only when you ask. `pause_broadcast`, `resume_broadcast` and `cancel_broadcast` also pause, resume and stop a triggered e-mail.
+- **Triggered e-mails.** `create_triggered_email` makes a draft [triggered e-mail](broadcasts.md#8-triggered-e-mails) for an inbox: an `event` (`contact_identified`, `subscribed` with `trigger_list_id`, or `attribute_changed` with `trigger_condition`; imports never trigger `subscribed` and `attribute_changed` has no back-fill), a `delay` with `delay_unit` (`minutes`, `hours` or `days`, at most 365 days) and a `basis`, `service` or `marketing` (`list_ids` only for `marketing`). Optional are languages, conditions, activity rules, click tracking, the time zone and the sending hours. `update_broadcast` also takes `delay`, `delay_unit` and `backfill_days`. `get_broadcast` and `list_broadcasts` (with `kind`) show the `trigger`, the review and, for a started one, `enrolled`, `waiting` and `skipped_triggered`. Nothing is sent and nobody is enrolled until `schedule_broadcast` starts it, under the same rule as for broadcasts; then `confirm_recipients` is the back-fill count (0 without `backfill_days`) and a `service` one needs `confirm_service: true`, which you give only after the person you work for confirmed that the mail is about using the product and not advertising. `list_triggered_waiting` lists who waits, with when their mail goes out (`state` also `queued`, `skipped` or `cancelled`), and `remove_triggered_contact` takes one waiting contact off for good, only when you ask. `pause_broadcast`, `resume_broadcast` and `cancel_broadcast` also pause, resume and stop a triggered e-mail.
   listed under the same rule as `schedule_broadcast`. `cancel_broadcast` needs `confirm_name`, the broadcast's name as
   you confirmed it. `request_broadcast_approval` asks the operator to allow broadcasts; it is offered only to an owner
   signed in through OAuth, and the website and the descriptions of the sender and of how people agreed are yours, never
@@ -251,7 +257,7 @@ answers `insufficient_scope` with the scope to grant.
 | `assign`, `set_status`, `snooze`, `add_labels`, `remove_labels`, `move_conversation`, `bulk_update` | `conversations:write` |
 | `merge_contacts` (owners, admins, keys without an inbox limit) | `contacts:write` |
 | `list_channels`, `get_install_snippet` (code for `html`, `react`, `nextjs`, `nuxt`, `vue`, `astro`, `shadcn`, documentation sites with the `docs-` variants, and subscribe forms with `subscribe-html`, `subscribe-react`, `subscribe-nuxt` and `subscribe-shadcn`, which take `list_ids`) | `inboxes:read` |
-| `create_inbox`, `create_chat_channel`, `update_chat_channel`, `create_app_channel`, `update_app_channel` (owners and admins; the chat channel tools also take `greeting_translations`, `reply_preview`, `reply_sound`, `transcript` and `pre_chat`) | `inboxes:manage` |
+| `create_inbox`, `create_chat_channel`, `update_chat_channel`, `create_app_channel`, `update_app_channel` (owners and admins; the chat channel tools also take `greeting_translations`, `reply_preview`, `reply_sound`, `transcript` and `pre_chat`, the app channel tools `ask_email_offline`) | `inboxes:manage` |
 | `list_proactive_messages` ([Proactive messages](widget.md#proactive-messages)) | `inboxes:read` |
 | `create_proactive_message`, `update_proactive_message`, `delete_proactive_message` (owners and admins) | `inboxes:manage` |
 | `list_properties`, `analytics_overview`, `analytics_query` (also `dataset: support` and `insights`), `analytics_realtime`, `analytics_support_report`, `list_goals`, `funnel_report`, `get_analytics_snippet`, `add_annotation` | `analytics:read` |
@@ -269,7 +275,7 @@ answers `insufficient_scope` with the scope to grant.
 | `draft_whats_new_entry`, `update_whats_new_draft` (drafts only, with `base_version`; a `locale` writes a translation) | `changelog:write` |
 | `list_mailing_lists` | `lists:read` |
 | `list_broadcasts`, `get_broadcast` (with the review and, for a draft, the audience count), `get_broadcast_report` | `broadcasts:read` |
-| `list_email_templates`, `preview_design` (owners and admins) | `broadcasts:read` |
+| `list_email_templates`, `preview_design`, `list_broadcast_audiences` (owners and admins) | `broadcasts:read` |
 | `create_design`, `update_design`, `create_broadcast_draft`, `update_broadcast`, `send_test_broadcast` (owners and admins) | `broadcasts:write` |
 | `create_triggered_email`, `remove_triggered_contact` (owners, admins, keys) | `broadcasts:write` |
 | `list_triggered_waiting` | `broadcasts:read` and `contacts:read` |

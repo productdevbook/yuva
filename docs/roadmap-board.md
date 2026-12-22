@@ -176,6 +176,22 @@ For your own interface, the [shadcn components](https://useyuva.com/shadcn) `use
 `yuva-roadmap`, `yuva-idea` and `yuva-idea-suggest` use `GET /client/v1/channels/{channel_key}/roadmap`
 and the discussion endpoints with `kind=idea` of the [headless client](headless.md).
 
+## In your app
+
+An [app channel](mobile.md)'s public key reads the public board of its inbox, without a session and without an
+`Origin` header:
+
+| Request | Answer |
+|---|---|
+| `GET /client/v1/channels/{channel_key}/roadmap` | The board with its ideas counted by stage |
+| `GET /client/v1/channels/{channel_key}/discussions?kind=idea` | Ideas; `stage`, `q`, `sort` (`top`, `new`), `cursor` and `limit` narrow and page them |
+| `GET /client/v1/channels/{channel_key}/discussions/{discussionId}` | One idea with its replies |
+
+Send the contact session of the same channel as `Authorization: Bearer` and `mine`, `voted` and `following` are
+filled in, and the person's own ideas and replies that wait for approval are included. Voting, suggesting and
+replying need a session started with an [identity token](identity.md); others get `403 sign_in_required`. Without a
+public board the answer is `404 roadmap_off`.
+
 ## From an assistant
 
 With [MCP](mcp.md#roadmap-from-an-assistant) an assistant lists ideas, links feedback to them and, only

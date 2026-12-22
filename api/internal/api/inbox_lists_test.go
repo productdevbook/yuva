@@ -81,6 +81,7 @@ func TestListMentions(t *testing.T) {
 	key.expectProblem(http.StatusForbidden, "member_session_required", "GET", "/v1/me/mentions", nil)
 	token := h.client()
 	token.bearer = h.oauthToken(tm.agent, tm.ws, "Claude Code", testOrigin, []string{"conversations:read"})
+	h.firstParty.Clear()
 	token.expectProblem(http.StatusForbidden, "member_session_required", "GET", "/v1/me/mentions", nil)
 	if n := len(pageItems(page(other.owner, "/v1/me/mentions"))); n != 0 {
 		t.Fatalf("another workspace's mentions: %d", n)
@@ -195,6 +196,7 @@ func TestListDrafts(t *testing.T) {
 	hidden := tm.owner.expect(http.StatusCreated, "POST", "/v1/conversations", map[string]any{"inbox_id": billing, "contact_id": tm.contact, "subject": "Invoice"}).str("id")
 	assistant := h.client()
 	assistant.bearer = h.oauthToken(tm.owner, tm.ws, "Claude Code", testOrigin, []string{"conversations:read", "messages:write"})
+	h.firstParty.Clear()
 
 	post(tm.owner, conv, map[string]any{"kind": "message", "body": "sent already"})
 	bot := post(key, conv, map[string]any{"kind": "message", "body": "a bot's draft", "draft": true})

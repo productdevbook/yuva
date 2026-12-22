@@ -272,7 +272,7 @@ func publicBoardOf(ctx context.Context, q *store.Queries, d store.Discussion, of
 // no suggestions still wait for a member like a moderated board's).
 func (d *discussant) writeThread(ctx context.Context, q *store.Queries, id uuid.UUID) (thread, string, error) {
 	t, err := d.thread(ctx, q, id, true)
-	if err == errDiscussionGone {
+	if err == errDiscussionGone && d.kind == string(oas.ChannelKindChat) {
 		if off := d.checkOpen(); off != nil {
 			return t, "", off
 		}
@@ -351,10 +351,21 @@ func (s *Server) discussionChannel(ctx context.Context, key string) (store.FindC
 	if err := s.rateLimit(ctx, rateCheck{"discussions:ip:" + rateIP(s.clientIP(requestFrom(ctx))), limitChannelPerIP}); err != nil {
 		return store.FindChatChannelByKeyRow{}, err
 	}
-	return s.docsChannel(ctx, key, nil)
+	ch, err := s.keyChannel(ctx, key)
+	if err != nil {
+		return ch, err
+	}
+	if !s.originAllowedFor(ctx, ch.WorkspaceID, originFrom(ctx), ch.Kind, ch.AllowedOrigins) {
+		return ch, errOriginRefused
+	}
+	return ch, nil
 }
 
-func pageDiscussionsOn(ch store.FindChatChannelByKeyRow) error {
+// pageDiscussionsOn refuses an app channel's key with gone: apps have no pages, so it reads ideas only.
+func pageDiscussionsOn(ch store.FindChatChannelByKeyRow, gone error) error {
+	if ch.Kind != string(oas.ChannelKindChat) {
+		return gone
+	}
 	if ch.Discussions == string(oas.DiscussionModeOff) {
 		return errDiscussionsOff
 	}
@@ -375,7 +386,7 @@ func (s *Server) ListClientDiscussions(ctx context.Context, req oas.ListClientDi
 			return s.listClientIdeas(ctx, ch, prm)
 		}
 	}
-	if err := pageDiscussionsOn(ch); err != nil {
+	if err := pageDiscussionsOn(ch, errUnknownChannelKey); err != nil {
 		return nil, err
 	}
 	if prm.Stage != nil || prm.Q != nil {
@@ -441,7 +452,7 @@ func (s *Server) GetClientDiscussion(ctx context.Context, req oas.GetClientDiscu
 	}
 	t, err := loadThread(ctx, s.st.Queries, ch.WorkspaceID, req.DiscussionId, false)
 	if err == errDiscussionGone {
-		if off := pageDiscussionsOn(ch); off != nil {
+		if off := pageDiscussionsOn(ch, errDiscussionGone); off != nil {
 			return nil, off
 		}
 	}
@@ -456,7 +467,7 @@ func (s *Server) GetClientDiscussion(ctx context.Context, req oas.GetClientDiscu
 			return nil, err
 		}
 	} else {
-		if err := pageDiscussionsOn(ch); err != nil {
+		if err := pageDiscussionsOn(ch, errDiscussionGone); err != nil {
 			return nil, err
 		}
 		if _, err := channelPage(orZero(t.d.Page), ch.Kind, ch.AllowedOrigins); err != nil {
@@ -878,9 +889,6 @@ func (s *Server) createClientIdea(ctx context.Context, d *discussant, b *oas.Cli
 }
 
 func (s *Server) listClientIdeas(ctx context.Context, ch store.FindChatChannelByKeyRow, prm oas.ListClientDiscussionsParams) (oas.ListClientDiscussionsResponseObject, error) {
-	if err := s.roadmapOn(); err != nil {
-		return nil, err
-	}
 	board, err := s.inboxBoard(ctx, s.st.Queries, ch.WorkspaceID, ch.InboxID)
 	if err != nil {
 		return nil, err

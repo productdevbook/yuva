@@ -1,0 +1,9 @@
+Ein Gerät hat sich mit {{.App}} bei {{.Workspace}} angemeldet
+
+{{if .Device}}Das Gerät „{{.Device}}“{{else}}Ein Gerät{{end}} hat sich mit {{.App}} beim Arbeitsbereich {{.Workspace}} angemeldet, mit Ihrem
+Yuva-Konto {{.Email}}. Es liest und beantwortet Unterhaltungen in Ihrem Namen, bis es abgemeldet wird.
+
+Wenn Sie das nicht waren, öffnen Sie Ihr Profil, melden Sie die anderen Geräte ab (damit auch die
+Apps) und prüfen Sie Ihre Passkeys.
+
+{{.URL}}

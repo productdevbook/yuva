@@ -204,6 +204,17 @@ Kart daha sonra bağlantının gönderildiğini, teslim edilemediğini ya da ona
 değiştirebilir veya bağlantıyı tekrar gönderebilir. Kimlik token'ı olan kullanıcılara hiç sorulmaz: onların
 `email` değerini [token'a](identity.md) koyun.
 
+Adres isteme her uygulama kanalında açıktır. Kapatmak için kanalda `ask_email_offline` değerini API'den ya da
+`update_app_channel` [MCP aracıyla](mcp.md) false yapın:
+
+```sh
+curl -X PATCH https://support.example.com/v1/channels/$CHANNEL_ID \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"app": {"ask_email_offline": false}}'
+```
+
+Anahtarın `inboxes:manage` kapsamı olmalıdır. Kapalıyken `setContactEmail` `403` hatası verir.
+
 Gelen kutusunun yayımlanmış bir [yardım merkezi](help-center.md) varsa ve `section` verilmemişse
 `YuvaConversationsView` konuşmaların üstünde bir Yardım merkezi satırı gösterir. Kullanıcılar makaleleri cihazın
 dilinde, merkez o dili sunmuyorsa merkezin dilinde arar ve okur, makalenin yararlı olup olmadığını yanıtlar.
