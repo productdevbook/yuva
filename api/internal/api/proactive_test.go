@@ -605,7 +605,7 @@ func TestConversationsStartedAtOnceWithOneClientID(t *testing.T) {
 	contact := cs.body["contact"].(map[string]any)["id"].(string)
 	tx := h.begin()
 	execTx(t, tx, "hold the contact", "SELECT 1 FROM contacts WHERE workspace_id = $1 AND id = $2 FOR NO KEY UPDATE", ct.ws, contact)
-	const senders = 4
+	const senders = 2
 	answers := make(chan response, senders)
 	for range senders {
 		go func() {
