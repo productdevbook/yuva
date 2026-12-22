@@ -4,6 +4,7 @@ import os
 enum SessionError: Error, Equatable {
     case signedOut
     case refused(String?)
+    case notReplaced
 }
 
 /// One workspace's sign-in: sends its requests and keeps its tokens fresh. It lives on when the workspace is signed
@@ -15,8 +16,9 @@ actor Session {
     }
 
     // The server takes the same refresh token again for 60 seconds after its first use, so an answer that
-    // got lost is asked for again well within them.
+    // got lost is asked for again well within them, also when the connection is gone for a while.
     private static let retryPauses: [Duration] = [.seconds(1), .seconds(3)]
+    private static let reconnectPause = Duration.seconds(3)
     private static let retryWindow: TimeInterval = 40
     private static let savePauses: [Duration] = [.milliseconds(100), .milliseconds(500)]
     private static let log = Logger(subsystem: "Yuva", category: "session")
@@ -72,28 +74,42 @@ actor Session {
 
     var isSignedIn: Bool { (try? current()) != nil }
 
-    /// Ends the session on this device and returns the refresh token to revoke, when there is one.
-    func close() async -> String? {
+    /// Ends the session on this device and returns its sign-out, to be sent, unless one is noted already. The tokens
+    /// stay in the store when the sign-out cannot be saved: nothing else could end the grant later. See `settle`.
+    func close(isNoted: Bool = false) async -> Revocations.Note? {
         closed = true
         return try? await inLine { session in
-            let last = session.latest
+            let last = isNoted ? nil : session.latest
+            let note = last.map { session.revocations.note(Revocation(server: session.server, refresh: $0.refresh)) }
             session.closed = true
             session.tokens = nil
             session.unsaved = nil
+            if note?.isSaved == false { return note }
             do {
                 try session.store.delete(session.id)
             } catch {
                 Self.log.error("Tokens were not deleted: \(String(describing: error), privacy: .public)")
             }
-            return last?.refresh
+            return note
         }.value
     }
 
-    /// Takes the tokens of a new sign-in and returns the old one's sign-out, to be sent. When the new tokens cannot
-    /// be saved it throws and the old sign-in goes on.
+    /// Notes the sign-out that could not be saved when the session was closed.
+    func settle() async {
+        guard closed else { return }
+        _ = await inLine { session in
+            if session.closed { session.revocations.take(session.id, on: session.server, from: session.store) }
+        }.result
+    }
+
+    /// Takes the tokens of a new sign-in and returns the old one's sign-out, to be sent. When either cannot be
+    /// saved it throws and the old sign-in goes on.
     func replace(with new: Tokens) async throws -> Revocations.Note? {
         try await inLine { session in
-            let note = session.latest.map { session.revocations.note(Revocation(server: session.server, refresh: $0.refresh)) }
+            let note = session.latest.map {
+                session.revocations.note(Revocation(server: session.server, refresh: $0.refresh, signIn: $0.signIn))
+            }
+            if note?.isSaved == false { throw SessionError.notReplaced }
             do {
                 try session.store.set(new, for: session.id)
             } catch {
@@ -144,7 +160,8 @@ actor Session {
     private func exchange(_ old: Tokens) async throws -> Tokens {
         if let unsaved { return try await save(unsaved) }
         do {
-            let new = try await grant(for: old).tokens(at: clock.now())
+            var new = try await grant(for: old).tokens(at: clock.now())
+            new.signIn = old.signIn
             unsaved = new
             return try await save(new)
         } catch let failure as OAuthFailure where failure.error == "invalid_grant" {
@@ -173,14 +190,23 @@ actor Session {
     }
 
     private func grant(for old: Tokens) async throws -> OAuthClient.Grant {
-        let started = clock.now()
+        let last = clock.now().addingTimeInterval(Self.retryWindow)
         var pauses = Self.retryPauses[...]
+        var mayBeSpent = false
         while true {
             do {
                 return try await oauth.refresh(old.refresh)
-            } catch let error where Self.answerMayBeLost(error) {
-                guard let pause = pauses.popFirst(), clock.now().timeIntervalSince(started) < Self.retryWindow else { throw error }
-                try await clock.pause(pause)
+            } catch {
+                let next: Duration? = if Self.answerMayBeLost(error) {
+                    pauses.popFirst()
+                } else if mayBeSpent, let error = error as? URLError, error.code != .cancelled {
+                    Self.reconnectPause
+                } else {
+                    nil
+                }
+                guard let next, clock.now().addingTimeInterval(next / .seconds(1)) <= last else { throw error }
+                mayBeSpent = true
+                try await clock.pause(next)
             }
         }
     }

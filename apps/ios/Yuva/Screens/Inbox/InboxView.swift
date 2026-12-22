@@ -68,12 +68,13 @@ struct InboxView: View {
                 case .activity:
                     ActivityView(workspace: workspace) { show($0) }
                 case .outbox:
-                    OutboxView(outbox: workspace.outbox) { show($0) }
+                    OutboxView(workspace: workspace) { show($0) }
                 case .account:
                     if let account = accounts.account(workspace.account.id) { AccountView(account: account) }
                 }
             }
         }
+        .onChange(of: conversation) { if conversation != nil { sheet = nil } }
         .task { await list.follow() }
         .task(id: filter) { await list.show(filter) }
         .task(id: search) {
