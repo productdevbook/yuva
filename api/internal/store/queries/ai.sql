@@ -339,7 +339,7 @@ GROUP BY d.article_id;
 WITH asked AS (
     SELECT q.created_at, q.id FROM messages q
     WHERE q.workspace_id = @workspace_id AND q.conversation_id = @conversation_id AND q.kind = 'message' AND q.direction = 'in'
-      AND NOT q.draft AND q.redacted_at IS NULL AND q.body ~ '\S'
+      AND NOT q.draft AND NOT q.history AND q.redacted_at IS NULL AND q.body ~ '\S'
     ORDER BY q.created_at DESC, q.id DESC LIMIT 1
 )
 SELECT m.id, (m.direction = 'out')::boolean AS team, left(m.body, @chars::integer)::text AS body
@@ -408,6 +408,12 @@ WHERE workspace_id = @workspace_id AND (mode <> 'off' OR closed_mode <> 'off');
 -- name: ShareLockAiConnection :one
 SELECT * FROM ai_connections WHERE workspace_id = $1 FOR SHARE;
 
+-- name: LockAiChannel :one
+SELECT * FROM ai_channels WHERE workspace_id = @workspace_id AND channel_id = @channel_id FOR UPDATE;
+
+-- name: ShareLockAiChannel :exec
+SELECT 1 FROM ai_channels WHERE workspace_id = @workspace_id AND channel_id = @channel_id FOR SHARE;
+
 -- name: ShareLockAiInbox :one
 SELECT * FROM ai_inboxes WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id FOR SHARE;
 
@@ -432,7 +438,7 @@ UPDATE conversations SET ai_held = false WHERE workspace_id = @workspace_id AND 
 -- answer left the conversation pending.
 -- name: LastWaitingMessage :one
 SELECT m.id FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
-WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'in'
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'in' AND NOT m.history
   AND c.status IN ('open', 'pending') AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
   AND m.created_at > coalesce((
       SELECT max(r.created_at) FROM messages r
@@ -459,6 +465,10 @@ LIMIT @lim;
 SELECT language FROM ai_runs
 WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND purpose <> 'summary'
 ORDER BY created_at DESC, id DESC LIMIT 1;
+
+-- The customer agreed; the first time counts.
+-- name: SetAiConsent :exec
+UPDATE conversations SET ai_consent_at = coalesce(ai_consent_at, @now::timestamptz) WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: SetConversationAiMessage :exec
 UPDATE conversations SET ai_message_id = @message_id::uuid WHERE workspace_id = @workspace_id AND id = @id;
@@ -507,6 +517,20 @@ ORDER BY m.conversation_id, m.id;
 -- name: MarkAiDraftEdited :exec
 UPDATE ai_runs SET draft_edited_at = coalesce(draft_edited_at, @now::timestamptz)
 WHERE workspace_id = @workspace_id AND reply_message_id = @message_id::uuid;
+
+-- AiDraftSent says whether a member's reply written from the draft was sent, in one conversation or in any.
+-- name: AiDraftSent :one
+SELECT EXISTS (
+    SELECT 1 FROM messages
+    WHERE workspace_id = @workspace_id AND ai_draft_id = @ai_draft_id::uuid AND ai_draft AND NOT draft
+      AND (sqlc.narg(conversation_id)::uuid IS NULL OR conversation_id = sqlc.narg(conversation_id)::uuid)
+) AS sent;
+
+-- UseAiDraft gives the draft's run the reply that was sent from it.
+-- name: UseAiDraft :exec
+UPDATE ai_runs SET reply_message_id = @reply_id::uuid,
+    draft_edited_at = CASE WHEN @edited::boolean THEN coalesce(draft_edited_at, @now::timestamptz) ELSE draft_edited_at END
+WHERE workspace_id = @workspace_id AND reply_message_id = @ai_draft_id::uuid;
 
 -- name: MarkAiSourceWithdrawn :exec
 UPDATE ai_runs SET source_withdrawn_at = coalesce(source_withdrawn_at, @now::timestamptz)
@@ -567,11 +591,21 @@ WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND au
   AND redacted_at IS NULL AND (created_at, id) > (@after::timestamptz, @after_id::uuid)
 ORDER BY created_at, id;
 
--- ListLaterAiDraftCopies are the agent's drafts from after a message that are gone, of which only events are left.
+-- ListLaterAiDraftCopies are the drafts of the agent, and those members wrote from one, from after a message that are
+-- gone, of which only events are left.
 -- name: ListLaterAiDraftCopies :many
 SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
-WHERE e.workspace_id = @workspace_id AND e.conversation_id = @conversation_id::uuid AND e.type LIKE 'draft.%' AND e.payload->'author'->>'ai' = 'true'
+WHERE e.workspace_id = @workspace_id AND e.conversation_id = @conversation_id::uuid AND e.type LIKE 'draft.%'
+  AND (e.payload->'author'->>'ai' = 'true' OR e.payload->>'ai_draft_id' IS NOT NULL)
   AND ((e.payload->>'created_at')::timestamptz, (e.payload->>'id')::uuid) > (@after::timestamptz, @after_id::uuid)
+  AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
+ORDER BY 1;
+
+-- ListDeletedDraftsFrom are the drafts members wrote from one of the agent's and deleted, of which only events are left.
+-- name: ListDeletedDraftsFrom :many
+SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
+WHERE e.workspace_id = @workspace_id AND e.conversation_id = @conversation_id::uuid AND e.type LIKE 'draft.%'
+  AND e.payload->>'ai_draft_id' = @ai_draft_id::text
   AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
 ORDER BY 1;
 
@@ -707,3 +741,56 @@ UPDATE ai_questions SET run_id = NULL, run_at = NULL, run_error = NULL,
     outcome = @outcome, reason = sqlc.narg(reason), answer = sqlc.narg(answer), language = @language::text, article_ids = @article_ids,
     document_ids = @document_ids, model = sqlc.narg(model), cost_micros = @cost_micros, ran_at = @now::timestamptz, verdict = NULL, verdict_by_member_id = NULL
 WHERE workspace_id = @workspace_id AND id = @id AND run_id = @run_id::uuid AND question = @question;
+
+-- The agent has the conversation until the deadline to answer the customer's message.
+-- name: ClaimAiHandling :one
+UPDATE conversations SET ai_since = CASE WHEN ai_state = 'handling' THEN ai_since ELSE @now::timestamptz END,
+    ai_state = 'handling', ai_reason = NULL, ai_deadline = @deadline::timestamptz, ai_message_id = @message_id::uuid,
+    assign_waiting_since = NULL, assign_after_rules = false, updated_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- Its text is sent, so nothing is due until the customer writes again.
+-- name: ClearAiDeadline :one
+UPDATE conversations SET ai_deadline = NULL WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- What a rule sent is no reply.
+-- name: TeamRepliedSinceClose :one
+SELECT EXISTS (
+    SELECT 1 FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+    WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
+      AND m.author_type IN ('member', 'bot') AND NOT m.author_ai AND m.rule IS NULL AND (c.closed_at IS NULL OR m.created_at > c.closed_at)
+) AS replied;
+
+-- name: ConversationWasAssigned :one
+SELECT EXISTS (
+    SELECT 1 FROM messages
+    WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind = 'event' AND event->>'type' IN ('assigned', 'unassigned')
+) AS was;
+
+-- name: CountAiAnswersSinceClose :one
+SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
+  AND m.author_ai AND (c.closed_at IS NULL OR m.created_at > c.closed_at);
+
+-- Whether the customer read an answer of the agent in the conversation before.
+-- name: AiSpokeBefore :one
+SELECT EXISTS (
+    SELECT 1 FROM messages WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind = 'message' AND direction = 'out'
+      AND NOT draft AND author_ai AND redacted_at IS NULL
+) AS spoke;
+
+-- name: AiThankedSinceClose :one
+SELECT EXISTS (
+    SELECT 1 FROM ai_runs r JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.conversation_id
+    WHERE r.workspace_id = @workspace_id AND r.conversation_id = @conversation_id AND r.purpose = 'answer' AND r.outcome = 'thanks' AND r.id <> @run_id
+      AND (c.closed_at IS NULL OR r.created_at > c.closed_at)
+) AS thanked;
+
+-- What an answer the agent sent by itself cost on average, for the models with enough of them.
+-- name: MeasureAiAnswers :many
+SELECT model::text AS model, count(*) AS answers, avg(cost_micros)::float8 AS average_micros FROM ai_runs
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND purpose = 'answer' AND outcome = 'answer' AND model IS NOT NULL
+GROUP BY model HAVING count(*) >= @least::bigint
+ORDER BY model;

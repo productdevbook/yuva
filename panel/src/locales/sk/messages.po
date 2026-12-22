@@ -1320,6 +1320,10 @@ msgstr "{n} čaká na zákazníka"
 msgid "{name} · no longer exists"
 msgstr "{name} · už neexistuje"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} už z tohto konceptu AI odpoveď odoslal(a)."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} sa vždy počíta ako otvorené; chatovacie okno nikdy neuvádza, že ste preč."
@@ -2712,6 +2716,10 @@ msgstr "Odpoveď, ktorú napíše {client}, čaká v konverzácii takto"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Odpoveď sa nepodarilo doručiť"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Z tohto konceptu AI už bola odpoveď odoslaná."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -5103,6 +5111,7 @@ msgid "Auto-reply"
 msgstr "Automatická odpoveď"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automaticky"
@@ -25062,6 +25071,10 @@ msgstr "Na túto adresu sa nedá doručovať. Vymažte ju v podrobnostiach konta
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Táto adresa sa odhlásila z tohto zoznamu. Vrátiť sa môže len samotná osoba: zvoľte „Poslať im potvrdenie“, aby ste sa jej opýtali."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Tento koncept AI bol zahodený alebo nahradený."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Tým vás tiež odstránime zo všetkých pracovných priestorov, do ktorých patríte. Vaše príspevky zostanú, zobrazené ako od odstráneného čitateľa."
@@ -28971,6 +28984,11 @@ msgstr "Váš tím sa do Yuva prihlasuje cez poskytovateľa identity vašej firm
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Hodnotenie vášho tímu"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Váš text zostal zachovaný. Odošlite ho znova ako vlastnú odpoveď."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

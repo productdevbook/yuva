@@ -15,7 +15,7 @@ type Modes = ReturnType<typeof channelModes>
 
 export function useModes() {
   const { t } = useLingui()
-  return { off: t`Off`, drafts: t`Drafts` } satisfies Record<AiMode, string>
+  return { off: t`Off`, drafts: t`Drafts`, automatic: t`Automatic` } satisfies Record<AiMode, string>
 }
 
 export function useInboxChannels(inboxId: string) {
@@ -38,7 +38,8 @@ export function ChannelsCard({ inbox, agent }: { inbox: Inbox; agent: AiInbox })
   })
   const unconnected = !!ai && !ai.connection
   const { enabled, closures } = inbox.business_hours
-  const options = Object.entries(modes) as [AiMode, string][]
+  const options = (current: AiMode) =>
+    (Object.entries(modes) as [AiMode, string][]).filter(([mode]) => mode !== "automatic" || mode === current)
   return (
     <SaveCard
       changed={changes.length > 0}
@@ -97,7 +98,7 @@ export function ChannelsCard({ inbox, agent }: { inbox: Inbox; agent: AiInbox })
                 id={`agent-open-${ch.id}`}
                 label={t`In business hours`}
                 value={value.mode}
-                options={options}
+                options={options(value.mode)}
                 onChange={(mode) => set({ mode })}
                 disabled={unconnected}
               />
@@ -105,7 +106,7 @@ export function ChannelsCard({ inbox, agent }: { inbox: Inbox; agent: AiInbox })
                 id={`agent-closed-${ch.id}`}
                 label={t`When closed`}
                 value={value.closed_mode}
-                options={options}
+                options={options(value.closed_mode)}
                 onChange={(closed_mode) => set({ closed_mode })}
                 disabled={unconnected}
               />

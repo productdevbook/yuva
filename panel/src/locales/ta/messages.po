@@ -1320,6 +1320,10 @@ msgstr "{n} வாடிக்கையாளருக்காகக் கா�
 msgid "{name} · no longer exists"
 msgstr "{name} · இப்போது இல்லை"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} இந்த AI வரைவிலிருந்து ஏற்கனவே பதில் அனுப்பிவிட்டார்."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} எப்போதும் திறந்ததாகக் கணக்கிடப்படும்; அரட்டை சாளரம் நீங்கள் வெளியே இருப்பதாக ஒருபோதும் கூறாது."
@@ -2712,6 +2716,10 @@ msgstr "{client} எழுதும் பதில் உரையாடலி�
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "ஒரு பதிலைக் கொண்டு சேர்க்க முடியவில்லை"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "இந்த AI வரைவிலிருந்து ஏற்கனவே ஒரு பதில் அனுப்பப்பட்டது."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -5103,6 +5111,7 @@ msgid "Auto-reply"
 msgstr "தானியங்கி பதில்"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "தானியங்கு"
@@ -25062,6 +25071,10 @@ msgstr "இந்த முகவரிக்கு வழங்க முடி
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "இந்த முகவரி இந்தப் பட்டியலிலிருந்து சந்தாவை விலக்கியது. நபர் மட்டுமே திரும்ப வர முடியும்: அவர்களைக் கேட்க “அவர்களுக்கு உறுதிப்படுத்தல் அஞ்சல் அனுப்பு” என்பதைத் தேர்ந்தெடுங்கள்."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "இந்த AI வரைவு நிராகரிக்கப்பட்டது அல்லது மாற்றப்பட்டது."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "இது நீங்கள் உறுப்பினராக உள்ள ஒவ்வொரு பணியிடத்திலிருந்தும் உங்களை அகற்றும். உங்கள் இடுகைகள் இருக்கும், நீக்கப்பட்ட வாசகரிடமிருந்து எனக் காட்டப்படும்."
@@ -28971,6 +28984,11 @@ msgstr "உங்கள் குழு உங்கள் நிறுவனத
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "உங்கள் குழுவின் கருத்து"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "உங்கள் உரை அப்படியே உள்ளது. அதை உங்கள் சொந்தப் பதிலாக அனுப்ப மீண்டும் அனுப்பவும்."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

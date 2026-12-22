@@ -1320,6 +1320,10 @@ msgstr "{n} odottaa asiakasta"
 msgid "{name} · no longer exists"
 msgstr "{name} · ei ole enää olemassa"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} lähetti jo vastauksen tästä tekoälyn luonnoksesta."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} lasketaan aina avoimeksi; chat-ikkuna ei koskaan kerro, että olet poissa."
@@ -2712,6 +2716,10 @@ msgstr "Vastaus, jonka {client} kirjoittaa, odottaa keskustelussa näin"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Vastausta ei voitu toimittaa"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Tästä tekoälyn luonnoksesta on jo lähetetty vastaus."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -5103,6 +5111,7 @@ msgid "Auto-reply"
 msgstr "Automaattivastaus"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automaattinen"
@@ -25062,6 +25071,10 @@ msgstr "Tähän osoitteeseen ei voi toimittaa. Tyhjennä se kontaktin tiedoissa 
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Tämä osoite peruutti tämän listan tilauksen. Vain henkilö voi palata: valitse ”Lähetä heille vahvistus” kysyäksesi heiltä."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Tämä tekoälyn luonnos hylättiin tai korvattiin."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Tämä poistaa sinut myös jokaisesta työtilasta, johon kuulut. Viestisi säilyvät, ja ne näytetään poistetun lukijan viesteinä."
@@ -28971,6 +28984,11 @@ msgstr "Tiimisi kirjautuu Yuvaan yrityksesi identiteettipalvelun kautta."
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Tiimisi arvio"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Tekstisi on tallessa. Lähetä uudelleen, niin se lähtee omana vastauksenasi."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

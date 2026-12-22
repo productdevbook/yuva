@@ -17,8 +17,8 @@ import (
 )
 
 var (
-	clientMessageFields      = []string{"body", "client_id", "page_url", "page_title", "client_info"}
-	clientConversationFields = []string{"subject", "body", "client_id", "page_url", "page_title", "help_article_id", "proactive_message_id", "client_info"}
+	clientMessageFields      = []string{"body", "client_id", "page_url", "page_title", "client_info", "ask_person", "ai_consent"}
+	clientConversationFields = []string{"subject", "body", "client_id", "page_url", "page_title", "help_article_id", "proactive_message_id", "client_info", "ask_person", "ai_consent"}
 )
 
 func clientAttachmentBody(a store.Attachment) oas.ClientAttachment {
@@ -28,7 +28,7 @@ func clientAttachmentBody(a store.Attachment) oas.ClientAttachment {
 }
 
 func clientAuthor(a oas.MessageAuthor, names map[uuid.UUID]string) oas.ClientMessageAuthor {
-	out := oas.ClientMessageAuthor{Type: a.Type}
+	out := oas.ClientMessageAuthor{Type: a.Type, Ai: a.Ai}
 	switch a.Type {
 	case oas.AuthorTypeMember:
 		var name string
@@ -87,6 +87,7 @@ func memberNames(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, i
 func clientConversationBody(c store.Conversation) oas.ClientConversation {
 	return oas.ClientConversation{
 		Id: c.ID, Kind: oas.ConversationKind(c.Kind), Feedback: conversationFeedback(c), Subject: c.Subject, Status: oas.ConversationStatus(c.Status), LastMessageAt: c.LastMessageAt, SplitAt: c.SplitAt, CreatedAt: c.CreatedAt,
+		AiHandling: new(aiHandles(c)),
 	}
 }
 
@@ -404,7 +405,8 @@ func (s *Server) addContactMessage(ctx context.Context, q *store.Queries, events
 	if err := tellOfHeldWith(ctx, q, events, c, msg.ID); err != nil {
 		return msg, nil, err
 	}
-	return msg, atts, s.claimAI(ctx, q, events, c, msg, cp.aiFlooded)
+	_, err = s.claimAI(ctx, q, events, c, msg, aiArrival{flooded: cp.aiFlooded, person: in.askPerson, agreed: in.aiConsent})
+	return msg, atts, err
 }
 
 func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateClientConversationRequestObject) (oas.CreateClientConversationResponseObject, error) {
@@ -419,7 +421,7 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 	switch {
 	case req.JSONBody != nil:
 		b := req.JSONBody
-		in = &messageInput{clientID: b.ClientId, subject: b.Subject}
+		in = &messageInput{clientID: b.ClientId, subject: b.Subject, askPerson: boolOr(b.AskPerson, false), aiConsent: boolOr(b.AiConsent, false)}
 		if b.Body != nil {
 			in.body = *b.Body
 		}
@@ -431,6 +433,10 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 	case req.MultipartBody != nil:
 		var err error
 		if in, err = s.readMultipart(req.MultipartBody, cp.workspaceID, clientConversationFields, cp.attach); err != nil {
+			return nil, err
+		}
+		if err := in.aiChoices(); err != nil {
+			in.close()
 			return nil, err
 		}
 		if v, ok := in.extra["client_info"]; ok {
@@ -670,7 +676,7 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 	switch {
 	case req.JSONBody != nil:
 		b := req.JSONBody
-		in = &messageInput{clientID: b.ClientId}
+		in = &messageInput{clientID: b.ClientId, askPerson: boolOr(b.AskPerson, false), aiConsent: boolOr(b.AiConsent, false)}
 		rawPage, rawTitle = b.PageUrl, b.PageTitle
 		if b.Body != nil {
 			in.body = *b.Body
@@ -682,6 +688,10 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 	case req.MultipartBody != nil:
 		var err error
 		if in, err = s.readMultipart(req.MultipartBody, cp.workspaceID, clientMessageFields, cp.attach); err != nil {
+			return nil, err
+		}
+		if err := in.aiChoices(); err != nil {
+			in.close()
 			return nil, err
 		}
 		if v, ok := in.extra["page_url"]; ok {

@@ -1320,6 +1320,10 @@ msgstr "รอลูกค้า {n}"
 msgid "{name} · no longer exists"
 msgstr "{name} · ไม่มีอยู่แล้ว"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} ส่งคำตอบจากฉบับร่างของ AI นี้ไปแล้ว"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} นับว่าเปิดอยู่เสมอ หน้าต่างแชทจะไม่แจ้งว่าคุณไม่อยู่"
@@ -2712,6 +2716,10 @@ msgstr "การตอบกลับที่ {client} เขียนรอ�
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "การตอบกลับส่งไม่ถึงผู้รับ"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "มีการส่งคำตอบจากฉบับร่างของ AI นี้ไปแล้ว"
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -5103,6 +5111,7 @@ msgid "Auto-reply"
 msgstr "ตอบกลับอัตโนมัติ"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "อัตโนมัติ"
@@ -25062,6 +25071,10 @@ msgstr "ส่งถึงที่อยู่นี้ไม่ได้ ล�
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "ที่อยู่นี้ยกเลิกการสมัครรับรายชื่อนี้แล้ว เฉพาะบุคคลนั้นที่กลับมาได้ เลือก “ส่งอีเมลยืนยันให้พวกเขา” เพื่อถามพวกเขา"
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "ฉบับร่างของ AI นี้ถูกทิ้งหรือถูกแทนที่แล้ว"
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "การดำเนินการนี้ยังนำคุณออกจากทุกพื้นที่ทำงานที่คุณอยู่ โพสต์ของคุณยังอยู่ โดยแสดงเป็นของผู้อ่านที่ถูกลบ"
@@ -28971,6 +28984,11 @@ msgstr "ทีมของคุณลงชื่อเข้าใช้ Yuva 
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "ความเห็นของทีมคุณ"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "ข้อความของคุณยังอยู่ ส่งอีกครั้งเพื่อส่งเป็นคำตอบของคุณเอง"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

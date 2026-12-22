@@ -55,6 +55,12 @@ export function useErrorText() {
       const max = formatBytes(MAX_MAIL_BYTES, i18n.locale)
       return t`The files are larger than the ${max} a mail can carry. Remove some of them to send it.`
     }
+    if (err.code === "ai_draft_sent" || err.code === "ai_draft_gone") {
+      const kept = t`Your text is kept. Send again to send it as your own reply.`
+      return err.code === "ai_draft_sent"
+        ? `${t`A reply from this AI draft was already sent.`} ${kept}`
+        : `${t`This AI draft was discarded or replaced.`} ${kept}`
+    }
     if (err.code === "saved_file_gone")
       return t`A saved file no longer exists. Remove it, then insert the reply or macro again.`
     if (err.code === "no_recipient") return t`There is no address to send this to. Enter one under To.`

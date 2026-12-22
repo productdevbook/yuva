@@ -2,10 +2,12 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { TriangleAlertIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 
+import { ErrorAlert } from "@/components/ErrorAlert"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useCurrent } from "@/features/conversation/current"
+import { useAuthorName, type ThreadContext } from "@/features/conversation/messages/context"
 import type { AiRun, Message } from "@/lib/api"
 import { lazy } from "@/lib/lazy"
 import { SHORTCUTS } from "@/lib/shortcuts"
@@ -90,13 +92,30 @@ export function DraftFacts({ m }: { m: Message }) {
   return m.author.ai ? <Facts id={m.id} run={ai.runOf(m)} older={ai.isOlder(m)} /> : null
 }
 
+function useUsedText(m: Message, ctx: ThreadContext) {
+  const { t } = useLingui()
+  const name = useAuthorName(m, ctx)
+  return t`${name} already sent a reply from this AI draft.`
+}
+
+function UsedBy({ m, ctx }: { m: Message; ctx: ThreadContext }) {
+  return <>{useUsedText(m, ctx)} </>
+}
+
+export function UsedDraft({ m, ctx }: { m: Message; ctx: ThreadContext }) {
+  const { t } = useLingui()
+  const used = useUsedText(m, ctx)
+  return <ErrorAlert error={`${used} ${t`Your text is kept. Send again to send it as your own reply.`}`} />
+}
+
 export const GONE_ID = "gone-draft"
 
-function GoneDraft({ onSettle }: { onSettle: (keep: boolean) => void }) {
+function GoneDraft({ sent, ctx, onSettle }: { sent?: Message; ctx: ThreadContext; onSettle: (keep: boolean) => void }) {
   return (
     <Alert id={GONE_ID} tabIndex={-1}>
       <TriangleAlertIcon className="text-warn" />
       <AlertDescription>
+        {sent && <UsedBy m={sent} ctx={ctx} />}
         <Trans>
           The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose
           what to do with its text before you send.
@@ -118,11 +137,15 @@ export function LinkedDraft({
   id,
   m,
   gone,
+  sent,
+  ctx,
   onSettle,
 }: {
   id: string
   m?: Message
   gone: boolean
+  sent?: Message
+  ctx: ThreadContext
   onSettle: (keep: boolean) => void
 }) {
   const { ai } = useCurrent()
@@ -131,7 +154,7 @@ export function LinkedDraft({
   if (found && found.id !== runId) setRunId(found.id)
   return (
     <>
-      {gone && <GoneDraft onSettle={onSettle} />}
+      {gone && <GoneDraft sent={sent} ctx={ctx} onSettle={onSettle} />}
       {m ? <DraftFacts m={m} /> : gone && <Facts id={id} run={ai.runs.find((r) => r.id === runId)} />}
     </>
   )

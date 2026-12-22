@@ -374,7 +374,7 @@ func (s *Server) assignOne(ctx context.Context, q *store.Queries, ev *eventBatch
 	stop := func() (assignResult, error) {
 		return assignSkipped, q.StopAssignWaiting(ctx, store.StopAssignWaitingParams{WorkspaceID: ws, ID: c.ID})
 	}
-	if c.TrashedAt != nil || c.Spam || c.Status != string(oas.ConversationStatusOpen) {
+	if c.TrashedAt != nil || c.Spam || c.Status != string(oas.ConversationStatusOpen) || aiHandles(c) {
 		return stop()
 	}
 	pool, err := s.poolOf(ctx, q, c)

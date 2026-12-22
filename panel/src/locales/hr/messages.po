@@ -1320,6 +1320,10 @@ msgstr "Čeka klijenta: {n}"
 msgid "{name} · no longer exists"
 msgstr "{name} · više ne postoji"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} već je poslao/la odgovor iz ove AI skice."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} se uvijek smatra otvorenim; prozor chata nikad ne kaže da ste odsutni."
@@ -2712,6 +2716,10 @@ msgstr "Odgovor koji piše {client} čeka u razgovoru ovako"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Odgovor nije bilo moguće isporučiti"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Iz ove AI skice već je poslan odgovor."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -5103,6 +5111,7 @@ msgid "Auto-reply"
 msgstr "Automatski odgovor"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automatski"
@@ -25062,6 +25071,10 @@ msgstr "Na ovu adresu se ne može isporučivati. Očistite je u pojedinostima ko
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Ova se adresa odjavila s ovog popisa. Samo se osoba može vratiti: odaberite „Pošalji im potvrdu” da je pitate."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Ova AI skica odbačena je ili zamijenjena."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Ovo vas uklanja i iz svih radnih prostora kojima pripadate. Vaše objave ostaju, prikazane kao od izbrisanog čitatelja."
@@ -28971,6 +28984,11 @@ msgstr "Vaš tim prijavljuje se u Yuvu putem pružatelja identiteta vaše tvrtke
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Ocjena vašeg tima"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Vaš tekst je sačuvan. Pošaljite ponovno da ode kao vaš vlastiti odgovor."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

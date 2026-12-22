@@ -1320,6 +1320,10 @@ msgstr "{n} 个等待客户回复"
 msgid "{name} · no longer exists"
 msgstr "{name} · 已不存在"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} 已经用这份 AI 草稿发送了回复。"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name}始终视为在线；聊天窗口不会显示你不在。"
@@ -2712,6 +2716,10 @@ msgstr "{client} 写的回复会这样等待在对话中"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "回复无法送达时"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "已经有人用这份 AI 草稿发送了回复。"
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -5103,6 +5111,7 @@ msgid "Auto-reply"
 msgstr "自动回复"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "自动"
@@ -25062,6 +25071,10 @@ msgstr "此地址无法投递。请在联系人详情中清除它,或将回复�
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "此地址已退订此列表。只有本人才能回来:选择“给他们发确认邮件”来询问他们。"
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "这份 AI 草稿已被舍弃或替换。"
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "这也会把你从所属的所有工作区中移除。你的帖子会保留,显示为已删除读者发布。"
@@ -28971,6 +28984,11 @@ msgstr "你的团队通过公司的身份提供商登录 Yuva。"
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "团队的评价"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "你的文字已保留。再次发送即可作为你自己的回复发出。"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

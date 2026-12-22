@@ -1320,6 +1320,10 @@ msgstr "{n} venter på kunden"
 msgid "{name} · no longer exists"
 msgstr "{name} · findes ikke længere"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} har allerede sendt et svar ud fra denne AI-kladde."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} tæller altid som åben; chatvinduet siger aldrig, at du er væk."
@@ -2712,6 +2716,10 @@ msgstr "Sådan venter et svar fra {client} i samtalen"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Et svar kunne ikke leveres"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Der er allerede sendt et svar ud fra denne AI-kladde."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -5103,6 +5111,7 @@ msgid "Auto-reply"
 msgstr "Autosvar"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automatisk"
@@ -25062,6 +25071,10 @@ msgstr "Denne adresse kan ikke leveres til. Ryd den i kontaktoplysningerne, elle
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Denne adresse afmeldte sig fra denne liste. Kun personen kan vende tilbage: vælg “Send dem en bekræftelsesmail” for at spørge."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Denne AI-kladde blev kasseret eller erstattet."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Dette fjerner dig også fra alle arbejdsområder, du tilhører. Dine indlæg bliver, vist som fra en slettet læser."
@@ -28971,6 +28984,11 @@ msgstr "Dit team logger ind på Yuva via din virksomheds identitetsudbyder."
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Dit teams vurdering"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Din tekst er bevaret. Send igen for at sende den som dit eget svar."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

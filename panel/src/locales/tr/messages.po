@@ -1320,6 +1320,10 @@ msgstr "{n} konuşma müşteriden yanıt bekliyor"
 msgid "{name} · no longer exists"
 msgstr "{name} · artık yok"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} bu yapay zekâ taslağından zaten bir yanıt gönderdi."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} her zaman açık sayılır; sohbet penceresi hiçbir zaman uzakta olduğunuzu söylemez."
@@ -2712,6 +2716,10 @@ msgstr "{client} tarafından yazılan bir yanıt konuşmada böyle bekler"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Bir yanıt teslim edilemedi"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Bu yapay zekâ taslağından zaten bir yanıt gönderildi."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -5103,6 +5111,7 @@ msgid "Auto-reply"
 msgstr "Otomatik yanıt"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Otomatik"
@@ -25062,6 +25071,10 @@ msgstr "Bu adrese teslim edilemiyor. Kişi bilgilerinden temizle ya da yanıtı 
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Bu adres bu listeden çıktı. Yalnızca kişinin kendisi geri dönebilir: ona sormak için “Onay e-postası gönder”i seçin."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Bu yapay zekâ taslağı silindi ya da yenisiyle değiştirildi."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Bu, sizi üyesi olduğunuz tüm çalışma alanlarından da çıkarır. Gönderileriniz kalır ve silinmiş bir okuyucudan gelmiş gibi görünür."
@@ -28971,6 +28984,11 @@ msgstr "Ekibiniz Yuva'ya şirketinizin kimlik sağlayıcısı üzerinden oturum 
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Ekibinizin değerlendirmesi"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Metniniz duruyor. Kendi yanıtınız olarak göndermek için yeniden gönderin."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

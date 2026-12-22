@@ -681,7 +681,7 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 			return err
 		}
 		if !auto && !automatic && !opts.noGreeting {
-			if err := s.claimAI(ctx, q, events, conv, messageRow(msg), flooded); err != nil {
+			if conv, err = s.claimAI(ctx, q, events, conv, messageRow(msg), aiArrival{flooded: flooded, mail: true}); err != nil {
 				return err
 			}
 		}

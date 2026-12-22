@@ -227,7 +227,7 @@ func aiReadRequest(pdf []byte, pages int32) ai.Request {
 	return ai.Request{Model: ai.Economy, Input: aiReadPrompt, PDF: pdf, PDFPages: int64(pages), Schema: aiReadSchema, MaxOutput: aiPDFOutput}
 }
 
-// aiReadCost is the most one call for so many pages can cost, whatever the pages hold.
+// aiReadCost is the most one call for so many pages is expected to cost. Pages denser than ai.MaxCost counts cost more.
 func aiReadCost(provider string, pages int32) (int64, error) {
 	return ai.MaxCost(provider, aiReadRequest([]byte{0}, pages), 0)
 }
@@ -1046,7 +1046,8 @@ type docxLook struct {
 }
 
 // docxReader writes the main part of a Word document as Markdown: headings, paragraphs, lists and tables. Hidden text
-// is left out: Word shows a text hidden by two styles at once again, which is left out here too.
+// is left out. What one style hides, only the run itself can show: Word shows a text hidden by two styles at once
+// again, and a style that is based on a hidden one may do so too, which are left out here.
 type docxReader struct {
 	*docxPart
 	styles   map[string]docxStyle
@@ -1231,9 +1232,7 @@ func (d *docxReader) styled(kind, id string) docxLook {
 		if s.Number != nil {
 			look.number = s.Number
 		}
-		if s.Vanish != nil {
-			look.hidden = s.Vanish.on()
-		}
+		look.hidden = look.hidden || s.Vanish.on()
 		d.looks[id] = look
 	}
 	return look

@@ -1059,6 +1059,7 @@ func TestAIWordFileHiddenText(t *testing.T) {
 		"inherited character style": run("<w:rStyle w:val=\"Child\"/>"),
 		"paragraph style":           docxLine("<w:pStyle w:val=\"Note\"/>", "secret"),
 		"inherited paragraph style": docxLine("<w:pStyle w:val=\"NoteChild\"/>", "secret"),
+		"shown by a derived style":  run("<w:rStyle w:val=\"Open\"/>"),
 		"styles in a circle":        docxLine("<w:pStyle w:val=\"Round\"/>", "secret"),
 		"table style":               "<w:tbl><w:tblPr><w:tblStyle w:val=\"Grid\"/></w:tblPr><w:tr><w:tc>" + docxLine("", "secret") + "</w:tc></w:tr></w:tbl>",
 	} {
@@ -1068,8 +1069,8 @@ func TestAIWordFileHiddenText(t *testing.T) {
 		}
 	}
 	for name, props := range map[string]string{
-		"not hidden here":     "<w:rStyle w:val=\"Secret\"/><w:vanish w:val=\"false\"/>",
-		"not hidden by style": "<w:rStyle w:val=\"Open\"/>",
+		"not hidden here":              "<w:rStyle w:val=\"Secret\"/><w:vanish w:val=\"false\"/>",
+		"not hidden here or by styles": "<w:rStyle w:val=\"Open\"/><w:vanish w:val=\"0\"/>",
 	} {
 		if text, err := api.ReadAIFile(context.Background(), testDocx(t, run(props), map[string]string{"word/styles.xml": styles}), "a.docx"); err != nil || text != "secret." {
 			t.Errorf("%s: %q %v", name, text, err)
