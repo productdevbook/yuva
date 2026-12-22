@@ -73,6 +73,12 @@ final class Accounts {
         return account(id).map { session(id, on: $0.server) }
     }
 
+    /// What the screens of one workspace work with.
+    func workspace(_ id: Account.ID) -> Workspace? {
+        guard let account = account(id), let session = session(id) else { return nil }
+        return Workspace(account: account, session: session, accounts: self)
+    }
+
     private func session(_ id: Account.ID, on server: Server) -> Session {
         if let session = sessions[id] { return session }
         let session = Session(
@@ -154,6 +160,7 @@ final class Accounts {
         items.removeAll { $0.id == id }
         changes[id, default: 0] += 1
         troubles[id] = nil
+        AttachmentFiles(account: id).delete()
         if selection == id { selection = nil }
         save()
     }

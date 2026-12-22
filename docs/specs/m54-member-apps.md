@@ -34,7 +34,7 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
 - **[New]** Apps live in `apps/ios` and `apps/android` (AGPL-3.0; store builds are published by the
   copyright holder under the CLA's sublicensing right, noted in `LICENSING.md`). Their `/v1` client
   is written by hand for the operations they use, like the SDKs. Nothing from `apps/` moves to `sdk/`.
-  As built: `apps/ios` signs in and holds the workspaces (#369); `apps/android` is still **[New]**.
+  As built: `apps/ios` signs in, holds the workspaces (#369) and reads their conversations live (#370); `apps/android` is still **[New]**.
 - **[Exists]** iOS 27 (Swift 6.4, SwiftUI), Android 16+ (Compose, Material 3 Expressive), English,
   Turkish and German.
 
@@ -239,13 +239,20 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   `invalid_grant` and shows "You were signed out"; the workspace is removed on `not_a_member` or when `GET /v1/me`
   no longer lists the membership the token is for. While the operator has the apps off, the workspace says so and
   keeps its tokens. Signing out without a connection takes the workspace off the device at once; the refresh
-  token waits in the Keychain until `/oauth/revoke` answers. Until the inbox (#370) a workspace opens on its
-  unread count and who is signed in.
-- **Inbox:** Mine, Unassigned, All, Starred, Snoozed, Closed; inbox filter; search; pull to refresh;
-  swipe to close, snooze, assign. Agents see only their inboxes **[Exists]**.
-- **Conversation:** timeline with messages, notes, events, typing and who else is viewing;
+  token waits in the Keychain until `/oauth/revoke` answers. A workspace opens on its inbox (#370); who is
+  signed in and "Sign Out" are behind the account button.
+- **Inbox** (iOS **[Exists]**, #370, without the swipes)**:** Mine, Unassigned, All, Starred, Snoozed, Closed; inbox
+  filter; search; pull to refresh; swipe to close, snooze, assign. Agents see only their inboxes **[Exists]**.
+  As built: Mine and Unassigned show open conversations, like the counts beside them, and Unassigned leaves out
+  automatic mail; All is open and pending; Starred is any status. A search looks in every status, within the inbox
+  filter. A list that failed loads again when the live connection is back.
+- **Conversation** (iOS **[Exists]**, #370)**:** timeline with messages, notes, events, typing and who else is viewing;
   attachments; e-mail HTML in a web view with scripts off, remote content blocked until "Load
   images", links opening in the browser. `404` shows "This conversation is gone".
+  As built: the page has no scripts, frames or forms, its policy and a block list both refuse other servers, and
+  "Load images" lets only pictures through. HTML, SVG and unknown files are offered to share, never shown. A message
+  of the AI agent is named "AI agent" (`author.ai`), and while `ai.state` is `handling` a line says that it is
+  answering. A merged conversation offers the one it went to.
 - **Composer:** reply or note, mentions, canned replies, signature, attachments from camera, photos
   and files, send and close, schedule, undo. A collision or refused send keeps the text and shows the
   server's `detail`. Delegates who only read get no composer.
@@ -255,7 +262,7 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
 - **Actions:** assign (member, team), status, snooze, priority, labels, spam. No trash, merge,
   delete or export.
 - **Contact:** details, earlier conversations, notes; edit name and attributes.
-- **Activity:** feed and mentions with read, snooze, done.
+- **Activity** (iOS **[Exists]**, #370)**:** feed and mentions with read, snooze, done.
 - **Settings:** profile, availability, pause, quiet hours, event toggles, per-inbox overrides,
   devices and signed-in apps, signature, language, cache size and clear, "Delete account" (opens the
   server's account page, as the stores require a path), sign out.
@@ -263,7 +270,7 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   Settings with a link to system settings. Tap opens the conversation in the right workspace. Quick
   reply sends with an `Idempotency-Key`; failure posts a local notification that keeps the text.
   A payload that cannot be decrypted shows the fallback text only.
-- **Large screens:** list and detail side by side on iPad, tablets and unfolded phones.
+- **Large screens** (iOS **[Exists]**, #370)**:** list and detail side by side on iPad, tablets and unfolded phones.
 
 ## Data on the device
 
@@ -282,7 +289,7 @@ deletion and inbox access events purge what they name; `410 cursor_expired` or `
 
 **[Exists]** One socket for the workspace on screen, with the bearer token, `viewing` frames and
 `last_event_id`; the server closes it when the access token expires, so the app refreshes and
-reconnects. Entering the background sends `viewing: null` and closes it. No new realtime event or
+reconnects. Entering the background sends `viewing: null` and closes it (iOS **[Exists]**, #370). No new realtime event or
 webhook: devices and grants are private to the person.
 
 ## Panel
@@ -313,7 +320,8 @@ webhook: devices and grants are private to the person.
 - `api/internal/pushrelay/relay_test.go`: keys, limits, blocking, fake APNs and FCM, no payload in logs.
 - Apps: unit tests for the OAuth flow, refresh, decryption (one shared fixture) and outbox; CI
   builds both (`apps-ios`, `apps-android` jobs, path-filtered). **[Exists]** for sign-in and refresh on iOS
-  (`apps/ios/YuvaTests`, #369): requests sharing one refresh, a lost answer, revocation, SSO, the Keychain.
+  (`apps/ios/YuvaTests`, #369): requests sharing one refresh, a lost answer, revocation, SSO, the Keychain; and for
+  reading (#370): values of a later server, the mail page's policy, paging, live changes, reconnecting, lost access.
 
 ## Docs
 

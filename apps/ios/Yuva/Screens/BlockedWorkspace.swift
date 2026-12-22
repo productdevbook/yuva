@@ -1,8 +1,8 @@
 import AuthenticationServices
 import SwiftUI
 
-/// One workspace: who is signed in to it, or what it takes to use it again.
-struct WorkspaceView: View {
+/// What it takes to use a workspace again.
+struct BlockedWorkspace: View {
     let account: Account
 
     @Environment(Accounts.self) private var accounts
@@ -14,8 +14,7 @@ struct WorkspaceView: View {
         Group {
             switch account.state {
             case .active:
-                WorkspaceDetails(account: account, trouble: accounts.troubles[account.id]) { signingOut = account }
-                    .refreshable { await accounts.refresh(account.id) }
+                EmptyView()
             case .signedOut:
                 blocked("You Were Signed Out", "Sign in again to keep working in \(account.workspaceName).")
             case .ssoRequired:
@@ -49,60 +48,6 @@ struct WorkspaceView: View {
 
     private func signIn() {
         Task { _ = await attempt.run(accounts, at: account.server.issuer, workspaceID: account.workspaceID, browser: browser) }
-    }
-}
-
-private struct WorkspaceDetails: View {
-    let account: Account
-    let trouble: Accounts.Trouble?
-    let signOut: () -> Void
-
-    var body: some View {
-        List {
-            Section {
-                LabeledContent("Unread", value: account.unread, format: .number)
-            } footer: {
-                TroubleFooter(trouble: trouble, updatedAt: account.updatedAt)
-            }
-
-            Section("Signed In As") {
-                if !account.personName.isEmpty { LabeledContent("Name", value: account.personName) }
-                LabeledContent("Email", value: account.email)
-                if let role { LabeledContent("Role") { Text(role) } }
-            }
-
-            Section {
-                Button("Sign Out", role: .destructive, action: signOut)
-            }
-        }
-    }
-
-    private var role: LocalizedStringKey? {
-        switch account.role {
-        case .owner: "Owner"
-        case .admin: "Admin"
-        case .agent: "Agent"
-        case .unknown: nil
-        }
-    }
-}
-
-private struct TroubleFooter: View {
-    let trouble: Accounts.Trouble?
-    let updatedAt: Date
-
-    var body: some View {
-        let time = updatedAt.formatted(date: .abbreviated, time: .shortened)
-        switch trouble {
-        case nil:
-            EmptyView()
-        case .offline:
-            Label("Offline. Last updated \(time).", systemImage: "wifi.slash")
-        case .failed(let detail?):
-            Label("\(detail) Last updated \(time).", systemImage: "exclamationmark.triangle")
-        case .failed(nil):
-            Label("Unable to update. Last updated \(time).", systemImage: "exclamationmark.triangle")
-        }
     }
 }
 

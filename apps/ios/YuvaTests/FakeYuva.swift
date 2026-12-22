@@ -11,6 +11,11 @@ actor FakeYuva: Transport {
         var refresh: String
     }
 
+    struct Answer: Sendable {
+        var status = 200
+        var body: String
+    }
+
     struct Member: Sendable {
         var workspace: String
         var id: String
@@ -28,6 +33,9 @@ actor FakeYuva: Transport {
     var versionBody = #"{"version":"0.8.0","signup":"invite","member_apps":{"api":1,"push":false}}"#
     var metadataIssuer: String?
     var offline = false
+    /// What the rest of `/v1` answers, by method and path.
+    var answers: [String: Answer] = [:]
+    private(set) var sockets: [FakeSocket] = []
     var lostRefreshAnswers = 0
     var refreshStatus = 200
     var appsOff = false
@@ -79,8 +87,35 @@ actor FakeYuva: Transport {
             let answer = me(request)
             if meDelay > .zero { try? await Task.sleep(for: meDelay) }
             return answer
-        default:
-            return answer(request, 404, "<html>")
+        case let path:
+            guard let known = answers["\(request.httpMethod!) \(path)"] else { return answer(request, 404, "<html>") }
+            guard isSignedIn(request) else { return expired(request) }
+            return answer(request, known.status, known.body)
+        }
+    }
+
+    func connect(_ request: URLRequest) async throws -> any Socket {
+        if offline { throw URLError(.notConnectedToInternet) }
+        requests.append(request)
+        guard isSignedIn(request) else { throw APIError.unreadable(status: 401) }
+        let socket = FakeSocket()
+        sockets.append(socket)
+        return socket
+    }
+
+    private func isSignedIn(_ request: URLRequest) -> Bool {
+        let access = request.value(forHTTPHeaderField: "Authorization")?.replacing("Bearer ", with: "")
+        return grants.contains { $0.access == access }
+    }
+
+    private func expired(_ request: URLRequest) -> (Data, HTTPURLResponse) {
+        answer(request, 401, #"{"status":401,"code":"token_expired","detail":"the access token has expired; refresh it"}"#)
+    }
+
+    /// The bodies sent to one path, in order.
+    func bodies(_ call: String) -> [[String: JSONValue]] {
+        requests.filter { "\($0.httpMethod!) \($0.url!.path())" == call }.map {
+            (try? JSONDecoder().decode([String: JSONValue].self, from: $0.httpBody ?? Data())) ?? [:]
         }
     }
 
@@ -118,10 +153,7 @@ actor FakeYuva: Transport {
     }
 
     private func me(_ request: URLRequest) -> (Data, HTTPURLResponse) {
-        let access = request.value(forHTTPHeaderField: "Authorization")?.replacing("Bearer ", with: "")
-        guard grants.contains(where: { $0.access == access }) else {
-            return answer(request, 401, #"{"status":401,"code":"token_expired","detail":"the access token has expired; refresh it"}"#)
-        }
+        guard isSignedIn(request) else { return expired(request) }
         if let meProblem {
             return answer(request, meProblem.status, #"{"status":\#(meProblem.status),"code":"\#(meProblem.code)","detail":"no"}"#)
         }
@@ -146,6 +178,33 @@ actor FakeYuva: Transport {
     static func items(_ encoded: String) -> [String: String] {
         let pairs = encoded.split(separator: "&").map { $0.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false) }
         return Dictionary(uniqueKeysWithValues: pairs.map { (String($0[0]), String($0[1]).removingPercentEncoding!) })
+    }
+}
+
+/// The server's end of a live connection.
+final class FakeSocket: Socket, @unchecked Sendable {
+    private let frames: AsyncStream<String>
+    private let feed: AsyncStream<String>.Continuation
+    private let lock = NSLock()
+    private var texts: [String] = []
+
+    init() { (frames, feed) = AsyncStream.makeStream() }
+
+    var sent: [String] { lock.withLock { texts } }
+
+    func push(_ frame: String) { feed.yield(frame) }
+    func drop() { feed.finish() }
+
+    func receive() async throws -> String {
+        for await frame in frames { return frame }
+        throw URLError(.networkConnectionLost)
+    }
+
+    func send(_ text: String) async throws { lock.withLock { texts.append(text) } }
+
+    func close(saying text: String?) {
+        if let text { lock.withLock { texts.append(text) } }
+        feed.finish()
     }
 }
 

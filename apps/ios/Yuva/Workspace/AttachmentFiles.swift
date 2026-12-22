@@ -1,0 +1,32 @@
+import CryptoKit
+import Foundation
+
+/// Files of conversations that were opened on this device. They are gone when the app starts again or the
+/// workspace is signed out.
+struct AttachmentFiles: Sendable {
+    private static let root = URL.cachesDirectory.appending(path: "Attachments", directoryHint: .isDirectory)
+    private let folder: URL
+
+    init(account: Account.ID) {
+        let name = SHA256.hash(data: Data(account.utf8)).map { String(format: "%02x", $0) }.joined()
+        folder = Self.root.appending(path: name, directoryHint: .isDirectory)
+    }
+
+    static func deleteAll() { try? FileManager.default.removeItem(at: root) }
+    func delete() { try? FileManager.default.removeItem(at: folder) }
+
+    func save(_ data: Data, for attachment: Attachment) throws -> URL {
+        let place = folder.appending(path: attachment.id, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
+        let file = place.appending(path: Self.safe(attachment.filename), directoryHint: .notDirectory)
+        try data.write(to: file, options: [.atomic, .completeFileProtection])
+        return file
+    }
+
+    /// The name is the sender's: it must not lead out of the folder.
+    static func safe(_ name: String) -> String {
+        let name = String(name.map { "/\\:".contains($0) ? "-" : $0 }).components(separatedBy: .controlCharacters).joined()
+        let trimmed = String(name.drop { $0 == "." || $0 == " " }.suffix(120))
+        return trimmed.isEmpty ? "file" : trimmed
+    }
+}
