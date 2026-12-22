@@ -163,7 +163,8 @@ Sayfa JavaScript olmadan da eksiksiz okunur. JavaScript ile Oy ver ve Fikir öne
 uygulamasını o fikirde açar. Özel bir pano, bilinmeyen bir adres ve bekleyen ya da gizli bir fikir düz `404`
 verir. Sayfalar canonical bağlantı, Open Graph etiketleri ve yapılandırılmış veri taşır, bir dakika önbelleğe
 alınır (oy sayısı o kadar geriden gelebilir) ve adres başına dakikada 120 istek yanıtlar. Sayfa sözcükleri
-İngilizce, Türkçe ve Almanca vardır; sayfa gelen kutusunun dilini kullanır, `?lang=` başka bir dil seçer.
+widget'ın [47 dilinde](widget.md#diller) vardır: sayfa gelen kutusunun dilini kullanır, üstteki seçim (`?lang=`)
+başka bir dil seçer ve sayfadaki bağlantılar onu korur. Sayfadaki sohbet de aynı dildedir.
 
 ## Web widget'ında
 

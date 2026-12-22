@@ -22,6 +22,9 @@ const (
 	// are seen on every heartbeat.
 	presenceFresh      = 2*realtimeHeartbeat + 15*time.Second
 	maxPresenceMembers = 5
+
+	// maxOpeningDays outlasts the longest closure, also one followed by another.
+	maxOpeningDays = 2 * maxClosureDays
 )
 
 var weekdayNames = [...]oas.Weekday{oas.Sun, oas.Mon, oas.Tue, oas.Wed, oas.Thu, oas.Fri, oas.Sat}
@@ -53,6 +56,39 @@ func inboxOpen(in store.Inbox, now time.Time) bool {
 		}
 	}
 	return false
+}
+
+// nextOpening is when a closed inbox's weekly hours open next, nil when they never do or are off.
+func nextOpening(in store.Inbox, now time.Time) *time.Time {
+	var h oas.BusinessHours
+	if json.Unmarshal(in.BusinessHours, &h) != nil || !h.Enabled || len(h.Intervals) == 0 || inboxOpen(in, now) {
+		return nil
+	}
+	clock := inboxClock(in)
+	if clock.plain {
+		return nil
+	}
+	y, m, d := now.In(clock.loc).Date()
+	first := time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
+	for i := range maxOpeningDays {
+		day := first.AddDate(0, 0, i)
+		dy, dm, dd := day.Date()
+		if clock.closed.on(dy, dm, dd) {
+			continue
+		}
+		var next *time.Time
+		for _, sp := range clock.days[day.Weekday()] {
+			for _, at := range wallTimes(dy, dm, dd, sp.start, clock.loc) {
+				if at.After(now) && (next == nil || at.Before(*next)) && inboxOpen(in, at) {
+					next = new(at.UTC())
+				}
+			}
+		}
+		if next != nil {
+			return next
+		}
+	}
+	return nil
 }
 
 func initials(name string) string {

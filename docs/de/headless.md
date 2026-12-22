@@ -98,7 +98,9 @@ Senden Sie die Sprache des Besuchers als `Accept-Language` mit den Anfragen an `
 und `inbox.branding.greeting` enthalten dann die Begrüßung in dieser Sprache (`de-AT` nimmt auch einen Text für
 `de`), sonst die Standardbegrüßung. Ein Browser kann bei einem WebSocket keine Header setzen; geben Sie
 `GET /client/v1/realtime` deshalb denselben Tag als `?locale=` mit: Die `inbox.updated`-Ereignisse verwenden ihn.
-Ein Wert, der kein Sprach-Tag ist, ergibt `400`.
+Ein Wert, der kein Sprach-Tag ist, ergibt `400`. `createYuvaClient({ locale })` erledigt beides. `setLocale(locale)`
+ändert die Sprache später und verbindet neu; rufen Sie `refresh()` oder `channelSettings()` auf, um die Einstellungen
+in der neuen Sprache zu bekommen. Das Widget sendet sein eigenes `locale`.
 
 Die Texte setzen Sie mit `greeting_translations` neben `greeting`, in `chat` eines Chat-Kanals oder in `branding`
 eines Posteingangs: ein Objekt von Sprach-Tag zu Text, höchstens 50 mit je bis zu 500 Zeichen. Die Begrüßung des
@@ -118,6 +120,8 @@ curl -X PUT https://support.example.com/client/v1/contact \
   -H "Content-Type: application/json" \
   -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
 ```
+
+Mit `createYuvaClient()` ist das `yuva.updateContact({ name, email })`.
 
 - Die Antwort ist der Kontakt. Der Name gilt nur, solange der Kontakt keinen hat oder noch den, den der Besucher
   zuvor eingegeben hat: Ein von Ihrem Team vergebener Name bleibt und steht in der Antwort.
@@ -191,7 +195,52 @@ Mitglieder lesen die Seite der neuesten Nachricht des Besuchers, die eine trug, 
 `seen_at`) an der Konversation, neben `page`, wo sie begann. Nur die letzte Seite wird gespeichert, kein Verlauf, und
 sie wird mit der Konversation gelöscht; beim Zusammenführen bleibt die neuere. `conversation.updated` wird gesendet,
 wenn sich die Adresse ändert, nicht bei einer weiteren Nachricht von derselben Seite. `/client/v1` liefert sie nie. Das
-Widget und `createYuvaClient()` senden die Seite beim Start einer Konversation, noch nicht mit späteren Nachrichten.
+Widget und `createYuvaClient()` senden die Seite in einem Browser mit jeder Nachricht. `clientInfo: false` oder
+`client-info="off"` hält sie aus späteren Nachrichten heraus, nicht aber aus dem Start einer Konversation;
+`page_url: null` in `startConversation()` oder `sendMessage()` lässt sie bei dieser einen weg, und eine eigene
+`page_url` ersetzt sie.
+
+### Wann das Team zurück ist
+
+Die Einstellungen des Posteingangs (`GET /client/v1/channels/{key}`, die Sitzung und der Frame `inbox.updated`) enthalten
+`open_now` und, solange es `false` ist, `opens_at`: den nächsten Beginn der wöchentlichen Geschäftszeiten in UTC.
+Geschlossene Tage und Zeitumstellungen in der Zeitzone des Posteingangs sind schon berücksichtigt; zeigen Sie den Zeitpunkt
+in Zeitzone und Sprache des Besuchers:
+
+```json
+{"open_now": false, "opens_at": "2027-04-26T06:00:00Z"}
+```
+
+`opens_at` fehlt, solange der Posteingang geöffnet ist, wenn die wöchentlichen Zeiten aus sind (auch an einem geschlossenen
+Tag) oder keine Intervalle haben, wenn er innerhalb von zwei Jahren nicht öffnet, und bei älteren Servern: Sagen Sie dann
+nur, dass gerade niemand da ist. Beginn und Ende der Geschäftszeiten senden nichts; lesen Sie die Einstellungen um
+`opens_at` neu.
+
+### Auf eine proaktive Nachricht antworten
+
+`chat.proactive_messages` in den Einstellungen des Posteingangs (`GET /client/v1/channels/{key}`, die Sitzung und der
+Frame `inbox.updated`) listet die [proaktiven Nachrichten](widget.md#proaktive-nachrichten), die jetzt angeboten werden,
+in der Reihenfolge des Teams:
+
+```json
+[{"id": "018f…", "revision": 2, "url_patterns": ["/pricing"], "delay_seconds": 20, "text": "Fragen zu einem Tarif?"}]
+```
+
+Nur aktivierte sind enthalten, mit dem Text in der Sprache der Anfrage, und solche nur für die Geschäftszeiten, solange der
+Posteingang geöffnet ist. Gibt es keine, fehlt das Feld, ebenso bei `app`-Kanälen. Wann eine erscheint, entscheidet Ihre
+Seite: Vergleichen Sie die Muster mit dem Pfad der Seite und merken Sie sich mit `id` und `revision`, was ein Besucher
+geschlossen hat. Beginn und Ende der Geschäftszeiten senden kein `inbox.updated`.
+
+Antwortet der Besucher, senden Sie die ID mit der neuen Konversation (JSON oder Multipart):
+
+```json
+{"body": "Gibt es einen Rabatt für Schulen?", "proactive_message_id": "018f…"}
+```
+
+Die Konversation beginnt dann mit dem beantworteten Text als `system`-Nachricht (`direction: "out"`), gefolgt von der des
+Besuchers; `message.created` wird für beide gesendet. Der Text wird nicht per E-Mail verschickt und zählt nicht als Antwort.
+Mitglieder lesen `proactive_message_id` an der Konversation, bis die proaktive Nachricht gelöscht wird; der Text bleibt. Eine
+ID, die keine aktivierte Nachricht des Kanals der Sitzung nennt, wird verworfen, und die Konversation beginnt ohne sie.
 
 Außerhalb eines Browsers verwenden Sie den Schlüssel eines `app`-Kanals; `chat`-Kanäle akzeptieren
 nur ihre erlaubten Origins. React-Hooks liegen in `useyuva/react`; alle Optionen stehen in der

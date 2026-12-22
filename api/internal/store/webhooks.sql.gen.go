@@ -14,17 +14,23 @@ import (
 
 const claimWebhookDisabledNotice = `-- name: ClaimWebhookDisabledNotice :execrows
 UPDATE webhook_endpoints SET disabled_notified_at = $1::timestamptz
-WHERE workspace_id = $2 AND id = $3 AND NOT enabled AND disabled_at IS NOT NULL AND disabled_notified_at IS NULL
+WHERE workspace_id = $2 AND id = $3 AND NOT enabled AND disabled_at = $4::timestamptz AND disabled_notified_at IS NULL
 `
 
 type ClaimWebhookDisabledNoticeParams struct {
 	Now         time.Time
 	WorkspaceID uuid.UUID
 	ID          uuid.UUID
+	DisabledAt  time.Time
 }
 
 func (q *Queries) ClaimWebhookDisabledNotice(ctx context.Context, arg ClaimWebhookDisabledNoticeParams) (int64, error) {
-	result, err := q.db.Exec(ctx, claimWebhookDisabledNotice, arg.Now, arg.WorkspaceID, arg.ID)
+	result, err := q.db.Exec(ctx, claimWebhookDisabledNotice,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ID,
+		arg.DisabledAt,
+	)
 	if err != nil {
 		return 0, err
 	}

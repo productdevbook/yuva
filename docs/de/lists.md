@@ -75,8 +75,8 @@ Für Abo-Schalter in der App siehe [Mobile SDKs](mobile.md#5-newsletter-abonneme
 Keine Website für ein Formular? Schalten Sie für eine öffentliche Liste die **gehostete Seite** ein (`hosted_page: true` bei `POST /v1/lists` oder
 `PATCH /v1/lists/{listId}`), und die Liste erhält auf Ihrer Mail-Link-Domain eine eigene Adresse, `hosted_page.url`, etwa
 `https://links.example.com/l/Xk3…`, die Sie in eine E-Mail-Signatur oder einen QR-Code setzen können. Sie zeigt Namen und Beschreibung der Liste,
-eine Adresse, einen optionalen Namen und ein nicht angekreuztes Einwilligungsfeld mit dem Text des Formulars in der Sprache des Posteingangs
-(Englisch, Türkisch oder Deutsch). Sie braucht eine Liste der Art `list`, die öffentlich und nicht archiviert ist, mit einem Posteingang, dessen
+eine Adresse, einen optionalen Namen und ein nicht angekreuztes Einwilligungsfeld mit dem Text des Formulars in der Sprache des Posteingangs;
+`?lang=fr` an der Adresse zeigt sie in einer anderen der [47 Sprachen](widget.md#sprachen), die der neue Abonnent behält. Sie braucht eine Liste der Art `list`, die öffentlich und nicht archiviert ist, mit einem Posteingang, dessen
 Absender bereit ist (`409 list_kind` oder `409 hosted_page_unavailable`, mit dem Grund in `detail`); wird eine dieser Bedingungen später
 verletzt, antwortet die Seite mit `404`.
 
@@ -99,7 +99,9 @@ der Liste wird als Einwilligungsquelle `form` gespeichert. Ein Assistent setzt s
    oder Listen auswählt. Auch das Öffnen dieser Seite ändert nichts. Mailprogramme, die
    Ein-Klick-Abmeldung (RFC 8058) unterstützen, melden die Liste mit einer einzigen Anfrage ab.
 
-Seiten und Mails gibt es auf Englisch, Türkisch und Deutsch. Nach einer Abmeldung kann sich nur die
+Die Seiten gibt es in den [47 Sprachen des Widgets](widget.md#sprachen): in der Sprache des Kontakts, sonst
+in der aus `?lang=` am Link, sonst in der des Posteingangs. Mails gibt es auf Englisch, Türkisch und
+Deutsch, für jede andere Sprache auf Englisch. Nach einer Abmeldung kann sich nur die
 Person selbst wieder anmelden: Ihr Team und Ihre Schlüssel können es nicht, und eine Adresse, die sich
 von allem abgemeldet, eine Mail als Spam gemeldet hat oder nach einem Widerspruch gelöscht wurde, wird
 abgelehnt (`409 opted_out`). Ausstehende Anmeldungen werden nach 30 Tagen gelöscht, abgemeldete nach

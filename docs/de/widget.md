@@ -141,10 +141,23 @@ nicht gezählt. Ohne veröffentlichtes Hilfecenter wird nichts gesucht.
 Eine Nachricht, die ein Mitglied entfernt hat, erscheint als „Diese Nachricht wurde entfernt“, in der Unterhaltung
 und in ihrer Vorschau in der Unterhaltungsliste, und ändert sich live, solange das Panel offen ist.
 
-Ist niemand erreichbar und fragt der Kanal nach einer E-Mail-Adresse, bittet die Unterhaltung darum.
+Ist das [Formular vor dem Chat](#kanaleinstellungen) an, fragt das Widget anonyme Besucher nach Name, E-Mail-Adresse
+oder beidem:
+
+- **Vor der ersten Nachricht**, über dem Nachrichtenfeld einer neuen Unterhaltung. Senden geht erst, wenn die
+  Pflichtfelder ausgefüllt sind. Die Angaben werden direkt vor der Nachricht gespeichert; wer geht, ohne zu schreiben,
+  legt keinen Kontakt an.
+- **Nach der ersten Nachricht**, am Ende der Unterhaltung, mit Speichern und, wenn nichts Pflicht ist, Überspringen.
+  Ein Pflichtfeld hält weitere Nachrichten zurück, bis es gespeichert ist.
+
+Angemeldete Nutzer und bereits bekannte Angaben fragt es nie ab. Lassen sich die Angaben nicht speichern, bleibt die
+Nachricht mit dem Grund in ihrem Feld.
+
+Ist niemand erreichbar und fragt der Kanal nach einer E-Mail-Adresse, bittet die Unterhaltung darum, sofern der
+Besucher noch keine angegeben hat.
 Nach dem Speichern sagt sie, dass ein Bestätigungslink verschickt wurde (mit Adresse ändern und
-Erneut senden), fragt erneut, wenn die Adresse unzustellbar war oder der Link nach 24 Stunden
-ablief, und zeigt nach der Bestätigung eine unauffällige Zeile. Das Panel folgt
+Erneut senden), fragt erneut, wenn die Adresse unzustellbar war oder der Link bei offener Seite
+nach 24 Stunden ablief, und zeigt nach der Bestätigung eine unauffällige Zeile. Das Panel folgt
 `prefers-color-scheme`, sofern Sie kein [`theme`](#5-design-und-position) setzen, nutzt die Launcher-Farbe des
 Kanals als Akzent und die Geist-Schrift der Seite, falls vorhanden, sonst die Systemschrift.
 
@@ -163,8 +176,29 @@ Angehängte Dateien bleiben nicht erhalten. Gibt es eine Unterhaltung oder App n
 Startansicht. Bei angemeldeten Nutzern wartet das, bis die Seite das Identitäts-Token geliefert hat. Das Layout
 `embedded` stellt Ansicht und Text wieder her.
 
+## Antworten bei geschlossenem Chat
+
+Eine neue Antwort eines Mitglieds oder Bots erreicht auch Besucher, die gerade nicht auf den Chat schauen:
+
+- **Vorschau.** Über dem geschlossenen Launcher zeigt eine kleine Sprechblase, wer geschrieben hat, und zwei Zeilen
+  des Texts („Anhang“, wenn es keinen gibt), immer nur die neueste Antwort. Ein Klick öffnet diese Unterhaltung; der
+  Besucher kann die Vorschau schließen. Sie verschwindet, wenn die Antwort gelesen, geschlossen oder entfernt wird,
+  auch in einem anderen Tab. Nach dem Laden einer Seite erscheint sie für eine Unterhaltung, deren ungelesene Antwort
+  noch nicht gezeigt oder geschlossen wurde. Mit `launcher="hidden"` und im Layout `embedded` gibt es keine Vorschau.
+- **Seitentitel.** Solange der Tab im Hintergrund ist, beginnt der Titel mit der Zahl ungelesener Unterhaltungen:
+  `(2) Preise`. Er wird zurückgesetzt, wenn der Besucher zurückkehrt oder sie gelesen hat; ein Titel, den Ihre Seite
+  inzwischen setzt, bleibt.
+- **Ton.** Aus, bis Sie [Antwortton](#kanaleinstellungen) einschalten. Ein kurzer Ton erklingt, wenn der Chat
+  geschlossen oder der Tab im Hintergrund ist, einmal pro Antwort, egal wie viele Tabs offen sind. Browser erlauben das
+  erst, nachdem der Besucher auf der Seite geklickt oder getippt hat. Eine Schaltfläche im Kopf der Startansicht
+  schaltet ihn stumm, und der Browser merkt sich das.
+
+Das Widget fragt nie nach der Benachrichtigungsberechtigung des Browsers.
+
 ## Tastatur und Screenreader
 
+- Die Vorschau einer Antwort kommt in der Tab-Reihenfolge vor dem Launcher, wird einmal zurückhaltend angesagt und
+  nimmt nie den Fokus. `Escape` schließt sie.
 - Wird das Fenster über den Launcher, `open()` oder `openApp()` geöffnet, wandert der Fokus hinein: in einer
   Unterhaltung in das Nachrichtenfeld, sonst auf die Überschrift der Ansicht oder ihr erstes Bedienelement. Jede
   neue Ansicht macht es ebenso; eine neue Nachricht oder eine geänderte Einstellung lässt den Fokus, wo er ist.
@@ -185,7 +219,8 @@ Alles gehört zum Origin Ihrer Seite.
 | Schlüssel | Inhalt |
 |---|---|
 | `yuva:<channel>` | Das Sitzungs-Token mit Ablauf, die anonyme Besucher-ID und der Zustand des Launchers. |
-| `yuva:<channel>:tab` (`sessionStorage`) | Ob das Fenster offen ist, seine Ansicht, der nicht gesendete Text jeder Unterhaltung (je bis zu 65.536 Zeichen), ob Artikelvorschläge geschlossen wurden, und das `sub` des Identitäts-Tokens. Ohne `sessionStorage` wird nichts wiederhergestellt. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Ob das Fenster offen ist, seine Ansicht, der nicht gesendete Text jeder Unterhaltung (je bis zu 65.536 Zeichen), ob Artikelvorschläge geschlossen wurden, ob das Formular vor dem Chat gespeichert oder übersprungen wurde (nie das darin Eingegebene), und das `sub` des Identitäts-Tokens. Ohne `sessionStorage` wird nichts wiederhergestellt. |
+| `yuva:<channel>:replies` | Für bis zu 50 Unterhaltungen die Zeit der letzten gezeigten, geschlossenen oder gelesenen Antwort, die Zeit der letzten Antwort mit Ton und ob der Besucher den Ton stummgeschaltet hat. Kein Nachrichtentext. |
 | `yuva:reader:<server> <channel>` | Das Leser-Token, nachdem sich ein Leser auf einer Dokumentationsseite angemeldet hat. |
 
 Die Token sind zufällige Zeichenfolgen, die Yuva nur als Hash speichert und jederzeit beenden kann. Da
@@ -193,7 +228,7 @@ der Speicher zu Ihrem Origin gehört, kann ein in Ihre Seite eingeschleustes Skr
 als dieser Besucher handeln, bis das Token abläuft oder beendet wird. Was Sie tun können:
 
 - **Abmelden.** `signOut()` beendet die Sitzung auf dem Server und entfernt sie aus dem Speicher;
-  Besucher-ID und Launcher-Zustand bleiben. Auch die offene Ansicht, nicht gesendeter Text und angehängte
+  Besucher-ID, Launcher-Zustand und ein stummgeschalteter Ton bleiben. Auch die offene Ansicht, nicht gesendeter Text und angehängte
   Dateien werden gelöscht, ebenso durch das Identitäts-Token eines anderen Nutzers. `readerSignOut()` beendet das Leser-Token und
   leert dessen Schlüssel. Rufen Sie beide auf, wenn sich Ihr Nutzer aus Ihrer App abmeldet.
 - **Identitäts-Token nutzen** für angemeldete Nutzer. Ein von Ihrem Backend signiertes
@@ -242,12 +277,12 @@ Panel zeigt es im Setup als „Chat auf Ihrer Website geladen“ und bietet an, 
 | `layout` | `launcher` (Standard) oder `embedded` für einen Verlauf in Ihrer Seite; geben Sie ihm eine Höhe. |
 | `launcher` | `hidden`: kein schwebender Launcher; öffnen Sie den Chat mit den Methoden unten. |
 | `theme` | `light`, `dark` oder `auto` (Standard, die Einstellung des Besuchers). Ändert sich live. |
-| `locale` | Eine der [47 Sprachen](#sprachen), etwa `en`, `tr`, `de`, `pt-BR` oder `ar`. Standard ist die Sprache des Browsers; eine Sprache, die Yuva nicht hat, fällt auf Englisch zurück. |
+| `locale` | Eine der [47 Sprachen](#sprachen), etwa `en`, `tr`, `de`, `pt-BR` oder `ar`. Standard ist die Sprache des Browsers; eine Sprache, die Yuva nicht hat, fällt auf Englisch zurück. Die Begrüßung des Kanals richtet sich danach, auch wenn Sie das Attribut bei geöffneter Seite ändern. |
 | `dir` | `ltr` oder `rtl`. Standard ist die Schreibrichtung der Sprache. |
 | `identity-token` | Ein Token als String; `setIdentityToken` ist meist besser. |
 | `open` | Vorhanden: Das Fenster ist offen. Es öffnet sich, ohne den Fokus zu nehmen. |
 | `app-version`, `build` | Version Ihrer Website oder App, gesendet mit den [App- und Geräteangaben](headless.md). |
-| `client-info` | `off`: Es werden keine App- und Geräteangaben gesendet. |
+| `client-info` | `off`: Es werden keine App- und Geräteangaben gesendet und mit späteren Nachrichten keine Seite; eine neue Unterhaltung nennt weiterhin die Seite, auf der sie beginnt. |
 
 ### Sprachen
 
@@ -276,14 +311,17 @@ lauschen; auf `yuva-unread` lauschen Sie am Element selbst.
 |---|---|
 | Allowed origins (`allowed_origins`) | 1 bis 20 Origins, exakt verglichen. |
 | Anonymous visitors (`allow_anonymous`) | Besucher ohne Identitäts-Token dürfen chatten. |
-| Ask for e-mail (`ask_email_offline`) | Fragt nach einer Adresse, wenn niemand erreichbar ist. Ungelesene Antworten werden nach `YUVA_CHAT_EMAIL_DELAY` (Standard 5 Minuten) per E-Mail geschickt. Braucht einen E-Mail-Kanal im Posteingang. |
+| Offline nach einer E-Mail-Adresse fragen (`ask_email_offline`) | Fragt nach einer Adresse, wenn niemand erreichbar ist. Ungelesene Antworten werden nach `YUVA_CHAT_EMAIL_DELAY` (Standard 5 Minuten) per E-Mail geschickt. Braucht einen E-Mail-Kanal im Posteingang. |
 | Greeting (`greeting`) | Wird vor der ersten Nachricht angezeigt. |
-| Begrüßung je Sprache (`greeting_translations`) | Bis zu 50 Texte je Sprach-Tag, etwa `{"tr": "Merhaba", "pt-BR": "Olá"}`; alle anderen Sprachen sehen `greeting`, das dann Pflicht ist. Die Sprachen des Browsers entscheiden, in ihrer Reihenfolge: Fügen Sie auch einen Text in der Sprache der Standardbegrüßung hinzu, sonst bekommt ein Besucher, der auch `tr` angibt, diesen. Über die API oder [MCP](mcp.md) einstellbar. |
+| Begrüßung je Sprache (`greeting_translations`) | Bis zu 50 Texte je Sprach-Tag, etwa `{"tr": "Merhaba", "pt-BR": "Olá"}`; alle anderen Sprachen sehen `greeting`, das dann Pflicht ist. Es entscheidet das `locale` des Widgets, sonst die Sprache des Browsers: `pt-BR` nimmt einen Text für `pt`, wenn es keinen eigenen gibt. Über die API oder [MCP](mcp.md) einstellbar. |
 | Launcher (`launcher`) | `position` und `color` (`#rrggbb`). |
 | Updates ankündigen (`announce_updates`) | Standardmäßig aus. Der Launcher zeigt die Zahl ungelesener [Neuigkeiten](whats-new.md#4-im-widget)-Einträge, solange keine Nachrichten ungelesen sind. |
-| Antwortvorschau (`reply_preview`) | Standardmäßig an. Erlaubt eine Vorschau neuer Antworten über dem geschlossenen Launcher. Das Widget erhält die Einstellung, zeigt aber noch keine Vorschau. |
-| Antwortton (`reply_sound`) | Standardmäßig aus. Erlaubt einen kurzen Ton bei einer neuen Antwort. Das Widget erhält die Einstellung, spielt aber noch keinen Ton ab. |
-| Formular vor dem Chat (`pre_chat`) | Standardmäßig aus. `name` und `email` sind jeweils `off`, `optional` oder `required`; `timing` ist `before_first_message` oder `after_first_message`. Fragt nur anonyme Besucher. Der Server lehnt eine Nachricht ohne diese Angaben nie ab. Das Widget erhält die Einstellung, zeigt das Formular aber noch nicht. |
+| Vorschau neuer Antworten anzeigen (`reply_preview`) | Standardmäßig an. Zeigt eine [Vorschau](#antworten-bei-geschlossenem-chat) neuer Antworten über dem geschlossenen Launcher. |
+| Ton bei neuen Antworten abspielen (`reply_sound`) | Standardmäßig aus. Spielt bei einer neuen Antwort einen kurzen [Ton](#antworten-bei-geschlossenem-chat), den der Besucher stummschalten kann. |
+| Nach Namen fragen, Nach E-Mail fragen, Wann gefragt wird (`pre_chat`) | Das Formular vor dem Chat, standardmäßig aus. `name` und `email` sind jeweils `off`, `optional` oder `required`; `timing` ist `before_first_message` oder `after_first_message`. Fragt nur anonyme Besucher. Antworten erreichen eine eingegebene Adresse nur, wenn der Posteingang einen E-Mail-Kanal hat. Der Server lehnt eine Nachricht ohne diese Angaben nie ab. Siehe [was Besucher sehen](#was-besucher-sehen). |
+
+Im Panel ändern Inhaber und Admins diese Einstellungen auf der Seite des Kanals, unter Kanäle in den Einstellungen
+des Produkts; die Begrüßung je Sprache fehlt dort noch. Agenten mit Zugriff auf den Posteingang sehen dieselbe Seite schreibgeschützt.
 
 Über die API: `POST /v1/inboxes/{inboxId}/channels` mit `kind: "chat"` und einem `chat`-Objekt, als
 Inhaber oder Admin.
@@ -293,3 +331,38 @@ einengen. Das Widget liest sie: Es lehnt eine zu große oder falsche Datei vor d
 die Dateiauswahl auf die erlaubten Typen und blendet die Anhang-Schaltfläche und die Screenshot-Auswahl aus,
 wenn kein Typ erlaubt ist. Für abgelegte Dateien gelten dieselben Regeln; ist kein Typ erlaubt, wird nichts
 hinzugefügt. Inhaber und Admins stellen sie im Panel in den Einstellungen des Kanals unter Anhänge ein.
+
+### Proaktive Nachrichten
+
+Ein Chat-Kanal kann bis zu 20 Nachrichten für Besucher bestimmter Seiten enthalten, etwa „Fragen zu einem Tarif?“ auf
+`/pricing`. Inhaber, Admins und Schlüssel mit `inboxes:manage` verwalten sie über die API oder [MCP](mcp.md);
+Agenten können sie lesen. Das Widget zeigt sie noch nicht an.
+
+```sh
+curl -X POST "$YUVA_URL/v1/channels/$CHANNEL_ID/proactive-messages" \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"name": "Pricing", "text": "Questions about a plan?", "url_patterns": ["/pricing"], "delay_seconds": 20}'
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `name` | 1 bis 80 Zeichen, nur für Ihr Team. |
+| `text` | Was Besucher sehen: 1 bis 500 Zeichen reiner Text. |
+| `translations` | Der Text je Sprach-Tag, wie bei `greeting_translations`; alle anderen Sprachen sehen `text`. |
+| `url_patterns` | 1 bis 10 Pfade. Jeder beginnt mit `/` und wird mit dem ganzen Pfad verglichen, ohne Query und Fragment; `*` steht für beliebige Zeichen, `/billing/*` deckt also alles unter `/billing/` ab. |
+| `delay_seconds` | Wie lange der Besucher zuerst eine passende Seite sieht: 0 (Standard) bis 3600. |
+| `business_hours_only` | Standardmäßig aus. Nur während der Geschäftszeiten des Posteingangs anbieten. |
+| `enabled` | Standardmäßig an. |
+
+`GET` auf demselben Pfad listet sie in ihrer Reihenfolge, jeweils mit `conversations`, der Zahl der Unterhaltungen, die
+sie begonnen haben (ohne Papierkorb). Wird eine Nachricht angezeigt oder geschlossen, geht nichts an den Server, daher
+gibt es keine Anzeigezahlen. `PATCH` und `DELETE` auf `…/proactive-messages/{proactiveMessageId}` ändern und löschen
+eine; `PUT …/proactive-messages/order` mit `{"ids": [...]}`, das alle nennt, setzt die Reihenfolge. `revision` steigt,
+wenn sich der Text, eine Übersetzung oder ein Muster ändert.
+
+Die Client-API bietet einem Besucher die aktivierten in `chat.proactive_messages` der Posteingangseinstellungen an, mit dem
+Text in seiner Sprache. Antwortet er auf eine, beginnt die Unterhaltung mit ihrem Text als Systemnachricht, damit Ihr Team
+sieht, worauf geantwortet wurde; die Aufrufe stehen unter [Headless](headless.md#auf-eine-proaktive-nachricht-antworten).
+Spätere Änderungen an der proaktiven Nachricht oder ihr Löschen lassen diesen Text unverändert. Anlegen, Ändern
+und Löschen stehen ohne den Text im
+[Audit-Log](operations.md#audit-log).

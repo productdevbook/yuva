@@ -57,7 +57,7 @@ and prices were read on 2026-12-22; section 17 says what was measured and what w
 
 ## 2. Providers and keys
 
-### 2.1 Models **[New]**
+### 2.1 Models **[Exists]**
 
 Compiled list `api/internal/ai/models.go`: id, prices, limits, date read. A release changes it; nothing is
 fetched.
@@ -68,10 +68,14 @@ fetched.
 | OpenAI | `gpt-6-luna`, reasoning `none`. $0.10, $0.50, $0.01, $0.125 | `gpt-6.1-terra`, reasoning `none`. $1, $5, $0.05, $1.25 |
 
 Prices per million tokens. Haiku costs five times as much above 100,000 prompt tokens: no request of the
-pipeline may be estimated above 60,000. Finding, checking, summarizing and reading files always use Economy;
+pipeline may be estimated above 60,000. OpenAI charges double for input and cache and 1.5 times for output
+above 272,000 prompt tokens. Finding, checking, summarizing and reading files always use Economy;
 only the answer itself uses the inbox's choice.
 
-### 2.2 Connection **[New]**
+As built: `Model.Cost` prices a call in millionths of a dollar, rounded up, with the long-prompt prices of both
+providers and the regional factor in percent (100 or 110).
+
+### 2.2 Connection **[Exists]**
 
 - One row per workspace: provider, region, sealed key, key hint (last 4 characters), state. Sealed with
   `secret.Key` and a context of its own (`ai-key:` + workspace id); listed in `sealedColumns` in the same
@@ -94,25 +98,47 @@ only the answer itself uses the inbox's choice.
 - Owners and admins, signed in to the panel. Keys, OAuth tokens and MCP get `403 member_session_required`
   **[Exists]**.
 
+As built (Y-397):
+
+- `api/internal/api/ai_connection.go`, table `ai_connections`. The budget is a column of the connection, so
+  replacing the key keeps it and removing the key deletes it; a new connection starts at 10. Handing
+  conversations over and turning channels off on removal come with the items that add them (Y-403, Y-410).
+- A key without access to Economy is `ai_key_refused` too, with a message that names the model. OpenAI admin keys
+  (`sk-admin-`) are refused like Claude's. When the workspace id is needed, the problem's `field` is
+  `provider_workspace_id`: the panel shows the field on that, not on the text.
+- `POST /v1/ai/connection/test` answers `200` with `state: failing` when the stored key is refused, since the test
+  itself worked; `502 ai_provider_error` only when the provider gave no usable answer, which leaves the state.
+- The outcome of a test is dropped when the key was replaced while it ran.
+- Prices are shown to owners and admins in the panel only, like the hint and the budget. An API key, an OAuth token or
+  an app of an owner reads what an agent reads.
+- The test calls are metered and reserved like any other (8.2). The test before the first connection is counted but
+  never refused, because the budget belongs to the connection: a workspace that removed its key after spending the
+  month could not connect again otherwise. When the budget is spent, testing or replacing a key answers
+  `409 ai_paused` until it is raised, and the sweep waits another 30 minutes.
+
 ### 2.3 Addresses
 
 **Decision D1: no custom base URL. Confirm or revert.** Reason: the two providers are what was asked for;
 compatible servers differ in structured output, caching and prices, so neither the quality nor the budget could
 be promised; and a free address is the only way a workspace could aim the server at an internal host.
 
-- **[New]** The hosts are constants: `api.anthropic.com`, `api.openai.com`, `us.api.openai.com`,
+- **[Exists]** The hosts are constants: `api.anthropic.com`, `api.openai.com`, `us.api.openai.com`,
   `eu.api.openai.com`. `https` only, no redirects, 1 MiB answer limit, dialed through `webhook.Dial` without
   private addresses **[Exists]**, with its own timeouts (the webhook client's 10 seconds are too short).
-- **[New]** Nothing of the server's environment reaches a request. Both SDKs read keys, organization, project,
+  As built: 10 s to connect, 30 s a call, 120 s with a PDF. The 1 MiB is counted after decompression.
+- **[Exists]** Nothing of the server's environment reaches a request. Both SDKs read keys, organization, project,
   profile files, base URL and custom headers from it by default. Claude: always
-  `option.WithoutEnvironmentDefaults()`. OpenAI (checked in v4.14.0) has no public option for this, so
+  `option.WithoutEnvironmentDefaults()`, and `option.WithoutOpenTelemetry()` with
+  `option.WithOpenTelemetryPropagation(false)`: the SDK reads `ANTHROPIC_OPEN_TELEMETRY_*` even without the
+  defaults, writes spans to the server's tracer, with the prompt in them if the environment asks for it, and
+  sends the trace id to the provider. OpenAI (checked in v4.15.0) has no public option for this, so
   `openai.NewClient` is not used: `responses.NewResponseService` and `openai.NewModelService` are built with
   explicit base URL, key and HTTP client. Our HTTP client has `Proxy: nil`; SDK debug logging is never on.
 - If reverted: owners only, the checks of a GitHub Enterprise `api_url` **[Exists]** (`https`, resolved once,
   private and link-local addresses refused, no redirects), prices typed by the team, and the test must pass a
   structured answer.
 
-### 2.4 Interface **[New]**
+### 2.4 Interface **[Exists]**
 
 `api/internal/ai`, no database access:
 
@@ -131,13 +157,33 @@ be promised; and a free address is the only way a workspace could aim the server
   `stub:busy`, `stub:slow`, `stub:unsure` and `stub:cut` in a message cause those results. It reports usage, so cost
   and budget can be seen working.
 
-### 2.5 When the provider fails **[New]**
+As built:
+
+- `Request` also has `CacheKey` (OpenAI's cache key, 9.1); `Result` also has `PriceFactor`. `Check` returns the
+  usage of its small answer, so it can be metered. A `refused`, `cut` or `schema` answer is billed: its usage comes
+  back beside the error.
+- An error carries the kind, HTTP status and wait, never the provider's text. `NeedsWorkspace` marks a `key` error
+  that asks for the Claude workspace id; `Uncertain` marks a call that may be billed although no answer came.
+- Claude reports a spend limit set by the customer and a missing workspace id as a plain 400 that only its text
+  tells apart. That text is matched; if its wording changes, the kind becomes `refused`.
+- An answer is checked against the schema here as well. OpenAI calls ask for the `default` service tier, because
+  a project's own default may be priced differently.
+- The stub reads passages and messages from the lines `PassageLine` and `TurnLine` write, so prompts are built
+  with these two. Only words of four letters or more count as shared. `stub:slow` waits 8 seconds.
+- `YUVA_AI_STUB` is read and checked at start.
+
+### 2.5 When the provider fails **[New]**, state, mail and tests of a failing connection **[Exists]**
 
 | Error | What happens |
 |---|---|
 | `busy`, `down` | Two more tries after 2 s and 10 s or the given wait, at most 60 s after the message in all; then handover (`provider`) |
 | `refused`, `cut`, `schema` | No retry (`schema`: one; `cut` while reading a PDF: the part is halved, 3.3). Handover (`unsure`) |
 | `key`, `credit`, `model` | Connection becomes `failing`. This conversation is handed over; new messages take the normal path as if the AI were off. Owners and admins get one mail per incident through the path for failing channels (M49 2.11) and an attention card. A test runs every 30 minutes for 3 days; success restores it by itself |
+
+As built (Y-397): `failAI` marks the connection failing and queues the mail `ai_failing`, which has its own job and
+template beside those for channels and links to `/settings/ai`. Until something answers customers, only a test
+finds a failure. A sweep each minute queues `ai_test` for connections last tested 30 minutes ago; a provider that is
+`busy` or `down` counts as a try. The 3 days run from `failing_since`; afterwards Test or a new key restores it.
 
 ## 3. Knowledge
 
@@ -212,7 +258,8 @@ member sends it.
   folded, as for help articles (`help_translation_search`, migration 00080) **[Exists]**, and as written with all
   Latin accents folded (`ş` to `s`, `ö` to `o`, `ß` to `s`) by `translate`, no extension. Title A; headings and the
   article's `keywords` B, on every passage of the article; text C.
-- **Token estimates** are made in Go and must not be too low, because reservations rest on them: 2 characters a
+- **Token estimates** **[Exists]** (`ai.EstimateTokens`; digits and punctuation count one token each, emoji and other
+  symbols one a byte; the counting call is **[New]**) are made in Go and must not be too low, because reservations rest on them: 2 characters a
   token for Claude (its tokenizer gives about 30% more tokens than older ones, and Turkish about 1.3 times
   English), 3 for OpenAI, 1 for scripts without spaces. For Claude the size of a built stable text (5.2) is counted
   once with the free token counting call and kept with its hash; the estimate is the fallback.
@@ -313,11 +360,15 @@ Rules, then the AI, then assignment.
    draft, notice nor summary. Automation rules are protected the same way (`automation_runs`, migration 00113)
    **[Exists]**.
 
-**Slots.** Queue `ai`, 10 workers a process, 3 answers at once per workspace. Files, tries, saved questions and
+**Slots** **[Exists]**, without the queue. Queue `ai`, 10 workers a process, 3 answers at once per workspace. Files, tries, saved questions and
 indexing have a slot key of their own with one slot, so a long PDF never keeps a customer waiting. A job that finds
 no free slot is snoozed for 2 seconds and gives its worker back (`river.JobSnooze`), so a busy workspace cannot hold
 all workers. `acquireSlot` (`ratelimit.go`) **[Exists]** waits in place and lets callers through when the database
 fails; for paid calls it is called without waiting, and a database error means no call.
+As built (Y-398): `inAISlot` (`ai_budget.go`) wraps the work of a job and rests on `trySlot`, which never waits and
+returns the database's error; `acquireSlot` is built on it and keeps its behaviour. Drafts and summaries use the 3
+answer slots. Work in a slot ends after 150 seconds, before its lease of 170 does, so a file takes a slot for each part.
+The queue comes with its first job.
 
 **Time.** 30 seconds a call, 90 a job, 120 a call for PDF parts. While it works the customer sees the typing sign,
 renewed every 5 seconds. A sweep every minute hands over what is past its deadline, so a crash never strands a
@@ -542,13 +593,18 @@ notice; rules with that trigger (7.1), then assignment; then the summary as its 
 
 ## 8. Cost and budget
 
-### 8.1 Meter **[New]**
+### 8.1 Meter **[Exists]**, shown per run and in the report **[New]**
 
 Every call writes its tokens and its cost in millionths of a dollar from the compiled prices, with the regional
 factor of 2.2. Shown: on each run ("$0.0009"), on drafts, tries and saved questions, per month on the setup page,
 and by inbox, purpose and day in the report. The panel says it is Yuva's calculation; the provider's invoice counts.
 
-### 8.2 Budget **[New]** (D9)
+As built (Y-398): one row a day for each inbox, purpose and model in `ai_usage_daily`, written when the call ends. A call
+with an unknown outcome is in it at its highest cost without tokens. One that a crash cut off is only in the month's
+sum. Purposes are `answer`, `draft`, `summary`, `try`, `question`, `file` and `test`; a key test has no inbox.
+Rows of a deleted inbox go with it, the month's sum stays.
+
+### 8.2 Budget **[Exists]** (D9), handover of running conversations **[New]**
 
 - `monthly_budget_usd`: 1 to 10,000, whole dollars, 10 at connection. Calendar month in UTC, like the other
   usage counters.
@@ -566,6 +622,24 @@ and by inbox, purpose and day in the report. The panel says it is Yuva's calcula
   month or take the members' own drafts away.
 - Raising the budget continues at once. The per-conversation, per-contact and per-network limits of 4.2 come
   first.
+
+As built (Y-398):
+
+- `completeAI` (`api/internal/api/ai_budget.go`) is the only way to a paid call: it reserves, makes one call and
+  settles. A retry is another `completeAI`. Refusals are `errAIPaused` (month) and `errAIDayStopped` (day); both
+  are the reason `budget`. The caller still has to mark the connection failing on `key`, `credit` and `model`.
+- The highest cost comes from `ai.MaxCost`: the estimate of 3.5 plus 500 tokens and the schema, all at the price of a
+  cache write, the whole output limit, 6,000 tokens for a PDF page. It is an estimate: should a prompt have more tokens
+  than estimated, its real cost is counted and the sum can end above the budget by that difference.
+- An answer without usage counts as unknown. Errors that are not billed (`busy`, `key`, ...) give everything back. If the
+  settlement itself fails, the call stays counted in full.
+- The month is a call's month at its start, also when it ends in the next one.
+- 80% is measured with the calls that are running. The warning is one mail a calendar month, also when the budget is
+  raised after it. `spending.state` is worked out on each read: `ok`, `warning` from 80%, `spent` from 80% once a
+  call was refused. For that `ai_budgets` has a column more than planned, `stopped_at`: a call is refused before the
+  sum reaches the budget, so the sum alone cannot tell that the agent stands still.
+- The daily mail goes out at the first refused run of a day; raising the budget opens the share again, and a second
+  mail follows if that is spent too. Smaller runs that still fit the share go on.
 
 ## 9. Security and privacy
 
@@ -589,7 +663,7 @@ and by inbox, purpose and day in the report. The panel says it is Yuva's calcula
 - **[New]** Job arguments, logs, traces and metrics hold ids, model, counts and error kinds, never text.
   Provider error texts are reduced to the kinds of 2.4, since some repeat the request.
 - **[New]** Audit: `ai.connected`, `ai.key_replaced` (provider, region, hint), `ai.disconnected`,
-  `ai.budget_changed` (from, to), `ai.settings_changed` (field names), `ai.mode_changed` (channel, from, to),
+  `ai.budget_changed` (from, to) (these four **[Exists]**), `ai.settings_changed` (field names), `ai.mode_changed` (channel, from, to),
   `ai.document_added`, `ai.document_deleted`, `ai.document_audience_changed`. Targets workspace, inbox, channel.
   No entry per answer; the run is the record.
 
@@ -597,7 +671,7 @@ and by inbox, purpose and day in the report. The panel says it is Yuva's calcula
 
 - **[Change]** "Nothing is sent to third parties except what a channel is configured to send"
   (`architecture.md`, Privacy) gains: the workspace's chosen model provider, for inboxes with the AI on, under
-  the workspace's own account.
+  the workspace's own account. **[Exists]** in `architecture.md`.
 - **What is sent**: 5.2, the passages, and files being read. The setup page lists this before the key is
   entered, with links to the provider's data terms. Facts stated in the guide with their date: neither provider
   trains on API data by default; OpenAI keeps abuse logs up to 30 days; Claude's pages say "not retained by
@@ -634,15 +708,15 @@ All have `workspace_id` with cascade, and composite foreign keys as elsewhere.
 
 | Table | Columns |
 |---|---|
-| `ai_connections` (key `workspace_id`) | provider, region, price_factor, sealed_key, key_hint, provider_workspace_id, has_stronger, state, last_error, last_error_at, checked_at, monthly_budget_usd, created_by_member_id, times |
-| `ai_budgets` (key `workspace_id`, month) | spent_micros (reservations included), day, day_customer_micros, warned_at, day_stopped_at |
+| `ai_connections` (key `workspace_id`) **[Exists]** | provider, region, price_factor (percent, empty until a call told it), sealed_key, key_hint, provider_workspace_id, has_stronger, state (`ok`, `failing`), failing_since, failing_notified_at, last_error (`key`, `credit`, `model`), last_error_at, checked_at, monthly_budget_usd, connected_by_member_id and connected_at (of the present key), times |
+| `ai_budgets` (key `workspace_id`, month) **[Exists]** | spent_micros (reservations included), day, day_customer_micros, warned_at, stopped_at, day_stopped_at |
 | `ai_inboxes` (key inbox) | name, instructions, model, handover_text, handover_translations, privacy_url, ask_consent, other_languages, use_help_center, times |
 | `ai_channels` (key channel) | inbox_id, mode, closed_mode |
 | `ai_documents` | inbox_id, title, locale, kind, audience, body, storage_key, filename, size_bytes, pages, hash, state (`waiting`, `reading`, `to_review`, `ready`, `failed`), reviewed_by_member_id, reviewed_at, error, cost_micros, created_by_member_id, times |
 | `ai_passages` | inbox_id, article_id or document_id, locale, position, audience, title, heading, keywords, body, hash, tokens, search_config, search (GIN) |
 | `ai_contexts` (key inbox, audience, kind) | kind (`titles`, `whole`), body, hash, tokens, built_at |
 | `ai_runs` | conversation_id, message_id, inbox_id, purpose (`answer`, `draft`, `summary`), requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage and source ids, model, prompt_version, input, cache_read, cache_write and output tokens, cost_micros, ms, verdict, verdict_by, created_at; unique (workspace_id, message_id, purpose) where no member requested it |
-| `ai_usage_daily` | day, inbox_id, purpose, model, calls, tokens, cost_micros |
+| `ai_usage_daily` **[Exists]** | day, inbox_id (empty for key tests), purpose, model, calls, input, cache_read, cache_write and output tokens, cost_micros |
 | `ai_questions` | inbox_id, question, locale, expect (`answer`, `hand_over`), source ids, message_id (cascade), last run: outcome, text, sources, model, cost, at, verdict, verdict_by |
 
 Columns: `conversations.ai_state`, `ai_reason`, `ai_since`, `ai_deadline`, `ai_message_id`, `ai_consent_at`;
@@ -659,10 +733,10 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 
 | Operation | Who | Result |
 |---|---|---|
-| `GET /v1/ai` | read | `Ai`: connection without the key, model choices with prices, state; key hint, budget and spending for owners and admins only |
-| `PUT /v1/ai/connection` `{provider, key, region?, provider_workspace_id?}` | panel | tests, then stores |
-| `POST /v1/ai/connection/test`, `DELETE /v1/ai/connection` | panel | `200 Ai`, `204` |
-| `PATCH /v1/ai` `{monthly_budget_usd}` | panel | `200 Ai` |
+| `GET /v1/ai` **[Exists]** | read | `Ai`: connection without the key, model choices, state; key hint, prices, budget and `spending` (month, state, spent, the customers' daily limit, what they spent today, rest until) for owners and admins in the panel only |
+| `PUT /v1/ai/connection` **[Exists]** `{provider, key, region?, provider_workspace_id?}` | panel | tests, then stores |
+| `POST /v1/ai/connection/test`, `DELETE /v1/ai/connection` **[Exists]** | panel | `200 Ai`, `204` |
+| `PATCH /v1/ai` **[Exists]** `{monthly_budget_usd}` | panel | `200 Ai` |
 | `GET`, `PATCH /v1/inboxes/{inboxId}/ai` | read, manage | `AiInbox` with channels and knowledge counts; `name`, `model` and `use_help_center` by manage; all that customers get to see or that steers answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`, `ask_consent`, `other_languages`) panel only |
 | `PUT /v1/channels/{channelId}/ai` `{mode, closed_mode?}` | panel | `200` |
 | `GET`, `POST /v1/inboxes/{inboxId}/ai/documents` (JSON text or multipart file) | read, manage; for `customers` see 3.2 | page; `201 AiDocument` |
@@ -683,7 +757,7 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | Status, code | Message |
 |---|---|
 | 400 `validation_failed` | `provider must be anthropic or openai`; `region is only for openai`; `monthly_budget_usd must be 1 to 10000`; `name must be 1 to 40 characters`; `instructions must be at most 4000 characters`; `audience must be customers or team` |
-| 400 `ai_key_refused` | `the provider refused this key`; `this is an admin key; create a normal API key`; `this key needs the Claude workspace id` |
+| 400 `ai_key_refused` | `the provider refused this key`; `this is an admin key; create a normal API key`; `this key needs the Claude workspace id`; `this key has no access to {model}` |
 | 400 `ai_no_credit` | `the key works but the account has no credit or reached its spend limit` |
 | 409 `ai_not_connected` | `connect Claude or OpenAI first` |
 | 409 `ai_no_knowledge` | `publish an article or add a document before the AI can answer` |
@@ -695,7 +769,8 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | 502 `ai_provider_error` | `the provider did not answer; try again` |
 
 `YUVA_AI=off` removes the feature: its routes answer `404`, no model is called and the panel hides it; the sweep
-still lets conversations in `handling` go (6.5). Default `on`; it does nothing without a key.
+still lets conversations in `handling` go (6.5). Default `on`; it does nothing without a key. **[Exists]** for the
+routes above; a key or token gets the `404` too, before its rights are checked.
 
 ### 10.3 Client API **[New]**
 

@@ -1,0 +1,9 @@
+Der KI-Agent von Acme Support steht still
+
+Der KI-Agent von Acme Support kann seinen Schlüssel für Claude nicht verwenden und antwortet deshalb nicht. Nachrichten erreichen Ihr Team wie gewohnt.
+
+Das Konto bei Claude hat kein Guthaben oder sein Ausgabenlimit erreicht. Laden Sie dort Guthaben auf oder erhöhen Sie das Limit.
+
+Yuva prüft den Schlüssel 3 Tage lang alle 30 Minuten und schaltet den KI-Agenten von selbst wieder ein, sobald er funktioniert. Danach prüfen Sie ihn in den Einstellungen.
+
+Einstellungen öffnen: https://yuva.example.com/settings/ai?workspace=1

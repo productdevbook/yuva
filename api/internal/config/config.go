@@ -40,6 +40,9 @@ type Config struct {
 	SignupWorkspacesPerIP     int
 	SignupBlockedDomains      []string
 
+	AI     bool
+	AIStub bool
+
 	OperatorEmails []string
 
 	SMTP SMTP
@@ -406,6 +409,15 @@ func Load(version string) (Config, error) {
 		c.SignupOpen = true
 	default:
 		return c, errors.New("YUVA_SIGNUP must be invite or open")
+	}
+	if c.AI, err = switchEnv("YUVA_AI", true); err != nil {
+		return c, err
+	}
+	if c.AIStub, err = boolEnv("YUVA_AI_STUB", false); err != nil {
+		return c, err
+	}
+	if c.AIStub && c.SignupOpen {
+		return c, errors.New("YUVA_AI_STUB is for development and cannot be used with YUVA_SIGNUP=open")
 	}
 	if c.SignupWorkspacesPerPerson, err = strconv.Atoi(env("YUVA_SIGNUP_WORKSPACES_PER_PERSON", "3")); err != nil || c.SignupWorkspacesPerPerson < 1 {
 		return c, errors.New("YUVA_SIGNUP_WORKSPACES_PER_PERSON must be a positive number of workspaces")

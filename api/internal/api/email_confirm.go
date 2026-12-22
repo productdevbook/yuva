@@ -248,14 +248,16 @@ func confirmationWorkspace(token string) (uuid.UUID, bool) {
 }
 
 var confirmPage = template.Must(template.New("confirm").Parse(`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{{.W.Lang}}" dir="{{.W.Dir}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Title}}</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem;color:#222}button{font:inherit;padding:.5rem 1rem;cursor:pointer}</style>
-</head><body><h1>{{.Title}}</h1><p>{{.Text}}</p>
-{{if .Token}}<form method="post" action="{{.Action}}"><input type="hidden" name="token" value="{{.Token}}"><button type="submit">Confirm</button></form>{{end}}
+</head><body><h1>{{.Title}}</h1>{{if .Text}}<p>{{.Text}}</p>{{end}}
+{{if .Token}}<form method="post" action="{{.Action}}"><input type="hidden" name="token" value="{{.Token}}"><button type="submit">{{.W.Button}}</button></form>{{end}}
 </body></html>`))
 
 type confirmView struct {
+	W                          confirmWords
+	Lang                       string
 	Title, Text, Token, Action string
 }
 
@@ -270,38 +272,63 @@ func writeConfirmPage(w http.ResponseWriter, status int, v confirmView) {
 	_ = confirmPage.Execute(w, v)
 }
 
-var confirmGone = confirmView{Title: "Link expired", Text: "This confirmation link is no longer valid. Leave your address in the chat again to get a new one."}
+// emailConfirmView starts the page of a confirmation link, used or expired ones included.
+func (s *Server) emailConfirmView(r *http.Request, token string) confirmView {
+	var contact *string
+	fallback := "en"
+	if ws, ok := confirmationWorkspace(token); ok {
+		l, err := s.st.GetEmailConfirmationLocales(r.Context(), store.GetEmailConfirmationLocalesParams{WorkspaceID: ws, TokenHash: hashSecret(token)})
+		if err == nil {
+			contact, fallback = l.Locale, l.DefaultLocale
+		} else if !store.IsNotFound(err) {
+			s.log.WarnContext(r.Context(), "email confirmation locales", slog.Any("error", err))
+		}
+	}
+	code, keep := readerLanguage(r, contact, fallback)
+	return confirmView{W: confirmWordsFor(code), Lang: keep}
+}
+
+func (v confirmView) gone(w http.ResponseWriter) {
+	v.Title, v.Text = v.W.GoneTitle, v.W.GoneText
+	writeConfirmPage(w, http.StatusNotFound, v)
+}
+
+func (v confirmView) failed(w http.ResponseWriter) {
+	v.Title = listWordsFor(v.W.Lang).Error
+	writeConfirmPage(w, http.StatusInternalServerError, v)
+}
 
 // serveEmailConfirm shows a button for a confirmation link; only the POST it sends confirms, so a
 // mail scanner that opens links confirms nothing.
 func (s *Server) serveEmailConfirm(w http.ResponseWriter, r *http.Request) {
 	token := r.URL.Query().Get("token")
+	v := s.emailConfirmView(r, token)
 	ws, ok := confirmationWorkspace(token)
 	if !ok {
-		writeConfirmPage(w, http.StatusNotFound, confirmGone)
+		v.gone(w)
 		return
 	}
 	c, err := s.st.GetEmailConfirmation(r.Context(), store.GetEmailConfirmationParams{WorkspaceID: ws, TokenHash: hashSecret(token), Now: s.now()})
 	if store.IsNotFound(err) {
-		writeConfirmPage(w, http.StatusNotFound, confirmGone)
+		v.gone(w)
 		return
 	}
 	if err != nil {
 		s.log.ErrorContext(r.Context(), "email confirmation", slog.Any("error", err))
-		writeConfirmPage(w, http.StatusInternalServerError, confirmView{Title: "Something went wrong", Text: "Try the link again later."})
+		v.failed(w)
 		return
 	}
-	writeConfirmPage(w, http.StatusOK, confirmView{
-		Title: "Confirm your e-mail address", Text: "Confirm that replies for " + c.Email + " may be linked to your conversations.",
-		Token: token, Action: emailConfirmPath,
-	})
+	v.Title, v.Text = v.W.Title, strings.Replace(v.W.Text, "%s", c.Email, 1)
+	v.Token, v.Action = token, withLanguage(emailConfirmPath, v.Lang)
+	writeConfirmPage(w, http.StatusOK, v)
 }
 
 func (s *Server) serveEmailConfirmPost(w http.ResponseWriter, r *http.Request) {
 	token := r.PostFormValue("token")
+	v := s.emailConfirmView(r, token)
 	ws, ok := confirmationWorkspace(token)
 	if !ok {
-		writeConfirmPage(w, http.StatusNotFound, confirmGone)
+		v.gone(w)
 		return
 	}
 	confirmed := false
@@ -312,14 +339,15 @@ func (s *Server) serveEmailConfirmPost(w http.ResponseWriter, r *http.Request) {
 	})
 	if err != nil {
 		s.log.ErrorContext(r.Context(), "email confirmation", slog.Any("error", err))
-		writeConfirmPage(w, http.StatusInternalServerError, confirmView{Title: "Something went wrong", Text: "Try the link again later."})
+		v.failed(w)
 		return
 	}
 	if !confirmed {
-		writeConfirmPage(w, http.StatusNotFound, confirmGone)
+		v.gone(w)
 		return
 	}
-	writeConfirmPage(w, http.StatusOK, confirmView{Title: "Address confirmed", Text: "Thank you. You can close this page."})
+	v.Title, v.Text = v.W.DoneTitle, v.W.DoneText
+	writeConfirmPage(w, http.StatusOK, v)
 }
 
 // confirmEmail makes a typed address one of its contact's addresses when the contact still has it

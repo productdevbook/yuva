@@ -9,8 +9,6 @@ ol.crumbs,ul.plain{margin:0;padding:0}
 .crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13px;color:var(--soft)}
 .crumbs li{list-style:none;display:inline-flex;gap:8px}
 .crumbs li+li::before{content:"/";color:var(--cross)}
-.langs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
-.langs a[aria-current]{font-weight:600;color:var(--ink)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1px;background:var(--rule)}
 .cols>section{background:var(--paper);min-width:0;display:flex;flex-direction:column}
 .cols h2{margin:0;padding:14px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
@@ -41,7 +39,7 @@ a.card:hover b{text-decoration:underline;text-underline-offset:3px}
 `
 
 // The Vote and Suggest buttons are hidden until the script shows them, so the page reads complete without JavaScript.
-var roadmapScript = `var L=document.documentElement.lang;` +
+var roadmapScript = `var L=document.documentElement.lang;` + languageSelectScript +
 	`document.querySelectorAll("time[data-local]").forEach(function(t){var d=new Date(t.getAttribute("datetime"));if(!isNaN(d))t.textContent=d.toLocaleDateString(L,{dateStyle:"medium"})});` +
 	`var c=document.querySelector("yuva-chat");if(c)document.querySelectorAll("button[data-roadmap]").forEach(function(b){b.hidden=false;b.addEventListener("click",function(){` +
 	`if(typeof c.openApp==="function")c.openApp("roadmap",b.dataset.idea?{idea:b.dataset.idea}:{})})})`
@@ -69,7 +67,7 @@ var roadmapTemplate = template.Must(template.New("roadmap").Parse(`<!doctype htm
 <a class="skip" href="#main">{{.W.Skip}}</a>
 <header class="band"><div class="col bar">{{template "x"}}
 <a class="brandmark" href="{{.Home}}">{{if .Logo}}<img src="{{.Logo}}" alt="">{{end}}<span class="name">{{.Name}}</span><span class="label">{{.W.Roadmap}}</span></a>
-<nav class="top"></nav></div></header>
+<nav class="top">` + languageSelect("SW") + `</nav></div></header>
 <main id="main">
 {{if eq .View "home"}}
 <section class="band"><div class="col grid">{{template "x"}}
@@ -100,8 +98,8 @@ var roadmapTemplate = template.Must(template.New("roadmap").Parse(`<!doctype htm
 </div></section>
 {{end}}
 </main>
-{{with .Chat}}<script defer src="{{.Script}}"></script><yuva-chat channel="{{.Key}}" server="{{.Server}}"></yuva-chat>{{end}}
-<footer><div class="col foot"><span>{{if gt (len .Langs) 1}}<nav class="langs" aria-label="{{.SW.Language}}">{{range .Langs}}<a href="{{.Href}}" hreflang="{{.Code}}" lang="{{.Code}}"{{if .On}} aria-current="true"{{end}}>{{.Label}}</a>{{end}}</nav>{{end}}</span>
+{{with .Chat}}<script defer src="{{.Script}}"></script><yuva-chat channel="{{.Key}}" server="{{.Server}}" locale="{{.Locale}}"></yuva-chat>{{end}}
+<footer><div class="col foot"><span></span>
 <span class="links"><a class="powered" href="{{.YuvaSite}}" rel="noopener">{{.Mark}}{{.SW.Powered}}</a></span></div></footer>
 <script>{{.Script}}</script>
 </body></html>`))

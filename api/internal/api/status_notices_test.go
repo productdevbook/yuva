@@ -643,3 +643,48 @@ func TestStatusNoticePreviewStoresAndSendsNothing(t *testing.T) {
 	other := newTeam(t, h)
 	other.owner.expectProblem(http.StatusNotFound, "not_found", "POST", nt.path("/incidents/"+inc+"/updates/preview"), map[string]any{"body": "Hi."})
 }
+
+func TestStatusNoticeSpeaksOneLanguage(t *testing.T) {
+	h, bs := newBroadcastHarness(t, nil)
+	nt := newNoticeTeam(t, h, bs)
+	locales := map[string]string{"en": "en", "fr": "en", "pt": "en", "zh-TW": "en", "no": "en", "tr": "tr", "de-AT": "de"}
+	addr := func(locale string) string { return strings.ToLower(locale) + "@example.org" }
+	for locale := range locales {
+		nt.subscriber(t, addr(locale))
+		if _, err := h.st.Pool.Exec(context.Background(), `UPDATE contacts SET locale = $1 WHERE workspace_id = $2 AND id =
+			(SELECT contact_id FROM list_subscriptions WHERE workspace_id = $2 AND list_id = $3 AND email = $4)`, locale, nt.ws, nt.list, addr(locale)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	start := h.clock.Now().Add(24 * time.Hour)
+	inc := nt.incident(t, map[string]any{"kind": "maintenance", "title": "Upgrade", "message": "We upgrade.", "impact": "major", "publish": true,
+		"scheduled_start": start, "scheduled_end": start.Add(time.Hour), "components": []map[string]any{{"component_id": nt.api}}})
+	h.clock.Advance(61 * time.Second)
+	nt.runNotices(t)
+	nt.owner.expect(http.StatusOK, "PATCH", nt.path("/incidents/"+inc), map[string]any{
+		"scheduled_start": start.Add(2 * time.Hour), "scheduled_end": start.Add(3 * time.Hour), "notify": true})
+	h.clock.Advance(16 * time.Minute)
+	nt.runNotices(t)
+
+	text := func(locale string, i int) string {
+		m := noticeMail(t, bs, addr(locale), i)
+		s, _, _ := strings.Cut(m.Text, "/m/")
+		return s
+	}
+	for locale, lang := range locales {
+		if n := len(bs.to(addr(locale))); n != 2 {
+			t.Fatalf("%s got %d notices", locale, n)
+		}
+		for i := range 2 {
+			got, want := text(locale, i), text("en", i)
+			if (got == want) != (lang == "en") {
+				t.Errorf("%s, notice %d:\n%s\nEnglish:\n%s", locale, i, got, want)
+			}
+		}
+	}
+	for locale, word := range map[string]string{"fr": "Scheduled", "tr": "Planlandı", "de-AT": "Geplant"} {
+		if got := text(locale, 0); !strings.Contains(got, word) {
+			t.Errorf("%s has no %q:\n%s", locale, word, got)
+		}
+	}
+}

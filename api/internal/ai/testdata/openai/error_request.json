@@ -1,0 +1,8 @@
+{
+  "error": {
+    "message": "SECRET-CUSTOMER-TEXT was flagged",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "invalid_prompt"
+  }
+}

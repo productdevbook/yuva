@@ -124,6 +124,9 @@ There is no redirect by browser language.
 
 A page lists only the entries that have a published translation in the language of its address. Draft,
 scheduled and unpublished entries, unknown languages and unpublished changelogs answer a plain `404`.
+The words of the page itself come in the widget's [47 languages](widget.md#languages), chosen by the
+language of the address; a language not among them shows English, and right-to-left languages are laid
+out right to left.
 Pages carry canonical and `hreflang` links, Open Graph tags with the entry's picture and structured data
 for search engines. They are cached for a minute and limited to 120 requests a minute per address.
 

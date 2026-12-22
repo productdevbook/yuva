@@ -251,6 +251,54 @@ func TestFailureOfTheOldSMTPAccountIsIgnored(t *testing.T) {
 	}
 }
 
+func TestDeliveredMailClearsAFailureDuringItsSend(t *testing.T) {
+	t.Parallel()
+	slow := &slowSender{started: make(chan struct{}), release: make(chan struct{})}
+	h := newHarnessWith(t, func(d *api.Deps) { d.EmailSender = slow })
+	_, s := newSender(t, h)
+	id := s.c.expect(http.StatusCreated, "POST", "/v1/conversations/"+s.conv+"/messages", map[string]any{"kind": "message", "body": "on its way"}).str("id")
+	done := make(chan error, 1)
+	go func() { done <- h.srv.SendEmail(context.Background(), uuid.MustParse(s.ws), uuid.MustParse(id), false) }()
+	<-slow.started
+	if _, err := h.st.Pool.Exec(context.Background(), `UPDATE email_channels SET send_failures = 1, failing_since = now(), last_send_error = 'refused',
+		last_send_error_at = now() WHERE workspace_id = $1 AND channel_id = $2`, s.ws, s.channel); err != nil {
+		t.Fatal(err)
+	}
+	close(slow.release)
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if n := h.count("SELECT send_failures FROM email_channels WHERE channel_id = $1", s.channel); n != 0 {
+		t.Fatalf("%d failures left after a delivered mail", n)
+	}
+}
+
+func TestLateFailingMailLeavesTheNextIncidentAlone(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	et, s := newSender(t, h)
+	s.breakIt()
+	tx := h.begin()
+	execTx(t, tx, "hold the channel", "SELECT 1 FROM email_channels WHERE workspace_id = $1 AND channel_id = $2 FOR UPDATE", s.ws, s.channel)
+	done := make(chan error, 1)
+	go func() {
+		done <- h.srv.NotifyChannelFailing(context.Background(), api.ChannelFailingArgs{WorkspaceID: uuid.MustParse(s.ws), ChannelID: uuid.MustParse(s.channel)})
+	}()
+	h.waitBehind(tx)
+	execTx(t, tx, "start another incident", `UPDATE email_channels SET send_failures = 1, failing_since = failing_since + interval '1 hour',
+		last_send_error_at = failing_since + interval '1 hour' WHERE workspace_id = $1 AND channel_id = $2`, s.ws, s.channel)
+	commitTx(t, tx)
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if n := len(h.mailsWith(personEmail(et.owner), "/channels/"+s.channel)); n != 0 {
+		t.Fatalf("%d mails about an incident that ended", n)
+	}
+	if n := h.count("SELECT count(*) FROM email_channels WHERE channel_id = $1 AND failing_notified_at IS NOT NULL", s.channel); n != 0 {
+		t.Fatal("the next incident counts as told")
+	}
+}
+
 func TestChannelFailingMail(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
@@ -434,6 +482,37 @@ func TestDisabledWebhookIsReported(t *testing.T) {
 	}
 	if slices.ContainsFunc(h.mail.to(personEmail(tm.agent)), func(m mail.Message) bool { return strings.Contains(m.Text, id) }) {
 		t.Fatal("the agent was told")
+	}
+}
+
+func TestLateDisabledMailLeavesTheNextDisableAlone(t *testing.T) {
+	t.Parallel()
+	h := privateHarness(t)
+	tm := newTeam(t, h)
+	rcv := newReceiver(t)
+	rcv.setStatus(http.StatusGone)
+	id := tm.owner.expect(http.StatusCreated, "POST", "/v1/webhooks", map[string]any{"url": rcv.srv.URL, "events": []string{"conversation.created"}}).
+		body["endpoint"].(map[string]any)["id"].(string)
+	tm.conversation(tm.owner)
+	h.runWebhooks(tm.ws)
+	tx := h.begin()
+	execTx(t, tx, "hold the endpoint", "SELECT 1 FROM webhook_endpoints WHERE workspace_id = $1 AND id = $2 FOR UPDATE", tm.ws, id)
+	done := make(chan error, 1)
+	go func() {
+		done <- h.srv.NotifyWebhookDisabled(context.Background(), api.WebhookDisabledArgs{WorkspaceID: uuid.MustParse(tm.ws), EndpointID: uuid.MustParse(id)})
+	}()
+	h.waitBehind(tx)
+	execTx(t, tx, "disable it again", "UPDATE webhook_endpoints SET disabled_at = disabled_at + interval '1 hour' WHERE workspace_id = $1 AND id = $2", tm.ws, id)
+	commitTx(t, tx)
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if n := len(h.mailsWith(personEmail(tm.owner), id)); n != 0 {
+		t.Fatalf("%d mails about the earlier disable", n)
+	}
+	h.runHealthMails(tm.ws)
+	if n := len(h.mailsWith(personEmail(tm.owner), id)); n != 1 {
+		t.Fatalf("%d mails about the later disable", n)
 	}
 }
 

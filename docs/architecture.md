@@ -100,6 +100,8 @@ record of their browsing, and it goes with the row. `conversation.updated` (real
 changes, not for a new title or time. A conversation merge keeps the newer of the two; a split moves
 it with the message that brought it, and the original goes back to the page it started on; the conversation that replaces
 a trashed one takes the message's page, else the trashed one's latest. `/client/v1` never returns it.
+The widget and the headless client send the page with every message; `client-info="off"` (`clientInfo: false`)
+stops it on later messages, while a conversation's start still names its page.
 
 Feedback has its own place (M18). It stays a conversation, so replies, notes, assignment, e-mail
 fallback, events and webhooks are the ones every conversation has; only where it is shown and what it
@@ -202,7 +204,7 @@ so identity tokens and mail for its keys find the target.
   for merge) moves a message the contact wrote, and with `include_later` every later message, note and
   forward, into a new conversation; events and drafts stay. Refused: a message that is not in the
   conversation (`400`), one the contact did not write or a redacted one (`422 split_not_from_contact`),
-  leaving no public message behind (`409 split_nothing_left`), and feedback, spam, trash and a private draft
+  leaving no public message behind but automatic ones such as a proactive message (`409 split_nothing_left`), and feedback, spam, trash and a private draft
   (`409 not_splittable`). One transaction moves the messages with attachments, e-mail records, feed items,
   and their stored events and webhook deliveries; Slack posts stay with the original and are rewritten through
   the message they quote. The new conversation is open, keeps contact,
@@ -315,7 +317,7 @@ while it is on; a reopened conversation gets no new resolution target.
   - When a due time is set, the same transaction queues `sla_check {conversation_id, target, due_at}` with `ScheduledAt = due_at`, and a warning check at `due_at − warn_minutes`.
   - The job acts only when the stored `t_due_at` still equals its `due_at`: `UPDATE … SET t_breached_at = now() WHERE … AND t_breached_at IS NULL AND t_met_at IS NULL AND t_due_at = $due RETURNING`. Stale jobs do nothing, and each breach fires once.
   - A per-minute sweep catches lost jobs via the `sla_due_at` index.
-- **Breach output.** A breach emits `conversation.sla_breached` and a warning emits `conversation.sla_warning` (realtime and webhooks). Both notify the assignee, or the team's members when there is no assignee, or, without either, the policy's `notify_member_ids`, else everyone with a grant on the inbox (#270, below), through two new member notification kinds (`sla_warning` push; `sla_breached` push and e-mail).
+- **Breach output.** A breach emits `conversation.sla_breached` and a warning emits `conversation.sla_warning` (realtime and webhooks). Both notify the assignee, or the team's members when there is no assignee, or, when no member of a team can see the inbox, the policy's `notify_member_ids`, else everyone with a grant on the inbox (#270, below), through two new member notification kinds (`sla_warning` push; `sla_breached` push and e-mail).
 - **API, stats, reports.** `Conversation.sla` = `{policy_id, due_at, state: on_track | due_soon | breached | met | paused, targets[]}`. `/v1/stats` gains `sla.met` and `sla.breached`, in total, per inbox and per member (`assignee_id_at_outcome`). Y-147 rolls up the met and breached instants of `conversation_sla`.
 - **Endpoints.** `/v1/sla-policies` (CRUD plus `PUT /order`): `inboxes:read` and `inboxes:manage`, owners and admins.
 
@@ -545,6 +547,9 @@ client that does not know the field cannot erase it. `/client/v1` gets the days 
   the same `closedDays`. A yearly closure is kept by month and day and walked in a leap year, so one that spans the end
   of February closes the 29th too. Yearly closures that together cover every day count as plain time in the SLA clock,
   like hours without intervals: a target could never be due.
+- `ClientInbox.opens_at` (M50, #300) is the next start of the weekly hours after now, computed on read by `nextOpening` from the
+  same intervals and closed days and checked with `inboxOpen`, so clients need no time zone rules. It looks two years
+  ahead, past any closure on the way, and is absent when the inbox is open, has no weekly hours or never opens.
 - An inbox update that changes the calendar recomputes the running targets of its conversations in the same transaction:
   the business time left on the old calendar is counted from now on the new one, and new `sla_check` jobs are queued;
   the old ones no longer match the due time and do nothing. Met, breached and paused targets stay, and so does a due
@@ -743,7 +748,10 @@ panel (embedded SPA) ─────────► /v1 + WS ──────�
   never waits for a second pool connection; all other checks run before any transaction opens. Keys
   are HMAC-SHA256 (derived from the master key) of the limit name and its subject, truncated to 16
   bytes, so no address or e-mail address is stored. The 4 concurrent analytics queries per workspace
-  are leases in `rate_slots` (2 × the query timeout + 30 s, so a crashed process frees them). A River
+  are leases in `rate_slots` (2 × the query timeout + 30 s, so a crashed process frees them). So are the
+  AI agent's slots (M55): 3 answers at once per workspace and 1 for files, tries, saved questions and
+  indexing together. Those never wait, a job without one is snoozed for 2 seconds, and unlike the other
+  checks a database error refuses them, because the work costs the workspace money. A River
   job every minute deletes ended windows and leases. `rate_limits` and `rate_slots` are the written
   exception to the `workspace_id` rule: most limits are per address or token before any workspace is
   known, and the key is a hash. Sign-ups, migration connection tests and list imports count their
@@ -1237,6 +1245,8 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   `off` unless given), `update_chat_channel` (`GetChannel`, then `UpdateChannel` with the current
   chat settings and the added and removed origins, anonymous, discussions, greeting,
   `greeting_translations`, `reply_preview`, `reply_sound` and `pre_chat` changed),
+  `list_proactive_messages`, `create_proactive_message`, `update_proactive_message` and `delete_proactive_message`
+  (the operations of the same names),
   `create_app_channel` (`CreateChannel` with kind `app`; platforms both and anonymous off unless given),
   `update_app_channel` (`GetChannel`, then `UpdateChannel` with name, platforms and anonymous as given) and
   `get_install_snippet` (`GetChannel`; the code for `html`, `react`, `nextjs`, `nuxt`, `vue`,
@@ -1266,8 +1276,8 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   takes a credential: `create_migration` returns the panel link where the person connects.
   `remove_migration_history` carries `destructiveHint` and needs `confirm_count`. Resource
   `yuva://migration/{id}`; prompt `move_to_yuva` (address, inbox).
-- Writes carry `destructiveHint: false` except `merge_contacts`; `assign`, `set_status`, `snooze`,
-  the label tools, `move_conversation`, `bulk_update` and `update_chat_channel` carry `idempotentHint`; `send_reply` and
+- Writes carry `destructiveHint: false` except `merge_contacts` and `delete_proactive_message`; `assign`, `set_status`, `snooze`,
+  the label tools, `move_conversation`, `bulk_update`, `update_chat_channel` and `update_proactive_message` carry `idempotentHint`; `send_reply` and
   `send_draft` (`SendMessage`, delivering a stored draft instead of a copy of its text) and
   `forward_conversation` carry `openWorldHint`. `send_reply` answers `409 draft_pending` while the caller (the same key,
   or the same member through the same client) has a draft in that conversation.
@@ -1912,8 +1922,8 @@ Amazon SES sandbox does), so in the stored error only the sender's addresses are
 its domain. Each change of state emits `inbox.updated`;
 everyone who reads the channel sees `sending`, a personal mailbox's only its owner. Turning `failing`
 queues one `channel_failing` job, which mails the inbox's owners and admins (a personal mailbox: its owner)
-through the server mailer; `failing_notified_at` is claimed before the mail goes, so an incident is mailed at
-most once, and one that ended first not at all.
+through the server mailer; `failing_notified_at` is claimed before the mail goes, for the incident that was
+read (its `failing_since`), so an incident is mailed at most once, and one that ended first not at all.
 Signatures (Y-168): each member has an own signature per inbox (`/v1/me/signatures`, Markdown; an
 empty body means none) and an inbox has a default (`Inbox.signature`, set by owners and admins) with
 `{{member.name}}` and `{{member.title}}`, whose values are flattened to one line and have every ASCII
@@ -2099,13 +2109,25 @@ inline thread inside a product's own panel.
   load. At 480 px and narrower the open panel is modal and holds `Tab`.
 - The open state, screen and unsent text live in `sessionStorage` (`yuva:<channel>:tab`) with the identity
   subject, so the chat survives a page load in the same tab; `signOut()` or another subject clears them.
+- A member's or bot's reply while the chat is closed shows as one preview bubble above the launcher (`reply_preview`,
+  its own chunk `/widget/yuva-chat-bubble-<hash>.js`), counts in the page title while the document is hidden, and plays
+  a generated tone (`reply_sound`) after a pointer or key event, once per message across tabs (Web Locks where the
+  browser has them). What was previewed, dismissed or read, the last tone and the visitor's mute live in
+  `localStorage` (`yuva:<channel>:replies`); its `storage` event is how another tab learns that a conversation was
+  read, since the server sends a contact no event for its own reads. No Notification permission is asked for.
 - While the first message of a new conversation is typed (12 characters, 600 ms pause), the widget sends its first
   200 characters to the help search without `final`, so drafts stay out of the search report, and shows up to three
   articles above the composer. It needs no session; an opened article is sent as `help_article_id`.
+- With `pre_chat` the widget asks an anonymous visitor for the name and address the contact does not have yet, on a card
+  above the composer (the values go with `PUT /client/v1/contact` just before the first message, so an abandoned form
+  creates no contact) or at the end of the thread after the first message, where a missing required field holds
+  further messages. `403 forbidden` means the setting was turned off: the card goes and the message is sent.
 - The host page can use its own button: `launcher="hidden"` removes the launcher, `compose({ text })` opens a new
   conversation with editable text that only the visitor sends, and the element's events (`yuva-open`, `yuva-close`,
   `yuva-unread`, `yuva-conversation-started`, `yuva-message-sent`) carry ids or a count, never message content.
   `<YuvaChat>` in `useyuva/react` and `useyuva/nuxt` wraps all of it.
+- The widget sends its own language, not the browser's list, as `Accept-Language` and as the WebSocket's `locale`, so the
+  greeting matches the rest of the panel; a changed `locale` attribute reconnects and fetches the settings again.
 - The page places the chat with the CSS custom properties `--yuva-offset-x` and `--yuva-offset-y` (`20px`), not a
   channel setting: what else sits in that corner is known only to the page. Safe-area insets are added and the panel
   shrinks to stay in the viewport.
@@ -2151,6 +2173,21 @@ inline thread inside a product's own panel.
   writes a minute per network, ceilings 6,000 and 12,000). An IP address
   starts at most `YUVA_ANONYMOUS_CONTACTS_PER_HOUR` (20) new anonymous visitors per channel and
   hour (`429 anonymous_limit`); resuming a visitor does not count.
+- Proactive messages: `proactive_messages (workspace_id, id, channel_id, name, text, translations, url_patterns,
+  delay_seconds, business_hours_only, enabled, position, revision, …)` (migrations 00193 and 00194), at most 20 for a
+  `chat` channel, kept by owners, admins and `inboxes:manage` under `/v1/channels/{id}/proactive-messages` and read
+  with `inboxes:read` and access to the inbox. Writes lock the channel's `chat_channels` row, so the limit and the
+  order hold under concurrent requests. `revision` rises when the text, translations or patterns change.
+  `conversations.proactive_message_id` (set to null when the message is deleted) counts the conversations each one
+  started; showing one reaches the server in no way. A change sends no webhook or member event, only the
+  `channel.updated` signal on which open widgets read their settings again.
+  `ClientChatSettings.proactive_messages` offers the enabled ones in order, the text by `Accept-Language` like the
+  greeting, without `business_hours_only` ones while the inbox is closed. `proactive_message_id` on
+  `POST /client/v1/conversations` is kept for an enabled message of the session's channel and dropped silently
+  otherwise. Kept, its text is stored as an outgoing `system` message just before the visitor's, a snapshot that
+  outlives edits and deletion: read by the contact, never e-mailed, and no reply for SLA, reports or assignment.
+  `GetFirstPublicMessage` skips `system` messages, so the visitor's first message still notifies as a new
+  conversation. The widget does not show proactive messages yet.
 - Widget origins seen: `channel_origins (workspace_id, channel_id, origin, allowed, first_seen_at,
   last_seen_at)` keeps the origins a chat channel's widget was loaded from, and nothing about the
   visitor. An allowed origin is recorded when the widget reads its channel or starts a session; a
@@ -3026,11 +3063,17 @@ turning it on never offers old conversations. Ratings are not stored for spam.
   so nothing is stored for it and a later close makes it invalid; the request is a message in the
   thread, so members can see the links.
 - `/r/{token}` is a page the server renders itself: no scripts or external assets, the inbox's
-  name and branding colour, English, Turkish or German by the inbox's language. Opening it stores
+  name and branding colour, words in the reader's language (see Languages of reader pages). Opening it stores
   nothing, since mail scanners open links: it shows the chosen rating preselected and a comment
   field, and only its POST rates. A POST for a close that is already rated stores nothing and
   answers the same page with "already rated" (`200`, since it is a browser form); the client API
   answers `409 already_rated`.
+- **Languages of reader pages.** The pages one person opens from a link (`/r/`, `/s/`, `/m/`, `/l/`, `/u/`,
+  `/email/confirm` and `/status/{slug}/subscribe`) have words in all 47 languages of the widget and speak the
+  first that exists: the locale of the contact the link names, `?lang=`, the inbox's default (subscribe
+  page: the status page's). A contact's locale without words gives way to a valid `?lang=`. `<html lang dir>`
+  follow the words shown. `?lang=` other than the fallback's language stays on the form action, redirects
+  and links back, and a subscriber made by a form gets it as locale. E-mails stay en, tr and de.
 
 ### Documentation pages
 
@@ -4143,8 +4186,9 @@ incident before a customer writes, and the conversations an outage brings are an
     updates as rows and how each affected component fared (worst state and time off operational).
   - The history page lists every month of the page's `history_days`, newest first, with the month's
     uptime and a day strip, and `?filter=incidents` or `?filter=maintenance` keeps one kind.
-  - Words come in the page's locale from the server's catalogue (`status_words.go`; en, tr and de
-    are complete, a language is one map entry with its name and direction). `?lang=<code>` picks
+  - Words come in the page's locale from the server's catalogue (`status_words.go`, all 47
+    languages of the widget; `publicLanguage` resolves a tag exactly, by alias such as `zh-TW` or
+    `no`, then by base language, else English). `?lang=<code>` picks
     another catalogue language for that visitor, links on the page carry it, and an unknown code
     shows the page's locale; the language select submits a GET form (the script submits it on
     change). Times are shown in the visitor's zone through `<time>` with the page's zone as fallback.
@@ -4296,17 +4340,17 @@ incident before a customer writes, and the conversations an outage brings are an
     regional or product components mailing everyone about everything is what produces spam
     complaints, and the complaint rate is the one number that can suspend a workspace.
   - **Subscribing.** The page links to `GET /status/{slug}/subscribe` (own page, `no-store`,
-    `frame-ancestors 'none'`; on a verified custom domain `/subscribe`). The cached page itself carries
+    `frame-ancestors 'none'`; on a verified custom domain `/subscribe`) with its current `?lang=`. The cached page itself carries
     no form because a sealed form token in a body cached per page and per language would outlive its
     two hours. The form is plain HTML without JavaScript: address, component checkboxes, a honeypot,
-    the language of the page, a sealed token (`yuva status subscribe v1`: page id and issue time, at
-    least 2 seconds and at most 2 hours old) and a visible sentence in the page's language ("Send me
+    a sealed token (`yuva status subscribe v1`: page id and issue time, at
+    least 2 seconds and at most 2 hours old) and a visible sentence in the language shown, `?lang=` else the page's ("Send me
     notices about incidents and maintenance of {page}. I confirm by e-mail and can unsubscribe in every
     mail."), which is stored as the consent text. It posts to the same URL; the answer is a redirect to
     `/status/{slug}/subscribe/sent` ("If the address can receive mail, a confirmation is on its way"),
     identical for every address, taken or not, suppressed or not. Behind it the M13 form path runs
     (`subscribeFromForm` with the page's list): contact by address or a new unconfirmed one with the
-    page's language as locale, `pending` subscription, `requested` consent event with IP, user agent,
+    language shown as locale, `pending` subscription, `requested` consent event with IP, user agent,
     the page URL and the text, confirmation job. Always double opt-in. The confirmation mail
     (`status_confirm`) and the `/s/` page name the page and the chosen components; a confirmed
     subscriber gets no welcome mail. Hosts add subscribers only through `/v1/lists/{id}/subscriptions`,
@@ -4350,7 +4394,7 @@ incident before a customer writes, and the conversations an outage brings are an
   - **Content.** Server-rendered, no designer, no merge fields, no images, no tracked links and no
     open pixel: `status_notice` and `status_confirm` in `mail/templates/{en,tr,de}` through the shared
     layout (brand: the inbox's name, the page's accent colour; dark mode as the other mails) with a text
-    part. The language is the subscriber's locale (set from the page's language when they subscribed),
+    part. The language is the subscriber's locale (set from the form's language when they subscribed),
     else the page's. Subject `[{page}] {title}`, `[{page}] Maintenance: {title}` in the language; the
     subject does not change between notices of one incident, so mail clients keep them in one thread,
     and each notice also sets `In-Reply-To` to the recipient's previous notice of the incident and
@@ -4656,9 +4700,10 @@ and the searches that found nothing say which article to write next.
   request.
 - **Languages.** The panel's help screens have their own Lingui catalog, `help`, in every panel
   language; the widget's Help app uses the existing `apps` catalog. Server pages have a word map per
-  language like status pages, complete in en, tr and de, with English as the fallback. The widget
-  picks its locale from the center's `locales` (exact, then base language, else the default); a page
-  uses the locale in its path.
+  language like status pages, complete in all 47 languages of the widget; content in another language
+  gets English words, and the direction always follows the content's language. E-mails stay en, tr and
+  de. The widget picks its locale from the center's `locales` (exact, then base language, else the
+  default); a page uses the locale in its path.
 - **Caching.** An in-process cache per center, view, locale, id and query, keyed on `changed_at` with
   a 5 minute TTL and a cap of 5,000 entries. Pages: `public, max-age=60, stale-while-revalidate=300,
   stale-if-error=86400` with an `ETag`; client JSON `public, max-age=60`; reactions and clicks
@@ -4899,8 +4944,8 @@ posts, votes, follows, moderation, reader accounts, rendering and notifications 
     `roadmap`.
 - **Languages.**
   - Ideas are written by readers in any language and are not translated.
-  - Stage names and page words come from the server's page word map shared with help pages, complete in
-    en, tr and de with English as fallback. `?lang=` and the locale rules are those of status pages.
+  - Stage names and page words come from the server's page word map, complete in all
+    47 languages of the widget. `?lang=` and the locale rules are those of status pages.
   - The panel's roadmap screens have their own Lingui catalog, `roadmap`, in every panel language.
   - The widget's Roadmap app uses the `apps` catalog.
 - **Panel.**
@@ -4974,8 +5019,9 @@ posts, votes, follows, moderation, reader accounts, rendering and notifications 
   - **Moving feedback.** Moving a conversation to another inbox unlinks it from its idea, since a
     board belongs to one inbox; its progress stays.
 - **As built (step 3).** `/roadmap/{slug}` and `/roadmap/{slug}/ideas/{id}` use the status page shell with
-  the roadmap word map (`roadmap_words.go`, en, tr, de, English fallback). The page's language is the
-  inbox's, `?lang=` picks another. Routes are always registered and answer the plain `404` when
+  the roadmap word map (`roadmap_words.go`, 47 languages, English for others). The page's language is the
+  inbox's, `?lang=` picks another from the status page's select and stays on the page's links.
+  Routes are always registered and answer the plain `404` when
   `YUVA_ROADMAP=off`. A private board, an unknown slug and a former slug of a private board answer
   the same `404`; an unpublished idea, one of another board and a bad id too. Pages are cached per
   board, view, idea and language on `changed_at` for 60 seconds and rate limited to 120 a minute
@@ -5194,8 +5240,8 @@ appear in help search. Writing, rendering and translating are M20's.
     `whats_new`.
 - **Languages.** Translations exist only in the changelog's locales, following M20's pattern. The widget
   picks its locale from `locales` (exact, then base language, else the default), and a page uses the
-  locale in its path. Labels and page words come from the server's page word map shared with help pages,
-  complete in en, tr and de with English as fallback. The panel's screens have their own Lingui catalog,
+  locale in its path. Labels and page words come from the server's page word map, complete in
+  all 47 languages of the widget. The panel's screens have their own Lingui catalog,
   `changelog`, in every panel language. The widget's app uses the `apps` catalog. The broadcast takes
   the template's words in the entry's locale.
 - **Panel.**
@@ -5276,7 +5322,7 @@ appear in help search. Writing, rendering and translating are M20's.
   - **Client.** `ClientChangelog.latest_published_at` is absent for a changelog without entries. Client
     answers carry `Cache-Control: public, max-age=60`; there is no in-process cache for them.
 - **As built (step 3).** `/changelog/{slug}` uses the status page shell with its own word map
-  (`changelog_words.go`, en, tr, de, English fallback). A page shows only the entries that have a published
+  (`changelog_words.go`, 47 languages, English for others). A page shows only the entries that have a published
   translation in the locale of its path; there is no fallback to the default locale on pages (the client API
   has one). `/changelog/{slug}` answers `302` to `/{default_locale}/`; `?label=` filters and `?before=`
   (a cursor) pages, 20 entries a page. Unpublished changelogs, drafts, scheduled entries, locales outside
@@ -5928,7 +5974,8 @@ they belong to no channel. (#136, migration 00095)
   `api_key.revoked`, `oauth_grant.created`, `oauth_grant.revoked`, `webhook.created`,
   `webhook.updated`, `webhook.deleted`, `webhook.disabled` (actor `system`), `webhook.secret_rotated`, `channel.credentials_changed`, `channel.minimum_version_changed`,
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
-  `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
+  `channel.dkim_key_deleted`, `channel.proactive_message_created`, `channel.proactive_message_updated` and
+  `channel.proactive_message_deleted` (`name`, and `fields` on an update, never the text), `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,
   `started: true`), `contact_tag.created` and `contact_tag.deleted` (`name`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `contact.data_export_created` (`include_internal_notes`) and
   `contact.data_downloaded` (each download; both target type `contact`), `analytics_export.created`, `workspace.retention_changed`,
@@ -6060,8 +6107,25 @@ they belong to no channel. (#136, migration 00095)
   query and day (kept 90 days; queries shaped like an e-mail address, a URL or a number are stored as
   `(scrubbed)`), with no address, cookie, session or id. Articles and their revisions are the
   workspace's content: workspace deletion takes them, and retention days do not apply.
-- Nothing is sent to third parties except what a channel is configured to send (SMTP, webhooks);
-  the monthly GeoIP download from DB-IP fetches a file and sends nothing about anyone.
+- Nothing is sent to third parties except what a channel is configured to send (SMTP, webhooks) and
+  what the AI agent (M55) sends to the workspace's chosen model provider, Claude or OpenAI, under the
+  workspace's own account: for inboxes with the AI agent on, what a question needs to be answered; for
+  the test of a key, nothing of the workspace or its customers. The monthly GeoIP download from DB-IP
+  fetches a file and sends nothing about anyone.
+- The provider key is sealed in `ai_connections` under a context of its own (`ai-key:` and the workspace
+  id) and re-sealed by `master-key rotate`. No answer, log line, error, job argument or audit entry holds
+  it; owners and admins signed in to the panel see its last 4 characters. Only they connect, test,
+  replace or remove it: API keys, OAuth tokens and MCP get `403 member_session_required`. Removing it
+  deletes the row. A person may have 30 keys tested an hour, a workspace too (`takeEvery`), so the server
+  cannot be used to sort stolen keys; the tests of a failing connection by the job do not count.
+  `YUVA_AI=off` makes every AI endpoint answer `404` and stops the tests.
+- No AI call passes the workspace's monthly budget (10 USD by default, calendar month in UTC) by Yuva's
+  own count. Before each call, retries and key tests included, one statement adds the most it can cost to
+  `ai_budgets` and fails above the budget or, for runs a customer's message starts, above a fifth of it a
+  day; afterwards the difference to the real cost is given back. A call whose outcome is unknown stays
+  counted in full. The key test before a first connection is counted without a limit. Owners and admins
+  get one mail a month at 80% and one when a day's share is spent. `ai_usage_daily` keeps calls, tokens
+  and cost by day, inbox, purpose and model, without people or text.
 
 ## Hosting for others later
 
@@ -6118,6 +6182,8 @@ they belong to no channel. (#136, migration 00095)
     they returned.
   - App updates (M47): the App Store sweep lists the `app` channels of every workspace that are due for a
     lookup; everything after it is scoped by the workspace of the channel.
+  - AI agent (M55): the sweep of failing connections lists the workspaces whose key is due for a test;
+    everything after it is scoped by the workspace.
   - The person-level identity tables `people`, `sessions`, `login_codes`, `passkeys`,
     `webauthn_ceremonies` and `push_subscriptions` (a browser's subscription follows the person
     into every workspace; the send job finds it by its id). A person signs in once and can be a member of several workspaces, so

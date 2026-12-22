@@ -1,0 +1,8 @@
+{
+  "error": {
+    "message": "The project reached its spend limit.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "project_spend_limit_exceeded"
+  }
+}

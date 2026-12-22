@@ -1,5 +1,8 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 reviews:
   path_filters:
-    - "!**/testdata/golden/**"
+    - "!**/testdata/**"
     - "!**/src/locales/**"
+    - "!**/*.gen.go"
+    - "!docs/**"
+    - "!api/internal/mail/templates/**"

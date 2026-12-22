@@ -115,7 +115,7 @@ func splitSelection(ctx context.Context, q *store.Queries, c store.Conversation,
 			}
 			continue
 		}
-		left = left || public
+		left = left || (public && r.AuthorType != string(oas.AuthorTypeSystem))
 	}
 	if !left {
 		return nil, last, errSplitNothingLeft

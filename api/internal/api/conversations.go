@@ -227,7 +227,7 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 			Status: c.Status, SnoozeUntil: c.SnoozeUntil, SnoozeReturnedAt: c.SnoozeReturnedAt, Priority: c.Priority, Spam: c.Spam, Automatic: c.Automatic, AssigneeId: c.AssigneeId, TeamId: c.TeamId, FollowerIds: c.FollowerIds, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
 			LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, Starred: starredFor(p, starred[r.ID]),
 			RelatedConversationId: c.RelatedConversationId, ClosedAt: c.ClosedAt, Rating: c.Rating, LastReadByContactAt: c.LastReadByContactAt, BroadcastId: c.BroadcastId,
-			Imported: c.Imported, HelpArticleId: c.HelpArticleId, Idea: c.Idea, Issues: c.Issues, Contact: contacts[r.ContactID], LastMessage: previews[r.ID], Unread: unread[r.ID], HasAttachments: withAtts[r.ID], MessageCount: counts[r.ID], PinnedAt: pinned[r.ID], WaitingSince: waiting[r.ID],
+			Imported: c.Imported, HelpArticleId: c.HelpArticleId, ProactiveMessageId: c.ProactiveMessageId, Idea: c.Idea, Issues: c.Issues, Contact: contacts[r.ContactID], LastMessage: previews[r.ID], Unread: unread[r.ID], HasAttachments: withAtts[r.ID], MessageCount: counts[r.ID], PinnedAt: pinned[r.ID], WaitingSince: waiting[r.ID],
 			TrashedAt: c.TrashedAt, TrashedBy: c.TrashedBy, DeletesAt: c.DeletesAt, Fields: c.Fields, Sla: c.Sla, SplitFromId: c.SplitFromId, SplitAt: c.SplitAt,
 		}
 	}
@@ -244,7 +244,7 @@ func conversationFields(c store.Conversation, labels []uuid.UUID) oas.Conversati
 		AssigneeId: c.AssigneeID, TeamId: c.TeamID, FollowerIds: []uuid.UUID{}, Labels: labels, LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt,
 		CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, RelatedConversationId: c.RelatedConversationID, BroadcastId: c.BroadcastID,
 		ClosedAt: c.ClosedAt, Rating: conversationRating(c), LastReadByContactAt: c.LastReadByContactAt, Imported: conversationImport(c),
-		HelpArticleId: c.HelpArticleID, TrashedAt: c.TrashedAt, Fields: decodeFields(c.Fields), AssignWaitingSince: c.AssignWaitingSince,
+		HelpArticleId: c.HelpArticleID, ProactiveMessageId: c.ProactiveMessageID, TrashedAt: c.TrashedAt, Fields: decodeFields(c.Fields), AssignWaitingSince: c.AssignWaitingSince,
 		SplitFromId: c.SplitFromID, SplitAt: c.SplitAt,
 	}
 	if c.TrashedAt != nil {

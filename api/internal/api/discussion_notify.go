@@ -233,26 +233,8 @@ func (s *Server) digestRecipient(ctx context.Context, q *store.Queries, a Discus
 	return emails[0].Email, locale, "", nil
 }
 
-type unsubscribeWords struct {
-	Lang, Title, Question, Button, Done, Gone, Error string
-}
-
-var unsubscribeLanguages = map[string]unsubscribeWords{
-	"en": {Lang: "en", Title: "Stop e-mails about this thread", Question: "You follow “%s”. Stop getting e-mails about new replies there?", Button: "Stop following", Done: "You no longer follow this thread.", Gone: "This link is no longer valid.", Error: "Something went wrong. Try the link again later."},
-	"tr": {Lang: "tr", Title: "Bu konuyla ilgili e-postaları durdurun", Question: "“%s” konusunu takip ediyorsunuz. Yeni yanıtlar için e-posta almayı bırakmak istiyor musunuz?", Button: "Takibi bırak", Done: "Bu konuyu artık takip etmiyorsunuz.", Gone: "Bu bağlantı artık geçerli değil.", Error: "Bir sorun oluştu. Bağlantıyı daha sonra yeniden deneyin."},
-	"de": {Lang: "de", Title: "Keine E-Mails mehr zu diesem Thema", Question: "Sie folgen „%s“. Keine E-Mails mehr zu neuen Antworten erhalten?", Button: "Nicht mehr folgen", Done: "Sie folgen diesem Thema nicht mehr.", Gone: "Dieser Link ist nicht mehr gültig.", Error: "Etwas ist schiefgelaufen. Versuchen Sie den Link später erneut."},
-}
-
-func unsubscribeWordsFor(locale string) unsubscribeWords {
-	base, _, _ := strings.Cut(strings.ToLower(strings.ReplaceAll(locale, "_", "-")), "-")
-	if w, ok := unsubscribeLanguages[base]; ok {
-		return w
-	}
-	return unsubscribeLanguages["en"]
-}
-
 var unsubscribePage = template.Must(template.New("unsubscribe").Parse(`<!doctype html>
-<html lang="{{.W.Lang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{{.W.Lang}}" dir="{{.W.Dir}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.W.Title}}</title>
 <style>
 :root{--brand:{{.Color}};color-scheme:light dark}
@@ -271,6 +253,7 @@ button{font:inherit;font-weight:600;padding:.7rem 1.4rem;border:0;border-radius:
 
 type unsubscribeView struct {
 	W                    unsubscribeWords
+	Lang                 string
 	Inbox, Heading, Text string
 	Action               string
 	Color                template.CSS
@@ -311,30 +294,46 @@ func (s *Server) unsubscribeTarget(ctx context.Context, token string) (Discussio
 	return a, d, in, err == nil, err
 }
 
-func unsubscribeViewFor(in store.Inbox) unsubscribeView {
-	r := ratingViewFor(in)
-	return unsubscribeView{W: unsubscribeWordsFor(in.DefaultLocale), Inbox: r.Inbox, Color: r.Color}
+// followerLocale is the language the digest a link came in was written for.
+func (s *Server) followerLocale(ctx context.Context, a DiscussionDigestArgs, inbox uuid.UUID) *string {
+	st, err := s.st.GetContactDiscussionState(ctx, store.GetContactDiscussionStateParams{WorkspaceID: a.WorkspaceID, ID: a.ContactID, InboxID: inbox})
+	if err == nil && st.PersonID != nil {
+		if p, err := s.st.GetPerson(ctx, *st.PersonID); err == nil {
+			return &p.Locale
+		}
+	}
+	return s.contactLocale(ctx, a.WorkspaceID, a.ContactID)
+}
+
+func (s *Server) unsubscribeViewFor(r *http.Request, a DiscussionDigestArgs, in store.Inbox) unsubscribeView {
+	code, keep := readerLanguage(r, s.followerLocale(r.Context(), a, in.ID), in.DefaultLocale)
+	return unsubscribeView{W: unsubscribeWordsFor(code), Lang: keep, Inbox: in.Name, Color: inboxColor(in)}
+}
+
+func strayUnsubscribeView(r *http.Request) unsubscribeView {
+	code, _ := readerLanguage(r, nil, "en")
+	return unsubscribeView{W: unsubscribeWordsFor(code)}
 }
 
 // serveUnsubscribePage asks before unfollowing: mail scanners open every link, so only the
 // POST (the button, or a mail client's one-click unsubscribe) changes anything.
 func (s *Server) serveUnsubscribePage(w http.ResponseWriter, r *http.Request) {
 	token := r.PathValue("token")
-	_, d, in, ok, err := s.unsubscribeTarget(r.Context(), token)
-	v := unsubscribeView{W: unsubscribeWordsFor("en")}
+	a, d, in, ok, err := s.unsubscribeTarget(r.Context(), token)
+	v := strayUnsubscribeView(r)
 	if ok {
-		v = unsubscribeViewFor(in)
+		v = s.unsubscribeViewFor(r, a, in)
 	}
 	switch {
 	case err != nil:
 		s.log.ErrorContext(r.Context(), "unsubscribe page", slog.Any("error", err))
-		v.Heading = v.W.Error
+		v.Heading = listWordsFor(v.W.Lang).Error
 		writeUnsubscribePage(w, http.StatusInternalServerError, v)
 	case !ok:
-		v.Heading = v.W.Gone
+		v.Heading = listWordsFor(v.W.Lang).Gone
 		writeUnsubscribePage(w, http.StatusNotFound, v)
 	default:
-		v.Heading, v.Text, v.Form, v.Action = v.W.Title, strings.Replace(v.W.Question, "%s", d.Title, 1), true, unsubscribePathPrefix+token
+		v.Heading, v.Text, v.Form, v.Action = v.W.Title, strings.Replace(v.W.Question, "%s", d.Title, 1), true, withLanguage(unsubscribePathPrefix+token, v.Lang)
 		writeUnsubscribePage(w, http.StatusOK, v)
 	}
 }
@@ -343,18 +342,18 @@ func (s *Server) serveUnsubscribePost(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, 4<<10)
 	token := r.PathValue("token")
 	a, _, in, ok, err := s.unsubscribeTarget(r.Context(), token)
-	v := unsubscribeView{W: unsubscribeWordsFor("en")}
+	v := strayUnsubscribeView(r)
 	if ok {
-		v = unsubscribeViewFor(in)
+		v = s.unsubscribeViewFor(r, a, in)
 		_, err = s.st.UnfollowDiscussion(r.Context(), store.UnfollowDiscussionParams{WorkspaceID: a.WorkspaceID, DiscussionID: a.DiscussionID, ContactID: a.ContactID})
 	}
 	switch {
 	case err != nil:
 		s.log.ErrorContext(r.Context(), "unsubscribe", slog.Any("error", err))
-		v.Heading = v.W.Error
+		v.Heading = listWordsFor(v.W.Lang).Error
 		writeUnsubscribePage(w, http.StatusInternalServerError, v)
 	case !ok:
-		v.Heading = v.W.Gone
+		v.Heading = listWordsFor(v.W.Lang).Gone
 		writeUnsubscribePage(w, http.StatusNotFound, v)
 	default:
 		v.Heading = v.W.Done

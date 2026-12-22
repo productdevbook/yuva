@@ -129,6 +129,8 @@ func TestSMTPFailuresOfTheAccount(t *testing.T) {
 		"sign-in asked for":            {map[string]string{"RCPT": "530 5.7.0 Authentication required"}, "none", true},
 		"Amazon SES sender unverified": {map[string]string{".": "554 Message rejected: Email address is not verified. The following identities failed the check in region EU-WEST-1: A@example.com"}, "none", true},
 		"Amazon SES sandbox recipient": {map[string]string{".": "554 Message rejected: Email address is not verified. The following identities failed the check in region EU-WEST-1: b@example.com"}, "none", false},
+		"Amazon SES longer recipient":  {map[string]string{".": "554 Message rejected: Email address is not verified. The following identities failed the check in region EU-WEST-1: ba@example.com, a@example.com.tr"}, "none", false},
+		"Amazon SES both unverified":   {map[string]string{".": "554 Message rejected: Email address is not verified. The following identities failed the check in region EU-WEST-1: ba@example.com, Acme <a@example.com>"}, "none", true},
 		"Exchange send as denied":      {map[string]string{".": "554 5.2.252 SendAsDenied; user@example.com not allowed to send as a@example.com"}, "none", true},
 		"Exchange store driver":        {map[string]string{".": "554 5.2.0 STOREDRV.Submission.Exception:SendAsDeniedException.MapiExceptionSendAsDenied; Failed to process message"}, "none", true},
 		"Exchange has no permission":   {map[string]string{".": "550 5.7.60 SMTP; Client does not have permissions to send as this sender"}, "none", true},

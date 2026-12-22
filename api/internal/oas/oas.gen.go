@@ -74,6 +74,123 @@ func (e ActivityTargetType) Valid() bool {
 	}
 }
 
+// Defines values for AiBudgetState.
+const (
+	AiBudgetOk      AiBudgetState = "ok"
+	AiBudgetSpent   AiBudgetState = "spent"
+	AiBudgetWarning AiBudgetState = "warning"
+)
+
+// Valid indicates whether the value is a known member of the AiBudgetState enum.
+func (e AiBudgetState) Valid() bool {
+	switch e {
+	case AiBudgetOk:
+		return true
+	case AiBudgetSpent:
+		return true
+	case AiBudgetWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiConnectionError.
+const (
+	AiConnectionErrorCredit AiConnectionError = "credit"
+	AiConnectionErrorKey    AiConnectionError = "key"
+	AiConnectionErrorModel  AiConnectionError = "model"
+)
+
+// Valid indicates whether the value is a known member of the AiConnectionError enum.
+func (e AiConnectionError) Valid() bool {
+	switch e {
+	case AiConnectionErrorCredit:
+		return true
+	case AiConnectionErrorKey:
+		return true
+	case AiConnectionErrorModel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiConnectionState.
+const (
+	AiConnectionFailing AiConnectionState = "failing"
+	AiConnectionOk      AiConnectionState = "ok"
+)
+
+// Valid indicates whether the value is a known member of the AiConnectionState enum.
+func (e AiConnectionState) Valid() bool {
+	switch e {
+	case AiConnectionFailing:
+		return true
+	case AiConnectionOk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiModelChoice.
+const (
+	AiModelEconomy  AiModelChoice = "economy"
+	AiModelStronger AiModelChoice = "stronger"
+)
+
+// Valid indicates whether the value is a known member of the AiModelChoice enum.
+func (e AiModelChoice) Valid() bool {
+	switch e {
+	case AiModelEconomy:
+		return true
+	case AiModelStronger:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiProvider.
+const (
+	AiProviderAnthropic AiProvider = "anthropic"
+	AiProviderOpenai    AiProvider = "openai"
+)
+
+// Valid indicates whether the value is a known member of the AiProvider enum.
+func (e AiProvider) Valid() bool {
+	switch e {
+	case AiProviderAnthropic:
+		return true
+	case AiProviderOpenai:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiRegion.
+const (
+	AiRegionEu     AiRegion = "eu"
+	AiRegionGlobal AiRegion = "global"
+	AiRegionUs     AiRegion = "us"
+)
+
+// Valid indicates whether the value is a known member of the AiRegion enum.
+func (e AiRegion) Valid() bool {
+	switch e {
+	case AiRegionEu:
+		return true
+	case AiRegionGlobal:
+		return true
+	case AiRegionUs:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AlertmanagerAlertStatus.
 const (
 	AlertmanagerAlertStatusFiring   AlertmanagerAlertStatus = "firing"
@@ -1192,6 +1309,10 @@ func (e AssignmentMode) Valid() bool {
 
 // Defines values for AuditAction.
 const (
+	AuditAiBudgetChanged                         AuditAction = "ai.budget_changed"
+	AuditAiConnected                             AuditAction = "ai.connected"
+	AuditAiDisconnected                          AuditAction = "ai.disconnected"
+	AuditAiKeyReplaced                           AuditAction = "ai.key_replaced"
 	AuditAnalyticsExportCreated                  AuditAction = "analytics_export.created"
 	AuditApiKeyCreated                           AuditAction = "api_key.created"
 	AuditApiKeyRevoked                           AuditAction = "api_key.revoked"
@@ -1214,6 +1335,9 @@ const (
 	AuditChannelForwardingAddressRotated         AuditAction = "channel.forwarding_address_rotated"
 	AuditChannelKeyRotated                       AuditAction = "channel.key_rotated"
 	AuditChannelMinimumVersionChanged            AuditAction = "channel.minimum_version_changed"
+	AuditChannelProactiveMessageCreated          AuditAction = "channel.proactive_message_created"
+	AuditChannelProactiveMessageDeleted          AuditAction = "channel.proactive_message_deleted"
+	AuditChannelProactiveMessageUpdated          AuditAction = "channel.proactive_message_updated"
 	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
 	AuditContactDataDownloaded                   AuditAction = "contact.data_downloaded"
 	AuditContactDataExportCreated                AuditAction = "contact.data_export_created"
@@ -1301,6 +1425,14 @@ const (
 // Valid indicates whether the value is a known member of the AuditAction enum.
 func (e AuditAction) Valid() bool {
 	switch e {
+	case AuditAiBudgetChanged:
+		return true
+	case AuditAiConnected:
+		return true
+	case AuditAiDisconnected:
+		return true
+	case AuditAiKeyReplaced:
+		return true
 	case AuditAnalyticsExportCreated:
 		return true
 	case AuditApiKeyCreated:
@@ -1344,6 +1476,12 @@ func (e AuditAction) Valid() bool {
 	case AuditChannelKeyRotated:
 		return true
 	case AuditChannelMinimumVersionChanged:
+		return true
+	case AuditChannelProactiveMessageCreated:
+		return true
+	case AuditChannelProactiveMessageDeleted:
+		return true
+	case AuditChannelProactiveMessageUpdated:
 		return true
 	case AuditContactConsentExported:
 		return true
@@ -9626,6 +9764,165 @@ type ActivityTarget struct {
 // ActivityTargetType defines model for ActivityTarget.Type.
 type ActivityTargetType string
 
+// Ai defines model for Ai.
+type Ai struct {
+	// Connection Absent when no key is connected. It is `failing` once the provider refuses the key, the
+	// account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+	// again every 30 minutes for 3 days; a test that passes makes it `ok`.
+	Connection *AiConnection `json:"connection,omitempty"`
+
+	// MonthlyBudgetUsd Whole US dollars for a calendar month (UTC). Only with a connection, for owners and
+	// admins signed in to the panel.
+	MonthlyBudgetUsd *int32 `json:"monthly_budget_usd,omitempty"`
+
+	// PricesReadOn The day the prices were read on the providers' pages. For owners and admins signed in to the panel.
+	PricesReadOn *openapi_types.Date `json:"prices_read_on,omitempty"`
+
+	// Providers The providers a workspace can connect, with the two models of each.
+	Providers []AiProviderModels `json:"providers"`
+
+	// Spending What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+	// the provider's invoice counts. A call is counted with the most it can cost while it runs and
+	// with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+	// connection, for owners and admins signed in to the panel.
+	Spending *AiSpending `json:"spending,omitempty"`
+}
+
+// AiBudgetState - `ok`: less than 80% of the monthly budget is spent.
+//   - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+//   - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+//     ends or the budget is raised.
+type AiBudgetState string
+
+// AiConnection Absent when no key is connected. It is `failing` once the provider refuses the key, the
+// account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+// again every 30 minutes for 3 days; a test that passes makes it `ok`.
+type AiConnection struct {
+	// CheckedAt When the key was last tested, also when the provider did not answer or the monthly budget
+	// left nothing for the test.
+	CheckedAt time.Time `json:"checked_at"`
+
+	// ConnectedAt When the present key was stored.
+	ConnectedAt time.Time `json:"connected_at"`
+
+	// ConnectedByMemberId The member who stored the present key; absent once they left.
+	ConnectedByMemberId *uuid.UUID `json:"connected_by_member_id,omitempty"`
+
+	// FailingSince Only while `failing`.
+	FailingSince *time.Time `json:"failing_since,omitempty"`
+
+	// KeyHint The key's last 4 characters. For owners and admins signed in to the panel.
+	KeyHint *string `json:"key_hint,omitempty"`
+
+	// LastError Only while `failing`.
+	LastError *AiConnectionError `json:"last_error,omitempty"`
+
+	// LastErrorAt Only while `failing`.
+	LastErrorAt *time.Time `json:"last_error_at,omitempty"`
+
+	// Models The model choices the key could use at the last test that passed.
+	Models   []AiModelChoice `json:"models"`
+	Provider AiProvider      `json:"provider"`
+
+	// ProviderWorkspaceId The Claude workspace a key of a whole organization works in. For owners and admins signed
+	// in to the panel.
+	ProviderWorkspaceId *string `json:"provider_workspace_id,omitempty"`
+
+	// Region Only for `openai`.
+	Region *AiRegion         `json:"region,omitempty"`
+	State  AiConnectionState `json:"state"`
+}
+
+// AiConnectionError - `key`: the provider refuses the key.
+// - `credit`: the account has no credit or reached its spend limit.
+// - `model`: the key has no access to the model.
+type AiConnectionError string
+
+// AiConnectionInput defines model for AiConnectionInput.
+type AiConnectionInput struct {
+	// Key An API key of the workspace's own account at the provider; not an admin key.
+	Key      string     `json:"key"`
+	Provider AiProvider `json:"provider"`
+
+	// ProviderWorkspaceId Only for `anthropic`: the Claude workspace to work in, for a key that belongs to a whole
+	// organization.
+	ProviderWorkspaceId *string `json:"provider_workspace_id,omitempty"`
+
+	// Region Only for `openai`; `global` without it.
+	Region *AiRegion `json:"region,omitempty"`
+}
+
+// AiConnectionState defines model for AiConnectionState.
+type AiConnectionState string
+
+// AiModel defines model for AiModel.
+type AiModel struct {
+	Choice AiModelChoice `json:"choice"`
+
+	// Id The provider's name of the model.
+	//
+	// Examples: claude-haiku-5-5
+	Id string `json:"id"`
+
+	// Prices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
+	Prices *AiModelPrices `json:"prices,omitempty"`
+}
+
+// AiModelChoice defines model for AiModelChoice.
+type AiModelChoice string
+
+// AiModelPrices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
+type AiModelPrices struct {
+	CacheRead  float64 `json:"cache_read"`
+	CacheWrite float64 `json:"cache_write"`
+	Input      float64 `json:"input"`
+	Output     float64 `json:"output"`
+}
+
+// AiProvider defines model for AiProvider.
+type AiProvider string
+
+// AiProviderModels defines model for AiProviderModels.
+type AiProviderModels struct {
+	Models   []AiModel  `json:"models"`
+	Provider AiProvider `json:"provider"`
+}
+
+// AiRegion Where OpenAI processes the requests. `us` and `eu` need a key of a project made for that
+// region and cost 10% more.
+type AiRegion string
+
+// AiSpending What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+// the provider's invoice counts. A call is counted with the most it can cost while it runs and
+// with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+// connection, for owners and admins signed in to the panel.
+type AiSpending struct {
+	// CustomerDayLimitUsd What runs that customers' messages start may cost in one day (UTC), a fifth of the budget.
+	CustomerDayLimitUsd float64 `json:"customer_day_limit_usd"`
+
+	// CustomerDaySpentUsd What they cost today (UTC).
+	CustomerDaySpentUsd float64 `json:"customer_day_spent_usd"`
+
+	// CustomerRestUntil Set when today's share is spent: customers' messages start no run until then. What members
+	// start themselves goes on.
+	CustomerRestUntil *time.Time `json:"customer_rest_until,omitempty"`
+
+	// Month The first day of the calendar month (UTC).
+	Month    openapi_types.Date `json:"month"`
+	SpentUsd float64            `json:"spent_usd"`
+
+	// State - `ok`: less than 80% of the monthly budget is spent.
+	// - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+	// - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+	//   ends or the budget is raised.
+	State AiBudgetState `json:"state"`
+}
+
+// AiUpdate defines model for AiUpdate.
+type AiUpdate struct {
+	MonthlyBudgetUsd int32 `json:"monthly_budget_usd"`
+}
+
 // AlertmanagerAlert defines model for AlertmanagerAlert.
 type AlertmanagerAlert struct {
 	Annotations  *map[string]string       `json:"annotations,omitempty"`
@@ -10875,7 +11172,8 @@ type AnalyticsRangeProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -11889,6 +12187,9 @@ type Attributes map[string]interface{}
 //     absent when there was or is no minimum.
 //   - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
 //     none. `channel.dkim_key_created`: `selector`.
+//   - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+//     `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+//     `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
 //   - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
 //     code came back through the forwarding address. `channel.address_lost`: `address`, by
 //     `system`, when a channel of another workspace proved the address later, or proved an
@@ -11992,6 +12293,9 @@ type Attributes map[string]interface{}
 //   - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
 //     when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
 //     parameters used, never their values. The target is the broadcast.
+//   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+//     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+//     `to`, in US dollars a month. The target is the workspace.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -12059,6 +12363,9 @@ type AuditEntry struct {
 	//   absent when there was or is no minimum.
 	// - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
 	//   none. `channel.dkim_key_created`: `selector`.
+	// - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+	//   `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+	//   `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
 	// - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
 	//   code came back through the forwarding address. `channel.address_lost`: `address`, by
 	//   `system`, when a channel of another workspace proved the address later, or proved an
@@ -12162,6 +12469,9 @@ type AuditEntry struct {
 	// - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
 	//   when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
 	//   parameters used, never their values. The target is the broadcast.
+	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+	//   `to`, in US dollars a month. The target is the workspace.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -13291,7 +13601,8 @@ type BroadcastProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -14193,7 +14504,8 @@ type ChangelogConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -14702,8 +15014,9 @@ type Channel struct {
 	// Sending `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
 	// `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
 	// connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
-	// does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
-	// of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+	// does not count. The mark stops no sending. The next mail that goes out, or a change of the SMTP
+	// account, makes it `ok`; broadcasts, status notices and test mails neither count nor clear it, and
+	// broadcasts have their own pause conditions. Each change sends `inbox.updated`; when it turns `failing`,
 	// owners and admins (for a personal mailbox its owner) get one e-mail from the server.
 	Sending *ChannelSending `json:"sending,omitempty"`
 
@@ -14820,8 +15133,9 @@ type ChannelOriginSeenEventType string
 // ChannelSending `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
 // `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
 // connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
-// does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
-// of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+// does not count. The mark stops no sending. The next mail that goes out, or a change of the SMTP
+// account, makes it `ok`; broadcasts, status notices and test mails neither count nor clear it, and
+// broadcasts have their own pause conditions. Each change sends `inbox.updated`; when it turns `failing`,
 // owners and admins (for a personal mailbox its owner) get one e-mail from the server.
 type ChannelSending struct {
 	// FailingSince The first failure of the row. Only while `failing`.
@@ -15087,6 +15401,11 @@ type ClientChatSettings struct {
 	// Absent when both fields are `off` and always on `app` channels.
 	PreChat *ChatPreChat `json:"pre_chat,omitempty"`
 
+	// ProactiveMessages Messages to offer a visitor on matching pages, the first in the team's order first. Only
+	// enabled ones, without those for business hours while the inbox is closed; that it opens or
+	// closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
+	ProactiveMessages *[]ClientProactiveMessage `json:"proactive_messages,omitempty"`
+
 	// ReplyPreview Preview a new reply above the launcher while the chat is closed. Always `false` on `app`
 	// channels; absent (an older server) means `false`.
 	ReplyPreview *bool `json:"reply_preview,omitempty"`
@@ -15193,7 +15512,10 @@ type ClientConversationCreate struct {
 
 	// PageUrl The page the conversation starts on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
 	PageUrl *string `json:"page_url,omitempty"`
-	Subject *string `json:"subject,omitempty"`
+
+	// ProactiveMessageId The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+	Subject            *string    `json:"subject,omitempty"`
 }
 
 // ClientConversationCreateMultipart defines model for ClientConversationCreateMultipart.
@@ -15214,7 +15536,10 @@ type ClientConversationCreateMultipart struct {
 
 	// PageUrl The page the conversation starts on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
 	PageUrl *string `json:"page_url,omitempty"`
-	Subject *string `json:"subject,omitempty"`
+
+	// ProactiveMessageId The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+	Subject            *string    `json:"subject,omitempty"`
 }
 
 // ClientConversationCreated defines model for ClientConversationCreated.
@@ -15664,6 +15989,12 @@ type ClientInbox struct {
 	// enabled and today is no closed day).
 	OpenNow bool `json:"open_now"`
 
+	// OpensAt While `open_now` is false: when the weekly hours open next, in UTC, closed days skipped.
+	// Absent while open, when the hours are not enabled or have no intervals, when no opening
+	// comes within two years, and from servers older than this field. No frame is sent when the
+	// inbox opens: read the settings again at this time.
+	OpensAt *time.Time `json:"opens_at,omitempty"`
+
 	// Presence Who can answer now, in a `live` inbox.
 	Presence *ClientPresence `json:"presence,omitempty"`
 
@@ -15950,6 +16281,29 @@ type ClientPresenceEvent struct {
 
 // ClientPresenceEventType defines model for ClientPresenceEvent.Type.
 type ClientPresenceEventType string
+
+// ClientProactiveMessage defines model for ClientProactiveMessage.
+type ClientProactiveMessage struct {
+	// DelaySeconds How long the visitor sees a matching page before the message shows.
+	DelaySeconds int32 `json:"delay_seconds"`
+
+	// Id Send it as `proactive_message_id` when the visitor answers it with a new conversation.
+	Id uuid.UUID `json:"id"`
+
+	// Revision Rises when the text, a translation or a pattern changes, so a dismissed message may show again.
+	Revision int32 `json:"revision"`
+
+	// Text Plain text in the request's language, as `greeting`.
+	Text string `json:"text"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
 
 // ClientPushDevice defines model for ClientPushDevice.
 type ClientPushDevice struct {
@@ -17135,6 +17489,11 @@ type Conversation struct {
 	Page     *SourcePage `json:"page,omitempty"`
 	Priority Priority    `json:"priority"`
 
+	// ProactiveMessageId Read-only. The proactive message the visitor answered to start it; its text at that time is
+	// the `system` message before the visitor's first one. Absent otherwise and once the proactive
+	// message is deleted, which keeps that text.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+
 	// Rating The contact's latest rating. A conversation can be rated once each time it is closed, so
 	// this may belong to an earlier close (compare `rated_at` with `closed_at`). The thread also
 	// has it as a `rated` event message whose body is the comment.
@@ -17639,6 +17998,11 @@ type ConversationListItem struct {
 	// PinnedAt When the calling member pinned it; absent when they did not, and for API keys.
 	PinnedAt *time.Time `json:"pinned_at,omitempty"`
 	Priority Priority   `json:"priority"`
+
+	// ProactiveMessageId Read-only. The proactive message the visitor answered to start it; its text at that time is
+	// the `system` message before the visitor's first one. Absent otherwise and once the proactive
+	// message is deleted, which keeps that text.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
 
 	// Rating The contact's latest rating. A conversation can be rated once each time it is closed, so
 	// this may belong to an earlier close (compare `rated_at` with `closed_at`). The thread also
@@ -19237,7 +19601,8 @@ type EmailDesignProblem struct {
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -19666,7 +20031,8 @@ type EmailImageProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -21102,7 +21468,8 @@ type HelpConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -23238,8 +23605,9 @@ type MailingList struct {
 
 	// HostedPage A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
 	// opaque token: the list's name and description, an address, an optional name and an unticked
-	// consent box with the text of the subscribe form in the inbox's language (English, Turkish or
-	// German, else English), which is stored as the consent text. Everyone who signs up there
+	// consent box with the text of the subscribe form, which is stored as the consent text. It is in
+	// the inbox's language, or the one in `?lang=`, which a new contact gets as locale; both are one
+	// of the 47 languages of `StatusPage.locale`, else English. Everyone who signs up there
 	// confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
 	// page answers every address alike and has the form's limits. It answers 404 while the list is
 	// archived, not public or cannot send. `url` is present only while `enabled`.
@@ -23309,8 +23677,9 @@ type MailingListGrowthDay struct {
 
 // MailingListHostedPage A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
 // opaque token: the list's name and description, an address, an optional name and an unticked
-// consent box with the text of the subscribe form in the inbox's language (English, Turkish or
-// German, else English), which is stored as the consent text. Everyone who signs up there
+// consent box with the text of the subscribe form, which is stored as the consent text. It is in
+// the inbox's language, or the one in `?lang=`, which a new contact gets as locale; both are one
+// of the 47 languages of `StatusPage.locale`, else English. Everyone who signs up there
 // confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
 // page answers every address alike and has the form's limits. It answers 404 while the list is
 // archived, not public or cannot send. `url` is present only while `enabled`.
@@ -24860,7 +25229,8 @@ type MigrationFileProblem struct {
 	Entry *string `json:"entry,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -26091,6 +26461,138 @@ type Person struct {
 // Priority defines model for Priority.
 type Priority string
 
+// ProactiveMessage A message the web widget offers visitors on matching pages of a `chat` channel.
+type ProactiveMessage struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly bool `json:"business_hours_only"`
+
+	// Conversations Conversations it started, without those in the trash. Showing or dismissing it is not counted.
+	Conversations int64     `json:"conversations"`
+	CreatedAt     time.Time `json:"created_at"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds int32     `json:"delay_seconds"`
+	Enabled      bool      `json:"enabled"`
+	Id           uuid.UUID `json:"id"`
+
+	// Name For the team only; visitors never see it.
+	Name string `json:"name"`
+
+	// Position Its place in the channel's order; the lowest comes first.
+	Position int32 `json:"position"`
+
+	// Revision Rises when `text`, `translations` or `url_patterns` change.
+	Revision int32 `json:"revision"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text string `json:"text"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations ProactiveMessageTranslations `json:"translations"`
+	UpdatedAt    time.Time                    `json:"updated_at"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
+
+// ProactiveMessageCreate defines model for ProactiveMessageCreate.
+type ProactiveMessageCreate struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly *bool `json:"business_hours_only,omitempty"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds *int32 `json:"delay_seconds,omitempty"`
+	Enabled      *bool  `json:"enabled,omitempty"`
+
+	// Name For the team only; visitors never see it.
+	Name string `json:"name"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text string `json:"text"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations *ProactiveMessageTranslations `json:"translations,omitempty"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
+
+// ProactiveMessageList defines model for ProactiveMessageList.
+type ProactiveMessageList struct {
+	Items []ProactiveMessage `json:"items"`
+}
+
+// ProactiveMessageOrder defines model for ProactiveMessageOrder.
+type ProactiveMessageOrder struct {
+	Ids []uuid.UUID `json:"ids"`
+}
+
+// ProactiveMessagePatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+// are stored once.
+//
+// Examples: ["/pricing","/billing/*"]
+type ProactiveMessagePatterns = []string
+
+// ProactiveMessageTranslations The text by language tag; a visitor with no text for their language or a parent of it gets
+// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+// absent keeps the stored texts and `{}` clears them.
+//
+// Examples: {"tr":"Yardım ister misiniz?"}
+type ProactiveMessageTranslations map[string]string
+
+// ProactiveMessageUpdate Absent fields keep their value; `translations` and `url_patterns` are replaced as a whole.
+type ProactiveMessageUpdate struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly *bool `json:"business_hours_only,omitempty"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds *int32 `json:"delay_seconds,omitempty"`
+	Enabled      *bool  `json:"enabled,omitempty"`
+
+	// Name For the team only; visitors never see it.
+	Name *string `json:"name,omitempty"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text *string `json:"text,omitempty"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations *ProactiveMessageTranslations `json:"translations,omitempty"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns *ProactiveMessagePatterns `json:"url_patterns,omitempty"`
+}
+
 // Problem An RFC 9457 problem document.
 type Problem struct {
 	// Code A stable, machine-readable error code.
@@ -26103,7 +26605,8 @@ type Problem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -27210,8 +27713,8 @@ type SlaPolicy struct {
 	// NextReplyMinutes Business minutes for each next reply; absent when not tracked.
 	NextReplyMinutes *int32 `json:"next_reply_minutes,omitempty"`
 
-	// NotifyMemberIds Members notified of a warning or breach while the conversation has neither an assignee nor
-	// a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+	// NotifyMemberIds Members notified of a warning or breach while the conversation has no assignee and no team
+	// member with access to the inbox; empty means everyone with a grant on the inbox. A removed member is taken off it.
 	NotifyMemberIds []uuid.UUID `json:"notify_member_ids"`
 
 	// Position Its place in the order, from 0.
@@ -27241,8 +27744,8 @@ type SlaPolicyCreate struct {
 	NextReplyMinutes *int32       `json:"next_reply_minutes,omitempty"`
 
 	// NotifyMemberIds Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
-	// breach while the conversation has neither an assignee nor a team; empty, the default, means
-	// everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+	// breach while the conversation has no assignee and no team member with access to the inbox;
+	// empty, the default, means everyone with a grant on the inbox. One who cannot see the inbox is passed over.
 	NotifyMemberIds   *[]uuid.UUID `json:"notify_member_ids,omitempty"`
 	Priorities        *[]Priority  `json:"priorities,omitempty"`
 	ResolutionMinutes *int32       `json:"resolution_minutes,omitempty"`
@@ -28150,6 +28653,11 @@ type StatusIncidentConversation struct {
 	PinnedAt *time.Time `json:"pinned_at,omitempty"`
 	Priority Priority   `json:"priority"`
 
+	// ProactiveMessageId Read-only. The proactive message the visitor answered to start it; its text at that time is
+	// the `system` message before the visitor's first one. Absent otherwise and once the proactive
+	// message is deleted, which keeps that text.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+
 	// Rating The contact's latest rating. A conversation can be rated once each time it is closed, so
 	// this may belong to an earlier close (compare `rated_at` with `closed_at`). The thread also
 	// has it as a `rated` event message whose body is the comment.
@@ -28822,7 +29330,13 @@ type StatusPage struct {
 	Id          uuid.UUID `json:"id"`
 	InboxId     uuid.UUID `json:"inbox_id"`
 
-	// Locale The language of the page's words (`en`, `tr`, `de`; others show English).
+	// Locale The language of the page's words, one of 47: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`,
+	// `es-MX`, `pt-BR`, `pt-PT`, `it`, `nl`, `sv`, `da`, `nb`, `fi`, `pl`, `cs`, `sk`, `sl`,
+	// `hr`, `hu`, `ro`, `ca`, `ja`, `ko`, `zh-Hans`, `zh-Hant`, `ru`, `uk`, `el`, `id`, `ms`,
+	// `ar`, `he`, `ur`, `hi`, `bn`, `mr`, `pa`, `gu`, `or`, `kn`, `ml`, `ta`, `te`, `th`,
+	// `vi`. `zh`, `zh-CN` and `zh-SG` show `zh-Hans`; `zh-TW`, `zh-HK` and `zh-MO` `zh-Hant`;
+	// `pt` `pt-BR`; `no` and `nn` `nb`; another region its base language; other languages
+	// English.
 	Locale string `json:"locale"`
 
 	// LogoDarkUrl The logo shown instead of `logo_url` when the visitor's system is in dark mode. Used only
@@ -30693,6 +31207,9 @@ type PasskeyId = uuid.UUID
 // PriorityFilter defines model for PriorityFilter.
 type PriorityFilter = []Priority
 
+// ProactiveMessageId defines model for ProactiveMessageId.
+type ProactiveMessageId = uuid.UUID
+
 // ProductInboxFilter defines model for ProductInboxFilter.
 type ProductInboxFilter = uuid.UUID
 
@@ -31014,6 +31531,36 @@ type ListActivityParams struct {
 	// Limit Page size, 1 to 50; 20 by default.
 	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetAiParams defines parameters for GetAi.
+type GetAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateAiParams defines parameters for UpdateAi.
+type UpdateAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteAiConnectionParams defines parameters for DeleteAiConnection.
+type DeleteAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetAiConnectionParams defines parameters for SetAiConnection.
+type SetAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TestAiConnectionParams defines parameters for TestAiConnection.
+type TestAiConnectionParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -32030,6 +32577,39 @@ type RotateForwardingAddressParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListProactiveMessagesParams defines parameters for ListProactiveMessages.
+type ListProactiveMessagesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateProactiveMessageParams defines parameters for CreateProactiveMessage.
+type CreateProactiveMessageParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// OrderProactiveMessagesParams defines parameters for OrderProactiveMessages.
+type OrderProactiveMessagesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteProactiveMessageParams defines parameters for DeleteProactiveMessage.
+type DeleteProactiveMessageParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateProactiveMessageParams defines parameters for UpdateProactiveMessage.
+type UpdateProactiveMessageParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -36454,6 +37034,12 @@ type MarkReaderNotificationsReadJSONRequestBody = ReaderNotificationsRead
 // CreateReaderTokenJSONRequestBody defines body for CreateReaderToken for application/json ContentType.
 type CreateReaderTokenJSONRequestBody = ReaderTokenCreate
 
+// UpdateAiJSONRequestBody defines body for UpdateAi for application/json ContentType.
+type UpdateAiJSONRequestBody = AiUpdate
+
+// SetAiConnectionJSONRequestBody defines body for SetAiConnection for application/json ContentType.
+type SetAiConnectionJSONRequestBody = AiConnectionInput
+
 // CreateAnalyticsPropertyJSONRequestBody defines body for CreateAnalyticsProperty for application/json ContentType.
 type CreateAnalyticsPropertyJSONRequestBody = AnalyticsPropertyCreate
 
@@ -36606,6 +37192,15 @@ type UpdateChannelJSONRequestBody = ChannelUpdate
 
 // CreateDkimKeyJSONRequestBody defines body for CreateDkimKey for application/json ContentType.
 type CreateDkimKeyJSONRequestBody = DkimKeyCreate
+
+// CreateProactiveMessageJSONRequestBody defines body for CreateProactiveMessage for application/json ContentType.
+type CreateProactiveMessageJSONRequestBody = ProactiveMessageCreate
+
+// OrderProactiveMessagesJSONRequestBody defines body for OrderProactiveMessages for application/json ContentType.
+type OrderProactiveMessagesJSONRequestBody = ProactiveMessageOrder
+
+// UpdateProactiveMessageJSONRequestBody defines body for UpdateProactiveMessage for application/json ContentType.
+type UpdateProactiveMessageJSONRequestBody = ProactiveMessageUpdate
 
 // VerifyEmailChannelJSONRequestBody defines body for VerifyEmailChannel for application/json ContentType.
 type VerifyEmailChannelJSONRequestBody = EmailVerifyInput
@@ -41661,6 +42256,21 @@ type ServerInterface interface {
 	// ListActivity What the team did lately
 	// (GET /v1/activity)
 	ListActivity(w http.ResponseWriter, r *http.Request, params ListActivityParams)
+	// GetAi The AI agent's connection
+	// (GET /v1/ai)
+	GetAi(w http.ResponseWriter, r *http.Request, params GetAiParams)
+	// UpdateAi Change the AI agent's monthly budget
+	// (PATCH /v1/ai)
+	UpdateAi(w http.ResponseWriter, r *http.Request, params UpdateAiParams)
+	// DeleteAiConnection Disconnect the AI provider
+	// (DELETE /v1/ai/connection)
+	DeleteAiConnection(w http.ResponseWriter, r *http.Request, params DeleteAiConnectionParams)
+	// SetAiConnection Connect Claude or OpenAI, or replace the key
+	// (PUT /v1/ai/connection)
+	SetAiConnection(w http.ResponseWriter, r *http.Request, params SetAiConnectionParams)
+	// TestAiConnection Test the connected key
+	// (POST /v1/ai/connection/test)
+	TestAiConnection(w http.ResponseWriter, r *http.Request, params TestAiConnectionParams)
 	// ListAnalyticsProperties List analytics properties
 	// (GET /v1/analytics/properties)
 	ListAnalyticsProperties(w http.ResponseWriter, r *http.Request, params ListAnalyticsPropertiesParams)
@@ -42039,6 +42649,21 @@ type ServerInterface interface {
 	// RotateForwardingAddress Give an e-mail channel a new forwarding address
 	// (POST /v1/channels/{channelId}/forwarding-address/rotate)
 	RotateForwardingAddress(w http.ResponseWriter, r *http.Request, channelId ChannelId, params RotateForwardingAddressParams)
+	// ListProactiveMessages List a chat channel's proactive messages
+	// (GET /v1/channels/{channelId}/proactive-messages)
+	ListProactiveMessages(w http.ResponseWriter, r *http.Request, channelId ChannelId, params ListProactiveMessagesParams)
+	// CreateProactiveMessage Create a proactive message
+	// (POST /v1/channels/{channelId}/proactive-messages)
+	CreateProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, params CreateProactiveMessageParams)
+	// OrderProactiveMessages Reorder proactive messages
+	// (PUT /v1/channels/{channelId}/proactive-messages/order)
+	OrderProactiveMessages(w http.ResponseWriter, r *http.Request, channelId ChannelId, params OrderProactiveMessagesParams)
+	// DeleteProactiveMessage Delete a proactive message
+	// (DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId})
+	DeleteProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, proactiveMessageId ProactiveMessageId, params DeleteProactiveMessageParams)
+	// UpdateProactiveMessage Update a proactive message
+	// (PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId})
+	UpdateProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, proactiveMessageId ProactiveMessageId, params UpdateProactiveMessageParams)
 	// RotateChannelPublicKey Rotate a chat or app channel's public key
 	// (POST /v1/channels/{channelId}/public-key)
 	RotateChannelPublicKey(w http.ResponseWriter, r *http.Request, channelId ChannelId, params RotateChannelPublicKeyParams)
@@ -45506,6 +46131,211 @@ func (siw *ServerInterfaceWrapper) ListActivity(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListActivity(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAi operation middleware
+func (siw *ServerInterfaceWrapper) GetAi(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetAiParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAi(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateAi operation middleware
+func (siw *ServerInterfaceWrapper) UpdateAi(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateAiParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateAi(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteAiConnection operation middleware
+func (siw *ServerInterfaceWrapper) DeleteAiConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteAiConnectionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteAiConnection(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetAiConnection operation middleware
+func (siw *ServerInterfaceWrapper) SetAiConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetAiConnectionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetAiConnection(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// TestAiConnection operation middleware
+func (siw *ServerInterfaceWrapper) TestAiConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params TestAiConnectionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.TestAiConnection(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -53220,6 +54050,293 @@ func (siw *ServerInterfaceWrapper) RotateForwardingAddress(w http.ResponseWriter
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.RotateForwardingAddress(w, r, channelId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListProactiveMessages operation middleware
+func (siw *ServerInterfaceWrapper) ListProactiveMessages(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId ChannelId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", r.PathValue("channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListProactiveMessagesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListProactiveMessages(w, r, channelId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateProactiveMessage operation middleware
+func (siw *ServerInterfaceWrapper) CreateProactiveMessage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId ChannelId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", r.PathValue("channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateProactiveMessageParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateProactiveMessage(w, r, channelId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// OrderProactiveMessages operation middleware
+func (siw *ServerInterfaceWrapper) OrderProactiveMessages(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId ChannelId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", r.PathValue("channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params OrderProactiveMessagesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.OrderProactiveMessages(w, r, channelId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteProactiveMessage operation middleware
+func (siw *ServerInterfaceWrapper) DeleteProactiveMessage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId ChannelId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", r.PathValue("channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "proactiveMessageId" -------------
+	var proactiveMessageId ProactiveMessageId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "proactiveMessageId", r.PathValue("proactiveMessageId"), &proactiveMessageId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "proactiveMessageId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteProactiveMessageParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteProactiveMessage(w, r, channelId, proactiveMessageId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateProactiveMessage operation middleware
+func (siw *ServerInterfaceWrapper) UpdateProactiveMessage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "channelId" -------------
+	var channelId ChannelId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "channelId", r.PathValue("channelId"), &channelId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "channelId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "proactiveMessageId" -------------
+	var proactiveMessageId ProactiveMessageId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "proactiveMessageId", r.PathValue("proactiveMessageId"), &proactiveMessageId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "proactiveMessageId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateProactiveMessageParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateProactiveMessage(w, r, channelId, proactiveMessageId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -79751,6 +80868,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/channels/{channelId}", wrapper.GetChannel)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/channels/{channelId}", wrapper.UpdateChannel)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/channels/{channelId}/public-key", wrapper.RotateChannelPublicKey)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/channels/{channelId}/proactive-messages", wrapper.ListProactiveMessages)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/channels/{channelId}/proactive-messages", wrapper.CreateProactiveMessage)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/channels/{channelId}/proactive-messages/order", wrapper.OrderProactiveMessages)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/channels/{channelId}/proactive-messages/{proactiveMessageId}", wrapper.DeleteProactiveMessage)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/channels/{channelId}/proactive-messages/{proactiveMessageId}", wrapper.UpdateProactiveMessage)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/channels/{channelId}/forwarding-address/rotate", wrapper.RotateForwardingAddress)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/channels/{channelId}/verification-code", wrapper.SendEmailVerificationCode)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/channels/{channelId}/verify", wrapper.VerifyEmailChannel)
@@ -80228,6 +81350,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/analytics-shares/{token}/query", wrapper.QuerySharedAnalytics)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/analytics-shares/{token}/realtime", wrapper.GetSharedAnalyticsRealtime)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/status/{slug}", wrapper.GetClientStatusPage)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/ai", wrapper.GetAi)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/ai", wrapper.UpdateAi)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/ai/connection", wrapper.DeleteAiConnection)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/ai/connection", wrapper.SetAiConnection)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/connection/test", wrapper.TestAiConnection)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/slack", wrapper.DisconnectSlack)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/slack", wrapper.GetSlack)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/slack", wrapper.UpdateSlack)
@@ -89193,6 +90320,472 @@ func (response ListActivity404ApplicationProblemPlusJSONResponse) VisitListActiv
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiRequestObject struct {
+	Params GetAiParams
+}
+
+type GetAiResponseObject interface {
+	VisitGetAiResponse(w http.ResponseWriter) error
+}
+
+type GetAi200JSONResponse Ai
+
+func (response GetAi200JSONResponse) VisitGetAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAi401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetAi401ApplicationProblemPlusJSONResponse) VisitGetAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAi403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAi403ApplicationProblemPlusJSONResponse) VisitGetAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAi404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAi404ApplicationProblemPlusJSONResponse) VisitGetAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAiRequestObject struct {
+	Params UpdateAiParams
+	Body   *UpdateAiJSONRequestBody
+}
+
+type UpdateAiResponseObject interface {
+	VisitUpdateAiResponse(w http.ResponseWriter) error
+}
+
+type UpdateAi200JSONResponse Ai
+
+func (response UpdateAi200JSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAi400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateAi400ApplicationProblemPlusJSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAi401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAi401ApplicationProblemPlusJSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAi403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAi403ApplicationProblemPlusJSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAi404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAi404ApplicationProblemPlusJSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAi409ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAi409ApplicationProblemPlusJSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiConnectionRequestObject struct {
+	Params DeleteAiConnectionParams
+}
+
+type DeleteAiConnectionResponseObject interface {
+	VisitDeleteAiConnectionResponse(w http.ResponseWriter) error
+}
+
+type DeleteAiConnection204Response struct {
+}
+
+func (response DeleteAiConnection204Response) VisitDeleteAiConnectionResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteAiConnection401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteAiConnection401ApplicationProblemPlusJSONResponse) VisitDeleteAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiConnection403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteAiConnection403ApplicationProblemPlusJSONResponse) VisitDeleteAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiConnection404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteAiConnection404ApplicationProblemPlusJSONResponse) VisitDeleteAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiConnection409ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteAiConnection409ApplicationProblemPlusJSONResponse) VisitDeleteAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnectionRequestObject struct {
+	Params SetAiConnectionParams
+	Body   *SetAiConnectionJSONRequestBody
+}
+
+type SetAiConnectionResponseObject interface {
+	VisitSetAiConnectionResponse(w http.ResponseWriter) error
+}
+
+type SetAiConnection200JSONResponse Ai
+
+func (response SetAiConnection200JSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetAiConnection400ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection401ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection403ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection404ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection404ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection409ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection409ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection429ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection429ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection502ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection502ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(502)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnectionRequestObject struct {
+	Params TestAiConnectionParams
+}
+
+type TestAiConnectionResponseObject interface {
+	VisitTestAiConnectionResponse(w http.ResponseWriter) error
+}
+
+type TestAiConnection200JSONResponse Ai
+
+func (response TestAiConnection200JSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response TestAiConnection401ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection403ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection403ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection404ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection404ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection409ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection409ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection429ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection429ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection502ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection502ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(502)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -99373,6 +100966,424 @@ func (response RotateForwardingAddress403ApplicationProblemPlusJSONResponse) Vis
 type RotateForwardingAddress404ApplicationProblemPlusJSONResponse Problem
 
 func (response RotateForwardingAddress404ApplicationProblemPlusJSONResponse) VisitRotateForwardingAddressResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProactiveMessagesRequestObject struct {
+	ChannelId ChannelId `json:"channelId"`
+	Params    ListProactiveMessagesParams
+}
+
+type ListProactiveMessagesResponseObject interface {
+	VisitListProactiveMessagesResponse(w http.ResponseWriter) error
+}
+
+type ListProactiveMessages200JSONResponse ProactiveMessageList
+
+func (response ListProactiveMessages200JSONResponse) VisitListProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProactiveMessages400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListProactiveMessages400ApplicationProblemPlusJSONResponse) VisitListProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProactiveMessages401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListProactiveMessages401ApplicationProblemPlusJSONResponse) VisitListProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProactiveMessages403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListProactiveMessages403ApplicationProblemPlusJSONResponse) VisitListProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListProactiveMessages404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListProactiveMessages404ApplicationProblemPlusJSONResponse) VisitListProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessageRequestObject struct {
+	ChannelId ChannelId `json:"channelId"`
+	Params    CreateProactiveMessageParams
+	Body      *CreateProactiveMessageJSONRequestBody
+}
+
+type CreateProactiveMessageResponseObject interface {
+	VisitCreateProactiveMessageResponse(w http.ResponseWriter) error
+}
+
+type CreateProactiveMessage201JSONResponse ProactiveMessage
+
+func (response CreateProactiveMessage201JSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessage400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateProactiveMessage400ApplicationProblemPlusJSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessage401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateProactiveMessage401ApplicationProblemPlusJSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessage403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateProactiveMessage403ApplicationProblemPlusJSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessage404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateProactiveMessage404ApplicationProblemPlusJSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateProactiveMessage409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateProactiveMessage409ApplicationProblemPlusJSONResponse) VisitCreateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type OrderProactiveMessagesRequestObject struct {
+	ChannelId ChannelId `json:"channelId"`
+	Params    OrderProactiveMessagesParams
+	Body      *OrderProactiveMessagesJSONRequestBody
+}
+
+type OrderProactiveMessagesResponseObject interface {
+	VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error
+}
+
+type OrderProactiveMessages200JSONResponse ProactiveMessageList
+
+func (response OrderProactiveMessages200JSONResponse) VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type OrderProactiveMessages400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response OrderProactiveMessages400ApplicationProblemPlusJSONResponse) VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type OrderProactiveMessages401ApplicationProblemPlusJSONResponse Problem
+
+func (response OrderProactiveMessages401ApplicationProblemPlusJSONResponse) VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type OrderProactiveMessages403ApplicationProblemPlusJSONResponse Problem
+
+func (response OrderProactiveMessages403ApplicationProblemPlusJSONResponse) VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type OrderProactiveMessages404ApplicationProblemPlusJSONResponse Problem
+
+func (response OrderProactiveMessages404ApplicationProblemPlusJSONResponse) VisitOrderProactiveMessagesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteProactiveMessageRequestObject struct {
+	ChannelId          ChannelId          `json:"channelId"`
+	ProactiveMessageId ProactiveMessageId `json:"proactiveMessageId"`
+	Params             DeleteProactiveMessageParams
+}
+
+type DeleteProactiveMessageResponseObject interface {
+	VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error
+}
+
+type DeleteProactiveMessage204Response struct {
+}
+
+func (response DeleteProactiveMessage204Response) VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteProactiveMessage400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteProactiveMessage400ApplicationProblemPlusJSONResponse) VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteProactiveMessage401ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteProactiveMessage401ApplicationProblemPlusJSONResponse) VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteProactiveMessage403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteProactiveMessage403ApplicationProblemPlusJSONResponse) VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteProactiveMessage404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteProactiveMessage404ApplicationProblemPlusJSONResponse) VisitDeleteProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProactiveMessageRequestObject struct {
+	ChannelId          ChannelId          `json:"channelId"`
+	ProactiveMessageId ProactiveMessageId `json:"proactiveMessageId"`
+	Params             UpdateProactiveMessageParams
+	Body               *UpdateProactiveMessageJSONRequestBody
+}
+
+type UpdateProactiveMessageResponseObject interface {
+	VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error
+}
+
+type UpdateProactiveMessage200JSONResponse ProactiveMessage
+
+func (response UpdateProactiveMessage200JSONResponse) VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProactiveMessage400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateProactiveMessage400ApplicationProblemPlusJSONResponse) VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProactiveMessage401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateProactiveMessage401ApplicationProblemPlusJSONResponse) VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProactiveMessage403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateProactiveMessage403ApplicationProblemPlusJSONResponse) VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateProactiveMessage404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateProactiveMessage404ApplicationProblemPlusJSONResponse) VisitUpdateProactiveMessageResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -133974,6 +135985,21 @@ type StrictServerInterface interface {
 	// ListActivity What the team did lately
 	// (GET /v1/activity)
 	ListActivity(ctx context.Context, request ListActivityRequestObject) (ListActivityResponseObject, error)
+	// GetAi The AI agent's connection
+	// (GET /v1/ai)
+	GetAi(ctx context.Context, request GetAiRequestObject) (GetAiResponseObject, error)
+	// UpdateAi Change the AI agent's monthly budget
+	// (PATCH /v1/ai)
+	UpdateAi(ctx context.Context, request UpdateAiRequestObject) (UpdateAiResponseObject, error)
+	// DeleteAiConnection Disconnect the AI provider
+	// (DELETE /v1/ai/connection)
+	DeleteAiConnection(ctx context.Context, request DeleteAiConnectionRequestObject) (DeleteAiConnectionResponseObject, error)
+	// SetAiConnection Connect Claude or OpenAI, or replace the key
+	// (PUT /v1/ai/connection)
+	SetAiConnection(ctx context.Context, request SetAiConnectionRequestObject) (SetAiConnectionResponseObject, error)
+	// TestAiConnection Test the connected key
+	// (POST /v1/ai/connection/test)
+	TestAiConnection(ctx context.Context, request TestAiConnectionRequestObject) (TestAiConnectionResponseObject, error)
 	// ListAnalyticsProperties List analytics properties
 	// (GET /v1/analytics/properties)
 	ListAnalyticsProperties(ctx context.Context, request ListAnalyticsPropertiesRequestObject) (ListAnalyticsPropertiesResponseObject, error)
@@ -134352,6 +136378,21 @@ type StrictServerInterface interface {
 	// RotateForwardingAddress Give an e-mail channel a new forwarding address
 	// (POST /v1/channels/{channelId}/forwarding-address/rotate)
 	RotateForwardingAddress(ctx context.Context, request RotateForwardingAddressRequestObject) (RotateForwardingAddressResponseObject, error)
+	// ListProactiveMessages List a chat channel's proactive messages
+	// (GET /v1/channels/{channelId}/proactive-messages)
+	ListProactiveMessages(ctx context.Context, request ListProactiveMessagesRequestObject) (ListProactiveMessagesResponseObject, error)
+	// CreateProactiveMessage Create a proactive message
+	// (POST /v1/channels/{channelId}/proactive-messages)
+	CreateProactiveMessage(ctx context.Context, request CreateProactiveMessageRequestObject) (CreateProactiveMessageResponseObject, error)
+	// OrderProactiveMessages Reorder proactive messages
+	// (PUT /v1/channels/{channelId}/proactive-messages/order)
+	OrderProactiveMessages(ctx context.Context, request OrderProactiveMessagesRequestObject) (OrderProactiveMessagesResponseObject, error)
+	// DeleteProactiveMessage Delete a proactive message
+	// (DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId})
+	DeleteProactiveMessage(ctx context.Context, request DeleteProactiveMessageRequestObject) (DeleteProactiveMessageResponseObject, error)
+	// UpdateProactiveMessage Update a proactive message
+	// (PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId})
+	UpdateProactiveMessage(ctx context.Context, request UpdateProactiveMessageRequestObject) (UpdateProactiveMessageResponseObject, error)
 	// RotateChannelPublicKey Rotate a chat or app channel's public key
 	// (POST /v1/channels/{channelId}/public-key)
 	RotateChannelPublicKey(ctx context.Context, request RotateChannelPublicKeyRequestObject) (RotateChannelPublicKeyResponseObject, error)
@@ -137529,6 +139570,150 @@ func (sh *strictHandler) ListActivity(w http.ResponseWriter, r *http.Request, pa
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListActivityResponseObject); ok {
 		if err := validResponse.VisitListActivityResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAi operation middleware
+func (sh *strictHandler) GetAi(w http.ResponseWriter, r *http.Request, params GetAiParams) {
+	var request GetAiRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetAi(ctx, request.(GetAiRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAi")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAiResponseObject); ok {
+		if err := validResponse.VisitGetAiResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateAi operation middleware
+func (sh *strictHandler) UpdateAi(w http.ResponseWriter, r *http.Request, params UpdateAiParams) {
+	var request UpdateAiRequestObject
+
+	request.Params = params
+
+	var body UpdateAiJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateAi(ctx, request.(UpdateAiRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateAi")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateAiResponseObject); ok {
+		if err := validResponse.VisitUpdateAiResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteAiConnection operation middleware
+func (sh *strictHandler) DeleteAiConnection(w http.ResponseWriter, r *http.Request, params DeleteAiConnectionParams) {
+	var request DeleteAiConnectionRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteAiConnection(ctx, request.(DeleteAiConnectionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteAiConnection")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteAiConnectionResponseObject); ok {
+		if err := validResponse.VisitDeleteAiConnectionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetAiConnection operation middleware
+func (sh *strictHandler) SetAiConnection(w http.ResponseWriter, r *http.Request, params SetAiConnectionParams) {
+	var request SetAiConnectionRequestObject
+
+	request.Params = params
+
+	var body SetAiConnectionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetAiConnection(ctx, request.(SetAiConnectionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetAiConnection")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetAiConnectionResponseObject); ok {
+		if err := validResponse.VisitSetAiConnectionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// TestAiConnection operation middleware
+func (sh *strictHandler) TestAiConnection(w http.ResponseWriter, r *http.Request, params TestAiConnectionParams) {
+	var request TestAiConnectionRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.TestAiConnection(ctx, request.(TestAiConnectionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "TestAiConnection")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(TestAiConnectionResponseObject); ok {
+		if err := validResponse.VisitTestAiConnectionResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -141295,6 +143480,164 @@ func (sh *strictHandler) RotateForwardingAddress(w http.ResponseWriter, r *http.
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(RotateForwardingAddressResponseObject); ok {
 		if err := validResponse.VisitRotateForwardingAddressResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListProactiveMessages operation middleware
+func (sh *strictHandler) ListProactiveMessages(w http.ResponseWriter, r *http.Request, channelId ChannelId, params ListProactiveMessagesParams) {
+	var request ListProactiveMessagesRequestObject
+
+	request.ChannelId = channelId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListProactiveMessages(ctx, request.(ListProactiveMessagesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListProactiveMessages")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListProactiveMessagesResponseObject); ok {
+		if err := validResponse.VisitListProactiveMessagesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateProactiveMessage operation middleware
+func (sh *strictHandler) CreateProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, params CreateProactiveMessageParams) {
+	var request CreateProactiveMessageRequestObject
+
+	request.ChannelId = channelId
+	request.Params = params
+
+	var body CreateProactiveMessageJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateProactiveMessage(ctx, request.(CreateProactiveMessageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateProactiveMessage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateProactiveMessageResponseObject); ok {
+		if err := validResponse.VisitCreateProactiveMessageResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// OrderProactiveMessages operation middleware
+func (sh *strictHandler) OrderProactiveMessages(w http.ResponseWriter, r *http.Request, channelId ChannelId, params OrderProactiveMessagesParams) {
+	var request OrderProactiveMessagesRequestObject
+
+	request.ChannelId = channelId
+	request.Params = params
+
+	var body OrderProactiveMessagesJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.OrderProactiveMessages(ctx, request.(OrderProactiveMessagesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "OrderProactiveMessages")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(OrderProactiveMessagesResponseObject); ok {
+		if err := validResponse.VisitOrderProactiveMessagesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteProactiveMessage operation middleware
+func (sh *strictHandler) DeleteProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, proactiveMessageId ProactiveMessageId, params DeleteProactiveMessageParams) {
+	var request DeleteProactiveMessageRequestObject
+
+	request.ChannelId = channelId
+	request.ProactiveMessageId = proactiveMessageId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteProactiveMessage(ctx, request.(DeleteProactiveMessageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteProactiveMessage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteProactiveMessageResponseObject); ok {
+		if err := validResponse.VisitDeleteProactiveMessageResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateProactiveMessage operation middleware
+func (sh *strictHandler) UpdateProactiveMessage(w http.ResponseWriter, r *http.Request, channelId ChannelId, proactiveMessageId ProactiveMessageId, params UpdateProactiveMessageParams) {
+	var request UpdateProactiveMessageRequestObject
+
+	request.ChannelId = channelId
+	request.ProactiveMessageId = proactiveMessageId
+	request.Params = params
+
+	var body UpdateProactiveMessageJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateProactiveMessage(ctx, request.(UpdateProactiveMessageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateProactiveMessage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateProactiveMessageResponseObject); ok {
+		if err := validResponse.VisitUpdateProactiveMessageResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

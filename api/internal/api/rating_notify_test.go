@@ -266,6 +266,32 @@ func TestRatedBadWaitsForTheConversationFirst(t *testing.T) {
 	}
 }
 
+func TestLateRatingJobLeavesTheNewerRatingAlone(t *testing.T) {
+	t.Parallel()
+	rn := newRatingNotify(t)
+	conv := rn.closed(rn.agentID, rn.agent)
+	rn.rate(conv, "bad", "first")
+	jobs := rn.h.jobs("notify", rn.ws)
+	if len(jobs) != 1 {
+		t.Fatalf("%d notify jobs", len(jobs))
+	}
+	var args api.NotifyArgs
+	if err := json.Unmarshal(jobs[0].args, &args); err != nil {
+		t.Fatal(err)
+	}
+	tx := rn.h.begin()
+	execTx(t, tx, "hold the conversation", "SELECT 1 FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE", rn.ws, conv)
+	done := make(chan error, 1)
+	go func() { done <- rn.h.srv.Notify(context.Background(), args) }()
+	rn.h.waitBehind(tx)
+	execTx(t, tx, "rate it again", "UPDATE conversations SET rated_at = rated_at + interval '1 minute' WHERE workspace_id = $1 AND id = $2", rn.ws, conv)
+	commitTx(t, tx)
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	rn.run(conv, 0, 0)
+}
+
 func TestRatedBadEmail(t *testing.T) {
 	t.Parallel()
 	rn := newRatingNotify(t)

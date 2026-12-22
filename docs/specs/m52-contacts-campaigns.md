@@ -126,10 +126,15 @@ Tags: [New], [Change] (with the reason), [Exists].
   deletes its exports and files.
 - [Exists] Audit: `contact.data_export_created` (details `include_internal_notes`), `contact.data_downloaded` on each
   download. No realtime event or webhook; the panel polls every 3 s while queued or running.
-- [New] Panel, person page action "Export data" (hidden from agents): dialog with the two checkboxes; states:
+- [Exists] Panel, person page action "Export data" (hidden from agents): dialog with the two checkboxes; states:
   none, preparing (spinner, "You can close this; the file stays for 7 days"), ready (Download, size, expiry
   date, Delete), failed (`too_large`: "The files are too large. Export without attachments.", with that button),
   `429` shown in the dialog.
+  - As built (#340): the action is in the page's "More actions" menu and in the command menu. The dialog lists the
+    contact's exports, newest first, above the checkboxes; a failed one shows only while it is the newest. While one
+    is prepared the checkboxes and "Export" are hidden, and Delete drops it. The retry keeps the choice about internal
+    notes. An export too large without attachments says "The file is too large." and has no retry. The poll reads the
+    list, and runs only while the dialog is open.
 - [Exists] architecture, "Contact deletion and export through the API": adds this archive. Reason: the text
   promises export for access requests.
 - As built (#339):

@@ -74,7 +74,7 @@ Forma koyacak bir siteniz yok mu? Herkese açık bir liste için **Barındırıl
 `PATCH /v1/lists/{listId}` üzerinde `hosted_page: true`); listeye posta bağlantısı alan adınızda kendi adresi, `hosted_page.url`,
 verilir; örneğin `https://links.example.com/l/Xk3…`. Bunu bir e-posta imzasına ya da QR koduna koyabilirsiniz. Sayfa listenin adını ve
 açıklamasını, bir adresi, isteğe bağlı bir adı ve formun metnini taşıyan, işaretlenmemiş bir rıza kutusunu gelen kutusunun dilinde
-(İngilizce, Türkçe veya Almanca) gösterir. Herkese açık, arşivlenmemiş ve göndericisi hazır bir gelen kutusu olan `list` türünde bir liste
+gösterir; adrese eklenen `?lang=fr` sayfayı [47 dilden](widget.md#diller) bir başkasında açar ve yeni abone bu dille kaydedilir. Herkese açık, arşivlenmemiş ve göndericisi hazır bir gelen kutusu olan `list` türünde bir liste
 ister (`409 list_kind` ya da nedeni `detail` içinde olan `409 hosted_page_unavailable`); bunlardan biri sonradan bozulursa sayfa
 `404` döner.
 
@@ -95,7 +95,9 @@ taraf içerik göndermez ve arama motorlarına dizinlenmez. Listenin sayfa adres
    veya listeleri seçer. Bu sayfayı açmak da hiçbir şeyi değiştirmez. Tek tıkla abonelikten çıkmayı
    (RFC 8058) destekleyen posta programları listeyi tek bir istekle çıkarır.
 
-Sayfalar ve e-postalar İngilizce, Türkçe ve Almanca gelir. Abonelikten çıkan kişiye yalnızca kendisi
+Sayfalar [widget'ın 47 dilinde](widget.md#diller) gelir: kişinin dili, yoksa bağlantıdaki `?lang=`, o da
+yoksa gelen kutusunun dili. E-postalar İngilizce, Türkçe ve Almanca gelir; başka her dilde İngilizcedir.
+Abonelikten çıkan kişiye yalnızca kendisi
 yeniden abone olabilir: ekibiniz ve anahtarlarınız olamaz. Her şeyden çıkmış, bir e-postayı spam diye
 bildirmiş ya da itiraz ettikten sonra silinmiş bir adres reddedilir (`409 opted_out`). Bekleyen
 abonelikler 30 gün sonra, abonelikten çıkanlar üç yıl sonra silinir.

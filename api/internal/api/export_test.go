@@ -7,6 +7,7 @@ import (
 
 	"github.com/riverqueue/river"
 
+	"github.com/productdevbook/yuva/api/internal/ai"
 	"github.com/productdevbook/yuva/api/internal/analytics"
 	"github.com/productdevbook/yuva/api/internal/store"
 )
@@ -68,6 +69,26 @@ func SetStatusReplyBatchSize(n int) (restore func()) {
 	old := statusReplyBatchSize
 	statusReplyBatchSize = n
 	return func() { statusReplyBatchSize = old }
+}
+
+func (s *Server) RatingURL(ctx context.Context, ws, conversation uuid.UUID) (string, error) {
+	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: conversation})
+	if err != nil {
+		return "", err
+	}
+	return s.auth.PublicURL + ratingPathPrefix + s.ratingToken(c), nil
+}
+
+func (s *Server) OutreachURL(ctx context.Context, ws, conversation uuid.UUID) (string, error) {
+	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: conversation})
+	if err != nil {
+		return "", err
+	}
+	return s.outreachURL(c), nil
+}
+
+func (s *Server) UnsubscribeURL(a DiscussionDigestArgs) string {
+	return s.auth.PublicURL + unsubscribePathPrefix + s.unsubscribeToken(a)
 }
 
 func (s *Server) ManageURL(ws, list, contact uuid.UUID) string {
@@ -230,4 +251,64 @@ func (s *Server) SuppressWithoutSource(ctx context.Context, ws uuid.UUID, bounce
 			WorkspaceID: ws, Email: complaint, Reason: suppressComplaint, Detail: "abuse", Scope: "broadcasts", Now: s.now(),
 		})
 	})
+}
+
+var (
+	ErrAIPaused     = errAIPaused
+	ErrAIDayStopped = errAIDayStopped
+)
+
+type AICall struct {
+	Workspace uuid.UUID
+	Inbox     *uuid.UUID
+	Purpose   string
+	Customer  bool
+}
+
+// CompleteAI makes one paid call with the workspace's connection.
+func (s *Server) CompleteAI(ctx context.Context, c AICall, req ai.Request) (ai.Result, int64, error) {
+	conn, err := s.st.GetAiConnection(context.WithoutCancel(ctx), c.Workspace)
+	if err != nil {
+		return ai.Result{}, 0, err
+	}
+	return s.completeAI(ctx, aiCall{workspaceID: c.Workspace, inboxID: c.Inbox, purpose: aiPurpose(c.Purpose), customer: c.Customer}, conn, req)
+}
+
+func (s *Server) InAISlot(ctx context.Context, ws uuid.UUID, purpose string, work func(context.Context) error) error {
+	return s.inAISlot(ctx, ws, aiPurpose(purpose), work)
+}
+
+func PublicLanguage(tag string) (string, bool) { return publicLanguage(tag) }
+
+func PublicDirection(tag string) string { return publicDirection(tag) }
+
+func StatusLanguageOf(tag string) (string, bool) {
+	w, ok := statusLanguage(tag)
+	return w.Lang, ok
+}
+
+func HelpLanguageName(tag string) string { return helpLanguageName(tag) }
+
+func PublicLanguageCodes() []string {
+	out := make([]string, len(homeLocales))
+	for i, l := range homeLocales {
+		out[i] = l.Code
+	}
+	return out
+}
+
+func PublicWordTables() map[string]map[string]any {
+	return map[string]map[string]any{"help": anyWords(helpLanguages), "changelog": anyWords(changelogLanguages), "roadmap": anyWords(roadmapLanguages), "status": anyWords(statusLanguages)}
+}
+
+func ReaderWordTables() map[string]map[string]any {
+	return map[string]map[string]any{"list": anyWords(listLanguages), "rating": anyWords(ratingLanguages), "unsubscribe": anyWords(unsubscribeLanguages), "confirm": anyWords(confirmLanguages)}
+}
+
+func anyWords[W any](in map[string]W) map[string]any {
+	out := make(map[string]any, len(in))
+	for code, w := range in {
+		out[code] = w
+	}
+	return out
 }

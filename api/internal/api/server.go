@@ -23,6 +23,7 @@ import (
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/riverdriver/riverpgxv5"
 
+	"github.com/productdevbook/yuva/api/internal/ai"
 	"github.com/productdevbook/yuva/api/internal/apppush"
 	"github.com/productdevbook/yuva/api/internal/appstore"
 	"github.com/productdevbook/yuva/api/internal/email"
@@ -68,6 +69,7 @@ type Server struct {
 	jobs     *river.Client[pgx.Tx]
 	ingress  IngressSettings
 	ingestQ  chan struct{}
+	ai       AISettings
 	sender   email.Sender
 	smtpPriv bool
 	snsCerts *certCache
@@ -154,6 +156,8 @@ type Deps struct {
 	IssueTrackers IssueTrackerSettings
 
 	Slack SlackSettings
+
+	AI AISettings
 
 	// DisableMCP turns the /mcp endpoint off (YUVA_MCP=off).
 	DisableMCP bool
@@ -326,6 +330,9 @@ func New(d Deps) *Server {
 		status: d.Status, statusCache: newStatusCache(), statusDomainCache: newStatusDomainCache(), started: now(),
 		roadmap: d.Roadmap, changelog: d.Changelog, changelogCache: newPublicCache(changelogCacheTTL, changelogCacheMax), roadmapCache: newPublicCache(roadmapCacheTTL, roadmapCacheMax), help: d.Help, helpCounts: newHelpCounters(), origins: newOriginSightings(), helpCache: newPublicCache(helpPageCacheTTL, helpPageCacheMax),
 	}
+	if srv.ai = d.AI; srv.ai.Provider == nil {
+		srv.ai.Provider = ai.New(false)
+	}
 	if srv.auditDays = d.AuditDays; srv.auditDays <= 0 {
 		srv.auditDays = defaultWorkspaceAuditDays
 	}
@@ -457,7 +464,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET "+hostedPagePathPrefix+"{token}", s.serveHostedPage)
 	mux.HandleFunc("GET "+hostedPagePathPrefix+"{token}/sent", s.serveHostedPage)
 	mux.HandleFunc("POST "+hostedPagePathPrefix+"{token}", s.serveHostedPost)
-	mux.HandleFunc(hostedPagePathPrefix, func(w http.ResponseWriter, _ *http.Request) { goneHostedPage(w) })
+	mux.HandleFunc(hostedPagePathPrefix, goneHostedPage)
 	mux.HandleFunc("GET "+managePathPrefix+"{token}", s.serveManagePage)
 	mux.HandleFunc("POST "+managePathPrefix+"{token}", s.serveManagePost)
 	mux.HandleFunc("GET "+clickPathPrefix+"{token}", s.serveClick)

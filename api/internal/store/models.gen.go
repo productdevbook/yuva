@@ -11,6 +11,53 @@ import (
 	"uuid"
 )
 
+type AiBudget struct {
+	WorkspaceID       uuid.UUID
+	Month             time.Time
+	SpentMicros       int64
+	Day               time.Time
+	DayCustomerMicros int64
+	WarnedAt          *time.Time
+	StoppedAt         *time.Time
+	DayStoppedAt      *time.Time
+}
+
+type AiConnection struct {
+	WorkspaceID         uuid.UUID
+	Provider            string
+	Region              string
+	PriceFactor         *int16
+	SealedKey           []byte
+	KeyHint             string
+	ProviderWorkspaceID *string
+	HasStronger         bool
+	State               string
+	FailingSince        *time.Time
+	FailingNotifiedAt   *time.Time
+	LastError           *string
+	LastErrorAt         *time.Time
+	CheckedAt           time.Time
+	MonthlyBudgetUsd    int32
+	ConnectedByMemberID *uuid.UUID
+	ConnectedAt         time.Time
+	CreatedAt           time.Time
+	UpdatedAt           time.Time
+}
+
+type AiUsageDaily struct {
+	WorkspaceID      uuid.UUID
+	Day              time.Time
+	InboxID          *uuid.UUID
+	Purpose          string
+	Model            string
+	Calls            int64
+	InputTokens      int64
+	CacheReadTokens  int64
+	CacheWriteTokens int64
+	OutputTokens     int64
+	CostMicros       int64
+}
+
 type AnalyticsAlert struct {
 	ID           uuid.UUID
 	WorkspaceID  uuid.UUID
@@ -1037,6 +1084,7 @@ type Conversation struct {
 	LatestPageAt          *time.Time
 	SplitFromID           *uuid.UUID
 	SplitAt               *time.Time
+	ProactiveMessageID    *uuid.UUID
 }
 
 type ConversationCounter struct {
@@ -2387,6 +2435,23 @@ type Person struct {
 	QuietHours               []byte
 	AvatarKey                *string
 	AvatarVersion            int32
+}
+
+type ProactiveMessage struct {
+	WorkspaceID       uuid.UUID
+	ID                uuid.UUID
+	ChannelID         uuid.UUID
+	Name              string
+	Text              string
+	Translations      []byte
+	UrlPatterns       []string
+	DelaySeconds      int32
+	BusinessHoursOnly bool
+	Enabled           bool
+	Position          int32
+	Revision          int32
+	CreatedAt         time.Time
+	UpdatedAt         time.Time
 }
 
 type PushDevice struct {

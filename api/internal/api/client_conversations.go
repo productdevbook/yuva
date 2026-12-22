@@ -18,7 +18,7 @@ import (
 
 var (
 	clientMessageFields      = []string{"body", "client_id", "page_url", "page_title", "client_info"}
-	clientConversationFields = []string{"subject", "body", "client_id", "page_url", "page_title", "help_article_id", "client_info"}
+	clientConversationFields = []string{"subject", "body", "client_id", "page_url", "page_title", "help_article_id", "proactive_message_id", "client_info"}
 )
 
 func clientAttachmentBody(a store.Attachment) oas.ClientAttachment {
@@ -387,7 +387,7 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 	}
 	var in *messageInput
 	var rawPage, rawTitle *string
-	var rawArticle *uuid.UUID
+	var rawArticle, rawProactive *uuid.UUID
 	var info []byte
 	switch {
 	case req.JSONBody != nil:
@@ -396,7 +396,7 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 		if b.Body != nil {
 			in.body = *b.Body
 		}
-		rawPage, rawTitle, rawArticle = b.PageUrl, b.PageTitle, b.HelpArticleId
+		rawPage, rawTitle, rawArticle, rawProactive = b.PageUrl, b.PageTitle, b.HelpArticleId, b.ProactiveMessageId
 		var err error
 		if info, err = cleanClientInfo(b.ClientInfo); err != nil {
 			return nil, err
@@ -421,6 +421,11 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 		if v, ok := in.extra["help_article_id"]; ok {
 			if id, err := uuid.Parse(strings.TrimSpace(v)); err == nil {
 				rawArticle = &id
+			}
+		}
+		if v, ok := in.extra["proactive_message_id"]; ok {
+			if id, err := uuid.Parse(strings.TrimSpace(v)); err == nil {
+				rawProactive = &id
 			}
 		}
 	default:
@@ -466,16 +471,39 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 		return nil, err
 	}
 	var convID, msgID uuid.UUID
+	created := true
 	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if in.clientID != nil {
+			if _, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID}); err != nil && !store.IsNotFound(err) {
+				return err
+			}
+			prev, err := q.FindContactMessageByClientID(ctx, store.FindContactMessageByClientIDParams{
+				WorkspaceID: cp.workspaceID, InboxID: cp.inboxID, ContactID: cp.contactID, ClientID: *in.clientID,
+			})
+			if err == nil {
+				convID, msgID, created = prev.ConversationID, prev.ID, false
+			}
+			if err == nil || !store.IsNotFound(err) {
+				return err
+			}
+		}
 		subject := ""
 		if in.subject != nil {
 			subject = *in.subject
+		}
+		proactive, err := answeredProactive(ctx, q, cp, rawProactive)
+		if err != nil {
+			return err
+		}
+		var proactiveID *uuid.UUID
+		if proactive != nil {
+			proactiveID = &proactive.ID
 		}
 		channelID, now := cp.channelID, s.now()
 		c, err := q.CreateConversation(ctx, store.CreateConversationParams{
 			ID: newID(), WorkspaceID: cp.workspaceID, InboxID: cp.inboxID, ContactID: cp.contactID, ChannelID: &channelID,
 			Subject: subject, Priority: string(oas.Normal), PageUrl: page, PageTitle: title,
-			LatestPageUrl: page, LatestPageTitle: title, LatestPageAt: pageSeenAt(page, now), HelpArticleID: article, Now: now,
+			LatestPageUrl: page, LatestPageTitle: title, LatestPageAt: pageSeenAt(page, now), HelpArticleID: article, ProactiveMessageID: proactiveID, Now: now,
 		})
 		if err != nil {
 			return err
@@ -483,20 +511,31 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 		if c, err = s.writeClientInfo(ctx, q, events, cp, c, true); err != nil {
 			return err
 		}
+		var opener messageRow
+		if proactive != nil {
+			if c, opener, err = s.addProactiveMessage(ctx, q, c, *proactive, now); err != nil {
+				return err
+			}
+		}
 		body, err := conversationBody(ctx, q, c, nil)
 		if err != nil {
 			return err
 		}
 		events.conversation(realtime.ConversationCreated, c, body)
+		if proactive != nil {
+			events.conversation(realtime.MessageCreated, c, messageBody(opener, nil))
+		}
 		msg, _, err := s.addContactMessage(ctx, q, events, cp, c, in, true)
 		convID, msgID = c.ID, msg.ID
 		return err
 	})
-	if err != nil {
+	if err != nil || !created {
 		s.deleteObjects(ctx, stored)
+	}
+	if err != nil {
 		return nil, err
 	}
-	if article != nil {
+	if article != nil && created {
 		s.countHelpArticle(articleCenter, *article, articleLocale, helpArticleCount{conversations: 1})
 	}
 	out, err := s.clientConversationCreated(ctx, cp, convID, msgID)

@@ -72,6 +72,123 @@ func (e ActivityTargetType) Valid() bool {
 	}
 }
 
+// Defines values for AiBudgetState.
+const (
+	AiBudgetOk      AiBudgetState = "ok"
+	AiBudgetSpent   AiBudgetState = "spent"
+	AiBudgetWarning AiBudgetState = "warning"
+)
+
+// Valid indicates whether the value is a known member of the AiBudgetState enum.
+func (e AiBudgetState) Valid() bool {
+	switch e {
+	case AiBudgetOk:
+		return true
+	case AiBudgetSpent:
+		return true
+	case AiBudgetWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiConnectionError.
+const (
+	AiConnectionErrorCredit AiConnectionError = "credit"
+	AiConnectionErrorKey    AiConnectionError = "key"
+	AiConnectionErrorModel  AiConnectionError = "model"
+)
+
+// Valid indicates whether the value is a known member of the AiConnectionError enum.
+func (e AiConnectionError) Valid() bool {
+	switch e {
+	case AiConnectionErrorCredit:
+		return true
+	case AiConnectionErrorKey:
+		return true
+	case AiConnectionErrorModel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiConnectionState.
+const (
+	AiConnectionFailing AiConnectionState = "failing"
+	AiConnectionOk      AiConnectionState = "ok"
+)
+
+// Valid indicates whether the value is a known member of the AiConnectionState enum.
+func (e AiConnectionState) Valid() bool {
+	switch e {
+	case AiConnectionFailing:
+		return true
+	case AiConnectionOk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiModelChoice.
+const (
+	AiModelEconomy  AiModelChoice = "economy"
+	AiModelStronger AiModelChoice = "stronger"
+)
+
+// Valid indicates whether the value is a known member of the AiModelChoice enum.
+func (e AiModelChoice) Valid() bool {
+	switch e {
+	case AiModelEconomy:
+		return true
+	case AiModelStronger:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiProvider.
+const (
+	AiProviderAnthropic AiProvider = "anthropic"
+	AiProviderOpenai    AiProvider = "openai"
+)
+
+// Valid indicates whether the value is a known member of the AiProvider enum.
+func (e AiProvider) Valid() bool {
+	switch e {
+	case AiProviderAnthropic:
+		return true
+	case AiProviderOpenai:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiRegion.
+const (
+	AiRegionEu     AiRegion = "eu"
+	AiRegionGlobal AiRegion = "global"
+	AiRegionUs     AiRegion = "us"
+)
+
+// Valid indicates whether the value is a known member of the AiRegion enum.
+func (e AiRegion) Valid() bool {
+	switch e {
+	case AiRegionEu:
+		return true
+	case AiRegionGlobal:
+		return true
+	case AiRegionUs:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AlertmanagerAlertStatus.
 const (
 	AlertmanagerAlertStatusFiring   AlertmanagerAlertStatus = "firing"
@@ -1190,6 +1307,10 @@ func (e AssignmentMode) Valid() bool {
 
 // Defines values for AuditAction.
 const (
+	AuditAiBudgetChanged                         AuditAction = "ai.budget_changed"
+	AuditAiConnected                             AuditAction = "ai.connected"
+	AuditAiDisconnected                          AuditAction = "ai.disconnected"
+	AuditAiKeyReplaced                           AuditAction = "ai.key_replaced"
 	AuditAnalyticsExportCreated                  AuditAction = "analytics_export.created"
 	AuditApiKeyCreated                           AuditAction = "api_key.created"
 	AuditApiKeyRevoked                           AuditAction = "api_key.revoked"
@@ -1212,6 +1333,9 @@ const (
 	AuditChannelForwardingAddressRotated         AuditAction = "channel.forwarding_address_rotated"
 	AuditChannelKeyRotated                       AuditAction = "channel.key_rotated"
 	AuditChannelMinimumVersionChanged            AuditAction = "channel.minimum_version_changed"
+	AuditChannelProactiveMessageCreated          AuditAction = "channel.proactive_message_created"
+	AuditChannelProactiveMessageDeleted          AuditAction = "channel.proactive_message_deleted"
+	AuditChannelProactiveMessageUpdated          AuditAction = "channel.proactive_message_updated"
 	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
 	AuditContactDataDownloaded                   AuditAction = "contact.data_downloaded"
 	AuditContactDataExportCreated                AuditAction = "contact.data_export_created"
@@ -1299,6 +1423,14 @@ const (
 // Valid indicates whether the value is a known member of the AuditAction enum.
 func (e AuditAction) Valid() bool {
 	switch e {
+	case AuditAiBudgetChanged:
+		return true
+	case AuditAiConnected:
+		return true
+	case AuditAiDisconnected:
+		return true
+	case AuditAiKeyReplaced:
+		return true
 	case AuditAnalyticsExportCreated:
 		return true
 	case AuditApiKeyCreated:
@@ -1342,6 +1474,12 @@ func (e AuditAction) Valid() bool {
 	case AuditChannelKeyRotated:
 		return true
 	case AuditChannelMinimumVersionChanged:
+		return true
+	case AuditChannelProactiveMessageCreated:
+		return true
+	case AuditChannelProactiveMessageDeleted:
+		return true
+	case AuditChannelProactiveMessageUpdated:
 		return true
 	case AuditContactConsentExported:
 		return true
@@ -9672,6 +9810,165 @@ type ActivityTarget struct {
 // ActivityTargetType defines model for ActivityTarget.Type.
 type ActivityTargetType string
 
+// Ai defines model for Ai.
+type Ai struct {
+	// Connection Absent when no key is connected. It is `failing` once the provider refuses the key, the
+	// account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+	// again every 30 minutes for 3 days; a test that passes makes it `ok`.
+	Connection *AiConnection `json:"connection,omitempty"`
+
+	// MonthlyBudgetUsd Whole US dollars for a calendar month (UTC). Only with a connection, for owners and
+	// admins signed in to the panel.
+	MonthlyBudgetUsd *int32 `json:"monthly_budget_usd,omitempty"`
+
+	// PricesReadOn The day the prices were read on the providers' pages. For owners and admins signed in to the panel.
+	PricesReadOn *openapi_types.Date `json:"prices_read_on,omitempty"`
+
+	// Providers The providers a workspace can connect, with the two models of each.
+	Providers []AiProviderModels `json:"providers"`
+
+	// Spending What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+	// the provider's invoice counts. A call is counted with the most it can cost while it runs and
+	// with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+	// connection, for owners and admins signed in to the panel.
+	Spending *AiSpending `json:"spending,omitempty"`
+}
+
+// AiBudgetState - `ok`: less than 80% of the monthly budget is spent.
+//   - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+//   - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+//     ends or the budget is raised.
+type AiBudgetState string
+
+// AiConnection Absent when no key is connected. It is `failing` once the provider refuses the key, the
+// account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+// again every 30 minutes for 3 days; a test that passes makes it `ok`.
+type AiConnection struct {
+	// CheckedAt When the key was last tested, also when the provider did not answer or the monthly budget
+	// left nothing for the test.
+	CheckedAt time.Time `json:"checked_at"`
+
+	// ConnectedAt When the present key was stored.
+	ConnectedAt time.Time `json:"connected_at"`
+
+	// ConnectedByMemberId The member who stored the present key; absent once they left.
+	ConnectedByMemberId *uuid.UUID `json:"connected_by_member_id,omitempty"`
+
+	// FailingSince Only while `failing`.
+	FailingSince *time.Time `json:"failing_since,omitempty"`
+
+	// KeyHint The key's last 4 characters. For owners and admins signed in to the panel.
+	KeyHint *string `json:"key_hint,omitempty"`
+
+	// LastError Only while `failing`.
+	LastError *AiConnectionError `json:"last_error,omitempty"`
+
+	// LastErrorAt Only while `failing`.
+	LastErrorAt *time.Time `json:"last_error_at,omitempty"`
+
+	// Models The model choices the key could use at the last test that passed.
+	Models   []AiModelChoice `json:"models"`
+	Provider AiProvider      `json:"provider"`
+
+	// ProviderWorkspaceId The Claude workspace a key of a whole organization works in. For owners and admins signed
+	// in to the panel.
+	ProviderWorkspaceId *string `json:"provider_workspace_id,omitempty"`
+
+	// Region Only for `openai`.
+	Region *AiRegion         `json:"region,omitempty"`
+	State  AiConnectionState `json:"state"`
+}
+
+// AiConnectionError - `key`: the provider refuses the key.
+// - `credit`: the account has no credit or reached its spend limit.
+// - `model`: the key has no access to the model.
+type AiConnectionError string
+
+// AiConnectionInput defines model for AiConnectionInput.
+type AiConnectionInput struct {
+	// Key An API key of the workspace's own account at the provider; not an admin key.
+	Key      string     `json:"key"`
+	Provider AiProvider `json:"provider"`
+
+	// ProviderWorkspaceId Only for `anthropic`: the Claude workspace to work in, for a key that belongs to a whole
+	// organization.
+	ProviderWorkspaceId *string `json:"provider_workspace_id,omitempty"`
+
+	// Region Only for `openai`; `global` without it.
+	Region *AiRegion `json:"region,omitempty"`
+}
+
+// AiConnectionState defines model for AiConnectionState.
+type AiConnectionState string
+
+// AiModel defines model for AiModel.
+type AiModel struct {
+	Choice AiModelChoice `json:"choice"`
+
+	// Id The provider's name of the model.
+	//
+	// Examples: claude-haiku-5-5
+	Id string `json:"id"`
+
+	// Prices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
+	Prices *AiModelPrices `json:"prices,omitempty"`
+}
+
+// AiModelChoice defines model for AiModelChoice.
+type AiModelChoice string
+
+// AiModelPrices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
+type AiModelPrices struct {
+	CacheRead  float64 `json:"cache_read"`
+	CacheWrite float64 `json:"cache_write"`
+	Input      float64 `json:"input"`
+	Output     float64 `json:"output"`
+}
+
+// AiProvider defines model for AiProvider.
+type AiProvider string
+
+// AiProviderModels defines model for AiProviderModels.
+type AiProviderModels struct {
+	Models   []AiModel  `json:"models"`
+	Provider AiProvider `json:"provider"`
+}
+
+// AiRegion Where OpenAI processes the requests. `us` and `eu` need a key of a project made for that
+// region and cost 10% more.
+type AiRegion string
+
+// AiSpending What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+// the provider's invoice counts. A call is counted with the most it can cost while it runs and
+// with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+// connection, for owners and admins signed in to the panel.
+type AiSpending struct {
+	// CustomerDayLimitUsd What runs that customers' messages start may cost in one day (UTC), a fifth of the budget.
+	CustomerDayLimitUsd float64 `json:"customer_day_limit_usd"`
+
+	// CustomerDaySpentUsd What they cost today (UTC).
+	CustomerDaySpentUsd float64 `json:"customer_day_spent_usd"`
+
+	// CustomerRestUntil Set when today's share is spent: customers' messages start no run until then. What members
+	// start themselves goes on.
+	CustomerRestUntil *time.Time `json:"customer_rest_until,omitempty"`
+
+	// Month The first day of the calendar month (UTC).
+	Month    openapi_types.Date `json:"month"`
+	SpentUsd float64            `json:"spent_usd"`
+
+	// State - `ok`: less than 80% of the monthly budget is spent.
+	// - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+	// - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+	//   ends or the budget is raised.
+	State AiBudgetState `json:"state"`
+}
+
+// AiUpdate defines model for AiUpdate.
+type AiUpdate struct {
+	MonthlyBudgetUsd int32 `json:"monthly_budget_usd"`
+}
+
 // AlertmanagerAlert defines model for AlertmanagerAlert.
 type AlertmanagerAlert struct {
 	Annotations  *map[string]string       `json:"annotations,omitempty"`
@@ -10921,7 +11218,8 @@ type AnalyticsRangeProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -11935,6 +12233,9 @@ type Attributes map[string]interface{}
 //     absent when there was or is no minimum.
 //   - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
 //     none. `channel.dkim_key_created`: `selector`.
+//   - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+//     `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+//     `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
 //   - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
 //     code came back through the forwarding address. `channel.address_lost`: `address`, by
 //     `system`, when a channel of another workspace proved the address later, or proved an
@@ -12038,6 +12339,9 @@ type Attributes map[string]interface{}
 //   - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
 //     when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
 //     parameters used, never their values. The target is the broadcast.
+//   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+//     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+//     `to`, in US dollars a month. The target is the workspace.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -12105,6 +12409,9 @@ type AuditEntry struct {
 	//   absent when there was or is no minimum.
 	// - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
 	//   none. `channel.dkim_key_created`: `selector`.
+	// - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+	//   `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+	//   `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
 	// - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
 	//   code came back through the forwarding address. `channel.address_lost`: `address`, by
 	//   `system`, when a channel of another workspace proved the address later, or proved an
@@ -12208,6 +12515,9 @@ type AuditEntry struct {
 	// - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
 	//   when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
 	//   parameters used, never their values. The target is the broadcast.
+	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+	//   `to`, in US dollars a month. The target is the workspace.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -13337,7 +13647,8 @@ type BroadcastProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -14239,7 +14550,8 @@ type ChangelogConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -14748,8 +15060,9 @@ type Channel struct {
 	// Sending `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
 	// `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
 	// connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
-	// does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
-	// of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+	// does not count. The mark stops no sending. The next mail that goes out, or a change of the SMTP
+	// account, makes it `ok`; broadcasts, status notices and test mails neither count nor clear it, and
+	// broadcasts have their own pause conditions. Each change sends `inbox.updated`; when it turns `failing`,
 	// owners and admins (for a personal mailbox its owner) get one e-mail from the server.
 	Sending *ChannelSending `json:"sending,omitempty"`
 
@@ -14866,8 +15179,9 @@ type ChannelOriginSeenEventType string
 // ChannelSending `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
 // `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
 // connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
-// does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
-// of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+// does not count. The mark stops no sending. The next mail that goes out, or a change of the SMTP
+// account, makes it `ok`; broadcasts, status notices and test mails neither count nor clear it, and
+// broadcasts have their own pause conditions. Each change sends `inbox.updated`; when it turns `failing`,
 // owners and admins (for a personal mailbox its owner) get one e-mail from the server.
 type ChannelSending struct {
 	// FailingSince The first failure of the row. Only while `failing`.
@@ -15133,6 +15447,11 @@ type ClientChatSettings struct {
 	// Absent when both fields are `off` and always on `app` channels.
 	PreChat *ChatPreChat `json:"pre_chat,omitempty"`
 
+	// ProactiveMessages Messages to offer a visitor on matching pages, the first in the team's order first. Only
+	// enabled ones, without those for business hours while the inbox is closed; that it opens or
+	// closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
+	ProactiveMessages *[]ClientProactiveMessage `json:"proactive_messages,omitempty"`
+
 	// ReplyPreview Preview a new reply above the launcher while the chat is closed. Always `false` on `app`
 	// channels; absent (an older server) means `false`.
 	ReplyPreview *bool `json:"reply_preview,omitempty"`
@@ -15239,7 +15558,10 @@ type ClientConversationCreate struct {
 
 	// PageUrl The page the conversation starts on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
 	PageUrl *string `json:"page_url,omitempty"`
-	Subject *string `json:"subject,omitempty"`
+
+	// ProactiveMessageId The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+	Subject            *string    `json:"subject,omitempty"`
 }
 
 // ClientConversationCreateMultipart defines model for ClientConversationCreateMultipart.
@@ -15260,7 +15582,10 @@ type ClientConversationCreateMultipart struct {
 
 	// PageUrl The page the conversation starts on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
 	PageUrl *string `json:"page_url,omitempty"`
-	Subject *string `json:"subject,omitempty"`
+
+	// ProactiveMessageId The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+	Subject            *string    `json:"subject,omitempty"`
 }
 
 // ClientConversationCreated defines model for ClientConversationCreated.
@@ -15710,6 +16035,12 @@ type ClientInbox struct {
 	// enabled and today is no closed day).
 	OpenNow bool `json:"open_now"`
 
+	// OpensAt While `open_now` is false: when the weekly hours open next, in UTC, closed days skipped.
+	// Absent while open, when the hours are not enabled or have no intervals, when no opening
+	// comes within two years, and from servers older than this field. No frame is sent when the
+	// inbox opens: read the settings again at this time.
+	OpensAt *time.Time `json:"opens_at,omitempty"`
+
 	// Presence Who can answer now, in a `live` inbox.
 	Presence *ClientPresence `json:"presence,omitempty"`
 
@@ -15996,6 +16327,29 @@ type ClientPresenceEvent struct {
 
 // ClientPresenceEventType defines model for ClientPresenceEvent.Type.
 type ClientPresenceEventType string
+
+// ClientProactiveMessage defines model for ClientProactiveMessage.
+type ClientProactiveMessage struct {
+	// DelaySeconds How long the visitor sees a matching page before the message shows.
+	DelaySeconds int32 `json:"delay_seconds"`
+
+	// Id Send it as `proactive_message_id` when the visitor answers it with a new conversation.
+	Id uuid.UUID `json:"id"`
+
+	// Revision Rises when the text, a translation or a pattern changes, so a dismissed message may show again.
+	Revision int32 `json:"revision"`
+
+	// Text Plain text in the request's language, as `greeting`.
+	Text string `json:"text"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
 
 // ClientPushDevice defines model for ClientPushDevice.
 type ClientPushDevice struct {
@@ -17181,6 +17535,11 @@ type Conversation struct {
 	Page     *SourcePage `json:"page,omitempty"`
 	Priority Priority    `json:"priority"`
 
+	// ProactiveMessageId Read-only. The proactive message the visitor answered to start it; its text at that time is
+	// the `system` message before the visitor's first one. Absent otherwise and once the proactive
+	// message is deleted, which keeps that text.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+
 	// Rating The contact's latest rating. A conversation can be rated once each time it is closed, so
 	// this may belong to an earlier close (compare `rated_at` with `closed_at`). The thread also
 	// has it as a `rated` event message whose body is the comment.
@@ -17685,6 +18044,11 @@ type ConversationListItem struct {
 	// PinnedAt When the calling member pinned it; absent when they did not, and for API keys.
 	PinnedAt *time.Time `json:"pinned_at,omitempty"`
 	Priority Priority   `json:"priority"`
+
+	// ProactiveMessageId Read-only. The proactive message the visitor answered to start it; its text at that time is
+	// the `system` message before the visitor's first one. Absent otherwise and once the proactive
+	// message is deleted, which keeps that text.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
 
 	// Rating The contact's latest rating. A conversation can be rated once each time it is closed, so
 	// this may belong to an earlier close (compare `rated_at` with `closed_at`). The thread also
@@ -19283,7 +19647,8 @@ type EmailDesignProblem struct {
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -19712,7 +20077,8 @@ type EmailImageProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -21148,7 +21514,8 @@ type HelpConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -23284,8 +23651,9 @@ type MailingList struct {
 
 	// HostedPage A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
 	// opaque token: the list's name and description, an address, an optional name and an unticked
-	// consent box with the text of the subscribe form in the inbox's language (English, Turkish or
-	// German, else English), which is stored as the consent text. Everyone who signs up there
+	// consent box with the text of the subscribe form, which is stored as the consent text. It is in
+	// the inbox's language, or the one in `?lang=`, which a new contact gets as locale; both are one
+	// of the 47 languages of `StatusPage.locale`, else English. Everyone who signs up there
 	// confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
 	// page answers every address alike and has the form's limits. It answers 404 while the list is
 	// archived, not public or cannot send. `url` is present only while `enabled`.
@@ -23355,8 +23723,9 @@ type MailingListGrowthDay struct {
 
 // MailingListHostedPage A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
 // opaque token: the list's name and description, an address, an optional name and an unticked
-// consent box with the text of the subscribe form in the inbox's language (English, Turkish or
-// German, else English), which is stored as the consent text. Everyone who signs up there
+// consent box with the text of the subscribe form, which is stored as the consent text. It is in
+// the inbox's language, or the one in `?lang=`, which a new contact gets as locale; both are one
+// of the 47 languages of `StatusPage.locale`, else English. Everyone who signs up there
 // confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
 // page answers every address alike and has the form's limits. It answers 404 while the list is
 // archived, not public or cannot send. `url` is present only while `enabled`.
@@ -24906,7 +25275,8 @@ type MigrationFileProblem struct {
 	Entry *string `json:"entry,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -26137,6 +26507,138 @@ type Person struct {
 // Priority defines model for Priority.
 type Priority string
 
+// ProactiveMessage A message the web widget offers visitors on matching pages of a `chat` channel.
+type ProactiveMessage struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly bool `json:"business_hours_only"`
+
+	// Conversations Conversations it started, without those in the trash. Showing or dismissing it is not counted.
+	Conversations int64     `json:"conversations"`
+	CreatedAt     time.Time `json:"created_at"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds int32     `json:"delay_seconds"`
+	Enabled      bool      `json:"enabled"`
+	Id           uuid.UUID `json:"id"`
+
+	// Name For the team only; visitors never see it.
+	Name string `json:"name"`
+
+	// Position Its place in the channel's order; the lowest comes first.
+	Position int32 `json:"position"`
+
+	// Revision Rises when `text`, `translations` or `url_patterns` change.
+	Revision int32 `json:"revision"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text string `json:"text"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations ProactiveMessageTranslations `json:"translations"`
+	UpdatedAt    time.Time                    `json:"updated_at"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
+
+// ProactiveMessageCreate defines model for ProactiveMessageCreate.
+type ProactiveMessageCreate struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly *bool `json:"business_hours_only,omitempty"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds *int32 `json:"delay_seconds,omitempty"`
+	Enabled      *bool  `json:"enabled,omitempty"`
+
+	// Name For the team only; visitors never see it.
+	Name string `json:"name"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text string `json:"text"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations *ProactiveMessageTranslations `json:"translations,omitempty"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
+
+// ProactiveMessageList defines model for ProactiveMessageList.
+type ProactiveMessageList struct {
+	Items []ProactiveMessage `json:"items"`
+}
+
+// ProactiveMessageOrder defines model for ProactiveMessageOrder.
+type ProactiveMessageOrder struct {
+	Ids []uuid.UUID `json:"ids"`
+}
+
+// ProactiveMessagePatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+// are stored once.
+//
+// Examples: ["/pricing","/billing/*"]
+type ProactiveMessagePatterns = []string
+
+// ProactiveMessageTranslations The text by language tag; a visitor with no text for their language or a parent of it gets
+// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+// absent keeps the stored texts and `{}` clears them.
+//
+// Examples: {"tr":"Yardım ister misiniz?"}
+type ProactiveMessageTranslations map[string]string
+
+// ProactiveMessageUpdate Absent fields keep their value; `translations` and `url_patterns` are replaced as a whole.
+type ProactiveMessageUpdate struct {
+	// BusinessHoursOnly Offer it only during the inbox's business hours.
+	BusinessHoursOnly *bool `json:"business_hours_only,omitempty"`
+
+	// DelaySeconds How long a visitor sees a matching page before the message shows.
+	DelaySeconds *int32 `json:"delay_seconds,omitempty"`
+	Enabled      *bool  `json:"enabled,omitempty"`
+
+	// Name For the team only; visitors never see it.
+	Name *string `json:"name,omitempty"`
+
+	// Text What visitors see, plain text; the default for every language without a translation.
+	Text *string `json:"text,omitempty"`
+
+	// Translations The text by language tag; a visitor with no text for their language or a parent of it gets
+	// `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+	// absent keeps the stored texts and `{}` clears them.
+	//
+	//
+	// Examples: {"tr":"Yardım ister misiniz?"}
+	Translations *ProactiveMessageTranslations `json:"translations,omitempty"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns *ProactiveMessagePatterns `json:"url_patterns,omitempty"`
+}
+
 // Problem An RFC 9457 problem document.
 type Problem struct {
 	// Code A stable, machine-readable error code.
@@ -26149,7 +26651,8 @@ type Problem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -27256,8 +27759,8 @@ type SlaPolicy struct {
 	// NextReplyMinutes Business minutes for each next reply; absent when not tracked.
 	NextReplyMinutes *int32 `json:"next_reply_minutes,omitempty"`
 
-	// NotifyMemberIds Members notified of a warning or breach while the conversation has neither an assignee nor
-	// a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+	// NotifyMemberIds Members notified of a warning or breach while the conversation has no assignee and no team
+	// member with access to the inbox; empty means everyone with a grant on the inbox. A removed member is taken off it.
 	NotifyMemberIds []uuid.UUID `json:"notify_member_ids"`
 
 	// Position Its place in the order, from 0.
@@ -27287,8 +27790,8 @@ type SlaPolicyCreate struct {
 	NextReplyMinutes *int32       `json:"next_reply_minutes,omitempty"`
 
 	// NotifyMemberIds Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
-	// breach while the conversation has neither an assignee nor a team; empty, the default, means
-	// everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+	// breach while the conversation has no assignee and no team member with access to the inbox;
+	// empty, the default, means everyone with a grant on the inbox. One who cannot see the inbox is passed over.
 	NotifyMemberIds   *[]uuid.UUID `json:"notify_member_ids,omitempty"`
 	Priorities        *[]Priority  `json:"priorities,omitempty"`
 	ResolutionMinutes *int32       `json:"resolution_minutes,omitempty"`
@@ -28196,6 +28699,11 @@ type StatusIncidentConversation struct {
 	PinnedAt *time.Time `json:"pinned_at,omitempty"`
 	Priority Priority   `json:"priority"`
 
+	// ProactiveMessageId Read-only. The proactive message the visitor answered to start it; its text at that time is
+	// the `system` message before the visitor's first one. Absent otherwise and once the proactive
+	// message is deleted, which keeps that text.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+
 	// Rating The contact's latest rating. A conversation can be rated once each time it is closed, so
 	// this may belong to an earlier close (compare `rated_at` with `closed_at`). The thread also
 	// has it as a `rated` event message whose body is the comment.
@@ -28868,7 +29376,13 @@ type StatusPage struct {
 	Id          uuid.UUID `json:"id"`
 	InboxId     uuid.UUID `json:"inbox_id"`
 
-	// Locale The language of the page's words (`en`, `tr`, `de`; others show English).
+	// Locale The language of the page's words, one of 47: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`,
+	// `es-MX`, `pt-BR`, `pt-PT`, `it`, `nl`, `sv`, `da`, `nb`, `fi`, `pl`, `cs`, `sk`, `sl`,
+	// `hr`, `hu`, `ro`, `ca`, `ja`, `ko`, `zh-Hans`, `zh-Hant`, `ru`, `uk`, `el`, `id`, `ms`,
+	// `ar`, `he`, `ur`, `hi`, `bn`, `mr`, `pa`, `gu`, `or`, `kn`, `ml`, `ta`, `te`, `th`,
+	// `vi`. `zh`, `zh-CN` and `zh-SG` show `zh-Hans`; `zh-TW`, `zh-HK` and `zh-MO` `zh-Hant`;
+	// `pt` `pt-BR`; `no` and `nn` `nb`; another region its base language; other languages
+	// English.
 	Locale string `json:"locale"`
 
 	// LogoDarkUrl The logo shown instead of `logo_url` when the visitor's system is in dark mode. Used only
@@ -30739,6 +31253,9 @@ type PasskeyId = uuid.UUID
 // PriorityFilter defines model for PriorityFilter.
 type PriorityFilter = []Priority
 
+// ProactiveMessageId defines model for ProactiveMessageId.
+type ProactiveMessageId = uuid.UUID
+
 // ProductInboxFilter defines model for ProductInboxFilter.
 type ProductInboxFilter = uuid.UUID
 
@@ -31114,6 +31631,36 @@ type ListActivityParams struct {
 	// Limit Page size, 1 to 50; 20 by default.
 	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetAiParams defines parameters for GetAi.
+type GetAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateAiParams defines parameters for UpdateAi.
+type UpdateAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteAiConnectionParams defines parameters for DeleteAiConnection.
+type DeleteAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetAiConnectionParams defines parameters for SetAiConnection.
+type SetAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TestAiConnectionParams defines parameters for TestAiConnection.
+type TestAiConnectionParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -32130,6 +32677,39 @@ type RotateForwardingAddressParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListProactiveMessagesParams defines parameters for ListProactiveMessages.
+type ListProactiveMessagesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateProactiveMessageParams defines parameters for CreateProactiveMessage.
+type CreateProactiveMessageParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// OrderProactiveMessagesParams defines parameters for OrderProactiveMessages.
+type OrderProactiveMessagesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteProactiveMessageParams defines parameters for DeleteProactiveMessage.
+type DeleteProactiveMessageParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateProactiveMessageParams defines parameters for UpdateProactiveMessage.
+type UpdateProactiveMessageParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -36569,6 +37149,12 @@ type MarkReaderNotificationsReadJSONRequestBody = ReaderNotificationsRead
 // CreateReaderTokenJSONRequestBody defines body for CreateReaderToken for application/json ContentType.
 type CreateReaderTokenJSONRequestBody = ReaderTokenCreate
 
+// UpdateAiJSONRequestBody defines body for UpdateAi for application/json ContentType.
+type UpdateAiJSONRequestBody = AiUpdate
+
+// SetAiConnectionJSONRequestBody defines body for SetAiConnection for application/json ContentType.
+type SetAiConnectionJSONRequestBody = AiConnectionInput
+
 // CreateAnalyticsPropertyJSONRequestBody defines body for CreateAnalyticsProperty for application/json ContentType.
 type CreateAnalyticsPropertyJSONRequestBody = AnalyticsPropertyCreate
 
@@ -36721,6 +37307,15 @@ type UpdateChannelJSONRequestBody = ChannelUpdate
 
 // CreateDkimKeyJSONRequestBody defines body for CreateDkimKey for application/json ContentType.
 type CreateDkimKeyJSONRequestBody = DkimKeyCreate
+
+// CreateProactiveMessageJSONRequestBody defines body for CreateProactiveMessage for application/json ContentType.
+type CreateProactiveMessageJSONRequestBody = ProactiveMessageCreate
+
+// OrderProactiveMessagesJSONRequestBody defines body for OrderProactiveMessages for application/json ContentType.
+type OrderProactiveMessagesJSONRequestBody = ProactiveMessageOrder
+
+// UpdateProactiveMessageJSONRequestBody defines body for UpdateProactiveMessage for application/json ContentType.
+type UpdateProactiveMessageJSONRequestBody = ProactiveMessageUpdate
 
 // VerifyEmailChannelJSONRequestBody defines body for VerifyEmailChannel for application/json ContentType.
 type VerifyEmailChannelJSONRequestBody = EmailVerifyInput
@@ -42455,6 +43050,10 @@ type ClientInterface interface {
 	// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
 	// first `latest_page`, which later messages move.
 	//
+	// `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+	// request's language, is stored as an outgoing `system` message right before the visitor's and
+	// `message.created` is sent for both; the answer's `message` is the visitor's.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /client/v1/conversations (the `CreateClientConversation` operationId).
@@ -42474,6 +43073,10 @@ type ClientInterface interface {
 	// page. The page never refuses a conversation. It is shown as `page` on the conversation and
 	// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
 	// first `latest_page`, which later messages move.
+	//
+	// `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+	// request's language, is stored as an outgoing `system` message right before the visitor's and
+	// `message.created` is sent for both; the answer's `message` is the visitor's.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -43417,6 +44020,106 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/activity (the `ListActivity` operationId).
 	ListActivity(ctx context.Context, params *ListActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAi The AI agent's connection
+	//
+	// The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+	// is never returned. Owners and admins signed in to the panel also get the key's last
+	// characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+	// and OAuth tokens do not. Scope: `inboxes:read`.
+	//
+	// Corresponds with GET /v1/ai (the `GetAi` operationId).
+	GetAi(ctx context.Context, params *GetAiParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAiWithBody Change the AI agent's monthly budget
+	//
+	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+	// calculation from the list prices. No call to the provider starts that could pass it, and runs
+	// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+	// agent go on at once. `409 ai_not_connected` without a connection. Owners and
+	// admins with a member session; recorded as `ai.budget_changed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+	UpdateAiWithBody(ctx context.Context, params *UpdateAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAi Change the AI agent's monthly budget
+	//
+	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+	// calculation from the list prices. No call to the provider starts that could pass it, and runs
+	// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+	// agent go on at once. `409 ai_not_connected` without a connection. Owners and
+	// admins with a member session; recorded as `ai.budget_changed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+	UpdateAi(ctx context.Context, params *UpdateAiParams, body UpdateAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteAiConnection Disconnect the AI provider
+	//
+	// Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+	// connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+	//
+	// Corresponds with DELETE /v1/ai/connection (the `DeleteAiConnection` operationId).
+	DeleteAiConnection(ctx context.Context, params *DeleteAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetAiConnectionWithBody Connect Claude or OpenAI, or replace the key
+	//
+	// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+	// leaves the present connection as it was. The test lists the models and asks the Economy
+	// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+	// about a minute when the provider is slow. The other provider may replace the present one;
+	// the monthly budget stays.
+	//
+	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+	// the Economy model, or it belongs to a whole Claude organization and needs
+	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+	// present connection is spent, so the key cannot be tested; raise it first. `502
+	// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+	// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+	// a member session; recorded as `ai.connected` or `ai.key_replaced`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+	SetAiConnectionWithBody(ctx context.Context, params *SetAiConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetAiConnection Connect Claude or OpenAI, or replace the key
+	//
+	// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+	// leaves the present connection as it was. The test lists the models and asks the Economy
+	// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+	// about a minute when the provider is slow. The other provider may replace the present one;
+	// the monthly budget stays.
+	//
+	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+	// the Economy model, or it belongs to a whole Claude organization and needs
+	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+	// present connection is spent, so the key cannot be tested; raise it first. `502
+	// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+	// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+	// a member session; recorded as `ai.connected` or `ai.key_replaced`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+	SetAiConnection(ctx context.Context, params *SetAiConnectionParams, body SetAiConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TestAiConnection Test the connected key
+	//
+	// Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+	// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+	// `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
+	// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+	// It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+	// a member session.
+	//
+	// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
+	TestAiConnection(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAnalyticsProperties List analytics properties
 	//
@@ -46154,6 +46857,106 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/channels/{channelId}/forwarding-address/rotate (the `RotateForwardingAddress` operationId).
 	RotateForwardingAddress(ctx context.Context, channelId ChannelId, params *RotateForwardingAddressParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListProactiveMessages List a chat channel's proactive messages
+	//
+	// Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+	// channels have them (`400 validation_failed` for other kinds).
+	//
+	// Scope: `inboxes:read`.
+	//
+	// Corresponds with GET /v1/channels/{channelId}/proactive-messages (the `ListProactiveMessages` operationId).
+	ListProactiveMessages(ctx context.Context, channelId ChannelId, params *ListProactiveMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateProactiveMessageWithBody Create a proactive message
+	//
+	// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+	// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+	// webhook or member event is sent.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+	CreateProactiveMessageWithBody(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateProactiveMessage Create a proactive message
+	//
+	// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+	// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+	// webhook or member event is sent.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+	CreateProactiveMessage(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, body CreateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrderProactiveMessagesWithBody Reorder proactive messages
+	//
+	// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+	// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+	// whose delay passed.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+	OrderProactiveMessagesWithBody(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OrderProactiveMessages Reorder proactive messages
+	//
+	// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+	// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+	// whose delay passed.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+	OrderProactiveMessages(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, body OrderProactiveMessagesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteProactiveMessage Delete a proactive message
+	//
+	// Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+	// `channel.proactive_message_deleted`.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Corresponds with DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `DeleteProactiveMessage` operationId).
+	DeleteProactiveMessage(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *DeleteProactiveMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateProactiveMessageWithBody Update a proactive message
+	//
+	// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+	// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+	// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+	// nothing is not recorded.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+	UpdateProactiveMessageWithBody(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateProactiveMessage Update a proactive message
+	//
+	// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+	// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+	// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+	// nothing is not recorded.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+	UpdateProactiveMessage(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, body UpdateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RotateChannelPublicKey Rotate a chat or app channel's public key
 	//
 	// Owners, admins and API keys. Gives a `chat` or `app` channel a new public
@@ -48462,7 +49265,7 @@ type ClientInterface interface {
 	// `400 validation_failed` when `message_id` is not a message of this conversation;
 	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 	//
@@ -48503,7 +49306,7 @@ type ClientInterface interface {
 	// `400 validation_failed` when `message_id` is not a message of this conversation;
 	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 	//
@@ -51893,7 +52696,7 @@ type ClientInterface interface {
 	// can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
 	// nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
 	// that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-	// SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+	// SLA target breached on a conversation of theirs, or on one without an assignee they are
 	// notified of (`sla_breached`), a scheduled message of
 	// theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
 	// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
@@ -56894,6 +57697,10 @@ func (c *Client) ListClientConversations(ctx context.Context, params *ListClient
 // counted per page, and never joined to a visitor of Analytics. It is also the conversation's
 // first `latest_page`, which later messages move.
 //
+// `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+// request's language, is stored as an outgoing `system` message right before the visitor's and
+// `message.created` is sent for both; the answer's `message` is the visitor's.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /client/v1/conversations (the `CreateClientConversation` operationId).
@@ -56923,6 +57730,10 @@ func (c *Client) CreateClientConversationWithBody(ctx context.Context, params *C
 // page. The page never refuses a conversation. It is shown as `page` on the conversation and
 // counted per page, and never joined to a visitor of Analytics. It is also the conversation's
 // first `latest_page`, which later messages move.
+//
+// `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+// request's language, is stored as an outgoing `system` message right before the visitor's and
+// `message.created` is sent for both; the answer's `message` is the visitor's.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -58517,6 +59328,176 @@ func (c *Client) CreateReaderToken(ctx context.Context, body CreateReaderTokenJS
 // Corresponds with GET /v1/activity (the `ListActivity` operationId).
 func (c *Client) ListActivity(ctx context.Context, params *ListActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListActivityRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAi The AI agent's connection
+//
+// The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+// is never returned. Owners and admins signed in to the panel also get the key's last
+// characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+// and OAuth tokens do not. Scope: `inboxes:read`.
+//
+// Corresponds with GET /v1/ai (the `GetAi` operationId).
+func (c *Client) GetAi(ctx context.Context, params *GetAiParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAiRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAiWithBody Change the AI agent's monthly budget
+//
+// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+// calculation from the list prices. No call to the provider starts that could pass it, and runs
+// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+// agent go on at once. `409 ai_not_connected` without a connection. Owners and
+// admins with a member session; recorded as `ai.budget_changed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+func (c *Client) UpdateAiWithBody(ctx context.Context, params *UpdateAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAiRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAi Change the AI agent's monthly budget
+//
+// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+// calculation from the list prices. No call to the provider starts that could pass it, and runs
+// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+// agent go on at once. `409 ai_not_connected` without a connection. Owners and
+// admins with a member session; recorded as `ai.budget_changed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+func (c *Client) UpdateAi(ctx context.Context, params *UpdateAiParams, body UpdateAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAiRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteAiConnection Disconnect the AI provider
+//
+// Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+// connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+//
+// Corresponds with DELETE /v1/ai/connection (the `DeleteAiConnection` operationId).
+func (c *Client) DeleteAiConnection(ctx context.Context, params *DeleteAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteAiConnectionRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetAiConnectionWithBody Connect Claude or OpenAI, or replace the key
+//
+// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+// leaves the present connection as it was. The test lists the models and asks the Economy
+// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+// about a minute when the provider is slow. The other provider may replace the present one;
+// the monthly budget stays.
+//
+// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+// the Economy model, or it belongs to a whole Claude organization and needs
+// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+// present connection is spent, so the key cannot be tested; raise it first. `502
+// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+// a member session; recorded as `ai.connected` or `ai.key_replaced`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+func (c *Client) SetAiConnectionWithBody(ctx context.Context, params *SetAiConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetAiConnectionRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetAiConnection Connect Claude or OpenAI, or replace the key
+//
+// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+// leaves the present connection as it was. The test lists the models and asks the Economy
+// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+// about a minute when the provider is slow. The other provider may replace the present one;
+// the monthly budget stays.
+//
+// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+// the Economy model, or it belongs to a whole Claude organization and needs
+// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+// present connection is spent, so the key cannot be tested; raise it first. `502
+// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+// a member session; recorded as `ai.connected` or `ai.key_replaced`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+func (c *Client) SetAiConnection(ctx context.Context, params *SetAiConnectionParams, body SetAiConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetAiConnectionRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TestAiConnection Test the connected key
+//
+// Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+// `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
+// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+// It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+// a member session.
+//
+// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
+func (c *Client) TestAiConnection(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTestAiConnectionRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -63023,6 +64004,186 @@ func (c *Client) RotateForwardingAddress(ctx context.Context, channelId ChannelI
 	return c.Client.Do(req)
 }
 
+// ListProactiveMessages List a chat channel's proactive messages
+//
+// Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+// channels have them (`400 validation_failed` for other kinds).
+//
+// Scope: `inboxes:read`.
+//
+// Corresponds with GET /v1/channels/{channelId}/proactive-messages (the `ListProactiveMessages` operationId).
+func (c *Client) ListProactiveMessages(ctx context.Context, channelId ChannelId, params *ListProactiveMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListProactiveMessagesRequest(c.Server, channelId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateProactiveMessageWithBody Create a proactive message
+//
+// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+// webhook or member event is sent.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+func (c *Client) CreateProactiveMessageWithBody(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateProactiveMessageRequestWithBody(c.Server, channelId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateProactiveMessage Create a proactive message
+//
+// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+// webhook or member event is sent.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+func (c *Client) CreateProactiveMessage(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, body CreateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateProactiveMessageRequest(c.Server, channelId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrderProactiveMessagesWithBody Reorder proactive messages
+//
+// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+// whose delay passed.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+func (c *Client) OrderProactiveMessagesWithBody(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrderProactiveMessagesRequestWithBody(c.Server, channelId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OrderProactiveMessages Reorder proactive messages
+//
+// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+// whose delay passed.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+func (c *Client) OrderProactiveMessages(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, body OrderProactiveMessagesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOrderProactiveMessagesRequest(c.Server, channelId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteProactiveMessage Delete a proactive message
+//
+// Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+// `channel.proactive_message_deleted`.
+//
+// Scope: `inboxes:manage`.
+//
+// Corresponds with DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `DeleteProactiveMessage` operationId).
+func (c *Client) DeleteProactiveMessage(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *DeleteProactiveMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteProactiveMessageRequest(c.Server, channelId, proactiveMessageId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateProactiveMessageWithBody Update a proactive message
+//
+// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+// nothing is not recorded.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+func (c *Client) UpdateProactiveMessageWithBody(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateProactiveMessageRequestWithBody(c.Server, channelId, proactiveMessageId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateProactiveMessage Update a proactive message
+//
+// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+// nothing is not recorded.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+func (c *Client) UpdateProactiveMessage(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, body UpdateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateProactiveMessageRequest(c.Server, channelId, proactiveMessageId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RotateChannelPublicKey Rotate a chat or app channel's public key
 //
 // Owners, admins and API keys. Gives a `chat` or `app` channel a new public
@@ -66351,7 +67512,7 @@ func (c *Client) RestoreConversation(ctx context.Context, conversationId Convers
 // `400 validation_failed` when `message_id` is not a message of this conversation;
 // `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 // forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 // conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 // its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 //
@@ -66402,7 +67563,7 @@ func (c *Client) SplitConversationWithBody(ctx context.Context, conversationId C
 // `400 validation_failed` when `message_id` is not a message of this conversation;
 // `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 // forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 // conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 // its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 //
@@ -72022,7 +73183,7 @@ func (c *Client) SetMyAvatarWithBody(ctx context.Context, contentType string, bo
 // can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
 // nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
 // that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-// SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+// SLA target breached on a conversation of theirs, or on one without an assignee they are
 // notified of (`sla_breached`), a scheduled message of
 // theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
 // (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
@@ -82220,6 +83381,242 @@ func NewListActivityRequest(server string, params *ListActivityParams) (*http.Re
 	return req, nil
 }
 
+// NewGetAiRequest constructs an http.Request for the GetAi method
+func NewGetAiRequest(server string, params *GetAiParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateAiRequest calls the generic UpdateAi builder with application/json body
+func NewUpdateAiRequest(server string, params *UpdateAiParams, body UpdateAiJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAiRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewUpdateAiRequestWithBody constructs an http.Request for the UpdateAi method, with any body, and a specified content type
+func NewUpdateAiRequestWithBody(server string, params *UpdateAiParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteAiConnectionRequest constructs an http.Request for the DeleteAiConnection method
+func NewDeleteAiConnectionRequest(server string, params *DeleteAiConnectionParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/connection")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSetAiConnectionRequest calls the generic SetAiConnection builder with application/json body
+func NewSetAiConnectionRequest(server string, params *SetAiConnectionParams, body SetAiConnectionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetAiConnectionRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewSetAiConnectionRequestWithBody constructs an http.Request for the SetAiConnection method, with any body, and a specified content type
+func NewSetAiConnectionRequestWithBody(server string, params *SetAiConnectionParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/connection")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewTestAiConnectionRequest constructs an http.Request for the TestAiConnection method
+func NewTestAiConnectionRequest(server string, params *TestAiConnectionParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/connection/test")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListAnalyticsPropertiesRequest constructs an http.Request for the ListAnalyticsProperties method
 func NewListAnalyticsPropertiesRequest(server string, params *ListAnalyticsPropertiesParams) (*http.Request, error) {
 	var err error
@@ -90514,6 +91911,315 @@ func NewRotateForwardingAddressRequest(server string, channelId ChannelId, param
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListProactiveMessagesRequest constructs an http.Request for the ListProactiveMessages method
+func NewListProactiveMessagesRequest(server string, channelId ChannelId, params *ListProactiveMessagesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channelId", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/channels/%s/proactive-messages", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateProactiveMessageRequest calls the generic CreateProactiveMessage builder with application/json body
+func NewCreateProactiveMessageRequest(server string, channelId ChannelId, params *CreateProactiveMessageParams, body CreateProactiveMessageJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateProactiveMessageRequestWithBody(server, channelId, params, "application/json", bodyReader)
+}
+
+// NewCreateProactiveMessageRequestWithBody constructs an http.Request for the CreateProactiveMessage method, with any body, and a specified content type
+func NewCreateProactiveMessageRequestWithBody(server string, channelId ChannelId, params *CreateProactiveMessageParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channelId", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/channels/%s/proactive-messages", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewOrderProactiveMessagesRequest calls the generic OrderProactiveMessages builder with application/json body
+func NewOrderProactiveMessagesRequest(server string, channelId ChannelId, params *OrderProactiveMessagesParams, body OrderProactiveMessagesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOrderProactiveMessagesRequestWithBody(server, channelId, params, "application/json", bodyReader)
+}
+
+// NewOrderProactiveMessagesRequestWithBody constructs an http.Request for the OrderProactiveMessages method, with any body, and a specified content type
+func NewOrderProactiveMessagesRequestWithBody(server string, channelId ChannelId, params *OrderProactiveMessagesParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channelId", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/channels/%s/proactive-messages/order", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteProactiveMessageRequest constructs an http.Request for the DeleteProactiveMessage method
+func NewDeleteProactiveMessageRequest(server string, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *DeleteProactiveMessageParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channelId", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "proactiveMessageId", proactiveMessageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/channels/%s/proactive-messages/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateProactiveMessageRequest calls the generic UpdateProactiveMessage builder with application/json body
+func NewUpdateProactiveMessageRequest(server string, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, body UpdateProactiveMessageJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateProactiveMessageRequestWithBody(server, channelId, proactiveMessageId, params, "application/json", bodyReader)
+}
+
+// NewUpdateProactiveMessageRequestWithBody constructs an http.Request for the UpdateProactiveMessage method, with any body, and a specified content type
+func NewUpdateProactiveMessageRequestWithBody(server string, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channelId", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "proactiveMessageId", proactiveMessageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/channels/%s/proactive-messages/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
 		}
 
 	}
@@ -119520,6 +121226,10 @@ type ClientWithResponsesInterface interface {
 	// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
 	// first `latest_page`, which later messages move.
 	//
+	// `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+	// request's language, is stored as an outgoing `system` message right before the visitor's and
+	// `message.created` is sent for both; the answer's `message` is the visitor's.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /client/v1/conversations (the `CreateClientConversation` operationId).
@@ -119539,6 +121249,10 @@ type ClientWithResponsesInterface interface {
 	// page. The page never refuses a conversation. It is shown as `page` on the conversation and
 	// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
 	// first `latest_page`, which later messages move.
+	//
+	// `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+	// request's language, is stored as an outgoing `system` message right before the visitor's and
+	// `message.created` is sent for both; the answer's `message` is the visitor's.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -120540,6 +122254,112 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/activity (the `ListActivity` operationId).
 	ListActivityWithResponse(ctx context.Context, params *ListActivityParams, reqEditors ...RequestEditorFn) (*ListActivityResponse, error)
+
+	// GetAiWithResponse The AI agent's connection
+	//
+	// The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+	// is never returned. Owners and admins signed in to the panel also get the key's last
+	// characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+	// and OAuth tokens do not. Scope: `inboxes:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/ai (the `GetAi` operationId).
+	GetAiWithResponse(ctx context.Context, params *GetAiParams, reqEditors ...RequestEditorFn) (*GetAiResponse, error)
+
+	// UpdateAiWithBodyWithResponse Change the AI agent's monthly budget
+	//
+	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+	// calculation from the list prices. No call to the provider starts that could pass it, and runs
+	// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+	// agent go on at once. `409 ai_not_connected` without a connection. Owners and
+	// admins with a member session; recorded as `ai.budget_changed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+	UpdateAiWithBodyWithResponse(ctx context.Context, params *UpdateAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiResponse, error)
+
+	// UpdateAiWithResponse Change the AI agent's monthly budget
+	//
+	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+	// calculation from the list prices. No call to the provider starts that could pass it, and runs
+	// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+	// agent go on at once. `409 ai_not_connected` without a connection. Owners and
+	// admins with a member session; recorded as `ai.budget_changed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+	UpdateAiWithResponse(ctx context.Context, params *UpdateAiParams, body UpdateAiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiResponse, error)
+
+	// DeleteAiConnectionWithResponse Disconnect the AI provider
+	//
+	// Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+	// connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/ai/connection (the `DeleteAiConnection` operationId).
+	DeleteAiConnectionWithResponse(ctx context.Context, params *DeleteAiConnectionParams, reqEditors ...RequestEditorFn) (*DeleteAiConnectionResponse, error)
+
+	// SetAiConnectionWithBodyWithResponse Connect Claude or OpenAI, or replace the key
+	//
+	// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+	// leaves the present connection as it was. The test lists the models and asks the Economy
+	// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+	// about a minute when the provider is slow. The other provider may replace the present one;
+	// the monthly budget stays.
+	//
+	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+	// the Economy model, or it belongs to a whole Claude organization and needs
+	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+	// present connection is spent, so the key cannot be tested; raise it first. `502
+	// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+	// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+	// a member session; recorded as `ai.connected` or `ai.key_replaced`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+	SetAiConnectionWithBodyWithResponse(ctx context.Context, params *SetAiConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAiConnectionResponse, error)
+
+	// SetAiConnectionWithResponse Connect Claude or OpenAI, or replace the key
+	//
+	// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+	// leaves the present connection as it was. The test lists the models and asks the Economy
+	// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+	// about a minute when the provider is slow. The other provider may replace the present one;
+	// the monthly budget stays.
+	//
+	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+	// the Economy model, or it belongs to a whole Claude organization and needs
+	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+	// present connection is spent, so the key cannot be tested; raise it first. `502
+	// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+	// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+	// a member session; recorded as `ai.connected` or `ai.key_replaced`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+	SetAiConnectionWithResponse(ctx context.Context, params *SetAiConnectionParams, body SetAiConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAiConnectionResponse, error)
+
+	// TestAiConnectionWithResponse Test the connected key
+	//
+	// Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+	// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+	// `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
+	// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+	// It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+	// a member session.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
+	TestAiConnectionWithResponse(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*TestAiConnectionResponse, error)
 
 	// ListAnalyticsPropertiesWithResponse List analytics properties
 	//
@@ -123427,6 +125247,110 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/channels/{channelId}/forwarding-address/rotate (the `RotateForwardingAddress` operationId).
 	RotateForwardingAddressWithResponse(ctx context.Context, channelId ChannelId, params *RotateForwardingAddressParams, reqEditors ...RequestEditorFn) (*RotateForwardingAddressResponse, error)
 
+	// ListProactiveMessagesWithResponse List a chat channel's proactive messages
+	//
+	// Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+	// channels have them (`400 validation_failed` for other kinds).
+	//
+	// Scope: `inboxes:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/channels/{channelId}/proactive-messages (the `ListProactiveMessages` operationId).
+	ListProactiveMessagesWithResponse(ctx context.Context, channelId ChannelId, params *ListProactiveMessagesParams, reqEditors ...RequestEditorFn) (*ListProactiveMessagesResponse, error)
+
+	// CreateProactiveMessageWithBodyWithResponse Create a proactive message
+	//
+	// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+	// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+	// webhook or member event is sent.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+	CreateProactiveMessageWithBodyWithResponse(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProactiveMessageResponse, error)
+
+	// CreateProactiveMessageWithResponse Create a proactive message
+	//
+	// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+	// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+	// webhook or member event is sent.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+	CreateProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, body CreateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProactiveMessageResponse, error)
+
+	// OrderProactiveMessagesWithBodyWithResponse Reorder proactive messages
+	//
+	// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+	// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+	// whose delay passed.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+	OrderProactiveMessagesWithBodyWithResponse(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrderProactiveMessagesResponse, error)
+
+	// OrderProactiveMessagesWithResponse Reorder proactive messages
+	//
+	// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+	// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+	// whose delay passed.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+	OrderProactiveMessagesWithResponse(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, body OrderProactiveMessagesJSONRequestBody, reqEditors ...RequestEditorFn) (*OrderProactiveMessagesResponse, error)
+
+	// DeleteProactiveMessageWithResponse Delete a proactive message
+	//
+	// Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+	// `channel.proactive_message_deleted`.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `DeleteProactiveMessage` operationId).
+	DeleteProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *DeleteProactiveMessageParams, reqEditors ...RequestEditorFn) (*DeleteProactiveMessageResponse, error)
+
+	// UpdateProactiveMessageWithBodyWithResponse Update a proactive message
+	//
+	// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+	// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+	// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+	// nothing is not recorded.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+	UpdateProactiveMessageWithBodyWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProactiveMessageResponse, error)
+
+	// UpdateProactiveMessageWithResponse Update a proactive message
+	//
+	// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+	// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+	// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+	// nothing is not recorded.
+	//
+	// Scope: `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+	UpdateProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, body UpdateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProactiveMessageResponse, error)
+
 	// RotateChannelPublicKeyWithResponse Rotate a chat or app channel's public key
 	//
 	// Owners, admins and API keys. Gives a `chat` or `app` channel a new public
@@ -125829,7 +127753,7 @@ type ClientWithResponsesInterface interface {
 	// `400 validation_failed` when `message_id` is not a message of this conversation;
 	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 	//
@@ -125870,7 +127794,7 @@ type ClientWithResponsesInterface interface {
 	// `400 validation_failed` when `message_id` is not a message of this conversation;
 	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 	//
@@ -129456,7 +131380,7 @@ type ClientWithResponsesInterface interface {
 	// can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
 	// nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
 	// that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-	// SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+	// SLA target breached on a conversation of theirs, or on one without an assignee they are
 	// notified of (`sla_breached`), a scheduled message of
 	// theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
 	// (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
@@ -138311,6 +140235,379 @@ func (r ListActivityResponse) ContentType() string {
 	return ""
 }
 
+type GetAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Ai
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAiResponse) GetJSON200() *Ai {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Ai
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAiResponse) GetJSON200() *Ai {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateAiResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateAiResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAiConnectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteAiConnectionResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteAiConnectionResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteAiConnectionResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DeleteAiConnectionResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAiConnectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAiConnectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAiConnectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAiConnectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetAiConnectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Ai
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
+	ApplicationproblemJSON502 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetAiConnectionResponse) GetJSON200() *Ai {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON502() *Problem {
+	return r.ApplicationproblemJSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r SetAiConnectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetAiConnectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetAiConnectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetAiConnectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TestAiConnectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Ai
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
+	ApplicationproblemJSON502 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TestAiConnectionResponse) GetJSON200() *Ai {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON502() *Problem {
+	return r.ApplicationproblemJSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r TestAiConnectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TestAiConnectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TestAiConnectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TestAiConnectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListAnalyticsPropertiesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -146804,6 +149101,351 @@ func (r RotateForwardingAddressResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RotateForwardingAddressResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListProactiveMessagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProactiveMessageList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListProactiveMessagesResponse) GetJSON200() *ProactiveMessageList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListProactiveMessagesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListProactiveMessagesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListProactiveMessagesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListProactiveMessagesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListProactiveMessagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListProactiveMessagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListProactiveMessagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListProactiveMessagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateProactiveMessageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ProactiveMessage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateProactiveMessageResponse) GetJSON201() *ProactiveMessage {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateProactiveMessageResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateProactiveMessageResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateProactiveMessageResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateProactiveMessageResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateProactiveMessageResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateProactiveMessageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateProactiveMessageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateProactiveMessageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateProactiveMessageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OrderProactiveMessagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProactiveMessageList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OrderProactiveMessagesResponse) GetJSON200() *ProactiveMessageList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r OrderProactiveMessagesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r OrderProactiveMessagesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r OrderProactiveMessagesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r OrderProactiveMessagesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r OrderProactiveMessagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OrderProactiveMessagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OrderProactiveMessagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OrderProactiveMessagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteProactiveMessageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DeleteProactiveMessageResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteProactiveMessageResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteProactiveMessageResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteProactiveMessageResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteProactiveMessageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteProactiveMessageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteProactiveMessageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteProactiveMessageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateProactiveMessageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProactiveMessage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateProactiveMessageResponse) GetJSON200() *ProactiveMessage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateProactiveMessageResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateProactiveMessageResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateProactiveMessageResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateProactiveMessageResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateProactiveMessageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateProactiveMessageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateProactiveMessageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateProactiveMessageResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -176895,6 +179537,10 @@ func (c *ClientWithResponses) ListClientConversationsWithResponse(ctx context.Co
 // counted per page, and never joined to a visitor of Analytics. It is also the conversation's
 // first `latest_page`, which later messages move.
 //
+// `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+// request's language, is stored as an outgoing `system` message right before the visitor's and
+// `message.created` is sent for both; the answer's `message` is the visitor's.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /client/v1/conversations (the `CreateClientConversation` operationId).
@@ -176920,6 +179566,10 @@ func (c *ClientWithResponses) CreateClientConversationWithBodyWithResponse(ctx c
 // page. The page never refuses a conversation. It is shown as `page` on the conversation and
 // counted per page, and never joined to a visitor of Analytics. It is also the conversation's
 // first `latest_page`, which later messages move.
+//
+// `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+// request's language, is stored as an outgoing `system` message right before the visitor's and
+// `message.created` is sent for both; the answer's `message` is the visitor's.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -178316,6 +180966,154 @@ func (c *ClientWithResponses) ListActivityWithResponse(ctx context.Context, para
 		return nil, err
 	}
 	return ParseListActivityResponse(rsp)
+}
+
+// GetAiWithResponse The AI agent's connection
+//
+// The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+// is never returned. Owners and admins signed in to the panel also get the key's last
+// characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+// and OAuth tokens do not. Scope: `inboxes:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/ai (the `GetAi` operationId).
+func (c *ClientWithResponses) GetAiWithResponse(ctx context.Context, params *GetAiParams, reqEditors ...RequestEditorFn) (*GetAiResponse, error) {
+	rsp, err := c.GetAi(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAiResponse(rsp)
+}
+
+// UpdateAiWithBodyWithResponse Change the AI agent's monthly budget
+//
+// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+// calculation from the list prices. No call to the provider starts that could pass it, and runs
+// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+// agent go on at once. `409 ai_not_connected` without a connection. Owners and
+// admins with a member session; recorded as `ai.budget_changed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+func (c *ClientWithResponses) UpdateAiWithBodyWithResponse(ctx context.Context, params *UpdateAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiResponse, error) {
+	rsp, err := c.UpdateAiWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAiResponse(rsp)
+}
+
+// UpdateAiWithResponse Change the AI agent's monthly budget
+//
+// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+// calculation from the list prices. No call to the provider starts that could pass it, and runs
+// that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+// agent go on at once. `409 ai_not_connected` without a connection. Owners and
+// admins with a member session; recorded as `ai.budget_changed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+func (c *ClientWithResponses) UpdateAiWithResponse(ctx context.Context, params *UpdateAiParams, body UpdateAiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiResponse, error) {
+	rsp, err := c.UpdateAi(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAiResponse(rsp)
+}
+
+// DeleteAiConnectionWithResponse Disconnect the AI provider
+//
+// Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+// connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/ai/connection (the `DeleteAiConnection` operationId).
+func (c *ClientWithResponses) DeleteAiConnectionWithResponse(ctx context.Context, params *DeleteAiConnectionParams, reqEditors ...RequestEditorFn) (*DeleteAiConnectionResponse, error) {
+	rsp, err := c.DeleteAiConnection(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAiConnectionResponse(rsp)
+}
+
+// SetAiConnectionWithBodyWithResponse Connect Claude or OpenAI, or replace the key
+//
+// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+// leaves the present connection as it was. The test lists the models and asks the Economy
+// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+// about a minute when the provider is slow. The other provider may replace the present one;
+// the monthly budget stays.
+//
+// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+// the Economy model, or it belongs to a whole Claude organization and needs
+// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+// present connection is spent, so the key cannot be tested; raise it first. `502
+// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+// a member session; recorded as `ai.connected` or `ai.key_replaced`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+func (c *ClientWithResponses) SetAiConnectionWithBodyWithResponse(ctx context.Context, params *SetAiConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAiConnectionResponse, error) {
+	rsp, err := c.SetAiConnectionWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetAiConnectionResponse(rsp)
+}
+
+// SetAiConnectionWithResponse Connect Claude or OpenAI, or replace the key
+//
+// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+// leaves the present connection as it was. The test lists the models and asks the Economy
+// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+// about a minute when the provider is slow. The other provider may replace the present one;
+// the monthly budget stays.
+//
+// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+// the Economy model, or it belongs to a whole Claude organization and needs
+// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+// present connection is spent, so the key cannot be tested; raise it first. `502
+// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+// a member session; recorded as `ai.connected` or `ai.key_replaced`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+func (c *ClientWithResponses) SetAiConnectionWithResponse(ctx context.Context, params *SetAiConnectionParams, body SetAiConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAiConnectionResponse, error) {
+	rsp, err := c.SetAiConnection(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetAiConnectionResponse(rsp)
+}
+
+// TestAiConnectionWithResponse Test the connected key
+//
+// Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+// `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
+// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+// It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+// a member session.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
+func (c *ClientWithResponses) TestAiConnectionWithResponse(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*TestAiConnectionResponse, error) {
+	rsp, err := c.TestAiConnection(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTestAiConnectionResponse(rsp)
 }
 
 // ListAnalyticsPropertiesWithResponse List analytics properties
@@ -182260,6 +185058,158 @@ func (c *ClientWithResponses) RotateForwardingAddressWithResponse(ctx context.Co
 	return ParseRotateForwardingAddressResponse(rsp)
 }
 
+// ListProactiveMessagesWithResponse List a chat channel's proactive messages
+//
+// Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+// channels have them (`400 validation_failed` for other kinds).
+//
+// Scope: `inboxes:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/channels/{channelId}/proactive-messages (the `ListProactiveMessages` operationId).
+func (c *ClientWithResponses) ListProactiveMessagesWithResponse(ctx context.Context, channelId ChannelId, params *ListProactiveMessagesParams, reqEditors ...RequestEditorFn) (*ListProactiveMessagesResponse, error) {
+	rsp, err := c.ListProactiveMessages(ctx, channelId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListProactiveMessagesResponse(rsp)
+}
+
+// CreateProactiveMessageWithBodyWithResponse Create a proactive message
+//
+// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+// webhook or member event is sent.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+func (c *ClientWithResponses) CreateProactiveMessageWithBodyWithResponse(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProactiveMessageResponse, error) {
+	rsp, err := c.CreateProactiveMessageWithBody(ctx, channelId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateProactiveMessageResponse(rsp)
+}
+
+// CreateProactiveMessageWithResponse Create a proactive message
+//
+// Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+// (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+// webhook or member event is sent.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/channels/{channelId}/proactive-messages (the `CreateProactiveMessage` operationId).
+func (c *ClientWithResponses) CreateProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, params *CreateProactiveMessageParams, body CreateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProactiveMessageResponse, error) {
+	rsp, err := c.CreateProactiveMessage(ctx, channelId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateProactiveMessageResponse(rsp)
+}
+
+// OrderProactiveMessagesWithBodyWithResponse Reorder proactive messages
+//
+// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+// whose delay passed.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+func (c *ClientWithResponses) OrderProactiveMessagesWithBodyWithResponse(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OrderProactiveMessagesResponse, error) {
+	rsp, err := c.OrderProactiveMessagesWithBody(ctx, channelId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrderProactiveMessagesResponse(rsp)
+}
+
+// OrderProactiveMessagesWithResponse Reorder proactive messages
+//
+// Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+// order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+// whose delay passed.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/channels/{channelId}/proactive-messages/order (the `OrderProactiveMessages` operationId).
+func (c *ClientWithResponses) OrderProactiveMessagesWithResponse(ctx context.Context, channelId ChannelId, params *OrderProactiveMessagesParams, body OrderProactiveMessagesJSONRequestBody, reqEditors ...RequestEditorFn) (*OrderProactiveMessagesResponse, error) {
+	rsp, err := c.OrderProactiveMessages(ctx, channelId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrderProactiveMessagesResponse(rsp)
+}
+
+// DeleteProactiveMessageWithResponse Delete a proactive message
+//
+// Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+// `channel.proactive_message_deleted`.
+//
+// Scope: `inboxes:manage`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `DeleteProactiveMessage` operationId).
+func (c *ClientWithResponses) DeleteProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *DeleteProactiveMessageParams, reqEditors ...RequestEditorFn) (*DeleteProactiveMessageResponse, error) {
+	rsp, err := c.DeleteProactiveMessage(ctx, channelId, proactiveMessageId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteProactiveMessageResponse(rsp)
+}
+
+// UpdateProactiveMessageWithBodyWithResponse Update a proactive message
+//
+// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+// nothing is not recorded.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+func (c *ClientWithResponses) UpdateProactiveMessageWithBodyWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProactiveMessageResponse, error) {
+	rsp, err := c.UpdateProactiveMessageWithBody(ctx, channelId, proactiveMessageId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProactiveMessageResponse(rsp)
+}
+
+// UpdateProactiveMessageWithResponse Update a proactive message
+//
+// Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+// change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+// `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+// nothing is not recorded.
+//
+// Scope: `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/channels/{channelId}/proactive-messages/{proactiveMessageId} (the `UpdateProactiveMessage` operationId).
+func (c *ClientWithResponses) UpdateProactiveMessageWithResponse(ctx context.Context, channelId ChannelId, proactiveMessageId ProactiveMessageId, params *UpdateProactiveMessageParams, body UpdateProactiveMessageJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProactiveMessageResponse, error) {
+	rsp, err := c.UpdateProactiveMessage(ctx, channelId, proactiveMessageId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProactiveMessageResponse(rsp)
+}
+
 // RotateChannelPublicKeyWithResponse Rotate a chat or app channel's public key
 //
 // Owners, admins and API keys. Gives a `chat` or `app` channel a new public
@@ -185274,7 +188224,7 @@ func (c *ClientWithResponses) RestoreConversationWithResponse(ctx context.Contex
 // `400 validation_failed` when `message_id` is not a message of this conversation;
 // `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 // forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 // conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 // its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 //
@@ -185321,7 +188271,7 @@ func (c *ClientWithResponses) SplitConversationWithBodyWithResponse(ctx context.
 // `400 validation_failed` when `message_id` is not a message of this conversation;
 // `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 // forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 // conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 // its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 //
@@ -190245,7 +193195,7 @@ func (c *ClientWithResponses) SetMyAvatarWithBodyWithResponse(ctx context.Contex
 // can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
 // nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
 // that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-// SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+// SLA target breached on a conversation of theirs, or on one without an assignee they are
 // notified of (`sla_breached`), a scheduled message of
 // theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
 // (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
@@ -199693,6 +202643,307 @@ func ParseListActivityResponse(rsp *http.Response) (*ListActivityResponse, error
 	return response, nil
 }
 
+// ParseGetAiResponse parses an HTTP response from a GetAiWithResponse call
+func ParseGetAiResponse(rsp *http.Response) (*GetAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Ai
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateAiResponse parses an HTTP response from a UpdateAiWithResponse call
+func ParseUpdateAiResponse(rsp *http.Response) (*UpdateAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Ai
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteAiConnectionResponse parses an HTTP response from a DeleteAiConnectionWithResponse call
+func ParseDeleteAiConnectionResponse(rsp *http.Response) (*DeleteAiConnectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteAiConnectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetAiConnectionResponse parses an HTTP response from a SetAiConnectionWithResponse call
+func ParseSetAiConnectionResponse(rsp *http.Response) (*SetAiConnectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetAiConnectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Ai
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTestAiConnectionResponse parses an HTTP response from a TestAiConnectionWithResponse call
+func ParseTestAiConnectionResponse(rsp *http.Response) (*TestAiConnectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TestAiConnectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Ai
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListAnalyticsPropertiesResponse parses an HTTP response from a ListAnalyticsPropertiesWithResponse call
 func ParseListAnalyticsPropertiesResponse(rsp *http.Response) (*ListAnalyticsPropertiesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -206402,6 +209653,279 @@ func ParseRotateForwardingAddressResponse(rsp *http.Response) (*RotateForwarding
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Channel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListProactiveMessagesResponse parses an HTTP response from a ListProactiveMessagesWithResponse call
+func ParseListProactiveMessagesResponse(rsp *http.Response) (*ListProactiveMessagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListProactiveMessagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProactiveMessageList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateProactiveMessageResponse parses an HTTP response from a CreateProactiveMessageWithResponse call
+func ParseCreateProactiveMessageResponse(rsp *http.Response) (*CreateProactiveMessageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateProactiveMessageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ProactiveMessage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOrderProactiveMessagesResponse parses an HTTP response from a OrderProactiveMessagesWithResponse call
+func ParseOrderProactiveMessagesResponse(rsp *http.Response) (*OrderProactiveMessagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OrderProactiveMessagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProactiveMessageList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteProactiveMessageResponse parses an HTTP response from a DeleteProactiveMessageWithResponse call
+func ParseDeleteProactiveMessageResponse(rsp *http.Response) (*DeleteProactiveMessageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteProactiveMessageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateProactiveMessageResponse parses an HTTP response from a UpdateProactiveMessageWithResponse call
+func ParseUpdateProactiveMessageResponse(rsp *http.Response) (*UpdateProactiveMessageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateProactiveMessageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProactiveMessage
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

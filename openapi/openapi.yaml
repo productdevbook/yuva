@@ -114,8 +114,8 @@ tags:
       - `warn_minutes` before a due time `conversation.sla_warning` is sent (not when that moment
         has already passed when the target starts or resumes), and at the due time
         `conversation.sla_breached`, each once per target; both notify the assignee, or the
-        members of the conversation's team when it has no assignee, or, without either, the policy's
-        `notify_member_ids`, else everyone with a grant on the inbox (see the `notifications` tag).
+        members of the conversation's team when it has no assignee, or, when no member of a team can see
+        the inbox, the policy's `notify_member_ids`, else everyone with a grant on the inbox (see the `notifications` tag).
   - name: automation
     description: |
       Rules that act on a conversation after a change: when it is created, when the contact writes,
@@ -221,10 +221,11 @@ tags:
 
       Confirmation and welcome mails go out through the list's e-mail channel (`channel_id`),
       under the inbox's brand, in English, Turkish or German by the contact's locale else the
-      inbox's. Their links lead to two server pages that need no sign-in: `/s/{token}` confirms a
-      subscription and `/m/{token}` unsubscribes from the list, from any of the inbox's public
-      lists, or from everything. Opening either page changes nothing; only its button does.
-      `/m/{token}` also takes the RFC 8058 one-click `POST` (`List-Unsubscribe=One-Click`).
+      inbox's; any other language gets English. Their links lead to two server pages that need no
+      sign-in: `/s/{token}` confirms a subscription and `/m/{token}` unsubscribes from the list, from
+      any of the inbox's public lists, or from everything. The pages have words in the 47 languages
+      of `StatusPage.locale` and use the contact's locale, else `?lang=`, else the inbox's. Opening
+      either page changes nothing; only its button does. `/m/{token}` also takes the RFC 8058 one-click `POST` (`List-Unsubscribe=One-Click`).
       Pending subscriptions are deleted after 30 days, unsubscribed ones and their consent events
       after 3 years.
 
@@ -411,7 +412,8 @@ tags:
       conversation does (push and e-mail, per their settings for new conversations).
 
       A page may have e-mail subscribers (`email_subscribers`): visitors subscribe on
-      `/status/{slug}/subscribe` with double opt-in, for every component or chosen ones, into the
+      `/status/{slug}/subscribe` (in the page's language or the one in `?lang=`, which the subscriber
+      keeps as locale) with double opt-in, for every component or chosen ones, into the
       page's list (`kind: status`, see the lists tag). Publishing an incident or maintenance and
       updates with `notify` queue a notice (`StatusNotice`) through the inbox's e-mail channel. A
       notice is due 60 seconds after the update that asked for it, and can be cancelled until then;
@@ -656,6 +658,12 @@ tags:
       that its snooze ended, that it was assigned to their team, that it was rated `bad`, the replies that were not delivered and, with e-mail on for
       `followed_activity`, the replies and notes of others since they follow it, and links to it; at most one e-mail per conversation and member
       per hour. It goes to the person's sign-in address in their locale.
+  - name: ai
+    description: |
+      The AI agent works with a Claude or OpenAI key that the workspace connects itself; Yuva
+      supplies no model and the workspace pays the provider. A workspace has at most one connection.
+      Only owners and admins signed in to the panel connect, test or remove a key or change the
+      budget. `YUVA_AI=off` removes the feature: these endpoints answer `404`.
   - name: slack
     description: |
       A workspace connects Slack through OAuth v2 with the Slack app the server's operator
@@ -1949,7 +1957,7 @@ paths:
         can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
         nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
         that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-        SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+        SLA target breached on a conversation of theirs, or on one without an assignee they are
         notified of (`sla_breached`), a scheduled message of
         theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
         (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
@@ -4861,6 +4869,167 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Channel"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/channels/{channelId}/proactive-messages:
+    get:
+      operationId: listProactiveMessages
+      summary: List a chat channel's proactive messages
+      description: |
+        Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+        channels have them (`400 validation_failed` for other kinds).
+
+        Scope: `inboxes:read`.
+      tags: [channels]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ChannelId"
+      responses:
+        "200":
+          description: The proactive messages.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProactiveMessageList"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    post:
+      operationId: createProactiveMessage
+      summary: Create a proactive message
+      description: |
+        Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+        (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+        webhook or member event is sent.
+
+        Scope: `inboxes:manage`.
+      tags: [channels]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ChannelId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProactiveMessageCreate"
+      responses:
+        "201":
+          description: The proactive message.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProactiveMessage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/channels/{channelId}/proactive-messages/order:
+    put:
+      operationId: orderProactiveMessages
+      summary: Reorder proactive messages
+      description: |
+        Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+        order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+        whose delay passed.
+
+        Scope: `inboxes:manage`.
+      tags: [channels]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ChannelId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProactiveMessageOrder"
+      responses:
+        "200":
+          description: The proactive messages in their new order.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProactiveMessageList"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/channels/{channelId}/proactive-messages/{proactiveMessageId}:
+    patch:
+      operationId: updateProactiveMessage
+      summary: Update a proactive message
+      description: |
+        Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+        change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+        `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+        nothing is not recorded.
+
+        Scope: `inboxes:manage`.
+      tags: [channels]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ChannelId"
+        - $ref: "#/components/parameters/ProactiveMessageId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProactiveMessageUpdate"
+      responses:
+        "200":
+          description: The updated proactive message.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProactiveMessage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteProactiveMessage
+      summary: Delete a proactive message
+      description: |
+        Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+        `channel.proactive_message_deleted`.
+
+        Scope: `inboxes:manage`.
+      tags: [channels]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ChannelId"
+        - $ref: "#/components/parameters/ProactiveMessageId"
+      responses:
+        "204":
+          description: Deleted.
         "400":
           $ref: "#/components/responses/Problem"
         "401":
@@ -8205,7 +8374,7 @@ paths:
         `400 validation_failed` when `message_id` is not a message of this conversation;
         `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
         forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-        from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+        from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
         conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
         its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 
@@ -22351,6 +22520,10 @@ paths:
         page. The page never refuses a conversation. It is shown as `page` on the conversation and
         counted per page, and never joined to a visitor of Analytics. It is also the conversation's
         first `latest_page`, which later messages move.
+
+        `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+        request's language, is stored as an outgoing `system` message right before the visitor's and
+        `message.created` is sent for both; the answer's `message` is the visitor's.
       tags: [client]
       security:
         - contactSession: []
@@ -23214,6 +23387,176 @@ paths:
         "429":
           $ref: "#/components/responses/Problem"
         "503":
+          $ref: "#/components/responses/Problem"
+  /v1/ai:
+    get:
+      operationId: getAi
+      summary: The AI agent's connection
+      description: |
+        The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+        is never returned. Owners and admins signed in to the panel also get the key's last
+        characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+        and OAuth tokens do not. Scope: `inboxes:read`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The AI agent's connection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ai"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    patch:
+      operationId: updateAi
+      summary: Change the AI agent's monthly budget
+      description: |
+        What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+        calculation from the list prices. No call to the provider starts that could pass it, and runs
+        that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+        agent go on at once. `409 ai_not_connected` without a connection. Owners and
+        admins with a member session; recorded as `ai.budget_changed`.
+      tags: [ai]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiUpdate"
+      responses:
+        "200":
+          description: The AI agent's connection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ai"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/ai/connection:
+    put:
+      operationId: setAiConnection
+      summary: Connect Claude or OpenAI, or replace the key
+      description: |
+        Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+        leaves the present connection as it was. The test lists the models and asks the Economy
+        model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+        about a minute when the provider is slow. The other provider may replace the present one;
+        the monthly budget stays.
+
+        `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+        the Economy model, or it belongs to a whole Claude organization and needs
+        `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+        account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+        present connection is spent, so the key cannot be tested; raise it first. `502
+        ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+        per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+        a member session; recorded as `ai.connected` or `ai.key_replaced`.
+      tags: [ai]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiConnectionInput"
+      responses:
+        "200":
+          description: The AI agent's connection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ai"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+        "502":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteAiConnection
+      summary: Disconnect the AI provider
+      description: |
+        Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+        connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+      tags: [ai]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "204":
+          description: Disconnected.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/ai/connection/test:
+    post:
+      operationId: testAiConnection
+      summary: Test the connected key
+      description: |
+        Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+        `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+        `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
+        `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+        It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+        a member session.
+      tags: [ai]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The AI agent's connection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ai"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+        "502":
           $ref: "#/components/responses/Problem"
   /v1/slack:
     get:
@@ -25279,6 +25622,13 @@ components:
       schema:
         type: string
         format: uuid
+    ProactiveMessageId:
+      name: proactiveMessageId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     WebhookId:
       name: webhookId
       in: path
@@ -26321,6 +26671,9 @@ components:
           absent when there was or is no minimum.
         - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
           none. `channel.dkim_key_created`: `selector`.
+        - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+          `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+          `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
         - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
           code came back through the forwarding address. `channel.address_lost`: `address`, by
           `system`, when a channel of another workspace proved the address later, or proved an
@@ -26424,6 +26777,9 @@ components:
         - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
           when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
           parameters used, never their values. The target is the broadcast.
+        - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+          last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+          `to`, in US dollars a month. The target is the workspace.
 
         Details never make an action fail: when they would be too long, lists are replaced by
         `<name>_count` and `truncated` is `true`.
@@ -26458,6 +26814,9 @@ components:
         - channel.address_proven
         - channel.dkim_key_created
         - channel.dkim_key_deleted
+        - channel.proactive_message_created
+        - channel.proactive_message_updated
+        - channel.proactive_message_deleted
         - inbox.identity_secret_rotated
         - inbox.created
         - inbox.deleted
@@ -26536,7 +26895,11 @@ components:
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
         - broadcast.recipients_exported
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
+        - ai.connected
+        - ai.key_replaced
+        - ai.disconnected
+        - ai.budget_changed
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditChannelProactiveMessageCreated, AuditChannelProactiveMessageUpdated, AuditChannelProactiveMessageDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported, AuditAiConnected, AuditAiKeyReplaced, AuditAiDisconnected, AuditAiBudgetChanged]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
@@ -29158,8 +29521,9 @@ components:
         `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
         `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
         connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
-        does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
-        of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+        does not count. The mark stops no sending. The next mail that goes out, or a change of the SMTP
+        account, makes it `ok`; broadcasts, status notices and test mails neither count nor clear it, and
+        broadcasts have their own pause conditions. Each change sends `inbox.updated`; when it turns `failing`,
         owners and admins (for a personal mailbox its owner) get one e-mail from the server.
       required: [state]
       properties:
@@ -30543,6 +30907,14 @@ components:
           type: string
           format: uuid
           description: The help article the contact read just before starting the conversation from it; absent otherwise.
+        proactive_message_id:
+          type: string
+          format: uuid
+          readOnly: true
+          description: |
+            Read-only. The proactive message the visitor answered to start it; its text at that time is
+            the `system` message before the visitor's first one. Absent otherwise and once the proactive
+            message is deleted, which keeps that text.
         idea:
           $ref: "#/components/schemas/IdeaRef"
           description: The roadmap idea a `feedback` conversation is linked to; absent when it is not linked.
@@ -36832,8 +37204,8 @@ components:
         notify_member_ids:
           type: array
           description: |
-            Members notified of a warning or breach while the conversation has neither an assignee nor
-            a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+            Members notified of a warning or breach while the conversation has no assignee and no team
+            member with access to the inbox; empty means everyone with a grant on the inbox. A removed member is taken off it.
           items:
             type: string
             format: uuid
@@ -36905,8 +37277,8 @@ components:
           maxItems: 50
           description: |
             Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
-            breach while the conversation has neither an assignee nor a team; empty, the default, means
-            everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+            breach while the conversation has no assignee and no team member with access to the inbox;
+            empty, the default, means everyone with a grant on the inbox. One who cannot see the inbox is passed over.
           items:
             type: string
             format: uuid
@@ -38116,6 +38488,165 @@ components:
     AppPlatform:
       type: string
       enum: [ios, android]
+    ProactiveMessage:
+      type: object
+      description: A message the web widget offers visitors on matching pages of a `chat` channel.
+      required: [id, name, text, translations, url_patterns, delay_seconds, business_hours_only, enabled, position, revision, conversations, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: For the team only; visitors never see it.
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: What visitors see, plain text; the default for every language without a translation.
+        translations:
+          $ref: "#/components/schemas/ProactiveMessageTranslations"
+        url_patterns:
+          $ref: "#/components/schemas/ProactiveMessagePatterns"
+        delay_seconds:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 3600
+          description: How long a visitor sees a matching page before the message shows.
+        business_hours_only:
+          type: boolean
+          description: Offer it only during the inbox's business hours.
+        enabled:
+          type: boolean
+        position:
+          type: integer
+          format: int32
+          description: Its place in the channel's order; the lowest comes first.
+        revision:
+          type: integer
+          format: int32
+          minimum: 1
+          description: Rises when `text`, `translations` or `url_patterns` change.
+        conversations:
+          type: integer
+          format: int64
+          description: Conversations it started, without those in the trash. Showing or dismissing it is not counted.
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    ProactiveMessageCreate:
+      type: object
+      required: [name, text, url_patterns]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: For the team only; visitors never see it.
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: What visitors see, plain text; the default for every language without a translation.
+        translations:
+          $ref: "#/components/schemas/ProactiveMessageTranslations"
+        url_patterns:
+          $ref: "#/components/schemas/ProactiveMessagePatterns"
+        delay_seconds:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 3600
+          default: 0
+          description: How long a visitor sees a matching page before the message shows.
+        business_hours_only:
+          type: boolean
+          default: false
+          description: Offer it only during the inbox's business hours.
+        enabled:
+          type: boolean
+          default: true
+    ProactiveMessageUpdate:
+      type: object
+      description: Absent fields keep their value; `translations` and `url_patterns` are replaced as a whole.
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: For the team only; visitors never see it.
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: What visitors see, plain text; the default for every language without a translation.
+        translations:
+          $ref: "#/components/schemas/ProactiveMessageTranslations"
+        url_patterns:
+          $ref: "#/components/schemas/ProactiveMessagePatterns"
+        delay_seconds:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 3600
+          description: How long a visitor sees a matching page before the message shows.
+        business_hours_only:
+          type: boolean
+          description: Offer it only during the inbox's business hours.
+        enabled:
+          type: boolean
+    ProactiveMessageTranslations:
+      type: object
+      description: |
+        The text by language tag; a visitor with no text for their language or a parent of it gets
+        `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+        absent keeps the stored texts and `{}` clears them.
+      maxProperties: 50
+      propertyNames:
+        $ref: "#/components/schemas/LanguageTag"
+      additionalProperties:
+        type: string
+        minLength: 1
+        maxLength: 500
+      examples: [{tr: "Yardım ister misiniz?"}]
+    ProactiveMessagePatterns:
+      type: array
+      description: |
+        The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+        query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+        are stored once.
+      minItems: 1
+      maxItems: 10
+      items:
+        type: string
+        minLength: 1
+        maxLength: 500
+        pattern: "^/[^?#]*$"
+      examples: [["/pricing", "/billing/*"]]
+    ProactiveMessageList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProactiveMessage"
+    ProactiveMessageOrder:
+      type: object
+      required: [ids]
+      properties:
+        ids:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            format: uuid
     AppChannel:
       type: object
       description: |
@@ -41758,8 +42289,9 @@ components:
       description: |
         A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
         opaque token: the list's name and description, an address, an optional name and an unticked
-        consent box with the text of the subscribe form in the inbox's language (English, Turkish or
-        German, else English), which is stored as the consent text. Everyone who signs up there
+        consent box with the text of the subscribe form, which is stored as the consent text. It is in
+        the inbox's language, or the one in `?lang=`, which a new contact gets as locale; both are one
+        of the 47 languages of `StatusPage.locale`, else English. Everyone who signs up there
         confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
         page answers every address alike and has the form's limits. It answers 404 while the list is
         archived, not public or cannot send. `url` is present only while `enabled`.
@@ -43209,6 +43741,39 @@ components:
           description: |
             Ask an anonymous visitor for these details and send them with `PUT /client/v1/contact`.
             Absent when both fields are `off` and always on `app` channels.
+        proactive_messages:
+          type: array
+          maxItems: 20
+          description: |
+            Messages to offer a visitor on matching pages, the first in the team's order first. Only
+            enabled ones, without those for business hours while the inbox is closed; that it opens or
+            closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
+          items:
+            $ref: "#/components/schemas/ClientProactiveMessage"
+    ClientProactiveMessage:
+      type: object
+      required: [id, revision, url_patterns, delay_seconds, text]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Send it as `proactive_message_id` when the visitor answers it with a new conversation.
+        revision:
+          type: integer
+          format: int32
+          minimum: 1
+          description: Rises when the text, a translation or a pattern changes, so a dismissed message may show again.
+        url_patterns:
+          $ref: "#/components/schemas/ProactiveMessagePatterns"
+        delay_seconds:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 3600
+          description: How long the visitor sees a matching page before the message shows.
+        text:
+          type: string
+          description: Plain text in the request's language, as `greeting`.
     ClientInbox:
       type: object
       description: |
@@ -43236,6 +43801,14 @@ components:
           description: |
             Within business hours now and not on a closed day (always true when the hours are not
             enabled and today is no closed day).
+        opens_at:
+          type: string
+          format: date-time
+          description: |
+            While `open_now` is false: when the weekly hours open next, in UTC, closed days skipped.
+            Absent while open, when the hours are not enabled or have no intervals, when no opening
+            comes within two years, and from servers older than this field. No frame is sent when the
+            inbox opens: read the settings again at this time.
         expected_reply_minutes:
           type: integer
           format: int32
@@ -43668,6 +44241,10 @@ components:
           type: string
           format: uuid
           description: The help article the visitor read just before writing; kept only when it is a published article of the inbox's center, dropped otherwise.
+        proactive_message_id:
+          type: string
+          format: uuid
+          description: The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           description: |
@@ -43698,6 +44275,10 @@ components:
           type: string
           format: uuid
           description: The help article the visitor read just before writing; kept only when it is a published article of the inbox's center, dropped otherwise.
+        proactive_message_id:
+          type: string
+          format: uuid
+          description: The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           description: |
@@ -45833,7 +46414,14 @@ components:
           type: string
         locale:
           type: string
-          description: The language of the page's words (`en`, `tr`, `de`; others show English).
+          description: |
+            The language of the page's words, one of 47: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`,
+            `es-MX`, `pt-BR`, `pt-PT`, `it`, `nl`, `sv`, `da`, `nb`, `fi`, `pl`, `cs`, `sk`, `sl`,
+            `hr`, `hu`, `ro`, `ca`, `ja`, `ko`, `zh-Hans`, `zh-Hant`, `ru`, `uk`, `el`, `id`, `ms`,
+            `ar`, `he`, `ur`, `hi`, `bn`, `mr`, `pa`, `gu`, `or`, `kn`, `ml`, `ta`, `te`, `th`,
+            `vi`. `zh`, `zh-CN` and `zh-SG` show `zh-Hans`; `zh-TW`, `zh-HK` and `zh-MO` `zh-Hant`;
+            `pt` `pt-BR`; `no` and `nn` `nb`; another region its base language; other languages
+            English.
         timezone:
           type: string
           description: The zone of the day bars, and of times for visitors whose browser runs no script.
@@ -52486,7 +53074,8 @@ components:
           type: string
           description: |
             `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-            on saved views: the filter parameter refused.
+            on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+            the key needs it.
           examples: [order_id]
         limit:
           $ref: "#/components/schemas/HostedLimit"
@@ -52519,6 +53108,220 @@ components:
             conversation's id.
         detail:
           type: string
+    Ai:
+      type: object
+      required: [providers]
+      properties:
+        connection:
+          $ref: "#/components/schemas/AiConnection"
+        providers:
+          type: array
+          description: The providers a workspace can connect, with the two models of each.
+          items:
+            $ref: "#/components/schemas/AiProviderModels"
+        prices_read_on:
+          type: string
+          format: date
+          description: The day the prices were read on the providers' pages. For owners and admins signed in to the panel.
+        monthly_budget_usd:
+          type: integer
+          format: int32
+          description: |
+            Whole US dollars for a calendar month (UTC). Only with a connection, for owners and
+            admins signed in to the panel.
+        spending:
+          $ref: "#/components/schemas/AiSpending"
+    AiSpending:
+      type: object
+      description: |
+        What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+        the provider's invoice counts. A call is counted with the most it can cost while it runs and
+        with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+        connection, for owners and admins signed in to the panel.
+      required: [month, state, spent_usd, customer_day_limit_usd, customer_day_spent_usd]
+      properties:
+        month:
+          type: string
+          format: date
+          description: The first day of the calendar month (UTC).
+        state:
+          $ref: "#/components/schemas/AiBudgetState"
+        spent_usd:
+          type: number
+          format: double
+        customer_day_limit_usd:
+          type: number
+          format: double
+          description: What runs that customers' messages start may cost in one day (UTC), a fifth of the budget.
+        customer_day_spent_usd:
+          type: number
+          format: double
+          description: What they cost today (UTC).
+        customer_rest_until:
+          type: string
+          format: date-time
+          description: |
+            Set when today's share is spent: customers' messages start no run until then. What members
+            start themselves goes on.
+    AiBudgetState:
+      type: string
+      description: |
+        - `ok`: less than 80% of the monthly budget is spent.
+        - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+        - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+          ends or the budget is raised.
+      enum: [ok, warning, spent]
+      x-enum-varnames: [AiBudgetOk, AiBudgetWarning, AiBudgetSpent]
+    AiProvider:
+      type: string
+      enum: [anthropic, openai]
+      x-enum-varnames: [AiProviderAnthropic, AiProviderOpenai]
+    AiRegion:
+      type: string
+      description: |
+        Where OpenAI processes the requests. `us` and `eu` need a key of a project made for that
+        region and cost 10% more.
+      enum: [global, us, eu]
+      x-enum-varnames: [AiRegionGlobal, AiRegionUs, AiRegionEu]
+    AiModelChoice:
+      type: string
+      enum: [economy, stronger]
+      x-enum-varnames: [AiModelEconomy, AiModelStronger]
+    AiConnectionState:
+      type: string
+      enum: [ok, failing]
+      x-enum-varnames: [AiConnectionOk, AiConnectionFailing]
+    AiConnectionError:
+      type: string
+      description: |
+        - `key`: the provider refuses the key.
+        - `credit`: the account has no credit or reached its spend limit.
+        - `model`: the key has no access to the model.
+      enum: [key, credit, model]
+      x-enum-varnames: [AiConnectionErrorKey, AiConnectionErrorCredit, AiConnectionErrorModel]
+    AiConnection:
+      type: object
+      description: |
+        Absent when no key is connected. It is `failing` once the provider refuses the key, the
+        account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+        again every 30 minutes for 3 days; a test that passes makes it `ok`.
+      required: [provider, models, state, checked_at, connected_at]
+      properties:
+        provider:
+          $ref: "#/components/schemas/AiProvider"
+        region:
+          $ref: "#/components/schemas/AiRegion"
+          description: Only for `openai`.
+        models:
+          type: array
+          description: The model choices the key could use at the last test that passed.
+          items:
+            $ref: "#/components/schemas/AiModelChoice"
+        state:
+          $ref: "#/components/schemas/AiConnectionState"
+        failing_since:
+          type: string
+          format: date-time
+          description: Only while `failing`.
+        last_error:
+          $ref: "#/components/schemas/AiConnectionError"
+          description: Only while `failing`.
+        last_error_at:
+          type: string
+          format: date-time
+          description: Only while `failing`.
+        checked_at:
+          type: string
+          format: date-time
+          description: |
+            When the key was last tested, also when the provider did not answer or the monthly budget
+            left nothing for the test.
+        connected_at:
+          type: string
+          format: date-time
+          description: When the present key was stored.
+        connected_by_member_id:
+          type: string
+          format: uuid
+          description: The member who stored the present key; absent once they left.
+        key_hint:
+          type: string
+          description: The key's last 4 characters. For owners and admins signed in to the panel.
+        provider_workspace_id:
+          type: string
+          description: |
+            The Claude workspace a key of a whole organization works in. For owners and admins signed
+            in to the panel.
+    AiProviderModels:
+      type: object
+      required: [provider, models]
+      properties:
+        provider:
+          $ref: "#/components/schemas/AiProvider"
+        models:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiModel"
+    AiModel:
+      type: object
+      required: [choice, id]
+      properties:
+        choice:
+          $ref: "#/components/schemas/AiModelChoice"
+        id:
+          type: string
+          description: The provider's name of the model.
+          examples: [claude-haiku-5-5]
+        prices:
+          $ref: "#/components/schemas/AiModelPrices"
+    AiModelPrices:
+      type: object
+      description: |
+        List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
+      required: [input, cache_read, cache_write, output]
+      properties:
+        input:
+          type: number
+          format: double
+        cache_read:
+          type: number
+          format: double
+        cache_write:
+          type: number
+          format: double
+        output:
+          type: number
+          format: double
+    AiUpdate:
+      type: object
+      required: [monthly_budget_usd]
+      properties:
+        monthly_budget_usd:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 10000
+    AiConnectionInput:
+      type: object
+      required: [provider, key]
+      properties:
+        provider:
+          $ref: "#/components/schemas/AiProvider"
+        key:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: An API key of the workspace's own account at the provider; not an admin key.
+        region:
+          $ref: "#/components/schemas/AiRegion"
+          description: Only for `openai`; `global` without it.
+        provider_workspace_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: |
+            Only for `anthropic`: the Claude workspace to work in, for a key that belongs to a whole
+            organization.
     SlackConnection:
       type: object
       required: [available, connected, reply_command, redirect_url, events_url]

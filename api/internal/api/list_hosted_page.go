@@ -1,7 +1,6 @@
 package api
 
 import (
-	"context"
 	"errors"
 	"net/http"
 	"strconv"
@@ -55,12 +54,13 @@ func hostedPageAllowed(l store.MailingList, ready bool) error {
 type hostedForm struct {
 	list  store.MailingList
 	inbox store.Inbox
-	words listWords
+	view  listPageView
 }
 
-// hostedList finds the list a page token names; nil when the page is not served, whatever the reason.
-func (s *Server) hostedList(ctx context.Context, token string) (*hostedForm, error) {
-	l, err := s.st.FindMailingListByPageToken(ctx, token)
+// hostedList finds the list the page token names; nil when the page is not served, whatever the reason.
+func (s *Server) hostedList(r *http.Request) (*hostedForm, error) {
+	ctx := r.Context()
+	l, err := s.st.FindMailingListByPageToken(ctx, r.PathValue("token"))
 	if store.IsNotFound(err) {
 		return nil, nil
 	}
@@ -84,17 +84,18 @@ func (s *Server) hostedList(ctx context.Context, token string) (*hostedForm, err
 	if err != nil {
 		return nil, err
 	}
-	return &hostedForm{list: l, inbox: in, words: listWordsFor(in.DefaultLocale)}, nil
+	v := s.listPageView(r, in, nil)
+	v.Heading = l.Name
+	return &hostedForm{list: l, inbox: in, view: v}, nil
 }
 
 func (f hostedForm) consentText() string {
-	return fill(f.words.ListConsent, f.list.Name, f.inbox.Name, "")
+	return fill(f.view.W.ListConsent, f.list.Name, f.inbox.Name, "")
 }
 
-func (s *Server) hostedView(f hostedForm) listPageView {
-	v := s.listPageView(f.inbox, nil)
-	v.W, v.Heading = f.words, f.list.Name
-	return v
+// path is an address of the page in the language it is shown in.
+func (f hostedForm) path(rest string) string {
+	return withLanguage(hostedPagePathPrefix+f.list.PageToken+rest, f.view.Lang)
 }
 
 func writeHostedPage(w http.ResponseWriter, status int, v listPageView) {
@@ -103,20 +104,20 @@ func writeHostedPage(w http.ResponseWriter, status int, v listPageView) {
 }
 
 func (s *Server) hostedFormPage(w http.ResponseWriter, f hostedForm, status int, note, name, typed string) {
-	v := s.hostedView(f)
+	v := f.view
 	if f.list.Description != "" {
 		v.Texts = []string{f.list.Description}
 	}
 	if note != "" {
 		v.Texts = append(v.Texts, note)
 	}
-	v.Target = hostedPagePathPrefix + f.list.PageToken
+	v.Target = f.path("")
 	v.Forms = []pageForm{{
-		Action: "subscribe", Button: f.words.SubscribeButton,
+		Action: "subscribe", Button: f.view.W.SubscribeButton,
 		Hidden: map[string]string{"token": s.sealToken(hostedFormContext, []uuid.UUID{f.list.ID}, new(s.now()))},
 		Inputs: []formInput{
-			{Name: "name", Type: "text", Label: f.words.NameLabel, Value: name, Auto: "name", Optional: true},
-			{Name: "email", Type: "email", Label: f.words.EmailLabel, Value: typed, Auto: "email"},
+			{Name: "name", Type: "text", Label: f.view.W.NameLabel, Value: name, Auto: "name", Optional: true},
+			{Name: "email", Type: "email", Label: f.view.W.EmailLabel, Value: typed, Auto: "email"},
 		},
 		Trap:    hostedPageHoneypot,
 		Consent: f.consentText(),
@@ -127,30 +128,31 @@ func (s *Server) hostedFormPage(w http.ResponseWriter, f hostedForm, status int,
 func (s *Server) serveHostedPage(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	if err := s.rateLimit(ctx, rateCheck{"hosted-page:ip:" + rateIP(s.clientIP(r)), limitChannelPerIP}); err != nil {
-		s.hostedTooMany(w, err, listPageView{W: listWordsFor("en"), Heading: listWordsFor("en").TooMany})
+		words := strayListWords(r)
+		s.hostedTooMany(w, err, listPageView{W: words, Heading: words.TooMany})
 		return
 	}
-	f, err := s.hostedList(ctx, r.PathValue("token"))
+	f, err := s.hostedList(r)
 	if err != nil {
 		s.listPageError(w, r, err)
 		return
 	}
 	if f == nil {
-		goneHostedPage(w)
+		goneHostedPage(w, r)
 		return
 	}
 	if strings.HasSuffix(r.URL.Path, "/sent") {
-		v := s.hostedView(*f)
-		v.Heading, v.Texts = f.words.SentTitle, []string{f.words.SentText}
+		v := f.view
+		v.Heading, v.Texts = f.view.W.SentTitle, []string{f.view.W.SentText}
 		writeHostedPage(w, http.StatusOK, v)
 		return
 	}
 	s.hostedFormPage(w, *f, http.StatusOK, "", "", "")
 }
 
-func goneHostedPage(w http.ResponseWriter) {
+func goneHostedPage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("X-Robots-Tag", "noindex")
-	goneListPage(w)
+	goneListPage(w, r)
 }
 
 func (s *Server) hostedTooMany(w http.ResponseWriter, err error, v listPageView) {
@@ -167,27 +169,28 @@ func (s *Server) serveHostedPost(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	ip := s.clientIP(r)
 	if err := s.rateLimit(ctx, rateCheck{"subscribe:ip:" + rateIP(ip), limitSubscribePerIP}); err != nil {
-		s.hostedTooMany(w, err, listPageView{W: listWordsFor("en"), Heading: listWordsFor("en").TooMany})
+		words := strayListWords(r)
+		s.hostedTooMany(w, err, listPageView{W: words, Heading: words.TooMany})
 		return
 	}
-	f, err := s.hostedList(ctx, r.PathValue("token"))
+	f, err := s.hostedList(r)
 	if err != nil {
 		s.listPageError(w, r, err)
 		return
 	}
 	if f == nil {
-		goneHostedPage(w)
+		goneHostedPage(w, r)
 		return
 	}
 	if err := s.rateLimit(ctx, sharedChecks(ip, "subscribe:list:"+f.list.ID.String(), budgetSubscribe)...); err != nil {
-		v := s.hostedView(*f)
-		v.Texts = []string{f.words.TooMany}
+		v := f.view
+		v.Texts = []string{f.view.W.TooMany}
 		s.hostedTooMany(w, err, v)
 		return
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, maxListFormBytes)
 	_ = r.ParseForm()
-	sent := hostedPagePathPrefix + f.list.PageToken + "/sent"
+	sent := f.path("/sent")
 	if strings.TrimSpace(r.PostFormValue(hostedPageHoneypot)) != "" {
 		http.Redirect(w, r, sent, http.StatusSeeOther)
 		return
@@ -195,23 +198,25 @@ func (s *Server) serveHostedPost(w http.ResponseWriter, r *http.Request) {
 	name, typed := truncateRunes(strings.TrimSpace(r.PostFormValue("name")), 200), r.PostFormValue("email")
 	ids, issued, ok := s.openToken(r.PostFormValue("token"), hostedFormContext, 1, true)
 	if age := s.now().Sub(issued); !ok || ids[0] != f.list.ID || age < formTokenMinAge || age > formTokenMaxAge {
-		s.hostedFormPage(w, *f, http.StatusBadRequest, f.words.FormExpired, name, typed)
+		s.hostedFormPage(w, *f, http.StatusBadRequest, f.view.W.FormExpired, name, typed)
 		return
 	}
 	addr, err := subscriptionAddress(typed)
 	if err != nil {
-		s.hostedFormPage(w, *f, http.StatusBadRequest, f.words.InvalidEmail, name, typed)
+		s.hostedFormPage(w, *f, http.StatusBadRequest, f.view.W.InvalidEmail, name, typed)
 		return
 	}
 	if r.PostFormValue("consent") != "yes" {
-		s.hostedFormPage(w, *f, http.StatusBadRequest, f.words.ConsentRequired, name, typed)
+		s.hostedFormPage(w, *f, http.StatusBadRequest, f.view.W.ConsentRequired, name, typed)
 		return
 	}
 	pr := s.requestProof(r, string(oas.SubscriptionSourceForm))
 	page, text := s.hostedPageURL(f.list), f.consentText()
 	pr.pageURL, pr.text = &page, &text
 	var locale *string
-	if f.inbox.DefaultLocale != "" {
+	if f.view.Lang != "" {
+		locale = &f.view.Lang
+	} else if f.inbox.DefaultLocale != "" {
 		locale = &f.inbox.DefaultLocale
 	}
 	l := f.list

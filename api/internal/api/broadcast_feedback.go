@@ -491,17 +491,17 @@ func (s *Server) serveClick(w http.ResponseWriter, r *http.Request) {
 	ws, delivery, pos, ok := s.openClickToken(r.PathValue("token"))
 	ctx := r.Context()
 	if !ok {
-		goneListPage(w)
+		goneListPage(w, r)
 		return
 	}
 	d, err := s.st.GetBroadcastDelivery(ctx, store.GetBroadcastDeliveryParams{WorkspaceID: ws, ID: delivery})
 	if err != nil {
-		goneListPage(w)
+		goneListPage(w, r)
 		return
 	}
 	link, err := s.st.GetBroadcastLink(ctx, store.GetBroadcastLinkParams{WorkspaceID: ws, BroadcastID: d.BroadcastID, Locale: deref(d.Locale), Position: int32(pos)})
 	if err != nil {
-		goneListPage(w)
+		goneListPage(w, r)
 		return
 	}
 	if r.Method == http.MethodGet {

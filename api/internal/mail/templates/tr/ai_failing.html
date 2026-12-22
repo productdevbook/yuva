@@ -1,0 +1,5 @@
+{{template "heading" "Yapay zekâ temsilcisi durdu"}}
+<p style="margin:0 0 16px 0;"><strong>{{.Workspace}}</strong> çalışma alanının yapay zekâ temsilcisi {{.Provider}} anahtarını kullanamıyor, bu yüzden yanıt vermiyor. Mesajlar ekibinize her zamanki gibi ulaşıyor.</p>
+<p style="margin:0 0 16px 0;">{{if eq .Error "credit"}}{{.Provider}} hesabında kredi yok ya da harcama sınırına ulaşıldı. Kredi ekleyin veya sınırı oradan yükseltin.{{else if eq .Error "model"}}Anahtarın modele erişimi yok. {{.Provider}} tarafında izin verin ya da başka bir anahtar bağlayın.{{else}}{{.Provider}} anahtarı reddediyor. Ayarlardan yeni bir anahtar girin.{{end}}</p>
+<p style="margin:0 0 16px 0;">Yuva anahtarı 3 gün boyunca 30 dakikada bir yeniden dener ve çalıştığında yapay zekâ temsilcisini kendiliğinden açar. Sonrasında anahtarı ayarlardan sınayın.</p>
+{{template "button" (button .URL "Ayarları açın")}}

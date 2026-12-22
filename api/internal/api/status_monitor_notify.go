@@ -184,7 +184,7 @@ func (s *Server) NotifyStatusMonitorMember(ctx context.Context, a StatusMonitorN
 			SettingsURL: s.auth.PublicURL + "/settings/notifications?workspace_id=" + ws.String(),
 		}
 		if a.Down {
-			data.State = statusWordsFor(r.Locale).States[a.State]
+			data.State = statusWordsFor(mail.Language(r.Locale)).States[a.State]
 		}
 		if a.Channel == monitorNotifyPush {
 			return s.pushStatusMonitor(ctx, r.PersonID, r.Locale, in, pg, m, data)

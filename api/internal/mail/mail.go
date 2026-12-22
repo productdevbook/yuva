@@ -164,18 +164,21 @@ func Render(name, locale string, data any) (Message, error) {
 	return RenderAs(Brand{}, name, locale, data)
 }
 
+// Language is the language mails are written in for a locale: its base language when there are
+// templates in it, else English.
+func Language(locale string) string {
+	base, _, _ := strings.Cut(strings.ReplaceAll(locale, "_", "-"), "-")
+	if lang := strings.ToLower(base); templates[lang] != nil {
+		return lang
+	}
+	return "en"
+}
+
 // RenderAs renders a mail's subject and text, and its HTML part when the template has one, in the
 // locale's language (else English) under brand b.
 func RenderAs(b Brand, name, locale string, data any) (Message, error) {
-	lang := locale
-	t, ok := templates[lang]
-	if !ok {
-		base, _, _ := strings.Cut(strings.ReplaceAll(locale, "_", "-"), "-")
-		lang = strings.ToLower(base)
-		if t, ok = templates[lang]; !ok {
-			lang, t = "en", templates["en"]
-		}
-	}
+	lang := Language(locale)
+	t := templates[lang]
 	if t.Lookup(name+".txt") == nil {
 		lang, t = "en", templates["en"]
 	}

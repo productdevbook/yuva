@@ -1,6 +1,6 @@
 -- The messages, notes and forwards of a conversation that a split may move, oldest first.
 -- name: ListSplitMessages :many
-SELECT id, kind, direction, created_at FROM messages
+SELECT id, kind, direction, author_type, created_at FROM messages
 WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind IN ('message', 'note', 'forward') AND NOT draft
 ORDER BY created_at, id;
 

@@ -1,0 +1,8 @@
+{
+  "error": {
+    "message": "Project `proj_1` does not have access to model `gpt-6-luna`.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": "model_not_found"
+  }
+}

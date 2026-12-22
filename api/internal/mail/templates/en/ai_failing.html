@@ -1,0 +1,5 @@
+{{template "heading" "The AI agent has stopped"}}
+<p style="margin:0 0 16px 0;">The AI agent of <strong>{{.Workspace}}</strong> cannot use its {{.Provider}} key, so it does not answer. Messages reach your team as usual.</p>
+<p style="margin:0 0 16px 0;">{{if eq .Error "credit"}}The account at {{.Provider}} has no credit or reached its spend limit. Add credit or raise the limit there.{{else if eq .Error "model"}}The key has no access to the model. Allow it at {{.Provider}} or connect another key.{{else}}{{.Provider}} refuses the key. Replace it in the settings.{{end}}</p>
+<p style="margin:0 0 16px 0;">Yuva tests the key again every 30 minutes for 3 days and turns the AI agent back on by itself once it works. After that, test it in the settings.</p>
+{{template "button" (button .URL "Open the settings")}}

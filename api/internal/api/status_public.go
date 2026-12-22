@@ -214,7 +214,7 @@ var (
 		`document.querySelectorAll("time[data-hm]").forEach(function(t){var d=new Date(t.getAttribute("datetime"));if(!isNaN(d))t.textContent=d.toLocaleTimeString(L,{hour:"2-digit",minute:"2-digit"})});` +
 		`try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(z)document.querySelectorAll("[data-zone]").forEach(function(e){e.textContent=z})}catch(e){}` +
 		`document.querySelectorAll("select[data-rt]").forEach(function(s){var c=document.querySelectorAll("[data-rt-chart]");function f(){c.forEach(function(e){e.hidden=e.getAttribute("data-rt-chart")!==s.value})}s.closest("label").hidden=false;s.addEventListener("change",f);f()});` +
-		`document.querySelectorAll("select[data-lang]").forEach(function(s){var b=s.form.querySelector("button");if(b)b.hidden=true;s.addEventListener("change",function(){s.form.submit()})});` +
+		languageSelectScript +
 		`setTimeout(function(){location.reload()},60000)`
 	statusPageCSP = publicCSP{img: "'self' https: data:", script: "", scriptHash: publicScriptHash(statusScript), frameAncestors: "*", formAction: "'self'"}.String()
 )

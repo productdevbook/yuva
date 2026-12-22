@@ -99,8 +99,11 @@ Text, den Sie oder Ihr Team schreiben. Der Editor zeigt den Text der Standardspr
 
 Die öffentlichen Seiten folgen der Sprache in ihrer Adresse (`/en/…`, `/de/…`); Yuva leitet nicht nach der
 Sprache des Browsers um. Jede Seite führt für Suchmaschinen ihre weiteren veröffentlichten Sprachen auf.
-Die Wörter der Seite selbst (Suche, „War das hilfreich?“) gibt es auf Englisch, Türkisch und Deutsch; andere
-Sprachen zeigen Englisch. Das Widget wählt die Sprache des Besuchers aus der Liste des Centers (erst
+Die Wörter der Seite selbst (Suche, „War das hilfreich?“) gibt es in den [47 Sprachen](widget.md#sprachen) des
+Widgets: `zh` zeigt vereinfachtes und `zh-TW` traditionelles Chinesisch, `pt` brasilianisches Portugiesisch,
+`no` und `nn` Norwegisch (Bokmål), eine andere Region ihre Basissprache und jede andere Sprache Englisch.
+Arabisch, Hebräisch, Persisch, Urdu und andere linksläufige Sprachen werden von rechts nach links gesetzt,
+auch wenn die Wörter der Seite englisch sind. Der Chat auf der Seite nutzt die Sprache der Seite. Das Widget wählt die Sprache des Besuchers aus der Liste des Centers (erst
 exakt, dann die Basissprache, sonst den Standard) und zeigt einen Artikel ohne Übersetzung in der
 Standardsprache.
 

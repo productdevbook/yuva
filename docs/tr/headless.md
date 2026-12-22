@@ -95,6 +95,8 @@ HTTP üzerinden yeniden yükleyin.
 `inbox.branding.greeting` o zaman karşılamayı o dilde taşır (`de-AT` için `de` metni de kullanılır), yoksa varsayılan
 karşılamayı. Tarayıcı bir WebSocket'e başlık ekleyemez; bu yüzden aynı etiketi `GET /client/v1/realtime` isteğine
 `?locale=` olarak verin: `inbox.updated` olayları onu kullanır. Dil etiketi olmayan bir değer `400` yanıtını alır.
+`createYuvaClient({ locale })` ikisini de yapar. `setLocale(locale)` dili sonradan değiştirir ve yeniden bağlanır;
+ayarları yeni dilde almak için `refresh()` ya da `channelSettings()` çağırın. Widget kendi `locale` değerini gönderir.
 
 Metinleri `greeting` alanının yanındaki `greeting_translations` ile ayarlayın; sohbet kanalında `chat`, gelen
 kutusunda `branding` içinde: dil etiketinden metne bir nesne, her biri en çok 500 karakterlik en çok 50 metin.
@@ -115,6 +117,8 @@ curl -X PUT https://support.example.com/client/v1/contact \
   -H "Content-Type: application/json" \
   -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
 ```
+
+`createYuvaClient()` ile bu `yuva.updateContact({ name, email })` çağrısıdır.
 
 - Yanıt kişidir. Ad yalnızca kişinin adı yokken ya da hâlâ ziyaretçinin daha önce yazdığı adken kullanılır:
   ekibinizin verdiği ad kalır ve yanıtta o görünür.
@@ -185,8 +189,49 @@ kalan her şey, 300 karakterden uzun bir başlık da, atılır: sayfa bir mesaj�
 sayfa taşıyan en son mesajının sayfasını konuşmada `latest_page` (`url`, `title`, `seen_at`) olarak okur; konuşmanın
 başladığı sayfa yanındaki `page` alanındadır. Yalnızca son sayfa saklanır, geçmiş tutulmaz ve konuşmayla birlikte
 silinir; birleştirme daha yeni olanı tutar. `conversation.updated` adres değiştiğinde gönderilir, aynı sayfadan gelen
-başka bir mesajda gönderilmez. `/client/v1` onu hiçbir zaman döndürmez. Widget ve `createYuvaClient()` sayfayı konuşma
-başlarken gönderir, sonraki mesajlarla henüz göndermez.
+başka bir mesajda gönderilmez. `/client/v1` onu hiçbir zaman döndürmez. Widget ve `createYuvaClient()` tarayıcıda sayfayı
+her mesajla gönderir. `clientInfo: false` ya da `client-info="off"` onu sonraki mesajlardan çıkarır, konuşmanın
+başlangıcından çıkarmaz; `startConversation()` ya da `sendMessage()` içindeki `page_url: null` yalnızca o mesajda
+göndermez, kendi `page_url` değeriniz ise onun yerine geçer.
+
+### Ekip ne zaman dönüyor
+
+Gelen kutusu ayarları (`GET /client/v1/channels/{key}`, oturum ve `inbox.updated` çerçevesi) `open_now` alanını ve o
+`false` iken `opens_at` alanını taşır: haftalık çalışma saatlerinin bir sonraki başlangıcı, UTC olarak. Kapalı günler ve gelen
+kutusunun saat dilimindeki saat değişiklikleri hesaba katılmıştır; ziyaretçinin kendi saat dilimi ve dilinde gösterin:
+
+```json
+{"open_now": false, "opens_at": "2027-04-26T06:00:00Z"}
+```
+
+Gelen kutusu açıkken, haftalık saatler kapalıyken (kapalı bir günde de) ya da hiç aralık içermiyorken, iki yıl içinde bir
+açılış yokken ve eski sunucularda `opens_at` bulunmaz: o zaman yalnızca şu anda kimsenin olmadığını söyleyin. Çalışma
+saatleri başladığında ya da bittiğinde hiçbir şey gönderilmez; ayarları `opens_at` anında yeniden okuyun.
+
+### Proaktif bir mesajı yanıtlama
+
+Gelen kutusu ayarlarındaki `chat.proactive_messages` (`GET /client/v1/channels/{key}`, oturum ve `inbox.updated`
+çerçevesi), şu anda sunulacak [proaktif mesajları](widget.md#proaktif-mesajlar) ekibin belirlediği sırayla listeler:
+
+```json
+[{"id": "018f…", "revision": 2, "url_patterns": ["/pricing"], "delay_seconds": 20, "text": "Planlarla ilgili sorunuz mu var?"}]
+```
+
+Yalnızca etkin olanlar, isteğin dilindeki metinle listelenir; yalnızca çalışma saatlerinde sunulanlar gelen kutusu
+açıkken yer alır. Hiç mesaj yoksa ve `app` kanallarında alan bulunmaz. Ne zaman gösterileceğine sayfanız karar verir:
+desenleri sayfanın yoluyla karşılaştırın ve ziyaretçinin neyi kapattığını hatırlamak için `id` ile `revision` kullanın.
+Çalışma saatlerinin başlaması ve bitmesi `inbox.updated` göndermez.
+
+Ziyaretçi yanıtladığında id'yi yeni konuşmayla birlikte gönderin (JSON ya da multipart):
+
+```json
+{"body": "Okullar için indirim var mı?", "proactive_message_id": "018f…"}
+```
+
+Konuşma, ziyaretçinin yanıtladığı metni taşıyan bir `system` mesajıyla (`direction: "out"`) başlar, ardından
+ziyaretçinin kendi mesajı gelir; ikisi için de `message.created` gönderilir. Bu metin e-postayla gönderilmez ve yanıt
+sayılmaz. Üyeler, proaktif mesaj silinene kadar konuşmada `proactive_message_id` alanını okur; metin kalır. Oturumun
+kanalındaki etkin bir mesajı göstermeyen bir id atılır ve konuşma onsuz başlar.
 
 Tarayıcı dışında bir `app` kanalının anahtarını kullanın; `chat` kanalları yalnızca izin verilen
 origin'leri kabul eder. React hook'ları `useyuva/react` içinde; tüm seçenekler

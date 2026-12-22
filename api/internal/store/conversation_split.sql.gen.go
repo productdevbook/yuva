@@ -114,7 +114,7 @@ UPDATE conversations c SET split_from_id = s.id, split_at = $1::timestamptz, las
     continuity_through = s.continuity_through, continuity_sent_at = s.continuity_sent_at, push_through = s.push_through, push_sent_at = s.push_sent_at
 FROM conversations s
 WHERE c.workspace_id = $4 AND c.id = $5 AND s.workspace_id = $4 AND s.id = $6
-RETURNING c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, c.automatic, c.number, c.snoozed_by_member_id, c.snooze_returned_at, c.latest_page_url, c.latest_page_title, c.latest_page_at, c.split_from_id, c.split_at
+RETURNING c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, c.automatic, c.number, c.snoozed_by_member_id, c.snooze_returned_at, c.latest_page_url, c.latest_page_title, c.latest_page_at, c.split_from_id, c.split_at, c.proactive_message_id
 `
 
 type FillSplitConversationParams struct {
@@ -199,6 +199,7 @@ func (q *Queries) FillSplitConversation(ctx context.Context, arg FillSplitConver
 		&i.LatestPageAt,
 		&i.SplitFromID,
 		&i.SplitAt,
+		&i.ProactiveMessageID,
 	)
 	return i, err
 }
@@ -220,7 +221,7 @@ func (q *Queries) GetSplitSubject(ctx context.Context, arg GetSplitSubjectParams
 }
 
 const listSplitMessages = `-- name: ListSplitMessages :many
-SELECT id, kind, direction, created_at FROM messages
+SELECT id, kind, direction, author_type, created_at FROM messages
 WHERE workspace_id = $1 AND conversation_id = $2 AND kind IN ('message', 'note', 'forward') AND NOT draft
 ORDER BY created_at, id
 `
@@ -231,10 +232,11 @@ type ListSplitMessagesParams struct {
 }
 
 type ListSplitMessagesRow struct {
-	ID        uuid.UUID
-	Kind      string
-	Direction *string
-	CreatedAt time.Time
+	ID         uuid.UUID
+	Kind       string
+	Direction  *string
+	AuthorType string
+	CreatedAt  time.Time
 }
 
 // The messages, notes and forwards of a conversation that a split may move, oldest first.
@@ -251,6 +253,7 @@ func (q *Queries) ListSplitMessages(ctx context.Context, arg ListSplitMessagesPa
 			&i.ID,
 			&i.Kind,
 			&i.Direction,
+			&i.AuthorType,
 			&i.CreatedAt,
 		); err != nil {
 			return nil, err
@@ -268,7 +271,7 @@ UPDATE conversations c SET split_at = $1::timestamptz, updated_at = $1::timestam
     last_message_at = (SELECT max(m.created_at) FROM messages m
                        WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.kind = 'message' AND NOT m.draft)
 WHERE c.workspace_id = $2 AND c.id = $3
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id
 `
 
 type MarkConversationSplitParams struct {
@@ -341,6 +344,7 @@ func (q *Queries) MarkConversationSplit(ctx context.Context, arg MarkConversatio
 		&i.LatestPageAt,
 		&i.SplitFromID,
 		&i.SplitAt,
+		&i.ProactiveMessageID,
 	)
 	return i, err
 }
