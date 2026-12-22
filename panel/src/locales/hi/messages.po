@@ -6818,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "एक विश्लेषण एक्सपोर्ट बनाया"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "एक संपर्क के डेटा का एक्सपोर्ट बनाया"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "बनाने वाले"
@@ -6837,10 +6833,6 @@ msgstr "API कुंजी {name} बनाई"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "ऑटोमेशन नियम {name} बनाया"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "संपर्क टैग {name} बनाया"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7457,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "ऑटोमेशन नियम {name} हटाया"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "संपर्क टैग {name} हटाया"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "इनबॉक्स {name} हटाया"
 
@@ -7833,10 +7821,6 @@ msgstr "मूल ई-मेल डाउनलोड करें (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "छोड़ी गई पंक्तियाँ डाउनलोड करें"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "एक संपर्क के डेटा का एक्सपोर्ट डाउनलोड किया"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

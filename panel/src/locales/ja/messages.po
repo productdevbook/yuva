@@ -6818,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "分析のエクスポートを作成しました"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "連絡先のデータのエクスポートを作成しました"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "作成者"
@@ -6837,10 +6833,6 @@ msgstr "API キー {name} を作成しました"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "オートメーションルール {name} を作成しました"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "連絡先のタグ「{name}」を作成しました"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7457,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "オートメーションルール {name} を削除しました"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "連絡先のタグ「{name}」を削除しました"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "受信トレイ {name} を削除しました"
 
@@ -7833,10 +7821,6 @@ msgstr "元のメール(.eml)をダウンロード"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "除外した行をダウンロード"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "連絡先のデータのエクスポートをダウンロードしました"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

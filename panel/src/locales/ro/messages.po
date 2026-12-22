@@ -6818,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "A creat un export de analiză"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "A creat un export al datelor unui contact"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Creat de"
@@ -6837,10 +6833,6 @@ msgstr "A creat cheia API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "A creat regula de automatizare {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "A creat tagul de contacte {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7457,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "A șters regula de automatizare {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "A șters tagul de contacte {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "A șters căsuța de intrare {name}"
 
@@ -7833,10 +7821,6 @@ msgstr "Descarcă e-mailul original (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Descarcă rândurile omise"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "A descărcat un export al datelor unui contact"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

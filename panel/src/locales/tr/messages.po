@@ -6818,10 +6818,6 @@ msgstr "{key} oluşturuldu"
 msgid "Created an analytics export"
 msgstr "Bir analiz dışa aktarması oluşturdu"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Bir kişinin verilerinin dışa aktarmasını oluşturdu"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Oluşturan"
@@ -6837,10 +6833,6 @@ msgstr "{name} API anahtarını oluşturdu"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "{name} otomasyon kuralını oluşturdu"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "{name} kişi etiketini oluşturdu"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7457,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "{name} otomasyon kuralını sildi"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "{name} kişi etiketini sildi"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "{name} gelen kutusunu sildi"
 
@@ -7833,10 +7821,6 @@ msgstr "Özgün e-postayı indir (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Dışarıda kalan satırları indir"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Bir kişinin verilerinin dışa aktarmasını indirdi"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

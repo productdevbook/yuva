@@ -6818,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "สร้างการส่งออกข้อมูลวิเคราะห์"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "สร้างการส่งออกข้อมูลของรายชื่อติดต่อ"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "สร้างโดย"
@@ -6837,10 +6833,6 @@ msgstr "สร้างคีย์ API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "สร้างกฎระบบอัตโนมัติ {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "สร้างแท็กรายชื่อติดต่อ {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7457,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "ลบกฎระบบอัตโนมัติ {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "ลบแท็กรายชื่อติดต่อ {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "ลบกล่องจดหมาย {name}"
 
@@ -7833,10 +7821,6 @@ msgstr "ดาวน์โหลดอีเมลต้นฉบับ (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "ดาวน์โหลดแถวที่ข้ามไป"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ดาวน์โหลดการส่งออกข้อมูลของรายชื่อติดต่อ"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

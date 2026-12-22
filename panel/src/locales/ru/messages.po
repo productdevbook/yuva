@@ -6818,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Создал(а) выгрузку аналитики"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Создал(а) выгрузку данных контакта"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Создал(а)"
@@ -6837,10 +6833,6 @@ msgstr "Создал(а) API-ключ {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Создал(а) правило автоматизации {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Создал(а) тег контактов {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7457,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Удалил(а) правило автоматизации {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Удалил(а) тег контактов {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Удалил(а) ящик {name}"
 
@@ -7833,10 +7821,6 @@ msgstr "Скачать исходное письмо (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Скачать пропущенные строки"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Скачал(а) выгрузку данных контакта"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
