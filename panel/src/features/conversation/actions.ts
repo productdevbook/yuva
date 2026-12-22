@@ -81,7 +81,8 @@ export function useConversationActions(
     req: SendRequest,
     clientId = newId(),
     onSent?: () => void,
-    change?: ConversationUpdate
+    change?: ConversationUpdate,
+    leaving = false
   ): Promise<Message> => {
     const {
       files,
@@ -97,6 +98,8 @@ export function useConversationActions(
       bcc,
       signature,
       fromAddress,
+      draftFrom,
+      draftTo,
       draft,
       sendAt,
       design,
@@ -131,9 +134,23 @@ export function useConversationActions(
         )
       sent = await unwrap(api.POST("/v1/messages/{messageId}/send", { ...path, body: sending }))
     } else if (outgoing) {
-      sent = await unwrap(
-        api.POST("/v1/messages/{messageId}/send", { params: { path: { messageId: outgoing } }, body: sending })
-      )
+      const path = { params: { path: { messageId: outgoing } } }
+      // A closing page answers no request, so a send behind this save would never start.
+      if (!leaving)
+        await unwrap(
+          api.PATCH("/v1/messages/{messageId}", {
+            ...path,
+            body: {
+              body: body.trim(),
+              format,
+              from_address: draftFrom || null,
+              to: draftTo ? [draftTo] : [],
+              ai_draft_id: aiDraftOf(source) ?? null,
+              ...designPatch(design),
+            },
+          })
+        )
+      sent = await unwrap(api.POST("/v1/messages/{messageId}/send", { ...path, body: sending }))
     } else {
       sent = await postMessage(c.id, {
         kind: "message",
@@ -268,8 +285,8 @@ export function useConversationActions(
       const drop = () => dropPending(place, key)
       let delivered: Promise<Message | undefined> = Promise.resolve(undefined)
       addPending(place, entry)
-      hold(key, () => {
-        delivered = deliver(req, clientId, drop).then(
+      hold(key, (leaving) => {
+        delivered = deliver(req, clientId, drop, undefined, leaving).then(
           (sent) => {
             const change = { ...take(req), ...(!settled && c.status !== status ? { status } : {}) }
             if (!scheduled && Object.keys(change).length > 0) patch(change).catch(failed)

@@ -157,16 +157,18 @@ export function inLine(key: string, run: () => Promise<unknown>) {
 }
 
 const outbox = new Map<string, ReturnType<typeof setTimeout>>()
-const runners = new Map<string, () => Promise<unknown>>()
+type Runner = (leaving: boolean) => Promise<unknown>
 
-export function hold(key: string, run: () => Promise<unknown>) {
+const runners = new Map<string, Runner>()
+
+export function hold(key: string, run: Runner) {
   runners.set(key, run)
   outbox.set(
     key,
     setTimeout(() => {
       outbox.delete(key)
       runners.delete(key)
-      void track(run())
+      void track(run(false))
     }, UNDO_MS)
   )
 }
@@ -180,11 +182,11 @@ export function cancel(key: string) {
   return true
 }
 
-function flushOutbox() {
+function flushOutbox(leaving = false) {
   const waits = runners.size > 0
   for (const [key, run] of runners) {
     cancel(key)
-    void track(run())
+    void track(run(leaving))
   }
   return waits
 }
@@ -197,7 +199,7 @@ export function prepare(send: Promise<void>) {
 }
 
 memberStore({
-  flush: flushOutbox,
+  flush: () => flushOutbox(),
   clear: () => {
     outbox.forEach((timer) => clearTimeout(timer))
     for (const kept of [outbox, runners, lines, pending, failures]) kept.clear()
@@ -206,7 +208,7 @@ memberStore({
 
 window.addEventListener("beforeunload", (e) => {
   if (outbox.size === 0 && preparing.size === 0) return
-  flushOutbox()
+  flushOutbox(true)
   e.preventDefault()
 })
 

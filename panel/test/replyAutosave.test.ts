@@ -99,6 +99,7 @@ function client(own: object[], items: object[] = [aiDraft, question]) {
   set(["messages", id], { pages: [{ items }], pageParams: [undefined] })
   set(["drafts", "conversation", id], { items: own.map((draft) => ({ draft })) })
   set(["signatures"], [])
+  set(["ai-runs", id], [{ id: "run_1", conversation_id: id, reply_message_id: "ms_7", outcome: "answer", sources: [] }])
   return qc
 }
 
@@ -148,13 +149,13 @@ async function mounted(
   qc.setQueryData(["ws", ws, "contact-presence", "ct_1"], { contact_id: "ct_1", online })
   const seen: { reply?: Reply; signOut?: () => Promise<void>; drafts?: ReturnType<typeof useDraftActions> } = {}
   let thread = suggestion
-  let after: object[] = []
+  let after: { id: string }[] = []
+  let runs: object[] = [{ id: "run_1", reply_message_id: "ms_2" }]
   const current = {
     c,
     contact,
     channel: { ...channel, kind },
     actions: { chat: false, send: (req: SendRequest) => void sent.push(req) },
-    ai: {},
   }
   function Composer() {
     const signOut = useSignOut()
@@ -176,7 +177,7 @@ async function mounted(
   }
   const Bar = () => {
     const actions = useConversationActions(c as never, "Eva")
-    const value = (real ? { ...current, actions } : current) as never
+    const value = { ...current, ai: { runs }, ...(real ? { actions } : {}) } as never
     return h(CurrentContext, { value }, h(Composer, { key: useDraftRevision(id) }))
   }
   const root = createRoot({
@@ -207,9 +208,10 @@ async function mounted(
       seen.reply!.accept(aiDraft as unknown as Message)
       await until(() => seen.reply!.fields.source !== undefined)
     },
-    withdraw: async (...replies: object[]) => {
+    withdraw: async (...replies: { id: string }[]) => {
       thread = undefined
       after = replies
+      runs = [{ id: "run_1", reply_message_id: replies[0]?.id }]
       await render()
       await Bun.sleep(50)
     },
@@ -442,13 +444,70 @@ test("a mail written from an AI draft goes in one step from the member's own dra
     composer.reply.send(false)
     await settleMemberData()
     assert.deepEqual(
-      composer.calls.slice(0, 2).map((x) => [x.method, x.path, x.body?.body, x.body?.ai_draft_id]),
+      composer.calls.slice(0, 3).map((x) => [x.method, x.path, x.body?.body, x.body?.ai_draft_id]),
       [
         ["POST", `/v1/conversations/${id}/messages`, "Five days. Sorry.", "ms_2"],
+        ["PATCH", "/v1/messages/ms_9", "Five days. Sorry.", "ms_2"],
         ["POST", "/v1/messages/ms_9/send", undefined, undefined],
       ]
     )
     assert.ok(!composer.calls.some((x) => x.path.includes("ms_2") || x.method === "DELETE"))
+  } finally {
+    await composer.unmount()
+  }
+})
+
+test("a saved draft goes with the text of this screen, not of another device", { timeout: 30_000 }, async () => {
+  const composer = await mounted([{ ...ownDraft, body: "Hi Eva,", ai_draft_id: "ms_2" }], aiDraft, "mb_1", {
+    real: true,
+  })
+  try {
+    await until(() => savedDraftId(place) === "ms_9" && composer.reply.saveState !== "waiting")
+    assert.deepEqual(composer.calls, [])
+    composer.reply.send(false)
+    await until(() => composer.reply.fields.body === "")
+    await settleMemberData()
+    assert.deepEqual(
+      composer.calls.slice(0, 2).map((x) => [x.method, x.path, x.body]),
+      [
+        [
+          "PATCH",
+          "/v1/messages/ms_9",
+          {
+            body: "Hi Eva,",
+            format: "markdown",
+            from_address: null,
+            to: [],
+            ai_draft_id: "ms_2",
+            design_id: null,
+            design_locale: null,
+          },
+        ],
+        ["POST", "/v1/messages/ms_9/send", { to: ["eva@example.com"] }],
+      ]
+    )
+  } finally {
+    await composer.unmount()
+  }
+})
+
+test("a late answer about one AI draft leaves the link to the next one", { timeout: 30_000 }, async () => {
+  const composer = await mounted()
+  try {
+    composer.server.delay = 300
+    composer.server.refuse = (body) => (body.ai_draft_id === "ms_2" ? "ai_draft_gone" : "")
+    await composer.accept()
+    await until(() => composer.calls.length > 0)
+    const next = { ...aiDraft, id: "ms_5", body: "Three days." }
+    await composer.withdraw(next)
+    composer.reply.accept(next as unknown as Message)
+    await until(() => composer.reply.fields.source?.id === "ms_5")
+    await until(() => composer.calls.at(-1)?.body?.ai_draft_id === "ms_5" && composer.reply.saveState === "saved")
+    assert.equal(composer.reply.fields.source?.id, "ms_5")
+    assert.equal(composer.reply.fields.body, "Three days.")
+    assert.equal(composer.reply.error, undefined)
+    assert.equal(composer.calls.at(-1)?.body?.body, "Three days.")
+    assert.equal(composer.calls.at(-1)?.body?.ai_draft_id, "ms_5")
   } finally {
     await composer.unmount()
   }
@@ -462,7 +521,7 @@ test(
     try {
       await composer.accept()
       await until(() => composer.reply.saveState === "saved")
-      composer.server.refuse = refused("ai_draft_sent")
+      composer.server.refuse = (_, path) => (path.endsWith("/send") ? "ai_draft_sent" : "")
       composer.reply.send(false)
       await until(() => composer.reply.fields.body === "")
       await settleMemberData()
@@ -480,7 +539,9 @@ test(
           .filter((x) => x.path.startsWith("/v1/messages/"))
           .map((x) => [x.method, x.path, x.body?.ai_draft_id]),
         [
+          ["PATCH", "/v1/messages/ms_9", "ms_2"],
           ["POST", "/v1/messages/ms_9/send", undefined],
+          ["PATCH", "/v1/messages/ms_9", null],
           ["PATCH", "/v1/messages/ms_9", null],
           ["POST", "/v1/messages/ms_9/send", undefined],
         ]
@@ -531,22 +592,31 @@ for (const kind of ["chat", "app"])
 
 test("the reply box tells who answered from the AI draft", async () => {
   writeDraft(place, { ...nothingTyped, body: "Ten days." })
-  setFailure(place, { error: new ApiError(409, { code: "ai_draft_sent" } as never), designed: false, source })
+  const failed = { error: new ApiError(409, { code: "ai_draft_sent" } as never), designed: false }
+  setFailure(place, { ...failed, source: { ...source, run: "run_1" } })
   const html = await page([], [usedByBea, question])
   assert.match(html, /Bea already sent a reply from this AI draft\. Your text is kept\./)
   assert.match(html, /Ten days\./)
-  const unknown = await page([], [question])
+  setFailure(place, { ...failed, source })
+  const unknown = await page([], [usedByBea, question])
   assert.match(unknown, /A reply from this AI draft was already sent\. Your text is kept\./)
 })
 
-test("the reply sent from an AI draft is the draft itself or the first one after it", () => {
-  const earlier = { ...usedByBea, id: "ms_0", created_at: "2026-12-01T09:00:00Z" }
-  const later = { ...usedByBea, id: "ms_8", created_at: "2026-12-01T11:00:00Z" }
-  const sent = { ...usedByBea, id: "ms_2", created_at: at }
-  const find = (...items: object[]) => replyFrom(source, items as unknown as Message[])?.id
-  assert.equal(find(earlier, usedByBea, later), "ms_7")
-  assert.equal(find(earlier, sent, later), "ms_2")
-  assert.equal(find(earlier, { ...later, ai_draft: undefined }), undefined)
+test("who answered is named only when the draft or its run shows the reply", () => {
+  const find = (items: object[], run?: string, reply?: string) =>
+    replyFrom(
+      { ...source, run },
+      items as unknown as Message[],
+      [
+        { id: "run_1", reply_message_id: reply },
+        { id: "run_2", reply_message_id: "ms_7" },
+      ] as never
+    )?.id
+  assert.equal(find([usedByBea], "run_1", "ms_7"), "ms_7")
+  assert.equal(find([usedByBea], "run_1"), undefined)
+  assert.equal(find([usedByBea]), undefined)
+  assert.equal(find([{ ...usedByBea, id: "ms_2" }, usedByBea]), "ms_2")
+  assert.equal(find([aiDraft, usedByBea], "run_1", "ms_2"), undefined)
 })
 
 test("a stored draft whose AI draft is gone can be sent again", { timeout: 30_000 }, async () => {

@@ -21,6 +21,7 @@ import { fromError, useSender } from "@/features/conversation/composer/sender"
 import { useMentions } from "@/features/conversation/composer/useMentions"
 import { readDraft, useDraftKey, writeDraft } from "@/features/conversation/drafts"
 import { aiDraftOf, isLost, isUsed, replyFrom, sourceOf, storedSource } from "@/features/conversation/ai/source"
+import { runOf } from "@/features/conversation/ai/runs"
 import { asOwn, goneDrafts, joined, withoutDrafts } from "@/features/conversation/ai/taken"
 import { useCurrent } from "@/features/conversation/current"
 import { useOwnAddress } from "@/features/conversation/ownAddress"
@@ -64,7 +65,7 @@ export function useReply({
   latest?: Message
 }) {
   const { t, i18n } = useLingui()
-  const { c, contact, channel, actions } = useCurrent()
+  const { c, contact, channel, actions, ai } = useCurrent()
   const qc = useQueryClient()
   const { workspaceId: ws, membership } = useSession()
   const me = membership.member_id
@@ -84,6 +85,8 @@ export function useReply({
   const typing = useTypingSender(c.id)
   const drafts = useDraftActions()
   const { mode, body, files, savedFiles, articles, macro, design, taken, source } = fields
+  const run = source?.ai && !source.run ? runOf(ai.runs, source.id)?.id : undefined
+  if (run) set((f) => (f.source?.id === source?.id ? { source: { ...f.source!, run } } : {}))
   const gone = goneDrafts(taken, editing || !body.trim() ? undefined : items)
   const note = mode === "note"
   const mailing = channel?.kind === "email" && !actions.chat
@@ -158,9 +161,10 @@ export function useReply({
     from: sender.kept,
     to: elsewhere,
     source: gone.some((x) => x.id === source?.id) ? "" : (aiDraftOf(source) ?? ""),
-    onLost: (lost) => {
+    onLost: (lost, id) => {
+      if (source?.id !== id) return
       setFailure(place, { error: lost, designed: false, source })
-      set(asOwn)
+      set((f) => (f.source?.id === id ? asOwn(f) : {}))
     },
   })
   const failure = useSendFailure(c.id)
@@ -209,7 +213,7 @@ export function useReply({
         set({
           ...theirs,
           body: mine.body,
-          source: storedSource(mine, items),
+          source: storedSource(mine),
         })
       setAdopting({ draft: mine, unsigned: noSignature, typed: typed && !asLeft })
     } else if (asLeft && !savedDraftId(place)) set(EMPTY)
@@ -359,7 +363,7 @@ export function useReply({
 
   const adopt = (m: Message) => {
     if (body.trim()) {
-      set((f) => ({ body: `${f.body.trimEnd()}\n\n${m.body}`, source: f.source ?? storedSource(m, items) }))
+      set((f) => ({ body: `${f.body.trimEnd()}\n\n${m.body}`, source: f.source ?? storedSource(m) }))
       drafts.discard.mutate(m)
     } else {
       adoptDraft(place, { ...draftOf(m), unsigned: false })
@@ -368,7 +372,7 @@ export function useReply({
         to: m.draft_to_address ?? "",
         body: m.body,
         design: pickOf(m),
-        source: storedSource(m, items),
+        source: storedSource(m),
       })
     }
   }
@@ -404,8 +408,8 @@ export function useReply({
       set({ to: address?.toLowerCase() === contactAddress.toLowerCase() ? "" : address })
     },
     gone,
-    goneTo: gone.length > 0 ? replyFrom(source, items) : undefined,
-    usedBy: isUsed(failed) ? replyFrom(failure?.source, items) : undefined,
+    goneTo: gone.length > 0 ? replyFrom(source, items, ai.runs) : undefined,
+    usedBy: isUsed(failed) ? replyFrom(failure?.source, items, ai.runs) : undefined,
     settleGone: (keep: boolean) =>
       set((f) => ({
         ...(keep

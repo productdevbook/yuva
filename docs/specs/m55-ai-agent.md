@@ -1100,13 +1100,14 @@ is known only to owners and admins. "Use this reply" puts the draft under what t
 untouched text of an earlier draft is replaced. In e-mail the reply box then saves its text as the member's own draft, as
 it saves anything typed: the agent's draft stays as it was, and only this member sees the edits. The saved draft names the
 agent's draft (`ai_draft_id`, 6.4), and so does a reply sent without one, as in chat and apps; the panel never finds that
-out from the text. Emptying the reply box forgets it. Sending is one request, for the member's own text. When it answers
-`ai_draft_sent` or `ai_draft_gone`, or saving does, the text stays in the reply box without the link, the line above it
-says so, with the name of the member whose reply went out, and sending again sends it as the member's own. The marks stay
-while the text is in the reply box, and a warning appears when its draft was discarded or sent meanwhile; until the
-member decides, the saved draft is kept without that text. A draft from before the customer's last message says so, and
-the reason the newer run made none stands beside it. Replies by rules do not count as answers. Sources are linked where
-they are now; one the member may not see has neither title nor link.
+out from the text. Emptying the reply box forgets it. A saved draft gets the text on the screen once more right before
+it is sent, since another device may have changed it; the send itself is one request. When it answers `ai_draft_sent` or
+`ai_draft_gone`, or saving does, the text stays in the reply box without the link, the line above it says so, with the
+name of the member whose reply went out when the run of that draft shows it, and sending again sends it as the member's
+own. The marks stay while the text is in the reply box, and a warning appears when its draft was discarded or sent
+meanwhile; until the member decides, the saved draft is kept without that text. A draft from before the customer's last
+message says so, and the reason the newer run made none stands beside it. Replies by rules do not count as answers.
+Sources are linked where they are now; one the member may not see has neither title nor link.
 
 ## 12. Tests
 

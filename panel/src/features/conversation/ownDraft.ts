@@ -149,7 +149,7 @@ export function useReplyAutosave(
     from: string
     to: string
     source: string
-    onLost: (error: unknown) => void
+    onLost: (error: unknown, source: string) => void
   }
 ) {
   const [state, setState] = useState<SaveState>("idle")
@@ -222,7 +222,7 @@ export function useReplyAutosave(
       await run(text)
     } catch (error) {
       if (!text.source || !isLost(error)) throw error
-      lost.current(error)
+      lost.current(error, text.source)
       await run({ ...text, source: "" })
     }
   }, [run, latest, allowed, lost])
