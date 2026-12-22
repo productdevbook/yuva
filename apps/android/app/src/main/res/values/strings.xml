@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Yuva</string>
+    <string name="welcome_title">Sign in to Yuva</string>
+    <string name="welcome_text">Answer your team’s conversations. Choose where your workspace is.</string>
+    <string name="server_own">Your own server</string>
+    <string name="server_address">Server address</string>
+    <string name="server_address_hint">The address you open Yuva at in a browser.</string>
+    <string name="use_this_address">Use this address</string>
+    <string name="action_continue">Continue</string>
+    <string name="signing_in">Signing in</string>
+    <string name="error_not_an_address">Enter an address such as support.example.com.</string>
+    <string name="error_not_secure">Use an address that starts with https://.</string>
+    <string name="error_unreachable">Unable to reach %1$s. Check the address and your connection.</string>
+    <string name="error_not_yuva">%1$s is not a Yuva server.</string>
+    <string name="error_apps_not_accepted">This server does not accept the Yuva app. Ask its administrator to update Yuva or to turn member apps on.</string>
+    <string name="error_other_address">Use the address %1$s.</string>
+    <string name="error_denied">The sign-in was denied on the server’s page.</string>
+    <string name="error_no_browser">Install a browser to sign in.</string>
+    <string name="error_failed">The sign-in did not finish. Try again.</string>
+    <string name="unable_to_sign_in">Unable to sign in</string>
+    <string name="workspaces">Workspaces</string>
+    <string name="add_workspace">Add workspace</string>
+    <string name="add_server">Add server</string>
+    <string name="choose_workspace">Choose a workspace</string>
+    <string name="unread">Unread</string>
+    <string name="status_signed_out">Signed out</string>
+    <string name="status_not_updated">Not updated</string>
+    <string name="signed_in_as">Signed in as</string>
+    <string name="name">Name</string>
+    <string name="email">Email</string>
+    <string name="role">Role</string>
+    <string name="role_owner">Owner</string>
+    <string name="role_admin">Admin</string>
+    <string name="role_agent">Agent</string>
+    <string name="offline_updated">Offline. Last updated %1$s.</string>
+    <string name="failed_updated">Unable to update. Last updated %1$s.</string>
+    <string name="detail_updated">%1$s Last updated %2$s.</string>
+    <string name="signed_out_title">You were signed out</string>
+    <string name="signed_out_text">Sign in again to keep working in %1$s.</string>
+    <string name="sso_title">Single sign-on required</string>
+    <string name="sso_text">%1$s asks its members to sign in with their company account.</string>
+    <string name="refused_title">App not accepted</string>
+    <string name="refused_text">%1$s does not accept the Yuva app at the moment.</string>
+    <string name="sign_in">Sign in</string>
+    <string name="try_again">Try again</string>
+    <string name="remove_from_device">Remove from this device</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sign_out_title">Sign out?</string>
+    <string name="sign_out_text">This device is signed out of %1$s. Other devices stay signed in.</string>
+    <string name="removed_title">Removed from workspace</string>
+    <string name="removed_text">You are no longer a member of %1$s.</string>
+    <string name="more_options">More options</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="back">Back</string>
+</resources>
