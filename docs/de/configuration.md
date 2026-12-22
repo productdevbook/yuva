@@ -266,6 +266,8 @@ Die Befehle laufen wie unter [Operator-Befehle](operations.md#operator-befehle):
 | `YUVA_AI_STUB` | `false` | Ersetzt Claude und OpenAI durch eingebaute feste Antworten, um den KI-Agenten ohne Schlüssel und Kosten auszuprobieren. Nur für Entwicklung und CI; zusammen mit `YUVA_SIGNUP=open` startet der Server nicht. |
 | `YUVA_AI_MAX_DOCUMENTS` | `50` bei `YUVA_SIGNUP=open`, sonst `200` | Höchstzahl der Texte und Dateien, die ein Posteingang neben dem Hilfecenter für seinen KI-Agenten haben kann. Darüber antwortet das Hinzufügen mit `422 hosted_limit`. |
 
+Einrichtung im Panel: [KI-Agent](ai-agent.md).
+
 ## Slack
 
 | Variable | Standard | Bedeutung |

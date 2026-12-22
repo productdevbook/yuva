@@ -2560,6 +2560,10 @@ msgstr "kunci laluan"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF boleh mempunyai paling banyak 100 halaman."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Satu tag orang dalam peraturan ini telah dipadam. Sehingga anda membuang tag atau peraturan itu, penerima tidak disimpan dan ini tidak boleh dihantar, disambung semula atau disimpan sebagai khalayak."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Pilih sekurang-kurangnya satu kebenaran."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Pilih setiap kebenaran sendiri."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Pilih “Sunting”, ubah atau buang peraturan itu, kemudian sambung semula."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Ia hanya boleh menulis draf. Seorang ahli menyemak dan menghantarnya; ru
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Ia hanya boleh menulis draf. Anda atau pasukan anda menyemak dan menghantarnya."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "Buang syarat"
 msgid "Remove condition {n}"
 msgstr "Alih keluar syarat {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Buang tag yang telah dipadam"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Alih keluar domain"
@@ -19268,6 +19280,8 @@ msgstr "Bergilir-gilir"
 msgid "Row actions"
 msgstr "Tindakan baris"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "Penerima ditentukan pada waktu itu; anda boleh kembali ke draf sehingga 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Penerima diambil apabila penghantaran bermula: orang yang melanggan kemudian tidak mendapatnya, dan sesiapa yang menyahlanggan sebelum melnya keluar dilangkau. Anda boleh menjeda atau membatalkan semasa ia menghantar."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Penerima tidak boleh lagi diubah di sini. Gandakan siaran ini, ubah peraturan dalam salinan, kemudian batalkan yang ini."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

@@ -22,6 +22,8 @@ Open Reports › Trends. Pick a period (a preset of up to 12 months, or custom d
 | `sla` | Targets met and breached, for `first_reply`, `next_reply` and `resolution`. |
 | `ratings` | `good` and `bad`, counted on the day the customer rated. Feedback is never rated. |
 
+The [AI agent](ai-agent.md) has its own report, Reports › AI agent; its answers do not count here.
+
 Replies that bots, [automation rules](automation.md) and automatic replies send are never counted, neither
 as replies nor as a first reply. Trashed conversations and imported history are left out. A median or p90
 with nothing to measure is absent.

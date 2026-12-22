@@ -2560,6 +2560,10 @@ msgstr "un passkey"
 msgid "A PDF can have at most 100 pages."
 msgstr "Un PDF poate avea cel mult 100 de pagini."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "O etichetă de persoane din această regulă a fost ștearsă. Până când eliminați eticheta sau regula, destinatarii nu se salvează, iar mesajul nu poate fi trimis, reluat sau salvat ca audiență."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Alege cel puțin o permisiune."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Alege fiecare permisiune singur."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Alegeți „Editează”, schimbați sau eliminați regula, apoi reluați."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Poate scrie doar ciorne. Un membru le verifică și le trimite; acest sp
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Poate scrie doar ciorne. Tu sau echipa ta le verificați și le trimiteți."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "Elimină condiția"
 msgid "Remove condition {n}"
 msgstr "Elimină condiția {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Elimină etichetele șterse"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Elimină domeniul"
@@ -19268,6 +19280,8 @@ msgstr "Pe rând"
 msgid "Row actions"
 msgstr "Acțiunile rândului"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "Destinatarii se stabilesc atunci; poți reveni la ciornă până începe
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Destinatarii sunt aleși când începe trimiterea: cei care se abonează mai târziu nu îl primesc, iar oricine se dezabonează înainte să plece e-mailul lui este omis. Poți pune pe pauză sau anula cât timp se trimite."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Destinatarii nu mai pot fi schimbați aici. Duplicați acest mesaj în masă, schimbați regula în copie, apoi anulați-l pe acesta."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

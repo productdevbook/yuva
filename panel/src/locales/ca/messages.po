@@ -2560,6 +2560,10 @@ msgstr "una clau d’accés"
 msgid "A PDF can have at most 100 pages."
 msgstr "Un PDF pot tenir com a màxim 100 pàgines."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "S'ha suprimit una etiqueta de persones d'aquesta regla. Fins que no traieu l'etiqueta o la regla, els destinataris no es desen i això no es pot enviar, reprendre ni desar com a audiència."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Tria almenys un permís."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Tria cada permís tu mateix."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Trieu «Edita», canvieu o traieu la regla i després repreneu."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Només pot escriure esborranys. Un membre els revisa i els envia; aquest
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Només pot escriure esborranys. Tu o el teu equip els reviseu i envieu."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "Treu la condició"
 msgid "Remove condition {n}"
 msgstr "Elimina la condició {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Treu les etiquetes suprimides"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Treu el domini"
@@ -19268,6 +19280,8 @@ msgstr "Per torns"
 msgid "Row actions"
 msgstr "Accions de la fila"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "Els destinataris es prenen llavors; pots tornar a l’esborrany fins que
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Els destinataris es fixen quan comença l'enviament: les persones que es subscriguin més tard no el reben, i qui es doni de baixa abans que surti el seu correu s'omet. Pots posar en pausa o cancel·lar mentre s'envia."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Els destinataris ja no es poden canviar aquí. Dupliqueu aquest enviament, canvieu la regla a la còpia i després cancel·leu aquest."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

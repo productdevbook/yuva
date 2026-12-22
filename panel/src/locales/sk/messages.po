@@ -2560,6 +2560,10 @@ msgstr "prístupový kľúč"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF môže mať najviac 100 strán."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Štítok osôb v tomto pravidle bol odstránený. Kým štítok alebo pravidlo neodoberiete, príjemcovia sa neukladajú a nedá sa to odoslať, pokračovať v odosielaní ani to uložiť ako publikum."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Vyberte aspoň jedno oprávnenie."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Každé oprávnenie vyberte sami."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Zvoľte „Upraviť“, zmeňte alebo odoberte pravidlo a potom pokračujte v odosielaní."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Môže písať len koncepty. Člen ich skontroluje a odošle; tento prac
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Môže písať len koncepty. Vy alebo váš tím ich skontrolujete a odošlete."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "Odstrániť podmienku"
 msgid "Remove condition {n}"
 msgstr "Odstrániť podmienku {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Odobrať odstránené štítky"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Odstrániť doménu"
@@ -19268,6 +19280,8 @@ msgstr "Striedavo"
 msgid "Row actions"
 msgstr "Akcie riadku"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "Príjemcovia sa určia vtedy; do spustenia sa môžete vrátiť k návrh
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Príjemcovia sa určia pri začatí odosielania: tí, ktorí sa prihlásia neskôr, ju nedostanú, a kto sa odhlási, kým jeho správa odíde, je preskočený. Počas odosielania môžete pozastaviť alebo zrušiť."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Príjemcov tu už nemožno zmeniť. Duplikujte túto hromadnú správu, v kópii zmeňte pravidlo a potom túto zrušte."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

@@ -2,6 +2,7 @@ import Foundation
 
 protocol Transport: Sendable {
     func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse)
+    func connect(_ request: URLRequest) async throws -> any Socket
 }
 
 final class URLSessionTransport: NSObject, Transport, URLSessionTaskDelegate {
@@ -19,6 +20,8 @@ final class URLSessionTransport: NSObject, Transport, URLSessionTaskDelegate {
         guard let response = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
         return (data, response)
     }
+
+    func connect(_ request: URLRequest) async throws -> any Socket { try await WebSocket.open(request) }
 
     // A request that carries a token or a code is never sent on to another address.
     func urlSession(

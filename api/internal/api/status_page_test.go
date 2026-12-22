@@ -122,6 +122,15 @@ func TestStatusPageLanguageParam(t *testing.T) {
 		!strings.Contains(de, `<option value="de" lang="de" selected>Deutsch</option>`) {
 		t.Fatalf("?lang=de: %s", de)
 	}
+	ar := string(publicStatus(t, h, "/status/"+st.slug+"?lang=ar").raw)
+	for _, want := range []string{`<code dir="ltr">`, `<a class="mono accent" dir="ltr" href=`, `/badge.svg?lang=ar"><img src=`} {
+		if !strings.Contains(ar, want) {
+			t.Fatalf("?lang=ar lacks %s: %s", want, ar)
+		}
+	}
+	if badge := string(publicStatus(t, h, "/status/"+st.slug+"/badge.svg?lang=ar").raw); !strings.Contains(badge, ">الحالة</text>") {
+		t.Fatalf("?lang=ar badge: %s", badge)
+	}
 	if tr := string(publicStatus(t, h, "/status/"+st.slug+"/history?lang=tr-TR").raw); !strings.Contains(tr, "Tüm olaylar ve bakımlar.") {
 		t.Fatalf("?lang=tr-TR on the history: %s", tr)
 	}

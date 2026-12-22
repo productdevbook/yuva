@@ -2560,6 +2560,10 @@ msgstr "એક પાસકી"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF માં વધુમાં વધુ 100 પાનાં હોઈ શકે."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "આ નિયમમાંનો વ્યક્તિનો એક ટૅગ કાઢી નાખવામાં આવ્યો છે. તમે ટૅગ કે નિયમ દૂર ન કરો ત્યાં સુધી પ્રાપ્તકર્તાઓ સચવાતા નથી અને આને મોકલી, ફરી ચાલુ કરી કે પ્રેક્ષકો તરીકે સાચવી શકાતું નથી."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "ઓછામાં ઓછી એક પરવાનગી પસંદ �
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "દરેક પરવાનગી જાતે પસંદ કરો."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "“સંપાદિત કરો” પસંદ કરો, નિયમ બદલો કે દૂર કરો, પછી ફરી ચાલુ કરો."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "તે ફક્ત ડ્રાફ્ટ લખી શકે છે. �
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "તે ફક્ત ડ્રાફ્ટ લખી શકે છે. તમે અથવા તમારી ટીમ તેમની સમીક્ષા કરીને મોકલે છે."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "શરત દૂર કરો"
 msgid "Remove condition {n}"
 msgstr "શરત {n} દૂર કરો"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "કાઢી નાખેલા ટૅગ દૂર કરો"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "ડોમેન દૂર કરો"
@@ -19268,6 +19280,8 @@ msgstr "વારાફરતી"
 msgid "Row actions"
 msgstr "પંક્તિની ક્રિયાઓ"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "પ્રાપ્તકર્તાઓ ત્યારે નક્ક�
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "મોકલવાનું શરૂ થાય ત્યારે પ્રાપ્તકર્તાઓ લેવાય છે: જે લોકો પછી સબ્સ્ક્રાઇબ કરે તેમને મળતો નથી, અને જેમનો મેઇલ જાય તે પહેલાં અનસબ્સ્ક્રાઇબ કરે તેમને છોડી દેવાય છે. તે મોકલાતું હોય ત્યારે તમે થોભાવી કે રદ કરી શકો છો."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "અહીં હવે પ્રાપ્તકર્તાઓ બદલી શકાતા નથી. આ બ્રૉડકાસ્ટની નકલ બનાવો, નકલમાં નિયમ બદલો, પછી આને રદ કરો."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
