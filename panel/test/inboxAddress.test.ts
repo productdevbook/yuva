@@ -97,6 +97,14 @@ test("a searched number outside the list's filters is offered to open, also afte
   assert.match(html, /href="\/inbox\/cv_9\?[^"]*q=%231234/)
 })
 
+test("results wait until the number typed is the one looked up", async () => {
+  const { awaitsNumber } = await import("@/features/inbox/number")
+  assert.equal(awaitsNumber("#1234", ""), true)
+  assert.equal(awaitsNumber("#1234", "#123"), true)
+  assert.equal(awaitsNumber(" #1234 ", "#1234"), false)
+  assert.equal(awaitsNumber("refund", ""), false)
+})
+
 test("only # and digits are a number", async () => {
   const { searchedNumber } = await import("@/features/inbox/number")
   assert.equal(searchedNumber(" #1234 "), "1234")

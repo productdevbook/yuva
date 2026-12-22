@@ -11,7 +11,7 @@ import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandItem, Comman
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { useContactSearch } from "@/features/contact/queries"
 import { useInboxLink } from "@/features/inbox/address"
-import { searchedNumber, useNumberLookup } from "@/features/inbox/number"
+import { awaitsNumber, searchedNumber, useNumberLookup } from "@/features/inbox/number"
 import { useConversations } from "@/features/inbox/queries"
 import { useSettingsAreas } from "@/features/settings/pages"
 import { useDebounced } from "@/hooks/use-debounced"
@@ -181,7 +181,7 @@ function useGroups(q: string, onKeys: () => void): Group[] {
 function NoNumber({ text, q }: { text: string; q: string }) {
   const errorText = useErrorText()
   const { number, lookup } = useNumberLookup(q)
-  if (text !== q || lookup.isFetching) return <Trans>Searching…</Trans>
+  if (awaitsNumber(text, q) || lookup.isFetching) return <Trans>Searching…</Trans>
   if (lookup.error) return errorText(lookup.error)
   return <Trans>No conversation #{number}</Trans>
 }
@@ -196,7 +196,9 @@ export function CommandMenu({ onClose, onKeys }: { onClose: () => void; onKeys: 
   const groups = useGroups(q, onKeys)
   const words = foldText(text.trim()).split(/\s+/)
   const matches = (e: Entry, title: string) =>
-    e.found || words.every((w) => foldText(`${e.label} ${title}`).includes(w))
+    searchedNumber(text)
+      ? !!e.found && !awaitsNumber(text, q)
+      : e.found || words.every((w) => foldText(`${e.label} ${title}`).includes(w))
   const found = groups.map((g) => ({ ...g, entries: g.entries.filter((e) => matches(e, g.title)) }))
   const count = (s: Scope) =>
     found.filter((g) => s === "all" || g.scope === s).reduce((n, g) => n + g.entries.length, 0)
