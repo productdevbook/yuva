@@ -2560,6 +2560,10 @@ msgstr "พาสคีย์"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF มีได้ไม่เกิน 100 หน้า"
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "แท็กบุคคลในกฎนี้ถูกลบแล้ว จนกว่าคุณจะนำแท็กหรือกฎออก ระบบจะไม่บันทึกผู้รับ และจะส่ง ดำเนินการต่อ หรือบันทึกเป็นกลุ่มผู้รับไม่ได้"
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "เลือกอย่างน้อยหนึ่งสิทธิ
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "เลือกสิทธิ์แต่ละรายการด้วยตนเอง"
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "เลือก “แก้ไข” เปลี่ยนหรือนำกฎออก แล้วดำเนินการต่อ"
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -10311,6 +10319,10 @@ msgstr "Help Scout ไม่มีสิทธิ์อ่านอย่าง�
 msgid "Helpful"
 msgstr "เป็นประโยชน์"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "ที่นี่ลูกค้าต้องให้ความยินยอมก่อน แต่ทำผ่านอีเมลไม่ได้ เอเจนต์จึงไม่ตอบอีเมลและไม่เขียนฉบับร่างให้"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "สวัสดี! ถามอะไรเราก็ได้"
@@ -11299,7 +11311,7 @@ msgstr "เขียนได้เฉพาะฉบับร่าง สม�
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "เขียนได้เฉพาะฉบับร่าง คุณหรือทีมของคุณตรวจสอบแล้วส่ง"
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -15688,6 +15700,10 @@ msgstr "บรรทัดละหนึ่งตัวเลือก ต้�
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "บรรทัดละหนึ่งรายการ เช่น application/pdf หรือ image/* เว้นว่างไว้เพื่อใช้ตามเซิร์ฟเวอร์"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "แต่ละคนจะได้รับอีเมลอัตโนมัติไม่เกินหนึ่งฉบับต่อชั่วโมง และทุกฉบับระบุว่า AI เป็นผู้เขียน"
+
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
 msgstr "ผลิตภัณฑ์เดียว"
@@ -18378,6 +18394,10 @@ msgstr "เอาเงื่อนไขออก"
 msgid "Remove condition {n}"
 msgstr "นำเงื่อนไข {n} ออก"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "นำแท็กที่ถูกลบออก"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "ลบโดเมน"
@@ -19260,6 +19280,8 @@ msgstr "สลับกัน"
 msgid "Row actions"
 msgstr "การดำเนินการของแถว"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -22689,6 +22711,10 @@ msgstr "ที่อยู่ที่ลูกค้าของคุณเข
 msgid "The addresses {first} can choose in the From field."
 msgstr "ที่อยู่ที่ {first} เลือกได้ในช่องจาก"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "เอเจนต์จะตอบอีเมลเองเฉพาะเมื่อยืนยันตัวผู้ส่งได้และอีเมลนั้นส่งถึงที่อยู่นี้เพียงที่เดียว นอกนั้นทั้งหมดจะเป็นฉบับร่าง"
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "เอเจนต์ตอบลูกค้าจากสิ่งที่ระบุที่นี่ว่า “{told}” เท่านั้น"
@@ -23994,6 +24020,10 @@ msgstr "ผู้รับจะถูกกำหนดในตอนนั้
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "ผู้รับถูกเลือกเมื่อเริ่มส่ง: ผู้ที่สมัครรับภายหลังไม่ได้รับ และผู้ที่ยกเลิกการสมัครรับก่อนอีเมลของพวกเขาส่งออกจะถูกข้าม คุณหยุดชั่วคราวหรือยกเลิกได้ขณะส่ง"
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "ที่นี่เปลี่ยนผู้รับไม่ได้แล้ว ให้ทำสำเนาบรอดคาสต์นี้ เปลี่ยนกฎในสำเนา แล้วยกเลิกรายการนี้"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
@@ -27560,6 +27590,10 @@ msgstr "อีเมลของคุณอยู่ที่ไหนตอน
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "โฟลเดอร์ใดบ้าง และย้อนหลังไปเท่าไร"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "อีเมลที่เอเจนต์ตอบ"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

@@ -2,9 +2,9 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { Suspense, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
-import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
 import { Button } from "@/components/ui/button"
+import { ActionProblem } from "@/features/broadcasts/ActionProblem"
 import { BackToList } from "@/features/broadcasts/BackToList"
 import { Activity } from "@/features/broadcasts/Activity"
 import { ASIDE_KEYS, BroadcastAside } from "@/features/broadcasts/BroadcastAside"
@@ -147,7 +147,7 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
       }
     >
       <StatusNotice />
-      <ErrorAlert error={action.error} />
+      <ActionProblem b={b} error={action.error} />
       <SendingBanner b={b} />
       {tab === "report" && <Report b={b} />}
       {tab === "recipients" && <Recipients b={b} />}

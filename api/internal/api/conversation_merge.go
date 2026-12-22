@@ -170,6 +170,11 @@ func (s *Server) mergeInto(ctx context.Context, q *store.Queries, events *eventB
 		return err
 	}
 	ws, tid := p.workspaceID, target.ID
+	for _, c := range append([]store.Conversation{target}, from...) {
+		if err := s.greetAfterAI(ctx, q, events, c); err != nil {
+			return err
+		}
+	}
 	for _, c := range from {
 		if err := discardAIDrafts(ctx, q, events, c.ID, target, true); err != nil {
 			return err

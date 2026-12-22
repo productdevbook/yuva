@@ -60,6 +60,8 @@ oluşturulmadan önce hiçbir hedef başlatmaz.
 | `next_reply` | Bir yanıttan sonra gelen kişi mesajı. | Sonraki herkese açık yanıt. |
 | `resolution` | Konuşma oluşturulur. | İlk kapatma. |
 
+[Yapay zekâ temsilcisinin](ai-agent.md) yanıtı bir bot yanıtıdır: `first_reply` ve `next_reply` hedeflerini karşılar. Devir bildirimi sistem mesajıdır, ikisini de karşılamaz.
+
 Notlar, taslaklar ve otomatik yanıtlar hiçbir hedefi karşılamaz. Konuşmayı kapatmak, hâlâ süren bir yanıt
 hedefini sonuç üretmeden durdurur. Yeniden açılan konuşma yeni çözüm hedefi almaz; ilk kapatma geçerlidir.
 Kapatmadan sonra gelen kişi mesajı bir sonraki yanıt hedefi başlatır.

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { useRef, useState } from "react"
 
-import { audienceComplete, audienceInput, conditionValid } from "@/features/broadcasts/audience"
+import { audienceComplete, audienceInput, conditionValid, useGoneTagRules } from "@/features/broadcasts/audience"
 import { cleanTranslations, draftOf, openFields, useDraftSave, type Draft } from "@/features/broadcasts/draft"
 import { useLists } from "@/features/broadcasts/listQueries"
 import { delayMinutes, type DelayText, type TriggerDraft } from "@/features/broadcasts/trigger"
@@ -22,18 +22,24 @@ export function useDraftEditing(b: Broadcast, readOnly: boolean) {
     condition: b.trigger?.condition,
   })
 
+  const goneIn = useGoneTagRules(!readOnly && open("audience"))
+  const goneTags = goneIn(d.audience.rules)
+
   const set = (patch: Partial<Draft>, save: BroadcastUpdate = {}, delay?: number) => {
     setD((x) => ({ ...x, ...patch }))
     if (!readOnly) auto.save(save, delay)
   }
   const setWho = (basis: BroadcastBasis, audience: BroadcastAudience) => {
+    if (goneIn(audience.rules).length > 0) return set({ basis, audience })
     const chosen = audience.list_ids.length
     const complete = basis === "service" ? chosen === 0 : chosen >= 1
     const body = { audience: audienceInput(audience) }
     set({ basis, audience }, !draft ? body : complete ? { ...body, trigger: { basis } } : {})
   }
   const setAudience = (audience: BroadcastAudience) =>
-    triggered ? setWho(d.basis, audience) : set({ audience }, { audience: audienceInput(audience) })
+    triggered
+      ? setWho(d.basis, audience)
+      : set({ audience }, goneIn(audience.rules).length > 0 ? {} : { audience: audienceInput(audience) })
   const setBasis = (basis: BroadcastBasis) =>
     setWho(basis, basis === "service" ? { ...d.audience, list_ids: [] } : d.audience)
 
@@ -68,7 +74,11 @@ export function useDraftEditing(b: Broadcast, readOnly: boolean) {
   const noCondition =
     d.trigger.event === "attribute_changed" && !(d.trigger.condition && conditionValid(d.trigger.condition))
   const incomplete = !readOnly && (!audienceComplete(d.audience) || (triggered && noCondition))
-  useUnsaved(incomplete)
+  const heldBack =
+    goneTags.length > 0 &&
+    (JSON.stringify(audienceInput(d.audience)) !== JSON.stringify(audienceInput(b.audience)) ||
+      (triggered && d.basis !== b.trigger?.basis))
+  useUnsaved(incomplete || heldBack)
 
   const held =
     !draft || !triggered
@@ -92,6 +102,7 @@ export function useDraftEditing(b: Broadcast, readOnly: boolean) {
     setText,
     held,
     incomplete,
+    goneTags,
     auto,
     listNames,
     locked: (f: Parameters<typeof open>[0]) => readOnly || !open(f),

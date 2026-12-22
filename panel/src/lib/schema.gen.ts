@@ -15135,9 +15135,18 @@ export interface paths {
          *     limit or cannot work, it hands over: the customer reads that a person answers, and the team is
          *     notified. A text its own check refused is kept as a draft.
          *
+         *     In an `email` channel with `automatic` it answers by itself only mail that passed DMARC and that
+         *     one person wrote to this channel alone, at most once an hour for each contact, counted with the
+         *     replies of rules, and 3 times in a conversation. All other mail gets a draft, as with `drafts`.
+         *     The channel's automatic greeting waits while the agent has the mail and is sent once when the
+         *     agent leaves it unanswered, whatever ended that, unless a member or a rule replied; there is no
+         *     other notice by e-mail.
+         *
+         *     What does not fit into what the agent reads (2000 characters a message) is handed over.
+         *
          *     Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
          *     a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
-         *     is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+         *     is `409 ai_no_knowledge` while the agent knows nothing that
          *     customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
          *     provider turns every channel `off`. Conversations the agent is handling go to the team when it no
          *     longer answers by itself. Owners and admins with a member session.
@@ -15297,7 +15306,8 @@ export interface paths {
          *     `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
          *     `to_review`.
          *
-         *     Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+         *     Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+         *     document's text. Changing a `customers` document, or any
          *     document's `audience`, needs an owner or admin signed in to the panel or an API key that also
          *     has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
          *     recorded as `ai.document_audience_changed`.
@@ -15330,8 +15340,8 @@ export interface paths {
          *     `base_version` is the `version` of the document the sender saw, so no file lands under an audience
          *     they did not see: `409 version_conflict` with the document in `document` when it was changed since.
          *
-         *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-         *     `inboxes:manage`.
+         *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+         *     `inboxes:manage` and `help:read`.
          */
         post: operations["replaceAiDocumentFile"];
         delete?: never;
@@ -15361,8 +15371,8 @@ export interface paths {
          *     `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
          *     when the budget is spent or the provider refuses the key.
          *
-         *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-         *     `inboxes:manage`.
+         *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+         *     `inboxes:manage` and `help:read`.
          */
         post: operations["retryAiDocument"];
         delete?: never;
@@ -25064,7 +25074,8 @@ export interface components {
              *     would answer it (`field_required`, `team_access`, `validation_failed`,
              *     `email_undeliverable`, …), or `auto_reply` when a reply was refused to protect the
              *     customer (an automatic reply or bounce, e-mail that did not pass DMARC, a blocked
-             *     contact, spam, a rule reply in the last hour or three in the last day),
+             *     contact, spam, a rule reply in the last hour or three in the last day, or an
+             *     automatic answer that already went out where the AI agent takes part),
              *     `bot_sending_disabled` (see
              *     `AutomationRuleAuthor`), `label_gone`, `tag_gone`, `limit_reached` (the contact would
              *     pass 20 tags), `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
@@ -31253,7 +31264,8 @@ export interface components {
             name: string;
             /**
              * @description It answers a new conversation at this moment. `false` outside the hours it answers in and while
-             *     the team's budget for it is used up; the team answers then.
+             *     the rest of the team's budget, or of the day's share, does not cover an answer; the team answers
+             *     then.
              */
             now: boolean;
             /**
@@ -35593,8 +35605,9 @@ export interface components {
             customer_day_spent_usd: number;
             /**
              * Format: date-time
-             * @description Set when today's share is spent: customers' messages start no run until then. What members
-             *     start themselves goes on.
+             * @description Set when the rest of today's share does not cover an answer: customers' messages start no run
+             *     until then, except in inboxes whose model costs less and still fits. What members start
+             *     themselves goes on.
              */
             customer_rest_until?: string;
         };
@@ -36051,7 +36064,8 @@ export interface components {
          * @description - `off`: nothing; no text of a customer leaves the server for the agent.
          *     - `drafts`: a draft for every question that waits; a member sends it.
          *     - `automatic`: the agent answers customers by itself and hands over to the team when it is
-         *       unsure or asked for a person. For `chat`, `app` and `api` channels.
+         *       unsure or asked for a person. In `email` channels it answers only mail whose sender is
+         *       proven; other mail gets a draft.
          *
          *     More modes are added over time.
          * @enum {string}

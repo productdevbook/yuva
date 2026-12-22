@@ -19,7 +19,7 @@ import { Box } from "@/features/broadcasts/Box"
 import { useAudienceCount, useReview } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
 import { ContentFields } from "@/features/broadcasts/ContentFields"
-import { IncompleteNotice } from "@/features/broadcasts/Incomplete"
+import { GoneTagNotice, IncompleteNotice } from "@/features/broadcasts/Incomplete"
 import { useInboxChannels } from "@/features/broadcasts/listQueries"
 import { OptionFields } from "@/features/broadcasts/OptionFields"
 import type { Spot } from "@/features/broadcasts/review"
@@ -62,12 +62,17 @@ function showIncomplete() {
   focusIn(document.querySelector("[data-incomplete]"))
 }
 
+function showGoneTag() {
+  focusIn(document.querySelector("[data-gone-tag]"))
+}
+
 export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boolean; onDone?: () => void }) {
   const { t } = useLingui()
   const { navigate } = useRouter()
   const at = useScoped()
   const edit = useDraftEditing(b, readOnly)
-  const { d, set, locked, auto, incomplete } = edit
+  const { d, set, locked, auto, incomplete, goneTags } = edit
+  const blocked = incomplete || goneTags.length > 0
   const triggered = b.kind === "triggered"
   const draft = b.state === "draft"
   const count = useAudienceCount(b, true)
@@ -87,6 +92,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const duplicate = useDuplication(b, auto.flush)
   const start = (what: "test" | "review" | "answer") => {
     if (incomplete && what !== "test") return showIncomplete()
+    if (goneTags.length > 0 && what === "review") return showGoneTag()
     void auto.flush()
     setOpen(what)
   }
@@ -145,13 +151,13 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
             </Button>
           )}
           {!readOnly && draft && (
-            <Button title={`${reviewName} (s)`} disabled={incomplete} onClick={() => start("review")}>
+            <Button title={`${reviewName} (s)`} disabled={blocked} onClick={() => start("review")}>
               {reviewName}
             </Button>
           )}
           {onDone && (
             <Button
-              disabled={incomplete}
+              disabled={blocked}
               onClick={() => {
                 void auto.flush()
                 onDone()
@@ -171,6 +177,9 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
         {!readOnly && <SaveLine edit={edit} />}
       </div>
       {incomplete && <IncompleteNotice onFix={showIncomplete} />}
+      {goneTags.length > 0 && (
+        <GoneTagNotice inboxId={b.inbox_id} rules={d.audience.rules} gone={goneTags} onFix={showGoneTag} />
+      )}
       <StatusNotice />
       {!draft && (
         <Alert>

@@ -2560,6 +2560,10 @@ msgstr "een passkey"
 msgid "A PDF can have at most 100 pages."
 msgstr "Een pdf kan hoogstens 100 pagina’s hebben."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Een persoonstag in deze regel is verwijderd. Totdat u de tag of de regel weghaalt, worden de ontvangers niet opgeslagen en kan dit niet worden verzonden, hervat of als doelgroep opgeslagen."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Kies minstens één machtiging."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Kies elke machtiging zelf."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Kies ‘Bewerken’, wijzig of verwijder de regel en hervat daarna."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -10311,6 +10319,10 @@ msgstr "Help Scout heeft geen alleen-lezen-machtiging, dus de app zou gegevens k
 msgid "Helpful"
 msgstr "Nuttig"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "Hier moeten klanten eerst toestemming geven, en dat kan niemand per e-mail doen. Daarom beantwoordt de agent geen e-mails en schrijft hij er ook geen concepten voor."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "Hoi! Vraag ons alles."
@@ -11299,7 +11311,7 @@ msgstr "Het kan alleen concepten schrijven. Een lid controleert en verstuurt ze;
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Het kan alleen concepten schrijven. Jij of je team controleert en verstuurt ze."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -15688,6 +15700,10 @@ msgstr "Eén per regel, allemaal verschillend, maximaal 100."
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "Eén per regel, bijvoorbeeld application/pdf of image/*. Laat leeg om de server te volgen."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "Eén persoon krijgt hooguit één automatische e-mail per uur, en in elke e-mail staat dat een AI die heeft geschreven."
+
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
 msgstr "Eén product"
@@ -18378,6 +18394,10 @@ msgstr "Voorwaarde verwijderen"
 msgid "Remove condition {n}"
 msgstr "Voorwaarde {n} verwijderen"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Verwijderde tags weghalen"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Domein verwijderen"
@@ -19260,6 +19280,8 @@ msgstr "Om de beurt"
 msgid "Row actions"
 msgstr "Rijacties"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -22689,6 +22711,10 @@ msgstr "Het adres waarnaar je klanten schrijven. Gesprekken gaan naar de mailbox
 msgid "The addresses {first} can choose in the From field."
 msgstr "De adressen die {first} in het Van-veld kan kiezen."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "De agent beantwoordt een e-mail alleen zelf als de afzender is geverifieerd en de e-mail uitsluitend aan dit adres is gericht. Al het andere wordt een concept."
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "De agent antwoordt klanten alleen uit wat hier als “{told}” staat."
@@ -23994,6 +24020,10 @@ msgstr "De ontvangers worden dan bepaald; tot de start kun je terug naar het con
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "De ontvangers worden bepaald wanneer het verzenden begint: mensen die zich later aanmelden, krijgen hem niet, en wie zich afmeldt voordat zijn mail uitgaat, wordt overgeslagen. Je kunt pauzeren of annuleren terwijl hij verzendt."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "De ontvangers kunnen hier niet meer worden gewijzigd. Dupliceer deze mailing, wijzig de regel in de kopie en annuleer daarna deze."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
@@ -27560,6 +27590,10 @@ msgstr "Waar je e-mail nu staat."
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "Welke mappen en hoe ver terug."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "Welke e-mails hij beantwoordt"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

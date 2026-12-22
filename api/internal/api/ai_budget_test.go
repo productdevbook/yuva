@@ -388,6 +388,44 @@ func TestAIDailyShareOfCustomers(t *testing.T) {
 	}
 }
 
+// What other calls hold while they run is given back, so a call they left no room for stops nobody for good.
+func TestAIStopEndsWithTheCallsThatHeldTheRoom(t *testing.T) {
+	t.Parallel()
+	fake := newPaidAI()
+	h := paidHarness(t, fake)
+	h.clock.Set(time.Date(2027, 3, 10, 12, 0, 0, 0, time.UTC))
+	b := newAIBudgetTeam(t, h, fake)
+	b.budget(5)
+	for range 8 {
+		if err := b.call(true); err != nil {
+			t.Fatal(err)
+		}
+	}
+	fake.answer(ai.Result{}, &ai.Error{Kind: ai.ErrRefused, Status: 400})
+	started, release, done := make(chan struct{}), make(chan struct{}), make(chan error, 1)
+	fake.during(func(context.Context) { close(started); <-release })
+	go func() { done <- b.call(true) }()
+	<-started
+	fake.during(nil)
+	if err := b.call(true); !errors.Is(err, api.ErrAIDayStopped) {
+		t.Errorf("beside a call that holds the rest: %v", err)
+	}
+	if s := b.spending(); s["customer_rest_until"] == nil {
+		t.Errorf("while it runs: %v", s)
+	}
+	close(release)
+	if err := <-done; err == nil {
+		t.Fatal("the held call was answered")
+	}
+	if s := b.spending(); s["customer_rest_until"] != nil {
+		t.Errorf("after it gave the rest back: %v", s)
+	}
+	fake.answer(tenCents, nil)
+	if err := b.call(true); err != nil {
+		t.Errorf("after it gave the rest back: %v", err)
+	}
+}
+
 func TestAIKeyTestsAreMetered(t *testing.T) {
 	t.Parallel()
 	fake := newPaidAI()

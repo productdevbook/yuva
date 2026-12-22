@@ -54,13 +54,12 @@ function useTriggerRows(b: Broadcast, stamp: (iso: string) => string): Row[] {
   return rows
 }
 
-function useRuleText(b: Broadcast) {
+export function useRuleText(inboxId: string, rules: BroadcastAudienceRule[]) {
   const { t } = useLingui()
   const names = useRuleNames()
-  const { rules } = b.audience
   const tags = useContactTags(rules.some((r) => r.type === "tag")).data
   const sources = useClickSources(
-    b.inbox_id,
+    inboxId,
     rules.some((r) => r.type === "clicked")
   ).data
   const nameOf = (from: { id: string; name: string }[] | undefined, id: string) =>
@@ -82,7 +81,7 @@ export function useDetails(b: Broadcast) {
   const members = useMemberMap()
   const language = useLanguageName()
   const condition = useConditionText()
-  const rule = useRuleText(b)
+  const rule = useRuleText(b.inbox_id, b.audience.rules)
   const listName = useListNames(b.inbox_id)
   const at = useScoped()
   const pace = usePaceSummary()(b.pace)

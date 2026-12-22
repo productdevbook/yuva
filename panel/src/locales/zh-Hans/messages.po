@@ -2560,6 +2560,10 @@ msgstr "通行密钥"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF 最多可以有 100 页。"
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "此规则中的人员标记已被删除。在移除该标记或规则之前，收件人不会保存，也无法发送、继续或保存为受众。"
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "请至少选择一项权限。"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "请自行选择每一项权限。"
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "选择“编辑”，更改或移除规则，然后继续。"
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -10311,6 +10319,10 @@ msgstr "Help Scout 没有只读权限,因此应用可能更改数据;Yuva 的连
 msgid "Helpful"
 msgstr "有帮助"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "此处需要客户先同意，而通过电子邮件无法表示同意。因此智能体不会回答邮件，也不会为其撰写草稿。"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "你好!有问题尽管问我们。"
@@ -11299,7 +11311,7 @@ msgstr "它只能撰写草稿，由成员审核后发送；此工作区不允许
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "它只能撰写草稿。由你或你的团队审核并发送。"
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -15688,6 +15700,10 @@ msgstr "每行一个，互不相同，最多 100 个。"
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "每行一个，例如 application/pdf 或 image/*。留空则沿用服务器的设置。"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "每人每小时最多收到一封自动邮件，且每封邮件都会注明由 AI 撰写。"
+
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
 msgstr "一个产品"
@@ -18378,6 +18394,10 @@ msgstr "移除条件"
 msgid "Remove condition {n}"
 msgstr "移除条件 {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "移除已删除的标记"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "移除域名"
@@ -19260,6 +19280,8 @@ msgstr "轮流"
 msgid "Row actions"
 msgstr "行操作"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -22689,6 +22711,10 @@ msgstr "你的客户写信的地址。对话会进入接收它的邮件渠道所
 msgid "The addresses {first} can choose in the From field."
 msgstr "{first}可在发件人字段中选择的地址。"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "只有在发件人身份得到证实，且邮件仅发送到此地址时，智能体才会自行回答。其他邮件一律生成草稿。"
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "智能体只根据此处标为“{told}”的内容回答客户。"
@@ -23994,6 +24020,10 @@ msgstr "届时才确定收件人；开始之前可以退回草稿。"
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "收件人在开始发送时确定:之后订阅的人不会收到,在邮件发出之前退订的人会被跳过。发送期间你可以暂停或取消。"
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "此处已无法更改收件人。请复制此群发，在副本中更改规则，然后取消此群发。"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
@@ -27560,6 +27590,10 @@ msgstr "你的邮件现在所在的位置。"
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "哪些文件夹，以及追溯多久。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "回答哪些邮件"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

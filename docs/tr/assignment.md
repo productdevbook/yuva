@@ -56,6 +56,8 @@ konuşma atanmamış kalır.
 Yapay zekâ temsilcisinin kendi başına yanıtladığı bir kanalda, API ile mesajsız oluşturulan konuşma müşterinin
 ilk mesajını bekler: temsilci onu üstlenir, üstlenmezse konuşma o anda atanır.
 
+Atama, [yapay zekâ temsilcisinin](ai-agent.md) yanıtlamakta olduğu konuşmayı atlar; temsilci devrettiğinde bir üye seçer.
+
 ## 4. Kimse müsait değilse
 
 Konuşma bekler. `assign_waiting_since` alanını alır (bir zaman; aksi halde yok) ve bir `conversation.updated`

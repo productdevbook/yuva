@@ -2560,6 +2560,10 @@ msgstr "एक पासकी"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF मध्ये जास्तीत जास्त 100 पाने असू शकतात."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "या नियमातील व्यक्तीचा एक टॅग हटवला गेला आहे. तुम्ही टॅग किंवा नियम काढेपर्यंत प्राप्तकर्ते जतन होत नाहीत आणि हे पाठवता, पुन्हा सुरू करता किंवा प्रेक्षक म्हणून जतन करता येत नाही."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "किमान एक परवानगी निवडा."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "प्रत्येक परवानगी स्वतः निवडा."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "“संपादित करा” निवडा, नियम बदला किंवा काढा, मग पुन्हा सुरू करा."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -10311,6 +10319,10 @@ msgstr "Help Scout मध्ये फक्त-वाचन परवानग�
 msgid "Helpful"
 msgstr "उपयुक्त"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "इथे ग्राहकांनी आधी संमती देणे आवश्यक आहे आणि ईमेलवरून कोणीही ती देऊ शकत नाही. म्हणून एजंट कोणत्याही मेलला उत्तर देत नाही आणि त्यासाठी ड्राफ्टही लिहीत नाही."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "नमस्कार! आम्हाला काहीही विचारा."
@@ -11299,7 +11311,7 @@ msgstr "हे फक्त मसुदे लिहू शकते. एक �
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "ते फक्त मसुदे लिहू शकते. तुम्ही किंवा तुमची टीम ते तपासून पाठवता."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -15688,6 +15700,10 @@ msgstr "प्रत्येक ओळीत एक, सर्व वेगळ�
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "प्रत्येक ओळीत एक, उदा. application/pdf किंवा image/*. सर्व्हरचे पालन करण्यासाठी रिकामे ठेवा."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "एका व्यक्तीला तासाला जास्तीत जास्त एक स्वयंचलित मेल मिळतो आणि तो AI ने लिहिला आहे असे प्रत्येक मेलमध्ये नमूद असते."
+
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
 msgstr "एक उत्पादन"
@@ -18378,6 +18394,10 @@ msgstr "अट काढा"
 msgid "Remove condition {n}"
 msgstr "अट {n} काढा"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "हटवलेले टॅग काढा"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "डोमेन काढा"
@@ -19260,6 +19280,8 @@ msgstr "आलटून पालटून"
 msgid "Row actions"
 msgstr "ओळीच्या क्रिया"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -22689,6 +22711,10 @@ msgstr "तुमचे ग्राहक ज्या पत्त्याव
 msgid "The addresses {first} can choose in the From field."
 msgstr "{first} From फील्डमध्ये निवडू शकतो ते पत्ते."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "पाठवणाऱ्याची ओळख सिद्ध झाली असेल आणि मेल फक्त याच पत्त्यावर पाठवलेला असेल, तेव्हाच एजंट स्वतः उत्तर देतो. बाकी सर्व ड्राफ्ट होते."
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "एजंट ग्राहकांना फक्त येथे “{told}” म्हणून नोंदलेल्या गोष्टींतून उत्तर देतो."
@@ -23994,6 +24020,10 @@ msgstr "प्राप्तकर्ते तेव्हाच ठरता�
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "प्राप्तकर्ते पाठवणे सुरू झाल्यावर घेतले जातात: जे नंतर सबस्क्राइब करतात त्यांना मिळत नाही, आणि ज्यांचा मेल जाण्यापूर्वी जे अनसबस्क्राइब करतात त्यांना वगळले जाते. पाठवत असताना तुम्ही थांबवू किंवा रद्द करू शकता."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "इथे आता प्राप्तकर्ते बदलता येत नाहीत. या ब्रॉडकास्टची प्रत बनवा, प्रतीमध्ये नियम बदला, मग हे रद्द करा."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
@@ -27560,6 +27590,10 @@ msgstr "तुमचा ईमेल सध्या कुठे आहे."
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "कोणते फोल्डर आणि किती मागे."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "तो कोणत्या मेलना उत्तर देतो"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

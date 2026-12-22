@@ -241,7 +241,8 @@ Tags: [New], [Change] (with the reason), [Exists].
   - As built: finished, not started, since deliveries are purged by finish and a send may take a year. The item is
     listed only when the audience has rules. The pause has its own `pause_reason` `audience_rules`; a live triggered
     e-mail pauses the same way and its contacts keep waiting. A one-off's audience cannot change while paused, so the
-    refusal says to cancel, duplicate and change the rule in the copy. A tag rule counts as broken when any of its tags is
+    refusal says to cancel, duplicate and change the rule in the copy. The panel names the rule next to Resume and says
+    where to change it: in the copy, or for a triggered e-mail under Edit. A tag rule counts as broken when any of its tags is
     gone.
 - [Exists] Counts: rule misses add to the existing `excluded.filtered` and triggered `not_matching`. Consent,
   suppression, opt-out and blocked checks are unchanged. SQL function `broadcast_rules_match`; indexes on
@@ -266,7 +267,9 @@ Tags: [New], [Change] (with the reason), [Exists].
     leaves out broadcasts finished more than 400 days ago. While a condition or rule is incomplete, reviewing,
     signing off, resuming and saving the audience are blocked with the reason. A saved audience with lists cannot be used in
     an e-mail that goes to no list. Copying a saved audience drops
-    lists that were deleted; a deleted tag or broadcast shows on its row. The tag actions are not offered in the filter of a
+    lists that were deleted; a deleted tag or broadcast shows on its row. A rule with a deleted tag is named above the
+    fields, and "Remove deleted tags" on its row takes the tag out; until then the audience is not saved and reviewing,
+    resuming and saving it as an audience are blocked. The name of a deleted tag is not kept, so it reads "Unknown". The tag actions are not offered in the filter of a
     personal mailbox.
 
 ## 7. Duplicate a broadcast

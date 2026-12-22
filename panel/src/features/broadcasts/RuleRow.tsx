@@ -4,6 +4,7 @@ import { XIcon } from "lucide-react"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { IconButton } from "@/components/IconButton"
 import { PickSelect } from "@/components/PickSelect"
+import { Button } from "@/components/ui/button"
 import { FieldError } from "@/components/ui/field"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
@@ -68,17 +69,25 @@ function TagPick({ r, id, disabled, onChange }: RuleProps & { id: string }) {
   if (!tags.data) return <ErrorAlert error={tags.error} onRetry={() => void tags.refetch()} />
   const picked = r.tag_ids ?? []
   const known = picked.filter((x) => tags.data.some((tag) => tag.id === x))
+  const gone = known.length < picked.length
   return (
-    <ManyField
-      id={id}
-      label={<span className="sr-only">{t`People tags`}</span>}
-      hint={tags.data.length === 0 && t`No tags yet`}
-      error={known.length < picked.length && t`A people tag was deleted`}
-      value={known}
-      options={tags.data.map((tag) => [tag.id, <TagChip key={tag.id} tag={tag} />])}
-      disabled={disabled}
-      onChange={(tag_ids) => tag_ids.length <= MAX_RULE_TAGS && onChange({ ...r, tag_ids })}
-    />
+    <div className="flex flex-col items-start gap-2" data-gone-tag={(gone && !disabled) || undefined}>
+      <ManyField
+        id={id}
+        label={<span className="sr-only">{t`People tags`}</span>}
+        hint={tags.data.length === 0 && t`No tags yet`}
+        error={gone && t`A people tag was deleted`}
+        value={known}
+        options={tags.data.map((tag) => [tag.id, <TagChip key={tag.id} tag={tag} />])}
+        disabled={disabled}
+        onChange={(tag_ids) => tag_ids.length <= MAX_RULE_TAGS && onChange({ ...r, tag_ids })}
+      />
+      {gone && !disabled && (
+        <Button type="button" variant="outline" size="sm" onClick={() => onChange({ ...r, tag_ids: known })}>
+          <Trans>Remove deleted tags</Trans>
+        </Button>
+      )}
+    </div>
   )
 }
 

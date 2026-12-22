@@ -711,7 +711,8 @@ func TestAIWhoMayWrite(t *testing.T) {
 	admin := newAdmin(tm)
 	tm.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+tm.inbox+"/members/"+tm.agentID, nil)
 	manage := tm.scopedKey(h, "inboxes:manage", "inboxes:read", "help:read")
-	publish := tm.scopedKey(h, "inboxes:manage", "help:publish")
+	publish := tm.scopedKey(h, "inboxes:manage", "help:read", "help:publish")
+	blind := tm.scopedKey(h, "inboxes:manage", "inboxes:read", "help:publish")
 	reads := tm.scopedKey(h, "inboxes:read")
 	grant := h.client()
 	grant.bearer = h.oauthToken(tm.owner, tm.ws, "Assistant", testOrigin, []string{"inboxes:read", "inboxes:manage", "help:read"})
@@ -744,6 +745,18 @@ func TestAIWhoMayWrite(t *testing.T) {
 		c.c.expectProblem(http.StatusForbidden, c.code, "DELETE", "/v1/ai/documents/"+open, nil)
 	}
 	grant.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+ofTeam, map[string]any{"body": "Ask Ayşe."})
+	blindGrant := h.client()
+	blindGrant.bearer = h.oauthToken(tm.owner, tm.ws, "Assistant", testOrigin, []string{"inboxes:read", "inboxes:manage"})
+	for _, c := range []*client{blind, blindGrant} {
+		mine := c.expect(http.StatusCreated, "POST", docs, doc("team")).str("id")
+		for _, change := range []map[string]any{{}, {"title": "Returns"}, {"title": "Returns", "base_version": "stale"}} {
+			if r := c.expect(http.StatusForbidden, "PATCH", "/v1/ai/documents/"+ofTeam, change); r.str("code") != "insufficient_scope" || strings.Contains(string(r.raw), "Ayşe") {
+				t.Errorf("a caller without help:read reads %s", r.raw)
+			}
+		}
+		c.expectProblem(http.StatusForbidden, "insufficient_scope", "POST", "/v1/ai/documents/"+ofTeam+"/retry", nil)
+		c.expect(http.StatusNoContent, "DELETE", "/v1/ai/documents/"+mine, nil)
+	}
 	publish.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+ofTeam, map[string]any{"audience": "customers", "base_version": tm.documentVersion(ofTeam)})
 	manage.expect(http.StatusOK, "GET", "/v1/ai/documents/"+open, nil)
 	tm.agent.expect(http.StatusOK, "GET", docs, nil)
@@ -1513,7 +1526,7 @@ func TestAIWhoMayAddFiles(t *testing.T) {
 	h := newHarness(t)
 	tm := newTeam(t, h)
 	tm.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+tm.inbox+"/members/"+tm.agentID, nil)
-	manage, publish := tm.scopedKey(h, "inboxes:manage", "inboxes:read"), tm.scopedKey(h, "inboxes:manage", "help:publish")
+	manage, publish := tm.scopedKey(h, "inboxes:manage", "inboxes:read"), tm.scopedKey(h, "inboxes:manage", "help:read", "help:publish")
 	grant := h.client()
 	grant.bearer = h.oauthToken(tm.owner, tm.ws, "Assistant", testOrigin, []string{"inboxes:read", "inboxes:manage", "help:read"})
 	text := file{"a.md", "text/markdown", []byte("Text.")}
@@ -1543,6 +1556,14 @@ func TestAIWhoMayAddFiles(t *testing.T) {
 		}
 	}
 	manage.expectProblem(http.StatusForbidden, "insufficient_scope", "GET", "/v1/ai/documents/"+open.str("id")+"/file", nil)
+
+	ofTeam := tm.aiFile(tm.owner, "team", file{"b.md", "text/markdown", []byte("Ask Ayşe.")}, nil).str("id")
+	for _, version := range []string{tm.documentVersion(ofTeam), "stale"} {
+		r := manage.uploadAs("/v1/ai/documents/"+ofTeam+"/file", "file", map[string]string{"base_version": version}, []file{text})
+		if r.status != http.StatusForbidden || r.str("code") != "insufficient_scope" || strings.Contains(string(r.raw), "Ayşe") {
+			t.Errorf("a key without help:read replaces a file: %d %s", r.status, r.raw)
+		}
+	}
 }
 
 func (h *harness) text(query string, args ...any) string {

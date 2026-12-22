@@ -42,6 +42,10 @@ const ORDER: BroadcastReviewKey[] = [
   "test_sent",
 ]
 
+export function ruleOf(item: BroadcastReviewItem) {
+  return item.key === "audience_rules" ? Number(/^rule (\d+) /.exec(item.detail ?? "")?.[1]) || 0 : 0
+}
+
 export function fixOf(b: Broadcast, item: BroadcastReviewItem, doc?: Doc): Fix | null {
   switch (item.key) {
     case "sender_identity":
@@ -61,7 +65,7 @@ export function fixOf(b: Broadcast, item: BroadcastReviewItem, doc?: Doc): Fix |
     case "audience_nonempty":
       return { spot: "audience" }
     case "audience_rules": {
-      const rule = Number(/^rule (\d+) /.exec(item.detail ?? "")?.[1])
+      const rule = ruleOf(item)
       return { spot: rule ? `rule-${rule}` : "audience" }
     }
     case "design":

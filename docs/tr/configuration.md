@@ -265,6 +265,8 @@ Komutlar, [Operatör komutları](operations.md#operatör-komutları) bölümünd
 | `YUVA_AI_STUB` | `false` | Claude ve OpenAI yerine yerleşik sabit yanıtları koyar; yapay zekâ temsilcisi anahtarsız ve ücretsiz denenebilir. Yalnızca geliştirme ve CI için; `YUVA_SIGNUP=open` ile birlikte açıksa sunucu başlamaz. |
 | `YUVA_AI_MAX_DOCUMENTS` | `YUVA_SIGNUP=open` ise `50`, değilse `200` | Bir gelen kutusunun yapay zekâ temsilcisi için yardım merkezi dışında en fazla kaç metin ve dosya eklenebileceği. Aşılırsa eklemek `422 hosted_limit` verir. |
 
+Panelde kurulumu: [Yapay zekâ temsilcisi](ai-agent.md).
+
 ## Slack
 
 | Değişken | Varsayılan | Anlamı |

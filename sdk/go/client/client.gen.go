@@ -10550,7 +10550,8 @@ type AiChannel struct {
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
 	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
-	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//   unsure or asked for a person. In `email` channels it answers only mail whose sender is
+	//   proven; other mail gets a draft.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10564,7 +10565,8 @@ type AiChannelInput struct {
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
 	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
-	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//   unsure or asked for a person. In `email` channels it answers only mail whose sender is
+	//   proven; other mail gets a draft.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10586,7 +10588,8 @@ type AiChannelModes struct {
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
 	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
-	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//   unsure or asked for a person. In `email` channels it answers only mail whose sender is
+	//   proven; other mail gets a draft.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10961,7 +10964,8 @@ type AiMeasuredCost struct {
 // AiMode - `off`: nothing; no text of a customer leaves the server for the agent.
 //   - `drafts`: a draft for every question that waits; a member sends it.
 //   - `automatic`: the agent answers customers by itself and hands over to the team when it is
-//     unsure or asked for a person. For `chat`, `app` and `api` channels.
+//     unsure or asked for a person. In `email` channels it answers only mail whose sender is
+//     proven; other mail gets a draft.
 //
 // More modes are added over time.
 type AiMode string
@@ -11467,8 +11471,9 @@ type AiSpending struct {
 	// CustomerDaySpentUsd What they cost today (UTC).
 	CustomerDaySpentUsd float64 `json:"customer_day_spent_usd"`
 
-	// CustomerRestUntil Set when today's share is spent: customers' messages start no run until then. What members
-	// start themselves goes on.
+	// CustomerRestUntil Set when the rest of today's share does not cover an answer: customers' messages start no run
+	// until then, except in inboxes whose model costs less and still fits. What members start
+	// themselves goes on.
 	CustomerRestUntil *time.Time `json:"customer_rest_until,omitempty"`
 
 	// Month The first day of the calendar month (UTC).
@@ -14580,7 +14585,8 @@ type AutomationRun struct {
 	// would answer it (`field_required`, `team_access`, `validation_failed`,
 	// `email_undeliverable`, …), or `auto_reply` when a reply was refused to protect the
 	// customer (an automatic reply or bounce, e-mail that did not pass DMARC, a blocked
-	// contact, spam, a rule reply in the last hour or three in the last day),
+	// contact, spam, a rule reply in the last hour or three in the last day, or an
+	// automatic answer that already went out where the AI agent takes part),
 	// `bot_sending_disabled` (see
 	// `AutomationRuleAuthor`), `label_gone`, `tag_gone`, `limit_reached` (the contact would
 	// pass 20 tags), `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
@@ -17935,7 +17941,8 @@ type ClientInboxAi struct {
 	Name string `json:"name"`
 
 	// Now It answers a new conversation at this moment. `false` outside the hours it answers in and while
-	// the team's budget for it is used up; the team answers then.
+	// the rest of the team's budget, or of the day's share, does not cover an answer; the team answers
+	// then.
 	Now bool `json:"now"`
 
 	// PrivacyUrl The team's page about privacy, to link where the agent is named; absent when there is none.
@@ -47229,7 +47236,8 @@ type ClientInterface interface {
 	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 	// `to_review`.
 	//
-	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+	// document's text. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 	// recorded as `ai.document_audience_changed`.
@@ -47253,7 +47261,8 @@ type ClientInterface interface {
 	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 	// `to_review`.
 	//
-	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+	// document's text. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 	// recorded as `ai.document_audience_changed`.
@@ -47306,8 +47315,8 @@ type ClientInterface interface {
 	// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
 	// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -47326,8 +47335,8 @@ type ClientInterface interface {
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -47346,8 +47355,8 @@ type ClientInterface interface {
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -50228,9 +50237,18 @@ type ClientInterface interface {
 	// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
 	// notified. A text its own check refused is kept as a draft.
 	//
+	// In an `email` channel with `automatic` it answers by itself only mail that passed DMARC and that
+	// one person wrote to this channel alone, at most once an hour for each contact, counted with the
+	// replies of rules, and 3 times in a conversation. All other mail gets a draft, as with `drafts`.
+	// The channel's automatic greeting waits while the agent has the mail and is sent once when the
+	// agent leaves it unanswered, whatever ended that, unless a member or a rule replied; there is no
+	// other notice by e-mail.
+	//
+	// What does not fit into what the agent reads (2000 characters a message) is handed over.
+	//
 	// Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
 	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
-	// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+	// is `409 ai_no_knowledge` while the agent knows nothing that
 	// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
 	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 	// longer answers by itself. Owners and admins with a member session.
@@ -50259,9 +50277,18 @@ type ClientInterface interface {
 	// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
 	// notified. A text its own check refused is kept as a draft.
 	//
+	// In an `email` channel with `automatic` it answers by itself only mail that passed DMARC and that
+	// one person wrote to this channel alone, at most once an hour for each contact, counted with the
+	// replies of rules, and 3 times in a conversation. All other mail gets a draft, as with `drafts`.
+	// The channel's automatic greeting waits while the agent has the mail and is sent once when the
+	// agent leaves it unanswered, whatever ended that, unless a member or a rule replied; there is no
+	// other notice by e-mail.
+	//
+	// What does not fit into what the agent reads (2000 characters a message) is handed over.
+	//
 	// Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
 	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
-	// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+	// is `409 ai_no_knowledge` while the agent knows nothing that
 	// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
 	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 	// longer answers by itself. Owners and admins with a member session.
@@ -63905,7 +63932,8 @@ func (c *Client) GetAiDocument(ctx context.Context, documentId AiDocumentId, par
 // `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 // `to_review`.
 //
-// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+// document's text. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 // recorded as `ai.document_audience_changed`.
@@ -63939,7 +63967,8 @@ func (c *Client) UpdateAiDocumentWithBody(ctx context.Context, documentId AiDocu
 // `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 // `to_review`.
 //
-// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+// document's text. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 // recorded as `ai.document_audience_changed`.
@@ -64032,8 +64061,8 @@ func (c *Client) DownloadAiDocumentFile(ctx context.Context, documentId AiDocume
 // `base_version` is the `version` of the document the sender saw, so no file lands under an audience
 // they did not see: `409 version_conflict` with the document in `document` when it was changed since.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -64062,8 +64091,8 @@ func (c *Client) ReplaceAiDocumentFileWithBody(ctx context.Context, documentId A
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -64092,8 +64121,8 @@ func (c *Client) RetryAiDocumentWithBody(ctx context.Context, documentId AiDocum
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -68854,9 +68883,18 @@ func (c *Client) UpdateChannel(ctx context.Context, channelId ChannelId, params 
 // limit or cannot work, it hands over: the customer reads that a person answers, and the team is
 // notified. A text its own check refused is kept as a draft.
 //
+// In an `email` channel with `automatic` it answers by itself only mail that passed DMARC and that
+// one person wrote to this channel alone, at most once an hour for each contact, counted with the
+// replies of rules, and 3 times in a conversation. All other mail gets a draft, as with `drafts`.
+// The channel's automatic greeting waits while the agent has the mail and is sent once when the
+// agent leaves it unanswered, whatever ended that, unless a member or a rule replied; there is no
+// other notice by e-mail.
+//
+// What does not fit into what the agent reads (2000 characters a message) is handed over.
+//
 // Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
 // a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
-// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+// is `409 ai_no_knowledge` while the agent knows nothing that
 // customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
 // provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 // longer answers by itself. Owners and admins with a member session.
@@ -68895,9 +68933,18 @@ func (c *Client) SetChannelAiWithBody(ctx context.Context, channelId ChannelId, 
 // limit or cannot work, it hands over: the customer reads that a person answers, and the team is
 // notified. A text its own check refused is kept as a draft.
 //
+// In an `email` channel with `automatic` it answers by itself only mail that passed DMARC and that
+// one person wrote to this channel alone, at most once an hour for each contact, counted with the
+// replies of rules, and 3 times in a conversation. All other mail gets a draft, as with `drafts`.
+// The channel's automatic greeting waits while the agent has the mail and is sent once when the
+// agent leaves it unanswered, whatever ended that, unless a member or a rule replied; there is no
+// other notice by e-mail.
+//
+// What does not fit into what the agent reads (2000 characters a message) is handed over.
+//
 // Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
 // a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
-// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+// is `409 ai_no_knowledge` while the agent knows nothing that
 // customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
 // provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 // longer answers by itself. Owners and admins with a member session.
@@ -131751,7 +131798,8 @@ type ClientWithResponsesInterface interface {
 	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 	// `to_review`.
 	//
-	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+	// document's text. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 	// recorded as `ai.document_audience_changed`.
@@ -131775,7 +131823,8 @@ type ClientWithResponsesInterface interface {
 	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 	// `to_review`.
 	//
-	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+	// document's text. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 	// recorded as `ai.document_audience_changed`.
@@ -131830,8 +131879,8 @@ type ClientWithResponsesInterface interface {
 	// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
 	// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131850,8 +131899,8 @@ type ClientWithResponsesInterface interface {
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131870,8 +131919,8 @@ type ClientWithResponsesInterface interface {
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -134910,9 +134959,18 @@ type ClientWithResponsesInterface interface {
 	// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
 	// notified. A text its own check refused is kept as a draft.
 	//
+	// In an `email` channel with `automatic` it answers by itself only mail that passed DMARC and that
+	// one person wrote to this channel alone, at most once an hour for each contact, counted with the
+	// replies of rules, and 3 times in a conversation. All other mail gets a draft, as with `drafts`.
+	// The channel's automatic greeting waits while the agent has the mail and is sent once when the
+	// agent leaves it unanswered, whatever ended that, unless a member or a rule replied; there is no
+	// other notice by e-mail.
+	//
+	// What does not fit into what the agent reads (2000 characters a message) is handed over.
+	//
 	// Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
 	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
-	// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+	// is `409 ai_no_knowledge` while the agent knows nothing that
 	// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
 	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 	// longer answers by itself. Owners and admins with a member session.
@@ -134941,9 +134999,18 @@ type ClientWithResponsesInterface interface {
 	// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
 	// notified. A text its own check refused is kept as a draft.
 	//
+	// In an `email` channel with `automatic` it answers by itself only mail that passed DMARC and that
+	// one person wrote to this channel alone, at most once an hour for each contact, counted with the
+	// replies of rules, and 3 times in a conversation. All other mail gets a draft, as with `drafts`.
+	// The channel's automatic greeting waits while the agent has the mail and is sent once when the
+	// agent leaves it unanswered, whatever ended that, unless a member or a rule replied; there is no
+	// other notice by e-mail.
+	//
+	// What does not fit into what the agent reads (2000 characters a message) is handed over.
+	//
 	// Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
 	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
-	// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+	// is `409 ai_no_knowledge` while the agent knows nothing that
 	// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
 	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 	// longer answers by itself. Owners and admins with a member session.
@@ -195366,7 +195433,8 @@ func (c *ClientWithResponses) GetAiDocumentWithResponse(ctx context.Context, doc
 // `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 // `to_review`.
 //
-// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+// document's text. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 // recorded as `ai.document_audience_changed`.
@@ -195396,7 +195464,8 @@ func (c *ClientWithResponses) UpdateAiDocumentWithBodyWithResponse(ctx context.C
 // `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 // `to_review`.
 //
-// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+// document's text. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 // recorded as `ai.document_audience_changed`.
@@ -195475,8 +195544,8 @@ func (c *ClientWithResponses) DownloadAiDocumentFileWithResponse(ctx context.Con
 // `base_version` is the `version` of the document the sender saw, so no file lands under an audience
 // they did not see: `409 version_conflict` with the document in `document` when it was changed since.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -195501,8 +195570,8 @@ func (c *ClientWithResponses) ReplaceAiDocumentFileWithBodyWithResponse(ctx cont
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -195527,8 +195596,8 @@ func (c *ClientWithResponses) RetryAiDocumentWithBodyWithResponse(ctx context.Co
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -199695,9 +199764,18 @@ func (c *ClientWithResponses) UpdateChannelWithResponse(ctx context.Context, cha
 // limit or cannot work, it hands over: the customer reads that a person answers, and the team is
 // notified. A text its own check refused is kept as a draft.
 //
+// In an `email` channel with `automatic` it answers by itself only mail that passed DMARC and that
+// one person wrote to this channel alone, at most once an hour for each contact, counted with the
+// replies of rules, and 3 times in a conversation. All other mail gets a draft, as with `drafts`.
+// The channel's automatic greeting waits while the agent has the mail and is sent once when the
+// agent leaves it unanswered, whatever ended that, unless a member or a rule replied; there is no
+// other notice by e-mail.
+//
+// What does not fit into what the agent reads (2000 characters a message) is handed over.
+//
 // Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
 // a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
-// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+// is `409 ai_no_knowledge` while the agent knows nothing that
 // customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
 // provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 // longer answers by itself. Owners and admins with a member session.
@@ -199732,9 +199810,18 @@ func (c *ClientWithResponses) SetChannelAiWithBodyWithResponse(ctx context.Conte
 // limit or cannot work, it hands over: the customer reads that a person answers, and the team is
 // notified. A text its own check refused is kept as a draft.
 //
+// In an `email` channel with `automatic` it answers by itself only mail that passed DMARC and that
+// one person wrote to this channel alone, at most once an hour for each contact, counted with the
+// replies of rules, and 3 times in a conversation. All other mail gets a draft, as with `drafts`.
+// The channel's automatic greeting waits while the agent has the mail and is sent once when the
+// agent leaves it unanswered, whatever ended that, unless a member or a rule replied; there is no
+// other notice by e-mail.
+//
+// What does not fit into what the agent reads (2000 characters a message) is handed over.
+//
 // Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
 // a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
-// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+// is `409 ai_no_knowledge` while the agent knows nothing that
 // customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
 // provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 // longer answers by itself. Owners and admins with a member session.

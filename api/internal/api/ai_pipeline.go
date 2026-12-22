@@ -77,6 +77,8 @@ type aiRun struct {
 	teamToo bool
 	// check compares the text with its sources before anybody gets it.
 	check bool
+	// mail: the text goes out as a mail by itself, which answers everything asked or nothing.
+	mail bool
 	// released says whether the agent may send a text in the language by itself; nil when a person reads it first.
 	released func(language string) bool
 	// asked says that the agent's last text in the conversation was a question or a greeting.
@@ -421,6 +423,9 @@ func (w *aiWork) write(ctx context.Context, stable string, given []store.ReadAiP
 		req.Schema = aiQuestionSchema
 		req.Input += aiQuestionNote
 	}
+	if w.mail {
+		req.Input += aiMailNote
+	}
 	req.Input += aiTurnLines(w.turns)
 	var out aiAnswered
 	if err := w.call(ctx, oas.AiStepAnswer, req, &out); err != nil {
@@ -468,6 +473,10 @@ func (w *aiWork) judge(ctx context.Context, out aiAnswered, given []store.ReadAi
 		w.res.refused = text
 		return aiStop(oas.AiHandoverLanguage)
 	}
+	if w.mail && outcome == oas.AiOutcomeAsk {
+		w.res.refused = text
+		return aiStop(oas.AiHandoverUnsure)
+	}
 	if w.check {
 		if err := w.verify(ctx, text); err != nil {
 			return err
@@ -488,7 +497,11 @@ func (w *aiWork) verify(ctx context.Context, text string) error {
 		}
 		req.Input += aiPassageLine(i+1, r)
 	}
-	req.Input += w.situation.line() + ai.TurnLine(ai.Customer, w.res.question) + ai.TurnLine("answer", text)
+	req.Input += w.situation.line()
+	if w.mail {
+		req.Input += aiMailCheckNote + aiTurnLines(w.turns[lastTeamTurn(w.turns)+1:])
+	}
+	req.Input += ai.TurnLine(ai.Customer, w.res.question) + ai.TurnLine("answer", text)
 	var out aiChecked
 	err := w.call(ctx, oas.AiStepCheck, req, &out)
 	stop, stopped := errors.AsType[aiStop](err)
@@ -506,8 +519,12 @@ func (w *aiWork) verify(ctx context.Context, text string) error {
 func (w *aiWork) speaks() bool { return w.released == nil || w.released(w.res.language) }
 
 // say ends the run with one of the server's own lines. A greeting after a question or a greeting of the agent
-// is the second message in a row that brought no question.
+// is the second message in a row that brought no question. A mail that only greets or thanks gets no text.
 func (w *aiWork) say(outcome oas.AiOutcome) error {
+	if w.mail {
+		w.res.outcome, w.res.text = outcome, ""
+		return nil
+	}
 	if outcome == oas.AiOutcomeGreeting && w.asked {
 		return aiStop(oas.AiHandoverUnsure)
 	}
@@ -638,6 +655,14 @@ func (w *aiWork) call(ctx context.Context, step oas.AiStepStep, req ai.Request, 
 		w.s.log.WarnContext(ctx, "ai prompt too long", slog.String("workspace_id", w.inbox.WorkspaceID.String()), slog.String("inbox_id", w.inbox.ID.String()), slog.String("step", string(step)))
 		return aiStop(oas.AiHandoverUnsure)
 	}
+	stops := ""
+	if w.customer && (w.purpose == aiForAnswer || w.purpose == aiForDraft) {
+		m, err := ai.ModelOf(w.conn.Provider, w.model)
+		if err != nil {
+			return err
+		}
+		stops = m.ID
+	}
 	waits, schemaRetried := 0, false
 	for {
 		if err := w.mayCall(ctx); err != nil {
@@ -647,7 +672,7 @@ func (w *aiWork) call(ctx context.Context, step oas.AiStepStep, req ai.Request, 
 			return err
 		}
 		began := time.Now()
-		res, micros, err := w.s.completeAI(ctx, aiCall{workspaceID: w.inbox.WorkspaceID, inboxID: &w.inbox.ID, purpose: w.purpose, customer: w.customer}, w.conn, req)
+		res, micros, err := w.s.completeAI(ctx, aiCall{workspaceID: w.inbox.WorkspaceID, inboxID: &w.inbox.ID, purpose: w.purpose, customer: w.customer, stops: stops}, w.conn, req)
 		if errors.Is(err, errAIPaused) || errors.Is(err, errAIDayStopped) {
 			return aiStop(oas.AiHandoverBudget)
 		}
@@ -730,9 +755,9 @@ func aiConversation(ctx context.Context, q *store.Queries, p principal, inboxID 
 }
 
 // aiTurnsOf reads what a prompt may hold of a conversation that passed the gate, up to the customer's last message.
-func (s *Server) aiTurnsOf(ctx context.Context, provider string, in store.Inbox, c store.Conversation) ([]aiTurn, aiSituation, error) {
+func (s *Server) aiTurnsOf(ctx context.Context, provider string, in store.Inbox, c store.Conversation, mail *uuid.UUID) ([]aiTurn, aiSituation, error) {
 	at := aiSituation{channel: string(oas.ChannelKindApi), open: inboxOpen(in, s.now())}
-	rows, err := s.st.ListAiTurns(ctx, store.ListAiTurnsParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Chars: aiTurnRead, Lim: aiTurnsMax})
+	rows, err := s.st.ListAiTurns(ctx, store.ListAiTurnsParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Chars: aiTurnRead, Lim: aiTurnsMax + 1, Mail: mail})
 	if err != nil {
 		return nil, at, err
 	}
@@ -756,7 +781,13 @@ func (s *Server) aiTurnsOf(ctx context.Context, provider string, in store.Inbox,
 	}
 	var turns []aiTurn
 	left := int64(aiTurnTokens)
-	for _, r := range rows {
+	waits := true
+	for i, r := range rows {
+		waits = waits && !r.Team
+		if i == aiTurnsMax {
+			at.cut = at.cut || waits
+			break
+		}
 		text := aiTurnText(r.Body)
 		if text == "" {
 			// Postgres counts some spaces as text.
@@ -765,6 +796,9 @@ func (s *Server) aiTurnsOf(ctx context.Context, provider string, in store.Inbox,
 			}
 			continue
 		}
+		whole := utf8.RuneCountInString(r.Body) < aiTurnRead && utf8.RuneCountInString(maskPersonal(strings.TrimSpace(r.Body))) <= aiTurnRunes &&
+			ai.EstimateTokens(provider, text) <= left
+		at.cut = at.cut || waits && !whole
 		if text = cutToTokens(provider, text, left); text == "" {
 			break
 		}

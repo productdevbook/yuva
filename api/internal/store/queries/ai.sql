@@ -65,6 +65,7 @@ ON CONFLICT (workspace_id, month) DO UPDATE SET
     spent_micros = b.spent_micros + excluded.spent_micros,
     day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END + excluded.day_customer_micros,
     day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
+    day_stopped_micros = CASE WHEN b.day < excluded.day THEN '{}' ELSE b.day_stopped_micros END,
     day = greatest(b.day, excluded.day), stopped_at = NULL
 WHERE @unlimited::boolean OR EXISTS (
     SELECT 1 FROM ai_connections c WHERE c.workspace_id = @workspace_id
@@ -80,17 +81,25 @@ VALUES (@workspace_id, @month::date, 0, @day::date, 0)
 ON CONFLICT (workspace_id, month) DO UPDATE SET
     day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END,
     day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
+    day_stopped_micros = CASE WHEN b.day < excluded.day THEN '{}' ELSE b.day_stopped_micros END,
     day = greatest(b.day, excluded.day)
 RETURNING *;
 
+-- StopAiMonth and StopAiDay keep when a call was refused first and, for each model that customers' runs use, the
+-- smallest that was. An empty model keeps only the time.
 -- name: StopAiMonth :exec
-UPDATE ai_budgets SET stopped_at = @now::timestamptz WHERE workspace_id = @workspace_id AND month = @month::date;
+UPDATE ai_budgets SET stopped_at = coalesce(stopped_at, @now::timestamptz), stopped_micros = CASE WHEN @model::text = '' THEN stopped_micros
+    ELSE stopped_micros || jsonb_build_object(@model::text, least((stopped_micros ->> @model::text)::bigint, @micros::bigint)) END
+WHERE workspace_id = @workspace_id AND month = @month::date;
 
 -- name: StopAiDay :exec
-UPDATE ai_budgets SET day_stopped_at = @now::timestamptz WHERE workspace_id = @workspace_id AND month = @month::date;
+UPDATE ai_budgets SET day_stopped_at = coalesce(day_stopped_at, @now::timestamptz), day_stopped_micros = CASE WHEN @model::text = '' THEN day_stopped_micros
+    ELSE day_stopped_micros || jsonb_build_object(@model::text, least((day_stopped_micros ->> @model::text)::bigint, @micros::bigint)) END
+WHERE workspace_id = @workspace_id AND month = @month::date;
 
 -- name: ResumeAiBudget :exec
-UPDATE ai_budgets SET stopped_at = NULL, day_stopped_at = NULL WHERE workspace_id = @workspace_id AND month = @month::date;
+UPDATE ai_budgets SET stopped_at = NULL, stopped_micros = '{}', day_stopped_at = NULL, day_stopped_micros = '{}'
+WHERE workspace_id = @workspace_id AND month = @month::date;
 
 -- name: SettleAiBudget :exec
 UPDATE ai_budgets SET spent_micros = spent_micros + @delta::bigint,
@@ -334,18 +343,21 @@ WHERE d.workspace_id = @workspace_id AND c.inbox_id = @inbox_id AND d.day >= @si
 GROUP BY d.article_id;
 
 -- ListAiTurns is what a prompt holds of a conversation, newest first: the public messages up to the customer's
--- last one with a text.
+-- last one with a text, or up to mail, then without the customer's messages that are no proven mail.
 -- name: ListAiTurns :many
 WITH asked AS (
     SELECT q.created_at, q.id FROM messages q
     WHERE q.workspace_id = @workspace_id AND q.conversation_id = @conversation_id AND q.kind = 'message' AND q.direction = 'in'
       AND NOT q.draft AND NOT q.history AND q.redacted_at IS NULL AND q.body ~ '\S'
+      AND (sqlc.narg(mail)::uuid IS NULL OR q.id = sqlc.narg(mail)::uuid)
     ORDER BY q.created_at DESC, q.id DESC LIMIT 1
 )
 SELECT m.id, (m.direction = 'out')::boolean AS team, left(m.body, @chars::integer)::text AS body
 FROM messages m, asked
 WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.author_type <> 'system'
   AND NOT m.draft AND m.redacted_at IS NULL AND m.body ~ '\S' AND (m.created_at, m.id) <= (asked.created_at, asked.id)
+  AND (sqlc.narg(mail)::uuid IS NULL OR m.direction = 'out' OR EXISTS (
+      SELECT 1 FROM message_emails e WHERE e.workspace_id = m.workspace_id AND e.message_id = m.id AND NOT e.auto AND e.dmarc = 'pass'))
 ORDER BY m.created_at DESC, m.id DESC
 LIMIT @lim;
 
@@ -777,6 +789,68 @@ SELECT EXISTS (
 SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
 WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
   AND m.author_ai AND (c.closed_at IS NULL OR m.created_at > c.closed_at);
+
+-- One automatic answer of the agent or of a rule by mail at a time for a contact, in all of their conversations.
+-- name: LockAiMail :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_ai_mail:' || sqlc.arg(workspace_id)::uuid::text || ':' || sqlc.arg(contact_id)::uuid::text, 0));
+
+-- AiMailStanding is what decides whether one more mail may go out by itself. recent counts the replies of rules and of the
+-- agent to the contact in every e-mail conversation, answers the agent's in this one, whenever they were.
+-- name: AiMailStanding :one
+SELECT (
+    SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+    WHERE c.workspace_id = @workspace_id AND c.contact_id = @contact_id AND c.channel_kind = 'email' AND c.updated_at > @since::timestamptz
+      AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft AND (m.author_ai OR m.rule IS NOT NULL) AND m.created_at > @since::timestamptz
+)::int AS recent, (
+    SELECT count(*) FROM messages m
+    WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
+      AND m.author_ai
+)::int AS answers;
+
+-- AiMailsItself says whether the agent may answer mail by itself anywhere in the workspace.
+-- name: AiMailsItself :one
+SELECT EXISTS (
+    SELECT 1 FROM ai_channels a
+    JOIN channels c ON c.workspace_id = a.workspace_id AND c.id = a.channel_id AND c.kind = 'email'
+    JOIN ai_connections n ON n.workspace_id = a.workspace_id
+    WHERE a.workspace_id = @workspace_id AND (a.mode = 'automatic' OR a.closed_mode = 'automatic')
+) AS itself;
+
+-- name: AiAnsweredSince :one
+SELECT EXISTS (
+    SELECT 1 FROM messages WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind = 'message' AND direction = 'out'
+      AND NOT draft AND author_ai AND created_at > @since::timestamptz
+) AS answered;
+
+-- AutomaticReplyAfter says whether the server or a rule already wrote to the customer after a message.
+-- name: AutomaticReplyAfter :one
+SELECT EXISTS (
+    SELECT 1 FROM messages q JOIN messages r ON r.workspace_id = q.workspace_id AND r.conversation_id = q.conversation_id
+    WHERE q.workspace_id = @workspace_id AND q.id = @message_id AND r.kind = 'message' AND r.direction = 'out' AND NOT r.draft
+      AND (r.author_type = 'system' OR r.rule IS NOT NULL) AND r.created_at >= q.created_at
+) AS replied;
+
+-- AiHeldGreeting is the mail whose greeting waits for the agent: the customer's first one, which it took at since, while
+-- no person, key, rule or agent wrote to them.
+-- name: AiHeldGreeting :one
+SELECT m.id FROM messages m
+JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id AND NOT e.auto AND e.dmarc = 'pass'
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'in' AND NOT m.draft
+  AND m.created_at <= @since::timestamptz AND NOT EXISTS (
+    SELECT 1 FROM messages o
+    WHERE o.workspace_id = m.workspace_id AND o.conversation_id = m.conversation_id AND o.id <> m.id AND NOT o.draft
+      AND (o.direction = 'in' AND o.kind IN ('message', 'forward') AND o.created_at <= @since::timestamptz
+        OR o.direction = 'out' AND o.kind = 'message' AND (o.author_type <> 'system' OR o.rule IS NOT NULL)));
+
+-- AiGreetedMail is such a mail when its greeting is about to be sent, wherever a merge or split put it.
+-- name: AiGreetedMail :one
+SELECT m.conversation_id, m.author_contact_id, e.channel_id, EXISTS (
+    SELECT 1 FROM messages o
+    WHERE o.workspace_id = m.workspace_id AND o.conversation_id = m.conversation_id AND o.kind = 'message' AND o.direction = 'out' AND NOT o.draft
+      AND (o.author_type <> 'system' OR o.rule IS NOT NULL) AND o.created_at >= m.created_at
+) AS answered
+FROM messages m JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
+WHERE m.workspace_id = @workspace_id AND m.id = @message_id AND m.redacted_at IS NULL;
 
 -- Whether the customer read an answer of the agent in the conversation before.
 -- name: AiSpokeBefore :one

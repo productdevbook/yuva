@@ -22,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
+import { useAiOff } from "@/features/settings/ai/useAi"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
 type Page = { to: string; label: string; keys?: string; icon?: LucideIcon }
@@ -30,6 +31,7 @@ export type Place = { key: string; to: string; label: string; icon: LucideIcon; 
 
 export function usePlaces(): Place[] {
   const { t } = useLingui()
+  const noAi = useAiOff(false)
   return [
     {
       key: "overview",
@@ -91,7 +93,7 @@ export function usePlaces(): Place[] {
         { to: "/reports/team", label: t`Team performance`, icon: UsersIcon },
         { to: "/reports/ratings", label: t`Satisfaction`, icon: ThumbsUpIcon },
         { to: "/reports/ai", label: t`AI agent`, icon: SparklesIcon },
-      ],
+      ].filter((p) => !noAi || p.to !== "/reports/ai"),
     },
     {
       key: "settings",

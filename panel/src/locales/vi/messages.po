@@ -2560,6 +2560,10 @@ msgstr "một khóa truy cập"
 msgid "A PDF can have at most 100 pages."
 msgstr "Một tệp PDF có tối đa 100 trang."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Một thẻ người trong quy tắc này đã bị xóa. Cho đến khi bạn gỡ thẻ hoặc quy tắc, người nhận không được lưu và không thể gửi, tiếp tục hay lưu thành đối tượng."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Chọn ít nhất một quyền."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Tự chọn từng quyền."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Chọn “Sửa”, đổi hoặc gỡ quy tắc, rồi tiếp tục."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -10311,6 +10319,10 @@ msgstr "Help Scout không có quyền chỉ đọc, nên ứng dụng có thể 
 msgid "Helpful"
 msgstr "Hữu ích"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "Ở đây khách hàng phải đồng ý trước, và không ai có thể làm điều đó qua email. Vì vậy trợ lý không trả lời email nào và cũng không viết bản nháp cho chúng."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "Xin chào! Hỏi chúng tôi bất cứ điều gì."
@@ -11299,7 +11311,7 @@ msgstr "Nó chỉ có thể viết bản nháp. Một thành viên duyệt và g
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Nó chỉ có thể viết bản nháp. Bạn hoặc nhóm của bạn xem lại và gửi."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -15688,6 +15700,10 @@ msgstr "Mỗi dòng một giá trị, không trùng nhau, tối đa 100."
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "Mỗi dòng một loại, ví dụ application/pdf hoặc image/*. Để trống để theo máy chủ."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "Mỗi người nhận tối đa một email tự động mỗi giờ, và mỗi email đều ghi rõ do AI viết."
+
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
 msgstr "Một sản phẩm"
@@ -18378,6 +18394,10 @@ msgstr "Xóa điều kiện"
 msgid "Remove condition {n}"
 msgstr "Gỡ điều kiện {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Gỡ các thẻ đã bị xóa"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Xóa tên miền"
@@ -19260,6 +19280,8 @@ msgstr "Luân phiên"
 msgid "Row actions"
 msgstr "Hành động của dòng"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -22689,6 +22711,10 @@ msgstr "Địa chỉ mà khách hàng của bạn viết đến. Các cuộc tr�
 msgid "The addresses {first} can choose in the From field."
 msgstr "Các địa chỉ {first} có thể chọn trong trường Từ."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "Trợ lý chỉ tự trả lời email khi người gửi đã được xác minh và email chỉ gửi đến địa chỉ này. Mọi email khác trở thành bản nháp."
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Trợ lý chỉ trả lời khách hàng từ những gì được ghi ở đây là “{told}”."
@@ -23994,6 +24020,10 @@ msgstr "Người nhận được xác định khi đó; bạn có thể quay l�
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Người nhận được lấy khi bắt đầu gửi: người đăng ký sau đó không nhận, và ai hủy đăng ký trước khi thư của họ được gửi sẽ bị bỏ qua. Bạn có thể tạm dừng hoặc hủy khi đang gửi."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Không thể thay đổi người nhận ở đây nữa. Hãy nhân đôi thư hàng loạt này, đổi quy tắc trong bản sao, rồi hủy thư này."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
@@ -27560,6 +27590,10 @@ msgstr "E-mail của bạn hiện ở đâu."
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "Những thư mục nào, và lùi bao xa."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "Những email được trả lời"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

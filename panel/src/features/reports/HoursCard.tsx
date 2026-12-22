@@ -51,7 +51,12 @@ function HourTable({
   return (
     <TooltipProvider>
       <div className="overflow-x-auto">
-        <table role="grid" aria-label={label} className="w-full min-w-[46rem] table-fixed text-xs" onKeyDown={move}>
+        <table
+          role="grid"
+          aria-label={label}
+          className="w-full min-w-[46rem] table-fixed pointer-coarse:min-w-[67rem] text-xs"
+          onKeyDown={move}
+        >
           <thead>
             <tr>
               <td className="sticky start-0 z-10 w-14 bg-background" />

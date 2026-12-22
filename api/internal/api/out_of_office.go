@@ -108,13 +108,19 @@ func (s *Server) SetOutOfOffice(ctx context.Context, req oas.SetOutOfOfficeReque
 // namesMailbox reports whether To or Cc names one of the mailbox's addresses, so that mail that only
 // reached it through a list, an alias or Bcc is not answered.
 func namesMailbox(ch store.FindEmailChannelByAddressRow, recipient string, m *email.Message) bool {
+	ours := channelAddress(ch, recipient)
+	return slices.ContainsFunc(slices.Concat(m.To, m.Cc), func(a email.Address) bool { return ours(a.Email) })
+}
+
+// channelAddress tells the channel's addresses, tagged or not, and the one the mail came to from all others.
+func channelAddress(ch store.FindEmailChannelByAddressRow, recipient string) func(string) bool {
 	own := []string{recipient, ch.Address}
 	if ch.FromAddress != nil {
 		own = append(own, *ch.FromAddress)
 	}
-	return slices.ContainsFunc(slices.Concat(m.To, m.Cc), func(a email.Address) bool {
-		return a.Email != "" && (slices.Contains(own, a.Email) || slices.Contains(own, untagged(a.Email)))
-	})
+	return func(addr string) bool {
+		return addr != "" && (slices.Contains(own, addr) || slices.Contains(own, untagged(addr)))
+	}
 }
 
 func untagged(addr string) string {
@@ -166,5 +172,5 @@ func (s *Server) awayReply(ctx context.Context, q *store.Queries, events *eventB
 	}
 	plan.inReplyTo = &inbound.HeaderMessageID
 	plan.references = email.TrimReferences(append(slices.Clone(inbound.ReferencesIds), inbound.HeaderMessageID))
-	return s.sendAutomatic(ctx, q, events, plan, c, o.Body, now)
+	return s.sendAutomatic(ctx, q, events, plan, c, newID(), o.Body, now)
 }

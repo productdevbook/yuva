@@ -134,3 +134,61 @@ func aiFirstSentence(language, inbox string) string {
 	code, _ := publicLanguage(language)
 	return fmt.Sprintf(aiLines[code].First, inbox)
 }
+
+type aiFooter struct{ Text string }
+
+// aiFooters end every mail the agent sends by itself.
+var aiFooters = map[string]aiFooter{
+	"ar":      {"كتب هذه الرسالة وكيل ذكاء اصطناعي. إذا أردت التحدث إلى شخص، فاذكر ذلك في ردك وسيجيبك الفريق."},
+	"bn":      {"এটি একটি AI এজেন্ট লিখেছে। কোনো ব্যক্তির সঙ্গে কথা বলতে চাইলে উত্তরে তা জানান, টিম উত্তর দেবে।"},
+	"ca":      {"Escrit per un agent d'IA. Si voleu parlar amb una persona, digueu-ho en la resposta i l'equip us contestarà."},
+	"cs":      {"Napsal AI agent. Pokud chcete mluvit s člověkem, napište to v odpovědi a tým vám odpoví."},
+	"da":      {"Skrevet af en AI-agent. Svar, at du ønsker en person, så svarer teamet."},
+	"de":      {"Von einem KI-Agenten geschrieben. Antworten Sie, dass Sie eine Person wünschen, dann meldet sich das Team."},
+	"el":      {"Γράφτηκε από πράκτορα AI. Αν θέλετε άνθρωπο, γράψτε το στην απάντησή σας και θα σας απαντήσει η ομάδα."},
+	"en":      {"Written by an AI agent. Reply that you want a person and the team will answer."},
+	"es":      {"Escrito por un agente de IA. Si quiere hablar con una persona, dígalo en su respuesta y el equipo le contestará."},
+	"es-MX":   {"Escrito por un agente de IA. Si quiere hablar con una persona, dígalo en su respuesta y el equipo le contestará."},
+	"fi":      {"Tekoälyagentin kirjoittama. Vastaa, että haluat ihmisen, niin tiimi vastaa sinulle."},
+	"fr":      {"Rédigé par un agent IA. Répondez que vous souhaitez parler à une personne et l'équipe vous répondra."},
+	"fr-CA":   {"Rédigé par un agent IA. Répondez que vous souhaitez parler à une personne et l'équipe vous répondra."},
+	"gu":      {"આ AI એજન્ટે લખ્યું છે. તમને વ્યક્તિ સાથે વાત કરવી હોય તો જવાબમાં જણાવો, ટીમ જવાબ આપશે."},
+	"he":      {"נכתב על ידי סוכן AI. אם ברצונך לדבר עם אדם, יש לציין זאת בתשובה והצוות יענה."},
+	"hi":      {"यह एक AI एजेंट ने लिखा है। अगर आप किसी व्यक्ति से बात करना चाहते हैं, तो जवाब में लिखें और टीम उत्तर देगी।"},
+	"hr":      {"Napisao AI agent. Ako želite razgovarati s osobom, napišite to u odgovoru i tim će vam odgovoriti."},
+	"hu":      {"Ezt egy AI-ügynök írta. Ha emberrel szeretne beszélni, írja meg a válaszában, és a csapat válaszolni fog."},
+	"id":      {"Ditulis oleh agen AI. Balas bahwa Anda ingin berbicara dengan seseorang dan tim akan menjawab."},
+	"it":      {"Scritto da un agente IA. Se desidera parlare con una persona, lo scriva nella risposta e il team le risponderà."},
+	"ja":      {"AI エージェントが作成しました。担当者をご希望の場合は、その旨をご返信いただければチームがお答えします。"},
+	"kn":      {"ಇದನ್ನು AI ಏಜೆಂಟ್ ಬರೆದಿದೆ. ನಿಮಗೆ ಒಬ್ಬ ವ್ಯಕ್ತಿ ಬೇಕಿದ್ದರೆ ಉತ್ತರದಲ್ಲಿ ತಿಳಿಸಿ, ತಂಡವು ಉತ್ತರಿಸುತ್ತದೆ."},
+	"ko":      {"AI 에이전트가 작성했습니다. 담당자를 원하신다고 회신해 주시면 팀에서 답변해 드립니다."},
+	"ml":      {"ഇത് ഒരു AI ഏജന്റ് എഴുതിയതാണ്. ഒരു വ്യക്തിയെ വേണമെങ്കിൽ മറുപടിയിൽ അറിയിക്കുക, ടീം മറുപടി നൽകും."},
+	"mr":      {"हे एका AI एजंटने लिहिले आहे. तुम्हाला एखाद्या व्यक्तीशी बोलायचे असल्यास उत्तरात सांगा, टीम उत्तर देईल."},
+	"ms":      {"Ditulis oleh ejen AI. Balas bahawa anda mahu bercakap dengan seseorang dan pasukan akan menjawab."},
+	"nb":      {"Skrevet av en AI-agent. Svar at du ønsker en person, så svarer teamet."},
+	"nl":      {"Geschreven door een AI-agent. Antwoord dat u een medewerker wilt, dan reageert het team."},
+	"or":      {"ଏହା ଏକ AI ଏଜେଣ୍ଟ ଲେଖିଛି। ଆପଣ ଜଣେ ବ୍ୟକ୍ତିଙ୍କୁ ଚାହୁଁଥିଲେ ଉତ୍ତରରେ ଜଣାନ୍ତୁ, ଟିମ୍ ଉତ୍ତର ଦେବ।"},
+	"pa":      {"ਇਹ ਇੱਕ AI ਏਜੰਟ ਨੇ ਲਿਖਿਆ ਹੈ। ਜੇ ਤੁਸੀਂ ਕਿਸੇ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਤਾਂ ਜਵਾਬ ਵਿੱਚ ਦੱਸੋ ਅਤੇ ਟੀਮ ਜਵਾਬ ਦੇਵੇਗੀ।"},
+	"pl":      {"Napisane przez agenta AI. Jeśli chcesz porozmawiać z człowiekiem, napisz to w odpowiedzi, a zespół odpowie."},
+	"pt-BR":   {"Escrito por um agente de IA. Responda que deseja falar com uma pessoa e a equipe responderá."},
+	"pt-PT":   {"Escrito por um agente de IA. Responda que pretende falar com uma pessoa e a equipa responderá."},
+	"ro":      {"Scris de un agent AI. Răspundeți că doriți să vorbiți cu o persoană și echipa vă va răspunde."},
+	"ru":      {"Написано ИИ-агентом. Если вам нужен человек, сообщите об этом в ответе, и команда вам ответит."},
+	"sk":      {"Napísal AI agent. Ak chcete hovoriť s človekom, napíšte to v odpovedi a tím vám odpovie."},
+	"sl":      {"Napisal agent UI. Če želite govoriti s človekom, to napišite v odgovoru in ekipa vam bo odgovorila."},
+	"sv":      {"Skrivet av en AI-agent. Svara att du vill ha kontakt med en person så svarar teamet."},
+	"ta":      {"இதை ஒரு AI ஏஜென்ட் எழுதியது. ஒரு நபர் வேண்டுமெனில் பதிலில் தெரிவியுங்கள், குழு பதிலளிக்கும்."},
+	"te":      {"దీన్ని ఒక AI ఏజెంట్ రాసింది. మీకు ఒక వ్యక్తి కావాలంటే సమాధానంలో చెప్పండి, బృందం సమాధానం ఇస్తుంది."},
+	"th":      {"เขียนโดยเอเจนต์ AI หากต้องการคุยกับเจ้าหน้าที่ โปรดตอบกลับเพื่อแจ้ง แล้วทีมงานจะตอบคุณ"},
+	"tr":      {"Bir yapay zekâ temsilcisi tarafından yazıldı. Bir kişiyle görüşmek istediğinizi yanıtlayın, ekip size cevap verecek."},
+	"uk":      {"Написано ШІ-агентом. Якщо вам потрібна людина, повідомте про це у відповіді, і команда вам відповість."},
+	"ur":      {"یہ ایک AI ایجنٹ نے لکھا ہے۔ اگر آپ کسی شخص سے بات کرنا چاہتے ہیں تو جواب میں بتائیں، ٹیم جواب دے گی۔"},
+	"vi":      {"Do trợ lý AI viết. Hãy trả lời rằng bạn muốn trao đổi với một người và đội ngũ sẽ phản hồi."},
+	"zh-Hans": {"本邮件由 AI 智能体撰写。如需真人服务，请回复说明，团队会答复您。"},
+	"zh-Hant": {"本郵件由 AI 代理撰寫。如需真人服務，請回覆說明，團隊會回覆您。"},
+}
+
+func aiFooterIn(language string) string {
+	code, _ := publicLanguage(language)
+	return aiFooters[code].Text
+}

@@ -20,6 +20,7 @@ const groups = [
       "documentation-pages",
       "status-pages",
       "help-center",
+      "ai-agent",
       "roadmap-board",
       "whats-new",
     ],

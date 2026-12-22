@@ -5,6 +5,7 @@ import { PickSelect } from "@/components/PickSelect"
 import { RadioList } from "@/components/SettingsBlocks"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { useAiOff } from "@/features/settings/ai/useAi"
 import { FieldRow } from "@/features/settings/inputs"
 import { ActionRow } from "@/features/settings/rules/ActionRow"
 import { ConditionRow } from "@/features/settings/rules/ConditionRow"
@@ -43,12 +44,13 @@ export function WhenFields({ draft, set, inbox, onInbox }: PartProps & { onInbox
   const { t, i18n } = useLingui()
   const text = useAutomationText()
   const inboxes = useInboxes().data ?? []
+  const noAi = useAiOff()
   const personal = isPersonal(inbox)
   const triggers = personal
     ? (["mail_received"] as const)
     : TRIGGERS.filter((x) => {
         const mail = inbox?.purpose === "mail"
-        return x === draft.trigger || (x === "mail_received" ? mail : x !== "ai_handed_over" || !mail)
+        return x === draft.trigger || (x === "mail_received" ? mail : x !== "ai_handed_over" || (!mail && !noAi))
       })
   const idle = Number(draft.idle)
   return (
@@ -98,6 +100,7 @@ export function WhenFields({ draft, set, inbox, onInbox }: PartProps & { onInbox
 }
 
 export function ConditionFields({ draft, set, issue }: PartProps & { issue?: ConditionIssue }) {
+  const noAi = useAiOff()
   return (
     <>
       {draft.conditions.length === 0 ? (
@@ -111,7 +114,7 @@ export function ConditionFields({ draft, set, issue }: PartProps & { issue?: Con
               key={c.id}
               c={c}
               fields={conditionFields(draft.trigger).filter(
-                (f) => f !== "ai_state" || f === c.field || draft.trigger !== "mail_received"
+                (f) => f !== "ai_state" || f === c.field || (draft.trigger !== "mail_received" && !noAi)
               )}
               error={issue?.at === n ? issue.text : undefined}
               onChange={(next) => set({ conditions: draft.conditions.map((x) => (x.id === c.id ? next : x)) })}
