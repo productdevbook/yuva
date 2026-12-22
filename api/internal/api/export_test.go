@@ -9,6 +9,7 @@ import (
 
 	"github.com/productdevbook/yuva/api/internal/ai"
 	"github.com/productdevbook/yuva/api/internal/analytics"
+	"github.com/productdevbook/yuva/api/internal/oas"
 	"github.com/productdevbook/yuva/api/internal/store"
 )
 
@@ -423,7 +424,7 @@ func PublicWordTables() map[string]map[string]any {
 }
 
 func ReaderWordTables() map[string]map[string]any {
-	return map[string]map[string]any{"list": anyWords(listLanguages), "rating": anyWords(ratingLanguages), "unsubscribe": anyWords(unsubscribeLanguages), "confirm": anyWords(confirmLanguages)}
+	return map[string]map[string]any{"list": anyWords(listLanguages), "rating": anyWords(ratingLanguages), "unsubscribe": anyWords(unsubscribeLanguages), "confirm": anyWords(confirmLanguages), "ai notice": anyWords(aiNotices)}
 }
 
 func anyWords[W any](in map[string]W) map[string]any {
@@ -432,4 +433,15 @@ func anyWords[W any](in map[string]W) map[string]any {
 		out[code] = w
 	}
 	return out
+}
+
+// HandOver ends the agent's turn as a run of it does.
+func (s *Server) HandOver(ctx context.Context, ws, conversation uuid.UUID, reason, language string) error {
+	return s.inTx(ctx, ws, func(q *store.Queries, ev *eventBatch) error {
+		c, err := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: ws, ID: conversation})
+		if err != nil {
+			return err
+		}
+		return s.handOver(ctx, q, ev, c, oas.AiHandoverReason(reason), language)
+	})
 }

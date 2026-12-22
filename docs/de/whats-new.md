@@ -23,6 +23,7 @@ legen Inhaber und Admins an und ändern sie; wer Einträge veröffentlichen darf
 | Adresse (`slug`) | 3 bis 48 Zeichen: `a-z`, `0-9` und innere Bindestriche. Auf dem Server eindeutig; einige Wörter sind reserviert. |
 | Sprachen (`locales`), Hauptsprache (`default_locale`) | Bis zu 20 [Sprachen](widget.md#sprachen), in denen Einträge geschrieben und veröffentlicht werden; die Hauptsprache ist eine davon. |
 | Analytics (`analytics_property_id`) | Wird mit dem Changelog gespeichert. |
+| Abo-Liste (`subscribe_list_id`) | Standardmäßig keine. Die Mailingliste, die die öffentlichen Seiten anbieten; siehe [Per E-Mail abonnieren](#per-e-mail-abonnieren). |
 | Agenten dürfen veröffentlichen (`agents_may_publish`) | Standardmäßig aus. Siehe [Entwürfe und Veröffentlichung](#entwürfe-und-veröffentlichung). |
 | Veröffentlicht (`published`) | Standardmäßig aus. Ein unveröffentlichter Changelog und alle seine Einträge antworten allen außer Ihrem Team mit `404`, und das Widget zeigt keine Neuigkeiten. |
 
@@ -136,6 +137,25 @@ nach der Sprache der Adresse; eine Sprache außerhalb der Liste zeigt Englisch, 
 rechts nach links gesetzt. Die Seiten tragen Canonical- und `hreflang`-Links, Open-Graph-Tags mit dem Bild des Eintrags
 und strukturierte Daten für Suchmaschinen. Sie werden eine Minute lang zwischengespeichert und auf 120 Anfragen
 pro Minute und Adresse begrenzt.
+
+### Per E-Mail abonnieren
+
+Wählen Sie in den Einstellungen unter Liste für das E-Mail-Abo eine [Mailingliste](lists.md), und die Startseite sowie jede Eintragsseite zeigen den Link Per E-Mail
+abonnieren in der Sprache der Seite. Er öffnet die [gehostete Anmeldeseite](lists.md#eine-von-yuva-gehostete-anmeldeseite) der Liste in
+dieser Sprache; wer sich dort anmeldet, bestätigt zuerst per E-Mail. Einträge werden weiterhin nur verschickt, wenn
+Sie [einen an Abonnenten senden](#5-einen-eintrag-an-abonnenten-mailen).
+
+Per API: `PATCH /v1/changelogs/{changelogId}` (oder das anlegende `POST`) mit `subscribe_list_id`; `null`
+entfernt den Link. Ein API-Schlüssel braucht zusätzlich `lists:read`, um eine Liste zu nennen.
+
+| Antwort | Grund |
+|---|---|
+| `400 validation_failed` | Die Liste gibt es nicht, oder sie gehört zu einem anderen Posteingang. |
+| `409 list_kind` | Es ist die Abonnentenliste einer Statusseite. |
+| `409 hosted_page_unavailable` | Die Liste ist nicht öffentlich, archiviert, ohne bereiten Absender, oder ihre gehostete Seite ist aus; `detail` nennt den Grund. |
+
+Trifft später einer der `409`-Gründe auf die gewählte Liste zu, verschwindet der Link und `subscribe_available` ist
+`false`, was die Einstellungen als Warnung zeigen; er kommt zurück, sobald die Liste wieder in Ordnung ist. Wird die Liste gelöscht, ist auch die Auswahl weg.
 
 ## 4. Im Widget
 

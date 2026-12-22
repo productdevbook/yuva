@@ -1116,11 +1116,20 @@ func (s *Server) returnSnoozed(ctx context.Context, q *store.Queries, ev *eventB
 	if who == nil {
 		who = d.SnoozedByMemberID
 	}
+	if who != nil && c.DraftOf == nil {
+		ok, err := memberHasInbox(ctx, q, ws, c.InboxID, *who)
+		if err != nil {
+			return err
+		}
+		if !ok {
+			who = nil
+		}
+	}
+	if c, err = s.tellOfHeld(ctx, q, ev, c, who); err != nil {
+		return err
+	}
 	if who == nil || c.DraftOf != nil {
 		return nil
-	}
-	if ok, err := memberHasInbox(ctx, q, ws, c.InboxID, *who); err != nil || !ok {
-		return err
 	}
 	if _, err := s.markUnread(ctx, q, ev, *who, c); err != nil {
 		return err

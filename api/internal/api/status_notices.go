@@ -1084,6 +1084,10 @@ func (s *Server) noticeFeedback(ctx context.Context, d store.StatusNoticeDeliver
 	err := s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
 		now := s.now()
 		if complaint {
+			// An unsubscribe and a merge lock the subscription before the delivery.
+			if _, err := q.LockEmailSubscriptions(ctx, store.LockEmailSubscriptionsParams{WorkspaceID: ws, Email: d.Email}); err != nil {
+				return err
+			}
 			n, err := q.MarkStatusDeliveryComplained(ctx, store.MarkStatusDeliveryComplainedParams{WorkspaceID: ws, ID: d.ID, Now: now})
 			if err != nil {
 				return err

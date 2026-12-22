@@ -66,7 +66,7 @@ var changelogPageTemplate = template.Must(template.New("changelog").Parse(`<!doc
 <a class="skip" href="#main">{{.W.Skip}}</a>
 <header class="band"><div class="col bar">{{template "x"}}
 <a class="brandmark" href="{{.Home}}">{{if .Logo}}<img src="{{.Logo}}" alt="">{{end}}<span class="name">{{.Name}}</span><span class="label">{{.W.Title}}</span></a>
-<nav class="top"></nav></div></header>
+<nav class="top">{{if .SubscribeURL}}<a href="{{.SubscribeURL}}">{{.SW.SubscribeGo}}</a>{{end}}</nav></div></header>
 <main id="main">
 <section class="band"><div class="col grid">{{template "x"}}
 <div class="hero wide">{{if .Crumbs}}<ol class="crumbs">{{range .Crumbs}}<li>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}<span>{{.Name}}</span>{{end}}</li>{{end}}</ol>{{else}}<span class="label">{{.W.Title}}</span>{{end}}

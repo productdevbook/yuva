@@ -164,6 +164,10 @@ func (s *Server) broadcastBounced(ctx context.Context, q *store.Queries, events 
 // can still reach it.
 func (s *Server) broadcastComplained(ctx context.Context, q *store.Queries, events *eventBatch, d store.BroadcastDelivery, detail string) error {
 	ws := d.WorkspaceID
+	// An unsubscribe and a merge lock the subscription before the delivery.
+	if _, err := q.LockEmailSubscriptions(ctx, store.LockEmailSubscriptionsParams{WorkspaceID: ws, Email: d.Email}); err != nil {
+		return err
+	}
 	n, err := q.MarkDeliveryComplained(ctx, store.MarkDeliveryComplainedParams{WorkspaceID: ws, ID: d.ID, Now: s.now()})
 	if err != nil {
 		return err

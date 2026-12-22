@@ -26,6 +26,7 @@ and change centers; see [who may publish](#drafts-and-publishing) for articles.
 | Chat (`chat_channel_id`) | A [chat channel](widget.md) whose chat the pages offer under "Still need help?". A conversation started there carries the article the visitor read. |
 | Analytics (`analytics_property_id`) | A website of [Analytics](analytics.md) that counts cookieless page views of the public pages. |
 | Agents may publish (`agents_may_publish`) | Off by default. See below. |
+| Ask what was missing after No (`article_comments`) | On by default. See [Comments after No](#comments-after-no). |
 | Published (`published`) | Off by default. An unpublished center answers `404` to everyone but your team, which previews it in the panel. |
 
 Renaming the address keeps the old one: it stays reserved for the center and every public address
@@ -56,12 +57,14 @@ and no published article showed is deleted a week after its upload.
 | Keywords (`keywords`) | Up to 500 characters of extra search words, such as synonyms. |
 | Address (`slug`) | Made from the title, editable. A wrong slug in a URL redirects to the right one, so renaming an article breaks no link. |
 | Pages (`paths`) | Up to 20 page paths such as `/billing/*`. The widget suggests the article as a best match on those pages. |
+| Who can read it (`visibility`) | `public` (default) or `internal`, see [internal articles](#internal-articles). |
 
 A workspace has at most `YUVA_HELP_MAX_ARTICLES` articles ([Configuration](configuration.md#help-center));
 beyond that, creating one answers `422 hosted_limit`.
 
 Over the API, under `/v1/help-centers/{centerId}`: `/collections`, `/articles` and
-`/articles/{articleId}`. `GET /articles` filters by `collection_id`, `locale` and `state`.
+`/articles/{articleId}`. `GET /articles` filters by `collection_id`, `locale`, `state` and
+`visibility`.
 
 ## Drafts and publishing
 
@@ -86,6 +89,33 @@ Over the API: `PUT /v1/help-centers/{centerId}/articles/{articleId}/translations
 draft, and `POST` to the same path with `/publish` or `/unpublish` publishes or unpublishes it.
 [Webhooks](webhooks.md) send `help.article.published`, `help.article.unpublished` and
 `help.article.deleted`.
+
+## Internal articles
+
+An article with `visibility` `internal` is for your team: how to approve a refund, whom to call, what not
+to promise. Everyone who sees the center's inbox finds it next to the public ones, also while the center is
+not published. Customers never do: it is on no public page, in no collection count, search, suggestion or
+sitemap, in no widget or app, and its former public URL answers `404`. It cannot be sent as an
+[article card](#article-cards-in-conversations).
+
+Choose Everyone or Team only under Who can read this, beside the article's text. Changing a published
+article asks you to confirm. The article list marks internal articles and can show only them. Over the API,
+send `visibility` when you create the article or with
+`PATCH /v1/help-centers/{centerId}/articles/{articleId}` and `{"visibility": "internal"}`.
+
+- **Who may change it.** Everyone who writes articles, while no translation is published. Once one is, only
+  those who may publish: an agent gets `403 forbidden`, an API key without `help:publish`
+  `403 insufficient_scope`, an assistant or OAuth token `403 member_session_required`.
+- **Publishing.** An internal article has a draft and a published copy like any other, published under the
+  same right; the published copy is for the team. It has no `url`.
+- **What it sends.** A published article that becomes internal sends `help.article.unpublished` for each
+  published translation, and `help.article.published` when it becomes public again. Events of an internal
+  article carry `visibility` and no title. The [audit log](operations.md#audit-log) records each change as
+  `help.article_visibility_changed` with `from` and `to`.
+- **Your own site.** `GET /articles` and `GET /search` under `/v1/help-centers/{centerId}` return both kinds to
+  members and API keys. A site built on them asks for `visibility=public`.
+- **Images** of an internal article have addresses nobody can guess, but whoever has the address can open the
+  image.
 
 ## Languages and translations
 
@@ -125,7 +155,7 @@ Each published center is at `/help/{slug}` on your server, or at `<YUVA_HELP_URL
 
 "Was this helpful?" works without JavaScript: the Yes and No buttons post a form to
 `/{locale}/articles/{number}-{slug}/helpful` and the page comes back with `?thanks=up` or
-`?thanks=down`, showing a thank-you line and a button to change the answer. A script posts the form in
+`?thanks=down`, showing a thank-you line and a button to change the answer. A script posts a Yes in
 place when it can. Pages are cached for a minute and set a canonical link, alternates for every
 language, Open Graph tags and structured data. Public pages answer 120 requests a minute per address.
 
@@ -135,6 +165,33 @@ A center can also have its own domain, such as `help.example.com`: add it in the
 create the CNAME and TXT records shown there, and once they are verified the center answers at `/` on that
 domain (the server setting is `YUVA_STATUS_DOMAINS` in [Configuration](configuration.md)). `YUVA_HELP=off` removes help centers altogether: their
 routes answer `404`.
+
+### Comments after No
+
+A reader who answers No is asked what was missing. The No counts whether or not they write anything, and
+the form works without JavaScript.
+
+- **What readers see.** A text field of up to 2,000 characters and, when the inbox has an e-mail channel
+  that can send, a field for their e-mail address. After sending: "Thank you. The team will read it."
+- **Where it arrives.** In the center's inbox as [feedback](webhooks.md) of the category `other` with the
+  rating `down`, on the inbox's `api` channel. The subject is the article's title, and `feedback.article`
+  holds the article's `id`, `number`, `title`, `locale` and `url`. Automations, assignment and
+  notifications treat it like other feedback. In the panel the conversation links to the article, and the
+  Comments number in the report and beside the article opens its comments in the inbox.
+- **Answering.** Each comment comes from a new contact. An address a reader types gets a confirmation
+  mail first and is never matched to a contact you already have; your replies are e-mailed once it is
+  confirmed, also those you wrote before. An address one of your contacts already has gets no
+  confirmation: `feedback.allow_email` is `false` and your replies to that comment are not e-mailed.
+  Without an address the reader cannot be answered.
+- **Limits.** 5 comments an hour per address, 30 per network and center, 300 per center.
+- **Turning it off.** Switch off Ask what was missing after No in the center's settings, or
+  `PATCH /v1/help-centers/{centerId}` with `{"article_comments": false}`. Yes and No stay.
+
+The form posts to `/{locale}/articles/{number}-{slug}/comment`. On your own pages, send
+`help_article_id` with `POST /client/v1/feedback` (an id that is not a published article of the inbox's
+center is dropped) or, from your server, with `POST /v1/feedback` (it answers `400 validation_failed`).
+`GET /v1/conversations?help_article_id=` lists an article's comments and the conversations started from it;
+add `kind=feedback` for comments alone.
 
 ## Search and the report
 
@@ -147,8 +204,8 @@ Members' searches in the panel are not counted, nor are the widget's
 The report (Help → the center → Report, or `GET /v1/help-centers/{centerId}/report?days=7|30|90`)
 shows, for the last 7, 30 or 90 days:
 
-- the most viewed articles, the share of Yes against No, conversations started from an article and
-  times it was sent as a card;
+- the most viewed articles, the share of Yes against No, conversations started from an article,
+  comments left after No and times it was sent as a card;
 - searches, and the searches that found nothing, most frequent first: the articles to write next;
 - the articles with the most No answers: the ones to improve.
 
@@ -163,11 +220,19 @@ search field and a Help center app. It shows the best matches for the page the v
 the articles' `paths`), the popular articles and the collections, opens articles inside the panel
 and asks "Was this helpful?". A button at the bottom starts a conversation. When the visitor writes
 after reading an article, the conversation records it as `help_article_id`, and your team sees which
-article the customer read first. The id is kept only for a published article of the inbox's center.
+article the customer read first. The id is kept only for a published, public article of the inbox's center.
+
+After No the visitor is asked "What was missing?": a text of up to 2,000 characters and, when neither their account nor an
+earlier message gave an e-mail address, a field for one. The answer arrives as described in
+[Comments after No](#comments-after-no), with these differences: it comes from the visitor's own contact on the chat
+channel, the visitor finds it under their messages and reads your replies there, and the limits are those of the widget's
+feedback. If sending fails, the text stays. The form is hidden while the center's comments are off, and when the channel
+refuses anonymous visitors and nobody is signed in.
 
 For your own interface, the [shadcn components](https://useyuva.com/shadcn) `yuva-help`,
 `yuva-help-search`, `yuva-help-article` and the hooks in `use-yuva-help` use the same
-`/client/v1/channels/{channel_key}/help` endpoints of the [headless client](headless.md).
+`/client/v1/channels/{channel_key}/help` endpoints of the [headless client](headless.md). `yuva-help-article` has the same
+form after No, and `useYuvaHelpArticle` returns it as `comment` when you pass it what `useYuvaHelp` returned.
 
 ## In your app
 
@@ -178,13 +243,19 @@ article records it as `help_article_id`.
 
 ## Article cards in conversations
 
-In a conversation, the Help button of the reply box and the `/` search find published articles. Pick
-up to three and send: the customer gets a card with the title and an excerpt in their language (the
+In a conversation, the button for canned replies, macros and help articles in the reply box (`;`, or `H` for
+articles alone) finds published articles. Pick up to three and send: the customer gets a card with the title and an excerpt in their language (the
 contact's, else the inbox's, else the center's default). In the chat the card opens the article inside
 the widget or your app; by e-mail the text part has "Title - URL" and the HTML part a block with a link, without
 tracking. Over the API, `POST /v1/conversations/{id}/messages` takes `article_ids`, up to 3 published
 articles of the inbox's center. If you unpublish an article later, old messages stay readable and the
 link shows the center's not-found page.
+
+An [internal article](#internal-articles) is marked Internal in that list. Choosing it opens it for you to
+read, and Insert text copies its Markdown into the reply, where you can edit it. It cannot be sent as a card: `400 validation_failed`, `article_ids: {id} is
+internal and cannot be sent to a customer`. A draft or scheduled reply whose article became internal in the
+meantime is refused the same way; a scheduled one goes back to a draft with that error. Write the reply again
+without the card.
 
 ## Import from Zendesk or Help Scout
 
@@ -206,7 +277,7 @@ is only read.
   edited in Yuva since is kept unless you ask to overwrite it.
 - **Redirects.** The import lists each old URL with its new URL (download it as CSV). Setting up
   the redirects at the old address is up to you, and a new URL answers `404` until you publish the
-  article.
+  article. Internal articles are left out of the list.
 
 Start it with `POST /v1/help-centers/{id}/imports` (scope `help:write`); an assistant can start a
 Zendesk import and follow it with the `import_help_articles` and `get_help_import` tools.
@@ -219,7 +290,7 @@ All of it is under `/v1/help-centers` with the tag `help` in the [API reference]
 |---|---|
 | `help:read` | Centers, collections, articles with drafts and revisions, search, report. Given to keys made without named scopes. |
 | `help:write` | Create and change collections and articles, save drafts, upload images. Given to keys made without named scopes. |
-| `help:publish` | Publish, unpublish, and delete published articles (with `help:write`). Never implied: name it. |
+| `help:publish` | Publish, unpublish, and delete published articles or change who can read them (with `help:write`). Never implied: name it. |
 
 A key limited to inboxes sees only the centers of those inboxes; any other center answers `404`.
 Existing keys gain none of these scopes.

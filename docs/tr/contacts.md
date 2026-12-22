@@ -235,6 +235,10 @@ temsilciler `403 forbidden` alır. Adlar büyük küçük harfe bakılmaksızın
 alanında en çok 200 etiket olur (`409 limit_reached`). [Denetim günlüğü](operations.md#denetim-günlüğü)
 `contact_tag.created` ve `contact_tag.deleted` kayıtlarını adıyla tutar.
 
+Panelde sahipler ve yöneticiler etiketleri **Ayarlar › Kişi etiketleri** altında yönetir. Etiketler kişinin sayfasında ve
+konuşmalarının yanında görünür; orada `$` seçiciyi açar. Kişiler sayfasında **Filtre** seçtiğiniz etiketlerin hepsini
+taşıyanları bulur, kişiler seçiliyken **Etiket ekle** ve **Etiket çıkar** onları birlikte değiştirir.
+
 Her kişi, [webhook'larda](webhooks.md) da, `tag_ids` taşır. Bir kişiyi değiştirebilen herkes, temsilciler dahil, onu
 etiketleyebilir. `POST /v1/contacts` ve `PATCH /v1/contacts/{contactId}` içindeki `tag_ids` kişinin etiketlerinin yerine
 geçer, en çok 20. 1 ile 100 arası kişide etiket ekleyip çıkarmak ve diğer etiketlerini korumak için:

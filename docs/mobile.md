@@ -202,8 +202,8 @@ them by e-mail too. The card then shows whether the link was sent, could not be 
 and lets them change the address or send the link again. Users with an identity token are never asked: put
 their `email` in the [token](identity.md).
 
-Asking is on for every app channel. To turn it off, set `ask_email_offline` to false on the channel, through the
-API or the [MCP tool](mcp.md) `update_app_channel`:
+Asking is on for every app channel. To turn it off, switch off Ask for e-mail in the app channel's settings, or
+set `ask_email_offline` to false on the channel through the API or the [MCP tool](mcp.md) `update_app_channel`:
 
 ```sh
 curl -X PATCH https://support.example.com/v1/channels/$CHANNEL_ID \

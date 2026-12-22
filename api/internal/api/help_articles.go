@@ -57,17 +57,17 @@ func helpOutdated(c store.HelpCenter, t store.HelpArticleTranslation, all []stor
 	return false
 }
 
-func (s *Server) helpPublicURL(c store.HelpCenter, number int32, t store.HelpArticleTranslation) *string {
-	if t.PublishedAt == nil || t.PublishedSlug == nil {
+func (s *Server) helpPublicURL(c store.HelpCenter, number int32, visibility string, t store.HelpArticleTranslation) *string {
+	if visibility != helpPublic || t.PublishedAt == nil || t.PublishedSlug == nil {
 		return nil
 	}
 	return new(s.helpArticleURL(c, number, t.Locale, *t.PublishedSlug))
 }
 
-func (s *Server) helpTranslationBody(c store.HelpCenter, number int32, t store.HelpArticleTranslation, all []store.HelpArticleTranslation) oas.HelpArticleTranslation {
+func (s *Server) helpTranslationBody(c store.HelpCenter, a store.HelpArticle, t store.HelpArticleTranslation, all []store.HelpArticleTranslation) oas.HelpArticleTranslation {
 	out := oas.HelpArticleTranslation{
 		ArticleId: t.ArticleID, Locale: t.Locale, Title: t.Title, Body: t.Body, Keywords: t.Keywords, Slug: t.Slug, Version: t.Version,
-		State: helpState(t), Outdated: helpOutdated(c, t, all), Url: s.helpPublicURL(c, number, t),
+		State: helpState(t), Outdated: helpOutdated(c, t, all), Url: s.helpPublicURL(c, a.Number, a.Visibility, t),
 		UpdatedByMemberId: t.UpdatedByMemberID, UpdatedByApiKeyId: t.UpdatedByApiKeyID, CreatedAt: t.CreatedAt, UpdatedAt: t.UpdatedAt,
 	}
 	if t.PublishedAt != nil {
@@ -107,10 +107,10 @@ func (s *Server) helpArticleOut(ctx context.Context, q *store.Queries, c store.H
 	out := oas.HelpArticle{
 		Id: a.ID, CenterId: a.CenterID, CollectionId: a.CollectionID, Number: a.Number, Position: a.Position, Paths: a.Paths,
 		CreatedByMemberId: a.CreatedByMemberID, CreatedByApiKeyId: a.CreatedByApiKeyID, CreatedAt: a.CreatedAt, UpdatedAt: a.UpdatedAt,
-		Translations: make([]oas.HelpArticleTranslation, len(ts)),
+		Visibility: oas.HelpVisibility(a.Visibility), Translations: make([]oas.HelpArticleTranslation, len(ts)),
 	}
 	for i, t := range ts {
-		out.Translations[i] = s.helpTranslationBody(c, a.Number, t, ts)
+		out.Translations[i] = s.helpTranslationBody(c, a, t, ts)
 	}
 	return out, nil
 }
@@ -124,7 +124,7 @@ func (s *Server) helpTranslationOut(ctx context.Context, q *store.Queries, c sto
 		}
 		all = append(all, ts...)
 	}
-	return s.helpTranslationBody(c, a.Number, t, all), nil
+	return s.helpTranslationBody(c, a, t, all), nil
 }
 
 func helpSummaries(ctx context.Context, q *store.Queries, ws uuid.UUID, ids []uuid.UUID) ([]store.HelpArticleTranslation, error) {
@@ -236,7 +236,33 @@ func (s *Server) helpArticleSignal(ctx context.Context, p principal, c store.Hel
 }
 
 func helpEventData(c store.HelpCenter, a store.HelpArticle, locale *string) oas.HelpArticleEventData {
-	return oas.HelpArticleEventData{CenterId: c.ID, ArticleId: a.ID, Number: a.Number, Locale: locale}
+	return oas.HelpArticleEventData{CenterId: c.ID, ArticleId: a.ID, Number: a.Number, Visibility: oas.HelpVisibility(a.Visibility), Locale: locale}
+}
+
+func (s *Server) addHelpPublished(ev *eventBatch, c store.HelpCenter, a store.HelpArticle, t store.HelpArticleTranslation) {
+	data := helpEventData(c, a, &t.Locale)
+	if a.Visibility == helpPublic {
+		data.Title, data.Url = t.PublishedTitle, s.helpPublicURL(c, a.Number, a.Visibility, t)
+	}
+	ev.add(helpEventPublished, &c.InboxID, nil, data)
+}
+
+func addHelpUnpublished(ev *eventBatch, c store.HelpCenter, a store.HelpArticle, locale string, title *string) {
+	data := helpEventData(c, a, &locale)
+	if a.Visibility == helpPublic {
+		data.Title = title
+	}
+	ev.add(helpEventUnpublish, &c.InboxID, nil, data)
+}
+
+func helpVisibility(v *oas.HelpVisibility) (*string, error) {
+	if v == nil {
+		return nil, nil
+	}
+	if !v.Valid() {
+		return nil, errValidation("visibility must be public or internal")
+	}
+	return new(string(*v)), nil
 }
 
 func (s *Server) helpConflict(ctx context.Context, q *store.Queries, c store.HelpCenter, a store.HelpArticle, cur *store.HelpArticleTranslation) error {
@@ -305,6 +331,10 @@ func (s *Server) ListHelpArticles(ctx context.Context, req oas.ListHelpArticlesR
 		}
 		state = new(string(*prm.State))
 	}
+	visibility, err := helpVisibility(prm.Visibility)
+	if err != nil {
+		return nil, err
+	}
 	var query *string
 	if prm.Q != nil {
 		v := strings.TrimSpace(*prm.Q)
@@ -316,7 +346,7 @@ func (s *Server) ListHelpArticles(ctx context.Context, req oas.ListHelpArticlesR
 		}
 	}
 	rows, err := s.st.ListHelpArticles(ctx, store.ListHelpArticlesParams{
-		WorkspaceID: p.workspaceID, CenterID: c.ID, CollectionID: prm.CollectionId, State: state, Locale: locale, Q: query,
+		WorkspaceID: p.workspaceID, CenterID: c.ID, CollectionID: prm.CollectionId, State: state, Visibility: visibility, Locale: locale, Q: query,
 		CursorPosition: pos, CursorNumber: num, Lim: lim + 1,
 	})
 	if err != nil {
@@ -342,7 +372,7 @@ func (s *Server) ListHelpArticles(ctx context.Context, req oas.ListHelpArticlesR
 		item := oas.HelpArticleSummary{
 			Id: a.ID, CenterId: a.CenterID, CollectionId: a.CollectionID, Number: a.Number, Position: a.Position, Paths: a.Paths,
 			CreatedByMemberId: a.CreatedByMemberID, CreatedByApiKeyId: a.CreatedByApiKeyID, CreatedAt: a.CreatedAt, UpdatedAt: a.UpdatedAt,
-			Translations: []oas.HelpArticleTranslationSummary{},
+			Visibility: oas.HelpVisibility(a.Visibility), Translations: []oas.HelpArticleTranslationSummary{},
 		}
 		for _, t := range ts {
 			if t.ArticleID != a.ID {
@@ -350,7 +380,7 @@ func (s *Server) ListHelpArticles(ctx context.Context, req oas.ListHelpArticlesR
 			}
 			item.Translations = append(item.Translations, oas.HelpArticleTranslationSummary{
 				Locale: t.Locale, Title: t.Title, Slug: t.Slug, Version: t.Version, State: helpState(t), Outdated: helpOutdated(c, t, ts),
-				PublishedAt: t.PublishedAt, Url: s.helpPublicURL(c, a.Number, t), UpdatedAt: t.UpdatedAt,
+				PublishedAt: t.PublishedAt, Url: s.helpPublicURL(c, a.Number, a.Visibility, t), UpdatedAt: t.UpdatedAt,
 			})
 		}
 		out.Items[i] = item
@@ -396,6 +426,13 @@ func (s *Server) CreateHelpArticle(ctx context.Context, req oas.CreateHelpArticl
 // createHelpArticle writes a new article with its first translation as a draft in a center the
 // caller sees, locked by the caller.
 func (s *Server) createHelpArticle(ctx context.Context, q *store.Queries, p principal, c store.HelpCenter, b *oas.HelpArticleCreate, d helpDraft, paths []string) (oas.HelpArticle, error) {
+	visibility, err := helpVisibility(b.Visibility)
+	if err != nil {
+		return oas.HelpArticle{}, err
+	}
+	if visibility == nil {
+		visibility = new(helpPublic)
+	}
 	if err := offersLocale(c, b.Locale); err != nil {
 		return oas.HelpArticle{}, err
 	}
@@ -426,7 +463,7 @@ func (s *Server) createHelpArticle(ctx context.Context, q *store.Queries, p prin
 	now := s.now()
 	a, err := q.CreateHelpArticle(ctx, store.CreateHelpArticleParams{
 		ID: newID(), WorkspaceID: c.WorkspaceID, CenterID: c.ID, CollectionID: b.CollectionId, Number: number,
-		Position: int32OrZero(b.Position), Paths: paths, MemberID: member, ApiKeyID: key, Now: now,
+		Position: int32OrZero(b.Position), Paths: paths, Visibility: *visibility, MemberID: member, ApiKeyID: key, Now: now,
 	})
 	if err != nil {
 		return oas.HelpArticle{}, err
@@ -524,50 +561,100 @@ func (s *Server) UpdateHelpArticle(ctx context.Context, req oas.UpdateHelpArticl
 		}
 	}
 	var out oas.HelpArticle
-	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, _ *eventBatch) error {
+	var after func()
+	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, ev *eventBatch) error {
 		var err error
-		out, err = s.updateHelpArticle(ctx, q, p, req.CenterId, req.ArticleId, *b)
+		out, after, err = s.updateHelpArticle(ctx, q, ev, p, req.CenterId, req.ArticleId, *b)
 		return err
 	})
 	if err != nil {
 		return nil, err
 	}
+	if after != nil {
+		after()
+	}
 	return oas.UpdateHelpArticle200JSONResponse(out), nil
 }
 
-func (s *Server) updateHelpArticle(ctx context.Context, q *store.Queries, p principal, centerID, articleID uuid.UUID, b oas.HelpArticleUpdate) (oas.HelpArticle, error) {
+func (s *Server) updateHelpArticle(ctx context.Context, q *store.Queries, ev *eventBatch, p principal, centerID, articleID uuid.UUID, b oas.HelpArticleUpdate) (oas.HelpArticle, func(), error) {
 	c, err := visibleHelpCenter(ctx, q, p, centerID, true)
 	if err != nil {
-		return oas.HelpArticle{}, err
+		return oas.HelpArticle{}, nil, err
 	}
 	cur, err := helpArticle(ctx, q, c, articleID, true)
 	if err != nil {
-		return oas.HelpArticle{}, err
+		return oas.HelpArticle{}, nil, err
 	}
 	col := nullableID(b.CollectionId, cur.CollectionID)
 	if err := helpCollectionOf(ctx, q, c, col); err != nil {
-		return oas.HelpArticle{}, err
+		return oas.HelpArticle{}, nil, err
 	}
-	position, paths := cur.Position, cur.Paths
+	position, paths, visibility := cur.Position, cur.Paths, cur.Visibility
 	if b.Position != nil {
 		position = *b.Position
 	}
 	if b.Paths != nil {
 		paths = *b.Paths
 	}
+	if v, err := helpVisibility(b.Visibility); err != nil {
+		return oas.HelpArticle{}, nil, err
+	} else if v != nil {
+		visibility = *v
+	}
 	if paths == nil {
 		paths = []string{}
 	}
+	var ts []store.HelpArticleTranslation
+	if visibility != cur.Visibility {
+		if ts, err = helpSummaries(ctx, q, c.WorkspaceID, []uuid.UUID{cur.ID}); err != nil {
+			return oas.HelpArticle{}, nil, err
+		}
+		if slices.ContainsFunc(ts, func(t store.HelpArticleTranslation) bool { return t.PublishedAt != nil }) {
+			if err := mayPublishHelp(p, c); err != nil {
+				return oas.HelpArticle{}, nil, err
+			}
+		}
+	}
 	a, err := q.UpdateHelpArticle(ctx, store.UpdateHelpArticleParams{
-		WorkspaceID: c.WorkspaceID, ID: cur.ID, CollectionID: col, Position: position, Paths: paths, Now: s.now(),
+		WorkspaceID: c.WorkspaceID, ID: cur.ID, CollectionID: col, Position: position, Paths: paths, Visibility: visibility, Now: s.now(),
 	})
 	if err != nil {
-		return oas.HelpArticle{}, err
+		return oas.HelpArticle{}, nil, err
 	}
 	if err := s.touchHelpCenter(ctx, q, c); err != nil {
-		return oas.HelpArticle{}, err
+		return oas.HelpArticle{}, nil, err
 	}
-	return s.helpArticleOut(ctx, q, c, a)
+	out, err := s.helpArticleOut(ctx, q, c, a)
+	if err != nil || a.Visibility == cur.Visibility {
+		return out, nil, err
+	}
+	if a.Visibility == helpPublic {
+		err = learnArticle(ctx, q, ev, c, a.ID)
+	} else {
+		err = s.forgetArticle(ctx, q, ev, c, a.ID, nil)
+	}
+	if err != nil {
+		return out, nil, err
+	}
+	for _, t := range ts {
+		switch {
+		case t.PublishedAt == nil:
+		case a.Visibility == helpPublic:
+			s.addHelpPublished(ev, c, a, t)
+		default:
+			addHelpUnpublished(ev, c, a, t.Locale, nil)
+		}
+	}
+	if err := s.audit(ctx, q, p, oas.AuditHelpArticleVisibilityChanged, oas.AuditTargetHelpArticle, a.ID, auditDetails{
+		"center_id": c.ID, "number": a.Number, "from": cur.Visibility, "to": a.Visibility,
+	}); err != nil {
+		return out, nil, err
+	}
+	return out, func() {
+		for _, t := range ts {
+			s.helpArticleSignal(ctx, p, c, t)
+		}
+	}, nil
 }
 
 func (s *Server) DeleteHelpArticle(ctx context.Context, req oas.DeleteHelpArticleRequestObject) (oas.DeleteHelpArticleResponseObject, error) {
@@ -603,7 +690,7 @@ func (s *Server) deleteHelpArticle(ctx context.Context, q *store.Queries, ev *ev
 			return err
 		}
 	}
-	if err := forgetArticle(ctx, q, c, a.ID, nil); err != nil {
+	if err := s.forgetArticle(ctx, q, ev, c, a.ID, nil); err != nil {
 		return err
 	}
 	if _, err := q.DeleteHelpArticle(ctx, store.DeleteHelpArticleParams{WorkspaceID: c.WorkspaceID, CenterID: c.ID, ID: a.ID}); err != nil {
@@ -749,7 +836,7 @@ func (s *Server) DeleteHelpArticleTranslation(ctx context.Context, req oas.Delet
 			if err := s.touchHelpCenter(ctx, q, c); err != nil {
 				return err
 			}
-			if err := forgetArticle(ctx, q, c, a.ID, &t.Locale); err != nil {
+			if err := s.forgetArticle(ctx, q, ev, c, a.ID, &t.Locale); err != nil {
 				return err
 			}
 		}
@@ -824,9 +911,7 @@ func (s *Server) publishHelpTranslation(ctx context.Context, q *store.Queries, e
 		if err := learnArticle(ctx, q, ev, c, a.ID); err != nil {
 			return oas.HelpArticleTranslation{}, err
 		}
-		data := helpEventData(c, a, &t.Locale)
-		data.Title, data.Url = t.PublishedTitle, s.helpPublicURL(c, a.Number, t)
-		ev.add(helpEventPublished, &c.InboxID, nil, data)
+		s.addHelpPublished(ev, c, a, t)
 	}
 	return s.helpTranslationOut(ctx, q, c, a, t)
 }
@@ -872,12 +957,10 @@ func (s *Server) unpublishHelpTranslation(ctx context.Context, q *store.Queries,
 		if err := s.touchHelpCenter(ctx, q, c); err != nil {
 			return oas.HelpArticleTranslation{}, err
 		}
-		if err := forgetArticle(ctx, q, c, a.ID, &t.Locale); err != nil {
+		if err := s.forgetArticle(ctx, q, ev, c, a.ID, &t.Locale); err != nil {
 			return oas.HelpArticleTranslation{}, err
 		}
-		data := helpEventData(c, a, &t.Locale)
-		data.Title = title
-		ev.add(helpEventUnpublish, &c.InboxID, nil, data)
+		addHelpUnpublished(ev, c, a, t.Locale, title)
 	}
 	return s.helpTranslationOut(ctx, q, c, a, t)
 }

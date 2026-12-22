@@ -1429,6 +1429,38 @@ func (q *Queries) LockContact(ctx context.Context, arg LockContactParams) (LockC
 	return i, err
 }
 
+const lockImportedContacts = `-- name: LockImportedContacts :exec
+SELECT 1 FROM contacts c
+WHERE c.workspace_id = $1 AND c.id IN (
+    SELECT e.contact_id FROM contact_emails e WHERE e.workspace_id = $1 AND e.email = ANY($2::text[])
+    UNION ALL
+    SELECT s.contact_id FROM list_subscriptions s WHERE s.workspace_id = $1 AND s.email = ANY($2::text[])
+    UNION ALL
+    SELECT x.contact_id FROM contact_external_ids x
+    WHERE x.workspace_id = $1 AND x.inbox_id = $3::uuid AND x.external_id = ANY($4::text[]))
+ORDER BY c.id
+FOR UPDATE OF c
+`
+
+type LockImportedContactsParams struct {
+	WorkspaceID uuid.UUID
+	Emails      []string
+	InboxID     *uuid.UUID
+	ExternalIds []string
+}
+
+// An import writes to many contacts in one transaction: it locks the ones its rows find in the order a
+// merge does, not in the order of the file.
+func (q *Queries) LockImportedContacts(ctx context.Context, arg LockImportedContactsParams) error {
+	_, err := q.db.Exec(ctx, lockImportedContacts,
+		arg.WorkspaceID,
+		arg.Emails,
+		arg.InboxID,
+		arg.ExternalIds,
+	)
+	return err
+}
+
 const moveContactExternalIDs = `-- name: MoveContactExternalIDs :exec
 UPDATE contact_external_ids SET contact_id = $1
 WHERE workspace_id = $2 AND contact_id = $3

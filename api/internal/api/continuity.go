@@ -43,9 +43,10 @@ func (s *Server) continuityOpts(at time.Time) *river.InsertOpts {
 	return &river.InsertOpts{ScheduledAt: at, UniqueOpts: river.UniqueOpts{ByArgs: true, ByPeriod: s.chat.EmailDelay}}
 }
 
-// scheduleContinuity checks a chat conversation once the delay has passed after a member's reply.
-func (s *Server) scheduleContinuity(events *eventBatch, c store.Conversation, at time.Time) {
-	events.job(ContinuityArgs{WorkspaceID: c.WorkspaceID, ConversationID: c.ID}, s.continuityOpts(at.Add(s.chat.EmailDelay)))
+// scheduleContinuity checks a conversation once the delay has passed after a member's reply or after
+// the contact confirmed an address.
+func (s *Server) scheduleContinuity(events *eventBatch, workspaceID, conversationID uuid.UUID, at time.Time) {
+	events.job(ContinuityArgs{WorkspaceID: workspaceID, ConversationID: conversationID}, s.continuityOpts(at.Add(s.chat.EmailDelay)))
 }
 
 // scheduleContactContinuity runs after a contact's last connection closes, for the replies they

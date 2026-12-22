@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"net/http"
 	"slices"
 	"strings"
@@ -44,6 +45,9 @@ var aiOperations = map[string]bool{
 	"GetAi": true, "UpdateAi": true, "SetAiConnection": true, "DeleteAiConnection": true, "TestAiConnection": true,
 	"GetInboxAi": true, "UpdateInboxAi": true, "ListAiDocuments": true, "CreateAiDocument": true, "GetAiDocument": true,
 	"UpdateAiDocument": true, "DeleteAiDocument": true, "SearchAiKnowledge": true, "TryAi": true,
+	"SetChannelAi": true, "RequestAiDraft": true, "ListAiRuns": true, "SetAiRunVerdict": true,
+	"ListAiQuestions": true, "CreateAiQuestion": true, "GetAiQuestion": true, "UpdateAiQuestion": true, "DeleteAiQuestion": true,
+	"GetAiQuestionRun": true, "RunAiQuestions": true,
 }
 
 var (
@@ -318,7 +322,7 @@ func (s *Server) DeleteAiConnection(ctx context.Context, _ oas.DeleteAiConnectio
 	if err := requireManager(p); err != nil {
 		return nil, err
 	}
-	err := s.st.InTx(ctx, func(q *store.Queries) error {
+	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, ev *eventBatch) error {
 		provider, err := q.DeleteAiConnection(ctx, p.workspaceID)
 		if store.IsNotFound(err) {
 			return errAINotConnected
@@ -326,6 +330,10 @@ func (s *Server) DeleteAiConnection(ctx context.Context, _ oas.DeleteAiConnectio
 		if err != nil {
 			return err
 		}
+		if err := q.TurnOffAiChannels(ctx, store.TurnOffAiChannelsParams{WorkspaceID: p.workspaceID, Now: s.now()}); err != nil {
+			return err
+		}
+		ev.job(AILetGoArgs{WorkspaceID: p.workspaceID}, nil)
 		return s.audit(ctx, q, p, oas.AuditAiDisconnected, oas.AuditTargetWorkspace, p.workspaceID, auditDetails{"provider": provider})
 	})
 	if err != nil {
@@ -525,6 +533,10 @@ type aiSweepWorker struct {
 }
 
 func (w *aiSweepWorker) Work(ctx context.Context, _ *river.Job[jobs.AISweepArgs]) error {
+	// Not returned: a failed job is retried ever later, and until then no new sweep runs for anybody.
+	if err := w.s.LetGoOfAI(ctx, nil); err != nil {
+		w.s.log.ErrorContext(ctx, "ai handover sweep", slog.Any("error", err))
+	}
 	return w.s.QueueAITests(ctx)
 }
 

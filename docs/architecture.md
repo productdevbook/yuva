@@ -412,10 +412,10 @@ while it is on; a reopened conversation gets no new resolution target.
   snooze, and its wake triggers no rule. The idle sweep runs every 5 minutes over open and pending
   conversations quiet for the rule's minutes (a window of 15 minutes, 2000 per value per sweep).
   Inside one rule: note, reply, the contact's tags, one conversation change, then the webhook. A rule with
-  `add_contact_tags` or `remove_contact_tags` (#345; not in a personal mailbox's filter) that matches locks the
-  conversation's contact and then the conversation, in the order of a contact merge. A message being sent takes them the
-  other way round, so the rule never waits for the conversation while it holds the contact: when the conversation is
-  taken, or has moved to another contact by then, it lets go, waits for the conversation alone and starts over. The rate limit is taken
+  `add_contact_tags` or `remove_contact_tags` (#345; not in a personal mailbox's filter) that matches takes the
+  contact's advisory lock shared, as every writer does against a merge, then locks the contact and then the conversation.
+  A message being sent takes these two the other way round, so the rule never waits for the conversation while it holds
+  the contact: when the conversation is taken, or has moved to another contact by then, it lets go, waits for the conversation alone and starts over. The rate limit is taken
   per rule before its transaction, all or nothing, only for rules that will apply; a refused job
   snoozes until the window ends and resumes from that rule. Deleted references are not stripped:
   an action needing one fails the run; deleting an inbox deletes its rules. Conditions include
@@ -545,14 +545,18 @@ not the product alias of #210.
   and merging contacts hold them `FOR NO KEY UPDATE`, so a foreign key to them still passes.
 - Merging contacts (by a member or at sign-in) against what is written meanwhile: whatever locks a conversation, a
   discussion or a board and then needs the contact (a message or mail from them, also one posted with an API key, a
-  rating, new recipients of a composed draft, a split, a reader's posts, votes and follows) first takes the contact's advisory
+  rating, a transcript a visitor asks for or confirms, a rule that tags the contact, new recipients of a composed draft,
+  a split, a reader's posts, votes and follows) first takes the contact's advisory
   lock shared, which a merge, a deletion of the contact or of the reader's account and a post marked as spam take
   exclusively before any row (`LockSpamSender`). The merge locks the contact's discussions, then its conversations (the
   order linking feedback to an idea uses), moves the contact's rows, then locks the contact `FOR UPDATE`, which waits
   for every insert whose foreign key names it and refuses new ones, moves what came meanwhile in a second pass,
   conversations included, and deletes the contact. A deletion locks in the same order. A new table with a foreign key
-  to `contacts` whose rows a merge keeps is added to `moveContactChildren`; an inbox's mail opt-out of either contact
-  stays. Marking a session as seen and following a confirmation link lock the contact before the session or the link.
+  to `contacts` whose rows a merge keeps is added to `moveContactChildren`, and `TestContactMergeKeepsRowsAddedMeanwhile` fails for one
+  that is neither moved nor listed there as going with the contact; an inbox's mail opt-out of either contact stays.
+  Confirmation links move too, so a transcript that waits for one is still sent. An import locks the contacts its batch
+  finds in id order, as a merge does, and a spam complaint locks the subscriptions of the address before the delivery, as
+  an unsubscribe and a merge do. Marking a session as seen and following a confirmation link lock the contact before the session or the link.
 - The migration plans the numbers of existing conversations in `(created_at, id)` order under a short lock on
   `conversations` that also creates the trigger, then writes them in batches of 1,000.
 - `GET /v1/conversations?number=1234`, a `q` that is exactly `#1234` and `number` of MCP
@@ -1018,6 +1022,17 @@ functions `draft_visible_to(draft, author_type, author_member_id, viewer)` and
 `conversation_visible_to(draft_of, viewer)` (migration 00134) hold the rule once; every query that
 lists messages, drafts or conversations calls them with the viewer's member id (null for a key),
 and later rules (delegates of a personal mailbox) add their own conditions next to them.
+A draft of the AI agent (M55) has the author `bot` with `ai: true` and no key (`messages.author_ai`) and is visible like a
+key's. Whoever sends it becomes its author, a member or, where bots may send, a key, because they read it and answer
+for it; the message keeps `ai_draft: true` on `/v1` only. A key's draft keeps its author. One draft of the agent waits
+in a conversation: a newer run discards it unless somebody edited it, and what the server discards is announced as
+`draft.deleted` with an empty body.
+A conversation the agent handles (`conversations.ai_state = 'handling'`) leaves it only through `leaveHandling`, in the
+transaction of whatever ends it. When a customer waits, that sends the notification held back until then, to
+everyone it concerns but the member who acted, and queues automatic assignment if nobody is assigned. If it
+left because it was snoozed, marked as spam or trashed, that waits (`ai_held`) until it is back. A handover also
+writes the event `ai_handed_over` with its reason and, in chat, a `system` message for the customer, which stops no SLA
+clock. The state is cleared when the conversation is closed.
 A conversation a member's new mail draft creates (`POST /v1/conversations/mail` with `draft: true`)
 carries `draft_of` = that member and is hidden from list, counts, search, home and `GET` (404) for
 everyone else, and from the contact on `/client/v1`. While `draft_of` is set, every event about it
@@ -2239,8 +2254,8 @@ inline thread inside a product's own panel.
   default; both `false` to `app` channels; absent on an update keeps them, migration 00184), whether visitors may ask
   for a transcript by e-mail (`transcript`, on by default, absent on an update keeps it, migration 00201; clients see
   `true` only when an e-mail channel of the inbox can send, never on `app` channels), and what to ask
-  anonymous visitors for (`pre_chat` `{name, email, timing}`: `name` and `email` each `off`, `optional` or `required`,
-  off by default, `timing` `before_first_message` or `after_first_message`; absent on an update keeps it, absent to clients when both are
+  anonymous visitors for (`pre_chat` `{name, email, timing}`: `name` and `email` each `off`, `optional` or
+  `required`, off by default, `timing` `before_first_message` or `after_first_message`; absent on an update keeps it, absent to clients when both are
   off and on `app` channels, migration 00185). `PUT /client/v1/contact` takes the name and address in one transaction;
   `required` is enforced by the widget only, so the server never refuses a message without them and older clients keep
   working. The channel's greeting and the inbox's `branding.greeting` each take `greeting_translations`, up to 50
@@ -2273,7 +2288,13 @@ inline thread inside a product's own panel.
   otherwise. Kept, its text is stored as an outgoing `system` message just before the visitor's, a snapshot that
   outlives edits and deletion: read by the contact, never e-mailed, and no reply for SLA, reports or assignment.
   `GetFirstPublicMessage` skips `system` messages, so the visitor's first message still notifies as a new
-  conversation. The widget does not show proactive messages yet.
+  conversation.
+- The web widget shows them from its own chunk (`/widget/yuva-chat-proactive-<hash>.js`), loaded only when the settings
+  carry some and the launcher is visible; it needs neither the panel nor a session; a stored
+  session loads the panel, which knows the conversations. It counts the visible time on the
+  current path, shows the first due message in the reply preview's bubble while the contact has no unclosed conversation, and reads
+  settings older than five minutes again first. `localStorage` (`yuva:<channel>:proactive`) keeps `{id: revision}` of
+  the opened and dismissed ones, the same key in `sessionStorage` a dismissal in this tab.
 - Widget origins seen: `channel_origins (workspace_id, channel_id, origin, allowed, first_seen_at,
   last_seen_at)` keeps the origins a chat channel's widget was loaded from, and nothing about the
   visitor. An allowed origin is recorded when the widget reads its channel or starts a session; a
@@ -2294,6 +2315,8 @@ inline thread inside a product's own panel.
   `/v1/realtime` connection, not set to `away`, while the inbox is within business hours. They also
   show members typing and how far members have read.
 - `async` inboxes show the expected reply time instead and no presence.
+- While the inbox is closed, the web widget shows `opens_at` on Home and in the thread header, in the visitor's language
+  and time zone, and reads the settings again at that time. The shadcn chat block does the same in its header.
 - When a member changes the inbox or the session's chat or app channel, open client connections of
   that inbox get an `inbox.updated` frame with the same public settings as
   `GET /client/v1/channels/{key}` (sent only when they differ from what the connection last saw).
@@ -2302,8 +2325,8 @@ inline thread inside a product's own panel.
   settings and status right after `ready`, whatever it missed while away.
 - If the contact has left when a reply arrives and an e-mail address is known, the reply is e-mailed
   after a delay; their e-mail answer continues the same conversation. A River job checks the
-  conversation `YUVA_CHAT_EMAIL_DELAY` (5 minutes by default) after a member's reply and after the
-  contact's last connection closes: the members' replies the contact has not read, once the oldest
+  conversation `YUVA_CHAT_EMAIL_DELAY` (5 minutes by default) after a member's reply, after the
+  contact's last connection closes and after the contact confirms a typed address: the members' replies the contact has not read, once the oldest
   is that old and the contact has been gone that long, go out as one e-mail through the inbox's
   e-mail channel, threaded so an answer finds the conversation, at most one e-mail per delay. Notes
   are never sent. The subject is the inbox name and a fixed "new reply" phrase in the contact's
@@ -3716,7 +3739,12 @@ Decisions:
   for a triggered e-mail from the contact's due time. A click rule can be answered while its source exists and finished
   at most 400 days ago, as deliveries are purged by finish. The review's `audience_rules` item, listed when there are
   rules, blocks otherwise. A contact merge, also of a visitor who signs in, moves the source's deliveries to the target;
-  where both were on a broadcast the target's stays and takes over `sent_at` and `clicked_at` it lacks. A mail
+  where both were on a broadcast the target's stays and takes over `sent_at` and `clicked_at` it lacks. Nobody gets a
+  broadcast twice through a merge: a queued delivery of the target becomes `sent` when the source was sent the mail, also
+  one that waits for a retry, and a waiting enrollment becomes `queued` when the source's was, also after the delivery was
+  cleaned up. Right before each mail the sender claims its delivery (one more attempt, no `error`, `next_attempt_at` 10
+  minutes ahead) and skips one that moved or is gone; a merge locks both contacts' deliveries by id and keeps a claimed
+  one over a queued one, so the result is saved to the delivery that stays. A mail
   still queued moves only with its enrollment, so a contact taken off a waiting list gets none through a merge. The zone cannot
   change from the start until the audience is complete (`409 invalid_state`). Taking the audience checks again after reading each page, in its transaction and without
   locking the source, and pauses with `audience_rules` before anyone is added, so the audience never widens. Misses count
@@ -4738,7 +4766,7 @@ and the searches that found nothing say which article to write next.
     `position`) and `help_collection_translations` (locale, name, description, slug). A collection with
     no published article in a locale is hidden in that locale.
   - `help_articles` (center, collection, per-center `number`, `position`, up to 20 `paths` patterns
-    such as `/billing/*` where the widget suggests it, creator) and `help_article_translations` keyed
+    such as `/billing/*` where the widget suggests it, `visibility`, creator) and `help_article_translations` keyed
     by `(article, locale)`: draft `title` (3-200), `body` (Markdown, 100,000 characters), `keywords`
     and `slug`; `version` (writes carry `base_version`, `409 version_conflict`); the `email_images`
     the draft uses; the frozen `published_*` copy with `published_html` rendered once at publish and an
@@ -4750,7 +4778,7 @@ and the searches that found nothing say which article to write next.
     and `help_search_daily` (normalized query, searches, searches without result, clicks): counters
     per day, without any visitor data; 25 months and 90 days.
   - `messages.help_cards` (up to 3 snapshots taken at send time) and `conversations.help_article_id`
-    (the article read just before the conversation was started from it).
+    (the article read just before the conversation was started from it, or the one a comment is about).
 - **Writing and publishing.** Agents with access to the inbox write drafts, collections and
   translations. Publishing, unpublishing, deleting a published article and the center's settings are
   for owners and admins, unless the center's `agents_may_publish` is on, which lets agents with
@@ -4761,6 +4789,25 @@ and the searches that found nothing say which article to write next.
   in the center's locales. The editor shows the default-locale text beside the one being translated,
   marks translations that are older than the default and lists the missing ones; Yuva runs no
   translation model.
+- **Internal articles** (#358). `help_articles.visibility` is `public` (default) or `internal`: for the team,
+  seen by whoever sees the center's inbox, also while the center is unpublished. Every public query keeps
+  `visibility = 'public'`: pages, collection counts, sitemap, search, popular, related, path suggestions,
+  the client endpoints, cards, `help_article_id` and comments; the former public URL answers `404`, `url` is
+  absent and import redirects leave the article out. Publishing one freezes it for the team under the same
+  right. Writers set the visibility while nothing is published; after that it takes the publish right, and
+  MCP and OAuth tokens cannot change it. Turning a published article internal stores
+  `help.article.unpublished` per published locale, turning it back `help.article.published`; events carry
+  `visibility`, those of an internal article no title or URL. A draft or due scheduled reply whose card
+  turned internal is refused (`400 validation_failed`) and never sent; cards already sent keep their text.
+  A send with cards, and a comment, feedback or conversation about an article when it is saved, hold the article until they commit, so a change of
+  visibility comes before or after them: contact advisory lock, inbox access, team, contacts by id, inbox
+  (`KEY SHARE`), help center and articles by id (`SHARE`), conversation, message, feed. The article comes before
+  the conversation because deleting it locks it and then the conversations that name it; a split and a contact's
+  message to a conversation that names one, which copy `help_article_id` (the message when the conversation is in the
+  trash), take it there too.
+  `GET /v1/conversations?help_article_id=` and the saved views with it match only for who sees the inbox of the
+  article's center, also after a conversation moved to another inbox.
+  Members, keys and MCP read both kinds unless they pass `visibility`.
 - **Endpoints.** Tag `help`. Members, under `/v1/help-centers`: centers (list, create, update, delete,
   a preview rendered for a sandboxed frame), collections, articles (list with filters for collection,
   locale and state `draft`, `published`, `changed` or `missing`), `PUT` and `DELETE` of a translation,
@@ -4795,9 +4842,15 @@ and the searches that found nothing say which article to write next.
   answer, which it replaces), 4 KiB at most, rate limited per address and per center. It answers
   `303` to the article with `?thanks=up` or `?thanks=down` and the fragment `#helpful`, where the page
   shows the thank-you line and one button to change the answer, which sends the earlier one as
-  `previous` (any other `thanks` value is ignored); a small script posts the form in place with
+  `previous` (any other `thanks` value is ignored); a small script posts a Yes in place with
   `Accept: application/json` and gets `204`, and falls back to the form post if that fails. The answer is `no-store`; an unknown or unpublished article,
-  or a locale the center does not offer, answers the center's `404`. With a
+  or a locale the center does not offer, answers the center's `404`. After No the page asks what was
+  missing (#355, `help_centers.article_comments`, on by default): a form post to `…/comment`, 32 KiB at
+  most, with `comment`, an optional `email` and a honeypot, answers `303` to `?thanks=down&sent=1` or the
+  page with the message and the text kept. A comment is a `feedback` conversation (category `other`, rating
+  `down`, a snapshot in `feedback.article`) of a new contact on the inbox's `api` channel, not a table of
+  its own; a typed address follows the typed e-mail rules and is never matched to a contact. One a contact
+  already has gets no link, so the comment is stored with `allow_email` false. With a
   `chat_channel_id` the page embeds `<yuva-chat>` under "Still need help?", and a conversation started
   there carries the article.
   Own domains (`help.example.com`) are the status pages' own domains (M19 › Own domain › Other kinds,
@@ -4834,13 +4887,13 @@ and the searches that found nothing say which article to write next.
 - **Abuse limits.** Public pages 120 per minute per address; client search 30 per minute per address
   and channel and 1,200 per minute per center (`429` with `Retry-After`); one counted view per
   address, article and hour; reactions as `page-ratings` (per address and channel, `previous` moves the
-  count); search clicks 60 per minute per address; the editor preview 60 per minute per caller; at
+  count); article comments 5 an hour per address, 30 per network and center, 300 per center; search clicks 60 per minute per address; the editor preview 60 per minute per caller; at
   most 3 cards per message; queries at most 200 characters. `YUVA_HELP_MAX_ARTICLES` caps articles
   per workspace (unset: 500 with `YUVA_SIGNUP=open`, else no limit). `YUVA_HELP=off` removes the
   feature: its routes answer `404` and the client inbox has no `help`. `usage_counters.help_searches`
   counts searches per workspace and month.
 - **Cards.** The composer's Help button and `/` palette search articles; picking one adds a chip and
-  sending posts `article_ids`. The server checks each article is published, picks the locale (the
+  sending posts `article_ids`. The server checks each article is published and public, picks the locale (the
   contact's, else the inbox's, else the center default), stores the snapshot in `messages.help_cards`
   and counts `sent`. Chat and app get `cards` and the widget opens the article inside its Help app;
   clients that do not know `cards` show the message body, whose last line is the URL. E-mail gets
@@ -5221,7 +5274,10 @@ appear in help search. Writing, rendering and translating are M20's.
       `a-z0-9-`, 3-48 characters, the reserved words of status pages)
     - `default_locale` and `locales` (1-20)
     - `agents_may_publish` (default false), `analytics_property_id` and `published`
-    - `changed_at`, moved by every change the public side shows (the cache key)
+    - `subscribe_list_id` (M53), one mailing list of the inbox whose hosted sign-up page the public pages
+      link to while that page is served; deleting the list clears it
+    - `changed_at`, moved by every change the public side shows (the cache key), changes of the subscribe
+      list included
 
     `changelog_slugs` keeps former slugs, which answer `301` through the slug helper status, help and
     roadmap share. Logo and accent colour are the inbox's `branding`.
@@ -5349,7 +5405,8 @@ appear in help search. Writing, rendering and translating are M20's.
     badge, and the update count has its own accessible label ("N updates").
 - **Caching.**
   - In-process: the public pages' cache per changelog, view, locale, label and cursor, keyed on
-    `changed_at` with a 5-minute TTL and the shared entry cap.
+    `changed_at` with a 5-minute TTL and the shared entry cap. The subscribe link is read on every request
+    and is part of the key, so a list whose sender stops being ready loses it at once.
   - Pages and the feed: `public, max-age=60, stale-while-revalidate=300, stale-if-error=86400` with an
     `ETag`.
   - Client JSON: `public, max-age=60`. Because the client side has no sessions or writes, every answer
@@ -6110,7 +6167,8 @@ they belong to no channel. (#136, migration 00095)
   `started: true`), `contact_tag.created` and `contact_tag.deleted` (`name`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `contact.data_export_created` (`include_internal_notes`) and
   `contact.data_downloaded` (each download; both target type `contact`), `analytics_export.created`, `workspace.retention_changed`,
   `workspace.bots_may_send_changed` and `workspace.broadcasts_by_keys_changed` (`from`, `to`,
-  written only when the value changes), `channel.address_verified` (`address`, `method`),
+  written only when the value changes), `help.article_visibility_changed` (target type `help_article`; `center_id`,
+  `number`, `from`, `to`), `channel.address_verified` (`address`, `method`),
   `channel.address_proven` (actor `operator`) and `channel.address_lost` (actor `system`, `via`
   when mail moved off a catch-all or `local@` channel),
   `workspace.broadcast_approval_requested`, and the operator's `workspace.broadcasts_approved`,
@@ -6294,6 +6352,18 @@ they belong to no channel. (#136, migration 00095)
   and the customer agreed where the inbox asks for that. Links in an answer that are not in the passages given
   or a source article's own address, images and HTML are removed. `POST /v1/inboxes/{inboxId}/ai/try` stores
   no question and no answer, not even for an `Idempotency-Key`; only its cost is counted.
+- `claimAI` runs in the transaction that stores a customer's message and names it in `conversations.ai_message_id`; the
+  job answers it only while it is still named. No transaction is open during a call to the model. The draft and its
+  `ai_runs` row are stored in one transaction that locks `ai_inboxes` for share, then the conversation, and asks again
+  whether the draft is wanted, whether every message the prompt held still stands unredacted, and whether the passages
+  given are unchanged. The row is unique for a message and purpose, so a job run twice stores once. Runs hold ids,
+  counts and reasons, never text, go with the conversation and are kept 13 months.
+- Redacting a customer's message takes every draft and note the agent wrote after it in the conversation, edited drafts
+  included, with their copies in events, webhook deliveries, kept replies and Slack; drafts deleted before are found by
+  their events. A draft that was sent is a message and is redacted by hand. Moving a conversation or merging it into
+  another one discards its drafts; runs move with the messages they answered. Consent to the agent stays after a merge
+  only when every merged conversation with a customer's message had it. The keys in `ai_documents.storage_key` are
+  queued for `storage_delete` where the inbox or the workspace is deleted.
 
 ## Hosting for others later
 
@@ -6350,8 +6420,8 @@ they belong to no channel. (#136, migration 00095)
     they returned.
   - App updates (M47): the App Store sweep lists the `app` channels of every workspace that are due for a
     lookup; everything after it is scoped by the workspace of the channel.
-  - AI agent (M55): the sweep of failing connections lists the workspaces whose key is due for a test;
-    everything after it is scoped by the workspace.
+  - AI agent (M55): the sweep lists the workspaces whose key is due for a test and the handled conversations
+    that are past their deadline or may not be handled any longer; everything after it is scoped by the workspace.
   - The person-level identity tables `people`, `sessions`, `login_codes`, `passkeys`,
     `webauthn_ceremonies` and `push_subscriptions` (a browser's subscription follows the person
     into every workspace; the send job finds it by its id). A person signs in once and can be a member of several workspaces, so

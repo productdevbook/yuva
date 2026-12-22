@@ -27,6 +27,7 @@ yöneticiler oluşturur ve değiştirir; makaleleri kimin yayınlayabileceği i�
 | Sohbet (`chat_channel_id`) | Sayfaların "Hâlâ yardıma mı ihtiyacınız var?" altında sunduğu sohbetin [sohbet kanalı](widget.md). Orada başlayan bir konuşma, ziyaretçinin okuduğu makaleyi taşır. |
 | Analitik (`analytics_property_id`) | Herkese açık sayfaların çerezsiz sayfa görüntülemelerini sayan bir [Analitik](analytics.md) web sitesi. |
 | Temsilciler yayınlayabilir (`agents_may_publish`) | Varsayılan olarak kapalı. Aşağıya bakın. |
+| Hayır'dan sonra eksik olanı sor (`article_comments`) | Varsayılan olarak açık. Bkz. [Hayır'dan sonra yorumlar](#hayırdan-sonra-yorumlar). |
 | Yayında (`published`) | Varsayılan olarak kapalı. Yayınlanmamış bir merkez ekibiniz dışında herkese `404` verir; ekibiniz onu panelde önizler. |
 
 Adresi değiştirirseniz eskisi merkeze ayrılmış kalır ve altındaki her herkese açık adres yenisine
@@ -57,12 +58,14 @@ kullanmadığı ve hiçbir yayımlanmış makalenin göstermediği görsel, yük
 | Anahtar sözcükler (`keywords`) | Eş anlamlılar gibi ek arama sözcükleri için en fazla 500 karakter. |
 | Adres (`slug`) | Başlıktan üretilir, düzenlenebilir. Bir URL'deki yanlış slug doğrusuna yönlendirir; bu yüzden makaleyi yeniden adlandırmak hiçbir bağlantıyı bozmaz. |
 | Sayfalar (`paths`) | `/billing/*` gibi en fazla 20 sayfa yolu. Widget makaleyi bu sayfalarda en iyi eşleşme olarak önerir. |
+| Kim okuyabilir (`visibility`) | `public` (varsayılan) ya da `internal`, bkz. [ekip içi makaleler](#ekip-içi-makaleler). |
 
 Bir çalışma alanının en fazla `YUVA_HELP_MAX_ARTICLES` makalesi olabilir
 ([Yapılandırma](configuration.md#yardım-merkezi)); aşılırsa makale oluşturmak `422 hosted_limit` verir.
 
 API ile, `/v1/help-centers/{centerId}` altında: `/collections`, `/articles` ve
-`/articles/{articleId}`. `GET /articles`, `collection_id`, `locale` ve `state` ile süzer.
+`/articles/{articleId}`. `GET /articles`, `collection_id`, `locale`, `state` ve `visibility` ile
+süzer.
 
 ## Taslaklar ve yayınlama
 
@@ -87,6 +90,32 @@ API ile: `PUT /v1/help-centers/{centerId}/articles/{articleId}/translations/{loc
 aynı yola `/publish` ya da `/unpublish` eklenmiş `POST` yayınlar ya da yayından kaldırır.
 [Webhook'lar](webhooks.md) `help.article.published`, `help.article.unpublished` ve
 `help.article.deleted` olaylarını gönderir.
+
+## Ekip içi makaleler
+
+`visibility` değeri `internal` olan makale ekibiniz içindir: iade nasıl onaylanır, kim aranır, neye söz
+verilmez. Merkezin gelen kutusunu gören herkes onu herkese açık makalelerin yanında bulur, merkez yayında
+değilken de. Müşteriler hiç görmez: hiçbir herkese açık sayfada, koleksiyon sayısında, aramada, öneride ya da
+site haritasında, hiçbir widget'ta ya da uygulamada yer almaz; eski herkese açık adresi `404` verir.
+[Makale kartı](#konuşmalarda-makale-kartları) olarak da gönderilemez.
+
+Makalenin metninin yanındaki Kimler okuyabilir bölümünde Herkes ya da Yalnızca ekip seçeneğini seçin.
+Yayındaki bir makaleyi değiştirirken onayınız istenir. Makale listesi ekip içi makaleleri işaretler ve
+yalnızca onları gösterebilir. API ile makaleyi oluştururken `visibility` gönderin ya da
+`PATCH /v1/help-centers/{centerId}/articles/{articleId}` ve `{"visibility": "internal"}` ile ayarlayın.
+
+- **Kim değiştirebilir.** Hiçbir çevirisi yayında değilken makale yazan herkes. Biri yayındaysa yalnızca
+  yayınlayabilenler: temsilci `403 forbidden`, `help:publish` yetkisi olmayan API anahtarı
+  `403 insufficient_scope`, asistan ya da OAuth belirteci `403 member_session_required` alır.
+- **Yayınlama.** Ekip içi makalenin de her makale gibi taslağı ve yayımlanmış kopyası vardır ve aynı yetkiyle
+  yayınlanır; yayımlanmış kopya ekip içindir. `url` değeri yoktur.
+- **Gönderdiği olaylar.** Yayındaki bir makale ekip içi olunca yayımlanmış her çeviri için
+  `help.article.unpublished`, yeniden herkese açık olunca `help.article.published` gönderilir. Ekip içi
+  makalenin olayları `visibility` taşır, başlık taşımaz. [Denetim günlüğü](operations.md#denetim-günlüğü) her
+  değişikliği `from` ve `to` ile `help.article_visibility_changed` olarak kaydeder.
+- **Kendi siteniz.** `/v1/help-centers/{centerId}` altındaki `GET /articles` ve `GET /search`, üyelere ve API
+  anahtarlarına iki türü de döndürür. Bunlarla kurulan bir site `visibility=public` ister.
+- **Görseller.** Ekip içi makalenin görsellerinin adresi tahmin edilemez, ama adresi bilen görseli açabilir.
 
 ## Diller ve çeviriler
 
@@ -127,7 +156,7 @@ Altında:
 "Bu yararlı oldu mu?" JavaScript olmadan çalışır: Evet ve Hayır düğmeleri bir formu
 `/{locale}/articles/{number}-{slug}/helpful` adresine gönderir ve sayfa `?thanks=up` ya da
 `?thanks=down` ile geri gelir; bir teşekkür satırı ve yanıtı değiştirmek için bir düğme gösterir. Bir betik
-mümkün olduğunda formu sayfadan ayrılmadan gönderir. Sayfalar bir dakika önbelleğe alınır; kurallı bir
+mümkün olduğunda Evet yanıtını sayfadan ayrılmadan gönderir. Sayfalar bir dakika önbelleğe alınır; kurallı bir
 bağlantı, her dil için alternatifler, Open Graph etiketleri ve yapılandırılmış veri içerir. Herkese açık
 sayfalar adres başına dakikada 120 isteğe yanıt verir.
 
@@ -137,6 +166,34 @@ adresindedir ve origin `YUVA_PUBLIC_URL`'den farklı olmalıdır. Bir merkezin
 kendi alan adı da olabilir, örneğin `help.example.com`: merkezin ayarlarından ekleyin, orada gösterilen CNAME ve
 TXT kayıtlarını oluşturun; kayıtlar doğrulanınca merkez o alan adında `/` adresinde açılır (sunucu ayarı
 [Yapılandırma](configuration.md) bölümündeki `YUVA_STATUS_DOMAINS`). `YUVA_HELP=off` yardım merkezlerini tümden kaldırır: yolları `404` verir.
+
+### Hayır'dan sonra yorumlar
+
+Hayır diyen okura neyin eksik olduğu sorulur. Hayır yanıtı, okur bir şey yazsa da yazmasa da sayılır ve
+form JavaScript olmadan çalışır.
+
+- **Okur ne görür.** En çok 2.000 karakterlik bir metin alanı ve gelen kutusunun gönderim yapabilen bir
+  e-posta kanalı varsa e-posta adresi için bir alan. Gönderdikten sonra: "Teşekkürler. Ekip okuyacak."
+- **Nereye gelir.** Merkezin gelen kutusuna, `other` kategorisinde ve `down` puanıyla
+  [geri bildirim](webhooks.md) olarak, gelen kutusunun `api` kanalından. Konu makalenin başlığıdır;
+  `feedback.article` makalenin `id`, `number`, `title`, `locale` ve `url` değerlerini taşır.
+  Otomasyonlar, atama ve bildirimler onu diğer geri bildirimler gibi ele alır. Panelde konuşma makaleye
+  bağlantı verir; rapordaki ve makalenin yanındaki Yorumlar sayısı, yorumları gelen kutusunda açar.
+- **Yanıtlama.** Her yorum yeni bir kişiden gelir. Okurun yazdığı adrese önce bir onay e-postası gider ve
+  adres mevcut bir kişinizle asla eşleştirilmez; yanıtlarınız, onaydan önce
+  yazdıklarınız dahil, adres onaylanınca e-postayla gönderilir. Kişilerinizden birinde zaten kayıtlı bir
+  adrese onay e-postası gitmez: `feedback.allow_email` `false` olur ve o yoruma verdiğiniz yanıtlar
+  e-postayla gönderilmez.
+  Adres bırakmayan okura yanıt verilemez.
+- **Sınırlar.** Saatte adres başına 5, ağ ve merkez başına 30, merkez başına 300 yorum.
+- **Kapatma.** Merkezin ayarlarındaki Hayır'dan sonra neyin eksik olduğunu sor seçeneğinden ya da `{"article_comments": false}` ile
+  `PATCH /v1/help-centers/{centerId}` üzerinden kapatın. Evet ve Hayır kalır.
+
+Form `/{locale}/articles/{number}-{slug}/comment` adresine gönderilir. Kendi sayfalarınızda
+`POST /client/v1/feedback` ile `help_article_id` gönderin (gelen kutusunun merkezinde yayımlanmış bir
+makale olmayan kimlik yok sayılır) ya da sunucunuzdan `POST /v1/feedback` ile gönderin (bu durumda
+`400 validation_failed` döner). `GET /v1/conversations?help_article_id=` bir makalenin yorumlarını ve
+o makaleden başlayan konuşmaları listeler; yalnızca yorumlar için `kind=feedback` ekleyin.
 
 ## Arama ve rapor
 
@@ -149,7 +206,7 @@ yazarken widget'ın yaptığı [makale önerileri](widget.md#ziyaretçi-neler-g�
 Rapor (Yardım → merkez → Rapor ya da `GET /v1/help-centers/{centerId}/report?days=7|30|90`) son 7, 30
 ya da 90 gün için şunları gösterir:
 
-- en çok görüntülenen makaleler, Evet'in Hayır'a oranı, bir makaleden başlayan konuşmalar ve kart olarak
+- en çok görüntülenen makaleler, Evet'in Hayır'a oranı, bir makaleden başlayan konuşmalar, Hayır'dan sonra bırakılan yorumlar ve kart olarak
   gönderilme sayısı;
 - aramalar ve sonuç bulamayanlar, en sık olandan başlayarak: sıradaki yazılacak makaleler;
 - en çok Hayır alan makaleler: geliştirilecek olanlar.
@@ -166,11 +223,19 @@ en iyi eşleşmeleri (makalelerin `paths` değerinden), popüler makaleleri ve k
 makaleleri panelin içinde açar ve "Bu yararlı oldu mu?" diye sorar. Alttaki bir düğme konuşma başlatır.
 Ziyaretçi bir makaleyi okuduktan sonra yazarsa konuşma bunu `help_article_id` olarak kaydeder ve
 ekibiniz müşterinin önce hangi makaleyi okuduğunu görür. Kimlik yalnızca gelen kutusunun merkezindeki
-yayımlanmış bir makale için saklanır.
+yayımlanmış ve herkese açık bir makale için saklanır.
+
+Hayır'dan sonra ziyaretçiye "Eksik olan neydi?" diye sorulur: en çok 2.000 karakterlik bir metin ve ne hesabında ne de
+önceki bir mesajında e-posta adresi varsa bunun için bir alan. Yanıt, [Hayır'dan sonra yorumlar](#hayırdan-sonra-yorumlar)
+bölümünde anlatıldığı gibi gelir; farkları şunlardır: sohbet kanalında ziyaretçinin kendi kişisinden gelir, ziyaretçi onu
+mesajları arasında bulur ve yanıtlarınızı orada okur, sınırlar da widget'taki geri bildirimin sınırlarıdır. Gönderim başarısız
+olursa metin kalır. Merkezin yorumları kapalıyken ve kanal anonim ziyaretçileri kabul etmeyip kimse oturum açmamışken form
+gizlidir.
 
 Kendi arayüzünüz için `yuva-help`, `yuva-help-search`, `yuva-help-article` [shadcn bileşenleri](https://useyuva.com/shadcn)
 ve `use-yuva-help` hook'ları, [headless istemcinin](headless.md) aynı
-`/client/v1/channels/{channel_key}/help` uç noktalarını kullanır.
+`/client/v1/channels/{channel_key}/help` uç noktalarını kullanır. `yuva-help-article` Hayır'dan sonra aynı formu gösterir;
+`useYuvaHelpArticle` hook'u, `useYuvaHelp`'in döndürdüğünü verdiğinizde formu `comment` olarak döndürür.
 
 ## Uygulamanızda
 
@@ -181,13 +246,17 @@ eşleşmeler yoktur. Bir makalenin altındaki "Bize yazın" o makaleyi `help_art
 
 ## Konuşmalarda makale kartları
 
-Bir konuşmada, yanıt kutusunun Yardım düğmesi ve `/` araması yayımlanmış makaleleri bulur. En fazla
-üçünü seçip gönderin: müşteri kendi dilinde (kişinin, yoksa gelen kutusunun, yoksa merkezin varsayılan
+Bir konuşmada, yanıt kutusunun hazır yanıt, makro ve yardım makalesi düğmesi (`;`, yalnızca makaleler için
+`H`) yayımlanmış makaleleri bulur. En fazla üçünü seçip gönderin: müşteri kendi dilinde (kişinin, yoksa gelen kutusunun, yoksa merkezin varsayılan
 dili) başlık ve özet içeren bir kart alır. Sohbette kart makaleyi widget'ın ya da uygulamanızın içinde açar; e-postada metin
 bölümünde "Başlık - URL", HTML bölümünde izlemesiz bir bağlantı bloğu bulunur. API ile
 `POST /v1/conversations/{id}/messages` gelen kutusunun merkezindeki en fazla 3 yayımlanmış makaleyi
 `article_ids` ile alır. Bir makaleyi sonradan yayından kaldırırsanız eski mesajlar okunabilir kalır ve
 bağlantı merkezin bulunamadı sayfasını gösterir.
+
+[Ekip içi makale](#ekip-içi-makaleler) gönderilemez: `400 validation_failed`, `article_ids: {id} is internal
+and cannot be sent to a customer`. Makalesi bu arada ekip içi olan taslak ya da zamanlanmış yanıt da aynı
+biçimde reddedilir; zamanlanmış olan bu hatayla taslağa döner. Yanıtı kart olmadan yeniden yazın.
 
 ## Zendesk veya Help Scout'tan içe aktarma
 
@@ -209,6 +278,7 @@ okunur.
   düzenlediğiniz taslak, üzerine yazmayı istemedikçe korunur.
 - **Yönlendirmeler.** İçe aktarma her eski adresi yeni adresiyle listeler (CSV olarak indirin).
   Eski adreste yönlendirmeyi kurmak size aittir; yeni adres, makaleyi yayımlayana kadar `404` verir.
+  Ekip içi makaleler listede yer almaz.
 
 `POST /v1/help-centers/{id}/imports` ile başlatın (yetki `help:write`); bir asistan Zendesk içe
 aktarmasını başlatıp `import_help_articles` ve `get_help_import` araçlarıyla izleyebilir.
@@ -221,7 +291,7 @@ Hepsi `/v1/help-centers` altındadır ve [API başvurusunda](headless.md) `help`
 |---|---|
 | `help:read` | Merkezler, koleksiyonlar, taslakları ve revizyonlarıyla makaleler, arama, rapor. Yetkisi adlandırılmadan oluşturulan anahtarlara verilir. |
 | `help:write` | Koleksiyon ve makale oluşturma ve değiştirme, taslak kaydetme, görsel yükleme. Yetkisi adlandırılmadan oluşturulan anahtarlara verilir. |
-| `help:publish` | Yayınlama, yayından kaldırma ve (`help:write` ile) yayımlanmış makaleleri silme. Hiçbir yetkiye dahil değildir: adıyla verin. |
+| `help:publish` | Yayınlama, yayından kaldırma ve (`help:write` ile) yayımlanmış makaleleri silme ya da kimin okuyabileceğini değiştirme. Hiçbir yetkiye dahil değildir: adıyla verin. |
 
 Gelen kutularıyla sınırlı bir anahtar yalnızca o gelen kutularının merkezlerini görür; diğer her merkez
 `404` verir. Mevcut anahtarlar bu yetkilerden hiçbirini kazanmaz.

@@ -121,6 +121,9 @@ const ImportQueue = "imports"
 // AIIndexQueue holds the jobs that cut articles and documents into passages for the AI agent.
 const AIIndexQueue = "ai_index"
 
+// AIQueue holds the answers and drafts of the AI agent, which wait seconds for a model.
+const AIQueue = "ai"
+
 const (
 	DefaultWorkers  = 10
 	WebhookWorkers  = 10
@@ -128,6 +131,7 @@ const (
 	EmailWorkers    = 10
 	ImportWorkers   = 2
 	AIIndexWorkers  = 2
+	AIWorkers       = 10
 )
 
 // Queues starts no migration workers when migrationWorkers is 0 and no analytics workers when
@@ -140,6 +144,7 @@ func Queues(broadcastWorkers, migrationWorkers, analyticsWorkers int) map[string
 		river.QueueDefault: {MaxWorkers: DefaultWorkers}, BroadcastQueue: {MaxWorkers: broadcastWorkers}, StatusNoticeQueue: {MaxWorkers: 2},
 		StatusCheckQueue: {MaxWorkers: StatusCheckWorkers}, WebhookQueue: {MaxWorkers: WebhookWorkers}, OutboundQueue: {MaxWorkers: OutboundWorkers},
 		EmailQueue: {MaxWorkers: EmailWorkers}, ImportQueue: {MaxWorkers: ImportWorkers}, AIIndexQueue: {MaxWorkers: AIIndexWorkers},
+		AIQueue: {MaxWorkers: AIWorkers},
 	}
 	if migrationWorkers > 0 {
 		queues[MigrationQueue] = river.QueueConfig{MaxWorkers: migrationWorkers}
@@ -403,7 +408,8 @@ func (ChangelogSweepArgs) InsertOpts() river.InsertOpts {
 	}}}
 }
 
-// AISweepArgs is worked by the api package: it queues a test of every failing AI connection that is due.
+// AISweepArgs is worked by the api package: it queues a test of every failing AI connection that is due
+// and hands over the conversations the AI agent may not handle any longer.
 type AISweepArgs struct{}
 
 func (AISweepArgs) Kind() string { return "ai_sweep" }

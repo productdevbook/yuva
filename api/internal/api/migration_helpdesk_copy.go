@@ -1132,6 +1132,9 @@ func (s *Server) importDeskMessage(ctx context.Context, m store.Migration, team 
 				if conv, err = s.reopenConversation(ctx, q, events, ws, conv.ID, now); err != nil {
 					return err
 				}
+				if err := tellOfHeldWith(ctx, q, events, conv, msgID); err != nil {
+					return err
+				}
 			}
 			row, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: ws, ID: msgID})
 			if err != nil {

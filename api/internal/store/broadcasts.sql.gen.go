@@ -335,6 +335,34 @@ func (q *Queries) BroadcastUsesList(ctx context.Context, arg BroadcastUsesListPa
 	return used, err
 }
 
+const claimBroadcastDelivery = `-- name: ClaimBroadcastDelivery :execrows
+UPDATE broadcast_deliveries SET attempts = attempts + 1, next_attempt_at = $1::timestamptz, error = NULL
+WHERE workspace_id = $2 AND id = $3 AND contact_id = $4 AND state = 'queued' AND attempts = $5::integer
+`
+
+type ClaimBroadcastDeliveryParams struct {
+	Until       time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+	ContactID   uuid.UUID
+	Attempts    int32
+}
+
+// A mail being sent, or sent and not saved yet, is queued with an attempt and no error: a merge reads that.
+func (q *Queries) ClaimBroadcastDelivery(ctx context.Context, arg ClaimBroadcastDeliveryParams) (int64, error) {
+	result, err := q.db.Exec(ctx, claimBroadcastDelivery,
+		arg.Until,
+		arg.WorkspaceID,
+		arg.ID,
+		arg.ContactID,
+		arg.Attempts,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const claimBroadcastPaceSlot = `-- name: ClaimBroadcastPaceSlot :execrows
 UPDATE broadcasts
 SET pace_next_at = ($1::timestamptz) + make_interval(secs => greatest(
@@ -672,6 +700,31 @@ type DeleteOldSendingDaysParams struct {
 
 func (q *Queries) DeleteOldSendingDays(ctx context.Context, arg DeleteOldSendingDaysParams) error {
 	_, err := q.db.Exec(ctx, deleteOldSendingDays, arg.WorkspaceID, arg.Before)
+	return err
+}
+
+const dropQueuedMergeTwins = `-- name: DropQueuedMergeTwins :exec
+WITH dropped AS (
+DELETE FROM broadcast_deliveries t USING broadcast_deliveries f
+WHERE f.workspace_id = $1 AND f.contact_id = $3 AND f.state = 'queued' AND f.attempts > 0 AND f.error IS NULL
+  AND t.workspace_id = f.workspace_id AND t.broadcast_id = f.broadcast_id AND t.contact_id = $2
+  AND t.state = 'queued' AND NOT (t.attempts > 0 AND t.error IS NULL)
+RETURNING t.broadcast_id)
+UPDATE triggered_enrollments e SET delivery_id = k.id
+FROM dropped d JOIN broadcast_deliveries k ON k.workspace_id = $1 AND k.broadcast_id = d.broadcast_id AND k.contact_id = $3
+WHERE e.workspace_id = $1 AND e.broadcast_id = d.broadcast_id AND e.contact_id = $2
+`
+
+type DropQueuedMergeTwinsParams struct {
+	WorkspaceID uuid.UUID
+	ToContact   uuid.UUID
+	FromContact uuid.UUID
+}
+
+// Where the source's mail is being sent and the target's is not, the source's delivery is the one to keep, as its
+// result is saved to it. The target's enrollment then names that one.
+func (q *Queries) DropQueuedMergeTwins(ctx context.Context, arg DropQueuedMergeTwinsParams) error {
+	_, err := q.db.Exec(ctx, dropQueuedMergeTwins, arg.WorkspaceID, arg.ToContact, arg.FromContact)
 	return err
 }
 
@@ -1925,6 +1978,24 @@ func (q *Queries) LockBroadcast(ctx context.Context, arg LockBroadcastParams) (B
 	return i, err
 }
 
+const lockContactBroadcastDeliveries = `-- name: LockContactBroadcastDeliveries :exec
+SELECT 1 FROM broadcast_deliveries
+WHERE workspace_id = $1 AND contact_id IN ($2, $3)
+ORDER BY id
+FOR UPDATE
+`
+
+type LockContactBroadcastDeliveriesParams struct {
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+	ToContact   uuid.UUID
+}
+
+func (q *Queries) LockContactBroadcastDeliveries(ctx context.Context, arg LockContactBroadcastDeliveriesParams) error {
+	_, err := q.db.Exec(ctx, lockContactBroadcastDeliveries, arg.WorkspaceID, arg.FromContact, arg.ToContact)
+	return err
+}
+
 const markBroadcastTested = `-- name: MarkBroadcastTested :exec
 UPDATE broadcasts SET last_test_at = $1::timestamptz WHERE workspace_id = $2 AND id = $3
 `
@@ -2075,7 +2146,10 @@ func (q *Queries) MarkDeliveryUnsubscribed(ctx context.Context, arg MarkDelivery
 
 const moveContactBroadcastDeliveries = `-- name: MoveContactBroadcastDeliveries :exec
 WITH known AS (
-    UPDATE broadcast_deliveries t SET sent_at = coalesce(t.sent_at, f.sent_at), clicked_at = coalesce(t.clicked_at, f.clicked_at)
+    UPDATE broadcast_deliveries t SET sent_at = coalesce(t.sent_at, f.sent_at), clicked_at = coalesce(t.clicked_at, f.clicked_at),
+        state = CASE WHEN t.state = 'queued' AND f.sent_at IS NOT NULL THEN 'sent' ELSE t.state END,
+        next_attempt_at = CASE WHEN f.sent_at IS NOT NULL THEN NULL ELSE t.next_attempt_at END,
+        error = CASE WHEN t.state = 'queued' AND f.sent_at IS NOT NULL THEN NULL ELSE t.error END
     FROM broadcast_deliveries f
     WHERE f.workspace_id = $2 AND f.contact_id = $3
       AND t.workspace_id = f.workspace_id AND t.broadcast_id = f.broadcast_id AND t.contact_id = $1)
@@ -2096,8 +2170,8 @@ type MoveContactBroadcastDeliveriesParams struct {
 }
 
 // A merge moves the source's deliveries to the target. Where both were on a broadcast, the target's stays and
-// learns that the person was sent it and clicked. A mail still queued moves only with its enrollment: it is dropped
-// where the target's own enrollment stays, waiting or removed.
+// learns that the person was sent it and clicked. A queued one is then sent, so nobody gets a broadcast twice. A mail
+// still queued moves only where the target's enrollment names it, not to a contact taken off the waiting list.
 func (q *Queries) MoveContactBroadcastDeliveries(ctx context.Context, arg MoveContactBroadcastDeliveriesParams) error {
 	_, err := q.db.Exec(ctx, moveContactBroadcastDeliveries, arg.ToContact, arg.WorkspaceID, arg.FromContact)
 	return err
@@ -2545,7 +2619,7 @@ func (q *Queries) SaveBroadcast(ctx context.Context, arg SaveBroadcastParams) (B
 	return i, err
 }
 
-const saveBroadcastDelivery = `-- name: SaveBroadcastDelivery :exec
+const saveBroadcastDelivery = `-- name: SaveBroadcastDelivery :execrows
 UPDATE broadcast_deliveries SET state = $1, skip_reason = $2, attempts = $3,
     next_attempt_at = $4, error = $5, sent_at = $6,
     bounced_at = $7, relay_message_id = coalesce($8, relay_message_id)
@@ -2566,8 +2640,8 @@ type SaveBroadcastDeliveryParams struct {
 	ID             uuid.UUID
 }
 
-func (q *Queries) SaveBroadcastDelivery(ctx context.Context, arg SaveBroadcastDeliveryParams) error {
-	_, err := q.db.Exec(ctx, saveBroadcastDelivery,
+func (q *Queries) SaveBroadcastDelivery(ctx context.Context, arg SaveBroadcastDeliveryParams) (int64, error) {
+	result, err := q.db.Exec(ctx, saveBroadcastDelivery,
 		arg.State,
 		arg.SkipReason,
 		arg.Attempts,
@@ -2579,7 +2653,10 @@ func (q *Queries) SaveBroadcastDelivery(ctx context.Context, arg SaveBroadcastDe
 		arg.WorkspaceID,
 		arg.ID,
 	)
-	return err
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const setBroadcastCounts = `-- name: SetBroadcastCounts :exec
@@ -2856,7 +2933,7 @@ func (q *Queries) SetBroadcastsWaiting(ctx context.Context, arg SetBroadcastsWai
 }
 
 const setConversationBroadcast = `-- name: SetConversationBroadcast :one
-UPDATE conversations SET broadcast_id = $1 WHERE workspace_id = $2 AND id = $3 RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id
+UPDATE conversations SET broadcast_id = $1 WHERE workspace_id = $2 AND id = $3 RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id, ai_message_id, ai_consent_at, ai_state, ai_reason, ai_since, ai_deadline, ai_held
 `
 
 type SetConversationBroadcastParams struct {
@@ -2930,6 +3007,13 @@ func (q *Queries) SetConversationBroadcast(ctx context.Context, arg SetConversat
 		&i.SplitFromID,
 		&i.SplitAt,
 		&i.ProactiveMessageID,
+		&i.AiMessageID,
+		&i.AiConsentAt,
+		&i.AiState,
+		&i.AiReason,
+		&i.AiSince,
+		&i.AiDeadline,
+		&i.AiHeld,
 	)
 	return i, err
 }

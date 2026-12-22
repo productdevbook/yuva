@@ -214,6 +214,26 @@ Gelen kutusu açıkken, haftalık saatler kapalıyken (kapalı bir günde de) ya
 açılış yokken ve eski sunucularda `opens_at` bulunmaz: o zaman yalnızca şu anda kimsenin olmadığını söyleyin. Çalışma
 saatleri başladığında ya da bittiğinde hiçbir şey gönderilmez; ayarları `opens_at` anında yeniden okuyun.
 
+### Dökümler ve bölünen konuşmalar
+
+`inbox.chat.transcript` `true` iken ziyaretçi bir konuşmanın kopyasını [e-postayla alabilir](widget.md#konuşma-dökümleri):
+
+```ts
+const { state } = await yuva.sendTranscript(conversationId, "ada@example.com");
+```
+
+Adres verilmezse döküm kişinin doğrulanmış adresine gider. `sent`: döküm yola çıktı. `confirm_email`: ziyaretçi onay
+bağlantısını açınca gönderilir; [bağlantının gidip gitmediğini](#ziyaretçinin-adı-ve-e-posta-adresi) görmek için `refresh()`
+çağırıp kişinin `email_confirmation` alanını okuyun. Hatalar `ApiError` olarak gelir: `409 no_contact_address` (adres
+isteyin), `409 suppressed` (doğrulanmış adrese giden posta geri döndü ya da spam olarak bildirildi), `409 transcript_empty`,
+`409 no_email_channel`, `403 forbidden` (dökümler kapalı) ya da `429 rate_limited` (bir konuşma için günde 3, bir kişi için
+günde 5).
+
+Bir üye konuşmayı böldüğünde mesajların bir kısmı yeni bir konuşmaya taşınır. Yeni konuşma `conversation.created` olarak
+gelir; asıl konuşmanın `conversation.updated` çerçevesi yeni bir `split_at` taşır. Bu değer bildiğiniz `split_at` değerinden
+farklıysa konuşmayı ve mesajlarını yeniden yükleyin: taşınan mesajlar artık onda değildir. `useConversations()`,
+`useMessages()` ve widget bunu kendisi yapar.
+
 ### Proaktif bir mesajı yanıtlama
 
 Gelen kutusu ayarlarındaki `chat.proactive_messages` (`GET /client/v1/channels/{key}`, oturum ve `inbox.updated`
@@ -232,6 +252,12 @@ Ziyaretçi yanıtladığında id'yi yeni konuşmayla birlikte gönderin (JSON ya
 
 ```json
 {"body": "Okullar için indirim var mı?", "proactive_message_id": "018f…"}
+```
+
+İstemciyle:
+
+```ts
+await yuva.startConversation({ body: "Okullar için indirim var mı?", proactive_message_id: "018f…" });
 ```
 
 Konuşma, ziyaretçinin yanıtladığı metni taşıyan bir `system` mesajıyla (`direction: "out"`) başlar, ardından

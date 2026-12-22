@@ -47,6 +47,12 @@ type eventBatch struct {
 	assign bool
 	// noTriggers: imports and migrations enroll nobody in triggered e-mails.
 	noTriggers bool
+	// aiClaims are the customers' messages of the batch the AI agent will answer.
+	aiClaims []aiClaim
+	// aiLeft are the conversations the AI agent left with a waiting customer and nobody assigned.
+	aiLeft []uuid.UUID
+	// heldWith are messages whose notification also stands for one the AI agent held.
+	heldWith []uuid.UUID
 }
 
 func (b *eventBatch) job(args river.JobArgs, opts *river.InsertOpts) {
@@ -153,7 +159,7 @@ func (s *Server) inTxWith(ctx context.Context, workspaceID uuid.UUID, fn func(tx
 		if err := s.queueAssignWaiting(ctx, tx, q, workspaceID, &ev); err != nil {
 			return err
 		}
-		return s.queueNotifications(ctx, tx, workspaceID, ev.items)
+		return s.queueNotifications(ctx, tx, workspaceID, &ev)
 	})
 	if err == nil {
 		seen := map[uuid.UUID]bool{}

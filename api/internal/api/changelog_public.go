@@ -159,12 +159,20 @@ func (s *Server) serveChangelog(w http.ResponseWriter, r *http.Request) {
 		label = ""
 	}
 	before := r.URL.Query().Get("before")
-	key := strings.Join([]string{c.ID.String(), rt.view, rt.locale, label, before, strconv.Itoa(int(rt.number)), rt.slug}, "|")
+	var opt changelogOptions
+	if rt.view == "home" || rt.view == "entry" {
+		if opt.subscribe, err = s.changelogSubscribeURL(ctx, s.st.Queries, c); err != nil {
+			s.log.ErrorContext(ctx, "changelog subscribe list", slog.Any("error", err))
+			writeProblem(w, errInternal)
+			return
+		}
+	}
+	key := strings.Join([]string{c.ID.String(), rt.view, rt.locale, label, before, strconv.Itoa(int(rt.number)), rt.slug, opt.subscribe}, "|")
 	now := s.now()
 	e, hit := s.changelogCache.get(key, c.ChangedAt, now)
 	csp := s.changelogPageCSP(in)
 	if !hit {
-		body, ctype, err := s.changelogAnswer(ctx, c, in, rt, label, before)
+		body, ctype, err := s.changelogAnswer(ctx, c, in, rt, label, before, opt)
 		if err == errChangelogPageGone {
 			changelogGone(w, rt.locale)
 			return
@@ -221,6 +229,7 @@ type changelogPageView struct {
 	Accent                      template.CSS
 	FontSans, FontMono          string
 	Home, FeedURL, H1, Lead     string
+	SubscribeURL                string
 	Crumbs                      []helpCrumb
 	Filters                     []changelogFilter
 	Items                       []changelogItem
@@ -231,13 +240,14 @@ type changelogPageView struct {
 	Script                      template.JS
 }
 
-// changelogOptions say what a page shows beyond what the public sees.
+// changelogOptions say what a preview shows beyond what the public sees, and the sign-up page every page links to.
 type changelogOptions struct {
 	preview, draft bool
 	entry          uuid.UUID
+	subscribe      string
 }
 
-func (s *Server) changelogAnswer(ctx context.Context, c store.Changelog, in store.Inbox, rt changelogRoute, label, before string) ([]byte, string, error) {
+func (s *Server) changelogAnswer(ctx context.Context, c store.Changelog, in store.Inbox, rt changelogRoute, label, before string, opt changelogOptions) ([]byte, string, error) {
 	switch rt.view {
 	case "sitemap":
 		b, err := s.changelogSitemap(ctx, c)
@@ -246,7 +256,7 @@ func (s *Server) changelogAnswer(ctx context.Context, c store.Changelog, in stor
 		b, err := s.changelogFeed(ctx, c, rt.locale)
 		return b, changelogFeedType, err
 	}
-	b, err := s.changelogPage(ctx, c, in, rt, label, before, changelogOptions{})
+	b, err := s.changelogPage(ctx, c, in, rt, label, before, opt)
 	return b, changelogPageType, err
 }
 
@@ -290,6 +300,10 @@ func (s *Server) changelogPage(ctx context.Context, c store.Changelog, in store.
 	locale := rt.locale
 	v := s.changelogBaseView(c, in, locale, rt.view)
 	v.NoIndex = opt.preview
+	if opt.subscribe != "" {
+		lang, _ := publicLanguage(locale)
+		v.SubscribeURL = withLanguage(opt.subscribe, lang)
+	}
 	locales, err := q.ListPublicChangelogLocales(ctx, store.ListPublicChangelogLocalesParams{WorkspaceID: c.WorkspaceID, ChangelogID: c.ID})
 	if err != nil {
 		return nil, err

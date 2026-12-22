@@ -182,16 +182,25 @@ SELECT center_id FROM help_articles WHERE workspace_id = @workspace_id AND id = 
 SELECT id FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @center_id AND id = @id FOR SHARE;
 
 -- name: ListPublishedHelpTexts :many
-SELECT locale, published_title, published_body, published_keywords, search_config FROM help_article_translations
-WHERE workspace_id = @workspace_id AND article_id = @article_id AND published_at IS NOT NULL
-ORDER BY locale;
+SELECT t.locale, t.published_title, t.published_body, t.published_keywords, t.search_config FROM help_article_translations t
+JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id AND a.visibility = 'public'
+WHERE t.workspace_id = @workspace_id AND t.article_id = @article_id AND t.published_at IS NOT NULL
+ORDER BY t.locale;
 
 -- name: ListPublishedHelpArticleIDs :many
 SELECT a.id FROM help_articles a
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public'
   AND EXISTS (SELECT 1 FROM help_article_translations t
               WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL)
 ORDER BY a.id;
+
+-- name: CountWaitingAiArticles :one
+SELECT count(*) FROM help_articles a
+JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = @inbox_id
+WHERE a.workspace_id = @workspace_id AND a.visibility = 'public'
+  AND EXISTS (SELECT 1 FROM help_article_translations t
+              WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_body ~ '[^[:space:]]')
+  AND NOT EXISTS (SELECT 1 FROM ai_passages p WHERE p.workspace_id = a.workspace_id AND p.article_id = a.id);
 
 -- AiSourceHashes tells what is stored of one article or document, to skip it when nothing changed.
 -- name: AiSourceHashes :many
@@ -206,8 +215,9 @@ WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id
   AND article_id IS NOT DISTINCT FROM sqlc.narg(article_id)::uuid AND document_id IS NOT DISTINCT FROM sqlc.narg(document_id)::uuid
   AND (sqlc.narg(locale)::text IS NULL OR locale = sqlc.narg(locale)::text);
 
--- name: DeleteAiArticlePassages :exec
-DELETE FROM ai_passages WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND article_id IS NOT NULL;
+-- name: DeleteAiArticlePassages :many
+DELETE FROM ai_passages WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND article_id IS NOT NULL
+RETURNING article_id::uuid AS article_id;
 
 -- name: SetAiDocumentAudience :exec
 UPDATE ai_passages SET audience = @audience
@@ -252,7 +262,7 @@ WITH reach AS (
     SELECT m.id, sum(ln(1 + (SELECT count(*) FROM known)::float8 / m.having_it)) AS score, sum(m.rank) AS rank FROM matches m GROUP BY m.id
 )
 SELECT k.id, k.article_id, k.document_id, k.locale, k.position, k.audience, k.title, k.heading,
-       (CASE WHEN @with_bodies::boolean THEN k.body ELSE '' END)::text AS body, k.tokens
+       (CASE WHEN @with_bodies::boolean THEN k.body ELSE '' END)::text AS body, k.tokens, k.hash
 FROM known k LEFT JOIN ranked r ON r.id = k.id
 WHERE (cardinality(@concepts::integer[]) = 0 OR r.id IS NOT NULL) AND (cardinality(@ids::uuid[]) = 0 OR k.id = ANY(@ids::uuid[]))
 ORDER BY r.score DESC NULLS LAST, r.rank DESC NULLS LAST, coalesce(k.article_id, k.document_id), k.position
@@ -290,14 +300,14 @@ WHERE f.workspace_id = @workspace_id AND f.conversation_id = @conversation_id AN
 SELECT t.published_title::text AS title FROM help_articles a
 JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = @inbox_id AND c.published
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.id = @article_id
+WHERE a.workspace_id = @workspace_id AND a.id = @article_id AND a.visibility = 'public'
 ORDER BY (t.locale = c.default_locale) DESC, t.locale
 LIMIT 1;
 
 -- name: ListAiArticleAddresses :many
 SELECT a.id, a.number, t.locale, t.published_slug::text AS slug FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_slug IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.id = ANY (@article_ids::uuid[]);
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public' AND a.id = ANY (@article_ids::uuid[]);
 
 -- name: GetAiContext :one
 SELECT * FROM ai_contexts WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND audience = @audience AND kind = @kind;
@@ -316,3 +326,325 @@ WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND audience = @audi
 
 -- name: DeleteAiContexts :exec
 DELETE FROM ai_contexts WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
+
+-- name: GetAiChannel :one
+SELECT * FROM ai_channels WHERE workspace_id = @workspace_id AND channel_id = @channel_id;
+
+-- name: ListAiChannels :many
+SELECT c.id AS channel_id, coalesce(a.mode, 'off')::text AS mode, a.closed_mode FROM channels c
+LEFT JOIN ai_channels a ON a.workspace_id = c.workspace_id AND a.channel_id = c.id
+WHERE c.workspace_id = @workspace_id AND c.inbox_id = @inbox_id
+ORDER BY c.created_at, c.id;
+
+-- name: SetAiChannel :one
+INSERT INTO ai_channels (workspace_id, channel_id, mode, closed_mode, updated_at)
+VALUES (@workspace_id, @channel_id, @mode, sqlc.narg(closed_mode), @now::timestamptz)
+ON CONFLICT (workspace_id, channel_id) DO UPDATE SET mode = excluded.mode, closed_mode = excluded.closed_mode, updated_at = excluded.updated_at
+RETURNING *;
+
+-- name: TurnOffAiChannels :exec
+UPDATE ai_channels SET mode = 'off', closed_mode = NULL, updated_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND (mode <> 'off' OR closed_mode <> 'off');
+
+-- name: ShareLockAiConnection :one
+SELECT * FROM ai_connections WHERE workspace_id = $1 FOR SHARE;
+
+-- name: ShareLockAiInbox :one
+SELECT * FROM ai_inboxes WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id FOR SHARE;
+
+-- Ends handling, for leaveHandling only.
+-- name: LeaveAiHandling :one
+UPDATE conversations SET ai_state = sqlc.narg(state), ai_reason = sqlc.narg(reason), ai_since = sqlc.narg(since)::timestamptz, ai_deadline = NULL,
+    ai_held = @held, updated_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id AND ai_state = 'handling'
+RETURNING *;
+
+-- Everything but the end of handling.
+-- name: SetConversationAiState :one
+UPDATE conversations SET ai_state = sqlc.narg(state), ai_reason = sqlc.narg(reason), ai_since = sqlc.narg(since)::timestamptz, ai_deadline = NULL,
+    ai_held = false
+WHERE workspace_id = @workspace_id AND id = @id AND ai_state IS DISTINCT FROM 'handling'
+RETURNING *;
+
+-- name: ClearAiHeld :one
+UPDATE conversations SET ai_held = false WHERE workspace_id = @workspace_id AND id = @id RETURNING *;
+
+-- The customer's last message that waits for an answer, as WaitingConversations defines it, also while the AI's
+-- answer left the conversation pending.
+-- name: LastWaitingMessage :one
+SELECT m.id FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'in'
+  AND c.status IN ('open', 'pending') AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
+  AND m.created_at > coalesce((
+      SELECT max(r.created_at) FROM messages r
+      WHERE r.workspace_id = m.workspace_id AND r.conversation_id = m.conversation_id AND r.kind = 'message' AND r.direction = 'out'
+        AND NOT r.draft AND r.author_type IN ('member', 'bot')), '-infinity'::timestamptz)
+ORDER BY (m.redacted_at IS NOT NULL), m.created_at DESC, m.id DESC
+LIMIT 1;
+
+-- Conversations the AI may handle no longer: past their deadline, or nothing in their channel answers by itself any
+-- more. The sweep asks for every workspace.
+-- name: ListAiHandlingDue :many
+SELECT c.workspace_id, c.id, (@off::bool OR answers.mode IS NULL)::bool AS turned_off
+FROM conversations c
+JOIN workspaces w ON w.id = c.workspace_id AND w.deleted_at IS NULL
+LEFT JOIN ai_channels answers ON answers.workspace_id = c.workspace_id AND answers.channel_id = c.channel_id
+    AND (answers.mode = 'automatic' OR answers.closed_mode = 'automatic')
+WHERE c.ai_state = 'handling' AND (@off::bool OR answers.mode IS NULL OR c.ai_deadline < @now::timestamptz)
+  AND (sqlc.narg(workspace_id)::uuid IS NULL OR c.workspace_id = sqlc.narg(workspace_id)::uuid)
+  AND (sqlc.narg(id)::uuid IS NULL OR c.id = sqlc.narg(id)::uuid)
+ORDER BY c.ai_since, c.id
+LIMIT @lim;
+
+-- name: AiAnswerLanguage :one
+SELECT language FROM ai_runs
+WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND purpose <> 'summary'
+ORDER BY created_at DESC, id DESC LIMIT 1;
+
+-- name: SetConversationAiMessage :exec
+UPDATE conversations SET ai_message_id = @message_id::uuid WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: HasAiRun :one
+SELECT EXISTS (SELECT 1 FROM ai_runs WHERE workspace_id = @workspace_id AND message_id = @message_id AND purpose = @purpose) AS finished;
+
+-- name: CountRequestedAiRuns :one
+SELECT count(*) FROM ai_runs WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND requested;
+
+-- CountUsableAiMessages counts those of a prompt's messages that still stand in the conversation as they were read.
+-- name: CountUsableAiMessages :one
+SELECT count(*) FROM messages
+WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND id = ANY(@ids::uuid[]) AND redacted_at IS NULL;
+
+-- AiMessageAnswered says whether a member, key or assistant replied after the message; what a rule sent is no reply.
+-- name: AiMessageAnswered :one
+SELECT EXISTS (
+    SELECT 1 FROM messages q JOIN messages r ON r.workspace_id = q.workspace_id AND r.conversation_id = @conversation_id
+    WHERE q.workspace_id = @workspace_id AND q.id = @message_id AND r.kind = 'message' AND r.direction = 'out' AND NOT r.draft
+      AND r.author_type IN ('member', 'bot') AND r.rule IS NULL AND (r.created_at, r.id) > (q.created_at, q.id)
+) AS answered;
+
+-- AiAsked says whether a sent text of the agent asked the customer something.
+-- name: AiAsked :one
+SELECT EXISTS (
+    SELECT 1 FROM ai_runs WHERE workspace_id = @workspace_id AND reply_message_id = @message_id::uuid AND outcome IN ('ask', 'greeting')
+) AS asked;
+
+-- name: ListAiPassageHashes :many
+SELECT id, audience, hash FROM ai_passages WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND id = ANY(@ids::uuid[]);
+
+-- name: ListPendingAiDrafts :many
+SELECT m.id, (r.draft_edited_at IS NOT NULL)::boolean AS edited FROM messages m
+LEFT JOIN ai_runs r ON r.workspace_id = m.workspace_id AND r.reply_message_id = m.id
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.draft AND m.author_ai
+ORDER BY m.created_at, m.id;
+
+-- ListAiDraftsFromSources are the pending drafts written for an inbox whose run was given one of the articles or documents.
+-- name: ListAiDraftsFromSources :many
+SELECT m.id, m.conversation_id FROM messages m
+JOIN ai_runs r ON r.workspace_id = m.workspace_id AND r.reply_message_id = m.id AND r.inbox_id = @inbox_id
+WHERE m.workspace_id = @workspace_id AND m.draft AND m.author_ai AND r.given_ids && @ids::uuid[]
+ORDER BY m.conversation_id, m.id;
+
+-- name: MarkAiDraftEdited :exec
+UPDATE ai_runs SET draft_edited_at = coalesce(draft_edited_at, @now::timestamptz)
+WHERE workspace_id = @workspace_id AND reply_message_id = @message_id::uuid;
+
+-- name: MarkAiSourceWithdrawn :exec
+UPDATE ai_runs SET source_withdrawn_at = coalesce(source_withdrawn_at, @now::timestamptz)
+WHERE workspace_id = @workspace_id AND reply_message_id = @message_id::uuid;
+
+-- name: CreateAiRun :execrows
+INSERT INTO ai_runs (id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason,
+                     language, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version,
+                     input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, created_at)
+VALUES (@id, @workspace_id, @conversation_id, @message_id, @inbox_id, @purpose, @requested, sqlc.narg(requested_by_member_id), @mode, @outcome,
+        sqlc.narg(reason), @language, @passage_ids::uuid[], @given_ids::uuid[], @article_ids::uuid[], @document_ids::uuid[], @team_content,
+        sqlc.narg(model), @prompt_version, @input_tokens, @cache_read_tokens, @cache_write_tokens, @output_tokens, @cost_micros, @ms,
+        @created_at::timestamptz)
+ON CONFLICT DO NOTHING;
+
+-- name: SetAiRunReply :exec
+UPDATE ai_runs SET reply_message_id = @message_id::uuid WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: ListAiRuns :many
+SELECT * FROM ai_runs
+WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id
+  AND (sqlc.narg(before)::timestamptz IS NULL OR (created_at, id) < (sqlc.narg(before)::timestamptz, sqlc.narg(before_id)::uuid))
+ORDER BY created_at DESC, id DESC
+LIMIT @lim;
+
+-- name: GetAiRun :one
+SELECT * FROM ai_runs WHERE workspace_id = @workspace_id AND id = @id;
+
+-- SetAiRunVerdict finds nothing when the run went to another conversation.
+-- name: SetAiRunVerdict :one
+UPDATE ai_runs SET verdict = @verdict::text, verdict_by_member_id = @member_id::uuid
+WHERE workspace_id = @workspace_id AND id = @id AND conversation_id = @conversation_id
+RETURNING *;
+
+-- name: ListAiSourceTitles :many
+SELECT d.id, d.title FROM ai_documents d WHERE d.workspace_id = @workspace_id AND d.id = ANY(@ids::uuid[])
+UNION ALL
+SELECT t.article_id, t.title FROM (
+    SELECT DISTINCT ON (a.id) a.id AS article_id, t.published_title::text AS title FROM help_articles a
+    JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id
+    JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
+    WHERE a.workspace_id = @workspace_id AND a.id = ANY(@ids::uuid[])
+    ORDER BY a.id, (t.locale = c.default_locale) DESC, t.locale) t;
+
+-- DeleteOldAiRuns keeps the run of a draft that still waits: it says that somebody edited it and what it was given.
+-- name: DeleteOldAiRuns :execrows
+DELETE FROM ai_runs r
+WHERE r.workspace_id = sqlc.arg(workspace_id)::uuid AND r.id IN (
+    SELECT o.id FROM ai_runs o
+    WHERE o.workspace_id = sqlc.arg(workspace_id)::uuid AND o.created_at < sqlc.arg(before)::timestamptz
+      AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = o.workspace_id AND m.id = o.reply_message_id AND m.draft)
+    LIMIT sqlc.arg(lim)::int);
+
+-- ListLaterAiTexts are the drafts and notes of the agent in a conversation from after a message: they may repeat it.
+-- name: ListLaterAiTexts :many
+SELECT id, draft FROM messages
+WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND author_ai AND (draft OR kind = 'note')
+  AND redacted_at IS NULL AND (created_at, id) > (@after::timestamptz, @after_id::uuid)
+ORDER BY created_at, id;
+
+-- ListLaterAiDraftCopies are the agent's drafts from after a message that are gone, of which only events are left.
+-- name: ListLaterAiDraftCopies :many
+SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
+WHERE e.workspace_id = @workspace_id AND e.conversation_id = @conversation_id::uuid AND e.type LIKE 'draft.%' AND e.payload->'author'->>'ai' = 'true'
+  AND ((e.payload->>'created_at')::timestamptz, (e.payload->>'id')::uuid) > (@after::timestamptz, @after_id::uuid)
+  AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
+ORDER BY 1;
+
+-- SettleMergedAiConsent, before the messages move, keeps consent only when every conversation that holds a customer's
+-- message has it, and then the first.
+-- name: SettleMergedAiConsent :exec
+UPDATE conversations t SET ai_consent_at = asked.first
+FROM (
+    SELECT count(*) AS n, CASE WHEN count(*) = count(c.ai_consent_at) THEN min(c.ai_consent_at) END AS first FROM conversations c
+    WHERE c.workspace_id = @workspace_id AND (c.id = @target_id OR c.id = ANY(@source_ids::uuid[])) AND EXISTS (
+        SELECT 1 FROM messages m WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.kind = 'message' AND m.direction = 'in' AND NOT m.draft)
+) asked
+WHERE t.workspace_id = @workspace_id AND t.id = @target_id AND asked.n > 0;
+
+-- name: MoveMergedAiRuns :exec
+UPDATE ai_runs SET conversation_id = @target_id::uuid WHERE workspace_id = @workspace_id AND conversation_id = ANY(@source_ids::uuid[]);
+
+-- name: MoveSplitAiRuns :exec
+UPDATE ai_runs SET conversation_id = @target_id::uuid
+WHERE workspace_id = @workspace_id AND conversation_id = @source_id AND message_id = ANY(@message_ids::uuid[]);
+
+-- name: ListAiDocumentKeys :many
+SELECT storage_key::text FROM ai_documents
+WHERE workspace_id = @workspace_id AND (sqlc.narg(inbox_id)::uuid IS NULL OR inbox_id = sqlc.narg(inbox_id)::uuid) AND storage_key IS NOT NULL;
+
+-- name: CountAiQuestions :one
+SELECT count(*) FROM ai_questions WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
+
+-- name: CreateAiQuestion :one
+INSERT INTO ai_questions (id, workspace_id, inbox_id, question, locale, expect, expected_article_ids, expected_document_ids, message_id, read_message_ids,
+                          created_by_member_id, created_at, updated_at)
+VALUES (@id, @workspace_id, @inbox_id, @question, @locale, @expect, @expected_article_ids, @expected_document_ids, sqlc.narg(message_id), @read_message_ids,
+        sqlc.narg(member_id), @now::timestamptz, @now::timestamptz)
+RETURNING *;
+
+-- name: ListAiQuestions :many
+SELECT * FROM ai_questions
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id
+  AND (sqlc.narg(before)::timestamptz IS NULL OR (created_at, id) < (sqlc.narg(before)::timestamptz, sqlc.narg(before_id)::uuid))
+ORDER BY created_at DESC, id DESC
+LIMIT @lim;
+
+-- name: ListAiQuestionTexts :many
+SELECT question FROM ai_questions WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id ORDER BY created_at, id;
+
+-- name: LockAiQuestionTexts :many
+SELECT question FROM ai_questions WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id ORDER BY created_at, id FOR UPDATE;
+
+-- name: GetAiQuestion :one
+SELECT * FROM ai_questions WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: LockAiQuestion :one
+SELECT * FROM ai_questions WHERE workspace_id = @workspace_id AND id = @id FOR UPDATE;
+
+-- UpdateAiQuestion drops the results of a question whose text changed and takes it out of the run whose cost was
+-- confirmed for the text before.
+-- name: UpdateAiQuestion :one
+UPDATE ai_questions SET question = @question, locale = @locale, expect = @expect, expected_article_ids = @expected_article_ids,
+    expected_document_ids = @expected_document_ids, read_message_ids = @read_message_ids, updated_at = @now::timestamptz,
+    verdict = CASE WHEN question = @question THEN sqlc.narg(verdict)::text END,
+    verdict_by_member_id = CASE WHEN question = @question THEN sqlc.narg(verdict_by_member_id)::uuid END,
+    run_id = CASE WHEN question = @question THEN run_id END,
+    run_at = CASE WHEN question = @question THEN run_at END,
+    run_error = CASE WHEN question = @question THEN run_error END,
+    outcome = CASE WHEN question = @question THEN outcome END,
+    reason = CASE WHEN question = @question THEN reason END,
+    answer = CASE WHEN question = @question THEN answer END,
+    language = CASE WHEN question = @question THEN language END,
+    article_ids = CASE WHEN question = @question THEN article_ids ELSE '{}' END,
+    document_ids = CASE WHEN question = @question THEN document_ids ELSE '{}' END,
+    model = CASE WHEN question = @question THEN model END,
+    cost_micros = CASE WHEN question = @question THEN cost_micros ELSE 0 END,
+    ran_at = CASE WHEN question = @question THEN ran_at END,
+    previous_outcome = CASE WHEN question = @question THEN previous_outcome END,
+    previous_reason = CASE WHEN question = @question THEN previous_reason END,
+    previous_answer = CASE WHEN question = @question THEN previous_answer END,
+    previous_verdict = CASE WHEN question = @question THEN previous_verdict END,
+    previous_ran_at = CASE WHEN question = @question THEN previous_ran_at END
+WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- name: DeleteAiQuestion :exec
+DELETE FROM ai_questions WHERE workspace_id = @workspace_id AND id = @id;
+
+-- DeleteAiQuestionsOfMessage deletes the questions made from a message or from texts that may repeat it.
+-- name: DeleteAiQuestionsOfMessage :exec
+DELETE FROM ai_questions WHERE workspace_id = @workspace_id AND (message_id = @message_id::uuid OR @message_id::uuid = ANY(read_message_ids));
+
+-- DeleteAiQuestionsOfConversations deletes the questions made from a message of these conversations or from texts that may
+-- repeat one.
+-- name: DeleteAiQuestionsOfConversations :exec
+DELETE FROM ai_questions q
+WHERE q.workspace_id = @workspace_id AND EXISTS (
+    SELECT 1 FROM messages m WHERE m.workspace_id = q.workspace_id AND m.id = ANY(array_append(q.read_message_ids, q.message_id))
+      AND m.conversation_id = ANY(@conversation_ids::uuid[]));
+
+-- name: CountAiQuestionSources :one
+SELECT (SELECT count(*) FROM help_articles a JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id
+        WHERE a.workspace_id = @workspace_id AND c.inbox_id = @inbox_id AND a.id = ANY(@article_ids::uuid[]))::bigint AS articles,
+       (SELECT count(*) FROM ai_documents d
+        WHERE d.workspace_id = @workspace_id AND d.inbox_id = @inbox_id AND d.id = ANY(@document_ids::uuid[]))::bigint AS documents;
+
+-- name: ListAiQuestionConversations :many
+SELECT id, conversation_id FROM messages WHERE workspace_id = @workspace_id AND id = ANY(@message_ids::uuid[]);
+
+-- ListAiReadMessages are the public messages up to one, as a prompt or a member would read them.
+-- name: ListAiReadMessages :many
+SELECT m.id FROM messages m JOIN messages q ON q.workspace_id = m.workspace_id AND q.conversation_id = m.conversation_id AND q.id = @message_id
+WHERE m.workspace_id = @workspace_id AND m.kind = 'message' AND NOT m.draft AND (m.created_at, m.id) <= (q.created_at, q.id)
+ORDER BY m.created_at, m.id;
+
+-- AiQuestionRunUnderWay counts what the newest run has yet to answer and says when it last got on.
+-- name: AiQuestionRunUnderWay :one
+SELECT count(*) FILTER (WHERE run_id IS NOT NULL) AS waiting,
+       coalesce(max(greatest(run_at, ran_at)) FILTER (WHERE run_id IS NOT NULL OR ran_at IS NOT NULL), 'epoch')::timestamptz AS moved_at
+FROM ai_questions WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
+
+-- name: StartAiQuestionRun :execrows
+UPDATE ai_questions SET run_id = @run_id::uuid, run_at = @now::timestamptz, run_error = NULL WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
+
+-- name: NextAiQuestion :one
+SELECT * FROM ai_questions WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND run_id = @run_id::uuid ORDER BY created_at, id LIMIT 1;
+
+-- StopAiQuestionRun ends the run for the questions it has yet to answer, or for one of them.
+-- name: StopAiQuestionRun :exec
+UPDATE ai_questions SET run_id = NULL, run_at = NULL, run_error = @run_error::text
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND run_id = @run_id::uuid AND (sqlc.narg(id)::uuid IS NULL OR id = sqlc.narg(id)::uuid);
+
+-- SaveAiQuestionResult stores nothing when the question was changed or taken over by a newer run meanwhile.
+-- name: SaveAiQuestionResult :exec
+UPDATE ai_questions SET run_id = NULL, run_at = NULL, run_error = NULL,
+    previous_outcome = outcome, previous_reason = reason, previous_answer = answer, previous_verdict = verdict, previous_ran_at = ran_at,
+    outcome = @outcome, reason = sqlc.narg(reason), answer = sqlc.narg(answer), language = @language::text, article_ids = @article_ids,
+    document_ids = @document_ids, model = sqlc.narg(model), cost_micros = @cost_micros, ran_at = @now::timestamptz, verdict = NULL, verdict_by_member_id = NULL
+WHERE workspace_id = @workspace_id AND id = @id AND run_id = @run_id::uuid AND question = @question;

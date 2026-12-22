@@ -401,7 +401,10 @@ func (s *Server) addContactMessage(ctx context.Context, q *store.Queries, events
 		return msg, nil, err
 	}
 	events.conversation(realtime.MessageCreated, c, messageBody(msg, atts))
-	return msg, atts, nil
+	if err := tellOfHeldWith(ctx, q, events, c, msg.ID); err != nil {
+		return msg, nil, err
+	}
+	return msg, atts, s.claimAI(ctx, q, events, c, msg, cp.aiFlooded)
 }
 
 func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateClientConversationRequestObject) (oas.CreateClientConversationResponseObject, error) {
@@ -490,6 +493,9 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 			article, articleCenter, articleLocale = rawArticle, store.HelpCenter{WorkspaceID: cp.workspaceID, ID: rows[0].CenterID}, helpConversationLocale(rows)
 		}
 	}
+	if err := s.meterAIVisitor(ctx, &cp); err != nil {
+		return nil, err
+	}
 	stored, err := s.putUploads(ctx, in)
 	if err != nil {
 		return nil, err
@@ -497,10 +503,12 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 	var convID, msgID uuid.UUID
 	created := true
 	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		if in.clientID != nil {
+		if in.clientID != nil || article != nil {
 			if _, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID}); err != nil && !store.IsNotFound(err) {
 				return err
 			}
+		}
+		if in.clientID != nil {
 			prev, err := q.FindContactMessageByClientID(ctx, store.FindContactMessageByClientIDParams{
 				WorkspaceID: cp.workspaceID, InboxID: cp.inboxID, ContactID: cp.contactID, ClientID: *in.clientID,
 			})
@@ -509,6 +517,18 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 			}
 			if err == nil || !store.IsNotFound(err) {
 				return err
+			}
+		}
+		if article != nil {
+			if err := holdHelpArticles(ctx, q, cp.workspaceID, []uuid.UUID{*article}); err != nil {
+				return err
+			}
+			rows, err := s.helpArticleLocales(ctx, q, cp.workspaceID, cp.inboxID, *article)
+			if err != nil {
+				return err
+			}
+			if len(rows) == 0 {
+				article = nil
 			}
 		}
 		subject := ""
@@ -634,6 +654,8 @@ func (s *Server) clientConversationCreated(ctx context.Context, cp contactPrinci
 	return out, nil
 }
 
+var errOtherArticle = errors.New("the conversation came to name another article before it was locked")
+
 func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMessageRequestObject) (oas.CreateClientMessageResponseObject, error) {
 	cp := contactFrom(ctx)
 	if err := s.rateLimit(ctx, s.writeChecks(ctx, cp)...); err != nil {
@@ -685,6 +707,9 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 		return nil, err
 	}
 	page, title := visitorPage(cp, rawPage, rawTitle)
+	if err := s.meterAIVisitor(ctx, &cp); err != nil {
+		return nil, err
+	}
 	stored, err := s.putUploads(ctx, in)
 	if err != nil {
 		return nil, err
@@ -694,9 +719,16 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 		atts    []store.Attachment
 		created = true
 	)
-	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
+	reply := func(q *store.Queries, events *eventBatch) error {
 		if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: cp.workspaceID, ContactID: cp.contactID}); err != nil {
 			return err
+		}
+		var held *uuid.UUID
+		if before, err := clientConversationFollowing(ctx, q, cp, req.ConversationId, false); err == nil && before.HelpArticleID != nil {
+			held = before.HelpArticleID
+			if err := holdHelpArticles(ctx, q, cp.workspaceID, []uuid.UUID{*before.HelpArticleID}); err != nil {
+				return err
+			}
 		}
 		c, err := clientConversationFollowing(ctx, q, cp, req.ConversationId, true)
 		if err != nil {
@@ -704,6 +736,9 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 		}
 		isNew := false
 		if c.TrashedAt != nil {
+			if c.HelpArticleID != nil && (held == nil || *held != *c.HelpArticleID) {
+				return errOtherArticle
+			}
 			if c, isNew, err = s.replaceTrashedConversation(ctx, q, cp, c, in); err != nil {
 				return err
 			}
@@ -743,7 +778,12 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 		}
 		events.conversationAt(mark, realtime.ConversationCreated, c, body)
 		return nil
-	})
+	}
+	for range 3 {
+		if err = s.inTx(ctx, cp.workspaceID, reply); !errors.Is(err, errOtherArticle) {
+			break
+		}
+	}
 	if err != nil || !created {
 		s.deleteObjects(ctx, stored)
 	}

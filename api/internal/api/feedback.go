@@ -19,7 +19,7 @@ const feedbackTextRunes = 200
 var (
 	errFeedbackChannel     = problem(http.StatusForbidden, "forbidden", "feedback is sent from app and chat channels")
 	errFeedbackNeedsKey    = problem(http.StatusForbidden, "forbidden", "only an API key can post feedback for a contact")
-	clientFeedbackFields   = []string{"category", "subject", "body", "client_id", "allow_email", "email", "app_version", "build", "os", "os_version", "device_model", "locale", "screen", "installation_id", "page_url", "page_title", "rating", "score"}
+	clientFeedbackFields   = []string{"category", "subject", "body", "client_id", "allow_email", "email", "app_version", "build", "os", "os_version", "device_model", "locale", "screen", "installation_id", "page_url", "page_title", "rating", "score", "help_article_id"}
 	feedbackFieldMaxLength = map[string]int{
 		"app_version": 50, "build": 50, "os": 50, "os_version": 50, "device_model": 100, "locale": 35, "screen": 200, "installation_id": 200,
 	}
@@ -123,6 +123,7 @@ func (s *Server) CreateClientFeedback(ctx context.Context, req oas.CreateClientF
 		fields     map[string]*string
 		page       pageInput
 		score      *int32
+		rawArticle *uuid.UUID
 	)
 	switch {
 	case req.JSONBody != nil:
@@ -137,7 +138,7 @@ func (s *Server) CreateClientFeedback(ctx context.Context, req oas.CreateClientF
 		}
 		allowEmail = b.AllowEmail != nil && *b.AllowEmail
 		page = pageInput{url: b.PageUrl, title: b.PageTitle, rating: b.Rating}
-		score = b.Score
+		score, rawArticle = b.Score, b.HelpArticleId
 		fields = feedbackFieldsOf(oas.FeedbackFields{
 			AppVersion: b.AppVersion, Build: b.Build, Os: b.Os, OsVersion: b.OsVersion, DeviceModel: b.DeviceModel,
 			Locale: b.Locale, Screen: b.Screen, InstallationId: b.InstallationId,
@@ -156,6 +157,11 @@ func (s *Server) CreateClientFeedback(ctx context.Context, req oas.CreateClientF
 		if v, ok := in.extra["rating"]; ok && v != "" {
 			r := oas.PageRating(v)
 			page.rating = &r
+		}
+		if v, ok := in.extra["help_article_id"]; ok {
+			if id, err := uuid.Parse(strings.TrimSpace(v)); err == nil {
+				rawArticle = &id
+			}
 		}
 		if v, ok := in.extra["score"]; ok && strings.TrimSpace(v) != "" {
 			if score, err = parseScore(v); err != nil {
@@ -197,8 +203,26 @@ func (s *Server) CreateClientFeedback(ctx context.Context, req oas.CreateClientF
 	if err != nil {
 		return nil, err
 	}
+	rating := page.rating
+	if rawArticle != nil && strings.TrimSpace(deref(page.url)) == "" {
+		if rating != nil && !rating.Valid() {
+			return nil, errValidation("rating must be up or down")
+		}
+		page.rating = nil
+	}
 	if err := page.apply(cp, &fb); err != nil {
 		return nil, err
+	}
+	pageRating := fb.Rating
+	if rawArticle != nil {
+		if fb.Article, err = s.feedbackArticle(ctx, s.st.Queries, cp.workspaceID, cp.inboxID, *rawArticle, deref(fb.Locale)); err != nil {
+			return nil, err
+		}
+		if fb.Article != nil {
+			if fb.Rating = rating; rating == nil {
+				fb.Rating = new(oas.PageRatingDown)
+			}
+		}
 	}
 	if score != nil {
 		if err := checkScore(int64(*score)); err != nil {
@@ -236,13 +260,37 @@ func (s *Server) CreateClientFeedback(ctx context.Context, req oas.CreateClientF
 	var (
 		convID, msgID uuid.UUID
 		confirm       *typedConfirmation
+		created       = true
 	)
 	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
 		if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID}); err != nil {
 			return err
 		}
+		if in.clientID != nil {
+			prev, err := q.FindContactMessageByClientID(ctx, store.FindContactMessageByClientIDParams{
+				WorkspaceID: cp.workspaceID, InboxID: cp.inboxID, ContactID: cp.contactID, ClientID: *in.clientID,
+			})
+			if err == nil {
+				convID, msgID, created = prev.ConversationID, prev.ID, false
+			}
+			if err == nil || !store.IsNotFound(err) {
+				return err
+			}
+		}
 		if err := s.requireInboxCategory(ctx, q, cp.workspaceID, cp.inboxID, fb.Category); err != nil {
 			return err
+		}
+		if fb.Article != nil {
+			if err := holdHelpArticles(ctx, q, cp.workspaceID, []uuid.UUID{*rawArticle}); err != nil {
+				return err
+			}
+			var err error
+			if fb.Article, err = s.feedbackArticle(ctx, q, cp.workspaceID, cp.inboxID, *rawArticle, deref(fb.Locale)); err != nil {
+				return err
+			}
+			if fb.Article == nil {
+				fb.Rating = pageRating
+			}
 		}
 		if fb.AllowEmail && addr != nil {
 			r, err := q.SetContactTypedEmail(ctx, store.SetContactTypedEmailParams{WorkspaceID: cp.workspaceID, ID: cp.contactID, TypedEmail: addr, Now: s.now()})
@@ -274,8 +322,10 @@ func (s *Server) CreateClientFeedback(ctx context.Context, req oas.CreateClientF
 		_, err = s.feedbackCreated(ctx, q, events, mark, c, msg)
 		return err
 	})
-	if err != nil {
+	if err != nil || !created {
 		s.deleteObjects(ctx, stored)
+	}
+	if err != nil {
 		return nil, err
 	}
 	if _, err := s.sendTypedConfirmation(ctx, confirm); err != nil {
@@ -293,12 +343,16 @@ func (s *Server) createFeedbackConversation(ctx context.Context, q *store.Querie
 	if subject != nil {
 		subj = *subject
 	}
+	var article *uuid.UUID
+	if fb.Article != nil {
+		article = &fb.Article.Id
+	}
 	kind := string(oas.ConversationKindFeedback)
 	now := s.now()
 	c, err := q.CreateConversation(ctx, store.CreateConversationParams{
 		ID: newID(), WorkspaceID: ws, InboxID: inboxID, ContactID: contactID, ChannelID: &channelID,
 		Subject: subj, Priority: string(oas.Normal), Kind: &kind, Feedback: mustJSON(fb), PageUrl: fb.PageUrl, PageTitle: fb.PageTitle,
-		LatestPageUrl: fb.PageUrl, LatestPageTitle: fb.PageTitle, LatestPageAt: pageSeenAt(fb.PageUrl, now), Now: now,
+		LatestPageUrl: fb.PageUrl, LatestPageTitle: fb.PageTitle, LatestPageAt: pageSeenAt(fb.PageUrl, now), HelpArticleID: article, Now: now,
 	})
 	return c, err
 }
@@ -400,6 +454,18 @@ func (s *Server) CreateFeedback(ctx context.Context, req oas.CreateFeedbackReque
 		}
 		if err := s.requireInboxCategory(ctx, q, p.workspaceID, inbox.ID, fb.Category); err != nil {
 			return err
+		}
+		if b.HelpArticleId != nil {
+			if err := holdHelpArticles(ctx, q, p.workspaceID, []uuid.UUID{*b.HelpArticleId}); err != nil {
+				return err
+			}
+			if fb.Article, err = s.feedbackArticle(ctx, q, p.workspaceID, inbox.ID, *b.HelpArticleId, deref(fb.Locale)); err != nil {
+				return err
+			}
+			if fb.Article == nil {
+				return errHelpArticleRef
+			}
+			fb.Rating = new(oas.PageRatingDown)
 		}
 		mark := len(events.items)
 		c, err := s.createFeedbackConversation(ctx, q, p.workspaceID, inbox.ID, contact.ID, ch.ID, in.subject, fb)

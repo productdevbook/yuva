@@ -98,6 +98,24 @@ func (q *Queries) AddAiUsage(ctx context.Context, arg AddAiUsageParams) error {
 	return err
 }
 
+const aiAnswerLanguage = `-- name: AiAnswerLanguage :one
+SELECT language FROM ai_runs
+WHERE workspace_id = $1 AND conversation_id = $2 AND purpose <> 'summary'
+ORDER BY created_at DESC, id DESC LIMIT 1
+`
+
+type AiAnswerLanguageParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) AiAnswerLanguage(ctx context.Context, arg AiAnswerLanguageParams) (string, error) {
+	row := q.db.QueryRow(ctx, aiAnswerLanguage, arg.WorkspaceID, arg.ConversationID)
+	var language string
+	err := row.Scan(&language)
+	return language, err
+}
+
 const aiArticleViews = `-- name: AiArticleViews :many
 SELECT d.article_id, sum(d.views)::bigint AS views FROM help_article_daily d
 JOIN help_centers c ON c.workspace_id = d.workspace_id AND c.id = d.center_id
@@ -134,6 +152,71 @@ func (q *Queries) AiArticleViews(ctx context.Context, arg AiArticleViewsParams) 
 		return nil, err
 	}
 	return items, nil
+}
+
+const aiAsked = `-- name: AiAsked :one
+SELECT EXISTS (
+    SELECT 1 FROM ai_runs WHERE workspace_id = $1 AND reply_message_id = $2::uuid AND outcome IN ('ask', 'greeting')
+) AS asked
+`
+
+type AiAskedParams struct {
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+}
+
+// AiAsked says whether a sent text of the agent asked the customer something.
+func (q *Queries) AiAsked(ctx context.Context, arg AiAskedParams) (bool, error) {
+	row := q.db.QueryRow(ctx, aiAsked, arg.WorkspaceID, arg.MessageID)
+	var asked bool
+	err := row.Scan(&asked)
+	return asked, err
+}
+
+const aiMessageAnswered = `-- name: AiMessageAnswered :one
+SELECT EXISTS (
+    SELECT 1 FROM messages q JOIN messages r ON r.workspace_id = q.workspace_id AND r.conversation_id = $1
+    WHERE q.workspace_id = $2 AND q.id = $3 AND r.kind = 'message' AND r.direction = 'out' AND NOT r.draft
+      AND r.author_type IN ('member', 'bot') AND r.rule IS NULL AND (r.created_at, r.id) > (q.created_at, q.id)
+) AS answered
+`
+
+type AiMessageAnsweredParams struct {
+	ConversationID uuid.UUID
+	WorkspaceID    uuid.UUID
+	MessageID      uuid.UUID
+}
+
+// AiMessageAnswered says whether a member, key or assistant replied after the message; what a rule sent is no reply.
+func (q *Queries) AiMessageAnswered(ctx context.Context, arg AiMessageAnsweredParams) (bool, error) {
+	row := q.db.QueryRow(ctx, aiMessageAnswered, arg.ConversationID, arg.WorkspaceID, arg.MessageID)
+	var answered bool
+	err := row.Scan(&answered)
+	return answered, err
+}
+
+const aiQuestionRunUnderWay = `-- name: AiQuestionRunUnderWay :one
+SELECT count(*) FILTER (WHERE run_id IS NOT NULL) AS waiting,
+       coalesce(max(greatest(run_at, ran_at)) FILTER (WHERE run_id IS NOT NULL OR ran_at IS NOT NULL), 'epoch')::timestamptz AS moved_at
+FROM ai_questions WHERE workspace_id = $1 AND inbox_id = $2
+`
+
+type AiQuestionRunUnderWayParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+type AiQuestionRunUnderWayRow struct {
+	Waiting int64
+	MovedAt time.Time
+}
+
+// AiQuestionRunUnderWay counts what the newest run has yet to answer and says when it last got on.
+func (q *Queries) AiQuestionRunUnderWay(ctx context.Context, arg AiQuestionRunUnderWayParams) (AiQuestionRunUnderWayRow, error) {
+	row := q.db.QueryRow(ctx, aiQuestionRunUnderWay, arg.WorkspaceID, arg.InboxID)
+	var i AiQuestionRunUnderWayRow
+	err := row.Scan(&i.Waiting, &i.MovedAt)
+	return i, err
 }
 
 const aiSourceHashes = `-- name: AiSourceHashes :many
@@ -231,6 +314,91 @@ func (q *Queries) ClaimAiWarning(ctx context.Context, arg ClaimAiWarningParams) 
 	return i, err
 }
 
+const clearAiHeld = `-- name: ClearAiHeld :one
+UPDATE conversations SET ai_held = false WHERE workspace_id = $1 AND id = $2 RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id, ai_message_id, ai_consent_at, ai_state, ai_reason, ai_since, ai_deadline, ai_held
+`
+
+type ClearAiHeldParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) ClearAiHeld(ctx context.Context, arg ClearAiHeldParams) (Conversation, error) {
+	row := q.db.QueryRow(ctx, clearAiHeld, arg.WorkspaceID, arg.ID)
+	var i Conversation
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.ContactID,
+		&i.ChannelID,
+		&i.Subject,
+		&i.Status,
+		&i.SnoozeUntil,
+		&i.Priority,
+		&i.AssigneeID,
+		&i.LastMessageAt,
+		&i.LastActivityAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Spam,
+		&i.EmailToken,
+		&i.RelatedConversationID,
+		&i.ContinuityThrough,
+		&i.ContinuitySentAt,
+		&i.Kind,
+		&i.Feedback,
+		&i.EmailAddress,
+		&i.ClosedAt,
+		&i.Rating,
+		&i.RatingComment,
+		&i.RatedAt,
+		&i.RatingRequestedAt,
+		&i.LastReadByContactAt,
+		&i.PageUrl,
+		&i.PageTitle,
+		&i.ChannelKind,
+		&i.BroadcastID,
+		&i.MigrationID,
+		&i.ImportedAt,
+		&i.FeedbackProgress,
+		&i.HelpArticleID,
+		&i.TrashedAt,
+		&i.TrashedByMemberID,
+		&i.TrashedByApiKeyID,
+		&i.PushThrough,
+		&i.PushSentAt,
+		&i.TeamID,
+		&i.Fields,
+		&i.SlaDueAt,
+		&i.SnoozeRuleID,
+		&i.AssignWaitingSince,
+		&i.AssignAfterRules,
+		&i.DraftOf,
+		&i.ClientInfo,
+		&i.ClientInfoAt,
+		&i.SpamSender,
+		&i.Automatic,
+		&i.Number,
+		&i.SnoozedByMemberID,
+		&i.SnoozeReturnedAt,
+		&i.LatestPageUrl,
+		&i.LatestPageTitle,
+		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
+		&i.ProactiveMessageID,
+		&i.AiMessageID,
+		&i.AiConsentAt,
+		&i.AiState,
+		&i.AiReason,
+		&i.AiSince,
+		&i.AiDeadline,
+		&i.AiHeld,
+	)
+	return i, err
+}
+
 const countAiCustomerFiles = `-- name: CountAiCustomerFiles :one
 SELECT count(*) FROM attachments f JOIN messages m ON m.workspace_id = f.workspace_id AND m.id = f.message_id
 WHERE f.workspace_id = $1 AND f.conversation_id = $2 AND NOT f.inline
@@ -289,10 +457,113 @@ func (q *Queries) CountAiPassages(ctx context.Context, arg CountAiPassagesParams
 	return count, err
 }
 
+const countAiQuestionSources = `-- name: CountAiQuestionSources :one
+SELECT (SELECT count(*) FROM help_articles a JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id
+        WHERE a.workspace_id = $1 AND c.inbox_id = $2 AND a.id = ANY($3::uuid[]))::bigint AS articles,
+       (SELECT count(*) FROM ai_documents d
+        WHERE d.workspace_id = $1 AND d.inbox_id = $2 AND d.id = ANY($4::uuid[]))::bigint AS documents
+`
+
+type CountAiQuestionSourcesParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	ArticleIds  []uuid.UUID
+	DocumentIds []uuid.UUID
+}
+
+type CountAiQuestionSourcesRow struct {
+	Articles  int64
+	Documents int64
+}
+
+func (q *Queries) CountAiQuestionSources(ctx context.Context, arg CountAiQuestionSourcesParams) (CountAiQuestionSourcesRow, error) {
+	row := q.db.QueryRow(ctx, countAiQuestionSources,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.ArticleIds,
+		arg.DocumentIds,
+	)
+	var i CountAiQuestionSourcesRow
+	err := row.Scan(&i.Articles, &i.Documents)
+	return i, err
+}
+
+const countAiQuestions = `-- name: CountAiQuestions :one
+SELECT count(*) FROM ai_questions WHERE workspace_id = $1 AND inbox_id = $2
+`
+
+type CountAiQuestionsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) CountAiQuestions(ctx context.Context, arg CountAiQuestionsParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countAiQuestions, arg.WorkspaceID, arg.InboxID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
+const countRequestedAiRuns = `-- name: CountRequestedAiRuns :one
+SELECT count(*) FROM ai_runs WHERE workspace_id = $1 AND conversation_id = $2 AND requested
+`
+
+type CountRequestedAiRunsParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) CountRequestedAiRuns(ctx context.Context, arg CountRequestedAiRunsParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countRequestedAiRuns, arg.WorkspaceID, arg.ConversationID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
+const countUsableAiMessages = `-- name: CountUsableAiMessages :one
+SELECT count(*) FROM messages
+WHERE workspace_id = $1 AND conversation_id = $2 AND id = ANY($3::uuid[]) AND redacted_at IS NULL
+`
+
+type CountUsableAiMessagesParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	Ids            []uuid.UUID
+}
+
+// CountUsableAiMessages counts those of a prompt's messages that still stand in the conversation as they were read.
+func (q *Queries) CountUsableAiMessages(ctx context.Context, arg CountUsableAiMessagesParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countUsableAiMessages, arg.WorkspaceID, arg.ConversationID, arg.Ids)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
+const countWaitingAiArticles = `-- name: CountWaitingAiArticles :one
+SELECT count(*) FROM help_articles a
+JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = $1
+WHERE a.workspace_id = $2 AND a.visibility = 'public'
+  AND EXISTS (SELECT 1 FROM help_article_translations t
+              WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_body ~ '[^[:space:]]')
+  AND NOT EXISTS (SELECT 1 FROM ai_passages p WHERE p.workspace_id = a.workspace_id AND p.article_id = a.id)
+`
+
+type CountWaitingAiArticlesParams struct {
+	InboxID     uuid.UUID
+	WorkspaceID uuid.UUID
+}
+
+func (q *Queries) CountWaitingAiArticles(ctx context.Context, arg CountWaitingAiArticlesParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countWaitingAiArticles, arg.InboxID, arg.WorkspaceID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const createAiDocument = `-- name: CreateAiDocument :one
 INSERT INTO ai_documents (id, workspace_id, inbox_id, title, locale, kind, audience, body, created_by_member_id, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::timestamptz, $10::timestamptz)
-RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at
+RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key
 `
 
 type CreateAiDocumentParams struct {
@@ -335,6 +606,7 @@ func (q *Queries) CreateAiDocument(ctx context.Context, arg CreateAiDocumentPara
 		&i.CreatedByMemberID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.StorageKey,
 	)
 	return i, err
 }
@@ -359,8 +631,160 @@ func (q *Queries) CreateAiInbox(ctx context.Context, arg CreateAiInboxParams) (i
 	return result.RowsAffected(), nil
 }
 
-const deleteAiArticlePassages = `-- name: DeleteAiArticlePassages :exec
+const createAiQuestion = `-- name: CreateAiQuestion :one
+INSERT INTO ai_questions (id, workspace_id, inbox_id, question, locale, expect, expected_article_ids, expected_document_ids, message_id, read_message_ids,
+                          created_by_member_id, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
+        $11, $12::timestamptz, $12::timestamptz)
+RETURNING id, workspace_id, inbox_id, question, locale, expect, expected_article_ids, expected_document_ids, message_id, read_message_ids, created_by_member_id, created_at, updated_at, run_id, run_at, run_error, outcome, reason, answer, language, article_ids, document_ids, model, cost_micros, ran_at, verdict, verdict_by_member_id, previous_outcome, previous_reason, previous_answer, previous_verdict, previous_ran_at
+`
+
+type CreateAiQuestionParams struct {
+	ID                  uuid.UUID
+	WorkspaceID         uuid.UUID
+	InboxID             uuid.UUID
+	Question            string
+	Locale              string
+	Expect              string
+	ExpectedArticleIds  []uuid.UUID
+	ExpectedDocumentIds []uuid.UUID
+	MessageID           *uuid.UUID
+	ReadMessageIds      []uuid.UUID
+	MemberID            *uuid.UUID
+	Now                 time.Time
+}
+
+func (q *Queries) CreateAiQuestion(ctx context.Context, arg CreateAiQuestionParams) (AiQuestion, error) {
+	row := q.db.QueryRow(ctx, createAiQuestion,
+		arg.ID,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Question,
+		arg.Locale,
+		arg.Expect,
+		arg.ExpectedArticleIds,
+		arg.ExpectedDocumentIds,
+		arg.MessageID,
+		arg.ReadMessageIds,
+		arg.MemberID,
+		arg.Now,
+	)
+	var i AiQuestion
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Question,
+		&i.Locale,
+		&i.Expect,
+		&i.ExpectedArticleIds,
+		&i.ExpectedDocumentIds,
+		&i.MessageID,
+		&i.ReadMessageIds,
+		&i.CreatedByMemberID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.RunID,
+		&i.RunAt,
+		&i.RunError,
+		&i.Outcome,
+		&i.Reason,
+		&i.Answer,
+		&i.Language,
+		&i.ArticleIds,
+		&i.DocumentIds,
+		&i.Model,
+		&i.CostMicros,
+		&i.RanAt,
+		&i.Verdict,
+		&i.VerdictByMemberID,
+		&i.PreviousOutcome,
+		&i.PreviousReason,
+		&i.PreviousAnswer,
+		&i.PreviousVerdict,
+		&i.PreviousRanAt,
+	)
+	return i, err
+}
+
+const createAiRun = `-- name: CreateAiRun :execrows
+INSERT INTO ai_runs (id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason,
+                     language, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version,
+                     input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, created_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
+        $11, $12, $13::uuid[], $14::uuid[], $15::uuid[], $16::uuid[], $17,
+        $18, $19, $20, $21, $22, $23, $24, $25,
+        $26::timestamptz)
+ON CONFLICT DO NOTHING
+`
+
+type CreateAiRunParams struct {
+	ID                  uuid.UUID
+	WorkspaceID         uuid.UUID
+	ConversationID      uuid.UUID
+	MessageID           uuid.UUID
+	InboxID             uuid.UUID
+	Purpose             string
+	Requested           bool
+	RequestedByMemberID *uuid.UUID
+	Mode                string
+	Outcome             string
+	Reason              *string
+	Language            string
+	PassageIds          []uuid.UUID
+	GivenIds            []uuid.UUID
+	ArticleIds          []uuid.UUID
+	DocumentIds         []uuid.UUID
+	TeamContent         bool
+	Model               *string
+	PromptVersion       int32
+	InputTokens         int64
+	CacheReadTokens     int64
+	CacheWriteTokens    int64
+	OutputTokens        int64
+	CostMicros          int64
+	Ms                  int64
+	CreatedAt           time.Time
+}
+
+func (q *Queries) CreateAiRun(ctx context.Context, arg CreateAiRunParams) (int64, error) {
+	result, err := q.db.Exec(ctx, createAiRun,
+		arg.ID,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.MessageID,
+		arg.InboxID,
+		arg.Purpose,
+		arg.Requested,
+		arg.RequestedByMemberID,
+		arg.Mode,
+		arg.Outcome,
+		arg.Reason,
+		arg.Language,
+		arg.PassageIds,
+		arg.GivenIds,
+		arg.ArticleIds,
+		arg.DocumentIds,
+		arg.TeamContent,
+		arg.Model,
+		arg.PromptVersion,
+		arg.InputTokens,
+		arg.CacheReadTokens,
+		arg.CacheWriteTokens,
+		arg.OutputTokens,
+		arg.CostMicros,
+		arg.Ms,
+		arg.CreatedAt,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const deleteAiArticlePassages = `-- name: DeleteAiArticlePassages :many
 DELETE FROM ai_passages WHERE workspace_id = $1 AND inbox_id = $2 AND article_id IS NOT NULL
+RETURNING article_id::uuid AS article_id
 `
 
 type DeleteAiArticlePassagesParams struct {
@@ -368,9 +792,24 @@ type DeleteAiArticlePassagesParams struct {
 	InboxID     uuid.UUID
 }
 
-func (q *Queries) DeleteAiArticlePassages(ctx context.Context, arg DeleteAiArticlePassagesParams) error {
-	_, err := q.db.Exec(ctx, deleteAiArticlePassages, arg.WorkspaceID, arg.InboxID)
-	return err
+func (q *Queries) DeleteAiArticlePassages(ctx context.Context, arg DeleteAiArticlePassagesParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, deleteAiArticlePassages, arg.WorkspaceID, arg.InboxID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var article_id uuid.UUID
+		if err := rows.Scan(&article_id); err != nil {
+			return nil, err
+		}
+		items = append(items, article_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const deleteAiConnection = `-- name: DeleteAiConnection :one
@@ -412,6 +851,54 @@ func (q *Queries) DeleteAiDocument(ctx context.Context, arg DeleteAiDocumentPara
 	return err
 }
 
+const deleteAiQuestion = `-- name: DeleteAiQuestion :exec
+DELETE FROM ai_questions WHERE workspace_id = $1 AND id = $2
+`
+
+type DeleteAiQuestionParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) DeleteAiQuestion(ctx context.Context, arg DeleteAiQuestionParams) error {
+	_, err := q.db.Exec(ctx, deleteAiQuestion, arg.WorkspaceID, arg.ID)
+	return err
+}
+
+const deleteAiQuestionsOfConversations = `-- name: DeleteAiQuestionsOfConversations :exec
+DELETE FROM ai_questions q
+WHERE q.workspace_id = $1 AND EXISTS (
+    SELECT 1 FROM messages m WHERE m.workspace_id = q.workspace_id AND m.id = ANY(array_append(q.read_message_ids, q.message_id))
+      AND m.conversation_id = ANY($2::uuid[]))
+`
+
+type DeleteAiQuestionsOfConversationsParams struct {
+	WorkspaceID     uuid.UUID
+	ConversationIds []uuid.UUID
+}
+
+// DeleteAiQuestionsOfConversations deletes the questions made from a message of these conversations or from texts that may
+// repeat one.
+func (q *Queries) DeleteAiQuestionsOfConversations(ctx context.Context, arg DeleteAiQuestionsOfConversationsParams) error {
+	_, err := q.db.Exec(ctx, deleteAiQuestionsOfConversations, arg.WorkspaceID, arg.ConversationIds)
+	return err
+}
+
+const deleteAiQuestionsOfMessage = `-- name: DeleteAiQuestionsOfMessage :exec
+DELETE FROM ai_questions WHERE workspace_id = $1 AND (message_id = $2::uuid OR $2::uuid = ANY(read_message_ids))
+`
+
+type DeleteAiQuestionsOfMessageParams struct {
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+}
+
+// DeleteAiQuestionsOfMessage deletes the questions made from a message or from texts that may repeat it.
+func (q *Queries) DeleteAiQuestionsOfMessage(ctx context.Context, arg DeleteAiQuestionsOfMessageParams) error {
+	_, err := q.db.Exec(ctx, deleteAiQuestionsOfMessage, arg.WorkspaceID, arg.MessageID)
+	return err
+}
+
 const deleteAiSourcePassages = `-- name: DeleteAiSourcePassages :execrows
 DELETE FROM ai_passages
 WHERE workspace_id = $1 AND inbox_id = $2
@@ -441,11 +928,35 @@ func (q *Queries) DeleteAiSourcePassages(ctx context.Context, arg DeleteAiSource
 	return result.RowsAffected(), nil
 }
 
+const deleteOldAiRuns = `-- name: DeleteOldAiRuns :execrows
+DELETE FROM ai_runs r
+WHERE r.workspace_id = $1::uuid AND r.id IN (
+    SELECT o.id FROM ai_runs o
+    WHERE o.workspace_id = $1::uuid AND o.created_at < $2::timestamptz
+      AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = o.workspace_id AND m.id = o.reply_message_id AND m.draft)
+    LIMIT $3::int)
+`
+
+type DeleteOldAiRunsParams struct {
+	WorkspaceID uuid.UUID
+	Before      time.Time
+	Lim         int32
+}
+
+// DeleteOldAiRuns keeps the run of a draft that still waits: it says that somebody edited it and what it was given.
+func (q *Queries) DeleteOldAiRuns(ctx context.Context, arg DeleteOldAiRunsParams) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteOldAiRuns, arg.WorkspaceID, arg.Before, arg.Lim)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const getAiArticleTitle = `-- name: GetAiArticleTitle :one
 SELECT t.published_title::text AS title FROM help_articles a
 JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = $1 AND c.published
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
-WHERE a.workspace_id = $2 AND a.id = $3
+WHERE a.workspace_id = $2 AND a.id = $3 AND a.visibility = 'public'
 ORDER BY (t.locale = c.default_locale) DESC, t.locale
 LIMIT 1
 `
@@ -485,6 +996,28 @@ func (q *Queries) GetAiBudget(ctx context.Context, arg GetAiBudgetParams) (AiBud
 		&i.WarnedAt,
 		&i.StoppedAt,
 		&i.DayStoppedAt,
+	)
+	return i, err
+}
+
+const getAiChannel = `-- name: GetAiChannel :one
+SELECT workspace_id, channel_id, mode, closed_mode, updated_at FROM ai_channels WHERE workspace_id = $1 AND channel_id = $2
+`
+
+type GetAiChannelParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+}
+
+func (q *Queries) GetAiChannel(ctx context.Context, arg GetAiChannelParams) (AiChannel, error) {
+	row := q.db.QueryRow(ctx, getAiChannel, arg.WorkspaceID, arg.ChannelID)
+	var i AiChannel
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.ChannelID,
+		&i.Mode,
+		&i.ClosedMode,
+		&i.UpdatedAt,
 	)
 	return i, err
 }
@@ -555,7 +1088,7 @@ func (q *Queries) GetAiContext(ctx context.Context, arg GetAiContextParams) (AiC
 }
 
 const getAiDocument = `-- name: GetAiDocument :one
-SELECT id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at FROM ai_documents WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key FROM ai_documents WHERE workspace_id = $1 AND id = $2
 `
 
 type GetAiDocumentParams struct {
@@ -579,6 +1112,7 @@ func (q *Queries) GetAiDocument(ctx context.Context, arg GetAiDocumentParams) (A
 		&i.CreatedByMemberID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.StorageKey,
 	)
 	return i, err
 }
@@ -615,6 +1149,103 @@ func (q *Queries) GetAiInbox(ctx context.Context, arg GetAiInboxParams) (AiInbox
 	return i, err
 }
 
+const getAiQuestion = `-- name: GetAiQuestion :one
+SELECT id, workspace_id, inbox_id, question, locale, expect, expected_article_ids, expected_document_ids, message_id, read_message_ids, created_by_member_id, created_at, updated_at, run_id, run_at, run_error, outcome, reason, answer, language, article_ids, document_ids, model, cost_micros, ran_at, verdict, verdict_by_member_id, previous_outcome, previous_reason, previous_answer, previous_verdict, previous_ran_at FROM ai_questions WHERE workspace_id = $1 AND id = $2
+`
+
+type GetAiQuestionParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) GetAiQuestion(ctx context.Context, arg GetAiQuestionParams) (AiQuestion, error) {
+	row := q.db.QueryRow(ctx, getAiQuestion, arg.WorkspaceID, arg.ID)
+	var i AiQuestion
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Question,
+		&i.Locale,
+		&i.Expect,
+		&i.ExpectedArticleIds,
+		&i.ExpectedDocumentIds,
+		&i.MessageID,
+		&i.ReadMessageIds,
+		&i.CreatedByMemberID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.RunID,
+		&i.RunAt,
+		&i.RunError,
+		&i.Outcome,
+		&i.Reason,
+		&i.Answer,
+		&i.Language,
+		&i.ArticleIds,
+		&i.DocumentIds,
+		&i.Model,
+		&i.CostMicros,
+		&i.RanAt,
+		&i.Verdict,
+		&i.VerdictByMemberID,
+		&i.PreviousOutcome,
+		&i.PreviousReason,
+		&i.PreviousAnswer,
+		&i.PreviousVerdict,
+		&i.PreviousRanAt,
+	)
+	return i, err
+}
+
+const getAiRun = `-- name: GetAiRun :one
+SELECT id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at FROM ai_runs WHERE workspace_id = $1 AND id = $2
+`
+
+type GetAiRunParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) GetAiRun(ctx context.Context, arg GetAiRunParams) (AiRun, error) {
+	row := q.db.QueryRow(ctx, getAiRun, arg.WorkspaceID, arg.ID)
+	var i AiRun
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.ConversationID,
+		&i.MessageID,
+		&i.InboxID,
+		&i.Purpose,
+		&i.Requested,
+		&i.RequestedByMemberID,
+		&i.Mode,
+		&i.Outcome,
+		&i.Reason,
+		&i.Language,
+		&i.ReplyMessageID,
+		&i.PassageIds,
+		&i.GivenIds,
+		&i.ArticleIds,
+		&i.DocumentIds,
+		&i.TeamContent,
+		&i.Model,
+		&i.PromptVersion,
+		&i.InputTokens,
+		&i.CacheReadTokens,
+		&i.CacheWriteTokens,
+		&i.OutputTokens,
+		&i.CostMicros,
+		&i.Ms,
+		&i.DraftEditedAt,
+		&i.SourceWithdrawnAt,
+		&i.Verdict,
+		&i.VerdictByMemberID,
+		&i.CreatedAt,
+	)
+	return i, err
+}
+
 const getHelpArticleCenter = `-- name: GetHelpArticleCenter :one
 SELECT center_id FROM help_articles WHERE workspace_id = $1 AND id = $2
 `
@@ -631,10 +1262,155 @@ func (q *Queries) GetHelpArticleCenter(ctx context.Context, arg GetHelpArticleCe
 	return center_id, err
 }
 
+const hasAiRun = `-- name: HasAiRun :one
+SELECT EXISTS (SELECT 1 FROM ai_runs WHERE workspace_id = $1 AND message_id = $2 AND purpose = $3) AS finished
+`
+
+type HasAiRunParams struct {
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+	Purpose     string
+}
+
+func (q *Queries) HasAiRun(ctx context.Context, arg HasAiRunParams) (bool, error) {
+	row := q.db.QueryRow(ctx, hasAiRun, arg.WorkspaceID, arg.MessageID, arg.Purpose)
+	var finished bool
+	err := row.Scan(&finished)
+	return finished, err
+}
+
+const lastWaitingMessage = `-- name: LastWaitingMessage :one
+SELECT m.id FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.kind = 'message' AND m.direction = 'in'
+  AND c.status IN ('open', 'pending') AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
+  AND m.created_at > coalesce((
+      SELECT max(r.created_at) FROM messages r
+      WHERE r.workspace_id = m.workspace_id AND r.conversation_id = m.conversation_id AND r.kind = 'message' AND r.direction = 'out'
+        AND NOT r.draft AND r.author_type IN ('member', 'bot')), '-infinity'::timestamptz)
+ORDER BY (m.redacted_at IS NOT NULL), m.created_at DESC, m.id DESC
+LIMIT 1
+`
+
+type LastWaitingMessageParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+// The customer's last message that waits for an answer, as WaitingConversations defines it, also while the AI's
+// answer left the conversation pending.
+func (q *Queries) LastWaitingMessage(ctx context.Context, arg LastWaitingMessageParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, lastWaitingMessage, arg.WorkspaceID, arg.ConversationID)
+	var id uuid.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
+const leaveAiHandling = `-- name: LeaveAiHandling :one
+UPDATE conversations SET ai_state = $1, ai_reason = $2, ai_since = $3::timestamptz, ai_deadline = NULL,
+    ai_held = $4, updated_at = $5::timestamptz
+WHERE workspace_id = $6 AND id = $7 AND ai_state = 'handling'
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id, ai_message_id, ai_consent_at, ai_state, ai_reason, ai_since, ai_deadline, ai_held
+`
+
+type LeaveAiHandlingParams struct {
+	State       *string
+	Reason      *string
+	Since       *time.Time
+	Held        bool
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+// Ends handling, for leaveHandling only.
+func (q *Queries) LeaveAiHandling(ctx context.Context, arg LeaveAiHandlingParams) (Conversation, error) {
+	row := q.db.QueryRow(ctx, leaveAiHandling,
+		arg.State,
+		arg.Reason,
+		arg.Since,
+		arg.Held,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ID,
+	)
+	var i Conversation
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.ContactID,
+		&i.ChannelID,
+		&i.Subject,
+		&i.Status,
+		&i.SnoozeUntil,
+		&i.Priority,
+		&i.AssigneeID,
+		&i.LastMessageAt,
+		&i.LastActivityAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Spam,
+		&i.EmailToken,
+		&i.RelatedConversationID,
+		&i.ContinuityThrough,
+		&i.ContinuitySentAt,
+		&i.Kind,
+		&i.Feedback,
+		&i.EmailAddress,
+		&i.ClosedAt,
+		&i.Rating,
+		&i.RatingComment,
+		&i.RatedAt,
+		&i.RatingRequestedAt,
+		&i.LastReadByContactAt,
+		&i.PageUrl,
+		&i.PageTitle,
+		&i.ChannelKind,
+		&i.BroadcastID,
+		&i.MigrationID,
+		&i.ImportedAt,
+		&i.FeedbackProgress,
+		&i.HelpArticleID,
+		&i.TrashedAt,
+		&i.TrashedByMemberID,
+		&i.TrashedByApiKeyID,
+		&i.PushThrough,
+		&i.PushSentAt,
+		&i.TeamID,
+		&i.Fields,
+		&i.SlaDueAt,
+		&i.SnoozeRuleID,
+		&i.AssignWaitingSince,
+		&i.AssignAfterRules,
+		&i.DraftOf,
+		&i.ClientInfo,
+		&i.ClientInfoAt,
+		&i.SpamSender,
+		&i.Automatic,
+		&i.Number,
+		&i.SnoozedByMemberID,
+		&i.SnoozeReturnedAt,
+		&i.LatestPageUrl,
+		&i.LatestPageTitle,
+		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
+		&i.ProactiveMessageID,
+		&i.AiMessageID,
+		&i.AiConsentAt,
+		&i.AiState,
+		&i.AiReason,
+		&i.AiSince,
+		&i.AiDeadline,
+		&i.AiHeld,
+	)
+	return i, err
+}
+
 const listAiArticleAddresses = `-- name: ListAiArticleAddresses :many
 SELECT a.id, a.number, t.locale, t.published_slug::text AS slug FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_slug IS NOT NULL
-WHERE a.workspace_id = $1 AND a.center_id = $2 AND a.id = ANY ($3::uuid[])
+WHERE a.workspace_id = $1 AND a.center_id = $2 AND a.visibility = 'public' AND a.id = ANY ($3::uuid[])
 `
 
 type ListAiArticleAddressesParams struct {
@@ -675,6 +1451,44 @@ func (q *Queries) ListAiArticleAddresses(ctx context.Context, arg ListAiArticleA
 	return items, nil
 }
 
+const listAiChannels = `-- name: ListAiChannels :many
+SELECT c.id AS channel_id, coalesce(a.mode, 'off')::text AS mode, a.closed_mode FROM channels c
+LEFT JOIN ai_channels a ON a.workspace_id = c.workspace_id AND a.channel_id = c.id
+WHERE c.workspace_id = $1 AND c.inbox_id = $2
+ORDER BY c.created_at, c.id
+`
+
+type ListAiChannelsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+type ListAiChannelsRow struct {
+	ChannelID  uuid.UUID
+	Mode       string
+	ClosedMode *string
+}
+
+func (q *Queries) ListAiChannels(ctx context.Context, arg ListAiChannelsParams) ([]ListAiChannelsRow, error) {
+	rows, err := q.db.Query(ctx, listAiChannels, arg.WorkspaceID, arg.InboxID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiChannelsRow
+	for rows.Next() {
+		var i ListAiChannelsRow
+		if err := rows.Scan(&i.ChannelID, &i.Mode, &i.ClosedMode); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listAiConnectionsToTest = `-- name: ListAiConnectionsToTest :many
 SELECT a.workspace_id FROM ai_connections a JOIN workspaces w ON w.id = a.workspace_id
 WHERE a.state = 'failing' AND a.checked_at <= $1::timestamptz AND a.failing_since > $2::timestamptz AND w.deleted_at IS NULL
@@ -701,6 +1515,36 @@ func (q *Queries) ListAiConnectionsToTest(ctx context.Context, arg ListAiConnect
 			return nil, err
 		}
 		items = append(items, workspace_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiDocumentKeys = `-- name: ListAiDocumentKeys :many
+SELECT storage_key::text FROM ai_documents
+WHERE workspace_id = $1 AND ($2::uuid IS NULL OR inbox_id = $2::uuid) AND storage_key IS NOT NULL
+`
+
+type ListAiDocumentKeysParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     *uuid.UUID
+}
+
+func (q *Queries) ListAiDocumentKeys(ctx context.Context, arg ListAiDocumentKeysParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, listAiDocumentKeys, arg.WorkspaceID, arg.InboxID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var storage_key string
+		if err := rows.Scan(&storage_key); err != nil {
+			return nil, err
+		}
+		items = append(items, storage_key)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
@@ -779,6 +1623,421 @@ func (q *Queries) ListAiDocuments(ctx context.Context, arg ListAiDocumentsParams
 	return items, nil
 }
 
+const listAiDraftsFromSources = `-- name: ListAiDraftsFromSources :many
+SELECT m.id, m.conversation_id FROM messages m
+JOIN ai_runs r ON r.workspace_id = m.workspace_id AND r.reply_message_id = m.id AND r.inbox_id = $1
+WHERE m.workspace_id = $2 AND m.draft AND m.author_ai AND r.given_ids && $3::uuid[]
+ORDER BY m.conversation_id, m.id
+`
+
+type ListAiDraftsFromSourcesParams struct {
+	InboxID     uuid.UUID
+	WorkspaceID uuid.UUID
+	Ids         []uuid.UUID
+}
+
+type ListAiDraftsFromSourcesRow struct {
+	ID             uuid.UUID
+	ConversationID uuid.UUID
+}
+
+// ListAiDraftsFromSources are the pending drafts written for an inbox whose run was given one of the articles or documents.
+func (q *Queries) ListAiDraftsFromSources(ctx context.Context, arg ListAiDraftsFromSourcesParams) ([]ListAiDraftsFromSourcesRow, error) {
+	rows, err := q.db.Query(ctx, listAiDraftsFromSources, arg.InboxID, arg.WorkspaceID, arg.Ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiDraftsFromSourcesRow
+	for rows.Next() {
+		var i ListAiDraftsFromSourcesRow
+		if err := rows.Scan(&i.ID, &i.ConversationID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiHandlingDue = `-- name: ListAiHandlingDue :many
+SELECT c.workspace_id, c.id, ($1::bool OR answers.mode IS NULL)::bool AS turned_off
+FROM conversations c
+JOIN workspaces w ON w.id = c.workspace_id AND w.deleted_at IS NULL
+LEFT JOIN ai_channels answers ON answers.workspace_id = c.workspace_id AND answers.channel_id = c.channel_id
+    AND (answers.mode = 'automatic' OR answers.closed_mode = 'automatic')
+WHERE c.ai_state = 'handling' AND ($1::bool OR answers.mode IS NULL OR c.ai_deadline < $2::timestamptz)
+  AND ($3::uuid IS NULL OR c.workspace_id = $3::uuid)
+  AND ($4::uuid IS NULL OR c.id = $4::uuid)
+ORDER BY c.ai_since, c.id
+LIMIT $5
+`
+
+type ListAiHandlingDueParams struct {
+	Off         bool
+	Now         time.Time
+	WorkspaceID *uuid.UUID
+	ID          *uuid.UUID
+	Lim         int32
+}
+
+type ListAiHandlingDueRow struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+	TurnedOff   bool
+}
+
+// Conversations the AI may handle no longer: past their deadline, or nothing in their channel answers by itself any
+// more. The sweep asks for every workspace.
+func (q *Queries) ListAiHandlingDue(ctx context.Context, arg ListAiHandlingDueParams) ([]ListAiHandlingDueRow, error) {
+	rows, err := q.db.Query(ctx, listAiHandlingDue,
+		arg.Off,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ID,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiHandlingDueRow
+	for rows.Next() {
+		var i ListAiHandlingDueRow
+		if err := rows.Scan(&i.WorkspaceID, &i.ID, &i.TurnedOff); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiPassageHashes = `-- name: ListAiPassageHashes :many
+SELECT id, audience, hash FROM ai_passages WHERE workspace_id = $1 AND inbox_id = $2 AND id = ANY($3::uuid[])
+`
+
+type ListAiPassageHashesParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Ids         []uuid.UUID
+}
+
+type ListAiPassageHashesRow struct {
+	ID       uuid.UUID
+	Audience string
+	Hash     string
+}
+
+func (q *Queries) ListAiPassageHashes(ctx context.Context, arg ListAiPassageHashesParams) ([]ListAiPassageHashesRow, error) {
+	rows, err := q.db.Query(ctx, listAiPassageHashes, arg.WorkspaceID, arg.InboxID, arg.Ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiPassageHashesRow
+	for rows.Next() {
+		var i ListAiPassageHashesRow
+		if err := rows.Scan(&i.ID, &i.Audience, &i.Hash); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiQuestionConversations = `-- name: ListAiQuestionConversations :many
+SELECT id, conversation_id FROM messages WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+`
+
+type ListAiQuestionConversationsParams struct {
+	WorkspaceID uuid.UUID
+	MessageIds  []uuid.UUID
+}
+
+type ListAiQuestionConversationsRow struct {
+	ID             uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) ListAiQuestionConversations(ctx context.Context, arg ListAiQuestionConversationsParams) ([]ListAiQuestionConversationsRow, error) {
+	rows, err := q.db.Query(ctx, listAiQuestionConversations, arg.WorkspaceID, arg.MessageIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiQuestionConversationsRow
+	for rows.Next() {
+		var i ListAiQuestionConversationsRow
+		if err := rows.Scan(&i.ID, &i.ConversationID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiQuestionTexts = `-- name: ListAiQuestionTexts :many
+SELECT question FROM ai_questions WHERE workspace_id = $1 AND inbox_id = $2 ORDER BY created_at, id
+`
+
+type ListAiQuestionTextsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) ListAiQuestionTexts(ctx context.Context, arg ListAiQuestionTextsParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, listAiQuestionTexts, arg.WorkspaceID, arg.InboxID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var question string
+		if err := rows.Scan(&question); err != nil {
+			return nil, err
+		}
+		items = append(items, question)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiQuestions = `-- name: ListAiQuestions :many
+SELECT id, workspace_id, inbox_id, question, locale, expect, expected_article_ids, expected_document_ids, message_id, read_message_ids, created_by_member_id, created_at, updated_at, run_id, run_at, run_error, outcome, reason, answer, language, article_ids, document_ids, model, cost_micros, ran_at, verdict, verdict_by_member_id, previous_outcome, previous_reason, previous_answer, previous_verdict, previous_ran_at FROM ai_questions
+WHERE workspace_id = $1 AND inbox_id = $2
+  AND ($3::timestamptz IS NULL OR (created_at, id) < ($3::timestamptz, $4::uuid))
+ORDER BY created_at DESC, id DESC
+LIMIT $5
+`
+
+type ListAiQuestionsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Before      *time.Time
+	BeforeID    *uuid.UUID
+	Lim         int32
+}
+
+func (q *Queries) ListAiQuestions(ctx context.Context, arg ListAiQuestionsParams) ([]AiQuestion, error) {
+	rows, err := q.db.Query(ctx, listAiQuestions,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Before,
+		arg.BeforeID,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []AiQuestion
+	for rows.Next() {
+		var i AiQuestion
+		if err := rows.Scan(
+			&i.ID,
+			&i.WorkspaceID,
+			&i.InboxID,
+			&i.Question,
+			&i.Locale,
+			&i.Expect,
+			&i.ExpectedArticleIds,
+			&i.ExpectedDocumentIds,
+			&i.MessageID,
+			&i.ReadMessageIds,
+			&i.CreatedByMemberID,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+			&i.RunID,
+			&i.RunAt,
+			&i.RunError,
+			&i.Outcome,
+			&i.Reason,
+			&i.Answer,
+			&i.Language,
+			&i.ArticleIds,
+			&i.DocumentIds,
+			&i.Model,
+			&i.CostMicros,
+			&i.RanAt,
+			&i.Verdict,
+			&i.VerdictByMemberID,
+			&i.PreviousOutcome,
+			&i.PreviousReason,
+			&i.PreviousAnswer,
+			&i.PreviousVerdict,
+			&i.PreviousRanAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiReadMessages = `-- name: ListAiReadMessages :many
+SELECT m.id FROM messages m JOIN messages q ON q.workspace_id = m.workspace_id AND q.conversation_id = m.conversation_id AND q.id = $1
+WHERE m.workspace_id = $2 AND m.kind = 'message' AND NOT m.draft AND (m.created_at, m.id) <= (q.created_at, q.id)
+ORDER BY m.created_at, m.id
+`
+
+type ListAiReadMessagesParams struct {
+	MessageID   uuid.UUID
+	WorkspaceID uuid.UUID
+}
+
+// ListAiReadMessages are the public messages up to one, as a prompt or a member would read them.
+func (q *Queries) ListAiReadMessages(ctx context.Context, arg ListAiReadMessagesParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listAiReadMessages, arg.MessageID, arg.WorkspaceID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiRuns = `-- name: ListAiRuns :many
+SELECT id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at FROM ai_runs
+WHERE workspace_id = $1 AND conversation_id = $2
+  AND ($3::timestamptz IS NULL OR (created_at, id) < ($3::timestamptz, $4::uuid))
+ORDER BY created_at DESC, id DESC
+LIMIT $5
+`
+
+type ListAiRunsParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	Before         *time.Time
+	BeforeID       *uuid.UUID
+	Lim            int32
+}
+
+func (q *Queries) ListAiRuns(ctx context.Context, arg ListAiRunsParams) ([]AiRun, error) {
+	rows, err := q.db.Query(ctx, listAiRuns,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.Before,
+		arg.BeforeID,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []AiRun
+	for rows.Next() {
+		var i AiRun
+		if err := rows.Scan(
+			&i.ID,
+			&i.WorkspaceID,
+			&i.ConversationID,
+			&i.MessageID,
+			&i.InboxID,
+			&i.Purpose,
+			&i.Requested,
+			&i.RequestedByMemberID,
+			&i.Mode,
+			&i.Outcome,
+			&i.Reason,
+			&i.Language,
+			&i.ReplyMessageID,
+			&i.PassageIds,
+			&i.GivenIds,
+			&i.ArticleIds,
+			&i.DocumentIds,
+			&i.TeamContent,
+			&i.Model,
+			&i.PromptVersion,
+			&i.InputTokens,
+			&i.CacheReadTokens,
+			&i.CacheWriteTokens,
+			&i.OutputTokens,
+			&i.CostMicros,
+			&i.Ms,
+			&i.DraftEditedAt,
+			&i.SourceWithdrawnAt,
+			&i.Verdict,
+			&i.VerdictByMemberID,
+			&i.CreatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiSourceTitles = `-- name: ListAiSourceTitles :many
+SELECT d.id, d.title FROM ai_documents d WHERE d.workspace_id = $1 AND d.id = ANY($2::uuid[])
+UNION ALL
+SELECT t.article_id, t.title FROM (
+    SELECT DISTINCT ON (a.id) a.id AS article_id, t.published_title::text AS title FROM help_articles a
+    JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id
+    JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
+    WHERE a.workspace_id = $1 AND a.id = ANY($2::uuid[])
+    ORDER BY a.id, (t.locale = c.default_locale) DESC, t.locale) t
+`
+
+type ListAiSourceTitlesParams struct {
+	WorkspaceID uuid.UUID
+	Ids         []uuid.UUID
+}
+
+type ListAiSourceTitlesRow struct {
+	ID    uuid.UUID
+	Title string
+}
+
+func (q *Queries) ListAiSourceTitles(ctx context.Context, arg ListAiSourceTitlesParams) ([]ListAiSourceTitlesRow, error) {
+	rows, err := q.db.Query(ctx, listAiSourceTitles, arg.WorkspaceID, arg.Ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiSourceTitlesRow
+	for rows.Next() {
+		var i ListAiSourceTitlesRow
+		if err := rows.Scan(&i.ID, &i.Title); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listAiTurns = `-- name: ListAiTurns :many
 WITH asked AS (
     SELECT q.created_at, q.id FROM messages q
@@ -834,9 +2093,132 @@ func (q *Queries) ListAiTurns(ctx context.Context, arg ListAiTurnsParams) ([]Lis
 	return items, nil
 }
 
+const listLaterAiDraftCopies = `-- name: ListLaterAiDraftCopies :many
+SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
+WHERE e.workspace_id = $1 AND e.conversation_id = $2::uuid AND e.type LIKE 'draft.%' AND e.payload->'author'->>'ai' = 'true'
+  AND ((e.payload->>'created_at')::timestamptz, (e.payload->>'id')::uuid) > ($3::timestamptz, $4::uuid)
+  AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
+ORDER BY 1
+`
+
+type ListLaterAiDraftCopiesParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	After          time.Time
+	AfterID        uuid.UUID
+}
+
+// ListLaterAiDraftCopies are the agent's drafts from after a message that are gone, of which only events are left.
+func (q *Queries) ListLaterAiDraftCopies(ctx context.Context, arg ListLaterAiDraftCopiesParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listLaterAiDraftCopies,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.After,
+		arg.AfterID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listLaterAiTexts = `-- name: ListLaterAiTexts :many
+SELECT id, draft FROM messages
+WHERE workspace_id = $1 AND conversation_id = $2 AND author_ai AND (draft OR kind = 'note')
+  AND redacted_at IS NULL AND (created_at, id) > ($3::timestamptz, $4::uuid)
+ORDER BY created_at, id
+`
+
+type ListLaterAiTextsParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	After          time.Time
+	AfterID        uuid.UUID
+}
+
+type ListLaterAiTextsRow struct {
+	ID    uuid.UUID
+	Draft bool
+}
+
+// ListLaterAiTexts are the drafts and notes of the agent in a conversation from after a message: they may repeat it.
+func (q *Queries) ListLaterAiTexts(ctx context.Context, arg ListLaterAiTextsParams) ([]ListLaterAiTextsRow, error) {
+	rows, err := q.db.Query(ctx, listLaterAiTexts,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.After,
+		arg.AfterID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListLaterAiTextsRow
+	for rows.Next() {
+		var i ListLaterAiTextsRow
+		if err := rows.Scan(&i.ID, &i.Draft); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listPendingAiDrafts = `-- name: ListPendingAiDrafts :many
+SELECT m.id, (r.draft_edited_at IS NOT NULL)::boolean AS edited FROM messages m
+LEFT JOIN ai_runs r ON r.workspace_id = m.workspace_id AND r.reply_message_id = m.id
+WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.draft AND m.author_ai
+ORDER BY m.created_at, m.id
+`
+
+type ListPendingAiDraftsParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+type ListPendingAiDraftsRow struct {
+	ID     uuid.UUID
+	Edited bool
+}
+
+func (q *Queries) ListPendingAiDrafts(ctx context.Context, arg ListPendingAiDraftsParams) ([]ListPendingAiDraftsRow, error) {
+	rows, err := q.db.Query(ctx, listPendingAiDrafts, arg.WorkspaceID, arg.ConversationID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListPendingAiDraftsRow
+	for rows.Next() {
+		var i ListPendingAiDraftsRow
+		if err := rows.Scan(&i.ID, &i.Edited); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listPublishedHelpArticleIDs = `-- name: ListPublishedHelpArticleIDs :many
 SELECT a.id FROM help_articles a
-WHERE a.workspace_id = $1 AND a.center_id = $2
+WHERE a.workspace_id = $1 AND a.center_id = $2 AND a.visibility = 'public'
   AND EXISTS (SELECT 1 FROM help_article_translations t
               WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL)
 ORDER BY a.id
@@ -868,9 +2250,10 @@ func (q *Queries) ListPublishedHelpArticleIDs(ctx context.Context, arg ListPubli
 }
 
 const listPublishedHelpTexts = `-- name: ListPublishedHelpTexts :many
-SELECT locale, published_title, published_body, published_keywords, search_config FROM help_article_translations
-WHERE workspace_id = $1 AND article_id = $2 AND published_at IS NOT NULL
-ORDER BY locale
+SELECT t.locale, t.published_title, t.published_body, t.published_keywords, t.search_config FROM help_article_translations t
+JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id AND a.visibility = 'public'
+WHERE t.workspace_id = $1 AND t.article_id = $2 AND t.published_at IS NOT NULL
+ORDER BY t.locale
 `
 
 type ListPublishedHelpTextsParams struct {
@@ -944,7 +2327,7 @@ func (q *Queries) LockAiConnection(ctx context.Context, workspaceID uuid.UUID) (
 }
 
 const lockAiDocument = `-- name: LockAiDocument :one
-SELECT id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at FROM ai_documents WHERE workspace_id = $1 AND inbox_id = $2 AND id = $3 FOR UPDATE
+SELECT id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key FROM ai_documents WHERE workspace_id = $1 AND inbox_id = $2 AND id = $3 FOR UPDATE
 `
 
 type LockAiDocumentParams struct {
@@ -969,6 +2352,7 @@ func (q *Queries) LockAiDocument(ctx context.Context, arg LockAiDocumentParams) 
 		&i.CreatedByMemberID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.StorageKey,
 	)
 	return i, err
 }
@@ -1001,6 +2385,203 @@ func (q *Queries) LockAiInbox(ctx context.Context, arg LockAiInboxParams) (AiInb
 		&i.TitlesPickedAt,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const lockAiQuestion = `-- name: LockAiQuestion :one
+SELECT id, workspace_id, inbox_id, question, locale, expect, expected_article_ids, expected_document_ids, message_id, read_message_ids, created_by_member_id, created_at, updated_at, run_id, run_at, run_error, outcome, reason, answer, language, article_ids, document_ids, model, cost_micros, ran_at, verdict, verdict_by_member_id, previous_outcome, previous_reason, previous_answer, previous_verdict, previous_ran_at FROM ai_questions WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+`
+
+type LockAiQuestionParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) LockAiQuestion(ctx context.Context, arg LockAiQuestionParams) (AiQuestion, error) {
+	row := q.db.QueryRow(ctx, lockAiQuestion, arg.WorkspaceID, arg.ID)
+	var i AiQuestion
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Question,
+		&i.Locale,
+		&i.Expect,
+		&i.ExpectedArticleIds,
+		&i.ExpectedDocumentIds,
+		&i.MessageID,
+		&i.ReadMessageIds,
+		&i.CreatedByMemberID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.RunID,
+		&i.RunAt,
+		&i.RunError,
+		&i.Outcome,
+		&i.Reason,
+		&i.Answer,
+		&i.Language,
+		&i.ArticleIds,
+		&i.DocumentIds,
+		&i.Model,
+		&i.CostMicros,
+		&i.RanAt,
+		&i.Verdict,
+		&i.VerdictByMemberID,
+		&i.PreviousOutcome,
+		&i.PreviousReason,
+		&i.PreviousAnswer,
+		&i.PreviousVerdict,
+		&i.PreviousRanAt,
+	)
+	return i, err
+}
+
+const lockAiQuestionTexts = `-- name: LockAiQuestionTexts :many
+SELECT question FROM ai_questions WHERE workspace_id = $1 AND inbox_id = $2 ORDER BY created_at, id FOR UPDATE
+`
+
+type LockAiQuestionTextsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) LockAiQuestionTexts(ctx context.Context, arg LockAiQuestionTextsParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, lockAiQuestionTexts, arg.WorkspaceID, arg.InboxID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var question string
+		if err := rows.Scan(&question); err != nil {
+			return nil, err
+		}
+		items = append(items, question)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const markAiDraftEdited = `-- name: MarkAiDraftEdited :exec
+UPDATE ai_runs SET draft_edited_at = coalesce(draft_edited_at, $1::timestamptz)
+WHERE workspace_id = $2 AND reply_message_id = $3::uuid
+`
+
+type MarkAiDraftEditedParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+}
+
+func (q *Queries) MarkAiDraftEdited(ctx context.Context, arg MarkAiDraftEditedParams) error {
+	_, err := q.db.Exec(ctx, markAiDraftEdited, arg.Now, arg.WorkspaceID, arg.MessageID)
+	return err
+}
+
+const markAiSourceWithdrawn = `-- name: MarkAiSourceWithdrawn :exec
+UPDATE ai_runs SET source_withdrawn_at = coalesce(source_withdrawn_at, $1::timestamptz)
+WHERE workspace_id = $2 AND reply_message_id = $3::uuid
+`
+
+type MarkAiSourceWithdrawnParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+}
+
+func (q *Queries) MarkAiSourceWithdrawn(ctx context.Context, arg MarkAiSourceWithdrawnParams) error {
+	_, err := q.db.Exec(ctx, markAiSourceWithdrawn, arg.Now, arg.WorkspaceID, arg.MessageID)
+	return err
+}
+
+const moveMergedAiRuns = `-- name: MoveMergedAiRuns :exec
+UPDATE ai_runs SET conversation_id = $1::uuid WHERE workspace_id = $2 AND conversation_id = ANY($3::uuid[])
+`
+
+type MoveMergedAiRunsParams struct {
+	TargetID    uuid.UUID
+	WorkspaceID uuid.UUID
+	SourceIds   []uuid.UUID
+}
+
+func (q *Queries) MoveMergedAiRuns(ctx context.Context, arg MoveMergedAiRunsParams) error {
+	_, err := q.db.Exec(ctx, moveMergedAiRuns, arg.TargetID, arg.WorkspaceID, arg.SourceIds)
+	return err
+}
+
+const moveSplitAiRuns = `-- name: MoveSplitAiRuns :exec
+UPDATE ai_runs SET conversation_id = $1::uuid
+WHERE workspace_id = $2 AND conversation_id = $3 AND message_id = ANY($4::uuid[])
+`
+
+type MoveSplitAiRunsParams struct {
+	TargetID    uuid.UUID
+	WorkspaceID uuid.UUID
+	SourceID    uuid.UUID
+	MessageIds  []uuid.UUID
+}
+
+func (q *Queries) MoveSplitAiRuns(ctx context.Context, arg MoveSplitAiRunsParams) error {
+	_, err := q.db.Exec(ctx, moveSplitAiRuns,
+		arg.TargetID,
+		arg.WorkspaceID,
+		arg.SourceID,
+		arg.MessageIds,
+	)
+	return err
+}
+
+const nextAiQuestion = `-- name: NextAiQuestion :one
+SELECT id, workspace_id, inbox_id, question, locale, expect, expected_article_ids, expected_document_ids, message_id, read_message_ids, created_by_member_id, created_at, updated_at, run_id, run_at, run_error, outcome, reason, answer, language, article_ids, document_ids, model, cost_micros, ran_at, verdict, verdict_by_member_id, previous_outcome, previous_reason, previous_answer, previous_verdict, previous_ran_at FROM ai_questions WHERE workspace_id = $1 AND inbox_id = $2 AND run_id = $3::uuid ORDER BY created_at, id LIMIT 1
+`
+
+type NextAiQuestionParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	RunID       uuid.UUID
+}
+
+func (q *Queries) NextAiQuestion(ctx context.Context, arg NextAiQuestionParams) (AiQuestion, error) {
+	row := q.db.QueryRow(ctx, nextAiQuestion, arg.WorkspaceID, arg.InboxID, arg.RunID)
+	var i AiQuestion
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Question,
+		&i.Locale,
+		&i.Expect,
+		&i.ExpectedArticleIds,
+		&i.ExpectedDocumentIds,
+		&i.MessageID,
+		&i.ReadMessageIds,
+		&i.CreatedByMemberID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.RunID,
+		&i.RunAt,
+		&i.RunError,
+		&i.Outcome,
+		&i.Reason,
+		&i.Answer,
+		&i.Language,
+		&i.ArticleIds,
+		&i.DocumentIds,
+		&i.Model,
+		&i.CostMicros,
+		&i.RanAt,
+		&i.Verdict,
+		&i.VerdictByMemberID,
+		&i.PreviousOutcome,
+		&i.PreviousReason,
+		&i.PreviousAnswer,
+		&i.PreviousVerdict,
+		&i.PreviousRanAt,
 	)
 	return i, err
 }
@@ -1063,7 +2644,7 @@ WITH reach AS (
     SELECT m.id, sum(ln(1 + (SELECT count(*) FROM known)::float8 / m.having_it)) AS score, sum(m.rank) AS rank FROM matches m GROUP BY m.id
 )
 SELECT k.id, k.article_id, k.document_id, k.locale, k.position, k.audience, k.title, k.heading,
-       (CASE WHEN $1::boolean THEN k.body ELSE '' END)::text AS body, k.tokens
+       (CASE WHEN $1::boolean THEN k.body ELSE '' END)::text AS body, k.tokens, k.hash
 FROM known k LEFT JOIN ranked r ON r.id = k.id
 WHERE (cardinality($2::integer[]) = 0 OR r.id IS NOT NULL) AND (cardinality($3::uuid[]) = 0 OR k.id = ANY($3::uuid[]))
 ORDER BY r.score DESC NULLS LAST, r.rank DESC NULLS LAST, coalesce(k.article_id, k.document_id), k.position
@@ -1096,6 +2677,7 @@ type ReadAiPassagesRow struct {
 	Heading    string
 	Body       string
 	Tokens     int32
+	Hash       string
 }
 
 // ReadAiPassages is the only query that hands out passages, for Server.aiPassages: the workspace, inbox and
@@ -1135,6 +2717,7 @@ func (q *Queries) ReadAiPassages(ctx context.Context, arg ReadAiPassagesParams) 
 			&i.Heading,
 			&i.Body,
 			&i.Tokens,
+			&i.Hash,
 		); err != nil {
 			return nil, err
 		}
@@ -1300,6 +2883,50 @@ func (q *Queries) SaveAiContext(ctx context.Context, arg SaveAiContextParams) (A
 	return i, err
 }
 
+const saveAiQuestionResult = `-- name: SaveAiQuestionResult :exec
+UPDATE ai_questions SET run_id = NULL, run_at = NULL, run_error = NULL,
+    previous_outcome = outcome, previous_reason = reason, previous_answer = answer, previous_verdict = verdict, previous_ran_at = ran_at,
+    outcome = $1, reason = $2, answer = $3, language = $4::text, article_ids = $5,
+    document_ids = $6, model = $7, cost_micros = $8, ran_at = $9::timestamptz, verdict = NULL, verdict_by_member_id = NULL
+WHERE workspace_id = $10 AND id = $11 AND run_id = $12::uuid AND question = $13
+`
+
+type SaveAiQuestionResultParams struct {
+	Outcome     *string
+	Reason      *string
+	Answer      *string
+	Language    string
+	ArticleIds  []uuid.UUID
+	DocumentIds []uuid.UUID
+	Model       *string
+	CostMicros  int64
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+	RunID       uuid.UUID
+	Question    string
+}
+
+// SaveAiQuestionResult stores nothing when the question was changed or taken over by a newer run meanwhile.
+func (q *Queries) SaveAiQuestionResult(ctx context.Context, arg SaveAiQuestionResultParams) error {
+	_, err := q.db.Exec(ctx, saveAiQuestionResult,
+		arg.Outcome,
+		arg.Reason,
+		arg.Answer,
+		arg.Language,
+		arg.ArticleIds,
+		arg.DocumentIds,
+		arg.Model,
+		arg.CostMicros,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ID,
+		arg.RunID,
+		arg.Question,
+	)
+	return err
+}
+
 const setAiBudget = `-- name: SetAiBudget :exec
 UPDATE ai_connections SET monthly_budget_usd = $1, updated_at = $2::timestamptz
 WHERE workspace_id = $3
@@ -1314,6 +2941,40 @@ type SetAiBudgetParams struct {
 func (q *Queries) SetAiBudget(ctx context.Context, arg SetAiBudgetParams) error {
 	_, err := q.db.Exec(ctx, setAiBudget, arg.MonthlyBudgetUsd, arg.Now, arg.WorkspaceID)
 	return err
+}
+
+const setAiChannel = `-- name: SetAiChannel :one
+INSERT INTO ai_channels (workspace_id, channel_id, mode, closed_mode, updated_at)
+VALUES ($1, $2, $3, $4, $5::timestamptz)
+ON CONFLICT (workspace_id, channel_id) DO UPDATE SET mode = excluded.mode, closed_mode = excluded.closed_mode, updated_at = excluded.updated_at
+RETURNING workspace_id, channel_id, mode, closed_mode, updated_at
+`
+
+type SetAiChannelParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+	Mode        string
+	ClosedMode  *string
+	Now         time.Time
+}
+
+func (q *Queries) SetAiChannel(ctx context.Context, arg SetAiChannelParams) (AiChannel, error) {
+	row := q.db.QueryRow(ctx, setAiChannel,
+		arg.WorkspaceID,
+		arg.ChannelID,
+		arg.Mode,
+		arg.ClosedMode,
+		arg.Now,
+	)
+	var i AiChannel
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.ChannelID,
+		&i.Mode,
+		&i.ClosedMode,
+		&i.UpdatedAt,
+	)
+	return i, err
 }
 
 const setAiConnectionFailing = `-- name: SetAiConnectionFailing :exec
@@ -1437,6 +3098,81 @@ func (q *Queries) SetAiPriceFactor(ctx context.Context, arg SetAiPriceFactorPara
 	return err
 }
 
+const setAiRunReply = `-- name: SetAiRunReply :exec
+UPDATE ai_runs SET reply_message_id = $1::uuid WHERE workspace_id = $2 AND id = $3
+`
+
+type SetAiRunReplyParams struct {
+	MessageID   uuid.UUID
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) SetAiRunReply(ctx context.Context, arg SetAiRunReplyParams) error {
+	_, err := q.db.Exec(ctx, setAiRunReply, arg.MessageID, arg.WorkspaceID, arg.ID)
+	return err
+}
+
+const setAiRunVerdict = `-- name: SetAiRunVerdict :one
+UPDATE ai_runs SET verdict = $1::text, verdict_by_member_id = $2::uuid
+WHERE workspace_id = $3 AND id = $4 AND conversation_id = $5
+RETURNING id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at
+`
+
+type SetAiRunVerdictParams struct {
+	Verdict        string
+	MemberID       uuid.UUID
+	WorkspaceID    uuid.UUID
+	ID             uuid.UUID
+	ConversationID uuid.UUID
+}
+
+// SetAiRunVerdict finds nothing when the run went to another conversation.
+func (q *Queries) SetAiRunVerdict(ctx context.Context, arg SetAiRunVerdictParams) (AiRun, error) {
+	row := q.db.QueryRow(ctx, setAiRunVerdict,
+		arg.Verdict,
+		arg.MemberID,
+		arg.WorkspaceID,
+		arg.ID,
+		arg.ConversationID,
+	)
+	var i AiRun
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.ConversationID,
+		&i.MessageID,
+		&i.InboxID,
+		&i.Purpose,
+		&i.Requested,
+		&i.RequestedByMemberID,
+		&i.Mode,
+		&i.Outcome,
+		&i.Reason,
+		&i.Language,
+		&i.ReplyMessageID,
+		&i.PassageIds,
+		&i.GivenIds,
+		&i.ArticleIds,
+		&i.DocumentIds,
+		&i.TeamContent,
+		&i.Model,
+		&i.PromptVersion,
+		&i.InputTokens,
+		&i.CacheReadTokens,
+		&i.CacheWriteTokens,
+		&i.OutputTokens,
+		&i.CostMicros,
+		&i.Ms,
+		&i.DraftEditedAt,
+		&i.SourceWithdrawnAt,
+		&i.Verdict,
+		&i.VerdictByMemberID,
+		&i.CreatedAt,
+	)
+	return i, err
+}
+
 const setAiTitleIDs = `-- name: SetAiTitleIDs :exec
 UPDATE ai_inboxes SET title_ids = $1::uuid[], titles_picked_at = $2::timestamptz
 WHERE workspace_id = $3 AND inbox_id = $4
@@ -1457,6 +3193,119 @@ func (q *Queries) SetAiTitleIDs(ctx context.Context, arg SetAiTitleIDsParams) er
 		arg.InboxID,
 	)
 	return err
+}
+
+const setConversationAiMessage = `-- name: SetConversationAiMessage :exec
+UPDATE conversations SET ai_message_id = $1::uuid WHERE workspace_id = $2 AND id = $3
+`
+
+type SetConversationAiMessageParams struct {
+	MessageID   uuid.UUID
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) SetConversationAiMessage(ctx context.Context, arg SetConversationAiMessageParams) error {
+	_, err := q.db.Exec(ctx, setConversationAiMessage, arg.MessageID, arg.WorkspaceID, arg.ID)
+	return err
+}
+
+const setConversationAiState = `-- name: SetConversationAiState :one
+UPDATE conversations SET ai_state = $1, ai_reason = $2, ai_since = $3::timestamptz, ai_deadline = NULL,
+    ai_held = false
+WHERE workspace_id = $4 AND id = $5 AND ai_state IS DISTINCT FROM 'handling'
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id, ai_message_id, ai_consent_at, ai_state, ai_reason, ai_since, ai_deadline, ai_held
+`
+
+type SetConversationAiStateParams struct {
+	State       *string
+	Reason      *string
+	Since       *time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+// Everything but the end of handling.
+func (q *Queries) SetConversationAiState(ctx context.Context, arg SetConversationAiStateParams) (Conversation, error) {
+	row := q.db.QueryRow(ctx, setConversationAiState,
+		arg.State,
+		arg.Reason,
+		arg.Since,
+		arg.WorkspaceID,
+		arg.ID,
+	)
+	var i Conversation
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.ContactID,
+		&i.ChannelID,
+		&i.Subject,
+		&i.Status,
+		&i.SnoozeUntil,
+		&i.Priority,
+		&i.AssigneeID,
+		&i.LastMessageAt,
+		&i.LastActivityAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Spam,
+		&i.EmailToken,
+		&i.RelatedConversationID,
+		&i.ContinuityThrough,
+		&i.ContinuitySentAt,
+		&i.Kind,
+		&i.Feedback,
+		&i.EmailAddress,
+		&i.ClosedAt,
+		&i.Rating,
+		&i.RatingComment,
+		&i.RatedAt,
+		&i.RatingRequestedAt,
+		&i.LastReadByContactAt,
+		&i.PageUrl,
+		&i.PageTitle,
+		&i.ChannelKind,
+		&i.BroadcastID,
+		&i.MigrationID,
+		&i.ImportedAt,
+		&i.FeedbackProgress,
+		&i.HelpArticleID,
+		&i.TrashedAt,
+		&i.TrashedByMemberID,
+		&i.TrashedByApiKeyID,
+		&i.PushThrough,
+		&i.PushSentAt,
+		&i.TeamID,
+		&i.Fields,
+		&i.SlaDueAt,
+		&i.SnoozeRuleID,
+		&i.AssignWaitingSince,
+		&i.AssignAfterRules,
+		&i.DraftOf,
+		&i.ClientInfo,
+		&i.ClientInfoAt,
+		&i.SpamSender,
+		&i.Automatic,
+		&i.Number,
+		&i.SnoozedByMemberID,
+		&i.SnoozeReturnedAt,
+		&i.LatestPageUrl,
+		&i.LatestPageTitle,
+		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
+		&i.ProactiveMessageID,
+		&i.AiMessageID,
+		&i.AiConsentAt,
+		&i.AiState,
+		&i.AiReason,
+		&i.AiSince,
+		&i.AiDeadline,
+		&i.AiHeld,
+	)
+	return i, err
 }
 
 const settleAiBudget = `-- name: SettleAiBudget :exec
@@ -1484,6 +3333,29 @@ func (q *Queries) SettleAiBudget(ctx context.Context, arg SettleAiBudgetParams) 
 	return err
 }
 
+const settleMergedAiConsent = `-- name: SettleMergedAiConsent :exec
+UPDATE conversations t SET ai_consent_at = asked.first
+FROM (
+    SELECT count(*) AS n, CASE WHEN count(*) = count(c.ai_consent_at) THEN min(c.ai_consent_at) END AS first FROM conversations c
+    WHERE c.workspace_id = $1 AND (c.id = $2 OR c.id = ANY($3::uuid[])) AND EXISTS (
+        SELECT 1 FROM messages m WHERE m.workspace_id = c.workspace_id AND m.conversation_id = c.id AND m.kind = 'message' AND m.direction = 'in' AND NOT m.draft)
+) asked
+WHERE t.workspace_id = $1 AND t.id = $2 AND asked.n > 0
+`
+
+type SettleMergedAiConsentParams struct {
+	WorkspaceID uuid.UUID
+	TargetID    uuid.UUID
+	SourceIds   []uuid.UUID
+}
+
+// SettleMergedAiConsent, before the messages move, keeps consent only when every conversation that holds a customer's
+// message has it, and then the first.
+func (q *Queries) SettleMergedAiConsent(ctx context.Context, arg SettleMergedAiConsentParams) error {
+	_, err := q.db.Exec(ctx, settleMergedAiConsent, arg.WorkspaceID, arg.TargetID, arg.SourceIds)
+	return err
+}
+
 const shareHelpArticle = `-- name: ShareHelpArticle :one
 SELECT id FROM help_articles WHERE workspace_id = $1 AND center_id = $2 AND id = $3 FOR SHARE
 `
@@ -1502,7 +3374,7 @@ func (q *Queries) ShareHelpArticle(ctx context.Context, arg ShareHelpArticlePara
 }
 
 const shareHelpCenter = `-- name: ShareHelpCenter :one
-SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, logo_url, accent_color, site_url, chat_channel_id, analytics_property_id, agents_may_publish, published, next_collection_number, next_article_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at FROM help_centers WHERE workspace_id = $1 AND id = $2 FOR SHARE
+SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, logo_url, accent_color, site_url, chat_channel_id, analytics_property_id, agents_may_publish, published, next_collection_number, next_article_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, article_comments FROM help_centers WHERE workspace_id = $1 AND id = $2 FOR SHARE
 `
 
 type ShareHelpCenterParams struct {
@@ -1548,8 +3420,96 @@ func (q *Queries) ShareHelpCenter(ctx context.Context, arg ShareHelpCenterParams
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.ArticleComments,
 	)
 	return i, err
+}
+
+const shareLockAiConnection = `-- name: ShareLockAiConnection :one
+SELECT workspace_id, provider, region, price_factor, sealed_key, key_hint, provider_workspace_id, has_stronger, state, failing_since, failing_notified_at, last_error, last_error_at, checked_at, monthly_budget_usd, connected_by_member_id, connected_at, created_at, updated_at FROM ai_connections WHERE workspace_id = $1 FOR SHARE
+`
+
+func (q *Queries) ShareLockAiConnection(ctx context.Context, workspaceID uuid.UUID) (AiConnection, error) {
+	row := q.db.QueryRow(ctx, shareLockAiConnection, workspaceID)
+	var i AiConnection
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.Provider,
+		&i.Region,
+		&i.PriceFactor,
+		&i.SealedKey,
+		&i.KeyHint,
+		&i.ProviderWorkspaceID,
+		&i.HasStronger,
+		&i.State,
+		&i.FailingSince,
+		&i.FailingNotifiedAt,
+		&i.LastError,
+		&i.LastErrorAt,
+		&i.CheckedAt,
+		&i.MonthlyBudgetUsd,
+		&i.ConnectedByMemberID,
+		&i.ConnectedAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const shareLockAiInbox = `-- name: ShareLockAiInbox :one
+SELECT workspace_id, inbox_id, name, instructions, model, handover_text, handover_translations, privacy_url, ask_consent, other_languages, use_help_center, title_ids, titles_picked_at, created_at, updated_at FROM ai_inboxes WHERE workspace_id = $1 AND inbox_id = $2 FOR SHARE
+`
+
+type ShareLockAiInboxParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) ShareLockAiInbox(ctx context.Context, arg ShareLockAiInboxParams) (AiInbox, error) {
+	row := q.db.QueryRow(ctx, shareLockAiInbox, arg.WorkspaceID, arg.InboxID)
+	var i AiInbox
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Name,
+		&i.Instructions,
+		&i.Model,
+		&i.HandoverText,
+		&i.HandoverTranslations,
+		&i.PrivacyUrl,
+		&i.AskConsent,
+		&i.OtherLanguages,
+		&i.UseHelpCenter,
+		&i.TitleIds,
+		&i.TitlesPickedAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const startAiQuestionRun = `-- name: StartAiQuestionRun :execrows
+UPDATE ai_questions SET run_id = $1::uuid, run_at = $2::timestamptz, run_error = NULL WHERE workspace_id = $3 AND inbox_id = $4
+`
+
+type StartAiQuestionRunParams struct {
+	RunID       uuid.UUID
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) StartAiQuestionRun(ctx context.Context, arg StartAiQuestionRunParams) (int64, error) {
+	result, err := q.db.Exec(ctx, startAiQuestionRun,
+		arg.RunID,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.InboxID,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const stopAiDay = `-- name: StopAiDay :exec
@@ -1582,6 +3542,31 @@ func (q *Queries) StopAiMonth(ctx context.Context, arg StopAiMonthParams) error 
 	return err
 }
 
+const stopAiQuestionRun = `-- name: StopAiQuestionRun :exec
+UPDATE ai_questions SET run_id = NULL, run_at = NULL, run_error = $1::text
+WHERE workspace_id = $2 AND inbox_id = $3 AND run_id = $4::uuid AND ($5::uuid IS NULL OR id = $5::uuid)
+`
+
+type StopAiQuestionRunParams struct {
+	RunError    string
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	RunID       uuid.UUID
+	ID          *uuid.UUID
+}
+
+// StopAiQuestionRun ends the run for the questions it has yet to answer, or for one of them.
+func (q *Queries) StopAiQuestionRun(ctx context.Context, arg StopAiQuestionRunParams) error {
+	_, err := q.db.Exec(ctx, stopAiQuestionRun,
+		arg.RunError,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.RunID,
+		arg.ID,
+	)
+	return err
+}
+
 const touchAiConnectionCheck = `-- name: TouchAiConnectionCheck :exec
 UPDATE ai_connections SET checked_at = $1::timestamptz WHERE workspace_id = $2
 `
@@ -1596,10 +3581,25 @@ func (q *Queries) TouchAiConnectionCheck(ctx context.Context, arg TouchAiConnect
 	return err
 }
 
+const turnOffAiChannels = `-- name: TurnOffAiChannels :exec
+UPDATE ai_channels SET mode = 'off', closed_mode = NULL, updated_at = $1::timestamptz
+WHERE workspace_id = $2 AND (mode <> 'off' OR closed_mode <> 'off')
+`
+
+type TurnOffAiChannelsParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+}
+
+func (q *Queries) TurnOffAiChannels(ctx context.Context, arg TurnOffAiChannelsParams) error {
+	_, err := q.db.Exec(ctx, turnOffAiChannels, arg.Now, arg.WorkspaceID)
+	return err
+}
+
 const updateAiDocument = `-- name: UpdateAiDocument :one
 UPDATE ai_documents SET title = $1, locale = $2, audience = $3, body = $4, state = $5, updated_at = $6::timestamptz
 WHERE workspace_id = $7 AND id = $8
-RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at
+RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key
 `
 
 type UpdateAiDocumentParams struct {
@@ -1638,6 +3638,7 @@ func (q *Queries) UpdateAiDocument(ctx context.Context, arg UpdateAiDocumentPara
 		&i.CreatedByMemberID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.StorageKey,
 	)
 	return i, err
 }
@@ -1697,6 +3698,100 @@ func (q *Queries) UpdateAiInbox(ctx context.Context, arg UpdateAiInboxParams) (A
 		&i.TitlesPickedAt,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const updateAiQuestion = `-- name: UpdateAiQuestion :one
+UPDATE ai_questions SET question = $1, locale = $2, expect = $3, expected_article_ids = $4,
+    expected_document_ids = $5, read_message_ids = $6, updated_at = $7::timestamptz,
+    verdict = CASE WHEN question = $1 THEN $8::text END,
+    verdict_by_member_id = CASE WHEN question = $1 THEN $9::uuid END,
+    run_id = CASE WHEN question = $1 THEN run_id END,
+    run_at = CASE WHEN question = $1 THEN run_at END,
+    run_error = CASE WHEN question = $1 THEN run_error END,
+    outcome = CASE WHEN question = $1 THEN outcome END,
+    reason = CASE WHEN question = $1 THEN reason END,
+    answer = CASE WHEN question = $1 THEN answer END,
+    language = CASE WHEN question = $1 THEN language END,
+    article_ids = CASE WHEN question = $1 THEN article_ids ELSE '{}' END,
+    document_ids = CASE WHEN question = $1 THEN document_ids ELSE '{}' END,
+    model = CASE WHEN question = $1 THEN model END,
+    cost_micros = CASE WHEN question = $1 THEN cost_micros ELSE 0 END,
+    ran_at = CASE WHEN question = $1 THEN ran_at END,
+    previous_outcome = CASE WHEN question = $1 THEN previous_outcome END,
+    previous_reason = CASE WHEN question = $1 THEN previous_reason END,
+    previous_answer = CASE WHEN question = $1 THEN previous_answer END,
+    previous_verdict = CASE WHEN question = $1 THEN previous_verdict END,
+    previous_ran_at = CASE WHEN question = $1 THEN previous_ran_at END
+WHERE workspace_id = $10 AND id = $11
+RETURNING id, workspace_id, inbox_id, question, locale, expect, expected_article_ids, expected_document_ids, message_id, read_message_ids, created_by_member_id, created_at, updated_at, run_id, run_at, run_error, outcome, reason, answer, language, article_ids, document_ids, model, cost_micros, ran_at, verdict, verdict_by_member_id, previous_outcome, previous_reason, previous_answer, previous_verdict, previous_ran_at
+`
+
+type UpdateAiQuestionParams struct {
+	Question            string
+	Locale              string
+	Expect              string
+	ExpectedArticleIds  []uuid.UUID
+	ExpectedDocumentIds []uuid.UUID
+	ReadMessageIds      []uuid.UUID
+	Now                 time.Time
+	Verdict             *string
+	VerdictByMemberID   *uuid.UUID
+	WorkspaceID         uuid.UUID
+	ID                  uuid.UUID
+}
+
+// UpdateAiQuestion drops the results of a question whose text changed and takes it out of the run whose cost was
+// confirmed for the text before.
+func (q *Queries) UpdateAiQuestion(ctx context.Context, arg UpdateAiQuestionParams) (AiQuestion, error) {
+	row := q.db.QueryRow(ctx, updateAiQuestion,
+		arg.Question,
+		arg.Locale,
+		arg.Expect,
+		arg.ExpectedArticleIds,
+		arg.ExpectedDocumentIds,
+		arg.ReadMessageIds,
+		arg.Now,
+		arg.Verdict,
+		arg.VerdictByMemberID,
+		arg.WorkspaceID,
+		arg.ID,
+	)
+	var i AiQuestion
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Question,
+		&i.Locale,
+		&i.Expect,
+		&i.ExpectedArticleIds,
+		&i.ExpectedDocumentIds,
+		&i.MessageID,
+		&i.ReadMessageIds,
+		&i.CreatedByMemberID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.RunID,
+		&i.RunAt,
+		&i.RunError,
+		&i.Outcome,
+		&i.Reason,
+		&i.Answer,
+		&i.Language,
+		&i.ArticleIds,
+		&i.DocumentIds,
+		&i.Model,
+		&i.CostMicros,
+		&i.RanAt,
+		&i.Verdict,
+		&i.VerdictByMemberID,
+		&i.PreviousOutcome,
+		&i.PreviousReason,
+		&i.PreviousAnswer,
+		&i.PreviousVerdict,
+		&i.PreviousRanAt,
 	)
 	return i, err
 }

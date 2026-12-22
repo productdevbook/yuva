@@ -5742,13 +5742,13 @@ export interface paths {
          * List pending drafts
          * @description Drafts waiting to be sent, edited or discarded in the conversations the caller can see,
          *     newest first, each with its conversation. `author` narrows them to drafts by bots (API
-         *     keys), by assistants (members through an OAuth client, `author.via` set) or by members in
+         *     keys and the AI agent), by the AI agent, by assistants (members through an OAuth client, `author.via` set) or by members in
          *     the panel. The page carries `total`, the number of drafts matching the filters over all
          *     pages, for a badge.
          *
          *     A draft written by a member (in the panel or through a connected app) is private: only
          *     its author sees it, here, in the message list, in `draft.*` events and in MCP; anyone else
-         *     gets `404`. Drafts written with an API key (author `bot`) are seen by every member who
+         *     gets `404`. Drafts written with an API key or by the AI agent (author `bot`) are seen by every member who
          *     sees the conversation.
          *
          *     `conversation_id` and `mine=true` find the caller's own draft of a reply to restore it on
@@ -5872,7 +5872,9 @@ export interface paths {
          *     longer a catch-all of that domain, the address is refused, or the reply is not e-mailed) is
          *     ignored and the usual sender is used. A draft with a design is rendered now from the design's current version,
          *     under the rules of `createMessage` (`409 design_unavailable` when the design was archived or
-         *     is no longer offered).
+         *     is no longer offered). A draft with the card of a help article that is internal by now is
+         *     refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
+         *     cannot be sent to a customer`).
          *
          *     Members always may, their own drafts and those written with an API key (another member's
          *     draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
@@ -9955,6 +9957,10 @@ export interface paths {
          *     same contact answers `200` with the first conversation.
          *
          *     `category` must be a key of the inbox's `feedback_categories` (`400` otherwise).
+         *
+         *     `help_article_id` names the help article the feedback is about: a published public article of the
+         *     inbox's published help center (`400 validation_failed` otherwise). The feedback then carries
+         *     `article` and `rating: down`.
          */
         post: operations["createFeedback"];
         delete?: never;
@@ -12198,7 +12204,8 @@ export interface paths {
          *     `default_locale`. A new changelog is unpublished unless `published` is `true`. The logo
          *     and accent colour of the public pages are the inbox's branding.
          *
-         *     Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`.
+         *     Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`,
+         *     and `lists:read` to name a `subscribe_list_id`.
          *
          *     A `mail` inbox answers `409 purpose_mismatch`.
          */
@@ -12243,9 +12250,11 @@ export interface paths {
          *     the new one, for 90 days; a changelog keeps its 10 newest former slugs, and its slug
          *     changes 10 times a day at most (`429 rate_limited`). A locale cannot leave `locales` while
          *     an entry has a translation in it (`409 locale_in_use`). `custom_domain` sets or removes the
-         *     changelog's own domain, checked and served like a status page's.
+         *     changelog's own domain, checked and served like a status page's. `subscribe_list_id` chooses
+         *     the list whose hosted sign-up page the public pages link to.
          *
-         *     Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`.
+         *     Owners, admins and API keys; not OAuth tokens (`403 member_session_required`). Scope: `changelog:publish`,
+         *     and `lists:read` to name a `subscribe_list_id`.
          */
         patch: operations["updateChangelog"];
         trace?: never;
@@ -12675,7 +12684,8 @@ export interface paths {
          *     unpublished, for a sandboxed frame: the home page (`view=home`), a collection
          *     (`view=collection&id=`) or an article (`view=article&id=`, with `draft=true` the working
          *     draft instead of the published copy). `locale` defaults to the center's default locale. It
-         *     is sent with `Cache-Control: no-store` and its links point to the public URLs.
+         *     is sent with `Cache-Control: no-store` and its links point to the public URLs. The home page and
+         *     collections leave out internal articles; an internal article itself can be previewed.
          *
          *     Scope: `help:read`.
          */
@@ -12764,7 +12774,9 @@ export interface paths {
          *     center's default locale when absent) is a `draft` (never published, or unpublished),
          *     `published` (no change since), `changed` (published, with a draft that differs) or
          *     `missing` (no translation in that locale). `q` matches the words of the titles of every
-         *     translation, drafts included.
+         *     translation, drafts included. `visibility` keeps the public or the internal articles; without
+         *     it both are listed, so a site built on this API asks for `visibility=public`. Any other value
+         *     answers `400 validation_failed`.
          *
          *     Scope: `help:read`.
          */
@@ -12774,7 +12786,8 @@ export interface paths {
          * Create an article
          * @description An article with its first translation, a draft in `locale` (one of the center's `locales`,
          *     `400 locale_not_offered` otherwise). `slug` defaults to one made from the title. A
-         *     workspace has at most `YUVA_HELP_MAX_ARTICLES` articles (`422 hosted_limit`).
+         *     workspace has at most `YUVA_HELP_MAX_ARTICLES` articles (`422 hosted_limit`). `visibility`
+         *     `internal` makes it an article for the team only.
          *
          *     Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
          */
@@ -12848,10 +12861,18 @@ export interface paths {
         options?: never;
         head?: never;
         /**
-         * Move an article or change its pages
+         * Move an article, change its pages or who can read it
          * @description Its collection (`null` for none), its position and the page `paths` where the widget
          *     suggests it: up to 20 path patterns of at most 200 characters starting with `/`, where a
          *     trailing `*` matches any rest (`/billing/*`).
+         *
+         *     `visibility` is who can read it. While a translation is published, only those who may publish
+         *     change it (agents `403 forbidden`, API keys without `help:publish` `403 insufficient_scope`,
+         *     OAuth tokens `403 member_session_required`); on drafts every writer may. Turning a published
+         *     article `internal` takes it off every public page and client endpoint and sends
+         *     `help.article.unpublished` for each published translation; turning it `public` sends
+         *     `help.article.published` for each. Recorded in the audit log as
+         *     `help.article_visibility_changed`.
          *
          *     Agents with access to the center's inbox, owners, admins and API keys. Scope: `help:write`.
          */
@@ -12909,8 +12930,8 @@ export interface paths {
          * Publish a translation
          * @description Freezes the draft as the published copy, renders it to HTML once, keeps a `publish`
          *     revision and sends `help.article.published`. With `base_version`, a draft saved since is
-         *     refused with `409 version_conflict`. The article is public once its center is published.
-         *     Publishing an unchanged published translation changes nothing.
+         *     refused with `409 version_conflict`. The article is public once its center is published; an
+         *     `internal` article is published for the team only. Publishing an unchanged published translation changes nothing.
          *
          *     Owners, admins and API keys; agents with access to the center's inbox when the center's
          *     `agents_may_publish` is on (`403 forbidden` otherwise). OAuth tokens never publish
@@ -13143,7 +13164,8 @@ export interface paths {
          * The old and new URLs of an import
          * @description One row per article translation and collection the import saw, by `kind`, `locale` and
          *     `old_url`, with the page that now holds it in the center. `published` is false while
-         *     the page is a draft, so the new URL answers `404` until a member publishes it.
+         *     the page is a draft, so the new URL answers `404` until a member publishes it. Internal
+         *     articles have no public page and no row.
          *     A re-run reports everything it saw again, also what it left unchanged.
          *
          *     Scope: `help:read`.
@@ -13195,7 +13217,9 @@ export interface paths {
          *     articles, the default locale too. `drafts=true` searches the drafts instead, also of
          *     translations never published. `q` is normalized and cut to 8 words of at most 50
          *     characters; a query left empty is refused with `400 query_empty`. Members' searches are
-         *     not counted in the report.
+         *     not counted in the report. Internal articles are found too, also in a center that is not
+         *     published; `visibility` keeps the public or the internal ones (any other value answers
+         *     `400 validation_failed`).
          *
          *     Scope: `help:read`.
          */
@@ -14227,6 +14251,9 @@ export interface paths {
          *     `page_url` and `page_title` and the visitor's rating of it in `rating`; `page_url`'s origin
          *     must be one of the channel's allowed origins (`400 page_origin`), and replies are e-mailed
          *     only with `allow_email`. `page_url` from an `app` channel session answers `400 page_origin`.
+         *
+         *     `help_article_id` names the help article the feedback is about, as after a No on it: the
+         *     feedback then carries `article`, and `rating: down` when no `rating` was sent.
          */
         post: operations["createClientFeedback"];
         delete?: never;
@@ -14690,8 +14717,8 @@ export interface paths {
         post?: never;
         /**
          * Disconnect the AI provider
-         * @description Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
-         *     connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+         * @description Deletes the key at once, and the monthly budget with it. The conversations the agent is handling
+         *     are handed over to the team. `409 ai_not_connected` without a connection. Owners and admins with a member session; recorded as `ai.disconnected`.
          */
         delete: operations["deleteAiConnection"];
         options?: never;
@@ -14845,6 +14872,217 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/inboxes/{inboxId}/ai/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List an inbox's saved questions
+         * @description The questions the team keeps to test the AI agent, newest first, each with what came out of its
+         *     last run and the outcome before it. `409 purpose_mismatch` for a mail inbox. Scopes:
+         *     `inboxes:read` and `help:read`.
+         */
+        get: operations["listAiQuestions"];
+        put?: never;
+        /**
+         * Save a question for the AI agent
+         * @description Saves a question with what should come of it. It is typed (`question`), or comes from a
+         *     conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
+         *     (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+         *     E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
+         *     and the question is deleted when a message it was made from is redacted or deleted or its
+         *     conversation moves to another inbox.
+         *
+         *     The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+         *     the agent asks for consent its customer must have agreed (`409 ai_consent_missing`). It sets the
+         *     inbox's agent up when it is not. An inbox has at most 200 questions (`409 limit_reached`). `409
+         *     purpose_mismatch` for a mail inbox. An `Idempotency-Key` is ignored, as the kept answer would
+         *     be a copy of the text. Owners and admins with a member session.
+         */
+        post: operations["createAiQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/inboxes/{inboxId}/ai/questions/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What running the saved questions would cost
+         * @description What answering all of the inbox's saved questions again is expected to cost, with the present
+         *     model and knowledge, and how many of them still wait in a run under way. No model is called.
+         *     `409` as for the run itself, except that a spent budget is no obstacle here. Owners and admins
+         *     with a member session.
+         */
+        get: operations["getAiQuestionRun"];
+        put?: never;
+        /**
+         * Answer the saved questions again
+         * @description Answers every saved question of the inbox once more in the background, as the agent would answer a
+         *     customer now, one at a time; nothing is sent. Each question's `last` run becomes its `previous`
+         *     one, and its `waiting` turns `false`. The calls count against the monthly budget. When the
+         *     budget is spent or the provider fails, the run ends and the questions left keep what they had,
+         *     with `run_error`.
+         *
+         *     `confirm_cost_usd` is the estimate the member agreed to, from `GET
+         *     /v1/inboxes/{inboxId}/ai/questions/run`; when it is higher now, nothing starts (`409
+         *     confirm_cost_mismatch`). While a run is under way a second one does not start, and the answer
+         *     shows the one that is. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+         *     spent or the provider refuses the key, `409 ai_no_knowledge` when there is no text for customers
+         *     yet, `409 purpose_mismatch` for a mail inbox, `400` without a saved question. Owners and admins
+         *     with a member session.
+         */
+        post: operations["runAiQuestions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/channels/{channelId}/ai": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Choose what the AI agent does in a channel
+         * @description `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
+         *     it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
+         *     With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
+         *     customers see nothing of the agent. Answering by itself is not available yet.
+         *
+         *     Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
+         *     a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
+         *     Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
+         *     the team when it no longer answers by itself. Owners and admins with a member session.
+         *     Recorded as `ai.mode_changed`.
+         */
+        put: operations["setChannelAi"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversations/{conversationId}/ai-draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draft an answer with AI
+         * @description Asks the inbox's AI agent for a draft that answers the customer's last message, in every mode of
+         *     the channel. It is written in the background: the draft arrives as `draft.created`, and the run
+         *     with the `run_id` answered here shows in `GET /v1/conversations/{conversationId}/ai-runs` once it
+         *     is finished, with the reason when there is no draft. A second request while the first is under
+         *     way answers the same `run_id`. The new draft replaces an earlier one of the agent.
+         *
+         *     `409 ai_draft_edited` while a draft of the agent that somebody edited waits to be sent. `409
+         *     ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider refuses
+         *     the key, `409 ai_no_knowledge` when the agent has nothing to answer from, `409
+         *     ai_consent_missing` when the customer did not agree to the agent. A conversation in the trash, in
+         *     spam, in a mail inbox or in a personal mailbox answers `404`, one without a text of the customer
+         *     `400`. Member sessions and member apps only.
+         */
+        post: operations["requestAiDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversations/{conversationId}/ai-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What the AI agent did in a conversation
+         * @description The finished runs of the agent for the conversation's messages, newest first: what came out, why
+         *     there was no draft, and the articles and documents the text names. A run holds no text. The
+         *     titles of the sources need the scope `help:read` too. Scope: `conversations:read`.
+         */
+        get: operations["listAiRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/runs/{runId}/verdict": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Mark an AI run right or wrong
+         * @description Keeps a member's verdict on what the agent wrote or decided; a new one replaces it. Member
+         *     sessions and member apps only.
+         */
+        put: operations["setAiRunVerdict"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/questions/{questionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a saved question
+         * @description One question with its last run and the outcome before it. Scopes: `inboxes:read` and `help:read`.
+         */
+        get: operations["getAiQuestion"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a saved question
+         * @description Deletes the question and its stored answers. Owners and admins with a member session.
+         */
+        delete: operations["deleteAiQuestion"];
+        options?: never;
+        head?: never;
+        /**
+         * Change a saved question
+         * @description Absent fields stay as they are. A changed `question` drops the results it had
+         *     and is left out of a run under way, whose cost was confirmed for the text before. `verdict` says
+         *     whether the text of the last run is right and needs that run's `ran_at`; when a newer run took its
+         *     place meanwhile, nothing changes (`409 ai_question_answered_again`). An `Idempotency-Key` is
+         *     ignored. Owners and admins with a member session.
+         */
+        patch: operations["updateAiQuestion"];
+        trace?: never;
+    };
     "/v1/ai/documents/{documentId}": {
         parameters: {
             query?: never;
@@ -14871,6 +15109,11 @@ export interface paths {
          * Change an AI document
          * @description Absent fields stay as they are. A changed text, title or language is read again in the
          *     background; until then the agent uses what it read before. A changed `audience` holds at once.
+         *
+         *     `base_version` is the `version` this edit started from. When the document was changed since,
+         *     nothing is saved: `409 version_conflict` with the document as it is now in `document`. Changing
+         *     `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
+         *     text they have not seen. Without it other changes are saved over whatever is there.
          *
          *     Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
          *     document's `audience`, needs an owner or admin signed in to the panel or an API key that also
@@ -16211,7 +16454,9 @@ export interface webhooks {
         /**
          * A help article translation was published
          * @description A translation's draft became its published copy. It is public when the center is
-         *     published. Endpoints of an inbox get the articles of that inbox's center.
+         *     published. Also sent for each published translation when an internal article becomes public.
+         *     An `internal` article's event has `visibility` and no `title` or `url`. Endpoints of an inbox
+         *     get the articles of that inbox's center.
          */
         post: operations["webhookHelpArticlePublished"];
         delete?: never;
@@ -16231,7 +16476,9 @@ export interface webhooks {
         put?: never;
         /**
          * A help article translation was unpublished
-         * @description The translation is no longer on the web; its draft stays.
+         * @description The translation is no longer on the web; its draft stays. Also sent for each published
+         *     translation when the article becomes `internal`: the event then has `visibility` `internal`
+         *     and no `title`, and the team still reads the published copy.
          */
         post: operations["webhookHelpArticleUnpublished"];
         delete?: never;
@@ -16761,12 +17008,16 @@ export interface components {
          *     - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
          *       when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
          *       parameters used, never their values. The target is the broadcast.
+         *     - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
+         *       `internal`). The target is the article (`help_article`).
          *     - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
          *       last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
          *       `to`, in US dollars a month. The target is the workspace.
          *     - `ai.settings_changed`: `fields` among the settings of `PATCH /v1/inboxes/{inboxId}/ai`, never
          *       their texts. `ai.document_added`, `ai.document_deleted`: `document_id`, `title`, `audience`.
          *       `ai.document_audience_changed`: `document_id`, `title`, `from`, `to`. The target is the inbox.
+         *     - `ai.mode_changed`: `from`, `to`, and `closed_from`, `closed_to` for the hours the inbox is closed.
+         *       The target is the channel.
          *
          *     Details never make an action fail: when they would be too long, lists are replaced by
          *     `<name>_count` and `truncated` is `true`.
@@ -16776,12 +17027,12 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "conversation.transcript_sent" | "conversation_export.created" | "conversation_export.downloaded" | "conversation_export.deleted" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed" | "ai.settings_changed" | "ai.document_added" | "ai.document_deleted" | "ai.document_audience_changed";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "conversation.transcript_sent" | "conversation_export.created" | "conversation_export.downloaded" | "conversation_export.deleted" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed" | "ai.settings_changed" | "ai.document_added" | "ai.document_deleted" | "ai.document_audience_changed" | "ai.mode_changed" | "help.article_visibility_changed";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
          */
-        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "contacts" | "contact_tag" | "list" | "analytics_export" | "conversation" | "conversations" | "conversation_export" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log";
+        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "contacts" | "contact_tag" | "list" | "analytics_export" | "conversation" | "conversations" | "conversation_export" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log" | "help_article";
         AuditTarget: {
             type: components["schemas"]["AuditTargetType"];
             /**
@@ -18957,6 +19208,12 @@ export interface components {
             client_id?: string;
             /** @default false */
             allow_email: boolean;
+            /**
+             * Format: uuid
+             * @description A published article of the inbox's help center the feedback is about
+             *     (`400 validation_failed` otherwise). Sets `feedback.article` and `rating: down`.
+             */
+            help_article_id?: string;
         };
         FeedbackCreated: {
             conversation: components["schemas"]["Conversation"];
@@ -19579,6 +19836,11 @@ export interface components {
              *     Each member adds and removes only themselves (`PUT` and `DELETE .../follow`).
              */
             follower_ids: string[];
+            /**
+             * @description Read-only. What the AI agent does with the conversation; absent while it has nothing to do
+             *     with it, and again once the conversation is closed. `/client/v1` never returns it.
+             */
+            readonly ai?: components["schemas"]["ConversationAi"];
             /**
              * Format: date-time
              * @description Automatic assignment found nobody eligible at this time and the conversation waits for
@@ -20261,11 +20523,12 @@ export interface components {
             unseen: number;
         };
         /**
-         * @description `bot`: written with an API key. `assistant`: written by a member through an OAuth client.
-         *     `member`: written by a member in the panel.
+         * @description `bot`: written with an API key or by the AI agent. `ai`: written by the AI agent only.
+         *     `assistant`: written by a member through an OAuth client. `member`: written by a member in the
+         *     panel.
          * @enum {string}
          */
-        DraftAuthorKind: "bot" | "assistant" | "member";
+        DraftAuthorKind: "bot" | "ai" | "assistant" | "member";
         DraftItem: {
             draft: components["schemas"]["Message"];
             /** @description A new mail draft (`POST /v1/conversations/mail`) rather than a reply draft. */
@@ -21176,9 +21439,11 @@ export interface components {
             contact_id?: string;
             /**
              * Format: uuid
-             * @description Set for `bot`.
+             * @description Set for `bot`, except the AI agent.
              */
             api_key_id?: string;
+            /** @description `true` for the inbox's AI agent (type `bot`); absent otherwise. */
+            ai?: boolean;
             /** @description `bot` only: the bot's current display name. */
             name?: string;
             /** @description `bot` only, when the bot has an avatar. */
@@ -21191,7 +21456,7 @@ export interface components {
             via?: string;
         };
         /** @enum {string} */
-        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "split_from" | "split_to" | "spam_flagged" | "unsubscribed" | "team_assigned" | "transcript_sent";
+        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "split_from" | "split_to" | "spam_flagged" | "unsubscribed" | "team_assigned" | "transcript_sent" | "ai_handed_over" | "ai_stopped";
         /**
          * @description `snooze_ended`: `snooze_until` passed and the conversation opened again.
          * @enum {string}
@@ -21259,6 +21524,12 @@ export interface components {
              * @description `split_from` and `split_to` only: the conversation this one was split from, or the one its messages went to. It may be gone by now.
              */
             conversation_id?: string;
+            /**
+             * @description `ai_handed_over` only: why the AI agent (the author) passed the conversation to the team.
+             *     `ai_stopped` means that somebody else ended its turn, such as a member who replied or
+             *     took the conversation.
+             */
+            ai_reason?: components["schemas"]["AiHandoverReason"];
             /**
              * @description `spam_flagged` only: why the conversation started in Spam (the author is `system`).
              *     A member's own spam change writes no event.
@@ -21387,6 +21658,11 @@ export interface components {
             recipients?: components["schemas"]["DraftRecipients"];
             /** @description Who sent a draft (`member` or `bot`); absent for messages that were never drafts. */
             sent_by?: components["schemas"]["MessageAuthor"];
+            /**
+             * @description `true` for a message that began as a draft of the AI agent. Whoever sent it is its `author`.
+             *     Absent otherwise, and never shown to customers.
+             */
+            ai_draft?: boolean;
             /** @description Members a note mentions (notes only; absent when it mentions nobody). */
             mentions?: string[];
             /**
@@ -21666,8 +21942,9 @@ export interface components {
             mentions?: string[];
             /**
              * @description Outgoing messages only: help articles of the inbox's center to send as cards. Each must
-             *     have a published translation (`400 validation_failed` otherwise); the card takes the
-             *     contact's locale, else the inbox's, else the center's default. The body gets each
+             *     have a published translation and be public (`400 validation_failed` otherwise, for an
+             *     internal one `article_ids: {id} is internal and cannot be sent to a customer`); the card
+             *     takes the contact's locale, else the inbox's, else the center's default. The body gets each
              *     article's title and URL as its last lines.
              */
             article_ids?: string[];
@@ -21870,7 +22147,7 @@ export interface components {
             signature?: boolean;
             /** @description Notes only; repeat the field once per member id. */
             mentions?: string[];
-            /** @description Outgoing messages only; repeat the field once per article id. */
+            /** @description Outgoing messages only, published public articles; repeat the field once per article id. */
             article_ids?: string[];
             /** @description Repeat the field once per saved file id. */
             saved_file_ids?: string[];
@@ -25187,10 +25464,27 @@ export interface components {
             /** @description Feedback sent from a documentation page; the URL without query and fragment. */
             page_url?: string;
             page_title?: string;
-            /** @description The visitor's rating of the page the feedback follows. */
+            /** @description The visitor's rating of the page or help article the feedback follows. */
             rating?: components["schemas"]["PageRating"];
             /** @description 1 (worst) to 5 (best), optional. */
             score?: components["schemas"]["FeedbackScore"];
+            article?: components["schemas"]["FeedbackArticle"];
+        };
+        /**
+         * @description The help article the feedback is about, as it was when the feedback was sent: a comment left
+         *     after No on its public page, or feedback sent with `help_article_id`.
+         */
+        FeedbackArticle: {
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            number: number;
+            /** @description The published title in `locale`. */
+            title: string;
+            /** @description The translation the reader saw. */
+            locale: components["schemas"]["LanguageTag"];
+            /** @description The article's public page. */
+            url: string;
         };
         FeedbackFields: {
             app_version?: string;
@@ -25212,8 +25506,15 @@ export interface components {
              */
             page_url?: string;
             page_title?: string;
-            /** @description The visitor's rating of the page, with `page_url`. */
+            /** @description The visitor's rating of the page or help article, with `page_url` or `help_article_id`. */
             rating?: components["schemas"]["PageRating"];
+            /**
+             * Format: uuid
+             * @description The help article the feedback is about; kept only when it is a published article of
+             *     the inbox's center, dropped otherwise. The translation in `locale` is the one named in
+             *     `feedback.article`, else the one in the center's default locale.
+             */
+            help_article_id?: string;
             score?: components["schemas"]["FeedbackScore"];
             subject?: string;
             /** @description The feedback text. Required unless files are attached. */
@@ -33274,6 +33575,17 @@ export interface components {
             published: boolean;
             /** @description The caller may publish and schedule this changelog's entries. */
             can_publish: boolean;
+            /**
+             * Format: uuid
+             * @description The mailing list whose hosted sign-up page the public pages link to with "Subscribe by
+             *     e-mail", in the page's language. Absent without one; deleting the list clears it.
+             */
+            subscribe_list_id?: string;
+            /**
+             * @description The public pages show the link. `false` without a `subscribe_list_id`, and while its list
+             *     is archived or not public, has no sender ready or has its hosted page off.
+             */
+            subscribe_available: boolean;
             counts: components["schemas"]["ChangelogCounts"];
             custom_domain?: components["schemas"]["StatusCustomDomain"];
             own_domains?: components["schemas"]["StatusOwnDomains"];
@@ -33299,6 +33611,11 @@ export interface components {
             agents_may_publish?: boolean;
             /** @description Default `false`. */
             published?: boolean;
+            /**
+             * Format: uuid
+             * @description As `subscribe_list_id` of `ChangelogUpdate`; default none.
+             */
+            subscribe_list_id?: string | null;
         };
         ChangelogUpdate: {
             name?: string;
@@ -33310,6 +33627,15 @@ export interface components {
             analytics_property_id?: string | null;
             agents_may_publish?: boolean;
             published?: boolean;
+            /**
+             * Format: uuid
+             * @description A mailing list of the changelog's inbox (`400` otherwise) with its hosted sign-up page on,
+             *     or `null` for none. Naming one needs the scope `lists:read` too. A status page's
+             *     subscriber list answers `409 list_kind`; a list that is not public, is archived, has no
+             *     sender ready or has its hosted page off `409 hosted_page_unavailable`, the detail says
+             *     which. The list already chosen is accepted as it is.
+             */
+            subscribe_list_id?: string | null;
             /**
              * @description A hostname such as `changelog.example.com`, `null` to remove it; the changelog then answers at `/` of
              *     the domain once it is verified. The rules are a status page's `custom_domain`: not one of the
@@ -33709,7 +34035,7 @@ export interface components {
             articles: number;
             /**
              * Format: int32
-             * @description Articles with at least one published translation.
+             * @description Articles with at least one published translation, internal ones included.
              */
             published_articles: number;
         };
@@ -33746,6 +34072,8 @@ export interface components {
             analytics_property_id?: string;
             /** @description Agents with access to the inbox may publish, unpublish and delete published articles. */
             agents_may_publish: boolean;
+            /** @description Readers who answer No under an article can write what was missing; a comment arrives as feedback in the center's inbox. */
+            article_comments: boolean;
             published: boolean;
             /** @description The caller may publish and unpublish this center's articles. */
             can_publish: boolean;
@@ -33785,6 +34113,8 @@ export interface components {
             analytics_property_id?: string;
             /** @description Default `false`. */
             agents_may_publish?: boolean;
+            /** @description Default `true`. */
+            article_comments?: boolean;
             /** @description Default `false`. */
             published?: boolean;
         };
@@ -33827,6 +34157,7 @@ export interface components {
             /** Format: uuid */
             analytics_property_id?: string | null;
             agents_may_publish?: boolean;
+            article_comments?: boolean;
             published?: boolean;
             /**
              * @description A hostname such as `help.example.com`, `null` to remove it; the center then answers at `/` of
@@ -33921,6 +34252,12 @@ export interface components {
          * @enum {string}
          */
         HelpTranslationState: "draft" | "published" | "changed";
+        /**
+         * @description `public`: on the public pages, in the widget and in apps once published. `internal`: for the
+         *     team only, never on a public page, in a client endpoint or in a card.
+         * @enum {string}
+         */
+        HelpVisibility: "public" | "internal";
         HelpArticleTranslationSummary: {
             locale: components["schemas"]["LanguageTag"];
             /** @description The draft's title. */
@@ -33936,7 +34273,7 @@ export interface components {
              * @description Absent unless published.
              */
             published_at?: string;
-            /** @description The public page; absent unless published. */
+            /** @description The public page; absent unless published, and for an internal article. */
             url?: string;
             /** Format: date-time */
             updated_at: string;
@@ -33959,6 +34296,7 @@ export interface components {
             /** Format: int32 */
             position: number;
             paths: string[];
+            visibility: components["schemas"]["HelpVisibility"];
             translations: components["schemas"]["HelpArticleTranslationSummary"][];
             /** Format: uuid */
             created_by_member_id?: string;
@@ -34195,7 +34533,7 @@ export interface components {
             outdated: boolean;
             /** @description The published copy; absent unless published. */
             published?: components["schemas"]["HelpPublishedCopy"];
-            /** @description The public page; absent unless published. */
+            /** @description The public page; absent unless published, and for an internal article. */
             url?: string;
             /** Format: uuid */
             updated_by_member_id?: string;
@@ -34227,6 +34565,7 @@ export interface components {
             /** Format: int32 */
             position: number;
             paths: string[];
+            visibility: components["schemas"]["HelpVisibility"];
             translations: components["schemas"]["HelpArticleTranslation"][];
             /** Format: uuid */
             created_by_member_id?: string;
@@ -34248,6 +34587,8 @@ export interface components {
             collection_id?: string;
             /** Format: int32 */
             position?: number;
+            /** @description `public` when absent. */
+            visibility?: components["schemas"]["HelpVisibility"];
             paths?: string[];
         };
         HelpArticleUpdate: {
@@ -34255,6 +34596,8 @@ export interface components {
             collection_id?: string | null;
             /** Format: int32 */
             position?: number;
+            /** @description On an article with a published translation, only for those who may publish. */
+            visibility?: components["schemas"]["HelpVisibility"];
             paths?: string[];
         };
         HelpArticleTranslationWrite: {
@@ -34348,7 +34691,8 @@ export interface components {
             /** Format: uuid */
             collection_id?: string;
             state: components["schemas"]["HelpTranslationState"];
-            /** @description The public page; absent unless published. */
+            visibility: components["schemas"]["HelpVisibility"];
+            /** @description The public page; absent unless published, and for an internal article. */
             url?: string;
             highlights: components["schemas"]["HelpHighlight"][];
         };
@@ -34377,6 +34721,12 @@ export interface components {
             conversations: number;
             /**
              * Format: int64
+             * @description Feedback readers left on the article after No, without spam and trash. List it with
+             *     `GET /v1/conversations?help_article_id=`.
+             */
+            comments: number;
+            /**
+             * Format: int64
              * @description Times members sent it as a card.
              */
             sent: number;
@@ -34402,6 +34752,11 @@ export interface components {
              * @description Results opened from a search.
              */
             clicks: number;
+            /**
+             * Format: int64
+             * @description Feedback readers left on the center's articles after No, without spam and trash.
+             */
+            comments: number;
             /** @description Most viewed first, at most 20. */
             top_articles: components["schemas"]["HelpReportArticle"][];
             /** @description Searches that found nothing, most frequent first, at most 50. */
@@ -34420,16 +34775,20 @@ export interface components {
             article_id: string;
             /** Format: int32 */
             number: number;
+            /** @description The visibility after the change. */
+            visibility: components["schemas"]["HelpVisibility"];
             /** @description The translation; absent when a whole article was deleted. */
             locale?: components["schemas"]["LanguageTag"];
-            /** @description The published title (published and unpublished only). */
+            /** @description The published title (published and unpublished only); absent for an internal article. */
             title?: string;
-            /** @description The public page (published only). */
+            /** @description The public page (published only); absent for an internal article. */
             url?: string;
         };
         /**
          * @description `help.article.published`, `help.article.unpublished`, `help.article.deleted`: a translation
-         *     was published or unpublished, or an article or one of its translations was deleted.
+         *     was published or unpublished, or an article or one of its translations was deleted. A
+         *     published article that becomes internal sends `unpublished` for each published translation,
+         *     and `published` when it becomes public again.
          *     Delivered to callers who hold `help:read` and can see the center's inbox.
          */
         HelpArticleEvent: {
@@ -34453,7 +34812,8 @@ export interface components {
         };
         /**
          * @description `help.article.updated`, on `/v1/realtime` only: a translation's draft was saved, so an
-         *     editor open on an older `version` can say it changed elsewhere. Not stored, no id, never
+         *     editor open on an older `version` can say it changed elsewhere, or the article's visibility
+         *     changed (sent for each translation, with its unchanged `version`). Not stored, no id, never
          *     replayed. Reaches whoever holds `help:read` and sees the center's inbox.
          */
         HelpArticleSignal: {
@@ -34513,6 +34873,11 @@ export interface components {
             default_locale: components["schemas"]["LanguageTag"];
             /** @description The public home page in the served locale. */
             url: string;
+            /**
+             * @description Ask what was missing after No on an article and send it with `POST /client/v1/feedback`
+             *     and `help_article_id`. `false` when the center's `article_comments` is off.
+             */
+            comments: boolean;
             logo_url?: string;
             accent_color?: components["schemas"]["StatusColor"];
         };
@@ -34845,7 +35210,11 @@ export interface components {
             /** @description What the team tells the agent about how to answer. */
             instructions: string;
             model: components["schemas"]["AiModelChoice"];
-            /** @description What a customer reads when the agent hands over to the team; empty for the built-in text. */
+            /**
+             * @description What a customer reads when the agent hands over to the team, in the inbox's default language;
+             *     empty for the built-in text. Customers of a language it is not translated to get the built-in
+             *     text in theirs, where there is one.
+             */
             handover_text: string;
             /** @description `handover_text` by language tag in lower case. */
             handover_translations: {
@@ -34860,6 +35229,8 @@ export interface components {
             /** @description Whether the agent uses the published articles of the inbox's help center. */
             use_help_center: boolean;
             knowledge: components["schemas"]["AiKnowledge"];
+            /** @description What the agent does in each of the inbox's channels. */
+            channels: components["schemas"]["AiChannel"][];
         };
         /**
          * @description What the agent has read. An article counts in one language, the center's default or the first it
@@ -34868,6 +35239,12 @@ export interface components {
         AiKnowledge: {
             /** Format: int32 */
             articles: number;
+            /**
+             * Format: int32
+             * @description Published articles the agent uses and has not read yet. An article without text is not
+             *     counted, as there is nothing to read.
+             */
+            articles_waiting: number;
             /**
              * Format: int32
              * @description All documents, also those that are still waiting to be read.
@@ -34939,6 +35316,11 @@ export interface components {
             /** @description The text as Markdown. Absent in lists. */
             body?: string;
             /**
+             * @description Changes with the title, text, language and audience; send it as `base_version` with an edit.
+             *     Compare it only for equality. Absent in lists.
+             */
+            version?: string;
+            /**
              * Format: int32
              * @description The length of the text.
              */
@@ -34967,6 +35349,8 @@ export interface components {
             audience: components["schemas"]["AiAudience"];
         };
         AiDocumentUpdate: {
+            /** @description The `version` this edit started from; required to change `audience` to `customers`. */
+            base_version?: string;
             title?: string;
             /** @description Markdown. */
             body?: string;
@@ -35035,6 +35419,286 @@ export interface components {
             cost_usd: number;
         };
         /**
+         * @description - `off`: nothing; no text of a customer leaves the server for the agent.
+         *     - `drafts`: a draft for every question that waits; a member sends it.
+         *
+         *     More modes are added over time.
+         * @enum {string}
+         */
+        AiMode: "off" | "drafts";
+        AiChannelInput: {
+            mode: components["schemas"]["AiMode"];
+            /** @description Outside the inbox's business hours; as `mode` when absent. */
+            closed_mode?: components["schemas"]["AiMode"];
+        };
+        AiChannel: {
+            /** Format: uuid */
+            channel_id: string;
+            mode: components["schemas"]["AiMode"];
+            /** @description Outside the inbox's business hours; absent when it is as `mode`. */
+            closed_mode?: components["schemas"]["AiMode"];
+        };
+        AiDraftRequested: {
+            /**
+             * Format: uuid
+             * @description The run's id once it is finished.
+             */
+            run_id: string;
+        };
+        /**
+         * @description - `draft`: a draft for the team.
+         *     - `summary`: the note for the team at a handover; `hand_over` means that there is none.
+         *
+         *     More purposes are added over time.
+         * @enum {string}
+         */
+        AiRunPurpose: "draft" | "summary";
+        /** @enum {string} */
+        AiVerdict: "right" | "wrong";
+        AiRunVerdictInput: {
+            verdict: components["schemas"]["AiVerdict"];
+        };
+        /** @description An article or a document the text names; it has either `article_id` or `document_id`. */
+        AiRunSource: {
+            /** Format: uuid */
+            article_id?: string;
+            /** Format: uuid */
+            document_id?: string;
+            /** @description Its title now; absent when it was deleted or unpublished, and without the scope `help:read`. */
+            title?: string;
+        };
+        AiRun: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            conversation_id: string;
+            /**
+             * Format: uuid
+             * @description The customer's message the run answered, together with those before it.
+             */
+            message_id: string;
+            purpose: components["schemas"]["AiRunPurpose"];
+            /**
+             * Format: uuid
+             * @description The member who asked for it; absent when a customer's message started it.
+             */
+            requested_by_member_id?: string;
+            /** @description Only `answer` and `ask` make a draft. */
+            outcome: components["schemas"]["AiOutcome"];
+            /** @description Only for `hand_over`. */
+            reason?: components["schemas"]["AiHandoverReason"];
+            /** @description The language of the customer. */
+            language: components["schemas"]["LanguageTag"];
+            /**
+             * Format: uuid
+             * @description The draft, or the message it became, or the summary's note; absent when there was none or it was discarded.
+             */
+            reply_message_id?: string;
+            sources: components["schemas"]["AiRunSource"][];
+            /** @description Whether the text rests on something only the team may read, so it needs a look before it is sent. */
+            uses_team_content: boolean;
+            /** @description Whether somebody edited the draft before it was sent. */
+            draft_edited: boolean;
+            /**
+             * @description Whether something the agent was given for this draft was unpublished, deleted or closed to
+             *     customers afterwards. An unedited draft is discarded then; an edited one stays.
+             */
+            source_withdrawn: boolean;
+            /** @description The provider's name of the model that wrote the text; absent when no call was made. */
+            model?: string;
+            /**
+             * Format: int32
+             * @description The version of the agent's built-in rules.
+             */
+            prompt_version: number;
+            /**
+             * Format: int64
+             * @description Without the tokens read from or written to the provider's cache.
+             */
+            input_tokens: number;
+            /** Format: int64 */
+            cache_read_tokens: number;
+            /** Format: int64 */
+            cache_write_tokens: number;
+            /** Format: int64 */
+            output_tokens: number;
+            /**
+             * Format: double
+             * @description The cost of all calls by Yuva's own count; only for owners and admins signed in to the panel.
+             */
+            cost_usd?: number;
+            /**
+             * Format: int64
+             * @description How long the calls took together.
+             */
+            ms: number;
+            verdict?: components["schemas"]["AiVerdict"];
+            /** Format: uuid */
+            verdict_by_member_id?: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        AiRunPage: {
+            items: components["schemas"]["AiRun"][];
+            /** @description Pass as `cursor` for the next page; absent on the last one. */
+            next_cursor?: string;
+        };
+        /**
+         * @description - `answer`: the agent answers or asks back.
+         *     - `hand_over`: it hands over to the team.
+         * @enum {string}
+         */
+        AiQuestionExpect: "answer" | "hand_over";
+        /** @description Needs `question`, `conversation_id` or `run_id`; the last two exclude each other. */
+        AiQuestionCreate: {
+            question?: string;
+            /**
+             * Format: uuid
+             * @description Takes the customer's last message.
+             */
+            conversation_id?: string;
+            /**
+             * Format: uuid
+             * @description A run with the verdict `wrong`; takes the message it answered.
+             */
+            run_id?: string;
+            /** @description The language of the question; the inbox's default when absent. */
+            locale?: components["schemas"]["LanguageTag"];
+            expect: components["schemas"]["AiQuestionExpect"];
+            /** @description Articles of this inbox's help center, of which one should be a source of the answer. Not with `hand_over`. */
+            article_ids?: string[];
+            /** @description Documents of this inbox, of which one should be a source of the answer. Not with `hand_over`. */
+            document_ids?: string[];
+        };
+        AiQuestionUpdate: {
+            question?: string;
+            locale?: components["schemas"]["LanguageTag"];
+            /** @description `hand_over` drops the expected sources. */
+            expect?: components["schemas"]["AiQuestionExpect"];
+            /** @description Replaces the expected articles. */
+            article_ids?: string[];
+            /** @description Replaces the expected documents. */
+            document_ids?: string[];
+            /** @description Whether the text of the last run is right. */
+            verdict?: components["schemas"]["AiVerdict"];
+            /**
+             * Format: date-time
+             * @description The `ran_at` of the last run that `verdict` is about; required with it.
+             */
+            ran_at?: string;
+        };
+        AiQuestion: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            inbox_id: string;
+            question: string;
+            locale: components["schemas"]["LanguageTag"];
+            expect: components["schemas"]["AiQuestionExpect"];
+            /** @description One of them should be named by the answer; empty when any source will do. */
+            expected_sources: components["schemas"]["AiRunSource"][];
+            /**
+             * Format: uuid
+             * @description The customer's message it was made from; absent for a typed one.
+             */
+            message_id?: string;
+            /**
+             * Format: uuid
+             * @description The conversation of that message.
+             */
+            conversation_id?: string;
+            /** @description Whether a run under way has yet to answer it. */
+            waiting: boolean;
+            /** @description Why the newest run did not answer it, so `last` is older; absent when it did. */
+            run_error?: components["schemas"]["AiQuestionRunError"];
+            last?: components["schemas"]["AiQuestionResult"];
+            previous?: components["schemas"]["AiQuestionPrevious"];
+            /** Format: uuid */
+            created_by_member_id?: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        /**
+         * @description - `budget`: the monthly budget did not cover it.
+         *     - `provider`: the provider did not answer.
+         *     - `unavailable`: the agent had no key or no knowledge, or the customer's conversation may not be
+         *       used now, being in the trash or spam or without consent.
+         * @enum {string}
+         */
+        AiQuestionRunError: "budget" | "provider" | "unavailable";
+        AiQuestionResult: {
+            outcome: components["schemas"]["AiOutcome"];
+            /** @description Only for `hand_over`. */
+            reason?: components["schemas"]["AiHandoverReason"];
+            /** @description Whether it handed over exactly when it should. Decided by rule, without a model. */
+            as_expected: boolean;
+            /**
+             * @description Whether the text names one of the expected sources. Decided by rule, without a model; absent
+             *     when no source is expected.
+             */
+            source_as_expected?: boolean;
+            /** @description What the customer would read; absent for `hand_over`. */
+            text?: string;
+            language: components["schemas"]["LanguageTag"];
+            /** @description What the text names. */
+            sources: components["schemas"]["AiRunSource"][];
+            /** @description The provider's name of the model that wrote it; absent when no call was made. */
+            model?: string;
+            /**
+             * Format: double
+             * @description The cost of its calls by Yuva's own count; only for owners and admins signed in to the panel.
+             */
+            cost_usd?: number;
+            verdict?: components["schemas"]["AiVerdict"];
+            /** Format: uuid */
+            verdict_by_member_id?: string;
+            /** Format: date-time */
+            ran_at: string;
+        };
+        /** @description The run before the last one. */
+        AiQuestionPrevious: {
+            outcome: components["schemas"]["AiOutcome"];
+            reason?: components["schemas"]["AiHandoverReason"];
+            as_expected: boolean;
+            text?: string;
+            verdict?: components["schemas"]["AiVerdict"];
+            /** Format: date-time */
+            ran_at: string;
+        };
+        AiQuestionPage: {
+            items: components["schemas"]["AiQuestion"][];
+            /** @description Pass as `cursor` for the next page; absent on the last one. */
+            next_cursor?: string;
+        };
+        AiQuestionRunRequest: {
+            /**
+             * Format: double
+             * @description The `estimated_cost_usd` shown to the member.
+             */
+            confirm_cost_usd: number;
+        };
+        AiQuestionRun: {
+            /**
+             * Format: int32
+             * @description How many questions the inbox has.
+             */
+            questions: number;
+            /**
+             * Format: int32
+             * @description How many of them a run under way has yet to answer.
+             */
+            waiting: number;
+            /** @description The provider's name of the model that writes the texts. */
+            model: string;
+            /**
+             * Format: double
+             * @description What answering all of them is expected to cost, rather too much than too little.
+             */
+            estimated_cost_usd: number;
+        };
+        /**
          * @description - `answer`: an answer with its sources.
          *     - `ask`: a question back to the customer.
          *     - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
@@ -35042,6 +35706,26 @@ export interface components {
          * @enum {string}
          */
         AiOutcome: "answer" | "ask" | "greeting" | "thanks" | "hand_over";
+        ConversationAi: {
+            state: components["schemas"]["AiState"];
+            /** @description `handed_over` only. */
+            reason?: components["schemas"]["AiHandoverReason"];
+            /**
+             * Format: date-time
+             * @description When the state began.
+             */
+            since: string;
+        };
+        /**
+         * @description - `handling`: the agent answers the customer. Nobody is told of the customer's messages.
+         *     - `handed_over`: the agent passed the conversation to the team, which was told.
+         *     - `stopped`: somebody else ended its turn.
+         *
+         *     After `handed_over` and `stopped` the agent does not answer again until the conversation is
+         *     closed.
+         * @enum {string}
+         */
+        AiState: "handling" | "handed_over" | "stopped";
         /**
          * @description - `asked`: the customer asked for a person.
          *     - `not_in_sources`: nothing the agent knows answers it.
@@ -35049,13 +35733,17 @@ export interface components {
          *     - `instructions`: the team's instructions say so.
          *     - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
          *       not usable.
+         *     - `language`: the agent does not answer in this language by itself.
+         *     - `attachment`: the customer sent only files.
+         *     - `limit`: too many messages or answers.
          *     - `provider`: the provider did not answer or refused the key.
          *     - `budget`: the budget ran out on the way.
+         *     - `turned_off`: the agent, or its answering by itself, was turned off.
          *
          *     More reasons are added over time.
          * @enum {string}
          */
-        AiHandoverReason: "asked" | "not_in_sources" | "needs_person" | "instructions" | "unsure" | "provider" | "budget";
+        AiHandoverReason: "asked" | "not_in_sources" | "needs_person" | "instructions" | "unsure" | "language" | "attachment" | "limit" | "provider" | "budget" | "turned_off";
         /**
          * @description - `whole`: everything the agent knows fits in one request, so nothing is searched.
          *     - `search`: the agent searched for passages.
@@ -35478,6 +36166,7 @@ export interface components {
         StatusMonitorToken: string;
         /** @description `1` or `true` reports a failure. */
         StatusHeartbeatFail: "1" | "true" | "0" | "false";
+        AiQuestionId: string;
         AiDocumentId: string;
         HelpCenterId: string;
         RoadmapBoardId: string;
@@ -41254,6 +41943,12 @@ export interface operations {
                 page?: string;
                 /** @description Only conversations opened by replies to this broadcast. */
                 broadcast_id?: string;
+                /**
+                 * @description Only conversations about this help article: started after reading it, or an article
+                 *     comment (`kind=feedback`, `feedback.article`). An article the caller cannot see, or of
+                 *     another workspace, matches nothing.
+                 */
+                help_article_id?: string;
                 /**
                  * @description `outbound` lists only the conversations that answer mail the team sent (see
                  *     `ConversationOrigin`): replies to any broadcast or triggered e-mail, and designed
@@ -53521,6 +54216,8 @@ export interface operations {
                 collection_id?: string;
                 locale?: components["schemas"]["LanguageTag"];
                 state?: "draft" | "published" | "changed" | "missing";
+                /** @description Only public or only internal articles; both when absent. */
+                visibility?: components["schemas"]["HelpVisibility"];
                 q?: string;
                 /** @description The `next_cursor` of the previous page. */
                 cursor?: components["parameters"]["Cursor"];
@@ -54214,6 +54911,8 @@ export interface operations {
                 q: string;
                 locale?: components["schemas"]["LanguageTag"];
                 drafts?: boolean;
+                /** @description Only public or only internal articles; both when absent. */
+                visibility?: components["schemas"]["HelpVisibility"];
                 /** @description 1 to 20; 10 by default. */
                 limit?: number;
             };
@@ -56253,6 +56952,362 @@ export interface operations {
             503: components["responses"]["Problem"];
         };
     };
+    listAiQuestions: {
+        parameters: {
+            query?: {
+                /** @description The `next_cursor` of the previous page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Page size, 1 to 100; 25 by default. */
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiQuestionPage"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    createAiQuestion: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiQuestionCreate"];
+            };
+        };
+        responses: {
+            /** @description The question. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiQuestion"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    getAiQuestionRun: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The estimate. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiQuestionRun"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    runAiQuestions: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiQuestionRunRequest"];
+            };
+        };
+        responses: {
+            /** @description The run is under way. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiQuestionRun"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    setChannelAi: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                channelId: components["parameters"]["ChannelId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiChannelInput"];
+            };
+        };
+        responses: {
+            /** @description What the agent does in the channel. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiChannel"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    requestAiDraft: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                conversationId: components["parameters"]["ConversationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The draft is being written. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiDraftRequested"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    listAiRuns: {
+        parameters: {
+            query?: {
+                /** @description The `next_cursor` of the previous page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Page size, 1 to 100; 25 by default. */
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                conversationId: components["parameters"]["ConversationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of runs. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiRunPage"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    setAiRunVerdict: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                runId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiRunVerdictInput"];
+            };
+        };
+        responses: {
+            /** @description The run. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiRun"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    getAiQuestion: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                questionId: components["parameters"]["AiQuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The question. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiQuestion"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteAiQuestion: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                questionId: components["parameters"]["AiQuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    updateAiQuestion: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                questionId: components["parameters"]["AiQuestionId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiQuestionUpdate"];
+            };
+        };
+        responses: {
+            /** @description The question. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiQuestion"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
     getAiDocument: {
         parameters: {
             query?: never;
@@ -56338,6 +57393,7 @@ export interface operations {
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
         };
     };
     getSlack: {

@@ -109,6 +109,9 @@ func (s *Server) SendClientTranscript(ctx context.Context, req oas.SendClientTra
 	var state oas.ClientTranscriptState
 	ask := func(q *store.Queries, events *eventBatch) error {
 		state = oas.ClientTranscriptSent
+		if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: cp.workspaceID, ContactID: cp.contactID}); err != nil {
+			return err
+		}
 		c, err := clientConversation(ctx, q, cp, req.ConversationId, false)
 		if err != nil {
 			return err
@@ -240,30 +243,36 @@ func (s *Server) QueueConfirmedTranscript(ctx context.Context, a ConfirmedTransc
 	if live, err := s.workspaceLive(ctx, ws); err != nil || !live {
 		return err
 	}
-	confirmed, err := s.st.GetConfirmedEmail(ctx, store.GetConfirmedEmailParams{WorkspaceID: ws, ID: a.ConfirmationID})
-	if store.IsNotFound(err) {
-		return nil
-	}
-	if err != nil {
-		return err
-	}
-	err = s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
+	err := s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
 		id := a.ConversationID
-		c, err := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: ws, ID: id})
+		var c store.Conversation
 		// A merge can take the conversation away while its lock is waited for, the one it went into as well.
-		for store.IsNotFound(err) {
-			to, merged, rerr := mergedInto(ctx, q, ws, id)
-			if rerr != nil || !merged {
-				return rerr
+		for {
+			if err := shareLockConversationContact(ctx, q, ws, id); err != nil {
+				return err
+			}
+			var err error
+			if c, err = q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: ws, ID: id}); err == nil {
+				break
+			}
+			if !store.IsNotFound(err) {
+				return err
+			}
+			to, merged, err := mergedInto(ctx, q, ws, id)
+			if err != nil || !merged {
+				return err
 			}
 			id = to
-			c, err = q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: ws, ID: id})
 		}
-		if err == nil && (c.ContactID != confirmed.ContactID || c.TrashedAt != nil || c.DraftOf != nil) {
+		confirmed, err := q.GetConfirmedEmail(ctx, store.GetConfirmedEmailParams{WorkspaceID: ws, ID: a.ConfirmationID})
+		if store.IsNotFound(err) {
 			return nil
 		}
 		if err != nil {
 			return err
+		}
+		if c.ContactID != confirmed.ContactID || c.TrashedAt != nil || c.DraftOf != nil {
+			return nil
 		}
 		if c.ChannelID != nil {
 			chat, err := q.GetChatChannel(ctx, store.GetChatChannelParams{WorkspaceID: ws, ChannelID: *c.ChannelID})

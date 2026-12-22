@@ -491,7 +491,11 @@ func botAuthor(id *uuid.UUID, name, avatar string) oas.MessageAuthor {
 
 func messageAuthor(m messageRow) oas.MessageAuthor {
 	if m.AuthorType == string(oas.AuthorTypeBot) {
-		return botAuthor(m.AuthorApiKeyID, m.BotName, m.BotAvatarUrl)
+		by := botAuthor(m.AuthorApiKeyID, m.BotName, m.BotAvatarUrl)
+		if m.AuthorAi {
+			by.Ai = new(true)
+		}
+		return by
 	}
 	return oas.MessageAuthor{Type: oas.AuthorType(m.AuthorType), MemberId: m.AuthorMemberID, ContactId: m.AuthorContactID, Via: m.Via}
 }
@@ -508,6 +512,9 @@ func messageBody(m messageRow, atts []store.Attachment) oas.Message {
 		out.SentBy = &by
 	case m.SentByMemberID != nil:
 		out.SentBy = &oas.MessageAuthor{Type: oas.AuthorTypeMember, MemberId: m.SentByMemberID, Via: m.SentVia}
+	}
+	if m.AiDraft {
+		out.AiDraft = new(true)
 	}
 	if m.Direction != nil {
 		d := oas.Direction(*m.Direction)
@@ -822,6 +829,9 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		if err := lockThenTeam(ctx, q, p.workspaceID, in.then); err != nil {
 			return err
 		}
+		if err := holdHelpArticles(ctx, q, p.workspaceID, in.articles); err != nil {
+			return err
+		}
 		c, err := visibleConversation(ctx, q, p, req.ConversationId, true)
 		if err != nil {
 			return err
@@ -975,6 +985,9 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			if c, err = s.clearSnoozeReturned(ctx, q, events, c, now); err != nil {
 				return err
 			}
+			if c, _, err = s.leaveHandling(ctx, q, events, p, c, aiLeaving{}); err != nil {
+				return err
+			}
 		}
 		if err := q.TouchConversation(ctx, store.TouchConversationParams{
 			WorkspaceID: p.workspaceID, ID: c.ID, Now: now, IsMessage: in.kind == string(oas.MessageKindMessage),
@@ -990,6 +1003,14 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			}
 		}
 		events.conversation(realtime.MessageCreated, c, withEmail(messageBody(msg, atts), summary))
+		if in.direction == string(oas.In) {
+			if err := tellOfHeldWith(ctx, q, events, c, msg.ID); err != nil {
+				return err
+			}
+			if err := s.claimAI(ctx, q, events, c, msg, false); err != nil {
+				return err
+			}
+		}
 		if arg.AuthorMemberID != nil {
 			if _, err := s.moveReadCursor(ctx, q, events, p.workspaceID, *arg.AuthorMemberID, c, msg.ID, msg.CreatedAt); err != nil {
 				return err

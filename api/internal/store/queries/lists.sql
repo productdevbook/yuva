@@ -11,6 +11,9 @@ SELECT * FROM mailing_lists WHERE workspace_id = $1 AND id = $2;
 -- name: LockMailingList :one
 SELECT * FROM mailing_lists WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
 
+-- name: ShareMailingList :one
+SELECT * FROM mailing_lists WHERE workspace_id = $1 AND id = $2 FOR SHARE;
+
 -- name: UpdateMailingList :one
 UPDATE mailing_lists SET name = @name, description = @description, double_opt_in = @double_opt_in, public = @public,
     commercial = @commercial, welcome = @welcome, channel_id = sqlc.narg(channel_id), archived_at = sqlc.narg(archived_at),

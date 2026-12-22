@@ -210,6 +210,26 @@ inbox's time zone are already counted, so show it in the visitor's own time zone
 opening comes within two years, and from older servers: then only say that nobody is there. Nothing is sent when the hours
 begin or end, so read the settings again at `opens_at`.
 
+### Transcripts and split conversations
+
+While `inbox.chat.transcript` is `true`, the visitor may have a copy of a conversation [mailed to them](widget.md#transcripts):
+
+```ts
+const { state } = await yuva.sendTranscript(conversationId, "ada@example.com");
+```
+
+Without an address it goes to the contact's verified one. `sent`: it is on its way. `confirm_email`: it goes out once the
+visitor opens the confirmation link; call `refresh()` and read the contact's `email_confirmation` to see
+[whether a link went out](#the-visitors-name-and-e-mail-address). It throws an `ApiError` with `409 no_contact_address` (ask
+for an address), `409 suppressed` (mail to the verified address bounced or was reported as spam), `409 transcript_empty`,
+`409 no_email_channel`, `403 forbidden` (transcripts are off) or `429 rate_limited` (3 a day for a conversation, 5 for a
+contact).
+
+When a member splits a conversation, some of its messages move to a new one. The new one arrives as `conversation.created`,
+and the `conversation.updated` frame of the original carries a new `split_at`. When it differs from the `split_at` you know,
+load that conversation and its messages again: the moved ones are no longer in it. `useConversations()`, `useMessages()` and
+the widget do this themselves.
+
 ### Answering a proactive message
 
 `chat.proactive_messages` of the inbox settings (`GET /client/v1/channels/{key}`, the session and the `inbox.updated`
@@ -228,6 +248,12 @@ When the visitor answers, send the id with the new conversation (JSON or multipa
 
 ```json
 {"body": "Is there a discount for schools?", "proactive_message_id": "018f…"}
+```
+
+With the client that is:
+
+```ts
+await yuva.startConversation({ body: "Is there a discount for schools?", proactive_message_id: "018f…" });
 ```
 
 The conversation then starts with the text the visitor answered as a `system` message (`direction: "out"`), followed by

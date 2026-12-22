@@ -47,6 +47,9 @@ func (c *client) openaiModels(ctx context.Context, cred Cred) (map[string]bool, 
 }
 
 func (c *client) openaiComplete(ctx context.Context, cred Cred, model Model, req Request, schema answerSchema) (Result, error) {
+	if req.Think {
+		return Result{}, errors.New("ai: only Claude's Economy can be asked to think")
+	}
 	params := responses.ResponseNewParams{
 		Model:           shared.ResponsesModel(model.ID),
 		MaxOutputTokens: openai.Int(req.MaxOutput),

@@ -45,7 +45,7 @@ func (q *Queries) CallerDraftInConversation(ctx context.Context, arg CallerDraft
 const clearConversationSubject = `-- name: ClearConversationSubject :one
 UPDATE conversations SET subject = '', updated_at = $1::timestamptz
 WHERE workspace_id = $2 AND id = $3
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id, ai_message_id, ai_consent_at, ai_state, ai_reason, ai_since, ai_deadline, ai_held
 `
 
 type ClearConversationSubjectParams struct {
@@ -119,6 +119,13 @@ func (q *Queries) ClearConversationSubject(ctx context.Context, arg ClearConvers
 		&i.SplitFromID,
 		&i.SplitAt,
 		&i.ProactiveMessageID,
+		&i.AiMessageID,
+		&i.AiConsentAt,
+		&i.AiState,
+		&i.AiReason,
+		&i.AiSince,
+		&i.AiDeadline,
+		&i.AiHeld,
 	)
 	return i, err
 }
@@ -142,7 +149,7 @@ func (q *Queries) ClearEmailSubjects(ctx context.Context, arg ClearEmailSubjects
 const clearFeedbackText = `-- name: ClearFeedbackText :one
 UPDATE conversations SET feedback = feedback || '{"text": "", "attachment_count": 0}'::jsonb, updated_at = $1::timestamptz
 WHERE workspace_id = $2 AND id = $3 AND kind = 'feedback'
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id, ai_message_id, ai_consent_at, ai_state, ai_reason, ai_since, ai_deadline, ai_held
 `
 
 type ClearFeedbackTextParams struct {
@@ -216,6 +223,13 @@ func (q *Queries) ClearFeedbackText(ctx context.Context, arg ClearFeedbackTextPa
 		&i.SplitFromID,
 		&i.SplitAt,
 		&i.ProactiveMessageID,
+		&i.AiMessageID,
+		&i.AiConsentAt,
+		&i.AiState,
+		&i.AiReason,
+		&i.AiSince,
+		&i.AiDeadline,
+		&i.AiHeld,
 	)
 	return i, err
 }
@@ -292,6 +306,7 @@ WHERE m.workspace_id = $1 AND m.draft AND c.trashed_at IS NULL
   AND ($8::bool IS NULL OR (m.scheduled_at IS NOT NULL) = $8::bool)
   AND ($9::text IS NULL
        OR ($9::text = 'bot' AND m.author_type = 'bot')
+       OR ($9::text = 'ai' AND m.author_ai)
        OR ($9::text = 'assistant' AND m.author_type = 'member' AND m.via IS NOT NULL)
        OR ($9::text = 'member' AND m.author_type = 'member' AND m.via IS NULL))
 `
@@ -447,7 +462,7 @@ WITH m AS (
     INSERT INTO messages (id, workspace_id, conversation_id, kind, direction, author_type, author_member_id,
                           author_contact_id, author_api_key_id, body, html, client_id, event, created_at, draft,
                           delivery_state, delivery_updated_at, via, mentions, help_cards, rule, forward,
-                          signature_html, signature_text, on_behalf_of_member_id, email_design_id, email_design_locale, format, draft_to)
+                          signature_html, signature_text, on_behalf_of_member_id, email_design_id, email_design_locale, format, draft_to, author_ai)
     VALUES ($1, $2, $3, $4, $5, $6, $7,
             $8, $9, $10, $11, $12, $13, $14, $15,
             $16,
@@ -455,9 +470,9 @@ WITH m AS (
             $17, coalesce($18::uuid[], '{}'), $19::jsonb, $20::jsonb,
             $21::jsonb, $22, $23, $24,
             $25::uuid, $26::text,
-            coalesce($27::text, 'text'), $28::text)
+            coalesce($27::text, 'text'), $28::text, $29::boolean)
     ON CONFLICT (workspace_id, conversation_id, client_id) DO NOTHING
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified),
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft),
 seen AS (
     UPDATE contacts SET last_active_at = greatest(coalesce(contacts.last_active_at, m.created_at), m.created_at)
     FROM m WHERE contacts.workspace_id = m.workspace_id AND contacts.id = m.author_contact_id)
@@ -465,9 +480,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -503,6 +518,7 @@ type CreateMessageParams struct {
 	EmailDesignLocale  *string
 	Format             *string
 	DraftTo            *string
+	AuthorAi           bool
 }
 
 type CreateMessageRow struct {
@@ -547,6 +563,8 @@ type CreateMessageRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -583,6 +601,7 @@ func (q *Queries) CreateMessage(ctx context.Context, arg CreateMessageParams) (C
 		arg.EmailDesignLocale,
 		arg.Format,
 		arg.DraftTo,
+		arg.AuthorAi,
 	)
 	var i CreateMessageRow
 	err := row.Scan(
@@ -627,6 +646,8 @@ func (q *Queries) CreateMessage(ctx context.Context, arg CreateMessageParams) (C
 		&i.EmailDesignLocale,
 		&i.Format,
 		&i.DraftTo,
+		&i.AuthorAi,
+		&i.AiDraft,
 		&i.EmailDesignName,
 		&i.BotName,
 		&i.BotAvatarUrl,
@@ -868,9 +889,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -925,6 +946,8 @@ type GetMessageRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -976,6 +999,8 @@ func (q *Queries) GetMessage(ctx context.Context, arg GetMessageParams) (GetMess
 		&i.EmailDesignLocale,
 		&i.Format,
 		&i.DraftTo,
+		&i.AuthorAi,
+		&i.AiDraft,
 		&i.EmailDesignName,
 		&i.BotName,
 		&i.BotAvatarUrl,
@@ -989,9 +1014,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -1049,6 +1074,8 @@ type GetMessageByClientIDRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -1105,6 +1132,8 @@ func (q *Queries) GetMessageByClientID(ctx context.Context, arg GetMessageByClie
 		&i.EmailDesignLocale,
 		&i.Format,
 		&i.DraftTo,
+		&i.AuthorAi,
+		&i.AiDraft,
 		&i.EmailDesignName,
 		&i.BotName,
 		&i.BotAvatarUrl,
@@ -1342,9 +1371,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM messages m
 JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
@@ -1362,6 +1391,7 @@ WHERE m.workspace_id = $1 AND m.draft AND c.trashed_at IS NULL
   AND ($8::bool IS NULL OR (m.scheduled_at IS NOT NULL) = $8::bool)
   AND ($9::text IS NULL
        OR ($9::text = 'bot' AND m.author_type = 'bot')
+       OR ($9::text = 'ai' AND m.author_ai)
        OR ($9::text = 'assistant' AND m.author_type = 'member' AND m.via IS NOT NULL)
        OR ($9::text = 'member' AND m.author_type = 'member' AND m.via IS NULL))
   AND ($10::timestamptz IS NULL
@@ -1427,6 +1457,8 @@ type ListDraftsRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -1497,6 +1529,8 @@ func (q *Queries) ListDrafts(ctx context.Context, arg ListDraftsParams) ([]ListD
 			&i.EmailDesignLocale,
 			&i.Format,
 			&i.DraftTo,
+			&i.AuthorAi,
+			&i.AiDraft,
 			&i.EmailDesignName,
 			&i.BotName,
 			&i.BotAvatarUrl,
@@ -1705,9 +1739,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -1771,6 +1805,8 @@ type ListMessagesRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -1835,6 +1871,8 @@ func (q *Queries) ListMessages(ctx context.Context, arg ListMessagesParams) ([]L
 			&i.EmailDesignLocale,
 			&i.Format,
 			&i.DraftTo,
+			&i.AuthorAi,
+			&i.AiDraft,
 			&i.EmailDesignName,
 			&i.BotName,
 			&i.BotAvatarUrl,
@@ -1855,9 +1893,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -1921,6 +1959,8 @@ type ListMessagesDescRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -1985,6 +2025,8 @@ func (q *Queries) ListMessagesDesc(ctx context.Context, arg ListMessagesDescPara
 			&i.EmailDesignLocale,
 			&i.Format,
 			&i.DraftTo,
+			&i.AuthorAi,
+			&i.AiDraft,
 			&i.EmailDesignName,
 			&i.BotName,
 			&i.BotAvatarUrl,
@@ -2191,14 +2233,14 @@ WITH m AS (
         delivery_error = CASE WHEN delivery_state = 'queued' THEN 'removed before it was sent' ELSE delivery_error END,
         delivery_updated_at = CASE WHEN delivery_state = 'queued' THEN $1::timestamptz ELSE delivery_updated_at END
     WHERE messages.workspace_id = $4 AND messages.id = $5 AND messages.redacted_at IS NULL
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -2255,6 +2297,8 @@ type RedactMessageRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -2312,6 +2356,8 @@ func (q *Queries) RedactMessage(ctx context.Context, arg RedactMessageParams) (R
 		&i.EmailDesignLocale,
 		&i.Format,
 		&i.DraftTo,
+		&i.AuthorAi,
+		&i.AiDraft,
 		&i.EmailDesignName,
 		&i.BotName,
 		&i.BotAvatarUrl,
@@ -2357,14 +2403,14 @@ const rescheduleDraft = `-- name: RescheduleDraft :one
 WITH m AS (
     UPDATE messages SET scheduled_at = $1::timestamptz, scheduled_by = $2::uuid, send_error = NULL
     WHERE messages.workspace_id = $3 AND messages.id = $4 AND draft
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -2420,6 +2466,8 @@ type RescheduleDraftRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -2476,6 +2524,8 @@ func (q *Queries) RescheduleDraft(ctx context.Context, arg RescheduleDraftParams
 		&i.EmailDesignLocale,
 		&i.Format,
 		&i.DraftTo,
+		&i.AuthorAi,
+		&i.AiDraft,
 		&i.EmailDesignName,
 		&i.BotName,
 		&i.BotAvatarUrl,
@@ -2492,14 +2542,14 @@ WITH m AS (
         draft_to = coalesce($6::text, draft_to),
         send_error = NULL
     WHERE messages.workspace_id = $7 AND messages.id = $8 AND draft
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -2559,6 +2609,8 @@ type ScheduleDraftRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -2619,6 +2671,8 @@ func (q *Queries) ScheduleDraft(ctx context.Context, arg ScheduleDraftParams) (S
 		&i.EmailDesignLocale,
 		&i.Format,
 		&i.DraftTo,
+		&i.AuthorAi,
+		&i.AiDraft,
 		&i.EmailDesignName,
 		&i.BotName,
 		&i.BotAvatarUrl,
@@ -2669,16 +2723,23 @@ WITH m AS (
         delivery_state = $5,
         delivery_updated_at = CASE WHEN $5::text IS NULL THEN NULL ELSE $1::timestamptz END,
         scheduled_at = NULL, scheduled_by = NULL, scheduled_cc = NULL, scheduled_bcc = NULL, scheduled_from = NULL, send_error = NULL,
-        draft_from = NULL, draft_to = NULL
-    WHERE messages.workspace_id = $6 AND messages.id = $7 AND draft
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified)
+        draft_from = NULL, draft_to = NULL,
+        author_type = CASE WHEN NOT author_ai THEN author_type WHEN $3::uuid IS NULL THEN 'member' ELSE 'bot' END,
+        author_member_id = CASE WHEN author_ai THEN $2::uuid ELSE author_member_id END,
+        author_api_key_id = CASE WHEN author_ai THEN $3::uuid ELSE author_api_key_id END,
+        via = CASE WHEN author_ai THEN $4::text ELSE via END,
+        signature_html = CASE WHEN author_ai THEN $6::text ELSE signature_html END,
+        signature_text = CASE WHEN author_ai THEN $7::text ELSE signature_text END,
+        ai_draft = author_ai, author_ai = false
+    WHERE messages.workspace_id = $8 AND messages.id = $9 AND draft
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -2691,6 +2752,8 @@ type SendDraftParams struct {
 	SentByApiKeyID *uuid.UUID
 	SentVia        *string
 	DeliveryState  *string
+	SignatureHtml  *string
+	SignatureText  *string
 	WorkspaceID    uuid.UUID
 	ID             uuid.UUID
 }
@@ -2737,6 +2800,8 @@ type SendDraftRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -2750,6 +2815,8 @@ func (q *Queries) SendDraft(ctx context.Context, arg SendDraftParams) (SendDraft
 		arg.SentByApiKeyID,
 		arg.SentVia,
 		arg.DeliveryState,
+		arg.SignatureHtml,
+		arg.SignatureText,
 		arg.WorkspaceID,
 		arg.ID,
 	)
@@ -2796,6 +2863,8 @@ func (q *Queries) SendDraft(ctx context.Context, arg SendDraftParams) (SendDraft
 		&i.EmailDesignLocale,
 		&i.Format,
 		&i.DraftTo,
+		&i.AuthorAi,
+		&i.AiDraft,
 		&i.EmailDesignName,
 		&i.BotName,
 		&i.BotAvatarUrl,
@@ -2863,14 +2932,14 @@ const setMessageDelivery = `-- name: SetMessageDelivery :one
 WITH m AS (
     UPDATE messages SET delivery_state = $1::text, delivery_error = $2, delivery_updated_at = $3::timestamptz
     WHERE messages.workspace_id = $4 AND messages.id = $5
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -2927,6 +2996,8 @@ type SetMessageDeliveryRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -2984,6 +3055,8 @@ func (q *Queries) SetMessageDelivery(ctx context.Context, arg SetMessageDelivery
 		&i.EmailDesignLocale,
 		&i.Format,
 		&i.DraftTo,
+		&i.AuthorAi,
+		&i.AiDraft,
 		&i.EmailDesignName,
 		&i.BotName,
 		&i.BotAvatarUrl,
@@ -3034,14 +3107,14 @@ WITH m AS (
     UPDATE messages SET scheduled_at = NULL, scheduled_by = NULL, scheduled_cc = NULL, scheduled_bcc = NULL, scheduled_from = NULL,
         send_error = $1::jsonb
     WHERE messages.workspace_id = $2 AND messages.id = $3 AND draft
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -3096,6 +3169,8 @@ type UnscheduleDraftRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -3147,6 +3222,8 @@ func (q *Queries) UnscheduleDraft(ctx context.Context, arg UnscheduleDraftParams
 		&i.EmailDesignLocale,
 		&i.Format,
 		&i.DraftTo,
+		&i.AuthorAi,
+		&i.AiDraft,
 		&i.EmailDesignName,
 		&i.BotName,
 		&i.BotAvatarUrl,
@@ -3199,14 +3276,14 @@ const updateDraft = `-- name: UpdateDraft :one
 WITH m AS (
     UPDATE messages SET body = $1, html = $2, format = $3
     WHERE messages.workspace_id = $4 AND messages.id = $5 AND draft
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -3263,6 +3340,8 @@ type UpdateDraftRow struct {
 	EmailDesignLocale  *string
 	Format             string
 	DraftTo            *string
+	AuthorAi           bool
+	AiDraft            bool
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -3320,6 +3399,8 @@ func (q *Queries) UpdateDraft(ctx context.Context, arg UpdateDraftParams) (Updat
 		&i.EmailDesignLocale,
 		&i.Format,
 		&i.DraftTo,
+		&i.AuthorAi,
+		&i.AiDraft,
 		&i.EmailDesignName,
 		&i.BotName,
 		&i.BotAvatarUrl,

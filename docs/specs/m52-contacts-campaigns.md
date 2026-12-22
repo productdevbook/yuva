@@ -195,13 +195,16 @@ Tags: [New], [Change] (with the reason), [Exists].
     `unknown_tags` counts different names, not rows, at most 10,000, at validation and again with the last rows, so tags
     created in between count. A contact gets tags in the cell's order until it has 20; the rest are left out and the row is
     not refused. The panel offers the column as "People tags" and keeps a rule's tag actions when the rule is
-    edited; the unknown count and the picker come with Y-346 and Y-349.
-- [New] Panel: tag chips on the person page and conversation "Person" section with an add/remove picker; People
+    edited; the rule builder picks them (#349).
+- [Exists] Panel: tag chips on the person page and conversation "Person" section with an add/remove picker; People
   selection bar "Add tag" and "Remove tag" (result toast "N changed, M failed"); a Tags group in the People
   filter and a column in the table; Settings › People tags (list, create, rename, colour, delete with a confirmation
   saying that views drop the tag and that audiences and rules naming it stop working); owners and admins only.
   The contact and list import screens offer "Tags" in the column mapping and show the unknown tag count. States: no tags yet (with
   "New tag" for those who may), loading, error.
+  - As built (#346): the panel says "People tags" throughout, as labels are tags too in many languages. The `$` key opens the picker on
+    the person page and in a conversation. The filter asks for everyone with all picked tags, at most 10, as `tag_id` does. "Remove tag"
+    offers only tags somebody selected carries, and both skip people who need no change.
 
 ## 6. Audiences by date, activity, clicks and tags
 
@@ -255,10 +258,16 @@ Tags: [New], [Change] (with the reason), [Exists].
   - As built: agents get `403 forbidden` for reading too, though they read the broadcasts of their inboxes. Names are unique
     ignoring case. The list has no pages. A list, tag or broadcast deleted later stays in the saved audience, and a
     broadcast refuses the copy until it is taken out; renaming does not check the audience again.
-- [New] Panel, audience fields: condition ops for dates with a date or "days" input; "Activity" rows (First seen,
+- [Exists] Panel, audience fields: condition ops for dates with a date or "days" input; "Activity" rows (First seen,
   Last active, Clicked a broadcast, Tag) with pickers; the broadcast picker lists sent broadcasts of the inbox
   with click tracking (empty state says why none); "Use a saved audience" and "Save this audience"; the review
   and draft show the rule problem with a link to the row. Automation builder gets the two tag actions.
+  - As built (#349): the rows are under "Activity rules", and the tag row says "People tags". The broadcast picker also
+    leaves out broadcasts finished more than 400 days ago. While a condition or rule is incomplete, reviewing,
+    signing off, resuming and saving the audience are blocked with the reason. A saved audience with lists cannot be used in
+    an e-mail that goes to no list. Copying a saved audience drops
+    lists that were deleted; a deleted tag or broadcast shows on its row. The tag actions are not offered in the filter of a
+    personal mailbox.
 
 ## 7. Duplicate a broadcast
 
@@ -330,10 +339,14 @@ Tags: [New], [Change] (with the reason), [Exists].
   `first_reply_median_seconds`; 168 rows. MCP `get_busiest_hours`. Not audited (as report exports).
   - As built: the file is `report-hours-<from>-<to>.csv`. The MCP tool takes the filters `get_report` takes, so no
     `product_inbox_id`.
-- [New] Panel, Reports › Support: card "When conversations arrive" under the charts, the page's period and
+- [Exists] Panel, Reports › Support: card "When conversations arrive" under the charts, the page's period and
   filters: 7 rows (starting at the report week start) by 24 hour columns, switch Conversations / First reply,
   one colour ramp with a legend, each cell's value as tooltip and accessible label, horizontal scroll on phones,
   "Download CSV". States: loading skeleton, "No conversations in this period", error.
+  - As built: First reply without a measured reply while conversations were opened says "Nothing was measured in this
+    period.". A First reply cell also names the conversations behind its median. The grid is one tab stop with arrow
+    keys, and the footer repeats the picked cell's value, since a phone has no tooltip. A period without any activity
+    keeps the page's own empty state instead of the card.
 
 ## 10. Jobs, events, retention in one place
 

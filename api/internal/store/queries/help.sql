@@ -1,8 +1,8 @@
 -- name: CreateHelpCenter :one
 INSERT INTO help_centers (id, workspace_id, inbox_id, name, description, slug, default_locale, locales, logo_url, accent_color, site_url,
-    chat_channel_id, analytics_property_id, agents_may_publish, published, changed_at, created_at, updated_at)
+    chat_channel_id, analytics_property_id, agents_may_publish, article_comments, published, changed_at, created_at, updated_at)
 VALUES (@id, @workspace_id, @inbox_id, @name, @description, @slug, @default_locale, @locales::text[], sqlc.narg(logo_url), sqlc.narg(accent_color),
-    sqlc.narg(site_url), sqlc.narg(chat_channel_id), sqlc.narg(analytics_property_id), @agents_may_publish, @published, @now, @now, @now)
+    sqlc.narg(site_url), sqlc.narg(chat_channel_id), sqlc.narg(analytics_property_id), @agents_may_publish, @article_comments, @published, @now, @now, @now)
 RETURNING *;
 
 -- name: GetHelpCenter :one
@@ -27,7 +27,7 @@ ORDER BY c.created_at, c.id;
 UPDATE help_centers SET name = @name, description = @description, slug = @slug, default_locale = @default_locale, locales = @locales::text[],
     logo_url = sqlc.narg(logo_url), accent_color = sqlc.narg(accent_color), site_url = sqlc.narg(site_url),
     chat_channel_id = sqlc.narg(chat_channel_id), analytics_property_id = sqlc.narg(analytics_property_id),
-    agents_may_publish = @agents_may_publish, published = @published,
+    agents_may_publish = @agents_may_publish, article_comments = @article_comments, published = @published,
     changed_at = greatest(changed_at + interval '1 microsecond', @now::timestamptz), updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
@@ -145,8 +145,8 @@ WHERE workspace_id = @workspace_id AND collection_id = @collection_id AND locale
 SELECT count(*)::int FROM help_collection_translations WHERE workspace_id = @workspace_id AND collection_id = @collection_id;
 
 -- name: CreateHelpArticle :one
-INSERT INTO help_articles (id, workspace_id, center_id, collection_id, number, position, paths, created_by_member_id, created_by_api_key_id, created_at, updated_at)
-VALUES (@id, @workspace_id, @center_id, sqlc.narg(collection_id), @number, @position, @paths::text[], sqlc.narg(member_id), sqlc.narg(api_key_id), @now, @now)
+INSERT INTO help_articles (id, workspace_id, center_id, collection_id, number, position, paths, visibility, created_by_member_id, created_by_api_key_id, created_at, updated_at)
+VALUES (@id, @workspace_id, @center_id, sqlc.narg(collection_id), @number, @position, @paths::text[], @visibility, sqlc.narg(member_id), sqlc.narg(api_key_id), @now, @now)
 RETURNING *;
 
 -- name: GetHelpArticle :one
@@ -156,7 +156,7 @@ SELECT * FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @
 SELECT * FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @center_id AND id = @id FOR UPDATE;
 
 -- name: UpdateHelpArticle :one
-UPDATE help_articles SET collection_id = sqlc.narg(collection_id), position = @position, paths = @paths::text[], updated_at = @now
+UPDATE help_articles SET collection_id = sqlc.narg(collection_id), position = @position, paths = @paths::text[], visibility = @visibility, updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
@@ -170,6 +170,7 @@ DELETE FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @ce
 SELECT a.* FROM help_articles a
 WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id
   AND (sqlc.narg(collection_id)::uuid IS NULL OR a.collection_id = sqlc.narg(collection_id)::uuid)
+  AND (sqlc.narg(visibility)::text IS NULL OR a.visibility = sqlc.narg(visibility)::text)
   AND (sqlc.narg(state)::text IS NULL OR CASE sqlc.narg(state)::text
       WHEN 'missing' THEN NOT EXISTS (
           SELECT 1 FROM help_article_translations t
@@ -290,7 +291,8 @@ SELECT id, token FROM email_images WHERE workspace_id = @workspace_id AND token 
 -- name: CountHelpPublishedInLocale :one
 SELECT count(*)::int FROM help_article_translations t
 JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id
-WHERE t.workspace_id = @workspace_id AND a.center_id = @center_id AND t.locale = @locale AND t.published_at IS NOT NULL;
+WHERE t.workspace_id = @workspace_id AND a.center_id = @center_id AND t.locale = @locale AND t.published_at IS NOT NULL
+  AND (sqlc.narg(visibility)::text IS NULL OR a.visibility = sqlc.narg(visibility)::text);
 
 -- name: SearchHelpPublished :many
 WITH q AS (
@@ -299,7 +301,7 @@ WITH q AS (
         ELSE to_tsquery(CAST(@config::text AS regconfig), array_to_string(@heads::text[], ' & ')) && l.q END AS query
     FROM (SELECT to_tsquery(CAST(@config::text AS regconfig), @last::text || ':*') || to_tsquery('simple', @last::text || ':*') AS q) l
 )
-SELECT t.article_id, a.number, a.collection_id, t.locale, t.published_title::text AS title, t.published_excerpt::text AS excerpt,
+SELECT t.article_id, a.number, a.collection_id, a.visibility, t.locale, t.published_title::text AS title, t.published_excerpt::text AS excerpt,
     t.published_slug::text AS slug, t.has_unpublished_changes,
     (ts_rank_cd(t.search, q.query, 32)
         + CASE WHEN starts_with(lower(translate(t.published_title, 'İı', 'ii')), @prefix::text) THEN 1 ELSE 0 END)::float8 AS rank,
@@ -310,6 +312,7 @@ JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id
 CROSS JOIN q
 WHERE t.workspace_id = @workspace_id AND a.center_id = @center_id AND t.locale = @locale
   AND t.published_at IS NOT NULL AND t.search @@ q.query
+  AND (sqlc.narg(visibility)::text IS NULL OR a.visibility = sqlc.narg(visibility)::text)
 ORDER BY rank DESC, views DESC, a.number
 LIMIT @lim;
 
@@ -320,7 +323,7 @@ WITH q AS (
         ELSE to_tsquery(CAST(@config::text AS regconfig), array_to_string(@heads::text[], ' & ')) && l.q END AS query
     FROM (SELECT to_tsquery(CAST(@config::text AS regconfig), @last::text || ':*') || to_tsquery('simple', @last::text || ':*') AS q) l
 )
-SELECT t.article_id, a.number, a.collection_id, t.locale, t.title, left(t.body, 1000)::text AS body_start, t.slug, t.published_slug, t.published_at, t.has_unpublished_changes,
+SELECT t.article_id, a.number, a.collection_id, a.visibility, t.locale, t.title, left(t.body, 1000)::text AS body_start, t.slug, t.published_slug, t.published_at, t.has_unpublished_changes,
     (ts_rank_cd(v.doc, q.query, 32)
         + CASE WHEN starts_with(lower(translate(t.title, 'İı', 'ii')), @prefix::text) THEN 1 ELSE 0 END)::float8 AS rank
 FROM help_article_translations t
@@ -334,6 +337,7 @@ CROSS JOIN LATERAL (SELECT
     setweight(to_tsvector(t.search_config::regconfig, translate(t.body, 'İı', 'ii')), 'C') ||
     setweight(to_tsvector('simple', translate(t.body, 'İı', 'ii')), 'C') AS doc) v
 WHERE t.workspace_id = @workspace_id AND a.center_id = @center_id AND t.locale = @locale AND v.doc @@ q.query
+  AND (sqlc.narg(visibility)::text IS NULL OR a.visibility = sqlc.narg(visibility)::text)
 ORDER BY rank DESC, a.number
 LIMIT @lim;
 
@@ -382,6 +386,14 @@ JOIN help_articles a ON a.workspace_id = d.workspace_id AND a.id = d.article_id
 WHERE d.workspace_id = @workspace_id AND d.center_id = @center_id AND d.day >= @since::date
 GROUP BY d.article_id, a.number;
 
+-- name: HelpReportComments :many
+SELECT a.id AS article_id, count(*)::bigint AS comments
+FROM help_articles a
+JOIN conversations c ON c.workspace_id = a.workspace_id AND c.help_article_id = a.id
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND c.created_at >= @since::date
+  AND c.kind = 'feedback' AND c.feedback->>'rating' = 'down' AND NOT c.spam AND c.trashed_at IS NULL
+GROUP BY a.id;
+
 -- name: HelpReportSearchTotals :one
 SELECT coalesce(sum(searches), 0)::bigint AS searches, coalesce(sum(no_results), 0)::bigint AS no_results, coalesce(sum(clicks), 0)::bigint AS clicks
 FROM help_search_daily
@@ -409,7 +421,7 @@ WHERE f.slug = @slug;
 SELECT c.id, c.parent_id, c.number, c.icon, c.position, t.locale, t.name, t.description, t.slug,
     (SELECT count(*) FROM help_articles a
         JOIN help_article_translations pt ON pt.workspace_id = a.workspace_id AND pt.article_id = a.id
-        WHERE a.workspace_id = c.workspace_id AND a.collection_id = c.id AND pt.locale = t.locale AND pt.published_at IS NOT NULL)::int AS article_count
+        WHERE a.workspace_id = c.workspace_id AND a.collection_id = c.id AND pt.locale = t.locale AND pt.published_at IS NOT NULL AND a.visibility = 'public')::int AS article_count
 FROM help_collections c
 JOIN help_collection_translations t ON t.workspace_id = c.workspace_id AND t.collection_id = c.id AND t.locale = @locale
 WHERE c.workspace_id = @workspace_id AND c.center_id = @center_id
@@ -420,7 +432,7 @@ SELECT a.id, a.number, a.collection_id, a.position, t.locale, t.published_title:
     t.published_excerpt::text AS excerpt, t.published_at::timestamptz AS published_at
 FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.locale = @locale AND t.published_at IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public'
   AND (sqlc.narg(collection_id)::uuid IS NULL OR a.collection_id = sqlc.narg(collection_id)::uuid)
 ORDER BY a.position, a.number;
 
@@ -429,25 +441,26 @@ SELECT a.id, a.number, a.collection_id, a.position, t.locale, t.published_title:
     t.published_excerpt::text AS excerpt, t.published_html::text AS html, t.published_at::timestamptz AS published_at
 FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.locale = @locale AND t.published_at IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.id = @id;
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public' AND a.id = @id;
 
 -- name: GetPublicHelpArticleByNumber :one
 SELECT a.id, a.number, a.collection_id, a.position, t.locale, t.published_title::text AS title, t.published_slug::text AS slug,
     t.published_excerpt::text AS excerpt, t.published_html::text AS html, t.published_at::timestamptz AS published_at
 FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.locale = @locale AND t.published_at IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.number = @number;
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public' AND a.number = @number;
 
 -- name: ListHelpArticleLocales :many
 SELECT t.locale, t.published_slug::text AS slug FROM help_article_translations t
-WHERE t.workspace_id = @workspace_id AND t.article_id = @article_id AND t.published_at IS NOT NULL
+JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id
+WHERE t.workspace_id = @workspace_id AND t.article_id = @article_id AND t.published_at IS NOT NULL AND a.visibility = 'public'
 ORDER BY t.locale;
 
 -- name: ListHelpSitemapArticles :many
 SELECT a.number, t.locale, t.published_slug::text AS slug, t.published_at::timestamptz AS published_at
 FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public'
 ORDER BY a.number, t.locale;
 
 -- name: ListPopularHelpArticles :many
@@ -457,7 +470,7 @@ FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.locale = @locale AND t.published_at IS NOT NULL
 JOIN LATERAL (SELECT sum(d.views) AS views FROM help_article_daily d
     WHERE d.workspace_id = a.workspace_id AND d.article_id = a.id AND d.day >= @since::date) v ON v.views > 0
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public'
 ORDER BY v.views DESC, a.number
 LIMIT @lim;
 
@@ -466,7 +479,7 @@ SELECT a.id, a.number, a.collection_id, a.paths, t.locale, t.published_title::te
     t.published_excerpt::text AS excerpt
 FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.locale = @locale AND t.published_at IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND cardinality(a.paths) > 0
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public' AND cardinality(a.paths) > 0
 ORDER BY a.position, a.number;
 
 -- name: ListRelatedHelpArticles :many
@@ -474,7 +487,7 @@ SELECT a.id, a.number, a.collection_id, t.locale, t.published_title::text AS tit
     t.published_excerpt::text AS excerpt
 FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.locale = @locale AND t.published_at IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.id <> @id AND a.collection_id = @collection_id
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public' AND a.id <> @id AND a.collection_id = @collection_id
 ORDER BY a.position, a.number
 LIMIT @lim;
 
@@ -482,17 +495,40 @@ LIMIT @lim;
 SELECT a.id, a.number, t.locale, t.published_title::text AS title, t.published_slug::text AS slug, t.published_excerpt::text AS excerpt
 FROM help_articles a
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.id = ANY (@article_ids::uuid[]);
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.visibility = 'public' AND a.id = ANY (@article_ids::uuid[]);
+
+-- name: KeepInboxesOfHelpArticles :exec
+SELECT 1 FROM inboxes i
+WHERE i.workspace_id = @workspace_id AND i.id IN (
+    SELECT c.inbox_id FROM help_centers c
+    JOIN help_articles a ON a.workspace_id = c.workspace_id AND a.center_id = c.id
+    WHERE a.workspace_id = @workspace_id AND a.id = ANY (@article_ids::uuid[]))
+ORDER BY i.id FOR KEY SHARE;
+
+-- name: ShareCentersOfHelpArticles :exec
+SELECT 1 FROM help_centers c
+WHERE c.workspace_id = @workspace_id AND c.id IN (
+    SELECT a.center_id FROM help_articles a WHERE a.workspace_id = @workspace_id AND a.id = ANY (@article_ids::uuid[]))
+ORDER BY c.id FOR SHARE;
+
+-- name: ShareHelpArticles :exec
+SELECT 1 FROM help_articles WHERE workspace_id = @workspace_id AND id = ANY (@article_ids::uuid[]) ORDER BY id FOR SHARE;
+
+-- name: ListInternalHelpArticles :many
+SELECT a.id FROM help_articles a
+JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id
+WHERE a.workspace_id = @workspace_id AND a.id = ANY (@article_ids::uuid[]) AND a.visibility = 'internal'
+  AND (sqlc.narg(inbox_id)::uuid IS NULL OR c.inbox_id = sqlc.narg(inbox_id)::uuid);
 
 -- name: GetHelpArticleLocalesForConversation :many
 SELECT c.id AS center_id, c.default_locale, t.locale FROM help_articles a
 JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id
 JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
-WHERE a.workspace_id = @workspace_id AND a.id = @id AND c.inbox_id = @inbox_id AND c.published
+WHERE a.workspace_id = @workspace_id AND a.id = @id AND c.inbox_id = @inbox_id AND c.published AND a.visibility = 'public'
 ORDER BY t.locale;
 
 -- name: ListHelpPublishedLocales :many
 SELECT DISTINCT t.locale FROM help_article_translations t
 JOIN help_articles a ON a.workspace_id = t.workspace_id AND a.id = t.article_id
-WHERE t.workspace_id = @workspace_id AND a.center_id = @center_id AND t.published_at IS NOT NULL
+WHERE t.workspace_id = @workspace_id AND a.center_id = @center_id AND t.published_at IS NOT NULL AND a.visibility = 'public'
 ORDER BY t.locale;

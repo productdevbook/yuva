@@ -161,6 +161,10 @@ nothing is written twice. An assistant never publishes: it saves drafts, and a m
 publishes them in Yuva. In `draft_reply`, `article_ids` attaches up to three published articles to the
 reply as cards.
 
+Search and reading also return [internal articles](help-center.md#internal-articles), marked with
+`visibility` `internal`. `draft_help_article` takes `visibility` for a new article; changing it later is for
+members in Yuva. `draft_reply` refuses an internal article in `article_ids`.
+
 ## Roadmap from an assistant
 
 With `roadmap:read`, `roadmap:write` and `conversations:read` an assistant can list the ideas of a

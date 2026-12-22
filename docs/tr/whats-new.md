@@ -23,6 +23,7 @@ için bkz. [Taslaklar ve yayınlama](#taslaklar-ve-yayınlama).
 | Adres (`slug`) | 3 ile 48 karakter: `a-z`, `0-9` ve araya giren tireler. Sunucuda benzersiz; bazı sözcükler ayrılmıştır. |
 | Diller (`locales`), ana dil (`default_locale`) | Kayıtların yazıldığı ve yayınlandığı en fazla 20 [dil](widget.md#diller); ana dil bunlardan biridir. |
 | Analitik (`analytics_property_id`) | Değişiklik günlüğüyle birlikte saklanır. |
+| Abonelik listesi (`subscribe_list_id`) | Varsayılan olarak yok. Herkese açık sayfaların sunduğu posta listesi; bkz. [E-posta ile abone ol](#e-posta-ile-abone-ol). |
 | Temsilciler yayınlayabilir (`agents_may_publish`) | Varsayılan olarak kapalı. Bkz. [Taslaklar ve yayınlama](#taslaklar-ve-yayınlama). |
 | Yayında (`published`) | Varsayılan olarak kapalı. Yayınlanmamış bir değişiklik günlüğü ve tüm kayıtları ekibiniz dışında herkese `404` verir; widget'ta Yenilikler görünmez. |
 
@@ -131,6 +132,25 @@ olmayan bir dil İngilizce gösterir, sağdan sola yazılan diller sağdan sola 
 Sayfalar kanonik ve `hreflang` bağlantıları, kaydın görselini içeren Open Graph etiketleri ve arama
 motorları için yapılandırılmış veri taşır. Bir dakika önbelleğe alınır ve adres başına dakikada 120 istekle
 sınırlıdır.
+
+### E-posta ile abone ol
+
+Ayarlardaki E-posta ile abone olma listesi alanından bir [posta listesi](lists.md) seçin; ana sayfa ve her kayıt sayfası, sayfanın dilinde E-posta ile abone ol
+bağlantısını gösterir. Bağlantı, listenin [barındırılan kayıt sayfasını](lists.md#yuvanın-barındırdığı-kayıt-sayfası) o dilde
+açar; orada kaydolan herkes önce e-postayla onaylar. Kayıtlar yine yalnızca siz
+[birini abonelere gönderdiğinizde](#5-bir-kaydı-abonelere-e-postayla-gönderin) e-postayla gider.
+
+API ile: `subscribe_list_id` içeren `PATCH /v1/changelogs/{changelogId}` (veya oluşturan `POST`); `null`
+bağlantıyı kaldırır. Bir API anahtarının liste adlandırmak için `lists:read` yetkisine de ihtiyacı vardır.
+
+| Yanıt | Neden |
+|---|---|
+| `400 validation_failed` | Liste yok ya da başka bir gelen kutusuna ait. |
+| `409 list_kind` | Bir durum sayfasının abone listesi. |
+| `409 hosted_page_unavailable` | Liste herkese açık değil, arşivlenmiş, göndericisi hazır değil ya da barındırılan sayfası kapalı; hangisi olduğunu `detail` söyler. |
+
+Seçilen liste sonradan bir `409` nedeniyle kullanılamaz hale gelirse bağlantı kaybolur ve `subscribe_available`
+`false` olur, ayarlar bunu uyarı olarak gösterir; liste düzelince geri gelir. Listeyi silmek seçimi temizler.
 
 ## 4. Widget içinde
 

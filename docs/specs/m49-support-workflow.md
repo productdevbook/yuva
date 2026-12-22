@@ -450,9 +450,14 @@ dialog has loading, empty and error states and works at 390 px, by keyboard, in 
   refused one goes back with the reason in a toast. On a phone the row shows the mark as an icon.
 - [Exists] Feed: an item of the five kinds opens its conversation, `reply_failed` at the message, from the feed
   and from the push (`message_id` becomes the panel's `m`).
-- Conversation: "Split from here" on customer messages (dialog: this message or
+- [Exists] Conversation: "Split from here" on customer messages (dialog: this message or
   this and later ones, subject; errors inline); "E-mail transcript" (dialog with the contact's
-  addresses; disabled with the reason when there is no address or channel).
+  addresses; disabled with the reason when there is no address or channel). As built (#287): both are in the
+  conversation's menu and the command menu too, on the keys `%` and `&`; there the split starts at the focused
+  customer message, else at the newest one. In a personal mailbox only its owner sees the split. The transcript
+  dialog always opens and its Send is off with the reason. The lines "Split …" of both timelines link to the
+  other conversation, and a changed `split_at` reads the messages again. The channel's `transcript` setting is a
+  checkbox under Visitors.
 - [Exists] Settings: the five kinds, with their per-inbox override, and the two follow switches under
   Notifications. As built (#283): the switches are a card of their own that saves each choice at once.
 - [Exists] Settings: contact e-mail in the rule editor; "Notify when unassigned" on an SLA policy. As built
@@ -467,20 +472,42 @@ dialog has loading, empty and error states and works at 390 px, by keyboard, in 
   inside a form with a Save button. The limits of 2.7 show under the dates before saving, a server's refusal
   in the open row. A yearly entry shows its days without a year. With weekly hours off and closed days set,
   the page no longer says the inbox is always open.
-- Settings: files on saved reply and
-  macro editors with upload progress and errors; composer shows inserted files as removable chips.
-- Channel list and page: "Sending fails since …" with the last error. Webhook list shows disabled and
-  why [Exists].
-- Workspace settings: "Export conversations" for owners and admins: form, list with state, download,
-  delete; states empty, running, failed with reason.
+- [Exists] Settings: files on saved reply and
+  macro editors with upload progress and errors; composer shows inserted files as removable chips. As built
+  (#286): files are added and removed at once through their own endpoints, apart from the form's Save, so a new
+  reply or macro takes files after it is created. The chips go with notes too. When a reply and the files already
+  there pass 10, the ones that fit are added and the composer says so. `saved_file_gone` marks its chip and
+  reads the replies and macros again.
+- [Exists] Channel list and page: "Sending fails since …" with the last error. Webhook list shows disabled and
+  why. As built (#288): a card above the list, one for each failing channel, and at the top of the channel's page,
+  with the time of the last error and, for owners and admins, a link to the SMTP account; the badge says "Sending
+  fails". It stands beside a notice of the channel's setup (address, SES) and does not replace it.
+  `inbox.updated` reads the inbox's channels again, so it comes and goes without a reload. The webhook list only
+  said "Turned off by Yuva" and the reason was on the endpoint's page; the list now shows it too.
+- [Exists] Workspace settings: "Export conversations" for owners and admins: form, list with state, download,
+  delete; states empty, running, failed with reason. As built (#289): the page is "Exports" under Workspace. The
+  two dates are whole days in the browser's time zone, the last one included. While one export runs the button is
+  off and the list is read every 3 seconds, as no event tells of it. `conversations:export` is in the scopes of a
+  new API key, never in a preset.
 
 ## 6. SDK (`sdk/js`)
 
-Chat menu item "E-mail me this conversation", shown when `chat.transcript`. States: address form
-(prefilled, when none is verified), "Sent to …", "Check your e-mail to confirm", "Try again later"
-(429), "This address cannot receive mail" (409). Headless: `chat.sendTranscript(conversationId,
-email?)`. When a conversation's `split_at` changes the client reloads its messages. Swift and Kotlin:
-no change; they ignore unknown fields.
+- [Exists] Chat menu item "E-mail me this conversation", shown when `chat.transcript`. States: address form
+  (prefilled, when none is verified), "Sent to …", "Check your e-mail to confirm", "Try again later"
+  (429), "This address cannot receive mail" (409).
+- [Exists] Headless: `sendTranscript(conversationId, email?)` of the client.
+- [Exists] When a conversation's `split_at` changes the client reloads its messages.
+- Swift and Kotlin: no change; they ignore unknown fields.
+
+As built (#290):
+
+- The widget had no menu: "More options" in a conversation's header is new and holds this one item, once the
+  conversation has a message that was not removed. The form and its answer stand above the message field.
+- `confirm_email` says nothing about delivery, so the widget reads the contact again: "Try again later" also when the
+  confirmation was held back, "This address cannot receive mail" also when it bounced, "Sent to …" once confirmed.
+- After `409 suppressed` the form asks for another address. Any other failure: "Could not send. Try again."
+- The React hooks `useMessages` and `useConversations` and the shadcn chat hook reload too. The `resync_required` that
+  follows a split and the changed `split_at` are answered by one reload; text and messages not sent yet stay.
 
 ## 7. Permissions
 

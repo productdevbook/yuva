@@ -82,7 +82,13 @@ type aiRun struct {
 	// turns end with the customer's last message.
 	turns     []aiTurn
 	situation aiSituation
-	// gate runs before every call to the model. It is nil only when the turns are of no conversation.
+	// conversation is where the turns were read.
+	conversation uuid.UUID
+	// knowledge forces the whole or the search mode and think lets Claude's Economy think, for the release test.
+	knowledge oas.AiKnowledgeUse
+	think     bool
+	// gate runs before every call to the model, and so does the check that its turns still stand. It is nil only
+	// when nothing the run holds is stored.
 	gate func(ctx context.Context) error
 }
 
@@ -103,8 +109,11 @@ type aiResult struct {
 	language string
 	question string
 	sources  []store.ReadAiPassagesRow
-	whole    bool
-	steps    []aiStep
+	// given is what the model wrote from; with whole, contextHash names the built text it stood in.
+	given       []store.ReadAiPassagesRow
+	whole       bool
+	contextHash string
+	steps       []aiStep
 }
 
 type aiWork struct {
@@ -153,14 +162,14 @@ func (w *aiWork) run(ctx context.Context) error {
 	for _, k := range known {
 		tokens += int64(k.Tokens)
 	}
-	most := int64(aiWholeEconomy)
-	if w.model == ai.Stronger {
-		most = aiWholeStronger
-	}
 	var stable string
 	var given []store.ReadAiPassagesRow
 	question := false
-	if w.res.whole = tokens <= most; w.res.whole {
+	w.res.whole = tokens <= aiWholeMost(w.model)
+	if w.knowledge != "" {
+		w.res.whole = w.knowledge == oas.AiKnowledgeWhole
+	}
+	if w.res.whole {
 		stable, given, err = w.everything(ctx)
 	} else {
 		stable, question = aiAbout(w.inbox, w.agent), true
@@ -172,6 +181,7 @@ func (w *aiWork) run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	w.res.given = given
 	for _, r := range given {
 		w.quoted = append(w.quoted, r.ID)
 	}
@@ -187,6 +197,14 @@ func (w *aiWork) run(ctx context.Context) error {
 	return w.judge(ctx, out, given)
 }
 
+// aiWholeMost is how many tokens the agent may know for the model to be given all of them.
+func aiWholeMost(model ai.Choice) int64 {
+	if model == ai.Stronger {
+		return aiWholeStronger
+	}
+	return aiWholeEconomy
+}
+
 // everything gives the passages in the order of their numbers in the built text.
 func (w *aiWork) everything(ctx context.Context) (string, []store.ReadAiPassagesRow, error) {
 	for range 2 {
@@ -199,6 +217,7 @@ func (w *aiWork) everything(ctx context.Context) (string, []store.ReadAiPassages
 			return "", nil, err
 		}
 		if slices.EqualFunc(rows, c.RefIds, func(r store.ReadAiPassagesRow, id uuid.UUID) bool { return r.ID == id }) {
+			w.res.contextHash = c.Hash
 			return c.Body, rows, nil
 		}
 	}
@@ -379,7 +398,8 @@ func choosePassages(known, byWords, picked []store.ReadAiPassagesRow) []uuid.UUI
 // write is step B.
 func (w *aiWork) write(ctx context.Context, stable string, given []store.ReadAiPassagesRow, question bool) (aiAnswered, error) {
 	req := ai.Request{Model: w.model, Stable: aiAnswerRules + stable, Schema: aiAnyAnswerSchema, MaxOutput: aiAnswerOutput}
-	if w.model == ai.Stronger && w.conn.Provider == ai.Anthropic {
+	req.Think = w.think
+	if w.think || w.model == ai.Stronger && w.conn.Provider == ai.Anthropic {
 		req.MaxOutput = aiAnswerThinkingOutput
 	}
 	if !w.res.whole {
@@ -526,6 +546,34 @@ func (w *aiWork) knownAddresses(ctx context.Context, given []store.ReadAiPassage
 	return known, err
 }
 
+// mayCall is asked before every call to the model, however long the run has held what it read. errAISilent says that
+// a message of the prompt was redacted or taken away since.
+func (w *aiWork) mayCall(ctx context.Context) error {
+	if w.gate != nil {
+		if err := w.gate(ctx); err != nil {
+			return err
+		}
+	}
+	return aiTurnsStand(ctx, w.s.st.Queries, w.inbox.WorkspaceID, w.conversation, w.turns)
+}
+
+func aiTurnsStand(ctx context.Context, q *store.Queries, ws, conversation uuid.UUID, turns []aiTurn) error {
+	var ids []uuid.UUID
+	for _, t := range turns {
+		if t.id != uuid.Nil() {
+			ids = append(ids, t.id)
+		}
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	usable, err := q.CountUsableAiMessages(ctx, store.CountUsableAiMessagesParams{WorkspaceID: ws, ConversationID: conversation, Ids: ids})
+	if err == nil && usable != int64(len(ids)) {
+		err = errAISilent
+	}
+	return err
+}
+
 // stillKnown ends the run when a passage or the titles it quotes were changed, withdrawn or taken from their readers
 // since they were read: a model gets nothing the agent may no longer know.
 func (w *aiWork) stillKnown(ctx context.Context) error {
@@ -560,10 +608,8 @@ func (w *aiWork) call(ctx context.Context, step oas.AiStepStep, req ai.Request, 
 	}
 	waits, schemaRetried := 0, false
 	for {
-		if w.gate != nil {
-			if err := w.gate(ctx); err != nil {
-				return err
-			}
+		if err := w.mayCall(ctx); err != nil {
+			return err
 		}
 		if err := w.stillKnown(ctx); err != nil {
 			return err
@@ -627,10 +673,10 @@ func (w *aiWork) call(ctx context.Context, step oas.AiStepStep, req ai.Request, 
 }
 
 // aiConversation is the gate before a model may read a conversation: the caller sees it, it belongs to the inbox
-// whose knowledge is used, that is a support inbox, it is neither trashed nor spam, and its customer agreed where
-// the agent asks for that.
-func aiConversation(ctx context.Context, q *store.Queries, p principal, inboxID, id uuid.UUID) (store.Conversation, error) {
-	c, err := visibleConversation(ctx, q, p, id, false)
+// whose knowledge is used (nil: whichever it is in), that is a support inbox, it is neither trashed nor spam, and
+// its customer agreed where the agent asks for that.
+func aiConversation(ctx context.Context, q *store.Queries, p principal, inboxID *uuid.UUID, id uuid.UUID, lock bool) (store.Conversation, error) {
+	c, err := visibleConversation(ctx, q, p, id, lock)
 	if err != nil {
 		return c, err
 	}
@@ -638,15 +684,14 @@ func aiConversation(ctx context.Context, q *store.Queries, p principal, inboxID,
 	if err != nil {
 		return c, err
 	}
-	if c.InboxID != inboxID || c.Spam || in.Personal || in.Purpose == purposeMail {
+	if inboxID != nil && c.InboxID != *inboxID || c.Spam || in.Personal || in.Purpose == purposeMail {
 		return c, errConversationGone
 	}
-	a, err := q.GetAiInbox(ctx, store.GetAiInboxParams{WorkspaceID: p.workspaceID, InboxID: inboxID})
+	a, err := q.GetAiInbox(ctx, store.GetAiInboxParams{WorkspaceID: p.workspaceID, InboxID: c.InboxID})
 	if err != nil && !store.IsNotFound(err) {
 		return c, err
 	}
-	// Nothing records a consent yet, so where it is asked for it is missing.
-	if a.AskConsent {
+	if a.AskConsent && c.AiConsentAt == nil {
 		return c, errAIConsentMissing
 	}
 	return c, nil
@@ -691,7 +736,7 @@ func (s *Server) aiTurnsOf(ctx context.Context, provider string, in store.Inbox,
 		if text = cutToTokens(provider, text, left); text == "" {
 			break
 		}
-		turns = append(turns, aiTurn{team: r.Team, text: text})
+		turns = append(turns, aiTurn{id: r.ID, team: r.Team, text: text})
 		left -= ai.EstimateTokens(provider, text)
 	}
 	slices.Reverse(turns)

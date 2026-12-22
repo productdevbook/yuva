@@ -204,7 +204,8 @@ Kart daha sonra bağlantının gönderildiğini, teslim edilemediğini ya da ona
 değiştirebilir veya bağlantıyı tekrar gönderebilir. Kimlik token'ı olan kullanıcılara hiç sorulmaz: onların
 `email` değerini [token'a](identity.md) koyun.
 
-Adres isteme her uygulama kanalında açıktır. Kapatmak için kanalda `ask_email_offline` değerini API'den ya da
+Adres isteme her uygulama kanalında açıktır. Kapatmak için uygulama kanalının ayarlarında E-posta iste
+seçeneğini kapatın ya da kanalda `ask_email_offline` değerini API'den veya
 `update_app_channel` [MCP aracıyla](mcp.md) false yapın:
 
 ```sh

@@ -210,11 +210,8 @@ func (s *Server) confirmTokenEmail(ctx context.Context, q *store.Queries, inbox 
 	if claims.email == "" || claims.emailVerified || c.TypedEmail == nil || *c.TypedEmail != claims.email {
 		return nil, nil
 	}
-	last, err := q.LatestEmailConfirmation(ctx, store.LatestEmailConfirmationParams{WorkspaceID: c.WorkspaceID, ContactID: c.ID})
-	switch {
-	case err == nil && last.Email == claims.email:
-		return nil, nil
-	case err != nil && !store.IsNotFound(err):
+	_, err := q.LatestEmailConfirmation(ctx, store.LatestEmailConfirmationParams{WorkspaceID: c.WorkspaceID, ContactID: c.ID, Email: claims.email})
+	if err == nil || !store.IsNotFound(err) {
 		return nil, err
 	}
 	return s.requestEmailConfirmation(ctx, q, inbox, c.ID, claims.email)
@@ -500,7 +497,7 @@ func (s *Server) moveContactRows(ctx context.Context, q *store.Queries, events *
 	if err != nil {
 		return 0, err
 	}
-	if err := moveContactChildren(ctx, q, events, ws, from, to, externalIDs); err != nil {
+	if err := moveContactChildren(ctx, q, events, ws, from, to, externalIDs, conversations.Now); err != nil {
 		return 0, err
 	}
 	if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: from}); err != nil && !store.IsNotFound(err) {
@@ -511,7 +508,7 @@ func (s *Server) moveContactRows(ctx context.Context, q *store.Queries, events *
 		return 0, err
 	}
 	moved = append(moved, late...)
-	if err := moveContactChildren(ctx, q, events, ws, from, to, externalIDs); err != nil {
+	if err := moveContactChildren(ctx, q, events, ws, from, to, externalIDs, conversations.Now); err != nil {
 		return 0, err
 	}
 	for _, row := range moved {
@@ -525,7 +522,7 @@ func (s *Server) moveContactRows(ctx context.Context, q *store.Queries, events *
 	return len(moved), nil
 }
 
-func moveContactChildren(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID, externalIDs bool) error {
+func moveContactChildren(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID, externalIDs bool, now time.Time) error {
 	if err := q.MoveContactNotes(ctx, store.MoveContactNotesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
@@ -558,13 +555,22 @@ func moveContactChildren(ctx context.Context, q *store.Queries, events *eventBat
 	if err := moveContactAnalytics(ctx, q, ws, from, to); err != nil {
 		return err
 	}
-	if err := mergeContactCopies(ctx, q, ws, from, to); err != nil {
+	if err := mergeContactCopies(ctx, q, ws, from, to, now); err != nil {
+		return err
+	}
+	if err := q.MoveContactStatusDeliveries(ctx, store.MoveContactStatusDeliveriesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
+		return err
+	}
+	if err := q.MoveContactEmailConfirmations(ctx, store.MoveContactEmailConfirmationsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
 	if err := dropContactDataExports(ctx, q, events, ws, from); err != nil {
 		return err
 	}
 	if err := q.MoveOutOfOfficeReplies(ctx, store.MoveOutOfOfficeRepliesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
+		return err
+	}
+	if err := q.MoveAutoReplies(ctx, store.MoveAutoRepliesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
 	return q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: ws, FromContact: from, ToContact: to})

@@ -52,6 +52,7 @@ func (s *Server) RedactMessage(ctx context.Context, req oas.RedactMessageRequest
 	var (
 		out      oas.Message
 		redacted bool
+		texts    []uuid.UUID
 	)
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
 		m, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: p.workspaceID, ID: req.MessageId})
@@ -148,7 +149,18 @@ func (s *Server) RedactMessage(ctx context.Context, req oas.RedactMessageRequest
 			return err
 		}
 		red.message = jsonObject(out)
-		if err := red.rewriteCopies(ctx, q, p.workspaceID, c.ID); err != nil {
+		reds := []redaction{red}
+		if m.Kind == string(oas.MessageKindMessage) && m.AuthorType != string(oas.AuthorTypeSystem) {
+			var written []redaction
+			if texts, written, err = s.redactAITexts(ctx, q, events, c, m, arg); err != nil {
+				return err
+			}
+			reds = append(reds, written...)
+		}
+		if err := q.DeleteAiQuestionsOfMessage(ctx, store.DeleteAiQuestionsOfMessageParams{WorkspaceID: p.workspaceID, MessageID: m.ID}); err != nil {
+			return err
+		}
+		if err := rewriteCopies(ctx, q, p.workspaceID, c.ID, reds); err != nil {
 			return err
 		}
 		events.deleteStored(p.workspaceID, keys)
@@ -183,8 +195,71 @@ func (s *Server) RedactMessage(ctx context.Context, req oas.RedactMessageRequest
 	}
 	if redacted {
 		s.dropPushes(ctx, req.MessageId)
+		for _, id := range texts {
+			s.dropPushes(ctx, id)
+		}
 	}
 	return oas.RedactMessage200JSONResponse(out), nil
+}
+
+// redactAITexts takes what the AI agent wrote for the team after a public message, since it may repeat it: drafts
+// are deleted, notes redacted. It returns them with what their stored copies lose, drafts deleted before included.
+func (s *Server) redactAITexts(ctx context.Context, q *store.Queries, events *eventBatch, c store.Conversation, m store.GetMessageRow, by store.RedactMessageParams) ([]uuid.UUID, []redaction, error) {
+	rows, err := q.ListLaterAiTexts(ctx, store.ListLaterAiTextsParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, After: m.CreatedAt, AfterID: m.ID})
+	if err != nil {
+		return nil, nil, err
+	}
+	gone, err := q.ListLaterAiDraftCopies(ctx, store.ListLaterAiDraftCopiesParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, After: m.CreatedAt, AfterID: m.ID})
+	if err != nil {
+		return nil, nil, err
+	}
+	ids, reds := make([]uuid.UUID, 0, len(rows)+len(gone)), make([]redaction, 0, len(rows)+len(gone))
+	for _, r := range rows {
+		red := redaction{messageID: r.ID.String()}
+		if r.Draft {
+			if err := discardAIDraft(ctx, q, events, c, r.ID); err != nil {
+				return nil, nil, err
+			}
+		} else {
+			by.ID = r.ID
+			note, err := q.RedactMessage(ctx, by)
+			if err != nil {
+				return nil, nil, err
+			}
+			shown, err := s.oneMessage(ctx, q, messageRow(note))
+			if err != nil {
+				return nil, nil, err
+			}
+			red.message = jsonObject(shown)
+			events.conversation(realtime.MessageRedacted, c, shown)
+		}
+		ids, reds = append(ids, r.ID), append(reds, red)
+	}
+	for _, id := range gone {
+		ids, reds = append(ids, id), append(reds, redaction{messageID: id.String()})
+	}
+	for _, id := range ids {
+		if err := s.scrubSlackMessage(ctx, q, events, c.WorkspaceID, c.ID, id); err != nil {
+			return nil, nil, err
+		}
+	}
+	return ids, reds, nil
+}
+
+// forgetAITexts discards every draft of the AI agent in the locked conversation, redacts its summaries and empties
+// the copies of both: once its messages are apart, a redaction of one no longer finds the texts that repeat it.
+func (s *Server) forgetAITexts(ctx context.Context, q *store.Queries, events *eventBatch, p principal, c store.Conversation) error {
+	by := store.RedactMessageParams{WorkspaceID: c.WorkspaceID, Now: s.now()}
+	if p.isKey() {
+		by.ApiKeyID = &p.keyID
+	} else {
+		by.MemberID = &p.memberID
+	}
+	_, reds, err := s.redactAITexts(ctx, q, events, c, store.GetMessageRow{}, by)
+	if err != nil || len(reds) == 0 {
+		return err
+	}
+	return rewriteCopies(ctx, q, c.WorkspaceID, c.ID, reds)
 }
 
 func (s *Server) oneMessage(ctx context.Context, q *store.Queries, m messageRow) (oas.Message, error) {

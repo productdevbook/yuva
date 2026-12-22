@@ -33,6 +33,8 @@ func writeAudit(ctx context.Context, q *store.Queries, p principal, now time.Tim
 		ID: newID(), WorkspaceID: p.workspaceID, Action: string(action), TargetType: string(target), TargetID: targetID, Now: now,
 	}
 	switch {
+	case p.ai:
+		arg.ActorKind = string(oas.AuditActorSystem)
 	case p.isOperator():
 		arg.ActorKind = string(oas.AuditActorOperator)
 	case p.isKey():
@@ -55,7 +57,7 @@ func writeSystemAudit(ctx context.Context, q *store.Queries, workspaceID uuid.UU
 }
 
 func (p principal) isOperator() bool {
-	return !p.isKey() && !p.isGrant() && p.memberID == uuid.Nil() && p.rule == nil
+	return !p.isKey() && !p.isGrant() && p.memberID == uuid.Nil() && p.rule == nil && !p.ai
 }
 
 // boundedDetails never lets an entry's size fail the action it records: lists become their

@@ -87,6 +87,11 @@ included, but no `granularity`, `metrics`, `group_by` or `week_start`.
   Sunday's cell here and in Monday's figures there.
 - A reply sent on a later day is added by the nightly count, up to 31 days after the customer wrote.
 
+In the panel, Reports › Support shows these cells as **When conversations arrive**, for the period and the filters of
+the page: one row per weekday from your workspace's first day of the week, one column per hour. Stronger cells have
+a higher value; switch between **Conversations** and **First reply**, the median wait. Point at a cell, tap it or
+move with the arrow keys to read its value. **Download CSV** saves the same cells.
+
 ### Targets
 
 A target is a goal for one figure, shown next to the number it measures. Set the workspace's targets, and

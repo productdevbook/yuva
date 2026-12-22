@@ -307,7 +307,7 @@ UPDATE changelogs SET custom_domain = $1, domain_token = $2, domain_state = $3,
     changed_at = CASE WHEN $15::bool THEN greatest(changed_at + interval '1 microsecond', $16::timestamptz) ELSE changed_at END,
     updated_at = $16
 WHERE workspace_id = $17 AND id = $18
-RETURNING id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at
+RETURNING id, workspace_id, inbox_id, name, description, slug, default_locale, locales, analytics_property_id, agents_may_publish, published, next_entry_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, subscribe_list_id
 `
 
 type WriteChangelogDomainParams struct {
@@ -383,6 +383,7 @@ func (q *Queries) WriteChangelogDomain(ctx context.Context, arg WriteChangelogDo
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.SubscribeListID,
 	)
 	return i, err
 }
@@ -396,7 +397,7 @@ UPDATE help_centers SET custom_domain = $1, domain_token = $2, domain_state = $3
     changed_at = CASE WHEN $15::bool THEN greatest(changed_at + interval '1 microsecond', $16::timestamptz) ELSE changed_at END,
     updated_at = $16
 WHERE workspace_id = $17 AND id = $18
-RETURNING id, workspace_id, inbox_id, name, description, slug, default_locale, locales, logo_url, accent_color, site_url, chat_channel_id, analytics_property_id, agents_may_publish, published, next_collection_number, next_article_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at
+RETURNING id, workspace_id, inbox_id, name, description, slug, default_locale, locales, logo_url, accent_color, site_url, chat_channel_id, analytics_property_id, agents_may_publish, published, next_collection_number, next_article_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at, article_comments
 `
 
 type WriteHelpCenterDomainParams struct {
@@ -477,6 +478,7 @@ func (q *Queries) WriteHelpCenterDomain(ctx context.Context, arg WriteHelpCenter
 		&i.CfSslStatus,
 		&i.CfErrors,
 		&i.CfCheckedAt,
+		&i.ArticleComments,
 	)
 	return i, err
 }

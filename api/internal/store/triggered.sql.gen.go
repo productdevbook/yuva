@@ -666,6 +666,11 @@ func (q *Queries) LockDueEnrollments(ctx context.Context, arg LockDueEnrollments
 }
 
 const moveContactEnrollments = `-- name: MoveContactEnrollments :exec
+WITH known AS (
+    UPDATE triggered_enrollments t SET state = 'queued', delivery_id = f.delivery_id, updated_at = $4
+    FROM triggered_enrollments f
+    WHERE f.workspace_id = $2 AND f.contact_id = $3 AND f.state = 'queued'
+      AND t.workspace_id = f.workspace_id AND t.broadcast_id = f.broadcast_id AND t.contact_id = $1 AND t.state = 'waiting')
 UPDATE triggered_enrollments e SET contact_id = $1
 WHERE e.workspace_id = $2 AND e.contact_id = $3
   AND NOT EXISTS (SELECT 1 FROM triggered_enrollments t
@@ -676,11 +681,19 @@ type MoveContactEnrollmentsParams struct {
 	ToContact   uuid.UUID
 	WorkspaceID uuid.UUID
 	FromContact uuid.UUID
+	Now         time.Time
 }
 
 // A merge keeps the target's enrollment of a triggered e-mail; the source's others move to it.
+// Where the source's mail was already queued, a target still waiting is not mailed again, also once the
+// delivery itself was cleaned up.
 func (q *Queries) MoveContactEnrollments(ctx context.Context, arg MoveContactEnrollmentsParams) error {
-	_, err := q.db.Exec(ctx, moveContactEnrollments, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	_, err := q.db.Exec(ctx, moveContactEnrollments,
+		arg.ToContact,
+		arg.WorkspaceID,
+		arg.FromContact,
+		arg.Now,
+	)
 	return err
 }
 

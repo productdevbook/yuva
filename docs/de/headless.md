@@ -222,6 +222,27 @@ Tag) oder keine Intervalle haben, wenn er innerhalb von zwei Jahren nicht öffne
 nur, dass gerade niemand da ist. Beginn und Ende der Geschäftszeiten senden nichts; lesen Sie die Einstellungen um
 `opens_at` neu.
 
+### Protokolle und geteilte Unterhaltungen
+
+Solange `inbox.chat.transcript` `true` ist, kann sich der Besucher eine Kopie einer Unterhaltung
+[per E-Mail schicken lassen](widget.md#protokolle):
+
+```ts
+const { state } = await yuva.sendTranscript(conversationId, "ada@example.com");
+```
+
+Ohne Adresse geht sie an die bestätigte des Kontakts. `sent`: Sie ist unterwegs. `confirm_email`: Sie geht hinaus, sobald der
+Besucher den Bestätigungslink öffnet; rufen Sie `refresh()` auf und lesen Sie `email_confirmation` des Kontakts, um zu sehen,
+[ob ein Link hinausging](#name-und-e-mail-adresse-des-besuchers). Fehler kommen als `ApiError`: `409 no_contact_address`
+(fragen Sie nach einer Adresse), `409 suppressed` (E-Mails an die bestätigte Adresse kamen zurück oder wurden als Spam
+gemeldet), `409 transcript_empty`, `409 no_email_channel`, `403 forbidden` (Protokolle sind aus) oder `429 rate_limited`
+(3 am Tag pro Unterhaltung, 5 pro Kontakt).
+
+Teilt ein Mitglied eine Unterhaltung, wandert ein Teil ihrer Nachrichten in eine neue. Die neue kommt als
+`conversation.created`, und der `conversation.updated`-Frame der ursprünglichen trägt ein neues `split_at`. Weicht es von dem
+`split_at` ab, das Sie kennen, laden Sie die Unterhaltung und ihre Nachrichten neu: Die verschobenen sind nicht mehr darin.
+`useConversations()`, `useMessages()` und das Widget tun das selbst.
+
 ### Auf eine proaktive Nachricht antworten
 
 `chat.proactive_messages` in den Einstellungen des Posteingangs (`GET /client/v1/channels/{key}`, die Sitzung und der
@@ -241,6 +262,12 @@ Antwortet der Besucher, senden Sie die ID mit der neuen Konversation (JSON oder 
 
 ```json
 {"body": "Gibt es einen Rabatt für Schulen?", "proactive_message_id": "018f…"}
+```
+
+Mit dem Client:
+
+```ts
+await yuva.startConversation({ body: "Gibt es einen Rabatt für Schulen?", proactive_message_id: "018f…" });
 ```
 
 Die Konversation beginnt dann mit dem beantworteten Text als `system`-Nachricht (`direction: "out"`), gefolgt von der des

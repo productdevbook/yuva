@@ -115,6 +115,12 @@ kutusu dosyaları, yapıştırılan görselleri ve tarayıcı izin veriyorsa say
 eder. Dosyalar açık bir konuşmanın üzerine sürüklenerek de eklenebilir; konuşma bu sırada "Eklemek için dosyaları
 bırakın" yazısını gösterir. Bir mesaja en fazla 10 dosya eklenir.
 
+Gelen kutusunun çalışma saatleri dışında Ana ekran ve konuşmanın başlığı ekibinizin ne zaman döneceğini söyler, örneğin
+"Şu anda uzaktayız. Dönüş: yarın 09:00". Bugün, yarın, altı gün içindeyse haftanın günü, daha sonraysa tarih, ziyaretçinin
+dilinde ve saat diliminde yazılır. Kapalı günler atlanır. Widget o saatte ayarlarını yeniden okur. Haftalık çalışma
+saatleri yoksa ya da bu saatlerde kimse çevrimiçi değilse `live` gelen kutusundaki konuşma yalnızca "Şu anda uzaktayız"
+yazar.
+
 Ana ekran ayrıca aynı panelin içinde uygulamalar açar; her biri yalnızca kanalda ihtiyaç duyduğu
 şey varsa görünür ve ilk kullanımda yüklenir. **Geri bildirim** bir kategori, metin ve dosyaları
 ziyaretçinin mesajlarında bulacağı bir geri bildirim konuşması olarak gönderir. **Durum**, gelen
@@ -123,7 +129,7 @@ yakın zamanlı olaylar. **Güncellemeleri al** ziyaretçiyi gelen kutusunun her
 listelerine abone eder ve onay metnini gösterildiği haliyle gönderir. **Yardım merkezi**, gelen
 kutusunun yayımlanmış bir [yardım merkezi](help-center.md) olduğunda görünür ve Ana ekranda bir
 arama alanı da belirir: ziyaretçinin bulunduğu sayfaya uyan makaleleri, popüler olanları ve
-koleksiyonları gösterir, makaleleri panelin içinde "Bu yararlı oldu mu?" sorusuyla açar ve bir
+koleksiyonları gösterir, makaleleri panelin içinde "Bu yararlı oldu mu?" sorusuyla açar (Hayır'dan sonra [neyin eksik olduğunu](help-center.md#web-widgetında) sorar) ve bir
 "Bize yazın" düğmesiyle biter. Bir makaleyi okuduktan sonra başlayan konuşma onu kaydeder; ekibinizin
 yanıtta gönderdiği makale de aynı uygulamada açılır. **Yol haritası**, gelen kutusunun herkese açık bir [yol haritası panosu](roadmap-board.md) olduğunda görünür: aşamaya ve oya göre fikirler, yanıtlarıyla bir fikir ve Fikir öner. Oy vermek ve öneri yazmak giriş ister; ziyaretçinin kimlik token'ı yoksa okuyucu penceresi açılır. **Yenilikler**, gelen kutusunun kaydı olan yayınlanmış bir [Yenilikler](whats-new.md) değişiklik günlüğü olduğunda görünür: okunmamış sayılı bir kutucuk, sonra kayıtlar yeniden eskiye etiketleri, tarihi, görseli ve metniyle.
 
@@ -136,6 +142,15 @@ bir yardım merkezi yoksa hiçbir şey aranmaz.
 
 Bir üyenin kaldırdığı mesaj, konuşmada ve konuşma listesindeki önizlemesinde "Bu mesaj kaldırıldı" olarak görünür;
 panel açıkken canlı güncellenir.
+
+Seçtiğiniz sayfalarda, kapalı düğmenin üstünde bir [proaktif mesaj](#proaktif-mesajlar) yanıt önizlemesi görünümünde
+çıkar: ürününüzün adı ve metnin ilk iki satırı. Bunun için düğme görünür olmalı, ziyaretçi sohbet edebilmeli, ekranda yanıt
+önizlemesi ve kapanmamış bir konuşma bulunmamalıdır. Gecikme yalnızca sayfanın görünür olduğu süreyi sayar; başka bir
+yola geçmek, sayfa yenilenmeden değişen sitelerde de süreyi baştan başlatır. Aynı anda tek mesaj görünür: sıranızda süresi
+dolan ilk mesaj. Mesajı açmak henüz konuşma başlatmaz: metin, yeni bir konuşmada ekibinizin mesajı olarak durur; oturumu,
+kişiyi ve konuşmayı yalnızca ziyaretçinin yanıtı oluşturur. Bir mesajı açan, o görünürken sohbeti açan ya da mesajı kapatan
+ziyaretçi, siz metni, bir çeviriyi ya da bir sayfayı değiştirene kadar onu o tarayıcıda yeniden görmez; bir mesaj
+kapatıldıktan sonra o sekmede başka mesaj çıkmaz. Beş dakikadan eski ayarlar, mesaj gösterilmeden önce yeniden okunur.
 
 [Sohbet öncesi form](#kanal-ayarları) açıksa widget anonim ziyaretçilere adlarını, e-posta adreslerini ya da ikisini
 sorar:
@@ -167,6 +182,10 @@ Sohbet aynı tarayıcı sekmesinde sayfadan sayfaya ziyaretçiyle kalır: sonrak
 ekranda yeniden açılır, yazılıp gönderilmemiş metin de kendi konuşmasında durur. Eklenen dosyalar saklanmaz. Artık
 bulunmayan bir konuşma ya da uygulama yerine ana ekran açılır. Oturum açmış kullanıcılarda bu, sayfa kimlik
 token'ını verene kadar bekler. `embedded` düzeni ekranı ve metni geri getirir.
+
+Üyeler panelde, konuşmanın yanındaki Bağlantılar bölümünde konuşmanın başladığı sayfayı "Sayfa" olarak görür. Ziyaretçi
+başka bir sayfadan yazdığında altındaki "Son sayfa", en son mesajının sayfasına bağlantı verir; konuşma açıkken de
+güncellenir. Daha önceki sayfalar saklanmaz.
 
 ## Sohbet kapalıyken gelen yanıtlar
 
@@ -210,8 +229,9 @@ tutar. Her şey sayfanızın origin'ine bağlıdır.
 | Anahtar | İçerik |
 |---|---|
 | `yuva:<channel>` | Oturum token'ı ve süresi, anonim ziyaretçi kimliği ve düğmenin durumu. |
-| `yuva:<channel>:tab` (`sessionStorage`) | Panelin açık olup olmadığı, ekranı, her konuşmanın gönderilmemiş metni (her biri en fazla 65.536 karakter), makale önerilerinin kapatılıp kapatılmadığı, sohbet öncesi formun kaydedilip kaydedilmediği ya da geçilip geçilmediği (forma yazılanlar asla) ve kimlik token'ının `sub` değeri. `sessionStorage` yoksa hiçbir şey geri gelmez. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Panelin açık olup olmadığı, ekranı, her konuşmanın gönderilmemiş metni (her biri en fazla 65.536 karakter), makale önerilerinin kapatılıp kapatılmadığı, sohbet öncesi formun kaydedilip kaydedilmediği ya da geçilip geçilmediği (forma yazılanlar asla), yanıtlanmakta olan proaktif mesaj ve kimlik token'ının `sub` değeri. `sessionStorage` yoksa hiçbir şey geri gelmez. |
 | `yuva:<channel>:replies` | En fazla 50 konuşma için önizlenen, kapatılan ya da okunan son yanıtın zamanı, ses çalan son yanıtın zamanı ve ziyaretçinin sesi kapatıp kapatmadığı. Mesaj metni yoktur. |
+| `yuva:<channel>:proactive` | Ziyaretçinin açtığı ya da kapattığı en fazla 50 proaktif mesajın id'si ve `revision` değeri. `sessionStorage` içindeki aynı anahtar, bu sekmede bir mesajın kapatıldığını belirtir. |
 | `yuva:reader:<server> <channel>` | Bir okuyucu dokümantasyon sayfasında oturum açtıktan sonra okuyucu token'ı. |
 
 Token'lar rastgele metinlerdir; Yuva onları yalnızca özetlenmiş olarak saklar ve istediği an
@@ -220,7 +240,7 @@ onları okuyabilir ve token'ın süresi dolana ya da sonlandırılana kadar o zi
 Yapabilecekleriniz:
 
 - **Oturumu kapatın.** `signOut()` oturumu sunucuda sonlandırır ve depolamadan siler; ziyaretçi kimliği,
-  düğme durumu ve kapatılmış ses ayarı kalır. Açık ekranı, gönderilmemiş metni ve eklenen dosyaları da temizler; başka bir
+  düğme durumu, kapatılmış ses ayarı ve görülmüş proaktif mesajlar kalır. Açık ekranı, gönderilmemiş metni ve eklenen dosyaları da temizler; başka bir
   kullanıcının kimlik token'ı da aynısını yapar. `readerSignOut()` okuyucu token'ını sonlandırır ve anahtarını temizler.
   Kullanıcınız uygulamanızdan çıkarken ikisini de çağırın.
 - **Oturum açmış kullanıcılar için kimlik token'ı kullanın.** Backend'inizin imzaladığı
@@ -232,6 +252,34 @@ Yapabilecekleriniz:
   `storage` seçeneği alır: `getItem` ve `setItem` olan herhangi bir nesne, örneğin `sessionStorage`'ı
   saran ya da değerleri bellekte tutan biri. `<yuva-chat>` öğesinde böyle bir seçenek yoktur ve her
   zaman `localStorage` kullanır; `localStorage` yoksa bellek kullanılır.
+
+## shadcn/ui ile
+
+[shadcn/ui](https://ui.shadcn.com) kullanan ve sohbeti kendi kodu olarak isteyen React siteleri için. Bloklar aynı sohbet
+kanalını ve ayarlarını kullanır:
+
+```sh
+npx shadcn@latest add https://useyuva.com/r/yuva-chat.json
+```
+
+```tsx
+import { YuvaChat } from "@/components/yuva-chat";
+
+<YuvaChat server="https://support.example.com" channel="yuva_pk_…" />
+```
+
+- **Sonraki açılış**: gelen kutusu kapalıyken adın altındaki satır, widget'taki gibi ekibinizin ne zaman döneceğini
+  söyler. Hook satırı gece yarısı yeniler ve gelen kutusu açılınca ayarları yeniden okur.
+- **Sohbet öncesi form**: `YuvaChatComposer` formu, kanalın ayarına göre ilk mesajdan önce ya da sonra, mesaj alanının
+  üstünde widget'ın kurallarıyla gösterir. Geç ve Kaydet, kişi başına `sessionStorage`'da hatırlanır
+  (`yuva:<kanal>:pre-chat-skipped`, kişinin kimliği). Mesaj alanını kendiniz yazıyorsanız `useYuvaChat()` içindeki
+  `asking`, `saveDetails()` ve `skipDetails()` değerlerini kullanın.
+- **Dil**: etiketler varsayılan olarak İngilizcedir. `labels` ile birlikte aynı dili `locale` olarak verin, örneğin
+  `labels={{ awayTomorrow: (time) => … }} locale="tr"`.
+
+Sohbetin nerede duracağına sayfanız karar verir; bu yüzden bloklarda yüzen düğme, yanıt önizlemesi, ses ve proaktif mesaj
+yoktur. Form ve sonraki açılış, 0.8.0'dan yeni bir `useyuva` ister. Daha önce kurduğunuz blokları güncellemek için komutu
+`--overwrite` ile yeniden çalıştırın; o dosyalardaki değişikliklerinizin yerine geçer.
 
 ## Sorun giderme
 
@@ -301,7 +349,7 @@ Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yu
 | Anonim ziyaretçiler (`allow_anonymous`) | Kimlik token'ı olmayan ziyaretçiler sohbet edebilir. |
 | Çevrimdışıyken e-posta adresi iste (`ask_email_offline`) | Kimse müsait değilken adres ister. Okunmamış yanıtlar `YUVA_CHAT_EMAIL_DELAY` (varsayılan 5 dakika) sonra e-postayla gönderilir. Gelen kutusunda bir e-posta kanalı gerekir. |
 | Karşılama mesajı (`greeting`) | İlk mesajdan önce gösterilir. |
-| Dile göre karşılama (`greeting_translations`) | Dil etiketine göre en çok 50 metin, örneğin `{"tr": "Merhaba", "pt-BR": "Olá"}`; diğer her dil `greeting` metnini görür, bu yüzden o da zorunlu olur. Widget'ın `locale` değeri, yoksa tarayıcının dili belirler: `pt-BR` için ayrı bir metin yoksa `pt` metni kullanılır. API ya da [MCP](mcp.md) üzerinden ayarlanır. |
+| Dile göre karşılama mesajı (`greeting_translations`) | Dil etiketine göre en çok 50 metin, örneğin `{"tr": "Merhaba", "pt-BR": "Olá"}`; diğer her dil `greeting` metnini görür, bu yüzden o da zorunlu olur. Widget'ın `locale` değeri, yoksa tarayıcının dili belirler: `pt-BR` için ayrı bir metin yoksa `pt` metni kullanılır. |
 | Düğme (`launcher`) | `position` ve `color` (`#rrggbb`). |
 | Güncellemeleri duyur (`announce_updates`) | Varsayılan olarak kapalı. Okunmamış mesaj yokken başlatıcı, okunmamış [Yenilikler](whats-new.md#4-widget-içinde) kayıtlarının sayısını gösterir. |
 | Yeni yanıtların önizlemesini göster (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın [önizlemesini](#sohbet-kapalıyken-gelen-yanıtlar) gösterir. |
@@ -310,7 +358,9 @@ Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yu
 | Ad iste, E-posta iste, Ne zaman sorulsun (`pre_chat`) | Sohbet öncesi form; varsayılan olarak kapalı. `name` ve `email` ayrı ayrı `off`, `optional` ya da `required` olur; `timing` ise `before_first_message` ya da `after_first_message`. Yalnızca anonim ziyaretçilere sorulur. Yazılan adrese yanıt ulaşması için gelen kutusunda bir e-posta kanalı gerekir. Sunucu bu bilgiler olmadan gelen mesajı asla reddetmez. Bkz. [ziyaretçi neler görür](#ziyaretçi-neler-görür). |
 
 Panelde sahipler ve yöneticiler bu ayarları kanalın sayfasından, ürün ayarlarındaki Kanallar bölümünden
-değiştirir; dile göre karşılama henüz orada yoktur. Gelen kutusuna erişimi olan temsilciler aynı sayfayı salt okunur görür.
+değiştirir. "Dile göre karşılama mesajı", karşılama mesajının altındadır: bir dil ekleyin, metnini yazın ve kaydedin.
+Ürünün kendi karşılama mesajı ve dilleri, ürün ayarlarındaki Sohbet bölümündedir; kendi karşılama mesajı olan bir
+kanal yalnızca kendi metinlerini kullanır. Gelen kutusuna erişimi olan temsilciler aynı sayfaları salt okunur görür.
 
 API üzerinden: sahip ya da yönetici olarak, `kind: "chat"` ve bir `chat` nesnesiyle
 `POST /v1/inboxes/{inboxId}/channels`.
@@ -323,8 +373,17 @@ yöneticiler bunları panelde kanalın ayarlarındaki Ekler bölümünden belirl
 
 ### Konuşma dökümleri
 
-Ziyaretçi bir konuşmanın kopyasını e-postayla isteyebilir. Widget'ta bunun için henüz bir düğme yok; kendi sohbetiniz
-istemci API'sini ziyaretçinin oturum jetonuyla çağırır:
+Ziyaretçi bir konuşmanın kopyasını e-postayla isteyebilir: açık bir konuşmanın başlığındaki "Diğer seçenekler" menüsünde
+"Bu konuşmayı bana e-postayla gönder" bulunur.
+
+- Doğrulanmış bir adrese hemen gönderilir ve widget adresi yazarak gönderildiğini söyler.
+- Doğrulanmış adres yoksa widget bir adres ister; ziyaretçinin daha önce yazdığı adres alanda hazır gelir. Sonra "Onaylamak
+  için e-postanızı kontrol edin" yazar. Ziyaretçi konuşma açıkken onaylarsa yazı, gönderildiğini söyleyecek şekilde değişir.
+- "Daha sonra yeniden deneyin": döküm ya da onay bağlantısı sınırına ulaşıldı. "Bu adres e-posta alamıyor": adrese giden
+  posta geri döndü ya da spam olarak bildirildi; ziyaretçi başka bir adres yazabilir.
+
+Kendi sohbetiniz [headless istemcinin](headless.md#dökümler-ve-bölünen-konuşmalar) `sendTranscript()` metodunu ya da istemci
+API'sini ziyaretçinin oturum jetonuyla çağırır:
 
 ```sh
 curl -X POST https://support.example.com/client/v1/conversations/$ID/transcript \
@@ -336,15 +395,23 @@ curl -X POST https://support.example.com/client/v1/conversations/$ID/transcript 
 - `{"state": "confirm_email"}`: ziyaretçi önce adrese gönderilen onay bağlantısını açar; döküm bunun ardından gönderilir.
   Kimsenin onaylamadığı bir adrese konuşmadan hiçbir şey gitmez.
 
-Yalnızca oturumdaki gelen kutusunun `chat.transcript` alanı `true` iken sunun: ayar açıktır ve gelen kutusunda
+Widget bunu yalnızca oturumdaki gelen kutusunun `chat.transcript` alanı `true` iken sunar; sohbetiniz de öyle yapmalıdır: ayar açıktır ve gelen kutusunda
 gönderebilen bir e-posta kanalı vardır. Bir ziyaretçi bir konuşma için günde en çok 3, toplamda günde en çok 5 döküm alır. Mobil
 SDK'larda döküm yoktur. Dökümün içeriği [Konuşma dökümü gönderme](email.md#konuşma-dökümü-gönderme) bölümünde anlatılır.
 
 ### Proaktif mesajlar
 
 Bir sohbet kanalı, seçtiğiniz sayfalardaki ziyaretçiler için en çok 20 mesaj tutabilir; örneğin `/pricing` sayfasında
-"Planlarla ilgili sorunuz mu var?". Sahipler, yöneticiler ve `inboxes:manage` yetkili anahtarlar bunları API ya da
-[MCP](mcp.md) üzerinden yönetir; temsilciler okuyabilir. Widget bunları henüz göstermez.
+"Planlarla ilgili sorunuz mu var?". Sahipler ve yöneticiler bunları panelde, kanalın sayfasındaki "Proaktif mesajlar"
+bölümünden yönetir; temsilciler orada okuyabilir. Bunları düğmeli (`launcher`) düzen
+[gösterir](#ziyaretçi-neler-görür).
+
+Bir mesajı adı, metni, sayfaları ve gecikmesiyle ekleyin; gerekirse metnini başka dillerde de yazın. Satırındaki anahtar
+mesajı hemen açar ya da kapatır. Sırayı değiştirmek için satırı tutamacından sürükleyin, tutamaçtayken Alt ile ok
+tuşlarına basın ya da satırın menüsünü kullanın; düzenleme ve silme de bu menüdedir. Her satır, mesajın kaç konuşma
+başlattığını gösterir.
+
+Sahipler, yöneticiler ve `inboxes:manage` yetkili anahtarlar bunları API ya da [MCP](mcp.md) üzerinden de yönetir:
 
 ```sh
 curl -X POST "$YUVA_URL/v1/channels/$CHANNEL_ID/proactive-messages" \

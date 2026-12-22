@@ -245,6 +245,10 @@ Tags anlegen, ändern und löschen dürfen Owner, Admins und Schlüssel mit `con
 hat höchstens 200 (`409 limit_reached`). Das [Audit-Log](operations.md#audit-log) erfasst `contact_tag.created` und
 `contact_tag.deleted` mit dem Namen.
 
+Im Panel verwalten Owner und Admins sie unter **Einstellungen › Personen-Tags**. Tags stehen auf der Seite der Person und
+neben ihren Unterhaltungen, wo `$` die Auswahl öffnet. In Personen findet **Filter** alle, die jedes gewählte Tag tragen, und bei
+ausgewählten Personen ändern **Tag hinzufügen** und **Tag entfernen** sie gemeinsam.
+
 Jeder Kontakt trägt `tag_ids`, auch in [Webhooks](webhooks.md). Wer einen Kontakt ändern darf, auch ein Agent, darf ihm
 Tags geben. `tag_ids` bei `POST /v1/contacts` und `PATCH /v1/contacts/{contactId}` ersetzt die Tags des Kontakts,
 höchstens 20. Um bei 1 bis 100 Kontakten Tags hinzuzufügen oder zu entfernen und ihre übrigen zu behalten:

@@ -374,6 +374,13 @@ VALUES (@workspace_id, @contact_id, @inbox_id, @now)
 ON CONFLICT (workspace_id, contact_id, inbox_id) DO UPDATE SET sent_at = excluded.sent_at
 WHERE out_of_office_replies.sent_at < @absence_starts_at::timestamptz;
 
+-- name: MoveAutoReplies :exec
+-- A merge keeps the later answer of the two contacts, so the one that stays is not answered again.
+INSERT INTO email_auto_replies (workspace_id, channel_id, contact_id, sent_at)
+SELECT r.workspace_id, r.channel_id, sqlc.arg(to_contact)::uuid, r.sent_at FROM email_auto_replies r
+WHERE r.workspace_id = sqlc.arg(workspace_id)::uuid AND r.contact_id = sqlc.arg(from_contact)::uuid
+ON CONFLICT (workspace_id, channel_id, contact_id) DO UPDATE SET sent_at = GREATEST(email_auto_replies.sent_at, excluded.sent_at);
+
 -- name: MoveOutOfOfficeReplies :exec
 -- A merge keeps the later answer of the two contacts, so the one that stays is not answered again.
 INSERT INTO out_of_office_replies (workspace_id, contact_id, inbox_id, sent_at)

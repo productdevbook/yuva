@@ -358,6 +358,8 @@ func TestRequestBodies(t *testing.T) {
 	stronger.Model = Stronger
 	withPDF := ask()
 	withPDF.PDF, withPDF.Stable, withPDF.CacheKey = pdf, "", ""
+	thinking := ask()
+	thinking.Think = true
 	for _, tc := range []struct {
 		name, answer string
 		cred         Cred
@@ -368,6 +370,10 @@ func TestRequestBodies(t *testing.T) {
 			"system":[{"type":"text","text":"Rules.","cache_control":{"type":"ephemeral"}}],
 			"messages":[{"role":"user","content":[{"type":"text","text":"How long do refunds take?"}]}],
 			"output_config":{"format":{"type":"json_schema","schema":` + schema + `}}}`},
+		{"claude economy that thinks", "claude/ok.json", claudeCred, thinking, `{"model":"claude-haiku-5-5","max_tokens":700,"thinking":{"type":"adaptive"},
+			"system":[{"type":"text","text":"Rules.","cache_control":{"type":"ephemeral"}}],
+			"messages":[{"role":"user","content":[{"type":"text","text":"How long do refunds take?"}]}],
+			"output_config":{"effort":"low","format":{"type":"json_schema","schema":` + schema + `}}}`},
 		{"claude stronger", "claude/ok.json", claudeCred, stronger, `{"model":"claude-sonnet-5-6","max_tokens":700,
 			"system":[{"type":"text","text":"Rules.","cache_control":{"type":"ephemeral"}}],
 			"messages":[{"role":"user","content":[{"type":"text","text":"How long do refunds take?"}]}],

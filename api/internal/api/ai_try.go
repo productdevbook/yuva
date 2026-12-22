@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"unicode/utf8"
 
@@ -33,11 +34,12 @@ func (s *Server) TryAi(ctx context.Context, req oas.TryAiRequestObject) (oas.Try
 	run := aiRun{inbox: in, purpose: aiForTry, check: true}
 	var c store.Conversation
 	if b.ConversationId != nil {
-		if c, err = aiConversation(ctx, s.st.Queries, p, in.ID, *b.ConversationId); err != nil {
+		if c, err = aiConversation(ctx, s.st.Queries, p, &in.ID, *b.ConversationId, false); err != nil {
 			return nil, err
 		}
+		run.conversation = c.ID
 		run.gate = func(ctx context.Context) error {
-			_, err := aiConversation(ctx, s.st.Queries, p, in.ID, *b.ConversationId)
+			_, err := aiConversation(ctx, s.st.Queries, p, &in.ID, *b.ConversationId, false)
 			return err
 		}
 	}
@@ -86,6 +88,13 @@ func (s *Server) TryAi(ctx context.Context, req oas.TryAiRequestObject) (oas.Try
 	}
 	defer release()
 	res, err := s.answerAI(ctx, run)
+	for errors.Is(err, errAISilent) {
+		// A message was redacted since: once more with what is left.
+		if run.turns, run.situation, err = s.aiTurnsOf(ctx, run.conn.Provider, in, c); err != nil {
+			return nil, err
+		}
+		res, err = s.answerAI(ctx, run)
+	}
 	if err != nil {
 		return nil, err
 	}

@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"slices"
 	"strings"
 	"uuid"
 
@@ -14,7 +15,7 @@ import (
 // came from it, the conversation's subject and a feedback's copied text.
 type redaction struct {
 	messageID string
-	// message is the redacted message as /v1 shows it.
+	// message is the redacted message as /v1 shows it; without one the copies are emptied where they are.
 	message map[string]any
 	convID  string
 	// subject is the conversation's former subject when the redaction cleared it.
@@ -68,6 +69,12 @@ func (r redaction) walk(v any) (any, bool) {
 		changed := false
 		if x["id"] == r.messageID {
 			switch {
+			case hasKind && hasBody && r.message == nil:
+				for _, k := range []string{"html", "cards", "signature_html"} {
+					delete(x, k)
+				}
+				x["body"], x["attachments"] = "", []any{}
+				return x, true
 			case hasKind && hasBody:
 				out := map[string]any{}
 				for k, v := range r.message {
@@ -109,39 +116,54 @@ func (r redaction) walk(v any) (any, bool) {
 	return v, false
 }
 
+// applyAll is apply for several redactions.
+func applyAll(reds []redaction, raw []byte) ([]byte, bool) {
+	changed := false
+	for _, r := range reds {
+		if b, ok := r.apply(raw); ok {
+			raw, changed = b, true
+		}
+	}
+	return raw, changed
+}
+
 // rewriteCopies rewrites the conversation's stored events, then the webhook deliveries and kept
 // replies that hold what goes. The events are locked first: webhook fan-out reads its event under
 // a shared lock, so deliveries written from an event read before this redaction are committed
 // before the deliveries are read here.
-func (r redaction) rewriteCopies(ctx context.Context, q *store.Queries, workspaceID, convID uuid.UUID) error {
+func rewriteCopies(ctx context.Context, q *store.Queries, workspaceID, convID uuid.UUID, reds []redaction) error {
+	var needles []string
+	for _, r := range reds {
+		needles = append(needles, r.needles()...)
+	}
 	evs, err := q.LockConversationEvents(ctx, store.LockConversationEventsParams{WorkspaceID: workspaceID, ConversationID: &convID})
 	if err != nil {
 		return err
 	}
 	for _, e := range evs {
-		if b, ok := r.apply(e.Payload); ok {
+		if b, ok := applyAll(reds, e.Payload); ok {
 			if err := q.SetEventPayload(ctx, store.SetEventPayloadParams{WorkspaceID: workspaceID, ID: e.ID, Payload: b}); err != nil {
 				return err
 			}
 		}
 	}
-	ds, err := q.LockDeliveriesMentioning(ctx, store.LockDeliveriesMentioningParams{WorkspaceID: workspaceID, Needles: r.needles()})
+	ds, err := q.LockDeliveriesMentioning(ctx, store.LockDeliveriesMentioningParams{WorkspaceID: workspaceID, Needles: needles})
 	if err != nil {
 		return err
 	}
 	for _, d := range ds {
-		if b, ok := r.apply([]byte(d.Payload)); ok {
+		if b, ok := applyAll(reds, []byte(d.Payload)); ok {
 			if err := q.SetWebhookDeliveryPayload(ctx, store.SetWebhookDeliveryPayloadParams{WorkspaceID: workspaceID, ID: d.ID, Payload: string(b)}); err != nil {
 				return err
 			}
 		}
 	}
-	replies, err := q.ListIdempotentRepliesMentioning(ctx, store.ListIdempotentRepliesMentioningParams{WorkspaceID: workspaceID, Needles: r.needles()})
+	replies, err := q.ListIdempotentRepliesMentioning(ctx, store.ListIdempotentRepliesMentioningParams{WorkspaceID: workspaceID, Needles: needles})
 	if err != nil {
 		return err
 	}
 	for _, rp := range replies {
-		if b, ok := r.apply(rp.Body); ok {
+		if b, ok := applyAll(reds, rp.Body); ok {
 			if err := q.SetIdempotentReplyBody(ctx, store.SetIdempotentReplyBodyParams{
 				WorkspaceID: workspaceID, CallerType: rp.CallerType, CallerID: rp.CallerID, Key: rp.Key, Body: b,
 			}); err != nil {
@@ -182,6 +204,10 @@ func (s *Server) redactedMessages(ctx context.Context, q *store.Queries, workspa
 
 // messageIDsIn lists the ids of the messages a JSON document holds (objects with an id and a body).
 func messageIDsIn(raw []byte) []uuid.UUID {
+	return messageIDsWhere(raw, func(map[string]any) bool { return true })
+}
+
+func messageIDsWhere(raw []byte, keep func(map[string]any) bool) []uuid.UUID {
 	var doc any
 	if json.Unmarshal(raw, &doc) != nil {
 		return nil
@@ -196,7 +222,7 @@ func messageIDsIn(raw []byte) []uuid.UUID {
 			}
 		case map[string]any:
 			if id, ok := x["id"].(string); ok {
-				if _, hasBody := x["body"]; hasBody {
+				if _, hasBody := x["body"]; hasBody && keep(x) {
 					if u, err := uuid.Parse(id); err == nil {
 						out = append(out, u)
 					}
@@ -218,11 +244,30 @@ func (s *Server) scrubRedacted(ctx context.Context, q *store.Queries, workspaceI
 	if err != nil || len(reds) == 0 {
 		return nil, false, err
 	}
-	changed := false
-	for _, r := range reds {
-		if b, ok := r.apply(raw); ok {
-			raw, changed = b, true
+	raw, changed := applyAll(reds, raw)
+	return raw, changed, nil
+}
+
+// scrubGoneAIDrafts empties the drafts of the AI agent in a kept reply that are deleted by now: a redaction may have
+// taken them before the reply was kept.
+func scrubGoneAIDrafts(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, raw []byte) ([]byte, bool, error) {
+	ids := messageIDsWhere(raw, func(m map[string]any) bool {
+		author, _ := m["author"].(map[string]any)
+		return m["draft"] == true && author["ai"] == true
+	})
+	if len(ids) == 0 {
+		return raw, false, nil
+	}
+	rows, err := q.LockMessagesShared(ctx, store.LockMessagesSharedParams{WorkspaceID: workspaceID, Ids: ids})
+	if err != nil {
+		return raw, false, err
+	}
+	var gone []redaction
+	for _, id := range ids {
+		if !slices.ContainsFunc(rows, func(r store.LockMessagesSharedRow) bool { return r.ID == id }) {
+			gone = append(gone, redaction{messageID: id.String()})
 		}
 	}
+	raw, changed := applyAll(gone, raw)
 	return raw, changed, nil
 }

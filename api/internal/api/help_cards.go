@@ -33,7 +33,66 @@ func pickHelpLocale(published []string, prefs ...string) string {
 	return sorted[0]
 }
 
+// refuseInternalCards refuses articles for the team only, of the inbox's center when inboxID is set.
+func refuseInternalCards(ctx context.Context, q *store.Queries, ws uuid.UUID, inboxID *uuid.UUID, ids []uuid.UUID) error {
+	if len(ids) == 0 {
+		return nil
+	}
+	internal, err := q.ListInternalHelpArticles(ctx, store.ListInternalHelpArticlesParams{WorkspaceID: ws, ArticleIds: ids, InboxID: inboxID})
+	if err != nil {
+		return err
+	}
+	for _, id := range ids {
+		if slices.Contains(internal, id) {
+			return errValidation("article_ids: " + id.String() + " is internal and cannot be sent to a customer")
+		}
+	}
+	return nil
+}
+
+// holdHelpArticles keeps the articles, their centers and inboxes as they are until the transaction ends.
+// It comes before the lock of a conversation: deleting an article locks it and then the conversations that name it.
+func holdHelpArticles(ctx context.Context, q *store.Queries, ws uuid.UUID, ids []uuid.UUID) error {
+	if len(ids) == 0 {
+		return nil
+	}
+	if err := q.KeepInboxesOfHelpArticles(ctx, store.KeepInboxesOfHelpArticlesParams{WorkspaceID: ws, ArticleIds: ids}); err != nil {
+		return err
+	}
+	if err := q.ShareCentersOfHelpArticles(ctx, store.ShareCentersOfHelpArticlesParams{WorkspaceID: ws, ArticleIds: ids}); err != nil {
+		return err
+	}
+	return q.ShareHelpArticles(ctx, store.ShareHelpArticlesParams{WorkspaceID: ws, ArticleIds: ids})
+}
+
+func cardArticles(m store.GetMessageRow) []uuid.UUID {
+	var ids []uuid.UUID
+	for _, card := range helpCardsOf(m.HelpCards) {
+		ids = append(ids, card.ArticleId)
+	}
+	return ids
+}
+
+// holdDraftArticles is holdHelpArticles for the cards of a draft, which never change after it is written.
+func holdDraftArticles(ctx context.Context, q *store.Queries, ws, id uuid.UUID) error {
+	m, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: ws, ID: id})
+	if store.IsNotFound(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	return holdHelpArticles(ctx, q, ws, cardArticles(m))
+}
+
+func draftCardsGo(ctx context.Context, q *store.Queries, m store.GetMessageRow) error {
+	return refuseInternalCards(ctx, q, m.WorkspaceID, nil, cardArticles(m))
+}
+
 func (s *Server) helpCards(ctx context.Context, q *store.Queries, conv store.Conversation, ids []uuid.UUID) (store.HelpCenter, []oas.MessageCard, error) {
+	if err := refuseInternalCards(ctx, q, conv.WorkspaceID, &conv.InboxID, ids); err != nil {
+		return store.HelpCenter{}, nil, err
+	}
 	c, err := q.GetInboxHelpCenter(ctx, store.GetInboxHelpCenterParams{WorkspaceID: conv.WorkspaceID, InboxID: conv.InboxID})
 	if store.IsNotFound(err) || (err == nil && (!c.Published || s.help.Off)) {
 		return c, nil, errValidation("article_ids: this inbox has no help center")

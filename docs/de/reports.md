@@ -93,6 +93,12 @@ die Filter oben, auch `product_inbox_id` und `origin`, aber weder `granularity`,
   Montag.
 - Eine Antwort an einem späteren Tag ergänzt die nächtliche Zählung, bis 31 Tage nach der Nachricht.
 
+Im Panel zeigt Berichte › Support diese Zellen als **Wann Unterhaltungen eingehen**, für den Zeitraum und die Filter
+der Seite: eine Zeile je Wochentag ab dem ersten Wochentag Ihres Workspace, eine Spalte je Stunde. Kräftigere Zellen
+haben einen höheren Wert; wechseln Sie zwischen **Unterhaltungen** und **Erste Antwort**, der medianen Wartezeit.
+Zeigen Sie auf eine Zelle, tippen Sie sie an oder gehen Sie mit den Pfeiltasten hin, um ihren Wert zu lesen. **CSV
+herunterladen** speichert dieselben Zellen.
+
 ### Ziele
 
 Ein Ziel ist ein Vorsatz für eine Zahl, der neben der gemessenen Zahl angezeigt wird. Legen Sie die Ziele des

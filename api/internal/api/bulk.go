@@ -148,9 +148,9 @@ func (s *Server) BulkChangeHelpArticles(ctx context.Context, req oas.BulkChangeH
 			return nil, err
 		}
 		upd := oas.HelpArticleUpdate{CollectionId: b.CollectionId}
-		change = func(q *store.Queries, _ *eventBatch, id uuid.UUID) (func(), error) {
-			_, err := s.updateHelpArticle(ctx, q, p, c.ID, id, upd)
-			return noAfter(err)
+		change = func(q *store.Queries, ev *eventBatch, id uuid.UUID) (func(), error) {
+			_, after, err := s.updateHelpArticle(ctx, q, ev, p, c.ID, id, upd)
+			return after, err
 		}
 	}
 	out, err := s.bulkApply(ctx, p, ids, change)

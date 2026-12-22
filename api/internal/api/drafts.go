@@ -45,7 +45,7 @@ func (s *Server) dispatchOutgoing(ctx context.Context, q *store.Queries, events 
 		return nil, err
 	}
 	if emailsReplies(c, ch.Kind) {
-		s.scheduleContinuity(events, c, now)
+		s.scheduleContinuity(events, c.WorkspaceID, c.ID, now)
 	}
 	return nil, nil
 }
@@ -254,6 +254,11 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 		m, err := q.UpdateDraft(ctx, store.UpdateDraftParams{WorkspaceID: p.workspaceID, ID: cur.ID, Body: body, Html: html, Format: format})
 		if err != nil {
 			return err
+		}
+		if cur.AuthorAi {
+			if err := q.MarkAiDraftEdited(ctx, store.MarkAiDraftEditedParams{WorkspaceID: p.workspaceID, MessageID: cur.ID, Now: s.now()}); err != nil {
+				return err
+			}
 		}
 		row := messageRow(m)
 		if designSet && designID != nil {
@@ -565,6 +570,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		if err := lockThenTeam(ctx, q, p.workspaceID, then); err != nil {
 			return err
 		}
+		if err := holdDraftArticles(ctx, q, p.workspaceID, req.MessageId); err != nil {
+			return err
+		}
 		c, err := lockDraft(ctx, q, p, req.MessageId)
 		if err != nil {
 			return err
@@ -575,6 +583,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			return err
 		}
 		if err := checkMailFiles(ctx, q, c, cur.ID); err != nil {
+			return err
+		}
+		if err := draftCardsGo(ctx, q, cur); err != nil {
 			return err
 		}
 		named := to.one()
@@ -650,6 +661,15 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			queued := deliveryQueued
 			arg.DeliveryState = &queued
 		}
+		if cur.AuthorAi && plan != nil && arg.SentByMemberID != nil {
+			r, err := s.messageSignature(ctx, q, p, c.InboxID)
+			if err != nil {
+				return err
+			}
+			if r.html != "" {
+				arg.SignatureHtml, arg.SignatureText = &r.html, &r.text
+			}
+		}
 		sent, err := q.SendDraft(ctx, arg)
 		if err != nil {
 			return err
@@ -662,6 +682,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			return err
 		}
 		if c, err = s.clearSnoozeReturned(ctx, q, events, c, now); err != nil {
+			return err
+		}
+		if c, _, err = s.leaveHandling(ctx, q, events, p, c, aiLeaving{}); err != nil {
 			return err
 		}
 		summary, err := s.dispatchOutgoing(ctx, q, events, p, c, plan, msg, now)
@@ -721,7 +744,7 @@ func (s *Server) ListDrafts(ctx context.Context, req oas.ListDraftsRequestObject
 	var kind *string
 	if prm.Author != nil {
 		if !prm.Author.Valid() {
-			return nil, errValidation("author must be bot, assistant or member")
+			return nil, errValidation("author must be bot, ai, assistant or member")
 		}
 		k := string(*prm.Author)
 		kind = &k

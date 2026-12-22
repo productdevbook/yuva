@@ -51,10 +51,14 @@ func (c *client) claudeComplete(ctx context.Context, cred Cred, model Model, req
 		MaxTokens:    req.MaxOutput,
 		OutputConfig: anthropic.OutputConfigParam{Format: anthropic.JSONOutputFormatParam{Schema: req.Schema}},
 	}
-	if req.Model == Economy {
-		params.Thinking = anthropic.ThinkingConfigParamUnion{OfDisabled: &anthropic.ThinkingConfigDisabledParam{}}
-	} else {
+	switch {
+	case req.Model != Economy:
 		params.OutputConfig.Effort = anthropic.OutputConfigEffortLow
+	case req.Think:
+		params.Thinking = anthropic.ThinkingConfigParamUnion{OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{}}
+		params.OutputConfig.Effort = anthropic.OutputConfigEffortLow
+	default:
+		params.Thinking = anthropic.ThinkingConfigParamUnion{OfDisabled: &anthropic.ThinkingConfigDisabledParam{}}
 	}
 	if req.Stable != "" {
 		params.System = []anthropic.TextBlockParam{{Text: req.Stable, CacheControl: anthropic.NewCacheControlEphemeralParam()}}

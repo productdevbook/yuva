@@ -7,6 +7,8 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
+
+	"github.com/productdevbook/yuva/api/internal/api"
 )
 
 func (h *harness) begin() pgx.Tx {
@@ -214,7 +216,29 @@ func TestContactMergeKeepsRowsAddedMeanwhile(t *testing.T) {
 	h := newHarness(t)
 	ct := newChatTeam(t, h, "live", true)
 	list := ct.owner.expect(http.StatusCreated, "POST", "/v1/lists", map[string]any{"inbox_id": ct.chatInbox, "name": "News"}).str("id")
-	elsewhere := ct.session(h, map[string]any{}).start("someone else's")
+	author := ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-2", "name": "Cem"})})
+	elsewhere := author.start("someone else's")
+	thread := author.expect(http.StatusCreated, "POST", "/client/v1/discussions", map[string]any{"page_url": ct.origin + "/faq", "title": "A question", "body": "Why?"})
+	ids := map[string]string{}
+	for _, made := range []struct{ name, insert string }{
+		{"broadcast", "INSERT INTO broadcasts (id, workspace_id, inbox_id, name, created_at, updated_at) VALUES (gen_random_uuid(), $1, $2, 'News', now(), now())"},
+		{"property", "INSERT INTO analytics_properties (id, workspace_id, name, public_key, domains, visitor_key, created_at, updated_at) SELECT gen_random_uuid(), $1, 'Site', $2::uuid::text || gen_random_uuid(), '{example.com}', '\\x00', now(), now()"},
+		{"page", "INSERT INTO status_pages (id, workspace_id, inbox_id, name, slug, locale, timezone, changed_at, created_at, updated_at) VALUES (gen_random_uuid(), $1, $2, 'Acme', 'st-' || gen_random_uuid(), 'en', 'UTC', now(), now(), now())"},
+	} {
+		var id string
+		if err := h.st.Pool.QueryRow(context.Background(), made.insert+" RETURNING id::text", ct.ws, ct.chatInbox).Scan(&id); err != nil {
+			t.Fatalf("%s: %v", made.name, err)
+		}
+		ids[made.name] = id
+	}
+	if err := h.st.Pool.QueryRow(context.Background(), `WITH i AS (
+			INSERT INTO status_incidents (id, workspace_id, page_id, kind, title, impact, state, created_at, updated_at)
+			VALUES (gen_random_uuid(), $1, $2, 'incident', 'Slow', 'minor', 'investigating', now(), now()) RETURNING *)
+		INSERT INTO status_notices (id, workspace_id, page_id, incident_id, due_at, created_at, updated_at)
+		SELECT gen_random_uuid(), workspace_id, page_id, id, now(), now(), now() FROM i RETURNING id::text`, ct.ws, ids["page"]).Scan(new(string)); err != nil {
+		t.Fatal(err)
+	}
+	moved := map[string]bool{}
 	signedIn := ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1"})}).contactID
 	named := ct.newContact(map[string]any{"name": "Kept"})
 	for _, tc := range []struct {
@@ -234,6 +258,16 @@ func TestContactMergeKeepsRowsAddedMeanwhile(t *testing.T) {
 			table, insert, column string
 			more                  []any
 		}{
+			{"discussion_posts", "INSERT INTO discussion_posts (id, workspace_id, author_contact_id, discussion_id, author_type, body, state, created_at) VALUES (gen_random_uuid(), $1, $2, $3, 'contact', 'late', 'published', now())", "author_contact_id", []any{thread.str("id")}},
+			{"discussion_votes", "INSERT INTO discussion_votes (workspace_id, contact_id, post_id, created_at) VALUES ($1, $2, $3, now())", "contact_id", []any{thread.str("opening_post_id")}},
+			{"discussion_follows", "INSERT INTO discussion_follows (workspace_id, contact_id, discussion_id, created_at, seen_through) VALUES ($1, $2, $3, now(), now())", "contact_id", []any{thread.str("id")}},
+			{"broadcast_deliveries", "INSERT INTO broadcast_deliveries (id, workspace_id, contact_id, broadcast_id, email, email_token, header_message_id, created_at) VALUES (gen_random_uuid(), $1, $2, $3, 'late@example.org', translate(substr(replace(gen_random_uuid()::text, '-', ''), 1, 24), '0189', 'ghij'), gen_random_uuid()::text, now())", "contact_id", []any{ids["broadcast"]}},
+			{"triggered_enrollments", "INSERT INTO triggered_enrollments (workspace_id, contact_id, broadcast_id, triggered_at, source, created_at, updated_at) VALUES ($1, $2, $3, now(), 'trigger', now(), now())", "contact_id", []any{ids["broadcast"]}},
+			{"status_notice_deliveries", "INSERT INTO status_notice_deliveries (id, workspace_id, contact_id, notice_id, subscription_id, email, email_token, header_message_id, created_at) SELECT gen_random_uuid(), $1, $2, id, gen_random_uuid(), 'late@example.org', translate(substr(replace(gen_random_uuid()::text, '-', ''), 1, 24), '0189', 'ghij'), gen_random_uuid()::text, now() FROM status_notices WHERE workspace_id = $1", "contact_id", nil},
+			{"analytics_persistent_visitors", "INSERT INTO analytics_persistent_visitors (workspace_id, contact_id, property_id, visitor, first_day, last_day) VALUES ($1, $2, $3, (random() * 1e15)::bigint, current_date, current_date)", "contact_id", []any{ids["property"]}},
+			{"email_confirmations", "INSERT INTO email_confirmations (workspace_id, contact_id, id, inbox_id, email, token_hash, created_at, expires_at) VALUES ($1, $2, gen_random_uuid(), $3, 'late@example.org', decode(md5(gen_random_uuid()::text), 'hex'), now(), now())", "contact_id", []any{ct.chatInbox}},
+			{"email_auto_replies", "INSERT INTO email_auto_replies (workspace_id, contact_id, channel_id, sent_at) VALUES ($1, $2, $3, now())", "contact_id", []any{ct.channel}},
+			{"contact_external_ids", "INSERT INTO contact_external_ids (workspace_id, contact_id, inbox_id, external_id, created_at) VALUES ($1, $2, $3, 'late', now())", "contact_id", []any{ct.chatInbox}},
 			{"contact_notes", "INSERT INTO contact_notes (id, workspace_id, contact_id, body, created_at) VALUES (gen_random_uuid(), $1, $2, 'late', now())", "contact_id", nil},
 			{"contact_emails", "INSERT INTO contact_emails (workspace_id, contact_id, email, position) VALUES ($1, $2, $3, 0)", "contact_id", []any{unique("late") + "@example.org"}},
 			{"contact_tag_assignments", "INSERT INTO contact_tag_assignments (workspace_id, contact_id, tag_id) VALUES ($1, $2, $3)", "contact_id", []any{ct.newTag(unique("tag"))}},
@@ -245,6 +279,10 @@ func TestContactMergeKeepsRowsAddedMeanwhile(t *testing.T) {
 			{"conversations", "UPDATE conversations SET contact_id = $2 WHERE workspace_id = $1 AND id = $3", "id = '" + redirected + "' AND contact_id", []any{redirected}},
 			{"messages", "INSERT INTO messages (id, workspace_id, author_contact_id, conversation_id, kind, direction, author_type, body, created_at) VALUES (gen_random_uuid(), $1, $2, $3, 'message', 'in', 'contact', 'late', now())", "body = 'late' AND author_contact_id", []any{elsewhere}},
 		} {
+			if row.table == "contact_external_ids" && tc.target == signedIn {
+				continue
+			}
+			moved[row.table] = true
 			visitor := ct.session(h, map[string]any{})
 			visitor.start("before the merge")
 			tx := h.begin()
@@ -257,6 +295,27 @@ func TestContactMergeKeepsRowsAddedMeanwhile(t *testing.T) {
 			if n := h.count("SELECT count(*) FROM "+row.table+" WHERE workspace_id = $1 AND "+row.column+" = $2", ct.ws, tc.target); n != 1 {
 				t.Errorf("%s: the target has %d rows of %s added during the merge, want 1", tc.name, n, row.table)
 			}
+		}
+	}
+
+	goesWithTheContact := map[string]string{
+		"contact_sessions":             "the visitor signs in again",
+		"realtime_connections":         "they belong to a session",
+		"chat_visitors":                "who is on the site now, of a session",
+		"contact_data_exports":         "a finished file holds one contact's data; dropContactDataExports deletes it with its object",
+		"contact_duplicate_dismissals": "the contact that stays is compared anew with everyone",
+	}
+	rows, err := h.st.Pool.Query(context.Background(), "SELECT DISTINCT conrelid::regclass::text FROM pg_constraint WHERE contype = 'f' AND confrelid = 'contacts'::regclass")
+	if err != nil {
+		t.Fatal(err)
+	}
+	tables, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, table := range tables {
+		if goesWithTheContact[table] == "" && !moved[table] {
+			t.Errorf("%s points at contacts: move it in moveContactChildren and add a row above, or say here why a merge deletes it", table)
 		}
 	}
 }
@@ -332,6 +391,7 @@ func TestWritersWaitForAMergeWithNothingLocked(t *testing.T) {
 	key := ct.apiKey(h)
 	source := ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1", "name": "Cem"})})
 	conv := source.start("rate me")
+	ct.mailChannel()
 	thread := func(site *client) (string, string) {
 		r := site.expect(http.StatusCreated, "POST", "/client/v1/discussions", map[string]any{"page_url": ct.origin + "/faq", "title": "A question", "body": "Why?"})
 		ct.owner.expect(http.StatusOK, "PATCH", "/v1/discussion-posts/"+r.str("opening_post_id"), map[string]any{"state": "published"})
@@ -349,6 +409,9 @@ func TestWritersWaitForAMergeWithNothingLocked(t *testing.T) {
 	}{
 		{"rating", source.contactID, lockConversation, conv, func() response {
 			return source.do("POST", "/client/v1/conversations/"+conv+"/rating", map[string]any{"rating": "good"})
+		}},
+		{"a transcript for an address to confirm", source.contactID, lockConversation, conv, func() response {
+			return source.do("POST", "/client/v1/conversations/"+conv+"/transcript", map[string]any{"email": unique("typed") + "@example.com"})
 		}},
 		{"a customer's message posted with a key", source.contactID, lockConversation, conv, func() response {
 			return key.do("POST", "/v1/conversations/"+conv+"/messages", map[string]any{"kind": "message", "direction": "in", "body": "by phone"})
@@ -513,5 +576,174 @@ func TestSplitWaitsForAMergeWithNothingLocked(t *testing.T) {
 	commitTx(t, tx)
 	if r := <-done; r.status != http.StatusCreated {
 		t.Fatalf("split: %d %s", r.status, r.raw)
+	}
+}
+
+func TestTranscriptOfAContactThatGoesMeanwhile(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ct.mailChannel()
+	cs := ct.session(h, map[string]any{})
+	conv := cs.start("hello")
+	tx := h.begin()
+	execTx(t, tx, "hold the merge lock", mergeLock, ct.ws, cs.contactID)
+	execTx(t, tx, "lock the contact", "SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE", cs.contactID)
+	done := behind(h, tx, func() response {
+		return cs.do("POST", "/client/v1/conversations/"+conv+"/transcript", map[string]any{"email": unique("typed") + "@example.com"})
+	})
+	execTx(t, tx, "delete the contact", "DELETE FROM contacts WHERE id = $1", cs.contactID)
+	commitTx(t, tx)
+	if r := <-done; r.status != http.StatusNotFound {
+		t.Fatalf("transcript: %d %s", r.status, r.raw)
+	}
+}
+
+func TestConfirmedTranscriptFollowsAMergedContact(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ct.mailChannel()
+	ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1"})})
+	byMember := func(cs contactSession) {
+		target := ct.newContact(map[string]any{"name": "Kept"})
+		ct.owner.expect(http.StatusOK, "POST", "/v1/contacts/"+target+"/merge", map[string]any{"source_id": cs.contactID})
+	}
+	atSignIn := func(cs contactSession) {
+		if r := ct.sessionStatus(h, ct.origin, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1"}), "visitor_id": cs.visitor}); r.status != http.StatusCreated {
+			t.Fatalf("sign-in: %d %s", r.status, r.raw)
+		}
+	}
+	for _, tc := range []struct {
+		name          string
+		before, after func(contactSession)
+	}{
+		{"merged after the link was followed", nil, byMember},
+		{"signed in after the link was followed", nil, atSignIn},
+		{"merged before the link was followed", byMember, nil},
+	} {
+		cs := ct.session(h, map[string]any{})
+		conv := cs.start("hello")
+		typed := unique("typed") + "@example.com"
+		cs.expect(http.StatusAccepted, "POST", "/client/v1/conversations/"+conv+"/transcript", map[string]any{"email": typed})
+		link := confirmLink(t, h.mail.wait(t, typed, 1)[0].Text)
+		if tc.before != nil {
+			tc.before(cs)
+		}
+		confirmTypedEmail(t, h, link)
+		if tc.after != nil {
+			tc.after(cs)
+		}
+		if n := h.runTranscripts(ct.ws); n != 1 {
+			t.Errorf("%s: %d transcripts, want 1", tc.name, n)
+		}
+	}
+}
+
+func TestMergeKeepsTheStateOfTheAddressBeingConfirmed(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	kept, _ := typeEmail(t, h, ct, unique("kept")+"@example.com")
+	source, _ := typeEmail(t, h, ct, unique("other")+"@example.com")
+	ct.owner.expect(http.StatusOK, "POST", "/v1/contacts/"+kept.contactID+"/merge", map[string]any{"source_id": source.contactID})
+	got := kept.expect(http.StatusOK, "GET", "/client/v1/session", nil)
+	if c, _ := got.body["contact"].(map[string]any)["email_confirmation"].(map[string]any); c["state"] != "sent" {
+		t.Fatalf("contact after the merge: %s", got.raw)
+	}
+}
+
+func TestJobsWaitForAMergeWithNothingLocked(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ct.mailChannel()
+	vip := ct.newTag("vip")
+	ct.rule(ct.owner, map[string]any{"name": "VIP", "trigger": "conversation_created", "actions": []map[string]any{tagAction("add_contact_tags", vip)}})
+	cs := ct.session(h, map[string]any{})
+	conv := cs.start("hello")
+	typed := unique("typed") + "@example.com"
+	cs.expect(http.StatusAccepted, "POST", "/client/v1/conversations/"+conv+"/transcript", map[string]any{"email": typed})
+	confirmTypedEmail(t, h, confirmLink(t, h.mail.wait(t, typed, 1)[0].Text))
+	for name, run := range map[string]func(){
+		"a rule that tags the contact": func() { h.runAutomations(ct.ws) },
+		"a confirmed transcript":       func() { h.runTranscripts(ct.ws) },
+	} {
+		tx := h.begin()
+		execTx(t, tx, "hold the merge lock", mergeLock, ct.ws, cs.contactID)
+		done := behind(h, tx, func() response { run(); return response{} })
+		execTx(t, tx, name+" holds the conversation while it waits", lockConversation, conv)
+		execTx(t, tx, name+" holds the contact while it waits", "SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE NOWAIT", cs.contactID)
+		commitTx(t, tx)
+		<-done
+	}
+	expectTags(t, tagsOf(ct.owner, cs.contactID), vip)
+	if ev := eventOf(ct.owner, conv, "transcript_sent"); ev == nil {
+		t.Fatal("the transcript was not sent")
+	}
+}
+
+func TestImportsLockContactsInTheOrderOfAMerge(t *testing.T) {
+	t.Parallel()
+	h := newHarnessWith(t, func(d *api.Deps) { d.Imports.Resolver = importMX{} })
+	tm := newTeam(t, h)
+	list := tm.owner.expect(http.StatusCreated, "POST", "/v1/lists", map[string]any{"inbox_id": tm.inbox, "name": "News", "double_opt_in": false}).str("id")
+	vip := tm.newTag("VIP")
+	for base, fields := range map[string]map[string]string{
+		"/v1/contact-imports":            nil,
+		"/v1/lists/" + list + "/imports": {"attestation": "They agreed.", "consent_source": "Fair"},
+	} {
+		first, second := unique("a")+"@example.test", unique("b")+"@example.test"
+		one, two := tm.newContact(map[string]any{"emails": []string{first}}), tm.newContact(map[string]any{"emails": []string{second}})
+		if two < one {
+			one, two, first, second = two, one, second, first
+		}
+		up := tm.owner.uploadImport(base, "email,Tags\n"+second+",VIP\n"+first+",VIP\n", fields)
+		if up.status != http.StatusAccepted {
+			t.Fatalf("%s: upload %d %s", base, up.status, up.raw)
+		}
+		runListImports(t, h, tm.ws)
+		tm.owner.expect(http.StatusAccepted, "POST", base+"/"+up.str("id")+"/start", nil)
+		tx := h.begin()
+		execTx(t, tx, "lock the first contact", "SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE", one)
+		done := behind(h, tx, func() response { runListImports(t, h, tm.ws); return response{} })
+		execTx(t, tx, base+" holds the second contact while it waits for the first", "SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE NOWAIT", two)
+		commitTx(t, tx)
+		<-done
+		for _, c := range []string{one, two} {
+			expectTags(t, tagsOf(tm.owner, c), vip)
+		}
+	}
+}
+
+// An unsubscribe marks the subscription and then the delivery it came through, as a merge moves them.
+func TestComplaintsLockTheSubscriptionBeforeTheDelivery(t *testing.T) {
+	t.Parallel()
+	h, bs := newBroadcastHarness(t, nil)
+	nt := newNoticeTeam(t, h, bs)
+	reader, watcher := unique("reader")+"@example.org", unique("watcher")+"@example.org"
+	nt.subscribe(t, reader)
+	id := nt.draft(t, nil)
+	nt.schedule(t, id)
+	nt.run(t)
+	nt.subscriber(t, watcher)
+	nt.incident(t, map[string]any{"title": "Slow", "message": "Looking.", "publish": true})
+	h.clock.Advance(61 * time.Second)
+	nt.runNotices(t)
+	address := nt.owner.expect(http.StatusOK, "GET", "/v1/channels/"+nt.emailChannel, nil).body["email"].(map[string]any)["address"].(string)
+	for table, addr := range map[string]string{"broadcast_deliveries": reader, "status_notice_deliveries": watcher} {
+		original := bs.to(addr)[0].Header.Get("Message-Id")
+		tx := h.begin()
+		execTx(t, tx, "lock the subscription", "SELECT 1 FROM list_subscriptions WHERE workspace_id = $1 AND email = $2 FOR UPDATE", nt.ws, addr)
+		done := behind(h, tx, func() response {
+			h.ingest(address, arfMail("fbl@mailbox.example", address, original, addr), nil)
+			return response{}
+		})
+		execTx(t, tx, "the complaint holds its delivery while it waits", "SELECT 1 FROM "+table+" WHERE workspace_id = $1 AND email = $2 FOR UPDATE NOWAIT", nt.ws, addr)
+		commitTx(t, tx)
+		<-done
+		if n := h.count("SELECT count(*) FROM "+table+" WHERE workspace_id = $1 AND email = $2 AND state = 'complained'", nt.ws, addr); n != 1 {
+			t.Errorf("%s: the complaint was not counted", table)
+		}
 	}
 }

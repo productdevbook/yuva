@@ -19,13 +19,13 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
    page URL never refuses a conversation today.
 4. **[Exists]** A name typed by a visitor fills the contact's name only while it is empty or still the
    visitor's own earlier text. A name a member or an identity token gave is never overwritten.
-5. **[Exists]** (the server side; the widget side is 4.5) The next opening time is computed by the server (`opens_at`),
+5. **[Exists]** (the web widget's side is 4.5, the shadcn blocks' in 5) The next opening time is computed by the server (`opens_at`),
    once, for every client, so daylight saving is handled in one place. It skips the closed days of M49
    (`BusinessHours.closures`).
 6. **[Exists]** (the server side, the widget and the headless client; the mobile SDKs do not send their locale yet) The
    greeting is per language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
    default.
-7. **[Exists]** (the settings, their API and what the client API sends; the widget side is 4.7) A proactive message is a channel setting evaluated in the browser. Nothing is sent to
+7. **[Exists]** (the widget side is 4.7) A proactive message is a channel setting evaluated in the browser. Nothing is sent to
    the server when it is shown or dismissed, so there are no view counts; the panel shows only how
    many conversations each one started. No journeys, A/B tests, exit intent or targeting by
    attributes.
@@ -339,11 +339,18 @@ An address that was typed but never confirmed counts as known, so after its link
 no card asks for it. Any other error than `403 forbidden` keeps the card; `400` with an address shows
 `Enter a valid e-mail address.`
 
-### 4.5 Away line **[Change]** (only "We're away right now" today)
+### 4.5 Away line **[Exists]**
 
 With `opens_at`, in the visitor's locale and time zone, in the thread header and on Home:
 `We're away. Back today at {time}`, `… tomorrow at {time}`, `… {weekday} at {time}` (within 6 days),
 `… {date} at {time}`. At `opens_at` the widget fetches the settings again. Without it, today's text. After closed days (M49) the date can be weeks away; `{date}` covers it.
+
+As built: `sdk/js/src/panel/away.ts`. Home had no away text, so without `opens_at` it still has none; the thread header
+keeps "We're away right now". A date in another year names the year. The line is redrawn at the visitor's midnight, so
+"tomorrow" becomes "today". When the inbox still answers closed at `opens_at` (a device clock that runs ahead) or the
+request fails, the line falls back to "We're away right now" and the widget asks again after a minute, then after as
+long as it is already late. Some translations put the day after a colon ("Back: Monday"), as their weekday names would need
+another case.
 
 ### 4.6 Suggested articles **[Exists]**
 
@@ -360,7 +367,7 @@ again. "Until the next conversation" means until this one is started: the dismis
 since its search is not counted. Both the panel's and the article's Back return to the composer; after a page load
 on the article they lead to Home, where the unsent text is still in the new conversation.
 
-### 4.7 Proactive messages **[New]**
+### 4.7 Proactive messages **[Exists]**
 
 Launcher layout with a visible launcher, panel closed, no unread preview, anonymous allowed or signed
 in, no conversation of the contact that is not closed. The timer counts time the document is visible
@@ -370,6 +377,19 @@ message by position whose delay passed shows in the preview bubble style. Dismis
 new conversation showing the text as the team's bubble; sending passes `proactive_message_id`. No
 session, contact or request before the visitor sends. Before showing, settings older than 5 minutes are
 fetched again.
+
+As built: `sdk/js/src/panel/proactive.ts`, a chunk of its own (3.9 kB gzip, the bubble included) that loads when the
+settings carry messages and the launcher is visible; `yuva.js` grows by 0.3 kB. "No request" means nothing about the visitor or
+the message: the settings, and on showing the language file, are read, and opening loads the panel as the launcher does. Opening
+the chat of a signed-in visitor starts their session as before; until then, on a browser without a stored session, the widget
+cannot know their open conversations and shows the message. A session another tab stored since the page loaded loads the
+panel, which decides from the conversations. The timer starts once the widget has read its settings. A shown
+message stays while the new path still matches it, and a reply preview takes its place. Opening the chat another way while a
+message shows records it like opening it. The dismissal in a tab is the same key,
+`yuva:<channel>:proactive`, in `sessionStorage`. When the settings or the language file cannot be read, or a channel closed to anonymous
+visitors gets no identity token, nothing shows and the widget tries again after a minute. The message being answered is
+kept in the tab state of 4.2 as `proactive` until the answer is delivered or the visitor goes Home or to another conversation.
+After sending, the stored `system` message takes its place; the widget shows `system` messages under the inbox's name.
 
 ### 4.8 Theme and place **[Exists]**
 
@@ -382,7 +402,7 @@ As built: both are CSS only, so a theme change redraws nothing and keeps focus a
 value acts as `auto`. `--yuva-offset-x` counts from the launcher's side, and the panel's width shrinks as well as its
 height (`100dvh`, so a mobile browser's toolbar is left out). The offsets need a unit, also `0px`. The embedded
 layout and the full-screen panel at 480 px and narrower ignore them; the full-screen panel pads its top and bottom by
-the safe area. The bubble of 4.3 takes both from the element it sits in, as the one of 4.7 will.
+the safe area. The bubbles of 4.3 and 4.7 take both from the element they sit in.
 
 ### 4.9 Drag and drop **[Exists]**
 
@@ -405,7 +425,7 @@ note, "You can attach up to 10 files.", is new and also shows for picked and pas
 - **[Exists]** attribute `launcher="hidden"`: no launcher, preview or proactive bubble; `open()` and the
   rest work. Title and sound still follow the settings. As built: it changes live, the panel takes the launcher's
   place at the bottom, and closing gives focus back to the element that had it when a method opened the panel.
-  4.3 reads the attribute for its bubble, 4.7 will for its own.
+  4.3 and 4.7 read the attribute for their bubbles.
 - **[Exists]** `yuva-open`, `yuva-unread`, `yuva-close`, `yuva-conversation-started` `{conversationId}`,
   `yuva-message-sent` `{conversationId}`; no message content, all bubbling and composed except `yuva-unread`,
   which stays on the element. As built: `yuva-close` follows only a `yuva-open`, and neither fires for the embedded
@@ -421,9 +441,14 @@ note, "You can attach up to 10 files.", is new and also shows for picked and pas
   unless `clientInfo: false` or `page_url: null`, `createYuvaClient({locale})`. As built: `sendMessage` also takes its
   own `page_url` and `page_title`, sent also with `clientInfo: false`; the start of a conversation sends the page
   regardless of `clientInfo`. `setLocale(locale)` changes the language of a running client.
-- **[New]** headless: `startConversation` takes `proactive_message_id`.
-- **[New]** shadcn blocks: pre-chat form, away line; file drop **[Exists]** (4.9). No preview, sound or proactive bubble
-  there: the host owns its page.
+- **[Exists]** headless: `startConversation` takes `proactive_message_id`, as JSON and multipart.
+- **[Exists]** shadcn blocks: pre-chat form, away line; file drop (4.9). No preview, sound or proactive bubble
+  there: the host owns its page. As built: `YuvaChatComposer` renders the form (`yuva-chat-details.tsx`) above the message
+  field in both timings, where the block has its confirmation card, so a composer used alone has it too. `useYuvaChat()`
+  decides what to ask (`asking`) and has `saveDetails` and `skipDetails`; the skip is kept per contact in
+  `sessionStorage`. The hook starts a session when it mounts, so here an abandoned form does not mean that no contact
+  exists. The away line is in the header only, as the block has no Home; without `opens_at` the line is as before
+  (the reply time, else "Away"). `ask_email_offline` no longer asks when an address was typed.
 - **[Change]** Swift and Kotlin send their locale (greeting language). They get no pre-chat form.
 - Every new string is in all widget catalogs. `yuva.js` grows by at most 3 KB gzip; the bubble and its
   scheduler load on first use.
@@ -444,12 +469,27 @@ and dark. Chat channel page, existing save cards:
     chat channel's page from the inbox's channel list and see all its chat cards read only, without the install code,
     the sites seen, attachments and removal.
 - **Greeting translations**: under the greeting on the channel and on the inbox's chat tab, a language
-  row per translation, add and remove. **[New]**
+  row per translation, add and remove. **[Exists]**
+  - As built (#314): "Greeting by language" in the Appearance card of the channel and the Chat window card of the inbox.
+    A row holds one text; adding and removing count as changes of the card and are stored with its Save. A row without a
+    text, or a list without a greeting above it, is not sent: the row or the greeting says why. A text the server
+    refuses shows the server's words at its row. At 50 languages the picker gives way to the limit. The list goes out as
+    a whole and only when it changed, and the inbox's color and logo go back as stored, so an inbox without a color
+    does not get the panel's default one. Agents see the rows read only, and nothing when there are none.
 - **Proactive messages** section: list with name, pages, delay, on/off, conversations started; drag or
   move up/down to order; dialog to add and edit; delete confirms. States: loading, empty (`No proactive
   messages yet`), error with retry, at 20 the add button is disabled with the reason; agents see it
-  read only. **[New]**
-- Conversation details: **[Exists]** "Page" row; **[New]** "Latest page" row when its URL differs.
+  read only. **[Exists]**
+  - As built (#315): the card follows the chat cards, before the install code. A row opens the dialog; its switch and a new
+    order apply at once and go back when the server refuses them. The order changes by dragging the handle, by Alt with
+    the arrow keys on it, or by "Move up" and "Move down" in the row's menu. The dialog holds every field, pages one per
+    line, and an edit sends only the fields that changed. A value the server refuses shows its words at the field. Agents
+    open the same fields read only. There is no member event (2.6), so another member's change shows when the list is
+    read again, not live.
+- Conversation details: "Page" row, "Latest page" row when its URL differs. **[Exists]**
+  - As built (#316): both are in the Links section, with the title, else host and path, and a link. A conversation that
+    has no start page shows "Latest page" alone. The row follows `conversation.updated`, which is sent for a new URL
+    only, so a title that changes on the same URL shows with the next event or read.
 
 ## 7. Tests
 

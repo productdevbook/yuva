@@ -29,11 +29,11 @@ var (
 type helpHostKey struct{}
 
 type helpRoute struct {
-	view    string
-	locale  string
-	number  int32
-	slug    string
-	helpful bool
+	view   string
+	locale string
+	number int32
+	slug   string
+	post   string
 }
 
 func parseHelpRoute(rest string) (helpRoute, bool) {
@@ -59,10 +59,10 @@ func parseHelpRoute(rest string) (helpRoute, bool) {
 		n, _ := strconv.Atoi(m[1])
 		rt.view, rt.number, rt.slug = strings.TrimSuffix(parts[1], "s"), int32(n), m[2]
 		if len(parts) == 4 {
-			if parts[1] != "articles" || parts[3] != "helpful" {
+			if parts[1] != "articles" || (parts[3] != "helpful" && parts[3] != "comment") {
 				return rt, false
 			}
-			rt.helpful = true
+			rt.post = parts[3]
 		}
 	default:
 		return rt, false
@@ -201,7 +201,7 @@ func (s *Server) serveHelp(w http.ResponseWriter, r *http.Request) {
 		helpGone(w, c.DefaultLocale)
 		return
 	}
-	if rt.helpful {
+	if rt.post != "" {
 		helpGone(w, locale)
 		return
 	}
@@ -288,12 +288,13 @@ func (s *Server) helpAnswer(ctx context.Context, r *http.Request, c store.HelpCe
 		if thanks != "up" && thanks != "down" {
 			thanks = ""
 		}
-		e, err := s.helpCached(c, prefix+strconv.Itoa(int(rt.number))+"|"+a.Slug+"|"+thanks, helpPageType, func() ([]byte, error) {
+		sent := thanks == "down" && c.ArticleComments && r.URL.Query().Get("sent") == "1"
+		e, err := s.helpCached(c, prefix+strconv.Itoa(int(rt.number))+"|"+a.Slug+"|"+thanks+"|"+strconv.FormatBool(sent), helpPageType, func() ([]byte, error) {
 			_, index, err := s.helpCollections(ctx, q, c, locale)
 			if err != nil {
 				return nil, err
 			}
-			return render(s.helpArticleView(ctx, q, c, locale, a, index, thanks))
+			return render(s.helpArticleView(ctx, q, c, locale, a, index, helpfulView{State: thanks, Sent: sent}))
 		})
 		return e, csp, err
 	case "search":
@@ -332,7 +333,7 @@ func (s *Server) helpSearchAnswer(ctx context.Context, r *http.Request, c store.
 			return e, csp, nil
 		}
 	}
-	res, err := s.searchHelp(ctx, c, locale, words, false, helpSearchShown)
+	res, err := s.searchHelp(ctx, c, locale, words, false, new(helpPublic), helpSearchShown)
 	if err != nil {
 		return publicEntry{}, "", err
 	}
@@ -362,8 +363,12 @@ func (s *Server) serveHelpPost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	rt, ok := parseHelpRoute(r.PathValue("rest"))
-	if !ok || !rt.helpful || !slices.Contains(c.Locales, rt.locale) {
+	if !ok || rt.post == "" || !slices.Contains(c.Locales, rt.locale) {
 		helpGone(w, c.DefaultLocale)
+		return
+	}
+	if rt.post == "comment" {
+		s.serveHelpComment(w, r, c, rt)
 		return
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, 4<<10)

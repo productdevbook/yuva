@@ -908,15 +908,20 @@ into a new conversation through the API (#278); following, the mark of a convers
 new notification settings in the panel (#283); the contact's e-mail in the rule editor and the members an SLA
 policy notifies about unassigned conversations (#284); closed days next to the office hours in the panel (#285);
 files of saved replies and macros, copied into the messages they are sent with, through the API (#272);
-transcripts mailed to the contact, sent by a member or asked for by the visitor, through the API (#279);
-conversations with their messages as a ZIP of JSON or CSV, for owners and admins, through the API (#280).
+transcripts mailed to the contact, sent by a member or asked for by the visitor, through the API (#279), and
+from the chat widget, which also reloads a conversation that was split (#290);
+conversations with their messages as a ZIP of JSON or CSV, for owners and admins, through the API (#280); files on
+saved replies and macros in the panel (#286); splitting a conversation and mailing a transcript from the
+panel (#287); the exports page of the workspace settings (#289).
 
 Accept: every item of the milestone is closed with its acceptance shown on a running instance (#292).
 
 ## M50 — Live chat
 
 Status: in progress. Design `docs/specs/m50-live-chat.md`; 26 items in `backlog.md`, GitHub milestone "M50 · Live chat".
-Built in the panel: reply notifications and pre-chat fields on the chat channel page (#313).
+Built in the panel: reply notifications and pre-chat fields on the chat channel page (#313), greetings by language
+on the channel and the inbox (#314), proactive messages on the channel (#315), the
+visitor's latest page in the conversation details (#316).
 
 The web widget does what teams expect from a live chat: visitors notice replies, leave their details, get
 proactive messages and find help while typing.

@@ -286,6 +286,10 @@ func (s *Server) DeleteInboxNotifications(ctx context.Context, req oas.DeleteInb
 type NotifyArgs struct {
 	WorkspaceID uuid.UUID `json:"workspace_id"`
 	MessageID   uuid.UUID `json:"message_id"`
+	// Handover: the AI agent held the notification of this customer's message until it left the conversation.
+	Handover bool `json:"handover,omitempty"`
+	// Except is the member who made it leave.
+	Except *uuid.UUID `json:"except,omitempty"`
 }
 
 func (NotifyArgs) Kind() string { return "notify" }
@@ -336,9 +340,9 @@ func snoozeEnded(r *oas.EventReason) bool {
 	return r != nil && *r == oas.EventReasonSnoozeEnded
 }
 
-func (s *Server) queueNotifications(ctx context.Context, tx pgx.Tx, workspaceID uuid.UUID, items []pendingEvent) error {
+func (s *Server) queueNotifications(ctx context.Context, tx pgx.Tx, workspaceID uuid.UUID, ev *eventBatch) error {
 	var jobs []river.InsertManyParams
-	for _, e := range items {
+	for _, e := range ev.items {
 		if e.onlyMember != nil || !notifiable(e) {
 			continue
 		}
@@ -350,7 +354,7 @@ func (s *Server) queueNotifications(ctx context.Context, tx pgx.Tx, workspaceID 
 		if err := json.Unmarshal(e.data, &m); err != nil {
 			return err
 		}
-		job := river.InsertManyParams{Args: NotifyArgs{WorkspaceID: workspaceID, MessageID: m.ID}}
+		job := river.InsertManyParams{Args: NotifyArgs{WorkspaceID: workspaceID, MessageID: m.ID, Handover: slices.Contains(ev.heldWith, m.ID)}}
 		if m.Rule != nil && m.Event != nil && m.Event.Type == oas.TeamAssigned {
 			job.InsertOpts = &river.InsertOpts{ScheduledAt: s.now().Add(ruleTeamNotifyDelay)}
 		}
@@ -365,8 +369,14 @@ func (s *Server) queueNotifications(ctx context.Context, tx pgx.Tx, workspaceID 
 
 // classify decides which notification a message causes and, for events about particular members,
 // who gets it.
-func (s *Server) classify(ctx context.Context, ws uuid.UUID, m store.GetMessageRow, c store.Conversation, in store.Inbox) (notificationEvent, []uuid.UUID, error) {
+func (s *Server) classify(ctx context.Context, ws uuid.UUID, m store.GetMessageRow, c store.Conversation, in store.Inbox, handover bool) (notificationEvent, []uuid.UUID, error) {
 	switch {
+	case handover && c.AssigneeID != nil:
+		return oas.MessageInMyConversation, []uuid.UUID{*c.AssigneeID}, nil
+	case handover && in.Mode == string(oas.Live):
+		return oas.NewLiveConversation, nil, nil
+	case handover:
+		return oas.NewAsyncConversation, nil, nil
 	case m.Kind == string(oas.MessageKindMessage) && m.AuthorType == string(oas.AuthorTypeContact):
 		first, err := s.st.GetFirstPublicMessage(ctx, store.GetFirstPublicMessageParams{WorkspaceID: ws, ConversationID: c.ID})
 		if err != nil {
@@ -512,7 +522,7 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 	if err != nil {
 		return err
 	}
-	ev, only, err := s.classify(ctx, ws, m, c, in)
+	ev, only, err := s.classify(ctx, ws, m, c, in, a.Handover)
 	if err != nil {
 		return err
 	}
@@ -531,6 +541,9 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 	candidates, err := s.st.ListNotificationCandidates(ctx, store.ListNotificationCandidatesParams{WorkspaceID: ws, InboxID: in.ID})
 	if err != nil {
 		return err
+	}
+	if a.Except != nil {
+		candidates = slices.DeleteFunc(candidates, func(r store.ListNotificationCandidatesRow) bool { return r.ID == *a.Except })
 	}
 	overrides, err := s.st.ListInboxNotificationsOfInbox(ctx, store.ListInboxNotificationsOfInboxParams{WorkspaceID: ws, InboxID: in.ID})
 	if err != nil {

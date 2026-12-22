@@ -36,7 +36,9 @@ RETURNING *;
 
 -- name: CountHelpImportRedirects :one
 SELECT count(*)::int FROM help_import_items i
-WHERE i.workspace_id = @workspace_id AND i.import_id = @import_id AND i.old_url <> '';
+WHERE i.workspace_id = @workspace_id AND i.import_id = @import_id AND i.old_url <> ''
+  AND NOT EXISTS (SELECT 1 FROM help_articles a
+      WHERE i.kind = 'article' AND a.workspace_id = i.workspace_id AND a.id = i.target_id AND a.visibility = 'internal');
 
 -- name: GetHelpImportItem :one
 SELECT * FROM help_import_items
@@ -87,7 +89,7 @@ SELECT i.kind, i.locale, i.old_url, i.target_id, i.source_id,
          ELSE EXISTS (
             SELECT 1 FROM help_articles aa
             JOIN help_article_translations tt ON tt.workspace_id = aa.workspace_id AND tt.article_id = aa.id
-            WHERE aa.workspace_id = i.workspace_id AND tt.locale = i.locale AND tt.published_at IS NOT NULL
+            WHERE aa.workspace_id = i.workspace_id AND tt.locale = i.locale AND tt.published_at IS NOT NULL AND aa.visibility = 'public'
               AND (aa.collection_id = i.target_id OR aa.collection_id IN (
                     SELECT cc.id FROM help_collections cc WHERE cc.workspace_id = i.workspace_id AND cc.parent_id = i.target_id)))
     END::bool AS published
@@ -97,6 +99,7 @@ LEFT JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.a
 LEFT JOIN help_collections c ON i.kind = 'collection' AND c.workspace_id = i.workspace_id AND c.id = i.target_id
 LEFT JOIN help_collection_translations ct ON ct.workspace_id = c.workspace_id AND ct.collection_id = c.id AND ct.locale = i.locale
 WHERE i.workspace_id = @workspace_id AND i.import_id = @import_id AND i.old_url <> '' AND (a.id IS NOT NULL OR c.id IS NOT NULL)
+  AND a.visibility IS DISTINCT FROM 'internal'
   AND (i.kind, i.source_id, i.locale) > (@after_kind::text, @after_source::text, @after_locale::text)
 ORDER BY i.kind, i.source_id, i.locale
 LIMIT @lim;

@@ -21,6 +21,7 @@ admins create and change changelogs; see [who may publish](#drafts-and-publishin
 | Address (`slug`) | 3 to 48 characters: `a-z`, `0-9` and inner hyphens. Unique on the server; some words are reserved. |
 | Languages (`locales`), main language (`default_locale`) | Up to 20 [languages](widget.md#languages) entries are written and published in; the main one is one of them. |
 | Analytics (`analytics_property_id`) | Stored with the changelog. |
+| Subscribe list (`subscribe_list_id`) | None by default. The mailing list the public pages offer; see [Subscribe by e-mail](#subscribe-by-e-mail). |
 | Agents may publish (`agents_may_publish`) | Off by default. See [Drafts and publishing](#drafts-and-publishing). |
 | Published (`published`) | Off by default. An unpublished changelog and all its entries answer `404` to everyone but your team, and the widget shows no What's new. |
 
@@ -129,6 +130,25 @@ language of the address; a language not among them shows English, and right-to-l
 out right to left.
 Pages carry canonical and `hreflang` links, Open Graph tags with the entry's picture and structured data
 for search engines. They are cached for a minute and limited to 120 requests a minute per address.
+
+### Subscribe by e-mail
+
+In the settings, choose one [mailing list](lists.md) under Subscribe by e-mail list and the home page and every entry page show Subscribe by e-mail, in the
+page's language. The link opens the list's [hosted sign-up page](lists.md#a-sign-up-page-yuva-hosts) in that
+language; whoever signs up there confirms by e-mail first. Entries are still mailed only when you
+[mail one to subscribers](#5-mail-an-entry-to-subscribers).
+
+Over the API: `PATCH /v1/changelogs/{changelogId}` (or the `POST` that creates it) with `subscribe_list_id`;
+`null` removes the link. An API key also needs `lists:read` to name a list.
+
+| Answer | Reason |
+|---|---|
+| `400 validation_failed` | The list does not exist or belongs to another inbox. |
+| `409 list_kind` | It is a status page's subscriber list. |
+| `409 hosted_page_unavailable` | The list is not public, is archived, has no sender ready or has its hosted page off; `detail` says which. |
+
+If the chosen list later becomes unavailable for one of the `409` reasons, the link disappears and
+`subscribe_available` is `false`, which the settings show as a warning; it comes back when the list is in order again. Deleting the list clears the choice.
 
 ## 4. In the widget
 

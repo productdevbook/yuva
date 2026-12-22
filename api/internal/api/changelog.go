@@ -53,6 +53,7 @@ var (
 	errChangelogScheduleTime  = errValidation("publish_at must be in the future and at most 365 days ahead")
 	errChangelogLabels        = errValidation("labels must hold 1 to 3 of new, improved and fixed, each once")
 	errChangelogImageNotFound = errValidation("image_id must be an e-mail image of the workspace")
+	errChangelogSubscribeList = errValidation("subscribe_list_id must be a mailing list of the changelog's inbox")
 )
 
 // ChangelogSettings come from YUVA_WHATS_NEW=off and YUVA_CHANGELOG_MAX_ENTRIES (0: no limit).
@@ -147,7 +148,7 @@ func offersChangelogLocale(c store.Changelog, locale string) error {
 type changelogFields struct {
 	name, description, slug, defaultLocale string
 	locales                                []string
-	property                               *uuid.UUID
+	property, subscribeList                *uuid.UUID
 	agentsPublish, published               bool
 }
 
@@ -196,7 +197,12 @@ func (s *Server) changelogOut(ctx context.Context, q *store.Queries, p principal
 	if err != nil {
 		return oas.Changelog{}, err
 	}
+	subscribe, err := s.changelogSubscribeURL(ctx, q, c)
+	if err != nil {
+		return oas.Changelog{}, err
+	}
 	return oas.Changelog{
+		SubscribeListId: c.SubscribeListID, SubscribeAvailable: subscribe != "",
 		Id: c.ID, InboxId: c.InboxID, Name: c.Name, Description: c.Description, Slug: oas.ChangelogSlug(c.Slug),
 		Url: s.changelogURL(c, ""), DefaultLocale: c.DefaultLocale, Locales: c.Locales, AnalyticsPropertyId: c.AnalyticsPropertyID,
 		AgentsMayPublish: c.AgentsMayPublish, Published: c.Published, CanPublish: mayPublishChangelog(p, c) == nil,
@@ -234,6 +240,10 @@ func (s *Server) CreateChangelog(ctx context.Context, req oas.CreateChangelogReq
 		return nil, err
 	}
 	b := req.Body
+	subscribeList := nullableID(b.SubscribeListId, nil)
+	if err := mayChooseSubscribeList(p, subscribeList); err != nil {
+		return nil, err
+	}
 	var out oas.Changelog
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, _ *eventBatch) error {
 		in, err := visibleInbox(ctx, q, p, b.InboxId)
@@ -245,7 +255,7 @@ func (s *Server) CreateChangelog(ctx context.Context, req oas.CreateChangelogReq
 		}
 		f := changelogFields{
 			name: b.Name, slug: string(b.Slug), defaultLocale: in.DefaultLocale, property: b.AnalyticsPropertyId,
-			agentsPublish: boolOr(b.AgentsMayPublish, false), published: boolOr(b.Published, false),
+			agentsPublish: boolOr(b.AgentsMayPublish, false), published: boolOr(b.Published, false), subscribeList: subscribeList,
 		}
 		if b.Description != nil {
 			f.description = *b.Description
@@ -271,10 +281,19 @@ func (s *Server) CreateChangelog(ctx context.Context, req oas.CreateChangelogReq
 			}
 			return err
 		}
+		if f.subscribeList != nil {
+			l, err := changelogSubscribeList(ctx, q, p, in.ID, *f.subscribeList)
+			if err != nil {
+				return err
+			}
+			if err := s.checkSubscribeList(ctx, q, in.ID, l); err != nil {
+				return err
+			}
+		}
 		c, err := q.CreateChangelog(ctx, store.CreateChangelogParams{
 			ID: newID(), WorkspaceID: p.workspaceID, InboxID: in.ID, Name: f.name, Description: f.description, Slug: f.slug,
 			DefaultLocale: f.defaultLocale, Locales: f.locales, AnalyticsPropertyID: f.property, AgentsMayPublish: f.agentsPublish,
-			Published: f.published, Now: s.now(),
+			Published: f.published, SubscribeListID: f.subscribeList, Now: s.now(),
 		})
 		if err != nil {
 			return err
@@ -314,9 +333,23 @@ func (s *Server) UpdateChangelog(ctx context.Context, req oas.UpdateChangelogReq
 		return nil, err
 	}
 	b := req.Body
+	subscribeList := nullableID(b.SubscribeListId, nil)
+	if err := mayChooseSubscribeList(p, subscribeList); err != nil {
+		return nil, err
+	}
 	var out oas.Changelog
 	var hosts []string
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, ev *eventBatch) error {
+		var list *store.MailingList
+		if subscribeList != nil {
+			c, err := visibleChangelog(ctx, q, p, req.ChangelogId, false)
+			if err != nil {
+				return err
+			}
+			if list, err = changelogSubscribeList(ctx, q, p, c.InboxID, *subscribeList); err != nil {
+				return err
+			}
+		}
 		cur, err := visibleChangelog(ctx, q, p, req.ChangelogId, true)
 		if err != nil {
 			return err
@@ -327,7 +360,12 @@ func (s *Server) UpdateChangelog(ctx context.Context, req oas.UpdateChangelogReq
 		f := changelogFields{
 			name: cur.Name, description: cur.Description, slug: cur.Slug, defaultLocale: cur.DefaultLocale, locales: cur.Locales,
 			property: nullableID(b.AnalyticsPropertyId, cur.AnalyticsPropertyID), agentsPublish: boolOr(b.AgentsMayPublish, cur.AgentsMayPublish),
-			published: boolOr(b.Published, cur.Published),
+			published: boolOr(b.Published, cur.Published), subscribeList: nullableID(b.SubscribeListId, cur.SubscribeListID),
+		}
+		if subscribeList != nil && (cur.SubscribeListID == nil || *cur.SubscribeListID != *subscribeList) {
+			if err := s.checkSubscribeList(ctx, q, cur.InboxID, list); err != nil {
+				return err
+			}
 		}
 		if b.Name != nil {
 			f.name = *b.Name
@@ -390,7 +428,7 @@ func (s *Server) UpdateChangelog(ctx context.Context, req oas.UpdateChangelogReq
 		}
 		c, err := q.UpdateChangelog(ctx, store.UpdateChangelogParams{
 			WorkspaceID: p.workspaceID, ID: cur.ID, Name: f.name, Description: f.description, Slug: f.slug, DefaultLocale: f.defaultLocale,
-			Locales: f.locales, AnalyticsPropertyID: f.property, AgentsMayPublish: f.agentsPublish, Published: f.published, Now: now,
+			Locales: f.locales, AnalyticsPropertyID: f.property, AgentsMayPublish: f.agentsPublish, Published: f.published, SubscribeListID: f.subscribeList, Now: now,
 		})
 		if err != nil {
 			return err

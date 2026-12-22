@@ -232,6 +232,10 @@ Creating, changing and deleting tags is for owners, admins and keys with `contac
 Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 (`409 limit_reached`). The
 [audit log](operations.md#audit-log) records `contact_tag.created` and `contact_tag.deleted` with the name.
 
+In the panel, owners and admins manage them under **Settings › People tags**. Tags show on the person's page and next to
+their conversations, where `$` opens the picker. In People, **Filter** finds everyone with all the tags you pick, and with
+people selected **Add tag** and **Remove tag** change them together.
+
 Every contact carries `tag_ids`, in [webhooks](webhooks.md) too. Everyone who may change a contact may tag it, agents
 included. `tag_ids` on `POST /v1/contacts` and `PATCH /v1/contacts/{contactId}` replaces the contact's tags, at most 20.
 To add or remove tags on 1 to 100 contacts and keep the others they have:

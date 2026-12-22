@@ -152,7 +152,7 @@ func (s *Server) GetClientHelp(ctx context.Context, req oas.GetClientHelpRequest
 	out := oas.ClientHelp{
 		Center: oas.ClientHelpCenter{
 			Name: c.Name, Description: c.Description, Locale: locale, Locales: c.Locales, DefaultLocale: c.DefaultLocale,
-			Url: s.helpHomeURL(c, locale), LogoUrl: c.LogoUrl,
+			Url: s.helpHomeURL(c, locale), LogoUrl: c.LogoUrl, Comments: c.ArticleComments,
 		},
 		Collections: []oas.ClientHelpCollection{},
 	}
@@ -203,7 +203,7 @@ func (s *Server) SearchClientHelp(ctx context.Context, req oas.SearchClientHelpR
 		lim = *prm.Limit
 	}
 	locale := helpServedLocale(c, deref(prm.Locale))
-	res, err := s.searchHelp(ctx, c, locale, words, false, lim)
+	res, err := s.searchHelp(ctx, c, locale, words, false, new(helpPublic), lim)
 	if err != nil {
 		return nil, err
 	}

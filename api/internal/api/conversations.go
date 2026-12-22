@@ -245,7 +245,7 @@ func conversationFields(c store.Conversation, labels []uuid.UUID) oas.Conversati
 		CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, RelatedConversationId: c.RelatedConversationID, BroadcastId: c.BroadcastID,
 		ClosedAt: c.ClosedAt, Rating: conversationRating(c), LastReadByContactAt: c.LastReadByContactAt, Imported: conversationImport(c),
 		HelpArticleId: c.HelpArticleID, ProactiveMessageId: c.ProactiveMessageID, TrashedAt: c.TrashedAt, Fields: decodeFields(c.Fields), AssignWaitingSince: c.AssignWaitingSince,
-		SplitFromId: c.SplitFromID, SplitAt: c.SplitAt,
+		SplitFromId: c.SplitFromID, SplitAt: c.SplitAt, Ai: conversationAi(c),
 	}
 	if c.TrashedAt != nil {
 		out.TrashedBy = &oas.ConversationTrashedBy{MemberId: c.TrashedByMemberID, ApiKeyId: c.TrashedByApiKeyID}
@@ -347,7 +347,7 @@ func (s *Server) writeEvent(ctx context.Context, q *store.Queries, events *event
 	author, member, key := authorFor(p)
 	msg, err := q.CreateMessage(ctx, store.CreateMessageParams{
 		ID: newID(), WorkspaceID: p.workspaceID, ConversationID: c.ID, Kind: string(oas.MessageKindEvent),
-		AuthorType: author, AuthorMemberID: member, AuthorApiKeyID: key, Event: mustJSON(ev), CreatedAt: at, Via: p.viaClient(),
+		AuthorType: author, AuthorMemberID: member, AuthorApiKeyID: key, AuthorAi: p.ai, Event: mustJSON(ev), CreatedAt: at, Via: p.viaClient(),
 		Rule: p.ruleJSON(),
 	})
 	if err != nil {
@@ -360,6 +360,9 @@ func (s *Server) writeEvent(ctx context.Context, q *store.Queries, events *event
 func authorFor(p principal) (string, *uuid.UUID, *uuid.UUID) {
 	if p.rule != nil || p.auto {
 		return string(oas.AuthorTypeSystem), nil, nil
+	}
+	if p.ai {
+		return string(oas.AuthorTypeBot), nil, nil
 	}
 	if p.isKey() {
 		id := p.keyID
@@ -590,7 +593,7 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 	}
 	arg := store.ListConversationsParams{
 		WorkspaceID: p.workspaceID, AllInboxes: p.seesAllInboxes(), ViewerID: p.viewerID(), ViewerMemberID: p.memberRef(),
-		InboxID: prm.InboxId, ContactID: prm.ContactId, BroadcastID: prm.BroadcastId, LabelID: prm.LabelId, Q: pos, QNot: neg,
+		InboxID: prm.InboxId, ContactID: prm.ContactId, BroadcastID: prm.BroadcastId, HelpArticleID: prm.HelpArticleId, LabelID: prm.LabelId, Q: pos, QNot: neg,
 		Spam: prm.Spam, Automatic: prm.Automatic, Trashed: prm.Trashed != nil && *prm.Trashed,
 		BySla: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortSlaDue, ByWaiting: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortWaiting,
 		ByPriority: prm.Sort != nil && *prm.Sort == oas.ListConversationsSortPriority, SlaNow: s.now(),
@@ -1244,6 +1247,12 @@ func (s *Server) changeConversation(ctx context.Context, q *store.Queries, event
 			}
 		}
 	}
+	if updated.Status == string(oas.ConversationStatusClosed) && updated.AiState != nil && !aiHandles(updated) {
+		// A customer who comes back is met by the AI agent again.
+		if updated, err = q.SetConversationAiState(ctx, store.SetConversationAiStateParams{WorkspaceID: p.workspaceID, ID: cur.ID}); err != nil {
+			return out, err
+		}
+	}
 	if out, err = conversationBody(ctx, q, updated, want); err != nil {
 		return out, err
 	}
@@ -1260,7 +1269,16 @@ func (s *Server) changeConversation(ctx context.Context, q *store.Queries, event
 	if conversationChanged(cur, updated) || len(added) > 0 || len(removed) > 0 {
 		events.conversation(realtime.ConversationUpdated, updated, out)
 	}
-	return out, s.recordChanges(ctx, q, events, p, cur, updated, added, removed, now)
+	if err := s.recordChanges(ctx, q, events, p, cur, updated, added, removed, now); err != nil {
+		return out, err
+	}
+	left, err := s.leaveAIAfterChange(ctx, q, events, p, updated, b.Status != nil)
+	if err != nil {
+		return out, err
+	}
+	left, err = s.tellOfHeld(ctx, q, events, left, p.memberRef())
+	out.Ai, out.Status, out.UpdatedAt = conversationAi(left), oas.ConversationStatus(left.Status), left.UpdatedAt
+	return out, err
 }
 
 func enumList[T interface {

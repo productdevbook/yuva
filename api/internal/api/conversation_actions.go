@@ -234,6 +234,13 @@ func (s *Server) moveConversation(ctx context.Context, q *store.Queries, events 
 			next.TeamID = nil
 		}
 	}
+	// Written from what the inbox left behind knows.
+	if err := discardAIDrafts(ctx, q, events, cur.ID, cur, true); err != nil {
+		return out, err
+	}
+	if err := q.DeleteAiQuestionsOfConversations(ctx, store.DeleteAiQuestionsOfConversationsParams{WorkspaceID: p.workspaceID, ConversationIds: []uuid.UUID{cur.ID}}); err != nil {
+		return out, err
+	}
 	now := s.now()
 	moved, err := q.MoveConversation(ctx, store.MoveConversationParams{
 		WorkspaceID: p.workspaceID, ID: cur.ID, InboxID: target.ID, ChannelID: next.ChannelID, AssigneeID: next.AssigneeID, TeamID: next.TeamID, Now: now,
@@ -256,5 +263,10 @@ func (s *Server) moveConversation(ctx context.Context, q *store.Queries, events 
 	if err := s.writeEvent(ctx, q, events, p, moved, oas.MessageEvent{Type: oas.Moved, InboxId: &target.ID, PreviousInboxId: &from}, now); err != nil {
 		return out, err
 	}
-	return out, s.recordChanges(ctx, q, events, p, cur, moved, nil, nil, now)
+	if err := s.recordChanges(ctx, q, events, p, cur, moved, nil, nil, now); err != nil {
+		return out, err
+	}
+	left, _, err := s.leaveHandling(ctx, q, events, p, moved, aiLeaving{})
+	out.Ai, out.Status, out.UpdatedAt = conversationAi(left), oas.ConversationStatus(left.Status), left.UpdatedAt
+	return out, err
 }
