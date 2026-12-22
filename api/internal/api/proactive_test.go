@@ -596,6 +596,42 @@ func TestProactiveMessageStartsConversation(t *testing.T) {
 	other.owner.expectProblem(http.StatusNotFound, "not_found", "GET", "/v1/conversations/"+conv, nil)
 }
 
+func TestConversationsStartedAtOnceWithOneClientID(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	id := ct.owner.expect(http.StatusCreated, "POST", "/v1/channels/"+ct.channel+"/proactive-messages", proactive(nil)).str("id")
+	cs := ct.session(h, map[string]any{})
+	contact := cs.body["contact"].(map[string]any)["id"].(string)
+	tx := h.begin()
+	execTx(t, tx, "hold the contact", "SELECT 1 FROM contacts WHERE workspace_id = $1 AND id = $2 FOR NO KEY UPDATE", ct.ws, contact)
+	const senders = 4
+	answers := make(chan response, senders)
+	for range senders {
+		go func() {
+			answers <- cs.upload("/client/v1/conversations", map[string]string{"body": "Yes, one", "client_id": "answer-1", "proactive_message_id": id}, []file{{"a.txt", "text/plain", []byte("a")}})
+		}()
+	}
+	h.waitBehind(tx)
+	if err := tx.Commit(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	seen := map[any]bool{}
+	for range senders {
+		r := <-answers
+		if r.status != http.StatusCreated {
+			t.Fatalf("%d %s", r.status, r.raw)
+		}
+		seen[r.body["conversation"].(map[string]any)["id"]] = true
+	}
+	if n := h.count("SELECT count(*) FROM conversations WHERE workspace_id = $1 AND contact_id = $2", ct.ws, contact); n != 1 || len(seen) != 1 {
+		t.Fatalf("%d conversations, %d answered", n, len(seen))
+	}
+	if n := h.count("SELECT count(*) FROM attachments WHERE workspace_id = $1", ct.ws); n != 1 {
+		t.Fatalf("%d attachments", n)
+	}
+}
+
 // Deleting an inbox locks it first and its channels last.
 func TestProactiveAnswerWaitsForTheInboxFirst(t *testing.T) {
 	t.Parallel()

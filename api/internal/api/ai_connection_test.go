@@ -239,6 +239,8 @@ func TestAIKeyRefusals(t *testing.T) {
 		{with(openaiKey(), "region", "mars"), nil, 400, "validation_failed", "region must be global, us or eu", false},
 		{with(openaiKey(), "provider_workspace_id", "wrkspc_1"), nil, 400, "validation_failed", "provider_workspace_id is only for anthropic", false},
 		{claudeKey("sk-ant-admin01-x"), nil, 400, "ai_key_refused", "this is an admin key; create a normal API key", false},
+		{claudeKey("sk-admin-x"), nil, 400, "ai_key_refused", "this is an admin key; create a normal API key", false},
+		{with(openaiKey(), "key", "sk-ant-admin01-x"), nil, 400, "ai_key_refused", "this is an admin key; create a normal API key", false},
 		{with(openaiKey(), "key", "sk-admin-x"), nil, 400, "ai_key_refused", "this is an admin key; create a normal API key", false},
 		{claudeKey(testAIKey), &ai.Error{Kind: ai.ErrKey, Status: 401}, 400, "ai_key_refused", "the provider refused this key", true},
 		{claudeKey(testAIKey), &ai.Error{Kind: ai.ErrKey, Status: 400, NeedsWorkspace: true}, 400, "ai_key_refused", "this key needs the Claude workspace id", true},
