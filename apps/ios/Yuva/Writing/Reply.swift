@@ -111,6 +111,8 @@ struct Outgoing: Codable, Hashable, Identifiable, Sendable {
     let id: String
     let conversationID: String
     let recipient: String
+    /// Where the conversation was, as far as it was known.
+    var inboxID: String?
     var reply: Reply
     var closes = false
     var sendAt: Date?

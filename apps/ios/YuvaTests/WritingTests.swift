@@ -412,10 +412,74 @@ struct CacheTests {
         let id = UUID().uuidString
         let cache = ConversationCache(folder: .temporaryDirectory.appending(path: id), attachments: AttachmentFiles(account: id))
         let file = Attachment(id: "1", filename: "a.txt", contentType: "text/plain", size: 1, inline: false)
-        let url = try await cache.keep(Data("x".utf8), for: file)
+        let message: Message = try Fixture.decode(Fixture.message("1")), conversation: Conversation = try Fixture.decode(Fixture.conversation("a"))
+        let url = try await cache.file(file, of: message, in: conversation) { Data("x".utf8) }
         #expect(FileManager.default.fileExists(atPath: url.path()))
-        cache.close()
-        await #expect(throws: CancellationError.self) { try await cache.keep(Data("x".utf8), for: file) }
+        await #expect(throws: CancellationError.self) {
+            try await cache.file(file, of: message, in: conversation) {
+                cache.close()
+                return Data("x".utf8)
+            }
+        }
+        #expect(!FileManager.default.fileExists(atPath: url.path()))
+    }
+
+    // The message is one of an earlier page, which is not kept.
+    private nonisolated static let removals: [RealtimeEvent] = [
+        .message(try! Fixture.decode(Fixture.message("0", body: "", extra: #","redacted_at":"2027-01-15T08:00:09Z""#))),
+        .conversationGone("a", deleted: true), .conversationMoved("a"), .contactDeleted("c1"), .inboxAccess(inbox: "i1", granted: false),
+        .reload,
+    ]
+
+    private let attachment = Attachment(id: "f", filename: "a.txt", contentType: "text/plain", size: 1, inline: false)
+
+    // Of its own: the files of an account are in one place, which other tests empty.
+    private func cache() throws -> ConversationCache {
+        let id = UUID().uuidString
+        let cache = ConversationCache(folder: .temporaryDirectory.appending(path: id), attachments: AttachmentFiles(account: id))
+        cache.save(.init(
+            conversation: try Fixture.decode(Fixture.conversation("a")), messages: [try Fixture.decode(Fixture.message("1"))], updatedAt: .now
+        ))
+        return cache
+    }
+
+    private func download(_ cache: ConversationCache, _ load: () async throws -> Data) async throws -> URL {
+        try await cache.file(
+            attachment, of: Fixture.decode(Fixture.message("0")), in: Fixture.decode(Fixture.conversation("a")), load: load
+        )
+    }
+
+    @Test(arguments: removals) func filesGoWithWhatTheyBelongTo(event: RealtimeEvent) async throws {
+        let cache = try cache()
+        let url = try await download(cache) { Data("secret".utf8) }
+        cache.apply(.conversationGone("b", deleted: true))
+        _ = await cache.position()
+        #expect(FileManager.default.fileExists(atPath: url.path()))
+        cache.apply(event)
+        _ = await cache.position()
+        #expect(!FileManager.default.fileExists(atPath: url.path()))
+    }
+
+    @Test(arguments: removals) func aDownloadThatWasOvertakenAsksTheServerAgain(event: RealtimeEvent) async throws {
+        let cache = try cache()
+        var asked = 0
+        let url = try await download(cache) {
+            asked += 1
+            if asked == 1 { cache.apply(event) }
+            return Data("\(asked)".utf8)
+        }
+        #expect(asked == 2)
+        #expect(try String(contentsOf: url, encoding: .utf8) == "2")
+        try? FileManager.default.removeItem(at: url)
+        asked = 0
+        await #expect(throws: APIError.unreadable(status: 404)) {
+            try await download(cache) {
+                asked += 1
+                guard asked == 1 else { throw APIError.unreadable(status: 404) }
+                cache.apply(event)
+                return Data("secret".utf8)
+            }
+        }
         #expect(!FileManager.default.fileExists(atPath: url.path()))
     }
 

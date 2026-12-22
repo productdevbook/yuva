@@ -121,12 +121,12 @@ final class Outbox {
 
     @discardableResult
     func add(
-        _ reply: Reply, to conversation: Conversation.ID, recipient: String, closes: Bool = false, at time: Date? = nil,
-        undo: TimeInterval = undoTime
+        _ reply: Reply, to conversation: Conversation.ID, recipient: String, inbox: Inbox.ID? = nil, closes: Bool = false,
+        at time: Date? = nil, undo: TimeInterval = undoTime
     ) -> Outgoing.ID {
         let now = clock.now(), id = UUID().uuidString
         items.append(Outgoing(
-            id: id, conversationID: conversation, recipient: recipient, reply: reply, closes: closes, sendAt: time,
+            id: id, conversationID: conversation, recipient: recipient, inboxID: inbox, reply: reply, closes: closes, sendAt: time,
             key: UUID().uuidString, queuedAt: now, notBefore: now.addingTimeInterval(undo)
         ))
         save()

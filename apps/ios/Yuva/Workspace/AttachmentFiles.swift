@@ -16,12 +16,17 @@ struct AttachmentFiles: Sendable {
     static func deleteAll() { try? FileManager.default.removeItem(at: root) }
     func delete() { try? FileManager.default.removeItem(at: folder) }
 
-    func delete(_ attachments: [Attachment]) {
-        for attachment in attachments { try? FileManager.default.removeItem(at: folder.appending(path: attachment.id)) }
+    func delete(of conversation: Conversation.ID) { try? FileManager.default.removeItem(at: place(conversation)) }
+    func delete(of message: Message) { try? FileManager.default.removeItem(at: place(message)) }
+
+    // By conversation and message, so that a removal finds them all without knowing which files there were.
+    private func place(_ conversation: Conversation.ID) -> URL { folder.appending(path: conversation, directoryHint: .isDirectory) }
+    private func place(_ message: Message) -> URL {
+        place(message.conversationId).appending(path: message.id, directoryHint: .isDirectory)
     }
 
-    func save(_ data: Data, for attachment: Attachment) throws -> URL {
-        let place = folder.appending(path: attachment.id, directoryHint: .isDirectory)
+    func save(_ data: Data, for attachment: Attachment, of message: Message) throws -> URL {
+        let place = place(message).appending(path: attachment.id, directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
         let file = place.appending(path: Self.safe(attachment.filename), directoryHint: .notDirectory)
         try data.write(to: file, options: [.atomic, .completeFileProtection])

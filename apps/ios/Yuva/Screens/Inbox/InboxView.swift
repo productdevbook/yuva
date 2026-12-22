@@ -68,7 +68,7 @@ struct InboxView: View {
                 case .activity:
                     ActivityView(workspace: workspace) { show($0) }
                 case .outbox:
-                    OutboxView(outbox: workspace.outbox) { show($0) }
+                    OutboxView(workspace: workspace) { show($0) }
                 case .account:
                     if let account = accounts.account(workspace.account.id) { AccountView(account: account) }
                 }

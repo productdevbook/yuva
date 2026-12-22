@@ -26,12 +26,13 @@ struct ConversationView: View {
         .navigationSubtitle(Text(verbatim: timeline.conversation?.subject ?? ""))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { if timeline.state == .ready, let conversation = timeline.conversation { toolbar(conversation) } }
+        .onChange(of: timeline.conversation == nil) { if $1 { (sheet, snoozing) = (nil, nil) } }
         .triage(timeline.workspace, sheet: $sheet, snoozing: $snoozing, refusal: $refusal, open: open)
     }
 
     @ToolbarContentBuilder private func toolbar(_ conversation: Conversation) -> some ToolbarContent {
         ToolbarItemGroup(placement: .topBarTrailing) {
-            if timeline.inbox?.isWritable == true {
+            if timeline.isWritable {
                 let isClosed = conversation.status == .closed
                 Button(isClosed ? "Reopen" : "Close", systemImage: isClosed ? "tray" : "checkmark") {
                     $refusal.run { try await timeline.change(["status": isClosed ? "open" : "closed"]) }
@@ -81,7 +82,7 @@ private struct ThreadView: View {
     private var workspace: Workspace { timeline.workspace }
 
     var body: some View {
-        let context = ThreadContext(timeline: timeline, composer: isWritable ? composer : nil) { isOpening = false }
+        let context = ThreadContext(timeline: timeline, composer: timeline.isWritable ? composer : nil) { isOpening = false }
         let waiting = self.waiting
         return ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
@@ -98,7 +99,8 @@ private struct ThreadView: View {
                     .column()
                 }
                 ForEach(waiting) { item in
-                    OutgoingRow(item: item, outbox: workspace.outbox) { workspace.outbox.edit(item.id) }.column()
+                    OutgoingRow(item: item, outbox: workspace.outbox, isWritable: timeline.isWritable) { workspace.outbox.edit(item.id) }
+                        .column()
                 }
                 ForEach(workspace.typists(in: timeline.id), id: \.self) { typist in
                     TypingRow(name: typist.type == .contact ? timeline.contact.displayName : typist.name ?? String(localized: "A teammate"))
@@ -137,7 +139,7 @@ private struct ThreadView: View {
         .safeAreaBar(edge: .bottom) {
             VStack(spacing: 0) {
                 ConversationStatus(timeline: timeline, refusal: $refusal)
-                if isWritable { ComposerView(composer: composer) }
+                if timeline.isWritable { ComposerView(composer: composer) }
             }
         }
     }
@@ -146,8 +148,6 @@ private struct ThreadView: View {
 
     // To a row and not to the edge: the edge is a guess while rows above were never shown.
     private func scrollToEnd() { position.scrollTo(id: Self.end, anchor: .bottom) }
-
-    private var isWritable: Bool { timeline.inbox?.isWritable == true }
 
     /// What the server stored is in the thread already, whether its answer came or not.
     private var waiting: [Outgoing] {
@@ -208,7 +208,7 @@ private struct ConversationStatus: View {
                 HStack {
                     Label("The AI agent is answering.", systemImage: "sparkles").foregroundStyle(.tint)
                     Spacer()
-                    if timeline.inbox?.isWritable == true {
+                    if timeline.isWritable {
                         Button("Take Over") {
                             $refusal.run { try await timeline.change(["assignee_id": .string(timeline.workspace.account.memberID)]) }
                         }

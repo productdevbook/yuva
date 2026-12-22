@@ -24,6 +24,14 @@ final class ConversationCache: @unchecked Sendable {
     private let queue = DispatchQueue(label: "cache", qos: .userInitiated)
     // Only touched on the queue.
     private var isClosed = false
+    private var downloads: [UUID: Download] = [:]
+
+    private struct Download {
+        let message: Message
+        let conversation: Conversation
+        /// Something was removed since it was asked for that it may belong to.
+        var isOutdated = false
+    }
 
     init(folder: URL, attachments: AttachmentFiles, now: Date = .now) {
         self.folder = folder
@@ -31,7 +39,7 @@ final class ConversationCache: @unchecked Sendable {
         queue.async { [self] in
             for file in files("Lists") + files("Threads") {
                 let date = try? file.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
-                if now.timeIntervalSince(date ?? .distantPast) > Self.longestStay { try? FileManager.default.removeItem(at: file) }
+                if now.timeIntervalSince(date ?? .distantPast) > Self.longestStay { remove(file) }
             }
         }
     }
@@ -83,16 +91,40 @@ final class ConversationCache: @unchecked Sendable {
         )) ?? []
     }
 
-    /// Keeps a downloaded file to show it, unless the sign-in it was asked for with is over.
-    func keep(_ data: Data, for attachment: Attachment) async throws -> URL {
+    /// Downloads a file and keeps it to show it, unless the sign-in it was asked for with is over. The server is asked
+    /// again when a removal overtook the answer: it knows whether the file is still the member's to see.
+    nonisolated(nonsending) func file(
+        _ attachment: Attachment, of message: Message, in conversation: Conversation, load: () async throws -> Data
+    ) async throws -> URL {
+        while true {
+            let id = UUID()
+            queue.async { [self] in downloads[id] = Download(message: message, conversation: conversation) }
+            let data: Data
+            do {
+                data = try await load()
+            } catch {
+                queue.async { [self] in downloads[id] = nil }
+                throw error
+            }
+            if let file = try await keep(data, attachment, id) { return file }
+        }
+    }
+
+    private func keep(_ data: Data, _ attachment: Attachment, _ id: UUID) async throws -> URL? {
         try await withCheckedThrowingContinuation { result in
             queue.async { [self] in
                 result.resume(with: Result {
+                    let download = downloads.removeValue(forKey: id)
                     if isClosed { throw CancellationError() }
-                    return try attachments.save(data, for: attachment)
+                    guard let download, !download.isOutdated else { return nil }
+                    return try attachments.save(data, for: attachment, of: download.message)
                 })
             }
         }
+    }
+
+    private func outdate(_ matches: (Download) -> Bool) {
+        for (id, download) in downloads where matches(download) { downloads[id]?.isOutdated = true }
     }
 
     // MARK: Removing
@@ -111,6 +143,7 @@ final class ConversationCache: @unchecked Sendable {
         case .reload:
             // The events that were missed may have named anything.
             queue.async { [self] in
+                outdate { _ in true }
                 attachments.delete()
                 try? FileManager.default.removeItem(at: folder)
             }
@@ -118,6 +151,9 @@ final class ConversationCache: @unchecked Sendable {
             break
         }
     }
+
+    /// Removes one conversation, also what an answer from before the event about it put back.
+    func forget(_ id: Conversation.ID) { remove { $0.id == id } }
 
     /// Removes everything and keeps nothing more.
     func close() {
@@ -130,22 +166,28 @@ final class ConversationCache: @unchecked Sendable {
 
     private func remove(_ matches: @escaping @Sendable (Conversation) -> Bool) {
         queue.async { [self] in
+            outdate { matches($0.conversation) }
             for file in files("Threads") {
                 let thread: Thread? = decode(file)
-                if let thread {
-                    guard matches(thread.conversation) else { continue }
-                    attachments.delete(thread.messages.flatMap(\.attachments))
-                }
-                try? FileManager.default.removeItem(at: file)
+                if thread.map({ matches($0.conversation) }) ?? true { remove(file) }
             }
             changeLists { $0.items.removeAll(where: matches) }
         }
     }
 
+    /// A list, or a conversation with its files.
+    private func remove(_ file: URL) {
+        if file.deletingLastPathComponent().lastPathComponent == "Threads" {
+            attachments.delete(of: file.deletingPathExtension().lastPathComponent)
+        }
+        try? FileManager.default.removeItem(at: file)
+    }
+
     private func redact(_ message: Message) {
+        outdate { $0.message.id == message.id }
+        attachments.delete(of: message)
         let file = folder.appending(path: name(message.conversationId))
         if var thread: Thread = decode(file), let index = thread.messages.firstIndex(where: { $0.id == message.id }) {
-            attachments.delete(thread.messages[index].attachments)
             thread.messages[index] = message
             store(thread, file)
         }

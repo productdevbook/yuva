@@ -2,9 +2,11 @@ import SwiftUI
 
 /// Everything of this workspace that was not sent, also when its conversation is gone.
 struct OutboxView: View {
-    let outbox: Outbox
+    let workspace: Workspace
     let open: (Conversation.ID) -> Void
     @Environment(\.dismiss) private var dismiss
+
+    private var outbox: Outbox { workspace.outbox }
 
     var body: some View {
         List(outbox.items) { item in
@@ -16,7 +18,7 @@ struct OutboxView: View {
                 }
                 .font(.headline)
                 if !item.reply.text.isEmpty { Text(verbatim: item.reply.text).lineLimit(6).textSelection(.enabled) }
-                OutgoingState(item: item, outbox: outbox, alignment: .leading) {
+                OutgoingState(item: item, outbox: outbox, isWritable: workspace.canWrite(item), alignment: .leading) {
                     outbox.edit(item.id)
                     open(item.conversationID)
                 }

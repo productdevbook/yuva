@@ -95,6 +95,9 @@ final class Workspace {
         (typists[conversation] ?? [:]).keys.sorted { ($0.name ?? "") < ($1.name ?? "") }
     }
 
+    /// Whether the member may still send it. The server decides about one whose inbox is not known.
+    func canWrite(_ item: Outgoing) -> Bool { item.inboxID.map { directory.inbox($0)?.isWritable == true } ?? true }
+
     // MARK: Live events
 
     /// Every event from now on.

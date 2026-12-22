@@ -267,7 +267,8 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   (#371). A merged conversation offers the one it went to.
 - **Composer** (iOS **[Exists]**, #371)**:** reply or note, mentions, canned replies, signature, attachments from camera, photos
   and files, send and close, schedule, undo. A collision or refused send keeps the text and shows the
-  server's `detail`. Delegates who only read get no composer.
+  server's `detail`. Delegates who only read get no composer,
+  and no way to send, edit or retry what is in the timeline or the outbox.
   As built: undo works for 6 seconds, in which the reply has not left the device; "Edit" puts one that waits or was
   refused back into the composer; a reply and a note never mix, the one being written waits until the other is sent.
   Unlike in the panel, only the text of a reply goes along when switching to a note; a note stays a note.
@@ -321,7 +322,9 @@ app-private storage excluded from backups. It is wiped on sign-out (which also c
 deletion and inbox access events purge what they name; `410 cursor_expired` or `resync_required`
 (events are kept 7 days **[Exists]**) reloads from the server. On iOS **[Exists]** (#371),
 as built: the last event applied is kept with the cache, so what was removed while the app was closed is purged when it
-is back; when those events are no longer there, the whole cache goes. Downloaded attachments go with their messages.
+is back; when those events are no longer there, the whole cache goes. Downloaded attachments go with their messages,
+and a download that a removal overtakes is asked for again. A conversation that is open when it is removed, moved or its
+inbox is taken away shows nothing until the server has answered.
 No third-party crash or analytics SDK.
 
 ## Realtime, webhooks, audit

@@ -26,7 +26,8 @@ struct DraftEditor: View {
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Cancel", role: .cancel) { dismiss() } }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Save", action: save).disabled(isSaving || text == draft.body || text.allSatisfy(\.isWhitespace))
+                        Button("Save", action: save)
+                            .disabled(isSaving || !timeline.isWritable || text == draft.body || text.allSatisfy(\.isWhitespace))
                     }
                 }
                 .refusalAlert($refusal)
