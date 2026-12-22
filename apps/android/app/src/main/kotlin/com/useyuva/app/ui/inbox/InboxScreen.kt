@@ -123,7 +123,7 @@ fun InboxScreen(
                         actions = {
                             IconButton({ isSearching = true }) { Icon(Icons.Search, stringResource(R.string.search_conversations)) }
                             ActivityButton(workspace.unreadActivity) { onPage(Page.Activity) }
-                            IconButton({ onPage(Page.Account) }) { Icon(Icons.Person, stringResource(R.string.account)) }
+                            IconButton({ onPage(Page.Settings) }) { Icon(Icons.Person, stringResource(R.string.settings)) }
                         },
                         colors = TopAppBarDefaults.topAppBarColors(containerColor = color, scrolledContainerColor = color),
                         scrollBehavior = scroll,

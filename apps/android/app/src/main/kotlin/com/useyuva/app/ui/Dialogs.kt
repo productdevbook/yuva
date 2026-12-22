@@ -87,13 +87,14 @@ fun ListDialog(
     onSearch: ((String) -> Unit)? = null,
     confirm: @Composable (() -> Unit)? = null,
     placeholder: String? = null,
+    hasCancel: Boolean = true,
     content: LazyListScope.() -> Unit,
 ) {
     val cancel = @Composable { TextButton(onClose, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.cancel)) } }
     AlertDialog(
         onDismissRequest = onClose,
         confirmButton = confirm ?: cancel,
-        dismissButton = if (confirm == null) null else cancel,
+        dismissButton = if (confirm == null || !hasCancel) null else cancel,
         title = { Text(title) },
         text = {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -134,13 +135,16 @@ fun plainField(container: Color = Color.Transparent, content: Color = MaterialTh
 
 @Composable
 fun ChoiceRow(
-    title: String, isChosen: Boolean, index: Int, count: Int, leading: @Composable () -> Unit = {}, onClick: () -> Unit,
+    title: String, isChosen: Boolean, index: Int, count: Int, leading: @Composable (() -> Unit)? = null, text: String? = null, isEnabled: Boolean = true,
+    onClick: () -> Unit,
 ) = SegmentedListItem(
     selected = isChosen,
     onClick = onClick,
     shapes = ListItemDefaults.segmentedShapes(index, count),
+    enabled = isEnabled,
     colors = tileColors(),
     leadingContent = leading,
+    supportingContent = text?.let { { Text(it) } },
     trailingContent = if (isChosen) ({ Icon(Icons.Check, null) }) else null,
     contentPadding = ItemPadding,
 ) { Text(title) }
@@ -153,6 +157,7 @@ fun EditorDialog(
     changes: Changes,
     onSave: suspend () -> Unit,
     onClose: () -> Unit,
+    canSave: Boolean = true,
     content: @Composable ColumnScope.(isEnabled: Boolean) -> Unit,
 ) {
     var isSaving by remember { mutableStateOf(false) }
@@ -181,7 +186,7 @@ fun EditorDialog(
                             }
                         }
                     },
-                    ButtonDefaults.shapes(), Modifier.padding(end = 8.dp), enabled = hasChanges && !isSaving,
+                    ButtonDefaults.shapes(), Modifier.padding(end = 8.dp), enabled = hasChanges && canSave && !isSaving,
                 ) { Text(stringResource(R.string.save)) }
             },
         ) { insets ->

@@ -273,7 +273,10 @@ class ReadingTest {
 
     // Live
 
-    private suspend fun Desk.live(): Job = scope.launch { workspace.stayLive() }.also { until { yuva.sockets.size == 1 } }
+    private suspend fun Desk.live(): Job = scope.launch { workspace.stayLive() }.also {
+        until { yuva.sockets.size == 1 }
+        yuva.sockets[0].heard.await()
+    }
 
     private val viewing = """{"type":"viewing","conversation_id":"a"}"""
 

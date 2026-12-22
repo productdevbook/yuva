@@ -23,6 +23,9 @@ fun Instant.dayAndTime(): String = formatted(
 )
 
 @Composable
+fun Instant.date(): String = formatted(DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR or DateUtils.FORMAT_ABBREV_MONTH)
+
+@Composable
 fun Instant.weekdayAndTime(): String =
     formatted(DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_ABBREV_WEEKDAY or DateUtils.FORMAT_SHOW_TIME)
 

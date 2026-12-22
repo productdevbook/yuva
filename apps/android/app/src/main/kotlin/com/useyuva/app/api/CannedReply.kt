@@ -24,4 +24,9 @@ data class CannedReply(
 }
 
 @Serializable
-class MemberSignature(@SerialName("inbox_id") val inboxId: String, val text: String)
+data class MemberSignature(
+    @SerialName("inbox_id") val inboxId: String,
+    val text: String,
+    /** The member's own, in Markdown. Empty signs with nothing, null with the inbox's default. */
+    val body: String? = null,
+)

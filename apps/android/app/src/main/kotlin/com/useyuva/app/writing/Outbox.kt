@@ -39,6 +39,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 
 /**
@@ -67,6 +68,9 @@ class Outbox(
 
     /** Called with what the server stored. */
     var onSent: (Message) -> Unit = {}
+
+    /** Called with the id of what is no longer here. */
+    var onGone: (String) -> Unit = {}
 
     private var work: Job? = null
     private var resting: Job? = null
@@ -174,14 +178,32 @@ class Outbox(
 
     // Sending
 
-    fun add(reply: Reply, conversation: String, recipient: String, closes: Boolean = false, at: Instant? = null) {
+    /** The server stores what has the same [id] once. */
+    fun add(
+        reply: Reply,
+        conversation: String,
+        recipient: String,
+        closes: Boolean = false,
+        at: Instant? = null,
+        undo: Duration = UNDO_TIME,
+        id: String = UUID.randomUUID().toString(),
+    ) {
+        if (items.any { it.id == id }) return
         val now = clock.now()
         items += Outgoing(
-            UUID.randomUUID().toString(), conversation, recipient, reply, closes, at,
-            key = UUID.randomUUID().toString(), queuedAt = now, notBefore = now + UNDO_TIME,
+            id, conversation, recipient, reply, closes, at,
+            key = UUID.randomUUID().toString(), queuedAt = now, notBefore = now + undo,
         )
         save()
         start()
+    }
+
+    /** Waits until one is sent, stopped or [limit] is over, and returns what is left of it. It stays here either way. */
+    suspend fun outcome(id: String, limit: kotlin.time.Duration): Outgoing? {
+        withTimeoutOrNull(limit) {
+            while (work != null && items.firstOrNull { it.id == id }?.state == Outgoing.State.Waiting) delay(50.milliseconds)
+        }
+        return items.firstOrNull { it.id == id }
     }
 
     /**
@@ -198,6 +220,7 @@ class Outbox(
         wake()
         // Both at once: the text is always in one of the two.
         save()
+        onGone(id)
     }
 
     fun delete(id: String) {
@@ -227,6 +250,7 @@ class Outbox(
         wake()
         save()
         remove(item.reply.files)
+        onGone(id)
     }
 
     /** Goes on now: the connection may be back, or the member signed in again. */

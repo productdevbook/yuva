@@ -1,6 +1,7 @@
 package com.useyuva.app.accounts
 
 import com.useyuva.app.FakeYuva
+import com.useyuva.app.Gate
 import com.useyuva.app.MemoryStore
 import com.useyuva.app.TestClock
 import com.useyuva.app.accounts.Account.State
@@ -14,8 +15,6 @@ import com.useyuva.app.signin.SignInException
 import com.useyuva.app.until
 import java.io.File
 import java.util.concurrent.Executors
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -192,22 +191,24 @@ class AccountsTest {
 
     @Test
     fun aSignInCutShortByTheEndOfTheAppIsRevoked() = test {
-        yuva.meDelay = 300.milliseconds
+        val answer = yuva.hold("/v1/me")
         val first = accounts()
         val signIn = scope.launch { first.signIn() }
-        until { yuva.count("/v1/me") > 0 }
+        answer.reached()
         accounts().refreshAll()
         assertEquals(0, yuva.liveGrants)
+        answer.open()
         signIn.join()
     }
 
     @Test
     fun comingBackToTheAppDuringASignInDoesNotRevokeIt() = test {
-        yuva.meDelay = 300.milliseconds
+        val answer = yuva.hold("/v1/me")
         val accounts = accounts()
         val signIn = scope.launch { accounts.signIn() }
-        until { yuva.count("/v1/me") > 0 }
+        answer.reached()
         accounts.refreshAll()
+        answer.open()
         signIn.join()
         assertTrue(revoked().isEmpty())
         assertEquals(1, yuva.liveGrants)
@@ -230,34 +231,36 @@ class AccountsTest {
     fun signOutGoesOnWhenItsScreenIsGone() = test {
         val accounts = accounts()
         accounts.signIn()
-        val refresh = slowRefresh(accounts)
+        val (refresh, answer) = heldRefresh(accounts)
         val screen = scope.launch { accounts.signOut(id("m1")) }
         until { accounts.items.isEmpty() }
         screen.cancel()
+        answer.open()
         until { yuva.liveGrants == 0 && revocations.keys().isEmpty() }
         refresh.join()
         assertTrue(tokens.keys().isEmpty())
     }
 
-    /** Starts a refresh whose answer takes a while; what is sent after it is answered at once. */
-    private suspend fun slowRefresh(accounts: Accounts): Job {
+    /** Starts a refresh that is answered when the gate opens; what is sent after it is answered at once. */
+    private suspend fun heldRefresh(accounts: Accounts): Pair<Job, Gate> {
         yuva.expireAccess()
-        yuva.refreshDelay = 300.milliseconds
-        val sent = yuva.count("/oauth/token")
+        val answer = yuva.hold("/oauth/token")
         val refresh = scope.launch { accounts.refresh(id("m1")) }
-        until { yuva.count("/oauth/token") > sent }
-        yuva.refreshDelay = Duration.ZERO
-        return refresh
+        answer.reached()
+        return refresh to answer
     }
 
     @Test
     fun signingInAgainDuringASignOutKeepsTheNewSignIn() = test {
         val accounts = accounts()
         accounts.signIn()
-        val refresh = slowRefresh(accounts)
+        val (refresh, answer) = heldRefresh(accounts)
         val signOut = scope.launch { accounts.signOut(id("m1")) }
         until { accounts.items.isEmpty() }
-        accounts.signIn()
+        val signIn = scope.launch { accounts.signIn() }
+        until { yuva.liveGrants == 2 }
+        answer.open()
+        signIn.join()
         refresh.join()
         signOut.join()
         assertEquals("rt2", saved())
@@ -271,12 +274,13 @@ class AccountsTest {
     fun aSignOutCutShortByTheEndOfTheAppReachesTheServerLater() = test {
         val first = accounts()
         first.signIn()
-        val refresh = slowRefresh(first)
+        val (refresh, answer) = heldRefresh(first)
         val signOut = scope.launch { first.signOut(id("m1")) }
         until { first.items.isEmpty() }
         assertEquals(1, revocations.keys().size)
         accounts().refreshAll()
         assertEquals(0, yuva.liveGrants)
+        answer.open()
         refresh.join()
         signOut.join()
     }
@@ -302,14 +306,13 @@ class AccountsTest {
     fun aLateAnswerDoesNotUndoASignOut() = test {
         val accounts = accounts()
         accounts.signIn()
-        yuva.meDelay = 300.milliseconds
-        val sent = yuva.count("/v1/me")
+        val answer = yuva.hold("/v1/me")
         val late = scope.launch { accounts.refresh(id("m1")) }
-        until { yuva.count("/v1/me") > sent }
-        yuva.meDelay = Duration.ZERO
+        answer.reached()
         yuva.endGrants("m1")
         accounts.refresh(id("m1"))
         assertEquals(listOf(State.SignedOut), accounts.states)
+        answer.open()
         late.join()
         assertEquals(listOf(State.SignedOut), accounts.states)
     }

@@ -6,6 +6,10 @@ import android.provider.Settings
 import com.useyuva.app.accounts.AccountFile
 import com.useyuva.app.accounts.Accounts
 import com.useyuva.app.api.HttpTransport
+import com.useyuva.app.push.FirebasePushService
+import com.useyuva.app.push.PushDevices
+import com.useyuva.app.push.Pushes
+import com.useyuva.app.push.SystemNotifications
 import com.useyuva.app.session.FileSecretStore
 import com.useyuva.app.session.KeystoreSealer
 import com.useyuva.app.session.ServiceBackgroundTime
@@ -14,7 +18,7 @@ import java.io.File
 import kotlinx.coroutines.MainScope
 
 class YuvaApp : Application() {
-    private val scope = MainScope()
+    val scope = MainScope()
     private val sealer = KeystoreSealer("yuva")
 
     val accounts by lazy {
@@ -32,7 +36,22 @@ class YuvaApp : Application() {
         )
     }
 
+    val pushes by lazy {
+        Pushes(
+            accounts,
+            Pushes.Dependencies(
+                FirebasePushService(this).also { it.start() }, SystemNotifications(this), PushDevices(secrets("push")),
+                File(noBackupFilesDir, "notifications"), scope,
+            ),
+        )
+    }
+
     val signIn by lazy { SignIn(accounts, secrets("sign-in"), scope, ::deviceName) }
+
+    override fun onCreate() {
+        super.onCreate()
+        pushes
+    }
 
     private fun secrets(name: String) = FileSecretStore(File(noBackupFilesDir, name), sealer)
 

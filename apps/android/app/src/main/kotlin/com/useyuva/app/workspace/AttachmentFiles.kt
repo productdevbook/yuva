@@ -3,6 +3,7 @@ package com.useyuva.app.workspace
 import com.useyuva.app.api.Attachment
 import com.useyuva.app.api.Message
 import com.useyuva.app.sha256
+import com.useyuva.app.size
 import com.useyuva.app.writeAtomically
 import java.io.File
 import java.io.IOException
@@ -34,6 +35,9 @@ class AttachmentFiles(private val folder: File) {
     fun deleteAll() {
         folder.deleteRecursively()
     }
+
+    @Synchronized
+    fun size(): Long = folder.size()
 
     @Synchronized
     fun close() {

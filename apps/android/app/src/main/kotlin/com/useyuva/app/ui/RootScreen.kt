@@ -32,11 +32,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -58,8 +58,11 @@ import androidx.lifecycle.withResumed
 import com.useyuva.app.R
 import com.useyuva.app.accounts.Account
 import com.useyuva.app.accounts.Accounts
+import com.useyuva.app.push.Pushes
+import com.useyuva.app.push.Route as NoticeRoute
 import com.useyuva.app.signin.SignIn
 import com.useyuva.app.ui.inbox.InboxScreen
+import com.useyuva.app.ui.settings.SettingsScreen
 import com.useyuva.app.ui.thread.ThreadScreen
 import com.useyuva.app.workspace.Workspace
 import kotlin.coroutines.cancellation.CancellationException
@@ -68,7 +71,7 @@ import kotlinx.coroutines.launch
 private val TwoPanes = 600.dp
 
 @Composable
-fun RootScreen(accounts: Accounts, signIn: SignIn) {
+fun RootScreen(accounts: Accounts, signIn: SignIn, pushes: Pushes) {
     val scope = rememberCoroutineScope()
     var isAddingServer by rememberSaveable { mutableStateOf(false) }
     val showsServer = accounts.items.isEmpty() || isAddingServer
@@ -76,6 +79,7 @@ fun RootScreen(accounts: Accounts, signIn: SignIn) {
     OpenBrowser(signIn)
     LifecycleStartEffect(accounts) {
         accounts.sendWaiting()
+        pushes.update()
         val refresh = scope.launch { accounts.refreshAll() }
         onStopOrDispose {
             refresh.cancel()
@@ -87,12 +91,13 @@ fun RootScreen(accounts: Accounts, signIn: SignIn) {
         isAddingServer = false
         signIn.isDone = false
     }
+    LaunchedEffect(pushes.route) { if (pushes.route != null) isAddingServer = false }
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainer) {
         if (accounts.items.isEmpty()) {
             ServerScreen(signIn)
         } else {
-            Workspaces(accounts, signIn, onAddServer = {
+            Workspaces(accounts, signIn, pushes, onAddServer = {
                 signIn.error = null
                 isAddingServer = true
             })
@@ -118,6 +123,7 @@ fun RootScreen(accounts: Accounts, signIn: SignIn) {
     accounts.removed?.let {
         Notice(stringResource(R.string.removed_title), stringResource(R.string.removed_text, it.workspaceName)) { accounts.removed = null }
     }
+    if (pushes.hasToExplain && !isAddingServer) NotificationReason(pushes)
 }
 
 @Composable
@@ -138,7 +144,7 @@ private fun OpenBrowser(signIn: SignIn) {
 }
 
 /** What is opened from the inbox of a workspace. */
-enum class Page { Activity, Account, Outbox }
+enum class Page { Activity, Settings, Outbox }
 
 /** Where the member is in the open workspace. */
 private data class Place(val workspace: String?, val page: Page? = null, val conversation: String? = null) {
@@ -171,7 +177,7 @@ private sealed interface Route {
 }
 
 @Composable
-private fun Workspaces(accounts: Accounts, signIn: SignIn, onAddServer: () -> Unit) {
+private fun Workspaces(accounts: Accounts, signIn: SignIn, pushes: Pushes, onAddServer: () -> Unit) {
     val scope = rememberCoroutineScope()
     var signingOut by remember { mutableStateOf<Account?>(null) }
     val selection = accounts.account(accounts.selection)
@@ -180,8 +186,15 @@ private fun Workspaces(accounts: Accounts, signIn: SignIn, onAddServer: () -> Un
     val place = if (isActive && saved.workspace == selection.id) saved else Place(selection?.id)
     if (isActive) accounts.workspace(selection.id)?.let { StayLive(it) }
 
+    LaunchedEffect(pushes.route) {
+        val route = pushes.route ?: return@LaunchedEffect
+        accounts.selection = route.account
+        saved = Place(route.account, conversation = route.conversation)
+        pushes.route = null
+    }
+
     val screens = Screens(
-        accounts, signIn,
+        accounts, signIn, pushes,
         onAddServer = onAddServer,
         onSignOut = { signingOut = it },
         onRemove = { if (accounts.unsent(it.id) > 0) signingOut = it else scope.launch { accounts.signOut(it.id) } },
@@ -189,10 +202,16 @@ private fun Workspaces(accounts: Accounts, signIn: SignIn, onAddServer: () -> Un
         onLeave = { if (saved.conversation == it) saved = saved.copy(conversation = null) },
     )
     val routes = rememberSaveableStateHolder()
+    // Saved state is found by where it was written in the composition. Movable content is in one place in both layouts.
+    val screen = remember(routes) {
+        movableContentOf { route: Route, shown: Screens, at: Place, isAlone: Boolean ->
+            routes.SaveableStateProvider(route.toString()) { shown.Show(route, at, isAlone) }
+        }
+    }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (maxWidth >= TwoPanes) {
-            TwoPanes((maxWidth * 0.4f).coerceIn(280.dp, 400.dp), selection, place, screens, routes)
+            TwoPanes((maxWidth * 0.4f).coerceIn(280.dp, 400.dp), selection, place, screens) { screen(it, screens, place, false) }
         } else {
             val stack = buildList {
                 add(Route.Workspaces)
@@ -201,8 +220,8 @@ private fun Workspaces(accounts: Accounts, signIn: SignIn, onAddServer: () -> Un
                 place.page?.let { add(Route.Opened(id, it)) }
                 place.conversation?.let { add(Route.Thread(id, it)) }
             }
-            OnePane(
-                stack,
+            PageStack(
+                stack, Route::depth,
                 onBack = {
                     when {
                         place.conversation != null -> saved = place.copy(conversation = null)
@@ -210,16 +229,7 @@ private fun Workspaces(accounts: Accounts, signIn: SignIn, onAddServer: () -> Un
                         else -> accounts.selection = null
                     }
                 },
-            ) { route ->
-                routes.SaveableStateProvider(route.toString()) {
-                    when (route) {
-                        Route.Workspaces -> screens.List(showsSelection = false)
-                        is Route.Inbox -> screens.Main(route.workspace, place, onBack = { accounts.selection = null })
-                        is Route.Opened -> screens.Opened(route.workspace, route.page, place)
-                        is Route.Thread -> screens.Thread(route.workspace, route.conversation, place, isAlone = true)
-                    }
-                }
-            }
+            ) { screen(it, screens, place, true) }
         }
     }
 
@@ -250,6 +260,7 @@ private fun StayLive(workspace: Workspace) {
 private class Screens(
     private val accounts: Accounts,
     private val signIn: SignIn,
+    private val pushes: Pushes,
     private val onAddServer: () -> Unit,
     private val onSignOut: (Account) -> Unit,
     private val onRemove: (Account) -> Unit,
@@ -260,6 +271,14 @@ private class Screens(
 
     fun closeWorkspace() {
         accounts.selection = null
+    }
+
+    @Composable
+    fun Show(route: Route, place: Place, isAlone: Boolean) = when (route) {
+        Route.Workspaces -> List(showsSelection = !isAlone)
+        is Route.Inbox -> Main(route.workspace, place, onBack = if (isAlone) ::closeWorkspace else null)
+        is Route.Opened -> Opened(route.workspace, route.page, place)
+        is Route.Thread -> Thread(route.workspace, route.conversation, place, isAlone)
     }
 
     @Composable
@@ -282,18 +301,23 @@ private class Screens(
     }
 
     @Composable
-    fun Opened(id: String, page: Page, place: Place) = Account(id) { account, workspace ->
+    private fun Opened(id: String, page: Page, place: Place) = Account(id) { account, workspace ->
         val close = { closePage(place) }
         when (page) {
             Page.Activity -> workspace?.let { open -> ActivityScreen(open, close) { onPlace(place.copy(conversation = it)) } }
-            Page.Account -> AccountScreen(account, accounts, close) { onSignOut(account) }
+            Page.Settings -> workspace?.let { open -> SettingsScreen(account, open, pushes, close) { onSignOut(account) } }
             Page.Outbox -> workspace?.let { open -> OutboxScreen(open.outbox, close) { onPlace(place.copy(conversation = it)) } }
         }
     }
 
     @Composable
-    fun Thread(id: String, conversation: String, place: Place, isAlone: Boolean) = Account(id) { _, workspace ->
+    private fun Thread(id: String, conversation: String, place: Place, isAlone: Boolean) = Account(id) { _, workspace ->
         if (workspace == null) return@Account
+        LifecycleStartEffect(id, conversation) {
+            val route = NoticeRoute(id, conversation)
+            pushes.opened(route)
+            onStopOrDispose { pushes.closed(route) }
+        }
         ThreadScreen(
             workspace, conversation,
             onBack = if (isAlone) ({ onPlace(place.copy(conversation = null)) }) else null,
@@ -315,7 +339,7 @@ private class Screens(
 }
 
 @Composable
-private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: Screens, routes: SaveableStateHolder) {
+private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: Screens, show: @Composable (Route) -> Unit) {
     val isActive = selection?.state == Account.State.Active
     Row(Modifier.fillMaxSize()) {
         Box(Modifier.width(listWidth).fillMaxHeight().consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.End))) {
@@ -324,11 +348,11 @@ private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: 
                 selection == null || !isActive -> screens.List(showsSelection = true)
                 page != null -> {
                     BackHandler { screens.closePage(place) }
-                    screens.Opened(selection.id, page, place)
+                    show(Route.Opened(selection.id, page))
                 }
                 else -> {
                     BackHandler { screens.closeWorkspace() }
-                    routes.SaveableStateProvider(Route.Inbox(selection.id).toString()) { screens.Main(selection.id, place, onBack = null) }
+                    show(Route.Inbox(selection.id))
                 }
             }
         }
@@ -338,9 +362,7 @@ private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: 
                 selection == null -> StateMessage(Icons.Inbox, stringResource(R.string.choose_workspace))
                 !isActive -> screens.Main(selection.id, place, onBack = null)
                 conversation == null -> StateMessage(Icons.Bubble, stringResource(R.string.no_conversation))
-                else -> routes.SaveableStateProvider(Route.Thread(selection.id, conversation).toString()) {
-                    screens.Thread(selection.id, conversation, place, isAlone = false)
-                }
+                else -> show(Route.Thread(selection.id, conversation))
             }
         }
     }
@@ -348,7 +370,7 @@ private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: 
 
 /** The last of the stack over the others. The back gesture moves between them under the finger. */
 @Composable
-private fun OnePane(stack: List<Route>, onBack: () -> Unit, content: @Composable (Route) -> Unit) {
+fun <T : Any> PageStack(stack: List<T>, depth: (T) -> Int, onBack: () -> Unit, content: @Composable (T) -> Unit) {
     val scope = rememberCoroutineScope()
     val top = stack.last()
     val shown = remember { SeekableTransitionState(top) }
@@ -367,7 +389,7 @@ private fun OnePane(stack: List<Route>, onBack: () -> Unit, content: @Composable
     rememberTransition(shown).AnimatedContent(
         Modifier.fillMaxSize(),
         transitionSpec = {
-            val way = if (targetState.depth >= initialState.depth) towards else -towards
+            val way = if (depth(targetState) >= depth(initialState)) towards else -towards
             (slideInHorizontally { it / 4 * way } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 * way } + fadeOut())
         },
     ) { content(it) }

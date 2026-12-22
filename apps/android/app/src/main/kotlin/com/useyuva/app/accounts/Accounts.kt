@@ -93,6 +93,12 @@ class Accounts(private val dependencies: Dependencies) {
     private val unfinished = mutableSetOf<String>()
     var onSignOut: () -> Unit = {}
 
+    /** Called after an account was signed in, or signed out or removed. */
+    var onSignIn: (String, Boolean) -> Unit = { _, _ -> }
+
+    /** Called with the id of something written that has left an outbox. */
+    var onGone: (String) -> Unit = {}
+
     init {
         dependencies.attachments.deleteRecursively()
         try {
@@ -115,6 +121,15 @@ class Accounts(private val dependencies: Dependencies) {
 
     fun account(id: String?): Account? = items.firstOrNull { it.id == id }
 
+    /** A number that is another one after each sign-in and sign-out of the account. */
+    fun change(id: String): Int = changes[id] ?: 0
+
+    fun setUnread(unread: Int, id: String) {
+        if (account(id)?.unread == unread) return
+        items = items.map { if (it.id == id) it.copy(unread = unread) else it }
+        save()
+    }
+
     /** What the screens of one signed-in workspace work with. */
     fun workspace(id: String): Workspace? = workspaces[id] ?: outbox(id)?.let { outbox ->
         val account = account(id) ?: return null
@@ -134,7 +149,10 @@ class Accounts(private val dependencies: Dependencies) {
                 throw error
             }
         }
-    }?.also { outboxes[id] = it }
+    }?.also {
+        it.onGone = { item -> onGone(item) }
+        outboxes[id] = it
+    }
 
     fun unsent(id: String): Int = outbox(id)?.unsent ?: 0
 
@@ -216,6 +234,7 @@ class Accounts(private val dependencies: Dependencies) {
         selected = account.id
         save()
         outbox(account.id)?.start()
+        onSignIn(account.id, true)
         return replaced
     }
 
@@ -247,6 +266,7 @@ class Accounts(private val dependencies: Dependencies) {
         troubles -= id
         if (selected == id) selected = null
         save()
+        onSignIn(id, false)
     }
 
     /** The note stays until the server has answered, so signing out offline still ends the grant. */
@@ -290,15 +310,21 @@ class Accounts(private val dependencies: Dependencies) {
         if (changes[id] != change || account(id) == null) return
         result.fold(
             onSuccess = { me ->
-                val current = Account.from(account.server, account.memberId, me, dependencies.clock.now())
-                    ?: return leave(id)
-                items = items.map { if (it.id == id) current else it }
-                troubles -= id
-                save()
+                if (!show(me, id)) return leave(id)
                 outbox(id)?.start()
             },
             onFailure = { handle(it, id) },
         )
+    }
+
+    /** Says whether the person is still a member. */
+    fun show(me: Me, id: String): Boolean {
+        val old = account(id)?.takeIf { it.state != Account.State.SignedOut } ?: return true
+        val current = Account.from(old.server, old.memberId, me, dependencies.clock.now()) ?: return false
+        items = items.map { if (it.id == id) current else it }
+        troubles -= id
+        save()
+        return true
     }
 
     /** Every screen of a workspace hands its failed requests here; the state they mean applies to that workspace only. */
@@ -330,6 +356,7 @@ class Accounts(private val dependencies: Dependencies) {
         items = items.map { if (it.id == id) it.copy(state = state) else it }
         troubles -= id
         save()
+        if (state == Account.State.SignedOut) onSignIn(id, false)
     }
 
     private suspend fun leave(id: String) {
@@ -338,7 +365,7 @@ class Accounts(private val dependencies: Dependencies) {
     }
 
     private fun changed(id: String) {
-        changes[id] = (changes[id] ?: 0) + 1
+        changes[id] = change(id) + 1
     }
 
     private fun save() {

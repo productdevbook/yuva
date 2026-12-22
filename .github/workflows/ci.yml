@@ -64,7 +64,7 @@ jobs:
           part sdk_swift '^sdk/swift/|^Package\.(swift|resolved)$'
           part sdk_kotlin '^sdk/kotlin/|^jitpack\.yml$'
           part apps_ios '^apps/ios/|^api/internal/api/testdata/device_push\.json$'
-          part apps_android '^apps/android/'
+          part apps_android '^apps/android/|^api/internal/api/testdata/device_push\.json$'
           part helm '^deploy/helm/'
 
   versions:
