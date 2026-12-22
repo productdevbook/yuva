@@ -1320,6 +1320,10 @@ msgstr "고객 응답 대기 중 {n}건"
 msgid "{name} · no longer exists"
 msgstr "{name} · 더 이상 없음"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name}님이 이 AI 초안으로 이미 답장을 보냈습니다."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name}은(는) 항상 운영 중으로 집계되며, 채팅 창에 부재 중이라고 표시되지 않습니다."
@@ -2704,6 +2708,10 @@ msgstr "{client}가 작성한 답장은 대화에서 이렇게 대기합니다"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "답장을 전달할 수 없었을 때"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "이 AI 초안으로 이미 답장이 전송되었습니다."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24907,6 +24915,10 @@ msgstr "이 주소는 배달할 수 없습니다. 연락처 상세에서 해제�
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "이 주소는 이 리스트의 구독을 취소했습니다. 본인만 돌아올 수 있으니 \"확인 메일 보내기\"를 선택해 물어보세요."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "이 AI 초안은 삭제되었거나 교체되었습니다."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "내가 속한 모든 워크스페이스에서도 나가게 됩니다. 내 게시물은 남으며 삭제된 독자가 쓴 것으로 표시됩니다."
@@ -28800,6 +28812,11 @@ msgstr "팀이 회사의 ID 제공업체를 통해 Yuva에 로그인합니다."
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "팀의 평가"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "작성한 글은 그대로 있습니다. 다시 보내면 본인의 답장으로 전송됩니다."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

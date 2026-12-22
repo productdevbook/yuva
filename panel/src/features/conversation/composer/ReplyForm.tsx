@@ -9,12 +9,11 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
-import { GONE_ID, LinkedDraft } from "@/features/conversation/ai/AiFacts"
+import { GONE_ID, LinkedDraft, UsedDraft } from "@/features/conversation/ai/AiFacts"
 import { AiStatus } from "@/features/conversation/ai/AiStatus"
 import { Additions } from "@/features/conversation/composer/Additions"
 import { useFillVariables, useReplyChoices, type ReplyChoice } from "@/features/conversation/composer/choices"
 import { AskedAddress, NoEarlierMail } from "@/features/conversation/composer/AskedAddress"
-import { withDraft } from "@/features/conversation/composer/fields"
 import { takeFiles, takeSavedFiles } from "@/features/conversation/composer/files"
 import { FormatRow, formatKey } from "@/features/conversation/composer/FormatRow"
 import type { ReplyHandle } from "@/features/conversation/composer/handle"
@@ -148,10 +147,9 @@ export function ReplyForm({
   const unaddressed = reply.error instanceof ApiError && reply.error.code === "no_recipient"
   const addressOpen =
     addressed && (addressing || blocked || reply.nobody || unaddressed || sender.blocked || !!reply.fromFailure)
-  const { taken } = fields
-  const linked = taken.at(-1)?.id
+  const linked = fields.source?.id ?? reply.gone.at(-1)?.id
   const linkedDraft = linked ? items?.find((m) => m.id === linked && m.draft) : undefined
-  const suggested = !!suggestion && !note && !blocked && linked !== suggestion.id
+  const suggested = !!suggestion && !note && !blocked && fields.source?.id !== suggestion.id
 
   useEffect(() => {
     if (autoFocus) textarea.current?.focus()
@@ -193,13 +191,7 @@ export function ReplyForm({
   }
   const acceptSuggestion = () => {
     if (!suggestion || note) return
-    const next = withDraft(body, taken, suggestion)
-    set({
-      mode: "message",
-      body: next.body,
-      taken: next.taken,
-      ...(next.own ? {} : { to: suggestion.draft_to_address }),
-    })
+    reply.accept(suggestion)
     focus()
   }
   const openAddress = (id: string) => {
@@ -295,6 +287,8 @@ export function ReplyForm({
           id={linked}
           m={linkedDraft}
           gone={reply.gone.length > 0}
+          sent={reply.goneTo}
+          ctx={ctx}
           onSettle={(keep) => {
             reply.settleGone(keep)
             focus()
@@ -311,7 +305,11 @@ export function ReplyForm({
           </AlertDescription>
         </Alert>
       )}
-      <ErrorAlert error={reply.error} designed={reply.errorDesigned} />
+      {reply.usedBy ? (
+        <UsedDraft m={reply.usedBy} ctx={ctx} />
+      ) : (
+        <ErrorAlert error={reply.error} designed={reply.errorDesigned} />
+      )}
       <ErrorAlert error={problemText(reply.problem)} />
       {addressOpen && (
         <Suspense fallback={null}>

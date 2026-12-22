@@ -9,14 +9,15 @@ import {
   cancel,
   draftToSend,
   dropPending,
+  failSend,
   hold,
   inLine,
   restoreDraftOf,
   sentBody,
-  setFailure,
   type PendingReply,
   type SendRequest,
 } from "@/features/conversation/outbox"
+import { aiDraftOf } from "@/features/conversation/ai/source"
 import { useIsChat, useIsLive } from "@/features/conversation/liveness"
 import { macroAssigns, macroSetsStatus, macroThen } from "@/features/conversation/macros"
 import { designFields, designPatch } from "@/features/conversation/design"
@@ -80,7 +81,8 @@ export function useConversationActions(
     req: SendRequest,
     clientId = newId(),
     onSent?: () => void,
-    change?: ConversationUpdate
+    change?: ConversationUpdate,
+    leaving = false
   ): Promise<Message> => {
     const {
       files,
@@ -88,6 +90,7 @@ export function useConversationActions(
       format,
       to,
       suggestion,
+      source,
       articles = [],
       macro,
       close,
@@ -95,6 +98,8 @@ export function useConversationActions(
       bcc,
       signature,
       fromAddress,
+      draftFrom,
+      draftTo,
       draft,
       sendAt,
       design,
@@ -129,9 +134,23 @@ export function useConversationActions(
         )
       sent = await unwrap(api.POST("/v1/messages/{messageId}/send", { ...path, body: sending }))
     } else if (outgoing) {
-      sent = await unwrap(
-        api.POST("/v1/messages/{messageId}/send", { params: { path: { messageId: outgoing } }, body: sending })
-      )
+      const path = { params: { path: { messageId: outgoing } } }
+      // A closing page answers no request, so a send behind this save would never start.
+      if (!leaving)
+        await unwrap(
+          api.PATCH("/v1/messages/{messageId}", {
+            ...path,
+            body: {
+              body: body.trim(),
+              format,
+              from_address: draftFrom || null,
+              to: draftTo ? [draftTo] : [],
+              ai_draft_id: aiDraftOf(source) ?? null,
+              ...designPatch(design),
+            },
+          })
+        )
+      sent = await unwrap(api.POST("/v1/messages/{messageId}/send", { ...path, body: sending }))
     } else {
       sent = await postMessage(c.id, {
         kind: "message",
@@ -148,6 +167,7 @@ export function useConversationActions(
         signature,
         from_address: fromAddress,
         send_at,
+        ai_draft_id: aiDraftOf(source),
         ...designFields(design),
         // oxlint-disable-next-line unicorn/no-thenable -- the API names this field `then`
         then,
@@ -177,8 +197,7 @@ export function useConversationActions(
     return Object.keys(change).length > 0 ? change : undefined
   }
   const notSent = (req: SendRequest, err: unknown) => {
-    setFailure(place, { error: err, designed: !!req.design })
-    restoreDraftOf(place, req)
+    restoreDraftOf(place, failSend(place, req, err))
     toast(t`Your reply to ${first} was not sent. ${errorText(err, !!req.design)}`)
   }
 
@@ -221,16 +240,15 @@ export function useConversationActions(
         saved_file_ids: savedFiles.length ? savedFiles.map((f) => f.id) : undefined,
         mentions: mentions.length ? mentions : undefined,
       }).then(addMessage),
-    send: (req: SendRequest): Promise<void> | undefined => {
+    send: (req: SendRequest): Promise<SendRequest | undefined> | undefined => {
       const { close } = req
       const settled = !!req.macro && (close || macroSetsStatus(req.macro))
       if (live && !close) {
         return inLine(place, () => deliver(req, undefined, undefined, answered(req)))
           .then(() => undefined)
           .catch((err) => {
-            setFailure(place, { error: err, designed: !!req.design })
             toast(t`Your reply to ${first} was not sent. ${errorText(err, !!req.design)}`)
-            throw err
+            return failSend(place, req, err)
           })
       }
       if (live) {
@@ -267,8 +285,8 @@ export function useConversationActions(
       const drop = () => dropPending(place, key)
       let delivered: Promise<Message | undefined> = Promise.resolve(undefined)
       addPending(place, entry)
-      hold(key, () => {
-        delivered = deliver(req, clientId, drop).then(
+      hold(key, (leaving) => {
+        delivered = deliver(req, clientId, drop, undefined, leaving).then(
           (sent) => {
             const change = { ...take(req), ...(!settled && c.status !== status ? { status } : {}) }
             if (!scheduled && Object.keys(change).length > 0) patch(change).catch(failed)
@@ -296,7 +314,7 @@ export function useConversationActions(
                   ...req,
                   files: [],
                   savedFiles: [],
-                  draft: { id: draft.id, fresh: true, kept: draft.attachments },
+                  draft: { id: draft.id, fresh: true, kept: draft.attachments, source: draft.ai_draft_id ?? "" },
                   sendAt: undefined,
                 })
               },
