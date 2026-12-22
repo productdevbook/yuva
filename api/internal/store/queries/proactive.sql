@@ -15,12 +15,15 @@ SELECT * FROM proactive_messages
 WHERE workspace_id = @workspace_id AND channel_id = @channel_id AND enabled
 ORDER BY position, created_at, id;
 
--- Held until the conversation it starts is stored; the channel first, as deleting the channel locks them.
+-- Held until the conversation it starts is stored. The locking clauses are in lock order: the contact and the inbox as
+-- conversation_number() locks them, then the channel and the message as deleting the inbox or the channel does.
 -- name: HoldEnabledProactiveMessage :one
 SELECT sqlc.embed(m) FROM channels ch
+JOIN inboxes i ON i.workspace_id = ch.workspace_id AND i.id = ch.inbox_id
+JOIN contacts ct ON ct.workspace_id = ch.workspace_id AND ct.id = @contact_id
 JOIN proactive_messages m ON m.workspace_id = ch.workspace_id AND m.channel_id = ch.id
 WHERE ch.workspace_id = @workspace_id AND ch.id = @channel_id AND m.id = @id AND m.enabled
-FOR KEY SHARE OF ch FOR KEY SHARE OF m;
+FOR NO KEY UPDATE OF ct FOR KEY SHARE OF i FOR KEY SHARE OF ch FOR KEY SHARE OF m;
 
 -- name: GetProactiveMessage :one
 SELECT sqlc.embed(m), (

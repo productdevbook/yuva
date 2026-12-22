@@ -122,7 +122,7 @@ func answeredProactive(ctx context.Context, q *store.Queries, cp contactPrincipa
 	if id == nil {
 		return nil, nil
 	}
-	row, err := q.HoldEnabledProactiveMessage(ctx, store.HoldEnabledProactiveMessageParams{WorkspaceID: cp.workspaceID, ChannelID: cp.channelID, ID: *id})
+	row, err := q.HoldEnabledProactiveMessage(ctx, store.HoldEnabledProactiveMessageParams{WorkspaceID: cp.workspaceID, ChannelID: cp.channelID, ContactID: cp.contactID, ID: *id})
 	if store.IsNotFound(err) {
 		return nil, nil
 	}

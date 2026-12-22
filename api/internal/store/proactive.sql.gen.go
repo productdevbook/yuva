@@ -148,12 +148,15 @@ func (q *Queries) GetProactiveMessage(ctx context.Context, arg GetProactiveMessa
 
 const holdEnabledProactiveMessage = `-- name: HoldEnabledProactiveMessage :one
 SELECT m.workspace_id, m.id, m.channel_id, m.name, m.text, m.translations, m.url_patterns, m.delay_seconds, m.business_hours_only, m.enabled, m.position, m.revision, m.created_at, m.updated_at FROM channels ch
+JOIN inboxes i ON i.workspace_id = ch.workspace_id AND i.id = ch.inbox_id
+JOIN contacts ct ON ct.workspace_id = ch.workspace_id AND ct.id = $1
 JOIN proactive_messages m ON m.workspace_id = ch.workspace_id AND m.channel_id = ch.id
-WHERE ch.workspace_id = $1 AND ch.id = $2 AND m.id = $3 AND m.enabled
-FOR KEY SHARE OF ch FOR KEY SHARE OF m
+WHERE ch.workspace_id = $2 AND ch.id = $3 AND m.id = $4 AND m.enabled
+FOR NO KEY UPDATE OF ct FOR KEY SHARE OF i FOR KEY SHARE OF ch FOR KEY SHARE OF m
 `
 
 type HoldEnabledProactiveMessageParams struct {
+	ContactID   uuid.UUID
 	WorkspaceID uuid.UUID
 	ChannelID   uuid.UUID
 	ID          uuid.UUID
@@ -163,9 +166,15 @@ type HoldEnabledProactiveMessageRow struct {
 	ProactiveMessage ProactiveMessage
 }
 
-// Held until the conversation it starts is stored; the channel first, as deleting the channel locks them.
+// Held until the conversation it starts is stored. The locking clauses are in lock order: the contact and the inbox as
+// conversation_number() locks them, then the channel and the message as deleting the inbox or the channel does.
 func (q *Queries) HoldEnabledProactiveMessage(ctx context.Context, arg HoldEnabledProactiveMessageParams) (HoldEnabledProactiveMessageRow, error) {
-	row := q.db.QueryRow(ctx, holdEnabledProactiveMessage, arg.WorkspaceID, arg.ChannelID, arg.ID)
+	row := q.db.QueryRow(ctx, holdEnabledProactiveMessage,
+		arg.ContactID,
+		arg.WorkspaceID,
+		arg.ChannelID,
+		arg.ID,
+	)
 	var i HoldEnabledProactiveMessageRow
 	err := row.Scan(
 		&i.ProactiveMessage.WorkspaceID,

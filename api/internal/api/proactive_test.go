@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -593,6 +594,66 @@ func TestProactiveMessageStartsConversation(t *testing.T) {
 		t.Fatalf("after the delete: %s, %s", c.raw, timeline())
 	}
 	other.owner.expectProblem(http.StatusNotFound, "not_found", "GET", "/v1/conversations/"+conv, nil)
+}
+
+// Deleting an inbox locks it first and its channels last.
+func TestProactiveAnswerWaitsForTheInboxFirst(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	id := ct.owner.expect(http.StatusCreated, "POST", "/v1/channels/"+ct.channel+"/proactive-messages", proactive(nil)).str("id")
+	conv := ct.session(h, map[string]any{}).start("an older conversation")
+	cs := ct.session(h, map[string]any{})
+	ctx := t.Context()
+	tx, err := h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(context.Background()) }()
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE", ct.ws, conv); err != nil {
+		t.Fatal(err)
+	}
+	queued := func(what string, want int) {
+		t.Helper()
+		var got int
+		for range 200 {
+			if err := h.st.Pool.QueryRow(ctx, `WITH RECURSIVE w AS (
+				SELECT pid FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid))
+				UNION SELECT l.pid FROM pg_locks l JOIN w ON w.pid = ANY(pg_blocking_pids(l.pid)) WHERE NOT l.granted
+			) SELECT count(*) FROM w`, int32(tx.Conn().PgConn().PID())).Scan(&got); err != nil {
+				t.Fatal(err)
+			}
+			if got >= want {
+				return
+			}
+			time.Sleep(20 * time.Millisecond)
+		}
+		t.Fatalf("%s does not wait", what)
+	}
+	deleted, answered := make(chan response, 1), make(chan response, 1)
+	go func() { deleted <- ct.owner.do("DELETE", "/v1/inboxes/"+ct.chatInbox, nil) }()
+	queued("deleting the inbox", 1)
+	go func() {
+		answered <- cs.do("POST", "/client/v1/conversations", map[string]any{"body": "Yes, one", "client_id": "answer-1", "proactive_message_id": id})
+	}()
+	queued("the answer", 2)
+	for _, lock := range []string{
+		"SELECT 1 FROM channels WHERE workspace_id = $1 AND id = $2 FOR UPDATE NOWAIT",
+		"SELECT 1 FROM proactive_messages WHERE workspace_id = $1 AND channel_id = $2 FOR UPDATE NOWAIT",
+	} {
+		if _, err := tx.Exec(ctx, lock, ct.ws, ct.channel); err != nil {
+			t.Fatalf("the answer holds a row while it waits for the inbox: %v", err)
+		}
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if r := <-deleted; r.status != http.StatusNoContent {
+		t.Fatalf("delete: %d %s", r.status, r.raw)
+	}
+	if r := <-answered; r.status/100 == 2 {
+		t.Fatalf("an answer in a deleted inbox: %s", r.raw)
+	}
 }
 
 func TestProactiveMessageNotifiesAsNewConversation(t *testing.T) {
