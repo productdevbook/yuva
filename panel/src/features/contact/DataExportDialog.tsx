@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { DownloadIcon, Trash2Icon } from "lucide-react"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { IconButton } from "@/components/IconButton"
@@ -13,7 +13,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { Spinner } from "@/components/ui/spinner"
 import { dataExportUnfinished, useDataExportActions, useDataExports } from "@/features/contact/dataExports"
-import { ApiError, type ContactDataExport } from "@/lib/api"
+import { ApiError, type ContactDataExport, type ContactDataExportCreate } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { formatBytes, formatDateTime } from "@/lib/format"
 
@@ -72,7 +72,14 @@ function ExportRow({
           </ItemDescription>
         )}
         {retry && (
-          <Button variant="outline" size="sm" className="mt-1 self-start" disabled={busy} onClick={onRetry}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="mt-1 self-start"
+            focusableWhenDisabled
+            disabled={busy}
+            onClick={onRetry}
+          >
             <Trans>Export without attachments</Trans>
           </Button>
         )}
@@ -102,13 +109,24 @@ export function DataExports({ contactId, onClose }: { contactId: string; onClose
   const rows = items?.filter((e, i) => i === 0 || e.status !== "failed") ?? []
   const asking = !!items && !items.some(dataExportUnfinished)
   const busy = create.isPending || remove.isPending
+  const closeButton = useRef<HTMLButtonElement>(null)
+  const start = (body: ContactDataExportCreate) => {
+    if (busy) return
+    const from = document.activeElement
+    create.mutate(body, {
+      onSuccess: () => {
+        const now = document.activeElement
+        if (now === from || now === document.body) closeButton.current?.focus()
+      },
+    })
+  }
   const full = create.error instanceof ApiError && create.error.status === 429
   return (
     <form
       className="flex min-w-0 flex-col gap-4"
       onSubmit={(e) => {
         e.preventDefault()
-        create.mutate({ include_internal_notes: notes, include_attachments: attachments })
+        start({ include_internal_notes: notes, include_attachments: attachments })
       }}
     >
       {list.isPending && <RowSkeletons count={1} />}
@@ -120,9 +138,7 @@ export function DataExports({ contactId, onClose }: { contactId: string; onClose
                 key={e.id}
                 e={e}
                 busy={busy}
-                onRetry={() =>
-                  create.mutate({ include_internal_notes: e.include_internal_notes, include_attachments: false })
-                }
+                onRetry={() => start({ include_internal_notes: e.include_internal_notes, include_attachments: false })}
                 onDelete={() =>
                   confirm({
                     title: <Trans>Delete</Trans>,
@@ -164,11 +180,11 @@ export function DataExports({ contactId, onClose }: { contactId: string; onClose
       <ErrorAlert error={list.error} onRetry={() => void list.refetch()} />
       <ErrorAlert error={(full ? null : create.error) ?? remove.error} />
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button ref={closeButton} type="button" variant="outline" onClick={onClose}>
           <Trans>Close</Trans>
         </Button>
         {asking && (
-          <Button type="submit" disabled={busy}>
+          <Button type="submit" focusableWhenDisabled disabled={busy} className="aria-disabled:opacity-50">
             {create.isPending && <Spinner data-icon="inline-start" />}
             <Trans>Export</Trans>
           </Button>

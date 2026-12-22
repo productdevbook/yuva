@@ -14,6 +14,7 @@ import { AreaField, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { useReturnFocus } from "@/hooks/use-return-focus"
 import { api, unwrap, type Label } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -108,6 +109,7 @@ function Preview({ name, color, description }: { name: string; color: string; de
 }
 
 function NewLabel({ labels, onClose }: { labels: Label[]; onClose: () => void }) {
+  useReturnFocus()
   const [name, setName] = useState("")
   const [description, setDescription] = useState("")
   const [color, setColor] = useState(COLORS[6])
