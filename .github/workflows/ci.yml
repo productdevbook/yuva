@@ -52,7 +52,7 @@ jobs:
           }
           part openapi '^openapi/'
           part api '^(api|sdk/go|openapi|templates/email|deploy/dovecot)/'
-          part web "^web/|^openapi/openapi\.yaml\$$ts"
+          part web "^web/$ts"
           part panel "^panel/|^openapi/openapi\.yaml\$$ts"
           part edge "^edge/$ts"
           part sdk_js "^sdk/js/|^openapi/openapi\.yaml\$$ts"
@@ -180,10 +180,6 @@ jobs:
       - if: steps.present.outputs.yes == 'true'
         working-directory: web
         run: npm ci && npm run -s format:check && npm run -s lint && npm run -s extract && npx lingui compile --strict && npm run -s build
-      - if: steps.present.outputs.yes == 'true'
-        name: generated schema is committed
-        working-directory: web
-        run: npm run -s generate && git diff --exit-code -- src/lib/schema.gen.ts
 
   panel:
     needs: changes

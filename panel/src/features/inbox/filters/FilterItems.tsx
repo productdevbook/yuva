@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useRouter } from "@hamur/adapter-react"
 
 import {
+  DropdownMenuCheckboxItem,
   DropdownMenuItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
@@ -15,25 +16,54 @@ import { useChoices, type Choice } from "@/features/inbox/filters/useChoices"
 
 const OPERATORS = ["from:", "to:", "subject:", "has:attachment", "before:", "after:"]
 
+function SeveralItems({ c, address }: { c: Choice; address: InboxAddress }) {
+  const { navigate } = useRouter()
+  const picked = address.params.get(c.key)?.split(",").filter(Boolean) ?? []
+  const toggle = (value: string) => {
+    const next = c.options.map(([v]) => v).filter((v) => picked.includes(v) !== (v === value))
+    void navigate(address.href({ [c.key]: next.join(",") || undefined }))
+  }
+  return (
+    <>
+      <DropdownMenuCheckboxItem
+        closeOnClick
+        checked={picked.length === 0}
+        onCheckedChange={() => void navigate(address.href({ [c.key]: undefined }))}
+      >
+        <Trans>All</Trans>
+      </DropdownMenuCheckboxItem>
+      {c.options.map(([value, label]) => (
+        <DropdownMenuCheckboxItem key={value} checked={picked.includes(value)} onCheckedChange={() => toggle(value)}>
+          <span className="truncate">{label}</span>
+        </DropdownMenuCheckboxItem>
+      ))}
+    </>
+  )
+}
+
 function ChoiceItems({ c, address }: { c: Choice; address: InboxAddress }) {
   const { navigate } = useRouter()
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger>{c.label}</DropdownMenuSubTrigger>
       <DropdownMenuSubContent className="max-h-80 w-52 overflow-y-auto">
-        <DropdownMenuRadioGroup
-          value={address.params.get(c.key) ?? ""}
-          onValueChange={(v) => void navigate(address.href({ [c.key]: v || undefined }))}
-        >
-          <DropdownMenuRadioItem closeOnClick value="">
-            <Trans>All</Trans>
-          </DropdownMenuRadioItem>
-          {c.options.map(([value, label]) => (
-            <DropdownMenuRadioItem closeOnClick key={value} value={value}>
-              <span className="truncate">{label}</span>
+        {c.several ? (
+          <SeveralItems c={c} address={address} />
+        ) : (
+          <DropdownMenuRadioGroup
+            value={address.params.get(c.key) ?? ""}
+            onValueChange={(v) => void navigate(address.href({ [c.key]: v || undefined }))}
+          >
+            <DropdownMenuRadioItem closeOnClick value="">
+              <Trans>All</Trans>
             </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
+            {c.options.map(([value, label]) => (
+              <DropdownMenuRadioItem closeOnClick key={value} value={value}>
+                <span className="truncate">{label}</span>
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        )}
       </DropdownMenuSubContent>
     </DropdownMenuSub>
   )

@@ -29,7 +29,8 @@ import UniformTypeIdentifiers
                 serverURL: URL(string: "https://yuva.test")!, channelKey: "pk", identityToken: identity,
                 maxAttachmentSize: maxAttachmentSize),
             urlSession: StubProtocol.session(for: server), store: store, appId: "dev.test",
-            files: AttachmentStore(channelKey: "pk", root: root))
+            files: AttachmentStore(channelKey: "pk", root: root),
+            outbox: OutboxStore(channelKey: "pk", root: root.appending(path: "support")))
     }
 
     private func attachment(_ id: String, name: String = "invoice.pdf") -> YuvaAttachment {

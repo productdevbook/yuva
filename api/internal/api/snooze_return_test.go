@@ -325,3 +325,18 @@ func TestSnoozeEndedByTheContact(t *testing.T) {
 		t.Fatalf("reasons %v", got)
 	}
 }
+
+func TestSnoozeReturnNotifiedLate(t *testing.T) {
+	t.Parallel()
+	h, fake := pushHarness(t)
+	nt := newNotifyTeam(t, h)
+	agent := fake.subscribe(nt.agent)
+	conv := nt.quietConversation(h, fake)
+	for range 2 {
+		snoozeHour(nt.agent, conv)
+		h.clock.Advance(61 * time.Minute)
+		h.wakeSnoozed(nt.ws)
+	}
+	h.runNotifications(nt.ws)
+	expectPushes(t, fake.take(), agent, "snooze_returned")
+}

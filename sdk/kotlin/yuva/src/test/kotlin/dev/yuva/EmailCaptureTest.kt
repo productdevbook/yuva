@@ -221,7 +221,11 @@ class EmailCaptureTest {
         val client = client(server, MemoryStore())
         val thread = ThreadState(client, null, scope)
         thread.load()
-        thread.items.add(ThreadItem("local", null, "hi", emptyList(), DeliveryState.SENDING, Instant.now()))
+        thread.items.add(
+            ThreadItem.of(
+                YuvaMessage("m1", "c1", YuvaDirection.IN, YuvaMessageAuthor(YuvaAuthorType.CONTACT), "hi", createdAt = Instant.now()),
+            ),
+        )
         assertEquals(EmailCardState.SENT, thread.emailState)
 
         server.contactExtra =

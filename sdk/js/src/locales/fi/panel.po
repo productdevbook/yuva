@@ -135,6 +135,10 @@ msgid "Dismiss"
 msgstr "Sulje"
 
 #: src/panel/chat.ts
+msgid "Drop files to attach"
+msgstr "Pudota tiedostot liittääksesi ne"
+
+#: src/panel/chat.ts
 msgid "E-mail address"
 msgstr "Sähköpostiosoite"
 
@@ -439,6 +443,10 @@ msgstr "Mitä uutta"
 #: src/panel/chat.ts
 msgid "Write a message…"
 msgstr "Kirjoita viesti…"
+
+#: src/panel/chat.ts
+msgid "You can attach up to {maxFiles} files."
+msgstr "Voit liittää enintään {maxFiles} tiedostoa."
 
 #: src/panel/chat.ts
 msgid "You seem to be offline."

@@ -27,8 +27,7 @@ Tags: [New], [Change] (with the reason), [Exists].
 ## 2. Edit a person
 
 - [Exists] `PATCH /v1/contacts/{id}` replaces `attributes` as a whole and validates contact custom fields
-  (`400 field_invalid`, `field` = the key). `emails` replaces the list. The panel dialog edits the name and only
-  adds an address; `PersonFacts` and the conversation's `Person` section only display values.
+  (`400 field_invalid`, `field` = the key). `emails` replaces the list.
 - [Exists] `ContactUpdate.set_attributes`: object, up to 50 keys. Each key is set; `null` removes it; keys not named
   stay. Applied under the contact's row lock, so a host app's write between a member's read and save is kept.
   Reason: a whole-object replace from the panel would drop attributes the host app wrote meanwhile.
@@ -42,14 +41,18 @@ Tags: [New], [Change] (with the reason), [Exists].
 - [Exists] MCP `update_contact` takes `set_attributes`, and its description prefers it. Reason: same race.
 - [Exists] Who: whoever has the contacts write rule (`contacts:write`; agents for visible contacts; an agent's
   e-mail change on a contact also in a hidden inbox stays `403 forbidden`, with its current message).
-- [New] Panel, person page "About" and conversation "Person" section: every contact custom field is listed in
+- [Exists] Panel, person page "About" and conversation "Person" section: every contact custom field is listed in
   field order, empty ones as "—", edited in place with `FieldInput` (text, number, date, select, checkbox),
   clearable; each save sends one key in `set_attributes`. Attributes without a definition stay read-only.
   States: saving (input disabled), error under that field (`field_invalid`: "This value does not fit the field.",
   other errors: their text), value reverts to the stored one on failure.
-- [New] Panel, Edit person dialog: lists the addresses with Remove on each and "Add an e-mail address"; an
+  - As built: a value is a button that opens the input. Text, number and date save on Enter or on leaving the input,
+    select and checkbox on the choice; Escape cancels, Clear sends `null`.
+- [Exists] Panel, Edit person dialog: lists the addresses with Remove on each and "Add an e-mail address"; an
   address can be corrected by removing and adding in one save. `email_taken` and the agent's `forbidden` show
   under the list.
+  - As built: one address is added per save, at the end of the list. The API's `forbidden` text is English, so the
+    panel shows its own translated one.
 
 ## 3. Export all contacts
 
@@ -60,8 +63,8 @@ Tags: [New], [Change] (with the reason), [Exists].
   - As built: the day is UTC. An `id` of another workspace or of no contact is left out, not an error. More than
     100 is `400 validation_failed`, "at most 100 id".
 - [Exists] `blocked` and `undeliverable` (booleans) also on `GET /v1/contacts`, `/counts`, contact views and MCP
-  `search_contacts`. Reason: the panel filters these two over the loaded rows only, so counts and an export
-  "of all matching" would be wrong.
+  `search_contacts`. Reason: filtering these two over the loaded rows only would make counts and an export
+  "of all matching" wrong.
 - [Exists] Columns: `id`, `name`, `emails` (space separated), `external_ids` (`<inbox name>:<id>`, `; ` separated),
   `inboxes`, `locale`, `blocked`, `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists`
   (names; column absent without `lists:read`), `tags` (names, `; `), `field_<key>` per contact
@@ -76,12 +79,17 @@ Tags: [New], [Change] (with the reason), [Exists].
   `field`, `404` for an inbox). Personal-mailbox-only contacts follow the list's visibility rule.
 - [Exists] Audit: `contacts.exported`, target type `contacts` (id = workspace), details `count`, `filters` (names of
   the parameters used, never their values), written when the last row is out.
-- [New] Panel: People page bar "Export all matching" (hidden from agents), disabled while the request runs,
+- [Exists] Panel: People page bar "Export all matching" (hidden from agents), disabled while the request runs,
   toast on error; the selection bar's Export calls the same endpoint with `id`. `exportPeople.ts` is removed.
   The blocked and undeliverable checks use the API parameters and save into views.
-- [New] Panel, People filters: every contact custom field can be filtered (select: its options; checkbox:
-  Yes/No; others: an exact value), beside plan and country. Reason: the API and views filter any attribute, the
-  panel offers only two. An invalid value shows the API's message under the input.
+  - As built: on narrow screens the action is in the page's "More actions" menu, and it is in the command menu. Duplicates
+    and Companies do not offer it. With more than 100 people selected, Export is disabled and says why, as `id`
+    takes at most 100.
+- [Exists] Panel, People filters: every contact custom field can be filtered (select: its options; checkbox:
+  Yes/No; others: an exact value), beside plan and country. Reason: the API and views filter any attribute. An
+  invalid value shows the API's message under the input.
+  - As built: a typed value applies on Enter or on leaving the input, a date at once. A custom field with the key
+    `plan` or `country` takes the place of that filter. The API's message, in English, also replaces the list.
 
 ## 4. Data export for one person
 
@@ -247,8 +255,11 @@ Tags: [New], [Change] (with the reason), [Exists].
   - As built: a `marketing` copy can end up without lists (`audience_nonempty` blocks), so `PATCH` answers
     `400 basis_lists` only when it sends `audience` or `trigger`; before, any change of such a draft was refused.
 - [Exists] MCP `duplicate_broadcast`. No audit (creating is not audited) and no new event.
-- [New] Panel: "Duplicate" in the list row menu and the detail page actions (broadcast and triggered), opens the
+- [Exists] Panel: "Duplicate" in the list row menu and the detail page actions (broadcast and triggered), opens the
   new draft; error toast.
+  - As built: also on a draft's page and while a triggered e-mail is edited, where pending changes are saved before the
+    copy is made. Shift+D copies the open one, or the row under the cursor in a list. Hidden from agents and where
+    broadcasts are off, as "New broadcast" is.
 
 ## 8. Recipients as CSV
 
@@ -262,7 +273,9 @@ Tags: [New], [Change] (with the reason), [Exists].
     triggered e-mail may turn tracking off after clicks came in. `list` is empty when the list was deleted.
 - [Exists] Audit `broadcast.recipients_exported`, target `broadcast`, details `count`, `filters` (names), written when
   the last row is out.
-- [New] Panel: "Download CSV" above Recipients on the broadcast and triggered pages, with the current filters.
+- [Exists] Panel: "Download CSV" above Recipients on the broadcast and triggered pages, with the current filters;
+  disabled while the request runs, toast on error.
+  - As built: on a triggered e-mail it is in the "Sent" tab, which holds its recipients.
 
 ## 9. Busiest hours
 

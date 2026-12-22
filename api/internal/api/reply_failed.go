@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"time"
 	"uuid"
@@ -69,9 +70,23 @@ func replyFailedRecipients(ctx context.Context, q *store.Queries, c store.Conver
 	return candidates, false, nil
 }
 
+const replyFailedTries = 3
+
+var errMessageMoved = errors.New("the message moved to another conversation meanwhile")
+
 // NotifyReplyFailed tells the members a failed reply concerns: a feed item, a push the first time
-// the message fails, and the e-mail fallback.
+// the message fails, and the e-mail fallback. It starts over when a merge moved the message meanwhile.
 func (s *Server) NotifyReplyFailed(ctx context.Context, a ReplyFailedArgs) error {
+	var err error
+	for range replyFailedTries {
+		if err = s.notifyReplyFailed(ctx, a); !errors.Is(err, errMessageMoved) {
+			return err
+		}
+	}
+	return err
+}
+
+func (s *Server) notifyReplyFailed(ctx context.Context, a ReplyFailedArgs) error {
 	ws := a.WorkspaceID
 	if live, err := s.workspaceLive(ctx, ws); err != nil || !live {
 		return err
@@ -84,7 +99,10 @@ func (s *Server) NotifyReplyFailed(ctx context.Context, a ReplyFailedArgs) error
 		return err
 	}
 	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: m.ConversationID})
-	if store.IsNotFound(err) || (err == nil && (c.Spam || c.TrashedAt != nil)) {
+	if store.IsNotFound(err) {
+		return errMessageMoved
+	}
+	if err == nil && (c.Spam || c.TrashedAt != nil) {
 		return nil
 	}
 	if err != nil {
@@ -167,20 +185,28 @@ func (s *Server) NotifyReplyFailed(ctx context.Context, a ReplyFailedArgs) error
 		if err != nil {
 			return err
 		}
+		if lm.ConversationID != c.ID {
+			return errMessageMoved
+		}
 		if lm.DeliveryState == nil || *lm.DeliveryState != deliveryFailed || lm.RedactedAt != nil {
 			return nil
 		}
 		rows, err := q.InsertReplyFailedFeed(ctx, store.InsertReplyFailedFeedParams{
-			WorkspaceID: ws, ConversationID: lm.ConversationID, MessageID: m.ID, AuthorID: author, Actor: actor, Now: a.At, Ids: ids, MemberIds: members,
+			WorkspaceID: ws, ConversationID: c.ID, MessageID: m.ID, AuthorID: author, Actor: actor, Now: a.At, Ids: ids, MemberIds: members,
 		})
 		if err != nil || len(rows) == 0 {
 			return err
+		}
+		if !lm.FailureNotified {
+			if err := q.MarkFailureNotified(ctx, store.MarkFailureNotifiedParams{WorkspaceID: ws, ID: m.ID}); err != nil {
+				return err
+			}
 		}
 		var jobs []river.InsertManyParams
 		told := make([]uuid.UUID, len(rows))
 		for i, r := range rows {
 			told[i] = r.MemberID
-			if containsID(ids, r.ID) {
+			if !lm.FailureNotified {
 				jobs = append(jobs, pushes[r.MemberID]...)
 			}
 			if j, ok := mails[r.MemberID]; ok {

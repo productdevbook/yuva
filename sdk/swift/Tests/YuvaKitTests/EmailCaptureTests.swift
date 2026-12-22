@@ -195,7 +195,8 @@ import Testing
         let client = makeClient(server, store: MemoryStore())
         let model = ThreadModel(client: client, conversationId: nil)
         await model.load()
-        model.items = [ThreadItem(id: "local", body: "hi", uploads: [], state: .sending, createdAt: Date())]
+        server.failMessages = true
+        #expect(await model.send("hi", uploads: []) == nil)
         #expect(model.emailState == .sent)
 
         server.contactExtra = #","email":"a@example.com","email_confirmation":{"email":"a@example.com","state":"confirmed"}"#

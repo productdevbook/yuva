@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Aquest tipus de fitxer no es pot enviar.</string>
     <string name="yuva_error_generic">Alguna cosa ha anat malament.</string>
     <string name="yuva_error_network">Sense connexió. Comprova internet i torna-ho a provar.</string>
+    <string name="yuva_error_outbox_full">Hi ha massa missatges pendents d’enviar.</string>
     <string name="yuva_error_retry">Torna-ho a provar</string>
     <string name="yuva_feedback_allow_email">Respon-me també per correu</string>
     <string name="yuva_feedback_cancel">Cancel·la</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Obre la pàgina d’estat</string>
     <string name="yuva_status_closed">Tancada</string>
     <string name="yuva_thread_attach">Adjunta una imatge</string>
-    <string name="yuva_thread_failed">No enviat. Toca per tornar-ho a provar.</string>
+    <string name="yuva_thread_not_sent">No enviat</string>
+    <string name="yuva_thread_waiting">Pendent d’enviar</string>
+    <string name="yuva_thread_delete">Suprimeix</string>
     <string name="yuva_thread_placeholder">Escriu un missatge…</string>
     <string name="yuva_thread_seen">Vist</string>
     <string name="yuva_thread_send">Envia</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">Elimina %1$s</string>
     <string name="yuva_attachment_too_many">Podeu adjuntar fins a %1$d fitxers.</string>
     <string name="yuva_feedback_attachment">Adjunt</string>
+    <string name="yuva_help_title">Centre d\'ajuda</string>
+    <string name="yuva_help_search">Cerca ajuda</string>
+    <string name="yuva_help_popular">Articles populars</string>
+    <string name="yuva_help_message_us">Escriu-nos</string>
+    <string name="yuva_help_still_stuck">Encara no ho tens resolt?</string>
+    <string name="yuva_help_no_results">No s\'ha trobat cap article.</string>
+    <string name="yuva_help_helpful">Ha estat útil?</string>
+    <string name="yuva_help_yes">Sí</string>
+    <string name="yuva_help_no">No</string>
+    <string name="yuva_help_thanks">Gràcies pels teus comentaris</string>
+    <string name="yuva_help_related">Articles relacionats</string>
+    <string name="yuva_help_loading">Carregant…</string>
+    <string name="yuva_help_failed">No s\'ha pogut carregar. Torna-ho a provar.</string>
+    <string name="yuva_help_gone">Aquest article ja no està disponible.</string>
 </resources>

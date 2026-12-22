@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">اس قسم کی فائل نہیں بھیجی جا سکتی۔</string>
     <string name="yuva_error_generic">کچھ غلط ہو گیا۔</string>
     <string name="yuva_error_network">کنکشن نہیں ہے۔ اپنا انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="yuva_error_outbox_full">بہت زیادہ پیغامات بھیجے جانے کے منتظر ہیں۔</string>
     <string name="yuva_error_retry">دوبارہ کوشش کریں</string>
     <string name="yuva_feedback_allow_email">مجھے ای میل پر بھی جواب دیں</string>
     <string name="yuva_feedback_cancel">منسوخ کریں</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">اسٹیٹس صفحہ کھولتا ہے</string>
     <string name="yuva_status_closed">بند</string>
     <string name="yuva_thread_attach">تصویر منسلک کریں</string>
-    <string name="yuva_thread_failed">بھیجا نہیں گیا۔ دوبارہ کوشش کے لیے ٹیپ کریں۔</string>
+    <string name="yuva_thread_not_sent">بھیجا نہیں گیا</string>
+    <string name="yuva_thread_waiting">بھیجے جانے کا منتظر</string>
+    <string name="yuva_thread_delete">حذف کریں</string>
     <string name="yuva_thread_placeholder">پیغام لکھیں…</string>
     <string name="yuva_thread_seen">دیکھ لیا</string>
     <string name="yuva_thread_send">بھیجیں</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s ہٹائیں</string>
     <string name="yuva_attachment_too_many">آپ زیادہ سے زیادہ %1$d فائلیں منسلک کر سکتے ہیں۔</string>
     <string name="yuva_feedback_attachment">منسلکہ</string>
+    <string name="yuva_help_title">مدد کا مرکز</string>
+    <string name="yuva_help_search">مدد تلاش کریں</string>
+    <string name="yuva_help_popular">مقبول مضامین</string>
+    <string name="yuva_help_message_us">ہمیں پیغام بھیجیں</string>
+    <string name="yuva_help_still_stuck">کیا ابھی بھی مسئلہ ہے؟</string>
+    <string name="yuva_help_no_results">کوئی مضمون نہیں ملا۔</string>
+    <string name="yuva_help_helpful">کیا یہ مفید تھا؟</string>
+    <string name="yuva_help_yes">ہاں</string>
+    <string name="yuva_help_no">نہیں</string>
+    <string name="yuva_help_thanks">آپ کی رائے کا شکریہ</string>
+    <string name="yuva_help_related">متعلقہ مضامین</string>
+    <string name="yuva_help_loading">لوڈ ہو رہا ہے…</string>
+    <string name="yuva_help_failed">لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="yuva_help_gone">یہ مضمون اب دستیاب نہیں ہے۔</string>
 </resources>

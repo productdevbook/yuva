@@ -95,10 +95,11 @@ UPDATE push_subscriptions SET last_failure_at = @now::timestamptz, last_error = 
 SELECT * FROM notification_emails WHERE workspace_id = $1 AND member_id = $2 AND conversation_id = $3;
 
 -- name: RecordNotificationEmail :exec
-INSERT INTO notification_emails (workspace_id, member_id, conversation_id, sent_at, through)
-VALUES (@workspace_id, @member_id, @conversation_id, @now, @through)
-ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = excluded.sent_at, through = excluded.through;
+INSERT INTO notification_emails (workspace_id, member_id, conversation_id, sent_at, through, failed_through)
+VALUES (@workspace_id, @member_id, @conversation_id, @now, @through, @failed_through)
+ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = excluded.sent_at, through = excluded.through, failed_through = excluded.failed_through;
 
+-- What the member's settings leave out is left out here, before the limit, so it never fills the page.
 -- name: ListNotifiableMessages :many
 SELECT m.id, m.kind, m.body, m.author_type, m.author_member_id, m.author_contact_id, m.sent_by_member_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason,
        (@member_id::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name,
@@ -106,15 +107,23 @@ SELECT m.id, m.kind, m.body, m.author_type, m.author_member_id, m.author_contact
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
 WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.created_at > @after AND m.redacted_at IS NULL
-  AND ((m.kind = 'message' AND m.author_type = 'contact')
-       OR (m.kind = 'forward' AND m.direction = 'in')
-       OR (m.kind = 'event' AND m.event->>'type' = 'assigned' AND (m.event->>'assignee_id')::uuid = @member_id::uuid
+  AND ((@messages::bool AND m.kind = 'message' AND m.author_type = 'contact')
+       OR (@answers::bool AND m.kind = 'forward' AND m.direction = 'in' AND (@assigned::bool OR EXISTS (
+           SELECT 1 FROM message_emails a
+           JOIN message_emails f ON f.workspace_id = a.workspace_id AND f.conversation_id = a.conversation_id AND f.direction = 'out'
+             AND (f.header_message_id = ANY(array_append(a.references_ids, a.in_reply_to))
+                  OR f.relay_message_id = ANY(array_append(a.references_ids, a.in_reply_to)))
+           JOIN messages fm ON fm.workspace_id = f.workspace_id AND fm.id = f.message_id AND fm.kind = 'forward'
+           WHERE a.workspace_id = m.workspace_id AND a.message_id = m.id
+             AND coalesce(fm.sent_by_member_id, fm.author_member_id) = @member_id::uuid)))
+       OR (@messages::bool AND m.kind = 'event' AND m.event->>'type' = 'assigned' AND (m.event->>'assignee_id')::uuid = @member_id::uuid
            AND m.author_member_id IS DISTINCT FROM @member_id::uuid)
-       OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND EXISTS (
+       OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND m.created_at = sqlc.narg(returned_at)::timestamptz AND EXISTS (
            SELECT 1 FROM member_feed f
            WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
-       OR (m.kind = 'note' AND @member_id::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM @member_id::uuid)
-       OR (m.kind IN ('message', 'note') AND m.author_type IN ('member', 'bot') AND NOT m.draft
+       OR (@mentions::bool AND m.kind = 'note' AND @member_id::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM @member_id::uuid)
+       OR (@activity::bool AND m.kind IN ('message', 'note') AND m.author_type IN ('member', 'bot') AND NOT m.draft
+           AND NOT (@member_id::uuid = ANY(coalesce(m.mentions, '{}')))
            AND m.author_member_id IS DISTINCT FROM @member_id::uuid AND m.sent_by_member_id IS DISTINCT FROM @member_id::uuid
            AND EXISTS (
                SELECT 1 FROM conversation_followers cf

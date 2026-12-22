@@ -131,7 +131,7 @@ export function PrintedConversation({ title, ctx, items }: { title: string; ctx:
       <header>
         <h1 dir="auto">{title}</h1>
         <p>{[contactLine, ...others].join(", ")}</p>
-        <p className="quiet">{[inbox?.name, days.join(" – ")].filter(Boolean).join(" · ")}</p>
+        <p className="quiet">{[`#${c.number}`, inbox?.name, days.join(" – ")].filter(Boolean).join(" · ")}</p>
       </header>
       {items.map((m) => (
         <PrintedMessage key={m.id} m={m} ctx={ctx} subject={subjects.get(m.id)} />

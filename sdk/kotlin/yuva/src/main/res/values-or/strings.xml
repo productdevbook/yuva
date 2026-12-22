@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">ଏହି ପ୍ରକାର ଫାଇଲ୍ ପଠାଯାଇପାରିବ ନାହିଁ।</string>
     <string name="yuva_error_generic">କିଛି ଭୁଲ ହୋଇଗଲା।</string>
     <string name="yuva_error_network">ସଂଯୋଗ ନାହିଁ। ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="yuva_error_outbox_full">ବହୁତ ଅଧିକ ମେସେଜ୍ ପଠାଇବାକୁ ଅପେକ୍ଷାରତ।</string>
     <string name="yuva_error_retry">ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
     <string name="yuva_feedback_allow_email">ମୋତେ ଇମେଲ୍‌ରେ ମଧ୍ୟ ଉତ୍ତର ଦିଅନ୍ତୁ</string>
     <string name="yuva_feedback_cancel">ବାତିଲ୍</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">ସ୍ଥିତି ପୃଷ୍ଠା ଖୋଲେ</string>
     <string name="yuva_status_closed">ବନ୍ଦ</string>
     <string name="yuva_thread_attach">ଛବି ସଂଲଗ୍ନ କରନ୍ତୁ</string>
-    <string name="yuva_thread_failed">ପଠାଯାଇନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରିବାକୁ ଟାପ୍ କରନ୍ତୁ।</string>
+    <string name="yuva_thread_not_sent">ପଠାଯାଇନାହିଁ</string>
+    <string name="yuva_thread_waiting">ପଠାଇବାକୁ ଅପେକ୍ଷାରତ</string>
+    <string name="yuva_thread_delete">ଡିଲିଟ୍ କରନ୍ତୁ</string>
     <string name="yuva_thread_placeholder">ଏକ ବାର୍ତ୍ତା ଲେଖନ୍ତୁ…</string>
     <string name="yuva_thread_seen">ଦେଖାଗଲା</string>
     <string name="yuva_thread_send">ପଠାନ୍ତୁ</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s ହଟାନ୍ତୁ</string>
     <string name="yuva_attachment_too_many">ଆପଣ ସର୍ବାଧିକ %1$dଟି ଫାଇଲ୍ ସଂଲଗ୍ନ କରିପାରିବେ।</string>
     <string name="yuva_feedback_attachment">ସଂଲଗ୍ନକ</string>
+    <string name="yuva_help_title">ସହାୟତା କେନ୍ଦ୍ର</string>
+    <string name="yuva_help_search">ସହାୟତା ଖୋଜନ୍ତୁ</string>
+    <string name="yuva_help_popular">ଲୋକପ୍ରିୟ ଲେଖା</string>
+    <string name="yuva_help_message_us">ଆମକୁ ବାର୍ତ୍ତା ପଠାନ୍ତୁ</string>
+    <string name="yuva_help_still_stuck">ଏବେ ବି ଅଟକିଛନ୍ତି?</string>
+    <string name="yuva_help_no_results">କୌଣସି ଲେଖା ମିଳିଲା ନାହିଁ।</string>
+    <string name="yuva_help_helpful">ଏହା ସହାୟକ ଥିଲା କି?</string>
+    <string name="yuva_help_yes">ହଁ</string>
+    <string name="yuva_help_no">ନା</string>
+    <string name="yuva_help_thanks">ଆପଣଙ୍କ ମତାମତ ପାଇଁ ଧନ୍ୟବାଦ</string>
+    <string name="yuva_help_related">ସମ୍ବନ୍ଧିତ ଲେଖା</string>
+    <string name="yuva_help_loading">ଲୋଡ୍ ହେଉଛି…</string>
+    <string name="yuva_help_failed">ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="yuva_help_gone">ଏହି ଲେଖା ଆଉ ଉପଲବ୍ଧ ନାହିଁ।</string>
 </resources>

@@ -42,7 +42,7 @@ import Testing
         #expect(id == "c2")
     }
 
-    @Test @MainActor func anOpenThreadStartsOverAndKeepsWhatWasNotSentYet() async throws {
+    @Test @MainActor func anOpenThreadStartsOver() async throws {
         let client = client()
         let model = ThreadModel(client: client, conversationId: "c1")
         model.items = [ThreadItem(id: "local", body: "hi", uploads: [], state: .failed, createdAt: Date())]
@@ -60,6 +60,6 @@ import Testing
 
         #expect(model.conversationId == nil)
         #expect(model.removed)
-        #expect(model.items.map(\.id) == ["local"])
+        #expect(model.items.isEmpty)
     }
 }

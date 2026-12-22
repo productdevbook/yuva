@@ -135,6 +135,10 @@ msgid "Dismiss"
 msgstr "닫기"
 
 #: src/panel/chat.ts
+msgid "Drop files to attach"
+msgstr "파일을 놓아 첨부하세요"
+
+#: src/panel/chat.ts
 msgid "E-mail address"
 msgstr "이메일 주소"
 
@@ -439,6 +443,10 @@ msgstr "새로운 소식"
 #: src/panel/chat.ts
 msgid "Write a message…"
 msgstr "메시지를 입력하세요…"
+
+#: src/panel/chat.ts
+msgid "You can attach up to {maxFiles} files."
+msgstr "파일은 최대 {maxFiles}개까지 첨부할 수 있습니다."
 
 #: src/panel/chat.ts
 msgid "You seem to be offline."

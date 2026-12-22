@@ -549,6 +549,16 @@ func (q *Queries) RemoveTeamMember(ctx context.Context, arg RemoveTeamMemberPara
 	return result.RowsAffected(), nil
 }
 
+const shareInboxAccess = `-- name: ShareInboxAccess :exec
+SELECT pg_advisory_xact_lock_shared(hashtextextended('yuva_inbox_access:' || $1::uuid::text, 0))
+`
+
+// For a write that depends on access without changing it: it waits for a change of access, not for another such write.
+func (q *Queries) ShareInboxAccess(ctx context.Context, workspaceID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, shareInboxAccess, workspaceID)
+	return err
+}
+
 const shareLockTeam = `-- name: ShareLockTeam :one
 SELECT id FROM teams WHERE workspace_id = $1 AND id = $2 FOR SHARE
 `

@@ -97,7 +97,14 @@ check(
     minify: { syntax: true, whitespace: true },
     naming: { chunk: "[name]-[hash].js" },
     external: [...Object.keys(pkg.dependencies), ...Object.keys(pkg.peerDependencies)],
-    define: { "process.env.NODE_ENV": '"production"', YUVA_VERSION: JSON.stringify(pkg.version) },
+    define: {
+      "process.env.NODE_ENV": '"production"',
+      YUVA_VERSION: JSON.stringify(pkg.version),
+      // Bundlers refuse the script tag's computed import() paths even in a branch that never runs.
+      YUVA_CHAT_APPS: "undefined",
+      YUVA_PANEL_LOCALES: "undefined",
+      YUVA_APPS_LOCALES: "undefined",
+    },
     plugins: [linguiMacro],
   })
 )
@@ -107,6 +114,7 @@ await Bun.write("dist/esm/react.js", `"use client";\n${await Bun.file("dist/esm/
 
 const transpiler = new Bun.Transpiler({ loader: "ts", target: "node" })
 const transpiled = [
+  "identity",
   "nuxt/module",
   "nuxt/runtime/components",
   "nuxt/runtime/analytics",

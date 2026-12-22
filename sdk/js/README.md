@@ -10,7 +10,7 @@ JavaScript SDK for [Yuva](https://github.com/productdevbook/yuva), open-source c
 | `useyuva/subscribe` | `<yuva-subscribe>`, a mailing list sign-up form. Registers in the browser only. |
 | `useyuva/status` | `<yuva-status>`, a status band for the bottom of a site footer. Registers in the browser only. |
 | `useyuva/analytics` | `createAnalytics()`: cookieless pageviews and engagement for an analytics property. Does nothing during SSR. |
-| `useyuva/react` | `YuvaProvider`, `useConversations`, `useMessages`, `YuvaAnalytics`, `useYuvaAnalytics`. React 18+ is an optional peer. |
+| `useyuva/react` | `YuvaChat`, `YuvaProvider`, `useConversations`, `useMessages`, `YuvaAnalytics`, `useYuvaAnalytics`. React 18+ is an optional peer. |
 | `useyuva/nuxt` | A Nuxt module: `YuvaChat`, `YuvaPageFeedback`, `YuvaDiscussions` and `YuvaSubscribe` components, configured once in `nuxt.config`, and the identity and webhook routes on the server. |
 | `useyuva/nitro` | A Nitro v3 module serving `/_yuva/identity` and `/_yuva/webhook` and sending server-side analytics; `defineYuvaServer` from `useyuva/nitro/runtime`. |
 | `useyuva/api` | A typed `/v1` client for backends (API key), generated from the OpenAPI contract. |
@@ -339,7 +339,9 @@ server (`useyuva/nitro/runtime`), and `event` has your Nuxt's `H3Event` type. Wo
 v3. `<YuvaChat />`, `<YuvaPageFeedback />`, `<YuvaDiscussions />` and `<YuvaSubscribe />` are
 auto-imported, render on the server and load their element in the browser when they mount. Props
 are the attributes in camelCase (`pageTitle`, `identityToken`, which also takes a function);
-events are `@rating`, `@feedback`, `@discussion`, `@post`, `@reader` and `@unread`. `yuva-*` tags are custom elements in
+events are `@rating`, `@feedback`, `@discussion`, `@post` and `@reader`, and on `YuvaChat` `@open`, `@close`,
+`@unread`, `@conversation-started` and `@message-sent`. A ref to `YuvaChat` has `open()`, `close()`,
+`compose({ text })` and `element`. `yuva-*` tags are custom elements in
 your templates.
 
 ## React
@@ -368,6 +370,29 @@ function Thread({ id }: { id: string }) {
 `useConversations()` returns `{ conversations, loading, error, hasMore, loadMore, reload }`;
 `useMessages(id)` returns `{ messages, loading, error, hasMore, loadOlder, send, markRead }`. Both
 follow realtime events. Start a new conversation with `client.startConversation()`.
+
+`<YuvaChat>` renders the `<yuva-chat>` element and needs no provider. Props are the attributes in camelCase
+(`channel`, `server`, `layout`, `launcher`, `theme`, `open`, `locale`, `dir`, `identityToken`), events are `onOpen`,
+`onClose`, `onUnread`, `onConversationStarted` and `onMessageSent`. `identityToken` may be an inline function: the
+latest one is called when a token is needed, and a new one does not restart the chat. Changing it to `null` signs
+out; use `key={user.id}` when the user can change without that:
+
+```tsx
+import { useRef } from "react";
+import { YuvaChat, type YuvaChatHandle } from "useyuva/react";
+
+function Support() {
+  const chat = useRef<YuvaChatHandle>(null);
+  return (
+    <>
+      <button onClick={() => chat.current?.compose({ text: "Hello" })}>Contact us</button>
+      <YuvaChat ref={chat} server="https://support.example.com" channel="yuva_pk_…" launcher="hidden" />
+    </>
+  );
+}
+```
+
+The ref (`YuvaChatHandle`) has `open()`, `close()`, `compose({ text })` and `element` for the other methods.
 
 ## Typed /v1 client
 

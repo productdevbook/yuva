@@ -24,13 +24,19 @@ export function ActiveFilters({ address }: { address: InboxAddress }) {
         const value = params.get(c.key)
         if (!value) return null
         const { label } = c
+        const picked = c.several
+          ? value
+              .split(",")
+              .map((v) => c.options.find(([o]) => o === v)?.[1] ?? v)
+              .join(", ")
+          : value
         return (
           <RemovableChip
             key={c.key}
             label={t`Remove the filter ${label}`}
             onRemove={() => void navigate(href({ [c.key]: undefined }))}
           >
-            {c.options.find(([v]) => v === value)?.[1] ?? `${label}: ${value}`}
+            {c.options.find(([v]) => v === value && !c.several)?.[1] ?? `${label}: ${picked}`}
           </RemovableChip>
         )
       })}
