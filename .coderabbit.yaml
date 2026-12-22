@@ -4,7 +4,5 @@ reviews:
     - "!**/testdata/**"
     - "!**/src/locales/**"
     - "!**/*.gen.go"
-    - "!docs/de/**"
-    - "!docs/tr/**"
-    - "!docs/specs/**"
+    - "!docs/**"
     - "!api/internal/mail/templates/**"
