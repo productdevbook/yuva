@@ -1,0 +1,824 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: fi\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, one {# jäsen ylitti ensimmäisen vastauksen tavoiteajan} other {# jäsentä ylitti ensimmäisen vastauksen tavoiteajan}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, one {# tuote pyytää arvion, kun keskustelu suljetaan.} other {# tuotetta pyytää arvion, kun keskustelu suljetaan.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, one {# arvio} other {# arviota}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, one {Tyytyväisyys alle tavoitteen # jäsenellä} other {Tyytyväisyys alle tavoitteen # jäsenellä}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} jäsentä"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{0} / {1} kommentista; uusin ylinnä."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{0} / {1}; uusimmat ja yhä myöhässä olevat ovat ylinnä."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} tiimiä"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "{breachedN} avointa keskustelua yli ajan"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} yli"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "{metN} saavutettu, {missedN} ohitettu"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, one {# arvio} other {# arviota}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "{ratedN} / {closedN} valmistunutta"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "{ratedPart} / {closedN} valmistuneesta keskustelusta arvioitiin."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "{soonN} lähellä aikarajaa"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "{total} Yuvan oman laskelman mukaan listahinnoilla. Päivät ovat UTC-aikaa."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "<0>{metText}</0> tavoitetta saavutettiin ajoissa ja <1>{breachedText}</1> ohitettiin. Ensimmäisen vastauksen, seuraavan vastauksen ja ratkaisun tavoitteet lasketaan yhdessä."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90. persentiili"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "Keskustelu lasketaan tiimille, jolle se on nyt annettu. Jäsen voi olla useammassa tiimissä."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "Arvio lasketaan keskustelun tuotteelle ja jäsenelle, jolle se oli osoitettu."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "Arvio lasketaan keskustelun tuotteelle ja jäsenelle, jolle se oli osoitettu. Vain keskustelut, jotka suljettiin sen jälkeen kun tuote alkoi kysyä arviota, voidaan arvioida."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "Arvio lasketaan tiimille, jos jäsen oli vastannut, muuten agentille."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "Tekoälyagentti"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "Kaikki"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "Kaikki {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "Kaikki tiimit"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "{by} vastasi myöhässä"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "vastattu myöhässä"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "Vastattu myöhässä"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "Vastattu myöhässä {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "Itse lähetetyt vastaukset"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "Haluatko lisätä jotain? (valinnainen)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "Artikkeli"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "Huono"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "Vain huonot"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "Huonot arviot"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "Huono, alle nollan"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "Ennen kuin tavoite umpeutuu, lähtee varoitus, ja kun se ylitetään, ilmoitus: osoitetulle jäsenelle tai hänen tiimilleen, jos ketään ei ole osoitettu."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "Rikottu"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "Ylitetyt tavoitteet päivittäin"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "Ylitetyt tavoitteet kuukausittain"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "Ylitetyt tavoitteet viikoittain"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "Kanavan mukaan"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "Tunnisteen mukaan"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "Jäsenen mukaan"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "Tuotteen mukaan"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "SLA-käytännön mukaan"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "Tiimin mukaan"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "Saapui"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "Kanava"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "Suljettu ilman ihmistä"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "Suljettu ilman ihmistä: yksikään jäsen ei vastannut, eikä keskustelua avattu uudelleen 72 tuntiin. Tämä ei kerro, että asiakas sai apua. Viimeisiä 72 tuntia ei ole vielä laskettu."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "Keskustelu suljettu"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "Tavoitteen ylittävät keskustelut"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "Keskustelut, joihin tekoälyagentti vastasi"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "Keskustelut ilman tiimiä"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "Hinta"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "Kustannus päivittäin"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "Kustannus postilaatikoittain"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "Kustannus tarkoituksittain"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "Määrä"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "Poistettu postilaatikko"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "Poistettu jäsen"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "Poistettu tiimi"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "Hylätyt luonnokset"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "Luonnokset tiimille"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "Muuttamatta lähetetyt luonnokset"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "Muokattuina lähetetyt luonnokset"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "Jokainen piste on jäsen: mitä oikeammalla, sitä enemmän vastauksia; mitä ylempänä, sitä myöhäisempi ensimmäinen vastaus."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "Muokkaa"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "Päättynyt"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "Ensimmäinen vastaus"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "ensimmäinen vastaus {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "Ensimmäinen vastaus lasketaan sen lähettäneelle jäsenelle; ratkaisu sen sulkeneelle; tyytyväisyys ja SLA osoitetulle jäsenelle. Kokonaismäärä sisältää myös sen, mitä ei kirjoitettu jäsenelle."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "Ensimmäinen vastaus, mediaani"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "Hyvä"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "Hyvät ja huonot arviot"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "Vain hyvät"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "Hyvä, yli nollan"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "Ryhmittele"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "Luovutettu tiimille"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "Luovutuksen syy"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "Miten meni?"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "Miten se lasketaan"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "Miten sitä kysytään"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "Tuotteissa"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "Tällä jaksolla"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "Tällä jaksolla tiimi antoi <0>{replies}</0> vastausta ja päätti <1>{closed}</1> keskustelua."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "Se on pois päältä kohteissa {offNames}; arvioita ei tule sieltä."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "Tunniste"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "Lataus ja ensimmäinen vastaus"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "Alhaisin jäsenten joukossa"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "Merkitty vääriksi"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "mediaani"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "Jäsen"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "Jäsenet"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "Tavoitteen alle jääneet jäsenet"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "Täytetty"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "Saavutetut ja ylitetyt"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "Saavutettu osuus"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "Nimi"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "Seuraava vastaus"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "seuraava vastaus {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "Yksikään keskustelu ei ylittänyt tavoitetta tällä jaksolla."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "Ei keskusteluja täällä."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "Ei arvioita tällä jaksolla"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "Ei vastausaikatavoitteita tällä jaksolla"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "Ei aihetta"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "Tavoitetta ei mitattu tällä jaksolla."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "ei tiimiä"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "Yhdelläkään tiimillä ei ollut toimintaa tällä jaksolla."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "Kukaan ei vastannut tai sulkenut mitään tällä jaksolla."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "Kukaan ei jättänyt kommenttia arvion kanssa tänä aikana."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "Kukaan ei arvioinut keskustelua tällä jaksolla."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "Muistiinpanot luovutuksen jälkeen"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "Mikään, mitä agentti tietää, ei vastaa näihin. Ne ovat yhä tiimillä nyt, jaksosta riippumatta."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "Mitään ei valmistunut tai arvioitu tällä jaksolla."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "Tällä jaksolla ei mitattu mitään."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "Ilmoitusasetukset"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "Ilmoitukset"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "<0>{rated}</0> arviosta <1>{goodPart}</1> oli hyvää ja <2>{badN}</2> huonoa."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "Pois"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "Tässä lasketaan vain SLA-käytännön alaiset keskustelut."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "Avaa postilaatikossa"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "Yhteydenottajat arvioivat keskustelun peukalolla sen sulkeuduttua. Kokeile pidempää jaksoa."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "Käytännöt"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "Edellinen jakso"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "edellinen jakso {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "Tuote"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "Kysymykset ilman vastausta"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "Arvioitu"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "Arviot"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "Arviot päivittäin"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "Arviot kuukausittain"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "Arviot viikoittain"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "Tiedostojen lukeminen"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "Syy"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "vastasi"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "Vastaukset"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "Ratkaisu"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "ratkaisu {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "Ratkaistu ajassa"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "Juuri nyt"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "Tyytyväiset"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "Tyytyväiset, tämä jakso"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "Tallennetut kysymykset"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "Hae kommentteja ja henkilöitä"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "Hae aihetta tai henkilöä"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "Asetukset"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "Jaa"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "Näytä"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "Näytä kaikki"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "Näytä kaaviona"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "Näytä taulukkona"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "Näytä vähemmän"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "Näytä viimeiset 30 päivää"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA täytetty / rikottu"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "SLA-käytäntö"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "Yhä myöhässä"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "Yhä myöhässä {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "Tavoite"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "Tavoite {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "Tavoitteet"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "Tavoitteet tulevat asetusten SLA-käytännöistä. Kokeile pidempää jaksoa tai muita suodattimia."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "Tavoitteet lasketaan postilaatikon työaikoina. Kello pysähtyy, kun keskustelu on odottavana tai torkutettuna, ja jatkuu jäljellä olleella ajalla, kun se avataan uudelleen."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "Ajoissa saavutetut tavoitteet"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "Tiimi"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "Tiimin suorituskyky"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "Tiimit"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "Avaimen testit"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "Teksti"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "Tekoälyagentti ei tehnyt mitään tällä jaksolla"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "Tekoälyagentti toimii vain tuen postilaatikoissa"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "Ensimmäinen käytössä oleva käytäntö, joka täsmää keskusteluun, pätee; saavutettu tai ylitetty tavoite ei muutu jälkikäteen."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "Ensimmäisen vastauksen mediaani oli <0>{median}</0>, tavoite {target}."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "Ensimmäisen vastauksen mediaani oli <0>{median}</0>."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "Uusimmat ja yhä myöhässä olevat ovat ylinnä."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "Uusin ylinnä."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "Osuus on hyvien arvioiden määrä kaikista arvioista."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "Tämä jakso"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "Kokeile"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "Kävijä"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "Mitä ihmiset kirjoittivat"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "Mitä asiakas näkee"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "Kun keskustelu suljetaan, asiakas antaa peukun ylös tai alas ja voi kirjoittaa kommentin. Sähköpostiasiakkaat saavat lyhyen viestin, jossa on kaksi linkkiä."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "Missä tavoitteet ylitettiin"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "Koko tiimi"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "Kirjoita puuttuva vastaus"

@@ -1,0 +1,824 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: uk\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, one {# учасник перевищив цільовий час першої відповіді} few {# учасники перевищили цільовий час першої відповіді} many {# учасників перевищили цільовий час першої відповіді} other {# учасника перевищили цільовий час першої відповіді}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, one {# продукт запитує оцінку під час закриття розмови.} few {# продукти запитують оцінку під час закриття розмови.} many {# продуктів запитують оцінку під час закриття розмови.} other {# продукту запитують оцінку під час закриття розмови.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, one {# оцінка} few {# оцінки} many {# оцінок} other {# оцінки}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, one {Задоволеність нижча за ціль у # учасника} few {Задоволеність нижча за ціль у # учасників} many {Задоволеність нижча за ціль у # учасників} other {Задоволеність нижча за ціль у # учасника}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "Учасників: {0}"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{0} із {1} коментарів; нові зверху."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{0} із {1}; нові та ті, що досі прострочені, зверху."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "Команд: {0}"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "Відкритих розмов із перевищеним часом: {breachedN}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "понад на {by}"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "Виконано: {metN}, порушено: {missedN}"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, one {# оцінка} few {# оцінки} many {# оцінок} other {# оцінки}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "{ratedN} із {closedN} завершених"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "Оцінено {ratedPart} із {closedN} завершених розмов."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "Близько до ліміту часу: {soonN}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "{total} за власним підрахунком Yuva за прайс-листом. Дні вказано за UTC."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "Цілей виконано вчасно: <0>{metText}</0>, порушено: <1>{breachedText}</1>. Цілі щодо першої відповіді, наступної відповіді та вирішення враховуються разом."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90-й процентиль"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "Розмова зараховується команді, якій її передано зараз. Учасник може бути в кількох командах."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "Оцінка зараховується продукту розмови та учаснику, якому її було призначено."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "Оцінка зараховується продукту розмови та учаснику, якому її було призначено. Оцінити можна лише розмови, закриті після того, як продукт почав запитувати оцінки."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "Оцінка зараховується команді, якщо учасник відповідав, інакше — агенту."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "ШІ-агент"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "Усі"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "Усі: {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "Усі команди"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "відповів(-ла) із запізненням: {by}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "відповідь із запізненням"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "Відповідь із запізненням"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "Відповідь із запізненням: {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "Відповіді, надіслані самостійно"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "Хочете щось додати? (необов’язково)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "Стаття"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "Погано"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "Лише погані"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "Погані оцінки"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "Погано, нижче нуля"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "Перед закінченням цілі надходить попередження, а за її порушення — сповіщення: призначеному учаснику або його команді, якщо нікого не призначено."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "Порушено"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "Порушені цілі за днями"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "Порушені цілі за місяцями"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "Порушені цілі за тижнями"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "За каналом"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "За міткою"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "За учасником"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "За продуктом"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "За політикою SLA"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "За командою"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "Надійшло"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "Канал"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "Закрито без людини"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "Закрито без людини: ніхто з учасників не відповів, і розмову не відкривали знову 72 години. Це не означає, що клієнту допомогли. Останні 72 години ще не враховано."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "Розмову закрито"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "Розмови з перевищенням цілі"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "Розмови, у яких відповів ШІ-агент"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "Розмови без команди"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "Вартість"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "Вартість за днями"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "Вартість за скриньками"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "Вартість за призначенням"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "Кількість"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "Видалена скринька"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "Видалений учасник"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "Видалена команда"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "Відхилені чернетки"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "Чернетки для команди"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "Чернетки, надіслані без змін"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "Чернетки, надіслані з правками"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "Кожна точка — учасник: чим правіше, тим більше відповідей, чим вище, тим пізніше перша відповідь."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "Змінити"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "Завершено"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "Перша відповідь"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "перша відповідь {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "Перша відповідь зараховується учаснику, який її надіслав; вирішення — тому, хто закрив; задоволеність і SLA — призначеному учаснику. Підсумок також враховує те, що не записано на жодного учасника."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "Перша відповідь, медіана"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "Добре"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "Хороші та погані оцінки"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "Лише добрі"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "Добре, вище нуля"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "Групувати за"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "Передано команді"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "Причина передачі"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "Як у нас вийшло?"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "Як це рахується"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "Як ставиться запитання"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "У продуктах"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "За цей період"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "За цей період команда дала відповідей: <0>{replies}</0> і завершила розмов: <1>{closed}</1>."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "Вимкнено в {offNames}; там оцінки не надходять."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "Мітка"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "Навантаження та перша відповідь"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "Мінімум серед учасників"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "Позначено як неправильне"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "медіана"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "Учасник"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "Учасники"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "Учасники нижче цілі"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "Виконано"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "Виконано та порушено"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "Частка виконаних"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "Ім'я"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "Наступна відповідь"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "наступна відповідь {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "За цей період жодна розмова не перевищила ціль."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "Тут немає розмов."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "Немає оцінок за цей період"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "Немає цілей щодо часу відповіді в цьому періоді"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "Без теми"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "У цьому періоді не вимірювалася жодна ціль."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "без команди"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "За цей період жодна команда не мала активності."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "За цей період ніхто не відповів і нічого не закрив."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "За цей період ніхто не залишив коментар з оцінкою."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "За цей період ніхто не оцінив розмову."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "Нотатки після передачі"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "Ніщо з того, що знає агент, не відповідає на них. Зараз вони досі в команди, незалежно від періоду."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "За цей період нічого не завершено й не оцінено."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "За цей період нічого не вимірювали."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "Налаштування сповіщень"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "Сповіщення"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "Із <0>{rated}</0> оцінок <1>{goodPart}</1> хороших і <2>{badN}</2> поганих."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "Вимк."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "Тут враховуються лише розмови з політикою SLA."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "Відкрити у вхідних"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "Контакти оцінюють розмову великим пальцем, коли вона закривається. Спробуйте довший період."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "Політики"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "Попередній період"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "попередній період: {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "Продукт"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "Запитання без відповіді"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "Оцінено"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "Оцінки"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "Оцінки за днями"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "Оцінки за місяцями"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "Оцінки за тижнями"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "Читання файлів"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "Причина"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "відповів(-ла)"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "Відповіді"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "Вирішення"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "вирішення {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "Розв’язано за"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "Прямо зараз"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "Задоволені"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "Задоволені, за цей період"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "Збережені запитання"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "Пошук коментарів і людей"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "Пошук за темою або людиною"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "Налаштування"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "Частка"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "Показати"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "Показати всі"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "Показати як діаграму"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "Показати як таблицю"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "Показати менше"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "Показати останні 30 днів"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA виконано / порушено"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "Політика SLA"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "Усе ще із запізненням"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "Усе ще із запізненням: {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "Ціль"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "Ціль: {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "Цілі"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "Цілі беруться з політик SLA в налаштуваннях. Спробуйте довший період або інші фільтри."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "Цілі рахуються в робочий час вхідних. Відлік зупиняється, поки розмова очікує або відкладена, і продовжується з залишку часу, коли вона знову відкривається."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "Цілі, виконані вчасно"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "Команда"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "Ефективність команди"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "Команди"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "Перевірки ключа"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "Текст"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "ШІ-агент нічого не робив за цей період"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "ШІ-агент працює лише у скриньках підтримки"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "Застосовується перша ввімкнена політика, що підходить розмові; ціль, яку було виконано чи порушено, потім не змінюється."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "Медіанна перша відповідь — <0>{median}</0> за цілі {target}."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "Медіанна перша відповідь — <0>{median}</0>."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "Угорі найновіші та ті, що досі прострочені."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "Угорі найновіші."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "Частка — це хороші оцінки з усіх оцінок."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "Цей період"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "Спробувати"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "Відвідувач"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "Що писали люди"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "Що бачить клієнт"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "Коли розмову закрито, клієнт ставить «палець угору» або «вниз» і може написати коментар. Клієнти е-поштою отримують короткий лист із двома посиланнями."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "Де цілі порушено"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "Уся команда"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "Написати відповідь, якої бракує"

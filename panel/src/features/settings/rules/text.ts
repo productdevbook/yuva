@@ -15,6 +15,7 @@ export const TRIGGERS: AutomationTrigger[] = [
   "status_changed",
   "idle",
   "mail_received",
+  "ai_handed_over",
 ]
 export const OUTCOMES: AutomationRunOutcome[] = ["applied", "failed", "not_matched"]
 
@@ -33,6 +34,7 @@ export const CONDITION_FIELDS: AutomationConditionField[] = [
   "assignee",
   "business_hours",
   "custom_field",
+  "ai_state",
   "from",
   "to",
   "cc",
@@ -139,7 +141,7 @@ export function useAutomationText() {
     status_changed: t`The status changes`,
     idle: t`A conversation is idle`,
     mail_received: t`A mail arrives`,
-    ai_handed_over: t`Handed over to the team`,
+    ai_handed_over: t`The AI agent handed a conversation over to the team`,
   }
   const field: Record<AutomationConditionField, string> = {
     channel_kind: t`Channel`,

@@ -1,0 +1,824 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: hr\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, one {# član prešao je ciljno vrijeme prvog odgovora} few {# člana prešla su ciljno vrijeme prvog odgovora} other {# članova prešlo je ciljno vrijeme prvog odgovora}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, one {# proizvod traži ocjenu kad se razgovor zatvori.} few {# proizvoda traže ocjenu kad se razgovor zatvori.} other {# proizvoda traži ocjenu kad se razgovor zatvori.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, one {# ocjena} few {# ocjene} other {# ocjena}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, one {Zadovoljstvo je ispod cilja kod # člana} few {Zadovoljstvo je ispod cilja kod # člana} other {Zadovoljstvo je ispod cilja kod # članova}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "Članova: {0}"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{0} od {1} komentara; najnoviji su na vrhu."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{0} od {1}; najnoviji i oni koji još kasne su na vrhu."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "Timova: {0}"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "Otvorenih razgovora koji su prešli vrijeme: {breachedN}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "preko za {by}"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "Ispunjeno: {metN}, prekršeno: {missedN}"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, one {# ocjena} few {# ocjene} other {# ocjena}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "{ratedN} od {closedN} završenih"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "Ocijenjeno je {ratedPart} od {closedN} završenih razgovora."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "Blizu isteka vremena: {soonN}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "{total} prema vlastitom izračunu Yuva po cijenama iz cjenika. Dani su u UTC-u."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "Ciljeva ispunjenih na vrijeme: <0>{metText}</0>, prekršenih: <1>{breachedText}</1>. Ciljevi za prvi odgovor, sljedeći odgovor i rješenje broje se zajedno."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90. percentil"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "Razgovor se broji timu kojem je trenutno dodijeljen. Član može biti u više timova."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "Ocjena se broji proizvodu razgovora i članu kojem je bio dodijeljen."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "Ocjena se broji proizvodu razgovora i članu kojem je bio dodijeljen. Mogu se ocijeniti samo razgovori zatvoreni nakon što je proizvod počeo tražiti ocjene."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "Ocjena se računa timu ako je član odgovorio, inače agentu."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "AI agent"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "Sve"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "Sve: {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "Svi timovi"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "odgovoreno s kašnjenjem: {by}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "odgovoreno s kašnjenjem"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "Odgovoreno s kašnjenjem"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "Odgovoreno s kašnjenjem: {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "Odgovori koje je sam poslao"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "Želite li nešto dodati? (neobavezno)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "Članak"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "Loše"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "Samo loše"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "Loše ocjene"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "Loše, ispod nule"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "Prije isteka cilja šalje se upozorenje, a pri kršenju obavijest: dodijeljenom članu ili njegovu timu ako nitko nije dodijeljen."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "Prekršeno"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "Prekršeni ciljevi po danima"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "Prekršeni ciljevi po mjesecima"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "Prekršeni ciljevi po tjednima"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "Po kanalu"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "Po oznaci"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "Po članu"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "Po proizvodu"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "Prema SLA pravilu"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "Po timu"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "Stiglo"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "Kanal"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "Zatvoreno bez osobe"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "Zatvoreno bez osobe: nijedan član nije odgovorio i razgovor nije ponovno otvoren 72 sata. To ne znači da je kupcu pomognuto. Posljednja 72 sata još se ne broje."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "Razgovor zatvoren"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "Razgovori preko cilja"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "Razgovori na koje je odgovorio AI agent"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "Razgovori bez tima"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "Trošak"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "Trošak po danu"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "Trošak po pretincu"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "Trošak po namjeni"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "Broj"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "Izbrisani pretinac"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "Izbrisani član"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "Izbrisani tim"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "Odbačene skice"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "Skice za tim"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "Skice poslane bez izmjena"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "Skice poslane s izmjenama"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "Svaka točka je član: što je desnije, to je više odgovora, što je više, to je kasniji prvi odgovor."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "Uredi"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "Završeno"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "Prvi odgovor"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "prvi odgovor {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "Prvi odgovor broji se članu koji ga je poslao; rješenje članu koji je zatvorio; zadovoljstvo i SLA dodijeljenom članu. Ukupno uključuje i ono što nije upisano nijednom članu."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "Prvi odgovor, medijan"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "Dobro"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "Dobre i loše ocjene"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "Samo dobre"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "Dobro, iznad nule"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "Grupiraj po"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "Predano timu"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "Razlog predaje"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "Kako smo prošli?"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "Kako se broji"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "Kako se pita"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "U proizvodima"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "U ovom razdoblju"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "U ovom je razdoblju tim dao <0>{replies}</0> odgovora i završio <1>{closed}</1> razgovora."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "Isključeno u {offNames}; ondje ne stižu ocjene."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "Oznaka"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "Opterećenje i prvi odgovor"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "Najniže među članovima"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "Označeno kao pogrešno"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "medijan"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "Član"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "Članovi"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "Članovi ispod cilja"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "Ispunjeno"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "Ispunjeno i prekršeno"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "Udio ispunjenih"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "Naziv"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "Sljedeći odgovor"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "sljedeći odgovor {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "U ovom razdoblju nijedan razgovor nije prešao cilj."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "Ovdje nema razgovora."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "U ovom razdoblju nema ocjena"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "Nema ciljeva vremena odgovora u ovom razdoblju"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "Bez predmeta"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "U ovom razdoblju nije mjeren nijedan cilj."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "bez tima"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "U ovom razdoblju nijedan tim nije imao aktivnosti."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "Nitko nije odgovorio ni zatvorio ništa u ovom razdoblju."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "U ovom razdoblju nitko nije ostavio komentar s ocjenom."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "U ovom razdoblju nitko nije ocijenio razgovor."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "Bilješke nakon predaje"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "Ništa što agent zna ne odgovara na njih. Sada su još kod tima, bez obzira na razdoblje."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "U ovom razdoblju ništa nije završeno ni ocijenjeno."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "U ovom razdoblju ništa nije izmjereno."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "Postavke obavijesti"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "Obavijesti"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "Od <0>{rated}</0> ocjena <1>{goodPart}</1> je bilo dobrih, a <2>{badN}</2> loših."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "Isključeno"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "Ovdje se broje samo razgovori pod SLA pravilom."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "Otvori u pretincu"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "Kontakti ocjenjuju razgovor palcem kad se zatvori. Pokušajte s duljim razdobljem."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "Pravila"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "Prethodno razdoblje"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "prethodno razdoblje: {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "Proizvod"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "Pitanja bez odgovora"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "Ocijenjeno"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "Ocjene"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "Ocjene po danima"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "Ocjene po mjesecima"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "Ocjene po tjednima"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "Čitanje datoteka"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "Razlog"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "odgovorio/odgovorila"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "Odgovori"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "Rješenje"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "rješenje {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "Riješeno za"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "Upravo sada"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "Zadovoljni"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "Zadovoljni, u ovom razdoblju"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "Spremljena pitanja"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "Traži komentare i osobe"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "Traži predmet ili osobu"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "Postavke"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "Udio"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "Prikaži"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "Prikaži sve"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "Prikaži kao grafikon"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "Prikaži kao tablicu"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "Prikaži manje"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "Prikaži posljednjih 30 dana"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA ispunjen / prekršen"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "SLA pravilo"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "Još kasni"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "Još kasni: {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "Cilj"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "Cilj: {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "Ciljevi"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "Ciljevi dolaze iz SLA pravila u postavkama. Pokušajte duže razdoblje ili druge filtre."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "Ciljevi se broje u radnom vremenu pretinca. Sat staje dok je razgovor na čekanju ili odgođen i nastavlja s preostalim vremenom kad se ponovno otvori."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "Ciljevi ispunjeni na vrijeme"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "Tim"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "Učinak tima"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "Timovi"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "Provjere ključa"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "Tekst"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "AI agent nije učinio ništa u ovom razdoblju"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "AI agent radi samo u pretincima podrške"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "Primjenjuje se prvo uključeno pravilo koje odgovara razgovoru; cilj koji je ispunjen ili prekršen kasnije se ne mijenja."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "Medijan prvog odgovora bio je <0>{median}</0>, uz cilj {target}."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "Medijan prvog odgovora bio je <0>{median}</0>."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "Na vrhu su najnoviji i oni koji još kasne."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "Najnoviji su na vrhu."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "Udio su dobre ocjene od svih ocjena."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "Ovo razdoblje"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "Isprobaj"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "Posjetitelj"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "Što su ljudi napisali"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "Što klijent vidi"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "Kad se razgovor zatvori, klijent daje palac gore ili dolje i može napisati komentar. Klijenti putem e-pošte dobivaju kratku e-poruku s dvije poveznice."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "Gdje su ciljevi prekršeni"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "Cijeli tim"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "Napiši odgovor koji nedostaje"

@@ -129,12 +129,10 @@ export function ListHead({
             autoFocus={searching}
             filter={
               <>
-                {views.add && (
-                  <InputGroupButton size="xs" className="max-sm:hidden" onClick={views.add}>
-                    <ListFilterIcon data-icon="inline-start" />
-                    <Trans>Save as view</Trans>
-                  </InputGroupButton>
-                )}
+                <InputGroupButton size="xs" className="max-sm:hidden" onClick={views.add}>
+                  <ListFilterIcon data-icon="inline-start" />
+                  <Trans>Save as view</Trans>
+                </InputGroupButton>
                 <FilterMenu address={address} />
               </>
             }

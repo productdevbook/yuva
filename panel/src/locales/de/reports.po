@@ -1,0 +1,824 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: de\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, one {# Mitglied lag über dem Ziel für die erste Antwort} other {# Mitglieder lagen über dem Ziel für die erste Antwort}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, one {# Produkt fragt nach einer Bewertung, wenn eine Unterhaltung geschlossen wird.} other {# Produkte fragen nach einer Bewertung, wenn eine Unterhaltung geschlossen wird.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, one {# Bewertung} other {# Bewertungen}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, one {Zufriedenheit unter dem Ziel bei # Mitglied} other {Zufriedenheit unter dem Ziel bei # Mitgliedern}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} Mitglieder"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{0} von {1} Kommentaren; die neuesten zuerst."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{0} von {1}; die neuesten und die noch verspäteten zuerst."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} Teams"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "{breachedN} offene Unterhaltungen über der Zeit"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} drüber"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "{metN} eingehalten, {missedN} überschritten"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, one {# Bewertung} other {# Bewertungen}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "{ratedN} von {closedN} abgeschlossen"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "{ratedPart} der {closedN} abgeschlossenen Unterhaltungen wurden bewertet."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "{soonN} kurz vor Ablauf ihrer Zeit"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "{total} nach Yuvas eigener Zählung mit Listenpreisen. Die Tage gelten in UTC."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "<0>{metText}</0> Ziele wurden rechtzeitig erreicht und <1>{breachedText}</1> überschritten. Ziele für die erste Antwort, weitere Antworten und die Lösung zählen zusammen."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90. Perzentil"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "Eine Unterhaltung zählt für das Team, dem sie jetzt zugeordnet ist. Ein Mitglied kann in mehreren Teams sein."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "Eine Bewertung zählt für das Produkt der Unterhaltung und das zugewiesene Mitglied."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "Eine Bewertung zählt für das Produkt der Unterhaltung und das zugewiesene Mitglied. Nur Unterhaltungen, die geschlossen wurden, nachdem ein Produkt mit dem Fragen begonnen hat, können bewertet werden."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "Eine Bewertung zählt für das Team, wenn ein Mitglied geantwortet hatte, sonst für den Agenten."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "KI-Agent"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "Alle"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "Alle {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "Alle Teams"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "{by} zu spät beantwortet"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "zu spät beantwortet"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "Zu spät beantwortet"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "{0} zu spät beantwortet"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "Selbst gesendete Antworten"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "Möchten Sie noch etwas hinzufügen? (optional)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "Artikel"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "Schlecht"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "Nur schlecht"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "Schlechte Bewertungen"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "Schlecht, unter null"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "Bevor ein Ziel abläuft, geht eine Warnung raus, und bei Überschreitung eine Meldung: an das zugewiesene Mitglied oder, wenn niemand zugewiesen ist, an dessen Team."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "Verletzt"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "Überschrittene Ziele pro Tag"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "Überschrittene Ziele pro Monat"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "Überschrittene Ziele pro Woche"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "Nach Kanal"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "Nach Label"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "Nach Mitglied"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "Nach Produkt"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "Nach SLA-Richtlinie"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "Nach Team"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "Eingegangen"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "Kanal"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "Ohne Menschen geschlossen"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "Ohne Menschen geschlossen: Kein Mitglied hat geantwortet, und die Unterhaltung wurde 72 Stunden lang nicht wieder geöffnet. Das sagt nicht, dass dem Kunden geholfen wurde. Die letzten 72 Stunden zählen noch nicht."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "Unterhaltung geschlossen"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "Unterhaltungen über dem Ziel"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "Vom KI-Agenten beantwortete Unterhaltungen"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "Unterhaltungen ohne Team"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "Kosten"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "Kosten nach Tag"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "Kosten nach Postfach"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "Kosten nach Zweck"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "Anzahl"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "Gelöschtes Postfach"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "Gelöschtes Mitglied"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "Gelöschtes Team"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "Verworfene Entwürfe"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "Entwürfe für das Team"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "Unverändert gesendete Entwürfe"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "Bearbeitet gesendete Entwürfe"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "Jeder Punkt ist ein Mitglied: weiter rechts bedeutet mehr Antworten, weiter oben eine spätere erste Antwort."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "Abgeschlossen"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "Erste Antwort"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "erste Antwort {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "Die erste Antwort zählt für das Mitglied, das sie gesendet hat; die Lösung für das Mitglied, das geschlossen hat; Zufriedenheit und SLA für das zugewiesene Mitglied. Die Summe zählt auch, was keinem Mitglied zugeordnet wurde."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "Erste Antwort, Median"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "Gut"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "Gute und schlechte Bewertungen"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "Nur gut"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "Gut, über null"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "Gruppieren nach"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "An das Team übergeben"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "Grund der Übergabe"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "Wie haben wir das gemacht?"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "Wie es zählt"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "Wie gefragt wird"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "In Produkten"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "In diesem Zeitraum"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "In diesem Zeitraum hat das Team <0>{replies}</0> Antworten gegeben und <1>{closed}</1> Unterhaltungen abgeschlossen."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "Es ist in {offNames} ausgeschaltet; dort kommen keine Bewertungen an."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "Label"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "Auslastung und erste Antwort"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "Niedrigster unter den Mitgliedern"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "Als falsch markiert"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "Median"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "Mitglied"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "Mitglieder"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "Mitglieder unter dem Ziel"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "Erfüllt"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "Eingehalten und überschritten"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "Anteil eingehalten"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "Name"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "Nächste Antwort"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "nächste Antwort {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "In diesem Zeitraum hat keine Unterhaltung ein Ziel überschritten."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "Hier sind keine Unterhaltungen."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "Keine Bewertungen in diesem Zeitraum"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "Keine Ziele für die Antwortzeit in diesem Zeitraum"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "Kein Betreff"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "In diesem Zeitraum wurde kein Ziel gemessen."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "kein Team"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "In diesem Zeitraum hatte kein Team Aktivität."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "In diesem Zeitraum hat niemand geantwortet oder etwas geschlossen."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "In diesem Zeitraum hat niemand einen Kommentar mit Bewertung hinterlassen."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "In diesem Zeitraum hat niemand eine Unterhaltung bewertet."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "Notizen nach einer Übergabe"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "Nichts, was der Agent weiß, beantwortet diese Fragen. Sie liegen jetzt noch beim Team, unabhängig vom Zeitraum."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "In diesem Zeitraum wurde nichts abgeschlossen oder bewertet."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "In diesem Zeitraum wurde nichts gemessen."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "Benachrichtigungseinstellungen"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "Von <0>{rated}</0> Bewertungen waren <1>{goodPart}</1> gut und <2>{badN}</2> schlecht."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "Aus"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "Hier zählen nur Unterhaltungen unter einer SLA-Richtlinie."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "Im Postfach öffnen"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "Kontakte bewerten eine Unterhaltung mit einem Daumen, wenn sie geschlossen wird. Versuche einen längeren Zeitraum."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "Richtlinien"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "Vorheriger Zeitraum"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "vorheriger Zeitraum {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "Produkt"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "Fragen ohne Antwort"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "Bewertet"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "Bewertungen"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "Bewertungen pro Tag"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "Bewertungen pro Monat"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "Bewertungen pro Woche"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "Lesen von Dateien"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "Grund"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "hat geantwortet"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "Antworten"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "Lösung"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "Lösung {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "Gelöst in"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "Gerade jetzt"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "Zufrieden"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "Zufrieden, in diesem Zeitraum"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "Gespeicherte Fragen"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "Kommentare und Personen durchsuchen"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "Betreff oder Person suchen"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "Anteil"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "Anzeigen"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "Alle anzeigen"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "Als Diagramm anzeigen"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "Als Tabelle anzeigen"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "Weniger anzeigen"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "Letzte 30 Tage anzeigen"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA erfüllt / verletzt"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "SLA-Richtlinie"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "Immer noch verspätet"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "Immer noch {0} verspätet"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "Ziel"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "Ziel {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "Ziele"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "Ziele stammen aus den SLA-Richtlinien in den Einstellungen. Versuchen Sie einen längeren Zeitraum oder andere Filter."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "Ziele zählen in den Arbeitszeiten des Postfachs. Die Uhr stoppt, solange eine Unterhaltung aussteht oder zurückgestellt ist, und läuft mit der verbleibenden Zeit weiter, wenn sie wieder geöffnet wird."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "Rechtzeitig erreichte Ziele"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "Team"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "Teamleistung"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "Teams"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "Tests des Schlüssels"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "Text"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "Der KI-Agent hat in diesem Zeitraum nichts getan"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "Der KI-Agent arbeitet nur in Support-Postfächern"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "Es gilt die erste aktivierte Richtlinie, die auf eine Unterhaltung passt; ein erreichtes oder überschrittenes Ziel ändert sich danach nicht mehr."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "Die mediane erste Antwort lag bei <0>{median}</0>, bei einem Ziel von {target}."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "Die mediane erste Antwort lag bei <0>{median}</0>."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "Die neuesten und die noch verspäteten stehen oben."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "Die neuesten oben."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "Der Anteil sind gute Bewertungen von allen Bewertungen."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "Dieser Zeitraum"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "Ausprobieren"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "Besucher"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "Was Leute geschrieben haben"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "Was der Kunde sieht"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "Wenn eine Unterhaltung geschlossen wird, gibt der Kunde einen Daumen hoch oder runter und kann einen Kommentar schreiben. E-Mail-Kunden erhalten eine kurze E-Mail mit zwei Links."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "Wo Ziele überschritten wurden"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "Ganzes Team"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "Fehlende Antwort schreiben"

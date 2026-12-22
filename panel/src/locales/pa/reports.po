@@ -1,0 +1,824 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: pa\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, one {# ਮੈਂਬਰ ਪਹਿਲੇ ਜਵਾਬ ਦੇ ਟੀਚੇ ਤੋਂ ਵੱਧ ਸੀ} other {# ਮੈਂਬਰ ਪਹਿਲੇ ਜਵਾਬ ਦੇ ਟੀਚੇ ਤੋਂ ਵੱਧ ਸਨ}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, one {# ਉਤਪਾਦ ਗੱਲਬਾਤ ਬੰਦ ਹੋਣ ’ਤੇ ਰੇਟਿੰਗ ਮੰਗਦਾ ਹੈ।} other {# ਉਤਪਾਦ ਗੱਲਬਾਤ ਬੰਦ ਹੋਣ ’ਤੇ ਰੇਟਿੰਗ ਮੰਗਦੇ ਹਨ।}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, one {# ਰੇਟਿੰਗ} other {# ਰੇਟਿੰਗਾਂ}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, one {# ਮੈਂਬਰ ਲਈ ਸੰਤੁਸ਼ਟੀ ਟੀਚੇ ਤੋਂ ਹੇਠਾਂ} other {# ਮੈਂਬਰਾਂ ਲਈ ਸੰਤੁਸ਼ਟੀ ਟੀਚੇ ਤੋਂ ਹੇਠਾਂ}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} ਮੈਂਬਰ"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{1} ਵਿੱਚੋਂ {0} ਟਿੱਪਣੀਆਂ; ਸਭ ਤੋਂ ਨਵੀਂ ਉੱਪਰ।"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{1} ਵਿੱਚੋਂ {0}; ਸਭ ਤੋਂ ਨਵੀਆਂ ਅਤੇ ਜੋ ਅਜੇ ਵੀ ਲੇਟ ਚੱਲ ਰਹੀਆਂ ਹਨ ਉੱਪਰ ਹਨ।"
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} ਟੀਮਾਂ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "{breachedN} ਖੁੱਲ੍ਹੀਆਂ ਗੱਲਬਾਤਾਂ ਸਮੇਂ ਤੋਂ ਵੱਧ ਹਨ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} ਵੱਧ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "{metN} ਪੂਰੇ, {missedN} ਉਲੰਘਣਾ"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, one {# ਰੇਟਿੰਗ} other {# ਰੇਟਿੰਗਾਂ}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "{closedN} ਵਿੱਚੋਂ {ratedN} ਪੂਰੀਆਂ"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "{closedN} ਪੂਰੀਆਂ ਗੱਲਬਾਤਾਂ ਵਿੱਚੋਂ {ratedPart} ਨੂੰ ਰੇਟਿੰਗ ਮਿਲੀ।"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "{soonN} ਆਪਣੇ ਸਮੇਂ ਦੇ ਨੇੜੇ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "ਸੂਚੀ ਕੀਮਤਾਂ ਤੋਂ Yuva ਦੀ ਆਪਣੀ ਗਿਣਤੀ ਅਨੁਸਾਰ {total}। ਦਿਨ UTC ਵਿੱਚ ਹਨ।"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "<0>{metText}</0> ਟੀਚੇ ਸਮੇਂ ਸਿਰ ਪੂਰੇ ਹੋਏ ਅਤੇ <1>{breachedText}</1> ਦੀ ਉਲੰਘਣਾ ਹੋਈ। ਪਹਿਲੇ ਜਵਾਬ, ਅਗਲੇ ਜਵਾਬ ਅਤੇ ਹੱਲ ਦੇ ਟੀਚੇ ਇਕੱਠੇ ਗਿਣੇ ਜਾਂਦੇ ਹਨ।"
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90ਵਾਂ ਪਰਸੈਂਟਾਈਲ"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "ਗੱਲਬਾਤ ਉਸ ਟੀਮ ਲਈ ਗਿਣੀ ਜਾਂਦੀ ਹੈ ਜਿਸਨੂੰ ਇਹ ਹੁਣ ਦਿੱਤੀ ਗਈ ਹੈ। ਇੱਕ ਮੈਂਬਰ ਇੱਕ ਤੋਂ ਵੱਧ ਟੀਮਾਂ ਵਿੱਚ ਹੋ ਸਕਦਾ ਹੈ।"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "ਰੇਟਿੰਗ ਗੱਲਬਾਤ ਦੇ ਉਤਪਾਦ ਅਤੇ ਜਿਸ ਮੈਂਬਰ ਨੂੰ ਇਹ ਸੌਂਪੀ ਗਈ ਸੀ, ਉਸ ਲਈ ਗਿਣੀ ਜਾਂਦੀ ਹੈ।"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "ਰੇਟਿੰਗ ਗੱਲਬਾਤ ਦੇ ਉਤਪਾਦ ਅਤੇ ਜਿਸ ਮੈਂਬਰ ਨੂੰ ਇਹ ਸੌਂਪੀ ਗਈ ਸੀ, ਉਸ ਲਈ ਗਿਣੀ ਜਾਂਦੀ ਹੈ। ਸਿਰਫ਼ ਉਹ ਗੱਲਬਾਤਾਂ ਰੇਟ ਹੋ ਸਕਦੀਆਂ ਹਨ ਜੋ ਉਤਪਾਦ ਦੇ ਰੇਟਿੰਗ ਮੰਗਣ ਤੋਂ ਬਾਅਦ ਬੰਦ ਹੋਈਆਂ।"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "ਜੇ ਕਿਸੇ ਮੈਂਬਰ ਨੇ ਜਵਾਬ ਦਿੱਤਾ ਸੀ ਤਾਂ ਰੇਟਿੰਗ ਟੀਮ ਦੀ ਗਿਣੀ ਜਾਂਦੀ ਹੈ, ਨਹੀਂ ਤਾਂ ਏਜੰਟ ਦੀ।"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "AI ਏਜੰਟ"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "ਸਾਰੇ"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "ਸਾਰੇ {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "ਸਾਰੀਆਂ ਟੀਮਾਂ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "{by} ਨੇ ਦੇਰੀ ਨਾਲ ਜਵਾਬ ਦਿੱਤਾ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "ਦੇਰੀ ਨਾਲ ਜਵਾਬ ਦਿੱਤਾ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "ਦੇਰੀ ਨਾਲ ਜਵਾਬ ਦਿੱਤਾ"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "ਦੇਰੀ ਨਾਲ ਜਵਾਬ ਦਿੱਤਾ {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "ਆਪਣੇ ਆਪ ਭੇਜੇ ਜਵਾਬ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "ਕੁਝ ਹੋਰ ਜੋੜਨਾ ਚਾਹੁੰਦੇ ਹੋ? (ਵਿਕਲਪਿਕ)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "ਲੇਖ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "ਮਾੜਾ"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "ਸਿਰਫ਼ ਮਾੜੇ"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "ਮਾੜੀਆਂ ਰੇਟਿੰਗਾਂ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "ਮਾੜੀ, ਸਿਫਰ ਤੋਂ ਹੇਠਾਂ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "ਟੀਚਾ ਖਤਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਚੇਤਾਵਨੀ ਜਾਂਦੀ ਹੈ, ਅਤੇ ਉਲੰਘਣਾ ਹੋਣ ’ਤੇ ਇੱਕ ਸੂਚਨਾ: ਸੌਂਪੇ ਮੈਂਬਰ ਨੂੰ, ਜਾਂ ਕਿਸੇ ਨੂੰ ਵੀ ਨਾ ਸੌਂਪੀ ਹੋਣ ’ਤੇ ਉਹਨਾਂ ਦੀ ਟੀਮ ਨੂੰ।"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "ਉਲੰਘਣਾ"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "ਦਿਨ ਅਨੁਸਾਰ ਉਲੰਘਣਾ ਹੋਏ ਟੀਚੇ"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "ਮਹੀਨੇ ਅਨੁਸਾਰ ਉਲੰਘਣਾ ਹੋਏ ਟੀਚੇ"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "ਹਫ਼ਤੇ ਅਨੁਸਾਰ ਉਲੰਘਣਾ ਹੋਏ ਟੀਚੇ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "ਚੈਨਲ ਅਨੁਸਾਰ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "ਲੇਬਲ ਅਨੁਸਾਰ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "ਮੈਂਬਰ ਅਨੁਸਾਰ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "ਪ੍ਰੋਡਕਟ ਅਨੁਸਾਰ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "SLA ਨੀਤੀ ਅਨੁਸਾਰ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "ਟੀਮ ਅਨੁਸਾਰ"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "ਆਏ"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "ਚੈਨਲ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "ਬਿਨਾਂ ਕਿਸੇ ਵਿਅਕਤੀ ਦੇ ਬੰਦ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "ਬਿਨਾਂ ਕਿਸੇ ਵਿਅਕਤੀ ਦੇ ਬੰਦ: ਕਿਸੇ ਮੈਂਬਰ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ ਅਤੇ ਗੱਲਬਾਤ 72 ਘੰਟੇ ਮੁੜ ਨਹੀਂ ਖੁੱਲ੍ਹੀ। ਇਸਦਾ ਮਤਲਬ ਇਹ ਨਹੀਂ ਕਿ ਗਾਹਕ ਦੀ ਮਦਦ ਹੋਈ। ਪਿਛਲੇ 72 ਘੰਟੇ ਅਜੇ ਨਹੀਂ ਗਿਣੇ ਗਏ।"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "ਗੱਲਬਾਤ ਬੰਦ ਹੋਈ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "ਟੀਚੇ ਤੋਂ ਵੱਧ ਗੱਲਬਾਤਾਂ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "ਗੱਲਬਾਤਾਂ ਜਿਨ੍ਹਾਂ ਦਾ AI ਏਜੰਟ ਨੇ ਜਵਾਬ ਦਿੱਤਾ"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "ਬਿਨਾਂ ਟੀਮ ਵਾਲੀਆਂ ਗੱਲਬਾਤਾਂ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "ਲਾਗਤ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "ਦਿਨ ਅਨੁਸਾਰ ਲਾਗਤ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "ਇਨਬਾਕਸ ਅਨੁਸਾਰ ਲਾਗਤ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "ਮਕਸਦ ਅਨੁਸਾਰ ਲਾਗਤ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "ਗਿਣਤੀ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "ਮਿਟਾਇਆ ਇਨਬਾਕਸ"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "ਮਿਟਾਇਆ ਮੈਂਬਰ"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "ਮਿਟਾਈ ਗਈ ਟੀਮ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "ਰੱਦ ਕੀਤੇ ਡਰਾਫਟ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "ਟੀਮ ਲਈ ਡਰਾਫਟ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "ਬਿਨਾਂ ਬਦਲਾਅ ਭੇਜੇ ਡਰਾਫਟ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "ਸੋਧ ਕੇ ਭੇਜੇ ਡਰਾਫਟ"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "ਹਰ ਬਿੰਦੀ ਇੱਕ ਮੈਂਬਰ ਹੈ: ਹੋਰ ਸੱਜੇ ਦਾ ਮਤਲਬ ਵੱਧ ਜਵਾਬ, ਉੱਪਰ ਦਾ ਮਤਲਬ ਦੇਰ ਨਾਲ ਪਹਿਲਾ ਜਵਾਬ।"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "ਸੰਪਾਦਿਤ ਕਰੋ"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "ਪੂਰਾ ਹੋਇਆ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "ਪਹਿਲਾ ਜਵਾਬ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "ਪਹਿਲਾ ਜਵਾਬ {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "ਪਹਿਲਾ ਜਵਾਬ ਉਸ ਮੈਂਬਰ ਲਈ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ ਜਿਸਨੇ ਭੇਜਿਆ; ਹੱਲ ਉਸ ਲਈ ਜਿਸਨੇ ਬੰਦ ਕੀਤਾ; ਸੰਤੁਸ਼ਟੀ ਅਤੇ SLA ਸੌਂਪੇ ਮੈਂਬਰ ਲਈ। ਕੁੱਲ ਵਿੱਚ ਉਹ ਵੀ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ ਜੋ ਕਿਸੇ ਮੈਂਬਰ ਨੂੰ ਨਹੀਂ ਲਿਖਿਆ ਗਿਆ।"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "ਪਹਿਲੇ ਜਵਾਬ ਦਾ ਮੱਧਮਾਨ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "ਚੰਗਾ"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "ਚੰਗੀਆਂ ਅਤੇ ਮਾੜੀਆਂ ਰੇਟਿੰਗਾਂ"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "ਸਿਰਫ਼ ਚੰਗੇ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "ਚੰਗੀ, ਸਿਫਰ ਤੋਂ ਉੱਪਰ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "ਸਮੂਹ ਬਣਾਓ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "ਟੀਮ ਨੂੰ ਸੌਂਪਿਆ ਗਿਆ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "ਸੌਂਪਣ ਦਾ ਕਾਰਨ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "ਸਾਡਾ ਕੰਮ ਕਿਵੇਂ ਰਿਹਾ?"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "ਇਹ ਕਿਵੇਂ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "ਇਹ ਕਿਵੇਂ ਪੁੱਛਿਆ ਜਾਂਦਾ ਹੈ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "ਉਤਪਾਦਾਂ ਵਿੱਚ"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਟੀਮ ਨੇ <0>{replies}</0> ਜਵਾਬ ਦਿੱਤੇ ਅਤੇ <1>{closed}</1> ਗੱਲਬਾਤਾਂ ਪੂਰੀਆਂ ਕੀਤੀਆਂ।"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "ਇਹ {offNames} ਵਿੱਚ ਬੰਦ ਹੈ; ਉੱਥੇ ਕੋਈ ਰੇਟਿੰਗ ਨਹੀਂ ਆਉਂਦੀ।"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "ਲੇਬਲ"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "ਲੋਡ ਅਤੇ ਪਹਿਲਾ ਜਵਾਬ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "ਮੈਂਬਰਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਘੱਟ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "ਗਲਤ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "ਮੱਧਮਾਨ"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "ਮੈਂਬਰ"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "ਮੈਂਬਰ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "ਟੀਚੇ ਤੋਂ ਹੇਠਾਂ ਮੈਂਬਰ"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "ਪੂਰਾ ਹੋਇਆ"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "ਪੂਰੇ ਅਤੇ ਉਲੰਘਣਾ ਵਾਲੇ"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "ਪੂਰੇ ਹੋਏ ਦਾ ਹਿੱਸਾ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "ਨਾਮ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "ਅਗਲਾ ਜਵਾਬ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "ਅਗਲਾ ਜਵਾਬ {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕੋਈ ਗੱਲਬਾਤ ਟੀਚੇ ਤੋਂ ਵੱਧ ਨਹੀਂ ਗਈ।"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "ਇੱਥੇ ਕੋਈ ਗੱਲਬਾਤ ਨਹੀਂ।"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕੋਈ ਰੇਟਿੰਗ ਨਹੀਂ"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕੋਈ ਜਵਾਬ ਸਮੇਂ ਦੇ ਟੀਚੇ ਨਹੀਂ"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "ਕੋਈ ਵਿਸ਼ਾ ਨਹੀਂ"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕੋਈ ਟੀਚਾ ਮਾਪਿਆ ਨਹੀਂ ਗਿਆ।"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "ਕੋਈ ਟੀਮ ਨਹੀਂ"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕਿਸੇ ਟੀਮ ਦੀ ਕੋਈ ਸਰਗਰਮੀ ਨਹੀਂ ਸੀ।"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕਿਸੇ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ ਜਾਂ ਕੁਝ ਬੰਦ ਨਹੀਂ ਕੀਤਾ।"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "ਇਸ ਸਮੇਂ ਵਿੱਚ ਕਿਸੇ ਨੇ ਰੇਟਿੰਗ ਨਾਲ ਟਿੱਪਣੀ ਨਹੀਂ ਛੱਡੀ।"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕਿਸੇ ਨੇ ਗੱਲਬਾਤ ਨੂੰ ਰੇਟ ਨਹੀਂ ਕੀਤਾ।"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "ਸੌਂਪਣ ਤੋਂ ਬਾਅਦ ਦੇ ਨੋਟ"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "ਏਜੰਟ ਜੋ ਜਾਣਦਾ ਹੈ ਉਸ ਵਿੱਚ ਇਹਨਾਂ ਦਾ ਜਵਾਬ ਨਹੀਂ ਹੈ। ਮਿਆਦ ਕੋਈ ਵੀ ਹੋਵੇ, ਇਹ ਹੁਣ ਵੀ ਟੀਮ ਕੋਲ ਹਨ।"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕੁਝ ਪੂਰਾ ਜਾਂ ਰੇਟ ਨਹੀਂ ਹੋਇਆ।"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "ਇਸ ਮਿਆਦ ਵਿੱਚ ਕੁਝ ਨਹੀਂ ਮਾਪਿਆ ਗਿਆ।"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "ਸੂਚਨਾ ਸੈਟਿੰਗਾਂ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "ਨੋਟੀਫਿਕੇਸ਼ਨ"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "<0>{rated}</0> ਰੇਟਿੰਗਾਂ ਵਿੱਚੋਂ <1>{goodPart}</1> ਚੰਗੀਆਂ ਅਤੇ <2>{badN}</2> ਮਾੜੀਆਂ ਸਨ।"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "ਬੰਦ"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "ਇੱਥੇ ਸਿਰਫ਼ SLA ਨੀਤੀ ਹੇਠ ਦੀਆਂ ਗੱਲਬਾਤਾਂ ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "ਇਨਬਾਕਸ ਵਿੱਚ ਖੋਲ੍ਹੋ"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "ਸੰਪਰਕ ਗੱਲਬਾਤ ਬੰਦ ਹੋਣ ਉੱਤੇ ਅੰਗੂਠੇ ਨਾਲ ਰੇਟਿੰਗ ਦਿੰਦੇ ਹਨ। ਲੰਮੀ ਮਿਆਦ ਅਜ਼ਮਾਓ।"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "ਨੀਤੀਆਂ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "ਪਿਛਲੀ ਮਿਆਦ"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "ਪਿਛਲੀ ਮਿਆਦ {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "ਉਤਪਾਦ"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "ਬਿਨਾਂ ਜਵਾਬ ਵਾਲੇ ਸਵਾਲ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "ਰੇਟ ਕੀਤਾ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "ਰੇਟਿੰਗਾਂ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "ਦਿਨ ਅਨੁਸਾਰ ਰੇਟਿੰਗਾਂ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "ਮਹੀਨੇ ਅਨੁਸਾਰ ਰੇਟਿੰਗਾਂ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "ਹਫ਼ਤੇ ਅਨੁਸਾਰ ਰੇਟਿੰਗਾਂ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "ਫਾਈਲਾਂ ਪੜ੍ਹਨਾ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "ਕਾਰਨ"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "ਜਵਾਬ ਦਿੱਤਾ"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "ਜਵਾਬ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "ਹੱਲ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "ਹੱਲ {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "ਹੱਲ ਹੋਣ ਵਿੱਚ ਲੱਗਿਆ ਸਮਾਂ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "ਇਸ ਵੇਲੇ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "ਸੰਤੁਸ਼ਟ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "ਸੰਤੁਸ਼ਟ, ਇਸ ਮਿਆਦ ਵਿੱਚ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "ਸੰਭਾਲੇ ਸਵਾਲ"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "ਟਿੱਪਣੀਆਂ ਅਤੇ ਲੋਕ ਖੋਜੋ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "ਵਿਸ਼ਾ ਜਾਂ ਵਿਅਕਤੀ ਖੋਜੋ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "ਸੈਟਿੰਗਾਂ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "ਸਾਂਝਾ ਕਰੋ"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "ਵਿਖਾਓ"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "ਸਭ ਦਿਖਾਓ"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "ਚਾਰਟ ਵਜੋਂ ਵਿਖਾਓ"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "ਸਾਰਣੀ ਵਜੋਂ ਵਿਖਾਓ"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "ਘੱਟ ਦਿਖਾਓ"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "ਪਿਛਲੇ 30 ਦਿਨ ਦਿਖਾਓ"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA ਪੂਰੇ / ਉਲੰਘਣਾ"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "SLA ਨੀਤੀ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "ਹਾਲੇ ਵੀ ਲੇਟ"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "ਹਾਲੇ ਵੀ ਲੇਟ {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "ਟੀਚਾ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "ਟੀਚਾ {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "ਟੀਚੇ"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "ਟੀਚੇ ਸੈਟਿੰਗਾਂ ਵਿੱਚ SLA ਨੀਤੀਆਂ ਤੋਂ ਆਉਂਦੇ ਹਨ। ਲੰਮੀ ਮਿਆਦ ਜਾਂ ਹੋਰ ਫਿਲਟਰ ਅਜ਼ਮਾਓ।"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "ਟੀਚੇ ਇਨਬਾਕਸ ਦੇ ਕੰਮ ਦੇ ਘੰਟਿਆਂ ਵਿੱਚ ਗਿਣੇ ਜਾਂਦੇ ਹਨ। ਗੱਲਬਾਤ ਦੇ ਬਕਾਇਆ ਜਾਂ ਸਨੂਜ਼ ਹੋਣ ਦੌਰਾਨ ਘੜੀ ਰੁਕ ਜਾਂਦੀ ਹੈ ਅਤੇ ਦੁਬਾਰਾ ਖੁੱਲ੍ਹਣ ’ਤੇ ਬਚੇ ਸਮੇਂ ਨਾਲ ਚੱਲਦੀ ਹੈ।"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "ਸਮੇਂ ਸਿਰ ਪੂਰੇ ਹੋਏ ਟੀਚੇ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "ਟੀਮ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "ਟੀਮ ਦੀ ਕਾਰਗੁਜ਼ਾਰੀ"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "ਟੀਮਾਂ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "ਕੁੰਜੀ ਦੇ ਟੈਸਟ"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "ਟੈਕਸਟ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "AI ਏਜੰਟ ਨੇ ਇਸ ਮਿਆਦ ਵਿੱਚ ਕੁਝ ਨਹੀਂ ਕੀਤਾ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "AI ਏਜੰਟ ਸਿਰਫ਼ ਸਹਾਇਤਾ ਇਨਬਾਕਸ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਹੈ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "ਗੱਲਬਾਤ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਪਹਿਲੀ ਚਾਲੂ ਨੀਤੀ ਲਾਗੂ ਹੁੰਦੀ ਹੈ; ਪੂਰਾ ਜਾਂ ਉਲੰਘਣਾ ਹੋਇਆ ਟੀਚਾ ਬਾਅਦ ਵਿੱਚ ਨਹੀਂ ਬਦਲਦਾ।"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "ਪਹਿਲੇ ਜਵਾਬ ਦਾ ਮੱਧਮਾਨ <0>{median}</0> ਸੀ, {target} ਦੇ ਟੀਚੇ ਦੇ ਮੁਕਾਬਲੇ।"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "ਪਹਿਲੇ ਜਵਾਬ ਦਾ ਮੱਧਮਾਨ <0>{median}</0> ਸੀ।"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "ਸਭ ਤੋਂ ਨਵੀਆਂ ਅਤੇ ਜੋ ਹਾਲੇ ਵੀ ਲੇਟ ਚੱਲ ਰਹੀਆਂ ਹਨ ਉੱਪਰ ਹਨ।"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "ਸਭ ਤੋਂ ਨਵੀਂ ਉੱਪਰ।"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "ਹਿੱਸਾ ਸਾਰੀਆਂ ਰੇਟਿੰਗਾਂ ਵਿੱਚੋਂ ਚੰਗੀਆਂ ਰੇਟਿੰਗਾਂ ਹਨ।"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "ਇਹ ਮਿਆਦ"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "ਅਜ਼ਮਾਓ"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "ਵਿਜ਼ਿਟਰ"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "ਲੋਕਾਂ ਨੇ ਕੀ ਲਿਖਿਆ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "ਗਾਹਕ ਕੀ ਦੇਖਦਾ ਹੈ"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "ਜਦੋਂ ਗੱਲਬਾਤ ਬੰਦ ਹੁੰਦੀ ਹੈ, ਗਾਹਕ ਥੰਬਸ ਅੱਪ ਜਾਂ ਡਾਊਨ ਦਿੰਦਾ ਹੈ ਅਤੇ ਟਿੱਪਣੀ ਲਿਖ ਸਕਦਾ ਹੈ। ਈ-ਮੇਲ ਗਾਹਕਾਂ ਨੂੰ ਦੋ ਲਿੰਕਾਂ ਵਾਲੀ ਛੋਟੀ ਈ-ਮੇਲ ਮਿਲਦੀ ਹੈ।"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "ਜਿੱਥੇ ਟੀਚਿਆਂ ਦੀ ਉਲੰਘਣਾ ਹੋਈ"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "ਪੂਰੀ ਟੀਮ"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "ਰਹਿੰਦਾ ਜਵਾਬ ਲਿਖੋ"

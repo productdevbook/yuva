@@ -22,6 +22,7 @@ import { useAiError } from "@/features/settings/ai/text"
 import { AreaField, FieldRow, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { useAddress } from "@/hooks/use-address"
 import type { AiAudience, AiDocument, Inbox } from "@/lib/api"
 import { useLanguageName } from "@/lib/format"
 import { useSession } from "@/lib/session"
@@ -34,12 +35,18 @@ const knowledge = (inboxId: string) => `/settings/ai/${inboxId}?tab=knowledge`
 function Editor({ inboxId, inbox, saved }: { inboxId: string; inbox?: Inbox; saved?: AiDocument }) {
   const { t } = useLingui()
   const { replace } = useRouter()
+  const { params } = useAddress()
   const errorText = useAiError()
   const { create, update } = useAiDocumentMutations(inboxId, saved?.id ?? "")
   const [edit, setEdit] = useState(NO_EDIT)
   const [looking, setLooking] = useState(false)
   const [left, setLeft] = useState(false)
-  const empty: TextFields = { title: "", locale: inbox?.default_locale ?? "", audience: "", body: "" }
+  const empty: TextFields = {
+    title: params.get("title") ?? "",
+    locale: inbox?.default_locale ?? "",
+    audience: "",
+    body: "",
+  }
   const { from, base, values, theirs } = openText(saved, edit, empty)
   const set = (change: Partial<TextFields>) => setEdit({ from, draft: changedFields(base, { ...values, ...change }) })
   const title = values.title.trim()

@@ -56,7 +56,7 @@ function Center({ center }: { center: HelpCenter }) {
   const collections = useHelpCollections(center.id).data ?? []
   const [chosen, setWriting] = useState<string | null>(null)
   const asked = params.get("new") === "article"
-  const writing = chosen ?? (asked ? "" : null)
+  const writing = chosen ?? (asked ? (params.get("title") ?? "") : null)
   const [grouping, setGrouping] = useState(false)
   const tab = params.get("tab")
   const part: Part = tab === "collections" || tab === "report" ? tab : "articles"
@@ -166,7 +166,7 @@ function Center({ center }: { center: HelpCenter }) {
           title={writing}
           onClose={() => {
             setWriting(null)
-            if (asked) set({ new: "" })
+            if (asked) set({ new: "", title: "" })
           }}
         />
       )}

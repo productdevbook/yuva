@@ -1,6 +1,30 @@
 import { useLingui } from "@lingui/react/macro"
 
-import type { AiHandoverReason } from "@/lib/api"
+import type { AiHandoverReason, AiState } from "@/lib/api"
+
+export const AI_STATES: AiState[] = ["handling", "handed_over", "stopped"]
+export const AI_REASONS: AiHandoverReason[] = [
+  "asked",
+  "not_in_sources",
+  "needs_person",
+  "instructions",
+  "unsure",
+  "language",
+  "attachment",
+  "limit",
+  "provider",
+  "budget",
+  "turned_off",
+]
+
+export function useAiStateText(): Record<AiState, string> {
+  const { t } = useLingui()
+  return {
+    handling: t`The AI agent is answering`,
+    handed_over: t`Handed over to the team`,
+    stopped: t`Stopped`,
+  }
+}
 
 export function useReasonText() {
   const { t } = useLingui()

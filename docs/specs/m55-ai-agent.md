@@ -858,7 +858,7 @@ As built (Y-410): `ai_handover.go`, migrations 00222 and 00223.
 
 ## 8. Cost and budget
 
-### 8.1 Meter **[Exists]**, shown per run and in the report's API **[Exists]**, the report's page **[New]**
+### 8.1 Meter, shown per run and in the report **[Exists]**
 
 Every call writes its tokens and its cost in millionths of a dollar from the compiled prices, with the regional
 factor of 2.2. Shown: on each run ("$0.0009"), on drafts, tries and saved questions, per month on the setup page,
@@ -1133,7 +1133,7 @@ As built (Y-412), `ai_client.go`:
 Strings in all 47 panel languages; everything at 390 px, by keyboard, light and dark, on the settings kit
 (`settings-forms.md`). Agents see the pages read only, without key hint and money.
 
-### 11.1 Setup, Settings › AI agent › Connection **[Exists]**, link to the report **[New]**
+### 11.1 Setup, Settings › AI agent › Connection **[Exists]**
 
 - Not connected: one sentence, what is sent and to whom, provider choice, key field with a link to where keys
   are made, region for OpenAI, Connect. States: testing, refused (message under the field), connected.
@@ -1210,7 +1210,7 @@ the sources are changed. "Run again" asks with the estimate and sends that amoun
 dialog shows the new one and asks again. No realtime event tells of a run, so the open list asks every 3 seconds while
 a question waits, and stops when nothing moved for five minutes.
 
-### 11.5 Report: API **[Exists]**, Reports › AI agent **[New]**
+### 11.5 Report, Reports › AI agent **[Exists]**
 
 Conversations the AI answered; handed over, by reason; **closed without a person** (no member reply and not
 reopened in 72 hours, named exactly so and never "resolved"); drafts sent unchanged, edited, discarded; ratings
@@ -1231,6 +1231,18 @@ As built (Y-419): `ai_report.go`, migrations 00235 and 00236.
   a move or a withdrawn source removed is not counted.
 - A rating belongs to the team when a member replied in the turn that was rated, else to the AI when it did.
 
+As built (Y-421): the page is `/reports/ai`, with the period and the product of the other reports; their other filters do
+not apply, since the API has none. The CSV is written in the browser from the answer on the screen, one figure a row, so
+it has the cost only for those who see it.
+
+- "Questions without an answer" is a list on the page and a link to the same list in the inbox. It holds the
+  conversations that are with the team for this reason now, whatever the period: `ai_reason` finds no closed one.
+- "Write the missing answer" opens a new article in the help center of the inbox, or a new text of its agent for owners
+  and admins, with the subject as the title. Without a help center only the text is offered.
+- Cost shows only when the API sends it. Its days are UTC days, and tests of the key stand beside the inboxes.
+- The inbox filters by `ai_state` and `ai_reason` while a provider is connected. The rule editor offers the trigger for
+  every inbox but a `mail` one, and the condition for every trigger but `mail_received`.
+
 ### 11.6 Conversation, "Why this answer", drafts, handling and inbox **[Exists]**
 
 - AI messages carry the name, "AI" and a "Why this answer" toggle: sources, model, cost, prompt version, and
@@ -1243,7 +1255,7 @@ As built (Y-419): `ai_report.go`, migrations 00235 and 00236.
 
 As built (Y-414): Take over is the shortcut `M` and assigns the conversation to the member. The bar after a handover goes
 once a person or a key has replied, and the reason leaves the row when the conversation is no longer open. The view is
-listed while a provider is connected, has no count and cannot be saved as a view.
+listed while a provider is connected and has no count. It can be saved as a view like any other list (Y-421).
 
 As built (Y-405): "Why this answer" is on the pending draft and on a message that began as one ("From an AI draft"), as
 long as its run is kept. "Wrong answer" is a toggle; taking it back stores `right`. "Draft with AI" is offered once the

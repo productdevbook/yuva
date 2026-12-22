@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# lista} other {# lista}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# levél} other {# levél}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# tag túllépte az első válasz célját} other {# tag túllépte az első válasz célját}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# pont} other {# pont}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# bejegyzés} other {# bejegyzés}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# termék értékelést kér a beszélgetés lezárásakor.} other {# termék értékelést kér a beszélgetés lezárásakor.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# termék} other {# termék}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# értékelés} other {# értékelés}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {Az olvasók # olyan témára kerestek, amihez nincs cik
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {címzett} other {címzett}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {# tagnál a elégedettség a cél alatt van} other {# tagnál a elégedettség a cél alatt van}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "A(z) {0} nem e-mail-cím"
 msgid "{0} left in the last {days} days"
 msgstr "{0} fő lépett ki az elmúlt {days} napban"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} tag"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} nincs a csapatban"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} nem nyitott ennek a csapatnak"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{0} / {1} hozzászólás; legfelül a legújabb."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{0} / {1}; legfelül a legújabbak és a még késésben lévők."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} problémát jelez"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} beállítás"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} csapat"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, one {# javítandó} other {# javítandó}}"
 msgid "{breached} breached"
 msgstr "{breached} megsértve"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} nyitott beszélgetés túllépte az idejét"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} meghívott téged mint {role}. A meghívó eddig érvényes: {until}; a csatlakozással a(z) {workspace} bekerül a munkaterületeid közé."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} fölött"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, one {# esemény e-mailben is érkezik.} other {# esemé
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} meghívott a(z) {workspace} munkaterületre a Yuván mint {roleName}. Az elfogadáshoz jelentkezz be ezzel az e-mail-címmel."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} teljesítve, {missedN} megsértve"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "{rate} levél másodpercenként"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} levél másodpercenként · egy {every} alatt"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {# értékelés} other {# értékelés}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{ratedN} / {closedN} lezárt"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "A {closedN} lezárt beszélgetésből {ratedPart} kapott értékelést."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, one {# személy} other {# személy}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · válassz másik fájlt"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} közel a határidőhöz"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "A(z) <0>{host}</0> nincs az engedélyezett webhelyek között; a cseveg�
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> importálva · {already} már a Yuvában · <1>{skipped} kihagyva</1> · <2>{failed} sikertelen</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> célt teljesítettek időben, és <1>{breachedText}</1> sérült. Az első válasz, a következő válasz és a megoldás céljai együtt számítanak."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> ekkor kérdezett: {date}, ezen az oldalon: {page}"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 nap"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "90. percentilis"
 
@@ -2283,10 +2208,6 @@ msgstr "A beszélgetés nem zárható le, amíg ennek a mezőnek nincs értéke.
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "Egy beszélgetés megváltozott"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "Egy beszélgetés abba a csapatba számít, amelyikhez éppen hozzá van rendelve. Egy tag több csapatban is lehet."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2680,14 +2601,6 @@ msgstr "Töröltek egy közzétett bejegyzést az Újdonságokból"
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "Egy kérdés"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "Az értékelés a beszélgetés termékének és annak a tagnak számít, akihez hozzá volt rendelve."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "Az értékelés a beszélgetés termékének és annak a tagnak számít, akihez hozzá volt rendelve. Csak azok a beszélgetések értékelhetők, amelyeket azután zártak le, hogy a termék elkezdett kérdezni."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3629,8 +3542,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "MI"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3683,10 +3600,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3699,11 +3613,6 @@ msgstr "Összes"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "Mind · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "Összes {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3812,7 +3721,6 @@ msgid "All SLA policies"
 msgstr "Minden SLA-szabályzat"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "Minden csapat"
 
@@ -4370,23 +4278,6 @@ msgstr "Válaszolj a támogatási címedre"
 msgid "Answered"
 msgstr "Megválaszolva"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by} későn válaszolt"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "későn megválaszolva"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "Későn megválaszolva"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "Későn megválaszolva: {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "Válaszolás"
@@ -4442,10 +4333,6 @@ msgstr "Bárki, aki megnyitja az oldalt, elolvashatja ezt. Távolítsd el a neve
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "Minden, ami ezt a kulcsot használja, azonnal leáll. Ez nem vonható vissza."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "Van még valami hozzáfűznivalód? (nem kötelező)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5202,24 +5089,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "Vissza a Teendőkhöz"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "Rossz"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "Csak a rosszak"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Rossz értékelések"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "Rossz, nulla alatt"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5248,10 +5120,6 @@ msgstr "Csak akkor küld jelet, ha a feladat sikerült."
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "{0} előtt"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "Mielőtt egy cél lejár, figyelmeztetés megy ki, megsértésekor pedig értesítés: a hozzárendelt tagnak, vagy a csapatának, ha senki sincs hozzárendelve."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5438,9 +5306,6 @@ msgstr "Visszapattant: {bounced}"
 msgid "Brands"
 msgstr "Márkák"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "Sérült"
@@ -5450,18 +5315,6 @@ msgstr "Sérült"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0}-szor megsértve, {1} előtt"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "Megsértett célok naponta"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "Megsértett célok havonta"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "Megsértett célok hetente"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5580,7 +5433,6 @@ msgid "by {0}"
 msgstr "{0} által"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "Csatorna szerint"
 
@@ -5593,7 +5445,6 @@ msgid "by fewest open conversations"
 msgstr "legkevesebb nyitott beszélgetés szerint"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "Címke szerint"
 
@@ -5607,12 +5458,10 @@ msgid "By list"
 msgstr "Lista szerint"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "Tag szerint"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "Termék szerint"
 
@@ -5621,12 +5470,10 @@ msgid "by rule {rule}"
 msgstr "a(z) {rule} szabály által"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "SLA-szabályzat szerint"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "Csapat szerint"
 
@@ -5639,7 +5486,6 @@ msgstr "A csapat által"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Beérkezett"
 
@@ -5974,7 +5820,6 @@ msgstr "A küldési domain módosítása kikapcsolja a DKIM-aláírást, amíg �
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6859,10 +6704,6 @@ msgstr "Beszélgetés"
 msgid "Conversation actions"
 msgstr "Beszélgetés műveletei"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "Beszélgetés lezárva"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "Beszélgetésmezők"
@@ -6941,10 +6782,6 @@ msgstr "Azok a beszélgetések is törlődnek, amelyek olyan postaládákban van
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "Az importálás után senki által nem írt beszélgetések törlődnek. A(z) {source} oldalán semmi sem változott."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "Célt túllépő beszélgetések"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "Indított beszélgetések: {started}"
@@ -6960,10 +6797,6 @@ msgstr "Az azon indult beszélgetések megtartják az üzeneteiket."
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "A beszélgetések hozzárendelés nélkül várnak; egy csapattag átvesz egyet."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "Csapat nélküli beszélgetések"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7101,10 +6934,6 @@ msgstr "Nem sikerült megújítani a titkos kulcsot. Próbáld újra."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "Nem sikerült menteni a kulcsot. Ellenőrizd a mezőket, és próbáld újra."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "Darabszám"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7965,7 +7794,6 @@ msgstr "Törölt listák"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "Törölt tag"
@@ -7981,10 +7809,6 @@ msgstr "Törölt szabályzat"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "Törölt olvasó"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "Törölt csapat"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8649,10 +8473,6 @@ msgstr "Minden beszélgetés lezárul a válasz után. Az ügyfelek azonnal megk
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Minden beszélgetés megtartja azt az állapotot, amelyet a(z) {provider} jelent hozzá: nyitott, függőben vagy lezárt."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "Minden pont egy tag: jobbra több válasz, feljebb későbbi első válasz."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Mindegyik a postafiókja e-mail-csatornájába megy a saját címéhez, különben a postafiók legrégebbi e-mail-csatornájába, hogy a válaszok elérjék az ügyfelet. E-mail-csatorna nélküli postafiók csak előzményként őrzi meg őket."
@@ -8745,7 +8565,6 @@ msgstr "Takarékos"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9595,7 +9414,6 @@ msgstr "Befejezés ellenőrzés nélkül"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "Befejezve"
 
@@ -9635,16 +9453,12 @@ msgstr "első válasz"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "Első válasz"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "első válasz: {first}"
@@ -9661,10 +9475,6 @@ msgstr "Az első válasz {part} értékkel lassabb: most {a}, korábban {b}."
 msgid "First reply after {reply}."
 msgstr "Első válasz ennyi idő után: {reply}."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "Az első válasz azt a tagot illeti, aki küldte; a megoldás azt, aki lezárta; az elégedettség és az SLA a hozzárendelt tagot. Az összesítés azt is tartalmazza, ami nem lett tagnak tulajdonítva."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9673,7 +9483,6 @@ msgstr "Első válasz, 90. percentilis"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "Első válasz, medián"
 
@@ -10202,24 +10011,6 @@ msgstr "{people} embernek megy ki."
 msgid "Goes to the customer"
 msgstr "Az ügyfélhez megy"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "Jó"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "Jó és rossz értékelések"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "Csak a jók"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "Jó, nulla felett"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "A Google egy megerősítő kódot küld erre a címre. Ezen az oldalon jelenik meg: add meg a Gmailben, vagy nyisd meg a linkjét."
@@ -10265,8 +10056,6 @@ msgid "Group"
 msgstr "Csoport"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "Csoportosítás"
 
@@ -10331,9 +10120,8 @@ msgstr "Átadva"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
-#: src/features/settings/connections/apiText.ts
-#: src/features/settings/rules/text.ts
 msgid "Handed over to the team"
 msgstr "Átadva a csapatnak"
 
@@ -10352,6 +10140,10 @@ msgstr "kezelőnév"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Kezelőnév"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "Átadás oka"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10626,10 +10418,6 @@ msgstr "Hogyan találjuk meg a cégeket"
 msgid "How did they agree?"
 msgstr "Hogyan egyeztek bele?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "Hogy teljesítettünk?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "Hogyan egyeztek bele a feliratkozóid?"
@@ -10649,15 +10437,6 @@ msgstr "Milyen gyorsan válaszol a csapat az egyes szabályzatok által érintet
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "Hogyan nyílnak meg a HTML-e-mailek. Minden üzenetnél továbbra is átválthatsz."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "Hogyan számít"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "Hogyan kérdezünk"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11104,10 +10883,6 @@ msgstr "Az Intercomban nyissa meg a Settings › Integrations › Developer Hub 
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "A Microsoft 365-ben ez postafiók-átirányítás vagy levélforgalmi szabály; előfordulhat, hogy egy adminnak előbb engedélyeznie kell a külső átirányítást."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "A termékekben"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11157,10 +10932,6 @@ msgstr "Egy e-mail szövegében"
 msgid "In this browser tab"
 msgstr "Ebben a böngészőlapon"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "Ebben az időszakban"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "Ebben az időszakban <0>{visitors}</0> látogató érkezett a webhelyeidre, {part} értékkel kevesebb, mint korábban."
@@ -11172,10 +10943,6 @@ msgstr "Ebben az időszakban <0>{visitors}</0> látogató érkezett a webhelyeid
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "Ebben az időszakban <0>{visitors}</0> látogató érkezett a webhelyeidre."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "Ebben az időszakban a csapat <0>{replies}</0> választ adott, és <1>{closed}</1> beszélgetést zárt le."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11553,10 +11320,6 @@ msgstr "Elrejtődik a szerzőjének minden más jóváhagyásra váró bejegyzé
 msgid "It is in another member’s personal mailbox"
 msgstr "Egy másik tag személyes postafiókjában van"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "A(z) {offNames} esetében ki van kapcsolva; ott nem érkeznek értékelések."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "Minden beszélgetésből eltávolítjuk."
@@ -11922,7 +11685,6 @@ msgstr "Ismert ekkortól: {since}."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "Címke"
@@ -12582,10 +12344,6 @@ msgstr "Élő"
 msgid "Live chat"
 msgstr "Élő csevegés"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "Terhelés és első válasz"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "Képek betöltése"
@@ -12702,10 +12460,6 @@ msgstr "Kisbetűk, számjegyek, kötőjelek és aláhúzások; 2–32 karakter. 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "Kisbetűk, számok, kötőjelek, aláhúzások és pontok. A tömeges levél elküldése után rögzített."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "Legalacsonyabb a tagok között"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13112,7 +12866,6 @@ msgid "Media, links and docs"
 msgstr "Média, linkek és dokumentumok"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "medián"
 
@@ -13133,9 +12886,6 @@ msgid "Median, {current}"
 msgstr "Medián, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13145,8 +12895,6 @@ msgid "Member"
 msgstr "Tag"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13170,10 +12918,6 @@ msgstr "A tagok a fejléc menüjében látják őket, a meghívottak a meghívó
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "A tagok a saját időzónájukban látják az időket; a jelentések mindenkinek ebben számolnak."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "Célt el nem érő tagok"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13347,8 +13091,6 @@ msgstr "Üzenetek az ügyfeleknek"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "Az üzenetek, jegyzetek, fájlok és címkék átkerülnek a megtartott beszélgetésbe; a többi törlődik, és a hivatkozásaik ide vezetnek. Ez nem vonható vissza."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "Teljesítve"
@@ -13356,16 +13098,6 @@ msgstr "Teljesítve"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "Teljesítve: {at}"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "Teljesítve és megsértve"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "Teljesítettek aránya"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13722,7 +13454,6 @@ msgstr "Nem érkezett meg a jegyemet tartalmazó e-mail; mikor fog?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14240,15 +13971,9 @@ msgid "next reply"
 msgstr "következő válasz"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "Következő válasz"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "következő válasz: {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14406,10 +14131,6 @@ msgstr "Megerősítés nélkül"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "Nincs #{number} számú beszélgetés"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "Ebben az időszakban egy beszélgetés sem lépett túl egy célt."
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14750,10 +14471,6 @@ msgstr "Nincs push-értesítés {start} és {end} között; az e-mailek a csende
 msgid "No ratings"
 msgstr "Nincs értékelés"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "Ebben az időszakban nincs értékelés"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "Ebben az időszakban nincsenek értékelések."
@@ -14769,10 +14486,6 @@ msgstr "Még nincsenek válaszok."
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Nem indul olyan kérés, amely túllépheti. A hónap UTC szerinti naptári hónap."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "Ebben az időszakban nincsenek válaszidő-célok"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14835,7 +14548,6 @@ msgstr "Még nincs állapotoldal. Előbb hozz létre egyet az Állapot részben.
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Nincs tárgy"
@@ -14868,22 +14580,10 @@ msgstr "Még nincsenek címkék"
 msgid "No target has started yet."
 msgstr "Még egyetlen cél sem indult el."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "Ebben az időszakban egy cél sem lett mérve."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "nincs csapat"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Nincs csapat"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "Ebben az időszakban egy csapatnak sem volt tevékenysége."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -14975,10 +14675,6 @@ msgstr "Senkit sem találtunk"
 msgid "Nobody has mentioned you yet"
 msgstr "Még senki nem említett meg"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "Ebben az időszakban senki nem válaszolt és nem zárt le semmit."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "Még senki sincs itt"
@@ -15020,10 +14716,6 @@ msgstr "Senki sem vár."
 msgid "Nobody joined or left in this window."
 msgstr "Ebben az időszakban senki sem csatlakozott vagy lépett ki."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "Ebben az időszakban senki nem hagyott megjegyzést értékeléssel."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Senki sem tűnik duplikátumnak"
@@ -15043,10 +14735,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "Még senki sem nyitott meg linket."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "Ebben az időszakban senki sem értékelt beszélgetést."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15560,13 +15248,8 @@ msgstr "Nincs olvasatlan."
 msgid "Nothing waiting"
 msgstr "Semmi sem vár"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "Ebben az időszakban semmi sem lett lezárva vagy értékelve."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "Ebben az időszakban nem mértek semmit."
@@ -15602,7 +15285,6 @@ msgstr "Értesítések a feliratkozóknak"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "Értesítési beállítások"
 
@@ -15613,7 +15295,6 @@ msgstr "Értesítési beállítások"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15708,10 +15389,6 @@ msgstr "Októberi hírlevél"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "A beszámított {counted} személyből {out} ki lett hagyva, amikor a leveleik esedékesek voltak."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "<0>{rated}</0> értékelésből <1>{goodPart}</1> volt jó és <2>{badN}</2> rossz."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15719,7 +15396,6 @@ msgstr "ki"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16053,10 +15729,6 @@ msgstr "Csak azok a csatornák jelennek meg, amelyeknek a Yuva bot tagja. Slackb
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "Csak azok a kontaktok, akiknek a nyelve ezek egyike."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "Itt csak az SLA-szabályzat alá tartozó beszélgetések számítanak."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16415,8 +16087,6 @@ msgid "Open in Reports"
 msgstr "Megnyitás a Jelentésekben"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "Megnyitás a postafiókban"
 
@@ -17132,10 +16802,6 @@ msgstr "Az emberek az űrlapjain, importtal vagy az API-n keresztül csatlakozna
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Az emberek ezek egyikét választják, amikor visszajelzést küldenek a(z) {name} alkalmazásaiból és oldalairól."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "Az ügyfelek hüvelykujjal értékelik a beszélgetést, amikor lezárul. Próbálj hosszabb időszakot."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17605,10 +17271,6 @@ msgstr "PNG, JPEG vagy WebP, legfeljebb 2 MB; négyzetre vágjuk. Nélküle a mo
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Irányítsd az MX-rekordokat a Yuvára, ahogy az e-mail-útmutató leírja. A szinkronizálás elkapja a közben még a régi szerverre érkező leveleket."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "Szabályzatok"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17707,19 +17369,11 @@ msgstr "Előző beszélgetés"
 msgid "Previous language"
 msgstr "Előző nyelv"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Előző időszak"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "előző időszak: {0}"
@@ -17791,7 +17445,6 @@ msgstr "Proaktív üzenetek"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18100,10 +17753,6 @@ msgstr "Idézet"
 msgid "Range"
 msgstr "Tartomány"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "Értékelve"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "Rossznak értékelve"
@@ -18148,18 +17797,6 @@ msgstr "Értékelés"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Értékelések"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "Értékelések naponta"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "Értékelések havonta"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "Értékelések hetente"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -18924,7 +18561,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "válaszolt"
 
@@ -18944,8 +18580,6 @@ msgstr "Válaszolt"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Válaszok"
@@ -19214,15 +18848,9 @@ msgid "resolution"
 msgstr "megoldás"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "Megoldás"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "megoldás: {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19244,7 +18872,6 @@ msgstr "Megoldva"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "Megoldva ennyi idő alatt"
 
@@ -19455,10 +19082,6 @@ msgstr "Helyes"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Közvetlenül a feliratkozás után az emberek kapnak egy rövid levelet, amely megerősíti, leiratkozási linkkel."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "Éppen most"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19638,23 +19261,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Az elégedettség {percent} értékre esett"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "Elégedett"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "Elégedett: {a}; korábban {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "Elégedett, ez az időszak"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -19985,10 +19601,6 @@ msgstr "Keresés név vagy e-mail-cím alapján"
 msgid "Search by name, e-mail or id"
 msgstr "Keresés név, e-mail vagy azonosító alapján"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "Hozzászólások és emberek keresése"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "Cégek keresése"
@@ -20128,10 +19740,6 @@ msgstr "Feladók keresése"
 msgid "Search shortcuts"
 msgstr "Billentyűparancsok keresése"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "Keresés tárgy vagy személy szerint"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "Feliratkozók keresése"
@@ -20207,6 +19815,10 @@ msgstr "Feliratkozók megtekintése"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Napló megtekintése"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "Jelentés megtekintése"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21021,7 +20633,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "A szerver által küldött tanúsítvány SHA-256 ujjlenyomata"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "Arány"
 
@@ -21087,10 +20698,6 @@ msgstr "Gyorsbillentyű"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21109,11 +20716,6 @@ msgstr "Új válaszok előnézetének megjelenítése"
 msgid "Show activity"
 msgstr "Tevékenység megjelenítése"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "Összes megjelenítése"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "Minden beszélgetés megjelenítése"
@@ -21127,12 +20729,10 @@ msgid "Show all products, not only {name}"
 msgstr "Az összes termék megjelenítése, nem csak ezt: {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "Megjelenítés diagramként"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "Megjelenítés táblázatként"
 
@@ -21143,11 +20743,6 @@ msgstr "Megjelenítés elküldöttként"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Hírcsatorna, jelvény és beágyazás mutatása"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "Kevesebb megjelenítése"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21209,10 +20804,6 @@ msgstr "Válaszidők mutatása"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "A napok megjelenítése"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "Utolsó 30 nap megjelenítése"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21733,14 +21324,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA teljesítve"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA teljesítve / sérült"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "SLA-szabályzat"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22340,15 +21923,6 @@ msgstr "{n}. lépés / {0}"
 msgid "Steps"
 msgstr "Lépések"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "Még mindig késésben"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "Még mindig késésben: {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22372,6 +21946,7 @@ msgstr "leállítva"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "Leállítva"
@@ -22694,13 +22269,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "A címzettek kiválasztása: eddig {prepared}"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "Cél"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "Cél: {goalText}"
 
@@ -22745,23 +22317,10 @@ msgid "Target list"
 msgstr "Céllista"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "Célok"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "A célok a beállításokban lévő SLA-szabályzatokból származnak. Próbálj hosszabb időszakot vagy más szűrőket."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "A célok a postafiók munkaidejében számolnak. Az óra megáll, amíg egy beszélgetés függőben van vagy el van halasztva, és újranyitáskor a hátralévő idővel folytatódik."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "Időben teljesített célok"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22787,8 +22346,6 @@ msgstr "TCP-ellenőrzés"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22853,7 +22410,6 @@ msgid "Team panel"
 msgstr "Csapatpanel"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22868,7 +22424,6 @@ msgid "Teammates · open conversations"
 msgstr "Csapattársak · nyitott beszélgetések"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23058,6 +22613,11 @@ msgstr "Az ügynök ezután magától válaszol az ügyfeleknek, anélkül hogy 
 msgid "The agent was turned off."
 msgstr "Az ügynököt kikapcsolták."
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "Az MI-ügynök átadott egy beszélgetést a csapatnak"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "Az MI-ügynök leállt eddig: {day}. Emeld meg a keretet, hogy azonnal folytassa."
@@ -23081,6 +22641,7 @@ msgstr "Az MI-ügynök leállt. Cseréld le a kulcsot, vagy teszteld újra, ha k
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "Az MI-ügynök válaszol"
 
@@ -23644,10 +23205,6 @@ msgstr "A továbbított üzenetek fájljai együtt nagyobbak 20 MiB-nál. Továb
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "Az első válasz ezzel a mondattal kezdődik. Ha az ügynök bizonytalan, vagy az ügyfél munkatársat kér, átadja a beszélgetést, és a csapat értesítést kap."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "Az első engedélyezett, a beszélgetésre illő szabályzat érvényes; egy teljesített vagy megsértett cél később nem változik."
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "A levél első sora itt jelenik meg, ha nincs előnézeti szöveg."
@@ -23978,16 +23535,11 @@ msgstr "A karbantartás befejeződött. Minden a régi módon működik."
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "Az mbox-fájl tömörítve van a zipben. Csomagold ki a Takeout-archívumot, és töltsd fel a .mbox fájlt."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "Az első válasz mediánja <0>{median}</0> volt, a cél {target} mellett."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "Az első válasz mediánja <0>{median}</0> volt; korábban {old}."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "Az első válasz mediánja <0>{median}</0> volt."
 
@@ -24034,14 +23586,6 @@ msgstr "A név és a szín a termék lépéséből származik. Élő módban az 
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "Az új név azonnal megjelenik minden beszélgetésnél és szabálynál, amely a címkét használja."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "Legfelül a legújabbak és a még késésben lévők."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "Legfelül a legújabb."
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24502,10 +24046,6 @@ msgstr "A beállítást a(z) {name} saját dokumentációja írja le."
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "A beállítási lépések és az oldalsáv ezt követik. Később módosíthatod a Beállítások › Általános oldalon."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "Az arány a jó értékelések száma az összes értékeléshez képest."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25517,10 +25057,6 @@ msgstr "Ezt az oldalt nem sikerült betölteni"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "Ez az oldal még nem nyilvános, ezért a látogatók addig nem látnak semmit, amíg közzé nem teszi."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "Ez az időszak"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27027,7 +26563,6 @@ msgstr "Meglátogatta: {product} · {pages} oldal"
 msgid "Visited your site · {pages} pages"
 msgstr "Meglátogatta a webhelyedet · {pages} oldal"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "Látogató"
@@ -27525,10 +27060,6 @@ msgstr "Mi hova kerül"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "Mit választhatnak az emberek, amikor visszajelzést küldenek az alkalmazásaidból és oldalaidról"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "Amit az emberek írtak"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "Hogy ezekből mi jut el hozzád, azt itt állíthatod be: „{label}”."
@@ -27561,7 +27092,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "Amit az ügyfél kap"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "Amit az ügyfél lát"
@@ -27629,10 +27159,6 @@ msgstr "Amikor egy beszélgetés változik, a szabályok címkét adnak, hozzár
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "Amikor egy beszélgetést hozzád rendelnek, valaki megemlít, vagy valami rád vár, itt jelenik meg."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "Amikor egy beszélgetés lezárul, az ügyfél felfelé vagy lefelé mutató hüvelykujjat ad, és írhat megjegyzést. Az e-mailes ügyfelek rövid e-mailt kapnak két hivatkozással."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -27846,10 +27372,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "Hová írjanak az ügyfelek a(z) {name} számára?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "Hol sérültek a célok"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "Ahol az API az értéket tárolja. Kisbetűk, számjegyek és aláhúzások."
@@ -27977,10 +27499,6 @@ msgstr "Ki küld, és miről?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "Ki hagyja jóvá?"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "Az egész csapat"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

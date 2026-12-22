@@ -1,0 +1,824 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ko\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, other {멤버 #명이 첫 답장 목표 시간을 넘겼습니다}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, other {제품 #개가 대화를 종료할 때 평가를 요청합니다.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, other {평가 #개}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, other {멤버 #명의 만족도가 목표 미달입니다}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "멤버 {0}명"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "댓글 {1}개 중 {0}개, 최신순입니다."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{1}개 중 {0}개. 최신 항목과 아직 지연 중인 항목이 맨 위에 있습니다."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "팀 {0}개"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "시간을 넘긴 열린 대화 {breachedN}개"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} 초과"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "달성 {metN}건, 초과 {missedN}건"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, other {평가 #개}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "종료된 {closedN}건 중 {ratedN}건"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "종료된 대화 {closedN}건 중 {ratedPart}건이 평가되었습니다."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "시간 임박 {soonN}건"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "정가를 기준으로 한 Yuva 자체 계산으로 {total}입니다. 날짜는 UTC 기준입니다."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "목표 <0>{metText}</0>건은 제때 달성했고 <1>{breachedText}</1>건은 초과했습니다. 첫 답장, 다음 답장, 해결 목표를 합산합니다."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90번째 백분위수"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "대화는 현재 배정된 팀의 집계에 포함됩니다. 멤버는 여러 팀에 속할 수 있습니다."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "평가는 대화의 제품과 배정된 멤버에게 반영됩니다."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "평가는 대화의 제품과 배정된 멤버에게 반영됩니다. 제품이 평가를 요청하기 시작한 이후에 종료된 대화만 평가할 수 있습니다."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "멤버가 답장했다면 평가는 팀에, 아니면 에이전트에 집계됩니다."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "AI 에이전트"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "전체"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "전체 {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "모든 팀"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "{by}이(가) 늦게 답변함"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "늦게 답변함"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "늦게 답변함"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "늦게 답변함 {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "스스로 보낸 답변"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "덧붙이고 싶은 말이 있나요? (선택)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "문서"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "나쁨"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "나쁨만"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "나쁜 평가"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "나쁨, 0 미만"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "목표가 소진되기 전에 경고가, 초과되면 알림이 배정된 멤버에게 발송되며, 배정된 사람이 없으면 해당 팀에게 발송됩니다."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "위반"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "일별 초과 목표"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "월별 초과 목표"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "주별 초과 목표"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "채널별"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "레이블별"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "멤버별"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "제품별"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "SLA 정책별"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "팀별"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "들어옴"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "채널"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "사람 없이 종료됨"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "사람 없이 종료됨: 멤버가 답장하지 않았고 72시간 동안 다시 열리지 않은 대화입니다. 고객이 도움을 받았다는 뜻은 아닙니다. 최근 72시간은 아직 집계되지 않았습니다."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "대화 종료됨"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "목표 초과 대화"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "AI 에이전트가 답변한 대화"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "팀이 없는 대화"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "비용"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "일별 비용"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "받은 편지함별 비용"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "용도별 비용"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "개수"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "삭제된 받은 편지함"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "삭제된 멤버"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "삭제된 팀"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "폐기된 초안"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "팀을 위한 초안"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "수정 없이 보낸 초안"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "수정해서 보낸 초안"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "점 하나가 멤버 한 명입니다. 오른쪽일수록 답장이 많고, 위쪽일수록 첫 답장이 늦습니다."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "편집"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "완료됨"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "첫 답장"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "첫 답장 {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "첫 답장은 보낸 멤버에게, 해결은 종료한 멤버에게, 만족도와 SLA는 배정된 멤버에게 집계됩니다. 합계에는 멤버에게 기록되지 않은 항목도 포함됩니다."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "첫 답장(중앙값)"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "좋음"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "좋은 평가와 나쁜 평가"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "좋음만"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "좋음, 0 초과"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "그룹 기준"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "팀에 넘김"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "넘긴 이유"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "어떠셨나요?"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "집계 방식"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "질문 방식"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "제품에서"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "이 기간"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "이 기간에 팀은 답장 <0>{replies}</0>건을 보냈고 대화 <1>{closed}</1>건을 마쳤습니다."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "{offNames}에서는 꺼져 있어 평가가 들어오지 않습니다."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "레이블"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "로드와 첫 답장"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "멤버 중 최저"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "잘못됨으로 표시됨"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "중앙값"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "멤버"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "멤버"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "목표 미달 멤버"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "충족"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "달성과 초과"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "달성 비율"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "이름"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "다음 답변"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "다음 답장 {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "이 기간에 목표를 넘긴 대화가 없습니다."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "여기에는 대화가 없습니다."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "이 기간에 평가가 없습니다"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "이 기간에 응답 시간 목표 없음"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "제목 없음"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "이 기간에 측정된 목표가 없습니다."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "팀 없음"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "이 기간에 활동한 팀이 없습니다."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "이 기간에 답장하거나 종료한 사람이 없습니다."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "이 기간에 평가와 함께 댓글을 남긴 사람이 없습니다."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "이 기간에 평가된 대화가 없습니다."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "넘긴 뒤의 메모"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "에이전트가 아는 내용 중에 이 질문들의 답이 없습니다. 기간과 관계없이 지금도 팀에 있는 대화입니다."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "이 기간에 종료되거나 평가된 항목이 없습니다."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "이 기간에는 측정된 것이 없습니다."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "알림 설정"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "알림"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "평가 <0>{rated}</0>건 중 좋음 <1>{goodPart}</1>, 나쁨 <2>{badN}</2>건입니다."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "끔"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "SLA 정책이 적용된 대화만 여기에 집계됩니다."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "받은 편지함에서 열기"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "연락처는 대화가 종료되면 엄지로 평가합니다. 더 긴 기간을 선택해 보세요."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "정책"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "이전 기간"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "이전 기간 {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "제품"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "답이 없는 질문"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "평가됨"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "평가"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "일별 평가"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "월별 평가"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "주별 평가"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "파일 읽기"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "사유"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "답장함"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "답장"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "해결"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "해결 {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "해결까지 걸린 시간"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "지금"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "만족"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "만족, 이 기간"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "저장된 질문"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "댓글과 사람 검색"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "제목이나 사람 검색"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "설정"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "공유"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "보기"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "모두 표시"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "차트로 보기"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "표로 보기"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "간단히 표시"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "최근 30일 보기"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA 충족 / 위반"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "SLA 정책"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "아직 지연 중"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "아직 지연 중 {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "목표"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "목표 {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "목표"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "목표는 설정의 SLA 정책에서 가져옵니다. 더 긴 기간이나 다른 필터를 시도해 보세요."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "목표는 받은 편지함의 근무 시간 기준으로 집계됩니다. 대화가 보류되거나 다시 알림 상태이면 시계가 멈추고, 다시 열리면 남은 시간부터 이어집니다."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "제때 달성한 목표"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "팀"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "팀 성과"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "팀"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "키 테스트"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "텍스트"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "이 기간에 AI 에이전트가 한 일이 없습니다"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "AI 에이전트는 지원용 받은 편지함에서만 작동합니다"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "대화와 일치하는 첫 번째 활성 정책이 적용되며, 달성하거나 초과한 목표는 이후 변경되지 않습니다."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "첫 답장 중앙값은 <0>{median}</0>이며, 목표는 {target}입니다."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "첫 답장 중앙값은 <0>{median}</0>입니다."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "최신 항목과 아직 지연 중인 항목이 맨 위에 있습니다."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "최신순입니다."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "비율은 전체 평가 중 좋은 평가의 비중입니다."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "이 기간"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "사용해 보기"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "방문자"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "사람들이 쓴 내용"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "고객에게 보이는 내용"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "대화가 종료되면 고객이 좋아요 또는 싫어요를 누르고 댓글을 남길 수 있습니다. 이메일 고객에게는 링크 두 개가 담긴 짧은 이메일이 발송됩니다."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "목표를 초과한 곳"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "전체 팀"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "빠진 답변 작성"

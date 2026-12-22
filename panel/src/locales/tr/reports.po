@@ -1,0 +1,824 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: tr\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, one {# üye ilk yanıt hedefini aştı} other {# üye ilk yanıt hedefini aştı}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, one {# ürün, konuşma kapatıldığında değerlendirme istiyor.} other {# ürün, konuşma kapatıldığında değerlendirme istiyor.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, one {# değerlendirme} other {# değerlendirme}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, one {# üyenin memnuniyeti hedefin altında} other {# üyenin memnuniyeti hedefin altında}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} üye"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{1} yorumdan {0} tanesi; en yenisi en üstte."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{1} konuşmadan {0} tanesi; en yeniler ve hâlâ gecikenler en üstte."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} ekip"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "Süresini aşan {breachedN} açık konuşma"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} gecikme"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "{metN} karşılandı, {missedN} aşıldı"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, one {# puan} other {# puan}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "Tamamlanan {closedN} konuşmanın {ratedN} tanesi"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "Tamamlanan {closedN} konuşmada değerlendirme oranı {ratedPart}."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "{soonN} konuşmanın süresi dolmak üzere"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "Yuva’nın liste fiyatlarıyla yaptığı hesaba göre {total}. Günler UTC’ye göredir."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "<0>{metText}</0> hedef zamanında karşılandı, <1>{breachedText}</1> hedef aşıldı. İlk yanıt, sonraki yanıt ve çözüm hedefleri birlikte sayılır."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90. yüzdelik"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "Bir konuşma, şu an verildiği ekip için sayılır. Bir üye birden fazla ekipte olabilir."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "Bir değerlendirme, konuşmanın ürünü ve konuşmanın atandığı üye için sayılır."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "Bir değerlendirme, konuşmanın ürünü ve konuşmanın atandığı üye için sayılır. Yalnızca ürün değerlendirme istemeye başladıktan sonra kapatılan konuşmalar değerlendirilebilir."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "Bir üye yanıt vermişse değerlendirme ekibe, vermemişse temsilciye yazılır."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "Yapay zekâ temsilcisi"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "Tümü"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "Tümü {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "Tüm ekipler"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "{by} geç yanıtlandı"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "geç yanıtlandı"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "Geç yanıtlandı"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "Geç yanıtlanan {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "Kendi gönderdiği yanıtlar"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "Eklemek istediğiniz bir şey var mı? (isteğe bağlı)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "Makale"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "Kötü"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "Yalnızca kötü"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "Kötü değerlendirmeler"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "Kötü, sıfırın altında"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "Bir hedefin süresi dolmadan önce uyarı, aşıldığında da bildirim gönderilir: atanan üyeye ya da kimse atanmamışsa ekibine."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "Aşıldı"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "Güne göre aşılan hedefler"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "Aya göre aşılan hedefler"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "Haftaya göre aşılan hedefler"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "Kanala göre"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "Etikete göre"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "Üyeye göre"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "Ürüne göre"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "SLA politikasına göre"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "Ekibe göre"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "Gelen"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "Kanal"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "İnsan olmadan kapandı"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "İnsan olmadan kapandı: hiçbir üye yanıt vermedi ve konuşma 72 saat boyunca yeniden açılmadı. Bu, müşteriye yardımcı olunduğu anlamına gelmez. Son 72 saat henüz sayılmadı."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "Konuşma kapatıldı"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "Hedefi aşan konuşmalar"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "Yapay zekâ temsilcisinin yanıtladığı konuşmalar"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "Ekibi olmayan konuşmalar"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "Maliyet"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "Güne göre maliyet"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "Gelen kutusuna göre maliyet"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "Amaca göre maliyet"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "Sayı"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "Silinmiş gelen kutusu"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "Silinmiş üye"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "Silinmiş ekip"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "Silinen taslaklar"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "Ekip için taslaklar"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "Değiştirilmeden gönderilen taslaklar"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "Düzenlenerek gönderilen taslaklar"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "Her nokta bir üyedir: sağa gittikçe daha çok yanıt, yukarı çıktıkça daha geç ilk yanıt anlamına gelir."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "Düzenle"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "Biten"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "İlk yanıt"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "ilk yanıt {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "İlk yanıt, onu gönderen üye için; çözüm, kapatan üye için; memnuniyet ve SLA, atanan üye için sayılır. Toplam, hiçbir üyeye yazılmayanları da içerir."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "İlk yanıt, ortanca"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "İyi"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "İyi ve kötü değerlendirmeler"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "Yalnızca iyi"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "İyi, sıfırın üstünde"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "Gruplandır"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "Ekibe devredildi"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "Devir nedeni"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "Hizmetimizi nasıl buldunuz?"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "Nasıl sayılır"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "Nasıl sorulur"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "Ürünlerde"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "Bu dönemde"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "Bu dönemde ekip <0>{replies}</0> yanıt verdi ve <1>{closed}</1> konuşmayı tamamladı."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "{offNames} içinde kapalı; oradan değerlendirme gelmiyor."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "Etiket"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "Yük ve ilk yanıt"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "Üyeler arasında en düşük"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "Yanlış olarak işaretlenen"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "ortanca"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "Üye"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "Üyeler"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "Hedefin altındaki üyeler"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "Karşılandı"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "Karşılanan ve aşılan"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "Karşılanma oranı"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "Ad"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "Sonraki yanıt"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "sonraki yanıt {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "Bu dönemde hiçbir konuşma hedefi aşmadı."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "Burada konuşma yok."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "Bu dönemde değerlendirme yok"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "Bu dönemde yanıt süresi hedefi yok"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "Konu yok"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "Bu dönemde hiçbir hedef ölçülmedi."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "ekip yok"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "Bu dönemde hiçbir ekibin etkinliği olmadı."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "Bu dönemde kimse yanıt vermedi ya da bir şey kapatmadı."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "Bu dönemde puanla birlikte yorum bırakan olmadı."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "Bu dönemde kimse bir konuşmayı değerlendirmedi."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "Devir sonrası notlar"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "Temsilcinin bildiği hiçbir şey bunları yanıtlamıyor. Dönem ne olursa olsun, şu anda hâlâ ekipteler."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "Bu dönemde hiçbir şey tamamlanmadı ya da değerlendirilmedi."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "Bu dönemde ölçülen bir şey yok."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "Bildirim tercihleri"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "<0>{rated}</0> değerlendirme: <1>{goodPart}</1> iyi, <2>{badN}</2> kötü."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "Kapalı"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "Burada yalnızca bir SLA politikasına tabi konuşmalar sayılır."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "Gelen kutusunda aç"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "İnsanlar bir görüşmeyi kapandığında başparmakla değerlendirir. Daha uzun bir dönem deneyin."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "Politikalar"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "Önceki dönem"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "önceki dönem: {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "Ürün"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "Yanıtı olmayan sorular"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "Değerlendirilen"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "Değerlendirmeler"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "Güne göre değerlendirmeler"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "Aya göre değerlendirmeler"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "Haftaya göre değerlendirmeler"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "Dosya okuma"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "Neden"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "yanıtladı"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "Yanıtlar"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "Çözüm"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "çözüm {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "Çözülme süresi"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "Şu anda"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "Memnun"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "Memnun, bu dönem"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "Kayıtlı sorular"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "Yorumlarda ve kişilerde ara"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "Konu ya da kişi ara"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "Oran"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "Göster"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "Tümünü göster"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "Grafik olarak göster"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "Tablo olarak göster"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "Daha az göster"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "Son 30 günü göster"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA karşılanan / aşılan"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "SLA politikası"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "Hâlâ gecikmede"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "Hâlâ geciken {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "Hedef"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "Hedef {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "Hedefler"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "Hedefler ayarlardaki SLA politikalarından gelir. Daha uzun bir dönem ya da başka filtreler deneyin."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "Hedefler gelen kutusunun çalışma saatlerinde sayılır. Konuşma beklemedeyken ya da ertelenmişken süre durur; konuşma yeniden açılınca kalan süreyle devam eder."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "Zamanında karşılanan hedefler"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "Ekip"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "Ekip performansı"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "Ekipler"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "Anahtar testleri"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "Metin"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "Yapay zekâ temsilcisi bu dönemde hiçbir şey yapmadı"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "Yapay zekâ temsilcisi yalnızca destek gelen kutularında çalışır"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "Konuşmaya uyan ilk etkin politika uygulanır; karşılanan ya da aşılan bir hedef sonradan değişmez."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "Ortanca ilk yanıt süresi <0>{median}</0> oldu; hedef {target}."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "Ortanca ilk yanıt süresi <0>{median}</0> oldu."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "En yeniler ve hâlâ gecikenler en üstte."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "En yeniler en üstte."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "Oran, tüm değerlendirmeler içindeki iyi değerlendirmelerdir."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "Bu dönem"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "Deneyin"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "Ziyaretçi"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "İnsanların yazdıkları"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "Müşterinin gördüğü"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "Konuşma kapatıldığında müşteri başparmak yukarı ya da aşağı ile değerlendirir ve yorum yazabilir. E-posta müşterilerine iki bağlantılı kısa bir e-posta gider."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "Hedeflerin aşıldığı yerler"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "Tüm ekip"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "Eksik yanıtı yazın"

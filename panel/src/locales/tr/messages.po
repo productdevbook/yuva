@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# liste} other {# liste}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# e-posta} other {# e-posta}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# üye ilk yanıt hedefini aştı} other {# üye ilk yanıt hedefini aştı}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# puan} other {# puan}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# yazı} other {# yazı}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# ürün, konuşma kapatıldığında değerlendirme istiyor.} other {# ürün, konuşma kapatıldığında değerlendirme istiyor.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# ürün} other {# ürün}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# değerlendirme} other {# değerlendirme}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {Okurlar makalesi olmayan # konu aradı} other {Okurlar 
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {alıcı} other {alıcı}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {# üyenin memnuniyeti hedefin altında} other {# üyenin memnuniyeti hedefin altında}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} bir e-posta adresi değil"
 msgid "{0} left in the last {days} days"
 msgstr "Son {days} günde {0} kişi ayrıldı"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} üye"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} ekipte değil"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} bu ekibe açık değil"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{1} yorumdan {0} tanesi; en yenisi en üstte."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{1} konuşmadan {0} tanesi; en yeniler ve hâlâ gecikenler en üstte."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} bir sorun bildiriyor"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} ayarları"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} ekip"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, one {# düzeltilecek} other {# düzeltilecek}}"
 msgid "{breached} breached"
 msgstr "{breached} aşıldı"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "Süresini aşan {breachedN} açık konuşma"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} sizi {role} olarak davet etti. Davet {until} tarihine kadar geçerli; katıldığınızda {workspace} çalışma alanlarınıza eklenir."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} gecikme"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, one {# bildirim e-postayla da gelir.} other {# bildirim
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} sizi Yuva'daki {workspace} çalışma alanına {roleName} olarak davet etti. Kabul etmek için bu e-posta adresiyle oturum açın."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} karşılandı, {missedN} aşıldı"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "saniyede {rate} e-posta"
 msgid "{rate} mails a second · one every {every}"
 msgstr "Saniyede {rate} posta · {every} arayla bir"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {# puan} other {# puan}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "Tamamlanan {closedN} konuşmanın {ratedN} tanesi"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "Tamamlanan {closedN} konuşmada değerlendirme oranı {ratedPart}."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, one {# kişi} other {# kişi}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · başka bir dosya seçin"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} konuşmanın süresi dolmak üzere"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0> izin verilen siteler arasında değil; sohbet orada konuş
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> aktarıldı · {already} zaten Yuva'da · <1>{skipped} atlandı</1> · <2>{failed} başarısız</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> hedef zamanında karşılandı, <1>{breachedText}</1> hedef aşıldı. İlk yanıt, sonraki yanıt ve çözüm hedefleri birlikte sayılır."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0>, {date} tarihinde {page} sayfasında sordu"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 gün"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "90. yüzdelik"
 
@@ -2283,10 +2208,6 @@ msgstr "Bu alanın değeri girilmeden görüşme kapatılamaz. Spam bunun dış�
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "Bir konuşma değişti"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "Bir konuşma, şu an verildiği ekip için sayılır. Bir üye birden fazla ekipte olabilir."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2680,14 +2601,6 @@ msgstr "Yayınlanmış bir Yenilikler girdisi silindi"
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "Bir soru"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "Bir değerlendirme, konuşmanın ürünü ve konuşmanın atandığı üye için sayılır."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "Bir değerlendirme, konuşmanın ürünü ve konuşmanın atandığı üye için sayılır. Yalnızca ürün değerlendirme istemeye başladıktan sonra kapatılan konuşmalar değerlendirilebilir."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3629,8 +3542,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "Yapay zekâ"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3683,10 +3600,7 @@ msgstr "Deniz Arslan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3699,11 +3613,6 @@ msgstr "Tümü"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "Tümü · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "Tümü {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3812,7 +3721,6 @@ msgid "All SLA policies"
 msgstr "Tüm SLA politikaları"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "Tüm ekipler"
 
@@ -4370,23 +4278,6 @@ msgstr "Destek adresinizi yanıtlayın"
 msgid "Answered"
 msgstr "Yanıtlandı"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by} geç yanıtlandı"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "geç yanıtlandı"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "Geç yanıtlandı"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "Geç yanıtlanan {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "Yanıtlarken"
@@ -4442,10 +4333,6 @@ msgstr "Sayfayı açan herkes bunu okuyabilir. Adları, e-posta adreslerini, sip
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "Bu anahtarı kullanan her şey hemen çalışmaz olur. Bu işlem geri alınamaz."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "Eklemek istediğiniz bir şey var mı? (isteğe bağlı)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5202,24 +5089,9 @@ msgstr "Diğer çalışma alanına dön"
 msgid "Back to To do"
 msgstr "Sıraya geri al"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "Kötü"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "Yalnızca kötü"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Kötü değerlendirmeler"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "Kötü, sıfırın altında"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5248,10 +5120,6 @@ msgstr "Yalnızca iş başarılı olduğunda sinyal gönderir."
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "önceki dönem: {0}"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "Bir hedefin süresi dolmadan önce uyarı, aşıldığında da bildirim gönderilir: atanan üyeye ya da kimse atanmamışsa ekibine."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5438,9 +5306,6 @@ msgstr "Geri dönen: {bounced}"
 msgid "Brands"
 msgstr "Markalar"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "Aşıldı"
@@ -5450,18 +5315,6 @@ msgstr "Aşıldı"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0} kez aşıldı, önceki dönem: {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "Güne göre aşılan hedefler"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "Aya göre aşılan hedefler"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "Haftaya göre aşılan hedefler"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5580,7 +5433,6 @@ msgid "by {0}"
 msgstr "{0} üzerinden gelen"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "Kanala göre"
 
@@ -5593,7 +5445,6 @@ msgid "by fewest open conversations"
 msgstr "en az açık konuşmaya göre"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "Etikete göre"
 
@@ -5607,12 +5458,10 @@ msgid "By list"
 msgstr "Listeye göre"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "Üyeye göre"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "Ürüne göre"
 
@@ -5621,12 +5470,10 @@ msgid "by rule {rule}"
 msgstr "{rule} kuralıyla"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "SLA politikasına göre"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "Ekibe göre"
 
@@ -5639,7 +5486,6 @@ msgstr "Ekip tarafından"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Gelen"
 
@@ -5974,7 +5820,6 @@ msgstr "Gönderim alan adını değiştirmek, yeni alan adı için yeniden açan
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6859,10 +6704,6 @@ msgstr "Konuşma"
 msgid "Conversation actions"
 msgstr "Konuşma işlemleri"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "Konuşma kapatıldı"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "Görüşme alanları"
@@ -6941,10 +6782,6 @@ msgstr "Okuyamadığınız posta kutularındaki konuşmalar da silinir."
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "İçe aktarmadan sonra kimsenin yazmadığı görüşmeler silinir. {source} tarafında hiçbir şey değişmedi."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "Hedefi aşan konuşmalar"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "Başlattığı konuşmalar: {started}"
@@ -6960,10 +6797,6 @@ msgstr "Bu kanalda başlayan konuşmaların mesajları korunur."
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "Konuşmalar atanmadan bekler; bir ekip üyesi birini alır."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "Ekibi olmayan konuşmalar"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7101,10 +6934,6 @@ msgstr "Gizli anahtar yenilenemedi. Yeniden deneyin."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "Anahtar kaydedilemedi. Alanları kontrol edip yeniden deneyin."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "Sayı"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7965,7 +7794,6 @@ msgstr "Silinen listeler"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "Silinmiş üye"
@@ -7981,10 +7809,6 @@ msgstr "Silinmiş politika"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "Silinmiş okuyucu"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "Silinmiş ekip"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8649,10 +8473,6 @@ msgstr "Her konuşma yanıttan sonra kapatılır. Müşteriler yanıtı hemen al
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Her konuşma, {provider} tarafından bildirilen durumunu korur: açık, beklemede ya da kapalı."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "Her nokta bir üyedir: sağa gittikçe daha çok yanıt, yukarı çıktıkça daha geç ilk yanıt anlamına gelir."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Her biri, seçilen gelen kutusunda kendi adresini alan e-posta kanalına, yoksa o gelen kutusunun en eski e-posta kanalına gider; böylece yanıtlar müşteriye ulaşır. E-posta kanalı olmayan bir gelen kutusu onları yalnızca geçmiş olarak tutar."
@@ -8745,7 +8565,6 @@ msgstr "Ekonomik"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9595,7 +9414,6 @@ msgstr "Kontrol etmeden bitir"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "Biten"
 
@@ -9635,16 +9453,12 @@ msgstr "ilk yanıt"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "İlk yanıt"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "ilk yanıt {first}"
@@ -9661,10 +9475,6 @@ msgstr "İlk yanıt {part} yavaşladı: şimdi {a}, önceki dönem {b}."
 msgid "First reply after {reply}."
 msgstr "İlk yanıt süresi: {reply}."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "İlk yanıt, onu gönderen üye için; çözüm, kapatan üye için; memnuniyet ve SLA, atanan üye için sayılır. Toplam, hiçbir üyeye yazılmayanları da içerir."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9673,7 +9483,6 @@ msgstr "İlk yanıt, 90. yüzdelik"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "İlk yanıt, ortanca"
 
@@ -10202,24 +10011,6 @@ msgstr "{people} kişiye gidecek."
 msgid "Goes to the customer"
 msgstr "Müşteriye gider"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "İyi"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "İyi ve kötü değerlendirmeler"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "Yalnızca iyi"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "İyi, sıfırın üstünde"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google bu adrese bir onay kodu gönderir. Kod bu sayfada görünür: Gmail'e girin ya da bağlantısını açın."
@@ -10265,8 +10056,6 @@ msgid "Group"
 msgstr "Grup"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "Gruplandır"
 
@@ -10331,9 +10120,8 @@ msgstr "Devredildi"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
-#: src/features/settings/connections/apiText.ts
-#: src/features/settings/rules/text.ts
 msgid "Handed over to the team"
 msgstr "Ekibe devredildi"
 
@@ -10352,6 +10140,10 @@ msgstr "ad"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Ad"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "Devir nedeni"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10626,10 +10418,6 @@ msgstr "Şirketler nasıl bulunur"
 msgid "How did they agree?"
 msgstr "Nasıl izin verdiler?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "Hizmetimizi nasıl buldunuz?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "Aboneleriniz nasıl izin verdi?"
@@ -10649,15 +10437,6 @@ msgstr "Ekibin, her politikanın eşleştiği konuşmalara ne kadar hızlı yan�
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "HTML e-postaların nasıl açılacağı. Her iletiyi yine de ayrı ayrı değiştirebilirsiniz."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "Nasıl sayılır"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "Nasıl sorulur"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11104,10 +10883,6 @@ msgstr "Intercom'da Settings › Integrations › Developer Hub bölümünü aç
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "Microsoft 365'te bu, posta kutusu yönlendirmesi ya da bir posta akışı kuralıdır; bir yöneticinin önce dışa yönlendirmeye izin vermesi gerekebilir."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "Ürünlerde"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11157,10 +10932,6 @@ msgstr "Bir e-postanın metninde"
 msgid "In this browser tab"
 msgstr "Bu tarayıcı sekmesinde"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "Bu dönemde"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "Bu dönemde sitelerinize <0>{visitors}</0> ziyaretçi geldi; öncekinden {part} daha az."
@@ -11172,10 +10943,6 @@ msgstr "Bu dönemde sitelerinize <0>{visitors}</0> ziyaretçi geldi; öncekinden
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "Bu dönemde sitelerinize <0>{visitors}</0> ziyaretçi geldi."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "Bu dönemde ekip <0>{replies}</0> yanıt verdi ve <1>{closed}</1> konuşmayı tamamladı."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11553,10 +11320,6 @@ msgstr "Gönderi, yazarının onay bekleyen diğer gönderileriyle birlikte gizl
 msgid "It is in another member’s personal mailbox"
 msgstr "Başka bir üyenin kişisel posta kutusunda"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "{offNames} içinde kapalı; oradan değerlendirme gelmiyor."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "Tüm konuşmalardan kaldırılır."
@@ -11922,7 +11685,6 @@ msgstr "{since} tarihinden beri biliniyor."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "Etiket"
@@ -12582,10 +12344,6 @@ msgstr "Canlı"
 msgid "Live chat"
 msgstr "Canlı sohbet"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "Yük ve ilk yanıt"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "Görselleri yükle"
@@ -12702,10 +12460,6 @@ msgstr "Küçük harfler, rakamlar, tireler ve alt çizgiler; 2 ile 32 karakter 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "Küçük harfler, rakamlar, tire, alt çizgi ve nokta. Bülten gönderildikten sonra değişmez."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "Üyeler arasında en düşük"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13112,7 +12866,6 @@ msgid "Media, links and docs"
 msgstr "Medya, bağlantılar ve belgeler"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "ortanca"
 
@@ -13133,9 +12886,6 @@ msgid "Median, {current}"
 msgstr "Ortanca, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13145,8 +12895,6 @@ msgid "Member"
 msgstr "Üye"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13170,10 +12918,6 @@ msgstr "Üyeler bunları üst menüde, davet edilenler davet e-postasında gör�
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "Üyeler saatleri kendi saat dilimlerinde görür; raporlar herkes için bu saat dilimine göre sayılır."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "Hedefin altındaki üyeler"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13347,8 +13091,6 @@ msgstr "Müşterilere mesajlar"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "Mesajlar, notlar, dosyalar ve etiketler koruduğunuz konuşmaya taşınır; diğerleri silinir ve bağlantıları bu konuşmaya yönlenir. Bu işlem geri alınamaz."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "Karşılandı"
@@ -13356,16 +13098,6 @@ msgstr "Karşılandı"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "{at} karşılandı"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "Karşılanan ve aşılan"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "Karşılanma oranı"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13722,7 +13454,6 @@ msgstr "Bilet e-postam gelmedi; ne zaman gelecek?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14240,15 +13971,9 @@ msgid "next reply"
 msgstr "sonraki yanıt"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "Sonraki yanıt"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "sonraki yanıt {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14406,10 +14131,6 @@ msgstr "Onay istenmiyor"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "#{number} numaralı konuşma yok"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "Bu dönemde hiçbir konuşma hedefi aşmadı."
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14750,10 +14471,6 @@ msgstr "{start} ile {end} arasında anlık bildirim gönderilmez; e-postalar ses
 msgid "No ratings"
 msgstr "Değerlendirme yok"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "Bu dönemde değerlendirme yok"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "Bu dönemde değerlendirme yok."
@@ -14769,10 +14486,6 @@ msgstr "Henüz yanıt yok."
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Bütçeyi aşabilecek hiçbir istek başlatılmaz. Ay, UTC’ye göre takvim ayıdır."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "Bu dönemde yanıt süresi hedefi yok"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14835,7 +14548,6 @@ msgstr "Henüz durum sayfası yok. Önce Durum bölümünde bir tane oluşturun.
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Konu yok"
@@ -14868,22 +14580,10 @@ msgstr "Henüz etiket yok"
 msgid "No target has started yet."
 msgstr "Henüz başlayan bir hedef yok."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "Bu dönemde hiçbir hedef ölçülmedi."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "ekip yok"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Ekip yok"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "Bu dönemde hiçbir ekibin etkinliği olmadı."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -14975,10 +14675,6 @@ msgstr "Kimse bulunamadı"
 msgid "Nobody has mentioned you yet"
 msgstr "Henüz kimse sizden bahsetmedi"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "Bu dönemde kimse yanıt vermedi ya da bir şey kapatmadı."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "Henüz kimse yok"
@@ -15020,10 +14716,6 @@ msgstr "Bekleyen kimse yok."
 msgid "Nobody joined or left in this window."
 msgstr "Bu dönemde kimse katılmadı ya da ayrılmadı."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "Bu dönemde puanla birlikte yorum bırakan olmadı."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Yinelenen görünen kimse yok"
@@ -15043,10 +14735,6 @@ msgstr "Yeni kimse sayılmaz, henüz gönderilmemiş postalar atlanır ve yenide
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "Henüz kimse bir bağlantıyı açmadı."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "Bu dönemde kimse bir konuşmayı değerlendirmedi."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15560,13 +15248,8 @@ msgstr "Okunmamış bir şey yok."
 msgid "Nothing waiting"
 msgstr "Bekleyen bir şey yok"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "Bu dönemde hiçbir şey tamamlanmadı ya da değerlendirilmedi."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "Bu dönemde ölçülen bir şey yok."
@@ -15602,7 +15285,6 @@ msgstr "Abonelere bildirimler"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "Bildirim tercihleri"
 
@@ -15613,7 +15295,6 @@ msgstr "Bildirim tercihleri"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15708,10 +15389,6 @@ msgstr "Ekim bülteni"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Sayılan {counted} kişiden {out} kişi, e-postasının gönderilme zamanı geldiğinde atlandı."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "<0>{rated}</0> değerlendirme: <1>{goodPart}</1> iyi, <2>{badN}</2> kötü."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15719,7 +15396,6 @@ msgstr "kapalı"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16053,10 +15729,6 @@ msgstr "Yalnızca Yuva botunun üye olduğu kanallar listelenir. Slack'te /invit
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "Yalnızca dili bunlardan biri olan kişiler."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "Burada yalnızca bir SLA politikasına tabi konuşmalar sayılır."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16415,8 +16087,6 @@ msgid "Open in Reports"
 msgstr "Raporlar'da aç"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "Gelen kutusunda aç"
 
@@ -17132,10 +16802,6 @@ msgstr "Kişiler formlarınızdan, içe aktarmayla ya da API üzerinden katılı
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Kişiler {name} uygulamalarından ve sayfalarından geri bildirim gönderirken bunlardan birini seçer."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "İnsanlar bir görüşmeyi kapandığında başparmakla değerlendirir. Daha uzun bir dönem deneyin."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "Kişiler yine kod veya geçiş anahtarıyla giriş yapar ve tek oturum açma zorunlu olmaktan çıkar. Alan adlarınız kalır."
@@ -17605,10 +17271,6 @@ msgstr "PNG, JPEG ya da WebP, en fazla 2 MB; kare olarak kırpılır. Yoksa adı
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "MX kayıtlarını e-posta rehberinde anlatıldığı gibi Yuva'ya yöneltin. Bu sırada hâlâ eski sunucuya ulaşan e-postaları eşitleme yakalar."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "Politikalar"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17707,19 +17369,11 @@ msgstr "Önceki konuşma"
 msgid "Previous language"
 msgstr "Önceki dil"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Önceki dönem"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "önceki dönem: {0}"
@@ -17791,7 +17445,6 @@ msgstr "Proaktif mesajlar"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18100,10 +17753,6 @@ msgstr "Alıntı"
 msgid "Range"
 msgstr "Aralık"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "Değerlendirilen"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "Kötü değerlendirdi"
@@ -18148,18 +17797,6 @@ msgstr "Değerlendirme"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Değerlendirmeler"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "Güne göre değerlendirmeler"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "Aya göre değerlendirmeler"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "Haftaya göre değerlendirmeler"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -18924,7 +18561,6 @@ msgstr "Token'ı değiştir"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "yanıtladı"
 
@@ -18944,8 +18580,6 @@ msgstr "Yanıtladı"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Yanıtlar"
@@ -19214,15 +18848,9 @@ msgid "resolution"
 msgstr "çözüm"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "Çözüm"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "çözüm {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19244,7 +18872,6 @@ msgstr "Çözüldü"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "Çözülme süresi"
 
@@ -19455,10 +19082,6 @@ msgstr "Doğru"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Abone olur olmaz kişilere bunu doğrulayan, abonelikten çıkma bağlantılı kısa bir e-posta gider."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "Şu anda"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19638,23 +19261,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Memnuniyet {percent} seviyesine düştü"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "Memnun"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "Memnun {a}; önceki dönem {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "Memnun, bu dönem"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -19985,10 +19601,6 @@ msgstr "Ada veya e-posta adresine göre arayın"
 msgid "Search by name, e-mail or id"
 msgstr "Ad, e-posta veya kimlikle arayın"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "Yorumlarda ve kişilerde ara"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "Şirketlerde ara"
@@ -20128,10 +19740,6 @@ msgstr "Gönderenlerde ara"
 msgid "Search shortcuts"
 msgstr "Kısayollarda ara"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "Konu ya da kişi ara"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "Abonelerde ara"
@@ -20207,6 +19815,10 @@ msgstr "Aboneleri gör"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Kaydı gör"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "Raporu görün"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21021,7 +20633,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "Sunucunun gönderdiği sertifikanın SHA-256 parmak izi"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "Oran"
 
@@ -21087,10 +20698,6 @@ msgstr "Kısayol"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21109,11 +20716,6 @@ msgstr "Yeni yanıtların önizlemesini göster"
 msgid "Show activity"
 msgstr "Etkinliği göster"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "Tümünü göster"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "Tüm konuşmaları göster"
@@ -21127,12 +20729,10 @@ msgid "Show all products, not only {name}"
 msgstr "Yalnızca {name} yerine tüm ürünleri göster"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "Grafik olarak göster"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "Tablo olarak göster"
 
@@ -21143,11 +20743,6 @@ msgstr "Gönderildiği gibi göster"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Akışı, rozeti ve yerleştirmeyi göster"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "Daha az göster"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21209,10 +20804,6 @@ msgstr "Yanıt sürelerini göster"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "Gösterilecek günler"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "Son 30 günü göster"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21733,14 +21324,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA karşılanan"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA karşılanan / aşılan"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "SLA politikası"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22340,15 +21923,6 @@ msgstr "Adım {n}/{0}"
 msgid "Steps"
 msgstr "Adımlar"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "Hâlâ gecikmede"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "Hâlâ geciken {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22372,6 +21946,7 @@ msgstr "durduruldu"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "Durduruldu"
@@ -22694,13 +22269,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "Alıcılar belirleniyor: şimdiye kadar {prepared}"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "Hedef"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "Hedef {goalText}"
 
@@ -22745,23 +22317,10 @@ msgid "Target list"
 msgstr "Hedef liste"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "Hedefler"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "Hedefler ayarlardaki SLA politikalarından gelir. Daha uzun bir dönem ya da başka filtreler deneyin."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "Hedefler gelen kutusunun çalışma saatlerinde sayılır. Konuşma beklemedeyken ya da ertelenmişken süre durur; konuşma yeniden açılınca kalan süreyle devam eder."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "Zamanında karşılanan hedefler"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22787,8 +22346,6 @@ msgstr "TCP kontrolü"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22853,7 +22410,6 @@ msgid "Team panel"
 msgstr "Ekip paneli"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22868,7 +22424,6 @@ msgid "Teammates · open conversations"
 msgstr "Ekip arkadaşları · açık konuşmalar"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23058,6 +22613,11 @@ msgstr "Bundan sonra temsilci müşterilere kendisi yanıt verir; metni önceden
 msgid "The agent was turned off."
 msgstr "Temsilci kapatıldı."
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "Yapay zekâ temsilcisi bir konuşmayı ekibe devretti"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "Yapay zekâ temsilcisi {day} tarihine kadar durdu. Hemen devam etmesi için bütçeyi yükseltin."
@@ -23081,6 +22641,7 @@ msgstr "Yapay zekâ temsilcisi durdu. Anahtarı değiştirin ya da {name} hesab�
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "Yapay zekâ temsilcisi yanıtlıyor"
 
@@ -23644,10 +23205,6 @@ msgstr "İletilen iletilerin dosyaları birlikte 20 MiB’den büyük. Eksiz ile
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "İlk yanıt bu cümleyle başlar. Temsilci emin olmadığında ya da müşteri bir kişiyle görüşmek istediğinde konuşmayı devreder ve ekibe bildirim gider."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "Konuşmaya uyan ilk etkin politika uygulanır; karşılanan ya da aşılan bir hedef sonradan değişmez."
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "Önizleme metni yoksa burada e-postanın ilk satırı görünür."
@@ -23978,16 +23535,11 @@ msgstr "Bakım tamamlandı. Her şey eskisi gibi çalışıyor."
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox dosyası zip içinde sıkıştırılmış. Takeout arşivini zip'ten çıkarın ve .mbox dosyasını yükleyin."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "Ortanca ilk yanıt süresi <0>{median}</0> oldu; hedef {target}."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "Ortanca ilk yanıt süresi <0>{median}</0> oldu; önceki dönemde {old} idi."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "Ortanca ilk yanıt süresi <0>{median}</0> oldu."
 
@@ -24034,14 +23586,6 @@ msgstr "Ad ve renk ürün adımından gelir. Canlı modda çevrimiçi ekip üyel
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "Yeni ad, etiketi kullanan tüm konuşmalarda ve kurallarda hemen görünür."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "En yeniler ve hâlâ gecikenler en üstte."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "En yeniler en üstte."
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24502,10 +24046,6 @@ msgstr "Kurulum, {name} dokümantasyonunda anlatılır."
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "Kurulum adımları ve kenar çubuğu buna göre şekillenir. Daha sonra Ayarlar › Genel'den değiştirebilirsiniz."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "Oran, tüm değerlendirmeler içindeki iyi değerlendirmelerdir."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25517,10 +25057,6 @@ msgstr "Bu sayfa yüklenemedi"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "Bu sayfa henüz herkese açık değil; sayfayı yayınlayana kadar ziyaretçiler hiçbir şey görmez."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "Bu dönem"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27027,7 +26563,6 @@ msgstr "Ziyaret etti: {product} · {pages} sayfa"
 msgid "Visited your site · {pages} pages"
 msgstr "Sitenizi ziyaret etti · {pages} sayfa"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "Ziyaretçi"
@@ -27525,10 +27060,6 @@ msgstr "Ne nereye taşınır"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "Uygulamalarınızdan ve sayfalarınızdan geri bildirim gönderirken kişilerin seçebileceği kategoriler"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "İnsanların yazdıkları"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "Bu konuşmalardan size neyin ulaşacağı “{label}” satırında ayarlanır."
@@ -27561,7 +27092,6 @@ msgstr "Neyin başlattığı, kişilerin neden aldığı, listeleri, göndereni 
 msgid "What the customer receives"
 msgstr "Müşteriye giden"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "Müşterinin gördüğü"
@@ -27629,10 +27159,6 @@ msgstr "Bir konuşma değiştiğinde kurallar etiketler, atar, yanıtlar, ertele
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "Size bir konuşma atandığında, biri sizden bahsettiğinde ya da bir şey size ihtiyaç duyduğunda burada görünür."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "Konuşma kapatıldığında müşteri başparmak yukarı ya da aşağı ile değerlendirir ve yorum yazabilir. E-posta müşterilerine iki bağlantılı kısa bir e-posta gider."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -27846,10 +27372,6 @@ msgstr "Kimse ekip seçmediğinde yeni issue'ların gideceği yer, ENG gibi bir 
 msgid "Where should customers write to {name}?"
 msgstr "Müşteriler {name} için nereye yazmalı?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "Hedeflerin aşıldığı yerler"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "API'nin değeri sakladığı yer. Küçük harf, rakam ve alt çizgi."
@@ -27977,10 +27499,6 @@ msgstr "Kim gönderiyor, ne hakkında?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "Kim onaylamalı?"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "Tüm ekip"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
