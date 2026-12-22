@@ -24933,6 +24933,10 @@ paths:
         provider turns every channel `off`. Conversations the agent is handling go to the team when it no
         longer answers by itself. Owners and admins with a member session.
         Recorded as `ai.mode_changed`.
+
+        `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+        `other_languages` stores the inbox's setting together with the modes: both or neither
+        (recorded as `ai.settings_changed` when it changes).
       tags: [ai]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -56235,6 +56239,25 @@ components:
         closed_mode:
           $ref: "#/components/schemas/AiMode"
           description: Outside the inbox's business hours; as `mode` when absent.
+        seen:
+          $ref: "#/components/schemas/AiChannelModes"
+          description: |
+            The channel's modes the caller read before. When they are others now, nothing changes
+            (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+        other_languages:
+          type: boolean
+          description: |
+            Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+            inbox. Absent, it stays as it is.
+    AiChannelModes:
+      type: object
+      required: [mode]
+      properties:
+        mode:
+          $ref: "#/components/schemas/AiMode"
+        closed_mode:
+          $ref: "#/components/schemas/AiMode"
+          description: Absent when it is as `mode`, as in `AiChannel`.
     AiChannel:
       type: object
       required: [channel_id, mode]

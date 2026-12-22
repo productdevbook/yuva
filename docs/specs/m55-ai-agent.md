@@ -920,7 +920,7 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | `POST /v1/ai/connection/test`, `DELETE /v1/ai/connection` **[Exists]** | panel | `200 Ai`, `204` |
 | `PATCH /v1/ai` **[Exists]** `{monthly_budget_usd}` | panel | `200 Ai` |
 | `GET`, `PATCH /v1/inboxes/{inboxId}/ai` **[Exists]** | read, manage | `AiInbox` with knowledge counts, channels and, for owners and admins in the panel, `measured`: for each model with 50 texts sent as an `answer` or more, their number and average cost (handovers, questions back and greetings do not count); `name`, `model` and `use_help_center` by manage; all that customers get to see or that steers answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`, `ask_consent`, `other_languages`) panel only |
-| `PUT /v1/channels/{channelId}/ai` **[Exists]** `{mode, closed_mode?}` | panel | `200` |
+| `PUT /v1/channels/{channelId}/ai` **[Exists]** `{mode, closed_mode?, seen?: {mode, closed_mode?}, other_languages?}`; `seen` are the modes the caller read, `other_languages` the inbox's setting, stored with the modes or not at all | panel | `200` |
 | `GET`, `POST /v1/inboxes/{inboxId}/ai/documents` (JSON text **[Exists]**, multipart file **[New]**) | read, manage; for `customers` see 3.2 | page; `201 AiDocument` |
 | `GET`, `PATCH`, `DELETE /v1/ai/documents/{id}` **[Exists]**; `GET .../file`; `POST .../retry` **[New]** | read, manage; for `customers` see 3.2 | |
 | `POST /v1/ai/documents/{id}/confirm` | panel | `to_review` becomes `ready` |
@@ -945,6 +945,7 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | 400 `ai_no_credit` | `the key works but the account has no credit or reached its spend limit` |
 | 409 `ai_not_connected` | `connect Claude or OpenAI first` |
 | 409 `ai_no_knowledge` **[Exists]** | `publish an article or add a document before the AI can answer` |
+| 409 `ai_mode_changed` **[Exists]** | `somebody changed what the AI does in this channel; look at it again` |
 | 409 `ai_consent_missing` **[Exists]** | `the customer has not agreed to the AI agent yet` |
 | 409 `ai_draft_edited` **[Exists]** | `a draft of the AI agent that somebody edited waits to be sent` |
 | 409 `confirm_cost_mismatch` **[Exists]** | `the run is expected to cost more than confirm_cost_usd` |

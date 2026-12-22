@@ -2559,6 +2559,28 @@ func (q *Queries) ListPublishedHelpTexts(ctx context.Context, arg ListPublishedH
 	return items, nil
 }
 
+const lockAiChannel = `-- name: LockAiChannel :one
+SELECT workspace_id, channel_id, mode, closed_mode, updated_at FROM ai_channels WHERE workspace_id = $1 AND channel_id = $2 FOR UPDATE
+`
+
+type LockAiChannelParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+}
+
+func (q *Queries) LockAiChannel(ctx context.Context, arg LockAiChannelParams) (AiChannel, error) {
+	row := q.db.QueryRow(ctx, lockAiChannel, arg.WorkspaceID, arg.ChannelID)
+	var i AiChannel
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.ChannelID,
+		&i.Mode,
+		&i.ClosedMode,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const lockAiConnection = `-- name: LockAiConnection :one
 SELECT workspace_id, provider, region, price_factor, sealed_key, key_hint, provider_workspace_id, has_stronger, state, failing_since, failing_notified_at, last_error, last_error_at, checked_at, monthly_budget_usd, connected_by_member_id, connected_at, created_at, updated_at FROM ai_connections WHERE workspace_id = $1 FOR UPDATE
 `

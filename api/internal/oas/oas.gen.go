@@ -10384,6 +10384,28 @@ type AiChannelInput struct {
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
+
+	// OtherLanguages Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+	// inbox. Absent, it stays as it is.
+	OtherLanguages *bool `json:"other_languages,omitempty"`
+
+	// Seen The channel's modes the caller read before. When they are others now, nothing changes
+	// (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+	Seen *AiChannelModes `json:"seen,omitempty"`
+}
+
+// AiChannelModes defines model for AiChannelModes.
+type AiChannelModes struct {
+	// ClosedMode Absent when it is as `mode`, as in `AiChannel`.
+	ClosedMode *AiMode `json:"closed_mode,omitempty"`
+
+	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
+	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//
+	// More modes are added over time.
+	Mode AiMode `json:"mode"`
 }
 
 // AiConnection Absent when no key is connected. It is `failing` once the provider refuses the key, the

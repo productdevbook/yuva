@@ -199,6 +199,24 @@ func aiInboxFields(cur store.AiInbox, b *oas.AiInboxUpdate) (store.AiInbox, []st
 	return next, changed, nil
 }
 
+// saveAIFields stores the changed fields of the locked agent.
+func (s *Server) saveAIFields(ctx context.Context, q *store.Queries, p principal, next store.AiInbox, changed []string) error {
+	if len(changed) == 0 {
+		return nil
+	}
+	if _, err := q.UpdateAiInbox(ctx, store.UpdateAiInboxParams{
+		WorkspaceID: next.WorkspaceID, InboxID: next.InboxID, Name: next.Name, Instructions: next.Instructions, Model: next.Model,
+		HandoverText: next.HandoverText, HandoverTranslations: next.HandoverTranslations, PrivacyUrl: next.PrivacyUrl,
+		AskConsent: next.AskConsent, OtherLanguages: next.OtherLanguages, UseHelpCenter: next.UseHelpCenter, Now: s.now(),
+	}); err != nil {
+		return err
+	}
+	if err := q.DeleteAiContexts(ctx, store.DeleteAiContextsParams{WorkspaceID: next.WorkspaceID, InboxID: next.InboxID}); err != nil {
+		return err
+	}
+	return s.audit(ctx, q, p, oas.AuditAiSettingsChanged, oas.AuditTargetInbox, next.InboxID, auditDetails{"fields": changed})
+}
+
 func (s *Server) UpdateInboxAi(ctx context.Context, req oas.UpdateInboxAiRequestObject) (oas.UpdateInboxAiResponseObject, error) {
 	p := principalFrom(ctx)
 	if err := requireManagerOrKey(p); err != nil {
@@ -223,20 +241,8 @@ func (s *Server) UpdateInboxAi(ctx context.Context, req oas.UpdateInboxAiRequest
 		if err != nil {
 			return err
 		}
-		if len(changed) > 0 {
-			if _, err := q.UpdateAiInbox(ctx, store.UpdateAiInboxParams{
-				WorkspaceID: cur.WorkspaceID, InboxID: cur.InboxID, Name: next.Name, Instructions: next.Instructions, Model: next.Model,
-				HandoverText: next.HandoverText, HandoverTranslations: next.HandoverTranslations, PrivacyUrl: next.PrivacyUrl,
-				AskConsent: next.AskConsent, OtherLanguages: next.OtherLanguages, UseHelpCenter: next.UseHelpCenter, Now: s.now(),
-			}); err != nil {
-				return err
-			}
-			if err := q.DeleteAiContexts(ctx, store.DeleteAiContextsParams{WorkspaceID: cur.WorkspaceID, InboxID: cur.InboxID}); err != nil {
-				return err
-			}
-			if err := s.audit(ctx, q, p, oas.AuditAiSettingsChanged, oas.AuditTargetInbox, cur.InboxID, auditDetails{"fields": changed}); err != nil {
-				return err
-			}
+		if err := s.saveAIFields(ctx, q, p, next, changed); err != nil {
+			return err
 		}
 		switch {
 		case next.UseHelpCenter && !cur.UseHelpCenter:
@@ -271,6 +277,13 @@ func (s *Server) SetChannelAi(ctx context.Context, req oas.SetChannelAiRequestOb
 	if equalPtr(next.ClosedMode, &next.Mode) {
 		next.ClosedMode = nil
 	}
+	seen := req.Body.Seen
+	if seen != nil && (!seen.Mode.Valid() || seen.ClosedMode != nil && !seen.ClosedMode.Valid()) {
+		return nil, errValidation("seen must hold modes: off, drafts or automatic")
+	}
+	if seen != nil && equalPtr(seen.ClosedMode, &seen.Mode) {
+		seen.ClosedMode = nil
+	}
 	ch, err := s.visibleChannel(ctx, p, req.ChannelId)
 	if err != nil {
 		return nil, err
@@ -289,7 +302,9 @@ func (s *Server) SetChannelAi(ctx context.Context, req oas.SetChannelAiRequestOb
 		if in.Personal || in.Purpose == purposeMail {
 			return errAISupportOnly
 		}
-		if next.Mode != string(oas.AiModeOff) || next.ClosedMode != nil {
+		on := next.Mode != string(oas.AiModeOff) || next.ClosedMode != nil
+		var agent store.AiInbox
+		if on {
 			// Held so that a disconnect waits and turns this channel off too.
 			conn, err := q.ShareLockAiConnection(ctx, p.workspaceID)
 			if store.IsNotFound(err) {
@@ -301,26 +316,43 @@ func (s *Server) SetChannelAi(ctx context.Context, req oas.SetChannelAiRequestOb
 			if answers && conn.State == string(oas.AiConnectionFailing) {
 				return errAIRefused
 			}
-			if _, err := s.setUpAI(ctx, q, ev, in); err != nil {
+		}
+		if on || req.Body.OtherLanguages != nil {
+			if agent, err = s.setUpAI(ctx, q, ev, in); err != nil {
 				return err
 			}
-			if answers {
-				known, err := aiPassages(ctx, q, aiReach{workspaceID: p.workspaceID, inboxID: in.ID}, aiSearch{})
-				if err != nil {
-					return err
-				}
-				if knows = len(known) > 0; !knows {
-					// Committed: an agent set up just now reads the help center in the background, for the next try.
-					return nil
-				}
-			}
 		}
-		cur, err := q.GetAiChannel(ctx, store.GetAiChannelParams{WorkspaceID: p.workspaceID, ChannelID: ch.ID})
+		cur, err := q.LockAiChannel(ctx, store.LockAiChannelParams{WorkspaceID: p.workspaceID, ChannelID: ch.ID})
 		if store.IsNotFound(err) {
 			cur, err = store.AiChannel{Mode: string(oas.AiModeOff)}, nil
 		}
-		if err != nil || cur.Mode == next.Mode && equalPtr(cur.ClosedMode, next.ClosedMode) {
+		if err != nil {
 			return err
+		}
+		if seen != nil && (cur.Mode != string(seen.Mode) || !equalPtr(cur.ClosedMode, (*string)(seen.ClosedMode))) {
+			return errAIModeChanged
+		}
+		if answers {
+			known, err := aiPassages(ctx, q, aiReach{workspaceID: p.workspaceID, inboxID: in.ID}, aiSearch{})
+			if err != nil {
+				return err
+			}
+			if knows = len(known) > 0; !knows {
+				// Committed: an agent set up just now reads the help center in the background, for the next try.
+				return nil
+			}
+		}
+		if req.Body.OtherLanguages != nil {
+			set, changed, err := aiInboxFields(agent, &oas.AiInboxUpdate{OtherLanguages: req.Body.OtherLanguages})
+			if err != nil {
+				return err
+			}
+			if err := s.saveAIFields(ctx, q, p, set, changed); err != nil {
+				return err
+			}
+		}
+		if cur.Mode == next.Mode && equalPtr(cur.ClosedMode, next.ClosedMode) {
+			return nil
 		}
 		if _, err := q.SetAiChannel(ctx, store.SetAiChannelParams{
 			WorkspaceID: p.workspaceID, ChannelID: ch.ID, Mode: next.Mode, ClosedMode: next.ClosedMode, Now: s.now(),

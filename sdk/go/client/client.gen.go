@@ -10430,6 +10430,28 @@ type AiChannelInput struct {
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
+
+	// OtherLanguages Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+	// inbox. Absent, it stays as it is.
+	OtherLanguages *bool `json:"other_languages,omitempty"`
+
+	// Seen The channel's modes the caller read before. When they are others now, nothing changes
+	// (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+	Seen *AiChannelModes `json:"seen,omitempty"`
+}
+
+// AiChannelModes defines model for AiChannelModes.
+type AiChannelModes struct {
+	// ClosedMode Absent when it is as `mode`, as in `AiChannel`.
+	ClosedMode *AiMode `json:"closed_mode,omitempty"`
+
+	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
+	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//
+	// More modes are added over time.
+	Mode AiMode `json:"mode"`
 }
 
 // AiConnection Absent when no key is connected. It is `failing` once the provider refuses the key, the
@@ -49443,6 +49465,10 @@ type ClientInterface interface {
 	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
 	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /v1/channels/{channelId}/ai (the `SetChannelAi` operationId).
@@ -49469,6 +49495,10 @@ type ClientInterface interface {
 	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
+	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -67785,6 +67815,10 @@ func (c *Client) UpdateChannel(ctx context.Context, channelId ChannelId, params 
 // longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
 //
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /v1/channels/{channelId}/ai (the `SetChannelAi` operationId).
@@ -67821,6 +67855,10 @@ func (c *Client) SetChannelAiWithBody(ctx context.Context, channelId ChannelId, 
 // provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 // longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
+//
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -133230,6 +133268,10 @@ type ClientWithResponsesInterface interface {
 	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
 	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /v1/channels/{channelId}/ai (the `SetChannelAi` operationId).
@@ -133256,6 +133298,10 @@ type ClientWithResponsesInterface interface {
 	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
+	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -197353,6 +197399,10 @@ func (c *ClientWithResponses) UpdateChannelWithResponse(ctx context.Context, cha
 // longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
 //
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /v1/channels/{channelId}/ai (the `SetChannelAi` operationId).
@@ -197385,6 +197435,10 @@ func (c *ClientWithResponses) SetChannelAiWithBodyWithResponse(ctx context.Conte
 // provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 // longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
+//
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

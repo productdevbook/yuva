@@ -1236,6 +1236,69 @@ func TestAPIMessageReopens(t *testing.T) {
 	}
 }
 
+func (ct chatTeam) aiModes() (string, bool) {
+	ct.owner.h.t.Helper()
+	got := ct.owner.expect(http.StatusOK, "GET", ct.aiPath(""), nil).body
+	for _, c := range got["channels"].([]any) {
+		if m := c.(map[string]any); m["channel_id"] == ct.channel {
+			return fmt.Sprintf("%v/%v", m["mode"], m["closed_mode"]), got["other_languages"].(bool)
+		}
+	}
+	return "", false
+}
+
+func TestAIModesSeenBefore(t *testing.T) {
+	t.Parallel()
+	_, ct, _ := newAITeam(t, newStepAI())
+	path := "/v1/channels/" + ct.channel + "/ai"
+	drafts, off := map[string]any{"mode": "drafts"}, map[string]any{"mode": "off"}
+	for _, seen := range []map[string]any{off, {"mode": "automatic"}, {"mode": "drafts", "closed_mode": "off"}} {
+		ct.owner.expectProblem(http.StatusConflict, "ai_mode_changed", "PUT", path, map[string]any{"mode": "automatic", "seen": seen, "other_languages": true})
+	}
+	if modes, others := ct.aiModes(); modes != "drafts/<nil>" || others {
+		t.Errorf("a refused change left %s, other languages %v", modes, others)
+	}
+	ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "PUT", path, map[string]any{"mode": "off", "seen": map[string]any{"mode": "on"}})
+	ct.owner.expect(http.StatusOK, "PUT", path, map[string]any{"mode": "drafts", "closed_mode": "automatic", "seen": drafts})
+	ct.owner.expectProblem(http.StatusConflict, "ai_mode_changed", "PUT", path, map[string]any{"mode": "off", "seen": drafts})
+	ct.owner.expect(http.StatusOK, "PUT", path, map[string]any{"mode": "off", "seen": map[string]any{"mode": "drafts", "closed_mode": "automatic"}})
+	ct.owner.expect(http.StatusOK, "PUT", path, map[string]any{"mode": "drafts", "seen": map[string]any{"mode": "off", "closed_mode": "off"}})
+	ct.owner.expect(http.StatusOK, "PUT", path, off)
+	if modes, others := ct.aiModes(); modes != "off/<nil>" || others {
+		t.Errorf("%s, other languages %v", modes, others)
+	}
+}
+
+func TestAIModesWithOtherLanguages(t *testing.T) {
+	t.Parallel()
+	h, ct, doc := newAITeam(t, newStepAI())
+	path := "/v1/channels/" + ct.channel + "/ai"
+	recorded := func() int {
+		return h.count("SELECT count(*) FROM audit_log WHERE workspace_id = $1 AND action = 'ai.settings_changed' AND target_id = $2", ct.ws, ct.chatInbox)
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+doc, map[string]any{"audience": "team"})
+	h.runAIIndex(ct.ws)
+	before := recorded()
+	ct.owner.expectProblem(http.StatusConflict, "ai_no_knowledge", "PUT", path, map[string]any{"mode": "automatic", "other_languages": true})
+	if modes, others := ct.aiModes(); modes != "drafts/<nil>" || others || recorded() != before {
+		t.Errorf("a refused activation left %s, other languages %v", modes, others)
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+doc, map[string]any{"audience": "customers"})
+	h.runAIIndex(ct.ws)
+	ct.owner.expect(http.StatusOK, "PUT", path, map[string]any{"mode": "automatic", "other_languages": true})
+	if modes, others := ct.aiModes(); modes != "automatic/<nil>" || !others || recorded() != before+1 {
+		t.Errorf("turned on: %s, other languages %v, %d entries", modes, others, recorded()-before)
+	}
+	ct.owner.expect(http.StatusOK, "PUT", path, map[string]any{"mode": "drafts"})
+	if _, others := ct.aiModes(); !others {
+		t.Error("a change without the field took other languages back")
+	}
+	ct.owner.expect(http.StatusOK, "PUT", path, map[string]any{"mode": "drafts", "other_languages": false})
+	if modes, others := ct.aiModes(); modes != "drafts/<nil>" || others {
+		t.Errorf("%s, other languages %v", modes, others)
+	}
+}
+
 func TestAPIMessageKeepsTheStatus(t *testing.T) {
 	t.Parallel()
 	h, ct, _ := newAITeam(t, newStepAI())

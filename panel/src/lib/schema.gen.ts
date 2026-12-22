@@ -15069,6 +15069,10 @@ export interface paths {
          *     provider turns every channel `off`. Conversations the agent is handling go to the team when it no
          *     longer answers by itself. Owners and admins with a member session.
          *     Recorded as `ai.mode_changed`.
+         *
+         *     `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+         *     `other_languages` stores the inbox's setting together with the modes: both or neither
+         *     (recorded as `ai.settings_changed` when it changes).
          */
         put: operations["setChannelAi"];
         post?: never;
@@ -35699,6 +35703,21 @@ export interface components {
         AiChannelInput: {
             mode: components["schemas"]["AiMode"];
             /** @description Outside the inbox's business hours; as `mode` when absent. */
+            closed_mode?: components["schemas"]["AiMode"];
+            /**
+             * @description The channel's modes the caller read before. When they are others now, nothing changes
+             *     (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+             */
+            seen?: components["schemas"]["AiChannelModes"];
+            /**
+             * @description Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+             *     inbox. Absent, it stays as it is.
+             */
+            other_languages?: boolean;
+        };
+        AiChannelModes: {
+            mode: components["schemas"]["AiMode"];
+            /** @description Absent when it is as `mode`, as in `AiChannel`. */
             closed_mode?: components["schemas"]["AiMode"];
         };
         AiChannel: {

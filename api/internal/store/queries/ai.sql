@@ -349,6 +349,9 @@ WHERE workspace_id = @workspace_id AND (mode <> 'off' OR closed_mode <> 'off');
 -- name: ShareLockAiConnection :one
 SELECT * FROM ai_connections WHERE workspace_id = $1 FOR SHARE;
 
+-- name: LockAiChannel :one
+SELECT * FROM ai_channels WHERE workspace_id = @workspace_id AND channel_id = @channel_id FOR UPDATE;
+
 -- name: ShareLockAiChannel :exec
 SELECT 1 FROM ai_channels WHERE workspace_id = @workspace_id AND channel_id = @channel_id FOR SHARE;
 
