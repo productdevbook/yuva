@@ -23200,8 +23200,11 @@ type HelpImportCounts struct {
 	Failed int32 `json:"failed"`
 
 	// ImagesFailed Images that stayed links to their original.
-	ImagesFailed        int32 `json:"images_failed"`
-	ImagesStored        int32 `json:"images_stored"`
+	ImagesFailed int32 `json:"images_failed"`
+	ImagesStored int32 `json:"images_stored"`
+
+	// Internal Articles this run created with visibility internal, because a Zendesk user segment or a private Help Scout collection restricts who reads them at the source. An article imported before keeps the visibility it has.
+	Internal            int32 `json:"internal"`
 	LinksRewritten      int32 `json:"links_rewritten"`
 	TranslationsCreated int32 `json:"translations_created"`
 
