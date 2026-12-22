@@ -11,6 +11,7 @@ export const EVENTS: EventName[] = [
   "message_in_my_conversation",
   "message_in_unassigned_conversation",
   "assigned_to_me",
+  "assigned_to_my_team",
   "mentioned",
   "sla_warning",
   "sla_breached",
@@ -20,6 +21,7 @@ export const EVENTS: EventName[] = [
   "snooze_returned",
   "followed_activity",
   "reply_failed",
+  "rated_bad",
 ]
 
 export const DELAYS = [5, 15, 30, 60, 120, 240, 1440]
@@ -44,6 +46,10 @@ export function useEventText(): Record<EventName, { label: string; hint: string 
       hint: t`A later message from the contact while nobody is assigned.`,
     },
     assigned_to_me: { label: t`A conversation is assigned to me`, hint: t`When someone else assigns it to you.` },
+    assigned_to_my_team: {
+      label: t`A conversation is assigned to my team`,
+      hint: t`When it is given to a team I am in and nobody is assigned.`,
+    },
     mentioned: { label: t`Someone mentions me in a note`, hint: t`When a teammate adds you to a note with @.` },
     sla_warning: {
       label: t`An SLA target is due soon`,
@@ -76,6 +82,10 @@ export function useEventText(): Record<EventName, { label: string; hint: string 
     reply_failed: {
       label: t`A reply could not be delivered`,
       hint: t`When a message I sent fails or bounces, or one in a conversation I am responsible for.`,
+    },
+    rated_bad: {
+      label: t`A conversation is rated bad`,
+      hint: t`For conversations assigned to me, or where I replied last and nobody is assigned.`,
     },
   }
 }

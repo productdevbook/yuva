@@ -1,3 +1,4 @@
+import { CheckIcon } from "lucide-react"
 import { Fragment } from "react"
 
 import {
@@ -18,6 +19,7 @@ export function ActionItems({ groups }: { groups: PageAction[][] }) {
         {g.map((a) => (
           <DropdownMenuItem key={a.id} variant={a.destructive ? "destructive" : "default"} onClick={() => a.run()}>
             {a.label}
+            {a.checked && <CheckIcon aria-hidden />}
             {a.keys && <DropdownMenuShortcut>{keyLabel(a.keys).join("")}</DropdownMenuShortcut>}
           </DropdownMenuItem>
         ))}

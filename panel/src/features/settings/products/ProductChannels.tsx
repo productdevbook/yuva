@@ -43,13 +43,13 @@ function ChannelRow({ ch, manages }: { ch: Channel; manages: boolean }) {
       <ChannelStateBadge ch={ch} />
     </>
   )
-  if (!manages) return <CardRow>{body}</CardRow>
+  if (!manages && !ch.chat) return <CardRow>{body}</CardRow>
   return (
     <CardRow className="gap-2 py-0 pe-2">
       <Link to={channelTabLink(ch, "settings")} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2">
         {body}
       </Link>
-      {(ch.chat || ch.app) && (
+      {manages && (ch.chat || ch.app) && (
         <LinkButton variant="outline" size="sm" className="max-sm:hidden" to={channelTabLink(ch, "install")}>
           <Trans>Install</Trans>
         </LinkButton>
