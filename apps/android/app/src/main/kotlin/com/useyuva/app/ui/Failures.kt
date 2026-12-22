@@ -29,6 +29,7 @@ import kotlinx.coroutines.launch
 fun Failure.message(): String = when (this) {
     Failure.Offline -> stringResource(R.string.offline_text)
     Failure.NotFound -> stringResource(R.string.not_here)
+    Failure.PushOff -> stringResource(R.string.push_off)
     is Failure.Refused -> detail ?: stringResource(R.string.try_in_a_moment)
     is Failure.TooLarge -> stringResource(R.string.too_large, name)
 }

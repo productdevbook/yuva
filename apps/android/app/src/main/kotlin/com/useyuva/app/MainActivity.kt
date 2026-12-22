@@ -12,7 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val app = application as YuvaApp
-        setContent { YuvaTheme { RootScreen(app.accounts, app.signIn) } }
+        setContent { YuvaTheme { RootScreen(app.accounts, app.signIn, app.pushes) } }
     }
 
     override fun onResume() {

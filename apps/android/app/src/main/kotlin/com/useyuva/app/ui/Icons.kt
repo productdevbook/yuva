@@ -82,6 +82,19 @@ object Icons {
     val ShieldCheck = icon("ShieldCheck", "M12 3.5l7 2.5v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM8.8 12l2.3 2.3 4.2-4.3")
     val Outbox = icon("Outbox", "M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 15V4M7.5 8L12 3.5 16.5 8")
 
+    val Globe = icon(
+        "Globe", "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3.5 12h17M12 3c3 2.5 4 5.5 4 9s-1 6.5-4 9c-3-2.5-4-5.5-4-9s1-6.5 4-9z",
+    )
+    val Phone = icon("Phone", "M8.5 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 17.8h2")
+    val Pen = icon("Pen", "M4 20.5h16M6 16.5l.8-3.5L15 4.8a1.9 1.9 0 0 1 2.7 2.7L9.5 15.7z")
+    val Away = icon("Away", "M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z")
+    val Outside = icon("Outside", "M9 6h9v9M18 6L6.5 17.5", mirrored = true)
+    val Disk = icon(
+        "Disk",
+        "M12 4c4.4 0 7.5 1.3 7.5 3s-3.1 3-7.5 3-7.5-1.3-7.5-3 3.1-3 7.5-3zM4.5 7v10c0 1.7 3.1 3 7.5 3s7.5-1.3 7.5-3V7" +
+            "M4.5 12c0 1.7 3.1 3 7.5 3s7.5-1.3 7.5-3",
+    )
+
     private const val STAR = "M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"
     private const val BUBBLE = "M6 5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.5 3.5V17H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"
 

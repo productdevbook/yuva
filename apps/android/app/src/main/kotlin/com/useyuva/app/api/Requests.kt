@@ -1,14 +1,18 @@
 package com.useyuva.app.api
 
+import com.useyuva.app.BuildConfig
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 
@@ -21,6 +25,9 @@ fun JsonObject.body(): RequestBody = toString().toByteArray().toRequestBody("app
 fun strings(values: List<String>) = JsonArray(values.map(::JsonPrimitive))
 
 fun time(time: Instant) = JsonPrimitive(time.truncatedTo(ChronoUnit.SECONDS).toString())
+
+@Serializable
+class RegisteredDevice(val id: String)
 
 /** What the app asks of `/v1`. */
 object Requests {
@@ -73,6 +80,16 @@ object Requests {
 
     fun fullEmail(message: String) = ApiRequest("/v1/messages/$message/email", FullEmail.serializer())
 
+    /** Android has one push service, so there is no sandbox. */
+    fun registerDevice(token: String, key: String) = ApiRequest(
+        "/v1/me/devices", "POST",
+        body = json(
+            "platform" to JsonPrimitive("android"), "environment" to JsonPrimitive("production"), "token" to JsonPrimitive(token),
+            "app_id" to JsonPrimitive(BuildConfig.APPLICATION_ID), "key" to JsonPrimitive(key),
+        ),
+        read = RegisteredDevice.serializer().reader(),
+    )
+
     fun attachment(id: String) = ApiRequest("/v1/attachments/$id", read = { it })
 
     // Writing
@@ -97,6 +114,49 @@ object Requests {
         ApiRequest("/v1/messages/$message", "PATCH", body = json("body" to JsonPrimitive(text)), read = Message.serializer().reader())
 
     fun unschedule(message: String) = ApiRequest("/v1/messages/$message/schedule", "DELETE", read = Message.serializer().reader())
+
+    // The member's settings
+
+    fun updateMe(fields: JsonObject) = ApiRequest("/v1/me", "PATCH", body = fields.body(), read = Me.serializer().reader())
+
+    /** Null for anything but a path of the server's own. */
+    fun picture(address: String): ApiRequest<ByteArray>? {
+        val url = "https://server$address".takeIf { address.startsWith("/v1/people/") }?.toHttpUrlOrNull() ?: return null
+        return ApiRequest(url.encodedPath, query = url.queryParameterNames.associateWith { url.queryParameter(it).orEmpty() }, read = { it })
+    }
+
+    fun setPicture(jpeg: ByteArray) = ApiRequest(
+        "/v1/me/avatar", "PUT",
+        body = MultipartBody.Builder().setType(MultipartBody.FORM)
+            .addFormDataPart("file", "photo.jpg", jpeg.toRequestBody("image/jpeg".toMediaType())).build(),
+        read = Me.serializer().reader(),
+    )
+
+    val deletePicture = ApiRequest("/v1/me/avatar", "DELETE", read = nothing)
+
+    val notificationSettings = ApiRequest("/v1/me/notifications", NotificationSettings.serializer())
+
+    fun updateNotifications(fields: JsonObject) =
+        ApiRequest("/v1/me/notifications", "PATCH", body = fields.body(), read = NotificationSettings.serializer().reader())
+
+    fun setNotifications(inbox: String, events: EventChoices) =
+        ApiRequest("/v1/me/notifications/inboxes/$inbox", "PUT", body = json("events" to events.json()), read = nothing)
+
+    fun deleteNotifications(inbox: String) = ApiRequest("/v1/me/notifications/inboxes/$inbox", "DELETE", read = nothing)
+
+    val devices = ApiRequest("/v1/me/devices", Page.serializer(MemberDevice.serializer()))
+
+    fun deleteDevice(id: String) = ApiRequest("/v1/me/devices/$id", "DELETE", read = nothing)
+
+    fun testDevice(id: String) = ApiRequest("/v1/me/devices/$id/test", "POST", body = json(), read = nothing)
+
+    val apps = ApiRequest("/v1/me/apps", Page.serializer(MemberApp.serializer()))
+
+    fun setSignature(inbox: String, text: String) = ApiRequest(
+        "/v1/me/signatures/$inbox", "PUT", body = json("body" to JsonPrimitive(text)), read = MemberSignature.serializer().reader(),
+    )
+
+    fun deleteSignature(inbox: String) = ApiRequest("/v1/me/signatures/$inbox", "DELETE", read = nothing)
 
     // Contacts
 

@@ -35,8 +35,7 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   copyright holder under the CLA's sublicensing right, noted in `LICENSING.md`). Their `/v1` client
   is written by hand for the operations they use, like the SDKs. Nothing from `apps/` moves to `sdk/`.
   As built: `apps/ios` and `apps/android` sign in and hold the workspaces (#369, #374), read their conversations live
-  (#370, #375) and answer and sort them (#371, #376), and `apps/ios` shows their
-  pushes (#372) and has the member's settings (#472); the rest of the screens is **[New]** where nothing else is said.
+  (#370, #375), answer and sort them (#371, #376), show their pushes (#372, #377) and have the member's settings (#472, #473); the rest of the screens is **[New]** where nothing else is said.
 - **[Exists]** iOS 27 (Swift 6.4, SwiftUI), Android 16+ (Compose, Material 3 Expressive), English,
   Turkish and German.
 
@@ -296,7 +295,7 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   delete or export.
 - **Contact** (iOS **[Exists]**, #371; Android **[Exists]**, #376)**:** details, earlier conversations, notes; edit name and attributes.
 - **Activity** (iOS **[Exists]**, #370; Android **[Exists]**, #375)**:** feed and mentions with read, snooze, done.
-- **Settings** (iOS **[Exists]**, #472)**:** profile, availability, pause, quiet hours, event toggles, per-inbox overrides,
+- **Settings** (iOS **[Exists]**, #472; Android **[Exists]**, #473)**:** profile, availability, pause, quiet hours, event toggles, per-inbox overrides,
   devices and signed-in apps, signature, language, cache size and clear, "Delete account" (opens the
   server's account page, as the stores require a path), sign out.
   As built on iOS: it is what the account button opens. A change shows at once and goes back with the server's reason
@@ -305,7 +304,8 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   needs one. An app signs out only itself, so the other apps have a link to the panel's profile page; the job title is
   changed in the panel too, as `UpdateMember` is not open to member apps. The language is the one of the panel and of
   the server's messages; the app itself follows the device. Clearing the cache leaves the outbox and the drafts.
-- **Push** (iOS **[Exists]**, #372)**:** permission is asked after the first sign-in with a short reason; denied shows a row in
+  As built on Android: the same; the push permission row is under Notifications.
+- **Push** (iOS **[Exists]**, #372; Android **[Exists]**, #377)**:** permission is asked after the first sign-in with a short reason; denied shows a row in
   Settings with a link to system settings. Tap opens the conversation in the right workspace. Quick
   reply sends with an `Idempotency-Key`; failure posts a local notification that keeps the text.
   A payload that cannot be decrypted shows the fallback text only.
@@ -316,6 +316,19 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   removed is said too, without the customer's name. The badge adds the last known count of every workspace. Two members
   of one workspace on a phone share its token, and the server keeps the last to register: the other account shows "Off"
   and is registered again when that one signs out.
+  As built on Android: the row is under Notifications in Settings. The Firebase values come from
+  the build (Gradle properties `yuva.firebase.project`, `.app_id`, `.api_key` and `.sender_id`); without them the app
+  works and the row says that notifications are not available. The device is registered again with the same key each time
+  the app opens, and in the background when Google gives it a new token, with a job that waits for a connection. A server
+  sends the pushes of a workspace to one member on a phone: with two of them signed in it is the last who signed in, the
+  other one's row says so, and signing out gives them back at once. A conversation has one notification for each workspace, which a later push replaces and opening the
+  conversation takes away; with several workspaces it names its own. Signing out takes away the workspace's
+  notifications and its key, a push that comes after that is dropped, and a quick reply on its way shows nothing more; when
+  the server ended the membership instead, a notification keeps the text of the reply. "Reply" is offered only when the push quotes a
+  customer, asks for a locked phone to be unlocked and goes through the outbox without the undo time, once, as the
+  member the push was for; not sent after 8 seconds, a notification says so, and it goes away when the outbox has sent
+  the reply. `badge` updates the unread count of that workspace in the list; there is no number on the app's icon.
+  Channels: messages, other activity, replies that were not sent.
 - **Large screens** (iOS **[Exists]**, #370; Android **[Exists]**, #374 and #375, from 600 dp)**:** list and detail side by side on iPad, tablets and unfolded phones.
 
 ## Data on the device
@@ -334,7 +347,8 @@ Android tokens **[Exists]** (#374), as built: the same order of refreshing, savi
 revocation until its workspace is on the list, and tokens without a workspace are revoked at the next start. Tokens, grants still to
 revoke and a sign-in waiting for the browser are encrypted with an AES-256-GCM key that never leaves the Keystore, in
 app-private files that no backup or device transfer copies; so a sign-in also ends when the system has stopped the app
-behind the browser. The cache holds lists and conversations opened in the last 30 days, in
+behind the browser. The push keys **[Exists]** (#377), one for each workspace, are encrypted the same way, kept before the
+server gets them and deleted on sign-out. The cache holds lists and conversations opened in the last 30 days, in
 app-private storage excluded from backups. It is wiped on sign-out (which also calls
 `/oauth/revoke`, where the server removes the device with the grant), `invalid_grant` and `not_a_member`. Redaction,
 deletion and inbox access events purge what they name; `410 cursor_expired` or `resync_required`
@@ -391,6 +405,8 @@ webhook: devices and grants are private to the person.
   `api/internal/api/testdata/device_push.json`, which `TestDevicePushFixture` opens on the server, registration, the
   badge, taps and quick replies. The simulator runs no notification extension for `simctl push`, so the whole path needs
   a phone.
+  Push on Android (#377): the payload in `api/internal/api/testdata/device_push.json`, which `TestDevicePushFixture` opens
+  on the server, registration, replacement, sign-out and quick replies. Delivery through FCM needs the project's values (#373).
 
 ## Docs
 

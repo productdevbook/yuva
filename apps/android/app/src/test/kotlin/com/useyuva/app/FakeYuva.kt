@@ -16,7 +16,7 @@ import java.net.UnknownHostException
 import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
-import kotlin.time.Duration
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.getOrElse
@@ -63,9 +63,12 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
     @Volatile private var refused = 0
     @Volatile var refreshStatus = 200
     @Volatile var appsOff = false
+    @Volatile var person = person()
     @Volatile var meProblem: Pair<Int, String>? = null
-    @Volatile var refreshDelay = Duration.ZERO
-    @Volatile var meDelay = Duration.ZERO
+    private val gates = ConcurrentHashMap<String, Gate>()
+
+    /** Holds the next request to a path until the gate opens: a refresh before the server acts, others with their answer ready. */
+    fun hold(path: String) = Gate().also { gates[path] = it }
 
     @Synchronized fun sent(call: String): List<Request> = requests.filter { "${it.method} ${it.url.encodedPath}" == call }
 
@@ -108,24 +111,25 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
             // As it was sent: the files in it may be gone later.
             requests += request.newBuilder().method(request.method, request.body?.let { request.text.toRequestBody() }).build()
         }
+        val gate = gates.remove(path)
+        if (path == "/oauth/token") gate?.pass()
         return when (path) {
             "/v1/version" -> Answer(200, versionBody)
             "/.well-known/oauth-authorization-server" -> Answer(200, """{"issuer":"$metadataIssuer"}""")
-            "/oauth/token" -> {
-                delay(refreshDelay)
-                token(values)
-            }
+            "/oauth/token" -> token(values)
             "/oauth/revoke" -> {
                 synchronized(this) { grants.removeAll { it.refresh == values["token"] || values["token"] in it.used } }
                 Answer(200, "")
             }
-            "/v1/me" -> me(request).also { delay(meDelay) }
+            "/v1/me" -> if (request.method == "GET") me(request) else workspace(request)
             else -> workspace(request)
-        }
+        }.also { if (path != "/oauth/token") gate?.pass() }
     }
 
     @Synchronized private fun workspace(request: Request): Answer {
-        val answer = answers["${request.method} ${request.url.encodedPath}"] ?: return Answer(404, "<html>")
+        val call = "${request.method} ${request.url.encodedPath}"
+        val device = grant(request)?.takeIf { call == "POST /v1/me/devices" }?.let { Answer(201, """{"id":"device-${it.member.id}"}""") }
+        val answer = answers[call] ?: device ?: return Answer(404, "<html>")
         if (!isSignedIn(request)) return expired
         if (lostAnswers > 0) {
             lostAnswers--
@@ -143,7 +147,9 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
         return FakeSocket().also { sockets += it }
     }
 
-    private fun isSignedIn(request: Request) = grants.any { "Bearer ${it.access}" == request.header("Authorization") }
+    private fun grant(request: Request) = grants.firstOrNull { "Bearer ${it.access}" == request.header("Authorization") }
+
+    private fun isSignedIn(request: Request) = grant(request) != null
 
     private val expired = Answer(401, """{"status":401,"code":"token_expired","detail":"the access token has expired; refresh it"}""")
 
@@ -186,8 +192,10 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
         val memberships = members.joinToString(",") {
             """{"workspace":{"id":"${it.workspace}","name":"${it.name}"},"member_id":"${it.id}","role":"auditor","unread":${it.unread}}"""
         }
-        return Answer(200, """{"person":{"id":"p1","email":"ada@example.com","name":"Ada"},"memberships":[$memberships]}""")
+        return Answer(200, """{"person":$person,"memberships":[$memberships]}""")
     }
+
+    fun person(name: String = "Ada", extra: String = "") = """{"id":"p1","email":"ada@example.com","name":"$name"$extra}"""
 
     private fun answer(grant: Grant) = Answer(
         200,
@@ -198,10 +206,30 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
 
 val Request.text: String get() = Buffer().also { body?.writeTo(it) }.readUtf8()
 
+class Gate {
+    private val arrived = CompletableDeferred<Unit>()
+    private val opened = CompletableDeferred<Unit>()
+
+    suspend fun pass() {
+        arrived.complete(Unit)
+        opened.await()
+    }
+
+    /** Waits for the request. */
+    suspend fun reached() = arrived.await()
+
+    fun open() {
+        opened.complete(Unit)
+    }
+}
+
 /** The server's end of a live connection. */
 class FakeSocket : Socket {
     private val frames = Channel<String>(Channel.UNLIMITED)
     val sent = CopyOnWriteArrayList<String>()
+
+    /** The app has the connection and listens. */
+    val heard = CompletableDeferred<Unit>()
 
     fun push(frame: String) {
         frames.trySend(frame)
@@ -211,7 +239,10 @@ class FakeSocket : Socket {
         frames.close()
     }
 
-    override suspend fun receive(): String = frames.receiveCatching().getOrElse { throw SocketException("connection reset") }
+    override suspend fun receive(): String {
+        heard.complete(Unit)
+        return frames.receiveCatching().getOrElse { throw SocketException("connection reset") }
+    }
 
     override fun send(text: String) {
         sent += text
@@ -228,6 +259,7 @@ class MemoryStore : SecretStore {
 
     /** Fails the next writes, as a full disk does. */
     @Volatile var refusedWrites = 0
+    @Volatile var refusedDeletes = 0
 
     override fun read(key: String): ByteArray? = items[key]
 
@@ -239,7 +271,11 @@ class MemoryStore : SecretStore {
         items[key] = data
     }
 
-    override fun delete(key: String) {
+    @Synchronized override fun delete(key: String) {
+        if (refusedDeletes > 0) {
+            refusedDeletes--
+            throw SecretStoreException("no space", IOException())
+        }
         items.remove(key)
     }
 
