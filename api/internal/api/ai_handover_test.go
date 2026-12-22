@@ -370,6 +370,11 @@ func TestAIHandover(t *testing.T) {
 			if state, why := aiStateOf(ct.owner, conv); state != "handed_over" || why != reason {
 				t.Errorf("%s for %s", state, why)
 			}
+			for _, it := range items(ct.owner.expect(http.StatusOK, "GET", "/v1/conversations?limit=100&ai_state=handed_over", nil)) {
+				if ai, _ := it["ai"].(map[string]any); it["id"] == conv && (ai["state"] != "handed_over" || ai["reason"] != reason) {
+					t.Errorf("listed with %v", it["ai"])
+				}
+			}
 			over := timeline(ct.owner, conv, "ai_handed_over")
 			if len(over) != 1 || over[0]["event"].(map[string]any)["ai_reason"] != reason || over[0]["author"].(map[string]any)["ai"] != true {
 				t.Errorf("timeline %v", over)
