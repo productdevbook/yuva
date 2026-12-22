@@ -93,6 +93,16 @@ internal data class OutboxIndex(
     val drafts: Map<String, OutboxDraft> = emptyMap(),
 ) {
     val isEmpty: Boolean get() = messages.isEmpty() && drafts.isEmpty()
+
+    fun move(from: String?, target: String): OutboxIndex {
+        val lane = from.orEmpty()
+        val draft = drafts[lane]
+        val others = drafts - lane
+        return copy(
+            messages = messages.map { if (it.conversationId == from) it.copy(conversationId = target) else it },
+            drafts = if (draft == null || target in others) others else others + (target to draft),
+        )
+    }
 }
 
 internal class StoredUpload(val filename: String, val contentType: String, val file: File)
@@ -325,7 +335,8 @@ internal class OutboxQueue(
     }
 
     private fun clear() {
-        val conversations = store.read().messages.map { it.conversationId }.toSet()
+        val index = store.read()
+        val conversations = index.messages.map { it.conversationId }.toSet() + index.drafts.keys.map { it.ifEmpty { null } }
         workers.keys.toList().forEach(::stop)
         generation++
         sending.clear()
@@ -340,7 +351,7 @@ internal class OutboxQueue(
     }
 
     @Synchronized
-    fun removeConversation(conversationId: String) {
+    fun removeConversation(conversationId: String, mergedInto: String? = null) {
         stop(conversationId)
         val stored = store.read()
         val removed = stored.messages.filter { it.conversationId == conversationId }.map { it.clientId }.toSet()
@@ -348,6 +359,7 @@ internal class OutboxQueue(
         sending -= removed
         runCatching {
             store.update(subject) { index ->
+                if (mergedInto != null) return@update index.move(conversationId, mergedInto)
                 index.copy(
                     messages = index.messages.filter { it.conversationId != conversationId },
                     drafts = index.drafts - conversationId,
@@ -355,6 +367,10 @@ internal class OutboxQueue(
             }
         }
         changed(conversationId)
+        if (mergedInto != null) {
+            changed(mergedInto)
+            wake(mergedInto)
+        }
     }
 
     @Synchronized
@@ -442,14 +458,8 @@ internal class OutboxQueue(
         val target = delivery.message.conversationId
         delivered[entry.clientId] = delivery
         store.update(subject) { index ->
-            val left = index.messages.filter { it.clientId != entry.clientId }
-            if (target == from) return@update index.copy(messages = left)
-            val draft = index.drafts[lane(from)]
-            val drafts = index.drafts - lane(from)
-            index.copy(
-                messages = left.map { if (it.conversationId == from) it.copy(conversationId = target) else it },
-                drafts = if (draft == null || target in drafts) drafts else drafts + (target to draft),
-            )
+            val left = index.copy(messages = index.messages.filter { it.clientId != entry.clientId })
+            if (target == from) left else left.move(from, target)
         }
         changed(from)
         if (target != from) {

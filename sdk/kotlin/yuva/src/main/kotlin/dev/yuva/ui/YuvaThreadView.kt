@@ -191,12 +191,14 @@ internal class ThreadState(
     var ratingSending by mutableStateOf(false)
     var ratingError by mutableStateOf<Int?>(null)
     var removed by mutableStateOf(false)
+    var text by mutableStateOf("")
     var visible = false
     private var loadingOlder = false
     private var unloaded = false
     private val outboxLock = Mutex()
     private val outboxGeneration = client.outboxQueue.generation
     private var draftConversationId = conversationId
+    private var formerDraft: String? = null
     private var draftSave: Job? = null
     private var typingClear: Job? = null
     private var typingIdle: Job? = null
@@ -234,6 +236,7 @@ internal class ThreadState(
             failed = items.isEmpty()
             unloaded = true
         } finally {
+            withdrawDraft()
             loading = false
         }
     }
@@ -308,7 +311,10 @@ internal class ThreadState(
                         if (unloaded) load() else syncOutbox()
                     }
                 }
-                is YuvaEvent.OutboxChanged -> if (event.conversationId == conversationId) syncOutbox()
+                is YuvaEvent.OutboxChanged -> {
+                    withdrawDraft()
+                    if (event.conversationId == conversationId) syncOutbox()
+                }
                 is YuvaEvent.ResyncRequired -> load(refresh = true)
                 else -> Unit
             }
@@ -400,8 +406,10 @@ internal class ThreadState(
     }
 
     suspend fun syncOutbox(queued: YuvaOutboxMessage? = null) = outboxLock.withLock {
-        val loaded = items.filter { it.message == null }.associate { it.id to it.uploads } +
-            listOfNotNull(queued).associate { it.clientId to it.attachments }
+        if (queued != null && items.none { it.id == queued.clientId || it.message?.clientId == queued.clientId }) {
+            items += ThreadItem.of(queued)
+        }
+        val loaded = items.filter { it.message == null }.associate { it.id to it.uploads }
         var id: String?
         var waiting: List<YuvaOutboxMessage>
         do {
@@ -447,7 +455,20 @@ internal class ThreadState(
         }
     }
 
-    suspend fun restoreDraft(): String? = client.outbox.draft(conversationId)
+    suspend fun restoreDraft() {
+        val kept = client.outbox.draft(conversationId) ?: return
+        if (text.isNotEmpty()) return
+        formerDraft = kept
+        text = kept
+        withdrawDraft()
+    }
+
+    private fun withdrawDraft() {
+        val draft = formerDraft ?: return
+        if (client.outboxQueue.generation == outboxGeneration) return
+        formerDraft = null
+        if (draft in text) text = ""
+    }
 
     fun keepDraft(text: String, now: Boolean = false) {
         draftSave?.cancel()
@@ -576,7 +597,6 @@ private fun ThreadContent(
     val links = LocalUriHandler.current
     val state = remember(client, conversationId) { ThreadState(client, conversationId, scope, helpArticleId) }
     val context = LocalContext.current
-    var text by remember(state) { mutableStateOf("") }
     val uploads = remember { mutableStateListOf<YuvaUpload>() }
     val listState = rememberLazyListState()
     val haptics = LocalHapticFeedback.current
@@ -601,17 +621,14 @@ private fun ThreadContent(
 
     LaunchedEffect(state) { state.load() }
     LaunchedEffect(state) { state.listen() }
-    LaunchedEffect(state) {
-        val draft = state.restoreDraft() ?: return@LaunchedEffect
-        if (text.isEmpty()) text = draft
-    }
+    LaunchedEffect(state) { state.restoreDraft() }
     DisposableEffect(state) {
         state.visible = true
         scope.launch { state.markRead() }
         onDispose {
             state.visible = false
             state.stopTyping()
-            state.keepDraft(text, now = true)
+            state.keepDraft(state.text, now = true)
         }
     }
     val lastItem = state.items.lastOrNull()
@@ -867,29 +884,29 @@ private fun ThreadContent(
                 )
             }
             Composer(
-                text = text,
+                text = state.text,
                 uploads = uploads,
                 sources = AttachSource.offered(limits),
                 onText = {
-                    text = it
+                    state.text = it
                     state.typing(it)
                     state.keepDraft(it)
                 },
                 onAttach = attach,
                 onSend = {
                     haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-                    val message = text
+                    val message = state.text
                     val files = uploads.toList()
-                    text = ""
+                    state.text = ""
                     uploads.clear()
                     attachNotice = null
                     state.keepDraft("")
                     scope.launch(start = CoroutineStart.UNDISPATCHED) {
                         val refused = state.send(message, files) ?: return@launch
                         attachNotice = attachMessage(context, refused)
-                        if (text.isEmpty()) text = message
+                        if (state.text.isEmpty()) state.text = message
                         if (uploads.isEmpty()) uploads.addAll(files)
-                        state.keepDraft(text)
+                        state.keepDraft(state.text)
                     }
                 },
             )

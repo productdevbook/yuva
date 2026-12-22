@@ -770,6 +770,7 @@ public actor YuvaClient {
 
     private struct RemovedData: Decodable {
         let id: String
+        let mergedIntoId: String?
     }
 
     private struct ReadData: Decodable {
@@ -801,8 +802,9 @@ public actor YuvaClient {
         case "conversation.created":
             if let conversation = payload(YuvaConversation.self) { broadcast(.conversationCreated(conversation)) }
         case "conversation.removed":
-            if let id = payload(RemovedData.self)?.id ?? envelope.conversationId {
-                removeFromOutbox(id)
+            let removed = payload(RemovedData.self)
+            if let id = removed?.id ?? envelope.conversationId {
+                removeFromOutbox(id, mergedInto: removed?.mergedIntoId)
                 broadcast(.conversationRemoved(id: id))
             }
         case "conversation.updated":

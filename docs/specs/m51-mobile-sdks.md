@@ -198,7 +198,8 @@ throw); the SDK's screens use the outbox.
   `too many messages are waiting to be sent`). Drafts untouched for 30 days are dropped; queued messages
   stay until sent or discarded.
 - Deleted: `signOut()`, `identify()` as a different user, a conversation's own on
-  `conversation.removed`. Anonymous to identified keeps them (the server moves the conversations).
+  `conversation.removed`. With `merged_into_id` they move to that conversation instead. Anonymous to
+  identified keeps them (the server moves the conversations).
 
 As built:
 
@@ -211,7 +212,8 @@ As built:
   does.
 - There is one directory per channel, not one per contact: its index names the user it belongs to, so it is only
   ever one contact's, and offline the contact may not be known yet. Another user's token deletes it as soon as
-  the host returns it, before the server is asked, so it also happens offline.
+  the host returns it, before the server is asked, so it also happens offline. An open thread then empties its
+  composer if it still holds the restored draft, also when the user added to it.
 - `send` also throws the existing `413` and `415` before anything is stored. The `outbox_full` error has status
   `0`. A stored file that cannot be read makes the message `failed` with `attachment_unreadable`.
 - Android keeps it in `noBackupFilesDir`, at `yuva/<channel key>/outbox`. The app comes to the foreground when its

@@ -18,6 +18,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -251,6 +252,24 @@ class OutboxTest {
     }
 
     @Test
+    fun aMessageDeliveredBeforeTheThreadLooksStaysInIt() = runBlocking {
+        val client = client()
+        val thread = ThreadState(client, null, scope)
+        val queued = client.outbox.send(body = "one")
+        until { client.outboxQueue.delivery(queued.clientId) != null }
+
+        withContext(ui) {
+            thread.syncOutbox(queued)
+            assertEquals(listOf("one"), thread.items.map { it.body })
+            assertEquals(listOf(DeliveryState.SENT), thread.items.map { it.state })
+            assertEquals("new1", thread.conversationId)
+            assertNull(thread.send("two", emptyList()))
+        }
+        until { server.accepted.size == 2 }
+        assertEquals("new1", server.accepted.last().conversationId)
+    }
+
+    @Test
     fun waitingMessagesAreSentAtEveryFlush() = runBlocking {
         val moments = listOf<suspend (YuvaClient) -> Unit>(
             { it.start() },
@@ -325,7 +344,11 @@ class OutboxTest {
         client.outbox.setDraft("c1", "reply")
         assertEquals("new", client().outbox.draft())
         assertEquals("reply", client().outbox.draft("c1"))
-        withContext(ui) { assertEquals("reply", ThreadState(client(), "c1", scope).restoreDraft()) }
+        withContext(ui) {
+            val thread = ThreadState(client(), "c1", scope)
+            thread.restoreDraft()
+            assertEquals("reply", thread.text)
+        }
 
         val old = OutboxDraft("reply", Instant.now().minus(Duration.ofDays(31)))
         OutboxStore(directory).update(null) { it.copy(drafts = it.drafts + ("c1" to old)) }
@@ -341,7 +364,8 @@ class OutboxTest {
         pausedOffline(client)
         client.outbox.setDraft(text = "half")
         val thread = ThreadState(client, null, scope)
-        assertEquals("half", thread.restoreDraft())
+        withContext(ui) { thread.restoreDraft() }
+        assertEquals("half", thread.text)
 
         client.signOut()
         withContext(ui) { thread.keepDraft("half typed", now = true) }
@@ -392,6 +416,45 @@ class OutboxTest {
     }
 
     @Test
+    fun anotherUsersDraftLeavesTheComposer() = runBlocking {
+        for (typed in listOf("", "!")) {
+            server.offline = false
+            val former = client { token("u1") }
+            former.start()
+            former.outbox.setDraft(text = "u1's secret")
+
+            val current = client { token("u2") }
+            withContext(ui) {
+                val thread = ThreadState(current, null, scope)
+                thread.restoreDraft()
+                assertEquals("u1's secret", thread.text)
+                thread.text += typed
+                server.offline = true
+                thread.load()
+                assertEquals("", thread.text)
+            }
+            assertNull(current.outbox.draft())
+        }
+    }
+
+    @Test
+    fun aDraftClearedWhileTheThreadIsOpenLeavesTheComposer() = runBlocking {
+        var identity = token("u1")
+        val client = client { identity }
+        client.start()
+        client.outbox.setDraft("c1", "half")
+        val thread = ThreadState(client, "c1", scope)
+        withContext(ui) { thread.restoreDraft() }
+        assertEquals("half", thread.text)
+        scope.launch { thread.listen() }
+        withContext(ui) { }
+
+        identity = token("u2")
+        client.identify()
+        until { thread.text.isEmpty() }
+    }
+
+    @Test
     fun anAnonymousUserWhoSignsInKeepsThem() = runBlocking {
         var identity: String? = null
         val client = client { identity }
@@ -418,6 +481,27 @@ class OutboxTest {
         assertNull(client.outbox.draft("c1"))
         assertEquals(1, client.outbox.pending("c2").size)
         assertEquals("draft", client.outbox.draft("c2"))
+    }
+
+    @Test
+    fun aMergedConversationHandsItsOwnOver() = runBlocking {
+        val client = client()
+        server.refuse(403, "contact_blocked")
+        server.refuse(429, "rate_limited", retryAfter = "600")
+        client.outbox.send("c2", "refused")
+        client.outbox.send("c2", "waiting", listOf(YuvaUpload("a.pdf", "application/pdf", "%PDF".toByteArray())))
+        until { states(client, "c2") == listOf(YuvaOutboxState.FAILED, YuvaOutboxState.QUEUED) && server.attempts.size == 2 }
+        client.outbox.setDraft("c2", "draft")
+
+        client.handle("""{"type":"conversation.removed","data":{"id":"c2","merged_into_id":"c1"}}""")
+        assertTrue(client.outbox.pending("c2").isEmpty())
+        assertNull(client.outbox.draft("c2"))
+        assertEquals("draft", client.outbox.draft("c1"))
+        until { server.accepted.map { it.body } == listOf("waiting") }
+        assertEquals("c1", server.accepted.single().conversationId)
+        assertTrue("%PDF" in server.uploads.last().second)
+        until { client.outbox.pending("c1").map { it.body } == listOf("refused") }
+        assertEquals(listOf(YuvaOutboxState.FAILED), states(client, "c1"))
     }
 
     @Test

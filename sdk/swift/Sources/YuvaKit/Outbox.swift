@@ -88,6 +88,13 @@ struct OutboxIndex: Codable, Sendable {
     var drafts: [String: OutboxDraft] = [:]
 
     var isEmpty: Bool { messages.isEmpty && drafts.isEmpty }
+
+    mutating func move(from: String?, to target: String) {
+        for position in messages.indices where messages[position].conversationId == from {
+            messages[position].conversationId = target
+        }
+        if let draft = drafts.removeValue(forKey: from ?? ""), drafts[target] == nil { drafts[target] = draft }
+    }
 }
 
 struct OutboxStore: Sendable {
@@ -287,6 +294,8 @@ extension YuvaClient {
         }
     }
 
+    var outboxGeneration: Int { outboxRuntime.generation }
+
     func delivery(_ clientId: String) -> OutboxDelivery? { outboxRuntime.delivered[clientId] }
 
     private func message(_ entry: OutboxEntry, _ attachments: [YuvaUpload]) -> YuvaOutboxMessage {
@@ -331,7 +340,8 @@ extension YuvaClient {
     }
 
     func clearOutbox() {
-        let changed = Set(outboxStore.read().messages.map(\.conversationId))
+        let index = outboxStore.read()
+        let changed = Set(index.messages.map(\.conversationId)).union(index.drafts.keys.map { $0.isEmpty ? nil : $0 })
         for lane in outboxRuntime.workers.keys { outboxRuntime.stop(lane) }
         outboxRuntime.generation += 1
         outboxRuntime.sending = []
@@ -351,17 +361,22 @@ extension YuvaClient {
         }
     }
 
-    func removeFromOutbox(_ conversationId: String) {
+    func removeFromOutbox(_ conversationId: String, mergedInto target: String? = nil) {
         outboxRuntime.stop(lane(conversationId))
         let index = outboxStore.read()
         let removed = Set(index.messages.filter { $0.conversationId == conversationId }.map(\.clientId))
         guard !removed.isEmpty || index.drafts[conversationId] != nil else { return }
         outboxRuntime.sending.subtract(removed)
         try? outboxStore.update(owner: outboxSubject) { index in
+            if let target { return index.move(from: conversationId, to: target) }
             index.messages.removeAll { $0.conversationId == conversationId }
             index.drafts[conversationId] = nil
         }
         broadcast(.outboxChanged(conversationId: conversationId))
+        if let target {
+            broadcast(.outboxChanged(conversationId: target))
+            wakeOutbox(target)
+        }
     }
 
     func flushOutbox() {
@@ -385,12 +400,16 @@ extension YuvaClient {
         }
     }
 
+    // A client the host stopped using can still wake up: it must not touch the messages of the user who came after.
+    private func isMine(_ index: OutboxIndex) -> Bool { outboxRuntime.subject.map { $0 == index.owner } ?? true }
+
     private func stepOutbox(_ conversationId: String?) async -> OutboxStep {
         guard !Task.isCancelled else { return .done }
         let lane = lane(conversationId)
         outboxRuntime.pauses[lane] = nil
-        let next = outboxStore.read().messages.first { $0.conversationId == conversationId && $0.failure == nil }
-        guard let entry = next else {
+        let index = outboxStore.read()
+        let next = index.messages.first { $0.conversationId == conversationId && $0.failure == nil }
+        guard let entry = next, isMine(index) else {
             outboxRuntime.workers[lane] = nil
             outboxRuntime.attempts[lane] = nil
             return .done
@@ -418,13 +437,7 @@ extension YuvaClient {
         outboxRuntime.delivered[entry.clientId] = delivery
         try outboxStore.update(owner: outboxSubject) { index in
             index.messages.removeAll { $0.clientId == entry.clientId }
-            guard target != entry.conversationId else { return }
-            for position in index.messages.indices where index.messages[position].conversationId == entry.conversationId {
-                index.messages[position].conversationId = target
-            }
-            if let draft = index.drafts.removeValue(forKey: entry.conversationId ?? ""), index.drafts[target] == nil {
-                index.drafts[target] = draft
-            }
+            if target != entry.conversationId { index.move(from: entry.conversationId, to: target) }
         }
         broadcast(.outboxChanged(conversationId: entry.conversationId))
         if target != entry.conversationId {

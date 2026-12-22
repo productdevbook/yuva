@@ -803,13 +803,13 @@ class YuvaClient internal constructor(
             }
             "resync_required" -> YuvaEvent.ResyncRequired
             "conversation.created" -> payload { YuvaEvent.ConversationCreated(json.decodeFromJsonElement(it)) }
-            "conversation.removed" -> (
-                payload { json.decodeFromJsonElement<RemovedData>(it).id }
-                    ?: message["conversation_id"]?.jsonPrimitive?.contentOrNull
-                )?.let {
-                    outboxQueue.removeConversation(it)
+            "conversation.removed" -> {
+                val removed = payload { json.decodeFromJsonElement<RemovedData>(it) }
+                (removed?.id ?: message["conversation_id"]?.jsonPrimitive?.contentOrNull)?.let {
+                    outboxQueue.removeConversation(it, mergedInto = removed?.mergedIntoId)
                     YuvaEvent.ConversationRemoved(it)
                 }
+            }
             "conversation.updated" -> payload {
                 val status = json.decodeFromJsonElement<StatusData>(it)
                 YuvaEvent.ConversationUpdated(status.id, status.status, status.canRate, status.rating, status.feedbackProgress)
@@ -844,7 +844,7 @@ class YuvaClient internal constructor(
     }
 
     @kotlinx.serialization.Serializable
-    private data class RemovedData(val id: String)
+    private data class RemovedData(val id: String, val mergedIntoId: String? = null)
 
     @kotlinx.serialization.Serializable
     private data class StatusData(

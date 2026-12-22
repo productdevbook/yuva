@@ -33,10 +33,14 @@ final class ThreadModel {
     var ratingSending = false
     var ratingError: String?
     var removed = false
+    var text = ""
+    var restored: String?
     private var olderCursor: String?
     private var loadingOlder = false
     private var unloaded = false
+    private var outboxSync: Task<Void, Never>?
     private var outboxGeneration = 0
+    private var formerDraft: String?
     private var draftConversationId: String?
     private var helpArticleId: String?
     private var draftSave: Task<Void, Never>?
@@ -61,6 +65,7 @@ final class ThreadModel {
         do {
             let refreshed = refresh ? (try? await client.refreshSession()) : nil
             let session = if let refreshed { refreshed } else { try await client.start() }
+            withdrawDraft(await client.outboxGeneration)
             inbox = session.inbox
             email.update(session.contact)
             unloaded = false
@@ -82,6 +87,7 @@ final class ThreadModel {
             await syncOutbox()
             await markRead()
         } catch {
+            withdrawDraft(await client.outboxGeneration)
             failure = L.message(for: error)
             failed = items.isEmpty
             unloaded = true
@@ -159,6 +165,7 @@ final class ThreadModel {
                 if let contact = await client.session?.contact { email.update(contact) }
                 if unloaded { await load() } else { await syncOutbox() }
             case .outboxChanged(let id):
+                withdrawDraft(await client.outboxGeneration)
                 if id == conversationId { await syncOutbox() }
             case .resyncRequired:
                 await load(refresh: true)
@@ -210,12 +217,12 @@ final class ThreadModel {
         guard !body.isEmpty || !uploads.isEmpty else { return nil }
         stopTyping()
         do {
-            _ = try await client.enqueue(
+            let queued = try await client.enqueue(
                 conversationId: conversationId, body: body, attachments: uploads,
                 helpArticleId: conversationId == nil ? helpArticleId : nil,
                 follows: conversationId == nil ? items.last?.id : nil)
             removed = false
-            await syncOutbox()
+            await syncOutbox(queued)
             return nil
         } catch {
             return L.message(for: error)
@@ -232,22 +239,47 @@ final class ThreadModel {
         await syncOutbox()
     }
 
-    func syncOutbox() async {
-        for item in items where item.message == nil {
-            guard let delivery = await client.delivery(item.id) else { continue }
-            await join(delivery)
-            upsert(delivery.message)
+    func syncOutbox(_ queued: YuvaOutboxMessage? = nil) async {
+        let former = outboxSync
+        let sync = Task {
+            await former?.value
+            await readOutbox(queued)
         }
-        let id = conversationId
-        let waiting = await client.outbox.pending(conversationId: id)
-        guard id == conversationId else { return }
+        outboxSync = sync
+        await sync.value
+    }
+
+    private func readOutbox(_ queued: YuvaOutboxMessage?) async {
+        if let queued, !items.contains(where: { $0.id == queued.clientId || $0.message?.clientId == queued.clientId }) {
+            items.append(Self.item(queued))
+        }
+        var id: String?
+        var waiting: [YuvaOutboxMessage]
+        repeat {
+            for (clientId, delivery) in await deliveries() {
+                join(delivery)
+                upsert(delivery.message)
+                items.removeAll { $0.message == nil && $0.id == clientId }
+            }
+            id = conversationId
+            waiting = await client.outbox.pending(conversationId: id)
+            guard id == conversationId else { return }
+        } while await !deliveries().isEmpty
         let known = Set(items.compactMap { $0.message?.clientId })
         items = items.filter { $0.message != nil }
             + waiting.filter { !known.contains($0.clientId) }.map(Self.item)
         if !items.isEmpty { failed = false }
     }
 
-    private func join(_ delivery: OutboxDelivery) async {
+    private func deliveries() async -> [(String, OutboxDelivery)] {
+        var delivered: [(String, OutboxDelivery)] = []
+        for item in items where item.message == nil {
+            if let delivery = await client.delivery(item.id) { delivered.append((item.id, delivery)) }
+        }
+        return delivered
+    }
+
+    private func join(_ delivery: OutboxDelivery) {
         let id = delivery.message.conversationId
         guard id != conversationId else { return }
         conversationId = id
@@ -256,13 +288,28 @@ final class ThreadModel {
         olderCursor = nil
         removed = false
         conversation = delivery.conversation
-        if conversation == nil { conversation = try? await client.conversation(id: id) }
+        guard conversation == nil else { return }
+        Task {
+            guard let joined = try? await client.conversation(id: id), conversationId == id else { return }
+            conversation = joined
+        }
     }
 
-    func restoreDraft() async -> String? {
+    func restoreDraft() async {
         let draft = await client.draft(conversationId)
+        withdrawDraft(draft.generation)
         outboxGeneration = draft.generation
-        return draft.text
+        guard let kept = draft.text, text.isEmpty else { return }
+        restored = kept
+        formerDraft = kept
+        text = kept
+        withdrawDraft(await client.outboxGeneration)
+    }
+
+    private func withdrawDraft(_ generation: Int) {
+        guard let draft = formerDraft, generation != outboxGeneration else { return }
+        formerDraft = nil
+        if text.contains(draft) { text = "" }
     }
 
     func keepDraft(_ text: String, now: Bool = false) {
@@ -338,7 +385,6 @@ final class ThreadModel {
 
 public struct YuvaThreadView: View {
     @State private var model: ThreadModel
-    @State private var text = ""
     @State private var uploads: [YuvaUpload] = []
     @State private var attachNotice: String?
     @State private var viewing: YuvaAttachment?
@@ -348,7 +394,6 @@ public struct YuvaThreadView: View {
     @State private var viewport: CGFloat = 0
     @State private var unseen = false
     @State private var sent = 0
-    @State private var restored: String?
 
     public init(client: YuvaClient, conversationId: String?) {
         self.init(client: client, conversationId: conversationId, helpArticleId: nil)
@@ -391,11 +436,7 @@ public struct YuvaThreadView: View {
         .updatePrompt(model.client, from: .screen)
         .task { await model.load() }
         .task { await model.listen() }
-        .task {
-            guard let draft = await model.restoreDraft(), text.isEmpty else { return }
-            restored = draft
-            text = draft
-        }
+        .task { await model.restoreDraft() }
         .onAppear {
             model.visible = true
             Task { await model.markRead() }
@@ -403,7 +444,7 @@ public struct YuvaThreadView: View {
         .onDisappear {
             model.visible = false
             model.stopTyping()
-            model.keepDraft(text, now: true)
+            model.keepDraft(model.text, now: true)
         }
     }
 
@@ -571,12 +612,12 @@ public struct YuvaThreadView: View {
     }
 
     private var canSend: Bool {
-        !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !uploads.isEmpty
+        !model.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !uploads.isEmpty
     }
 
     private func send() {
-        let message = (text: text, uploads: uploads)
-        text = ""
+        let message = (text: model.text, uploads: uploads)
+        model.text = ""
         uploads = []
         attachNotice = nil
         Task {
@@ -585,7 +626,7 @@ public struct YuvaThreadView: View {
                 return
             }
             attachNotice = notice
-            if text.isEmpty { text = message.text }
+            if model.text.isEmpty { model.text = message.text }
             if uploads.isEmpty { uploads = message.uploads }
         }
     }
@@ -634,13 +675,13 @@ public struct YuvaThreadView: View {
                     .accessibilityIdentifier("yuva.thread.attach")
                 }
                 HStack(alignment: .bottom, spacing: 4) {
-                    TextField(L.t("thread.placeholder"), text: $text, axis: .vertical)
+                    TextField(L.t("thread.placeholder"), text: $model.text, axis: .vertical)
                         .lineLimit(1...5)
                         .textFieldStyle(.plain)
                         .padding(.leading, 16).padding(.vertical, 11)
-                        .onChange(of: text) { _, value in
-                            guard value != restored else { return }
-                            restored = nil
+                        .onChange(of: model.text) { _, value in
+                            guard value != model.restored else { return }
+                            model.restored = nil
                             model.typing(value)
                             model.keepDraft(value)
                         }

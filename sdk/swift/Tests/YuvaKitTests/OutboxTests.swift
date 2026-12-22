@@ -193,6 +193,35 @@ private extension YuvaClient {
         #expect(server.accepted.last?.conversationId == "new1")
     }
 
+    @Test func aMessageDeliveredBeforeTheThreadLooksStaysInIt() async throws {
+        let client = client()
+        let model = ThreadModel(client: client, conversationId: nil)
+        let queued = try await client.enqueue(conversationId: nil, body: "one", attachments: [])
+        #expect(await until { await client.delivery(queued.clientId) != nil })
+
+        await model.syncOutbox(queued)
+        #expect(model.items.map(\.body) == ["one"])
+        #expect(model.items.map(\.state) == [.sent])
+        #expect(model.conversationId == "new1")
+
+        #expect(await model.send("two", uploads: []) == nil)
+        #expect(await until { self.server.accepted.count == 2 })
+        #expect(server.accepted.last?.conversationId == "new1")
+    }
+
+    @Test func aFirstMessageDeliveredAtOnceNeverLeavesTheThread() async throws {
+        let client = client()
+        for number in 0..<40 {
+            let model = ThreadModel(client: client, conversationId: nil)
+            let listening = Task { await model.listen() }
+            #expect(await model.send("\(number)", uploads: []) == nil)
+            #expect(model.items.map(\.body) == ["\(number)"])
+            #expect(await until { model.items.first?.state == .sent })
+            #expect(model.conversationId == server.accepted.last?.conversationId)
+            listening.cancel()
+        }
+    }
+
     @Test(arguments: ["start", "foreground", "reconnect", "thread"])
     func waitingMessagesAreSentWhen(_ moment: String) async throws {
         let client = client()
@@ -256,7 +285,8 @@ private extension YuvaClient {
         _ = try await pausedOffline(client)
         let model = ThreadModel(client: client, conversationId: nil)
         await client.outbox.setDraft(text: "half")
-        #expect(await model.restoreDraft() == "half")
+        await model.restoreDraft()
+        #expect(model.text == "half")
 
         await client.signOut()
         model.keepDraft("half typed", now: true)
@@ -291,6 +321,53 @@ private extension YuvaClient {
         #expect(server.accepted.first?.bearer == "t2")
     }
 
+    @Test func aSignedOutClientLeavesTheNextUsersMessages() async throws {
+        let former = client(Identity(token("u1")))
+        try await former.start()
+        await former.signOut()
+        let current = client(Identity(token("u2")))
+        try await current.start()
+        _ = try await pausedOffline(current, "from u2")
+
+        await former.flushOutbox()
+        try await Task.sleep(for: .milliseconds(200))
+
+        #expect(await current.outbox.pending().map(\.body) == ["from u2"])
+        #expect(server.accepted.isEmpty)
+        #expect(store.load().subject == "u2")
+    }
+
+    @Test(arguments: [false, true]) func anotherUsersDraftLeavesTheComposer(edited: Bool) async throws {
+        let former = client(Identity(token("u1")))
+        try await former.start()
+        await former.outbox.setDraft(text: "u1's secret")
+
+        let model = ThreadModel(client: client(Identity(token("u2"))), conversationId: nil)
+        await model.restoreDraft()
+        #expect(model.text == "u1's secret")
+        if edited { model.text += "!" }
+        server.setOffline(true)
+        await model.load()
+        #expect(model.text.isEmpty)
+        #expect(await model.client.outbox.draft() == nil)
+    }
+
+    @Test func aDraftClearedWhileTheThreadIsOpenLeavesTheComposer() async throws {
+        let identity = Identity(token("u1"))
+        let client = client(identity)
+        try await client.start()
+        await client.outbox.setDraft(conversationId: "c1", text: "half")
+        let model = ThreadModel(client: client, conversationId: "c1")
+        await model.restoreDraft()
+        let listening = Task { await model.listen() }
+        defer { listening.cancel() }
+        try await Task.sleep(for: .milliseconds(100))
+
+        identity.token = token("u2")
+        try await client.identify()
+        #expect(await until { model.text.isEmpty })
+    }
+
     @Test func anAnonymousUserWhoSignsInKeepsThem() async throws {
         let identity = Identity(nil)
         let client = client(identity)
@@ -317,6 +394,27 @@ private extension YuvaClient {
         #expect(await client.outbox.draft(conversationId: "c1") == nil)
         #expect(await client.outbox.pending(conversationId: "c2").count == 1)
         #expect(await client.outbox.draft(conversationId: "c2") == "draft")
+    }
+
+    @Test func aMergedConversationHandsItsOwnOver() async throws {
+        let client = client()
+        let photo = YuvaUpload(filename: "a.pdf", contentType: "application/pdf", data: Data("%PDF".utf8))
+        server.refuse(403, "contact_blocked")
+        server.refuse(429, "rate_limited", retryAfter: "600")
+        try await client.outbox.send(conversationId: "c2", body: "refused")
+        try await client.outbox.send(conversationId: "c2", body: "waiting", attachments: [photo])
+        #expect(await until { await client.isPaused("c2") })
+        await client.outbox.setDraft(conversationId: "c2", text: "draft")
+
+        _ = await client.handle(Data(#"{"type":"conversation.removed","data":{"id":"c2","merged_into_id":"c1"}}"#.utf8))
+        #expect(await client.outbox.pending(conversationId: "c2").isEmpty)
+        #expect(await client.outbox.draft(conversationId: "c2") == nil)
+        #expect(await client.outbox.draft(conversationId: "c1") == "draft")
+        #expect(await until { self.server.accepted.map(\.body) == ["waiting"] })
+        #expect(server.accepted.map(\.conversationId) == ["c1"])
+        #expect(server.requests.last { $0.path == "/client/v1/conversations/c1/messages" }?.raw.contains("%PDF") == true)
+        #expect(await until { await client.outbox.pending(conversationId: "c1").map(\.body) == ["refused"] })
+        #expect(await state(client, "c1") == [.failed])
     }
 
     @Test func changesAreEvents() async throws {
