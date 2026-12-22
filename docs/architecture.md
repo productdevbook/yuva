@@ -1230,8 +1230,10 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   `greeting_translations`, `reply_preview`, `reply_sound` and `pre_chat` changed),
   `list_proactive_messages`, `create_proactive_message`, `update_proactive_message` and `delete_proactive_message`
   (the operations of the same names),
-  `create_app_channel` (`CreateChannel` with kind `app`; platforms both and anonymous off unless given),
-  `update_app_channel` (`GetChannel`, then `UpdateChannel` with name, platforms and anonymous as given) and
+  `create_app_channel` (`CreateChannel` with kind `app`; platforms both, anonymous off and
+  `ask_email_offline` on unless given),
+  `update_app_channel` (`GetChannel`, then `UpdateChannel` with name, platforms, anonymous and
+  `ask_email_offline` as given) and
   `get_install_snippet` (`GetChannel`; the code for `html`, `react`, `nextjs`, `nuxt`, `vue`,
   `astro`, `shadcn`, the `docs-` variants and the `subscribe-` variants for `html`, `react`, `nuxt` and
   `shadcn` with `list_ids` (public lists of the channel's inbox), filled with `YUVA_PUBLIC_URL` and
@@ -2230,6 +2232,8 @@ inline thread inside a product's own panel.
   channel lists the platforms it ships on. Native apps send no `Origin`, so app keys are not tied to
   origins and skip the origin check (a browser on an origin no chat channel allows is still
   refused by CORS). App channels share the chat channels' settings table, with no origins.
+  `ask_email_offline` is a setting of both kinds, on by default; an app channel keeps it when an update leaves it
+  out. While it is off the app does not ask for an address and `PUT /client/v1/contact/email` is `403 forbidden`.
 - The host app gets an identity token from its own backend and opens Yuva's screens or drives its
   own UI from the client.
 - `GET /client/v1/unread` answers `{conversations}`: how many of the contact's conversations in the session's

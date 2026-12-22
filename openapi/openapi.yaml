@@ -38674,7 +38674,7 @@ components:
       description: |
         Settings of an `app` (mobile SDKs) channel. Native apps send no `Origin`, so the key is not
         tied to origins; anonymous use is off unless allowed.
-      required: [public_key, allow_anonymous, platforms, push, updates]
+      required: [public_key, allow_anonymous, ask_email_offline, platforms, push, updates]
       properties:
         public_key:
           type: string
@@ -38684,6 +38684,11 @@ components:
         allow_anonymous:
           type: boolean
           description: Users without an identity token may write.
+        ask_email_offline:
+          type: boolean
+          description: |
+            The app asks users without an identity token for an e-mail address when nobody is
+            available. While it is off, `PUT /client/v1/contact/email` answers `403 forbidden`.
         platforms:
           type: array
           description: The platforms the app ships on, for the panel.
@@ -38699,6 +38704,9 @@ components:
         allow_anonymous:
           type: boolean
           description: Defaults to false.
+        ask_email_offline:
+          type: boolean
+          description: Defaults to true; absent on an update keeps the stored value.
         platforms:
           type: array
           minItems: 1

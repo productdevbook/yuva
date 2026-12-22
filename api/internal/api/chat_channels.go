@@ -90,7 +90,7 @@ func setPreChat(out *store.SaveChatChannelParams, in oas.ChatPreChat) error {
 }
 
 func appChannelBody(c store.ChatChannel) *oas.AppChannel {
-	out := &oas.AppChannel{PublicKey: c.PublicKey, AllowAnonymous: c.AllowAnonymous, Platforms: make([]oas.AppPlatform, len(c.Platforms))}
+	out := &oas.AppChannel{PublicKey: c.PublicKey, AllowAnonymous: c.AllowAnonymous, AskEmailOffline: c.AskEmailOffline, Platforms: make([]oas.AppPlatform, len(c.Platforms))}
 	for i, p := range c.Platforms {
 		out.Platforms[i] = oas.AppPlatform(p)
 	}
@@ -104,7 +104,7 @@ func appChannelParams(workspaceID, channelID uuid.UUID, in *oas.AppChannelInput,
 		PreChatName: string(oas.PreChatOff), PreChatEmail: string(oas.PreChatOff), PreChatTiming: string(oas.PreChatBeforeFirstMessage),
 	}
 	if cur != nil {
-		out.PublicKey, out.AllowAnonymous = cur.PublicKey, cur.AllowAnonymous
+		out.PublicKey, out.AllowAnonymous, out.AskEmailOffline = cur.PublicKey, cur.AllowAnonymous, cur.AskEmailOffline
 		if len(cur.Platforms) > 0 {
 			out.Platforms = cur.Platforms
 		}
@@ -116,6 +116,9 @@ func appChannelParams(workspaceID, channelID uuid.UUID, in *oas.AppChannelInput,
 	}
 	if in.AllowAnonymous != nil {
 		out.AllowAnonymous = *in.AllowAnonymous
+	}
+	if in.AskEmailOffline != nil {
+		out.AskEmailOffline = *in.AskEmailOffline
 	}
 	if in.Platforms != nil {
 		if len(*in.Platforms) == 0 {

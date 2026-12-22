@@ -251,7 +251,7 @@ answers `insufficient_scope` with the scope to grant.
 | `assign`, `set_status`, `snooze`, `add_labels`, `remove_labels`, `move_conversation`, `bulk_update` | `conversations:write` |
 | `merge_contacts` (owners, admins, keys without an inbox limit) | `contacts:write` |
 | `list_channels`, `get_install_snippet` (code for `html`, `react`, `nextjs`, `nuxt`, `vue`, `astro`, `shadcn`, documentation sites with the `docs-` variants, and subscribe forms with `subscribe-html`, `subscribe-react`, `subscribe-nuxt` and `subscribe-shadcn`, which take `list_ids`) | `inboxes:read` |
-| `create_inbox`, `create_chat_channel`, `update_chat_channel`, `create_app_channel`, `update_app_channel` (owners and admins; the chat channel tools also take `greeting_translations`, `reply_preview`, `reply_sound` and `pre_chat`) | `inboxes:manage` |
+| `create_inbox`, `create_chat_channel`, `update_chat_channel`, `create_app_channel`, `update_app_channel` (owners and admins; the chat channel tools also take `greeting_translations`, `reply_preview`, `reply_sound` and `pre_chat`, the app channel tools `ask_email_offline`) | `inboxes:manage` |
 | `list_proactive_messages` ([Proactive messages](widget.md#proactive-messages)) | `inboxes:read` |
 | `create_proactive_message`, `update_proactive_message`, `delete_proactive_message` (owners and admins) | `inboxes:manage` |
 | `list_properties`, `analytics_overview`, `analytics_query` (also `dataset: support` and `insights`), `analytics_realtime`, `analytics_support_report`, `list_goals`, `funnel_report`, `get_analytics_snippet`, `add_annotation` | `analytics:read` |

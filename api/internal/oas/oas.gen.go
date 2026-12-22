@@ -11861,6 +11861,10 @@ type AppChannel struct {
 	// AllowAnonymous Users without an identity token may write.
 	AllowAnonymous bool `json:"allow_anonymous"`
 
+	// AskEmailOffline The app asks users without an identity token for an e-mail address when nobody is
+	// available. While it is off, `PUT /client/v1/contact/email` answers `403 forbidden`.
+	AskEmailOffline bool `json:"ask_email_offline"`
+
 	// Platforms The platforms the app ships on, for the panel.
 	Platforms []AppPlatform `json:"platforms"`
 
@@ -11886,6 +11890,9 @@ type AppChannel struct {
 type AppChannelInput struct {
 	// AllowAnonymous Defaults to false.
 	AllowAnonymous *bool `json:"allow_anonymous,omitempty"`
+
+	// AskEmailOffline Defaults to true; absent on an update keeps the stored value.
+	AskEmailOffline *bool `json:"ask_email_offline,omitempty"`
 
 	// Platforms Defaults to both.
 	Platforms *[]AppPlatform `json:"platforms,omitempty"`

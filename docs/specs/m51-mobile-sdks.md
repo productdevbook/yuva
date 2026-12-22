@@ -16,8 +16,8 @@ code and used as is.
    to app sessions, but the three reads answered `404` for an app key, so an app could not show what it was told
    existed. This reverses "Not in M21: the roadmap in the Swift and Kotlin SDKs" in `docs/architecture.md`, and
    "What's new screens in the Swift and Kotlin SDKs" in "Not in M22" is reversed too. Both notes say so.
-3. **[Change]** `ask_email_offline` becomes a setting of `app` channels. Reason: it is stored for them, always
-   `true`, and no API, MCP tool or panel control can turn it off. Harmless while no app screen asked; not once
+3. **[Exists]** `ask_email_offline` is a setting of `app` channels. Reason: it was stored for them, always
+   `true`, and no API, MCP tool or panel control could turn it off (the panel's switch is **[New]**). Harmless while no app screen asked; not once
    the SDKs ask.
 4. **[Exists]** The SDKs ask for an e-mail address only of anonymous users without a verified address. The widget
    also asks identified users who have none; in an app the host signed the user in and owns that address.
@@ -93,11 +93,11 @@ As built: `discussionChannel` in `api/internal/api/discussions_client.go` takes 
 - Identified users publish at once, so waiting posts are those of a contact marked as spam, or ones the same
   contact wrote elsewhere before (as a reader on a page).
 
-### App channel e-mail setting [Change]
+### App channel e-mail setting [Exists]
 
 - `AppChannel.ask_email_offline`: boolean, required.
 - `AppChannelInput.ask_email_offline`: boolean, optional; on create default `true`; on update absent keeps the
-  stored value (today every update rewrites it to `true`).
+  stored value (before, every update rewrote it to `true`).
 - MCP `create_app_channel` and `update_app_channel` take `ask_email_offline`
   ("ask signed-out users for an e-mail address when nobody is available").
 - The SDKs keep reading `ClientInbox.chat.ask_email_offline` **[Exists]**.
@@ -113,6 +113,10 @@ Who may change it **[Exists]**, as any channel setting:
 
 A channel of another workspace is `404 not_found`. `ask_email_offline` on a channel that is not `app` sits in
 `app` and is refused like any `app` block there. No audit entry, as for the chat channel's switch.
+
+As built: a key or token without `inboxes:manage` is `403 insufficient_scope`. The MCP tools also return
+`ask_email_offline` for app channels. While it is off, `PUT /client/v1/contact` refuses an `email` with the same
+`403` as `PUT /client/v1/contact/email`.
 
 ### Used as is [Exists]
 

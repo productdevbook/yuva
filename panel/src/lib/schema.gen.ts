@@ -24128,6 +24128,11 @@ export interface components {
             public_key: string;
             /** @description Users without an identity token may write. */
             allow_anonymous: boolean;
+            /**
+             * @description The app asks users without an identity token for an e-mail address when nobody is
+             *     available. While it is off, `PUT /client/v1/contact/email` answers `403 forbidden`.
+             */
+            ask_email_offline: boolean;
             /** @description The platforms the app ships on, for the panel. */
             platforms: components["schemas"]["AppPlatform"][];
             push: components["schemas"]["AppPush"];
@@ -24136,6 +24141,8 @@ export interface components {
         AppChannelInput: {
             /** @description Defaults to false. */
             allow_anonymous?: boolean;
+            /** @description Defaults to true; absent on an update keeps the stored value. */
+            ask_email_offline?: boolean;
             /** @description Defaults to both. */
             platforms?: components["schemas"]["AppPlatform"][];
             push?: components["schemas"]["AppPushInput"];
