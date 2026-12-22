@@ -950,7 +950,7 @@ Accept: every item of the milestone is closed with its acceptance shown on a run
 
 ## M55 — AI agent
 
-Status: planned. Design `docs/specs/m55-ai-agent.md`; items in `backlog.md`.
+Status: planned. Design `docs/specs/m55-ai-agent.md`; 29 items in `backlog.md`, GitHub milestone "M55 · AI agent".
 
 A built-in agent answers customers from the team's help center and documents, or writes drafts for members, and
 hands over to a person when it is unsure or asked. Every workspace connects its own Claude or OpenAI key and pays

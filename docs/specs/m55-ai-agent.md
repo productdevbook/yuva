@@ -832,7 +832,7 @@ settles D2, the 30,000 and 3,000 limits, and whether step C earns its cost.
 
 ## 14. Docs
 
-One item, M55-28, before the first release that carries `automatic`. New guide `docs/ai-agent.md` with `tr` and
+One item, Y-423, before the first release that carries `automatic`. New guide `docs/ai-agent.md` with `tr` and
 `de`: connect, knowledge, drafts, turning on, handover, cost with worked examples, privacy text, limits, what it
 does not do. In the same item, three languages each: `help-center.md`, `widget.md`, `mobile.md`, `headless.md` (next
 to "Bots may send", and when to build an own bot instead), `mcp.md`, `webhooks.md`, `automation.md`,
@@ -846,19 +846,19 @@ Each step ships by itself. Contract first inside each.
 
 | Step | Items | Contents | Usable result |
 |---|---|---|---|
-| S1 | M55-01 to M55-07 | `internal/ai`, stub, connection, meter and budget; index of public articles and typed texts; whole and search mode; the gate and masking; Try it | The team sees what the agent would answer from its own articles |
-| S2 | M55-08 to M55-10 | "Draft with AI"; `drafts` mode with the silent rules, runs, Why this answer, verdicts; deletion, redaction, merge | Every waiting question has a sourced draft; no customer sees AI |
-| S3 | M55-11 to M55-14 | Release test 12.3 as a command; saved questions in the panel; D2 and limits settled | Known quality in three languages |
-| S4 | M55-15 to M55-19 | First `handling` with `leaveHandling`, handover, summary, notifications and assignment; then `automatic` for chat, app and API channels: step C, fixed lines, SLA, continuity; widget label, button, consent, closed hours | The agent answers web visitors |
-| S5 | M55-20 | Swift and Kotlin: label, line, button, consent card | Apps show who answers and offer a person |
-| S6 | M55-21 to M55-23 | Files (DOCX, HTML, PDF); team-only articles once M53 has `visibility` | Teams without a help center |
-| S7 | M55-24 to M55-26 | Report, filters, rule trigger and condition, webhook, MCP | The team sees what to write next |
-| S8 | M55-27 | `automatic` for e-mail | The agent answers mail |
+| S1 | Y-396 to Y-402 | `internal/ai`, stub, connection, meter and budget; index of public articles and typed texts; whole and search mode; the gate and masking; Try it | The team sees what the agent would answer from its own articles |
+| S2 | Y-403 to Y-405 | "Draft with AI"; `drafts` mode with the silent rules, runs, Why this answer, verdicts; deletion, redaction, merge | Every waiting question has a sourced draft; no customer sees AI |
+| S3 | Y-406 to Y-409 | Release test 12.3 as a command; saved questions in the panel; D2 and limits settled | Known quality in three languages |
+| S4 | Y-410 to Y-414 | First `handling` with `leaveHandling`, handover, summary, notifications and assignment; then `automatic` for chat, app and API channels: step C, fixed lines, SLA, continuity; widget label, button, consent, closed hours | The agent answers web visitors |
+| S5 | Y-415 | Swift and Kotlin: label, line, button, consent card | Apps show who answers and offer a person |
+| S6 | Y-416 to Y-418 | Files (DOCX, HTML, PDF); team-only articles once M53 has `visibility` | Teams without a help center |
+| S7 | Y-419 to Y-421 | Report, filters, rule trigger and condition, webhook, MCP | The team sees what to write next |
+| S8 | Y-422 | `automatic` for e-mail | The agent answers mail |
 
 Order reasons: drafts teach the team and us what is wrong at no risk; the test comes before any customer; e-mail
 is last because its mistakes cannot be corrected in the same minute. S6 does not hold up S7. Contract, migrations, claim
-and handover, budget, redaction and leaks are reviewed in a fresh context before commit. The guide is M55-28 and
-M55-29 checks everything on a running server.
+and handover, budget, redaction and leaks are reviewed in a fresh context before commit. The guide is Y-423 and
+Y-424 checks everything on a running server.
 
 If M49, M50 or M53 land later than a step that names them, that step uses what exists (no closed days, no away
 time, public articles only) and the later one adds its part.
