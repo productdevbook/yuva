@@ -141,8 +141,9 @@ func (q *Queries) CreateOAuthCode(ctx context.Context, arg CreateOAuthCodeParams
 }
 
 const createOAuthRequest = `-- name: CreateOAuthRequest :exec
-INSERT INTO oauth_requests (id, client_id, redirect_uri, redirect_uri_sent, state, code_challenge, scopes, resource, created_at, expires_at)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+INSERT INTO oauth_requests (id, client_id, redirect_uri, redirect_uri_sent, state, code_challenge, scopes, resource, device_name, workspace_hint, created_at, expires_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,
+        $10, $11, $12)
 `
 
 type CreateOAuthRequestParams struct {
@@ -154,6 +155,8 @@ type CreateOAuthRequestParams struct {
 	CodeChallenge   string
 	Scopes          []string
 	Resource        string
+	DeviceName      *string
+	WorkspaceHint   *uuid.UUID
 	CreatedAt       time.Time
 	ExpiresAt       time.Time
 }
@@ -168,6 +171,8 @@ func (q *Queries) CreateOAuthRequest(ctx context.Context, arg CreateOAuthRequest
 		arg.CodeChallenge,
 		arg.Scopes,
 		arg.Resource,
+		arg.DeviceName,
+		arg.WorkspaceHint,
 		arg.CreatedAt,
 		arg.ExpiresAt,
 	)
@@ -304,7 +309,7 @@ func (q *Queries) DeleteOAuthToken(ctx context.Context, arg DeleteOAuthTokenPara
 
 const deleteUnusedOAuthClients = `-- name: DeleteUnusedOAuthClients :execrows
 DELETE FROM oauth_clients c
-WHERE c.created_at < $1::timestamptz
+WHERE c.created_at < $1::timestamptz AND c.kind <> 'builtin'
   AND NOT EXISTS (SELECT 1 FROM oauth_grants g WHERE g.client_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM oauth_requests r WHERE r.client_id = c.id)
 `
@@ -458,7 +463,7 @@ func (q *Queries) GetOAuthGrantClientName(ctx context.Context, arg GetOAuthGrant
 }
 
 const getOAuthRequest = `-- name: GetOAuthRequest :one
-SELECT r.id, r.redirect_uri, r.redirect_uri_sent, r.state, r.code_challenge, r.scopes, r.resource, r.created_at, r.expires_at,
+SELECT r.id, r.redirect_uri, r.redirect_uri_sent, r.state, r.code_challenge, r.scopes, r.resource, r.device_name, r.workspace_hint, r.created_at, r.expires_at,
        c.id AS client_ref, c.client_id AS client_key, c.name AS client_name, c.client_uri
 FROM oauth_requests r JOIN oauth_clients c ON c.id = r.client_id
 WHERE r.id = $1 AND r.expires_at > $2::timestamptz
@@ -477,6 +482,8 @@ type GetOAuthRequestRow struct {
 	CodeChallenge   string
 	Scopes          []string
 	Resource        string
+	DeviceName      *string
+	WorkspaceHint   *uuid.UUID
 	CreatedAt       time.Time
 	ExpiresAt       time.Time
 	ClientRef       uuid.UUID
@@ -496,6 +503,8 @@ func (q *Queries) GetOAuthRequest(ctx context.Context, arg GetOAuthRequestParams
 		&i.CodeChallenge,
 		&i.Scopes,
 		&i.Resource,
+		&i.DeviceName,
+		&i.WorkspaceHint,
 		&i.CreatedAt,
 		&i.ExpiresAt,
 		&i.ClientRef,
@@ -681,7 +690,7 @@ func (q *Queries) ListOAuthGrants(ctx context.Context, arg ListOAuthGrantsParams
 
 const lockOAuthCode = `-- name: LockOAuthCode :one
 SELECT oc.workspace_id, oc.id, oc.grant_id, oc.redirect_uri, oc.redirect_uri_sent, oc.code_challenge, oc.expires_at, oc.used_at,
-       g.scopes, g.resource, cl.client_id AS client_key
+       g.scopes, g.resource, g.member_id, cl.client_id AS client_key
 FROM oauth_codes oc
 JOIN oauth_grants g ON g.workspace_id = oc.workspace_id AND g.id = oc.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -700,6 +709,7 @@ type LockOAuthCodeRow struct {
 	UsedAt          *time.Time
 	Scopes          []string
 	Resource        string
+	MemberID        uuid.UUID
 	ClientKey       string
 }
 
@@ -717,13 +727,14 @@ func (q *Queries) LockOAuthCode(ctx context.Context, codeHash []byte) (LockOAuth
 		&i.UsedAt,
 		&i.Scopes,
 		&i.Resource,
+		&i.MemberID,
 		&i.ClientKey,
 	)
 	return i, err
 }
 
 const lockOAuthRefreshToken = `-- name: LockOAuthRefreshToken :one
-SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, g.scopes, g.resource, cl.client_id AS client_key
+SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, g.scopes, g.resource, g.member_id, cl.client_id AS client_key
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -739,6 +750,7 @@ type LockOAuthRefreshTokenRow struct {
 	UsedAt      *time.Time
 	Scopes      []string
 	Resource    string
+	MemberID    uuid.UUID
 	ClientKey   string
 }
 
@@ -753,6 +765,7 @@ func (q *Queries) LockOAuthRefreshToken(ctx context.Context, tokenHash []byte) (
 		&i.UsedAt,
 		&i.Scopes,
 		&i.Resource,
+		&i.MemberID,
 		&i.ClientKey,
 	)
 	return i, err

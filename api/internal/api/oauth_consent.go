@@ -28,12 +28,19 @@ func (s *Server) GetOAuthRequest(ctx context.Context, req oas.GetOAuthRequestReq
 		RedirectUri: r.RedirectUri, RedirectHost: redirectHost(r.RedirectUri), Resource: s.resourceKind(r.Resource),
 		Workspaces: make([]oas.OAuthWorkspaceChoice, 0, len(memberships)), ExpiresAt: r.ExpiresAt,
 	}
+	out.DeviceName = r.ClientName
+	if r.DeviceName != nil {
+		out.DeviceName = *r.DeviceName
+	}
 	if r.Scopes != nil {
 		out.RequestedScopes = &r.Scopes
 	}
 	for _, m := range memberships {
 		if p.ssoScope(&m.WorkspaceID) != nil {
 			continue
+		}
+		if r.WorkspaceHint != nil && *r.WorkspaceHint == m.WorkspaceID {
+			out.WorkspaceId = r.WorkspaceHint
 		}
 		inboxes, err := s.st.ListGrantableInboxes(ctx, store.ListGrantableInboxesParams{WorkspaceID: m.WorkspaceID, MemberID: m.MemberID})
 		if err != nil {
@@ -95,6 +102,16 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 		if err != nil {
 			return err
 		}
+		draftsOnly := b.DraftsOnly != nil && *b.DraftsOnly
+		if s.memberAppRefused(r.ClientKey) {
+			return errMemberAppsDisabled
+		}
+		if s.firstParty(r.ClientKey) && (draftsOnly || len(inboxIDs) > 0) {
+			return errMemberAppNarrowed
+		}
+		if builtinClient(r.ClientKey) {
+			scopes = memberAppScopeNames()
+		}
 		m, err := q.GetMemberByPerson(ctx, store.GetMemberByPersonParams{WorkspaceID: b.WorkspaceId, PersonID: p.personID})
 		if store.IsNotFound(err) {
 			return errNotAMember
@@ -130,7 +147,7 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 		}
 		g, err := q.UpsertOAuthGrant(ctx, store.UpsertOAuthGrantParams{
 			WorkspaceID: m.WorkspaceID, ID: newID(), MemberID: m.ID, ClientID: r.ClientRef, Scopes: scopes,
-			Resource: r.Resource, CreatedAt: now, SsoSettingsID: p.ssoSettings, DraftsOnly: b.DraftsOnly != nil && *b.DraftsOnly,
+			Resource: r.Resource, CreatedAt: now, SsoSettingsID: p.ssoSettings, DraftsOnly: draftsOnly,
 			InboxLimited: len(inboxIDs) > 0,
 		})
 		if err != nil {

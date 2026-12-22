@@ -237,9 +237,12 @@ type principal struct {
 	botsMaySend      bool
 	broadcastsByKeys bool
 	grantID          uuid.UUID
-	via              string
-	mcpOnly          bool
-	firstParty       bool
+	// client is the OAuth client's name of any grant; via repeats it on what an assistant writes and
+	// is empty for a member app, which writes as the member.
+	client     string
+	via        string
+	mcpOnly    bool
+	firstParty bool
 	// draftsOnly is set for a grant approved to write drafts only: it never delivers.
 	draftsOnly  bool
 	ssoSettings *uuid.UUID
@@ -266,6 +269,12 @@ func (p principal) scoped() bool { return p.isKey() || p.isGrant() }
 // and tokens of every OAuth client but the operator's member apps, whatever resource they name.
 func (p principal) deliversAsBot() bool {
 	return p.isKey() || p.mcpOnly || (p.isGrant() && !p.firstParty)
+}
+
+// memberApp reports a member app's token for the whole API: it acts as its member, like a session. A
+// grant narrowed before member apps refused that stays an assistant.
+func (p principal) memberApp() bool {
+	return p.isGrant() && p.firstParty && !p.mcpOnly && !p.draftsOnly && !p.limited
 }
 
 // present reports callers whose live connection counts the member as online for assignment: member
@@ -425,7 +434,7 @@ func (s *Server) authenticate(next oas.StrictHandlerFunc, operationID string) oa
 			switch {
 			case p.isKey():
 				callerType, callerID = callerAPIKey, p.keyID
-			case p.isGrant():
+			case p.isGrant() && !p.memberApp():
 				callerType, callerID = callerOAuthGrant, p.grantID
 			}
 			if replayed, err := s.claimIdempotency(ctx, w, r, p.workspaceID, callerType, callerID); err != nil || replayed {

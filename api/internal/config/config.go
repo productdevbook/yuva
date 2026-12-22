@@ -89,6 +89,10 @@ type Config struct {
 	// for the whole-API resource and deliver as the member whatever bots_may_send says.
 	OAuthFirstPartyClients []string
 
+	// MemberApps is false when the built-in clients of Yuva's own iOS and Android apps are refused
+	// (YUVA_MEMBER_APPS=off).
+	MemberApps bool
+
 	PanelAnalyticsKey string
 
 	// Broadcasts is on, approval or off (YUVA_BROADCASTS).
@@ -382,6 +386,9 @@ func Load(version string) (Config, error) {
 		return c, err
 	}
 	c.OAuthFirstPartyClients = strings.FieldsFunc(os.Getenv("YUVA_OAUTH_FIRST_PARTY_CLIENTS"), func(r rune) bool { return r == ',' || r == ' ' })
+	if c.MemberApps, err = switchEnv("YUVA_MEMBER_APPS", true); err != nil {
+		return c, err
+	}
 	if c.Panel, err = switchEnv("YUVA_PANEL", true); err != nil {
 		return c, err
 	}

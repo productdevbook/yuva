@@ -38,6 +38,22 @@ func (s *Server) TakeRate(ctx context.Context, key string, n, lim int, window ti
 	return got[0], wait[0]
 }
 
+// MemberSessionOperations names the operations closed to API keys: those a member app may call, and
+// those that need a member session.
+func MemberSessionOperations() (app, session []string) {
+	for op, kind := range operationAccess {
+		if kind != accessPerson && kind != accessMember {
+			continue
+		}
+		if _, ok := memberAppOperations[op]; ok {
+			app = append(app, op)
+		} else {
+			session = append(session, op)
+		}
+	}
+	return app, session
+}
+
 func (s *Server) RateKeyHash(key string) []byte { return s.limits.hash(key) }
 
 func (s *Server) AcquireQuerySlot(ctx context.Context, ws uuid.UUID) (func(), error) {

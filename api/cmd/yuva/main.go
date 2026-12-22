@@ -272,6 +272,7 @@ func serve(ctx context.Context, cfg config.Config, log *slog.Logger, args []stri
 			ClientIPHeader:     cfg.ClientIPHeader,
 			TrustedProxies:     cfg.TrustedProxies,
 			FirstPartyClients:  api.ClientList(cfg.OAuthFirstPartyClients),
+			MemberAppsOff:      !cfg.MemberApps,
 			Signup: api.SignupSettings{
 				Open:                cfg.SignupOpen,
 				WorkspacesPerPerson: cfg.SignupWorkspacesPerPerson,

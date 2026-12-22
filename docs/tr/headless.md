@@ -271,8 +271,7 @@ gönderir. Bunu yalnızca panelde oturum açmış bir sahip ya da yönetici değ
 
 Ayar yalnızca anahtarlar için değil, her asistan için geçerlidir: bağlı bir uygulamanın ([OAuth](mcp.md#oauth)
 istemcisi) token'ı, hangi kaynak için verilmiş olursa olsun, ayar açık değilse taslak olarak iletir. Yalnızca
-sunucunun kendi üye uygulamaları ayar ne derse desin üye olarak gönderir; operatör bunları
-[`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#sunucu) içinde listeler ve liste varsayılan olarak boştur.
+[üye uygulamaları](#üye-uygulamaları) ayar ne derse desin üye olarak gönderir.
 
 [Otomasyon kuralları](automation.md) müşterilere hazır yanıtla cevap verir. Bir hazır yanıtın `saved_by` alanı
 metnini en son kimin değiştirdiğini söyler. **Botlar gönderebilir** kapalıyken bir kural onu yalnızca bir sahip ya da
@@ -645,6 +644,25 @@ Gereken yetki olmadan yapılan çağrı `403 insufficient_scope` döner.
 | Eski izinler | Böyle bir istemcinin 0.1.0'dan önce `<YUVA_PUBLIC_URL>` için verilmiş izni `/v1` erişimini korur ama her asistan gibi, **Botlar gönderebilir** açık değilse taslak olarak iletir. |
 | `redirect_uri` | Yetkilendirme isteği bir tane taşıdıysa token isteği onu birebir yinelemelidir; yoksa `400 invalid_grant`. |
 | Varlık | Bir üye, yalnızca kendi oturumu ya da bir üye uygulaması üzerinden çevrimiçi sayılır (otomatik atama ve varlık için); API anahtarı ya da asistan üzerinden asla. |
+
+### Üye uygulamaları
+
+Üye uygulaması bir üye olarak giriş yapar ve onun adına çalışır: üyenin rolüyle ve gelen kutularıyla; yazdığı
+hiçbir şeyde `via` olmaz. Yuva'nın kendi iOS ve Android uygulamaları her sunucuda, hiçbir kurulum gerekmeden üye
+uygulamasıdır; [`YUVA_MEMBER_APPS=off`](configuration.md#sunucu) onları geri çevirir. Operatör başkalarını
+[`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#sunucu) içinde listeleyebilir.
+
+| Kural | Ayrıntı |
+|---|---|
+| Uygulamalar giriş yapabilir mi? | Uygulamalar açıkken ve panel sunulurken `GET /v1/version` yanıtında `member_apps` bulunur (`api`, sözleşme sürümü, ve `push`). |
+| Yerleşik istemciler | `yuva_client_ios` ve `yuva_client_android`, yönlendirme adresi `yuva://oauth/callback`. `scope` ne isterse istesin `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` ve `inboxes:read` alırlar. Listelenen bir istemci onayda seçilen yetkileri korur. |
+| `GET /oauth/authorize` | Ayrıca `device_name` (1 ile 100 karakter, onay sayfasında gösterilir) ve `workspace_id` (orada önceden seçilir; kişi üyesi değilse yok sayılır) alır. |
+| Sınırlama yok | `drafts_only` ya da `inbox_ids` içeren bir onay `400 validation_failed` ile reddedilir. |
+| Token yanıtı | Ayrıca `workspace_id` ve `member_id` taşır: token'ın `GET /v1/me` içinde hangi üyelik adına çalıştığı. Token yalnızca o çalışma alanında çalışır; `Yuva-Workspace` içinde başka bir alan `403 workspace_mismatch` döndürür. |
+| Anahtardan fazlası | Giriş yapan kişi (`GET` ve `PATCH /v1/me`, profil resimleri, çalışma alanı logoları), okundu ve okunmadı, sabitleme, yıldız, yazıyor bilgisi, zamanlanmış gönderimi iptal etme, bahsetmeler, bildirim akışı, bildirim ayarları ve imzalar, üyenin kendi adreslerini listeleme. Konuşma gösterenler `conversations:read` ister. |
+| Asla | Üyeler, davetler, API anahtarları, tek oturum açma, geçiş anahtarları, oturumlar, bağlı uygulamalar ve hesabı ya da çalışma alanını silme: `403 member_session_required`. |
+| Tek oturum açma | Tek oturum açma oturumundan onaylanan bir uygulama `GET /v1/me` içinde yalnızca o çalışma alanını görür ve kişinin her yerde geçerli bilgilerini değiştiremez (`403 sso_session_scope`). |
+| `Idempotency-Key` | İzne değil üyeye aittir; yeniden giriş yaptıktan sonraki bir deneme iki kez göndermez. |
 
 ### Giriş oturumları
 

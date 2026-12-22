@@ -84,6 +84,7 @@ export interface paths {
          * @description The version of the running server build and whether anyone may sign up (`signup`), so a
          *     sign-in page can offer "Create an account" or say that the server is invite only. While
          *     analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
+         *     `member_apps` tells Yuva's iOS and Android apps that they can sign in here.
          */
         get: operations["getVersion"];
         put?: never;
@@ -271,7 +272,8 @@ export interface paths {
         /**
          * The signed-in person
          * @description The person behind the session and the workspaces they belong to; for a session made through
-         *     single sign-on only the workspace that made it.
+         *     single sign-on, or a member app approved with one, only the workspace that made it. A member
+         *     app's token belongs to the membership its token response named (`member_id`).
          */
         get: operations["getMe"];
         put?: never;
@@ -691,7 +693,7 @@ export interface paths {
         };
         /**
          * Your notification settings
-         * @description The calling member's notification settings in the workspace. Member sessions only.
+         * @description The calling member's notification settings in the workspace. Member sessions and member apps only.
          */
         get: operations["getNotificationSettings"];
         put?: never;
@@ -702,7 +704,7 @@ export interface paths {
         /**
          * Change your notification settings
          * @description Each event sent replaces that event's channels; events not sent keep theirs. Member
-         *     sessions only.
+         *     sessions and member apps only.
          */
         patch: operations["updateNotificationSettings"];
         trace?: never;
@@ -718,13 +720,13 @@ export interface paths {
         /**
          * Override your notifications for one inbox
          * @description Replaces the member's override for the inbox: the events sent here win over the
-         *     workspace-wide settings in that inbox; the others follow them. Member sessions only.
+         *     workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
          */
         put: operations["setInboxNotifications"];
         post?: never;
         /**
          * Remove your override for one inbox
-         * @description The inbox follows the workspace-wide settings again. Member sessions only.
+         * @description The inbox follows the workspace-wide settings again. Member sessions and member apps only.
          */
         delete: operations["deleteInboxNotifications"];
         options?: never;
@@ -742,7 +744,7 @@ export interface paths {
         /**
          * Your signatures
          * @description The calling member's signature in every inbox they can see: their own, or the inbox's
-         *     default (`Inbox.signature`) when they have none, rendered for them. Member sessions only.
+         *     default (`Inbox.signature`) when they have none, rendered for them. Member sessions and member apps only.
          */
         get: operations["listMySignatures"];
         put?: never;
@@ -764,13 +766,13 @@ export interface paths {
         /**
          * Set your signature for one inbox
          * @description Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-         *     stored before keep the signature they were written with. Member sessions only.
+         *     stored before keep the signature they were written with. Member sessions and member apps only.
          */
         put: operations["setMySignature"];
         post?: never;
         /**
          * Remove your signature for one inbox
-         * @description The member signs with the inbox's default again. Member sessions only.
+         * @description The member signs with the inbox's default again. Member sessions and member apps only.
          */
         delete: operations["deleteMySignature"];
         options?: never;
@@ -789,7 +791,7 @@ export interface paths {
          * Your own e-mail addresses
          * @description The addresses the calling member added to send mail from, verified or waiting for their
          *     code, oldest first. A verified address lists in `usable_channel_ids` the e-mail channels of
-         *     inboxes the member can see that may send from it. Member sessions only.
+         *     inboxes the member can see that may send from it. Member sessions and member apps only.
          */
         get: operations["listMyAddresses"];
         put?: never;
@@ -880,7 +882,7 @@ export interface paths {
          *     of its text and its author), the conversation, and `seen`: whether the member has read the
          *     conversation up to the note (`POST /v1/conversations/{id}/read`, or writing in it). The
          *     page carries `unseen`, the number of unseen mentions over all pages, for a badge. Member
-         *     sessions only.
+         *     sessions and member apps only.
          *
          *     Realtime: a new mention arrives as `message.created` with `kind: note` and the member in
          *     `mentions`; `conversation.read` changes `seen`; `conversation.moved` and
@@ -909,7 +911,7 @@ export interface paths {
          * @description Marks every mention `GET /v1/me/mentions` would list as unseen for the calling member as
          *     seen, without opening the conversations. It records the mentions only: the read cursors
          *     and "marked unread" flags of the conversations stay as they are, so messages around a
-         *     mention stay unread. Nothing is sent over realtime. Member sessions only.
+         *     mention stay unread. Nothing is sent over realtime. Member sessions and member apps only.
          */
         post: operations["markMentionsSeen"];
         delete?: never;
@@ -934,7 +936,7 @@ export interface paths {
          *     Answers `404 not_found` when the note does not mention the member, was written by the
          *     member, or is in a conversation the member cannot see or in another workspace.
          *     Opening the conversation still marks its mentions seen through the read cursor. Member
-         *     sessions only.
+         *     sessions and member apps only.
          */
         post: operations["markMentionSeen"];
         delete?: never;
@@ -978,7 +980,7 @@ export interface paths {
          *     An item is read once the member reads its conversation past it (`POST
          *     /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
          *     Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
-         *     gets focus or a minute has passed. Member sessions only.
+         *     gets focus or a minute has passed. Member sessions and member apps only.
          */
         get: operations["listFeed"];
         put?: never;
@@ -1004,7 +1006,7 @@ export interface paths {
          *     conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
          *     Exactly one of the three. It changes the notifications only, not the conversations' read
          *     cursors. Ids of items that are not the member's, or already read, are ignored. Member
-         *     sessions only.
+         *     sessions and member apps only.
          */
         post: operations["markFeedRead"];
         delete?: never;
@@ -1032,7 +1034,7 @@ export interface paths {
          *
          *     When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
          *     job checks every minute. Ids of items that are not the member's are ignored. Member
-         *     sessions only.
+         *     sessions and member apps only.
          */
         post: operations["snoozeFeed"];
         delete?: never;
@@ -1057,7 +1059,7 @@ export interface paths {
          *     snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
          *     back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
          *     `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-         *     sessions only.
+         *     sessions and member apps only.
          */
         post: operations["markFeedDone"];
         delete?: never;
@@ -1078,7 +1080,7 @@ export interface paths {
          * @description The calling member's counts over the items `GET /v1/me/feed` would list without filters:
          *     unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
          *     items in `inbox` per event and per inbox (only events and inboxes with unread items are
-         *     listed). Member sessions only.
+         *     listed). Member sessions and member apps only.
          */
         get: operations["getFeedCounts"];
         put?: never;
@@ -5285,7 +5287,7 @@ export interface paths {
          *     event when it is absent. The cursor only moves forward; an older `message_id` leaves it
          *     where it is. When it moves, a `conversation.read` event reaches the member's other
          *     connections. Posting a message or note moves the author's cursor the same way. Member
-         *     sessions only.
+         *     sessions and member apps only.
          */
         post: operations["markConversationRead"];
         delete?: never;
@@ -5308,7 +5310,7 @@ export interface paths {
          * @description Marks the conversation unread for the calling member, wherever their read cursor is: it is
          *     `unread` in their lists until they read it again (`POST .../read`, or a message or note
          *     of their own). Others are not affected. A `conversation.read` event with `unread: true`
-         *     reaches the member's connections. Member sessions only.
+         *     reaches the member's connections. Member sessions and member apps only.
          */
         post: operations["markConversationUnread"];
         delete?: never;
@@ -5329,7 +5331,7 @@ export interface paths {
          * Pin a conversation
          * @description Pins the conversation to the top of the calling member's lists; nobody else sees it.
          *     Pinning a pinned conversation keeps its `pinned_at`. A `conversation.pin` event reaches the
-         *     member's connections. Member sessions only.
+         *     member's connections. Member sessions and member apps only.
          */
         put: operations["pinConversation"];
         post?: never;
@@ -5337,7 +5339,7 @@ export interface paths {
          * Unpin a conversation
          * @description Takes the calling member's pin away; unpinning a conversation that is not pinned changes
          *     nothing. A `conversation.pin` event reaches the member's connections when a pin was
-         *     removed. Member sessions only.
+         *     removed. Member sessions and member apps only.
          */
         delete: operations["unpinConversation"];
         options?: never;
@@ -5390,14 +5392,14 @@ export interface paths {
          * @description Stars the conversation for the calling member; nobody else sees it. Starring a starred
          *     conversation changes nothing. The member's own connections get a `conversation.updated`
          *     event with `starred` when it changes; nobody else does, and no webhook is sent. Member
-         *     sessions only (`403 member_session_required` for API keys and OAuth tokens).
+         *     sessions and member apps only (`403 member_session_required` for API keys and OAuth tokens).
          */
         put: operations["starConversation"];
         post?: never;
         /**
          * Remove a star
          * @description Takes the calling member's star away; unstarring a conversation that is not starred
-         *     changes nothing. Events as for starring. Member sessions only.
+         *     changes nothing. Events as for starring. Member sessions and member apps only.
          */
         delete: operations["unstarConversation"];
         options?: never;
@@ -5508,7 +5510,7 @@ export interface paths {
          *     `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
          *     (not a note), at most every few seconds; clients stop showing the indicator after about
          *     6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-         *     sessions only.
+         *     sessions and member apps only.
          */
         post: operations["setMemberTyping"];
         delete?: never;
@@ -5749,7 +5751,7 @@ export interface paths {
          *     scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
          *     another member's draft answers `404`.
          *
-         *     Member sessions only.
+         *     Member sessions and member apps only.
          */
         delete: operations["unscheduleMessage"];
         options?: never;
@@ -9854,7 +9856,8 @@ export interface paths {
          *     can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
          *     `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
          *     grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
-         *     unknown id, `404 not_found`.
+         *     unknown id, `404 not_found`. A built-in client is offered its fixed scopes, whatever it asked
+         *     for.
          */
         get: operations["getOAuthRequest"];
         put?: never;
@@ -9884,7 +9887,9 @@ export interface paths {
          *     sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
          *     (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
          *     offered in that workspace, or a scope a limited grant cannot hold, is refused
-         *     (`400 validation_failed`).
+         *     (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+         *     A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+         *     `403 member_apps_disabled` while member apps are turned off.
          */
         post: operations["approveOAuthRequest"];
         delete?: never;
@@ -14827,8 +14832,10 @@ export interface paths {
          *     not exactly match one of the client's is answered here with `400` and a plain text
          *     explanation; every other error goes back to the redirect URI as `error`,
          *     `error_description`, `state` and `iss` (`unsupported_response_type`, `invalid_request` for a
-         *     missing or non-`S256` PKCE challenge, `invalid_scope`, `invalid_target` for a missing or
-         *     unknown `resource`).
+         *     missing or non-`S256` PKCE challenge, a wrong `device_name` or a malformed `workspace_id`,
+         *     `invalid_scope`, `invalid_target` for a missing or unknown `resource`). For a built-in client
+         *     `scope` is ignored, and with member apps turned off it is answered here with
+         *     `invalid_client: member apps are turned off on this server`.
          */
         get: operations["oauthAuthorize"];
         put?: never;
@@ -14854,7 +14861,8 @@ export interface paths {
          *     optionally `resource`, which must match the authorization) and `refresh_token` (with
          *     `refresh_token` and `client_id`). Every refresh returns a new refresh token; the old one is
          *     spent, and presenting a spent one revokes the grant (`invalid_grant`). A code used twice
-         *     also revokes the grant. Answers carry `Cache-Control: no-store`.
+         *     also revokes the grant. A built-in client is answered `invalid_client` while member apps are
+         *     turned off. Answers carry `Cache-Control: no-store`.
          */
         post: operations["oauthToken"];
         delete?: never;
@@ -31378,11 +31386,21 @@ export interface components {
             /** Format: uuid */
             id: string;
             client: components["schemas"]["OAuthClient"];
-            /** @description The client is one of the server's own member apps, which the operator lists; every other client is an assistant or integration. */
+            /** @description The client is a member app: one of Yuva's own apps (built in) or one the operator lists. It signs in as the person and takes neither `drafts_only` nor `inbox_ids`. Every other client is an assistant or integration. */
             first_party: boolean;
             redirect_uri: string;
             /** @description Where the browser goes after approval; the host, or the scheme of a native app's private-use URI. */
             redirect_host: string;
+            /**
+             * @description The device named by the authorization request, or the client's name.
+             * @example Ayşe's iPhone
+             */
+            device_name: string;
+            /**
+             * Format: uuid
+             * @description The workspace to preselect, named by the authorization request; absent when it is none of `workspaces`.
+             */
+            workspace_id?: string;
             resource: components["schemas"]["OAuthResource"];
             /** @description The scopes the client asked for; absent when it asked for none. */
             requested_scopes?: string[];
@@ -31515,6 +31533,16 @@ export interface components {
             refresh_token: string;
             /** @description The granted scopes, space-separated. */
             scope: string;
+            /**
+             * Format: uuid
+             * @description The grant's workspace. Member apps only.
+             */
+            workspace_id?: string;
+            /**
+             * Format: uuid
+             * @description The membership in `GET /v1/me` the tokens act as. Member apps only.
+             */
+            member_id?: string;
         };
         /** @description An OAuth error answer (RFC 6749 section 5.2, RFC 7591 section 3.2.2). */
         OAuthError: {
@@ -31543,6 +31571,15 @@ export interface components {
             locale_cookie_domain?: string;
             /** @description Present only while analytics is on. */
             analytics_scripts?: components["schemas"]["AnalyticsScripts"];
+            /** @description Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`. */
+            member_apps?: components["schemas"]["MemberAppsSupport"];
+        };
+        /** @description What this server offers Yuva's own iOS and Android apps. */
+        MemberAppsSupport: {
+            /** @description The version of the member app contract, 1. */
+            api: number;
+            /** @description Whether the server sends push notifications to the apps. */
+            push: boolean;
         };
         /**
          * @description Where this build serves the analytics scripts under their content hash, cached for a
@@ -54945,6 +54982,10 @@ export interface operations {
                 scope?: string;
                 /** @description `<public URL>/mcp` or `<public URL>` (RFC 8707). */
                 resource: string;
+                /** @description The device the person signs in on, shown on the consent page; the client's name when absent. */
+                device_name?: string;
+                /** @description The workspace to preselect on the consent page; ignored when the person is not a member of it. */
+                workspace_id?: string;
             };
             header?: never;
             path?: never;

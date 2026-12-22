@@ -129,7 +129,7 @@ type TrashEmptyArgs struct {
 func (TrashEmptyArgs) Kind() string { return "trash_empty" }
 
 func (a TrashEmptyArgs) asked() principal {
-	return principal{workspaceID: a.WorkspaceID, memberID: a.MemberID, keyID: a.KeyID, grantID: a.GrantID, via: a.Via}
+	return principal{workspaceID: a.WorkspaceID, memberID: a.MemberID, keyID: a.KeyID, grantID: a.GrantID, client: a.Via, via: a.Via}
 }
 
 func (a TrashEmptyArgs) caller(ctx context.Context, s *Server) (principal, bool, error) {
@@ -215,7 +215,7 @@ func (s *Server) EmptyTrash(ctx context.Context, req oas.EmptyTrashRequestObject
 		}
 		events.job(TrashEmptyArgs{
 			WorkspaceID: p.workspaceID, EmptyID: id, MemberID: p.memberID, KeyID: p.keyID, GrantID: p.grantID,
-			SSO: p.ssoSettings, Via: p.via, MCPOnly: p.mcpOnly,
+			SSO: p.ssoSettings, Via: p.client, MCPOnly: p.mcpOnly,
 		}, nil)
 		return nil
 	})

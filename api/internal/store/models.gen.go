@@ -2365,6 +2365,8 @@ type OauthRequest struct {
 	CreatedAt       time.Time
 	ExpiresAt       time.Time
 	RedirectUriSent bool
+	DeviceName      *string
+	WorkspaceHint   *uuid.UUID
 }
 
 type OauthToken struct {

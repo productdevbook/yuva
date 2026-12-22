@@ -1115,7 +1115,7 @@ with the server URL as a variable and the stdio bridge as a package.
 ### OAuth and MCP
 
 **Authorization server.** Yuva is its own OAuth 2.1 authorization server, for MCP clients and for
-the native member apps planned in M10. Authorization code with PKCE (`S256` only), no implicit or password grant.
+Yuva's native member apps (M54, `docs/specs/m54-member-apps.md`). Authorization code with PKCE (`S256` only), no implicit or password grant.
 Client metadata must list `authorization_code` among its `grant_types`; other types it lists are
 ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yuva offers.
 - Metadata: `/.well-known/oauth-authorization-server` (RFC 8414) and
@@ -1148,9 +1148,9 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   access token only itself.
 - Resource indicators (RFC 8707) are required. `<YUVA_PUBLIC_URL>/mcp` gives a token for `/mcp`
   only; `<YUVA_PUBLIC_URL>` gives one for `/v1`, `/v1/realtime` and `/mcp`, and only to the
-  server's own member apps: the client ids (for the apps, their Client ID Metadata Document URLs)
-  listed in `YUVA_OAUTH_FIRST_PARTY_CLIENTS` (comma- or space-separated, matched exactly, empty by
-  default) (#186). Any other client asking for it gets `error=invalid_target` on the redirect, never
+  member apps: the built-in clients (below) and the client ids listed in
+  `YUVA_OAUTH_FIRST_PARTY_CLIENTS` (comma- or space-separated, matched exactly, empty by default)
+  (#186). Any other client asking for it gets `error=invalid_target` on the redirect, never
   a silent downgrade to `/mcp`. A trailing `/` is ignored. A `/mcp`-only token on `/v1` gets `401 token_wrong_resource`; an expired
   one `401 token_expired`.
   Accepting a `/v1` token at `/mcp` is intentional: MCP acts as the member with the same scopes.
@@ -1158,10 +1158,26 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   allow, narrowed by the granted scopes, never more. A member who leaves or is removed loses every
   grant. Management scopes a member's role cannot use are not offered on the consent page: agents
   are not offered `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage`,
-  `workspace:manage` and `migrations:manage`, and nobody `feedback:write` (API keys only). A token may call exactly the
-  operations an API key may; the rest (read state, typing, notification settings, `/v1/me`,
-  members, keys, Connected apps, the consent endpoints) need a member session, and a token never
-  changes `bots_may_send`.
+  `workspace:manage` and `migrations:manage`, and nobody `feedback:write` (API keys only). An assistant's token may
+  call exactly the operations an API key may; the rest (read state, typing, notification settings, `/v1/me`,
+  members, keys, Connected apps, the consent endpoints) need a member session or, for some, a member app's token
+  (next), and a token never changes `bots_may_send`.
+- **Member apps (#364).** `yuva_client_ios` and `yuva_client_android` are built-in clients
+  (`oauth_clients.kind = 'builtin'`, migration 00208, redirect `yuva://oauth/callback`), so a server needs no
+  setup and the cleanup of unused clients keeps them. `YUVA_MEMBER_APPS=off` refuses them at authorize, approval
+  and the token endpoint and answers their tokens `403 member_apps_disabled`; a refused refresh token is not
+  spent. They are granted `memberAppScopes` whatever they ask, none of them a manager scope: a phone's token
+  never holds configuration rights. A listed client keeps the scopes chosen at consent. A `<YUVA_PUBLIC_URL>`
+  token of either acts as the member like a session (`principal.memberApp`): it also calls
+  `memberAppOperations` (the person, read state, pin, star, typing, unscheduling, mentions, the feed, notification settings,
+  signatures, the list of own addresses), those that show conversations with `conversations:read`, and its
+  `Idempotency-Key`s are claimed as the member. Credentials, members, invites, SSO, sessions, consent and
+  deleting the account or workspace stay with sessions. It carries the grant's single sign-on settings, so a
+  grant approved from such a session is held to its workspace as the session is. Approving a member app with
+  `drafts_only` or `inbox_ids` is `400`; a grant narrowed before that stays an assistant. `device_name` and
+  `workspace_id` on `/oauth/authorize` are kept on the request for the consent page. The token response names
+  `workspace_id` and `member_id`, and `GET /v1/version` has `member_apps` while the apps are on and the panel is
+  served.
 - A grant is one member, one workspace and one client; approving the same client again in that
   workspace replaces the grant's scopes and resource, and its live tokens follow. The 600 requests a
   minute are counted per grant (its tokens rotate hourly), in the process like the other rate
@@ -1174,8 +1190,9 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
 
 **Writes through a client.** Everything a token writes records the client: messages, notes,
 drafts and conversation events get `via` (the client name at the time), and the timeline shows
-"Ayşe via Claude Code". `via` is on the message's `author`, and a draft sent with a token also gets
-it on `sent_by`. Delivery from every OAuth token follows `bots_may_send` like an API key (off, an
+"Ayşe via Claude Code". A member app writes no `via`, its replies are the member's own; the audit log and
+the consent proof of a subscription still name it. `via` is on the message's `author`, and a draft sent
+with a token also gets it on `sent_by`. Delivery from every OAuth token follows `bots_may_send` like an API key (off, an
 outgoing message must be a draft), except a `<YUVA_PUBLIC_URL>` token of a first-party client,
 which sends as the member (`deliversAsBot`: an API key, a `/mcp`-only token, or a grant whose client
 is not first-party). This covers every sending path (REST sends and draft sends, forwards, linked

@@ -36,7 +36,7 @@ info:
 
     Every authenticated `POST` on `/v1` and `/client/v1` accepts an `Idempotency-Key` header (1 to
     255 printable ASCII characters). The key is remembered for 24 hours per caller (API key,
-    member or contact) with the method, path, a SHA-256 of the body and the response. The same key
+    member or contact; a member app counts as its member) with the method, path, a SHA-256 of the body and the response. The same key
     with the same request returns the stored response with `Idempotent-Replayed: true`; with a
     different request it is refused with `409 idempotency_key_reused`, and while the first request
     is still running with `409 idempotency_key_in_use`. `5xx` answers are not stored, so the request
@@ -700,6 +700,14 @@ tags:
       rotated refresh token revokes the grant. A member who leaves or is removed loses every grant.
       Messages, notes, drafts and conversation events written with a token name the client in
       `via` on their author.
+
+      Member apps are the exception: Yuva's own apps, the built-in clients `yuva_client_ios` and
+      `yuva_client_android` with the redirect URI `yuva://oauth/callback` (on unless the server has
+      `YUVA_MEMBER_APPS=off`), and the clients the operator lists. Only they may ask for
+      `<public URL>`. Such a token acts as its member like a session: what it writes has no `via`,
+      and it may also call the operations that say "member apps". A built-in client is always
+      granted `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`,
+      `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` and `inboxes:read`.
 paths:
   /healthz:
     get:
@@ -778,6 +786,7 @@ paths:
         The version of the running server build and whether anyone may sign up (`signup`), so a
         sign-in page can offer "Create an account" or say that the server is invite only. While
         analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
+        `member_apps` tells Yuva's iOS and Android apps that they can sign in here.
       tags: [system]
       security: []
       responses:
@@ -970,10 +979,12 @@ paths:
       summary: The signed-in person
       description: |
         The person behind the session and the workspaces they belong to; for a session made through
-        single sign-on only the workspace that made it.
+        single sign-on, or a member app approved with one, only the workspace that made it. A member
+        app's token belongs to the membership its token response named (`member_id`).
       tags: [me]
       security:
         - session: []
+        - oauthToken: []
       responses:
         "200":
           description: The person and their memberships.
@@ -1004,6 +1015,7 @@ paths:
       tags: [me]
       security:
         - session: []
+        - oauthToken: []
       requestBody:
         required: true
         content:
@@ -1079,6 +1091,7 @@ paths:
       tags: [me]
       security:
         - session: []
+        - oauthToken: []
       requestBody:
         required: true
         content:
@@ -1111,6 +1124,7 @@ paths:
       tags: [me]
       security:
         - session: []
+        - oauthToken: []
       responses:
         "204":
           description: Removed.
@@ -1130,6 +1144,7 @@ paths:
       tags: [me]
       security:
         - session: []
+        - oauthToken: []
       parameters:
         - name: personId
           in: path
@@ -1567,7 +1582,7 @@ paths:
     get:
       operationId: getNotificationSettings
       summary: Your notification settings
-      description: The calling member's notification settings in the workspace. Member sessions only.
+      description: The calling member's notification settings in the workspace. Member sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -1587,7 +1602,7 @@ paths:
       summary: Change your notification settings
       description: |
         Each event sent replaces that event's channels; events not sent keep theirs. Member
-        sessions only.
+        sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -1616,7 +1631,7 @@ paths:
       summary: Override your notifications for one inbox
       description: |
         Replaces the member's override for the inbox: the events sent here win over the
-        workspace-wide settings in that inbox; the others follow them. Member sessions only.
+        workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -1645,7 +1660,7 @@ paths:
     delete:
       operationId: deleteInboxNotifications
       summary: Remove your override for one inbox
-      description: The inbox follows the workspace-wide settings again. Member sessions only.
+      description: The inbox follows the workspace-wide settings again. Member sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -1665,7 +1680,7 @@ paths:
       summary: Your signatures
       description: |
         The calling member's signature in every inbox they can see: their own, or the inbox's
-        default (`Inbox.signature`) when they have none, rendered for them. Member sessions only.
+        default (`Inbox.signature`) when they have none, rendered for them. Member sessions and member apps only.
       tags: [me]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -1686,7 +1701,7 @@ paths:
       summary: Set your signature for one inbox
       description: |
         Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-        stored before keep the signature they were written with. Member sessions only.
+        stored before keep the signature they were written with. Member sessions and member apps only.
       tags: [me]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -1715,7 +1730,7 @@ paths:
     delete:
       operationId: deleteMySignature
       summary: Remove your signature for one inbox
-      description: The member signs with the inbox's default again. Member sessions only.
+      description: The member signs with the inbox's default again. Member sessions and member apps only.
       tags: [me]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -1736,7 +1751,7 @@ paths:
       description: |
         The addresses the calling member added to send mail from, verified or waiting for their
         code, oldest first. A verified address lists in `usable_channel_ids` the e-mail channels of
-        inboxes the member can see that may send from it. Member sessions only.
+        inboxes the member can see that may send from it. Member sessions and member apps only.
       tags: [me]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -1866,7 +1881,7 @@ paths:
         of its text and its author), the conversation, and `seen`: whether the member has read the
         conversation up to the note (`POST /v1/conversations/{id}/read`, or writing in it). The
         page carries `unseen`, the number of unseen mentions over all pages, for a badge. Member
-        sessions only.
+        sessions and member apps only.
 
         Realtime: a new mention arrives as `message.created` with `kind: note` and the member in
         `mentions`; `conversation.read` changes `seen`; `conversation.moved` and
@@ -1897,7 +1912,7 @@ paths:
         Marks every mention `GET /v1/me/mentions` would list as unseen for the calling member as
         seen, without opening the conversations. It records the mentions only: the read cursors
         and "marked unread" flags of the conversations stay as they are, so messages around a
-        mention stay unread. Nothing is sent over realtime. Member sessions only.
+        mention stay unread. Nothing is sent over realtime. Member sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
@@ -1923,7 +1938,7 @@ paths:
         Answers `404 not_found` when the note does not mention the member, was written by the
         member, or is in a conversation the member cannot see or in another workspace.
         Opening the conversation still marks its mentions seen through the read cursor. Member
-        sessions only.
+        sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
@@ -1978,7 +1993,7 @@ paths:
         An item is read once the member reads its conversation past it (`POST
         /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
         Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
-        gets focus or a minute has passed. Member sessions only.
+        gets focus or a minute has passed. Member sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -2032,7 +2047,7 @@ paths:
         conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
         Exactly one of the three. It changes the notifications only, not the conversations' read
         cursors. Ids of items that are not the member's, or already read, are ignored. Member
-        sessions only.
+        sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
@@ -2069,7 +2084,7 @@ paths:
 
         When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
         job checks every minute. Ids of items that are not the member's are ignored. Member
-        sessions only.
+        sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
@@ -2103,7 +2118,7 @@ paths:
         snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
         back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
         `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-        sessions only.
+        sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
@@ -2135,7 +2150,7 @@ paths:
         The calling member's counts over the items `GET /v1/me/feed` would list without filters:
         unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
         items in `inbox` per event and per inbox (only events and inboxes with unread items are
-        listed). Member sessions only.
+        listed). Member sessions and member apps only.
       tags: [notifications]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -2514,6 +2529,7 @@ paths:
       tags: [workspace]
       security:
         - session: []
+        - oauthToken: []
       parameters:
         - name: workspaceId
           in: path
@@ -8974,7 +8990,7 @@ paths:
         event when it is absent. The cursor only moves forward; an older `message_id` leaves it
         where it is. When it moves, a `conversation.read` event reaches the member's other
         connections. Posting a message or note moves the author's cursor the same way. Member
-        sessions only.
+        sessions and member apps only.
       tags: [conversations]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
@@ -9009,7 +9025,7 @@ paths:
         Marks the conversation unread for the calling member, wherever their read cursor is: it is
         `unread` in their lists until they read it again (`POST .../read`, or a message or note
         of their own). Others are not affected. A `conversation.read` event with `unread: true`
-        reaches the member's connections. Member sessions only.
+        reaches the member's connections. Member sessions and member apps only.
       tags: [conversations]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
@@ -9035,7 +9051,7 @@ paths:
       description: |
         Pins the conversation to the top of the calling member's lists; nobody else sees it.
         Pinning a pinned conversation keeps its `pinned_at`. A `conversation.pin` event reaches the
-        member's connections. Member sessions only.
+        member's connections. Member sessions and member apps only.
       tags: [conversations]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -9059,7 +9075,7 @@ paths:
       description: |
         Takes the calling member's pin away; unpinning a conversation that is not pinned changes
         nothing. A `conversation.pin` event reaches the member's connections when a pin was
-        removed. Member sessions only.
+        removed. Member sessions and member apps only.
       tags: [conversations]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -9130,7 +9146,7 @@ paths:
         Stars the conversation for the calling member; nobody else sees it. Starring a starred
         conversation changes nothing. The member's own connections get a `conversation.updated`
         event with `starred` when it changes; nobody else does, and no webhook is sent. Member
-        sessions only (`403 member_session_required` for API keys and OAuth tokens).
+        sessions and member apps only (`403 member_session_required` for API keys and OAuth tokens).
       tags: [conversations]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -9149,7 +9165,7 @@ paths:
       summary: Remove a star
       description: |
         Takes the calling member's star away; unstarring a conversation that is not starred
-        changes nothing. Events as for starring. Member sessions only.
+        changes nothing. Events as for starring. Member sessions and member apps only.
       tags: [conversations]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -9305,7 +9321,7 @@ paths:
         `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
         (not a note), at most every few seconds; clients stop showing the indicator after about
         6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-        sessions only.
+        sessions and member apps only.
       tags: [conversations]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
@@ -9670,7 +9686,7 @@ paths:
         scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
         another member's draft answers `404`.
 
-        Member sessions only.
+        Member sessions and member apps only.
       tags: [messages]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -16238,7 +16254,8 @@ paths:
         can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
         `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
         grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
-        unknown id, `404 not_found`.
+        unknown id, `404 not_found`. A built-in client is offered its fixed scopes, whatever it asked
+        for.
       tags: [oauth]
       security:
         - session: []
@@ -16270,7 +16287,9 @@ paths:
         sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
         (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
         offered in that workspace, or a scope a limited grant cannot hold, is refused
-        (`400 validation_failed`).
+        (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+        A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+        `403 member_apps_disabled` while member apps are turned off.
       tags: [oauth]
       security:
         - session: []
@@ -24403,8 +24422,10 @@ paths:
         not exactly match one of the client's is answered here with `400` and a plain text
         explanation; every other error goes back to the redirect URI as `error`,
         `error_description`, `state` and `iss` (`unsupported_response_type`, `invalid_request` for a
-        missing or non-`S256` PKCE challenge, `invalid_scope`, `invalid_target` for a missing or
-        unknown `resource`).
+        missing or non-`S256` PKCE challenge, a wrong `device_name` or a malformed `workspace_id`,
+        `invalid_scope`, `invalid_target` for a missing or unknown `resource`). For a built-in client
+        `scope` is ignored, and with member apps turned off it is answered here with
+        `invalid_client: member apps are turned off on this server`.
       tags: [oauth]
       security: []
       parameters:
@@ -24428,6 +24449,16 @@ paths:
           required: true
           description: "`<public URL>/mcp` or `<public URL>` (RFC 8707)."
           schema: {type: string}
+        - name: device_name
+          in: query
+          required: false
+          description: The device the person signs in on, shown on the consent page; the client's name when absent.
+          schema: {type: string, minLength: 1, maxLength: 100}
+        - name: workspace_id
+          in: query
+          required: false
+          description: The workspace to preselect on the consent page; ignored when the person is not a member of it.
+          schema: {type: string, format: uuid}
       responses:
         "302":
           description: To the consent page, or back to the client with an error.
@@ -24446,7 +24477,8 @@ paths:
         optionally `resource`, which must match the authorization) and `refresh_token` (with
         `refresh_token` and `client_id`). Every refresh returns a new refresh token; the old one is
         spent, and presenting a spent one revokes the grant (`invalid_grant`). A code used twice
-        also revokes the grant. Answers carry `Cache-Control: no-store`.
+        also revokes the grant. A built-in client is answered `invalid_client` while member apps are
+        turned off. Answers carry `Cache-Control: no-store`.
       tags: [oauth]
       security: []
       requestBody:
@@ -25503,7 +25535,9 @@ components:
         `401 token_wrong_resource`, and a revoked or unknown one with `401 unauthenticated`, as is
         a token of a grant approved with a session made through another workspace's single
         sign-on. Each token is limited to 600 requests a minute (`429 rate_limited` with
-        `Retry-After`).
+        `Retry-After`). A member app's token also reaches the operations that say "member apps" and
+        `/v1/me`; one of a built-in client is refused with `403 member_apps_disabled` while the
+        server has member apps turned off.
     contactSession:
       type: http
       scheme: bearer
@@ -49439,7 +49473,7 @@ components:
           description: The person's own personal mailbox.
     OAuthRequest:
       type: object
-      required: [id, client, first_party, redirect_uri, redirect_host, resource, workspaces, expires_at]
+      required: [id, client, first_party, redirect_uri, redirect_host, device_name, resource, workspaces, expires_at]
       properties:
         id:
           type: string
@@ -49448,12 +49482,22 @@ components:
           $ref: "#/components/schemas/OAuthClient"
         first_party:
           type: boolean
-          description: The client is one of the server's own member apps, which the operator lists; every other client is an assistant or integration.
+          description: >-
+            The client is a member app: one of Yuva's own apps (built in) or one the operator lists. It signs in as the
+            person and takes neither `drafts_only` nor `inbox_ids`. Every other client is an assistant or integration.
         redirect_uri:
           type: string
         redirect_host:
           type: string
           description: Where the browser goes after approval; the host, or the scheme of a native app's private-use URI.
+        device_name:
+          type: string
+          description: The device named by the authorization request, or the client's name.
+          examples: ["Ayşe's iPhone"]
+        workspace_id:
+          type: string
+          format: uuid
+          description: The workspace to preselect, named by the authorization request; absent when it is none of `workspaces`.
         resource:
           $ref: "#/components/schemas/OAuthResource"
         requested_scopes:
@@ -49712,6 +49756,14 @@ components:
         scope:
           type: string
           description: The granted scopes, space-separated.
+        workspace_id:
+          type: string
+          format: uuid
+          description: The grant's workspace. Member apps only.
+        member_id:
+          type: string
+          format: uuid
+          description: The membership in `GET /v1/me` the tokens act as. Member apps only.
     OAuthError:
       type: object
       description: An OAuth error answer (RFC 6749 section 5.2, RFC 7591 section 3.2.2).
@@ -49746,6 +49798,20 @@ components:
         analytics_scripts:
           $ref: "#/components/schemas/AnalyticsScripts"
           description: Present only while analytics is on.
+        member_apps:
+          $ref: "#/components/schemas/MemberAppsSupport"
+          description: Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`.
+    MemberAppsSupport:
+      type: object
+      required: [api, push]
+      description: What this server offers Yuva's own iOS and Android apps.
+      properties:
+        api:
+          type: integer
+          description: The version of the member app contract, 1.
+        push:
+          type: boolean
+          description: Whether the server sends push notifications to the apps.
     AnalyticsScripts:
       type: object
       required: [script, consent_script]

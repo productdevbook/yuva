@@ -23937,6 +23937,15 @@ type MemberAddressVerify struct {
 	Code string `json:"code"`
 }
 
+// MemberAppsSupport What this server offers Yuva's own iOS and Android apps.
+type MemberAppsSupport struct {
+	// Api The version of the member app contract, 1.
+	Api int `json:"api"`
+
+	// Push Whether the server sends push notifications to the apps.
+	Push bool `json:"push"`
+}
+
 // MemberList defines model for MemberList.
 type MemberList struct {
 	Items []Member `json:"items"`
@@ -26280,10 +26289,15 @@ type OAuthRedirect struct {
 
 // OAuthRequest defines model for OAuthRequest.
 type OAuthRequest struct {
-	Client    OAuthClient `json:"client"`
-	ExpiresAt time.Time   `json:"expires_at"`
+	Client OAuthClient `json:"client"`
 
-	// FirstParty The client is one of the server's own member apps, which the operator lists; every other client is an assistant or integration.
+	// DeviceName The device named by the authorization request, or the client's name.
+	//
+	// Examples: Ayşe's iPhone
+	DeviceName string    `json:"device_name"`
+	ExpiresAt  time.Time `json:"expires_at"`
+
+	// FirstParty The client is a member app: one of Yuva's own apps (built in) or one the operator lists. It signs in as the person and takes neither `drafts_only` nor `inbox_ids`. Every other client is an assistant or integration.
 	FirstParty bool      `json:"first_party"`
 	Id         uuid.UUID `json:"id"`
 
@@ -26296,6 +26310,9 @@ type OAuthRequest struct {
 
 	// Resource `mcp` for a `<public URL>/mcp` token, `api` for a `<public URL>` token (`/v1`, `/v1/realtime` and `/mcp`), which only the server's own member apps may ask for.
 	Resource OAuthResource `json:"resource"`
+
+	// WorkspaceId The workspace to preselect, named by the authorization request; absent when it is none of `workspaces`.
+	WorkspaceId *uuid.UUID `json:"workspace_id,omitempty"`
 
 	// Workspaces The person's workspaces; for a session made through single sign-on only the workspace
 	// that made it.
@@ -26351,12 +26368,18 @@ type OAuthTokenResponse struct {
 	AccessToken string `json:"access_token"`
 	ExpiresIn   int    `json:"expires_in"`
 
+	// MemberId The membership in `GET /v1/me` the tokens act as. Member apps only.
+	MemberId *uuid.UUID `json:"member_id,omitempty"`
+
 	// RefreshToken `yuva_rt_<secret>`, valid 30 days and once.
 	RefreshToken string `json:"refresh_token"`
 
 	// Scope The granted scopes, space-separated.
 	Scope     string                      `json:"scope"`
 	TokenType OAuthTokenResponseTokenType `json:"token_type"`
+
+	// WorkspaceId The grant's workspace. Member apps only.
+	WorkspaceId *uuid.UUID `json:"workspace_id,omitempty"`
 }
 
 // OAuthTokenResponseTokenType defines model for OAuthTokenResponse.TokenType.
@@ -30192,6 +30215,9 @@ type Version struct {
 	//
 	// Examples: example.com
 	LocaleCookieDomain *string `json:"locale_cookie_domain,omitempty"`
+
+	// MemberApps Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`.
+	MemberApps *MemberAppsSupport `json:"member_apps,omitempty"`
 
 	// Signup `invite`: only people with an invite (or an existing account) can sign in to the panel.
 	// `open`: anyone can sign in with an e-mailed code and create a workspace
@@ -49216,7 +49242,7 @@ type ClientInterface interface {
 	//
 	// Takes the calling member's pin away; unpinning a conversation that is not pinned changes
 	// nothing. A `conversation.pin` event reaches the member's connections when a pin was
-	// removed. Member sessions only.
+	// removed. Member sessions and member apps only.
 	//
 	// Corresponds with DELETE /v1/conversations/{conversationId}/pin (the `UnpinConversation` operationId).
 	UnpinConversation(ctx context.Context, conversationId ConversationId, params *UnpinConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -49225,7 +49251,7 @@ type ClientInterface interface {
 	//
 	// Pins the conversation to the top of the calling member's lists; nobody else sees it.
 	// Pinning a pinned conversation keeps its `pinned_at`. A `conversation.pin` event reaches the
-	// member's connections. Member sessions only.
+	// member's connections. Member sessions and member apps only.
 	//
 	// Corresponds with PUT /v1/conversations/{conversationId}/pin (the `PinConversation` operationId).
 	PinConversation(ctx context.Context, conversationId ConversationId, params *PinConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -49236,7 +49262,7 @@ type ClientInterface interface {
 	// event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 	// where it is. When it moves, a `conversation.read` event reaches the member's other
 	// connections. Posting a message or note moves the author's cursor the same way. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -49249,7 +49275,7 @@ type ClientInterface interface {
 	// event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 	// where it is. When it moves, a `conversation.read` event reaches the member's other
 	// connections. Posting a message or note moves the author's cursor the same way. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -49355,7 +49381,7 @@ type ClientInterface interface {
 	// UnstarConversation Remove a star
 	//
 	// Takes the calling member's star away; unstarring a conversation that is not starred
-	// changes nothing. Events as for starring. Member sessions only.
+	// changes nothing. Events as for starring. Member sessions and member apps only.
 	//
 	// Corresponds with DELETE /v1/conversations/{conversationId}/star (the `UnstarConversation` operationId).
 	UnstarConversation(ctx context.Context, conversationId ConversationId, params *UnstarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -49365,7 +49391,7 @@ type ClientInterface interface {
 	// Stars the conversation for the calling member; nobody else sees it. Starring a starred
 	// conversation changes nothing. The member's own connections get a `conversation.updated`
 	// event with `starred` when it changes; nobody else does, and no webhook is sent. Member
-	// sessions only (`403 member_session_required` for API keys and OAuth tokens).
+	// sessions and member apps only (`403 member_session_required` for API keys and OAuth tokens).
 	//
 	// Corresponds with PUT /v1/conversations/{conversationId}/star (the `StarConversation` operationId).
 	StarConversation(ctx context.Context, conversationId ConversationId, params *StarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -49377,7 +49403,7 @@ type ClientInterface interface {
 	// `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 	// (not a note), at most every few seconds; clients stop showing the indicator after about
 	// 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -49391,7 +49417,7 @@ type ClientInterface interface {
 	// `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 	// (not a note), at most every few seconds; clients stop showing the indicator after about
 	// 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -49403,7 +49429,7 @@ type ClientInterface interface {
 	// Marks the conversation unread for the calling member, wherever their read cursor is: it is
 	// `unread` in their lists until they read it again (`POST .../read`, or a message or note
 	// of their own). Others are not affected. A `conversation.read` event with `unread: true`
-	// reaches the member's connections. Member sessions only.
+	// reaches the member's connections. Member sessions and member apps only.
 	//
 	// Corresponds with POST /v1/conversations/{conversationId}/unread (the `MarkConversationUnread` operationId).
 	MarkConversationUnread(ctx context.Context, conversationId ConversationId, params *MarkConversationUnreadParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52548,7 +52574,8 @@ type ClientInterface interface {
 	// GetMe The signed-in person
 	//
 	// The person behind the session and the workspaces they belong to; for a session made through
-	// single sign-on only the workspace that made it.
+	// single sign-on, or a member app approved with one, only the workspace that made it. A member
+	// app's token belongs to the membership its token response named (`member_id`).
 	//
 	// Corresponds with GET /v1/me (the `GetMe` operationId).
 	GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52601,7 +52628,7 @@ type ClientInterface interface {
 	//
 	// The addresses the calling member added to send mail from, verified or waiting for their
 	// code, oldest first. A verified address lists in `usable_channel_ids` the e-mail channels of
-	// inboxes the member can see that may send from it. Member sessions only.
+	// inboxes the member can see that may send from it. Member sessions and member apps only.
 	//
 	// Corresponds with GET /v1/me/addresses (the `ListMyAddresses` operationId).
 	ListMyAddresses(ctx context.Context, params *ListMyAddressesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52743,7 +52770,7 @@ type ClientInterface interface {
 	// An item is read once the member reads its conversation past it (`POST
 	// /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
 	// Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
-	// gets focus or a minute has passed. Member sessions only.
+	// gets focus or a minute has passed. Member sessions and member apps only.
 	//
 	// Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
 	ListFeed(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52753,7 +52780,7 @@ type ClientInterface interface {
 	// The calling member's counts over the items `GET /v1/me/feed` would list without filters:
 	// unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
 	// items in `inbox` per event and per inbox (only events and inboxes with unread items are
-	// listed). Member sessions only.
+	// listed). Member sessions and member apps only.
 	//
 	// Corresponds with GET /v1/me/feed/counts (the `GetFeedCounts` operationId).
 	GetFeedCounts(ctx context.Context, params *GetFeedCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52765,7 +52792,7 @@ type ClientInterface interface {
 	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -52779,7 +52806,7 @@ type ClientInterface interface {
 	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -52792,7 +52819,7 @@ type ClientInterface interface {
 	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 	// Exactly one of the three. It changes the notifications only, not the conversations' read
 	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -52805,7 +52832,7 @@ type ClientInterface interface {
 	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 	// Exactly one of the three. It changes the notifications only, not the conversations' read
 	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -52822,7 +52849,7 @@ type ClientInterface interface {
 	//
 	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 	// job checks every minute. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -52839,7 +52866,7 @@ type ClientInterface interface {
 	//
 	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 	// job checks every minute. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -52914,7 +52941,7 @@ type ClientInterface interface {
 	// of its text and its author), the conversation, and `seen`: whether the member has read the
 	// conversation up to the note (`POST /v1/conversations/{id}/read`, or writing in it). The
 	// page carries `unseen`, the number of unseen mentions over all pages, for a badge. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Realtime: a new mention arrives as `message.created` with `kind: note` and the member in
 	// `mentions`; `conversation.read` changes `seen`; `conversation.moved` and
@@ -52928,7 +52955,7 @@ type ClientInterface interface {
 	// Marks every mention `GET /v1/me/mentions` would list as unseen for the calling member as
 	// seen, without opening the conversations. It records the mentions only: the read cursors
 	// and "marked unread" flags of the conversations stay as they are, so messages around a
-	// mention stay unread. Nothing is sent over realtime. Member sessions only.
+	// mention stay unread. Nothing is sent over realtime. Member sessions and member apps only.
 	//
 	// Corresponds with POST /v1/me/mentions/seen (the `MarkMentionsSeen` operationId).
 	MarkMentionsSeen(ctx context.Context, params *MarkMentionsSeenParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52940,14 +52967,14 @@ type ClientInterface interface {
 	// Answers `404 not_found` when the note does not mention the member, was written by the
 	// member, or is in a conversation the member cannot see or in another workspace.
 	// Opening the conversation still marks its mentions seen through the read cursor. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Corresponds with POST /v1/me/mentions/{noteId}/seen (the `MarkMentionSeen` operationId).
 	MarkMentionSeen(ctx context.Context, noteId uuid.UUID, params *MarkMentionSeenParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetNotificationSettings Your notification settings
 	//
-	// The calling member's notification settings in the workspace. Member sessions only.
+	// The calling member's notification settings in the workspace. Member sessions and member apps only.
 	//
 	// Corresponds with GET /v1/me/notifications (the `GetNotificationSettings` operationId).
 	GetNotificationSettings(ctx context.Context, params *GetNotificationSettingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52955,7 +52982,7 @@ type ClientInterface interface {
 	// UpdateNotificationSettingsWithBody Change your notification settings
 	//
 	// Each event sent replaces that event's channels; events not sent keep theirs. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -52965,7 +52992,7 @@ type ClientInterface interface {
 	// UpdateNotificationSettings Change your notification settings
 	//
 	// Each event sent replaces that event's channels; events not sent keep theirs. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -52974,7 +53001,7 @@ type ClientInterface interface {
 
 	// DeleteInboxNotifications Remove your override for one inbox
 	//
-	// The inbox follows the workspace-wide settings again. Member sessions only.
+	// The inbox follows the workspace-wide settings again. Member sessions and member apps only.
 	//
 	// Corresponds with DELETE /v1/me/notifications/inboxes/{inboxId} (the `DeleteInboxNotifications` operationId).
 	DeleteInboxNotifications(ctx context.Context, inboxId InboxId, params *DeleteInboxNotificationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -52982,7 +53009,7 @@ type ClientInterface interface {
 	// SetInboxNotificationsWithBody Override your notifications for one inbox
 	//
 	// Replaces the member's override for the inbox: the events sent here win over the
-	// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+	// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -52992,7 +53019,7 @@ type ClientInterface interface {
 	// SetInboxNotifications Override your notifications for one inbox
 	//
 	// Replaces the member's override for the inbox: the events sent here win over the
-	// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+	// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -53191,14 +53218,14 @@ type ClientInterface interface {
 	// ListMySignatures Your signatures
 	//
 	// The calling member's signature in every inbox they can see: their own, or the inbox's
-	// default (`Inbox.signature`) when they have none, rendered for them. Member sessions only.
+	// default (`Inbox.signature`) when they have none, rendered for them. Member sessions and member apps only.
 	//
 	// Corresponds with GET /v1/me/signatures (the `ListMySignatures` operationId).
 	ListMySignatures(ctx context.Context, params *ListMySignaturesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteMySignature Remove your signature for one inbox
 	//
-	// The member signs with the inbox's default again. Member sessions only.
+	// The member signs with the inbox's default again. Member sessions and member apps only.
 	//
 	// Corresponds with DELETE /v1/me/signatures/{inboxId} (the `DeleteMySignature` operationId).
 	DeleteMySignature(ctx context.Context, inboxId InboxId, params *DeleteMySignatureParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -53206,7 +53233,7 @@ type ClientInterface interface {
 	// SetMySignatureWithBody Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions only.
+	// stored before keep the signature they were written with. Member sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -53216,7 +53243,7 @@ type ClientInterface interface {
 	// SetMySignature Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions only.
+	// stored before keep the signature they were written with. Member sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -53556,7 +53583,7 @@ type ClientInterface interface {
 	// scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 	// another member's draft answers `404`.
 	//
-	// Member sessions only.
+	// Member sessions and member apps only.
 	//
 	// Corresponds with DELETE /v1/messages/{messageId}/schedule (the `UnscheduleMessage` operationId).
 	UnscheduleMessage(ctx context.Context, messageId MessageId, params *UnscheduleMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54451,7 +54478,8 @@ type ClientInterface interface {
 	// can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
 	// `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
 	// grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
-	// unknown id, `404 not_found`.
+	// unknown id, `404 not_found`. A built-in client is offered its fixed scopes, whatever it asked
+	// for.
 	//
 	// Corresponds with GET /v1/oauth/requests/{oauthRequestId} (the `GetOAuthRequest` operationId).
 	GetOAuthRequest(ctx context.Context, oauthRequestId OAuthRequestId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54466,7 +54494,9 @@ type ClientInterface interface {
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
-	// (`400 validation_failed`).
+	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+	// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -54483,7 +54513,9 @@ type ClientInterface interface {
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
-	// (`400 validation_failed`).
+	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+	// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -56201,6 +56233,7 @@ type ClientInterface interface {
 	// The version of the running server build and whether anyone may sign up (`signup`), so a
 	// sign-in page can offer "Create an account" or say that the server is invite only. While
 	// analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
+	// `member_apps` tells Yuva's iOS and Android apps that they can sign in here.
 	//
 	// Corresponds with GET /v1/version (the `GetVersion` operationId).
 	GetVersion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -67438,7 +67471,7 @@ func (c *Client) RemoveConversationParticipant(ctx context.Context, conversation
 //
 // Takes the calling member's pin away; unpinning a conversation that is not pinned changes
 // nothing. A `conversation.pin` event reaches the member's connections when a pin was
-// removed. Member sessions only.
+// removed. Member sessions and member apps only.
 //
 // Corresponds with DELETE /v1/conversations/{conversationId}/pin (the `UnpinConversation` operationId).
 func (c *Client) UnpinConversation(ctx context.Context, conversationId ConversationId, params *UnpinConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -67457,7 +67490,7 @@ func (c *Client) UnpinConversation(ctx context.Context, conversationId Conversat
 //
 // Pins the conversation to the top of the calling member's lists; nobody else sees it.
 // Pinning a pinned conversation keeps its `pinned_at`. A `conversation.pin` event reaches the
-// member's connections. Member sessions only.
+// member's connections. Member sessions and member apps only.
 //
 // Corresponds with PUT /v1/conversations/{conversationId}/pin (the `PinConversation` operationId).
 func (c *Client) PinConversation(ctx context.Context, conversationId ConversationId, params *PinConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -67478,7 +67511,7 @@ func (c *Client) PinConversation(ctx context.Context, conversationId Conversatio
 // event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 // where it is. When it moves, a `conversation.read` event reaches the member's other
 // connections. Posting a message or note moves the author's cursor the same way. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -67501,7 +67534,7 @@ func (c *Client) MarkConversationReadWithBody(ctx context.Context, conversationI
 // event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 // where it is. When it moves, a `conversation.read` event reaches the member's other
 // connections. Posting a message or note moves the author's cursor the same way. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -67647,7 +67680,7 @@ func (c *Client) SplitConversation(ctx context.Context, conversationId Conversat
 // UnstarConversation Remove a star
 //
 // Takes the calling member's star away; unstarring a conversation that is not starred
-// changes nothing. Events as for starring. Member sessions only.
+// changes nothing. Events as for starring. Member sessions and member apps only.
 //
 // Corresponds with DELETE /v1/conversations/{conversationId}/star (the `UnstarConversation` operationId).
 func (c *Client) UnstarConversation(ctx context.Context, conversationId ConversationId, params *UnstarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -67667,7 +67700,7 @@ func (c *Client) UnstarConversation(ctx context.Context, conversationId Conversa
 // Stars the conversation for the calling member; nobody else sees it. Starring a starred
 // conversation changes nothing. The member's own connections get a `conversation.updated`
 // event with `starred` when it changes; nobody else does, and no webhook is sent. Member
-// sessions only (`403 member_session_required` for API keys and OAuth tokens).
+// sessions and member apps only (`403 member_session_required` for API keys and OAuth tokens).
 //
 // Corresponds with PUT /v1/conversations/{conversationId}/star (the `StarConversation` operationId).
 func (c *Client) StarConversation(ctx context.Context, conversationId ConversationId, params *StarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -67689,7 +67722,7 @@ func (c *Client) StarConversation(ctx context.Context, conversationId Conversati
 // `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 // (not a note), at most every few seconds; clients stop showing the indicator after about
 // 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -67713,7 +67746,7 @@ func (c *Client) SetMemberTypingWithBody(ctx context.Context, conversationId Con
 // `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 // (not a note), at most every few seconds; clients stop showing the indicator after about
 // 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -67735,7 +67768,7 @@ func (c *Client) SetMemberTyping(ctx context.Context, conversationId Conversatio
 // Marks the conversation unread for the calling member, wherever their read cursor is: it is
 // `unread` in their lists until they read it again (`POST .../read`, or a message or note
 // of their own). Others are not affected. A `conversation.read` event with `unread: true`
-// reaches the member's connections. Member sessions only.
+// reaches the member's connections. Member sessions and member apps only.
 //
 // Corresponds with POST /v1/conversations/{conversationId}/unread (the `MarkConversationUnread` operationId).
 func (c *Client) MarkConversationUnread(ctx context.Context, conversationId ConversationId, params *MarkConversationUnreadParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -72950,7 +72983,8 @@ func (c *Client) DeleteMe(ctx context.Context, body DeleteMeJSONRequestBody, req
 // GetMe The signed-in person
 //
 // The person behind the session and the workspaces they belong to; for a session made through
-// single sign-on only the workspace that made it.
+// single sign-on, or a member app approved with one, only the workspace that made it. A member
+// app's token belongs to the membership its token response named (`member_id`).
 //
 // Corresponds with GET /v1/me (the `GetMe` operationId).
 func (c *Client) GetMe(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -73033,7 +73067,7 @@ func (c *Client) UpdateMe(ctx context.Context, body UpdateMeJSONRequestBody, req
 //
 // The addresses the calling member added to send mail from, verified or waiting for their
 // code, oldest first. A verified address lists in `usable_channel_ids` the e-mail channels of
-// inboxes the member can see that may send from it. Member sessions only.
+// inboxes the member can see that may send from it. Member sessions and member apps only.
 //
 // Corresponds with GET /v1/me/addresses (the `ListMyAddresses` operationId).
 func (c *Client) ListMyAddresses(ctx context.Context, params *ListMyAddressesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -73255,7 +73289,7 @@ func (c *Client) SetMyAvatarWithBody(ctx context.Context, contentType string, bo
 // An item is read once the member reads its conversation past it (`POST
 // /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
 // Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
-// gets focus or a minute has passed. Member sessions only.
+// gets focus or a minute has passed. Member sessions and member apps only.
 //
 // Corresponds with GET /v1/me/feed (the `ListFeed` operationId).
 func (c *Client) ListFeed(ctx context.Context, params *ListFeedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -73275,7 +73309,7 @@ func (c *Client) ListFeed(ctx context.Context, params *ListFeedParams, reqEditor
 // The calling member's counts over the items `GET /v1/me/feed` would list without filters:
 // unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
 // items in `inbox` per event and per inbox (only events and inboxes with unread items are
-// listed). Member sessions only.
+// listed). Member sessions and member apps only.
 //
 // Corresponds with GET /v1/me/feed/counts (the `GetFeedCounts` operationId).
 func (c *Client) GetFeedCounts(ctx context.Context, params *GetFeedCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -73297,7 +73331,7 @@ func (c *Client) GetFeedCounts(ctx context.Context, params *GetFeedCountsParams,
 // snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 // back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 // `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -73321,7 +73355,7 @@ func (c *Client) MarkFeedDoneWithBody(ctx context.Context, params *MarkFeedDoneP
 // snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 // back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 // `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -73344,7 +73378,7 @@ func (c *Client) MarkFeedDone(ctx context.Context, params *MarkFeedDoneParams, b
 // conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 // Exactly one of the three. It changes the notifications only, not the conversations' read
 // cursors. Ids of items that are not the member's, or already read, are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -73367,7 +73401,7 @@ func (c *Client) MarkFeedReadWithBody(ctx context.Context, params *MarkFeedReadP
 // conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 // Exactly one of the three. It changes the notifications only, not the conversations' read
 // cursors. Ids of items that are not the member's, or already read, are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -73394,7 +73428,7 @@ func (c *Client) MarkFeedRead(ctx context.Context, params *MarkFeedReadParams, b
 //
 // When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 // job checks every minute. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -73421,7 +73455,7 @@ func (c *Client) SnoozeFeedWithBody(ctx context.Context, params *SnoozeFeedParam
 //
 // When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 // job checks every minute. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -73556,7 +73590,7 @@ func (c *Client) LeaveWorkspace(ctx context.Context, workspaceId MembershipWorks
 // of its text and its author), the conversation, and `seen`: whether the member has read the
 // conversation up to the note (`POST /v1/conversations/{id}/read`, or writing in it). The
 // page carries `unseen`, the number of unseen mentions over all pages, for a badge. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Realtime: a new mention arrives as `message.created` with `kind: note` and the member in
 // `mentions`; `conversation.read` changes `seen`; `conversation.moved` and
@@ -73580,7 +73614,7 @@ func (c *Client) ListMentions(ctx context.Context, params *ListMentionsParams, r
 // Marks every mention `GET /v1/me/mentions` would list as unseen for the calling member as
 // seen, without opening the conversations. It records the mentions only: the read cursors
 // and "marked unread" flags of the conversations stay as they are, so messages around a
-// mention stay unread. Nothing is sent over realtime. Member sessions only.
+// mention stay unread. Nothing is sent over realtime. Member sessions and member apps only.
 //
 // Corresponds with POST /v1/me/mentions/seen (the `MarkMentionsSeen` operationId).
 func (c *Client) MarkMentionsSeen(ctx context.Context, params *MarkMentionsSeenParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -73602,7 +73636,7 @@ func (c *Client) MarkMentionsSeen(ctx context.Context, params *MarkMentionsSeenP
 // Answers `404 not_found` when the note does not mention the member, was written by the
 // member, or is in a conversation the member cannot see or in another workspace.
 // Opening the conversation still marks its mentions seen through the read cursor. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Corresponds with POST /v1/me/mentions/{noteId}/seen (the `MarkMentionSeen` operationId).
 func (c *Client) MarkMentionSeen(ctx context.Context, noteId uuid.UUID, params *MarkMentionSeenParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -73619,7 +73653,7 @@ func (c *Client) MarkMentionSeen(ctx context.Context, noteId uuid.UUID, params *
 
 // GetNotificationSettings Your notification settings
 //
-// The calling member's notification settings in the workspace. Member sessions only.
+// The calling member's notification settings in the workspace. Member sessions and member apps only.
 //
 // Corresponds with GET /v1/me/notifications (the `GetNotificationSettings` operationId).
 func (c *Client) GetNotificationSettings(ctx context.Context, params *GetNotificationSettingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -73637,7 +73671,7 @@ func (c *Client) GetNotificationSettings(ctx context.Context, params *GetNotific
 // UpdateNotificationSettingsWithBody Change your notification settings
 //
 // Each event sent replaces that event's channels; events not sent keep theirs. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -73657,7 +73691,7 @@ func (c *Client) UpdateNotificationSettingsWithBody(ctx context.Context, params 
 // UpdateNotificationSettings Change your notification settings
 //
 // Each event sent replaces that event's channels; events not sent keep theirs. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -73676,7 +73710,7 @@ func (c *Client) UpdateNotificationSettings(ctx context.Context, params *UpdateN
 
 // DeleteInboxNotifications Remove your override for one inbox
 //
-// The inbox follows the workspace-wide settings again. Member sessions only.
+// The inbox follows the workspace-wide settings again. Member sessions and member apps only.
 //
 // Corresponds with DELETE /v1/me/notifications/inboxes/{inboxId} (the `DeleteInboxNotifications` operationId).
 func (c *Client) DeleteInboxNotifications(ctx context.Context, inboxId InboxId, params *DeleteInboxNotificationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -73694,7 +73728,7 @@ func (c *Client) DeleteInboxNotifications(ctx context.Context, inboxId InboxId, 
 // SetInboxNotificationsWithBody Override your notifications for one inbox
 //
 // Replaces the member's override for the inbox: the events sent here win over the
-// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -73714,7 +73748,7 @@ func (c *Client) SetInboxNotificationsWithBody(ctx context.Context, inboxId Inbo
 // SetInboxNotifications Override your notifications for one inbox
 //
 // Replaces the member's override for the inbox: the events sent here win over the
-// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -74093,7 +74127,7 @@ func (c *Client) DeleteSession(ctx context.Context, sessionId SessionId, reqEdit
 // ListMySignatures Your signatures
 //
 // The calling member's signature in every inbox they can see: their own, or the inbox's
-// default (`Inbox.signature`) when they have none, rendered for them. Member sessions only.
+// default (`Inbox.signature`) when they have none, rendered for them. Member sessions and member apps only.
 //
 // Corresponds with GET /v1/me/signatures (the `ListMySignatures` operationId).
 func (c *Client) ListMySignatures(ctx context.Context, params *ListMySignaturesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -74110,7 +74144,7 @@ func (c *Client) ListMySignatures(ctx context.Context, params *ListMySignaturesP
 
 // DeleteMySignature Remove your signature for one inbox
 //
-// The member signs with the inbox's default again. Member sessions only.
+// The member signs with the inbox's default again. Member sessions and member apps only.
 //
 // Corresponds with DELETE /v1/me/signatures/{inboxId} (the `DeleteMySignature` operationId).
 func (c *Client) DeleteMySignature(ctx context.Context, inboxId InboxId, params *DeleteMySignatureParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -74128,7 +74162,7 @@ func (c *Client) DeleteMySignature(ctx context.Context, inboxId InboxId, params 
 // SetMySignatureWithBody Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions only.
+// stored before keep the signature they were written with. Member sessions and member apps only.
 //
 // Takes any type of body and a specified content type.
 //
@@ -74148,7 +74182,7 @@ func (c *Client) SetMySignatureWithBody(ctx context.Context, inboxId InboxId, pa
 // SetMySignature Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions only.
+// stored before keep the signature they were written with. Member sessions and member apps only.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -74718,7 +74752,7 @@ func (c *Client) RetryMessage(ctx context.Context, messageId MessageId, params *
 // scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 // another member's draft answers `404`.
 //
-// Member sessions only.
+// Member sessions and member apps only.
 //
 // Corresponds with DELETE /v1/messages/{messageId}/schedule (the `UnscheduleMessage` operationId).
 func (c *Client) UnscheduleMessage(ctx context.Context, messageId MessageId, params *UnscheduleMessageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -76023,7 +76057,8 @@ func (c *Client) RevokeOAuthGrant(ctx context.Context, oauthGrantId OAuthGrantId
 // can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
 // `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
 // grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
-// unknown id, `404 not_found`.
+// unknown id, `404 not_found`. A built-in client is offered its fixed scopes, whatever it asked
+// for.
 //
 // Corresponds with GET /v1/oauth/requests/{oauthRequestId} (the `GetOAuthRequest` operationId).
 func (c *Client) GetOAuthRequest(ctx context.Context, oauthRequestId OAuthRequestId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -76048,7 +76083,9 @@ func (c *Client) GetOAuthRequest(ctx context.Context, oauthRequestId OAuthReques
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
-// (`400 validation_failed`).
+// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+// `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes any type of body and a specified content type.
 //
@@ -76075,7 +76112,9 @@ func (c *Client) ApproveOAuthRequestWithBody(ctx context.Context, oauthRequestId
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
-// (`400 validation_failed`).
+// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+// `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -78993,6 +79032,7 @@ func (c *Client) GetUsage(ctx context.Context, params *GetUsageParams, reqEditor
 // The version of the running server build and whether anyone may sign up (`signup`), so a
 // sign-in page can offer "Create an account" or say that the server is invite only. While
 // analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
+// `member_apps` tells Yuva's iOS and Android apps that they can sign in here.
 //
 // Corresponds with GET /v1/version (the `GetVersion` operationId).
 func (c *Client) GetVersion(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -127767,7 +127807,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Takes the calling member's pin away; unpinning a conversation that is not pinned changes
 	// nothing. A `conversation.pin` event reaches the member's connections when a pin was
-	// removed. Member sessions only.
+	// removed. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -127778,7 +127818,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Pins the conversation to the top of the calling member's lists; nobody else sees it.
 	// Pinning a pinned conversation keeps its `pinned_at`. A `conversation.pin` event reaches the
-	// member's connections. Member sessions only.
+	// member's connections. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -127791,7 +127831,7 @@ type ClientWithResponsesInterface interface {
 	// event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 	// where it is. When it moves, a `conversation.read` event reaches the member's other
 	// connections. Posting a message or note moves the author's cursor the same way. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -127804,7 +127844,7 @@ type ClientWithResponsesInterface interface {
 	// event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 	// where it is. When it moves, a `conversation.read` event reaches the member's other
 	// connections. Posting a message or note moves the author's cursor the same way. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -127912,7 +127952,7 @@ type ClientWithResponsesInterface interface {
 	// UnstarConversationWithResponse Remove a star
 	//
 	// Takes the calling member's star away; unstarring a conversation that is not starred
-	// changes nothing. Events as for starring. Member sessions only.
+	// changes nothing. Events as for starring. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -127924,7 +127964,7 @@ type ClientWithResponsesInterface interface {
 	// Stars the conversation for the calling member; nobody else sees it. Starring a starred
 	// conversation changes nothing. The member's own connections get a `conversation.updated`
 	// event with `starred` when it changes; nobody else does, and no webhook is sent. Member
-	// sessions only (`403 member_session_required` for API keys and OAuth tokens).
+	// sessions and member apps only (`403 member_session_required` for API keys and OAuth tokens).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -127938,7 +127978,7 @@ type ClientWithResponsesInterface interface {
 	// `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 	// (not a note), at most every few seconds; clients stop showing the indicator after about
 	// 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -127952,7 +127992,7 @@ type ClientWithResponsesInterface interface {
 	// `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 	// (not a note), at most every few seconds; clients stop showing the indicator after about
 	// 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -127964,7 +128004,7 @@ type ClientWithResponsesInterface interface {
 	// Marks the conversation unread for the calling member, wherever their read cursor is: it is
 	// `unread` in their lists until they read it again (`POST .../read`, or a message or note
 	// of their own). Others are not affected. A `conversation.read` event with `unread: true`
-	// reaches the member's connections. Member sessions only.
+	// reaches the member's connections. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131293,7 +131333,8 @@ type ClientWithResponsesInterface interface {
 	// GetMeWithResponse The signed-in person
 	//
 	// The person behind the session and the workspaces they belong to; for a session made through
-	// single sign-on only the workspace that made it.
+	// single sign-on, or a member app approved with one, only the workspace that made it. A member
+	// app's token belongs to the membership its token response named (`member_id`).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131348,7 +131389,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// The addresses the calling member added to send mail from, verified or waiting for their
 	// code, oldest first. A verified address lists in `usable_channel_ids` the e-mail channels of
-	// inboxes the member can see that may send from it. Member sessions only.
+	// inboxes the member can see that may send from it. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131496,7 +131537,7 @@ type ClientWithResponsesInterface interface {
 	// An item is read once the member reads its conversation past it (`POST
 	// /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
 	// Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
-	// gets focus or a minute has passed. Member sessions only.
+	// gets focus or a minute has passed. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131508,7 +131549,7 @@ type ClientWithResponsesInterface interface {
 	// The calling member's counts over the items `GET /v1/me/feed` would list without filters:
 	// unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
 	// items in `inbox` per event and per inbox (only events and inboxes with unread items are
-	// listed). Member sessions only.
+	// listed). Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131522,7 +131563,7 @@ type ClientWithResponsesInterface interface {
 	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131536,7 +131577,7 @@ type ClientWithResponsesInterface interface {
 	// snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 	// back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 	// `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131549,7 +131590,7 @@ type ClientWithResponsesInterface interface {
 	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 	// Exactly one of the three. It changes the notifications only, not the conversations' read
 	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131562,7 +131603,7 @@ type ClientWithResponsesInterface interface {
 	// conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 	// Exactly one of the three. It changes the notifications only, not the conversations' read
 	// cursors. Ids of items that are not the member's, or already read, are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131579,7 +131620,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 	// job checks every minute. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131596,7 +131637,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 	// job checks every minute. Ids of items that are not the member's are ignored. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131677,7 +131718,7 @@ type ClientWithResponsesInterface interface {
 	// of its text and its author), the conversation, and `seen`: whether the member has read the
 	// conversation up to the note (`POST /v1/conversations/{id}/read`, or writing in it). The
 	// page carries `unseen`, the number of unseen mentions over all pages, for a badge. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Realtime: a new mention arrives as `message.created` with `kind: note` and the member in
 	// `mentions`; `conversation.read` changes `seen`; `conversation.moved` and
@@ -131693,7 +131734,7 @@ type ClientWithResponsesInterface interface {
 	// Marks every mention `GET /v1/me/mentions` would list as unseen for the calling member as
 	// seen, without opening the conversations. It records the mentions only: the read cursors
 	// and "marked unread" flags of the conversations stay as they are, so messages around a
-	// mention stay unread. Nothing is sent over realtime. Member sessions only.
+	// mention stay unread. Nothing is sent over realtime. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131707,7 +131748,7 @@ type ClientWithResponsesInterface interface {
 	// Answers `404 not_found` when the note does not mention the member, was written by the
 	// member, or is in a conversation the member cannot see or in another workspace.
 	// Opening the conversation still marks its mentions seen through the read cursor. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131716,7 +131757,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetNotificationSettingsWithResponse Your notification settings
 	//
-	// The calling member's notification settings in the workspace. Member sessions only.
+	// The calling member's notification settings in the workspace. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131726,7 +131767,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateNotificationSettingsWithBodyWithResponse Change your notification settings
 	//
 	// Each event sent replaces that event's channels; events not sent keep theirs. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131736,7 +131777,7 @@ type ClientWithResponsesInterface interface {
 	// UpdateNotificationSettingsWithResponse Change your notification settings
 	//
 	// Each event sent replaces that event's channels; events not sent keep theirs. Member
-	// sessions only.
+	// sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131745,7 +131786,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteInboxNotificationsWithResponse Remove your override for one inbox
 	//
-	// The inbox follows the workspace-wide settings again. Member sessions only.
+	// The inbox follows the workspace-wide settings again. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131755,7 +131796,7 @@ type ClientWithResponsesInterface interface {
 	// SetInboxNotificationsWithBodyWithResponse Override your notifications for one inbox
 	//
 	// Replaces the member's override for the inbox: the events sent here win over the
-	// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+	// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131765,7 +131806,7 @@ type ClientWithResponsesInterface interface {
 	// SetInboxNotificationsWithResponse Override your notifications for one inbox
 	//
 	// Replaces the member's override for the inbox: the events sent here win over the
-	// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+	// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131986,7 +132027,7 @@ type ClientWithResponsesInterface interface {
 	// ListMySignaturesWithResponse Your signatures
 	//
 	// The calling member's signature in every inbox they can see: their own, or the inbox's
-	// default (`Inbox.signature`) when they have none, rendered for them. Member sessions only.
+	// default (`Inbox.signature`) when they have none, rendered for them. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -131995,7 +132036,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteMySignatureWithResponse Remove your signature for one inbox
 	//
-	// The member signs with the inbox's default again. Member sessions only.
+	// The member signs with the inbox's default again. Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -132005,7 +132046,7 @@ type ClientWithResponsesInterface interface {
 	// SetMySignatureWithBodyWithResponse Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions only.
+	// stored before keep the signature they were written with. Member sessions and member apps only.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -132015,7 +132056,7 @@ type ClientWithResponsesInterface interface {
 	// SetMySignatureWithResponse Set your signature for one inbox
 	//
 	// Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-	// stored before keep the signature they were written with. Member sessions only.
+	// stored before keep the signature they were written with. Member sessions and member apps only.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -132379,7 +132420,7 @@ type ClientWithResponsesInterface interface {
 	// scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 	// another member's draft answers `404`.
 	//
-	// Member sessions only.
+	// Member sessions and member apps only.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -133314,7 +133355,8 @@ type ClientWithResponsesInterface interface {
 	// can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
 	// `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
 	// grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
-	// unknown id, `404 not_found`.
+	// unknown id, `404 not_found`. A built-in client is offered its fixed scopes, whatever it asked
+	// for.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -133331,7 +133373,9 @@ type ClientWithResponsesInterface interface {
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
-	// (`400 validation_failed`).
+	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+	// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -133348,7 +133392,9 @@ type ClientWithResponsesInterface interface {
 	// sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 	// (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 	// offered in that workspace, or a scope a limited grant cannot hold, is refused
-	// (`400 validation_failed`).
+	// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+	// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+	// `403 member_apps_disabled` while member apps are turned off.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135184,6 +135230,7 @@ type ClientWithResponsesInterface interface {
 	// The version of the running server build and whether anyone may sign up (`signup`), so a
 	// sign-in page can offer "Create an account" or say that the server is invite only. While
 	// analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
+	// `member_apps` tells Yuva's iOS and Android apps that they can sign in here.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -188286,7 +188333,7 @@ func (c *ClientWithResponses) RemoveConversationParticipantWithResponse(ctx cont
 //
 // Takes the calling member's pin away; unpinning a conversation that is not pinned changes
 // nothing. A `conversation.pin` event reaches the member's connections when a pin was
-// removed. Member sessions only.
+// removed. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -188303,7 +188350,7 @@ func (c *ClientWithResponses) UnpinConversationWithResponse(ctx context.Context,
 //
 // Pins the conversation to the top of the calling member's lists; nobody else sees it.
 // Pinning a pinned conversation keeps its `pinned_at`. A `conversation.pin` event reaches the
-// member's connections. Member sessions only.
+// member's connections. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -188322,7 +188369,7 @@ func (c *ClientWithResponses) PinConversationWithResponse(ctx context.Context, c
 // event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 // where it is. When it moves, a `conversation.read` event reaches the member's other
 // connections. Posting a message or note moves the author's cursor the same way. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -188341,7 +188388,7 @@ func (c *ClientWithResponses) MarkConversationReadWithBodyWithResponse(ctx conte
 // event when it is absent. The cursor only moves forward; an older `message_id` leaves it
 // where it is. When it moves, a `conversation.read` event reaches the member's other
 // connections. Posting a message or note moves the author's cursor the same way. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -188473,7 +188520,7 @@ func (c *ClientWithResponses) SplitConversationWithResponse(ctx context.Context,
 // UnstarConversationWithResponse Remove a star
 //
 // Takes the calling member's star away; unstarring a conversation that is not starred
-// changes nothing. Events as for starring. Member sessions only.
+// changes nothing. Events as for starring. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -188491,7 +188538,7 @@ func (c *ClientWithResponses) UnstarConversationWithResponse(ctx context.Context
 // Stars the conversation for the calling member; nobody else sees it. Starring a starred
 // conversation changes nothing. The member's own connections get a `conversation.updated`
 // event with `starred` when it changes; nobody else does, and no webhook is sent. Member
-// sessions only (`403 member_session_required` for API keys and OAuth tokens).
+// sessions and member apps only (`403 member_session_required` for API keys and OAuth tokens).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -188511,7 +188558,7 @@ func (c *ClientWithResponses) StarConversationWithResponse(ctx context.Context, 
 // `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 // (not a note), at most every few seconds; clients stop showing the indicator after about
 // 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -188531,7 +188578,7 @@ func (c *ClientWithResponses) SetMemberTypingWithBodyWithResponse(ctx context.Co
 // `/client/v1/realtime` when the inbox is `live`. Call it while the member composes a reply
 // (not a note), at most every few seconds; clients stop showing the indicator after about
 // 6 seconds without another one, or at once on `typing: false`. Nothing is stored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -188549,7 +188596,7 @@ func (c *ClientWithResponses) SetMemberTypingWithResponse(ctx context.Context, c
 // Marks the conversation unread for the calling member, wherever their read cursor is: it is
 // `unread` in their lists until they read it again (`POST .../read`, or a message or note
 // of their own). Others are not affected. A `conversation.read` event with `unread: true`
-// reaches the member's connections. Member sessions only.
+// reaches the member's connections. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -193120,7 +193167,8 @@ func (c *ClientWithResponses) DeleteMeWithResponse(ctx context.Context, body Del
 // GetMeWithResponse The signed-in person
 //
 // The person behind the session and the workspaces they belong to; for a session made through
-// single sign-on only the workspace that made it.
+// single sign-on, or a member app approved with one, only the workspace that made it. A member
+// app's token belongs to the membership its token response named (`member_id`).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -193193,7 +193241,7 @@ func (c *ClientWithResponses) UpdateMeWithResponse(ctx context.Context, body Upd
 //
 // The addresses the calling member added to send mail from, verified or waiting for their
 // code, oldest first. A verified address lists in `usable_channel_ids` the e-mail channels of
-// inboxes the member can see that may send from it. Member sessions only.
+// inboxes the member can see that may send from it. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -193389,7 +193437,7 @@ func (c *ClientWithResponses) SetMyAvatarWithBodyWithResponse(ctx context.Contex
 // An item is read once the member reads its conversation past it (`POST
 // /v1/conversations/{id}/read`, or writing in it) or marks it with `POST /v1/me/feed/read`.
 // Items are kept for 90 days. Nothing is sent over realtime; read it again when the panel
-// gets focus or a minute has passed. Member sessions only.
+// gets focus or a minute has passed. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -193407,7 +193455,7 @@ func (c *ClientWithResponses) ListFeedWithResponse(ctx context.Context, params *
 // The calling member's counts over the items `GET /v1/me/feed` would list without filters:
 // unread items in `inbox` (as `FeedPage.unread`), snoozed items, done items, and the unread
 // items in `inbox` per event and per inbox (only events and inboxes with unread items are
-// listed). Member sessions only.
+// listed). Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -193427,7 +193475,7 @@ func (c *ClientWithResponses) GetFeedCountsWithResponse(ctx context.Context, par
 // snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 // back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 // `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -193447,7 +193495,7 @@ func (c *ClientWithResponses) MarkFeedDoneWithBodyWithResponse(ctx context.Conte
 // snoozed item marked done stops waiting. With `done: false` it undoes that: the items come
 // back to `inbox` where they were (with `all: true`, every done item). Exactly one of `ids`,
 // `conversation_id` and `all`. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -193466,7 +193514,7 @@ func (c *ClientWithResponses) MarkFeedDoneWithResponse(ctx context.Context, para
 // conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 // Exactly one of the three. It changes the notifications only, not the conversations' read
 // cursors. Ids of items that are not the member's, or already read, are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -193485,7 +193533,7 @@ func (c *ClientWithResponses) MarkFeedReadWithBodyWithResponse(ctx context.Conte
 // conversation (`conversation_id`), or, with `all: true`, every one `GET /v1/me/feed` lists.
 // Exactly one of the three. It changes the notifications only, not the conversations' read
 // cursors. Ids of items that are not the member's, or already read, are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -193508,7 +193556,7 @@ func (c *ClientWithResponses) MarkFeedReadWithResponse(ctx context.Context, para
 //
 // When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 // job checks every minute. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -193531,7 +193579,7 @@ func (c *ClientWithResponses) SnoozeFeedWithBodyWithResponse(ctx context.Context
 //
 // When it is due the item comes back to `inbox` unread, at the top, with `returned_at`; a
 // job checks every minute. Ids of items that are not the member's are ignored. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -193648,7 +193696,7 @@ func (c *ClientWithResponses) LeaveWorkspaceWithResponse(ctx context.Context, wo
 // of its text and its author), the conversation, and `seen`: whether the member has read the
 // conversation up to the note (`POST /v1/conversations/{id}/read`, or writing in it). The
 // page carries `unseen`, the number of unseen mentions over all pages, for a badge. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Realtime: a new mention arrives as `message.created` with `kind: note` and the member in
 // `mentions`; `conversation.read` changes `seen`; `conversation.moved` and
@@ -193670,7 +193718,7 @@ func (c *ClientWithResponses) ListMentionsWithResponse(ctx context.Context, para
 // Marks every mention `GET /v1/me/mentions` would list as unseen for the calling member as
 // seen, without opening the conversations. It records the mentions only: the read cursors
 // and "marked unread" flags of the conversations stay as they are, so messages around a
-// mention stay unread. Nothing is sent over realtime. Member sessions only.
+// mention stay unread. Nothing is sent over realtime. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -193690,7 +193738,7 @@ func (c *ClientWithResponses) MarkMentionsSeenWithResponse(ctx context.Context, 
 // Answers `404 not_found` when the note does not mention the member, was written by the
 // member, or is in a conversation the member cannot see or in another workspace.
 // Opening the conversation still marks its mentions seen through the read cursor. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -193705,7 +193753,7 @@ func (c *ClientWithResponses) MarkMentionSeenWithResponse(ctx context.Context, n
 
 // GetNotificationSettingsWithResponse Your notification settings
 //
-// The calling member's notification settings in the workspace. Member sessions only.
+// The calling member's notification settings in the workspace. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -193721,7 +193769,7 @@ func (c *ClientWithResponses) GetNotificationSettingsWithResponse(ctx context.Co
 // UpdateNotificationSettingsWithBodyWithResponse Change your notification settings
 //
 // Each event sent replaces that event's channels; events not sent keep theirs. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -193737,7 +193785,7 @@ func (c *ClientWithResponses) UpdateNotificationSettingsWithBodyWithResponse(ctx
 // UpdateNotificationSettingsWithResponse Change your notification settings
 //
 // Each event sent replaces that event's channels; events not sent keep theirs. Member
-// sessions only.
+// sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -193752,7 +193800,7 @@ func (c *ClientWithResponses) UpdateNotificationSettingsWithResponse(ctx context
 
 // DeleteInboxNotificationsWithResponse Remove your override for one inbox
 //
-// The inbox follows the workspace-wide settings again. Member sessions only.
+// The inbox follows the workspace-wide settings again. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -193768,7 +193816,7 @@ func (c *ClientWithResponses) DeleteInboxNotificationsWithResponse(ctx context.C
 // SetInboxNotificationsWithBodyWithResponse Override your notifications for one inbox
 //
 // Replaces the member's override for the inbox: the events sent here win over the
-// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -193784,7 +193832,7 @@ func (c *ClientWithResponses) SetInboxNotificationsWithBodyWithResponse(ctx cont
 // SetInboxNotificationsWithResponse Override your notifications for one inbox
 //
 // Replaces the member's override for the inbox: the events sent here win over the
-// workspace-wide settings in that inbox; the others follow them. Member sessions only.
+// workspace-wide settings in that inbox; the others follow them. Member sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -194113,7 +194161,7 @@ func (c *ClientWithResponses) DeleteSessionWithResponse(ctx context.Context, ses
 // ListMySignaturesWithResponse Your signatures
 //
 // The calling member's signature in every inbox they can see: their own, or the inbox's
-// default (`Inbox.signature`) when they have none, rendered for them. Member sessions only.
+// default (`Inbox.signature`) when they have none, rendered for them. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -194128,7 +194176,7 @@ func (c *ClientWithResponses) ListMySignaturesWithResponse(ctx context.Context, 
 
 // DeleteMySignatureWithResponse Remove your signature for one inbox
 //
-// The member signs with the inbox's default again. Member sessions only.
+// The member signs with the inbox's default again. Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -194144,7 +194192,7 @@ func (c *ClientWithResponses) DeleteMySignatureWithResponse(ctx context.Context,
 // SetMySignatureWithBodyWithResponse Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions only.
+// stored before keep the signature they were written with. Member sessions and member apps only.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -194160,7 +194208,7 @@ func (c *ClientWithResponses) SetMySignatureWithBodyWithResponse(ctx context.Con
 // SetMySignatureWithResponse Set your signature for one inbox
 //
 // Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-// stored before keep the signature they were written with. Member sessions only.
+// stored before keep the signature they were written with. Member sessions and member apps only.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -194662,7 +194710,7 @@ func (c *ClientWithResponses) RetryMessageWithResponse(ctx context.Context, mess
 // scheduled is returned as it is. Anything that is not a draft answers `409 not_a_draft`;
 // another member's draft answers `404`.
 //
-// Member sessions only.
+// Member sessions and member apps only.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -195843,7 +195891,8 @@ func (c *ClientWithResponses) RevokeOAuthGrantWithResponse(ctx context.Context, 
 // can use; `inboxes:manage`, `labels:write`, `canned_replies:write`, `webhooks:manage` and
 // `workspace:manage` are not offered to agents. Each workspace also lists the inboxes the
 // grant can be limited to. A request is valid for 10 minutes and once; afterwards, or for an
-// unknown id, `404 not_found`.
+// unknown id, `404 not_found`. A built-in client is offered its fixed scopes, whatever it asked
+// for.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -195866,7 +195915,9 @@ func (c *ClientWithResponses) GetOAuthRequestWithResponse(ctx context.Context, o
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
-// (`400 validation_failed`).
+// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+// `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -195889,7 +195940,9 @@ func (c *ClientWithResponses) ApproveOAuthRequestWithBodyWithResponse(ctx contex
 // sign-on (`403 sso_session_scope`). With `drafts_only` the client only ever writes drafts
 // (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
 // offered in that workspace, or a scope a limited grant cannot hold, is refused
-// (`400 validation_failed`).
+// (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
+// A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+// `403 member_apps_disabled` while member apps are turned off.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -198445,6 +198498,7 @@ func (c *ClientWithResponses) GetUsageWithResponse(ctx context.Context, params *
 // The version of the running server build and whether anyone may sign up (`signup`), so a
 // sign-in page can offer "Create an account" or say that the server is invite only. While
 // analytics is on, `analytics_scripts` gives the long-cached paths of the analytics scripts.
+// `member_apps` tells Yuva's iOS and Android apps that they can sign in here.
 //
 // Returns a wrapper object for the known response body format(s).
 //

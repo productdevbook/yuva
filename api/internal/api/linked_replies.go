@@ -309,7 +309,7 @@ func (s *Server) callerPrincipal(ctx context.Context, ws uuid.UUID, member, apiK
 	if err != nil {
 		return principal{}, "", err
 	}
-	p = principal{workspaceID: ws, via: via, mcpOnly: mcpOnly, botsMaySend: w.BotsMaySend, broadcastsByKeys: w.BroadcastsByKeys}
+	p = principal{workspaceID: ws, client: via, via: via, mcpOnly: mcpOnly, botsMaySend: w.BotsMaySend, broadcastsByKeys: w.BroadcastsByKeys}
 	switch {
 	case apiKey != nil:
 		k, err := s.st.GetAPIKey(ctx, store.GetAPIKeyParams{WorkspaceID: ws, ID: *apiKey})
@@ -345,6 +345,9 @@ func (s *Server) callerPrincipal(ctx context.Context, ws uuid.UUID, member, apiK
 				return p, "", err
 			}
 			p.grantID, p.scopes, p.firstParty, p.draftsOnly, p.limited, sso = g.ID, g.Scopes, s.firstParty(key), g.DraftsOnly, g.InboxLimited, g.SsoSettingsID
+			if p.memberApp() {
+				p.via = ""
+			}
 		}
 		var gate *apiError
 		if err := s.ssoGate(ctx, ws, m.PersonID, m.Role, sso); errors.As(err, &gate) {

@@ -14,11 +14,12 @@ RETURNING *;
 SELECT * FROM oauth_clients WHERE client_id = $1;
 
 -- name: CreateOAuthRequest :exec
-INSERT INTO oauth_requests (id, client_id, redirect_uri, redirect_uri_sent, state, code_challenge, scopes, resource, created_at, expires_at)
-VALUES (@id, @client_id, @redirect_uri, @redirect_uri_sent, sqlc.narg(state), @code_challenge, sqlc.narg(scopes), @resource, @created_at, @expires_at);
+INSERT INTO oauth_requests (id, client_id, redirect_uri, redirect_uri_sent, state, code_challenge, scopes, resource, device_name, workspace_hint, created_at, expires_at)
+VALUES (@id, @client_id, @redirect_uri, @redirect_uri_sent, sqlc.narg(state), @code_challenge, sqlc.narg(scopes), @resource, sqlc.narg(device_name),
+        sqlc.narg(workspace_hint), @created_at, @expires_at);
 
 -- name: GetOAuthRequest :one
-SELECT r.id, r.redirect_uri, r.redirect_uri_sent, r.state, r.code_challenge, r.scopes, r.resource, r.created_at, r.expires_at,
+SELECT r.id, r.redirect_uri, r.redirect_uri_sent, r.state, r.code_challenge, r.scopes, r.resource, r.device_name, r.workspace_hint, r.created_at, r.expires_at,
        c.id AS client_ref, c.client_id AS client_key, c.name AS client_name, c.client_uri
 FROM oauth_requests r JOIN oauth_clients c ON c.id = r.client_id
 WHERE r.id = @id AND r.expires_at > @now::timestamptz;
@@ -64,7 +65,7 @@ VALUES (@workspace_id, @id, @grant_id, @code_hash, @redirect_uri, @redirect_uri_
 
 -- name: LockOAuthCode :one
 SELECT oc.workspace_id, oc.id, oc.grant_id, oc.redirect_uri, oc.redirect_uri_sent, oc.code_challenge, oc.expires_at, oc.used_at,
-       g.scopes, g.resource, cl.client_id AS client_key
+       g.scopes, g.resource, g.member_id, cl.client_id AS client_key
 FROM oauth_codes oc
 JOIN oauth_grants g ON g.workspace_id = oc.workspace_id AND g.id = oc.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -79,7 +80,7 @@ INSERT INTO oauth_tokens (workspace_id, id, grant_id, kind, token_hash, created_
 VALUES (@workspace_id, @id, @grant_id, @kind, @token_hash, @created_at, @expires_at);
 
 -- name: LockOAuthRefreshToken :one
-SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, g.scopes, g.resource, cl.client_id AS client_key
+SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, g.scopes, g.resource, g.member_id, cl.client_id AS client_key
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -148,7 +149,7 @@ DELETE FROM oauth_requests WHERE expires_at < @before::timestamptz;
 
 -- name: DeleteUnusedOAuthClients :execrows
 DELETE FROM oauth_clients c
-WHERE c.created_at < @before::timestamptz
+WHERE c.created_at < @before::timestamptz AND c.kind <> 'builtin'
   AND NOT EXISTS (SELECT 1 FROM oauth_grants g WHERE g.client_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM oauth_requests r WHERE r.client_id = c.id);
 

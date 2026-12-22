@@ -244,10 +244,14 @@ type AuthSettings struct {
 	TrustedProxies []netip.Prefix
 	// CodeReplyDelay is how long every sign-in code request takes; 0 means 800 ms.
 	CodeReplyDelay time.Duration
-	// FirstPartyClients reports the member apps: OAuth clients that may ask for the whole-API
-	// resource and deliver as the member whatever bots_may_send says. Nil means none.
+	// FirstPartyClients reports the operator's own member apps, besides the built-in clients: OAuth
+	// clients that may ask for the whole-API resource and act as the member whatever bots_may_send
+	// says. Nil means none.
 	FirstPartyClients func(clientID string) bool
-	Signup            SignupSettings
+	// MemberAppsOff refuses the built-in clients of Yuva's own apps and their tokens
+	// (YUVA_MEMBER_APPS=off).
+	MemberAppsOff bool
+	Signup        SignupSettings
 }
 
 // ClientList is a FirstPartyClients that allows exactly ids.

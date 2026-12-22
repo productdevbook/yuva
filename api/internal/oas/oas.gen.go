@@ -23891,6 +23891,15 @@ type MemberAddressVerify struct {
 	Code string `json:"code"`
 }
 
+// MemberAppsSupport What this server offers Yuva's own iOS and Android apps.
+type MemberAppsSupport struct {
+	// Api The version of the member app contract, 1.
+	Api int `json:"api"`
+
+	// Push Whether the server sends push notifications to the apps.
+	Push bool `json:"push"`
+}
+
 // MemberList defines model for MemberList.
 type MemberList struct {
 	Items []Member `json:"items"`
@@ -26234,10 +26243,15 @@ type OAuthRedirect struct {
 
 // OAuthRequest defines model for OAuthRequest.
 type OAuthRequest struct {
-	Client    OAuthClient `json:"client"`
-	ExpiresAt time.Time   `json:"expires_at"`
+	Client OAuthClient `json:"client"`
 
-	// FirstParty The client is one of the server's own member apps, which the operator lists; every other client is an assistant or integration.
+	// DeviceName The device named by the authorization request, or the client's name.
+	//
+	// Examples: Ayşe's iPhone
+	DeviceName string    `json:"device_name"`
+	ExpiresAt  time.Time `json:"expires_at"`
+
+	// FirstParty The client is a member app: one of Yuva's own apps (built in) or one the operator lists. It signs in as the person and takes neither `drafts_only` nor `inbox_ids`. Every other client is an assistant or integration.
 	FirstParty bool      `json:"first_party"`
 	Id         uuid.UUID `json:"id"`
 
@@ -26250,6 +26264,9 @@ type OAuthRequest struct {
 
 	// Resource `mcp` for a `<public URL>/mcp` token, `api` for a `<public URL>` token (`/v1`, `/v1/realtime` and `/mcp`), which only the server's own member apps may ask for.
 	Resource OAuthResource `json:"resource"`
+
+	// WorkspaceId The workspace to preselect, named by the authorization request; absent when it is none of `workspaces`.
+	WorkspaceId *uuid.UUID `json:"workspace_id,omitempty"`
 
 	// Workspaces The person's workspaces; for a session made through single sign-on only the workspace
 	// that made it.
@@ -26305,12 +26322,18 @@ type OAuthTokenResponse struct {
 	AccessToken string `json:"access_token"`
 	ExpiresIn   int    `json:"expires_in"`
 
+	// MemberId The membership in `GET /v1/me` the tokens act as. Member apps only.
+	MemberId *uuid.UUID `json:"member_id,omitempty"`
+
 	// RefreshToken `yuva_rt_<secret>`, valid 30 days and once.
 	RefreshToken string `json:"refresh_token"`
 
 	// Scope The granted scopes, space-separated.
 	Scope     string                      `json:"scope"`
 	TokenType OAuthTokenResponseTokenType `json:"token_type"`
+
+	// WorkspaceId The grant's workspace. Member apps only.
+	WorkspaceId *uuid.UUID `json:"workspace_id,omitempty"`
 }
 
 // OAuthTokenResponseTokenType defines model for OAuthTokenResponse.TokenType.
@@ -30146,6 +30169,9 @@ type Version struct {
 	//
 	// Examples: example.com
 	LocaleCookieDomain *string `json:"locale_cookie_domain,omitempty"`
+
+	// MemberApps Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`.
+	MemberApps *MemberAppsSupport `json:"member_apps,omitempty"`
 
 	// Signup `invite`: only people with an invite (or an existing account) can sign in to the panel.
 	// `open`: anyone can sign in with an e-mailed code and create a workspace
