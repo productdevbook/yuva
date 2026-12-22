@@ -1186,8 +1186,10 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   subscriptions. Prompts `triage_inbox`, `draft_reply`, `summarize_conversation`, `weekly_report`
   and `setup_live_chat` (site URL, framework, product name: find or create the inbox and the chat
   channel for the site's origin, get the snippet, add it to the code or show it; without
-  `inboxes:manage` it says which scope to reconnect with); they only arrange tool calls and text,
-  Yuva runs no model.
+  `inboxes:manage` it says which scope to reconnect with); they only arrange tool calls and text.
+  Yuva supplies no model and runs none for them. The one exception is the planned AI agent (M55,
+  `docs/specs/m55-ai-agent.md`): it calls Claude or OpenAI with the key a workspace connects itself, and
+  the workspace pays the provider.
 - `init` is the entry prompt for adding Yuva to a project: the assistant reads the project locally
   and sends none of it to Yuva, calls `get_setup_state` (what the workspace has, the parts it cannot
   read with the scope to grant, and a fixed catalog of integrations with the signals that suggest
@@ -3796,7 +3798,7 @@ in six steps (M15.1–M15.6 in the roadmap). Decisions:
   starts on); broadcasts add UTM parameters by default (a broadcast can turn them off) and show the
   visits of their campaign. Alerts (spike, drop,
   goal drop, support load, new referrer), insights and weekly or monthly e-mail reports are fixed rules;
-  Yuva runs no model.
+  no model runs for them.
 - **Panel, API, MCP.** An Analytics rail section per property (overview, realtime, pages, sources,
   locations, devices, events, goals, funnels, retention for consented traffic, support, settings),
   filters, comparisons, segments, annotations, read-only share links (password, expiry, embeddable on
