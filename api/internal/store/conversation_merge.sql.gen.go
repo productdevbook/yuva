@@ -119,22 +119,29 @@ func (q *Queries) DeleteMergedIssueLinks(ctx context.Context, arg DeleteMergedIs
 }
 
 const dropRepeatedFollowedFeed = `-- name: DropRepeatedFollowedFeed :many
-DELETE FROM member_feed f USING (
-    SELECT x.id, row_number() OVER (PARTITION BY x.member_id ORDER BY x.created_at, x.id) AS n
+WITH live AS MATERIALIZED (
+    SELECT x.id, x.member_id, x.conversation_id, x.returned_at, x.created_at
     FROM member_feed x
-    WHERE x.workspace_id = $1 AND x.conversation_id = $2::uuid AND x.event = 'followed_activity'
-      AND x.read_at IS NULL AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply) r
+    WHERE x.workspace_id = $1 AND x.conversation_id = ANY($2::uuid[]) AND x.event = 'followed_activity'
+      AND x.read_at IS NULL AND x.done_at IS NULL AND x.snoozed_until IS NULL AND NOT x.snooze_until_reply
+    FOR UPDATE SKIP LOCKED
+), ranked AS (
+    SELECT id, row_number() OVER (PARTITION BY member_id, conversation_id ORDER BY returned_at DESC NULLS LAST, created_at, id) AS n FROM live
+)
+DELETE FROM member_feed f USING ranked r
 WHERE f.workspace_id = $1 AND f.id = r.id AND r.n > 1
 RETURNING f.member_id
 `
 
 type DropRepeatedFollowedFeedParams struct {
-	WorkspaceID    uuid.UUID
-	ConversationID uuid.UUID
+	WorkspaceID     uuid.UUID
+	ConversationIds []uuid.UUID
 }
 
+// Leaves each member one unread followed item per conversation: the one that came back from a snooze, else
+// the oldest. A row another transaction is reading, snoozing or waking is left alone.
 func (q *Queries) DropRepeatedFollowedFeed(ctx context.Context, arg DropRepeatedFollowedFeedParams) ([]uuid.UUID, error) {
-	rows, err := q.db.Query(ctx, dropRepeatedFollowedFeed, arg.WorkspaceID, arg.ConversationID)
+	rows, err := q.db.Query(ctx, dropRepeatedFollowedFeed, arg.WorkspaceID, arg.ConversationIds)
 	if err != nil {
 		return nil, err
 	}

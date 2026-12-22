@@ -1,5 +1,22 @@
 # Yuva for Android
 
+## Help center
+
+When the inbox has a published help center, `YuvaConversationsView` shows a Help center row above the
+conversations (not when `section` is set). Open it from anywhere in your app, with or without a signed-in user:
+
+```kotlin
+YuvaHelpView(client)
+YuvaHelpView(client, article = articleId)
+YuvaHelpView(client, query = "refund", onClose = { finish() })
+```
+
+Articles show in the device's language, or in the center's when it does not offer that one. They open in the
+system's `WebView` without JavaScript or file access, and links open in the browser. For your own screens use
+`publicInbox()`, `help()`, `searchHelp`, `helpCollection`, `helpArticle`, `rateHelpArticle` and
+`helpSearchClicked` on the client, and pass `helpArticleId` to `startConversation` when the user writes from an
+article.
+
 ## App updates
 
 Yuva's own screens tell the user about a newer version. One line at the app's root, inside your

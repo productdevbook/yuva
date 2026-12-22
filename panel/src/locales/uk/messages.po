@@ -4009,6 +4009,10 @@ msgstr "Іншу сторінку вже використовує ця адре�
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Інша сторінка підтвердила цей домен раніше, а ім'я утримує лише підтверджена заявка. Видаліть домен або почніть заново, коли та сторінка його звільнить."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Ця адреса електронної пошти вже є в іншої людини."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Інша збережена відповідь уже використовує цей скорочений запис."
@@ -4112,7 +4116,7 @@ msgstr "Відповідає на розмови у своїх вхідних."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Відповідає на листи для {name}, поки власника немає на місці."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Будь-який"
 
@@ -5838,6 +5842,7 @@ msgstr "Вибирається під час зіставлення"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -6438,7 +6443,6 @@ msgstr "Розмова для перевірки"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7803,6 +7807,7 @@ msgstr "Завантажити {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Завантажте й розпакуйте архів, потім завантажте файл .mbox з теки Takeout › Пошта. Файл .mbox усередині .zip стиснутий, і прочитати його звідти не можна."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Завантажити CSV"
@@ -7937,14 +7942,18 @@ msgstr "Скоро термін, найближчий через {left}"
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
 
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Дублювати"
+
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Duplicates"
 msgstr "Дублікати"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8153,6 +8162,7 @@ msgstr "Змінити"
 msgid "Edit {0}"
 msgstr "Змінити {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Змінити {name}"
@@ -8631,6 +8641,10 @@ msgstr "Експорт"
 msgid "Export all matches (CSV)"
 msgstr "Експортувати всі збіги (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "Експортувати всі збіги"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8979,7 +8993,6 @@ msgstr "Перша відповідь, медіана"
 msgid "First rows of the file"
 msgstr "Перші рядки файлу"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Вперше помічено"
@@ -9787,6 +9800,10 @@ msgstr "Високий"
 #: src/features/inbox/Search.tsx
 msgid "highest priority first"
 msgstr "спочатку найвищий пріоритет"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "Спочатку найвищий пріоритет"
 
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
@@ -11234,7 +11251,6 @@ msgstr "Останній запуск {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "Останній запуск {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "Останній візит"
@@ -12754,7 +12770,6 @@ msgstr "Мій лист із квитком не надійшов; коли ві
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13284,6 +13299,7 @@ msgstr "Далі виберіть, куди вони потраплять."
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13394,6 +13410,11 @@ msgstr "Умов немає: правило виконується для кож
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "Без підтвердження"
+
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "Розмови #{number} немає"
 
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
@@ -13812,6 +13833,7 @@ msgstr "У цьому періоді не вимірювалася жодна ц
 msgid "no team"
 msgstr "без команди"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Немає команди"
@@ -13901,10 +13923,6 @@ msgstr "Більше ніхто його не бачить."
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "Нікого не знайдено"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "Поки що нікого не знайдено"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15113,7 +15131,6 @@ msgstr "відкрито"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -15176,6 +15193,7 @@ msgstr "Відкрити плагіни ChatGPT"
 msgid "Open Claude connectors"
 msgstr "Відкрити конектори Claude"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -16318,7 +16336,6 @@ msgstr "Звичайний текст. Посилання працюють."
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "Тариф"
@@ -16502,6 +16519,8 @@ msgstr "Друк…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16514,6 +16533,7 @@ msgid "Priority customers"
 msgstr "Пріоритетні клієнти"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "Пріоритет змінено на {level}"
 
@@ -16588,7 +16608,6 @@ msgstr "Робочий бекенд"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -17314,6 +17333,7 @@ msgid "remove {drop}"
 msgstr "видалити {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Прибрати {email}"
@@ -17475,10 +17495,6 @@ msgstr "Видалити провайдера…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "Зняти зірочку"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "Прибрати команду"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -18221,6 +18237,7 @@ msgstr "Зміна одразу зупиняє токени, підписані 
 msgid "Round robin"
 msgstr "По черзі"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Дії рядка"
@@ -18444,8 +18461,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "Зберігає список у теперішньому вигляді: вкладку, фільтри, пошук і порядок."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "Зберігає список людей таким, як зараз: вкладку, пошук, порядок і фільтри атрибутів. Заблоковані та недоступні для доставки не зберігаються."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "Зберігає список людей таким, як зараз: вкладку, пошук, порядок і фільтри."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18790,6 +18807,7 @@ msgstr "Шукали, статті немає"
 msgid "searches"
 msgstr "пошуки"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Пошук…"
@@ -18904,6 +18922,10 @@ msgstr "Вибрати всі: {total}"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "Вибрати все показане"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "Виберіть не більше {max} людей, щоб експортувати їх"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -21286,7 +21308,7 @@ msgstr "TCP-перевірка"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23675,6 +23697,10 @@ msgstr "Ця сторінка ще не публічна, тож відвіду�
 msgid "This period"
 msgstr "Цей період"
 
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Ця людина пише й до скриньки, до якої у вас немає доступу. Попросіть адміністратора змінити її адреси електронної пошти."
+
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."
 msgstr "Ця людина відмовилася від таких листів, тому його не можна надіслати в дизайні. Надішліть без дизайну."
@@ -23795,6 +23821,10 @@ msgstr "Ця команда не охоплює скриньку розмови.
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "Цієї команди більше не існує."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "Ця команда не має доступу до скриньки"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."
@@ -24952,7 +24982,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "Використовується під час призначення та у фільтрах; опис показується під назвою в списку команд."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26287,6 +26316,7 @@ msgstr "Написав(-ла): {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

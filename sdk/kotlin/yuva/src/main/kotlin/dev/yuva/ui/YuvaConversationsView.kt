@@ -83,14 +83,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.background
+import dev.yuva.OutboxPreview
 import dev.yuva.R
 import dev.yuva.TrackOpen
 import dev.yuva.YuvaAuthorType
@@ -106,7 +103,9 @@ import dev.yuva.YuvaEvent
 import dev.yuva.YuvaInbox
 import dev.yuva.YuvaInboxMode
 import dev.yuva.YuvaSession
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 internal enum class ConversationsTab { MESSAGES, FEEDBACK }
 
@@ -120,6 +119,8 @@ internal class ConversationsState(private val client: YuvaClient) {
     var failed by mutableStateOf(false)
     var removal by mutableStateOf<Removal?>(null)
     var notice by mutableStateOf(false)
+    var waiting by mutableStateOf<Map<String?, OutboxPreview>>(emptyMap())
+    private var unloaded by mutableStateOf(true)
     private var messagesCursor: String? = null
     private var feedbackCursor: String? = null
 
@@ -127,11 +128,33 @@ internal class ConversationsState(private val client: YuvaClient) {
 
     val hasFeedback: Boolean get() = feedback.isNotEmpty()
 
-    fun items(tab: ConversationsTab): List<YuvaConversation> =
-        if (tab == ConversationsTab.MESSAGES) messages else feedback
+    fun showsHelp(section: YuvaConversationsSection?): Boolean = section == null && session?.inbox?.help != null
+
+    fun rows(tab: ConversationsTab): List<YuvaConversation> {
+        if (tab == ConversationsTab.FEEDBACK) return feedback
+        val known = (messages + feedback).map { it.id }.toSet()
+        val unsent = waiting.values
+            .filter { it.conversationId == null || unloaded && it.conversationId !in known }
+            .sortedByDescending { it.createdAt }
+        return unsent.map(::unsent) + messages
+    }
+
+    fun waiting(conversation: YuvaConversation): OutboxPreview? = waiting[conversation.id.ifEmpty { null }]
+
+    private fun unsent(preview: OutboxPreview) = YuvaConversation(
+        id = preview.conversationId.orEmpty(),
+        status = YuvaConversationStatus.OPEN,
+        lastMessageAt = preview.createdAt,
+        createdAt = preview.createdAt,
+    )
+
+    private suspend fun syncOutbox() {
+        waiting = withContext(Dispatchers.IO) { client.outboxQueue.previews() }.associateBy { it.conversationId }
+    }
 
     suspend fun load() {
         loading = messages.isEmpty() && feedback.isEmpty()
+        syncOutbox()
         try {
             session = client.start()
             val sent = client.conversations(kind = listOf(YuvaConversationKind.FEEDBACK))
@@ -143,8 +166,10 @@ internal class ConversationsState(private val client: YuvaClient) {
             feedback.addAll(sent.items)
             feedbackCursor = sent.nextCursor
             failed = false
+            unloaded = false
         } catch (_: Exception) {
             failed = messages.isEmpty() && feedback.isEmpty()
+            unloaded = failed
         } finally {
             loading = false
         }
@@ -181,6 +206,12 @@ internal class ConversationsState(private val client: YuvaClient) {
                 is YuvaEvent.Presence -> runCatching { session = client.refreshSession() }
                 is YuvaEvent.InboxUpdated -> session = session?.copy(inbox = event.inbox)
                 is YuvaEvent.ResyncRequired -> load()
+                is YuvaEvent.ConnectionChanged -> if (event.connected && unloaded && !loading) load()
+                is YuvaEvent.OutboxChanged -> {
+                    syncOutbox()
+                    val id = event.conversationId
+                    if (id != null && !unloaded && id !in waiting && (messages + feedback).none { it.id == id }) refresh(id)
+                }
                 else -> Unit
             }
         }
@@ -202,6 +233,11 @@ internal class ConversationsState(private val client: YuvaClient) {
 private sealed interface Route {
     data class Thread(val id: String?) : Route
     data object FeedbackForm : Route
+    data object Help : Route
+
+    companion object {
+        fun to(conversation: YuvaConversation) = Thread(conversation.id.ifEmpty { null })
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -234,14 +270,7 @@ fun YuvaConversationsView(
 
     AnimatedContent(
         targetState = route,
-        transitionSpec = {
-            val forward = initialState == null
-            val motion = spring<IntOffset>(dampingRatio = 0.9f, stiffness = Spring.StiffnessMediumLow)
-            (slideInHorizontally(motion) { if (forward) it / 4 else -it / 4 } + fadeIn(spring(stiffness = Spring.StiffnessMediumLow)))
-                .togetherWith(
-                    slideOutHorizontally(motion) { if (forward) -it / 4 else it / 4 } + fadeOut(spring(stiffness = Spring.StiffnessMedium)),
-                )
-        },
+        transitionSpec = { routeTransition(forward = initialState == null) },
         label = "route",
     ) { current ->
         when (current) {
@@ -263,6 +292,10 @@ fun YuvaConversationsView(
                         scope.launch { state.load() }
                     },
                 )
+            }
+            Route.Help -> {
+                BackHandler { route = null }
+                HelpNavigator(client, modifier, leave = { BackButton { route = null } })
             }
             null -> ConversationsList(
                 state = state,
@@ -299,16 +332,18 @@ private fun ConversationsList(
     }
     val listState = rememberLazyListState()
     val expanded by remember { derivedStateOf { listState.firstVisibleItemIndex == 0 } }
-    val dark = isDarkSurface()
     val showsFeedback = section == YuvaConversationsSection.FEEDBACK ||
         section == null && tab == ConversationsTab.FEEDBACK
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    val background = if (dark) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainerHigh
-    val tileColor = if (dark) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLowest
-    val showsList = !state.loading && !state.failed &&
+    val background = pageColor
+    val tileColor = tileColor
+    val showsHelp = state.showsHelp(section)
+    val messages = state.rows(ConversationsTab.MESSAGES)
+    val failed = state.failed && state.rows(tab).isEmpty()
+    val showsList = !state.loading && !failed &&
         !(section == YuvaConversationsSection.FEEDBACK && state.feedback.isEmpty()) &&
-        !(section == YuvaConversationsSection.MESSAGES && state.messages.isEmpty() ||
-            section == null && state.messages.isEmpty() && !state.hasFeedback)
+        !(section == YuvaConversationsSection.MESSAGES && messages.isEmpty() ||
+            section == null && messages.isEmpty() && !state.hasFeedback)
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = background,
@@ -365,10 +400,13 @@ private fun ConversationsList(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             YuvaStatusLine(state.session?.inbox?.status)
+            if (showsHelp && !showsList && !state.loading) {
+                HelpCenterRow(Modifier.padding(horizontal = 16.dp)) { onRoute(Route.Help) }
+            }
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 when {
                     state.loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-                    state.failed -> Placeholder(
+                    failed -> Placeholder(
                         title = stringResource(R.string.yuva_error_generic),
                         action = stringResource(R.string.yuva_error_retry),
                         onAction = { scope.launch { state.load() } },
@@ -379,8 +417,8 @@ private fun ConversationsList(
                         action = stringResource(R.string.yuva_feedback_title),
                         onAction = { onRoute(Route.FeedbackForm) },
                     )
-                    section == YuvaConversationsSection.MESSAGES && state.messages.isEmpty() ||
-                        section == null && state.messages.isEmpty() && !state.hasFeedback -> Placeholder(
+                    section == YuvaConversationsSection.MESSAGES && messages.isEmpty() ||
+                        section == null && messages.isEmpty() && !state.hasFeedback -> Placeholder(
                         title = stringResource(R.string.yuva_conversations_empty),
                         icon = YuvaIcons.Chat,
                         hint = stringResource(R.string.yuva_conversations_empty_hint),
@@ -388,7 +426,7 @@ private fun ConversationsList(
                         onAction = { onRoute(Route.Thread(null)) },
                     )
                     else -> {
-                        val items = state.items(tab)
+                        val items = state.rows(tab)
                         LazyColumn(
                             Modifier.fillMaxSize(),
                             state = listState,
@@ -416,6 +454,11 @@ private fun ConversationsList(
                                     )
                                 }
                             }
+                            if (showsHelp) {
+                                item(key = "help") {
+                                    HelpCenterRow(Modifier.padding(bottom = 12.dp)) { onRoute(Route.Help) }
+                                }
+                            }
                             itemsIndexed(items, key = { _, it -> it.id }) { index, conversation ->
                                 val shape = groupShape(index, items.size)
                                 val tile = Modifier.animateItem(
@@ -423,10 +466,14 @@ private fun ConversationsList(
                                     placementSpec = spring(dampingRatio = 0.75f, stiffness = Spring.StiffnessMediumLow),
                                 )
                                 if (conversation.isFeedback) {
-                                    FeedbackRow(conversation, shape, tileColor, tile) { onRoute(Route.Thread(conversation.id)) }
+                                    FeedbackRow(conversation, state.waiting(conversation), shape, tileColor, tile) {
+                                        onRoute(Route.to(conversation))
+                                    }
                                 } else {
-                                    ConversationRow(conversation, state.session?.inbox, shape, tileColor, tile) {
-                                        onRoute(Route.Thread(conversation.id))
+                                    ConversationRow(
+                                        conversation, state.session?.inbox, state.waiting(conversation), shape, tileColor, tile,
+                                    ) {
+                                        onRoute(Route.to(conversation))
                                     }
                                 }
                                 if (conversation.id == items.lastOrNull()?.id) {
@@ -455,6 +502,7 @@ internal fun <T> ConnectedToggleGroup(
     label: @Composable (T) -> String,
     tag: (T) -> String,
     modifier: Modifier = Modifier,
+    role: Role = Role.Tab,
 ) {
     Row(modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
         options.forEachIndexed { index, option ->
@@ -481,7 +529,7 @@ internal fun <T> ConnectedToggleGroup(
                 color = container,
                 contentColor = content,
                 modifier = Modifier.weight(1f).heightIn(min = 52.dp)
-                    .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelect(option) })
+                    .selectable(selected = isSelected, role = role, onClick = { onSelect(option) })
                     .testTag(tag(option)),
             ) {
                 Row(
@@ -525,6 +573,7 @@ private fun PresenceLine(inbox: YuvaInbox, modifier: Modifier = Modifier) {
 @Composable
 internal fun Placeholder(
     title: String,
+    modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     hint: String? = null,
     action: String? = null,
@@ -533,7 +582,7 @@ internal fun Placeholder(
     onSecondaryAction: () -> Unit = {},
 ) {
     Column(
-        Modifier.fillMaxSize().padding(32.dp),
+        modifier.fillMaxSize().padding(32.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -686,6 +735,7 @@ private fun ConversationListRow(
 private fun ConversationRow(
     conversation: YuvaConversation,
     inbox: YuvaInbox?,
+    waiting: OutboxPreview?,
     shape: Shape,
     color: Color,
     modifier: Modifier,
@@ -695,6 +745,7 @@ private fun ConversationRow(
     val title = conversation.subject.ifEmpty { inbox?.name ?: stringResource(R.string.yuva_thread_title) }
     val last = conversation.lastMessage
     val preview = when {
+        waiting != null -> waitingText(waiting)
         last == null -> ""
         last.redacted -> stringResource(R.string.yuva_thread_removed)
         last.authorType == YuvaAuthorType.CONTACT -> stringResource(R.string.yuva_thread_you) + ": " + last.text
@@ -704,7 +755,7 @@ private fun ConversationRow(
         title = title,
         preview = preview,
         previewLines = 2,
-        time = ShortTime.list(context, conversation.lastMessageAt ?: conversation.createdAt),
+        time = ShortTime.list(context, waiting?.createdAt ?: conversation.lastMessageAt ?: conversation.createdAt),
         unread = conversation.unread,
         shape = shape,
         color = color,
@@ -720,6 +771,12 @@ private fun ConversationRow(
             )
         }
     }
+}
+
+@Composable
+private fun waitingText(waiting: OutboxPreview): String {
+    val label = stringResource(if (waiting.failed) R.string.yuva_thread_not_sent else R.string.yuva_thread_waiting)
+    return if (waiting.text.isEmpty()) label else label + ": " + waiting.text
 }
 
 @Composable
@@ -750,7 +807,14 @@ internal fun stateLabel(state: YuvaFeedbackState): Int = when (state) {
 }
 
 @Composable
-private fun FeedbackRow(conversation: YuvaConversation, shape: Shape, color: Color, modifier: Modifier, onClick: () -> Unit) {
+private fun FeedbackRow(
+    conversation: YuvaConversation,
+    waiting: OutboxPreview?,
+    shape: Shape,
+    color: Color,
+    modifier: Modifier,
+    onClick: () -> Unit,
+) {
     val context = LocalContext.current
     val title = conversation.feedback?.let { categoryTitle(it) } ?: stringResource(R.string.yuva_feedback_kind)
     val lastText = conversation.lastMessage?.let { if (it.redacted) stringResource(R.string.yuva_thread_removed) else it.text }.orEmpty()
@@ -758,9 +822,9 @@ private fun FeedbackRow(conversation: YuvaConversation, shape: Shape, color: Col
         ?: conversation.subject.ifEmpty { lastText }
     ConversationListRow(
         title = title,
-        preview = text.lineSequence().firstOrNull().orEmpty(),
+        preview = (waiting?.let { waitingText(it) } ?: text).lineSequence().firstOrNull().orEmpty(),
         previewLines = 1,
-        time = ShortTime.list(context, conversation.lastMessageAt ?: conversation.createdAt),
+        time = ShortTime.list(context, waiting?.createdAt ?: conversation.lastMessageAt ?: conversation.createdAt),
         unread = conversation.unread,
         shape = shape,
         color = color,

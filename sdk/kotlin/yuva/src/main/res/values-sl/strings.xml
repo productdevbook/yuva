@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Te vrste datoteke ni mogoče poslati.</string>
     <string name="yuva_error_generic">Nekaj je šlo narobe.</string>
     <string name="yuva_error_network">Ni povezave. Preverite internet in poskusite znova.</string>
+    <string name="yuva_error_outbox_full">Preveč sporočil čaka na pošiljanje.</string>
     <string name="yuva_error_retry">Poskusi znova</string>
     <string name="yuva_feedback_allow_email">Odgovorite mi tudi po e-pošti</string>
     <string name="yuva_feedback_cancel">Prekliči</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Odpre stran stanja</string>
     <string name="yuva_status_closed">Zaprto</string>
     <string name="yuva_thread_attach">Priloži sliko</string>
-    <string name="yuva_thread_failed">Ni poslano. Dotaknite se za ponoven poskus.</string>
+    <string name="yuva_thread_not_sent">Ni poslano</string>
+    <string name="yuva_thread_waiting">Čaka na pošiljanje</string>
+    <string name="yuva_thread_delete">Izbriši</string>
     <string name="yuva_thread_placeholder">Napišite sporočilo …</string>
     <string name="yuva_thread_seen">Prebrano</string>
     <string name="yuva_thread_send">Pošlji</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">Odstrani %1$s</string>
     <string name="yuva_attachment_too_many">Priložite lahko največ %1$d datotek.</string>
     <string name="yuva_feedback_attachment">Priloga</string>
+    <string name="yuva_help_title">Središče za pomoč</string>
+    <string name="yuva_help_search">Poišči pomoč</string>
+    <string name="yuva_help_popular">Priljubljeni članki</string>
+    <string name="yuva_help_message_us">Pišite nam</string>
+    <string name="yuva_help_still_stuck">Še vedno ne gre?</string>
+    <string name="yuva_help_no_results">Ni najdenih člankov.</string>
+    <string name="yuva_help_helpful">Ali vam je bilo to v pomoč?</string>
+    <string name="yuva_help_yes">Da</string>
+    <string name="yuva_help_no">Ne</string>
+    <string name="yuva_help_thanks">Hvala za povratne informacije</string>
+    <string name="yuva_help_related">Sorodni članki</string>
+    <string name="yuva_help_loading">Nalaganje …</string>
+    <string name="yuva_help_failed">Nalaganje ni uspelo. Poskusite znova.</string>
+    <string name="yuva_help_gone">Ta članek ni več na voljo.</string>
 </resources>

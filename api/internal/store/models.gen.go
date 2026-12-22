@@ -1978,6 +1978,7 @@ type Message struct {
 	DraftFrom          *string
 	Format             string
 	DraftTo            *string
+	FailureNotified    bool
 }
 
 type MessageEmail struct {
@@ -2208,6 +2209,7 @@ type NotificationEmail struct {
 	ConversationID uuid.UUID
 	SentAt         time.Time
 	Through        time.Time
+	FailedThrough  time.Time
 }
 
 type OauthClient struct {

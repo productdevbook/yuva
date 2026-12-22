@@ -26,9 +26,11 @@ import {
   allowsType,
   attachmentLimits,
   canAttach,
+  carriesFiles,
   chatErrorText,
   defaultYuvaChatLabels,
   fileProblem,
+  maxFiles,
   sizeLabel,
   type YuvaChatLabels,
 } from "@/lib/yuva-chat-utils"
@@ -40,6 +42,7 @@ export interface YuvaChatComposerProps {
   locale?: string
   disabled?: boolean
   onCapture?: () => File | null | undefined | Promise<File | null | undefined>
+  dropArea?: React.RefObject<HTMLElement | null>
   className?: string
 }
 
@@ -49,6 +52,7 @@ export function YuvaChatComposer({
   locale,
   disabled,
   onCapture,
+  dropArea,
   className,
 }: YuvaChatComposerProps) {
   const labels = React.useMemo(() => ({ ...defaultYuvaChatLabels, ...custom }), [custom])
@@ -57,10 +61,14 @@ export function YuvaChatComposer({
   const [error, setError] = React.useState<unknown>(null)
   const picker = React.useRef<HTMLInputElement>(null)
   const field = React.useRef<HTMLTextAreaElement>(null)
+  const form = React.useRef<HTMLFormElement>(null)
+  const [dropping, setDropping] = React.useState(false)
   const [capturing, setCapturing] = React.useState(false)
   const [fileNote, setFileNote] = React.useState("")
   const empty = body.trim() === "" && files.length === 0
   const limits = attachmentLimits(chat.inbox)
+  const attachable = !limits || canAttach(limits)
+  const takesFiles = attachable && !disabled
 
   const addFiles = (incoming: File[]) => {
     let note = ""
@@ -73,9 +81,43 @@ export function YuvaChatComposer({
           return !problem
         })
       : incoming
+    if (files.length + accepted.length > maxFiles) note ||= labels.tooManyFiles(maxFiles)
     setFileNote(note)
-    setFiles((list) => [...list, ...accepted])
+    setFiles((list) => [...list, ...accepted].slice(0, maxFiles))
   }
+
+  React.useEffect(() => {
+    const area = dropArea?.current ?? form.current
+    if (!area) return
+    const drag = (event: DragEvent) => {
+      if (!carriesFiles(event.dataTransfer)) return
+      event.preventDefault()
+      event.dataTransfer.dropEffect = takesFiles ? "copy" : "none"
+      setDropping(takesFiles)
+    }
+    const leave = (event: DragEvent) => {
+      if (!area.contains(event.relatedTarget as Node | null)) setDropping(false)
+    }
+    const drop = (event: DragEvent) => {
+      if (!carriesFiles(event.dataTransfer)) return
+      event.preventDefault()
+      setDropping(false)
+      const dropped = Array.from(event.dataTransfer.files)
+      if (dropped.length === 0 || !takesFiles) return
+      addFiles(dropped)
+      field.current?.focus()
+    }
+    area.addEventListener("dragenter", drag)
+    area.addEventListener("dragover", drag)
+    area.addEventListener("dragleave", leave)
+    area.addEventListener("drop", drop)
+    return () => {
+      area.removeEventListener("dragenter", drag)
+      area.removeEventListener("dragover", drag)
+      area.removeEventListener("dragleave", leave)
+      area.removeEventListener("drop", drop)
+    }
+  })
 
   const submit = async () => {
     if (empty || disabled) return
@@ -110,7 +152,8 @@ export function YuvaChatComposer({
 
   return (
     <form
-      className={cn("flex flex-col gap-2", className)}
+      ref={form}
+      className={cn("relative flex flex-col gap-2", className)}
       onSubmit={(event) => {
         event.preventDefault()
         void submit()
@@ -173,7 +216,7 @@ export function YuvaChatComposer({
               addFiles(picked)
             }}
           />
-          {(!limits || canAttach(limits)) && (
+          {attachable && (
             <InputGroupButton
               size="icon-sm"
               aria-label={labels.attach}
@@ -209,6 +252,12 @@ export function YuvaChatComposer({
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
+      {dropping && (
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 rounded-lg border-2 border-dashed border-primary bg-background p-3 text-center text-sm font-medium text-foreground">
+          <PaperclipIcon aria-hidden className="size-4" />
+          {labels.dropFiles}
+        </div>
+      )}
       {fileNote && (
         <p role="alert" className="text-xs text-destructive">
           {fileNote}

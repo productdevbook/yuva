@@ -118,6 +118,9 @@ geçen ayın bülteni bu ayınkinin başlangıcı olur. Bir `name` verin; vermez
 
 Sahipler, yöneticiler ve `broadcasts:write` kapsamlı anahtarlar çoğaltabilir; hiçbir şey gönderilmez.
 
+Panelde Bültenler ya da Tetiklenen listesinde satırın menüsünden, bir bültenin ya da tetiklenen e-postanın sayfasında ise
+**Diğer işlemler** altından **Çoğalt**'ı seçin (`Shift+D`). Yeni taslak açılır.
+
 ## 3. Gözden geçirin ve gönderin
 
 "Gözden geçir ve gönder", zamanladığınızda sunucunun çalıştırdığı kontrol listesini gösterir. Engelleyen
@@ -369,6 +372,10 @@ Sahipler, yöneticiler ve gelen kutularıyla sınırlanmamış anahtarlar `broad
 aktarabilir; diğerleri `403 forbidden` alır. Tamamlanan her dışa aktarma [denetim günlüğünde](operations.md#denetim-günlüğü)
 `broadcast.recipients_exported` olarak, alıcı sayısı ve kullanılan filtrelerin adlarıyla yer alır, değerleriyle asla.
 Asistanlar alıcıları dışa aktaramaz.
+
+Panelde sahipler ve yöneticiler bir bültenin alıcılarının üstünde ya da tetiklenen e-postanın **Gönderildi**
+sekmesinde **CSV indir** düğmesine basar. Dosyada geçerli aramanın, durumun ve dilin tuttuğu herkes, gösterilen satırların
+ötesindekiler dahil, yer alır.
 
 ### Hedef
 

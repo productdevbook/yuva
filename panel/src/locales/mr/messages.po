@@ -4009,6 +4009,10 @@ msgstr "दुसरे पेज हा पत्ता आधीपासू�
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "दुसऱ्या पेजने हे डोमेन आधी सत्यापित केले आहे, आणि नाव फक्त सत्यापित दावाच धरून ठेवतो. डोमेन काढा, किंवा दुसऱ्या पेजने सोडल्यावर पुन्हा सुरू करा."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "हा ई-मेल पत्ता आधीच दुसऱ्या व्यक्तीकडे आहे."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "दुसरे सेव्ह केलेले उत्तर हा शॉर्टकट आधीच वापरते."
@@ -4112,7 +4116,7 @@ msgstr "त्यांच्या इनबॉक्समधील संभ�
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "मालक दूर असताना {name} ला आलेल्या मेलला उत्तर देते."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "कोणतेही"
 
@@ -5838,6 +5842,7 @@ msgstr "मॅपिंग करताना निवडले"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -6438,7 +6443,6 @@ msgstr "वापरून पाहायचे संभाषण"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7803,6 +7807,7 @@ msgstr "{0} डाउनलोड करा"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "ते डाउनलोड करून अनझिप करा, मग Takeout › Mail फोल्डरमधून .mbox फाइल अपलोड करा. .zip मधील .mbox फाइल कॉम्प्रेस्ड आहे आणि तिथून वाचता येत नाही."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV डाउनलोड करा"
@@ -7937,14 +7942,18 @@ msgstr "लवकरच देय, सर्वात जवळचे {left} म
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
 
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "डुप्लिकेट करा"
+
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Duplicates"
 msgstr "डुप्लिकेट"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8153,6 +8162,7 @@ msgstr "संपादित करा"
 msgid "Edit {0}"
 msgstr "{0} संपादित करा"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} संपादित करा"
@@ -8631,6 +8641,10 @@ msgstr "एक्स्पोर्ट"
 msgid "Export all matches (CSV)"
 msgstr "सर्व जुळणारे एक्स्पोर्ट करा (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "सर्व जुळणारे एक्स्पोर्ट करा"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8979,7 +8993,6 @@ msgstr "पहिल्या उत्तराचा मध्य"
 msgid "First rows of the file"
 msgstr "फाइलच्या पहिल्या पंक्ती"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "पहिल्यांदा पाहिले"
@@ -9786,6 +9799,10 @@ msgstr "उच्च"
 
 #: src/features/inbox/Search.tsx
 msgid "highest priority first"
+msgstr "सर्वोच्च प्राधान्य आधी"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
 msgstr "सर्वोच्च प्राधान्य आधी"
 
 #: src/features/status/Incidents.tsx
@@ -11234,7 +11251,6 @@ msgstr "शेवटचा रन {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "शेवटचा रन {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "शेवटी पाहिले"
@@ -12754,7 +12770,6 @@ msgstr "माझा तिकीट ईमेल आला नाही; तो
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13284,6 +13299,7 @@ msgstr "पुढे, ते कुठे जावेत ते निवडा
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13394,6 +13410,11 @@ msgstr "अट नाही: ट्रिगर ज्या संभाषण�
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "पुष्टी नाही"
+
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} क्रमांकाचे संभाषण नाही"
 
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
@@ -13812,6 +13833,7 @@ msgstr "या कालावधीत कोणतेही लक्ष्य
 msgid "no team"
 msgstr "टीम नाही"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "टीम नाही"
@@ -13901,10 +13923,6 @@ msgstr "इतर कोणालाही ते दिसत नाही."
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "कोणीही सापडले नाही"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "आतापर्यंत कोणीही सापडले नाही"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15113,7 +15131,6 @@ msgstr "खुले"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -15176,6 +15193,7 @@ msgstr "ChatGPT प्लगइन उघडा"
 msgid "Open Claude connectors"
 msgstr "Claude कनेक्टर उघडा"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -16318,7 +16336,6 @@ msgstr "साधा मजकूर. लिंक चालतात."
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "प्लॅन"
@@ -16502,6 +16519,8 @@ msgstr "प्रिंट करा…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16514,6 +16533,7 @@ msgid "Priority customers"
 msgstr "प्राधान्य ग्राहक"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "प्राधान्य {level} वर सेट केले"
 
@@ -16588,7 +16608,6 @@ msgstr "प्रोडक्शन बॅकएंड"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -17314,6 +17333,7 @@ msgid "remove {drop}"
 msgstr "{drop} काढा"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} काढा"
@@ -17475,10 +17495,6 @@ msgstr "प्रोव्हायडर काढा…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "तारा काढा"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "टीम काढा"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -18221,6 +18237,7 @@ msgstr "बदलल्यावर सध्याच्या सीक्र�
 msgid "Round robin"
 msgstr "आलटून पालटून"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "ओळीच्या क्रिया"
@@ -18444,8 +18461,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "यादी आत्ता आहे तशी जतन करते: टॅब, फिल्टर, शोध आणि क्रम."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "लोकांची यादी सध्या आहे तशी जतन करते: तिचा टॅब, शोध, क्रम आणि गुणधर्म फिल्टर. ब्लॉक केलेले आणि न पोहोचणारे जतन होत नाहीत."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "लोकांची यादी सध्या आहे तशी जतन करते: तिचा टॅब, शोध, क्रम आणि फिल्टर."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18790,6 +18807,7 @@ msgstr "शोधले, लेख नाही"
 msgid "searches"
 msgstr "शोध"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "शोधत आहे…"
@@ -18904,6 +18922,10 @@ msgstr "सर्व {total} निवडा"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "दाखवलेले सर्व निवडा"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "एक्स्पोर्ट करण्यासाठी जास्तीत जास्त {max} व्यक्ती निवडा"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -21286,7 +21308,7 @@ msgstr "TCP तपासणी"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23675,6 +23697,10 @@ msgstr "हे पेज अजून सार्वजनिक नाही, 
 msgid "This period"
 msgstr "हा कालावधी"
 
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "ही व्यक्ती तुम्हाला अॅक्सेस नसलेल्या इनबॉक्समध्येही लिहिते. तिचे ई-मेल पत्ते बदलण्यासाठी अॅडमिनला सांगा."
+
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."
 msgstr "या व्यक्तीने असे मेल नाकारले आहेत, म्हणून तो डिझाइनमध्ये पाठवता येत नाही. डिझाइनशिवाय पाठवा."
@@ -23795,6 +23821,10 @@ msgstr "ही टीम संभाषणाचा इनबॉक्स स�
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "ही टीम आता अस्तित्वात नाही."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "या टीमला इनबॉक्सचा अ‍ॅक्सेस नाही"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."
@@ -24952,7 +24982,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "नियुक्ती आणि फिल्टरमध्ये वापरले जाते; वर्णन टीमच्या यादीत नावाखाली दिसते."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26287,6 +26316,7 @@ msgstr "लिहिले: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

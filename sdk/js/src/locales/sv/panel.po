@@ -135,6 +135,10 @@ msgid "Dismiss"
 msgstr "Stäng"
 
 #: src/panel/chat.ts
+msgid "Drop files to attach"
+msgstr "Släpp filerna för att bifoga dem"
+
+#: src/panel/chat.ts
 msgid "E-mail address"
 msgstr "E-postadress"
 
@@ -439,6 +443,10 @@ msgstr "Nytt"
 #: src/panel/chat.ts
 msgid "Write a message…"
 msgstr "Skriv ett meddelande…"
+
+#: src/panel/chat.ts
+msgid "You can attach up to {maxFiles} files."
+msgstr "Du kan bifoga högst {maxFiles} filer."
 
 #: src/panel/chat.ts
 msgid "You seem to be offline."
