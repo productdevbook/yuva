@@ -16577,6 +16577,12 @@ type ClientTypingEvent struct {
 // ClientTypingEventType defines model for ClientTypingEvent.Type.
 type ClientTypingEventType string
 
+// ClientUnread defines model for ClientUnread.
+type ClientUnread struct {
+	// Conversations The contact's conversations with `unread` set, conversations and feedback together.
+	Conversations int32 `json:"conversations"`
+}
+
 // ClientWhatsNew defines model for ClientWhatsNew.
 type ClientWhatsNew struct {
 	Changelog ClientChangelog       `json:"changelog"`
@@ -43646,6 +43652,16 @@ type ClientInterface interface {
 	// Corresponds with PUT /client/v1/subscriptions/{listId} (the `SubscribeClient` operationId).
 	SubscribeClient(ctx context.Context, listId ListId, params *SubscribeClientParams, body SubscribeClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetClientUnread Count the contact's unread conversations
+	//
+	// For a badge, in one request: how many of the contact's conversations in the session's inbox,
+	// on any channel and of both kinds, have `unread` set in `GET /client/v1/conversations`.
+	// Several unread replies in one conversation count once. Conversations in the trash are not
+	// counted. Reading the number marks nothing read.
+	//
+	// Corresponds with GET /client/v1/unread (the `GetClientUnread` operationId).
+	GetClientUnread(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetHealthz Liveness
 	//
 	// Answers `200` while the process is running. It does not touch the database.
@@ -58693,6 +58709,26 @@ func (c *Client) SubscribeClientWithBody(ctx context.Context, listId ListId, par
 // Corresponds with PUT /client/v1/subscriptions/{listId} (the `SubscribeClient` operationId).
 func (c *Client) SubscribeClient(ctx context.Context, listId ListId, params *SubscribeClientParams, body SubscribeClientJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSubscribeClientRequest(c.Server, listId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetClientUnread Count the contact's unread conversations
+//
+// For a badge, in one request: how many of the contact's conversations in the session's inbox,
+// on any channel and of both kinds, have `unread` set in `GET /client/v1/conversations`.
+// Several unread replies in one conversation count once. Conversations in the trash are not
+// counted. Reading the number marks nothing read.
+//
+// Corresponds with GET /client/v1/unread (the `GetClientUnread` operationId).
+func (c *Client) GetClientUnread(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetClientUnreadRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -82324,6 +82360,33 @@ func NewSubscribeClientRequestWithBody(server string, listId ListId, params *Sub
 			req.Header.Set("Idempotency-Key", headerParam0)
 		}
 
+	}
+
+	return req, nil
+}
+
+// NewGetClientUnreadRequest constructs an http.Request for the GetClientUnread method
+func NewGetClientUnreadRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/client/v1/unread")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
 	}
 
 	return req, nil
@@ -121852,6 +121915,18 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /client/v1/subscriptions/{listId} (the `SubscribeClient` operationId).
 	SubscribeClientWithResponse(ctx context.Context, listId ListId, params *SubscribeClientParams, body SubscribeClientJSONRequestBody, reqEditors ...RequestEditorFn) (*SubscribeClientResponse, error)
 
+	// GetClientUnreadWithResponse Count the contact's unread conversations
+	//
+	// For a badge, in one request: how many of the contact's conversations in the session's inbox,
+	// on any channel and of both kinds, have `unread` set in `GET /client/v1/conversations`.
+	// Several unread replies in one conversation count once. Conversations in the trash are not
+	// counted. Reading the number marks nothing read.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /client/v1/unread (the `GetClientUnread` operationId).
+	GetClientUnreadWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetClientUnreadResponse, error)
+
 	// GetHealthzWithResponse Liveness
 	//
 	// Answers `200` while the process is running. It does not touch the database.
@@ -139091,6 +139166,61 @@ func (r SubscribeClientResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SubscribeClientResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetClientUnreadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClientUnread
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetClientUnreadResponse) GetJSON200() *ClientUnread {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetClientUnreadResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetClientUnreadResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetClientUnreadResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetClientUnreadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetClientUnreadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetClientUnreadResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -180409,6 +180539,24 @@ func (c *ClientWithResponses) SubscribeClientWithResponse(ctx context.Context, l
 	return ParseSubscribeClientResponse(rsp)
 }
 
+// GetClientUnreadWithResponse Count the contact's unread conversations
+//
+// For a badge, in one request: how many of the contact's conversations in the session's inbox,
+// on any channel and of both kinds, have `unread` set in `GET /client/v1/conversations`.
+// Several unread replies in one conversation count once. Conversations in the trash are not
+// counted. Reading the number marks nothing read.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /client/v1/unread (the `GetClientUnread` operationId).
+func (c *ClientWithResponses) GetClientUnreadWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetClientUnreadResponse, error) {
+	rsp, err := c.GetClientUnread(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetClientUnreadResponse(rsp)
+}
+
 // GetHealthzWithResponse Liveness
 //
 // Answers `200` while the process is running. It does not touch the database.
@@ -201784,6 +201932,46 @@ func ParseSubscribeClientResponse(rsp *http.Response) (*SubscribeClientResponse,
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetClientUnreadResponse parses an HTTP response from a GetClientUnreadWithResponse call
+func ParseGetClientUnreadResponse(rsp *http.Response) (*GetClientUnreadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetClientUnreadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientUnread
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
 
 	}
 

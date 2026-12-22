@@ -9,8 +9,9 @@ code and used as is.
 
 ## Decisions
 
-1. **[New]** The badge counts unread conversations, as the widget's `unread` does, not unread messages. The
-   server counts them in one request, so an app does not page through every conversation.
+1. The badge counts unread conversations, as the widget's `unread` does, not unread messages. The server
+   counts them in one request **[Exists]**, so an app does not page through every conversation; the SDKs'
+   `unread` is **[New]**.
 2. **[Change]** The roadmap reads accept an `app` channel's key. Reason: `ClientInbox.roadmap` is already sent
    to app sessions, but the three reads answer `404` for an app key, so an app cannot show what it is told
    exists. This reverses "Not in M21: the roadmap in the Swift and Kotlin SDKs" in `docs/architecture.md`, and
@@ -36,7 +37,7 @@ code and used as is.
 
 No migration. No new table, job, webhook, realtime type, scope or MCP tool.
 
-### Unread count [New]
+### Unread count [Exists]
 
 `GET /client/v1/unread`, `operationId: getClientUnread`, tag `client`, security `contactSession`.
 
@@ -53,6 +54,11 @@ No migration. No new table, job, webhook, realtime type, scope or MCP tool.
 | 403 | `origin_not_allowed` | `this origin may not use the channel` |
 
 Nothing is written. Another contact's, inbox's or workspace's conversations are never counted.
+
+As built: `GetClientUnread` in `api/internal/api/client_conversations.go` runs `CountUnreadForContact`
+(`queries/app_push.sql`), the query that already gives a push its badge, so the app's number and the push's
+are the same; `chat.sql` has no second one. As with every contact request, a session not used for a while has
+its last use and expiry moved.
 
 ### Roadmap reads for app channels [Change]
 
@@ -135,9 +141,11 @@ without losing the message.
 - iOS: `client.unread`, a `@MainActor` observable like `client.updates`, with `messages: Int`,
   `whatsNew: Int` and `refresh() async`.
 - Android: `client.unread.messages` and `.whatsNew` as `StateFlow<Int>`, `suspend fun refresh()`.
-- Refreshed: `start()`, `identify()`, app to foreground, realtime `message.created`,
-  `conversation.created`, `conversation.removed`, `read`, `resync_required` and reconnect (bursts collapse to
-  one request), and `refresh()`, which the host calls when its push arrives.
+- Refreshed: `start()`, `identify()`, app to foreground, after the SDK's own `POST …/read`, realtime
+  `message.created`, `conversation.created`, `conversation.removed`, `resync_required` and reconnect (bursts
+  collapse to one request), and `refresh()`, which the host calls when its push arrives. The `read` frame is no
+  reason to refresh: it says how far members have read. Nothing tells the app that the contact read on another
+  device, so that shows at the next refresh.
 - While the app is in the foreground and a session exists, `unread` holds the realtime connection, so the
   badge moves without any Yuva screen. It closes in the background.
 - `refresh()` never creates a visitor: with no stored session and no identity token it sets `0` without a

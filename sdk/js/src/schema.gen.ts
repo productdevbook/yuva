@@ -13580,6 +13580,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/client/v1/unread": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Count the contact's unread conversations
+         * @description For a badge, in one request: how many of the contact's conversations in the session's inbox,
+         *     on any channel and of both kinds, have `unread` set in `GET /client/v1/conversations`.
+         *     Several unread replies in one conversation count once. Conversations in the trash are not
+         *     counted. Reading the number marks nothing read.
+         */
+        get: operations["getClientUnread"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/client/v1/conversations/{conversationId}": {
         parameters: {
             query?: never;
@@ -27974,6 +27997,13 @@ export interface components {
              * @description A message of the conversation; the latest when absent.
              */
             message_id?: string;
+        };
+        ClientUnread: {
+            /**
+             * Format: int32
+             * @description The contact's conversations with `unread` set, conversations and feedback together.
+             */
+            conversations: number;
         };
         ClientReadState: {
             /** Format: uuid */
@@ -53406,6 +53436,28 @@ export interface operations {
             413: components["responses"]["Problem"];
             415: components["responses"]["Problem"];
             429: components["responses"]["Problem"];
+        };
+    };
+    getClientUnread: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The number of unread conversations. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientUnread"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
         };
     };
     getClientConversation: {

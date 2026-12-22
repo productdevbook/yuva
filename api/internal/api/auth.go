@@ -175,6 +175,7 @@ var operationAccess = map[string]access{
 	"GetClientSession":            accessContact,
 	"DeleteClientSession":         accessContact,
 	"ListClientConversations":     accessContact,
+	"GetClientUnread":             accessContact,
 	"CreateClientConversation":    accessContact,
 	"GetClientConversation":       accessContact,
 	"ListClientMessages":          accessContact,

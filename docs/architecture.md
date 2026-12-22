@@ -2232,6 +2232,9 @@ inline thread inside a product's own panel.
   refused by CORS). App channels share the chat channels' settings table, with no origins.
 - The host app gets an identity token from its own backend and opens Yuva's screens or drives its
   own UI from the client.
+- `GET /client/v1/unread` answers `{conversations}`: how many of the contact's conversations in the session's
+  inbox, feedback included and trash left out, have `unread` set, for a badge without paging through the
+  list. It counts conversations, not messages, with the query that also sets a push's badge.
 - The SDKs send the app's and device's details as `client_info` with the session and refresh them
   on later conversations and messages; see "Client details" under Feedback.
 - Push: Yuva sends `message.created` webhooks to the host backend, which already holds the device

@@ -16531,6 +16531,12 @@ type ClientTypingEvent struct {
 // ClientTypingEventType defines model for ClientTypingEvent.Type.
 type ClientTypingEventType string
 
+// ClientUnread defines model for ClientUnread.
+type ClientUnread struct {
+	// Conversations The contact's conversations with `unread` set, conversations and feedback together.
+	Conversations int32 `json:"conversations"`
+}
+
 // ClientWhatsNew defines model for ClientWhatsNew.
 type ClientWhatsNew struct {
 	Changelog ClientChangelog       `json:"changelog"`
@@ -42217,6 +42223,9 @@ type ServerInterface interface {
 	// SubscribeClient Subscribe the session contact
 	// (PUT /client/v1/subscriptions/{listId})
 	SubscribeClient(w http.ResponseWriter, r *http.Request, listId ListId, params SubscribeClientParams)
+	// GetClientUnread Count the contact's unread conversations
+	// (GET /client/v1/unread)
+	GetClientUnread(w http.ResponseWriter, r *http.Request)
 	// GetHealthz Liveness
 	// (GET /healthz)
 	GetHealthz(w http.ResponseWriter, r *http.Request)
@@ -45754,6 +45763,20 @@ func (siw *ServerInterfaceWrapper) SubscribeClient(w http.ResponseWriter, r *htt
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.SubscribeClient(w, r, listId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetClientUnread operation middleware
+func (siw *ServerInterfaceWrapper) GetClientUnread(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetClientUnread(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -81330,6 +81353,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/client/v1/subscriptions/{listId}", wrapper.SubscribeClient)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/conversations", wrapper.ListClientConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations", wrapper.CreateClientConversation)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/unread", wrapper.GetClientUnread)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/conversations/{conversationId}", wrapper.GetClientConversation)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/messages", wrapper.ListClientMessages)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/messages", wrapper.CreateClientMessage)
@@ -89698,6 +89722,57 @@ func (response SubscribeClient409ApplicationProblemPlusJSONResponse) VisitSubscr
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetClientUnreadRequestObject struct {
+}
+
+type GetClientUnreadResponseObject interface {
+	VisitGetClientUnreadResponse(w http.ResponseWriter) error
+}
+
+type GetClientUnread200JSONResponse ClientUnread
+
+func (response GetClientUnread200JSONResponse) VisitGetClientUnreadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetClientUnread401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetClientUnread401ApplicationProblemPlusJSONResponse) VisitGetClientUnreadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetClientUnread403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetClientUnread403ApplicationProblemPlusJSONResponse) VisitGetClientUnreadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -135946,6 +136021,9 @@ type StrictServerInterface interface {
 	// SubscribeClient Subscribe the session contact
 	// (PUT /client/v1/subscriptions/{listId})
 	SubscribeClient(ctx context.Context, request SubscribeClientRequestObject) (SubscribeClientResponseObject, error)
+	// GetClientUnread Count the contact's unread conversations
+	// (GET /client/v1/unread)
+	GetClientUnread(ctx context.Context, request GetClientUnreadRequestObject) (GetClientUnreadResponseObject, error)
 	// GetHealthz Liveness
 	// (GET /healthz)
 	GetHealthz(ctx context.Context, request GetHealthzRequestObject) (GetHealthzResponseObject, error)
@@ -139246,6 +139324,30 @@ func (sh *strictHandler) SubscribeClient(w http.ResponseWriter, r *http.Request,
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(SubscribeClientResponseObject); ok {
 		if err := validResponse.VisitSubscribeClientResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetClientUnread operation middleware
+func (sh *strictHandler) GetClientUnread(w http.ResponseWriter, r *http.Request) {
+	var request GetClientUnreadRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetClientUnread(ctx, request.(GetClientUnreadRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetClientUnread")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetClientUnreadResponseObject); ok {
+		if err := validResponse.VisitGetClientUnreadResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

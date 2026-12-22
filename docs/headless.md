@@ -58,6 +58,12 @@ await yuva.connect();
 const { conversation } = await yuva.startConversation({ body: "Hello" });
 ```
 
+For a badge, `GET /client/v1/unread` with the contact's session answers `{"conversations": 2}`: how many of their
+conversations in this inbox, feedback included, have a reply they have not read. Several replies in one
+conversation count once. Ask again after marking a conversation read, when the stream sends `message.created`,
+`conversation.created` or `conversation.removed`, and after a reconnect. The stream's `read` frame says what your
+team has read and does not change the number.
+
 A conversation a member deleted is gone from `/client/v1`, and the realtime stream sends a
 `conversation.removed` frame (`data: { id }`): drop it from your list and close it if it is open. A message
 sent to that id starts a new conversation; the answer's `conversation_id` names it. If the conversation is

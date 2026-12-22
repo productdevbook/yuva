@@ -59,6 +59,12 @@ await yuva.connect();
 const { conversation } = await yuva.startConversation({ body: "Hello" });
 ```
 
+Rozet için, kişinin oturumuyla `GET /client/v1/unread` isteği `{"conversations": 2}` döndürür: bu gelen
+kutusunda, geri bildirimler dahil, okunmamış yanıtı olan konuşmalarının sayısı. Bir konuşmadaki birden çok yanıt
+bir kez sayılır. Bir konuşmayı okundu olarak işaretledikten sonra, akış `message.created`, `conversation.created`
+veya `conversation.removed` gönderdiğinde ve yeniden bağlandıktan sonra sayıyı tekrar isteyin. Akıştaki `read`
+çerçevesi ekibinizin neyi okuduğunu bildirir ve sayıyı değiştirmez.
+
 Bir üyenin sildiği konuşma `/client/v1` içinde görünmez olur ve gerçek zamanlı akış bir `conversation.removed`
 çerçevesi (`data: { id }`) gönderir: konuşmayı listenizden çıkarın, açıksa kapatın. Bu kimliğe gönderilen
 mesaj yeni bir konuşma başlatır; yanıttaki `conversation_id` onu belirtir. Konuşma geri alınırsa yeniden

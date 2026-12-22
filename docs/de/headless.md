@@ -61,6 +61,12 @@ await yuva.connect();
 const { conversation } = await yuva.startConversation({ body: "Hello" });
 ```
 
+Für ein Badge antwortet `GET /client/v1/unread` mit der Sitzung des Kontakts `{"conversations": 2}`: wie viele
+seiner Unterhaltungen in diesem Posteingang, Feedback eingeschlossen, eine ungelesene Antwort haben. Mehrere
+Antworten in einer Unterhaltung zählen einmal. Fragen Sie erneut, nachdem Sie eine Unterhaltung als gelesen
+markiert haben, wenn der Stream `message.created`, `conversation.created` oder `conversation.removed` sendet, und
+nach einer neuen Verbindung. Der Frame `read` des Streams sagt, was Ihr Team gelesen hat, und ändert die Zahl nicht.
+
 Eine Unterhaltung, die ein Mitglied gelöscht hat, verschwindet aus `/client/v1`, und der Realtime-Stream sendet
 einen `conversation.removed`-Frame (`data: { id }`): Entfernen Sie sie aus Ihrer Liste und schließen Sie sie,
 wenn sie offen ist. Eine Nachricht an diese ID startet eine neue Unterhaltung; die `conversation_id` der

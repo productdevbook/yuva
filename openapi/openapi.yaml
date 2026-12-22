@@ -22556,6 +22556,29 @@ paths:
           $ref: "#/components/responses/Problem"
         "429":
           $ref: "#/components/responses/Problem"
+  /client/v1/unread:
+    get:
+      operationId: getClientUnread
+      summary: Count the contact's unread conversations
+      description: |
+        For a badge, in one request: how many of the contact's conversations in the session's inbox,
+        on any channel and of both kinds, have `unread` set in `GET /client/v1/conversations`.
+        Several unread replies in one conversation count once. Conversations in the trash are not
+        counted. Reading the number marks nothing read.
+      tags: [client]
+      security:
+        - contactSession: []
+      responses:
+        "200":
+          description: The number of unread conversations.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientUnread"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
   /client/v1/conversations/{conversationId}:
     get:
       operationId: getClientConversation
@@ -44299,6 +44322,15 @@ components:
           type: string
           format: uuid
           description: A message of the conversation; the latest when absent.
+    ClientUnread:
+      type: object
+      required: [conversations]
+      properties:
+        conversations:
+          type: integer
+          format: int32
+          minimum: 0
+          description: The contact's conversations with `unread` set, conversations and feedback together.
     ClientReadState:
       type: object
       required: [conversation_id, unread]

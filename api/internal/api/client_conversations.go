@@ -198,6 +198,15 @@ func (s *Server) ListClientConversations(ctx context.Context, req oas.ListClient
 	return oas.ListClientConversations200JSONResponse{Items: items, NextCursor: next}, nil
 }
 
+func (s *Server) GetClientUnread(ctx context.Context, _ oas.GetClientUnreadRequestObject) (oas.GetClientUnreadResponseObject, error) {
+	cp := contactFrom(ctx)
+	n, err := s.st.CountUnreadForContact(ctx, store.CountUnreadForContactParams{WorkspaceID: cp.workspaceID, InboxID: cp.inboxID, ContactID: cp.contactID})
+	if err != nil {
+		return nil, err
+	}
+	return oas.GetClientUnread200JSONResponse{Conversations: int32(n)}, nil
+}
+
 func (s *Server) GetClientConversation(ctx context.Context, req oas.GetClientConversationRequestObject) (oas.GetClientConversationResponseObject, error) {
 	cp := contactFrom(ctx)
 	c, err := clientConversation(ctx, s.st.Queries, cp, req.ConversationId, false)
