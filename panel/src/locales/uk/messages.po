@@ -78,11 +78,6 @@ msgstr "{0, plural, =0 {Поки жоден канал не може надси�
 msgid "{0, plural, =0 {No subscribers yet} one {# subscriber} other {# subscribers}}"
 msgstr "{0, plural, =0 {Підписників ще немає} one {# підписник} few {# підписники} many {# підписників} other {# підписника}}"
 
-#. placeholder {0}: picked.length
-#: src/features/settings/team/MemberPage.tsx
-msgid "{0, plural, =0 {No team chosen.} one {# team chosen.} other {# teams chosen.}}"
-msgstr "{0, plural, =0 {Команду не вибрано.} one {Вибрано # команду.} few {Вибрано # команди.} many {Вибрано # команд.} other {Вибрано # команди.}}"
-
 #. placeholder {0}: result.count
 #: src/features/settings/rules/TryPast.tsx
 msgid "{0, plural, =0 {none match these conditions.} one {# matches these conditions.} other {# match these conditions.}}"
@@ -227,8 +222,10 @@ msgstr "{0, plural, one {# список} few {# списки} many {# списк
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# лист} few {# листи} many {# листів} other {# листа}}"
 
+#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
+#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -404,21 +401,21 @@ msgstr "{0, plural, one {Хтось чекає відповіді # день} fe
 msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
 msgstr "{0, plural, one {Агент знову відповість на # запитання. Клієнтам нічого не надсилається.} few {Агент знову відповість на # запитання. Клієнтам нічого не надсилається.} many {Агент знову відповість на # запитань. Клієнтам нічого не надсилається.} other {Агент знову відповість на # запитання. Клієнтам нічого не надсилається.}}"
 
-#. placeholder {0}: text.role[m.role]
-#: src/features/settings/team/MemberPage.tsx
-msgid "{0} · member since {since}"
-msgstr "{0} · учасник з {since}"
+#. placeholder {0}: w.timezone ? zoneLabel(w.timezone, new Date(now), i18n.locale) : t`Each member's own time zone`
+#. placeholder {1}: day(w.week_start)
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "{0} · weeks start on {1}"
+msgstr "{0} · тижні починаються з {1}"
 
 #. placeholder {0}: language(main)
 #: src/features/public/PageMeta.tsx
 msgid "{0} (main) and {others}"
 msgstr "{0} (основна) та {others}"
 
-#. placeholder {0}: num.format(b.sent_today)
-#. placeholder {1}: num.format(b.daily_limit)
+#. placeholder {0}: w.name
 #: src/features/settings/workspace/WorkspacePage.tsx
-msgid "{0} / {1} recipients"
-msgstr "{0} із {1} отримувачів"
+msgid "{0} and everything in it is deleted."
+msgstr "{0} і все, що в ньому є, видаляється."
 
 #. placeholder {0}: stuck.name
 #: src/features/broadcasts/lists/ListsPage.tsx
@@ -492,6 +489,12 @@ msgstr "{0} недоступні цій команді"
 msgid "{0} of them from {1}"
 msgstr "з них {0} із розсилки {1}"
 
+#. placeholder {0}: num.format(t7.met)
+#. placeholder {1}: num.format(t7.missed)
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "{0} on time, {1} missed"
+msgstr "{0} вчасно, {1} прострочено"
+
 #. placeholder {0}: number.format(s.open_feedback)
 #: src/features/docs/DocsTop.tsx
 msgid "{0} open"
@@ -521,11 +524,6 @@ msgstr "Цей список залишили {0} осіб"
 #: src/features/status/RecentNotices.tsx
 msgid "{0} recipients"
 msgstr "Отримувачів: {0}"
-
-#. placeholder {0}: num.format(b.sent_today)
-#: src/features/settings/workspace/WorkspacePage.tsx
-msgid "{0} recipients, no limit"
-msgstr "Отримувачів: {0}, без обмежень"
 
 #. placeholder {0}: name(p.inbox_id) || p.name
 #: src/features/overview/Todo.tsx
@@ -779,6 +777,7 @@ msgstr "Повідомлень: {count}"
 msgid "{count} messages · {size}"
 msgstr "Повідомлень: {count} · {size}"
 
+#: src/components/SettingRow.tsx
 #: src/features/contact/Companies.tsx
 msgid "{count} open"
 msgstr "Відкрито: {count}"
@@ -854,8 +853,8 @@ msgid "{devices, plural, one {Push goes to # device.} other {Push goes to # devi
 msgstr "{devices, plural, one {Push-сповіщення надходять на # пристрій.} few {Push-сповіщення надходять на # пристрої.} many {Push-сповіщення надходять на # пристроїв.} other {Push-сповіщення надходять на # пристрою.}}"
 
 #: src/features/settings/you/ProfilePage.tsx
-msgid "{devices, plural, one {You are signed in on # device.} other {You are signed in on # devices.}}"
-msgstr "{devices, plural, one {Ви ввійшли на # пристрої.} few {Ви ввійшли на # пристроях.} many {Ви ввійшли на # пристроях.} other {Ви ввійшли на # пристроях.}}"
+msgid "{devices, plural, one {Signed in on # device.} other {Signed in on # devices.}}"
+msgstr "{devices, plural, one {Вхід виконано на # пристрої.} few {Вхід виконано на # пристроях.} many {Вхід виконано на # пристроях.} other {Вхід виконано на # пристрою.}}"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "{domain} has no DMARC record"
@@ -939,16 +938,16 @@ msgid "{first} is online now"
 msgstr "{first} зараз онлайн"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "{first} loses access at once. Conversations assigned to them become unassigned; their replies and notes stay. If they own a personal mailbox, you choose what happens to it."
-msgstr "{first} одразу втрачає доступ. Призначені йому розмови стають непризначеними; його відповіді та нотатки залишаються. Якщо в нього є особиста поштова скринька, ви обираєте, що з нею станеться."
+msgid "{first} loses access at once; their conversations become unassigned, their replies and notes stay."
+msgstr "{first} одразу втрачає доступ; розмови лишаються без відповідального, відповіді й нотатки зберігаються."
 
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} оцінив(ла) розмову <0/>"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of the chosen teams."
-msgstr "{first} бачить вхідні вибраних команд."
+msgid "{first} sees the inboxes of these teams."
+msgstr "{first} бачить вхідні цих команд."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -1062,10 +1061,6 @@ msgstr "{lists, plural, one {# підписка на список.} few {# пі�
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "{mailed, plural, one {# event also comes by e-mail.} other {# events also come by e-mail.}}"
 msgstr "{mailed, plural, one {# подія також надходить е-поштою.} few {# події також надходять е-поштою.} many {# подій також надходять е-поштою.} other {# події також надходять е-поштою.}}"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
-msgstr "{me} запросив(-ла) вас до {workspace} на Yuva в ролі «{roleName}». Увійдіть із цією адресою e-mail, щоб прийняти запрошення."
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1488,13 +1483,8 @@ msgid "{open, plural, one {# discussion waits for a reply} other {# discussions 
 msgstr "{open, plural, one {# обговорення чекає відповіді} few {# обговорення чекають відповіді} many {# обговорень чекають відповіді} other {# обговорення чекають відповіді}}"
 
 #: src/features/contact/ContactPage.tsx
-#: src/features/settings/inbox/LabelsPage.tsx
 msgid "{open, plural, one {# open conversation} other {# open conversations}}"
 msgstr "{open, plural, one {# відкрита розмова} few {# відкриті розмови} many {# відкритих розмов} other {# відкритої розмови}}"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "{open, plural, other {# open}}"
-msgstr "{open, plural, other {Відкрито: #}}"
 
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{out, plural, one {# row is left out.} other {# rows are left out.}}"
@@ -1514,8 +1504,8 @@ msgid "{passed, plural, one {# check passed} other {# checks passed}}"
 msgstr "{passed, plural, one {# перевірку пройдено} few {# перевірки пройдено} many {# перевірок пройдено} other {# перевірки пройдено}}"
 
 #: src/features/settings/you/ProfilePage.tsx
-msgid "{passkeys, plural, one {You sign in with a code or # passkey.} other {You sign in with a code or # passkeys.}}"
-msgstr "{passkeys, plural, one {Ви входите за допомогою коду або # passkey.} few {Ви входите за допомогою коду або # passkey.} many {Ви входите за допомогою коду або # passkey.} other {Ви входите за допомогою коду або # passkey.}}"
+msgid "{passkeys, plural, one {Sign-in codes come to this address; you also have # passkey.} other {Sign-in codes come to this address; you also have # passkeys.}}"
+msgstr "{passkeys, plural, one {Коди входу надходять на цю адресу; у вас також є # ключ доступу.} few {Коди входу надходять на цю адресу; у вас також є # ключі доступу.} many {Коди входу надходять на цю адресу; у вас також є # ключів доступу.} other {Коди входу надходять на цю адресу; у вас також є # ключа доступу.}}"
 
 #: src/features/docs/DocsTop.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -1716,10 +1706,6 @@ msgstr "{reviewer} має схвалити розсилку, перш ніж ї�
 msgid "{revoked, plural, one {Show # revoked key} other {Show # revoked keys}}"
 msgstr "{revoked, plural, one {Показати # відкликаний ключ} few {Показати # відкликані ключі} many {Показати # відкликаних ключів} other {Показати # відкликаного ключа}}"
 
-#: src/features/settings/you/ProfilePage.tsx
-msgid "{role} · member since {since}"
-msgstr "{role} · учасник із {since}"
-
 #: src/features/broadcasts/lists/import/Review.tsx
 msgid "{rows} rows, read as {encoding}, separated by {delimiter}."
 msgstr "Рядків: {rows}, кодування {encoding}, роздільник: {delimiter}."
@@ -1744,6 +1730,10 @@ msgstr "Надіслано листів: {sent}"
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "{sent} of {all} done"
 msgstr "{sent} із {all} готово"
+
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "{share} · {missed} missed"
+msgstr "{share} · {missed} прострочено"
 
 #: src/features/contact/PeopleHead.tsx
 msgid "{shown} of {all} shown"
@@ -2072,6 +2062,7 @@ msgid "30 days"
 msgstr "30 днів"
 
 #: src/features/overview/PeriodToggle.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 #: src/features/status/Responses.tsx
 msgid "7 days"
 msgstr "7 днів"
@@ -2266,6 +2257,10 @@ msgstr "Хрестик позначає показник, що не досяг �
 msgid "A daily run deletes them."
 msgstr "Щоденний запуск видаляє їх."
 
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "A daily run deletes what nobody touched in that time, with attachments and raw e-mails."
+msgstr "Щоденне завдання видаляє те, чого ніхто не торкався за цей час, разом із вкладеннями й вихідними листами."
+
 #: src/features/migrations/ways.ts
 msgid "A day ahead, lower the TTL of the MX records, so the change spreads quickly."
 msgstr "За день до цього зменшіть TTL записів MX, щоб зміна поширилася швидко."
@@ -2287,8 +2282,8 @@ msgid "A design of another inbox or archived"
 msgstr "Дизайн іншої скриньки або архівний"
 
 #: src/features/settings/you/NotificationsPage.tsx
-msgid "A desktop notification and a short sound for new messages in conversations assigned to you or to nobody."
-msgstr "Сповіщення на робочому столі й короткий звук для нових повідомлень у розмовах, призначених вам або нікому."
+msgid "A desktop notification and a short sound for new messages in conversations assigned to you or to nobody. Kept in this browser only."
+msgstr "Сповіщення на робочому столі й короткий звук про нові повідомлення в розмовах, призначених вам або нікому. Зберігається лише в цьому браузері."
 
 #: src/features/settings/connections/apiText.ts
 msgid "A discussion changed"
@@ -2441,9 +2436,9 @@ msgstr "Учаснику з цим числом нові не призначаю
 msgid "A member is eligible while they have access to the product (owners and admins only with a grant), have the panel or an app open, are set to Auto availability, the product is inside its business hours and they are under the limit. When nobody is eligible the conversation waits and goes to the first teammate who becomes available."
 msgstr "Учасник підходить, якщо має доступ до продукту (власники й адміністратори лише з наданим доступом), відкрито панель або застосунок, доступність Авто, продукт у робочих годинах і учасник нижче ліміту. Якщо ніхто не підходить, розмова чекає й дістається першому, хто звільниться."
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "A member’s page shows their role, teams and sender addresses."
-msgstr "Сторінка учасника показує його роль, команди та адреси відправника."
+#: src/features/settings/team/MemberPage.tsx
+msgid "A member sees the inboxes of their teams."
+msgstr "Учасник бачить вхідні своїх команд."
 
 #: src/lib/errors.ts
 msgid "A merge field in this design has no fallback and is empty for this person."
@@ -2818,8 +2813,8 @@ msgid "A whole number from 1 to 10,000,000"
 msgstr "Ціле число від 1 до 10 000 000"
 
 #: src/features/settings/team/InvitesPage.tsx
-msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
-msgstr "Ссылка відкликаного запрошення перестає працювати. Прийняте запрошення зникає з цього списку, а людина з’являється в розділі «Учасники»."
+msgid "A withdrawn invite’s link stops working."
+msgstr "Посилання відкликаного запрошення перестає працювати."
 
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
@@ -2902,7 +2897,6 @@ msgstr "Доступ до скриньки"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/products/Push.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Account"
 msgstr "Обліковий запис"
 
@@ -3249,6 +3243,10 @@ msgstr "Додати теги людині"
 msgid "Add person"
 msgstr "Додати людину"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Add policy"
+msgstr "Додати політику"
+
 #: src/app/ProductItems.tsx
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Add product"
@@ -3266,6 +3264,10 @@ msgstr "Додайте оцінки й запитання під докумен�
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Add reply"
 msgstr "Додати відповідь"
+
+#: src/features/settings/rules/RulesPage.tsx
+msgid "Add rule"
+msgstr "Додати правило"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -3477,6 +3479,7 @@ msgstr "Адреси в публічних поштових сервісах н�
 msgid "Addresses at these domains sign in through your provider; subdomains are added on their own."
 msgstr "Адреси в цих доменах входять через вашого провайдера; піддомени додаються окремо."
 
+#: src/features/settings/SettingsPage.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/lib/enums.ts
 msgid "Admin"
@@ -3724,6 +3727,10 @@ msgstr "Усі люди"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "Усі продукти"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "All roles"
+msgstr "Усі ролі"
 
 #: src/features/overview/Aside.tsx
 msgid "All setup steps"
@@ -4057,6 +4064,10 @@ msgstr "До інциденту можна прив’язати не більш
 msgid "An incident was resolved or maintenance completed"
 msgstr "Інцидент розв’язано або обслуговування завершено"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "An invite waits here until it is accepted; then the person shows in Members."
+msgstr "Запрошення чекає тут, доки його не приймуть; потім людина з’явиться в «Учасниках»."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An issue opened from Yuva looks like this at the tracker; its last line links back to the conversation"
 msgstr "Задача, відкрита з Yuva, виглядає в трекері так; її останній рядок посилається на розмову"
@@ -4175,6 +4186,10 @@ msgstr "Інший макрос уже використовує це скоро�
 #: src/lib/errors.ts
 msgid "Another member has already linked this Slack user."
 msgstr "Another member has already linked this Slack user."
+
+#: src/features/settings/you/ProfilePage.tsx
+msgid "Another owner can change your role."
+msgstr "Вашу роль може змінити інший власник."
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Another owner or admin has to approve a broadcast before it is scheduled. It needs at least two owners or admins, and only an owner can turn it off again."
@@ -4387,6 +4402,10 @@ msgstr "Ключі API й асистенти доставлятимуть від
 msgid "API keys that can reach this product. Create and revoke them on the API keys page."
 msgstr "Ключі API, які мають доступ до цього продукту. Створюйте й відкликайте їх на сторінці ключів API."
 
+#: src/features/settings/team/RolesPage.tsx
+msgid "API keys, webhooks, issue trackers and Slack"
+msgstr "API-ключі, вебхуки, трекери задач і Slack"
+
 #: src/features/migrations/TokenStep.tsx
 msgid "API token"
 msgstr "API-токен"
@@ -4434,6 +4453,7 @@ msgstr "Відображатися онлайн лише в робочий ча�
 #: src/app/CommandMenu.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/you/AppearancePage.tsx
 msgid "Appearance"
 msgstr "Вигляд"
 
@@ -4449,17 +4469,9 @@ msgstr "Застосовано"
 msgid "Applied to the conversation when a message is sent with the macro; the agent can take any out first."
 msgstr "Застосовується до розмови під час надсилання повідомлення з макросом; агент може заздалегідь прибрати будь-яку дію."
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "Applies as you choose it; kept in this browser only."
-msgstr "Застосовується одразу, як ви виберете; зберігається лише в цьому браузері."
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "Applies at once; earlier conversations stay as they are."
 msgstr "Застосовується одразу; попередні розмови лишаються як є."
-
-#: src/features/settings/you/AppearancePage.tsx
-msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
-msgstr "Застосовується в усіх ваших робочих просторах і на всіх пристроях, а також до листів для входу та сповіщень."
 
 #: src/features/settings/you/QuietHours.tsx
 msgid "Applies in every workspace."
@@ -4581,10 +4593,6 @@ msgstr "Якнайшвидше"
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "As for all products ({usual})"
 msgstr "Як для всіх продуктів ({usual})"
-
-#: src/features/settings/you/AppearancePage.tsx
-msgid "As it was sent"
-msgstr "Як було надіслано"
 
 #: src/features/status/MonitorForm.tsx
 msgid "As often as allowed"
@@ -4929,14 +4937,6 @@ msgstr "Не більше одного листа на обговорення р
 #: src/lib/errors.ts
 msgid "At that pace the mail still to go out would take more than 365 days. Choose a faster pace."
 msgstr "За такої швидкості решта листів надсилалася б понад 365 днів. Виберіть вищу швидкість."
-
-#: src/features/settings/you/ProfilePage.tsx
-msgid "At the end of your replies"
-msgstr "В кінці ваших відповідей"
-
-#: src/features/settings/you/ProfilePage.tsx
-msgid "At the end of your replies from {product}"
-msgstr "В кінці ваших відповідей від {product}"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "At this pace, sending takes about {duration}."
@@ -5538,6 +5538,10 @@ msgstr "Мітки кампанії"
 msgid "Campaigns"
 msgstr "Кампанії"
 
+#: src/features/settings/team/RolesPage.tsx
+msgid "Campaigns and publications"
+msgstr "Кампанії та публікації"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Can send"
 msgstr "Може надсилати"
@@ -5708,6 +5712,11 @@ msgstr "Сертифікат спливає {date}"
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/oauth/ScopeList.tsx
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
+#: src/features/settings/you/ProfileCards.tsx
+#: src/features/settings/you/ProfilePage.tsx
 msgid "Change"
 msgstr "Змінити"
 
@@ -5722,6 +5731,10 @@ msgstr "Змінити мови"
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Змінити швидкість"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Change role"
+msgstr "Змінити роль"
 
 #: src/features/migrations/ways.ts
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
@@ -5809,10 +5822,6 @@ msgstr "Змінив(ла) налаштування єдиного входу"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Changed the webhook to {host}"
 msgstr "Змінив(ла) вебхук на {host}"
-
-#: src/features/settings/you/AppearancePage.tsx
-msgid "Changes apply as you choose them; the theme, density, the e-mail view and shortcuts stay in <0>this browser</0> only."
-msgstr "Зміни застосовуються одразу, як ви їх виберете; тема, щільність, вигляд пошти та поєднання клавіш зберігаються лише в <0>цьому браузері</0>."
 
 #: src/features/broadcasts/signoff/SignoffBox.tsx
 msgid "Changes asked for"
@@ -6259,6 +6268,7 @@ msgstr "Закрити вікно"
 
 #: src/features/inbox/SwipeRow.tsx
 #: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/team/MemberPage.tsx
 #: src/lib/enums.ts
 msgid "Closed"
 msgstr "Закрито"
@@ -6274,20 +6284,6 @@ msgstr "Закрито до відповіді"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations"
 msgstr "Закриті розмови"
-
-#. placeholder {0}: num.format(Number(saved))
-#: src/features/settings/workspace/WorkspacePage.tsx
-msgid "Closed conversations are kept for {0} days."
-msgstr "Закриті розмови зберігаються {0} дн."
-
-#. placeholder {0}: new Intl.NumberFormat(i18n.locale).format(days)
-#: src/features/settings/workspace/WorkspacePage.tsx
-msgid "Closed conversations are kept for <0>{0} days</0>."
-msgstr "Закриті розмови зберігаються <0>{0} дн.</0>"
-
-#: src/features/settings/workspace/WorkspacePage.tsx
-msgid "Closed conversations are kept until someone deletes them."
-msgstr "Закриті розмови зберігаються, доки хтось їх не видалить."
 
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Closed days"
@@ -6399,6 +6395,10 @@ msgstr "Компанії"
 #: src/features/contact/Companies.tsx
 msgid "Company"
 msgstr "Компанія"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Compare in the support report"
+msgstr "Порівняти у звіті підтримки"
 
 #: src/features/broadcasts/LastSent.tsx
 #: src/features/broadcasts/Report.tsx
@@ -6803,6 +6803,10 @@ msgstr "Розмови, передані команді й нікому біль
 msgid "Conversations given to the team and nobody else wait until a team member takes them."
 msgstr "Розмови, передані команді й нікому більше, чекають, доки їх візьме учасник команди."
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Conversations have no reply-time targets."
+msgstr "Розмови не мають цілей щодо часу відповіді."
+
 #: src/features/contact/DeletePersonDialog.tsx
 msgid "Conversations in mailboxes you cannot read are deleted too."
 msgstr "Розмови в поштових скриньках, які ви не можете читати, також видаляються."
@@ -7036,6 +7040,10 @@ msgstr "Create an issue"
 #: src/features/migrations/SignInStep.tsx
 msgid "Create an OAuth client in Zendesk"
 msgstr "Створіть клієнт OAuth у Zendesk"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Create and change labels"
+msgstr "Створювати й змінювати мітки"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Create and change saved views of the conversation list"
@@ -7314,6 +7322,12 @@ msgstr "Щоденна доступність"
 msgid "Daily uptime, 30 days"
 msgstr "Щоденна доступність, 30 днів"
 
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
+#: src/features/settings/you/ProfilePage.tsx
+msgid "Danger zone"
+msgstr "Небезпечна зона"
+
 #: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
 #: src/features/broadcasts/MailPreview.tsx
@@ -7441,7 +7455,6 @@ msgstr "Делеговані"
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
-#: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
@@ -7494,6 +7507,11 @@ msgstr "Видалити {name}…"
 #: src/features/status/IncidentPage.tsx
 msgid "Delete {title}?"
 msgstr "Видалити {title}?"
+
+#. placeholder {0}: new Intl.NumberFormat(i18n.locale).format(days)
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Delete after {0} days"
+msgstr "Видаляти через {0} дн."
 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Delete after a set time"
@@ -7595,10 +7613,9 @@ msgstr "Видалити поле «{0}»?"
 msgid "Delete the filter {name}?"
 msgstr "Видалити фільтр «{name}»?"
 
-#. placeholder {0}: label.name
 #: src/features/settings/inbox/LabelsPage.tsx
-msgid "Delete the label {0}?"
-msgstr "Видалити мітку «{0}»?"
+msgid "Delete the label"
+msgstr "Видалити мітку"
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Delete the macro"
@@ -7735,6 +7752,7 @@ msgstr "Видалити подання"
 msgid "Delete with everything in it"
 msgstr "Видалити разом з усім вмістом"
 
+#: src/features/settings/team/RolesPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Delete workspace"
 msgstr "Видалити робочий простір"
@@ -7762,7 +7780,6 @@ msgstr "Видалити ваші особисті поштові скриньк
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
-#: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
@@ -8396,7 +8413,6 @@ msgstr "Дублікати"
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/kinds.tsx
@@ -8501,6 +8517,10 @@ msgstr "Кожна дія по одному разу, не більше 10. Но
 msgid "Each attribute can be used once, and not on a column too."
 msgstr "Кожен атрибут можна використати лише один раз, і не для стовпця також."
 
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Each broadcast needs a sign-off."
+msgstr "Кожна розсилка потребує погодження."
+
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "Each choice applies at once, for this product only."
 msgstr "Кожен вибір застосовується одразу, лише для цього продукту."
@@ -8525,6 +8545,10 @@ msgstr "Кожна скринька має власного агента, яки
 msgid "Each key works with the permissions and products chosen when it was made."
 msgstr "Кожен ключ працює з дозволами та продуктами, вибраними під час його створення."
 
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Each member's own time zone"
+msgstr "Власний часовий пояс кожного учасника"
+
 #: src/features/migrations/MapStep.tsx
 msgid "Each message's original source is stored, as for mail that arrives live. Uses more storage."
 msgstr "Початковий текст кожного повідомлення зберігається, як для пошти, що надходить наживо. Займає більше місця."
@@ -8534,8 +8558,8 @@ msgid "Each person is checked once, when their mail is due: someone who left, bo
 msgstr "Each person is checked once, when their mail is due: someone who left, bounced or no longer matches gets nothing."
 
 #: src/features/settings/products/ProductsPage.tsx
-msgid "Each product has its own channels, office hours, members and sender."
-msgstr "У кожного продукту свої канали, робочий час, учасники та відправник."
+msgid "Each product writes from its own addresses, chat and app; everything lands in the one inbox."
+msgstr "Кожен продукт пише зі своїх адрес, чату й застосунку; усе потрапляє в одні вхідні."
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Each product's broadcasts go from its own address with its own legal details. The law asks every marketing mail to say who sends it and how to reach them; Yuva puts this in the footer of every broadcast and sends none without it."
@@ -8554,8 +8578,8 @@ msgid "Each reply is a conversation in the inbox. The first 50 are listed here."
 msgstr "Кожна відповідь — це розмова у вхідних. Тут показано перші 50."
 
 #: src/features/settings/you/AppearancePage.tsx
-msgid "Each row shows a preview of the message"
-msgstr "У кожному рядку показано попередній перегляд повідомлення"
+msgid "Each row shows a preview of the message. Kept in this browser."
+msgstr "У кожному рядку видно початок повідомлення. Зберігається в цьому браузері."
 
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Each sender gets the message once per absence."
@@ -8623,8 +8647,8 @@ msgid "Edit"
 msgstr "Змінити"
 
 #. placeholder {0}: l.name
+#. placeholder {0}: label.name
 #. placeholder {0}: r.title
-#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -8962,6 +8986,10 @@ msgstr "Кожні вхідні відкриті принаймні одній �
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
 msgstr "Усі мови. Додайте мову, щоб залишити лише контакти, які нею користуються; турецька також охоплює турецьку (Туреччина)."
 
+#: src/features/settings/team/RolesPage.tsx
+msgid "Every member has one of three roles. Owners and admins change roles; only an owner makes an owner."
+msgstr "Кожен учасник має одну з трьох ролей. Ролі змінюють власники й адміністратори; власником призначає лише власник."
+
 #: src/features/reports/summary/ProductsTable.tsx
 msgid "Every number opens that product’s report."
 msgstr "Кожне число відкриває звіт цього продукту."
@@ -9027,10 +9055,6 @@ msgstr "Усі мають відповідь."
 msgid "Everyone in the workspace uses them; owners and admins change them."
 msgstr "Користуються всі в робочому просторі; змінювати можуть власники й адміністратори."
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Everyone in the workspace; their role sets what they manage, their teams which inboxes they see."
-msgstr "Усі в робочому просторі; роль визначає, чим вони керують, а команди — які вхідні вони бачать."
-
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Everyone in this file agreed to receive {listName} from {inboxName}, and I can show how and when if asked."
 msgstr "Усі в цьому файлі погодилися отримувати {listName} від {inboxName}, і я можу показати, як і коли, якщо запитають."
@@ -9086,10 +9110,6 @@ msgstr "Усе вміщується в один запит"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "Усе в цьому робочому просторі видаляється для кожного учасника, а його віджети, застосунки, адреси електронної пошти й ключі API одразу перестають працювати."
-
-#: src/features/settings/workspace/WorkspacePage.tsx
-msgid "Everything is kept."
-msgstr "Зберігається все."
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "Everything of {left} goes to {kept}. Nobody has to write again; open conversations carry on as they are."
@@ -9506,6 +9526,7 @@ msgstr "перша відповідь"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/settings/inbox/policyForm.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "First reply"
 msgstr "Перша відповідь"
 
@@ -9533,6 +9554,7 @@ msgstr "Перша відповідь, 90-й процентиль"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
+#: src/features/settings/team/MemberPage.tsx
 msgid "First reply, median"
 msgstr "Перша відповідь, медіана"
 
@@ -10124,10 +10146,6 @@ msgid "Group by conversation"
 msgstr "Групувати за розмовою"
 
 #: src/features/settings/team/TeamsPage.tsx
-msgid "Group members such as billing or support; every member of a team sees the inboxes given to it."
-msgstr "Групи учасників, наприклад за білінгом чи підтримкою; кожен учасник команди бачить вхідні, передані їй."
-
-#: src/features/settings/team/TeamsPage.tsx
 msgid "Group members, such as billing or support, and give the group its inboxes in one place."
 msgstr "Об'єднайте учасників у групи, наприклад за оплатою чи підтримкою, і задайте групі її скриньки в одному місці."
 
@@ -10501,8 +10519,8 @@ msgid "How far back"
 msgstr "Як давно"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "How fast the team replies to and resolves the conversations each policy matches."
-msgstr "Як швидко команда відповідає та вирішує розмови, що підходять кожній політиці."
+msgid "How fast each conversation should get a reply. The first policy that is on and matches applies; targets count in each inbox's business hours."
+msgstr "Як швидко кожна розмова має отримати відповідь. Діє перша увімкнена відповідна політика; цілі рахуються в робочі години кожної скриньки вхідних."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
@@ -10515,10 +10533,6 @@ msgstr "Як це виглядає в нотатці розмови"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "How it looks in the conversation's side panel"
 msgstr "Як це виглядає на бічній панелі розмови"
-
-#: src/features/settings/inbox/LabelsPage.tsx
-msgid "How it looks in the inbox"
-msgstr "Як це виглядає у вхідних"
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "How its messages look"
@@ -10533,9 +10547,9 @@ msgstr "Наскільки пізно можна"
 msgid "How long {name} keeps it"
 msgstr "Як довго {name} їх зберігає"
 
-#: src/features/settings/workspace/WorkspacePage.tsx
-msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
-msgstr "Як довго зберігаються закриті розмови, вкладення та вихідні листи. Змінювати можуть лише власники."
+#: src/features/settings/team/RolesPage.tsx
+msgid "How long closed conversations are kept"
+msgstr "Скільки зберігаються закриті розмови"
 
 #: src/app/StatusItems.tsx
 msgid "How long?"
@@ -10571,6 +10585,14 @@ msgstr "Як надходить лист"
 msgid "How the newest conversations will look"
 msgstr "Як виглядатимуть найновіші розмови"
 
+#: src/features/settings/you/AppearancePage.tsx
+msgid "How the panel looks for you."
+msgstr "Як панель виглядає для вас."
+
+#: src/features/settings/you/ProfilePage.tsx
+msgid "How the team and customers see you."
+msgstr "Як вас бачать команда й клієнти."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "How they agreed, or your own record (optional)"
 msgstr "Як вони дали згоду або ваш власний запис (необов'язково)"
@@ -10591,10 +10613,6 @@ msgstr "Як відвідувачі помічають відповідь, ко�
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
 msgstr "Як це бачать ваша команда та клієнти"
-
-#: src/features/settings/you/ProfileCards.tsx
-msgid "How your team sees you"
-msgstr "Як вас бачить ваша команда"
 
 #: src/features/status/text.ts
 msgid "HTTP"
@@ -10842,6 +10860,10 @@ msgstr "Імпорт…"
 msgid "Imports"
 msgstr "Імпорти"
 
+#: src/features/settings/team/RolesPage.tsx
+msgid "Imports and exports"
+msgstr "Імпорт і експорт"
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "Imports in a workspace run one at a time."
 msgstr "Імпорти в робочому просторі виконуються по одному."
@@ -10860,8 +10882,8 @@ msgid "In {where} with {address}, since {since}."
 msgstr "У {where} з {address}, з {since}."
 
 #: src/features/settings/you/ProfilePage.tsx
-msgid "In {workspace} only; your <0>signature</0> can show it."
-msgstr "Лише в {workspace}; його може показувати ваш <0>підпис</0>."
+msgid "In {workspace} only; your signature can show it. Leave it empty to show none."
+msgstr "Лише в {workspace}; ваш підпис може її показувати. Залиште порожнім, щоб не показувати."
 
 #: src/features/conversation/snooze.ts
 #: src/features/notifications/FeedSnooze.tsx
@@ -10974,6 +10996,10 @@ msgstr "У консолі адміністратора Google відкрийте
 msgid "In the inbox"
 msgstr "У вхідних"
 
+#: src/features/settings/inbox/LabelsPage.tsx
+msgid "In the inbox:"
+msgstr "У вхідних:"
+
 #: src/features/broadcasts/sending/DeliverabilityPage.tsx
 msgid "In the last 30 days broadcasts sent <0>{sent}</0> e-mails; bounces <1>{bounces}</1>, spam complaints <2>{complaints}</2>."
 msgstr "За останні 30 днів розсилки надіслали листів: <0>{sent}</0>; повернень: <1>{bounces}</1>, скарг на спам: <2>{complaints}</2>."
@@ -10985,10 +11011,6 @@ msgstr "За останні 30 днів 90% перших відповідей у
 #: src/features/settings/rules/RunFigures.tsx
 msgid "In the last 30 days. When actions fail, none of them applies; the log says why."
 msgstr "За останні 30 днів. Якщо дії не виконуються, не застосовується жодна; журнал пояснює чому."
-
-#: src/features/settings/you/AppearancePage.tsx
-msgid "In the panel's font and colours"
-msgstr "Шрифтом і кольорами панелі"
 
 #: src/app/ShortcutSheet.tsx
 msgid "In the reply box"
@@ -11058,6 +11080,7 @@ msgstr "У Zoho Mail відкрийте «Налаштування › Пошт�
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/team/RolesPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "Вхідні"
@@ -11188,13 +11211,21 @@ msgstr "До якого списку"
 msgid "Investigating"
 msgstr "Розслідується"
 
-#: src/features/settings/team/MembersPage.tsx
+#: src/features/settings/team/InvitesPage.tsx
 msgid "Invite"
 msgstr "Запросити"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Invite members and manage teams"
+msgstr "Запрошувати учасників і керувати командами"
 
 #: src/features/setup/TeamStep.tsx
 msgid "Invite people"
 msgstr "Запросити людей"
+
+#: src/features/settings/team/InvitesPage.tsx
+msgid "Invite to {workspace}"
+msgstr "Запросити до {workspace}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "Invite to {workspace} declined"
@@ -11209,6 +11240,7 @@ msgid "Invited {email} as {role}"
 msgstr "Запросив(ла) {email} з роллю {role}"
 
 #: src/features/settings/pages.ts
+#: src/features/settings/team/TeamTabs.tsx
 msgid "Invites"
 msgstr "Запрошення"
 
@@ -11682,7 +11714,6 @@ msgstr "Ключ задано"
 #: src/app/CommandMenu.tsx
 #: src/app/MemberItems.tsx
 #: src/app/ShortcutSheet.tsx
-#: src/features/settings/you/AppearancePage.tsx
 msgid "Keyboard shortcuts"
 msgstr "Гарячі клавіші"
 
@@ -11690,6 +11721,14 @@ msgstr "Гарячі клавіші"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Keys"
 msgstr "Ключі"
+
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Keys and assistants can send broadcasts."
+msgstr "Ключі й асистенти можуть надсилати розсилки."
+
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Keys and assistants cannot send broadcasts."
+msgstr "Ключі й асистенти не можуть надсилати розсилки."
 
 #: src/lib/errors.ts
 msgid "Keys and assistants may not schedule broadcasts in this workspace."
@@ -11721,10 +11760,6 @@ msgstr "Ключове слово"
 #: src/features/status/MonitorPage.tsx
 msgid "Kind"
 msgstr "Тип"
-
-#: src/features/settings/you/ProfilePage.tsx
-msgid "Kind regards,"
-msgstr "З повагою,"
 
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
@@ -11779,6 +11814,7 @@ msgstr "з міткою: {0}"
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/MapStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/text.ts
@@ -11791,12 +11827,12 @@ msgid "Labels changed"
 msgstr "Мітки змінено"
 
 #: src/features/settings/inbox/LabelsPage.tsx
-msgid "Labels sort conversations by topic, such as billing or bugs."
-msgstr "Мітки сортують розмови за темою, наприклад оплата чи помилки."
+msgid "Labels sort conversations by topic, such as billing or bugs; rules and reports filter by them."
+msgstr "Мітки ділять розмови за темами, як-от оплата чи помилки; правила й звіти фільтрують за ними."
 
 #: src/features/settings/inbox/LabelsPage.tsx
-msgid "Labels sort conversations by topic; rules, reply times and reports filter by them."
-msgstr "Мітки сортують розмови за темами; правила, час відповіді та звіти фільтрують за ними."
+msgid "Labels sort conversations by topic, such as billing or bugs."
+msgstr "Мітки сортують розмови за темою, наприклад оплата чи помилки."
 
 #: src/app/MemberItems.tsx
 #: src/components/PreferenceItems.tsx
@@ -12476,6 +12512,7 @@ msgid "Log of {logName}"
 msgstr "Журнал: {logName}"
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Logo"
 msgstr "Логотип"
 
@@ -12758,9 +12795,17 @@ msgstr "Зробити публічним"
 msgid "Make new address"
 msgstr "Створити нову адресу"
 
+#: src/features/settings/team/RolesPage.tsx
+msgid "Make someone an owner"
+msgstr "Призначати власника"
+
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Manage"
 msgstr "Керування"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Manage analytics properties"
+msgstr "Керувати ресурсами аналітики"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Manage analytics properties, their keys and their data"
@@ -12778,9 +12823,17 @@ msgstr "Керувати скриньками, каналами та досту�
 msgid "Manage labels"
 msgstr "Керувати мітками"
 
+#: src/features/settings/team/RolesPage.tsx
+msgid "Manage mailing lists"
+msgstr "Керувати списками розсилки"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Manage mailing lists and subscribers"
 msgstr "Керувати списками розсилки й підписниками"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Manage status pages, components and monitors"
+msgstr "Керувати сторінками статусу, компонентами й моніторами"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Manage status pages, set component states and run incidents"
@@ -12920,10 +12973,6 @@ msgstr "Маркетинговий вміст"
 msgid "Marketing, to list subscribers"
 msgstr "Marketing, to list subscribers"
 
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Match order"
-msgstr "Порядок зіставлення"
-
 #: src/features/migrations/text.ts
 msgid "mbox files in a zip"
 msgstr "Файли mbox у zip"
@@ -12975,12 +13024,16 @@ msgstr "Медіана, {current}"
 msgid "Member"
 msgstr "Учасник"
 
+#: src/features/settings/you/ProfilePage.tsx
+msgid "Member since {since}. Another owner can change your role."
+msgstr "Учасник з {since}. Вашу роль може змінити інший власник."
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
+#: src/features/settings/team/TeamTabs.tsx
 msgid "Members"
 msgstr "Учасники"
 
@@ -12992,9 +13045,9 @@ msgstr "Учасники та запрошення"
 msgid "Members lose the inbox access the team gave them; conversations given to the team lose it but keep their assignee."
 msgstr "Учасники втрачають доступ до вхідних, який давала їм команда; розмови, передані команді, втрачають його, але зберігають відповідального."
 
-#: src/features/settings/workspace/WorkspaceCards.tsx
-msgid "Members see them in the header menu, invited people in the invite e-mail."
-msgstr "Учасники бачать їх у меню заголовка, запрошені — в листі-запрошенні."
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Members see it in the menu, invited people in the invite e-mail."
+msgstr "Учасники бачать її в меню, запрошені — в листі із запрошенням."
 
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
@@ -13011,6 +13064,10 @@ msgstr "Учасники, яких ви впустили до цієї скри�
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Members’ internal notes are sent as “A message was added” too. Internal events are never sent."
 msgstr "Внутрішні нотатки учасників також надсилаються як «Додано повідомлення». Внутрішні події ніколи не надсилаються."
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Membership"
+msgstr "Членство"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Mention a teammate, in a note"
@@ -13032,10 +13089,6 @@ msgstr "Згадки"
 #: src/features/conversation/messages/Note.tsx
 msgid "Mentions: {missing}"
 msgstr "Згадки: {missing}"
-
-#: src/features/settings/you/AppearancePage.tsx
-msgid "Menus, buttons and messages show in this language."
-msgstr "Меню, кнопки та повідомлення відображаються цією мовою."
 
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/contact/PeopleBulk.tsx
@@ -13353,8 +13406,8 @@ msgid "More actions"
 msgstr "Інші дії"
 
 #: src/features/settings/you/AppearancePage.tsx
-msgid "More conversations on one screen"
-msgstr "Більше розмов на одному екрані"
+msgid "More conversations on one screen. Kept in this browser."
+msgstr "Більше розмов на одному екрані. Зберігається в цьому браузері."
 
 #: src/features/discussions/Post.tsx
 #: src/features/status/ComponentRow.tsx
@@ -13561,12 +13614,13 @@ msgstr "Мій лист із квитком не надійшов; коли ві
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
+#: src/features/settings/you/ProfilePage.tsx
 #: src/features/setup/ChannelFields.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/MonitorForm.tsx
@@ -13589,10 +13643,6 @@ msgstr "Назва та колір"
 msgid "Name and description"
 msgstr "Назва та опис"
 
-#: src/features/settings/workspace/WorkspaceCards.tsx
-msgid "Name and logo"
-msgstr "Назва та логотип"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "Назва та вигляд"
@@ -13600,10 +13650,6 @@ msgstr "Назва та вигляд"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Name and model"
 msgstr "Ім’я та модель"
-
-#: src/features/settings/you/ProfileCards.tsx
-msgid "Name and photo"
-msgstr "Ім’я та фото"
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Name and shortcut"
@@ -13629,13 +13675,13 @@ msgstr "Назвіть його Yuva. У розділі <0>Connection</0> виб
 msgid "Name of the new inbox"
 msgstr "Назва нової скриньки"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Name up to 64 characters, description up to 500."
-msgstr "Назва до 64 символів, опис до 500."
-
 #: src/features/settings/you/Passkeys.tsx
 msgid "Name, e.g. Work laptop"
 msgstr "Ім'я, наприклад Робочий ноутбук"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Name, logo and report days"
+msgstr "Назва, логотип і дні звітів"
 
 #: src/components/FromInput.tsx
 msgid "name@{domain}"
@@ -13652,18 +13698,6 @@ msgstr "Називає канал на панелі."
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "Names up to 200 characters; shortcuts in lowercase letters, digits and dashes."
 msgstr "Назви до 200 символів; скорочення — малі літери, цифри та дефіси."
-
-#: src/features/settings/you/ProfileCards.tsx
-msgid "Names up to 200 characters. A new photo is saved as soon as you pick it."
-msgstr "Назви до 200 символів. Нове фото зберігається одразу, як ви його виберете."
-
-#: src/features/settings/inbox/LabelsPage.tsx
-msgid "Names up to 64 characters, descriptions up to 200; two labels cannot share a name."
-msgstr "Назви до 64 символів, описи до 200; у двох міток не може бути однієї назви."
-
-#: src/features/settings/workspace/WorkspaceCards.tsx
-msgid "Names up to 80 characters; a change shows for every member at once. A new logo is saved as soon as you pick it."
-msgstr "Назви до 80 символів; зміну одразу бачать усі учасники. Новий логотип зберігається одразу, як ви його виберете."
 
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Needed to ask for changes"
@@ -13904,7 +13938,6 @@ msgid "New people created"
 msgstr "Створено нових людей"
 
 #: src/features/settings/inbox/PolicyPage.tsx
-#: src/features/settings/inbox/SlaPage.tsx
 msgid "New policy"
 msgstr "Нова політика"
 
@@ -13925,7 +13958,6 @@ msgid "New reply in <0>{title}</0>"
 msgstr "Нова відповідь у <0>{title}</0>"
 
 #: src/features/settings/rules/RulePage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "New rule"
 msgstr "Нове правило"
 
@@ -14046,6 +14078,10 @@ msgstr "Наступна мова"
 msgid "Next mail on {local} ({utc} UTC), at this broadcast’s pace."
 msgstr "Наступний лист {local} ({utc} UTC) у темпі цієї розсилки."
 
+#: src/features/settings/team/MemberPage.tsx
+msgid "Next member"
+msgstr "Наступний учасник"
+
 #: src/components/List.tsx
 msgid "Next page"
 msgstr "Наступна сторінка"
@@ -14064,6 +14100,7 @@ msgstr "наступна відповідь"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/settings/inbox/policyForm.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Next reply"
 msgstr "Наступна відповідь"
 
@@ -14086,6 +14123,7 @@ msgstr "Далі виберіть, куди вони потраплять."
 #: src/features/settings/products/HoursTab.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
+#: src/features/settings/team/RolesPage.tsx
 msgid "No"
 msgstr "Ні"
 
@@ -14177,7 +14215,6 @@ msgid "No channel yet"
 msgstr "Каналу поки немає"
 
 #: src/features/settings/products/ProductChannels.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "No channels yet"
 msgstr "Каналів поки немає"
 
@@ -14185,6 +14222,10 @@ msgstr "Каналів поки немає"
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "Каналів ще немає."
+
+#: src/features/settings/products/ProductsPage.tsx
+msgid "No channels yet. Open the product's settings to add an address, a chat or an app."
+msgstr "Каналів ще немає. Відкрийте налаштування продукту, щоб додати адресу, чат або застосунок."
 
 #: src/lib/errors.ts
 msgid "No chat channel of this inbox allows the page's site with discussions on. Turn discussions on in the inbox settings."
@@ -14413,6 +14454,7 @@ msgid "No label matches this search."
 msgstr "Немає міток, що відповідають цьому пошуку."
 
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/settings/inbox/LabelsPage.tsx
 msgid "No labels yet"
 msgstr "Міток поки немає"
 
@@ -14514,6 +14556,10 @@ msgstr "Немає відповідних сторінок."
 msgid "No pages yet"
 msgstr "Сторінок поки немає"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "No pending invites"
+msgstr "Немає запрошень, що очікують"
+
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "No personal macros yet"
 msgstr "Особистих макросів поки немає"
@@ -14523,8 +14569,8 @@ msgid "No photo yet"
 msgstr "Фото поки немає"
 
 #: src/features/settings/inbox/SlaPage.tsx
-msgid "No policies yet. Conversations have no reply-time targets."
-msgstr "Політик поки немає. У розмов немає цілей щодо часу відповіді."
+msgid "No policies yet"
+msgstr "Політик ще немає"
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "No proactive messages yet"
@@ -14578,6 +14624,10 @@ msgstr "Відповідей поки немає."
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Запит, який може його перевищити, не запускається. Місяць — календарний, за UTC."
+
+#: src/features/settings/rules/RulesPage.tsx
+msgid "No rules yet"
+msgstr "Правил ще немає"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14673,10 +14723,19 @@ msgstr "Тегів ще немає"
 msgid "No target has started yet."
 msgstr "Жодна ціль ще не розпочалася."
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "No targets ended in these days."
+msgstr "За ці дні жодна ціль не завершилася."
+
 #: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Немає команди"
+
+#: src/features/settings/team/TeamsPage.tsx
+msgid "No teams yet"
+msgstr "Команд ще немає"
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -14728,6 +14787,7 @@ msgstr "Ні вітальний лист, ні лист із підтвердж�
 
 #: src/app/CommandPreview.tsx
 #: src/features/discussions/AssigneeSide.tsx
+#: src/features/settings/team/RolesPage.tsx
 msgid "Nobody"
 msgstr "Ніхто"
 
@@ -15037,7 +15097,9 @@ msgid "Not sent"
 msgstr "Не надіслано"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/workspace/WorkspaceCards.tsx
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/you/ProfileCards.tsx
+#: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
 msgstr "Не задано"
 
@@ -15649,6 +15711,10 @@ msgstr "У тарифах Team і Enterprise власник додає його 
 msgid "on the site now"
 msgstr "зараз на сайті"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "On time, last 7 days"
+msgstr "Вчасно, останні 7 днів"
+
 #: src/features/reports/targets/GoalNote.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/lib/useSla.ts
@@ -15773,10 +15839,6 @@ msgstr "Одне скорочення для відповіді та того, �
 msgid "One-click unsubscribe in their mail app"
 msgstr "Відписка в один клік у їхньому поштовому застосунку"
 
-#: src/features/settings/you/AppearancePage.tsx
-msgid "One-letter shortcuts act as soon as you press the key outside a text field."
-msgstr "Однолітерні поєднання спрацьовують одразу після натискання клавіші поза текстовим полем."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "One-off e-mails to your lists. Yuva counts clicks and replies; it does not track opens."
 msgstr "Разові листи вашим спискам. Yuva рахує кліки й відповіді, але не відстежує відкриття."
@@ -15792,6 +15854,7 @@ msgstr "У мережі"
 #: src/features/contact/PersonMeta.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Online now"
 msgstr "Зараз у мережі"
 
@@ -15887,6 +15950,10 @@ msgstr "Лише ідеї можна об’єднувати або перегл
 msgid "Only if your Slack account uses another address than this one. Optional."
 msgstr "Only if your Slack account uses another address than this one. Optional."
 
+#: src/features/settings/you/ProfilePage.tsx
+msgid "Only in {workspace}. Your <0>signature</0> can show it."
+msgstr "Лише в {workspace}. Ваш <0>підпис</0> може її показувати."
+
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Only in one of them"
 msgstr "Лише в одному з них"
@@ -15937,6 +16004,14 @@ msgstr "Підключити Slack можуть лише власники й а�
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Only owners can delete the workspace."
 msgstr "Видаляти робочий простір можуть лише власники."
+
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Only owners can do this. It cannot be undone."
+msgstr "Це можуть зробити лише власники. Скасувати не можна."
+
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Only owners change this."
+msgstr "Це змінюють лише власники."
 
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "Only owners see it; entries cannot be changed. Click a long line to open it."
@@ -16155,6 +16230,7 @@ msgstr "відкриті розмови"
 
 #: src/app/CommandMenu.tsx
 #: src/features/contact/Companies.tsx
+#: src/features/settings/team/MembersPage.tsx
 msgid "Open conversations"
 msgstr "Відкриті розмови"
 
@@ -16204,6 +16280,7 @@ msgid "Open in Reports"
 msgstr "Відкрити у звітах"
 
 #: src/features/docs/DocsBottom.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "Відкрити у вхідних"
 
@@ -16338,6 +16415,10 @@ msgstr "Відкрийте свій Apple Account"
 msgid "Open Zoho Accounts"
 msgstr "Відкрити Zoho Accounts"
 
+#: src/features/settings/team/RolesPage.tsx
+msgid "Open, update and resolve incidents"
+msgstr "Відкривати, оновлювати й закривати інциденти"
+
 #: src/features/public/SummaryReaders.tsx
 msgid "opened a result"
 msgstr "відкрив(-ла) результат"
@@ -16444,6 +16525,7 @@ msgid "Or upload an export file"
 msgstr "Або завантажте файл експорту"
 
 #: src/features/contact/PeopleFilterFields.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Order"
 msgstr "Порядок"
 
@@ -16570,6 +16652,10 @@ msgstr "Витрачено понад 80 % бюджету на цей місяц
 msgid "over cap"
 msgstr "ліміт перевищено"
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Over target now"
+msgstr "Зараз понад ціль"
+
 #: src/features/broadcasts/Report.tsx
 msgid "Over time"
 msgstr "За часом"
@@ -16590,6 +16676,7 @@ msgstr "Окремий обліковий запис для розсилок"
 msgid "Own domain"
 msgstr "Власний домен"
 
+#: src/features/settings/SettingsPage.tsx
 #: src/lib/enums.ts
 msgid "Owner"
 msgstr "Власник"
@@ -16609,9 +16696,12 @@ msgstr "Спільні макроси змінюють власники й ад�
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProductMembers.tsx
-#: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Це налаштування змінюють власники й адміністратори."
+
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Owners and admins change this."
+msgstr "Це змінюють власники й адміністратори."
 
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "Owners and admins create lists, add subscribers and send broadcasts."
@@ -17041,6 +17131,10 @@ msgstr "Період"
 msgid "Periods ready"
 msgstr "Готові періоди"
 
+#: src/features/settings/team/RolesPage.tsx
+msgid "Permission"
+msgstr "Право"
+
 #: src/features/broadcasts/reviewText.ts
 msgid "Permission to send"
 msgstr "Дозвіл на надсилання"
@@ -17089,10 +17183,18 @@ msgstr "Особистий макрос · змінено {when}"
 msgid "Personal mailbox"
 msgstr "Особиста скринька"
 
-#: src/features/settings/products/LockedMailbox.tsx
+#. placeholder {0}: ownerOf(i) ?? t`a member`
 #: src/features/settings/products/ProductsPage.tsx
+msgid "Personal mailbox of {0}"
+msgstr "Особиста скринька {0}"
+
+#: src/features/settings/products/LockedMailbox.tsx
 msgid "Personal mailbox of {owner}"
 msgstr "Особиста скринька: {owner}"
+
+#: src/features/settings/products/ProductsPage.tsx
+msgid "Personal mailboxes"
+msgstr "Особисті скриньки"
 
 #: src/features/broadcasts/MailPreview.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
@@ -17100,6 +17202,7 @@ msgid "Phone"
 msgstr "Телефон"
 
 #: src/features/settings/you/ProfileCards.tsx
+#: src/features/settings/you/ProfilePage.tsx
 msgid "Photo"
 msgstr "Фото"
 
@@ -17412,19 +17515,24 @@ msgstr "Будь ласка, додайте SDK Yuva до нашого заст�
 msgid "Please paste this code before the closing body tag of every page that should show our support chat. The guide: {guide}"
 msgstr "Будь ласка, вставте цей код перед закриваючим тегом body на кожній сторінці, де має відображатися наш чат підтримки. Посібник: {guide}"
 
-#: src/features/settings/workspace/WorkspaceCards.tsx
-msgid "PNG, JPEG or WebP, at most 2 MB; it is cropped to a square. Without one, the first letter shows."
-msgstr "PNG, JPEG або WebP, не більше 2 МБ; обрізається до квадрата. Без нього показується перша літера."
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "PNG, JPEG or WebP, at most 2 MB; it is cropped to a square."
+msgstr "PNG, JPEG або WebP, не більше 2 МБ; обрізається до квадрата."
 
-#: src/features/settings/you/ProfileCards.tsx
-msgid "PNG, JPEG or WebP, at most 2 MB; it is cropped to a square. Without one, your initials show."
-msgstr "PNG, JPEG або WebP, не більше 2 МБ; обрізається до квадрата. Без нього показуються ваші ініціали."
+#: src/features/settings/you/ProfilePage.tsx
+msgid "PNG, JPEG or WebP, at most 2 MB. Without one, your initials show."
+msgstr "PNG, JPEG або WebP, не більше 2 МБ. Без фото показуються ваші ініціали."
 
 #: src/features/migrations/ways.ts
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Спрямуйте записи MX на Yuva, як описано в посібнику з пошти. Синхронізація підхоплює пошту, яка тим часом ще надходить на старий сервер."
 
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "Policies"
+msgstr "Політики"
+
 #: src/features/conversation/details/Sla.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Policy"
 msgstr "Правило"
 
@@ -17529,6 +17637,10 @@ msgstr "Попередня розмова"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Previous language"
 msgstr "Попередня мова"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Previous member"
+msgstr "Попередній учасник"
 
 #: src/components/List.tsx
 msgid "Previous page"
@@ -17669,9 +17781,14 @@ msgstr "Робочий бекенд"
 msgid "Products"
 msgstr "Продукти"
 
+#: src/features/settings/pages.ts
+msgid "Products and channels"
+msgstr "Продукти й канали"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/you/ProfilePage.tsx
 msgid "Profile"
 msgstr "Профіль"
 
@@ -17919,6 +18036,7 @@ msgid "Rated bad"
 msgstr "Оцінено погано"
 
 #: src/features/conversation/rating.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Rated good"
 msgstr "Оцінено добре"
 
@@ -18091,6 +18209,10 @@ msgstr "Прочитати теки"
 #: src/features/settings/products/Push.tsx
 msgid "Read the guide"
 msgstr "Читати посібник"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Read the mailing lists of their inboxes"
+msgstr "Читати списки розсилки своїх вхідних"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
@@ -18473,10 +18595,6 @@ msgid "Remove endpoint…"
 msgstr "Видалити кінцеву точку…"
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Remove from the workspace"
-msgstr "Видалити з робочого простору"
-
-#: src/features/settings/team/MemberPage.tsx
 msgid "Remove from workspace…"
 msgstr "Видалити з робочого простору…"
 
@@ -18661,10 +18779,6 @@ msgstr "Прибрав(ла) домен {domain} з єдиного входу"
 msgid "Removed the minimum {platform} version of an app"
 msgstr "Прибрав(ла) мінімальну версію застосунку для {platform}"
 
-#: src/features/settings/workspace/WorkspacePage.tsx
-msgid "Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys for everyone; widgets and addresses stop working at once. Members keep their accounts."
-msgstr "Видаляє {name} разом з його продуктами, каналами, розмовами, контактами, файлами, мітками, вебхуками та ключами API для всіх; віджети та адреси одразу перестають працювати. Учасники зберігають свої облікові записи."
-
 #: src/features/settings/you/Passkeys.tsx
 msgid "Removing a passkey also signs you out on your other devices."
 msgstr "Видалення passkey також завершує ваш сеанс на інших пристроях."
@@ -18812,6 +18926,10 @@ msgstr "Replies you write in Slack threads no longer reach Yuva."
 msgid "Replies you write in Slack threads reach Yuva in your name."
 msgstr "Відповіді, які ви пишете в гілках Slack, потрапляють до Yuva від вашого імені."
 
+#: src/features/settings/team/MemberPage.tsx
+msgid "Replies, 7 days"
+msgstr "Відповіді, 7 днів"
+
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/conversation/composer/ModeSwitch.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -18920,6 +19038,10 @@ msgstr "Натомість відповісти в обговоренні"
 msgid "Reply to the post under the cursor"
 msgstr "Відповісти на допис під курсором"
 
+#: src/features/settings/team/RolesPage.tsx
+msgid "Reply to, assign, snooze and close conversations in the inboxes they see"
+msgstr "Відповідати, призначати, відкладати й закривати розмови у вхідних, які вони бачать"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Reply with a canned reply"
@@ -18953,6 +19075,11 @@ msgstr "Повідомити про проблему"
 msgid "Report a status incident"
 msgstr "Повідомити про інцидент статусу"
 
+#: src/features/settings/workspace/WorkspaceCards.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Report days"
+msgstr "Дні звітів"
+
 #: src/features/reports/ReportNav.tsx
 msgid "Report pages"
 msgstr "Сторінки звіту"
@@ -18982,17 +19109,12 @@ msgstr "Повідомлений збій"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Reports"
 msgstr "Звіти"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Reports and the overview compare each figure with its target. Leave a figure empty to set none."
 msgstr "Звіти та огляд порівнюють кожен показник з його ціллю. Залиште показник порожнім, щоб не задавати ціль."
-
-#: src/features/settings/you/ProfileCards.tsx
-msgid "Reports count in each report's own time zone, the same for everyone."
-msgstr "Звіти рахуються у власному часовому поясі кожного звіту, однаковому для всіх."
 
 #: src/features/settings/products/SenderTab.tsx
 msgid "Reputation impact"
@@ -19034,6 +19156,7 @@ msgstr "вирішення"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/settings/inbox/policyForm.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Resolution"
 msgstr "Вирішення"
 
@@ -19277,6 +19400,7 @@ msgstr "Дорожня карта"
 #: src/features/settings/team/InvitesPage.tsx
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/team/MembersPage.tsx
+#: src/features/settings/you/ProfilePage.tsx
 msgid "Role"
 msgstr "Роль"
 
@@ -19291,6 +19415,10 @@ msgstr "Role for new people"
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Role for people who join by domain"
 msgstr "Роль для людей, які приєднуються за доменом"
+
+#: src/features/settings/pages.ts
+msgid "Roles"
+msgstr "Ролі"
 
 #: src/features/migrations/Access.tsx
 msgid "Roll the website token you created for Yuva"
@@ -19370,6 +19498,7 @@ msgstr "Правило {rule} виконалося: {done}"
 
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/rules/RulesPage.tsx
 msgid "Rules"
 msgstr "Правила"
 
@@ -19381,9 +19510,9 @@ msgstr "Правила додають мітки, призначають, від
 msgid "Rules or people assign."
 msgstr "Призначають правила або люди."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
-msgstr "Правила виконуються в цьому порядку, кожне не більше одного разу на тригер; те, що змінює правило, не запускає інше правило."
+#: src/features/settings/team/RolesPage.tsx
+msgid "Rules, reply times, fields and people tags"
+msgstr "Правила, час відповіді, поля й теги людей"
 
 #: src/features/settings/products/Deliverability.tsx
 msgid "Run a check"
@@ -19394,7 +19523,6 @@ msgid "Run again"
 msgstr "Запустити знову"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "Порядок виконання"
 
@@ -19477,8 +19605,14 @@ msgstr "Субота"
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
+#: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
+#: src/features/settings/you/ProfileCards.tsx
+#: src/features/settings/you/ProfilePage.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -19988,6 +20122,10 @@ msgstr "Дивитися"
 msgid "See deliveries"
 msgstr "Дивитися доставки"
 
+#: src/features/settings/team/RolesPage.tsx
+msgid "See every inbox and every contact"
+msgstr "Бачити всі вхідні й усі контакти"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "See on the design"
 msgstr "Показати на макеті"
@@ -20004,6 +20142,10 @@ msgstr "Дивитися журнал"
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "See the report"
 msgstr "Переглянути звіт"
+
+#: src/features/settings/inbox/SlaPage.tsx
+msgid "See them in the inbox"
+msgstr "Переглянути у вхідних"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -20047,10 +20189,6 @@ msgstr "Вибрати {text}"
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {title}"
 msgstr "Вибрати {title}"
-
-#: src/features/settings/inbox/LabelsPage.tsx
-msgid "Select a count to open the conversations with that label. A deleted label leaves every conversation."
-msgstr "Виберіть число, щоб відкрити розмови з цією міткою. Видалена мітка знімається з усіх розмов."
 
 #: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/ListBand.tsx
@@ -20176,10 +20314,6 @@ msgstr "Надіслати ще раз"
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Send an auto-reply"
 msgstr "Надсилати автовідповідь"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Send an invite"
-msgstr "Надіслати запрошення"
 
 #: src/features/settings/connections/apiText.ts
 msgid "Send analytics events from your servers"
@@ -20497,10 +20631,6 @@ msgstr "Надсилання…"
 msgid "Sends"
 msgstr "Sends"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Sends a sign-in link to join the workspace by e-mail; an invite waits here until it is accepted."
-msgstr "Надсилає посилання для входу, щоб приєднатися до робочого простору е-поштою; запрошення чекає тут, доки його не приймуть."
-
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/SenderField.tsx
 msgid "Sends from"
@@ -20640,6 +20770,17 @@ msgstr "Надсилається на адресу, з якої ви входи�
 msgid "Sent today"
 msgstr "Надіслано сьогодні"
 
+#. placeholder {0}: num.format(b.sent_today)
+#. placeholder {1}: num.format(b.daily_limit)
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Sent today {0} · daily limit {1}"
+msgstr "Надіслано сьогодні {0} · денний ліміт {1}"
+
+#. placeholder {0}: num.format(b.sent_today)
+#: src/features/settings/workspace/WorkspacePage.tsx
+msgid "Sent today {0} · no daily limit"
+msgstr "Надіслано сьогодні {0} · без денного ліміту"
+
 #. placeholder {0}: n.format(sent)
 #: src/features/status/RecentNotices.tsx
 msgid "Sent: {0}"
@@ -20762,10 +20903,10 @@ msgstr "Налаштування орендаря…"
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
-#: src/features/migrations/Frame.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -20777,9 +20918,10 @@ msgstr "Налаштування"
 msgid "Settings (JSON)"
 msgstr "Налаштування (JSON)"
 
-#: src/features/settings/SettingsPage.tsx
-msgid "Settings pages"
-msgstr "Сторінки налаштувань"
+#. placeholder {0}: inbox.name
+#: src/features/settings/products/ProductsPage.tsx
+msgid "Settings of {0}"
+msgstr "Налаштування {0}"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21045,8 +21187,12 @@ msgid "Shown instead of the logo in dark mode."
 msgstr "Показується замість логотипа в темній темі."
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures: “{name} · {title}”."
-msgstr "Показується поруч з іменем {first} у підписах: «{name} · {title}»."
+msgid "Shown next to {first}’s name in signatures."
+msgstr "Показується поруч з іменем {first} у підписах."
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
+msgstr "Показується поруч з іменем у підписах. До 100 символів; залиште порожнім, якщо не потрібно."
 
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Shown on its messages; the key’s name when empty."
@@ -21139,10 +21285,6 @@ msgstr "Входьте знову лише щоб змінити клієнт а
 #: src/features/migrations/SignInStep.tsx
 msgid "Sign in again to {address}"
 msgstr "Увійти знову в {address}"
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Sign in and accept the invite"
-msgstr "Увійти та прийняти запрошення"
 
 #: src/features/migrations/guides.ts
 msgid "Sign in as a user who sees every mailbox you want to move."
@@ -21265,6 +21407,14 @@ msgstr "Вийти на {device}?"
 #: src/features/settings/workspace/AuditLogPage.tsx
 msgid "Sign-in and integrations"
 msgstr "Вхід та інтеграції"
+
+#: src/features/settings/you/AppearancePage.tsx
+msgid "Sign-in and notification e-mails come in this language too, in all your workspaces."
+msgstr "Листи для входу та сповіщення теж надходять цією мовою, в усіх ваших робочих просторах."
+
+#: src/features/settings/you/ProfilePage.tsx
+msgid "Sign-in codes come to this address. It cannot be changed."
+msgstr "Коди входу надходять на цю адресу. Змінити її не можна."
 
 #: src/features/migrations/FrameSide.tsx
 msgid "Sign-in details"
@@ -21407,6 +21557,10 @@ msgstr "єдиний вхід"
 #: src/features/settings/pages.ts
 msgid "Single sign-on"
 msgstr "Single sign-on"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Single sign-on and the audit log"
+msgstr "Єдиний вхід і журнал аудиту"
 
 #: src/lib/errors.ts
 msgid "Single sign-on is required only once a provider is connected and a domain is verified."
@@ -22053,7 +22207,6 @@ msgstr "статус"
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
-#: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/StatusPage.tsx
 #: src/features/status/StatusSettings.tsx
@@ -22412,8 +22565,8 @@ msgid "System"
 msgstr "Система"
 
 #: src/features/settings/you/AppearancePage.tsx
-msgid "System follows your device's light or dark setting."
-msgstr "Система слідує світлому чи темному налаштуванню вашого пристрою."
+msgid "System follows your device's setting. Kept in this browser."
+msgstr "«Системна» стежить за налаштуванням пристрою. Зберігається в цьому браузері."
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "tabs"
@@ -22534,7 +22687,12 @@ msgstr "TCP-перевірка"
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
+#: src/features/settings/team/InvitesPage.tsx
+#: src/features/settings/team/MemberPage.tsx
+#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
+#: src/features/settings/team/TeamsPage.tsx
+#: src/features/settings/team/TeamTabs.tsx
 #: src/features/setup/SetupFrame.tsx
 msgid "Team"
 msgstr "Команда"
@@ -22543,6 +22701,10 @@ msgstr "Команда"
 #: src/features/settings/team/TeamPage.tsx
 msgid "Team · created {0}"
 msgstr "Команда · створена {0}"
+
+#: src/features/settings/team/RolesPage.tsx
+msgid "Team and connections"
+msgstr "Команда й підключення"
 
 #: src/features/inbox/bulk/useBulk.tsx
 msgid "Team changed"
@@ -22558,7 +22720,6 @@ msgstr "ID команди"
 #: src/features/overview/SetupSteps.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/setup/ProductRow.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "Team mail"
@@ -22614,6 +22775,7 @@ msgstr "Колеги · відкриті розмови"
 #: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
+#: src/features/settings/team/TeamTabs.tsx
 msgid "Teams"
 msgstr "Команди"
 
@@ -23266,6 +23428,10 @@ msgstr "Поштовий канал, що надсилає листи з під�
 msgid "the e-mail domain is not verified for this workspace"
 msgstr "домен електронної пошти не підтверджено для цього робочого простору"
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "The e-mail says: {me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
+msgstr "У листі написано: {me} запрошує вас до {workspace} у Yuva з роллю «{roleName}». Щоб прийняти, увійдіть із цією адресою пошти."
+
 #: src/features/broadcasts/lists/ListsPage.tsx
 msgid "The e-mail subscribers of status pages are not listed here; manage them on each status page."
 msgstr "E-mail-підписники сторінок статусу тут не перелічені; керуйте ними на кожній сторінці статусу."
@@ -23451,10 +23617,6 @@ msgstr "Перше повідомлення розмови у скриньці, 
 #: src/features/settings/you/events.ts
 msgid "The first message of a conversation in an inbox that shows who is available."
 msgstr "Перше повідомлення розмови у скриньці, що показує, хто доступний."
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "The first policy that is on and matches a conversation applies, so keep the most specific ones on top. Targets count in each inbox's business hours."
-msgstr "Застосовується перша ввімкнена політика, що підходить розмові, тому найконкретніші тримайте вгорі. Цілі рахуються в робочий час кожних вхідних."
 
 #: src/features/inbox/TodoDone.tsx
 msgid "The first returns {returns}: “{nextTitle}”."
@@ -23667,10 +23829,6 @@ msgstr "Закон вимагає, щоб кожна розсилка повід
 #: src/features/settings/products/SenderTab.tsx
 msgid "The law asks every marketing mail to say who sends it and how to reach them (CAN-SPAM, CASL, Türkiye's Regulation on Commercial Communication). Yuva puts this in the footer of every broadcast from {name}."
 msgstr "Закон вимагає, щоб кожен рекламний лист повідомляв, хто його надіслав і як з ним зв’язатися (CAN-SPAM, CASL, турецький Регламент про комерційні комунікації). Yuva додає це в нижній колонтитул кожної розсилки від {name}."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "The link is valid for 7 days."
-msgstr "Посилання діє 7 днів."
 
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The link of your app's page. Without it, Yuva looks in the US App Store for the bundle ID from Push notifications."
@@ -23908,10 +24066,6 @@ msgstr "Сторінка перестане відповідати на цьом
 msgid "The pages of a PDF are sent to {provider}, which writes out their text."
 msgstr "Сторінки PDF надсилаються до {provider}, де їхній текст записується."
 
-#: src/features/settings/you/AppearancePage.tsx
-msgid "The panel's theme, density, how e-mails open, and its language."
-msgstr "Тема панелі, щільність, спосіб відкриття листів і мова."
-
 #: src/features/auth/EmailStep.tsx
 msgid "The passkey sign-in did not complete. Try again or use an e-mailed code."
 msgstr "Вхід із ключем доступу не завершено. Спробуйте знову або скористайтеся кодом із листа."
@@ -23928,6 +24082,12 @@ msgstr "Пароль зберігається в зашифрованому ви
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Пароль занадто довгий."
+
+#: src/features/settings/team/InvitesPage.tsx
+#: src/features/settings/team/MembersPage.tsx
+#: src/features/settings/team/TeamsPage.tsx
+msgid "The people who work in {name} and their teams."
+msgstr "Люди, які працюють у {name}, та їхні команди."
 
 #: src/features/contact/TagsDialog.tsx
 #: src/features/settings/rules/text.ts
@@ -24150,6 +24310,10 @@ msgstr "Пропущені рядки більше не зберігаються
 msgid "The rule runs when all of these match; with none, on every conversation the event fits."
 msgstr "Правило спрацьовує, коли підходять усі ці умови; якщо їх немає — на кожній розмові, що підходить події."
 
+#: src/features/settings/you/ProfileCards.tsx
+msgid "The same in all your workspaces; customers see it too."
+msgstr "Однаково в усіх ваших робочих просторах; клієнти теж це бачать."
+
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Те саме значення в кожному рядку"
@@ -24308,10 +24472,6 @@ msgstr "The sign-in took too long or was already used. Start again."
 msgid "The sign-in was declined"
 msgstr "Вхід відхилено"
 
-#: src/features/settings/you/AppearancePage.tsx
-msgid "The space between rows in the inbox and in lists."
-msgstr "Відстань між рядками у вхідних і в списках."
-
 #: src/features/settings/rules/text.ts
 msgid "The status changes"
 msgstr "Статус змінюється"
@@ -24356,6 +24516,10 @@ msgstr "Перемикач у списку правил також змінює 
 #: src/features/reports/targets/TargetsCard.tsx
 msgid "The targets apply to all products; a product can have its own. The line marks the target."
 msgstr "Цілі діють для всіх продуктів; у продукту можуть бути свої. Лінія позначає ціль."
+
+#: src/features/settings/you/ProfilePage.tsx
+msgid "The team and customers see it, in all your workspaces."
+msgstr "Команда й клієнти бачать її в усіх ваших робочих просторах."
 
 #: src/features/settings/rules/text.ts
 msgid "The team does not cover this inbox"
@@ -24704,6 +24868,10 @@ msgstr "Вони отримують лист із посиланням і поч
 msgid "They get a notification. The one who approves it schedules it."
 msgstr "Вони отримають сповіщення. Той, хто схвалить, запланує розсилку."
 
+#: src/features/settings/team/InvitesPage.tsx
+msgid "They get a sign-in link by e-mail; it is valid for 7 days."
+msgstr "Вони отримають посилання для входу поштою; воно діє 7 днів."
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "They get no mail from this triggered e-mail, and it never counts them again."
 msgstr "They get no mail from this triggered e-mail, and it never counts them again."
@@ -24754,8 +24922,8 @@ msgid "This address already belongs to a member: {who}."
 msgstr "Ця адреса вже належить учаснику: {who}."
 
 #: src/features/settings/team/InvitesPage.tsx
-msgid "This address already has an invite; resend it below."
-msgstr "Для цієї адреси вже є запрошення; надішліть його повторно нижче."
+msgid "This address already has an invite; resend it from the Invites tab."
+msgstr "На цю адресу вже є запрошення; надішліть його ще раз на вкладці «Запрошення»."
 
 #: src/features/settings/products/AddressProof.tsx
 #: src/features/settings/products/ChannelPage.tsx
@@ -24850,10 +25018,6 @@ msgstr "Цю дію не можна скасувати; пізніше його 
 msgid "This cannot be undone; you can connect Slack again later."
 msgstr "Цю дію не можна скасувати; пізніше Slack можна підключити знову."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "This cannot be undone; you can invite {first} again later."
-msgstr "Цю дію не можна скасувати; пізніше ви можете запросити {first} знову."
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "Цю дію не можна скасувати; для підтвердження введіть «{name}»."
@@ -24864,10 +25028,6 @@ msgstr "Цю дію не можна скасувати; для підтверд�
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Цю дію не можна скасувати."
-
-#: src/features/settings/workspace/WorkspacePage.tsx
-msgid "This cannot be undone. You type the workspace name to confirm."
-msgstr "Цю дію не можна скасувати. Для підтвердження введіть назву робочого простору."
 
 #: src/features/settings/products/Deliverability.tsx
 msgid "This channel has no SMTP account, so it cannot send broadcasts or a test mail."
@@ -25686,7 +25846,6 @@ msgstr "Кому: {who}"
 #: src/app/StatusItems.tsx
 #: src/features/notifications/feedText.ts
 #: src/features/reports/period.ts
-#: src/features/settings/workspace/WorkspacePage.tsx
 #: src/lib/format.ts
 msgid "Today"
 msgstr "Сьогодні"
@@ -26373,10 +26532,6 @@ msgstr "До {max} і 100 000 рядків, із рядком заголовка
 msgid "up to {most}"
 msgstr "до {most}"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "Up to 100 characters."
-msgstr "До 100 символів."
-
 #: src/features/settings/products/AppUpdates.tsx
 msgid "Up to 300 characters. Leave it empty to show Yuva's own text in each person's language."
 msgstr "До 300 символів. Залиште порожнім, щоб показувати власний текст Yuva мовою кожної людини."
@@ -26392,6 +26547,10 @@ msgstr "До 50 доменів. Видалення останнього підт
 #: src/features/settings/team/TeamPage.tsx
 msgid "Up to 500 characters."
 msgstr "До 500 символів."
+
+#: src/features/settings/workspace/WorkspaceCards.tsx
+msgid "Up to 80 characters; the change shows for every member at once."
+msgstr "До 80 символів; зміну одразу бачать усі учасники."
 
 #: src/features/status/UpdateForm.tsx
 msgid "Update"
@@ -26459,19 +26618,11 @@ msgstr "Завантажити й перевірити"
 msgid "Upload file"
 msgstr "Завантажити файл"
 
-#: src/features/settings/workspace/WorkspaceCards.tsx
-msgid "Upload logo"
-msgstr "Завантажити логотип"
-
 #: src/features/migrations/UploadProgress.tsx
 #: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Завантаження {name}"
-
-#: src/features/settings/you/ProfileCards.tsx
-msgid "Upload photo"
-msgstr "Завантажити фото"
 
 #: src/features/migrations/UploadStep.tsx
 msgid "Upload the .mbox file from Google Takeout. Yuva needs no access to the Google account."
@@ -27126,11 +27277,6 @@ msgstr "Термін минув {at}"
 msgid "Was this page helpful?"
 msgstr "Ця сторінка була корисною?"
 
-#. placeholder {0}: label.name
-#: src/features/settings/inbox/LabelsPage.tsx
-msgid "was: {0}"
-msgstr "було: {0}"
-
 #: src/features/auth/SignInPage.tsx
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Ми надішлемо вам одноразовий код. Пароль пам'ятати не потрібно."
@@ -27243,10 +27389,6 @@ msgstr "Що"
 msgid "What {0} is, for your team; customers do not see it."
 msgstr "Що таке {0}, для вашої команди; клієнти цього не бачать."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "What {first} sees and manages."
-msgstr "Що {first} бачить і чим керує."
-
 #: src/features/settings/ai/AgentCards.tsx
 msgid "What a customer reads when the agent passes the conversation to the team."
 msgstr "Що читає клієнт, коли агент передає розмову команді."
@@ -27254,6 +27396,10 @@ msgstr "Що читає клієнт, коли агент передає роз�
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "Що може зламатися?"
+
+#: src/features/settings/team/MemberPage.tsx
+msgid "What can the role do?"
+msgstr "Що може ця роль?"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "What changed"
@@ -27303,6 +27449,10 @@ msgstr "Що містить кожен стовпець"
 #: src/features/status/Incidents.tsx
 msgid "What happened"
 msgstr "Що сталося"
+
+#: src/features/settings/rules/RulesPage.tsx
+msgid "What happens to conversations on its own when they arrive or wait. Rules run in this order, each at most once per trigger; what a rule changes never starts another rule."
+msgstr "Що відбувається з розмовами саме собою, коли вони надходять або чекають. Правила виконуються в цьому порядку, кожне не більше одного разу на подію; зміни одного правила ніколи не запускають інше."
 
 #: src/features/contact/ContactImportPage.tsx
 msgid "What happens to people"
@@ -27373,10 +27523,6 @@ msgstr "Що бачить клієнт"
 msgid "What the import will do"
 msgstr "Що зробить імпорт"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "What the invited person sees"
-msgstr "Що бачить запрошений"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "What the key can do in Yuva."
 msgstr "Що ключ може робити в Yuva."
@@ -27423,10 +27569,6 @@ msgstr "Коли {first} напише знову"
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a contact’s first message arrives."
 msgstr "Коли надходить перше повідомлення контакту."
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "When a conversation changes, rules label, assign, reply, snooze or call a webhook."
-msgstr "Коли розмова змінюється, правила ставлять мітки, призначають, відповідають, відкладають або викликають вебхук."
 
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
@@ -27600,7 +27742,7 @@ msgstr "Коли ваш провайдер надсилає з іншої адр
 msgid "Where"
 msgstr "Where"
 
-#: src/features/settings/workspace/WorkspaceCards.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Where a day and a week start and end in reports; every member sees the same figures."
 msgstr "Де у звітах починаються й закінчуються день і тиждень; усі учасники бачать однакові цифри."
 
@@ -27951,13 +28093,11 @@ msgstr "слова в темі"
 msgid "Works only in versions of your app built with a Yuva SDK that can show update messages."
 msgstr "Працює лише у версіях вашого застосунку, зібраних із Yuva SDK, який уміє показувати повідомлення про оновлення."
 
-#: src/features/settings/you/NotificationsPage.tsx
-msgid "Works while the panel is open in this tab; separate from push notifications."
-msgstr "Працює, поки панель відкрито в цій вкладці; окремо від push-сповіщень."
-
 #: src/features/oauth/Consent.tsx
 #: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/team/RolesPage.tsx
+#: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Workspace"
 msgstr "Робочий простір"
 
@@ -27966,6 +28106,7 @@ msgid "Workspace and broadcasts"
 msgstr "Робочий простір і розсилки"
 
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Workspace name"
 msgstr "Назва робочого простору"
 
@@ -27979,6 +28120,7 @@ msgstr "Робочий простір, останні {days} дн."
 
 #: src/app/WorkspaceItems.tsx
 #: src/features/account/Workspaces.tsx
+#: src/features/settings/pages.ts
 msgid "Workspaces"
 msgstr "Робочі простори"
 
@@ -28142,6 +28284,7 @@ msgstr "Написав(-ла): {title}"
 #: src/features/settings/products/HoursTab.tsx
 #: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
+#: src/features/settings/team/RolesPage.tsx
 msgid "Yes"
 msgstr "Так"
 
@@ -28189,10 +28332,6 @@ msgstr "Вас немає на місці до {time}"
 #: src/features/account/InvitesBox.tsx
 msgid "You are invited as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "Вас запрошують як {role}. Запрошення дійсне до {until}; після приєднання {workspace} з’явиться у ваших робочих просторах."
-
-#: src/features/settings/team/InvitesPage.tsx
-msgid "You are invited to the {workspace} workspace on Yuva"
-msgstr "Вас запросили до робочого простору {workspace} в Yuva"
 
 #: src/features/oauth/Consent.tsx
 #: src/features/oauth/MemberAppConsent.tsx
@@ -28316,8 +28455,8 @@ msgid "You cannot send from this address through this channel."
 msgstr "Не можна надсилати з цієї адреси через цей канал."
 
 #: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile; the e-mail address does not change."
-msgstr "Ім’я змінюється у вашому профілі; адреса e-mail не змінюється."
+msgid "You change your name in your profile."
+msgstr "Ім’я змінюється у вашому профілі."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"
@@ -28388,8 +28527,8 @@ msgid "You leave every workspace; your sessions, passkeys and notification setti
 msgstr "Ви виходите з усіх робочих просторів; ваші сеанси, passkey та налаштування сповіщень видаляються. Написані вами повідомлення залишаються в розмовах, а ваші особисті поштові скриньки чекають непрочитаними, доки власник або адміністратор їх не передасть. Цю дію не можна скасувати."
 
 #: src/features/settings/you/ProfilePage.tsx
-msgid "You leave every workspace; your sign-ins, passkeys and notification settings are deleted. Messages you wrote stay in their conversations. This cannot be undone."
-msgstr "Ви виходите з усіх робочих просторів; ваші входи, passkey та налаштування сповіщень видаляються. Написані вами повідомлення залишаються в розмовах. Цю дію не можна скасувати."
+msgid "You leave every workspace."
+msgstr "Ви залишаєте всі робочі простори."
 
 #: src/features/account/Workspaces.tsx
 msgid "You left {name}"
@@ -28414,10 +28553,6 @@ msgstr "Ви відповіли"
 #: src/features/settings/team/TeamsPage.tsx
 msgid "You set its members, inboxes and automatic assignment on the team’s page."
 msgstr "Учасників, вхідні та автоматичне призначення ви задаєте на сторінці команди."
-
-#: src/features/settings/you/ProfilePage.tsx
-msgid "You sign in with a code sent to your e-mail."
-msgstr "Ви входите за кодом, надісланим на ваш e-mail."
 
 #: src/app/SsoDialog.tsx
 msgid "You signed in through another workspace's single sign-on, and that sign-in works only there. Sign in with an e-mailed code or a passkey to work in this workspace."
@@ -28570,6 +28705,7 @@ msgstr "Ваша організація Microsoft 365 дозволяє дава�
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
 #: src/features/broadcasts/MailPreview.tsx
+#: src/features/settings/you/ProfileCards.tsx
 msgid "Your name"
 msgstr "Ваше ім'я"
 
@@ -28672,8 +28808,8 @@ msgid "Your session has ended. Sign in again."
 msgstr "Ваш сеанс завершено. Увійдіть знову."
 
 #: src/features/settings/you/ProfilePage.tsx
-msgid "Your sign-in codes and notification e-mails go to this address. It cannot be changed."
-msgstr "Коди для входу та листи-сповіщення надходять на цю адресу. Її не можна змінити."
+msgid "Your sign-ins, passkeys and notification settings are deleted; messages you wrote stay. This cannot be undone."
+msgstr "Ваші входи, ключі доступу й налаштування сповіщень видаляються; написані вами повідомлення лишаються. Це не можна скасувати."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Your signature"
@@ -28691,10 +28827,6 @@ msgstr "Ваша команда"
 #: src/features/status/MonitorForm.tsx
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "Ваша команда перевіряє чернетку. Клієнти нічого не бачать, доки учасник її не опублікує."
-
-#: src/features/settings/you/ProfileCards.tsx
-msgid "Your team sees them; they are the same in all your workspaces. Customers see your name only."
-msgstr "Їх бачить ваша команда; вони однакові в усіх ваших робочих просторах. Клієнти бачать лише ваше ім’я."
 
 #: src/features/auth/FocusField.tsx
 msgid "Your team sees this at the top of the panel"
