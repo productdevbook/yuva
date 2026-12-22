@@ -20504,6 +20504,11 @@ export interface components {
          */
         EventReason: "snooze_ended";
         /**
+         * @description `snooze_ended`: `snooze_until` passed and the conversation opened again.
+         * @enum {string}
+         */
+        EventReason: "snooze_ended";
+        /**
          * @description Why Yuva put a conversation in Spam by itself when its first e-mail arrived. `dmarc`: the
          *     mail failed DMARC. `relay`: the receiving server marked it as spam
          *     (`YUVA_INGRESS_SPAM_HEADER`). `brand`: its sender's name is a well-known brand's, its
