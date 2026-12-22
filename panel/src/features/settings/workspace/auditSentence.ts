@@ -68,6 +68,7 @@ export const AUDIT_GROUPS: Record<AuditGroup, AuditAction[]> = {
     "conversation.restored",
     "conversation.deleted",
     "conversation.split",
+    "conversation.transcript_sent",
     "message.redacted",
     "contact.deleted",
     "contact.data_export_created",
@@ -275,6 +276,8 @@ export function useAuditSentence() {
         return t`Deleted a conversation for good`
       case "conversation.split":
         return t`Split a conversation`
+      case "conversation.transcript_sent":
+        return t`Sent a transcript of a conversation`
       case "message.redacted":
         return d.kind === "note" ? t`Removed a note from a conversation` : t`Removed a message from a conversation`
       case "contact.deleted":

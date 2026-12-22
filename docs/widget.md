@@ -300,6 +300,7 @@ for that one on the element.
 | Announce updates (`announce_updates`) | Off by default. The launcher shows the number of unread [What's new](whats-new.md#4-in-the-widget) entries while no messages are unread. |
 | Show a preview of new replies (`reply_preview`) | On by default. Shows a [preview](#replies-while-the-chat-is-closed) of a new reply above the closed launcher. |
 | Play a sound for new replies (`reply_sound`) | Off by default. Plays a short [sound](#replies-while-the-chat-is-closed) for a new reply, which the visitor can mute. |
+| Transcripts by e-mail (`transcript`) | On by default. Visitors may have a copy of a conversation [mailed to them](#transcripts), only to an address they confirmed. Needs an e-mail channel in the inbox. Set over the API or [MCP](mcp.md). |
 | Ask for name, Ask for e-mail, When to ask (`pre_chat`) | The pre-chat form, off by default. `name` and `email` are each `off`, `optional` or `required`; `timing` is `before_first_message` or `after_first_message`. Asks anonymous visitors only. Replies reach a typed address only when the inbox has an e-mail channel. The server never refuses a message without these details. See [what visitors see](#what-visitors-see). |
 
 In the panel, owners and admins change these settings on the channel's page, under Channels in the product's
@@ -312,6 +313,25 @@ A chat channel can also narrow the server's [attachment limits](configuration.md
 `attachments`. The widget reads them: it refuses a file that is too large or of another type with a note before uploading it,
 restricts the file picker to the allowed types, and hides the attach button and the screenshot picker when no
 type is allowed. Dropped files follow the same rules; when no type is allowed, nothing is added. Channel owners and admins set them in the panel under the channel's settings, Attachments.
+
+### Transcripts
+
+A visitor can ask for a copy of a conversation by e-mail. The widget has no button for it yet; your own chat calls
+the client API with the visitor's session token:
+
+```sh
+curl -X POST https://support.example.com/client/v1/conversations/$ID/transcript \
+  -H "Authorization: Bearer $SESSION_TOKEN" -H "Origin: https://www.example.com" \
+  -H "Content-Type: application/json" -d '{"email": "jane@example.com"}'
+```
+
+- `{"state": "sent"}`: the address is verified, or `email` was left out and the visitor has a verified one.
+- `{"state": "confirm_email"}`: the visitor first opens the confirmation link mailed to the address; that sends the
+  transcript. Nothing of the conversation goes to an address nobody confirmed.
+
+Offer it only while `chat.transcript` of the session's inbox is `true`: the setting is on and the inbox has an e-mail
+channel that can send. A visitor gets at most 3 a day for a conversation and 5 a day in all. The mobile SDKs have
+no transcripts. What a transcript holds is described under [Sending a transcript](email.md#sending-a-transcript).
 
 ### Proactive messages
 

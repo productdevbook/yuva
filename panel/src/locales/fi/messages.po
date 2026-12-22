@@ -19640,6 +19640,18 @@ msgstr "Lähetti 1 viestin tästä osoitteesta"
 msgid "sent a test"
 msgstr "lähetti testin"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Lähetti keskustelukopion"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Keskustelun kopio lähetettiin"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Lähetti keskustelukopion osoitteeseen {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Lähetti liitteen"

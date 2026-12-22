@@ -19640,6 +19640,18 @@ msgstr "ಈ ವಿಳಾಸದಿಂದ 1 ಸಂದೇಶ ಕಳುಹಿಸಲ�
 msgid "sent a test"
 msgstr "ಪರೀಕ್ಷೆ ಕಳುಹಿಸಿದರು"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "ಸಂಭಾಷಣೆಯ ಪ್ರತಿಯನ್ನು ಕಳುಹಿಸಿದ್ದಾರೆ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ಒಂದು ಸಂಭಾಷಣೆಯ ಪ್ರತಿಯನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email} ಗೆ ಸಂಭಾಷಣೆಯ ಪ್ರತಿಯನ್ನು ಕಳುಹಿಸಿದ್ದಾರೆ"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "ಲಗತ್ತು ಕಳುಹಿಸಿದ್ದಾರೆ"

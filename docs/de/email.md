@@ -247,6 +247,32 @@ SMTP-Server abgelehnt hat, geht an alle Empfänger. Eine E-Mail mit Bounce geht 
 `To`-Adressen, denn `Cc` und `Bcc` haben sie schon; entfernen Sie zuerst die Markierung am Kontakt. Broadcasts,
 Statusmeldungen und automatische E-Mails werden so nicht erneut gesendet.
 
+## Ein Protokoll senden
+
+`POST /v1/conversations/{id}/transcript` schickt dem Kontakt eine Kopie der Unterhaltung per E-Mail: die letzten
+200 Nachrichten mit Absender, Zeit, Text und den Namen angehängter Dateien. Notizen, Entwürfe, Weiterleitungen und
+entfernte Nachrichten sind nie enthalten. In einer E-Mail-Unterhaltung fehlen E-Mails zwischen Ihnen und anderen,
+an denen der Kontakt nicht beteiligt war.
+
+```sh
+curl -X POST https://support.example.com/v1/conversations/$ID/transcript \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"to": "jane@example.com"}'
+```
+
+- `to` ist eine der Adressen des Kontakts. Ohne Angabe geht das Protokoll an die Adresse, von der er zuletzt
+  geschrieben hat, sonst an seine erste.
+- Nötig sind die Scopes `conversations:read` und `messages:write`. Für API-Schlüssel und Assistenten muss der
+  Workspace außerdem erlauben, dass Bots senden.
+- Es geht über den E-Mail-Kanal der Unterhaltung hinaus, sonst über einen des Posteingangs, der senden kann, in der
+  Sprache des Kontakts, wenn das Englisch, Türkisch oder Deutsch ist, sonst in der des Posteingangs oder auf
+  Englisch. Eine Antwort landet in der Unterhaltung.
+- Der Verlauf zeigt, wer es an welche Adresse gesendet hat; das Audit-Log hält es ohne die Adresse fest.
+- Höchstens 3 pro Unterhaltung und Stunde.
+
+Im Panel gibt es dafür noch keine Schaltfläche. Besucher eines Chats können selbst eines anfordern: siehe
+[Protokolle](widget.md#protokolle).
+
 ## Wenn ein Kanal nicht senden kann
 
 Ein Kanal gilt als gestört, wenn 3 Versuche in Folge über mindestens 15 Minuten am SMTP-Konto scheitern:

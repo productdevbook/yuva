@@ -19640,6 +19640,18 @@ msgstr "1 message envoyé depuis cette adresse"
 msgid "sent a test"
 msgstr "a envoyé un test"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "A envoyé une transcription"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "La transcription d’une conversation a été envoyée"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "A envoyé une transcription à {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "A envoyé une pièce jointe"

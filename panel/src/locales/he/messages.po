@@ -19640,6 +19640,18 @@ msgstr "נשלחה הודעה אחת מהכתובת הזאת"
 msgid "sent a test"
 msgstr "שלח ניסיון"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "נשלח תמליל"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "נשלח תמליל של שיחה"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "נשלח תמליל אל {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "שלח קובץ מצורף"

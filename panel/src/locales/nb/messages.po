@@ -19640,6 +19640,18 @@ msgstr "Sendte 1 melding fra denne adressen"
 msgid "sent a test"
 msgstr "sendte en test"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Sendte en utskrift"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Sendte en utskrift av en samtale"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Sendte en utskrift til {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Sendte et vedlegg"

@@ -218,6 +218,23 @@ so identity tokens and mail for its keys find the target.
   ends without an outcome when none did: the business time between the two messages is given back, so time spent
   pending or snoozed is not counted; the rest of its SLA stays. Audit `conversation.split` with `source_id`,
   `inbox_id` and `message_count`. Undone only by a merge; no MCP tool.
+- A transcript (#279) is mail about a conversation, not a message in it. `POST /v1/conversations/{id}/transcript`
+  `{to?}` (scopes `conversations:read` and `messages:write`, write access, bots only while they may send) mails it to
+  one of the contact's addresses; `POST /client/v1/conversations/{id}/transcript` `{email?}` does so for the visitor,
+  only to a verified address. Any other address is kept as `typed_email` and gets the confirmation link;
+  `email_confirmations.transcript_conversation_id` remembers the conversation (no foreign key: after a merge it follows
+  `conversation_redirects`), and confirming the address with any of its links sends what was asked for. The answer
+  `confirm_email` is the same for an address of another contact and for a suppressed one, so it reveals neither. A
+  timeline event `transcript_sent` with the address is written when the mail is queued, and its `message_emails` row
+  carries the conversation's token in the Message-ID: an answer joins the conversation, and a bounce or complaint
+  suppresses the address without failing a message. Replies never thread under that row. The River job
+  `transcript_mail` holds only the event's id and reads the messages when it sends: the latest 200 public ones up to
+  the event, at most 1 MB of text, without redacted ones and, in an e-mail conversation, without mail the contact was
+  not on. It drops the mail when the address left the contact or was suppressed, the channel is gone or the
+  conversation is in the trash. `Auto-Submitted: auto-generated`; the channel's address is the `Reply-To`. Limits: a
+  member 3 per conversation and hour; a visitor 3 per conversation and 5 per contact a day, those waiting for a
+  confirmation included. Audit `conversation.transcript_sent` with `inbox_id` for member sends. No MCP tool and none
+  in the mobile SDKs, whose apps keep the history.
 - Home gains `closed_by_me` (closes whose event author is the caller) and, for the inboxes the member
   sees, `sla_met` and `sla_breached` over the period, as columns of the existing grouped reads. The
   number of open conversations over target (`HomeInbox.sla_breached`, `HomeProduct.open_sla_breached`)
@@ -1247,7 +1264,7 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   returned), `create_chat_channel` (`CreateChannel` with kind `chat`; anonymous on and discussions
   `off` unless given), `update_chat_channel` (`GetChannel`, then `UpdateChannel` with the current
   chat settings and the added and removed origins, anonymous, discussions, greeting,
-  `greeting_translations`, `reply_preview`, `reply_sound` and `pre_chat` changed),
+  `greeting_translations`, `reply_preview`, `reply_sound`, `transcript` and `pre_chat` changed),
   `list_proactive_messages`, `create_proactive_message`, `update_proactive_message` and `delete_proactive_message`
   (the operations of the same names),
   `create_app_channel` (`CreateChannel` with kind `app`; platforms both and anonymous off unless given),
@@ -2088,7 +2105,7 @@ parts are quoted-printable UTF-8 through the server mailer (`YUVA_SMTP_*`); the 
 out through the inbox's e-mail channel like a reply, its HTML stored as the message e-mail's
 `full_html` while the message itself stays text. List confirmation and welcome mails (`list_confirm`,
 `list_welcome`) are rendered the same way under the inbox's brand and go out through the list's e-mail
-channel, never through the server mailer. The continuity mail renders only its subject (its
+channel, never through the server mailer; so do transcripts (`transcript`), through the inbox's channel. The continuity mail renders only its subject (its
 body is the members' replies) and push payloads stay text.
 
 ### Live chat and async messaging (web)
@@ -2153,7 +2170,9 @@ inline thread inside a product's own panel.
   exact origins whose pages may use it, whether anonymous visitors may chat, whether to ask for an
   e-mail address when nobody is available, a greeting, launcher overrides, and whether the widget may
   preview a new reply (`reply_preview`, on by default) and play a sound for it (`reply_sound`, off by
-  default; both `false` to `app` channels; absent on an update keeps them, migration 00184), and what to ask
+  default; both `false` to `app` channels; absent on an update keeps them, migration 00184), whether visitors may ask
+  for a transcript by e-mail (`transcript`, on by default, absent on an update keeps it, migration 00201; clients see
+  `true` only when an e-mail channel of the inbox can send, never on `app` channels), and what to ask
   anonymous visitors for (`pre_chat` `{name, email, timing}`, each field `off`, `optional` or `required`, off by
   default, asked before or after the first message; absent on an update keeps it, absent to clients when both are
   off and on `app` channels, migration 00185). `PUT /client/v1/contact` takes the name and address in one transaction;

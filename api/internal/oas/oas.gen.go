@@ -1350,6 +1350,7 @@ const (
 	AuditConversationMerged                      AuditAction = "conversation.merged"
 	AuditConversationRestored                    AuditAction = "conversation.restored"
 	AuditConversationSplit                       AuditAction = "conversation.split"
+	AuditConversationTranscriptSent              AuditAction = "conversation.transcript_sent"
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
@@ -1506,6 +1507,8 @@ func (e AuditAction) Valid() bool {
 	case AuditConversationRestored:
 		return true
 	case AuditConversationSplit:
+		return true
+	case AuditConversationTranscriptSent:
 		return true
 	case AuditConversationTrashed:
 		return true
@@ -3113,6 +3116,24 @@ func (e ClientReadEventType) Valid() bool {
 	}
 }
 
+// Defines values for ClientTranscriptState.
+const (
+	ClientTranscriptConfirmEmail ClientTranscriptState = "confirm_email"
+	ClientTranscriptSent         ClientTranscriptState = "sent"
+)
+
+// Valid indicates whether the value is a known member of the ClientTranscriptState enum.
+func (e ClientTranscriptState) Valid() bool {
+	switch e {
+	case ClientTranscriptConfirmEmail:
+		return true
+	case ClientTranscriptSent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ClientTypingEventType.
 const (
 	ClientTypingEventTypeTyping ClientTypingEventType = "typing"
@@ -4573,6 +4594,7 @@ const (
 	SplitTo                   EventType = "split_to"
 	StatusChanged             EventType = "status_changed"
 	TeamAssigned              EventType = "team_assigned"
+	TranscriptSent            EventType = "transcript_sent"
 	Unassigned                EventType = "unassigned"
 )
 
@@ -4608,6 +4630,8 @@ func (e EventType) Valid() bool {
 	case StatusChanged:
 		return true
 	case TeamAssigned:
+		return true
+	case TranscriptSent:
 		return true
 	case Unassigned:
 		return true
@@ -12213,6 +12237,7 @@ type Attributes map[string]interface{}
 //     target is the conversation the others went into; `inbox_id`, `source_count`.
 //     `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 //     `message_count` (the messages, notes and forwards moved).
+//     `conversation.transcript_sent`: `inbox_id` (never the address).
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12389,6 +12414,7 @@ type AuditEntry struct {
 	//   target is the conversation the others went into; `inbox_id`, `source_count`.
 	//   `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 	//   `message_count` (the messages, notes and forwards moved).
+	//   `conversation.transcript_sent`: `inbox_id` (never the address).
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -15222,6 +15248,9 @@ type ChatChannel struct {
 
 	// ReplySound The widget may play a short sound for a new reply; the visitor can mute it.
 	ReplySound bool `json:"reply_sound"`
+
+	// Transcript Visitors may have a copy of their conversation e-mailed to their verified address.
+	Transcript bool `json:"transcript"`
 }
 
 // ChatChannelInput defines model for ChatChannelInput.
@@ -15261,6 +15290,9 @@ type ChatChannelInput struct {
 
 	// ReplySound Defaults to false; on an update, absent keeps the current setting.
 	ReplySound *bool `json:"reply_sound,omitempty"`
+
+	// Transcript Defaults to true; on an update, absent keeps the current setting.
+	Transcript *bool `json:"transcript,omitempty"`
 }
 
 // ChatLauncher The floating launcher. Absent values fall back to the inbox branding.
@@ -15414,6 +15446,12 @@ type ClientChatSettings struct {
 	// ReplySound Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
 	// channels; absent (an older server) means `false`.
 	ReplySound *bool `json:"reply_sound,omitempty"`
+
+	// Transcript The contact may ask for a copy of a conversation by e-mail
+	// (`POST /client/v1/conversations/{conversationId}/transcript`): the channel allows it and the
+	// inbox has an e-mail channel that can send. Always `false` on `app` channels; absent (an
+	// older server) means `false`.
+	Transcript *bool `json:"transcript,omitempty"`
 }
 
 // ClientContact defines model for ClientContact.
@@ -16515,6 +16553,25 @@ type ClientSubscriptionStatus struct {
 	// complaint) ended it; only the person subscribes again.
 	State SubscriptionState `json:"state"`
 }
+
+// ClientTranscript defines model for ClientTranscript.
+type ClientTranscript struct {
+	// State `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+	// contact opens the confirmation link mailed to the address.
+	State ClientTranscriptState `json:"state"`
+}
+
+// ClientTranscriptCreate defines model for ClientTranscriptCreate.
+type ClientTranscriptCreate struct {
+	// Email Where to; the contact's verified address when absent.
+	//
+	// Examples: owner@example.com
+	Email *Email `json:"email,omitempty"`
+}
+
+// ClientTranscriptState `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+// contact opens the confirmation link mailed to the address.
+type ClientTranscriptState string
 
 // ClientTyping defines model for ClientTyping.
 type ClientTyping struct {
@@ -24484,6 +24541,11 @@ type MessageEvent struct {
 	// ConversationId `split_from` and `split_to` only: the conversation this one was split from, or the one its messages went to. It may be gone by now.
 	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
 
+	// Email `transcript_sent` only: the address it was mailed to; absent once the contact was deleted.
+	//
+	// Examples: owner@example.com
+	Email *Email `json:"email,omitempty"`
+
 	// FeedbackProgress `feedback_progress` only: the new progress, `null` when it was cleared.
 	FeedbackProgress nullable.Nullable[FeedbackProgress] `json:"feedback_progress,omitempty"`
 
@@ -29915,6 +29977,22 @@ type TeamUpdate struct {
 // Examples: Europe/Istanbul
 type TimeZone = string
 
+// Transcript defines model for Transcript.
+type Transcript struct {
+	// To The address it goes to.
+	//
+	// Examples: owner@example.com
+	To Email `json:"to"`
+}
+
+// TranscriptCreate defines model for TranscriptCreate.
+type TranscriptCreate struct {
+	// To One of the contact's addresses.
+	//
+	// Examples: owner@example.com
+	To *Email `json:"to,omitempty"`
+}
+
 // TrashEmpty defines model for TrashEmpty.
 type TrashEmpty struct {
 	// ConfirmCount The number of conversations in the trash the person confirmed.
@@ -31482,6 +31560,12 @@ type CreateClientMessageParams struct {
 
 // MarkClientConversationReadParams defines parameters for MarkClientConversationRead.
 type MarkClientConversationReadParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
+// SendClientTranscriptParams defines parameters for SendClientTranscript.
+type SendClientTranscriptParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 }
@@ -33557,6 +33641,15 @@ type UnstarConversationParams struct {
 
 // StarConversationParams defines parameters for StarConversation.
 type StarConversationParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SendConversationTranscriptParams defines parameters for SendConversationTranscript.
+type SendConversationTranscriptParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -37074,6 +37167,9 @@ type RateClientConversationJSONRequestBody = ClientRatingCreate
 // MarkClientConversationReadJSONRequestBody defines body for MarkClientConversationRead for application/json ContentType.
 type MarkClientConversationReadJSONRequestBody = ClientReadCreate
 
+// SendClientTranscriptJSONRequestBody defines body for SendClientTranscript for application/json ContentType.
+type SendClientTranscriptJSONRequestBody = ClientTranscriptCreate
+
 // SetClientTypingJSONRequestBody defines body for SetClientTyping for application/json ContentType.
 type SetClientTypingJSONRequestBody = TypingCreate
 
@@ -37376,6 +37472,9 @@ type MarkConversationReadJSONRequestBody = ConversationReadCreate
 
 // SplitConversationJSONRequestBody defines body for SplitConversation for application/json ContentType.
 type SplitConversationJSONRequestBody = ConversationSplitRequest
+
+// SendConversationTranscriptJSONRequestBody defines body for SendConversationTranscript for application/json ContentType.
+type SendConversationTranscriptJSONRequestBody = TranscriptCreate
 
 // SetMemberTypingJSONRequestBody defines body for SetMemberTyping for application/json ContentType.
 type SetMemberTypingJSONRequestBody = TypingCreate
@@ -42239,6 +42338,9 @@ type ServerInterface interface {
 	// MarkClientConversationRead Mark a conversation read
 	// (POST /client/v1/conversations/{conversationId}/read)
 	MarkClientConversationRead(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params MarkClientConversationReadParams)
+	// SendClientTranscript E-mail the contact a copy of the conversation
+	// (POST /client/v1/conversations/{conversationId}/transcript)
+	SendClientTranscript(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SendClientTranscriptParams)
 	// SetClientTyping Tell members the contact is typing
 	// (POST /client/v1/conversations/{conversationId}/typing)
 	SetClientTyping(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SetClientTypingParams)
@@ -42992,6 +43094,9 @@ type ServerInterface interface {
 	// StarConversation Star a conversation
 	// (PUT /v1/conversations/{conversationId}/star)
 	StarConversation(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params StarConversationParams)
+	// SendConversationTranscript E-mail the contact a transcript
+	// (POST /v1/conversations/{conversationId}/transcript)
+	SendConversationTranscript(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SendConversationTranscriptParams)
 	// SetMemberTyping Tell others you are typing
 	// (POST /v1/conversations/{conversationId}/typing)
 	SetMemberTyping(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SetMemberTypingParams)
@@ -45258,6 +45363,56 @@ func (siw *ServerInterfaceWrapper) MarkClientConversationRead(w http.ResponseWri
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.MarkClientConversationRead(w, r, conversationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SendClientTranscript operation middleware
+func (siw *ServerInterfaceWrapper) SendClientTranscript(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "conversationId" -------------
+	var conversationId ConversationId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "conversationId", r.PathValue("conversationId"), &conversationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "conversationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SendClientTranscriptParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SendClientTranscript(w, r, conversationId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -59978,6 +60133,75 @@ func (siw *ServerInterfaceWrapper) StarConversation(w http.ResponseWriter, r *ht
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.StarConversation(w, r, conversationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SendConversationTranscript operation middleware
+func (siw *ServerInterfaceWrapper) SendConversationTranscript(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "conversationId" -------------
+	var conversationId ConversationId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "conversationId", r.PathValue("conversationId"), &conversationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "conversationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SendConversationTranscriptParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SendConversationTranscript(w, r, conversationId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -81451,6 +81675,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/move", wrapper.MoveConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/merge", wrapper.MergeConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/split", wrapper.SplitConversation)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/transcript", wrapper.SendConversationTranscript)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/discussion", wrapper.CreateDiscussionFromConversation)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversations/{conversationId}/messages", wrapper.ListMessages)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/messages", wrapper.CreateMessage)
@@ -81847,6 +82072,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/messages", wrapper.CreateClientMessage)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/read", wrapper.MarkClientConversationRead)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/rating", wrapper.RateClientConversation)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/transcript", wrapper.SendClientTranscript)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/typing", wrapper.SetClientTyping)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/feedback", wrapper.CreateClientFeedback)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/client/v1/contact", wrapper.UpdateClientContact)
@@ -88601,6 +88827,116 @@ func (response MarkClientConversationRead404ApplicationProblemPlusJSONResponse) 
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscriptRequestObject struct {
+	ConversationId ConversationId `json:"conversationId"`
+	Params         SendClientTranscriptParams
+	Body           *SendClientTranscriptJSONRequestBody
+}
+
+type SendClientTranscriptResponseObject interface {
+	VisitSendClientTranscriptResponse(w http.ResponseWriter) error
+}
+
+type SendClientTranscript202JSONResponse ClientTranscript
+
+func (response SendClientTranscript202JSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SendClientTranscript400ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript401ApplicationProblemPlusJSONResponse Problem
+
+func (response SendClientTranscript401ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript403ApplicationProblemPlusJSONResponse Problem
+
+func (response SendClientTranscript403ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript404ApplicationProblemPlusJSONResponse Problem
+
+func (response SendClientTranscript404ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript409ApplicationProblemPlusJSONResponse Problem
+
+func (response SendClientTranscript409ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendClientTranscript429ApplicationProblemPlusJSONResponse Problem
+
+func (response SendClientTranscript429ApplicationProblemPlusJSONResponse) VisitSendClientTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -108624,6 +108960,116 @@ func (response StarConversation404ApplicationProblemPlusJSONResponse) VisitStarC
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscriptRequestObject struct {
+	ConversationId ConversationId `json:"conversationId"`
+	Params         SendConversationTranscriptParams
+	Body           *SendConversationTranscriptJSONRequestBody
+}
+
+type SendConversationTranscriptResponseObject interface {
+	VisitSendConversationTranscriptResponse(w http.ResponseWriter) error
+}
+
+type SendConversationTranscript202JSONResponse Transcript
+
+func (response SendConversationTranscript202JSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SendConversationTranscript400ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript401ApplicationProblemPlusJSONResponse Problem
+
+func (response SendConversationTranscript401ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript403ApplicationProblemPlusJSONResponse Problem
+
+func (response SendConversationTranscript403ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript404ApplicationProblemPlusJSONResponse Problem
+
+func (response SendConversationTranscript404ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript409ApplicationProblemPlusJSONResponse Problem
+
+func (response SendConversationTranscript409ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SendConversationTranscript429ApplicationProblemPlusJSONResponse Problem
+
+func (response SendConversationTranscript429ApplicationProblemPlusJSONResponse) VisitSendConversationTranscriptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -136966,6 +137412,9 @@ type StrictServerInterface interface {
 	// MarkClientConversationRead Mark a conversation read
 	// (POST /client/v1/conversations/{conversationId}/read)
 	MarkClientConversationRead(ctx context.Context, request MarkClientConversationReadRequestObject) (MarkClientConversationReadResponseObject, error)
+	// SendClientTranscript E-mail the contact a copy of the conversation
+	// (POST /client/v1/conversations/{conversationId}/transcript)
+	SendClientTranscript(ctx context.Context, request SendClientTranscriptRequestObject) (SendClientTranscriptResponseObject, error)
 	// SetClientTyping Tell members the contact is typing
 	// (POST /client/v1/conversations/{conversationId}/typing)
 	SetClientTyping(ctx context.Context, request SetClientTypingRequestObject) (SetClientTypingResponseObject, error)
@@ -137719,6 +138168,9 @@ type StrictServerInterface interface {
 	// StarConversation Star a conversation
 	// (PUT /v1/conversations/{conversationId}/star)
 	StarConversation(ctx context.Context, request StarConversationRequestObject) (StarConversationResponseObject, error)
+	// SendConversationTranscript E-mail the contact a transcript
+	// (POST /v1/conversations/{conversationId}/transcript)
+	SendConversationTranscript(ctx context.Context, request SendConversationTranscriptRequestObject) (SendConversationTranscriptResponseObject, error)
 	// SetMemberTyping Tell others you are typing
 	// (POST /v1/conversations/{conversationId}/typing)
 	SetMemberTyping(ctx context.Context, request SetMemberTypingRequestObject) (SetMemberTypingResponseObject, error)
@@ -139710,6 +140162,43 @@ func (sh *strictHandler) MarkClientConversationRead(w http.ResponseWriter, r *ht
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(MarkClientConversationReadResponseObject); ok {
 		if err := validResponse.VisitMarkClientConversationReadResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SendClientTranscript operation middleware
+func (sh *strictHandler) SendClientTranscript(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SendClientTranscriptParams) {
+	var request SendClientTranscriptRequestObject
+
+	request.ConversationId = conversationId
+	request.Params = params
+
+	var body SendClientTranscriptJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SendClientTranscript(ctx, request.(SendClientTranscriptRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SendClientTranscript")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SendClientTranscriptResponseObject); ok {
+		if err := validResponse.VisitSendClientTranscriptResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -147153,6 +147642,43 @@ func (sh *strictHandler) StarConversation(w http.ResponseWriter, r *http.Request
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(StarConversationResponseObject); ok {
 		if err := validResponse.VisitStarConversationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SendConversationTranscript operation middleware
+func (sh *strictHandler) SendConversationTranscript(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SendConversationTranscriptParams) {
+	var request SendConversationTranscriptRequestObject
+
+	request.ConversationId = conversationId
+	request.Params = params
+
+	var body SendConversationTranscriptJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SendConversationTranscript(ctx, request.(SendConversationTranscriptRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SendConversationTranscript")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SendConversationTranscriptResponseObject); ok {
+		if err := validResponse.VisitSendConversationTranscriptResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

@@ -1,0 +1,16 @@
+Acme Support ile konuşmanız (#1234)
+
+Bu, Acme Support ile yaptığınız #1234 numaralı konuşmanın bir kopyasıdır. Saatler Europe/Berlin saat dilimindedir. Yalnızca en son mesajlar gösterilir.
+
+Siz, 2026-10-19 14:05
+Hello, my invoice is wrong.
+Ek: invoice.pdf
+
+Ayşe Yılmaz, 2026-10-19 14:09
+Thanks.
+I will send a new one.
+
+Acme Support, 2026-10-19 14:10
+Ek: invoice-2.pdf
+
+Konuşmaya devam etmek için bu e-postayı yanıtlayın.

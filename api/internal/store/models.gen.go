@@ -875,6 +875,7 @@ type ChatChannel struct {
 	PreChatEmail         string
 	PreChatTiming        string
 	GreetingTranslations []byte
+	Transcript           bool
 }
 
 type ChatVisitor struct {
@@ -1357,20 +1358,21 @@ type EmailChannel struct {
 }
 
 type EmailConfirmation struct {
-	WorkspaceID     uuid.UUID
-	ID              uuid.UUID
-	ContactID       uuid.UUID
-	InboxID         uuid.UUID
-	Email           string
-	TokenHash       []byte
-	CreatedAt       time.Time
-	ExpiresAt       time.Time
-	HeaderMessageID *string
-	RelayMessageID  *string
-	BouncedAt       *time.Time
-	ComplainedAt    *time.Time
-	ConfirmedAt     *time.Time
-	HeldAt          *time.Time
+	WorkspaceID              uuid.UUID
+	ID                       uuid.UUID
+	ContactID                uuid.UUID
+	InboxID                  uuid.UUID
+	Email                    string
+	TokenHash                []byte
+	CreatedAt                time.Time
+	ExpiresAt                time.Time
+	HeaderMessageID          *string
+	RelayMessageID           *string
+	BouncedAt                *time.Time
+	ComplainedAt             *time.Time
+	ConfirmedAt              *time.Time
+	HeldAt                   *time.Time
+	TranscriptConversationID *uuid.UUID
 }
 
 type EmailDesign struct {

@@ -32,7 +32,7 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
 12. [Exists] Saved replies and macros hold files; a sent message gets its own copy.
 13. [Exists] Split moves a customer message (and optionally what follows) to a new conversation. There is
     no undo other than merge [Exists].
-14. [New] A transcript is mail about a conversation, not a message in it. A visitor gets it only at a
+14. [Exists] A transcript is mail about a conversation, not a message in it. A visitor gets it only at a
     verified address. The mobile SDKs get none: the app keeps the history.
 15. [Exists] Owners and admins are told of a disabled webhook endpoint and of a failing e-mail channel.
 16. [New] Conversations export as a ZIP of JSON or CSV, kept 7 days. Personal mailboxes are never in
@@ -237,12 +237,12 @@ As built (#278):
 
 ### 2.10 Transcript
 
-- [New] `POST /v1/conversations/{id}/transcript` `{to?}` answers `202 {to}`. Scopes `conversations:read`
+- [Exists] `POST /v1/conversations/{id}/transcript` `{to?}` answers `202 {to}`. Scopes `conversations:read`
   and `messages:write`, write access, and `mayDeliver` [Exists] (else `403 bot_sending_disabled`).
-- [New] `POST /client/v1/conversations/{conversationId}/transcript` `{email?}`, contact session, own
+- [Exists] `POST /client/v1/conversations/{conversationId}/transcript` `{email?}`, contact session, own
   conversation only. `202 {state: "sent"}` to a verified address of the contact, or
   `202 {state: "confirm_email"}` after the confirmation link [Exists] went out; confirming sends it.
-- [New] Chat channel setting `transcript` (default true); `ClientInbox.chat.transcript` is true only
+- [Exists] Chat channel setting `transcript` (default true); `ClientInbox.chat.transcript` is true only
   when it is on and an e-mail channel of the inbox can send. Off: `403 forbidden` "transcripts are off".
   Absent on `PATCH` keeps the stored value (`chat` is replaced as a whole); MCP `create_chat_channel`
   and `update_chat_channel` take `transcript`.
@@ -256,14 +256,21 @@ As built (#278):
 | `409 transcript_empty` | "there is nothing to send yet" |
 | `429 rate_limited` | with `Retry-After` |
 
-- Content: the latest 200 public messages (not drafts, notes, events, forwards or redacted ones),
+- [Exists] Content: the latest 200 public messages (not drafts, notes, events, forwards or redacted ones),
   author (members as the widget names them), time in the inbox's zone, text, attachment names, the
   number. HTML and text, server templates in the contact's language, else the inbox's.
-- Sent through the inbox's e-mail channel with `Auto-Submitted: auto-generated` and the
-  conversation's Reply-To token, so an answer joins the conversation. Not a message: a timeline event
+- [Exists] Sent through the inbox's e-mail channel with `Auto-Submitted: auto-generated` and the
+  conversation's token in the Message-ID, so an answer joins the conversation. Not a message: a timeline event
   `transcript_sent` with the address.
-- Limits: member 3 per conversation per hour; visitor 3 per conversation and 5 per contact per day,
-  plus the confirmation limits [Exists].
+- [Exists] Limits: member 3 per conversation per hour; visitor 3 per conversation and 5 per contact per day,
+  plus the confirmation limits.
+- As built (#279): the token is in the Message-ID, not in the `Reply-To`, which is the channel's address as for
+  every reply. An e-mail conversation sends through its own channel first. In it, mail the contact was not on
+  is left out: a participant may have written to us alone. Text is cut at 1 MB. `confirm_email` is also the
+  answer for another contact's address and for a suppressed unverified one, so nothing is revealed;
+  `suppressed` is only for a verified address. One that waits for a confirmation counts against the visitor's limits.
+  The event is written when the mail is queued; a mail refused for good is only logged, and a bounce marks
+  the contact's address, not the event.
 
 ### 2.11 Failing channel and disabled webhook
 
@@ -341,7 +348,8 @@ Every new table has `workspace_id` and every query filters by it.
   filename, content_type, size_bytes, created_at)`, exactly one owner.
 - [Exists] **split**: `conversations.split_from_id` (`SET NULL`), `split_at` (set on both sides), migrations 00189
   and 00190.
-- **transcripts**: `email_confirmations.transcript_conversation_id`; channel setting `transcript`.
+- **transcripts** [Exists] (migration 00201): `email_confirmations.transcript_conversation_id`, without a foreign
+  key so that it survives a merge; channel setting `transcript`. The mail's record is a `message_emails` row of the event.
 - **channel sending state** [Exists] (migration 00192): `email_channels.send_failures`, `failing_since`,
   `last_send_error`, `last_send_error_at`, `failing_notified_at` (beside the SMTP account, not on `channels`);
   `webhook_endpoints.disabled_notified_at`.
@@ -396,7 +404,7 @@ Every new table has `workspace_id` and every query filters by it.
   moves to the oldest unanswered message that stayed, or ends without an outcome. A match in a conversation
   of the sender's contact still comes before the `In-Reply-To` one.
 - [Exists] Failing mails run as River jobs, `channel_failing` and `webhook_disabled` (#262).
-- Transcript mails run as River jobs; audit `conversation.transcript_sent` for member
+- [Exists] Transcript mails run as River jobs; audit `conversation.transcript_sent` for member
   sends (no address, no content).
 - Export: job `conversation_export` streams to object storage; the daily clean-up deletes files after
   7 days; workspace deletion deletes them. Deleting or redacting data (a contact, a conversation for
@@ -472,7 +480,7 @@ no change; they ignore unknown fields.
 | Priority, team, bulk, split | yes | own inboxes, write | `conversations:write` | same scope; no split tool |
 | Follow [Exists] | yes | own inboxes | no | token yes, no tool |
 | Saved files [Exists] | yes | no, but own personal macros | `canned_replies:write` | not drafts-only |
-| Transcript | yes | write access | `messages:write`, bots may send | same, no tool |
+| Transcript [Exists] | yes | write access | `messages:write`, bots may send | same, no tool |
 | Export | yes | no | `conversations:export` | token with scope, no tool |
 
 ## 8. Tests

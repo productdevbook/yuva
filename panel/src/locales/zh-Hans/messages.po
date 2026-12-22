@@ -19640,6 +19640,18 @@ msgstr "已从此地址发送 1 条消息"
 msgid "sent a test"
 msgstr "发送了测试"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "发送了对话记录"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "发送了一个对话的记录"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "将对话记录发送到了 {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "发送了一个附件"

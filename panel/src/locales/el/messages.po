@@ -19640,6 +19640,18 @@ msgstr "Στάλθηκε 1 μήνυμα από αυτή τη διεύθυνση"
 msgid "sent a test"
 msgstr "έστειλε δοκιμή"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Έστειλε αντίγραφο της συνομιλίας"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Στάλθηκε αντίγραφο συνομιλίας"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Έστειλε αντίγραφο της συνομιλίας στο {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Έστειλε συνημμένο"

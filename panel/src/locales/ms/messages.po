@@ -19640,6 +19640,18 @@ msgstr "Menghantar 1 mesej daripada alamat ini"
 msgid "sent a test"
 msgstr "menghantar ujian"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Menghantar transkrip"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Menghantar transkrip perbualan"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Menghantar transkrip ke {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Menghantar lampiran"

@@ -19640,6 +19640,18 @@ msgstr "A trimis 1 mesaj de la această adresă"
 msgid "sent a test"
 msgstr "a trimis un test"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "A trimis o transcriere"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "A fost trimisă transcrierea unei conversații"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "A trimis o transcriere la {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "A trimis un atașament"

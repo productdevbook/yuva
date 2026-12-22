@@ -19640,6 +19640,18 @@ msgstr "இந்த முகவரியிலிருந்து 1 செ�
 msgid "sent a test"
 msgstr "சோதனை அனுப்பினார்"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "உரையாடலின் நகலை அனுப்பினார்"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ஓர் உரையாடலின் நகல் அனுப்பப்பட்டது"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email} முகவரிக்கு உரையாடலின் நகலை அனுப்பினார்"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "இணைப்பு அனுப்பப்பட்டது"

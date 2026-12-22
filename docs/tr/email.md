@@ -243,6 +243,30 @@ Geri dönen e-posta yalnızca `To` adreslerine gider, çünkü `Cc` ve `Bcc` onu
 üzerindeki işareti temizleyin. Toplu gönderimler, durum bildirimleri ve otomatik e-postalar bu yolla
 yeniden gönderilmez.
 
+## Konuşma dökümü gönderme
+
+`POST /v1/conversations/{id}/transcript` kişiye konuşmanın bir kopyasını e-postayla gönderir: yazar, saat, metin ve ekli
+dosyaların adlarıyla son 200 mesaj. Notlar, taslaklar, iletilen e-postalar ve kaldırılan mesajlar hiçbir zaman
+dökümde yer almaz. Bir e-posta konuşmasında, kişinin alıcısı ya da göndereni olmadığı, başkasıyla aranızdaki e-postalar dışarıda
+bırakılır.
+
+```sh
+curl -X POST https://support.example.com/v1/conversations/$ID/transcript \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"to": "jane@example.com"}'
+```
+
+- `to` kişinin adreslerinden biridir. Verilmezse döküm, kişinin en son yazdığı adrese, yoksa ilk adresine gider.
+- `conversations:read` ve `messages:write` kapsamları gerekir. API anahtarları ve asistanlar için çalışma alanında
+  botların gönderim yapmasına da izin verilmiş olmalıdır.
+- Konuşmanın e-posta kanalından, yoksa gelen kutusunun gönderebilen bir kanalından çıkar. Dili, İngilizce, Türkçe veya
+  Almanca ise kişinin dilidir; değilse gelen kutusununki ya da İngilizcedir. Verilen yanıt konuşmaya eklenir.
+- Zaman çizelgesi kimin hangi adrese gönderdiğini gösterir; denetim günlüğü bunu adres olmadan kaydeder.
+- Bir konuşma için saatte en çok 3 döküm gönderilir.
+
+Panelde bunun için henüz bir düğme yok. Sohbet ziyaretçileri dökümü kendileri de isteyebilir:
+[Konuşma dökümleri](widget.md#konuşma-dökümleri).
+
 ## Kanal gönderemediğinde
 
 Bir kanalın SMTP hesabı, en az 15 dakikaya yayılan art arda 3 denemede hata verirse kanal gönderemiyor

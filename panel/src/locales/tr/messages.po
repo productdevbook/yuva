@@ -19640,6 +19640,18 @@ msgstr "Bu adresten 1 mesaj gönderilmiş"
 msgid "sent a test"
 msgstr "test gönderdi"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Konuşmanın dökümünü gönderdi"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Bir konuşmanın dökümü gönderildi"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Konuşmanın dökümünü {email} adresine gönderdi"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Bir dosya gönderdi"

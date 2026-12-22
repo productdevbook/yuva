@@ -4874,6 +4874,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/conversations/{conversationId}/transcript": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * E-mail the contact a transcript
+         * @description Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+         *     notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+         *     zone, text and attachment names, and the conversation's number, in the contact's language,
+         *     else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+         *     to it joins the conversation. The transcript is not a message: the timeline gets a
+         *     `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+         *     without it.
+         *
+         *     `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+         *     the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+         *     has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+         *     `409 suppressed` when mail to the address bounced or was reported as spam,
+         *     `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+         *     hour (`429 rate_limited` with `Retry-After`).
+         *
+         *     API keys and assistants may send it only while the workspace lets them deliver
+         *     (`403 bot_sending_disabled` otherwise).
+         *
+         *     Scopes: `conversations:read` and `messages:write`.
+         */
+        post: operations["sendConversationTranscript"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/conversations/{conversationId}/discussion": {
         parameters: {
             query?: never;
@@ -13819,6 +13857,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/client/v1/conversations/{conversationId}/transcript": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * E-mail the contact a copy of the conversation
+         * @description Mails the contact the public messages of one of their conversations, as
+         *     `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+         *     `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+         *     like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+         *     confirmation link goes out within that request's limits, and confirming it sends the
+         *     transcript. `confirm_email` says nothing about whether the link could be delivered; the
+         *     contact's `email_confirmation` does.
+         *
+         *     Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+         *     off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+         *     `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+         *     verified address, `409 suppressed` when mail to their verified address bounced or was reported
+         *     as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+         *     and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+         *     with `Retry-After`).
+         */
+        post: operations["sendClientTranscript"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/client/v1/conversations/{conversationId}/typing": {
         parameters: {
             query?: never;
@@ -16157,6 +16229,7 @@ export interface components {
          *       target is the conversation the others went into; `inbox_id`, `source_count`.
          *       `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
          *       `message_count` (the messages, notes and forwards moved).
+         *       `conversation.transcript_sent`: `inbox_id` (never the address).
          *     - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
          *       deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
          *       its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -16249,7 +16322,7 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "conversation.transcript_sent" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
@@ -19357,6 +19430,14 @@ export interface components {
             /** @description The conversations merged into the target and then deleted. */
             source_ids: string[];
         };
+        TranscriptCreate: {
+            /** @description One of the contact's addresses. */
+            to?: components["schemas"]["Email"];
+        };
+        Transcript: {
+            /** @description The address it goes to. */
+            to: components["schemas"]["Email"];
+        };
         ConversationSplitRequest: {
             /**
              * Format: uuid
@@ -20626,7 +20707,7 @@ export interface components {
             via?: string;
         };
         /** @enum {string} */
-        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "split_from" | "split_to" | "spam_flagged" | "unsubscribed" | "team_assigned";
+        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "split_from" | "split_to" | "spam_flagged" | "unsubscribed" | "team_assigned" | "transcript_sent";
         /**
          * @description `snooze_ended`: `snooze_until` passed and the conversation opened again.
          * @enum {string}
@@ -20704,6 +20785,8 @@ export interface components {
              * @description `unsubscribed` only: the e-mail whose sender's mailing list the member left.
              */
             message_id?: string;
+            /** @description `transcript_sent` only: the address it was mailed to; absent once the contact was deleted. */
+            email?: components["schemas"]["Email"];
             /** @description `rated` only: the contact's rating; the message body is their comment. */
             rating?: components["schemas"]["Rating"];
             /** @description `broadcast_reply` only: the broadcast the contact answered; the first entry of the conversation. */
@@ -24114,6 +24197,8 @@ export interface components {
             reply_preview: boolean;
             /** @description The widget may play a short sound for a new reply; the visitor can mute it. */
             reply_sound: boolean;
+            /** @description Visitors may have a copy of their conversation e-mailed to their verified address. */
+            transcript: boolean;
             pre_chat: components["schemas"]["ChatPreChat"];
         };
         ChatChannelInput: {
@@ -24133,6 +24218,8 @@ export interface components {
             reply_preview?: boolean;
             /** @description Defaults to false; on an update, absent keeps the current setting. */
             reply_sound?: boolean;
+            /** @description Defaults to true; on an update, absent keeps the current setting. */
+            transcript?: boolean;
             /**
              * @description Defaults to both fields `off` and `before_first_message`; on an update, absent keeps the
              *     current setting.
@@ -27731,6 +27818,13 @@ export interface components {
              */
             reply_sound?: boolean;
             /**
+             * @description The contact may ask for a copy of a conversation by e-mail
+             *     (`POST /client/v1/conversations/{conversationId}/transcript`): the channel allows it and the
+             *     inbox has an e-mail channel that can send. Always `false` on `app` channels; absent (an
+             *     older server) means `false`.
+             */
+            transcript?: boolean;
+            /**
              * @description Ask an anonymous visitor for these details and send them with `PUT /client/v1/contact`.
              *     Absent when both fields are `off` and always on `app` channels.
              */
@@ -27741,6 +27835,19 @@ export interface components {
              *     closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
              */
             proactive_messages?: components["schemas"]["ClientProactiveMessage"][];
+        };
+        ClientTranscriptCreate: {
+            /** @description Where to; the contact's verified address when absent. */
+            email?: components["schemas"]["Email"];
+        };
+        /**
+         * @description `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+         *     contact opens the confirmation link mailed to the address.
+         * @enum {string}
+         */
+        ClientTranscriptState: "sent" | "confirm_email";
+        ClientTranscript: {
+            state: components["schemas"]["ClientTranscriptState"];
         };
         ClientProactiveMessage: {
             /**
@@ -41196,6 +41303,43 @@ export interface operations {
             422: components["responses"]["Problem"];
         };
     };
+    sendConversationTranscript: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                conversationId: components["parameters"]["ConversationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["TranscriptCreate"];
+            };
+        };
+        responses: {
+            /** @description The transcript is on its way. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Transcript"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+        };
+    };
     createDiscussionFromConversation: {
         parameters: {
             query?: never;
@@ -53930,6 +54074,41 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+        };
+    };
+    sendClientTranscript: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                conversationId: components["parameters"]["ConversationId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ClientTranscriptCreate"];
+            };
+        };
+        responses: {
+            /** @description The transcript is on its way, or waits for the address to be confirmed. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientTranscript"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
         };
     };
     setClientTyping: {

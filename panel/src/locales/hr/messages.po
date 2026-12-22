@@ -19640,6 +19640,18 @@ msgstr "Poslana 1 poruka s ove adrese"
 msgid "sent a test"
 msgstr "poslao/poslala probnu poruku"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Poslan je prijepis"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Poslan je prijepis razgovora"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Poslan je prijepis na {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Poslao/la privitak"

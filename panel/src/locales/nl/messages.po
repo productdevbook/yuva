@@ -19640,6 +19640,18 @@ msgstr "1 bericht vanaf dit adres verzonden"
 msgid "sent a test"
 msgstr "verstuurde een test"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Heeft een transcript verstuurd"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Het transcript van een gesprek is verstuurd"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Heeft een transcript verstuurd naar {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Heeft een bijlage verzonden"

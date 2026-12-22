@@ -19640,6 +19640,18 @@ msgstr "ส่ง 1 ข้อความจากที่อยู่นี้
 msgid "sent a test"
 msgstr "ส่งการทดสอบ"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "ส่งสำเนาบทสนทนาแล้ว"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ส่งสำเนาบทสนทนาหนึ่งรายการแล้ว"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "ส่งสำเนาบทสนทนาไปที่ {email} แล้ว"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "ส่งไฟล์แนบ"

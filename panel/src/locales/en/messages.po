@@ -19634,6 +19634,18 @@ msgstr "Sent 1 message from this address"
 msgid "sent a test"
 msgstr "sent a test"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Sent a transcript"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Sent a transcript of a conversation"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Sent a transcript to {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Sent an attachment"

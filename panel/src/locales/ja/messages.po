@@ -19640,6 +19640,18 @@ msgstr "このアドレスから 1 件のメッセージを送信しました"
 msgid "sent a test"
 msgstr "テストを送信しました"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "会話の記録を送信しました"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "会話の記録を送信しました"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "会話の記録を {email} に送信しました"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "添付ファイルを送信しました"

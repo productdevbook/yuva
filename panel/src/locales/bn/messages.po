@@ -19640,6 +19640,18 @@ msgstr "এই ঠিকানা থেকে 1টি বার্তা পা
 msgid "sent a test"
 msgstr "একটি টেস্ট পাঠিয়েছেন"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "কথোপকথনের প্রতিলিপি পাঠিয়েছেন"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "একটি কথোপকথনের প্রতিলিপি পাঠানো হয়েছে"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email} ঠিকানায় কথোপকথনের প্রতিলিপি পাঠিয়েছেন"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "একটি সংযুক্তি পাঠিয়েছে"

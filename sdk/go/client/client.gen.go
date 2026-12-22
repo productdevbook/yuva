@@ -1348,6 +1348,7 @@ const (
 	AuditConversationMerged                      AuditAction = "conversation.merged"
 	AuditConversationRestored                    AuditAction = "conversation.restored"
 	AuditConversationSplit                       AuditAction = "conversation.split"
+	AuditConversationTranscriptSent              AuditAction = "conversation.transcript_sent"
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
@@ -1504,6 +1505,8 @@ func (e AuditAction) Valid() bool {
 	case AuditConversationRestored:
 		return true
 	case AuditConversationSplit:
+		return true
+	case AuditConversationTranscriptSent:
 		return true
 	case AuditConversationTrashed:
 		return true
@@ -3111,6 +3114,24 @@ func (e ClientReadEventType) Valid() bool {
 	}
 }
 
+// Defines values for ClientTranscriptState.
+const (
+	ClientTranscriptConfirmEmail ClientTranscriptState = "confirm_email"
+	ClientTranscriptSent         ClientTranscriptState = "sent"
+)
+
+// Valid indicates whether the value is a known member of the ClientTranscriptState enum.
+func (e ClientTranscriptState) Valid() bool {
+	switch e {
+	case ClientTranscriptConfirmEmail:
+		return true
+	case ClientTranscriptSent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ClientTypingEventType.
 const (
 	ClientTypingEventTypeTyping ClientTypingEventType = "typing"
@@ -4571,6 +4592,7 @@ const (
 	SplitTo                   EventType = "split_to"
 	StatusChanged             EventType = "status_changed"
 	TeamAssigned              EventType = "team_assigned"
+	TranscriptSent            EventType = "transcript_sent"
 	Unassigned                EventType = "unassigned"
 )
 
@@ -4606,6 +4628,8 @@ func (e EventType) Valid() bool {
 	case StatusChanged:
 		return true
 	case TeamAssigned:
+		return true
+	case TranscriptSent:
 		return true
 	case Unassigned:
 		return true
@@ -12259,6 +12283,7 @@ type Attributes map[string]interface{}
 //     target is the conversation the others went into; `inbox_id`, `source_count`.
 //     `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 //     `message_count` (the messages, notes and forwards moved).
+//     `conversation.transcript_sent`: `inbox_id` (never the address).
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12435,6 +12460,7 @@ type AuditEntry struct {
 	//   target is the conversation the others went into; `inbox_id`, `source_count`.
 	//   `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 	//   `message_count` (the messages, notes and forwards moved).
+	//   `conversation.transcript_sent`: `inbox_id` (never the address).
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -15268,6 +15294,9 @@ type ChatChannel struct {
 
 	// ReplySound The widget may play a short sound for a new reply; the visitor can mute it.
 	ReplySound bool `json:"reply_sound"`
+
+	// Transcript Visitors may have a copy of their conversation e-mailed to their verified address.
+	Transcript bool `json:"transcript"`
 }
 
 // ChatChannelInput defines model for ChatChannelInput.
@@ -15307,6 +15336,9 @@ type ChatChannelInput struct {
 
 	// ReplySound Defaults to false; on an update, absent keeps the current setting.
 	ReplySound *bool `json:"reply_sound,omitempty"`
+
+	// Transcript Defaults to true; on an update, absent keeps the current setting.
+	Transcript *bool `json:"transcript,omitempty"`
 }
 
 // ChatLauncher The floating launcher. Absent values fall back to the inbox branding.
@@ -15460,6 +15492,12 @@ type ClientChatSettings struct {
 	// ReplySound Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
 	// channels; absent (an older server) means `false`.
 	ReplySound *bool `json:"reply_sound,omitempty"`
+
+	// Transcript The contact may ask for a copy of a conversation by e-mail
+	// (`POST /client/v1/conversations/{conversationId}/transcript`): the channel allows it and the
+	// inbox has an e-mail channel that can send. Always `false` on `app` channels; absent (an
+	// older server) means `false`.
+	Transcript *bool `json:"transcript,omitempty"`
 }
 
 // ClientContact defines model for ClientContact.
@@ -16561,6 +16599,25 @@ type ClientSubscriptionStatus struct {
 	// complaint) ended it; only the person subscribes again.
 	State SubscriptionState `json:"state"`
 }
+
+// ClientTranscript defines model for ClientTranscript.
+type ClientTranscript struct {
+	// State `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+	// contact opens the confirmation link mailed to the address.
+	State ClientTranscriptState `json:"state"`
+}
+
+// ClientTranscriptCreate defines model for ClientTranscriptCreate.
+type ClientTranscriptCreate struct {
+	// Email Where to; the contact's verified address when absent.
+	//
+	// Examples: owner@example.com
+	Email *Email `json:"email,omitempty"`
+}
+
+// ClientTranscriptState `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+// contact opens the confirmation link mailed to the address.
+type ClientTranscriptState string
 
 // ClientTyping defines model for ClientTyping.
 type ClientTyping struct {
@@ -24530,6 +24587,11 @@ type MessageEvent struct {
 	// ConversationId `split_from` and `split_to` only: the conversation this one was split from, or the one its messages went to. It may be gone by now.
 	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
 
+	// Email `transcript_sent` only: the address it was mailed to; absent once the contact was deleted.
+	//
+	// Examples: owner@example.com
+	Email *Email `json:"email,omitempty"`
+
 	// FeedbackProgress `feedback_progress` only: the new progress, `null` when it was cleared.
 	FeedbackProgress nullable.Nullable[FeedbackProgress] `json:"feedback_progress,omitempty"`
 
@@ -29961,6 +30023,22 @@ type TeamUpdate struct {
 // Examples: Europe/Istanbul
 type TimeZone = string
 
+// Transcript defines model for Transcript.
+type Transcript struct {
+	// To The address it goes to.
+	//
+	// Examples: owner@example.com
+	To Email `json:"to"`
+}
+
+// TranscriptCreate defines model for TranscriptCreate.
+type TranscriptCreate struct {
+	// To One of the contact's addresses.
+	//
+	// Examples: owner@example.com
+	To *Email `json:"to,omitempty"`
+}
+
 // TrashEmpty defines model for TrashEmpty.
 type TrashEmpty struct {
 	// ConfirmCount The number of conversations in the trash the person confirmed.
@@ -31528,6 +31606,12 @@ type CreateClientMessageParams struct {
 
 // MarkClientConversationReadParams defines parameters for MarkClientConversationRead.
 type MarkClientConversationReadParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
+// SendClientTranscriptParams defines parameters for SendClientTranscript.
+type SendClientTranscriptParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 }
@@ -33657,6 +33741,15 @@ type UnstarConversationParams struct {
 
 // StarConversationParams defines parameters for StarConversation.
 type StarConversationParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SendConversationTranscriptParams defines parameters for SendConversationTranscript.
+type SendConversationTranscriptParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -37180,6 +37273,9 @@ type RateClientConversationJSONRequestBody = ClientRatingCreate
 // MarkClientConversationReadJSONRequestBody defines body for MarkClientConversationRead for application/json ContentType.
 type MarkClientConversationReadJSONRequestBody = ClientReadCreate
 
+// SendClientTranscriptJSONRequestBody defines body for SendClientTranscript for application/json ContentType.
+type SendClientTranscriptJSONRequestBody = ClientTranscriptCreate
+
 // SetClientTypingJSONRequestBody defines body for SetClientTyping for application/json ContentType.
 type SetClientTypingJSONRequestBody = TypingCreate
 
@@ -37491,6 +37587,9 @@ type MarkConversationReadJSONRequestBody = ConversationReadCreate
 
 // SplitConversationJSONRequestBody defines body for SplitConversation for application/json ContentType.
 type SplitConversationJSONRequestBody = ConversationSplitRequest
+
+// SendConversationTranscriptJSONRequestBody defines body for SendConversationTranscript for application/json ContentType.
+type SendConversationTranscriptJSONRequestBody = TranscriptCreate
 
 // SetMemberTypingJSONRequestBody defines body for SetMemberTyping for application/json ContentType.
 type SetMemberTypingJSONRequestBody = TypingCreate
@@ -43286,6 +43385,52 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /client/v1/conversations/{conversationId}/read (the `MarkClientConversationRead` operationId).
 	MarkClientConversationRead(ctx context.Context, conversationId ConversationId, params *MarkClientConversationReadParams, body MarkClientConversationReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendClientTranscriptWithBody E-mail the contact a copy of the conversation
+	//
+	// Mails the contact the public messages of one of their conversations, as
+	// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+	// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+	// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+	// confirmation link goes out within that request's limits, and confirming it sends the
+	// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+	// contact's `email_confirmation` does.
+	//
+	// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+	// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+	// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+	// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+	// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+	// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+	// with `Retry-After`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+	SendClientTranscriptWithBody(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendClientTranscript E-mail the contact a copy of the conversation
+	//
+	// Mails the contact the public messages of one of their conversations, as
+	// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+	// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+	// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+	// confirmation link goes out within that request's limits, and confirming it sends the
+	// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+	// contact's `email_confirmation` does.
+	//
+	// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+	// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+	// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+	// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+	// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+	// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+	// with `Retry-After`).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+	SendClientTranscript(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, body SendClientTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetClientTypingWithBody Tell members the contact is typing
 	//
@@ -49483,6 +49628,60 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/conversations/{conversationId}/star (the `StarConversation` operationId).
 	StarConversation(ctx context.Context, conversationId ConversationId, params *StarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendConversationTranscriptWithBody E-mail the contact a transcript
+	//
+	// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+	// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+	// zone, text and attachment names, and the conversation's number, in the contact's language,
+	// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+	// to it joins the conversation. The transcript is not a message: the timeline gets a
+	// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+	// without it.
+	//
+	// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+	// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+	// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+	// `409 suppressed` when mail to the address bounced or was reported as spam,
+	// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+	// hour (`429 rate_limited` with `Retry-After`).
+	//
+	// API keys and assistants may send it only while the workspace lets them deliver
+	// (`403 bot_sending_disabled` otherwise).
+	//
+	// Scopes: `conversations:read` and `messages:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+	SendConversationTranscriptWithBody(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendConversationTranscript E-mail the contact a transcript
+	//
+	// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+	// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+	// zone, text and attachment names, and the conversation's number, in the contact's language,
+	// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+	// to it joins the conversation. The transcript is not a message: the timeline gets a
+	// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+	// without it.
+	//
+	// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+	// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+	// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+	// `409 suppressed` when mail to the address bounced or was reported as spam,
+	// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+	// hour (`429 rate_limited` with `Retry-After`).
+	//
+	// API keys and assistants may send it only while the workspace lets them deliver
+	// (`403 bot_sending_disabled` otherwise).
+	//
+	// Scopes: `conversations:read` and `messages:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+	SendConversationTranscript(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, body SendConversationTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetMemberTypingWithBody Tell others you are typing
 	//
@@ -58116,6 +58315,72 @@ func (c *Client) MarkClientConversationReadWithBody(ctx context.Context, convers
 // Corresponds with POST /client/v1/conversations/{conversationId}/read (the `MarkClientConversationRead` operationId).
 func (c *Client) MarkClientConversationRead(ctx context.Context, conversationId ConversationId, params *MarkClientConversationReadParams, body MarkClientConversationReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMarkClientConversationReadRequest(c.Server, conversationId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendClientTranscriptWithBody E-mail the contact a copy of the conversation
+//
+// Mails the contact the public messages of one of their conversations, as
+// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+// confirmation link goes out within that request's limits, and confirming it sends the
+// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+// contact's `email_confirmation` does.
+//
+// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+// with `Retry-After`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+func (c *Client) SendClientTranscriptWithBody(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendClientTranscriptRequestWithBody(c.Server, conversationId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendClientTranscript E-mail the contact a copy of the conversation
+//
+// Mails the contact the public messages of one of their conversations, as
+// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+// confirmation link goes out within that request's limits, and confirming it sends the
+// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+// contact's `email_confirmation` does.
+//
+// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+// with `Retry-After`).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+func (c *Client) SendClientTranscript(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, body SendClientTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendClientTranscriptRequest(c.Server, conversationId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -67883,6 +68148,80 @@ func (c *Client) UnstarConversation(ctx context.Context, conversationId Conversa
 // Corresponds with PUT /v1/conversations/{conversationId}/star (the `StarConversation` operationId).
 func (c *Client) StarConversation(ctx context.Context, conversationId ConversationId, params *StarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStarConversationRequest(c.Server, conversationId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendConversationTranscriptWithBody E-mail the contact a transcript
+//
+// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+// zone, text and attachment names, and the conversation's number, in the contact's language,
+// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+// to it joins the conversation. The transcript is not a message: the timeline gets a
+// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+// without it.
+//
+// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+// `409 suppressed` when mail to the address bounced or was reported as spam,
+// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+// hour (`429 rate_limited` with `Retry-After`).
+//
+// API keys and assistants may send it only while the workspace lets them deliver
+// (`403 bot_sending_disabled` otherwise).
+//
+// Scopes: `conversations:read` and `messages:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+func (c *Client) SendConversationTranscriptWithBody(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendConversationTranscriptRequestWithBody(c.Server, conversationId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendConversationTranscript E-mail the contact a transcript
+//
+// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+// zone, text and attachment names, and the conversation's number, in the contact's language,
+// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+// to it joins the conversation. The transcript is not a message: the timeline gets a
+// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+// without it.
+//
+// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+// `409 suppressed` when mail to the address bounced or was reported as spam,
+// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+// hour (`429 rate_limited` with `Retry-After`).
+//
+// API keys and assistants may send it only while the workspace lets them deliver
+// (`403 bot_sending_disabled` otherwise).
+//
+// Scopes: `conversations:read` and `messages:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+func (c *Client) SendConversationTranscript(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, body SendConversationTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendConversationTranscriptRequest(c.Server, conversationId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -81743,6 +82082,68 @@ func NewMarkClientConversationReadRequestWithBody(server string, conversationId 
 	}
 
 	operationPath := fmt.Sprintf("/client/v1/conversations/%s/read", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSendClientTranscriptRequest calls the generic SendClientTranscript builder with application/json body
+func NewSendClientTranscriptRequest(server string, conversationId ConversationId, params *SendClientTranscriptParams, body SendClientTranscriptJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSendClientTranscriptRequestWithBody(server, conversationId, params, "application/json", bodyReader)
+}
+
+// NewSendClientTranscriptRequestWithBody constructs an http.Request for the SendClientTranscript method, with any body, and a specified content type
+func NewSendClientTranscriptRequestWithBody(server string, conversationId ConversationId, params *SendClientTranscriptParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversationId", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/client/v1/conversations/%s/transcript", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -98380,6 +98781,79 @@ func NewStarConversationRequest(server string, conversationId ConversationId, pa
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSendConversationTranscriptRequest calls the generic SendConversationTranscript builder with application/json body
+func NewSendConversationTranscriptRequest(server string, conversationId ConversationId, params *SendConversationTranscriptParams, body SendConversationTranscriptJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSendConversationTranscriptRequestWithBody(server, conversationId, params, "application/json", bodyReader)
+}
+
+// NewSendConversationTranscriptRequestWithBody constructs an http.Request for the SendConversationTranscript method, with any body, and a specified content type
+func NewSendConversationTranscriptRequestWithBody(server string, conversationId ConversationId, params *SendConversationTranscriptParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversationId", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversations/%s/transcript", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
 		}
 
 	}
@@ -122113,6 +122587,52 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /client/v1/conversations/{conversationId}/read (the `MarkClientConversationRead` operationId).
 	MarkClientConversationReadWithResponse(ctx context.Context, conversationId ConversationId, params *MarkClientConversationReadParams, body MarkClientConversationReadJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkClientConversationReadResponse, error)
 
+	// SendClientTranscriptWithBodyWithResponse E-mail the contact a copy of the conversation
+	//
+	// Mails the contact the public messages of one of their conversations, as
+	// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+	// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+	// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+	// confirmation link goes out within that request's limits, and confirming it sends the
+	// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+	// contact's `email_confirmation` does.
+	//
+	// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+	// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+	// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+	// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+	// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+	// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+	// with `Retry-After`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+	SendClientTranscriptWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendClientTranscriptResponse, error)
+
+	// SendClientTranscriptWithResponse E-mail the contact a copy of the conversation
+	//
+	// Mails the contact the public messages of one of their conversations, as
+	// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+	// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+	// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+	// confirmation link goes out within that request's limits, and confirming it sends the
+	// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+	// contact's `email_confirmation` does.
+	//
+	// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+	// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+	// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+	// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+	// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+	// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+	// with `Retry-After`).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+	SendClientTranscriptWithResponse(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, body SendClientTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*SendClientTranscriptResponse, error)
+
 	// SetClientTypingWithBodyWithResponse Tell members the contact is typing
 	//
 	// Members with access receive a `typing` event on `/v1/realtime`. Call it at most every few
@@ -128625,6 +129145,60 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/conversations/{conversationId}/star (the `StarConversation` operationId).
 	StarConversationWithResponse(ctx context.Context, conversationId ConversationId, params *StarConversationParams, reqEditors ...RequestEditorFn) (*StarConversationResponse, error)
+
+	// SendConversationTranscriptWithBodyWithResponse E-mail the contact a transcript
+	//
+	// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+	// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+	// zone, text and attachment names, and the conversation's number, in the contact's language,
+	// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+	// to it joins the conversation. The transcript is not a message: the timeline gets a
+	// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+	// without it.
+	//
+	// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+	// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+	// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+	// `409 suppressed` when mail to the address bounced or was reported as spam,
+	// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+	// hour (`429 rate_limited` with `Retry-After`).
+	//
+	// API keys and assistants may send it only while the workspace lets them deliver
+	// (`403 bot_sending_disabled` otherwise).
+	//
+	// Scopes: `conversations:read` and `messages:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+	SendConversationTranscriptWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendConversationTranscriptResponse, error)
+
+	// SendConversationTranscriptWithResponse E-mail the contact a transcript
+	//
+	// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+	// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+	// zone, text and attachment names, and the conversation's number, in the contact's language,
+	// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+	// to it joins the conversation. The transcript is not a message: the timeline gets a
+	// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+	// without it.
+	//
+	// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+	// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+	// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+	// `409 suppressed` when mail to the address bounced or was reported as spam,
+	// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+	// hour (`429 rate_limited` with `Retry-After`).
+	//
+	// API keys and assistants may send it only while the workspace lets them deliver
+	// (`403 bot_sending_disabled` otherwise).
+	//
+	// Scopes: `conversations:read` and `messages:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+	SendConversationTranscriptWithResponse(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, body SendConversationTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*SendConversationTranscriptResponse, error)
 
 	// SetMemberTypingWithBodyWithResponse Tell others you are typing
 	//
@@ -138519,6 +139093,89 @@ func (r MarkClientConversationReadResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MarkClientConversationReadResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SendClientTranscriptResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ClientTranscript
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r SendClientTranscriptResponse) GetJSON202() *ClientTranscript {
+	return r.JSON202
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SendClientTranscriptResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SendClientTranscriptResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SendClientTranscriptResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SendClientTranscriptResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -155840,6 +156497,89 @@ func (r StarConversationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r StarConversationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SendConversationTranscriptResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *Transcript
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r SendConversationTranscriptResponse) GetJSON202() *Transcript {
+	return r.JSON202
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SendConversationTranscriptResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SendConversationTranscriptResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SendConversationTranscriptResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SendConversationTranscriptResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -181014,6 +181754,64 @@ func (c *ClientWithResponses) MarkClientConversationReadWithResponse(ctx context
 	return ParseMarkClientConversationReadResponse(rsp)
 }
 
+// SendClientTranscriptWithBodyWithResponse E-mail the contact a copy of the conversation
+//
+// Mails the contact the public messages of one of their conversations, as
+// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+// confirmation link goes out within that request's limits, and confirming it sends the
+// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+// contact's `email_confirmation` does.
+//
+// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+// with `Retry-After`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+func (c *ClientWithResponses) SendClientTranscriptWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendClientTranscriptResponse, error) {
+	rsp, err := c.SendClientTranscriptWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendClientTranscriptResponse(rsp)
+}
+
+// SendClientTranscriptWithResponse E-mail the contact a copy of the conversation
+//
+// Mails the contact the public messages of one of their conversations, as
+// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+// confirmation link goes out within that request's limits, and confirming it sends the
+// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+// contact's `email_confirmation` does.
+//
+// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+// with `Retry-After`).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+func (c *ClientWithResponses) SendClientTranscriptWithResponse(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, body SendClientTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*SendClientTranscriptResponse, error) {
+	rsp, err := c.SendClientTranscript(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendClientTranscriptResponse(rsp)
+}
+
 // SetClientTypingWithBodyWithResponse Tell members the contact is typing
 //
 // Members with access receive a `typing` event on `/v1/realtime`. Call it at most every few
@@ -189667,6 +190465,72 @@ func (c *ClientWithResponses) StarConversationWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseStarConversationResponse(rsp)
+}
+
+// SendConversationTranscriptWithBodyWithResponse E-mail the contact a transcript
+//
+// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+// zone, text and attachment names, and the conversation's number, in the contact's language,
+// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+// to it joins the conversation. The transcript is not a message: the timeline gets a
+// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+// without it.
+//
+// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+// `409 suppressed` when mail to the address bounced or was reported as spam,
+// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+// hour (`429 rate_limited` with `Retry-After`).
+//
+// API keys and assistants may send it only while the workspace lets them deliver
+// (`403 bot_sending_disabled` otherwise).
+//
+// Scopes: `conversations:read` and `messages:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+func (c *ClientWithResponses) SendConversationTranscriptWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendConversationTranscriptResponse, error) {
+	rsp, err := c.SendConversationTranscriptWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendConversationTranscriptResponse(rsp)
+}
+
+// SendConversationTranscriptWithResponse E-mail the contact a transcript
+//
+// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+// zone, text and attachment names, and the conversation's number, in the contact's language,
+// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+// to it joins the conversation. The transcript is not a message: the timeline gets a
+// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+// without it.
+//
+// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+// `409 suppressed` when mail to the address bounced or was reported as spam,
+// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+// hour (`429 rate_limited` with `Retry-After`).
+//
+// API keys and assistants may send it only while the workspace lets them deliver
+// (`403 bot_sending_disabled` otherwise).
+//
+// Scopes: `conversations:read` and `messages:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+func (c *ClientWithResponses) SendConversationTranscriptWithResponse(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, body SendConversationTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*SendConversationTranscriptResponse, error) {
+	rsp, err := c.SendConversationTranscript(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendConversationTranscriptResponse(rsp)
 }
 
 // SetMemberTypingWithBodyWithResponse Tell others you are typing
@@ -202075,6 +202939,74 @@ func ParseMarkClientConversationReadResponse(rsp *http.Response) (*MarkClientCon
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSendClientTranscriptResponse parses an HTTP response from a SendClientTranscriptWithResponse call
+func ParseSendClientTranscriptResponse(rsp *http.Response) (*SendClientTranscriptResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SendClientTranscriptResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ClientTranscript
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
 
 	}
 
@@ -215790,6 +216722,74 @@ func ParseStarConversationResponse(rsp *http.Response) (*StarConversationRespons
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSendConversationTranscriptResponse parses an HTTP response from a SendConversationTranscriptWithResponse call
+func ParseSendConversationTranscriptResponse(rsp *http.Response) (*SendConversationTranscriptResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SendConversationTranscriptResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Transcript
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
 
 	}
 

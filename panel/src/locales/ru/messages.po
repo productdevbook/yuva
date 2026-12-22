@@ -19640,6 +19640,18 @@ msgstr "С этого адреса отправлено 1 сообщение"
 msgid "sent a test"
 msgstr "отправил(а) тест"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Отправлена копия переписки"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Отправлена копия переписки"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Отправлена копия переписки на {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Отправил(а) вложение"

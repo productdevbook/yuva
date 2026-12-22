@@ -19640,6 +19640,18 @@ msgstr "Skickade 1 meddelande från den här adressen"
 msgid "sent a test"
 msgstr "skickade ett test"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Skickade en utskrift"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Skickade en utskrift av en konversation"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Skickade en utskrift till {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Skickade en bilaga"

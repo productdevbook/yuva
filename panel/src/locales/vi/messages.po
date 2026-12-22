@@ -19640,6 +19640,18 @@ msgstr "Đã gửi 1 tin nhắn từ địa chỉ này"
 msgid "sent a test"
 msgstr "đã gửi thử nghiệm"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Đã gửi bản ghi cuộc trò chuyện"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Đã gửi bản ghi của một cuộc trò chuyện"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Đã gửi bản ghi cuộc trò chuyện đến {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Đã gửi một tệp đính kèm"

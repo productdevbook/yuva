@@ -19640,6 +19640,18 @@ msgstr "ഈ വിലാസത്തിൽ നിന്ന് 1 സന്ദേ�
 msgid "sent a test"
 msgstr "ഒരു ടെസ്റ്റ് അയച്ചു"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "സംഭാഷണത്തിന്റെ പകർപ്പ് അയച്ചു"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ഒരു സംഭാഷണത്തിന്റെ പകർപ്പ് അയച്ചു"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email} എന്ന വിലാസത്തിലേക്ക് സംഭാഷണത്തിന്റെ പകർപ്പ് അയച്ചു"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "ഒരു അറ്റാച്ച്‌മെന്റ് അയച്ചു"

@@ -318,6 +318,7 @@ lauschen; auf `yuva-unread` lauschen Sie am Element selbst.
 | Updates ankündigen (`announce_updates`) | Standardmäßig aus. Der Launcher zeigt die Zahl ungelesener [Neuigkeiten](whats-new.md#4-im-widget)-Einträge, solange keine Nachrichten ungelesen sind. |
 | Vorschau neuer Antworten anzeigen (`reply_preview`) | Standardmäßig an. Zeigt eine [Vorschau](#antworten-bei-geschlossenem-chat) neuer Antworten über dem geschlossenen Launcher. |
 | Ton bei neuen Antworten abspielen (`reply_sound`) | Standardmäßig aus. Spielt bei einer neuen Antwort einen kurzen [Ton](#antworten-bei-geschlossenem-chat), den der Besucher stummschalten kann. |
+| Protokoll per E-Mail (`transcript`) | Standardmäßig an. Besucher können sich eine Kopie einer Unterhaltung [schicken lassen](#protokolle), nur an eine bestätigte Adresse. Braucht einen E-Mail-Kanal im Posteingang. Einstellbar über die API oder [MCP](mcp.md). |
 | Nach Namen fragen, Nach E-Mail fragen, Wann gefragt wird (`pre_chat`) | Das Formular vor dem Chat, standardmäßig aus. `name` und `email` sind jeweils `off`, `optional` oder `required`; `timing` ist `before_first_message` oder `after_first_message`. Fragt nur anonyme Besucher. Antworten erreichen eine eingegebene Adresse nur, wenn der Posteingang einen E-Mail-Kanal hat. Der Server lehnt eine Nachricht ohne diese Angaben nie ab. Siehe [was Besucher sehen](#was-besucher-sehen). |
 
 Im Panel ändern Inhaber und Admins diese Einstellungen auf der Seite des Kanals, unter Kanäle in den Einstellungen
@@ -331,6 +332,26 @@ einengen. Das Widget liest sie: Es lehnt eine zu große oder falsche Datei vor d
 die Dateiauswahl auf die erlaubten Typen und blendet die Anhang-Schaltfläche und die Screenshot-Auswahl aus,
 wenn kein Typ erlaubt ist. Für abgelegte Dateien gelten dieselben Regeln; ist kein Typ erlaubt, wird nichts
 hinzugefügt. Inhaber und Admins stellen sie im Panel in den Einstellungen des Kanals unter Anhänge ein.
+
+### Protokolle
+
+Besucher können sich eine Kopie einer Unterhaltung per E-Mail schicken lassen. Das Widget hat dafür noch keine
+Schaltfläche; Ihr eigener Chat ruft die Client-API mit dem Sitzungstoken des Besuchers auf:
+
+```sh
+curl -X POST https://support.example.com/client/v1/conversations/$ID/transcript \
+  -H "Authorization: Bearer $SESSION_TOKEN" -H "Origin: https://www.example.com" \
+  -H "Content-Type: application/json" -d '{"email": "jane@example.com"}'
+```
+
+- `{"state": "sent"}`: Die Adresse ist bestätigt, oder `email` fehlt und der Besucher hat eine bestätigte Adresse.
+- `{"state": "confirm_email"}`: Der Besucher öffnet zuerst den Bestätigungslink, der an die Adresse ging; danach wird
+  das Protokoll gesendet. An eine Adresse, die niemand bestätigt hat, geht nichts aus der Unterhaltung.
+
+Bieten Sie es nur an, solange `chat.transcript` des Posteingangs in der Sitzung `true` ist: Die Einstellung ist an, und
+der Posteingang hat einen E-Mail-Kanal, der senden kann. Ein Besucher erhält höchstens 3 am Tag pro Unterhaltung und
+5 am Tag insgesamt. In den mobilen SDKs gibt es keine Protokolle. Was ein Protokoll enthält, steht unter
+[Ein Protokoll senden](email.md#ein-protokoll-senden).
 
 ### Proaktive Nachrichten
 

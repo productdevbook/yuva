@@ -1,0 +1,9 @@
+Ihre Unterhaltung mit {{.Inbox}} (#{{.Number}})
+
+Dies ist eine Kopie Ihrer Unterhaltung #{{.Number}} mit {{.Inbox}}. Zeitangaben in der Zeitzone {{.Zone}}.{{if .Shortened}} Es werden nur die neuesten Nachrichten gezeigt.{{end}}
+{{range .Entries}}
+{{if .Author}}{{.Author}}{{else}}Sie{{end}}, {{.Time}}{{if .Text}}
+{{.Text}}{{end}}{{range .Files}}
+Anhang: {{.}}{{end}}
+{{end}}
+Antworten Sie auf diese E-Mail, um die Unterhaltung fortzusetzen.

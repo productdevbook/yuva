@@ -19640,6 +19640,18 @@ msgstr "1 üzenetet küldött erről a címről"
 msgid "sent a test"
 msgstr "tesztet küldött"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Átiratot küldött"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Egy beszélgetés átirata elküldve"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Átiratot küldött ide: {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Mellékletet küldött"

@@ -1,0 +1,16 @@
+Your conversation with Acme Support (#1234)
+
+This is a copy of your conversation #1234 with Acme Support. Times are in the time zone Europe/Berlin. Only the latest messages are shown.
+
+You, 2026-10-19 14:05
+Hello, my invoice is wrong.
+Attachment: invoice.pdf
+
+Ayşe Yılmaz, 2026-10-19 14:09
+Thanks.
+I will send a new one.
+
+Acme Support, 2026-10-19 14:10
+Attachment: invoice-2.pdf
+
+Reply to this e-mail to continue the conversation.

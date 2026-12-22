@@ -19640,6 +19640,18 @@ msgstr "Odeslána 1 zpráva z této adresy"
 msgid "sent a test"
 msgstr "odeslal(a) test"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Odeslal(a) přepis"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Odeslán přepis konverzace"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Odeslal(a) přepis na {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Poslal(a) přílohu"

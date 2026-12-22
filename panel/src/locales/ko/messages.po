@@ -19640,6 +19640,18 @@ msgstr "이 주소에서 메시지 1개를 보냈습니다"
 msgid "sent a test"
 msgstr "테스트를 보냈습니다"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "대화 기록을 보냈습니다"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "대화의 기록을 보냈습니다"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email}(으)로 대화 기록을 보냈습니다"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "첨부 파일을 보냈습니다"

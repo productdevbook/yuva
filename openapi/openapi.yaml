@@ -8418,6 +8418,60 @@ paths:
           $ref: "#/components/responses/Problem"
         "422":
           $ref: "#/components/responses/Problem"
+  /v1/conversations/{conversationId}/transcript:
+    post:
+      operationId: sendConversationTranscript
+      summary: E-mail the contact a transcript
+      description: |
+        Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+        notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+        zone, text and attachment names, and the conversation's number, in the contact's language,
+        else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+        to it joins the conversation. The transcript is not a message: the timeline gets a
+        `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+        without it.
+
+        `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+        the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+        has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+        `409 suppressed` when mail to the address bounced or was reported as spam,
+        `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+        hour (`429 rate_limited` with `Retry-After`).
+
+        API keys and assistants may send it only while the workspace lets them deliver
+        (`403 bot_sending_disabled` otherwise).
+
+        Scopes: `conversations:read` and `messages:write`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ConversationId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TranscriptCreate"
+      responses:
+        "202":
+          description: The transcript is on its way.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transcript"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /v1/conversations/{conversationId}/discussion:
     post:
       operationId: createDiscussionFromConversation
@@ -22990,6 +23044,57 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+  /client/v1/conversations/{conversationId}/transcript:
+    post:
+      operationId: sendClientTranscript
+      summary: E-mail the contact a copy of the conversation
+      description: |
+        Mails the contact the public messages of one of their conversations, as
+        `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+        `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+        like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+        confirmation link goes out within that request's limits, and confirming it sends the
+        transcript. `confirm_email` says nothing about whether the link could be delivered; the
+        contact's `email_confirmation` does.
+
+        Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+        off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+        `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+        verified address, `409 suppressed` when mail to their verified address bounced or was reported
+        as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+        and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+        with `Retry-After`).
+      tags: [client]
+      security:
+        - contactSession: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/ConversationId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientTranscriptCreate"
+      responses:
+        "202":
+          description: The transcript is on its way, or waits for the address to be confirmed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientTranscript"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /client/v1/conversations/{conversationId}/typing:
     post:
       operationId: setClientTyping
@@ -26936,6 +27041,7 @@ components:
           target is the conversation the others went into; `inbox_id`, `source_count`.
           `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
           `message_count` (the messages, notes and forwards moved).
+          `conversation.transcript_sent`: `inbox_id` (never the address).
         - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
           deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
           its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -27071,6 +27177,7 @@ components:
         - conversations.deleted
         - conversation.merged
         - conversation.split
+        - conversation.transcript_sent
         - trash.emptied
         - message.redacted
         - contact.deleted
@@ -27138,7 +27245,7 @@ components:
         - ai.key_replaced
         - ai.disconnected
         - ai.budget_changed
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditChannelProactiveMessageCreated, AuditChannelProactiveMessageUpdated, AuditChannelProactiveMessageDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported, AuditAiConnected, AuditAiKeyReplaced, AuditAiDisconnected, AuditAiBudgetChanged]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditChannelProactiveMessageCreated, AuditChannelProactiveMessageUpdated, AuditChannelProactiveMessageDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditConversationTranscriptSent, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported, AuditAiConnected, AuditAiKeyReplaced, AuditAiDisconnected, AuditAiBudgetChanged]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
@@ -31764,6 +31871,19 @@ components:
           items:
             type: string
             format: uuid
+    TranscriptCreate:
+      type: object
+      properties:
+        to:
+          $ref: "#/components/schemas/Email"
+          description: One of the contact's addresses.
+    Transcript:
+      type: object
+      required: [to]
+      properties:
+        to:
+          $ref: "#/components/schemas/Email"
+          description: The address it goes to.
     ConversationSplitRequest:
       type: object
       required: [message_id]
@@ -33474,8 +33594,8 @@ components:
             for the panel, API keys and contacts.
     EventType:
       type: string
-      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, split_from, split_to, spam_flagged, unsubscribed, team_assigned]
-      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SplitFrom, SplitTo, SpamFlagged, EventTypeUnsubscribed, TeamAssigned]
+      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, split_from, split_to, spam_flagged, unsubscribed, team_assigned, transcript_sent]
+      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SplitFrom, SplitTo, SpamFlagged, EventTypeUnsubscribed, TeamAssigned, TranscriptSent]
     EventReason:
       type: string
       description: "`snooze_ended`: `snooze_until` passed and the conversation opened again."
@@ -33561,6 +33681,9 @@ components:
           type: string
           format: uuid
           description: "`unsubscribed` only: the e-mail whose sender's mailing list the member left."
+        email:
+          $ref: "#/components/schemas/Email"
+          description: "`transcript_sent` only: the address it was mailed to; absent once the contact was deleted."
         rating:
           $ref: "#/components/schemas/Rating"
           description: "`rated` only: the contact's rating; the message body is their comment."
@@ -38695,7 +38818,7 @@ components:
     ChatChannel:
       type: object
       description: Settings of a `chat` (web widget) channel.
-      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, greeting_translations, launcher, discussions, announce_updates, reply_preview, reply_sound, pre_chat]
+      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, greeting_translations, launcher, discussions, announce_updates, reply_preview, reply_sound, transcript, pre_chat]
       properties:
         public_key:
           type: string
@@ -38731,6 +38854,9 @@ components:
         reply_sound:
           type: boolean
           description: The widget may play a short sound for a new reply; the visitor can mute it.
+        transcript:
+          type: boolean
+          description: Visitors may have a copy of their conversation e-mailed to their verified address.
         pre_chat:
           $ref: "#/components/schemas/ChatPreChat"
     ChatChannelInput:
@@ -38768,6 +38894,9 @@ components:
         reply_sound:
           type: boolean
           description: Defaults to false; on an update, absent keeps the current setting.
+        transcript:
+          type: boolean
+          description: Defaults to true; on an update, absent keeps the current setting.
         pre_chat:
           $ref: "#/components/schemas/ChatPreChat"
           description: |
@@ -44024,6 +44153,13 @@ components:
           description: |
             Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
             channels; absent (an older server) means `false`.
+        transcript:
+          type: boolean
+          description: |
+            The contact may ask for a copy of a conversation by e-mail
+            (`POST /client/v1/conversations/{conversationId}/transcript`): the channel allows it and the
+            inbox has an e-mail channel that can send. Always `false` on `app` channels; absent (an
+            older server) means `false`.
         pre_chat:
           $ref: "#/components/schemas/ChatPreChat"
           description: |
@@ -44038,6 +44174,25 @@ components:
             closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
           items:
             $ref: "#/components/schemas/ClientProactiveMessage"
+    ClientTranscriptCreate:
+      type: object
+      properties:
+        email:
+          $ref: "#/components/schemas/Email"
+          description: Where to; the contact's verified address when absent.
+    ClientTranscriptState:
+      type: string
+      description: |
+        `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+        contact opens the confirmation link mailed to the address.
+      enum: [sent, confirm_email]
+      x-enum-varnames: [ClientTranscriptSent, ClientTranscriptConfirmEmail]
+    ClientTranscript:
+      type: object
+      required: [state]
+      properties:
+        state:
+          $ref: "#/components/schemas/ClientTranscriptState"
     ClientProactiveMessage:
       type: object
       required: [id, revision, url_patterns, delay_seconds, text]

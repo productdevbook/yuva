@@ -19640,6 +19640,18 @@ msgstr "Inviato 1 messaggio da questo indirizzo"
 msgid "sent a test"
 msgstr "ha inviato una prova"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Ha inviato una trascrizione"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "È stata inviata la trascrizione di una conversazione"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Ha inviato una trascrizione a {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Ha inviato un allegato"

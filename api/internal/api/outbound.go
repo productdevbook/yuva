@@ -347,6 +347,7 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &operatorDigestWorker{s: s})
 	river.AddWorker(workers, &addressLossMailWorker{s: s})
 	river.AddWorker(workers, &listMailWorker{s: s})
+	river.AddWorker(workers, &transcriptWorker{s: s})
 	river.AddWorker(workers, &listImportWorker{s: s})
 	river.AddWorker(workers, &contactDataExportWorker{s: s})
 	river.AddWorker(workers, &helpImportWorker{s: s})
