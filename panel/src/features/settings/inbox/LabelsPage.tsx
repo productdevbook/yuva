@@ -1,20 +1,21 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { InboxIcon, PlusIcon } from "lucide-react"
+import { PlusIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "@hamur/adapter-react"
 
 import { LabelPill } from "@/components/LabelPill"
-import { Card, CardFoot, CardPreview, CardRow, CardSearch, CardStack, SaveCard } from "@/components/SettingsCard"
-import { ConfirmButton, EditorRow, RowButton } from "@/components/SettingsBlocks"
+import { ListEmpty } from "@/components/List"
+import { SettingCard, SettingLine, OpenCount as Open } from "@/components/SettingRow"
+import { CardSearch } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useCounts } from "@/features/inbox/queries"
+import { LinkForm } from "@/features/linking/LinkForm"
 import { COLORS, ColorField } from "@/features/settings/ColorField"
 import { AreaField, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import { useReturnFocus } from "@/hooks/use-return-focus"
 import { api, unwrap, type Label } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -88,106 +89,49 @@ function LabelFields({
   )
 }
 
-function Preview({ name, color, description }: { name: string; color: string; description: string }) {
-  const { t } = useLingui()
-  return (
-    <CardPreview icon={<InboxIcon />} label={<Trans>How it looks in the inbox</Trans>}>
-      <div className="flex flex-col gap-2 rounded-lg border bg-card p-3">
-        <div aria-hidden className="h-2 w-40 rounded-full bg-muted" />
-        <div className="flex flex-wrap items-center gap-2">
-          <div aria-hidden className="h-2 w-32 rounded-full bg-muted" />
-          <LabelPill name={name.trim() || t`Label`} color={color} />
-        </div>
-        {description.trim() && (
-          <p className="w-fit max-w-full rounded-md bg-foreground px-2 py-1 text-xs text-background">
-            {description.trim()}
-          </p>
-        )}
-      </div>
-    </CardPreview>
-  )
-}
-
-function NewLabel({ labels, onClose }: { labels: Label[]; onClose: () => void }) {
-  useReturnFocus()
-  const [name, setName] = useState("")
-  const [description, setDescription] = useState("")
-  const [color, setColor] = useState(COLORS[6])
-  const save = useSaveLabel()
-  const taken = labels.some((l) => l.name.toLowerCase() === name.trim().toLowerCase())
-  return (
-    <SaveCard
-      title={<Trans>New label</Trans>}
-      changed
-      ready={!!name.trim() && !taken}
-      saving={save.isPending}
-      error={save.error}
-      submit={<Trans>Add label</Trans>}
-      note={<Trans>Names up to 64 characters, descriptions up to 200; two labels cannot share a name.</Trans>}
-      onCancel={onClose}
-      onSave={() => save.mutate({ name: name.trim(), color, description: description.trim() }, { onSuccess: onClose })}
-      preview={<Preview name={name} color={color} description={description} />}
-    >
-      <LabelFields
-        id="new-label"
-        name={name}
-        description={description}
-        color={color}
-        taken={taken}
-        onName={setName}
-        onDescription={setDescription}
-        onColor={setColor}
-      />
-    </SaveCard>
-  )
-}
-
-function EditLabel({ label, labels, onClose }: { label: Label; labels: Label[]; onClose: () => void }) {
+function LabelDialog({ label, labels, onClose }: { label?: Label; labels: Label[]; onClose: () => void }) {
   const { t } = useLingui()
   const { workspaceId: ws } = useSession()
-  const [name, setName] = useState(label.name)
-  const [description, setDescription] = useState(label.description)
-  const [color, setColor] = useState(label.color)
+  const [name, setName] = useState(label?.name ?? "")
+  const [description, setDescription] = useState(label?.description ?? "")
+  const [color, setColor] = useState(label?.color ?? COLORS[6])
   const save = useSaveLabel(label)
   const remove = useChange(
-    () => unwrap(api.DELETE("/v1/labels/{labelId}", { params: { path: { labelId: label.id } } })),
+    (id: string) => unwrap(api.DELETE("/v1/labels/{labelId}", { params: { path: { labelId: id } } })),
     keys.labels(ws)
   )
-  const taken = labels.some((l) => l.id !== label.id && l.name.toLowerCase() === name.trim().toLowerCase())
-  const changed = name.trim() !== label.name || color !== label.color || description.trim() !== label.description
+  const taken = labels.some((l) => l.id !== label?.id && l.name.toLowerCase() === name.trim().toLowerCase())
+  const changed =
+    !label || name.trim() !== label.name || color !== label.color || description.trim() !== label.description
   return (
-    <EditorRow
-      label={
-        <>
-          <LabelPill name={label.name} color={label.color} />
-          {name.trim() !== label.name && (
-            <span className="text-xs text-muted-foreground">
-              <Trans>was: {label.name}</Trans>
-            </span>
-          )}
-        </>
+    <LinkForm
+      title={label ? t`Edit ${label.name}` : t`New label`}
+      description={
+        label ? (
+          <Trans>The new name shows at once on every conversation and rule that uses the label.</Trans>
+        ) : undefined
       }
-      note={<Trans>The new name shows at once on every conversation and rule that uses the label.</Trans>}
-      changed={changed}
-      ready={changed && !!name.trim() && !taken}
-      saving={save.isPending}
+      submit={label ? <Trans>Save</Trans> : <Trans>Add label</Trans>}
+      busy={save.isPending}
+      ready={!!name.trim() && !taken}
       error={save.error}
-      onCancel={onClose}
-      onSave={() => save.mutate({ name: name.trim(), color, description: description.trim() }, { onSuccess: onClose })}
       remove={
-        <ConfirmButton
-          variant="ghost"
-          title={t`Delete the label ${label.name}?`}
-          description={<Trans>It is removed from every conversation.</Trans>}
-          confirm={<Trans>Delete</Trans>}
-          run={() => remove.mutateAsync()}
-        >
-          <Trans>Delete…</Trans>
-        </ConfirmButton>
+        label && {
+          id: label.id,
+          label: t`Delete the label`,
+          description: <Trans>It is removed from every conversation.</Trans>,
+          run: (id) => remove.mutateAsync(id),
+        }
       }
+      onSubmit={() =>
+        changed
+          ? save.mutate({ name: name.trim(), color, description: description.trim() }, { onSuccess: onClose })
+          : onClose()
+      }
+      onClose={onClose}
     >
       <LabelFields
-        id={label.id}
+        id={label?.id ?? "new-label"}
         name={name}
         description={description}
         color={color}
@@ -196,23 +140,19 @@ function EditLabel({ label, labels, onClose }: { label: Label; labels: Label[]; 
         onDescription={setDescription}
         onColor={setColor}
       />
-    </EditorRow>
+      <div className="flex items-center gap-2 text-[13px] text-ink-quiet">
+        <Trans>In the inbox:</Trans>
+        <LabelPill name={name.trim() || t`Label`} color={color} />
+      </div>
+    </LinkForm>
   )
 }
 
 function OpenCount({ label, open }: { label: Label; open: number }) {
-  if (open === 0)
-    return (
-      <span className="shrink-0 text-[13px] text-muted-foreground">
-        <Trans>No open conversations</Trans>
-      </span>
-    )
+  if (open === 0) return <Trans>No open conversations</Trans>
   return (
-    <Link
-      to={`/inbox?label_id=${label.id}`}
-      className="shrink-0 text-[13px] text-muted-foreground tabular-nums hover:text-foreground hover:underline"
-    >
-      <Plural value={open} one="# open conversation" other="# open conversations" />
+    <Link to={`/inbox?label_id=${label.id}`} className="tabular-nums hover:text-ink hover:underline">
+      <Open n={open} />
     </Link>
   )
 }
@@ -227,17 +167,20 @@ export function LabelsPage() {
   const add = canManage && (
     <Button onClick={() => setOpen("new")}>
       <PlusIcon data-icon="inline-start" />
-      <Trans>New label</Trans>
+      <Trans>Add label</Trans>
     </Button>
   )
   const total = labels.data?.length
   return (
     <SettingsPage
       part="labels"
+      wide
       meta={
         total !== undefined && <Badge variant="secondary">{new Intl.NumberFormat(i18n.locale).format(total)}</Badge>
       }
-      intro={<Trans>Labels sort conversations by topic; rules, reply times and reports filter by them.</Trans>}
+      intro={
+        <Trans>Labels sort conversations by topic, such as billing or bugs; rules and reports filter by them.</Trans>
+      }
       actions={add}
     >
       <Loaded query={labels}>
@@ -246,10 +189,10 @@ export function LabelsPage() {
           const shown = rows.filter(
             (l) => !q || l.name.toLowerCase().includes(q) || l.description.toLowerCase().includes(q)
           )
+          const editing = rows.find((l) => l.id === open)
           return (
-            <CardStack>
-              {open === "new" && <NewLabel labels={rows} onClose={() => setOpen(null)} />}
-              <Card bare>
+            <>
+              <SettingCard label={t`Labels`}>
                 {rows.length > 8 && (
                   <CardSearch
                     label={t`Search labels`}
@@ -259,43 +202,40 @@ export function LabelsPage() {
                   />
                 )}
                 {rows.length === 0 && (
-                  <div className="flex flex-col items-center gap-2 px-4 py-6 text-center text-[13px] text-muted-foreground">
-                    <Trans>Labels sort conversations by topic, such as billing or bugs.</Trans>
-                  </div>
+                  <ListEmpty
+                    title={<Trans>No labels yet</Trans>}
+                    text={<Trans>Labels sort conversations by topic, such as billing or bugs.</Trans>}
+                  />
                 )}
-                {shown.map((l) =>
-                  open === l.id ? (
-                    <EditLabel key={l.id} label={l} labels={rows} onClose={() => setOpen(null)} />
-                  ) : (
-                    <CardRow key={l.id}>
-                      <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
-                        <LabelPill name={l.name} color={l.color} />
-                        {l.description && <p className="text-[13px] text-muted-foreground">{l.description}</p>}
-                      </div>
-                      <OpenCount label={l} open={counts?.labels.find((c) => c.id === l.id)?.count ?? 0} />
-                      {canManage && (
-                        <RowButton aria-label={t`Edit ${l.name}`} onClick={() => setOpen(l.id)}>
+                {shown.map((l) => (
+                  <SettingLine
+                    key={l.id}
+                    lead={<span aria-hidden className="size-4 shrink-0 rounded-sm" style={{ background: l.color }} />}
+                    title={l.name}
+                    text={
+                      <>
+                        <OpenCount label={l} open={counts?.labels.find((c) => c.id === l.id)?.count ?? 0} />
+                        {l.description && <> · {l.description}</>}
+                      </>
+                    }
+                    end={
+                      canManage && (
+                        <Button variant="ghost" size="sm" aria-label={t`Edit ${l.name}`} onClick={() => setOpen(l.id)}>
                           <Trans>Edit</Trans>
-                        </RowButton>
-                      )}
-                    </CardRow>
-                  )
-                )}
+                        </Button>
+                      )
+                    }
+                  />
+                ))}
                 {rows.length > 0 && shown.length === 0 && (
-                  <CardRow className="justify-center text-muted-foreground">
+                  <p className="px-4 py-3 text-center text-ink-quiet">
                     <Trans>No label matches this search.</Trans>
-                  </CardRow>
+                  </p>
                 )}
-                <CardFoot
-                  note={
-                    <Trans>
-                      Select a count to open the conversations with that label. A deleted label leaves every
-                      conversation.
-                    </Trans>
-                  }
-                />
-              </Card>
-            </CardStack>
+              </SettingCard>
+              {open === "new" && <LabelDialog labels={rows} onClose={() => setOpen(null)} />}
+              {editing && <LabelDialog key={editing.id} label={editing} labels={rows} onClose={() => setOpen(null)} />}
+            </>
           )
         }}
       </Loaded>

@@ -1,27 +1,33 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { Trans, useLingui } from "@lingui/react/macro"
+import { useQuery } from "@tanstack/react-query"
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { useState } from "react"
-import { useRoute } from "@hamur/adapter-react"
+import { Link, useRoute } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
+import { FactsPane } from "@/components/Page"
 import { PersonAvatar } from "@/components/PersonAvatar"
+import { ChangeButton, SettingCard, SettingRow, OpenCount } from "@/components/SettingRow"
+import { CheckList, RadioList } from "@/components/SettingsBlocks"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, DangerCard, SaveCard } from "@/components/SettingsCard"
-import { CheckList, KeyValues, Optional, RadioList } from "@/components/SettingsBlocks"
+import { useCounts } from "@/features/inbox/queries"
+import { LinkForm } from "@/features/linking/LinkForm"
 import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { MemberAddresses } from "@/features/settings/team/MemberAddresses"
 import { RemoveMember } from "@/features/settings/team/RemoveMember"
-import { useRoleHint } from "@/features/settings/team/useMemberStatus"
+import { useMemberStatus, useRoleHint } from "@/features/settings/team/useMemberStatus"
 import { api, unwrap, type Member, type Role } from "@/lib/api"
 import { ROLES, useEnumText } from "@/lib/enums"
-import { formatDate } from "@/lib/format"
+import { formatDate, formatDuration, formatRelative } from "@/lib/format"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { useInboxes, useMembers, useTeams } from "@/lib/workspace"
+import { addDays, browserZone, localParts } from "@/lib/zones"
 
 function useUpdateMember(m: Member) {
   const { workspaceId: ws } = useSession()
@@ -32,72 +38,57 @@ function useUpdateMember(m: Member) {
   )
 }
 
-function TitleCard({ m, first }: { m: Member; first: string }) {
+function TitleDialog({ m, onClose }: { m: Member; onClose: () => void }) {
+  const { t } = useLingui()
   const save = useUpdateMember(m)
   const [title, setTitle] = useState(m.title)
-  const name = m.name || m.email
   return (
-    <SaveCard
-      title={
-        <>
-          <Trans>Job title</Trans> <Optional />
-        </>
-      }
-      text={
-        <Trans>
-          Shown next to {first}’s name in signatures: “{name} · {title}”.
-        </Trans>
-      }
-      note={<Trans>Up to 100 characters.</Trans>}
-      changed={title.trim() !== m.title}
-      saving={save.isPending}
+    <LinkForm
+      title={t`Job title`}
+      submit={<Trans>Save</Trans>}
+      busy={save.isPending}
+      ready
       error={save.error}
-      onSave={() => save.mutate({ title: title.trim() })}
+      onSubmit={() =>
+        title.trim() === m.title ? onClose() : save.mutate({ title: title.trim() }, { onSuccess: onClose })
+      }
+      onClose={onClose}
     >
       <TextField
         id="member-title"
-        label={<span className="sr-only">{<Trans>Job title</Trans>}</span>}
+        label={<Trans>Job title</Trans>}
+        hint={<Trans>Shown next to the name in signatures. Up to 100 characters; leave it empty for none.</Trans>}
+        autoFocus
         maxLength={100}
-        className="max-w-[400px]"
         value={title}
         onChange={setTitle}
       />
-    </SaveCard>
+    </LinkForm>
   )
 }
 
-function RoleCard({ m, first }: { m: Member; first: string }) {
+function RoleDialog({ m, onClose }: { m: Member; onClose: () => void }) {
   const { t } = useLingui()
   const text = useEnumText()
   const hint = useRoleHint()
-  const { isOwner, membership } = useSession()
+  const { isOwner } = useSession()
   const save = useUpdateMember(m)
   const [role, setRole] = useState(m.role)
-  const you = m.id === membership.member_id
-  const locked = you || (m.role === "owner" && !isOwner)
   return (
-    <SaveCard
-      title={<Trans>Role</Trans>}
-      text={<Trans>What {first} sees and manages.</Trans>}
-      note={
-        you ? (
-          <Trans>You cannot change your own role.</Trans>
-        ) : locked ? (
-          <Trans>Only an owner can change an owner’s role.</Trans>
-        ) : (
-          <Trans>The change takes effect at once.</Trans>
-        )
-      }
-      changed={role !== m.role}
-      saving={save.isPending}
+    <LinkForm
+      title={t`Role`}
+      description={<Trans>The change takes effect at once.</Trans>}
+      submit={<Trans>Save</Trans>}
+      busy={save.isPending}
+      ready
       error={save.error}
-      onSave={() => save.mutate({ role })}
+      onSubmit={() => (role === m.role ? onClose() : save.mutate({ role }, { onSuccess: onClose }))}
+      onClose={onClose}
     >
       <RadioList<Role>
         id="member-role"
         label={t`Role`}
         value={role}
-        disabled={locked}
         onChange={setRole}
         options={ROLES.toReversed().map((r) => ({
           value: r,
@@ -106,11 +97,11 @@ function RoleCard({ m, first }: { m: Member; first: string }) {
           disabled: r === "owner" && !isOwner,
         }))}
       />
-    </SaveCard>
+    </LinkForm>
   )
 }
 
-function TeamsCard({ m, first }: { m: Member; first: string }) {
+function TeamsDialog({ m, onClose }: { m: Member; onClose: () => void }) {
   const { t } = useLingui()
   const { workspaceId: ws } = useSession()
   const teams = useTeams().data ?? []
@@ -125,17 +116,17 @@ function TeamsCard({ m, first }: { m: Member; first: string }) {
         api.DELETE("/v1/teams/{teamId}/members/{memberId}", { params: { path: { teamId, memberId: m.id } } })
       )
   }, keys.teams(ws))
-  if (teams.length === 0) return null
   const same = picked.length === mine.length && picked.every((id) => mine.includes(id))
   return (
-    <SaveCard
-      title={<Trans>Teams</Trans>}
-      text={<Trans>{first} sees the inboxes of the chosen teams.</Trans>}
-      note={<Plural value={picked.length} _0="No team chosen." one="# team chosen." other="# teams chosen." />}
-      changed={!same}
-      saving={save.isPending}
+    <LinkForm
+      title={t`Teams`}
+      description={<Trans>A member sees the inboxes of their teams.</Trans>}
+      submit={<Trans>Save</Trans>}
+      busy={save.isPending}
+      ready
       error={save.error}
-      onSave={() => save.mutate()}
+      onSubmit={() => (same ? onClose() : save.mutate(undefined, { onSuccess: onClose }))}
+      onClose={onClose}
     >
       <CheckList
         id="member-teams"
@@ -151,124 +142,296 @@ function TeamsCard({ m, first }: { m: Member; first: string }) {
             .join(", "),
         }))}
       />
-    </SaveCard>
+    </LinkForm>
   )
 }
 
-function MemberDetail({ m }: { m: Member }) {
+function useWeek(memberId: string) {
+  const { workspaceId: ws } = useSession()
+  const [query] = useState(() => {
+    const timezone = browserZone()
+    const to = localParts(timezone, new Date()).date
+    return {
+      timezone,
+      to,
+      from: addDays(to, -6),
+      member_id: memberId,
+      metrics: ["replies" as const, "closed" as const, "first_reply" as const, "ratings" as const],
+    }
+  })
+  return useQuery({
+    queryKey: [...keys.stats(ws), "report", "member-week", query],
+    queryFn: () => unwrap(api.GET("/v1/reports", { params: { query } })),
+    staleTime: 300_000,
+    retry: false,
+  })
+}
+
+function Figures({ m }: { m: Member }) {
+  const { i18n } = useLingui()
+  const week = useWeek(m.id)
+  if (week.error) return null
+  const v = week.data?.totals
+  const num = new Intl.NumberFormat(i18n.locale)
+  const rated = v?.ratings ? v.ratings.good + v.ratings.bad : 0
+  const figures: [React.ReactNode, React.ReactNode][] = [
+    [<Trans key="r">Replies, 7 days</Trans>, v?.replies === undefined ? "–" : num.format(v.replies)],
+    [<Trans key="c">Closed</Trans>, v?.closed === undefined ? "–" : num.format(v.closed)],
+    [
+      <Trans key="f">First reply, median</Trans>,
+      v?.first_reply_median_seconds === undefined ? "–" : formatDuration(v.first_reply_median_seconds, i18n.locale),
+    ],
+    [
+      <Trans key="s">Rated good</Trans>,
+      !v?.ratings || rated === 0
+        ? "–"
+        : new Intl.NumberFormat(i18n.locale, { style: "percent" }).format(v.ratings.good / rated),
+    ],
+  ]
+  return (
+    <section className="overflow-hidden rounded-xl border bg-card">
+      <div className="grid grid-cols-4 max-sm:grid-cols-2 [&>*]:border-line max-sm:[&>*:nth-child(n+3)]:border-t sm:[&>*+*]:border-s max-sm:[&>*:nth-child(even)]:border-s">
+        {figures.map(([label, value], i) => (
+          <div key={i} className="flex flex-col p-4">
+            <span className="text-[13px] text-ink-quiet">{label}</span>
+            <span className="text-2xl leading-8 font-semibold tabular-nums" aria-busy={!v}>
+              {value}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="flex min-h-11 items-center border-t px-4">
+        <Link to={`/reports?member=${m.id}`} className="text-[13px] font-medium text-link hover:underline">
+          <Trans>Compare in the support report</Trans>
+        </Link>
+      </div>
+    </section>
+  )
+}
+
+type Editing = "title" | "role" | "teams" | "remove" | null
+
+function MemberDetail({ m, editing, setEditing }: { m: Member; editing: Editing; setEditing: (e: Editing) => void }) {
   const { t, i18n } = useLingui()
+  const text = useEnumText()
+  const hint = useRoleHint()
   const { canManage, membership } = useSession()
-  const [removing, setRemoving] = useState(false)
+  const teams = useTeams().data ?? []
+  const open = useCounts(["conversation"], null).data?.assignees.find((c) => c.id === m.id)?.count
   const name = m.name || m.email
   const first = name.split(" ")[0]
   const you = membership.member_id === m.id
   const removable = canManage && !you && m.role !== "owner"
+  const mine = teams.filter((x) => x.member_ids.includes(m.id))
+  const close = () => setEditing(null)
   return (
-    <>
-      {canManage && <TitleCard key={m.title} m={m} first={first} />}
-      {canManage && <RoleCard key={m.role} m={m} first={first} />}
-      {canManage && <TeamsCard m={m} first={first} />}
-      {canManage && <MemberAddresses member={m} />}
-      <Card
-        title={<Trans>Account</Trans>}
-        foot={
-          <p>
+    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_316px] max-xl:lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="flex min-w-0 flex-col gap-4">
+        <Figures m={m} />
+        <SettingCard
+          title={<Trans>Assigned conversations</Trans>}
+          count={open !== undefined && <OpenCount n={open} />}
+          action={
+            <LinkButton to={`/inbox?assignee=${m.id}`} variant="ghost" size="sm">
+              <Trans>Open in the inbox</Trans>
+            </LinkButton>
+          }
+        />
+        {canManage && (
+          <SettingCard label={t`Member`}>
+            <SettingRow
+              name={<Trans>Job title</Trans>}
+              value={m.title ? <bdi>{m.title}</bdi> : <span className="text-ink-quiet">{t`Not set`}</span>}
+              hint={<Trans>Shown next to {first}’s name in signatures.</Trans>}
+              action={
+                <ChangeButton onClick={() => setEditing("title")}>
+                  <Trans>Change</Trans>
+                </ChangeButton>
+              }
+            />
+            {teams.length > 0 && (
+              <SettingRow
+                name={<Trans>Teams</Trans>}
+                value={
+                  mine.length ? (
+                    mine.map((x) => x.name).join(", ")
+                  ) : (
+                    <span className="text-ink-quiet">{t`No team`}</span>
+                  )
+                }
+                hint={<Trans>{first} sees the inboxes of these teams.</Trans>}
+                action={
+                  <ChangeButton onClick={() => setEditing("teams")}>
+                    <Trans>Change</Trans>
+                  </ChangeButton>
+                }
+              />
+            )}
+          </SettingCard>
+        )}
+        {canManage && <MemberAddresses member={m} />}
+      </div>
+      <FactsPane className="max-lg:order-first">
+        <div className="flex flex-col gap-2">
+          <h2 className="font-semibold">
+            <Trans>Membership</Trans>
+          </h2>
+          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 [&_dd]:text-end [&_dt]:text-ink-quiet">
+            <dt>{t`Role`}</dt>
+            <dd>{text.role[m.role]}</dd>
+            <dt>{t`Teams`}</dt>
+            <dd className="break-words">{mine.length ? mine.map((x) => x.name).join(", ") : t`No team`}</dd>
+            <dt>{t`Joined`}</dt>
+            <dd>{formatDate(m.created_at, i18n.locale)}</dd>
+          </dl>
+        </div>
+        <div className="flex flex-col gap-1">
+          <h2 className="font-semibold">
+            <Trans>What can the role do?</Trans>
+          </h2>
+          <p className="text-[13px]">
+            {hint[m.role]}{" "}
+            <Link to="/settings/roles" className="font-medium text-link hover:underline">
+              <Trans>All roles</Trans>
+            </Link>
+          </p>
+        </div>
+        {canManage && (
+          <div className="flex flex-col items-start gap-2">
+            <h2 className="font-semibold">
+              <Trans>Danger zone</Trans>
+            </h2>
+            <p className="text-[13px] text-ink-quiet">
+              {you ? (
+                <Trans>You cannot remove yourself.</Trans>
+              ) : m.role === "owner" ? (
+                <Trans>An owner cannot be removed. Change their role first.</Trans>
+              ) : (
+                <Trans>
+                  {first} loses access at once; their conversations become unassigned, their replies and notes stay.
+                </Trans>
+              )}
+            </p>
+            {removable && (
+              <Button variant="destructive" size="sm" onClick={() => setEditing("remove")}>
+                <Trans>Remove {first}…</Trans>
+              </Button>
+            )}
+          </div>
+        )}
+        {!canManage && (
+          <p className="text-[13px] text-ink-quiet">
             {you ? (
-              <Trans>You change your name in your profile; the e-mail address does not change.</Trans>
+              <Trans>You change your name in your profile.</Trans>
             ) : (
               <Trans>{first} changes the name and e-mail in their own account.</Trans>
             )}
           </p>
-        }
-      >
-        <KeyValues
-          rows={[
-            [t`Name`, name],
-            [t`E-mail`, <bdi key="e">{m.email}</bdi>],
-            ...(m.title && !canManage ? [[t`Job title`, m.title] as [string, string]] : []),
-            [t`Joined`, formatDate(m.created_at, i18n.locale)],
-          ]}
-        />
-      </Card>
-      {canManage && (
-        <DangerCard
-          title={<Trans>Remove from the workspace</Trans>}
-          text={
-            you ? (
-              <Trans>You cannot remove yourself.</Trans>
-            ) : m.role === "owner" ? (
-              <Trans>An owner cannot be removed. Change their role first.</Trans>
-            ) : (
-              <Trans>
-                {first} loses access at once. Conversations assigned to them become unassigned; their replies and notes
-                stay. If they own a personal mailbox, you choose what happens to it.
-              </Trans>
-            )
-          }
-          note={removable && <Trans>This cannot be undone; you can invite {first} again later.</Trans>}
-          action={
-            removable && (
-              <Button variant="destructive" size="sm" onClick={() => setRemoving(true)}>
-                <Trans>Remove {first}…</Trans>
-              </Button>
-            )
-          }
-        />
-      )}
-      {removing && <RemoveMember member={m} onClose={() => setRemoving(false)} />}
-    </>
+        )}
+      </FactsPane>
+      {editing === "title" && <TitleDialog m={m} onClose={close} />}
+      {editing === "role" && <RoleDialog m={m} onClose={close} />}
+      {editing === "teams" && <TeamsDialog m={m} onClose={close} />}
+      {editing === "remove" && <RemoveMember member={m} onClose={close} />}
+    </div>
   )
 }
 
+const order: Record<Role, number> = { owner: 0, admin: 1, agent: 2 }
+
 export function MemberPage() {
   const { memberId } = useRoute("team-memberId").params
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
   const text = useEnumText()
-  const { canManage, membership } = useSession()
+  const status = useMemberStatus()
+  const { canManage, isOwner, membership } = useSession()
   const members = useMembers()
-  const m = members.data?.find((x) => x.id === memberId)
+  const [editing, setEditing] = useState<Editing>(null)
+  const list = (members.data ?? []).toSorted(
+    (a, b) => order[a.role] - order[b.role] || (a.name || a.email).localeCompare(b.name || b.email)
+  )
+  const at = list.findIndex((x) => x.id === memberId)
+  const m = list[at]
+  const prev = at > 0 ? list[at - 1] : undefined
+  const next = at >= 0 && at < list.length - 1 ? list[at + 1] : undefined
   const name = m ? m.name || m.email : undefined
-  const removable = !!m && canManage && m.id !== membership.member_id && m.role !== "owner"
-  const [removing, setRemoving] = useState(false)
-  const since =
-    m && new Intl.DateTimeFormat(i18n.locale, { month: "long", year: "numeric" }).format(new Date(m.created_at))
+  const you = m?.id === membership.member_id
+  const roleLocked = !m || you || (m.role === "owner" && !isOwner)
+  const removable = !!m && canManage && !you && m.role !== "owner"
+  const online = m && (m.online ? t`Online now` : m.last_active_at ? formatRelative(m.last_active_at, i18n.locale) : "")
   return (
     <SettingsPage
       part="members"
-      back={{ label: <Trans>Members</Trans>, to: "/team" }}
+      wide
+      back={{ label: <Trans>Team</Trans>, to: "/team" }}
       title={name ?? <Trans>Member</Trans>}
-      icon={m && <PersonAvatar name={m.name || m.email} online={m.online && m.availability === "auto"} size="lg" />}
+      icon={m && <PersonAvatar name={name ?? ""} src={m.avatar_url} online={m.online && m.availability === "auto"} />}
+      meta={m && <Badge variant="secondary">{text.role[m.role]}</Badge>}
       intro={
         m && (
-          <Trans>
-            {text.role[m.role]} · member since {since}
-          </Trans>
+          <span className="flex flex-wrap gap-x-1">
+            <bdi>{m.email}</bdi>
+            {online && <span>· {m.availability === "away" ? status(m).text : online}</span>}
+          </span>
         )
       }
-      meta={m && <Badge variant="outline">{text.role[m.role]}</Badge>}
       actions={
         m && (
-          <LinkButton to={`/inbox?assignee=${m.id}`} variant="outline">
-            <Trans>Assigned conversations</Trans>
-          </LinkButton>
+          <>
+            <LinkButton
+              to={prev ? `/team/${prev.id}` : "#"}
+              variant="outline"
+              size="icon"
+              aria-label={t`Previous member`}
+              aria-disabled={!prev}
+              className={!prev ? "pointer-events-none opacity-50" : undefined}
+            >
+              <ChevronLeftIcon className="rtl:rotate-180" />
+            </LinkButton>
+            <LinkButton
+              to={next ? `/team/${next.id}` : "#"}
+              variant="outline"
+              size="icon"
+              aria-label={t`Next member`}
+              aria-disabled={!next}
+              className={!next ? "pointer-events-none opacity-50" : undefined}
+            >
+              <ChevronRightIcon className="rtl:rotate-180" />
+            </LinkButton>
+            {canManage && (
+              <Button
+                variant="outline"
+                disabled={roleLocked}
+                title={
+                  you
+                    ? t`You cannot change your own role.`
+                    : roleLocked
+                      ? t`Only an owner can change an owner’s role.`
+                      : undefined
+                }
+                onClick={() => setEditing("role")}
+              >
+                <Trans>Change role</Trans>
+              </Button>
+            )}
+          </>
         )
       }
       menu={
         removable
-          ? [{ label: <Trans>Remove from workspace…</Trans>, danger: true, onSelect: () => setRemoving(true) }]
+          ? [{ label: <Trans>Remove from workspace…</Trans>, danger: true, onSelect: () => setEditing("remove") }]
           : undefined
       }
     >
       <Loaded query={members}>
         {() =>
           m ? (
-            <MemberDetail key={m.id} m={m} />
+            <MemberDetail key={m.id} m={m} editing={editing} setEditing={setEditing} />
           ) : (
             <EmptyPage title={<Trans>This member is not in the workspace any more.</Trans>} />
           )
         }
       </Loaded>
-      {removing && m && <RemoveMember member={m} onClose={() => setRemoving(false)} />}
     </SettingsPage>
   )
 }

@@ -3,24 +3,36 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
-import { Button } from "@/components/ui/button"
+import { ChangeButton, SettingCard, SettingRow } from "@/components/SettingRow"
+import { CheckLine, Dot, RadioList } from "@/components/SettingsBlocks"
 import { Input } from "@/components/ui/input"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
-import { FactsCard } from "@/components/FactsCard"
-import { Card, DangerCard, SaveCard } from "@/components/SettingsCard"
-import { CheckLine, Dot, KeyValues, Lead, RadioList } from "@/components/SettingsBlocks"
+import { LinkForm } from "@/features/linking/LinkForm"
 import { Loaded } from "@/features/settings/Loaded"
 import { useWorkspaceSettings } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import { NameCard, ReportsCard, useSaveWorkspace } from "@/features/settings/workspace/WorkspaceCards"
 import { TypedConfirm } from "@/features/settings/TypedConfirm"
+import {
+  LogoButtons,
+  LogoImage,
+  NameDialog,
+  ReportsDialog,
+  useSaveWorkspace,
+  useWeekday,
+} from "@/features/settings/workspace/WorkspaceCards"
+import { useNow } from "@/hooks/use-now"
 import { api, setWorkspace, unwrap, type WorkspaceBroadcasts } from "@/lib/api"
 import { formatDate } from "@/lib/format"
+import type { components } from "@/lib/schema.gen"
 import { meKey, useSession } from "@/lib/session"
+import { zoneLabel } from "@/lib/zones"
 
-function Retention() {
-  const { t, i18n } = useLingui()
-  const { isOwner, membership } = useSession()
+type Workspace = components["schemas"]["Workspace"]
+type Editing = "name" | "retention" | "reports" | "broadcasts" | "delete" | null
+
+function RetentionDialog({ onClose }: { onClose: () => void }) {
+  const { t } = useLingui()
+  const { membership } = useSession()
   const saved = membership.workspace.retention_days?.toString() ?? ""
   const [deletes, setDeletes] = useState(saved !== "")
   const [days, setDays] = useState(saved || "365")
@@ -28,31 +40,19 @@ function Retention() {
   const save = useSaveWorkspace()
   const n = Number(days)
   const wrong = deletes && (!Number.isInteger(n) || n < 1 || n > 36500)
-  const num = new Intl.NumberFormat(i18n.locale)
-  const heading = {
-    title: <Trans>Closed conversations</Trans>,
-    text: <Trans>How long closed conversations, attachments and raw e-mails are kept. Only owners change this.</Trans>,
-  }
-  const kept = saved ? (
-    <Trans>Closed conversations are kept for {num.format(Number(saved))} days.</Trans>
-  ) : (
-    <Trans>Everything is kept.</Trans>
-  )
-  if (!isOwner)
-    return (
-      <Card {...heading}>
-        <p className="text-[13px]">{kept}</p>
-      </Card>
-    )
   return (
-    <SaveCard
-      {...heading}
-      note={kept}
-      changed={(deletes ? days : "") !== saved}
+    <LinkForm
+      title={t`Closed conversations`}
+      submit={<Trans>Save</Trans>}
+      busy={save.isPending}
       ready={!wrong}
-      saving={save.isPending}
       error={save.error}
-      onSave={() => save.mutate({ retention_days: deletes ? n : null })}
+      onSubmit={() =>
+        (deletes ? days : "") === saved
+          ? onClose()
+          : save.mutate({ retention_days: deletes ? n : null }, { onSuccess: onClose })
+      }
+      onClose={onClose}
     >
       <RadioList<"keep" | "delete">
         id="retention"
@@ -105,17 +105,75 @@ function Retention() {
           </p>
         </div>
       )}
-    </SaveCard>
+    </LinkForm>
   )
 }
 
-function Broadcasts({ b }: { b: WorkspaceBroadcasts }) {
-  const { t, i18n } = useLingui()
-  const { canManage, isOwner } = useSession()
+function BroadcastsDialog({ b, onClose }: { b: WorkspaceBroadcasts; onClose: () => void }) {
+  const { t } = useLingui()
+  const { isOwner } = useSession()
   const save = useSaveWorkspace()
   const [on, setOn] = useState(b.by_keys)
   const [signoff, setSignoff] = useState(b.require_signoff)
   const locked = b.require_signoff && !isOwner
+  return (
+    <LinkForm
+      title={t`Broadcast sending`}
+      submit={<Trans>Save</Trans>}
+      busy={save.isPending}
+      ready
+      error={save.error}
+      onSubmit={() =>
+        on === b.by_keys && signoff === b.require_signoff
+          ? onClose()
+          : save.mutate(
+              {
+                broadcasts_by_keys: on,
+                ...(signoff !== b.require_signoff && { broadcasts_require_signoff: signoff }),
+              },
+              { onSuccess: onClose }
+            )
+      }
+      onClose={onClose}
+    >
+      <CheckLine
+        id="broadcasts-by-keys"
+        title={<Trans>Keys and assistants may send broadcasts</Trans>}
+        hint={
+          <Trans>
+            When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write
+            drafts and send tests.
+          </Trans>
+        }
+        checked={on}
+        onChange={setOn}
+      />
+      <CheckLine
+        id="broadcasts-require-signoff"
+        title={<Trans>Broadcasts need a sign-off</Trans>}
+        hint={
+          locked ? (
+            <Trans>
+              Another owner or admin has to approve a broadcast before it is scheduled. Only an owner can turn this off
+              again.
+            </Trans>
+          ) : (
+            <Trans>
+              Another owner or admin has to approve a broadcast before it is scheduled. It needs at least two owners or
+              admins, and only an owner can turn it off again.
+            </Trans>
+          )
+        }
+        checked={signoff}
+        disabled={locked}
+        onChange={setSignoff}
+      />
+    </LinkForm>
+  )
+}
+
+function BroadcastRows({ b, onEdit }: { b: WorkspaceBroadcasts; onEdit?: () => void }) {
+  const { t, i18n } = useLingui()
   const num = new Intl.NumberFormat(i18n.locale)
   const state = {
     allowed: <Dot tone="good">{t`Can send`}</Dot>,
@@ -123,113 +181,55 @@ function Broadcasts({ b }: { b: WorkspaceBroadcasts }) {
     approval_requested: <Dot tone="warn">{t`Waiting for approval`}</Dot>,
     suspended: <Dot tone="late">{t`Suspended`}</Dot>,
   }[b.status]
-  const share = b.daily_limit ? Math.min(100, (b.sent_today / b.daily_limit) * 100) : 0
-  const heading = {
-    title: <Trans>Broadcast sending</Trans>,
-    text: <Trans>The server’s operator sets the status and the daily limit; a day starts at UTC midnight.</Trans>,
-  }
-  const figures = (
-    <KeyValues
-      rows={[
-        [
-          t`Status`,
-          <span key="s" className="flex flex-wrap items-center gap-2">
-            {state}
-            {b.status_at && (
-              <span className="text-muted-foreground">
-                <Trans>since {formatDate(b.status_at, i18n.locale)}</Trans>
-              </span>
-            )}
-          </span>,
-        ],
-        [
-          t`Today`,
-          <span key="d" className="flex flex-wrap items-center gap-3 tabular-nums">
-            {b.daily_limit === undefined ? (
-              <Trans>{num.format(b.sent_today)} recipients, no limit</Trans>
-            ) : (
-              <Trans>
-                {num.format(b.sent_today)} / {num.format(b.daily_limit)} recipients
-              </Trans>
-            )}
-            {b.daily_limit !== undefined && (
-              <span aria-hidden className="h-1.5 w-28 overflow-hidden rounded-full bg-muted">
-                <span className="block h-full bg-primary" style={{ width: `${share}%` }} />
-              </span>
-            )}
-          </span>,
-        ],
-      ]}
-    />
-  )
-  if (!canManage)
-    return (
-      <FactsCard {...heading}>
-        <StatusNotice />
-        {b.mode !== "off" && figures}
-      </FactsCard>
+  const today =
+    b.daily_limit === undefined ? (
+      <Trans>Sent today {num.format(b.sent_today)} · no daily limit</Trans>
+    ) : (
+      <Trans>
+        Sent today {num.format(b.sent_today)} · daily limit {num.format(b.daily_limit)}
+      </Trans>
     )
+  const keysLine = b.by_keys ? (
+    <Trans>Keys and assistants can send broadcasts.</Trans>
+  ) : (
+    <Trans>Keys and assistants cannot send broadcasts.</Trans>
+  )
   return (
-    <SaveCard
-      {...heading}
-      note={<Trans>Owners and admins change this setting.</Trans>}
-      changed={on !== b.by_keys || signoff !== b.require_signoff}
-      saving={save.isPending}
-      error={save.error}
-      onSave={() =>
-        save.mutate({
-          broadcasts_by_keys: on,
-          ...(signoff !== b.require_signoff && { broadcasts_require_signoff: signoff }),
-        })
+    <SettingRow
+      name={<Trans>Broadcast sending</Trans>}
+      value={
+        <span className="flex flex-wrap items-center gap-2">
+          {b.mode !== "off" && today}
+          {state}
+          {b.status_at && (
+            <span className="text-[13px] text-ink-quiet">
+              <Trans>since {formatDate(b.status_at, i18n.locale)}</Trans>
+            </span>
+          )}
+        </span>
       }
-    >
-      <StatusNotice />
-      {b.mode !== "off" && (
+      hint={
         <>
-          {figures}
-          <CheckLine
-            id="broadcasts-by-keys"
-            title={<Trans>Keys and assistants may send broadcasts</Trans>}
-            hint={
-              <Trans>
-                When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only
-                write drafts and send tests.
-              </Trans>
-            }
-            checked={on}
-            onChange={setOn}
-          />
-          <CheckLine
-            id="broadcasts-require-signoff"
-            title={<Trans>Broadcasts need a sign-off</Trans>}
-            hint={
-              locked ? (
-                <Trans>
-                  Another owner or admin has to approve a broadcast before it is scheduled. Only an owner can turn this
-                  off again.
-                </Trans>
-              ) : (
-                <Trans>
-                  Another owner or admin has to approve a broadcast before it is scheduled. It needs at least two owners
-                  or admins, and only an owner can turn it off again.
-                </Trans>
-              )
-            }
-            checked={signoff}
-            disabled={locked}
-            onChange={setSignoff}
-          />
+          {keysLine} {b.require_signoff && <Trans>Each broadcast needs a sign-off.</Trans>}{" "}
+          <Trans>The server’s operator sets the status and the daily limit; a day starts at UTC midnight.</Trans>
         </>
-      )}
-    </SaveCard>
+      }
+      action={
+        onEdit &&
+        b.mode !== "off" && (
+          <ChangeButton onClick={onEdit}>
+            <Trans>Change</Trans>
+          </ChangeButton>
+        )
+      }
+    />
   )
 }
 
-function DeleteWorkspace() {
+function DeleteDialog({ onClose }: { onClose: () => void }) {
   const qc = useQueryClient()
   const { replace } = useRouter()
-  const { isOwner, membership } = useSession()
-  const [open, setOpen] = useState(false)
+  const { membership } = useSession()
   const name = membership.workspace.name
   const remove = useMutation({
     mutationFn: () => unwrap(api.DELETE("/v1/workspace", { body: { name } })),
@@ -241,83 +241,134 @@ function DeleteWorkspace() {
     },
   })
   return (
+    <TypedConfirm
+      title={<Trans>Delete {name}?</Trans>}
+      description={
+        <Trans>
+          Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys
+          stop working immediately.
+        </Trans>
+      }
+      label={<Trans>Type the workspace name to confirm</Trans>}
+      expected={name}
+      confirm={<Trans>Delete this workspace</Trans>}
+      busy={remove.isPending}
+      error={remove.error}
+      onConfirm={() => remove.mutate()}
+      onClose={() => {
+        remove.reset()
+        onClose()
+      }}
+    />
+  )
+}
+
+export function WorkspaceRows({ w }: { w: Workspace }) {
+  const { t, i18n } = useLingui()
+  const now = useNow(60_000)
+  const { canManage, isOwner, membership } = useSession()
+  const [editing, setEditing] = useState<Editing>(null)
+  const day = useWeekday()
+  const close = () => setEditing(null)
+  const days = membership.workspace.retention_days
+  const change = (what: Editing) => (
+    <ChangeButton onClick={() => setEditing(what)}>
+      <Trans>Change</Trans>
+    </ChangeButton>
+  )
+  return (
     <>
-      <DangerCard
-        title={<Trans>Delete workspace</Trans>}
-        text={
-          <Trans>
-            Removes {name} with its products, channels, conversations, contacts, files, labels, webhooks and API keys
-            for everyone; widgets and addresses stop working at once. Members keep their accounts.
-          </Trans>
-        }
-        note={
-          isOwner ? (
-            <Trans>This cannot be undone. You type the workspace name to confirm.</Trans>
-          ) : (
-            <Trans>Only owners can delete the workspace.</Trans>
-          )
-        }
-        action={
-          isOwner && (
-            <Button variant="destructive" size="sm" onClick={() => setOpen(true)}>
-              <Trans>Delete workspace…</Trans>
-            </Button>
-          )
-        }
-      />
-      {open && (
-        <TypedConfirm
-          title={<Trans>Delete {name}?</Trans>}
-          description={
+      <SettingCard label={t`Workspace`}>
+        <SettingRow
+          name={<Trans>Name</Trans>}
+          value={<bdi>{w.name}</bdi>}
+          hint={
+            canManage ? (
+              <Trans>Members see it in the menu, invited people in the invite e-mail.</Trans>
+            ) : (
+              <Trans>Owners and admins change this.</Trans>
+            )
+          }
+          action={canManage && change("name")}
+        />
+        <SettingRow
+          name={<Trans>Logo</Trans>}
+          value={<LogoImage w={w} />}
+          hint={<Trans>PNG, JPEG or WebP, at most 2 MB; it is cropped to a square.</Trans>}
+          action={canManage && <LogoButtons w={w} />}
+        />
+        <SettingRow
+          name={<Trans>Closed conversations</Trans>}
+          value={
+            days ? (
+              <Trans>Delete after {new Intl.NumberFormat(i18n.locale).format(days)} days</Trans>
+            ) : (
+              <Trans>Keep everything</Trans>
+            )
+          }
+          hint={
+            days ? (
+              <Trans>A daily run deletes what nobody touched in that time, with attachments and raw e-mails.</Trans>
+            ) : isOwner ? (
+              <Trans>Conversations, attachments and raw e-mails stay until someone deletes them.</Trans>
+            ) : (
+              <Trans>Only owners change this.</Trans>
+            )
+          }
+          action={isOwner && change("retention")}
+        />
+        <SettingRow
+          name={<Trans>Report days</Trans>}
+          value={
             <Trans>
-              Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API
-              keys stop working immediately.
+              {w.timezone ? zoneLabel(w.timezone, new Date(now), i18n.locale) : t`Each member's own time zone`} · weeks
+              start on {day(w.week_start)}
             </Trans>
           }
-          label={<Trans>Type the workspace name to confirm</Trans>}
-          expected={name}
-          confirm={<Trans>Delete this workspace</Trans>}
-          busy={remove.isPending}
-          error={remove.error}
-          onConfirm={() => remove.mutate()}
-          onClose={() => {
-            remove.reset()
-            setOpen(false)
-          }}
+          hint={<Trans>Where a day and a week start and end in reports; every member sees the same figures.</Trans>}
+          action={canManage && change("reports")}
         />
-      )}
+        {w.broadcasts && (
+          <BroadcastRows b={w.broadcasts} onEdit={canManage ? () => setEditing("broadcasts") : undefined} />
+        )}
+      </SettingCard>
+      {w.broadcasts && w.broadcasts.status !== "allowed" && <StatusNotice />}
+      <SettingCard label={t`Danger zone`}>
+        <SettingRow
+          name={<Trans>Delete workspace</Trans>}
+          value={<Trans>{w.name} and everything in it is deleted.</Trans>}
+          hint={
+            isOwner ? (
+              <Trans>Only owners can do this. It cannot be undone.</Trans>
+            ) : (
+              <Trans>Only owners can delete the workspace.</Trans>
+            )
+          }
+          action={
+            isOwner && (
+              <ChangeButton onClick={() => setEditing("delete")}>
+                <Trans>Delete workspace…</Trans>
+              </ChangeButton>
+            )
+          }
+        />
+      </SettingCard>
+      {editing === "name" && <NameDialog w={w} onClose={close} />}
+      {editing === "retention" && <RetentionDialog onClose={close} />}
+      {editing === "reports" && <ReportsDialog w={w} onClose={close} />}
+      {editing === "broadcasts" && w.broadcasts && <BroadcastsDialog b={w.broadcasts} onClose={close} />}
+      {editing === "delete" && <DeleteDialog onClose={close} />}
     </>
   )
 }
 
 export function WorkspacePage() {
-  const { i18n } = useLingui()
   const { membership } = useSession()
   const workspace = useWorkspaceSettings()
   const name = membership.workspace.name
-  const days = membership.workspace.retention_days
   return (
-    <SettingsPage part="workspace" intro={<Trans>{name}’s settings for every member.</Trans>}>
-      <Lead>
-        {days ? (
-          <Trans>
-            Closed conversations are kept for <b>{new Intl.NumberFormat(i18n.locale).format(days)} days</b>.
-          </Trans>
-        ) : (
-          <Trans>Closed conversations are kept until someone deletes them.</Trans>
-        )}
-      </Lead>
-      <Loaded query={workspace}>
-        {(w) => (
-          <>
-            <NameCard key={`${w.name}`} w={w} />
-            <Retention key={days ?? 0} />
-            {w.broadcasts && <Broadcasts key={String(w.broadcasts.by_keys)} b={w.broadcasts} />}
-            <ReportsCard key={`${w.timezone}-${w.week_start}`} w={w} />
-          </>
-        )}
-      </Loaded>
-      <DeleteWorkspace />
+    <SettingsPage part="workspace" wide intro={<Trans>{name}’s settings for every member.</Trans>}>
+      <Loaded query={workspace}>{(w) => <WorkspaceRows w={w} />}</Loaded>
     </SettingsPage>
   )
 }

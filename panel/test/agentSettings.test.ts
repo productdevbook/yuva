@@ -17,7 +17,7 @@ const { LanguageCard, NameCard, UsageCard } = await import("@/features/settings/
 const { HoursCards } = await import("@/features/settings/products/HoursTab")
 const { AssignmentCard } = await import("@/features/settings/products/ProductMembers")
 const { SenderCards } = await import("@/features/settings/products/SenderTab")
-const workspaceCards = await import("@/features/settings/workspace/WorkspaceCards")
+const { WorkspaceRows } = await import("@/features/settings/workspace/WorkspacePage")
 
 const ws = "ws_1"
 const inbox = {
@@ -63,8 +63,7 @@ async function render(role: string) {
             Fragment,
             null,
             ...cards.map((card, i) => h(card as never, { key: i, draft } as never)),
-            h(workspaceCards.NameCard as never, { key: "name", w: workspace } as never),
-            h(workspaceCards.ReportsCard as never, { key: "reports", w: workspace } as never)
+            h(WorkspaceRows as never, { key: "workspace", w: workspace } as never)
           ) as never
         )
       )
@@ -78,7 +77,7 @@ async function render(role: string) {
 test("an owner edits the product and the workspace in fields", async () => {
   const html = await render("owner")
   assert.match(html, /id="inbox-name"/)
-  assert.match(html, /id="workspace-name"/)
+  assert.match(html, />Change</)
   assert.match(html, />Save</)
 })
 

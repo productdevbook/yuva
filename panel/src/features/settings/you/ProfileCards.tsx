@@ -1,13 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { UsersIcon } from "lucide-react"
 import { useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
-import { CardPreview, SaveCard } from "@/components/SettingsCard"
+import { SettingRow } from "@/components/SettingRow"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { ZoneInput } from "@/features/broadcasts/ZoneInput"
-import { FieldRow, TextField } from "@/features/settings/inputs"
+import { LinkField, LinkForm } from "@/features/linking/LinkForm"
+import { TextField } from "@/features/settings/inputs"
+import { useNow } from "@/hooks/use-now"
 import { initials } from "@/lib/format"
 import { useRemoveAvatar, useSetAvatar, useUpdateMe } from "@/lib/me"
 import { useSession } from "@/lib/session"
@@ -25,7 +26,7 @@ export function Photo({ name, url, size }: { name: string; url?: string; size?: 
   )
 }
 
-function AvatarField({ name }: { name: string }) {
+export function PhotoButtons() {
   const { t } = useLingui()
   const { me } = useSession()
   const input = useRef<HTMLInputElement>(null)
@@ -41,17 +42,12 @@ function AvatarField({ name }: { name: string }) {
     upload.mutate(file)
   }
   return (
-    <FieldRow
-      id="profile-photo"
-      label={<Trans>Photo</Trans>}
-      hint={<Trans>PNG, JPEG or WebP, at most 2 MB; it is cropped to a square. Without one, your initials show.</Trans>}
-    >
-      <div className="flex flex-wrap items-center gap-3">
-        <Photo name={name} url={url} size="lg" />
+    <div className="flex flex-col items-end gap-2">
+      <div className="flex items-center gap-2">
         <input
           ref={input}
-          id="profile-photo"
           type="file"
+          aria-label={t`Photo`}
           accept={IMAGE_TYPES.join(",")}
           className="sr-only"
           onChange={(e) => {
@@ -59,74 +55,59 @@ function AvatarField({ name }: { name: string }) {
             e.target.value = ""
           }}
         />
+        {url && (
+          <Button type="button" variant="ghost" size="sm" disabled={remove.isPending} onClick={() => remove.mutate()}>
+            <Trans>Remove</Trans>
+          </Button>
+        )}
         <Button
           type="button"
           variant="outline"
           size="sm"
-          className="max-sm:h-10"
           disabled={upload.isPending}
           onClick={() => input.current?.click()}
         >
-          {upload.isPending ? <Trans>Uploading…</Trans> : <Trans>Upload photo</Trans>}
+          {upload.isPending ? <Trans>Uploading…</Trans> : <Trans>Change</Trans>}
         </Button>
-        {url && (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="max-sm:h-10"
-            disabled={remove.isPending}
-            onClick={() => remove.mutate()}
-          >
-            <Trans>Remove</Trans>
-          </Button>
-        )}
       </div>
       {(wrong || upload.error || remove.error) && <ErrorAlert error={wrong ?? upload.error ?? remove.error} />}
-    </FieldRow>
+    </div>
   )
 }
 
-export function NameCard() {
+export function NameDialog({ onClose }: { onClose: () => void }) {
+  const { t } = useLingui()
   const { me } = useSession()
   const [name, setName] = useState(me.person.name)
   const save = useUpdateMe()
-  const shown = name.trim() || me.person.email
   return (
-    <SaveCard
-      title={<Trans>Name and photo</Trans>}
-      text={<Trans>Your team sees them; they are the same in all your workspaces. Customers see your name only.</Trans>}
-      note={<Trans>Names up to 200 characters. A new photo is saved as soon as you pick it.</Trans>}
-      changed={name.trim() !== me.person.name}
+    <LinkForm
+      title={t`Your name`}
+      submit={<Trans>Save</Trans>}
+      busy={save.isPending}
       ready={!!name.trim()}
-      saving={save.isPending}
       error={save.error}
-      onSave={() => save.mutate({ name: name.trim() })}
-      onCancel={() => setName(me.person.name)}
-      preview={
-        <CardPreview icon={<UsersIcon />} label={<Trans>How your team sees you</Trans>}>
-          <div className="flex w-fit items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm">
-            <Photo name={shown} url={me.person.avatar_url} size="sm" />
-            <span className="font-medium">{shown}</span>
-          </div>
-        </CardPreview>
+      onSubmit={() =>
+        name.trim() === me.person.name ? onClose() : save.mutate({ name: name.trim() }, { onSuccess: onClose })
       }
+      onClose={onClose}
     >
       <TextField
         id="profile-name"
         label={<Trans>Name</Trans>}
+        hint={<Trans>The same in all your workspaces; customers see it too.</Trans>}
         autoComplete="name"
+        autoFocus
         maxLength={200}
         value={name}
         onChange={setName}
       />
-      <AvatarField name={shown} />
-    </SaveCard>
+    </LinkForm>
   )
 }
 
-export function ZoneCard() {
-  const { i18n } = useLingui()
+export function ZoneDialog({ onClose }: { onClose: () => void }) {
+  const { t, i18n } = useLingui()
   const { me } = useSession()
   const now = me.person.time_zone
   const start = now || browserZone()
@@ -135,29 +116,50 @@ export function ZoneCard() {
   const [at] = useState(() => new Date())
   const label = zone ? zoneLabel(zone, at, i18n.locale) : ""
   return (
-    <SaveCard
-      title={<Trans>Time zone</Trans>}
-      text={<Trans>Your quiet hours follow this zone.</Trans>}
-      note={
-        now ? (
-          <Trans>Reports count in each report's own time zone, the same for everyone.</Trans>
+    <LinkForm
+      title={t`Time zone`}
+      submit={<Trans>Save</Trans>}
+      busy={save.isPending}
+      ready={!!zone}
+      error={save.error}
+      onSubmit={() => (zone === now ? onClose() : save.mutate({ time_zone: zone }, { onSuccess: onClose }))}
+      onClose={onClose}
+    >
+      <LinkField
+        id="profile-zone"
+        label={<Trans>Time zone</Trans>}
+        hint={
+          now ? (
+            <Trans>Your quiet hours follow this zone.</Trans>
+          ) : (
+            <Trans>Not set yet; this browser's zone is suggested ({label}).</Trans>
+          )
+        }
+      >
+        <ZoneInput id="profile-zone" value={zone} onChange={setZone} />
+      </LinkField>
+    </LinkForm>
+  )
+}
+
+export function ZoneRow({ action }: { action?: React.ReactNode }) {
+  const { t, i18n } = useLingui()
+  const { me } = useSession()
+  const now = useNow(60_000)
+  const zone = me.person.time_zone
+  const label = zoneLabel(zone || browserZone(), new Date(now), i18n.locale)
+  return (
+    <SettingRow
+      name={<Trans>Time zone</Trans>}
+      value={zone ? label : <span className="text-ink-quiet">{t`Not set`}</span>}
+      hint={
+        zone ? (
+          <Trans>Your quiet hours follow this zone.</Trans>
         ) : (
           <Trans>Not set yet; this browser's zone is suggested ({label}).</Trans>
         )
       }
-      changed={zone !== start}
-      suggested={!now}
-      ready={!!zone}
-      saving={save.isPending}
-      error={save.error}
-      onSave={() => save.mutate({ time_zone: zone })}
-      onCancel={() => setZone(start)}
-    >
-      <FieldRow id="profile-zone" label={<span className="sr-only">{<Trans>Time zone</Trans>}</span>}>
-        <div className="max-w-sm">
-          <ZoneInput id="profile-zone" value={zone} onChange={setZone} />
-        </div>
-      </FieldRow>
-    </SaveCard>
+      action={action}
+    />
   )
 }
