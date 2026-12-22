@@ -213,16 +213,35 @@ private func kind(
 
         _ = await client.handle(Data(frame.utf8))
 
-        for _ in 0..<200 where client.updates.settings == nil { try await Task.sleep(for: .milliseconds(10)) }
-        #expect(client.updates.settings?.prompt == false)
+        #expect(await until { client.updates.settings?.prompt == false })
         #expect(client.updates.settings?.ios?.latestVersion == "3.0")
     }
 
-    @Test func theSocketHandshakeCarriesTheTokenAndTheLanguage() {
-        let request = YuvaClient.handshake(URL(string: "wss://yuva.test/client/v1/realtime")!, token: "t1")
+    @Test func theSocketHandshakeCarriesTheTokenAndTheLanguage() async throws {
+        let client = makeClient(FakeServer(), store: MemoryStore())
+        let request = await client.realtimeRequest(token: "t1")
+        let components = try #require(request.url.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false) })
 
         #expect(request.value(forHTTPHeaderField: "Sec-WebSocket-Protocol") == "yuva, yuva.token.t1")
         #expect(request.value(forHTTPHeaderField: "Accept-Language") == Locale.preferredLanguages.first)
+        #expect(components.scheme == "wss")
+        #expect(components.path == "/client/v1/realtime")
+        #expect(components.queryItems == [URLQueryItem(name: "locale", value: Locale.preferredLanguages.first)])
+    }
+
+    @Test func aLanguageTheServerWouldRefuseIsLeftOutOfTheSocket() {
+        for tag in ["tr", "en-US", "zh-Hans-CN", "en-US-u-hc-h12"] { #expect(YuvaClient.realtimeLocale(tag) == tag) }
+        for tag in [nil, "", "en_US", "english", "en-US@calendar=x", "en-" + String(repeating: "abcdefgh-", count: 4) + "ab"] {
+            #expect(YuvaClient.realtimeLocale(tag) == nil)
+        }
+    }
+
+    @Test func theGreetingIsReadInTheAppsLanguage() async throws {
+        let server = FakeServer()
+        server.greetings = { $0 == Locale.preferredLanguages.first ? "Hi there" : nil }
+        let session = try await makeClient(server, store: MemoryStore()).start()
+        #expect(session.inbox.branding.greeting == "Hi there")
+        #expect(server.requests.allSatisfy { $0.language == Locale.preferredLanguages.first })
     }
 
     private func offer(_ version: String) -> YuvaUpdateState { .available(update(version)) }

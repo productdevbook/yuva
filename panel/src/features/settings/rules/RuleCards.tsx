@@ -9,11 +9,12 @@ import { fromRule, idleValid, isComplete, sanitize, toBody, type Draft } from "@
 import { isPersonal } from "@/features/settings/rules/mail"
 import { canTry, TryPast } from "@/features/settings/rules/TryPast"
 import { ActionFields, ConditionFields, WhenFields } from "@/features/settings/rules/RuleParts"
-import { apiError, useRuleError } from "@/features/settings/rules/ruleError"
-import { api, unwrap, type AutomationRule, type AutomationRuleUpdate } from "@/lib/api"
+import { api, ApiError, unwrap, type AutomationRule, type AutomationRuleUpdate } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
+
+export const apiError = (e: unknown) => (e instanceof ApiError && e.status === 400 && e.detail) || e
 
 export function useDraft(rule: AutomationRule | null) {
   const inboxes = useInboxes().data ?? []
@@ -121,7 +122,6 @@ export function WhenCard({ rule }: { rule: AutomationRule }) {
 export function ConditionsCard({ rule }: { rule: AutomationRule }) {
   const d = useDraft(rule)
   const patch = usePatch(rule)
-  const { issue, error, clear } = useRuleError(patch)
   const body = toBody(d.draft)
   const changed = !same(body.conditions, toBody(fromRule(rule)).conditions)
   return (
@@ -132,11 +132,8 @@ export function ConditionsCard({ rule }: { rule: AutomationRule }) {
       changed={changed}
       ready={isComplete(d.draft, isPersonal(d.inbox))}
       saving={patch.isPending}
-      error={error}
-      onCancel={() => {
-        clear()
-        d.reset()
-      }}
+      error={apiError(patch.error)}
+      onCancel={d.reset}
       onSave={() => patch.mutate({ conditions: body.conditions })}
       preview={
         canTry(d.draft.trigger, d.draft.inboxId) && (
@@ -144,14 +141,7 @@ export function ConditionsCard({ rule }: { rule: AutomationRule }) {
         )
       }
     >
-      <ConditionFields
-        {...d}
-        issue={issue}
-        set={(p) => {
-          clear()
-          d.set(p)
-        }}
-      />
+      <ConditionFields {...d} />
     </SaveCard>
   )
 }

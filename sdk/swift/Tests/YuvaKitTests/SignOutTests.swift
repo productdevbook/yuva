@@ -23,6 +23,7 @@ struct Recorded: Sendable {
     var language: String?
     var raw = ""
     var query: [String: String] = [:]
+    var idempotencyKey: String?
 
     func field(_ name: String) -> String {
         if let value = body[name] { return value }
@@ -40,6 +41,7 @@ final class FakeServer: @unchecked Sendable {
     private var offline = false
     private var identifiedTokens: Set<String> = []
     var inboxExtra = ""
+    var greetings: (String?) -> String? = { _ in nil }
     var contactExtra = ""
     var failPush = false
     var emailReply = (404, "")
@@ -58,9 +60,23 @@ final class FakeServer: @unchecked Sendable {
     func stopRefusing() { lock.withLock { refusals = [] } }
 
     var requests: [Recorded] { lock.withLock { log } }
+    var unreadReply = (404, 0)
+    private var unreadLog: [Recorded] = []
+    var unreadCalls: [Recorded] { lock.withLock { unreadLog } }
+    var unreadDelay: TimeInterval = 0
+    var refusedTokens: Set<String> = []
+    var readReceipts = false
+
+    func setUnread(_ count: Int, status: Int = 200) { lock.withLock { unreadReply = (status, count) } }
 
     func replyHelp(_ call: String, _ status: Int = 200, _ body: String = "") {
         lock.withLock { helpReplies[call] = (status, body) }
+    }
+
+    private var replies: [String: (Int, String)] = [:]
+
+    func reply(_ call: String, _ status: Int = 200, _ body: String = "") {
+        lock.withLock { replies[call] = (status, body) }
     }
 
     func setOffline(_ value: Bool) { lock.withLock { offline = value } }
@@ -111,9 +127,14 @@ final class FakeServer: @unchecked Sendable {
     }
 
     func respond(_ request: Recorded) throws -> (Int, Data) {
-        try lock.withLock {
+        if request.path == "/client/v1/unread" { return try countUnread(request) }
+        return try lock.withLock {
             log.append(request)
             if offline { throw URLError(.notConnectedToInternet) }
+            if let reply = replies[request.method + " " + request.path] { return (reply.0, Data(reply.1.utf8)) }
+            if readReceipts, request.path.hasSuffix("/read") {
+                return (200, Data(#"{"conversation_id":"c1","read_at":"2026-01-01T00:00:00Z","unread":false}"#.utf8))
+            }
             if request.path.hasPrefix("/client/v1/conversations") {
                 if request.method == "POST" { return receive(request) }
                 if request.method == "GET", acceptsMessages { return read(request.path) }
@@ -131,6 +152,8 @@ final class FakeServer: @unchecked Sendable {
                 let identified = request.body["identity_token"] != nil
                 if identified { identifiedTokens.insert("t\(issued)") }
                 return (201, Data(session(token: "t\(issued)", identified: identified).utf8))
+            case ("GET", "/client/v1/session") where refusedTokens.contains(request.bearer ?? ""):
+                return (401, Data())
             case ("GET", "/client/v1/session"):
                 return (200, Data(session(token: nil, identified: false).utf8))
             case ("GET", "/client/v1/channels/pk"):
@@ -163,6 +186,16 @@ final class FakeServer: @unchecked Sendable {
         }
     }
 
+    private func countUnread(_ request: Recorded) throws -> (Int, Data) {
+        let reply = try lock.withLock {
+            unreadLog.append(request)
+            if offline { throw URLError(.notConnectedToInternet) }
+            return refusedTokens.contains(request.bearer ?? "") ? (401, 0) : unreadReply
+        }
+        Thread.sleep(forTimeInterval: unreadDelay)
+        return (reply.0, Data(#"{"conversations":\#(reply.1)}"#.utf8))
+    }
+
     private static let subscriptions = """
         {"items":[\
         {"list":{"id":"news","name":"News","description":"Monthly","double_opt_in":false},"state":"subscribed"},\
@@ -178,9 +211,11 @@ final class FakeServer: @unchecked Sendable {
             """
     }
 
+    private var greeting: String { greetings(log.last?.language).map { #""greeting":"\#($0)""# } ?? "" }
+
     private var inbox: String {
         """
-        {"id":"i1","name":"Acme","branding":{},"default_locale":"en","timezone":"UTC",\
+        {"id":"i1","name":"Acme","branding":{\(greeting)},"default_locale":"en","timezone":"UTC",\
         "mode":"live","open_now":true,"feedback_categories":[]\(inboxExtra)}
         """
     }
@@ -214,7 +249,8 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
             method: request.httpMethod ?? "GET", path: url.path,
             bearer: request.value(forHTTPHeaderField: "Authorization")?.replacingOccurrences(of: "Bearer ", with: ""),
             body: Self.fields(body), language: request.value(forHTTPHeaderField: "Accept-Language"),
-            raw: String(decoding: body, as: UTF8.self), query: Self.query(url))
+            raw: String(decoding: body, as: UTF8.self), query: Self.query(url),
+            idempotencyKey: request.value(forHTTPHeaderField: "Idempotency-Key"))
         do {
             let headers = server.headers(recorded)
             let (status, data) = try server.respond(recorded)
@@ -263,19 +299,23 @@ let identityToken: String = {
 func makeClient(
     _ server: FakeServer, store: MemoryStore, identity: (@Sendable () async throws -> String?)? = nil,
     maxAttachmentSize: Int = YuvaConfiguration.defaultMaxAttachmentSize,
-    root: URL = .temporaryDirectory.appending(path: "yuva-tests-" + UUID().uuidString)
+    root: URL = .temporaryDirectory.appending(path: "yuva-tests-" + UUID().uuidString), isForeground: Bool = false
 ) -> YuvaClient {
     let configuration = YuvaConfiguration(
         serverURL: URL(string: "https://yuva.test")!, channelKey: "pk", identityToken: identity,
         maxAttachmentSize: maxAttachmentSize)
     return YuvaClient(
         configuration: configuration, urlSession: StubProtocol.session(for: server), store: store, appId: "dev.test",
-        outbox: OutboxStore(channelKey: "pk", root: root))
+        outbox: OutboxStore(channelKey: "pk", root: root), foreground: ForegroundObserver(center: NotificationCenter()),
+        isForeground: isForeground,
+        whatsNewMark: WhatsNewMark(channelKey: "pk", suite: "yuva-tests." + root.lastPathComponent))
 }
 
 private func savedSession(_ token: String) -> StoredSession {
     StoredSession(token: token, expiresAt: Date().addingTimeInterval(3600), subject: "u1")
 }
+
+private final class Asked: @unchecked Sendable { var value = false }
 
 @Suite struct SignOutTests {
     @Test func revokesTheStoredTokenWhenItWasNeverLoaded() async {
@@ -317,13 +357,15 @@ private func savedSession(_ token: String) -> StoredSession {
     @Test func aStartRacingSignOutLeavesNoIdentifiedSession() async throws {
         let server = FakeServer()
         let store = MemoryStore()
+        let asked = Asked()
         let client = makeClient(server, store: store) {
+            asked.value = true
             try await Task.sleep(for: .milliseconds(200))
             return identityToken
         }
 
         let starting = Task { try? await client.start() }
-        try await Task.sleep(for: .milliseconds(50))
+        #expect(await until { asked.value })
         await client.signOut()
         _ = await starting.value
 

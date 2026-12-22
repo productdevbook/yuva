@@ -143,11 +143,13 @@ public struct YuvaInbox: Codable, Sendable {
     public let mode: YuvaInboxMode
     public let openNow: Bool
     public let expectedReplyMinutes: Int?
-    public let presence: YuvaPresence?
+    public internal(set) var presence: YuvaPresence?
     public let status: YuvaInboxStatus?
     public let attachments: YuvaAttachmentLimits?
     public let appUpdate: YuvaAppUpdate?
     public let help: YuvaInboxHelp?
+    public let whatsNew: YuvaInboxWhatsNew?
+    public let roadmap: YuvaInboxRoadmap?
     private let feedbackCategoryNames: [String]?
     private let feedbackCategoryItemList: [YuvaFeedbackCategoryItem]?
     private let askForRatingValue: Bool?
@@ -169,7 +171,7 @@ public struct YuvaInbox: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case id, name, branding, defaultLocale, timezone, mode, openNow, expectedReplyMinutes, presence, status, attachments
-        case appUpdate, help, chat
+        case appUpdate, help, whatsNew, roadmap, chat
         case feedbackCategoryNames = "feedbackCategories"
         case feedbackCategoryItemList = "feedbackCategoryItems"
         case askForRatingValue = "askForRating"

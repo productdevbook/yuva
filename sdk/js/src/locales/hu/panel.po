@@ -54,7 +54,6 @@ msgstr "Fájlok csatolása"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
-#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Melléklet"
 
@@ -119,10 +118,6 @@ msgstr "A beszélgetés lezárva"
 msgid "Could not load this. Try again."
 msgstr "Nem sikerült betölteni. Próbálja újra."
 
-#: src/panel/details.ts
-msgid "Could not save your details. Try again."
-msgstr "Nem sikerült elmenteni az adatait. Próbálja újra."
-
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "Nem sikerült elmenteni az e-mail-címét. Próbálja újra."
@@ -136,7 +131,6 @@ msgid "Degraded performance"
 msgstr "Csökkent teljesítmény"
 
 #: src/panel/chat.ts
-#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Elvetés"
 
@@ -145,26 +139,16 @@ msgid "Drop files to attach"
 msgstr "Engedje el a fájlokat a csatoláshoz"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "E-mail-cím"
-
-#: src/panel/details.ts
-msgid "E-mail address (optional)"
-msgstr "E-mail-cím (nem kötelező)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "Adjon meg egy érvényes e-mail-címet."
-
-#: src/panel/details.ts
-msgid "Enter your name."
-msgstr "Adja meg a nevét."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -239,16 +223,8 @@ msgid "More from the team"
 msgstr "Továbbiak a csapattól"
 
 #: src/panel/chat.ts
-msgid "Mute reply sound"
-msgstr "Válaszok hangjának némítása"
-
-#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Új beszélgetés"
-
-#: src/panel/replies.ts
-msgid "New reply"
-msgstr "Új válasz"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -304,7 +280,6 @@ msgid "Roadmap"
 msgstr "Útiterv"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Save"
 msgstr "Mentés"
 
@@ -353,7 +328,6 @@ msgid "Sign in to chat with us."
 msgstr "Jelentkezzen be, hogy csevegjen velünk."
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Skip"
 msgstr "Kihagyás"
 
@@ -415,7 +389,6 @@ msgid "to send"
 msgstr "a küldéshez"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Túl sok próbálkozás. Várjon egy pillanatot, és próbálja újra."
 
@@ -487,14 +460,6 @@ msgstr "Ön:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
-
-#: src/panel/details.ts
-msgid "Your name"
-msgstr "Az Ön neve"
-
-#: src/panel/details.ts
-msgid "Your name (optional)"
-msgstr "Az Ön neve (nem kötelező)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

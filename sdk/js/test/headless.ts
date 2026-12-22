@@ -28,10 +28,6 @@ async function fetcher(url: string, init: RequestInit): Promise<Response> {
     expireNext = false
     return json(401, { code: "unauthorized" })
   }
-  if (path === "/client/v1/contact" && method === "PUT") {
-    const { name = "", email } = JSON.parse(body) as { name?: string; email?: string }
-    return json(200, { id: "c1", name, typed_email: email, identified: false })
-  }
   if (path.endsWith("/messages") && method === "POST") {
     const sent = headers["content-type"]?.startsWith("application/json")
       ? (JSON.parse(body) as { body: string; client_id: string })
@@ -57,7 +53,6 @@ await client.sendMessage("c9", { body: "Again", client_id: "client-2" })
 const file = new File(["png bytes"], "shot.png", { type: "image/png" })
 await client.sendMessage("c9", { body: "With a file", files: [file], client_id: "client-3" }).catch(() => undefined)
 await client.sendMessage("c9", { body: "With a file", files: [file], client_id: "client-3" }).catch(() => undefined)
-const contact = await client.updateContact({ name: "Ada", email: "ada@example.com" })
 
 console.log(
   JSON.stringify({
@@ -65,7 +60,6 @@ console.log(
     visitor: session.visitor_id,
     stored: client.stored(),
     first,
-    contact,
     sessions,
     token: client.token,
     requests,

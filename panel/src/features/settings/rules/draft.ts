@@ -2,7 +2,6 @@ import { isPersonal } from "@/features/settings/rules/mail"
 import {
   ACTION_TYPES,
   CONDITION_FIELDS,
-  CONTACT_TAG_ACTIONS,
   EXCLUSIVE,
   MAIL_ACTIONS,
   MAIL_FIELDS,
@@ -106,7 +105,7 @@ function conditionComplete(c: CondDraft, mail = false) {
     const n = c.value.trim().length
     if (n < MIN_MAIL_TEXT || n > MAX_MAIL_TEXT) return false
   }
-  if (c.field === "contact_email" || (mail && c.field === "subject")) {
+  if (mail && c.field === "subject") {
     const n = c.value.trim().length
     if (n < MIN_MAIL_TEXT || n > MAX_MAIL_TEXT) return false
   }
@@ -165,9 +164,7 @@ export function isComplete(d: Draft, personal = false) {
 }
 
 export function conditionFields(trigger: AutomationTrigger): AutomationConditionField[] {
-  return CONDITION_FIELDS.filter((f) =>
-    trigger === "mail_received" ? f !== "contact_email" : !MAIL_FIELDS.includes(f)
-  )
+  return CONDITION_FIELDS.filter((f) => trigger === "mail_received" || !MAIL_FIELDS.includes(f))
 }
 
 export function actionTypes(trigger: AutomationTrigger, personal: boolean): AutomationActionType[] {
@@ -186,7 +183,7 @@ export function sanitize(d: Draft, inbox: Inbox | undefined): Draft {
       ? "conversation_created"
       : d.trigger
   const fields = conditionFields(trigger)
-  const types = [...actionTypes(trigger, personal), ...(personal ? [] : CONTACT_TAG_ACTIONS)]
+  const types = actionTypes(trigger, personal)
   const conditions = d.conditions.filter((c) => fields.includes(c.field))
   const actions = d.actions.filter((a) => types.includes(a.type))
   if (trigger === d.trigger && conditions.length === d.conditions.length && actions.length === d.actions.length)
@@ -224,7 +221,6 @@ function action({ id: _id, ...a }: ActionDraft): AutomationAction {
   if (a.type === "send_webhook") out.webhook_id = a.webhook_id
   if (a.type === "star" && (a.member_ids ?? []).length > 0) out.member_ids = a.member_ids
   if (a.type === "forward_to_member") out.member_id = a.member_id
-  if (CONTACT_TAG_ACTIONS.includes(a.type)) out.tag_ids = a.tag_ids
   return out
 }
 

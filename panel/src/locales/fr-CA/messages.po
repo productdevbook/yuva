@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} attend une réponse"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} a donné une mauvaise note à une conversation"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} a écrit dans une conversation que vous suivez"
 
@@ -699,10 +695,6 @@ msgstr "La conversation de {contact} est de retour de report"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "La conversation de {contact} vous a été attribuée"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "La conversation de {contact} a été attribuée à votre équipe"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1313,10 +1305,6 @@ msgid "{name} copied"
 msgstr "{name} copié"
 
 #: src/features/settings/products/HoursTab.tsx
-msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
-msgstr "{name} compte comme ouvert sauf pendant ses jours de fermeture ; la fenêtre de clavardage indique alors que vous êtes absent et l’attribution automatique attend."
-
-#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} ne compte comme ouvert que pendant les heures ci-dessous ({zone}) ; en dehors, la fenêtre de clavardage indique que vous êtes absent et l’attribution automatique attend."
 
@@ -1885,10 +1873,6 @@ msgstr "{who} vous demande d’approuver cet envoi. L’approbation le programme
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} vous a attribué la conversation de {contact}"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} a attribué la conversation de {contact} à votre équipe"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} a fermé « {title} »"
@@ -2223,17 +2207,9 @@ msgstr "Une conversation compte pour l’équipe à laquelle elle est confiée e
 msgid "A conversation is assigned to me"
 msgstr "Une conversation m’est assignée"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Une conversation est assignée à mon équipe"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Une conversation est inactive"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Une conversation reçoit une mauvaise note"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -2550,10 +2526,6 @@ msgstr "Une partie de votre produit dont dépendent les clients."
 msgid "a passkey"
 msgstr "une clé d’accès"
 
-#: src/features/settings/rules/text.ts
-msgid "A people tag was deleted"
-msgstr "Une étiquette de personnes a été supprimée"
-
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Un pourcentage à côté de chaque composant."
@@ -2653,10 +2625,6 @@ msgstr "Une ligne dont l’adresse appartient à une personne déjà connue est 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Une règle l’envoie, mais une clé d’API ou un agent a enregistré son texte en dernier ; il est retenu jusqu’à ce qu’un propriétaire ou un admin l’enregistre."
-
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
-msgstr "Une règle utilise un envoi précédent qui a été supprimé ou s’est terminé il y a plus de 400 jours, ou une étiquette de personnes qui a été supprimée."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2807,10 +2775,6 @@ msgstr "Un espace de travail compte au plus 100 politiques SLA. Supprimez-en une
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Un espace de travail regroupe votre équipe, vos boîtes et vos conversations. Vous en êtes le propriétaire et pourrez inviter d’autres personnes plus tard."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "A ZIP file with everything you hold about this person."
-msgstr "Un fichier ZIP contenant tout ce que vous conservez sur cette personne."
-
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2911,15 +2875,10 @@ msgstr "Activité"
 msgid "Activity in a conversation I follow"
 msgstr "Activité dans une conversation que je suis"
 
-#: src/features/broadcasts/reviewText.ts
-msgid "Activity rules"
-msgstr "Règles d’activité"
-
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Ajouter"
@@ -3051,10 +3010,6 @@ msgstr "Ajoutez un attribut identique pour tout le monde dans le fichier, comme 
 msgid "Add an e-mail address"
 msgstr "Ajouter une adresse courriel"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Add an e-mail channel so replies can reach this address."
-msgstr "Ajoutez un canal courriel pour que les réponses puissent arriver à cette adresse."
-
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3086,10 +3041,6 @@ msgstr "Ajouter un canal"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Ajouter le clavardage à votre site web"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Add closed days"
-msgstr "Ajouter des jours de fermeture"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3171,11 +3122,6 @@ msgstr "Ajouter un participant"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
-
-#: src/features/conversation/messages/RuleText.tsx
-#: src/features/settings/rules/text.ts
-msgid "Add people tags"
-msgstr "Ajouter des étiquettes à la personne"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3413,10 +3359,6 @@ msgstr "Après une nouvelle adresse de redirection, les courriels envoyés à l�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Après la fusion"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "After the first message"
-msgstr "Après le premier message"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4087,10 +4029,6 @@ msgstr "Une autre page d’état utilise déjà cette adresse."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Une autre page d'état a déjà vérifié ce domaine. Une seule page peut détenir un nom."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Une autre équipe"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Une autre adresse d’équipe"
@@ -4317,10 +4255,6 @@ msgstr "Appliqués à la conversation quand un message est envoyé avec la macro
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "S’applique selon votre choix ; conservé uniquement dans ce navigateur."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "Applies at once; earlier conversations stay as they are."
-msgstr "S’applique aussitôt; les conversations antérieures restent telles quelles."
-
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "S’applique dans tous vos espaces de travail et sur tous vos appareils, ainsi qu’aux courriels de connexion et de notification."
@@ -4475,7 +4409,7 @@ msgstr "Demander une note après la fermeture"
 msgid "Ask for a sign-off"
 msgstr "Demander une validation"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Demander une adresse courriel hors ligne"
 
@@ -4487,14 +4421,6 @@ msgstr "Demander une approbation"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Demander des modifications"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for e-mail"
-msgstr "Demander le courriel"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for name"
-msgstr "Demander le nom"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4639,10 +4565,6 @@ msgstr "Attribuée à vous"
 msgid "Assigned to you automatically"
 msgstr "Attribuée à vous automatiquement"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Attribuée à votre équipe"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4718,10 +4640,6 @@ msgstr "10 adresses au maximum ; vous en avez {count} actuellement."
 msgid "At most 100 characters."
 msgstr "100 caractères au maximum."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
-msgstr "100 jours ou périodes de fermeture au maximum. Les jours fériés ne sont pas ajoutés automatiquement."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "20 catégories au maximum ; les avis d’une catégorie supprimée passent dans Autre à l’enregistrement."
@@ -4734,17 +4652,9 @@ msgstr "20 conditions au maximum."
 msgid "At most 200 characters."
 msgstr "200 caractères au maximum."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 31 days when they repeat every year."
-msgstr "31 jours au maximum s’ils se répètent chaque année."
-
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "320 caractères au maximum ; une adresse qu’un autre canal reçoit ne peut pas être choisie."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 366 days at once."
-msgstr "366 jours au maximum à la fois."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4755,10 +4665,6 @@ msgstr "50 champs au maximum. Les valeurs d’un champ supprimé sont effacées 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "50 champs au maximum. Les contacts conservent les valeurs d’un champ supprimé comme attributs simples."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "At most 50 members; one without access to the inbox is passed over."
-msgstr "50 membres au maximum ; un membre sans accès à la boîte est ignoré."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4913,7 +4819,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Retour"
 
-#: src/components/ReturnedMark.tsx
+#: src/features/notifications/FeedRows.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Retour de report"
@@ -4957,7 +4863,6 @@ msgstr "Mauvais"
 msgid "Bad only"
 msgstr "Mauvaises seulement"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Mauvaises notes"
@@ -4993,10 +4898,6 @@ msgstr "avant {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Avant qu’un objectif n’expire, un avertissement part ; s’il est dépassé, une alerte part : au membre attribué, ou à son équipe si personne n’est attribué."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Before the first message"
-msgstr "Avant le premier message"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5112,7 +5013,6 @@ msgstr "Image du bot"
 msgid "Both"
 msgstr "Les deux"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Les deux jours comptent en entier, dans le fuseau horaire {zoneName}."
@@ -5793,7 +5693,6 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Vérifiez que l’adresse de transfert est exactement celle ci-dessus."
 
 #: src/components/SettingsCard.tsx
-#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Vérifiez les champs ci-dessus."
 
@@ -6027,7 +5926,6 @@ msgstr "Les horloges changent le {date} ; les heures restent {start}–{end} en 
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6076,10 +5974,6 @@ msgstr "Fermer la fenêtre"
 msgid "Closed"
 msgstr "Fermée"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
-msgstr "Fermé toute la journée quelles que soient les heures de bureau, par exemple les jours fériés ; les objectifs de temps de réponse attendent."
-
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Fermée avant une réponse"
@@ -6101,10 +5995,6 @@ msgstr "Les conversations fermées sont conservées <0>{0} jours</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Les conversations fermées sont conservées jusqu’à ce que quelqu’un les supprime."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed days"
-msgstr "Jours de fermeture"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -6466,10 +6356,6 @@ msgstr "Contact"
 #: src/features/settings/rules/text.ts
 msgid "Contact attribute"
 msgstr "Attribut du contact"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Courriel du contact"
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
@@ -6932,14 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "A créé un export d'analytique"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "A créé un export des données d'un contact"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of conversations"
-msgstr "A créé un export de conversations"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Créé par"
@@ -6955,10 +6833,6 @@ msgstr "A créé la clé d'API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "A créé la règle d'automatisation {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "A créé le tag de contact {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7180,7 +7054,6 @@ msgstr "Délégués"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7197,7 +7070,6 @@ msgstr "Délégués"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7219,7 +7091,6 @@ msgstr "Supprimer {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7497,7 +7368,6 @@ msgstr "Supprimer vos boîtes personnelles dans {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7521,10 +7391,6 @@ msgstr "Une conversation a été supprimée définitivement"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted a DKIM key"
 msgstr "A supprimé une clé DKIM"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted an export of conversations"
-msgstr "A supprimé un export de conversations"
 
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
@@ -7581,10 +7447,6 @@ msgstr "Équipe supprimée"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
 msgstr "A supprimé la règle d'automatisation {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "A supprimé le tag de contact {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
@@ -7722,10 +7584,6 @@ msgstr "Direct"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "ID de l’annuaire (tenant), facultatif"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "A désactivé le webhook vers {host} : {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7940,10 +7798,6 @@ msgstr "Hors service"
 msgid "Down since {since}"
 msgstr "Hors service depuis {since}"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Download"
-msgstr "Télécharger"
-
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -7967,14 +7821,6 @@ msgstr "Télécharger l’courriel d’origine (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Télécharger les lignes exclues"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "A téléchargé un export des données d'un contact"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of conversations"
-msgstr "A téléchargé un export de conversations"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8260,10 +8106,6 @@ msgstr "Chaque ligne affiche un aperçu du message"
 msgid "Each sender gets the message once per absence."
 msgstr "Chaque expéditeur reçoit le message une seule fois par absence."
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Each visitor can mute the sound."
-msgstr "Chaque visiteur peut couper le son."
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Chacune avec tous ses messages et notes"
@@ -8306,7 +8148,6 @@ msgstr "Fil précédent"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8323,7 +8164,6 @@ msgstr "Modifier {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Modifier {name}"
 
@@ -8674,10 +8514,6 @@ msgstr "Toutes les étapes ont réussi."
 msgid "Every type"
 msgstr "Tous les types"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Every year"
-msgstr "Chaque année"
-
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8793,15 +8629,10 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Expiré {ends}"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Expires {expires}"
-msgstr "Expire le {expires}"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Expiration"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Exporter"
@@ -8814,15 +8645,6 @@ msgstr "Exporter toutes les correspondances (CSV)"
 msgid "Export all matching"
 msgstr "Exporter toutes les correspondances"
 
-#: src/features/settings/connections/apiText.ts
-msgid "Export conversations with their messages"
-msgstr "Exporter des conversations avec leurs messages"
-
-#: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export data"
-msgstr "Exporter les données"
-
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8831,10 +8653,6 @@ msgstr "Fichier d’export"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Exportez une fois en fichier .zip. Google vous envoie un lien par courriel quand il est prêt ; pour une grande boîte, cela peut prendre un jour ou plus."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export without attachments"
-msgstr "Exporter sans pièces jointes"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8853,7 +8671,6 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -9103,7 +8920,6 @@ msgstr "Les alertes déclenchées font tomber la sonde, les alertes résolues la
 msgid "First {shown} shown"
 msgstr "Les {shown} premiers affichés"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Premier jour"
@@ -9215,15 +9031,6 @@ msgstr "Dossiers non choisis ou jamais lus"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr "Dossiers de fichiers .eml, un Maildir ou l’export de Proton Mail : mettez le dossier dans un .zip et importez-le. Ses dossiers deviennent des étiquettes."
 
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Follow"
-msgstr "Suivre"
-
-#: src/features/settings/you/FollowCard.tsx
-msgid "Follow conversations automatically"
-msgstr "Suivre les conversations automatiquement"
-
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Suivre les redirections"
@@ -9236,19 +9043,10 @@ msgstr "Suivre l’apparence du système"
 msgid "Followed conversations"
 msgstr "Conversations suivies"
 
-#: src/features/conversation/details/Followers.tsx
-msgid "Followers"
-msgstr "Abonnés"
-
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 msgid "Following"
 msgstr "Suivies"
-
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Following"
-msgstr "Suivie"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Footer"
@@ -9304,10 +9102,6 @@ msgstr "Pour une très grande boîte, ou une boîte à laquelle Yuva ne peut pas
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Pour les conversations qui me sont assignées, ou à mon équipe si personne n'est assigné."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Pour les conversations qui me sont attribuées, ou celles où j’ai répondu en dernier et où personne n’est assigné."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -9720,7 +9514,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Accueil"
@@ -9938,7 +9732,7 @@ msgstr "Utile"
 msgid "Hi! Ask us anything."
 msgstr "Bonjour! Posez-nous vos questions."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Hi! How can we help?"
 msgstr "Bonjour! Comment pouvons-nous vous aider?"
 
@@ -10178,10 +9972,6 @@ msgstr "Comment ils sont partis"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Comment envoyer le courrier"
-
-#: src/features/settings/products/ChatSettings.tsx
-msgid "How visitors notice a reply while the chat window is closed."
-msgstr "Comment les visiteurs remarquent une réponse quand la fenêtre de clavardage est fermée."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10675,14 +10465,9 @@ msgstr "Les boîtes de réception coupent les objets de plus de 80 caractères."
 msgid "Incident"
 msgstr "Incident"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Inclure les pièces jointes"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Include internal notes"
-msgstr "Inclure les notes internes"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -10797,21 +10582,9 @@ msgstr "Adresse IP"
 msgid "is"
 msgstr "est"
 
-#: src/features/broadcasts/audience.ts
-msgid "is after"
-msgstr "est après le"
-
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "est l'un de"
-
-#: src/features/broadcasts/audience.ts
-msgid "is before"
-msgstr "est avant le"
-
-#: src/features/broadcasts/audience.ts
-msgid "is in the last … days"
-msgstr "est dans les … derniers jours"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10829,10 +10602,6 @@ msgstr "n'est aucun de"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "n’est pas"
-
-#: src/features/broadcasts/audience.ts
-msgid "is not in the last … days"
-msgstr "n’est pas dans les … derniers jours"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -11113,10 +10882,6 @@ msgstr "Son texte et ses fichiers sont supprimés définitivement et la conversa
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Ses valeurs sont effacées de chaque conversation, en arrière-plan. Cette action est irréversible."
-
-#: src/features/settings/rules/ConditionRow.tsx
-msgid "jane@example.com or example.com"
-msgstr "jane@example.com ou example.com"
 
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
@@ -11450,7 +11215,6 @@ msgstr "Dernière vérification {checked} ; un nouvel enregistrement peut mettre
 msgid "Last checked {last}."
 msgstr "Dernière vérification : {last}."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Dernier jour"
@@ -13022,7 +12786,6 @@ msgstr "Mon courriel de billet n’est pas arrivé ; quand le recevrai-je?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13627,10 +13390,6 @@ msgstr "Aucune vérification"
 msgid "No checks in this range yet."
 msgstr "Aucune vérification dans cette plage pour l’instant."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "No closed days"
-msgstr "Aucun jour de fermeture"
-
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "Aucune entreprise pour l’instant"
@@ -14159,10 +13918,6 @@ msgstr "Personne d'autre ne lit cette boîte."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Personne d’autre ne le voit."
-
-#: src/features/conversation/details/Followers.tsx
-msgid "Nobody follows this conversation"
-msgstr "Personne ne suit cette conversation"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14755,7 +14510,6 @@ msgstr "Paramètres de notification"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
-#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -14804,11 +14558,6 @@ msgstr "Notifier un membre"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Aviser les abonnés"
-
-#: src/features/settings/inbox/PolicyCards.tsx
-#: src/features/settings/inbox/PolicyPage.tsx
-msgid "Notify when unassigned"
-msgstr "Prévenir en l’absence de responsable"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14865,7 +14614,6 @@ msgstr "désactivé"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15147,10 +14895,6 @@ msgstr "Seul un propriétaire peut inviter un propriétaire."
 msgid "Only an owner can make someone an owner."
 msgstr "Seul un propriétaire peut nommer quelqu’un propriétaire."
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Only anonymous visitors are asked, and only for what is not known yet."
-msgstr "Seuls les visiteurs anonymes sont interrogés, et seulement sur ce qui n’est pas encore connu."
-
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Seulement comme personnes, sans les ajouter à une liste"
@@ -15356,7 +15100,6 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Seule votre équipe le voit, et il ne modifie aucun composant avant sa publication."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Seule votre équipe la voit."
 
@@ -15679,7 +15422,6 @@ msgstr "facultatif"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16125,10 +15867,6 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Mis en pause automatiquement : 5 % ou plus des courriels envoyés ont été rejetés. Vérifiez la liste à la recherche d’adresses anciennes ou mal saisies avant de reprendre."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
-msgstr "Mis en pause automatiquement. Une règle utilise un envoi précédent qui a été supprimé ou s’est terminé il y a plus de 400 jours, ou une étiquette de personnes qui a été supprimée."
-
-#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Mis en pause automatiquement : le serveur SMTP a refusé le compte, son chiffrement ou trop d’courriels à la suite. Vérifiez le compte d’envoi en masse du canal, puis reprenez."
 
@@ -16217,10 +15955,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Les gens s’abonnent sur votre site ; les envois en masse vont à la liste."
-
-#: src/features/broadcasts/lists/import/importText.ts
-msgid "People tags"
-msgstr "Étiquettes des personnes"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -16523,7 +16257,6 @@ msgstr "Choisissez le fichier à importer."
 msgid "Pick the file, or drop it here"
 msgstr "Choisissez le fichier, ou déposez-le ici"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Choisissez le premier et le dernier jour."
@@ -16630,10 +16363,6 @@ msgstr "Plateforme"
 msgid "Platforms"
 msgstr "Plateformes"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Play a sound for new replies"
-msgstr "Jouer un son à chaque nouvelle réponse"
-
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "Jouer le son"
@@ -16715,7 +16444,6 @@ msgstr "Préférences"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Recommandé : Yuva le relit quand le fournisseur renouvelle son certificat."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Préparation"
@@ -17713,11 +17441,6 @@ msgstr "Retirer l'étiquette {labelName}"
 msgid "Remove labels"
 msgstr "Retirer des libellés"
 
-#: src/features/conversation/messages/RuleText.tsx
-#: src/features/settings/rules/text.ts
-msgid "Remove people tags"
-msgstr "Retirer des étiquettes de la personne"
-
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
 msgstr "Retirer la clé APNs ?"
@@ -18174,10 +17897,6 @@ msgstr "Corps de la requête"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Required"
-msgstr "Obligatoire"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -18882,7 +18601,6 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Rechercher"
 
@@ -19702,18 +19420,6 @@ msgstr "1 message envoyé depuis cette adresse"
 msgid "sent a test"
 msgstr "a envoyé un test"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript"
-msgstr "A envoyé une transcription"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Sent a transcript of a conversation"
-msgstr "La transcription d’une conversation a été envoyée"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript to {email}"
-msgstr "A envoyé une transcription à {email}"
-
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "A envoyé une pièce jointe"
@@ -20001,10 +19707,6 @@ msgstr "Afficher"
 msgid "Show a message when a newer version is out"
 msgstr "Afficher un message quand une version plus récente est sortie"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Show a preview of new replies"
-msgstr "Afficher un aperçu des nouvelles réponses"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "Afficher l’activité"
@@ -20158,7 +19860,7 @@ msgstr "Affiché après l’objet dans la plupart des boîtes de réception. Vid
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Affiché au début d’une conversation ; 500 caractères au maximum. Un canal de clavardage peut avoir le sien."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Affiché avant le premier message. Le message d’accueil du produit s’il est vide."
 
@@ -20925,21 +20627,9 @@ msgstr "SPF est validé pour {spfDomain}, pas pour le domaine d’envoi {from}, 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF est validé pour {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Une conversation a été scindée"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Découper par"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Séparée d’une autre conversation"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Messages séparés dans une nouvelle conversation"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21614,7 +21304,6 @@ msgstr "Vérification TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -22230,10 +21919,6 @@ msgstr "Les événements que vous choisissez sont envoyés à cette adresse au f
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Les mots exacts qu’ils ont vus à côté de la case à cocher ou de la signature."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The export failed on the server."
-msgstr "L’export a échoué sur le serveur."
-
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Le fichier d’export"
@@ -22283,7 +21968,6 @@ msgstr "Le fichier dépasse 20 Mo. Divisez-le en fichiers plus petits."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Le fichier dépasse ce que ce serveur accepte pour un fichier d’export. Divisez l’export, ou demandez à l’opérateur du serveur."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Le fichier est trop volumineux."
@@ -22296,18 +21980,10 @@ msgstr "Le fichier a été refusé."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Les parties du fichier ont été supprimées. Choisissez un fichier corrigé à importer."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are gone for everyone."
-msgstr "Les fichiers disparaissent pour tout le monde."
-
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Les fichiers dépassent les {max} qu'un courriel peut contenir. Retirez-en pour l'envoyer."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are too large. Export without attachments."
-msgstr "Les fichiers sont trop volumineux. Exportez sans pièces jointes."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22512,7 +22188,6 @@ msgstr "L’courriel de test de la dernière vérification n’est pas revenu en
 msgid "The last day has already passed."
 msgstr "Le dernier jour est déjà passé."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Le dernier jour est avant le premier."
@@ -22789,10 +22464,6 @@ msgstr "Le mot de passe est stocké chiffré et plus jamais affiché."
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Le mot de passe est trop long."
-
-#: src/features/settings/rules/text.ts
-msgid "The person already has 20 tags"
-msgstr "La personne a déjà 20 étiquettes"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
@@ -23646,7 +23317,6 @@ msgstr "Cette action est irréversible ; saisissez « {name} » pour confirmer."
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Cette action est irréversible."
 
@@ -23806,10 +23476,6 @@ msgstr "Ce premier e-mail contient un lien de désabonnement."
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Cet objectif est une étape d’un entonnoir. Retirez-le d’abord de l’entonnoir, ou supprimez l’entonnoir."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "This greeting has translations, so it cannot be empty."
-msgstr "Ce message d’accueil a des traductions, il ne peut donc pas être vide."
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -24255,10 +23921,6 @@ msgstr "Fils composés uniquement du courrier de votre équipe"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Fils dont le dernier message date du ou après le"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Three exports are already running in this workspace. Try again when one finishes."
-msgstr "Trois exports sont déjà en cours dans cet espace de travail. Réessayez quand l’un sera terminé."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -25231,7 +24893,7 @@ msgstr "Utiliser une autre adresse"
 msgid "Use at most 200 characters."
 msgstr "Utilisez 200 caractères au maximum."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Use at most 500 characters."
 msgstr "Utilisez 500 caractères au maximum."
 
@@ -25930,10 +25592,6 @@ msgstr "Ce que les gens peuvent choisir en envoyant un commentaire depuis vos ap
 msgid "What people wrote"
 msgstr "Ce que les gens ont écrit"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "What reaches you from them is set under “{label}”."
-msgstr "Ce que vous en recevez se règle sous « {label} »."
-
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "Ce que les lecteurs recherchent"
@@ -26087,10 +25745,6 @@ msgstr "Quand ont-ils accepté?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "Quand les discussions rouvrent, vous pouvez vous connecter avec le même bouton."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When I reply or write a note"
-msgstr "Quand je réponds ou que j’écris une note"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "Quand elle devient obligatoire, les membres concernés se reconnectent et réapprouvent leurs applications connectées."
@@ -26100,11 +25754,7 @@ msgstr "Quand elle devient obligatoire, les membres concernés se reconnectent e
 msgid "When it goes down"
 msgstr "Quand elle tombe"
 
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Quand elle est confiée à une équipe dont je fais partie et que personne n'est assigné."
-
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Quand personne n’est disponible, la fenêtre demande où envoyer la réponse."
 
@@ -26144,10 +25794,6 @@ msgstr "Quand quelqu’un d’autre vous l’assigne."
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When someone mentions me in a note"
-msgstr "Quand quelqu’un me mentionne dans une note"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "Quand quelqu’un se connecte pour la première fois, rejoint une liste ou commence à remplir une condition, un courriel lui est envoyé après le délai que vous choisissez."
@@ -26167,10 +25813,6 @@ msgstr "Quand le report d’une conversation qui m’est assignée se termine, o
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Le moment venu, les conditions sont revérifiées et ceux qui ne correspondent plus sont ignorés. Une personne que vous retirez ne reçoit jamais cet courriel."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "When to ask"
-msgstr "Quand demander"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26327,10 +25969,6 @@ msgstr "Qui a combien de conversations ouvertes"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Celui qui attend depuis le plus longtemps est en haut ; les conversations auxquelles l’équipe a répondu en dernier sont en bas. {next} {previous} pour naviguer, {enter} pour ouvrir."
 
-#: src/features/settings/inbox/PolicyCards.tsx
-msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
-msgstr "Qui apprend qu’un objectif arrive à échéance ou est manqué tant que la conversation n’a ni responsable ni équipe."
-
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Pour qui?"
@@ -26415,14 +26053,9 @@ msgstr "Avec une conversation ouverte"
 msgid "With an open conversation · {waiting}"
 msgstr "Avec une conversation ouverte · {waiting}"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "avec pièces jointes"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "with internal notes"
-msgstr "avec notes internes"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26431,10 +26064,6 @@ msgstr "Avec ses sessions et identifiants de visiteur. Les applications connect�
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Sans boîte ni canal choisi, elle s’applique à toutes."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "With nobody picked, everyone with access to the inbox is notified."
-msgstr "Si personne n’est choisi, toutes les personnes ayant accès à la boîte sont prévenues."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26502,7 +26131,6 @@ msgstr "Sans objet propre, celles-ci reçoivent l’objet en {base} : {languages
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Sans visiteurs anonymes, seuls les utilisateurs connectés avec un jeton d’identité peuvent écrire."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "sans pièces jointes"
@@ -26618,10 +26246,6 @@ msgstr "Écrire plutôt dans un clavardage ou une application"
 msgid "Write in Markdown…"
 msgstr "Écrire en Markdown…"
 
-#: src/features/settings/rules/ruleError.ts
-msgid "Write it without spaces or commas."
-msgstr "Écrivez-le sans espaces ni virgules."
-
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "Écrire des messages et des brouillons"
@@ -26712,7 +26336,6 @@ msgstr "oui, dans la documentation"
 msgid "Yesterday"
 msgstr "Hier"
 
-#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26768,10 +26391,6 @@ msgid "You are not in a workspace yet"
 msgstr "Vous n’êtes pas encore dans un espace de travail"
 
 #: src/features/conversation/details/Notifications.tsx
-msgid "You are notified here of messages, replies and notes because you follow this conversation."
-msgstr "Vous êtes notifié ici des messages, des réponses et des notes, car vous suivez cette conversation."
-
-#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "Vous êtes notifié ici quand quelqu’un vous mentionne ou vous l’attribue."
 
@@ -26810,10 +26429,6 @@ msgstr "Vous pouvez fermer cet onglet et revenir à l’application."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Vous pouvez fermer cette fenêtre et retourner à {host}."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "You can close this; the file stays for 7 days."
-msgstr "Vous pouvez fermer cette fenêtre; le fichier reste disponible 7 jours."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26879,10 +26494,6 @@ msgstr "Vous vous êtes déjà connecté à ce site depuis ce navigateur ; la fe
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "Vous ne suivez aucune discussion. Vous suivez celles que vous lancez ou auxquelles vous répondez."
 
-#: src/features/conversation/follow.ts
-msgid "You follow this conversation"
-msgstr "Vous suivez cette conversation"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "Vous obtenez un nouveau secret une seule fois. Pendant 24 heures, chaque livraison porte deux signatures, une avec le nouveau secret et une avec l’ancien, pour que vous puissiez mettre à jour votre récepteur sans perdre d’événements."
@@ -26942,10 +26553,6 @@ msgstr "Vous avez quitté {name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "Vous perdez aussitôt l’accès à ses conversations et vos brouillons privés qui s’y trouvent sont supprimés. Vous ne pouvez revenir que si quelqu’un vous réinvite."
-
-#: src/features/conversation/follow.ts
-msgid "You no longer follow this conversation"
-msgstr "Vous ne suivez plus cette conversation"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

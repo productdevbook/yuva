@@ -21,8 +21,6 @@ function useActionText(): Record<AutomationActionType, string> {
     archive: t`Archive`,
     trash: t`Move to the Trash`,
     forward_to_member: t`Notify a member`,
-    add_contact_tags: t`Add people tags`,
-    remove_contact_tags: t`Remove people tags`,
   }
 }
 

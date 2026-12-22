@@ -9,8 +9,8 @@ import dev.yuva.YuvaHelpArticle
 import dev.yuva.YuvaHelpArticleSummary
 import dev.yuva.YuvaHelpRating
 import dev.yuva.YuvaHelpSearchResults
-import dev.yuva.isHelpOff
 import dev.yuva.isNotFound
+import dev.yuva.isOff
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -19,7 +19,23 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-internal enum class HelpNotice { LOADING, FAILED, GONE }
+internal enum class HelpNotice {
+    LOADING,
+    FAILED,
+    GONE,
+    OFF;
+
+    companion object {
+        fun of(error: Exception): HelpNotice {
+            val refusal = error as? YuvaException
+            return when {
+                refusal?.isNotFound == true -> GONE
+                refusal?.code == "whats_new_off" || refusal?.code == "roadmap_off" -> OFF
+                else -> FAILED
+            }
+        }
+    }
+}
 
 internal class HelpLoader<T : Any>(private val client: YuvaClient, private val fetch: suspend (YuvaClient) -> T) {
     var value by mutableStateOf<T?>(null)
@@ -36,9 +52,8 @@ internal class HelpLoader<T : Any>(private val client: YuvaClient, private val f
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
-            val refusal = error as? YuvaException
-            notice = if (refusal?.isNotFound == true) HelpNotice.GONE else HelpNotice.FAILED
-            if (refusal?.isHelpOff == true) client.refreshAfterHelpWentOff()
+            notice = HelpNotice.of(error)
+            if ((error as? YuvaException)?.isOff == true) client.refreshAfterPageWentOff()
         }
     }
 }
@@ -132,7 +147,7 @@ internal class HelpSearch(
                 }
                 else -> {
                     failed = true
-                    if (refusal?.isHelpOff == true) client.refreshAfterHelpWentOff()
+                    if (refusal?.isOff == true) client.refreshAfterPageWentOff()
                 }
             }
         }

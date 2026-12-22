@@ -17,7 +17,7 @@ import Testing
     @Test func theRemovedFrameBecomesAnEventWithTheConversationId() async throws {
         let client = client()
         let stream = client.events()
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await subscribed(client))
 
         _ = await client.handle(Data(#"{"type":"conversation.removed","id":7,"conversation_id":"c1","data":{"id":"c1"}}"#.utf8))
 
@@ -31,7 +31,7 @@ import Testing
     @Test func theEnvelopeConversationIdIsUsedWhenTheDataLacksOne() async throws {
         let client = client()
         let stream = client.events()
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await subscribed(client))
 
         _ = await client.handle(Data(#"{"type":"conversation.removed","conversation_id":"c2","data":{}}"#.utf8))
 
@@ -47,7 +47,7 @@ import Testing
         let model = ThreadModel(client: client, conversationId: "c1")
         model.items = [ThreadItem(id: "local", body: "hi", uploads: [], state: .failed, createdAt: Date())]
         let listening = Task { await model.listen() }
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await subscribed(client))
 
         _ = await client.handle(Data(#"{"type":"conversation.removed","data":{"id":"other"}}"#.utf8))
         try await Task.sleep(for: .milliseconds(100))
@@ -55,11 +55,10 @@ import Testing
         #expect(!model.removed)
 
         _ = await client.handle(Data(#"{"type":"conversation.removed","data":{"id":"c1"}}"#.utf8))
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await until { model.removed })
         listening.cancel()
 
         #expect(model.conversationId == nil)
-        #expect(model.removed)
         #expect(model.items.isEmpty)
     }
 }

@@ -52,7 +52,6 @@ export const API_KEY_SCOPES: ApiKeyScope[] = [
   "conversations:read",
   "conversations:write",
   "conversations:delete",
-  "conversations:export",
   "messages:write",
   "messages:redact",
   "drafts:send",
@@ -98,7 +97,6 @@ export const API_KEY_SCOPES: ApiKeyScope[] = [
 ]
 export const OPT_IN_SCOPES: ApiKeyScope[] = [
   "conversations:delete",
-  "conversations:export",
   "messages:redact",
   "broadcasts:send",
   "fields:manage",
@@ -197,7 +195,6 @@ export function useApiText() {
       "conversations:read": t`Read conversations, messages, labels and canned replies`,
       "conversations:write": t`Change, move and bulk-update conversations`,
       "conversations:delete": t`Move conversations to the Trash, restore them and read the Trash`,
-      "conversations:export": t`Export conversations with their messages`,
       "messages:write": t`Write messages and drafts`,
       "messages:redact": t`Remove the content of messages and notes`,
       "drafts:send": t`Send drafts`,

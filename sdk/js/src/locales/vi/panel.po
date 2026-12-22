@@ -54,7 +54,6 @@ msgstr "Đính kèm tệp"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
-#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Tệp đính kèm"
 
@@ -119,10 +118,6 @@ msgstr "Cuộc trò chuyện đã đóng"
 msgid "Could not load this. Try again."
 msgstr "Không thể tải. Hãy thử lại."
 
-#: src/panel/details.ts
-msgid "Could not save your details. Try again."
-msgstr "Không thể lưu thông tin của bạn. Hãy thử lại."
-
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "Không thể lưu địa chỉ email của bạn. Hãy thử lại."
@@ -136,7 +131,6 @@ msgid "Degraded performance"
 msgstr "Hiệu suất suy giảm"
 
 #: src/panel/chat.ts
-#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Đóng"
 
@@ -145,26 +139,16 @@ msgid "Drop files to attach"
 msgstr "Thả tệp để đính kèm"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "Địa chỉ email"
-
-#: src/panel/details.ts
-msgid "E-mail address (optional)"
-msgstr "Địa chỉ email (không bắt buộc)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "Nhập địa chỉ email hợp lệ."
-
-#: src/panel/details.ts
-msgid "Enter your name."
-msgstr "Nhập tên của bạn."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -239,16 +223,8 @@ msgid "More from the team"
 msgstr "Thêm từ đội ngũ"
 
 #: src/panel/chat.ts
-msgid "Mute reply sound"
-msgstr "Tắt âm báo trả lời"
-
-#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Cuộc trò chuyện mới"
-
-#: src/panel/replies.ts
-msgid "New reply"
-msgstr "Trả lời mới"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -304,7 +280,6 @@ msgid "Roadmap"
 msgstr "Lộ trình"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Save"
 msgstr "Lưu"
 
@@ -353,7 +328,6 @@ msgid "Sign in to chat with us."
 msgstr "Đăng nhập để trò chuyện với chúng tôi."
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Skip"
 msgstr "Bỏ qua"
 
@@ -415,7 +389,6 @@ msgid "to send"
 msgstr "để gửi"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Quá nhiều lần thử. Hãy chờ một lát rồi thử lại."
 
@@ -487,14 +460,6 @@ msgstr "Bạn:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
-
-#: src/panel/details.ts
-msgid "Your name"
-msgstr "Tên của bạn"
-
-#: src/panel/details.ts
-msgid "Your name (optional)"
-msgstr "Tên của bạn (không bắt buộc)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

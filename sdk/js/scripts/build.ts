@@ -40,15 +40,12 @@ const chatApps = await chunk("src/apps/apps.ts", "yuva-chat-apps", {
   YUVA_APPS_LOCALES: JSON.stringify(JSON.stringify(appsLocales)),
 })
 
-const chatBubble = await chunk("src/panel/bubble.ts", "yuva-chat-bubble")
-
 const define = {
   "process.env.NODE_ENV": '"production"',
   YUVA_VERSION: JSON.stringify(pkg.version),
   YUVA_DOCS_THREAD: JSON.stringify(thread),
   YUVA_SUBSCRIBE_CLIENT: JSON.stringify(subscribeClient),
   YUVA_CHAT_APPS: JSON.stringify(chatApps),
-  YUVA_CHAT_BUBBLE: JSON.stringify(chatBubble),
   YUVA_PANEL_LOCALES: JSON.stringify(JSON.stringify(panelLocales)),
 }
 
@@ -105,7 +102,6 @@ check(
       YUVA_VERSION: JSON.stringify(pkg.version),
       // Bundlers refuse the script tag's computed import() paths even in a branch that never runs.
       YUVA_CHAT_APPS: "undefined",
-      YUVA_CHAT_BUBBLE: "undefined",
       YUVA_PANEL_LOCALES: "undefined",
       YUVA_APPS_LOCALES: "undefined",
     },
@@ -162,7 +158,6 @@ for (const name of [
   thread,
   subscribeClient,
   chatApps,
-  chatBubble,
   "esm/index.js",
   "esm/chat.js",
   "esm/docs.js",

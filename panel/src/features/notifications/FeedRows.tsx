@@ -4,7 +4,6 @@ import { Link } from "@hamur/adapter-react"
 
 import { IconButton } from "@/components/IconButton"
 import { ProductMark } from "@/components/ProductMark"
-import { ReturnedMark } from "@/components/ReturnedMark"
 import { Checkbox } from "@/components/ui/checkbox"
 import type { FeedChange } from "@/features/notifications/feedState"
 import { FeedSnoozeMenu } from "@/features/notifications/FeedSnooze"
@@ -134,6 +133,15 @@ function Place({ item, about }: { item: FeedItem; about: (string | undefined)[] 
   )
 }
 
+function Returned() {
+  return (
+    <span className="ms-2 inline-flex items-center gap-1 rounded-full border px-1.5 align-middle text-xs leading-5 font-normal text-muted-foreground">
+      <AlarmClockIcon aria-hidden className="size-3" />
+      <Trans>Back from snooze</Trans>
+    </span>
+  )
+}
+
 export function ItemRow({ item, nested, ...common }: RowCommon & { item: FeedItem; nested?: boolean }) {
   const { t } = useLingui()
   const title = useFeedTitle()
@@ -177,7 +185,7 @@ export function ItemRow({ item, nested, ...common }: RowCommon & { item: FeedIte
           ) : (
             <span className={cn(!item.read && "font-medium")}>{text}</span>
           )}
-          {item.returned_at && item.state === "inbox" && <ReturnedMark className="ms-2 align-middle" />}
+          {item.returned_at && item.state === "inbox" && <Returned />}
         </span>
         {item.text && (
           <span

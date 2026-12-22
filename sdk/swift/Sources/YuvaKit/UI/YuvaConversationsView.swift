@@ -34,7 +34,11 @@ final class ConversationsModel {
 
     var hasFeedback: Bool { !feedback.isEmpty }
 
-    func showsHelp(in section: YuvaConversationsSection?) -> Bool { section == nil && session?.inbox.help != nil }
+    func pages(in section: YuvaConversationsSection?) -> [InboxPage] {
+        guard section == nil, let inbox = session?.inbox else { return [] }
+        return [inbox.help == nil ? nil : .help, inbox.whatsNew == nil ? nil : .whatsNew, inbox.roadmap == nil ? nil : .roadmap]
+            .compactMap(\.self)
+    }
 
     func items(_ tab: ConversationsTab) -> [YuvaConversation] {
         tab == .messages ? messages : feedback
@@ -160,6 +164,10 @@ enum ThreadRoute: Hashable {
     case conversation(String)
     case asking(article: String)
     case help(HelpRoute)
+    case whatsNew(WhatsNewModel)
+    case entry(YuvaWhatsNewEntry)
+    case roadmap(RoadmapModel)
+    case idea(String, RoadmapModel)
 
     var id: String? {
         if case .conversation(let id) = self { return id }
@@ -270,15 +278,21 @@ public struct YuvaConversationsView: View {
         }
     }
 
-    private var showsHelp: Bool { model.showsHelp(in: section) }
-
-    private var helpRow: some View {
-        HelpCenterRow { path.append(.help(.home)) }
+    private var pageRows: some View {
+        ForEach(model.pages(in: section)) { page in
+            InboxPageRow(page: page, unread: page == .whatsNew ? client.unread.whatsNew : 0) {
+                switch page {
+                case .help: path.append(.help(.home))
+                case .whatsNew: path.append(.whatsNew(WhatsNewModel(client: client)))
+                case .roadmap: path.append(.roadmap(RoadmapModel(client: client)))
+                }
+            }
+        }
     }
 
-    private func belowHelp(_ content: some View) -> some View {
+    private func belowPages(_ content: some View) -> some View {
         VStack(spacing: 0) {
-            if showsHelp { helpRow.padding(.horizontal, 16).padding(.vertical, 10) }
+            pageRows.padding(.horizontal, 16).padding(.vertical, 10)
             content
         }
     }
@@ -309,7 +323,7 @@ public struct YuvaConversationsView: View {
         if model.loading {
             ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if model.failed && model.rows(tab).isEmpty {
-            belowHelp(ContentUnavailableView {
+            belowPages(ContentUnavailableView {
                 Label(L.t("error.generic"), systemImage: "wifi.exclamationmark")
             } actions: {
                 Button(L.t("error.retry")) { Task { await model.load() } }
@@ -323,7 +337,7 @@ public struct YuvaConversationsView: View {
             }
         } else if section == .messages && model.rows(.messages).isEmpty
             || section == nil && model.rows(.messages).isEmpty && !model.hasFeedback {
-            belowHelp(ContentUnavailableView {
+            belowPages(ContentUnavailableView {
                 Label(L.t("conversations.empty"), systemImage: "bubble.left.and.bubble.right.fill")
             } description: {
                 Text(L.t("conversations.emptyHint"))
@@ -345,11 +359,9 @@ public struct YuvaConversationsView: View {
                     .accessibilityIdentifier("yuva.conversations.tabs")
                 }
                 List {
-                    if showsHelp {
-                        helpRow
-                            .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
-                            .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + ConversationRowMetrics.separatorInset }
-                    }
+                    pageRows
+                        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
+                        .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + ConversationRowMetrics.separatorInset }
                     ForEach(items) { conversation in
                         Button {
                             path.append(.to(conversation))

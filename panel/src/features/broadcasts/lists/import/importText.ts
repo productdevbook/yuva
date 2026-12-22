@@ -21,7 +21,6 @@ export function useImportText() {
       last_name: t`Last name`,
       locale: t`Language`,
       external_id: t`External id`,
-      tags: t`People tags`,
       attribute: t`Attribute`,
       skip: t`Skip this column`,
     } satisfies Record<ListImportField, string>,

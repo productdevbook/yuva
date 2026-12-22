@@ -106,6 +106,8 @@ import dev.yuva.YuvaSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.StateFlow
 
 internal enum class ConversationsTab { MESSAGES, FEEDBACK }
 
@@ -128,7 +130,17 @@ internal class ConversationsState(private val client: YuvaClient) {
 
     val hasFeedback: Boolean get() = feedback.isNotEmpty()
 
-    fun showsHelp(section: YuvaConversationsSection?): Boolean = section == null && session?.inbox?.help != null
+    val unreadNews: StateFlow<Int> get() = client.unread.whatsNew
+
+    fun pages(section: YuvaConversationsSection?): List<InboxPage> {
+        val inbox = session?.inbox
+        if (section != null || inbox == null) return emptyList()
+        return listOfNotNull(
+            InboxPage.HELP.takeIf { inbox.help != null },
+            InboxPage.WHATS_NEW.takeIf { inbox.whatsNew != null },
+            InboxPage.ROADMAP.takeIf { inbox.roadmap != null },
+        )
+    }
 
     fun rows(tab: ConversationsTab): List<YuvaConversation> {
         if (tab == ConversationsTab.FEEDBACK) return feedback
@@ -233,7 +245,7 @@ internal class ConversationsState(private val client: YuvaClient) {
 private sealed interface Route {
     data class Thread(val id: String?) : Route
     data object FeedbackForm : Route
-    data object Help : Route
+    data class Page(val page: InboxPage) : Route
 
     companion object {
         fun to(conversation: YuvaConversation) = Thread(conversation.id.ifEmpty { null })
@@ -293,9 +305,14 @@ fun YuvaConversationsView(
                     },
                 )
             }
-            Route.Help -> {
+            is Route.Page -> {
                 BackHandler { route = null }
-                HelpNavigator(client, modifier, leave = { BackButton { route = null } })
+                val leave: @Composable () -> Unit = { BackButton { route = null } }
+                when (current.page) {
+                    InboxPage.HELP -> HelpNavigator(client, modifier, leave = leave)
+                    InboxPage.WHATS_NEW -> WhatsNewNavigator(client, modifier, leave = leave)
+                    InboxPage.ROADMAP -> RoadmapNavigator(client, modifier, leave = leave)
+                }
             }
             null -> ConversationsList(
                 state = state,
@@ -337,7 +354,16 @@ private fun ConversationsList(
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val background = pageColor
     val tileColor = tileColor
-    val showsHelp = state.showsHelp(section)
+    val pages = state.pages(section)
+    val unreadNews by state.unreadNews.collectAsState()
+    val pageRow: @Composable (InboxPage, Modifier) -> Unit = { page, rowModifier ->
+        InboxPageRow(
+            page,
+            groupShape(pages.indexOf(page), pages.size),
+            rowModifier,
+            unread = if (page == InboxPage.WHATS_NEW) unreadNews else 0,
+        ) { onRoute(Route.Page(page)) }
+    }
     val messages = state.rows(ConversationsTab.MESSAGES)
     val failed = state.failed && state.rows(tab).isEmpty()
     val showsList = !state.loading && !failed &&
@@ -400,8 +426,10 @@ private fun ConversationsList(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             YuvaStatusLine(state.session?.inbox?.status)
-            if (showsHelp && !showsList && !state.loading) {
-                HelpCenterRow(Modifier.padding(horizontal = 16.dp)) { onRoute(Route.Help) }
+            if (!showsList && !state.loading) {
+                Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    pages.forEach { pageRow(it, Modifier) }
+                }
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 when {
@@ -454,9 +482,9 @@ private fun ConversationsList(
                                     )
                                 }
                             }
-                            if (showsHelp) {
-                                item(key = "help") {
-                                    HelpCenterRow(Modifier.padding(bottom = 12.dp)) { onRoute(Route.Help) }
+                            pages.forEach { page ->
+                                item(key = page.tag) {
+                                    pageRow(page, Modifier.padding(bottom = if (page == pages.last()) 12.dp else 0.dp))
                                 }
                             }
                             itemsIndexed(items, key = { _, it -> it.id }) { index, conversation ->

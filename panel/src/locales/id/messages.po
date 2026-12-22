@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} menunggu balasan"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} menilai buruk sebuah percakapan"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} menulis di percakapan yang Anda ikuti"
 
@@ -699,10 +695,6 @@ msgstr "Percakapan {contact} kembali dari tunda"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Percakapan {contact} ditugaskan kepada Anda"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Percakapan {contact} ditugaskan kepada tim Anda"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1313,10 +1305,6 @@ msgid "{name} copied"
 msgstr "{name} disalin"
 
 #: src/features/settings/products/HoursTab.tsx
-msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
-msgstr "{name} dihitung buka kecuali pada hari tutup; saat itu jendela chat menyatakan Anda sedang pergi dan penugasan otomatis menunggu."
-
-#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} dihitung buka hanya pada jam di bawah ({zone}); di luar jam itu jendela chat menyatakan Anda sedang pergi dan penugasan otomatis menunggu."
 
@@ -1885,10 +1873,6 @@ msgstr "{who} meminta persetujuan Anda untuk siaran massal ini. Setelah disetuju
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} menugaskan percakapan {contact} kepada Anda"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} menugaskan percakapan {contact} kepada tim Anda"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} menutup “{title}”"
@@ -2223,17 +2207,9 @@ msgstr "Percakapan dihitung untuk tim yang menanganinya saat ini. Seorang anggot
 msgid "A conversation is assigned to me"
 msgstr "Percakapan ditugaskan kepada saya"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Percakapan ditugaskan kepada tim saya"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Percakapan tidak aktif"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Percakapan dinilai buruk"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -2550,10 +2526,6 @@ msgstr "Bagian dari produk Anda yang diandalkan pelanggan."
 msgid "a passkey"
 msgstr "passkey"
 
-#: src/features/settings/rules/text.ts
-msgid "A people tag was deleted"
-msgstr "Tag orang dihapus"
-
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Persentase di samping setiap komponen."
@@ -2653,10 +2625,6 @@ msgstr "Baris yang alamatnya milik orang yang sudah dikenal ditambahkan ke orang
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Aturan mengirimnya, tetapi kunci API atau agen yang terakhir menyimpan teksnya; teks ditahan sampai pemilik atau admin menyimpannya."
-
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
-msgstr "Sebuah aturan memakai siaran massal sebelumnya yang sudah dihapus atau selesai lebih dari 400 hari lalu, atau tag orang yang sudah dihapus."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2807,10 +2775,6 @@ msgstr "Ruang kerja memiliki paling banyak 100 kebijakan SLA. Hapus satu terlebi
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Ruang kerja berisi tim, kotak masuk, dan percakapan Anda. Anda pemiliknya dan dapat mengundang orang lain nanti."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "A ZIP file with everything you hold about this person."
-msgstr "Berkas ZIP berisi semua yang Anda simpan tentang orang ini."
-
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2911,15 +2875,10 @@ msgstr "Aktivitas"
 msgid "Activity in a conversation I follow"
 msgstr "Aktivitas di percakapan yang saya ikuti"
 
-#: src/features/broadcasts/reviewText.ts
-msgid "Activity rules"
-msgstr "Aturan aktivitas"
-
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Tambah"
@@ -3051,10 +3010,6 @@ msgstr "Tambahkan atribut yang sama untuk semua orang di file, misalnya acara te
 msgid "Add an e-mail address"
 msgstr "Tambah alamat e-mail"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Add an e-mail channel so replies can reach this address."
-msgstr "Tambahkan kanal e-mail agar balasan dapat sampai ke alamat ini."
-
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3086,10 +3041,6 @@ msgstr "Tambah saluran"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Tambahkan obrolan ke situs web Anda"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Add closed days"
-msgstr "Tambah hari tutup"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3171,11 +3122,6 @@ msgstr "Tambahkan peserta"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
-
-#: src/features/conversation/messages/RuleText.tsx
-#: src/features/settings/rules/text.ts
-msgid "Add people tags"
-msgstr "Tambah tag orang"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3413,10 +3359,6 @@ msgstr "Setelah alamat penerusan baru, e-mail ke alamat lama ditolak."
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Setelah penggabungan"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "After the first message"
-msgstr "Setelah pesan pertama"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4087,10 +4029,6 @@ msgstr "Halaman status lain sudah memakai alamat ini."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Halaman status lain sudah memverifikasi domain ini. Hanya satu halaman yang dapat memegang sebuah nama."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Tim lain"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Alamat tim lain"
@@ -4317,10 +4255,6 @@ msgstr "Diterapkan ke percakapan saat pesan dikirim dengan makro; agen dapat men
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "Diterapkan sesuai pilihan Anda; hanya disimpan di browser ini."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "Applies at once; earlier conversations stay as they are."
-msgstr "Langsung berlaku; percakapan sebelumnya tetap seperti semula."
-
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "Berlaku di semua ruang kerja dan semua perangkat Anda, serta untuk e-mail masuk dan notifikasi."
@@ -4475,7 +4409,7 @@ msgstr "Minta penilaian setelah ditutup"
 msgid "Ask for a sign-off"
 msgstr "Minta persetujuan"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Minta alamat email saat offline"
 
@@ -4487,14 +4421,6 @@ msgstr "Minta persetujuan"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Minta perubahan"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for e-mail"
-msgstr "Minta email"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for name"
-msgstr "Minta nama"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4639,10 +4565,6 @@ msgstr "Ditugaskan kepada Anda"
 msgid "Assigned to you automatically"
 msgstr "Ditugaskan otomatis kepada Anda"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Ditugaskan kepada tim Anda"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4718,10 +4640,6 @@ msgstr "Paling banyak 10 alamat; sekarang Anda punya {count}."
 msgid "At most 100 characters."
 msgstr "Paling banyak 100 karakter."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
-msgstr "Paling banyak 100 hari atau rentang tutup. Hari libur nasional tidak diisi otomatis."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Paling banyak 20 kategori; masukan di kategori yang dihapus pindah ke Lainnya saat Anda menyimpan."
@@ -4734,17 +4652,9 @@ msgstr "Paling banyak 20 kondisi."
 msgid "At most 200 characters."
 msgstr "Paling banyak 200 karakter."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 31 days when they repeat every year."
-msgstr "Paling banyak 31 hari jika berulang setiap tahun."
-
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Paling banyak 320 karakter; alamat yang diterima kanal lain tidak dapat dipilih."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 366 days at once."
-msgstr "Paling banyak 366 hari sekaligus."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4755,10 +4665,6 @@ msgstr "Paling banyak 50 kolom. Nilai kolom yang dihapus dikosongkan dari setiap
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Paling banyak 50 kolom. Kontak mempertahankan nilai kolom yang dihapus sebagai atribut biasa."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "At most 50 members; one without access to the inbox is passed over."
-msgstr "Paling banyak 50 anggota; anggota tanpa akses ke kotak masuk dilewati."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4913,7 +4819,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Kembali"
 
-#: src/components/ReturnedMark.tsx
+#: src/features/notifications/FeedRows.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Kembali dari tunda"
@@ -4957,7 +4863,6 @@ msgstr "Buruk"
 msgid "Bad only"
 msgstr "Hanya buruk"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Penilaian buruk"
@@ -4993,10 +4898,6 @@ msgstr "sebelumnya {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Sebelum target habis, peringatan dikirim, dan saat terlewat, pemberitahuan dikirim: ke anggota yang ditugaskan, atau ke timnya bila tidak ada yang ditugaskan."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Before the first message"
-msgstr "Sebelum pesan pertama"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5112,7 +5013,6 @@ msgstr "Gambar bot"
 msgid "Both"
 msgstr "Keduanya"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Kedua hari dihitung penuh, dalam zona waktu {zoneName}."
@@ -5793,7 +5693,6 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Pastikan alamat penerusan persis sama dengan yang di atas."
 
 #: src/components/SettingsCard.tsx
-#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Periksa kolom di atas."
 
@@ -6027,7 +5926,6 @@ msgstr "Jam berubah pada {date}; jam tetap {start}–{end} waktu setempat."
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6076,10 +5974,6 @@ msgstr "Tutup jendela"
 msgid "Closed"
 msgstr "Ditutup"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
-msgstr "Tutup sepanjang hari apa pun jam kerjanya, misalnya hari libur nasional; target waktu balasan menunggu."
-
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Ditutup sebelum ada balasan"
@@ -6101,10 +5995,6 @@ msgstr "Percakapan yang ditutup disimpan selama <0>{0} hari</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Percakapan yang ditutup disimpan sampai seseorang menghapusnya."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed days"
-msgstr "Hari tutup"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -6466,10 +6356,6 @@ msgstr "Kontak"
 #: src/features/settings/rules/text.ts
 msgid "Contact attribute"
 msgstr "Atribut kontak"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Email kontak"
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
@@ -6932,14 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Membuat ekspor analitik"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Membuat ekspor data sebuah kontak"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of conversations"
-msgstr "Membuat ekspor percakapan"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Dibuat oleh"
@@ -6955,10 +6833,6 @@ msgstr "Membuat kunci API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Membuat aturan otomatisasi {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Membuat tag kontak {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7180,7 +7054,6 @@ msgstr "Delegasi"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7197,7 +7070,6 @@ msgstr "Delegasi"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7219,7 +7091,6 @@ msgstr "Hapus {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7497,7 +7368,6 @@ msgstr "Hapus kotak surat pribadi Anda di {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7521,10 +7391,6 @@ msgstr "Percakapan dihapus permanen"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted a DKIM key"
 msgstr "Menghapus sebuah kunci DKIM"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted an export of conversations"
-msgstr "Menghapus ekspor percakapan"
 
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
@@ -7581,10 +7447,6 @@ msgstr "Tim dihapus"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
 msgstr "Menghapus aturan otomatisasi {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Menghapus tag kontak {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
@@ -7722,10 +7584,6 @@ msgstr "Langsung"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "ID direktori (tenant), opsional"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Menonaktifkan webhook ke {host}: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7940,10 +7798,6 @@ msgstr "Mati"
 msgid "Down since {since}"
 msgstr "Mati sejak {since}"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Download"
-msgstr "Unduh"
-
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -7967,14 +7821,6 @@ msgstr "Unduh email asli (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Unduh baris yang dilewati"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Mengunduh ekspor data sebuah kontak"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of conversations"
-msgstr "Mengunduh ekspor percakapan"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8260,10 +8106,6 @@ msgstr "Setiap baris menampilkan pratinjau pesan"
 msgid "Each sender gets the message once per absence."
 msgstr "Setiap pengirim menerima pesan ini sekali per ketidakhadiran."
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Each visitor can mute the sound."
-msgstr "Setiap pengunjung dapat membisukan suara."
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Masing-masing dengan semua pesan dan catatannya"
@@ -8306,7 +8148,6 @@ msgstr "Utas sebelumnya"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8323,7 +8164,6 @@ msgstr "Ubah {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Ubah {name}"
 
@@ -8674,10 +8514,6 @@ msgstr "Setiap langkah lulus."
 msgid "Every type"
 msgstr "Semua jenis"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Every year"
-msgstr "Setiap tahun"
-
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8793,15 +8629,10 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Kedaluwarsa {ends}"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Expires {expires}"
-msgstr "Kedaluwarsa {expires}"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Kedaluwarsa"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Ekspor"
@@ -8814,15 +8645,6 @@ msgstr "Ekspor semua yang cocok (CSV)"
 msgid "Export all matching"
 msgstr "Ekspor semua yang cocok"
 
-#: src/features/settings/connections/apiText.ts
-msgid "Export conversations with their messages"
-msgstr "Ekspor percakapan beserta pesannya"
-
-#: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export data"
-msgstr "Ekspor data"
-
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8831,10 +8653,6 @@ msgstr "File ekspor"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Ekspor sekali sebagai file .zip. Google mengirim tautan lewat email saat siap; untuk kotak surat besar bisa makan waktu sehari atau lebih."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export without attachments"
-msgstr "Ekspor tanpa lampiran"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8853,7 +8671,6 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -9103,7 +8920,6 @@ msgstr "Peringatan yang aktif menjatuhkan monitor, yang sudah selesai memulihkan
 msgid "First {shown} shown"
 msgstr "{shown} pertama ditampilkan"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Hari pertama"
@@ -9215,15 +9031,6 @@ msgstr "Folder yang tidak dipilih atau tidak pernah dibaca"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr "Folder berisi file .eml, Maildir, atau ekspor Proton Mail: masukkan folder ke .zip dan unggah. Foldernya menjadi label."
 
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Follow"
-msgstr "Ikuti"
-
-#: src/features/settings/you/FollowCard.tsx
-msgid "Follow conversations automatically"
-msgstr "Ikuti percakapan secara otomatis"
-
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Ikuti pengalihan"
@@ -9236,17 +9043,8 @@ msgstr "Ikuti tampilan sistem"
 msgid "Followed conversations"
 msgstr "Percakapan yang diikuti"
 
-#: src/features/conversation/details/Followers.tsx
-msgid "Followers"
-msgstr "Pengikut"
-
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
-msgid "Following"
-msgstr "Mengikuti"
-
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
 msgid "Following"
 msgstr "Mengikuti"
 
@@ -9304,10 +9102,6 @@ msgstr "Untuk kotak surat yang sangat besar, atau yang tidak bisa dimasuki Yuva:
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Untuk percakapan yang ditugaskan kepada saya, atau tim saya jika tidak ada yang ditugaskan."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Untuk percakapan yang ditugaskan kepada saya, atau yang terakhir saya balas dan tidak ada yang ditugaskan."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -9720,7 +9514,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Salam"
@@ -9938,7 +9732,7 @@ msgstr "Membantu"
 msgid "Hi! Ask us anything."
 msgstr "Hai! Tanyakan apa saja kepada kami."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Hi! How can we help?"
 msgstr "Hai! Ada yang bisa kami bantu?"
 
@@ -10178,10 +9972,6 @@ msgstr "Cara mereka pergi"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Cara mengirim email"
-
-#: src/features/settings/products/ChatSettings.tsx
-msgid "How visitors notice a reply while the chat window is closed."
-msgstr "Cara pengunjung mengetahui adanya balasan saat jendela chat tertutup."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10675,14 +10465,9 @@ msgstr "Kotak masuk memotong subjek yang lebih dari 80 karakter."
 msgid "Incident"
 msgstr "Insiden"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Sertakan lampiran"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Include internal notes"
-msgstr "Sertakan catatan internal"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -10797,21 +10582,9 @@ msgstr "Alamat IP"
 msgid "is"
 msgstr "adalah"
 
-#: src/features/broadcasts/audience.ts
-msgid "is after"
-msgstr "setelah"
-
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "salah satu dari"
-
-#: src/features/broadcasts/audience.ts
-msgid "is before"
-msgstr "sebelum"
-
-#: src/features/broadcasts/audience.ts
-msgid "is in the last … days"
-msgstr "dalam … hari terakhir"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10829,10 +10602,6 @@ msgstr "bukan salah satu dari"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "bukan"
-
-#: src/features/broadcasts/audience.ts
-msgid "is not in the last … days"
-msgstr "tidak dalam … hari terakhir"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -11113,10 +10882,6 @@ msgstr "Teks dan filenya dihapus permanen, dan percakapan menunjukkan bahwa Anda
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Nilainya dihapus dari setiap percakapan, di latar belakang. Tindakan ini tidak dapat dibatalkan."
-
-#: src/features/settings/rules/ConditionRow.tsx
-msgid "jane@example.com or example.com"
-msgstr "jane@example.com atau example.com"
 
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
@@ -11450,7 +11215,6 @@ msgstr "Terakhir diperiksa {checked}; rekaman baru mungkin perlu waktu untuk mun
 msgid "Last checked {last}."
 msgstr "Terakhir diperiksa {last}."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Hari terakhir"
@@ -13022,7 +12786,6 @@ msgstr "E-mail tiket saya belum sampai; kapan akan sampai?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13627,10 +13390,6 @@ msgstr "Tidak ada pemeriksaan"
 msgid "No checks in this range yet."
 msgstr "Belum ada pemeriksaan dalam rentang ini."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "No closed days"
-msgstr "Tidak ada hari tutup"
-
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "Belum ada perusahaan"
@@ -14159,10 +13918,6 @@ msgstr "Tidak ada orang lain yang membaca kotak surat ini."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Tidak ada orang lain yang melihatnya."
-
-#: src/features/conversation/details/Followers.tsx
-msgid "Nobody follows this conversation"
-msgstr "Tidak ada yang mengikuti percakapan ini"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14755,7 +14510,6 @@ msgstr "Pengaturan notifikasi"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
-#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Notifikasi"
 
@@ -14804,11 +14558,6 @@ msgstr "Beri tahu anggota"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Beri tahu pelanggan"
-
-#: src/features/settings/inbox/PolicyCards.tsx
-#: src/features/settings/inbox/PolicyPage.tsx
-msgid "Notify when unassigned"
-msgstr "Beri tahu saat belum ada penanggung jawab"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14865,7 +14614,6 @@ msgstr "nonaktif"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15147,10 +14895,6 @@ msgstr "Hanya pemilik yang dapat mengundang pemilik."
 msgid "Only an owner can make someone an owner."
 msgstr "Hanya pemilik yang dapat menjadikan seseorang pemilik."
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Only anonymous visitors are asked, and only for what is not known yet."
-msgstr "Hanya pengunjung anonim yang ditanya, dan hanya tentang hal yang belum diketahui."
-
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Hanya sebagai orang, tanpa menambahkan ke daftar"
@@ -15356,7 +15100,6 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Hanya tim Anda yang melihatnya, dan tidak mengubah komponen apa pun sampai Anda menerbitkannya."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Hanya tim Anda yang melihatnya."
 
@@ -15679,7 +15422,6 @@ msgstr "opsional"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16125,10 +15867,6 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Dijeda otomatis: 5% atau lebih email yang dikirim terpental. Periksa milis untuk alamat lama atau salah ketik sebelum Anda melanjutkan."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
-msgstr "Dijeda otomatis. Sebuah aturan memakai siaran massal sebelumnya yang sudah dihapus atau selesai lebih dari 400 hari lalu, atau tag orang yang sudah dihapus."
-
-#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Dijeda otomatis: server SMTP menolak akun, enkripsinya, atau terlalu banyak email berturut-turut. Periksa akun siaran massal saluran, lalu lanjutkan."
 
@@ -16217,10 +15955,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Orang berlangganan di situs Anda; siaran massal dikirim ke milis."
-
-#: src/features/broadcasts/lists/import/importText.ts
-msgid "People tags"
-msgstr "Tag orang"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -16523,7 +16257,6 @@ msgstr "Pilih file yang akan diimpor."
 msgid "Pick the file, or drop it here"
 msgstr "Pilih file, atau letakkan di sini"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Pilih hari pertama dan hari terakhir."
@@ -16630,10 +16363,6 @@ msgstr "Platform"
 msgid "Platforms"
 msgstr "Platform"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Play a sound for new replies"
-msgstr "Putar suara untuk balasan baru"
-
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "Putar bunyi"
@@ -16715,7 +16444,6 @@ msgstr "Preferensi"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Disarankan: Yuva membacanya lagi saat penyedia merotasi sertifikatnya."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Menyiapkan"
@@ -17713,11 +17441,6 @@ msgstr "Hapus label {labelName}"
 msgid "Remove labels"
 msgstr "Hapus label"
 
-#: src/features/conversation/messages/RuleText.tsx
-#: src/features/settings/rules/text.ts
-msgid "Remove people tags"
-msgstr "Hapus tag orang"
-
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
 msgstr "Hapus kunci APNs?"
@@ -18174,10 +17897,6 @@ msgstr "Isi permintaan"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Required"
-msgstr "Wajib"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -18882,7 +18601,6 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Cari"
 
@@ -19702,18 +19420,6 @@ msgstr "1 pesan terkirim dari alamat ini"
 msgid "sent a test"
 msgstr "mengirim uji"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript"
-msgstr "Mengirim transkrip"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Sent a transcript of a conversation"
-msgstr "Mengirim transkrip percakapan"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript to {email}"
-msgstr "Mengirim transkrip ke {email}"
-
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Mengirim lampiran"
@@ -20001,10 +19707,6 @@ msgstr "Tampilkan"
 msgid "Show a message when a newer version is out"
 msgstr "Tampilkan pesan saat ada versi yang lebih baru"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Show a preview of new replies"
-msgstr "Tampilkan pratinjau balasan baru"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "Tampilkan aktivitas"
@@ -20158,7 +19860,7 @@ msgstr "Ditampilkan setelah subjek di sebagian besar kotak masuk. Jika kosong, m
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Ditampilkan di awal percakapan; paling banyak 500 karakter. Kanal chat dapat memiliki sendiri."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Ditampilkan sebelum pesan pertama. Salam produk bila kosong."
 
@@ -20925,21 +20627,9 @@ msgstr "SPF lulus untuk {spfDomain}, bukan untuk domain pengirim {from}, sehingg
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF lulus untuk {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Percakapan dipisah"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Pisahkan menurut"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Dipisahkan dari percakapan lain"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Pesan dipisahkan ke percakapan baru"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21614,7 +21304,6 @@ msgstr "Pemeriksaan TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -22230,10 +21919,6 @@ msgstr "Peristiwa yang Anda pilih dikirim ke alamat ini saat terjadi."
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Kata-kata persis yang mereka lihat di samping kotak centang atau tanda tangan."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The export failed on the server."
-msgstr "Ekspor gagal di server."
-
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "File ekspor"
@@ -22283,7 +21968,6 @@ msgstr "File lebih besar dari 20 MB. Bagi menjadi file yang lebih kecil."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "File lebih besar dari yang diterima server ini untuk satu file ekspor. Bagi ekspor, atau tanyakan operator server."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "File terlalu besar."
@@ -22296,18 +21980,10 @@ msgstr "File ditolak."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Bagian file dihapus. Pilih file yang sudah diperbaiki untuk diunggah."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are gone for everyone."
-msgstr "File hilang untuk semua orang."
-
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Ukuran file melebihi {max} yang bisa dibawa satu email. Hapus sebagian untuk mengirimnya."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are too large. Export without attachments."
-msgstr "Berkas terlalu besar. Ekspor tanpa lampiran."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22512,7 +22188,6 @@ msgstr "Email uji pemeriksaan terakhir tidak kembali dalam 10 menit. Periksa lag
 msgid "The last day has already passed."
 msgstr "Hari terakhir sudah lewat."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Hari terakhir lebih awal dari hari pertama."
@@ -22789,10 +22464,6 @@ msgstr "Kata sandi disimpan terenkripsi dan tidak pernah ditampilkan lagi."
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Kata sandi terlalu panjang."
-
-#: src/features/settings/rules/text.ts
-msgid "The person already has 20 tags"
-msgstr "Orang ini sudah memiliki 20 tag"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
@@ -23646,7 +23317,6 @@ msgstr "Tindakan ini tidak dapat dibatalkan; ketik “{name}” untuk mengonfirm
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Tindakan ini tidak dapat dibatalkan."
 
@@ -23806,10 +23476,6 @@ msgstr "Surel pertama ini memuat tautan berhenti berlangganan."
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Sasaran ini adalah langkah corong. Keluarkan dari corong, atau hapus corongnya, lebih dulu."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "This greeting has translations, so it cannot be empty."
-msgstr "Salam ini memiliki terjemahan, jadi tidak boleh kosong."
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -24255,10 +23921,6 @@ msgstr "Utas yang hanya berisi email tim Anda"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Utas yang pesan terakhirnya pada atau setelah"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Three exports are already running in this workspace. Try again when one finishes."
-msgstr "Tiga ekspor sudah berjalan di ruang kerja ini. Coba lagi setelah salah satu selesai."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -25231,7 +24893,7 @@ msgstr "Gunakan alamat lain"
 msgid "Use at most 200 characters."
 msgstr "Gunakan paling banyak 200 karakter."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Use at most 500 characters."
 msgstr "Gunakan paling banyak 500 karakter."
 
@@ -25930,10 +25592,6 @@ msgstr "Yang dapat dipilih orang saat mengirim masukan dari aplikasi dan halaman
 msgid "What people wrote"
 msgstr "Apa yang ditulis orang"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "What reaches you from them is set under “{label}”."
-msgstr "Apa yang sampai kepada Anda diatur di “{label}”."
-
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "Apa yang dicari pembaca"
@@ -26087,10 +25745,6 @@ msgstr "Kapan mereka setuju?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "Saat diskusi dibuka lagi, Anda dapat terhubung dengan tombol yang sama."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When I reply or write a note"
-msgstr "Saat saya membalas atau menulis catatan"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "Saat menjadi wajib, anggota yang tercakup masuk lagi dan menyetujui ulang aplikasi terhubung mereka."
@@ -26100,11 +25754,7 @@ msgstr "Saat menjadi wajib, anggota yang tercakup masuk lagi dan menyetujui ulan
 msgid "When it goes down"
 msgstr "Saat mati"
 
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Saat diberikan kepada tim saya dan tidak ada yang ditugaskan."
-
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Jika tidak ada yang tersedia, jendela menanyakan ke mana balasan dikirim."
 
@@ -26144,10 +25794,6 @@ msgstr "Saat orang lain menugaskannya kepada Anda."
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When someone mentions me in a note"
-msgstr "Saat seseorang menyebut saya di catatan"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "Saat seseorang masuk pertama kali, bergabung ke daftar, atau mulai memenuhi suatu kondisi, satu e-mail dikirim kepadanya setelah jeda yang Anda pilih."
@@ -26167,10 +25813,6 @@ msgstr "Saat penundaan percakapan yang ditugaskan kepada saya berakhir, atau per
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Saat waktunya tiba, kondisi diperiksa lagi dan siapa pun yang tidak cocok lagi dilewati. Orang yang Anda hapus tidak pernah menerima e-mail ini."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "When to ask"
-msgstr "Kapan bertanya"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26327,10 +25969,6 @@ msgstr "Siapa punya berapa percakapan terbuka"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Yang paling lama menunggu ada di atas; percakapan yang terakhir dijawab tim ada di bawah. {next} {previous} untuk berpindah, {enter} untuk membuka."
 
-#: src/features/settings/inbox/PolicyCards.tsx
-msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
-msgstr "Siapa yang diberi tahu bahwa target hampir jatuh tempo atau terlewat saat percakapan belum punya penanggung jawab maupun tim."
-
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Untuk siapa?"
@@ -26415,14 +26053,9 @@ msgstr "Dengan percakapan terbuka"
 msgid "With an open conversation · {waiting}"
 msgstr "Dengan percakapan terbuka · {waiting}"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "dengan lampiran"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "with internal notes"
-msgstr "dengan catatan internal"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26431,10 +26064,6 @@ msgstr "Beserta sesi dan ID pengunjungnya. Aplikasi terhubung menerima webhook c
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Jika tidak ada kotak masuk dan kanal yang dipilih, berlaku di semuanya."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "With nobody picked, everyone with access to the inbox is notified."
-msgstr "Jika tidak ada yang dipilih, semua orang yang punya akses ke kotak masuk diberi tahu."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26502,7 +26131,6 @@ msgstr "Tanpa subjek sendiri, bahasa-bahasa ini mendapat subjek dalam {base}: {l
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Tanpa pengunjung anonim, hanya pengguna yang masuk dengan token identitas yang dapat menulis."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "tanpa lampiran"
@@ -26618,10 +26246,6 @@ msgstr "Tulis lewat obrolan atau aplikasi"
 msgid "Write in Markdown…"
 msgstr "Tulis dalam Markdown…"
 
-#: src/features/settings/rules/ruleError.ts
-msgid "Write it without spaces or commas."
-msgstr "Tulis tanpa spasi atau koma."
-
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "Tulis pesan dan draf"
@@ -26712,7 +26336,6 @@ msgstr "ya, di dokumen"
 msgid "Yesterday"
 msgstr "Kemarin"
 
-#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26768,10 +26391,6 @@ msgid "You are not in a workspace yet"
 msgstr "Anda belum ada di ruang kerja"
 
 #: src/features/conversation/details/Notifications.tsx
-msgid "You are notified here of messages, replies and notes because you follow this conversation."
-msgstr "Anda diberi tahu tentang pesan, balasan, dan catatan di sini karena Anda mengikuti percakapan ini."
-
-#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "Anda diberi tahu di sini saat seseorang menyebut Anda atau menugaskannya kepada Anda."
 
@@ -26810,10 +26429,6 @@ msgstr "Anda dapat menutup tab ini dan kembali ke aplikasi."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Anda dapat menutup jendela ini dan kembali ke {host}."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "You can close this; the file stays for 7 days."
-msgstr "Anda dapat menutup ini; berkas disimpan selama 7 hari."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26879,10 +26494,6 @@ msgstr "Anda pernah terhubung ke situs ini dari browser ini; jendela menutup sen
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "Anda tidak mengikuti diskusi apa pun. Anda mengikuti yang Anda mulai atau balas."
 
-#: src/features/conversation/follow.ts
-msgid "You follow this conversation"
-msgstr "Anda mengikuti percakapan ini"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "Anda mendapat rahasia baru sekali. Selama 24 jam setiap pengiriman membawa dua tanda tangan, satu dengan rahasia baru dan satu dengan yang lama, sehingga Anda dapat memperbarui penerima tanpa kehilangan peristiwa."
@@ -26942,10 +26553,6 @@ msgstr "Anda keluar dari {name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "Anda langsung kehilangan akses ke percakapannya dan draf pribadi Anda di sana dihapus. Anda hanya dapat kembali jika seseorang mengundang Anda lagi."
-
-#: src/features/conversation/follow.ts
-msgid "You no longer follow this conversation"
-msgstr "Anda tidak lagi mengikuti percakapan ini"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

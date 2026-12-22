@@ -54,7 +54,6 @@ msgstr "Priloži datoteke"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
-#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Priloga"
 
@@ -119,10 +118,6 @@ msgstr "Pogovor je zaprt"
 msgid "Could not load this. Try again."
 msgstr "Nalaganje ni uspelo. Poskusite znova."
 
-#: src/panel/details.ts
-msgid "Could not save your details. Try again."
-msgstr "Vaših podatkov ni bilo mogoče shraniti. Poskusite znova."
-
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "Vašega e-poštnega naslova ni bilo mogoče shraniti. Poskusite znova."
@@ -136,7 +131,6 @@ msgid "Degraded performance"
 msgstr "Zmanjšana zmogljivost"
 
 #: src/panel/chat.ts
-#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Opusti"
 
@@ -145,26 +139,16 @@ msgid "Drop files to attach"
 msgstr "Spustite datoteke, da jih priložite"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "E-poštni naslov"
-
-#: src/panel/details.ts
-msgid "E-mail address (optional)"
-msgstr "E-poštni naslov (neobvezno)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "Vnesite veljaven e-poštni naslov."
-
-#: src/panel/details.ts
-msgid "Enter your name."
-msgstr "Vnesite svoje ime."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -239,16 +223,8 @@ msgid "More from the team"
 msgstr "Več od ekipe"
 
 #: src/panel/chat.ts
-msgid "Mute reply sound"
-msgstr "Utišaj zvok odgovorov"
-
-#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Nov pogovor"
-
-#: src/panel/replies.ts
-msgid "New reply"
-msgstr "Nov odgovor"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -304,7 +280,6 @@ msgid "Roadmap"
 msgstr "Načrt razvoja"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Save"
 msgstr "Shrani"
 
@@ -353,7 +328,6 @@ msgid "Sign in to chat with us."
 msgstr "Prijavite se, da se pogovorite z nami."
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Skip"
 msgstr "Preskoči"
 
@@ -415,7 +389,6 @@ msgid "to send"
 msgstr "za pošiljanje"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Preveč poskusov. Počakajte trenutek in poskusite znova."
 
@@ -487,14 +460,6 @@ msgstr "Vi:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
-
-#: src/panel/details.ts
-msgid "Your name"
-msgstr "Vaše ime"
-
-#: src/panel/details.ts
-msgid "Your name (optional)"
-msgstr "Vaše ime (neobvezno)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

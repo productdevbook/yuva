@@ -31821,6 +31821,57 @@ export interface components {
             goals?: components["schemas"]["AnalyticsGoal"][];
             geoip?: components["schemas"]["AnalyticsGeoIP"];
         };
+        ContactDataExportCreate: {
+            /**
+             * @description Add `notes.json`, the team's notes on the contact and in their conversations.
+             * @default false
+             */
+            include_internal_notes: boolean;
+            /**
+             * @description Add the files of the messages; without them the messages still name their files.
+             * @default true
+             */
+            include_attachments: boolean;
+        };
+        ContactDataExport: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            contact_id: string;
+            /** @enum {string} */
+            status: "queued" | "running" | "done" | "failed";
+            include_internal_notes: boolean;
+            include_attachments: boolean;
+            /**
+             * Format: int64
+             * @description The ZIP's size, when it is `done`.
+             */
+            size_bytes?: number;
+            /**
+             * @description Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+             * @enum {string}
+             */
+            error?: "too_large" | "internal";
+            /**
+             * Format: uuid
+             * @description The member who asked for it; absent for API keys and removed members.
+             */
+            created_by?: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            finished_at?: string;
+            /**
+             * Format: date-time
+             * @description When the export and its file are deleted, seven days after it was asked for or finished.
+             */
+            expires_at: string;
+            /** @description Where the ZIP is downloaded, on this server, when it is `done`. */
+            download_url?: string;
+        };
+        ContactDataExportList: {
+            items: components["schemas"]["ContactDataExport"][];
+        };
         /** @enum {string} */
         ConversationExportFormat: "json" | "csv";
         ConversationExportCreate: {

@@ -7,7 +7,6 @@ export const FIELDS: ListImportField[] = [
   "last_name",
   "locale",
   "external_id",
-  "tags",
   "attribute",
   "skip",
 ]

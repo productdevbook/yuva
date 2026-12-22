@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQueries } from "@tanstack/react-query"
 import { Command as Cmd } from "cmdk"
-import { CheckIcon, MessageSquareIcon, SearchIcon } from "lucide-react"
+import { MessageSquareIcon, SearchIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
@@ -42,7 +42,6 @@ type Entry = {
   found?: boolean
   person?: boolean
   recent?: boolean
-  checked?: boolean
   conversation?: ConversationListItem
 }
 type Group = { title: string; scope: Exclude<Scope, "all">; entries: Entry[] }
@@ -300,7 +299,6 @@ export function CommandMenu({ onClose, onKeys }: { onClose: () => void; onKeys: 
                         </span>
                       )}
                     </span>
-                    {e.checked && <CheckIcon aria-hidden className="text-muted-foreground" />}
                     {e.keys && (
                       <KbdGroup>
                         {keyLabel(e.keys).map((k) => (

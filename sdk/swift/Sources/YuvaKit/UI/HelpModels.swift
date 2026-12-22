@@ -2,7 +2,15 @@ import Foundation
 import Observation
 
 enum HelpNotice {
-    case loading, failed, gone
+    case loading, failed, gone, off
+
+    init(_ error: YuvaError?) {
+        self = switch error {
+        case let error? where error.isNotFound: .gone
+        case let error? where error.code == "whats_new_off" || error.code == "roadmap_off": .off
+        default: .failed
+        }
+    }
 }
 
 @MainActor
@@ -27,8 +35,8 @@ final class HelpLoader<Value: Sendable> {
         } catch {
             if Task.isCancelled { return }
             let error = error as? YuvaError
-            notice = error?.isNotFound == true ? .gone : .failed
-            if error?.isHelpOff == true { await client.refreshAfterHelpWentOff() }
+            notice = HelpNotice(error)
+            if error?.isOff == true { await client.refreshAfterPageWentOff() }
         }
     }
 }
@@ -128,7 +136,7 @@ final class HelpSearch {
                 failed = false
             default:
                 failed = true
-                if code == "help_off" { await client.refreshAfterHelpWentOff() }
+                if code == "help_off" { await client.refreshAfterPageWentOff() }
             }
         }
     }

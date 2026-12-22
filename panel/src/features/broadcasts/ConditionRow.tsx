@@ -48,7 +48,7 @@ export function ConditionRow({
           label={t`Comparison of condition ${n}`}
           value={c.op}
           disabled={disabled}
-          options={(OPS.includes(c.op) ? OPS : [...OPS, c.op]).map((op) => [op, ops[op]])}
+          options={OPS.map((op) => [op, ops[op]])}
           onChange={(op) => setOp(op as BroadcastConditionOp)}
         />
         {c.op === "in" ? (

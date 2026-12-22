@@ -53,6 +53,7 @@ class OutboxTest {
 
     @After
     fun stop() {
+        Foreground.left()
         scope.cancel()
         executor.shutdown()
     }
@@ -140,7 +141,8 @@ class OutboxTest {
     @Test
     fun aTemporaryFailureStaysQueued() = runBlocking {
         for ((index, status) in listOf(408, 429, 500, 503).withIndex()) {
-            val client = client()
+            // In a shared outbox the former client's worker may still be running and send this message too.
+            val client = client(server, store, outbox = folder.root.resolve("$index"))
             client.makeNextPauseLong("c1")
             server.refuse(status, "later")
             val sent = client.outbox.send("c1", "$status")

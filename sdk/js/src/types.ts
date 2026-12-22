@@ -42,18 +42,15 @@ export interface ChatConfig {
   channel: string | null
   server: string
   layout: Layout
-  launcher: boolean
   locale: string
   clientInfo: ClientInfo | false
 }
 
 export interface PanelHost {
   panel: HTMLElement
-  aside: HTMLElement
   config(): ChatConfig
   identityToken(): Promise<string | null>
   isOpen(): boolean
-  open(): Promise<void>
   reopen(): void
   close(): void
   setUnread(count: number): void
@@ -153,7 +150,6 @@ export interface TabState {
   drafts: Record<string, string>
   prefill?: string
   suggest_off?: boolean
-  pre_chat_off?: boolean
 }
 
 const maxDraft = 65_536

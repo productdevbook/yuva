@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} чекає відповіді"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} погано оцінив(-ла) розмову"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} написав(-ла) в розмові, за якою ви стежите"
 
@@ -699,10 +695,6 @@ msgstr "Розмова {contact} повернулася з відкладени�
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Розмову {contact} призначено вам"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Розмову {contact} призначено вашій команді"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1313,10 +1305,6 @@ msgid "{name} copied"
 msgstr "{name} скопійовано"
 
 #: src/features/settings/products/HoursTab.tsx
-msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
-msgstr "{name} вважається відкритим, крім неробочих днів; у ці дні вікно чату повідомляє, що вас немає на місці, а автоматичне призначення чекає."
-
-#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} вважається відкритим лише в години нижче ({zone}); поза ними вікно чату повідомляє, що вас немає на місці, а автоматичне призначення чекає."
 
@@ -1885,10 +1873,6 @@ msgstr "{who} просить вас схвалити цю розсилку. Пі
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} призначив(ла) вам розмову {contact}"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} призначив(ла) вашій команді розмову {contact}"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} закрив(-ла) «{title}»"
@@ -2223,17 +2207,9 @@ msgstr "Розмова зараховується команді, якій її 
 msgid "A conversation is assigned to me"
 msgstr "Розмову призначено мені"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Розмову призначено моїй команді"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Розмова неактивна"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Розмова отримала погану оцінку"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -2550,10 +2526,6 @@ msgstr "Частина вашого продукту, від якої залеж
 msgid "a passkey"
 msgstr "passkey"
 
-#: src/features/settings/rules/text.ts
-msgid "A people tag was deleted"
-msgstr "Тег людей видалено"
-
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Відсоток поруч із кожним компонентом."
@@ -2653,10 +2625,6 @@ msgstr "Рядок з адресою вже відомої людини дода
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Правило надсилає його, але текст останнім зберіг ключ API або агент; його утримано, доки власник або адміністратор не збереже його."
-
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
-msgstr "Правило використовує попередню розсилку, яку видалено або яка завершилася понад 400 днів тому, або тег людей, який видалено."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -2807,10 +2775,6 @@ msgstr "У робочому просторі може бути не більше
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Робочий простір об'єднує вашу команду, скриньки й розмови. Ви його власник і зможете пізніше запрошувати інших."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "A ZIP file with everything you hold about this person."
-msgstr "ZIP-файл з усім, що ви зберігаєте про цю людину."
-
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2911,15 +2875,10 @@ msgstr "Активність"
 msgid "Activity in a conversation I follow"
 msgstr "Активність у розмові, за якою я стежу"
 
-#: src/features/broadcasts/reviewText.ts
-msgid "Activity rules"
-msgstr "Правила активності"
-
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Додати"
@@ -3051,10 +3010,6 @@ msgstr "Додайте атрибут, однаковий для всіх у ф�
 msgid "Add an e-mail address"
 msgstr "Додати адресу електронної пошти"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Add an e-mail channel so replies can reach this address."
-msgstr "Додайте e-mail-канал, щоб відповіді могли надійти на цю адресу."
-
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3086,10 +3041,6 @@ msgstr "Додати канал"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Додайте чат на свій сайт"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Add closed days"
-msgstr "Додати неробочі дні"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3171,11 +3122,6 @@ msgstr "Додати учасника"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
-
-#: src/features/conversation/messages/RuleText.tsx
-#: src/features/settings/rules/text.ts
-msgid "Add people tags"
-msgstr "Додати теги людині"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3413,10 +3359,6 @@ msgstr "Після нової адреси пересилання пошта н�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Після об’єднання"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "After the first message"
-msgstr "Після першого повідомлення"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4087,10 +4029,6 @@ msgstr "Інша сторінка статусу вже використовує
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Інша сторінка статусу вже підтвердила цей домен. Ім'я може утримувати лише одна сторінка."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Інша команда"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Ще одна адреса команди"
@@ -4317,10 +4255,6 @@ msgstr "Застосовується до розмови під час надс�
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "Застосовується одразу, як ви виберете; зберігається лише в цьому браузері."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "Applies at once; earlier conversations stay as they are."
-msgstr "Застосовується одразу; попередні розмови лишаються як є."
-
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "Застосовується в усіх ваших робочих просторах і на всіх пристроях, а також до листів для входу та сповіщень."
@@ -4475,7 +4409,7 @@ msgstr "Просити оцінку після закриття"
 msgid "Ask for a sign-off"
 msgstr "Попросити про погодження"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Запитувати адресу електронної пошти, коли ми не в мережі"
 
@@ -4487,14 +4421,6 @@ msgstr "Запитувати схвалення"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Попросити про зміни"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for e-mail"
-msgstr "Запитувати e-mail"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for name"
-msgstr "Запитувати ім’я"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4639,10 +4565,6 @@ msgstr "Призначено вам"
 msgid "Assigned to you automatically"
 msgstr "Автоматично призначено вам"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Призначено вашій команді"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4718,10 +4640,6 @@ msgstr "Не більше 10 адрес; зараз у вас {count}."
 msgid "At most 100 characters."
 msgstr "Не більше 100 символів."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
-msgstr "Не більше 100 неробочих днів або періодів. Свята не додаються автоматично."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Не більше 20 категорій; відгуки з видаленої категорії переходять до «Інше» під час збереження."
@@ -4734,17 +4652,9 @@ msgstr "Не більше 20 умов."
 msgid "At most 200 characters."
 msgstr "Не більше 200 символів."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 31 days when they repeat every year."
-msgstr "Не більше 31 дня, якщо вони повторюються щороку."
-
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Не більше 320 символів; не можна вибрати адресу, яку приймає інший канал."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 366 days at once."
-msgstr "Не більше 366 днів за раз."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4755,10 +4665,6 @@ msgstr "Не більше 50 полів. Значення видаленого �
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Не більше 50 полів. Контакти зберігають значення видаленого поля як звичайні атрибути."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "At most 50 members; one without access to the inbox is passed over."
-msgstr "Не більше 50 учасників; учасника без доступу до скриньки буде пропущено."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4913,7 +4819,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Назад"
 
-#: src/components/ReturnedMark.tsx
+#: src/features/notifications/FeedRows.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Повернулося з відкладених"
@@ -4957,7 +4863,6 @@ msgstr "Погано"
 msgid "Bad only"
 msgstr "Лише погані"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Погані оцінки"
@@ -4993,10 +4898,6 @@ msgstr "до: {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Перед закінченням цілі надходить попередження, а за її порушення — сповіщення: призначеному учаснику або його команді, якщо нікого не призначено."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Before the first message"
-msgstr "Перед першим повідомленням"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5112,7 +5013,6 @@ msgstr "Зображення бота"
 msgid "Both"
 msgstr "Обидва"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Обидва дні враховуються повністю, часовий пояс: {zoneName}."
@@ -5793,7 +5693,6 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Перевірте, що адреса переспрямування точно збігається з указаною вище."
 
 #: src/components/SettingsCard.tsx
-#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Перевірте поля вище."
 
@@ -6027,7 +5926,6 @@ msgstr "Годинники переводять {date}; години лишаю�
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6076,10 +5974,6 @@ msgstr "Закрити вікно"
 msgid "Closed"
 msgstr "Закрито"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
-msgstr "Зачинено весь день незалежно від робочого часу, наприклад у свята; цілі щодо часу відповіді чекають."
-
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Закрито до відповіді"
@@ -6101,10 +5995,6 @@ msgstr "Закриті розмови зберігаються <0>{0} дн.</0>"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Закриті розмови зберігаються, доки хтось їх не видалить."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed days"
-msgstr "Неробочі дні"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -6466,10 +6356,6 @@ msgstr "Контакт"
 #: src/features/settings/rules/text.ts
 msgid "Contact attribute"
 msgstr "Атрибут контакту"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Електронна пошта контакту"
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
@@ -6932,14 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Створив(ла) експорт аналітики"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Створив(ла) експорт даних контакту"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of conversations"
-msgstr "Створив(ла) експорт розмов"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Створив(-ла)"
@@ -6955,10 +6833,6 @@ msgstr "Створив(ла) API-ключ {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Створив(ла) правило автоматизації {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Створив(ла) тег контактів {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7180,7 +7054,6 @@ msgstr "Делеговані"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7197,7 +7070,6 @@ msgstr "Делеговані"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7219,7 +7091,6 @@ msgstr "Видалити {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7497,7 +7368,6 @@ msgstr "Видалити ваші особисті поштові скриньк
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7521,10 +7391,6 @@ msgstr "Розмову остаточно видалено"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted a DKIM key"
 msgstr "Видалив(ла) ключ DKIM"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted an export of conversations"
-msgstr "Видалив(ла) експорт розмов"
 
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
@@ -7581,10 +7447,6 @@ msgstr "Видалена команда"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
 msgstr "Видалив(ла) правило автоматизації {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Видалив(ла) тег контактів {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
@@ -7722,10 +7584,6 @@ msgstr "Напряму"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "ID каталогу (орендаря), необов'язково"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Вимкнув(ла) вебхук на {host}: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7940,10 +7798,6 @@ msgstr "Не працює"
 msgid "Down since {since}"
 msgstr "Недоступний з {since}"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Download"
-msgstr "Завантажити"
-
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -7967,14 +7821,6 @@ msgstr "Завантажити початковий лист (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Завантажити пропущені рядки"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Завантажив(ла) експорт даних контакту"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of conversations"
-msgstr "Завантажив(ла) експорт розмов"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8260,10 +8106,6 @@ msgstr "У кожному рядку показано попередній пе�
 msgid "Each sender gets the message once per absence."
 msgstr "Кожен відправник отримує повідомлення один раз за відсутність."
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Each visitor can mute the sound."
-msgstr "Кожен відвідувач може вимкнути звук."
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Кожна з усіма повідомленнями й нотатками"
@@ -8306,7 +8148,6 @@ msgstr "Попередня гілка"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8323,7 +8164,6 @@ msgstr "Змінити {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Змінити {name}"
 
@@ -8674,10 +8514,6 @@ msgstr "Усі кроки пройдено."
 msgid "Every type"
 msgstr "Усі типи"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Every year"
-msgstr "Щороку"
-
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8793,15 +8629,10 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Закінчився {ends}"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Expires {expires}"
-msgstr "Спливає {expires}"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Термін дії"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Експорт"
@@ -8814,15 +8645,6 @@ msgstr "Експортувати всі збіги (CSV)"
 msgid "Export all matching"
 msgstr "Експортувати всі збіги"
 
-#: src/features/settings/connections/apiText.ts
-msgid "Export conversations with their messages"
-msgstr "Експортувати розмови з їхніми повідомленнями"
-
-#: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export data"
-msgstr "Експортувати дані"
-
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8831,10 +8653,6 @@ msgstr "Файл експорту"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Експортуйте один раз як файл .zip. Google надішле посилання поштою, коли він буде готовий; для великої скриньки це може зайняти день і більше."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export without attachments"
-msgstr "Експортувати без вкладень"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8853,7 +8671,6 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -9103,7 +8920,6 @@ msgstr "Спрацьовані сповіщення переводять мон�
 msgid "First {shown} shown"
 msgstr "Показано перші {shown}"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Перший день"
@@ -9215,15 +9031,6 @@ msgstr "Теки не вибрано або їх ніколи не читали"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr "Теки з файлами .eml, Maildir або експорт Proton Mail: покладіть теку в .zip і завантажте його. Теки стануть мітками."
 
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Follow"
-msgstr "Стежити"
-
-#: src/features/settings/you/FollowCard.tsx
-msgid "Follow conversations automatically"
-msgstr "Автоматично стежити за розмовами"
-
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Слідувати переспрямуванням"
@@ -9236,19 +9043,10 @@ msgstr "Як у системі"
 msgid "Followed conversations"
 msgstr "Відстежувані розмови"
 
-#: src/features/conversation/details/Followers.tsx
-msgid "Followers"
-msgstr "Стежать"
-
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 msgid "Following"
 msgstr "Стежу"
-
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Following"
-msgstr "Ви стежите"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Footer"
@@ -9304,10 +9102,6 @@ msgstr "Для дуже великої скриньки або такої, до 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Для розмов, призначених мені, або моїй команді, якщо ніхто не призначений."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Для призначених мені розмов або тих, де я відповів останнім і ніхто не призначений."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -9720,7 +9514,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Привітання"
@@ -9938,7 +9732,7 @@ msgstr "Корисно"
 msgid "Hi! Ask us anything."
 msgstr "Привіт! Запитайте нас про що завгодно."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Hi! How can we help?"
 msgstr "Привіт! Чим ми можемо допомогти?"
 
@@ -10178,10 +9972,6 @@ msgstr "Як вони пішли"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Як надіслати пошту"
-
-#: src/features/settings/products/ChatSettings.tsx
-msgid "How visitors notice a reply while the chat window is closed."
-msgstr "Як відвідувачі помічають відповідь, коли вікно чату закрите."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10675,14 +10465,9 @@ msgstr "Вхідні обрізають теми довші за 80 символ
 msgid "Incident"
 msgstr "Інцидент"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Додати вкладення"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Include internal notes"
-msgstr "Додати внутрішні нотатки"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -10797,21 +10582,9 @@ msgstr "IP-адреса"
 msgid "is"
 msgstr "дорівнює"
 
-#: src/features/broadcasts/audience.ts
-msgid "is after"
-msgstr "після"
-
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "є одним із"
-
-#: src/features/broadcasts/audience.ts
-msgid "is before"
-msgstr "до"
-
-#: src/features/broadcasts/audience.ts
-msgid "is in the last … days"
-msgstr "за останні … дн."
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10829,10 +10602,6 @@ msgstr "не є жодним із"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "не дорівнює"
-
-#: src/features/broadcasts/audience.ts
-msgid "is not in the last … days"
-msgstr "не за останні … дн."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -11113,10 +10882,6 @@ msgstr "Текст і файли буде видалено остаточно, �
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Його значення очищаються в усіх розмовах у фоновому режимі. Цю дію не можна скасувати."
-
-#: src/features/settings/rules/ConditionRow.tsx
-msgid "jane@example.com or example.com"
-msgstr "jane@example.com або example.com"
 
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
@@ -11450,7 +11215,6 @@ msgstr "Остання перевірка {checked}; новий запис мо�
 msgid "Last checked {last}."
 msgstr "Остання перевірка: {last}."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Останній день"
@@ -13022,7 +12786,6 @@ msgstr "Мій лист із квитком не надійшов; коли ві
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13627,10 +13390,6 @@ msgstr "Немає перевірок"
 msgid "No checks in this range yet."
 msgstr "У цьому діапазоні ще немає перевірок."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "No closed days"
-msgstr "Немає неробочих днів"
-
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "Компаній поки немає"
@@ -14159,10 +13918,6 @@ msgstr "Ніхто інший не читає цю скриньку."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Більше ніхто його не бачить."
-
-#: src/features/conversation/details/Followers.tsx
-msgid "Nobody follows this conversation"
-msgstr "За цією розмовою ніхто не стежить"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14755,7 +14510,6 @@ msgstr "Налаштування сповіщень"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
-#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Сповіщення"
 
@@ -14804,11 +14558,6 @@ msgstr "Сповістити учасника"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Сповістити підписників"
-
-#: src/features/settings/inbox/PolicyCards.tsx
-#: src/features/settings/inbox/PolicyPage.tsx
-msgid "Notify when unassigned"
-msgstr "Сповіщати, коли немає відповідального"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14865,7 +14614,6 @@ msgstr "вимк."
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15147,10 +14895,6 @@ msgstr "Запросити власника може лише власник."
 msgid "Only an owner can make someone an owner."
 msgstr "Зробити когось власником може лише власник."
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Only anonymous visitors are asked, and only for what is not known yet."
-msgstr "Запитуємо лише анонімних відвідувачів і лише про те, що ще не відомо."
-
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Лише як люди, без додавання до списку"
@@ -15356,7 +15100,6 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Бачить лише ваша команда; доки ви не опублікуєте, він не змінює жоден компонент."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Це бачить лише ваша команда."
 
@@ -15679,7 +15422,6 @@ msgstr "необов’язково"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16125,10 +15867,6 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Призупинено автоматично: 5% і більше надісланих листів повернулися. Перш ніж відновити, перевірте список на старі чи неправильно набрані адреси."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
-msgstr "Призупинено автоматично. Правило використовує попередню розсилку, яку видалено або яка завершилася понад 400 днів тому, або тег людей, який видалено."
-
-#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Призупинено автоматично: SMTP-сервер відхилив обліковий запис, його шифрування або забагато листів поспіль. Перевірте обліковий запис розсилок каналу й відновіть."
 
@@ -16217,10 +15955,6 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Люди підписуються на вашому сайті; розсилки йдуть у список."
-
-#: src/features/broadcasts/lists/import/importText.ts
-msgid "People tags"
-msgstr "Теги людей"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
@@ -16523,7 +16257,6 @@ msgstr "Виберіть файл для імпорту."
 msgid "Pick the file, or drop it here"
 msgstr "Виберіть файл або перетягніть його сюди"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Виберіть перший і останній день."
@@ -16630,10 +16363,6 @@ msgstr "Платформа"
 msgid "Platforms"
 msgstr "Платформи"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Play a sound for new replies"
-msgstr "Відтворювати звук для нових відповідей"
-
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "Відтворити звук"
@@ -16715,7 +16444,6 @@ msgstr "Налаштування"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Бажано: Yuva перечитує його, коли постачальник змінює свій сертифікат."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Підготовка"
@@ -17713,11 +17441,6 @@ msgstr "Прибрати мітку {labelName}"
 msgid "Remove labels"
 msgstr "Прибрати мітки"
 
-#: src/features/conversation/messages/RuleText.tsx
-#: src/features/settings/rules/text.ts
-msgid "Remove people tags"
-msgstr "Прибрати теги в людини"
-
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
 msgstr "Видалити ключ APNs?"
@@ -18174,10 +17897,6 @@ msgstr "Тіло запиту"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Required"
-msgstr "Обов’язково"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -18882,7 +18601,6 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Пошук"
 
@@ -19702,18 +19420,6 @@ msgstr "З цієї адреси надіслано 1 повідомлення"
 msgid "sent a test"
 msgstr "надіслав(-ла) тест"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript"
-msgstr "Надіслано копію розмови"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Sent a transcript of a conversation"
-msgstr "Надіслано копію розмови"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript to {email}"
-msgstr "Надіслано копію розмови на {email}"
-
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Надіслав(ла) вкладення"
@@ -20001,10 +19707,6 @@ msgstr "Показати"
 msgid "Show a message when a newer version is out"
 msgstr "Показувати повідомлення, коли вийшла новіша версія"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Show a preview of new replies"
-msgstr "Показувати попередній перегляд нових відповідей"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "Показати активність"
@@ -20158,7 +19860,7 @@ msgstr "Показується після теми в більшості скр�
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Показується на початку розмови; не більше 500 символів. У каналу чату може бути своє."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Показується перед першим повідомленням. Якщо порожньо, використовується привітання продукту."
 
@@ -20925,21 +20627,9 @@ msgstr "SPF проходить для {spfDomain}, а не для домену �
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF проходить для {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Розмову розділено"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Розбити за"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Виокремлено з іншої розмови"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Повідомлення виокремлено в нову розмову"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21614,7 +21304,6 @@ msgstr "TCP-перевірка"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -22230,10 +21919,6 @@ msgstr "Вибрані події надсилаються на цю адрес�
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Точні слова, які вони бачили поруч із прапорцем чи підписом."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The export failed on the server."
-msgstr "Експорт не вдався на сервері."
-
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Файл експорту"
@@ -22283,7 +21968,6 @@ msgstr "Файл більший за 20 МБ. Розділіть його на �
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Файл більший, ніж цей сервер приймає для одного файлу експорту. Розділіть експорт або запитайте оператора сервера."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Файл завеликий."
@@ -22296,18 +21980,10 @@ msgstr "Файл відхилено."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Частини файлу видалено. Виберіть виправлений файл для завантаження."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are gone for everyone."
-msgstr "Файли зникли для всіх."
-
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Файли більші за {max}, які вміщує лист. Вилучіть частину, щоб надіслати його."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are too large. Export without attachments."
-msgstr "Файли завеликі. Експортуйте без вкладень."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22512,7 +22188,6 @@ msgstr "Тестовий лист останньої перевірки не п�
 msgid "The last day has already passed."
 msgstr "Останній день уже минув."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Останній день раніше за перший."
@@ -22789,10 +22464,6 @@ msgstr "Пароль зберігається в зашифрованому ви
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Пароль занадто довгий."
-
-#: src/features/settings/rules/text.ts
-msgid "The person already has 20 tags"
-msgstr "Людина вже має 20 тегів"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
@@ -23646,7 +23317,6 @@ msgstr "Цю дію не можна скасувати; для підтверд�
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Цю дію не можна скасувати."
 
@@ -23806,10 +23476,6 @@ msgstr "Цей перший лист містить посилання для в
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Ця ціль — крок воронки. Спершу приберіть її з воронки або видаліть воронку."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "This greeting has translations, so it cannot be empty."
-msgstr "Це привітання має переклади, тому не може бути порожнім."
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -24255,10 +23921,6 @@ msgstr "Ланцюжки лише з листів вашої команди"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Ланцюжки, останнє повідомлення яких не раніше"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Three exports are already running in this workspace. Try again when one finishes."
-msgstr "У цьому робочому просторі вже тривають три експорти. Повторіть, коли один завершиться."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -25231,7 +24893,7 @@ msgstr "Використати іншу адресу"
 msgid "Use at most 200 characters."
 msgstr "Не більше 200 символів."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Use at most 500 characters."
 msgstr "Не більше 500 символів."
 
@@ -25930,10 +25592,6 @@ msgstr "Що можуть вибрати люди, надсилаючи відг
 msgid "What people wrote"
 msgstr "Що писали люди"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "What reaches you from them is set under “{label}”."
-msgstr "Що ви з них отримуватимете, задається в пункті «{label}»."
-
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "Що шукають читачі"
@@ -26087,10 +25745,6 @@ msgstr "Коли вони дали згоду?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "Коли обговорення знову відкриються, ви зможете підключитися тією ж кнопкою."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When I reply or write a note"
-msgstr "Коли я відповідаю або пишу нотатку"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "Коли це стане обов’язковим, зачеплені учасники ввійдуть знову й заново схвалять підключені застосунки."
@@ -26100,11 +25754,7 @@ msgstr "Коли це стане обов’язковим, зачеплені �
 msgid "When it goes down"
 msgstr "У разі збою"
 
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Коли її передають команді, у якій я є, і ніхто не призначений."
-
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Якщо нікого немає на місці, вікно запитує, куди надіслати відповідь."
 
@@ -26144,10 +25794,6 @@ msgstr "Коли його призначає вам хтось інший."
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When someone mentions me in a note"
-msgstr "Коли хтось згадує мене в нотатці"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "Коли хтось входить уперше, вступає до списку або починає відповідати умові, йому надсилається один лист після вибраної вами затримки."
@@ -26167,10 +25813,6 @@ msgstr "Коли закінчується термін відкладення р
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Коли настає час, умови перевіряються знову, а той, хто більше не підходить, пропускається. Людина, яку ви видалите, ніколи не отримає цей лист."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "When to ask"
-msgstr "Коли запитувати"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26327,10 +25969,6 @@ msgstr "У кого скільки відкритих розмов"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Угорі той, хто чекає найдовше; розмови, на які команда відповіла останніми, внизу. {next} {previous} — переміщення, {enter} — відкрити."
 
-#: src/features/settings/inbox/PolicyCards.tsx
-msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
-msgstr "Хто дізнається, що термін цілі наближається або пропущений, поки розмова не має ні відповідального, ні команди."
-
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Для кого це?"
@@ -26415,14 +26053,9 @@ msgstr "З відкритою розмовою"
 msgid "With an open conversation · {waiting}"
 msgstr "З відкритою розмовою · {waiting}"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "з вкладеннями"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "with internal notes"
-msgstr "з внутрішніми нотатками"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26431,10 +26064,6 @@ msgstr "Разом із сеансами та ідентифікаторами �
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Якщо не вибрано ні вхідні, ні канал, застосовується до всіх."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "With nobody picked, everyone with access to the inbox is notified."
-msgstr "Якщо нікого не вибрано, сповіщення отримають усі, хто має доступ до скриньки."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26502,7 +26131,6 @@ msgstr "Без власної теми ці версії отримують те
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Без анонімних відвідувачів писати можуть лише користувачі, що ввійшли з токеном посвідчення."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "без вкладень"
@@ -26618,10 +26246,6 @@ msgstr "Натомість напишіть у чаті або застосун�
 msgid "Write in Markdown…"
 msgstr "Пишіть у Markdown…"
 
-#: src/features/settings/rules/ruleError.ts
-msgid "Write it without spaces or commas."
-msgstr "Введіть без пробілів і ком."
-
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "Писати повідомлення й чернетки"
@@ -26712,7 +26336,6 @@ msgstr "так, у документації"
 msgid "Yesterday"
 msgstr "Учора"
 
-#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26768,10 +26391,6 @@ msgid "You are not in a workspace yet"
 msgstr "Ви поки не в робочому просторі"
 
 #: src/features/conversation/details/Notifications.tsx
-msgid "You are notified here of messages, replies and notes because you follow this conversation."
-msgstr "Ви отримуєте тут сповіщення про повідомлення, відповіді та нотатки, бо стежите за цією розмовою."
-
-#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "Ви отримаєте тут сповіщення, коли хтось згадає вас або призначить вам це."
 
@@ -26810,10 +26429,6 @@ msgstr "Цю вкладку можна закрити й повернутися 
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Це вікно можна закрити й повернутися на {host}."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "You can close this; the file stays for 7 days."
-msgstr "Це вікно можна закрити: файл зберігається 7 днів."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26879,10 +26494,6 @@ msgstr "Ви вже підключалися до цього сайту з ць�
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "Ви не стежите за жодним обговоренням. Ви стежите за тими, які розпочали або в яких відповіли."
 
-#: src/features/conversation/follow.ts
-msgid "You follow this conversation"
-msgstr "Ви стежите за цією розмовою"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "Новий секрет видається один раз. Протягом 24 годин кожна доставка несе два підписи, один новим і один старим секретом, тож ви можете оновити приймач, не втрачаючи подій."
@@ -26942,10 +26553,6 @@ msgstr "Ви залишили {name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "Ви одразу втрачаєте доступ до його розмов, а ваші особисті чернетки там видаляються. Повернутися можна лише за новим запрошенням."
-
-#: src/features/conversation/follow.ts
-msgid "You no longer follow this conversation"
-msgstr "Ви більше не стежите за цією розмовою"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

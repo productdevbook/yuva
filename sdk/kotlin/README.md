@@ -1,5 +1,18 @@
 # Yuva for Android
 
+## Unread badge
+
+`client.unread.messages` is a `StateFlow<Int>` with the conversations that have a reply the user has not read:
+
+```kotlin
+val unread by client.unread.messages.collectAsState()
+LaunchedEffect(client) { runCatching { client.start() } }
+BadgedBox(badge = { if (unread > 0) Badge { Text("$unread") } }) { SupportIcon() }
+```
+
+It stays current while the app is in the foreground, without any Yuva screen open. When your push arrives, call
+`client.unread.refresh()`. That never creates a visitor, and `signOut()` sets the number to 0.
+
 ## Help center
 
 When the inbox has a published help center, `YuvaConversationsView` shows a Help center row above the
@@ -16,6 +29,23 @@ system's `WebView` without JavaScript or file access, and links open in the brow
 `publicInbox()`, `help()`, `searchHelp`, `helpCollection`, `helpArticle`, `rateHelpArticle` and
 `helpSearchClicked` on the client, and pass `helpArticleId` to `startConversation` when the user writes from an
 article.
+
+## What's new and roadmap
+
+When the inbox has them published, `YuvaConversationsView` shows a What's new row with the number of unseen entries and a
+Roadmap row next to the help center's. Both also open on their own, with or without a signed-in user:
+
+```kotlin
+YuvaWhatsNewView(client)
+YuvaWhatsNewView(client, entry = entryId)
+YuvaRoadmapView(client, onSignInRequired = { showSignIn() })
+YuvaRoadmapView(client, idea = ideaId, onClose = { finish() })
+```
+
+`client.unread.whatsNew` is the number for your own badge. Everyone can read the roadmap; voting, suggesting and
+replying need a user from your `identityToken`. Someone else is told to sign in, and `onSignInRequired` runs so you
+can show your sign-in; call `identify()` after it. For your own screens use `whatsNew()`, `whatsNewEntry`,
+`markWhatsNewSeen`, `roadmap()`, `ideas`, `idea`, `voteIdea`, `suggestIdea` and `replyToIdea` on the client.
 
 ## App updates
 

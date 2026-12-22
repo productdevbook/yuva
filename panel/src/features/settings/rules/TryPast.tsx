@@ -7,7 +7,6 @@ import { Link } from "@hamur/adapter-react"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { CardPreview } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
-import { useRuleError } from "@/features/settings/rules/ruleError"
 import { api, unwrap, type AutomationCondition, type AutomationTrigger } from "@/lib/api"
 import { formatDate } from "@/lib/format"
 import { keys } from "@/lib/keys"
@@ -40,7 +39,6 @@ export function TryPast({
       ),
     onSuccess: () => setShown(PAGE),
   })
-  const { issue, error } = useRuleError(run)
   const result = run.data
   const items = result?.items.slice(0, shown) ?? []
   const subjects = useQueries({
@@ -118,7 +116,7 @@ export function TryPast({
             )}
           </>
         )}
-        <ErrorAlert error={issue?.text ?? error} />
+        <ErrorAlert error={run.error} />
         <Button
           type="button"
           variant="outline"

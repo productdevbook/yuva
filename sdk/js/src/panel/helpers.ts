@@ -60,12 +60,6 @@ export function searchField(
   return form
 }
 
-export const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
-export const plainText = (value: string) =>
-  value
-    .replace(/\*\*|`/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
 export const time = (value: string) => Date.parse(value)
 export const byCreated = (a: ClientMessage, b: ClientMessage) => time(a.created_at) - time(b.created_at)
 export const byActivity = (a: ClientConversation, b: ClientConversation) =>

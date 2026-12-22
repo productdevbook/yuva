@@ -12,6 +12,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
+import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
@@ -55,11 +56,31 @@ internal data class HelpCall(
     val bearer: String?,
 )
 
+internal data class PageCall(
+    val method: String,
+    val path: String,
+    val query: Map<String, String?>,
+    val body: Map<String, String>,
+    val bearer: String?,
+    val idempotencyKey: String?,
+)
+
 internal class FakeServer : Interceptor {
+    private val pages = mutableListOf<PageCall>()
+    private val pageReplies = mutableMapOf<String, Pair<Int, String>>()
+
+    @Synchronized fun reply(request: String, status: Int, body: String = "") {
+        pageReplies[request] = status to body
+    }
+
+    @Synchronized fun calls(method: String, suffix: String): List<PageCall> =
+        pages.filter { it.method == method && it.path.endsWith(suffix) }
+
     val requests = mutableListOf<Recorded>()
     val languages = mutableListOf<String?>()
     @Volatile var offline = false
     @Volatile var inboxExtra = ""
+    @Volatile var greetings: Map<String, String> = emptyMap()
     @Volatile var contactExtra = ""
     @Volatile var failPush = false
     @Volatile var emailReply = 404 to ""
@@ -68,6 +89,24 @@ internal class FakeServer : Interceptor {
     @Volatile var acceptsMessages = false
     val posts = mutableListOf<Posted>()
     private val stored = mutableListOf<Posted>()
+    private val unreadTokens = mutableListOf<String?>()
+    private var unreadReply = 404 to 0
+    @Volatile var unreadDelay = 0L
+    @Volatile var refusedTokens: Set<String> = emptySet()
+    @Volatile var readReceipts = false
+    val visitorIds = mutableListOf<String?>()
+
+    val unreadCalls: List<String?> @Synchronized get() = unreadTokens.toList()
+
+    @Synchronized fun setUnread(count: Int, status: Int = 200) {
+        unreadReply = status to count
+    }
+
+    @Synchronized private fun countUnread(bearer: String?): Pair<Int, String> {
+        unreadTokens += bearer
+        if (offline) throw IOException("offline")
+        return if (bearer in refusedTokens) 401 to "" else unreadReply.first to """{"conversations":${unreadReply.second}}"""
+    }
     private val refusals = ArrayDeque<Triple<Int, String, String?>>()
     private val help = mutableListOf<HelpCall>()
     private val helpReplies = mutableMapOf<String, Pair<Int, String>>()
@@ -127,8 +166,29 @@ internal class FakeServer : Interceptor {
 
     private fun items(values: List<String>) = """{"items":${values.joinToString(",", "[", "]")}}"""
 
-    @Synchronized override fun intercept(chain: Interceptor.Chain): Response {
+    override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
+        val bearer = request.header("Authorization")?.removePrefix("Bearer ")
+        return when (request.url.encodedPath) {
+            "/client/v1/realtime" -> throw IOException("no socket")
+            "/client/v1/unread" -> countUnread(bearer).let { (code, body) ->
+                Thread.sleep(unreadDelay)
+                response(request, code, body, null)
+            }
+            else -> answer(request)
+        }
+    }
+
+    private fun response(request: Request, code: Int, body: String, retryAfter: String?) = Response.Builder()
+        .request(request)
+        .protocol(Protocol.HTTP_1_1)
+        .code(code)
+        .message("")
+        .body(body.toResponseBody(YuvaClient.JSON_TYPE))
+        .apply { retryAfter?.let { header("Retry-After", it) } }
+        .build()
+
+    @Synchronized private fun answer(request: Request): Response {
         val text = request.body?.let { Buffer().also(it::writeTo).readUtf8() }.orEmpty()
         val fields = runCatching { YuvaClient.json.parseToJsonElement(text).jsonObject }.getOrNull()
         val identity = fields?.get("identity_token")?.jsonPrimitive?.contentOrNull
@@ -145,6 +205,17 @@ internal class FakeServer : Interceptor {
         )
         if (offline) throw IOException("offline")
         val path = request.url.encodedPath
+        pageReplies[request.method + " " + path]?.let { (code, body) ->
+            pages += PageCall(
+                request.method,
+                path,
+                request.url.queryParameterNames.associateWith { request.url.queryParameter(it) },
+                fields.orEmpty().mapValues { it.value.jsonPrimitive.content },
+                request.header("Authorization")?.removePrefix("Bearer "),
+                request.header("Idempotency-Key"),
+            )
+            return response(request, code, body, null)
+        }
         if (path.startsWith(HELP)) {
             help += HelpCall(
                 request.method,
@@ -160,6 +231,7 @@ internal class FakeServer : Interceptor {
         val (code, body) = when {
             path.startsWith(HELP) ->
                 helpReplies[request.method + " " + path.removePrefix(HELP)] ?: (404 to """{"status":404,"code":"not_found"}""")
+            readReceipts && path.endsWith("/read") -> 200 to """{"conversation_id":"c1","unread":false}"""
             request.method == "POST" && path.startsWith("/client/v1/conversations") -> {
                 val (status, answer, wait) = receive(path, text, request.header("Authorization")?.removePrefix("Bearer "))
                 retryAfter = wait
@@ -169,9 +241,12 @@ internal class FakeServer : Interceptor {
             request.method == "DELETE" && path == "/client/v1/session" -> 204 to ""
             request.method == "POST" && path == "/client/v1/session" -> {
                 val token = "t${++issued}"
+                visitorIds += fields?.get("visitor_id")?.jsonPrimitive?.contentOrNull
                 if (identity != null) identifiedTokens += token
                 201 to session(token, identity != null)
             }
+            request.method == "GET" && path == "/client/v1/session" &&
+                request.header("Authorization")?.removePrefix("Bearer ") in refusedTokens -> 401 to ""
             request.method == "GET" && path == "/client/v1/session" -> 200 to session(null, false)
             request.method == "GET" && path == "/client/v1/channels/pk" -> 200 to inbox()
             request.method == "POST" && path == "/client/v1/push-devices" ->
@@ -197,14 +272,7 @@ internal class FakeServer : Interceptor {
             request.method == "DELETE" && subscription -> 204 to ""
             else -> 404 to ""
         }
-        return Response.Builder()
-            .request(request)
-            .protocol(Protocol.HTTP_1_1)
-            .code(code)
-            .message("")
-            .body(body.toResponseBody(YuvaClient.JSON_TYPE))
-            .apply { retryAfter?.let { header("Retry-After", it) } }
-            .build()
+        return response(request, code, body, retryAfter)
     }
 
     private fun session(token: String?, identified: Boolean): String {
@@ -214,7 +282,9 @@ internal class FakeServer : Interceptor {
             """"inbox":${inbox()}}"""
     }
 
-    private fun inbox() = """{"id":"i1","name":"Acme","branding":{},"default_locale":"en","timezone":"UTC",""" +
+    private fun greeting() = greetings[languages.last()]?.let { """"greeting":"$it"""" }.orEmpty()
+
+    private fun inbox() = """{"id":"i1","name":"Acme","branding":{${greeting()}},"default_locale":"en","timezone":"UTC",""" +
         """"mode":"live","open_now":true,"feedback_categories":[]$inboxExtra}"""
 }
 
