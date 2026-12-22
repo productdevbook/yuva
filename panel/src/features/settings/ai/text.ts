@@ -1,6 +1,14 @@
 import { useLingui } from "@lingui/react/macro"
 
-import { ApiError, type AiHandoverReason, type AiProvider, type AiStep, type AiStepError } from "@/lib/api"
+import {
+  ApiError,
+  type AiHandoverReason,
+  type AiOutcome,
+  type AiProvider,
+  type AiQuestionExpect,
+  type AiStep,
+  type AiStepError,
+} from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 
 export const PROVIDERS: Record<AiProvider, { name: string; keys: string; terms: string[] }> = {
@@ -76,6 +84,14 @@ export function useAiError() {
         return detail.includes("budget")
           ? t`This month’s budget is spent. Raise it to go on.`
           : t`The AI agent has stopped: the provider reports a problem with the key or the account.`
+      case "ai_question_answered_again":
+        return t`A newer run answered this question. Look at the new answer first.`
+      case "confirm_cost_mismatch":
+        return t`The expected cost went up since you looked. Check it and confirm again.`
+      case "limit_reached": {
+        const most = /\d+/.exec(detail)?.[0]
+        return most ? t`An inbox can have at most ${most} saved questions. Delete one first.` : text(error)
+      }
       case "ai_provider_error":
         return t`The provider did not answer. Try again.`
       case "hosted_limit": {
@@ -85,6 +101,22 @@ export function useAiError() {
     }
     return text(error)
   }
+}
+
+export function useOutcomeText(): Record<AiOutcome, string> {
+  const { t } = useLingui()
+  return {
+    answer: t`Answer`,
+    ask: t`Question back`,
+    greeting: t`Greeting`,
+    thanks: t`Reply to thanks`,
+    hand_over: t`Handed over to the team`,
+  }
+}
+
+export function useExpectText(): Record<AiQuestionExpect, string> {
+  const { t } = useLingui()
+  return { answer: t`An answer`, hand_over: t`Hand over to the team` }
 }
 
 export function useReasonText() {

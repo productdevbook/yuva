@@ -411,6 +411,11 @@ msgstr "{0, plural, one {Mostra # prodotto} other {Mostra tutti i # prodotti}}"
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, one {Qualcuno aspetta una risposta da # giorno} other {Qualcuno aspetta una risposta da # giorni}}"
 
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, one {L’agente risponde di nuovo a # domanda. Ai clienti non viene inviato nulla.} other {L’agente risponde di nuovo a # domande. Ai clienti non viene inviato nulla.}}"
+
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
 msgid "{0} · member since {since}"
@@ -781,6 +786,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# prodotto} other {# prodotti}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, one {# domanda è ancora senza risposta.} other {# domande sono ancora senza risposta.}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -2582,6 +2591,10 @@ msgstr "È disponibile una nuova versione dell’app con gli ultimi migliorament
 msgid "A new version of Yuva is ready."
 msgstr "È pronta una nuova versione di Yuva."
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "Un’esecuzione più recente ha risposto a questa domanda. Guarda prima la nuova risposta."
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "Una pagina compare qui con la sua prima valutazione o domanda."
@@ -3300,6 +3313,11 @@ msgstr "Aggiungi persona"
 msgid "Add product"
 msgstr "Aggiungi prodotto"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "Aggiungi domanda"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
 msgstr "Aggiungi valutazioni e domande sotto la documentazione sul tuo sito. Arrivano qui insieme alla pagina a cui si riferiscono."
@@ -3979,6 +3997,10 @@ msgstr "Le risposte, le note e le conversazioni assegnate di un agente passano a
 msgid "An analytics property of the inbox raised an alert"
 msgstr "Una proprietà analytics della casella ha generato un avviso"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "Una risposta"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "Una risposta è stata accettata in <0>{title}</0>"
@@ -4045,6 +4067,10 @@ msgstr "Una voce dello zip si decomprime in più di 100 volte la sua dimensione,
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "Un punto esclamativo seguito da 1-20 lettere minuscole."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "È stata usata una fonte prevista."
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "Un indirizzo https di un’immagine."
@@ -4056,6 +4082,10 @@ msgstr "Un’immagine https."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "Un'importazione è già in corso in questo centro assistenza."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "Una casella può avere al massimo {most} domande salvate. Eliminane prima una."
 
 #: src/features/settings/ai/text.ts
 msgid "An inbox can have at most {most} texts."
@@ -4285,7 +4315,7 @@ msgstr "Un altro spazio di lavoro ha verificato l’indirizzo di {name}"
 msgid "Another workspace proved this address later"
 msgstr "Un altro spazio di lavoro ha dimostrato questo indirizzo più tardi"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "Risposta"
 
@@ -5585,6 +5615,10 @@ msgstr "Dal team"
 #: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Arrivate"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "Risultato attuale"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -6993,6 +7027,7 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "La copia riprende da dove si era fermata quando la connessione torna."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Costo"
@@ -7500,6 +7535,7 @@ msgstr "Delegati"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7561,7 @@ msgstr "Elimina"
 msgid "Delete “{name}”?"
 msgstr "Eliminare «{name}»?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "Eliminare “{title}”?"
@@ -7819,6 +7856,7 @@ msgstr "Eliminare le tue caselle personali in {name}?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -8474,6 +8512,10 @@ msgstr "E-mail"
 msgid "E-mail address"
 msgstr "Indirizzo e-mail"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "Indirizzi e-mail, numeri di carta e IBAN vengono sostituiti al salvataggio."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8665,6 +8707,7 @@ msgstr "Economico"
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9163,6 +9206,16 @@ msgstr "Esempio S.r.l."
 #: src/features/status/MonitorForm.tsx
 msgid "Expected every"
 msgstr "Atteso ogni"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "Risultato previsto"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "Fonti previste"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
@@ -10147,7 +10200,7 @@ msgstr "l’ha ricevuto e non ha fatto clic su nulla"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10222,6 +10275,10 @@ msgstr "Passa {name}"
 msgid "Hand over to {who}"
 msgstr "Passa a {who}"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "Passaggio al team"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10232,7 +10289,7 @@ msgid "Handed over"
 msgstr "Passata"
 
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "Passata al team"
 
@@ -11336,6 +11393,10 @@ msgstr "è uno tra"
 #: src/features/settings/rules/text.ts
 msgid "is set"
 msgstr "è impostato"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "Questa risposta è giusta?"
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
@@ -13342,6 +13403,7 @@ msgstr "App mobile"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "Modello"
@@ -14386,6 +14448,10 @@ msgstr "Nessuna voce corrisponde a questi filtri."
 msgid "No events recorded."
 msgstr "Nessun evento registrato."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "Non è stata usata nessuna fonte prevista."
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "Ancora nessuna esportazione."
@@ -14500,6 +14566,7 @@ msgid "No locked discussions."
 msgstr "Nessuna discussione bloccata."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "Non più disponibile"
 
@@ -14643,6 +14710,10 @@ msgstr "Nessuna esecuzione negli ultimi 30 giorni."
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "Ancora nessun pubblico salvato"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "Ancora nessuna domanda salvata"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14982,6 +15053,22 @@ msgstr "Non è un admin"
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "Non è un’origine: {notOrigins}. Usa solo schema e host, come https://www.example.com."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "Senza risposta nell’ultima esecuzione: non è stato possibile usare l’agente o la conversazione del cliente."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "Senza risposta nell’ultima esecuzione: il budget è esaurito."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "Senza risposta nell’ultima esecuzione: il fornitore non ha risposto."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "Diverso dal previsto"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "Per niente"
@@ -15083,6 +15170,10 @@ msgstr "non eseguita"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Not run"
 msgstr "Non eseguito"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "Non ancora eseguita"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -17883,11 +17974,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Metti questi due elementi sotto ogni pagina. I lettori valutano la pagina e fanno domande lì, e tu rispondi qui."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Domanda"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "Domanda di chiarimento"
 
@@ -18920,7 +19012,7 @@ msgstr "Risposta a un invio"
 msgid "Reply to everyone"
 msgstr "Rispondi a tutti"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "Risposta a un ringraziamento"
 
@@ -19275,6 +19367,11 @@ msgstr "La revoca interrompe subito l’accesso; per usarlo di nuovo, ricollegal
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "La revoca interrompe subito l’accesso; per usarlo di nuovo, ricollegalo."
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "Giusta"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Subito dopo l’iscrizione, le persone ricevono una breve e-mail che la conferma, con un link di cancellazione."
@@ -19403,10 +19500,18 @@ msgstr "Le regole vengono eseguite in quest’ordine, ciascuna al massimo una vo
 msgid "Run a check"
 msgstr "Esegui un controllo"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "Esegui di nuovo"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "Ordine di esecuzione"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "Eseguile di nuovo dopo una modifica per vedere che cosa cambia."
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19487,6 +19592,7 @@ msgstr "Sabato"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19647,13 @@ msgstr "Salva nota"
 msgid "Save now"
 msgstr "Salva ora"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "Salva domanda"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "Salva obiettivi"
@@ -19553,6 +19666,10 @@ msgstr "Salva le risposte che scrivi spesso, poi inseriscile nell’editor con u
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Salva le risposte che scrivi spesso; gli agenti le inseriscono nel composer con / e la scorciatoia."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "Salva la domanda per farla di nuovo dopo una modifica."
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19681,10 @@ msgstr "Salva questo pubblico"
 msgid "Save this filter"
 msgstr "Salva questo filtro"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "Salva ciò che chiedono i clienti, qui o in «Provala». Esegui di nuovo le domande dopo una modifica per vedere che cosa cambia."
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19694,11 @@ msgstr "Salva questo filtro"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "Salvato"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "Domande salvate"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19715,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "Salvato; resta in Bozze finché non lo invii."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "Salvato."
 
@@ -19738,6 +19865,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Cerca"
@@ -21803,6 +21932,7 @@ msgstr "Sorgente"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "Origini"
 
@@ -22875,6 +23005,10 @@ msgstr "L’agente IA funziona con la tua chiave. Il fornitore ti fattura dirett
 msgid "The answer did not pass the check, or was not usable."
 msgstr "La risposta non ha superato il controllo o non era utilizzabile."
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "La risposta dovrebbe usarne almeno una."
+
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
 msgstr "La risposta non era utilizzabile"
@@ -23309,6 +23443,10 @@ msgstr "Gli eventi che scegli vengono inviati a questo indirizzo man mano che ac
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Le parole esatte che hanno visto accanto alla casella da spuntare o alla firma."
+
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "Il costo previsto è aumentato da quando l’hai visto. Controllalo e conferma di nuovo."
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
@@ -24392,6 +24530,10 @@ msgstr "L’e-mail con il biglietto non è arrivata; quando arriva?"
 msgid "The ticket mail is late; I opened an issue."
 msgstr "L’e-mail con il biglietto è in ritardo; ho aperto una issue."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "Risultato precedente"
+
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
 msgstr "L’orario chiesto dall’autore è passato. Scegli un nuovo orario."
@@ -24818,6 +24960,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "L’azione non si può annullare; digita “{name}” per confermare."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -25071,6 +25214,10 @@ msgstr "È superiore alla versione nello store. Tutti resterebbero bloccati, sen
 #: src/features/settings/ai/text.ts
 msgid "This is an admin key. Create a normal API key."
 msgstr "Questa è una chiave di amministrazione. Crea una normale chiave API."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "Il costo previsto è di circa {cost} e conta nel budget."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -26270,6 +26417,7 @@ msgstr "Fino a domani mattina"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "Senza titolo"
 
@@ -26880,6 +27028,7 @@ msgstr "in attesa"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "In attesa"
@@ -28029,6 +28178,11 @@ msgstr "Scrivere @{shown} in una nota notifica ogni membro del team."
 msgid "Written by"
 msgstr "Scritto da"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "Sbagliata"
+
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
 msgid "Wrong answer"
@@ -28621,6 +28775,10 @@ msgstr "Il tuo team vede questo nome e colore nel pannello, i tuoi clienti nella
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "Il tuo team accede a Yuva tramite il provider di identità della tua azienda."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "Giudizio del tuo team"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

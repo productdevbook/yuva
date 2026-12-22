@@ -59,16 +59,28 @@ export default function WhyAnswer({ run }: { run: AiRun }) {
   return (
     <div className="flex w-full flex-col items-start gap-3 rounded-lg border bg-background p-3 text-sm">
       <KeyValues rows={rows} />
-      <Button
-        variant={wrong ? "destructive" : "outline"}
-        size="sm"
-        aria-pressed={wrong}
-        title={`${t`Wrong answer`} (${SHORTCUTS.wrongAnswer})`}
-        onClick={() => ai.toggleWrong(run)}
-      >
-        <ThumbsDownIcon data-icon="inline-start" />
-        <Trans>Wrong answer</Trans>
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant={wrong ? "destructive" : "outline"}
+          size="sm"
+          aria-pressed={wrong}
+          title={`${t`Wrong answer`} (${SHORTCUTS.wrongAnswer})`}
+          onClick={() => ai.toggleWrong(run)}
+        >
+          <ThumbsDownIcon data-icon="inline-start" />
+          <Trans>Wrong answer</Trans>
+        </Button>
+        {ai.canSave(run) && (
+          <Button
+            variant="outline"
+            size="sm"
+            title={`${t`Save question`} (${SHORTCUTS.saveQuestion})`}
+            onClick={() => ai.setSaving(run)}
+          >
+            <Trans>Save question</Trans>
+          </Button>
+        )}
+      </div>
     </div>
   )
 }

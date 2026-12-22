@@ -411,6 +411,11 @@ msgstr "{0, plural, other {顯示全部 # 個產品}}"
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, other {有人已等待回覆 # 天}}"
 
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, other {代理將重新回答 # 個問題。不會向客戶傳送任何內容。}}"
+
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
 msgid "{0} · member since {since}"
@@ -781,6 +786,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, other {# 個產品}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, other {還有 # 個問題待回答。}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -2582,6 +2591,10 @@ msgstr "App 有新版本可用，包含最新的改進與修正。"
 msgid "A new version of Yuva is ready."
 msgstr "Yuva 有新版本了。"
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "較新的一次執行已回答此問題。請先查看新的回答。"
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "收到第一則評分或提問後,頁面會顯示在這裡。"
@@ -3300,6 +3313,11 @@ msgstr "新增人員"
 msgid "Add product"
 msgstr "新增產品"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "新增問題"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
 msgstr "在你自己網站的文件下方新增評分和提問。它們會連同所屬頁面一起顯示在這裡。"
@@ -3979,6 +3997,10 @@ msgstr "客服的回覆、備註和已指派的對話會歸到該成員名下。
 msgid "An analytics property of the inbox raised an alert"
 msgstr "收件匣的分析屬性觸發了警報時"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "給出回答"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "<0>{title}</0> 中有回答被採納"
@@ -4045,6 +4067,10 @@ msgstr "zip 中的某個條目解壓後超過其大小的 100 倍,因此該檔�
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "一個感嘆號加 1 到 20 個小寫字母。"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "使用了預期來源。"
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "一個 https 圖片地址。"
@@ -4056,6 +4082,10 @@ msgstr "一張 https 圖片。"
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "此說明中心已有匯入正在執行。"
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "一個收件匣最多可以有 {most} 個已儲存的問題。請先刪除一個。"
 
 #: src/features/settings/ai/text.ts
 msgid "An inbox can have at most {most} texts."
@@ -4285,7 +4315,7 @@ msgstr "另一個工作區已證明{name}的地址"
 msgid "Another workspace proved this address later"
 msgstr "另一個工作區後來驗證了此位址"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "回答"
 
@@ -5585,6 +5615,10 @@ msgstr "由團隊"
 #: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "新增"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "本次結果"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -6993,6 +7027,7 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "重新連線後，複製會從停止處繼續。"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "費用"
@@ -7500,6 +7535,7 @@ msgstr "代理人"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7561,7 @@ msgstr "刪除"
 msgid "Delete “{name}”?"
 msgstr "刪除「{name}」?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "刪除「{title}」？"
@@ -7819,6 +7856,7 @@ msgstr "刪除你在{name}中的個人信箱？"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -8474,6 +8512,10 @@ msgstr "電子郵件"
 msgid "E-mail address"
 msgstr "電子郵件地址"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "儲存時會取代電子郵件地址、卡號和 IBAN。"
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8665,6 +8707,7 @@ msgstr "經濟"
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9163,6 +9206,16 @@ msgstr "Example Ltd."
 #: src/features/status/MonitorForm.tsx
 msgid "Expected every"
 msgstr "預期間隔"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "預期結果"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "預期來源"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
@@ -10147,7 +10200,7 @@ msgstr "收到但沒有點選任何內容"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10222,6 +10275,10 @@ msgstr "移交{name}"
 msgid "Hand over to {who}"
 msgstr "轉交給 {who}"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "移交給團隊"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10232,7 +10289,7 @@ msgid "Handed over"
 msgstr "已移交"
 
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "已移交給團隊"
 
@@ -11336,6 +11393,10 @@ msgstr "是其中之一"
 #: src/features/settings/rules/text.ts
 msgid "is set"
 msgstr "已設定"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "這個回答正確嗎？"
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
@@ -13342,6 +13403,7 @@ msgstr "移動應用程式"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "模型"
@@ -14386,6 +14448,10 @@ msgstr "沒有符合這些篩選條件的項目。"
 msgid "No events recorded."
 msgstr "沒有記錄到事件。"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "未使用任何預期來源。"
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "尚無匯出。"
@@ -14500,6 +14566,7 @@ msgid "No locked discussions."
 msgstr "沒有已鎖定的討論。"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "已無法使用"
 
@@ -14643,6 +14710,10 @@ msgstr "最近 30 天沒有執行紀錄。"
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "尚無已儲存的受眾"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "還沒有已儲存的問題"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14982,6 +15053,22 @@ msgstr "不是管理員"
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "不是來源:{notOrigins}。只使用通訊協定和主機,例如 https://www.example.com。"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "上次執行未回答：無法使用代理或客戶的對話。"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "上次執行未回答：預算已用完。"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "上次執行未回答：供應商沒有回應。"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "與預期不符"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "完全沒有"
@@ -15083,6 +15170,10 @@ msgstr "未執行"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Not run"
 msgstr "未執行"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "尚未執行"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -17883,11 +17974,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "將這兩個元素放在每個頁面下方。讀者可在那裡為頁面評分並提問,你在這裡回覆。"
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "問題"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "反問"
 
@@ -18920,7 +19012,7 @@ msgstr "回覆群發"
 msgid "Reply to everyone"
 msgstr "回覆所有人"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "回覆感謝"
 
@@ -19275,6 +19367,11 @@ msgstr "撤銷會立即終止訪問；如需再次使用，請重新連線。"
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "撤銷會立即終止訪問；如需再次使用，請重新連線。"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "正確"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "訂閱後,人們會立即收到一封帶退訂連結的簡短確認郵件。"
@@ -19403,10 +19500,18 @@ msgstr "規則按此順序執行，每次觸發每條規則最多執行一次；
 msgid "Run a check"
 msgstr "執行檢查"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "重新執行"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "執行順序"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "變更後重新執行，看看結果有何不同。"
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19487,6 +19592,7 @@ msgstr "星期六"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19647,13 @@ msgstr "儲存備註"
 msgid "Save now"
 msgstr "立即儲存"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "儲存問題"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "儲存目標"
@@ -19553,6 +19666,10 @@ msgstr "儲存你常寫的回覆，然後用快速鍵把它們插入輸入框。
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "儲存你經常寫的答覆；客服可在編輯框中用 / 和快捷鍵插入。"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "儲存問題，以便在變更後再次提問。"
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19681,10 @@ msgstr "儲存此受眾"
 msgid "Save this filter"
 msgstr "儲存此篩選器"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "在此處或「試一試」中儲存客戶提出的問題。變更後重新執行這些問題，看看結果有何不同。"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19694,11 @@ msgstr "儲存此篩選器"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "已儲存"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "已儲存的問題"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19715,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "已儲存；在你傳送之前會保留在草稿中。"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "已儲存。"
 
@@ -19738,6 +19865,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "搜尋"
@@ -21803,6 +21932,7 @@ msgstr "來源"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "來源"
 
@@ -22875,6 +23005,10 @@ msgstr "AI 代理使用你自己的金鑰。供應商直接向你收費。"
 msgid "The answer did not pass the check, or was not usable."
 msgstr "回答未通過檢查，或無法使用。"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "回答應至少使用其中一個來源。"
+
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
 msgstr "回答無法使用"
@@ -23309,6 +23443,10 @@ msgstr "你選擇的事件發生時會傳送到此地址。"
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "他們在覈取方塊或簽名旁看到的原話。"
+
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "自您查看後，預計費用已上漲。請核對並重新確認。"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
@@ -24392,6 +24530,10 @@ msgstr "門票郵件沒收到，什麼時候能收到？"
 msgid "The ticket mail is late; I opened an issue."
 msgstr "門票郵件遲遲未到；我提交了一個問題。"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "上次結果"
+
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
 msgstr "提出者要求的時間已過。請選擇新的時間。"
@@ -24818,6 +24960,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "此操作無法撤銷；請輸入“{name}”確認。"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -25071,6 +25214,10 @@ msgstr "這高於商店中的版本。所有人都會被封鎖，而且沒有較
 #: src/features/settings/ai/text.ts
 msgid "This is an admin key. Create a normal API key."
 msgstr "這是管理員金鑰。請建立一般的 API 金鑰。"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "預計費用約為 {cost}，計入預算。"
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -26270,6 +26417,7 @@ msgstr "直到明天早上"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "無標題"
 
@@ -26880,6 +27028,7 @@ msgstr "待處理"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "等待中"
@@ -28029,6 +28178,11 @@ msgstr "在備註中寫 @{shown} 會通知團隊的每位成員。"
 msgid "Written by"
 msgstr "作者"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "錯誤"
+
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
 msgid "Wrong answer"
@@ -28621,6 +28775,10 @@ msgstr "你的團隊在面板中看到此名稱和顏色，你的客戶在聊天
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "你的團隊透過公司的身份提供商登入 Yuva。"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "團隊的評價"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

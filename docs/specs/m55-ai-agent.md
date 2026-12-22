@@ -1022,16 +1022,26 @@ page to read, change and delete it.
 
 ### 11.4 Try it and saved questions
 
-- **Try it** **[Exists]**, "Save question" (API **[Exists]**, panel **[New]**): a question or a real conversation,
+- **Try it** and "Save question" **[Exists]**: a question or a real conversation,
   model choice; shows the answer as the customer would get it, or the handover and its reason, the passages used, each
   step with tokens and cost. "Save question".
-- **Saved questions** (API **[Exists]**, panel **[New]**): what is expected (an answer, with sources if wanted, or a
+- **Saved questions** **[Exists]**: what is expected (an answer, with sources if wanted, or a
   handover), added by hand, from a conversation (personal data masked, editable before saving) or from an answer marked
   wrong. At most 200 per inbox.
   "Run again" shows its estimated cost first, then for each question what came out now and the time before. Handed
   over as expected and expected source used are decided by rules, without a model; whether a text is right is the
   member's click. Reason: a verdict by the Stronger model costs about $0.011, seven times the Economy answer it
   judges.
+
+As built (Y-409): "Saved questions" is a fourth tab of the agent's page. Agents read it; owners and admins add, edit,
+judge, delete and run. A row shows what is expected, what came out now and the time before, the sources and the
+verdict; opened, it shows both texts and whether an expected source was used. "Save question" stands under the result
+of a try and, for owners and admins, in "Why this answer" once an answer is marked wrong (shortcut `4`). The dialog
+shows the customer's text; only an edited one is sent, so an untouched one is taken from the message by the API. The
+sources offered are published articles and texts for customers. A source that is no longer available is left out when
+the sources are changed. "Run again" asks with the estimate and sends that amount; when the estimate went up, the
+dialog shows the new one and asks again. No realtime event tells of a run, so the open list asks every 3 seconds while
+a question waits, and stops when nothing moved for five minutes.
 
 ### 11.5 Report, Reports › AI agent
 
