@@ -65,14 +65,20 @@ private extension YuvaClient {
 
     @Test func aMessageSentOfflineIsShownAfterReopeningAndRestartingAndSentOnce() async throws {
         server.setOffline(true)
-        var first: YuvaClient? = client()
         let photo = YuvaUpload(filename: "a.pdf", contentType: "application/pdf", data: Data("%PDF".utf8))
-        let sent = try await first!.outbox.send(body: "from the plane", attachments: [photo])
-        let reopened = ThreadModel(client: first!, conversationId: nil)
-        await reopened.load()
-        #expect(reopened.items.map(\.id) == [sent.clientId])
-        #expect(!reopened.failed)
-        first = nil
+        weak var former: YuvaClient?
+        let sent: YuvaOutboxMessage
+        do {
+            let first = client()
+            former = first
+            sent = try await first.outbox.send(body: "from the plane", attachments: [photo])
+            let reopened = ThreadModel(client: first, conversationId: nil)
+            await reopened.load()
+            #expect(reopened.items.map(\.id) == [sent.clientId])
+            #expect(!reopened.failed)
+        }
+        // Its worker would otherwise deliver the message in place of the restarted client.
+        #expect(await until { former == nil })
 
         let restarted = client()
         let model = ThreadModel(client: restarted, conversationId: nil)
