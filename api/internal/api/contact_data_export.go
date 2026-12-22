@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"log/slog"
 	"os"
 	"path"
 	"slices"
@@ -16,6 +15,7 @@ import (
 	"strings"
 	"time"
 	"unicode"
+	"unicode/utf8"
 	"uuid"
 
 	"github.com/riverqueue/river"
@@ -32,10 +32,12 @@ const (
 	contactDataExportTimeout   = time.Hour
 	contactDataExportAttempts  = 3
 	contactDataExportKeyPrefix = "contact-exports/"
+	contactDataExportSweep     = contactDataExportTimeout + 10*time.Minute
 	contactDataExportFormat    = 1
 	contactDataExportPage      = 200
 	contactDataExportCleanup   = 500
 	maxExportedFileName        = 120
+	maxExportedFileBytes       = 255
 )
 
 var maxContactDataExportBytes int64 = 2 << 30
@@ -64,9 +66,37 @@ func (w *contactDataExportWorker) Timeout(*river.Job[ContactDataExportArgs]) tim
 func (w *contactDataExportWorker) Work(ctx context.Context, job *river.Job[ContactDataExportArgs]) error {
 	err := w.s.RunContactDataExport(ctx, job.Args.WorkspaceID, job.Args.ExportID)
 	if err != nil && job.Attempt >= job.MaxAttempts {
-		w.s.failContactDataExport(context.WithoutCancel(ctx), job.Args.WorkspaceID, job.Args.ExportID, oas.ContactDataExportInternal)
+		return errors.Join(err, w.s.failContactDataExport(context.WithoutCancel(ctx), job.Args.WorkspaceID, job.Args.ExportID, oas.ContactDataExportInternal))
 	}
 	return err
+}
+
+// ContactDataExportSweepArgs deletes an export's file when its row is gone. Each run of an export queues one
+// for after its time is up, so a file stored by a run that then stopped or failed goes too.
+type ContactDataExportSweepArgs struct {
+	WorkspaceID uuid.UUID `json:"workspace_id"`
+	ExportID    uuid.UUID `json:"export_id"`
+}
+
+func (ContactDataExportSweepArgs) Kind() string { return "contact_data_export_sweep" }
+
+type contactDataExportSweepWorker struct {
+	river.WorkerDefaults[ContactDataExportSweepArgs]
+	s *Server
+}
+
+func (w *contactDataExportSweepWorker) Work(ctx context.Context, job *river.Job[ContactDataExportSweepArgs]) error {
+	return w.s.SweepContactDataExport(ctx, job.Args.WorkspaceID, job.Args.ExportID)
+}
+
+// SweepContactDataExport deletes an export's file unless its row exists; whatever deletes the row later
+// deletes the file with it.
+func (s *Server) SweepContactDataExport(ctx context.Context, ws, id uuid.UUID) error {
+	found, err := s.st.ContactDataExportExists(ctx, store.ContactDataExportExistsParams{WorkspaceID: ws, ID: id})
+	if err != nil || found {
+		return err
+	}
+	return s.objects.Delete(ctx, contactDataExportKey(ws, id))
 }
 
 func contactDataExportKey(ws, id uuid.UUID) string {
@@ -279,10 +309,9 @@ func (s *Server) CleanWorkspaceContactDataExports(ctx context.Context, ws uuid.U
 	}
 }
 
-func (s *Server) failContactDataExport(ctx context.Context, ws, id uuid.UUID, reason oas.ContactDataExportError) {
-	if _, err := s.st.FailContactDataExport(ctx, store.FailContactDataExportParams{WorkspaceID: ws, ID: id, Error: string(reason), Now: s.now()}); err != nil {
-		s.log.ErrorContext(ctx, "contact data export", slog.String("export_id", id.String()), slog.Any("error", err))
-	}
+func (s *Server) failContactDataExport(ctx context.Context, ws, id uuid.UUID, reason oas.ContactDataExportError) error {
+	_, err := s.st.FailContactDataExport(ctx, store.FailContactDataExportParams{WorkspaceID: ws, ID: id, Error: string(reason), Now: s.now()})
+	return err
 }
 
 // RunContactDataExport writes an export's ZIP to storage. The row is the export's right to exist:
@@ -292,20 +321,17 @@ func (s *Server) RunContactDataExport(ctx context.Context, ws, id uuid.UUID) err
 		return err
 	}
 	var ex store.ContactDataExport
-	err := s.st.InTx(ctx, func(q *store.Queries) error {
+	err := s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
 		if err := q.LockContactDataExportReads(ctx, ws); err != nil {
 			return err
 		}
 		var err error
 		ex, err = q.StartContactDataExport(ctx, store.StartContactDataExportParams{WorkspaceID: ws, ID: id})
+		events.job(ContactDataExportSweepArgs{WorkspaceID: ws, ExportID: id}, &river.InsertOpts{ScheduledAt: s.now().Add(contactDataExportSweep)})
 		return err
 	})
 	if store.IsNotFound(err) {
-		found, err := s.st.ContactDataExportExists(ctx, store.ContactDataExportExistsParams{WorkspaceID: ws, ID: id})
-		if err != nil || found {
-			return err
-		}
-		return s.objects.Delete(ctx, contactDataExportKey(ws, id))
+		return s.SweepContactDataExport(ctx, ws, id)
 	}
 	if err != nil {
 		return err
@@ -325,8 +351,7 @@ func (s *Server) RunContactDataExport(ctx context.Context, ws, id uuid.UUID) err
 	}
 	switch {
 	case errors.Is(err, errExportTooLarge):
-		s.failContactDataExport(ctx, ws, id, oas.ContactDataExportTooLarge)
-		return nil
+		return s.failContactDataExport(ctx, ws, id, oas.ContactDataExportTooLarge)
 	case store.IsNotFound(err):
 		return nil
 	case err != nil:
@@ -340,11 +365,8 @@ func (s *Server) RunContactDataExport(ctx context.Context, ws, id uuid.UUID) err
 	}
 	now := s.now()
 	n, err := s.st.FinishContactDataExport(ctx, store.FinishContactDataExportParams{WorkspaceID: ws, ID: id, SizeBytes: w.n, Now: now, ExpiresAt: now.Add(contactDataExportTTL)})
-	if err != nil {
-		return err
-	}
-	if n == 0 {
-		return s.objects.Delete(ctx, ex.StorageKey)
+	if err != nil || n == 0 {
+		return errors.Join(err, s.SweepContactDataExport(context.WithoutCancel(ctx), ws, id))
 	}
 	return nil
 }
@@ -733,12 +755,21 @@ func exportedFilePath(used map[string]bool, messageID uuid.UUID, name string) st
 		base = "file"
 	}
 	dir := "attachments/" + messageID.String() + "/"
-	out := dir + base + ext
+	out := dir + truncateBytes(base, maxExportedFileBytes-len(ext)) + ext
 	for n := 2; used[strings.ToLower(out)]; n++ {
-		out = dir + base + "-" + strconv.Itoa(n) + ext
+		end := "-" + strconv.Itoa(n) + ext
+		out = dir + truncateBytes(base, maxExportedFileBytes-len(end)) + end
 	}
 	used[strings.ToLower(out)] = true
 	return out
+}
+
+func truncateBytes(v string, n int) string {
+	for len(v) > n {
+		_, size := utf8.DecodeLastRuneInString(v)
+		v = v[:len(v)-size]
+	}
+	return v
 }
 
 func (a *contactArchive) store(ctx context.Context, files []exportedFile) error {

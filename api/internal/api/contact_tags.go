@@ -276,6 +276,9 @@ func (s *Server) tagContact(ctx context.Context, p principal, id uuid.UUID, add,
 		if err := lockContactTags(ctx, q, p.workspaceID, add, "add"); err != nil {
 			return err
 		}
+		if err := lockContactTags(ctx, q, p.workspaceID, remove, "remove"); err != nil {
+			return err
+		}
 		rows, err := q.ListTagsOfContacts(ctx, store.ListTagsOfContactsParams{WorkspaceID: p.workspaceID, ContactIds: []uuid.UUID{id}})
 		if err != nil {
 			return err
