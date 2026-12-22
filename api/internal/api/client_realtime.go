@@ -254,7 +254,7 @@ func (s *Server) clientStream(conn *websocket.Conn, r *http.Request, cp contactP
 		return finish(err)
 	}
 
-	tick := time.NewTicker(realtimeHeartbeat)
+	tick := time.NewTicker(s.realtimeHeartbeat)
 	defer tick.Stop()
 	for {
 		select {
@@ -314,6 +314,7 @@ type clientFilter struct {
 	chat     store.ChatChannel
 	attach   attachLimits
 	settings []byte
+	ai       []byte
 	contact  []byte
 	convs    map[uuid.UUID]string
 	names    map[uuid.UUID]string
@@ -348,7 +349,7 @@ func (f *clientFilter) load(ctx context.Context, resuming bool) error {
 	}
 	f.convs = make(map[uuid.UUID]string, len(rows))
 	for _, r := range rows {
-		f.convs[r.ID] = clientConvState(r.Status, r.FeedbackProgress, r.SplitAt)
+		f.convs[r.ID] = clientConvState(r.Status, r.FeedbackProgress, r.SplitAt, r.AiState != nil && *r.AiState == string(oas.AiHandling))
 		if resuming {
 			f.convs[r.ID] = statusUnsent
 		}
@@ -356,12 +357,15 @@ func (f *clientFilter) load(ctx context.Context, resuming bool) error {
 	return nil
 }
 
-func clientConvState(status string, progress *string, splitAt *time.Time) string {
+func clientConvState(status string, progress *string, splitAt *time.Time, ai bool) string {
 	if progress != nil {
 		status += "/" + *progress
 	}
 	if splitAt != nil {
 		status += "@" + strconv.FormatInt(splitAt.UnixMicro(), 10)
+	}
+	if ai {
+		status += "+ai"
 	}
 	return status
 }
@@ -440,6 +444,7 @@ func (f *clientFilter) inboxFrames(ctx context.Context) ([]any, error) {
 		return nil, err
 	}
 	b := mustJSON(in)
+	f.ai = mustJSON(in.Ai)
 	first := f.settings == nil
 	if string(b) == string(f.settings) {
 		return nil, nil
@@ -482,7 +487,7 @@ func (f *clientFilter) currentInboxFrame(ctx context.Context) ([]any, error) {
 	if err != nil {
 		return nil, err
 	}
-	f.settings = mustJSON(in)
+	f.settings, f.ai = mustJSON(in), mustJSON(in.Ai)
 	return []any{oas.ClientInboxUpdatedEvent{Type: oas.ClientInboxUpdatedEventType(clientInboxFrame), CreatedAt: f.s.now(), Data: in}}, nil
 }
 
@@ -535,18 +540,20 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 		if c.Feedback != nil {
 			progress = c.Feedback.Progress
 		}
-		state := clientConvState(string(c.Status), (*string)(progress), c.SplitAt)
+		handled := c.Ai != nil && c.Ai.State == oas.AiHandling
+		state := clientConvState(string(c.Status), (*string)(progress), c.SplitAt, handled)
 		f.convs[c.Id] = state
 		if !known || e.Type == realtime.ConversationCreated {
 			return frameAs(realtime.ConversationCreated, oas.ClientConversation{
 				Id: c.Id, Kind: c.Kind, Feedback: clientFeedback(ctx, f.inbox, c.Feedback), Subject: c.Subject, Status: c.Status, LastMessageAt: c.LastMessageAt, SplitAt: c.SplitAt, CreatedAt: c.CreatedAt,
+				AiHandling: &handled,
 			}), nil
 		}
 		split := c.SplitAt != nil && c.SplitAt.Equal(c.UpdatedAt)
 		if !split && prev != statusUnsent && prev == state {
 			return nil, nil
 		}
-		st := oas.ClientConversationStatus{Id: c.Id, Status: c.Status, FeedbackProgress: progress, SplitAt: c.SplitAt, UpdatedAt: c.UpdatedAt}
+		st := oas.ClientConversationStatus{Id: c.Id, Status: c.Status, FeedbackProgress: progress, SplitAt: c.SplitAt, UpdatedAt: c.UpdatedAt, AiHandling: &handled}
 		var ratedAt *time.Time
 		var rating *string
 		if c.Rating != nil {
@@ -598,14 +605,18 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 		f.readAt[*e.ConversationID] = pos.CreatedAt
 		return frameAs("read", oas.ClientRead{ConversationId: *e.ConversationID, ReadAt: pos.CreatedAt}), nil
 	case realtime.Typing:
-		if !ownConv || !f.live() {
+		if !ownConv {
 			return nil, nil
 		}
 		var ty oas.Typing
 		if err := json.Unmarshal(e.Data, &ty); err != nil {
 			return nil, err
 		}
-		if ty.Author.Type != oas.TypingAuthorTypeMember {
+		author := oas.AuthorTypeMember
+		switch {
+		case ty.Author.Type == oas.TypingAuthorTypeBot:
+			author = oas.AuthorTypeBot
+		case ty.Author.Type != oas.TypingAuthorTypeMember || !f.live():
 			return nil, nil
 		}
 		name := ""
@@ -615,7 +626,7 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 		ini := initials(name)
 		return frame(oas.ClientTyping{
 			ConversationId: ty.ConversationId, Typing: ty.Typing,
-			Author: oas.ClientMessageAuthor{Type: oas.AuthorTypeMember, Name: &name, Initials: &ini},
+			Author: oas.ClientMessageAuthor{Type: author, Ai: trueOrNil(author == oas.AuthorTypeBot), Name: &name, Initials: &ini},
 		}), nil
 	case realtime.ContactUpdated:
 		var ref oas.ContactRef
@@ -673,7 +684,12 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 		f.chat, f.attach = sessionChat(ch), f.s.effectiveLimits(ch.AttachmentMaxBytes, ch.AttachmentTypes)
 		return f.inboxFrames(ctx)
 	case realtime.PresenceHint:
-		return f.presenceFrames(ctx)
+		frames, err := f.presenceFrames(ctx)
+		if err != nil {
+			return nil, err
+		}
+		more, err := f.aiFrames(ctx)
+		return append(frames, more...), err
 	}
 	if clientStatusEvent(e.Type) && e.InboxID != nil && *e.InboxID == f.cp.inboxID {
 		return f.inboxFrames(ctx)

@@ -150,6 +150,8 @@ func cleanViewFilters(in map[string]string, object string) (map[string]string, e
 		switch {
 		case k == "cursor" || k == "limit":
 			return nil, errViewFilter(k, k+" pages the list; it is not a filter")
+		case k == "ai_state" && object != viewContact:
+			return nil, errViewFilter(k, k+" is not a filter of saved views")
 		case !names[k]:
 			return nil, errViewFilter(k, k+" is not a parameter of the "+list+" list")
 		}

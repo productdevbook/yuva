@@ -23,7 +23,11 @@ type stepAI struct {
 	mu    sync.Mutex
 	asked []ai.Request
 	reply func(step string, req ai.Request) (any, error)
+	// tested: only the languages that passed the release test count, as with a real provider.
+	tested bool
 }
+
+func (f *stepAI) EveryLanguage() bool { return !f.tested }
 
 func newStepAI() *stepAI { return &stepAI{Stub: ai.NewStub()} }
 

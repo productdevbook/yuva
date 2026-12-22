@@ -9,6 +9,8 @@ import (
 	"testing"
 	"time"
 	"uuid"
+
+	"github.com/productdevbook/yuva/api/internal/ai"
 )
 
 const refundDraft = "Refunds: A refund takes five days."
@@ -476,5 +478,123 @@ func TestAIDraftSourceMail(t *testing.T) {
 		if run := aiRuns(et.agent, conv)[0]; run["reply_message_id"] != sent.str("id") || run["draft_edited"] != tc.edited || len(aiDrafts(et.agent, conv)) != 0 {
 			t.Errorf("%+v: run %v", tc, run)
 		}
+	}
+}
+
+// A reply written from the agent's draft is a member's reply: it ends the handling and the agent stays out.
+func TestAIDraftSourceEndsHandling(t *testing.T) {
+	t.Parallel()
+	h, ct, _ := newAITeam(t, newStepAI())
+	path := func(conv string) string { return "/v1/conversations/" + conv + "/messages" }
+	for name, send := range map[string]func(conv, source string){
+		"at once": func(conv, source string) {
+			ct.agent.expect(http.StatusCreated, "POST", path(conv), map[string]any{"kind": "message", "body": refundDraft, "ai_draft_id": source})
+		},
+		"stored": func(conv, source string) {
+			ct.agent.expect(http.StatusOK, "POST", "/v1/messages/"+draftFrom(ct.agent, conv, source, refundDraft)+"/send", nil)
+		},
+		"scheduled": func(conv, source string) {
+			id := ct.agent.expect(http.StatusCreated, "POST", path(conv), map[string]any{
+				"kind": "message", "body": refundDraft, "ai_draft_id": source, "send_at": h.clock.Now().Add(time.Hour).UTC().Format(time.RFC3339),
+			}).str("id")
+			job := h.scheduledJob(t, ct.ws, id)
+			h.clock.Advance(time.Hour)
+			ct.aiHandles(conv)
+			if err := h.srv.SendScheduled(context.Background(), job, false); err != nil {
+				t.Fatal(err)
+			}
+		},
+	} {
+		cs, conv, source := ct.suggestion(h)
+		h.clock.Advance(time.Second)
+		ct.aiHandles(conv)
+		send(conv, source)
+		all := messages(ct.owner, conv)
+		sent := slices.IndexFunc(all, func(m map[string]any) bool { return m["body"] == refundDraft })
+		if sent < 0 {
+			t.Fatalf("%s: nothing was sent: %v", name, all)
+		}
+		usedUp(t, ct, conv, source, all[sent], ct.agentID, refundDraft, false)
+		if state, _ := aiStateOf(ct.owner, conv); state != "stopped" || h.heldNotice(ct.ws) != nil {
+			t.Errorf("%s: %s, held %v", name, state, h.heldNotice(ct.ws))
+		}
+		h.clock.Advance(5 * time.Minute)
+		h.letGo(ct.ws)
+		if state, _ := aiStateOf(ct.owner, conv); state != "stopped" || len(notices(ct.owner, conv)) != 0 {
+			t.Errorf("%s: the sweep took it for an unanswered one: %s", name, state)
+		}
+		h.exec("UPDATE ai_channels SET mode = 'automatic' WHERE channel_id = $1", ct.channel)
+		cs.say(conv, "Thanks, and the other refund?")
+		if state, _ := aiStateOf(ct.owner, conv); state != "stopped" {
+			t.Errorf("%s: the agent took the next question: %s", name, state)
+		}
+		h.exec("UPDATE ai_channels SET mode = 'drafts' WHERE channel_id = $1", ct.channel)
+		h.dropJobs(ct.ws, "ai_answer", "notify", "auto_assign")
+	}
+}
+
+// The text an automatic answer's check refused waits as a draft after the handover, and members write from it.
+func TestAIDraftSourceAfterHandover(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h, ct, _ := newAnsweringTeam(t, fake)
+	fake.script(func(step string, _ ai.Request) (any, error) {
+		if step == "check" {
+			return map[string]any{"answers": true, "supported": false}, nil
+		}
+		return answers("It takes five days.", "1"), nil
+	})
+	handedOver := func() (conv, source string) {
+		t.Helper()
+		conv = ct.session(h, map[string]any{}).start("Refund?")
+		h.clock.Advance(4 * time.Second)
+		h.runAIDrafts(ct.ws)
+		if state, _ := aiStateOf(ct.owner, conv); state != "handed_over" {
+			t.Fatalf("state %s", state)
+		}
+		h.clock.Advance(time.Second)
+		return conv, draftID(ct.owner, conv)
+	}
+
+	conv, source := handedOver()
+	id := draftFrom(ct.agent, conv, source, "Five days, I think.")
+	h.letGo(ct.ws)
+	ct.agent.expect(http.StatusOK, "POST", "/v1/messages/"+id+"/send", nil)
+	if state, reason := aiStateOf(ct.owner, conv); state != "handed_over" || reason != "unsure" || waitsForTeam(ct.owner, conv) || len(aiDrafts(ct.owner, conv)) != 0 {
+		t.Errorf("after the reply: %s for %s, waits %v, drafts %v", state, reason, waitsForTeam(ct.owner, conv), aiDrafts(ct.owner, conv))
+	}
+	run := slices.IndexFunc(aiRuns(ct.owner, conv), func(r map[string]any) bool { return r["purpose"] == "answer" })
+	if run < 0 || aiRuns(ct.owner, conv)[run]["reply_message_id"] != id || aiRuns(ct.owner, conv)[run]["draft_edited"] != true {
+		t.Errorf("runs %v", aiRuns(ct.owner, conv))
+	}
+
+	conv, source = handedOver()
+	id = draftFrom(ct.agent, conv, source, "Five days, I think.")
+	ct.owner.expect(http.StatusOK, "POST", "/v1/messages/"+messageID(ct.owner, conv, "Refund?")+"/redact", nil)
+	ct.agent.expectProblem(http.StatusConflict, "ai_draft_gone", "POST", "/v1/messages/"+id+"/send", nil)
+	if messageByID(ct.agent, conv, id) == nil {
+		t.Error("the redaction took the member's own draft")
+	}
+}
+
+func TestAIDraftSourceSplitWhileHandled(t *testing.T) {
+	t.Parallel()
+	h, ct, _ := newAITeam(t, newStepAI())
+	cs, conv, source := ct.suggestion(h)
+	id := draftFrom(ct.agent, conv, source, "Five days.")
+	h.clock.Advance(time.Second)
+	cs.say(conv, "Something else")
+	h.clock.Advance(time.Second)
+	ct.aiHandles(conv)
+	to := ct.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", map[string]any{"message_id": messageID(ct.owner, conv, "Something else")}).str("id")
+	for _, half := range []string{conv, to} {
+		if state, _ := aiStateOf(ct.owner, half); state != "stopped" || len(aiDrafts(ct.owner, half)) != 0 {
+			t.Errorf("a half of the split: %s, drafts %v", state, aiDrafts(ct.owner, half))
+		}
+	}
+	ct.agent.expectProblem(http.StatusConflict, "ai_draft_gone", "POST", "/v1/messages/"+id+"/send", nil)
+	ct.agent.expect(http.StatusOK, "PATCH", "/v1/messages/"+id, map[string]any{"ai_draft_id": nil})
+	if r := ct.agent.expect(http.StatusOK, "POST", "/v1/messages/"+id+"/send", nil); r.body["ai_draft"] != nil {
+		t.Errorf("sent as their own: %s", r.raw)
 	}
 }

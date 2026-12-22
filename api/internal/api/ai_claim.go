@@ -1,8 +1,10 @@
 package api
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"slices"
 	"strings"
 	"time"
 	"uuid"
@@ -11,6 +13,7 @@ import (
 
 	"github.com/productdevbook/yuva/api/internal/ai"
 	"github.com/productdevbook/yuva/api/internal/oas"
+	"github.com/productdevbook/yuva/api/internal/realtime"
 	"github.com/productdevbook/yuva/api/internal/store"
 )
 
@@ -20,14 +23,55 @@ var (
 	limitAIMail    = limit{120, time.Hour}
 )
 
-// aiAutomatic is the mode in which the agent answers customers by itself.
-const aiAutomatic = "automatic"
+const (
+	aiAnswerDeadline = 3 * time.Minute
+	aiAnswersMost    = 10
+)
 
-// aiClaim is a customer's message the agent will answer.
-type aiClaim struct{ conversation, message uuid.UUID }
+// aiClaim is a customer's message the agent will answer, by itself when automatic, else with a draft.
+type aiClaim struct {
+	conversation, message uuid.UUID
+	automatic             bool
+}
+
+// aiArrival is how a customer's message came.
+type aiArrival struct {
+	// flooded: one too many from its network or address in an hour.
+	flooded bool
+	// mail: by e-mail, where the agent does not answer by itself.
+	mail bool
+	// person: the customer asks for a person.
+	person bool
+	// agreed: the customer lets the agent read the conversation.
+	agreed bool
+}
 
 // errAISilent ends a run that has nothing to do any more: it stores nothing and is no failure.
 var errAISilent = errors.New("ai: nothing to answer")
+
+// aiKeepsOut is an errAISilent with the reason the team reads when the agent was handling the conversation.
+type aiKeepsOut oas.AiHandoverReason
+
+func (e aiKeepsOut) Error() string { return "ai: may not answer: " + string(e) }
+
+func (e aiKeepsOut) Is(target error) bool { return target == errAISilent }
+
+// aiReasonOf is the reason the team reads when cause keeps the agent from answering. ok is false for errors that say
+// nothing about that.
+func aiReasonOf(cause error) (why oas.AiHandoverReason, ok bool) {
+	if stop, ok := errors.AsType[aiStop](cause); ok {
+		return oas.AiHandoverReason(stop), true
+	}
+	if out, ok := errors.AsType[aiKeepsOut](cause); ok {
+		return oas.AiHandoverReason(out), true
+	}
+	return oas.AiHandoverTurnedOff, errors.Is(cause, errAIConsentMissing)
+}
+
+// sameAIConnection says whether b is still the connection a was read as, with the same key.
+func sameAIConnection(a, b store.AiConnection) bool {
+	return a.Provider == b.Provider && a.Region == b.Region && equalPtr(a.ProviderWorkspaceID, b.ProviderWorkspaceID) && bytes.Equal(a.SealedKey, b.SealedKey)
+}
 
 // aiStanding is what a run needs besides the conversation.
 type aiStanding struct {
@@ -46,12 +90,12 @@ func aiModeNow(ch store.AiChannel, in store.Inbox, now time.Time) oas.AiMode {
 
 // aiMayAnswer holds the reasons to stay silent that can change after a message arrived: the channel's mode, the
 // agent, the connection, the budget, the consent, and a conversation or contact the agent keeps away from.
-// errAISilent is any of them.
+// aiKeepsOut is any of them.
 func (s *Server) aiMayAnswer(ctx context.Context, q *store.Queries, c store.Conversation) (aiStanding, error) {
 	var st aiStanding
 	silent := func(err error) (aiStanding, error) {
 		if err == nil || store.IsNotFound(err) {
-			err = errAISilent
+			err = aiKeepsOut(oas.AiHandoverTurnedOff)
 		}
 		return st, err
 	}
@@ -78,7 +122,7 @@ func (s *Server) aiMayAnswer(ctx context.Context, q *store.Queries, c store.Conv
 		return silent(err)
 	}
 	if st.conn.State == string(oas.AiConnectionFailing) {
-		return silent(nil)
+		return st, aiKeepsOut(oas.AiHandoverProvider)
 	}
 	contact, err := q.GetContact(ctx, store.GetContactParams{WorkspaceID: c.WorkspaceID, ID: c.ContactID})
 	if err != nil {
@@ -104,27 +148,159 @@ func (s *Server) aiSpent(ctx context.Context, q *store.Queries, conn store.AiCon
 	return b.SpentMicros >= budget || customer && !b.Day.Before(day) && b.DayCustomerMicros >= budget/aiDayShare, nil
 }
 
-// claimAI makes a customer's message, just stored in the locked conversation c, the one the agent answers next. The
-// job is queued with the batch's events. A message that may start no run leaves the one before it claimed.
-func (s *Server) claimAI(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, msg messageRow, flooded bool) error {
-	if flooded || msg.Kind != string(oas.MessageKindMessage) || msg.ImportedAt != nil || strings.TrimSpace(msg.Body) == "" {
+// claimAI gives a customer's message, just stored in the locked conversation c, to the agent where it answers, and
+// returns the conversation as it is now. What it does not answer by itself goes to automatic assignment, if nobody had
+// the conversation yet: that waited for a message (awaitCustomerForAI).
+func (s *Server) claimAI(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, msg messageRow, how aiArrival) (store.Conversation, error) {
+	if s.ai.Off || msg.Kind != string(oas.MessageKindMessage) || msg.ImportedAt != nil {
+		return c, nil
+	}
+	c, err := s.takeForAI(ctx, q, ev, c, msg, how)
+	if err != nil || how.mail || c.ChannelID == nil || c.AssigneeID != nil || c.AiState != nil || c.AssignWaitingSince != nil || ev.answersItself(c.ID) {
+		return c, err
+	}
+	if _, err := q.GetAiChannel(ctx, store.GetAiChannelParams{WorkspaceID: c.WorkspaceID, ChannelID: *c.ChannelID}); err != nil {
+		return c, unlessNotFound(err)
+	}
+	was, err := q.ConversationWasAssigned(ctx, store.ConversationWasAssignedParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
+	if err == nil && !was {
+		ev.aiLeft = append(ev.aiLeft, c.ID)
+	}
+	return c, err
+}
+
+// awaitCustomerForAI holds the assignment of c, just created without a message, where the agent answers by itself: who
+// takes it is then decided by the channel's mode when the customer writes, not by which request comes first.
+func (s *Server) awaitCustomerForAI(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation) error {
+	st, err := s.aiMayAnswer(ctx, q, c)
+	if _, silent := errors.AsType[aiKeepsOut](err); silent {
 		return nil
 	}
+	if err == nil && st.mode == oas.AiModeAutomatic {
+		ev.aiAwaits = append(ev.aiAwaits, c.ID)
+	}
+	return err
+}
+
+// answersItself says whether the agent took a message of the conversation in this batch to answer it by itself.
+func (b *eventBatch) answersItself(conversation uuid.UUID) bool {
+	return slices.ContainsFunc(b.aiClaims, func(claim aiClaim) bool { return claim.automatic && claim.conversation == conversation })
+}
+
+// takeForAI makes the message the one the agent answers next. The job is queued with the batch's events. A message that
+// may start no run leaves the draft before it claimed, but passes a conversation the agent is handling to the team at
+// once.
+func (s *Server) takeForAI(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, msg messageRow, how aiArrival) (store.Conversation, error) {
+	if how.agreed {
+		if err := s.agreeToAI(ctx, q, c); err != nil {
+			return c, err
+		}
+	}
+	// The caller read its copy before the message reopened the conversation.
+	c, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: c.WorkspaceID, ID: c.ID})
+	if err != nil {
+		return c, err
+	}
+	if how.person {
+		left, passed, err := s.askForPerson(ctx, q, ev, c, msg)
+		if err != nil || passed {
+			return left, err
+		}
+	}
+	st, why, err := s.aiTakes(ctx, q, c, msg, how)
+	if err != nil {
+		return c, err
+	}
+	if aiHandles(c) {
+		leaves := why
+		if leaves == "" {
+			if leaves, err = aiGoesOn(ctx, q, c, st, how); err != nil {
+				return c, err
+			}
+		}
+		if leaves == "" {
+			return s.claimHandling(ctx, q, ev, c, msg)
+		}
+		told, err := s.handOver(ctx, q, ev, c, leaves, "")
+		if err != nil {
+			return c, err
+		}
+		if told != nil {
+			ev.aiQuiet = append(ev.aiQuiet, msg.ID)
+		}
+		if c, err = q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: c.WorkspaceID, ID: c.ID}); err != nil {
+			return c, err
+		}
+	}
+	switch {
+	case why != "":
+	case st.mode == oas.AiModeDrafts:
+		if err := q.SetConversationAiMessage(ctx, store.SetConversationAiMessageParams{WorkspaceID: c.WorkspaceID, ID: c.ID, MessageID: msg.ID}); err != nil {
+			return c, err
+		}
+		ev.aiClaims = append(ev.aiClaims, aiClaim{conversation: c.ID, message: msg.ID})
+	case st.mode == oas.AiModeAutomatic && !how.mail && c.AssigneeID == nil && c.AiState == nil:
+		replied, err := q.TeamRepliedSinceClose(ctx, store.TeamRepliedSinceCloseParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
+		if err != nil || replied {
+			return c, err
+		}
+		return s.claimHandling(ctx, q, ev, c, msg)
+	}
+	return c, nil
+}
+
+// aiTakes says why the message may start no run in either mode; empty when it may.
+func (s *Server) aiTakes(ctx context.Context, q *store.Queries, c store.Conversation, msg messageRow, how aiArrival) (aiStanding, oas.AiHandoverReason, error) {
 	st, err := s.aiMayAnswer(ctx, q, c)
-	if errors.Is(err, errAISilent) {
-		return nil
+	if why, ok := errors.AsType[aiKeepsOut](err); ok {
+		return st, oas.AiHandoverReason(why), nil
 	}
 	if err != nil {
-		return err
+		return st, "", err
 	}
-	if spent, err := s.aiSpent(ctx, q, st.conn, true); err != nil || spent {
-		return err
+	if strings.TrimSpace(msg.Body) == "" {
+		return st, oas.AiHandoverAttachment, nil
 	}
-	if err := q.SetConversationAiMessage(ctx, store.SetConversationAiMessageParams{WorkspaceID: c.WorkspaceID, ID: c.ID, MessageID: msg.ID}); err != nil {
-		return err
+	if how.flooded {
+		return st, oas.AiHandoverLimit, nil
 	}
-	ev.aiClaims = append(ev.aiClaims, aiClaim{conversation: c.ID, message: msg.ID})
-	return nil
+	spent, err := s.aiSpent(ctx, q, st.conn, true)
+	if err != nil || !spent {
+		return st, "", err
+	}
+	return st, oas.AiHandoverBudget, nil
+}
+
+// aiGoesOn says why the agent may not answer once more in a conversation it is handling; empty when it may.
+func aiGoesOn(ctx context.Context, q *store.Queries, c store.Conversation, st aiStanding, how aiArrival) (oas.AiHandoverReason, error) {
+	if st.mode != oas.AiModeAutomatic {
+		return oas.AiHandoverTurnedOff, nil
+	}
+	if how.mail {
+		return oas.AiHandoverUnsure, nil
+	}
+	n, err := q.CountAiAnswersSinceClose(ctx, store.CountAiAnswersSinceCloseParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
+	if err != nil || n < aiAnswersMost {
+		return "", err
+	}
+	return oas.AiHandoverLimit, nil
+}
+
+// claimHandling gives the locked conversation to the agent until its deadline.
+func (s *Server) claimHandling(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, msg messageRow) (store.Conversation, error) {
+	now := s.now()
+	c, err := q.ClaimAiHandling(ctx, store.ClaimAiHandlingParams{WorkspaceID: c.WorkspaceID, ID: c.ID, MessageID: msg.ID, Now: now, Deadline: now.Add(aiAnswerDeadline)})
+	if err != nil {
+		return c, err
+	}
+	body, err := oneConversation(ctx, q, c)
+	if err != nil {
+		return c, err
+	}
+	ev.conversation(realtime.ConversationUpdated, c, body)
+	ev.aiClaims = append(ev.aiClaims, aiClaim{conversation: c.ID, message: msg.ID, automatic: true})
+	ev.aiQuiet = append(ev.aiQuiet, msg.ID)
+	return c, nil
 }
 
 func (s *Server) aiAnswerJob(ws uuid.UUID, claim aiClaim) river.InsertManyParams {
