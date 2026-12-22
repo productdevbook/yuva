@@ -77,6 +77,14 @@ When a member [removes a message](#removing-a-message), the stream sends a `mess
 `createYuvaClient()` passes the frame on its `event` event, the React hooks update the message, and the Swift and
 Kotlin SDKs send `YuvaEvent.messageRedacted(_:)` / `YuvaEvent.MessageRedacted(message)`.
 
+### The AI agent
+
+Where the channel's [AI agent](ai-agent.md) answers by itself, the contact API says so: `ai` on the inbox (`name`,
+`now`, `ask_consent`, `privacy_url`), `ai_handling` on a conversation and `ai: true` on the author of its messages.
+When creating a conversation or sending a message, `ai_consent: true` records the customer's agreement and `ask_person: true`
+hands over; send the request as the text too. Show the label "AI" and offer "Talk to a person" while `ai_handling`
+is true.
+
 ### Live connection limits
 
 `GET /client/v1/realtime` limits what one visitor or one address can hold open:
@@ -278,6 +286,10 @@ decides what happens to a conversation that is closed, pending or snoozed:
 Send `false` when you copy old messages into Yuva.
 
 ## A bot that answers with drafts
+
+The [AI agent](ai-agent.md) is different: it is part of Yuva, answers from your knowledge with your Claude or OpenAI key
+and is turned on per channel, whatever [Bots may send](#bots-may-send) says. A bot of your own, below, is your code;
+[Bots may send](#bots-may-send) decides whether it only drafts.
 
 1. Add a [webhook](webhooks.md) for `message.created` that points at your bot.
 2. [Verify the signature](webhooks.md#verify-the-signature) and act only on `data.message` with

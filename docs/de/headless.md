@@ -80,6 +80,14 @@ und zeigen Sie "Diese Nachricht wurde entfernt". Dieselbe Nachricht trägt auch 
 Liste `redacted: true`. `createYuvaClient()` reicht den Frame im Event `event` weiter, die React-Hooks aktualisieren
 die Nachricht, und die Swift- und Kotlin-SDKs senden `YuvaEvent.messageRedacted(_:)` / `YuvaEvent.MessageRedacted(message)`.
 
+### Der KI-Agent
+
+Beantwortet im Kanal der [KI-Agent](ai-agent.md) selbst, sagt die Kontakt-API das: `ai` am Postfach (`name`, `now`,
+`ask_consent`, `privacy_url`), `ai_handling` an der Unterhaltung und `ai: true` am Autor seiner Nachrichten. Beim Anlegen
+einer Unterhaltung oder Senden einer Nachricht hält `ai_consent: true` die Zustimmung fest, und `ask_person: true`
+übergibt; senden Sie die Bitte auch als Text. Zeigen Sie das Label „KI“ und bieten Sie „Mit einer Person sprechen“ an,
+solange `ai_handling` wahr ist.
+
 ### Grenzen der Live-Verbindung
 
 `GET /client/v1/realtime` begrenzt, was ein Besucher oder eine Adresse offen halten kann:
@@ -294,6 +302,10 @@ Unterhaltung geschieht, bestimmt `reopen`:
 Senden Sie `false`, wenn Sie alte Nachrichten nach Yuva kopieren.
 
 ## Ein Bot, der Antworten entwirft
+
+Der [KI-Agent](ai-agent.md) ist etwas anderes: Er ist Teil von Yuva, antwortet mit Ihrem Claude- oder OpenAI-Schlüssel
+aus Ihrem Wissen und wird je Kanal eingeschaltet, unabhängig von [Bots may send](#bots-may-send). Ein eigener Bot, unten,
+ist Ihr Code; ob er nur entwirft, entscheidet [Bots may send](#bots-may-send).
 
 1. Legen Sie einen [Webhook](webhooks.md) für `message.created` an, der auf Ihren Bot zeigt.
 2. [Verifizieren Sie die Signatur](webhooks.md#die-signatur-verifizieren) und reagieren Sie nur auf

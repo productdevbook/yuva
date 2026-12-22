@@ -22,6 +22,8 @@ Raporlar › Eğilimler'i açın. Bir dönem seçin (12 aya kadar hazır aralık
 | `sla` | Tutturulan ve kaçırılan hedefler: `first_reply`, `next_reply` ve `resolution`. |
 | `ratings` | `good` ve `bad`; müşterinin puan verdiği güne sayılır. Geri bildirim hiçbir zaman puanlanmaz. |
 
+[Yapay zekâ temsilcisinin](ai-agent.md) kendi raporu vardır (Raporlar › Yapay zekâ temsilcisi); yanıtları burada sayılmaz.
+
 Botların, [otomasyon kurallarının](automation.md) ve otomatik yanıtların gönderdiği yanıtlar asla sayılmaz;
 ne yanıt ne de ilk yanıt olarak. Çöp kutusundaki konuşmalar ve içe aktarılan geçmiş hariçtir. Ölçülecek bir
 şey olmayan medyan veya p90 yanıtta yer almaz.

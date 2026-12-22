@@ -251,6 +251,9 @@ answers `insufficient_scope` with the scope to grant.
 | `get_report`, `get_busiest_hours` ([Reports](reports.md)) | `reports:read` |
 | `list_feedback` (with `feedback_score`, 1 to 5, when the contact gave one; `without_idea` keeps feedback not linked to an idea) | `conversations:read` |
 | `list_inboxes` | `inboxes:read` |
+| `get_ai_agent`, `get_ai_report` ([AI agent](ai-agent.md)) | `inboxes:read` |
+| `search_ai_knowledge` | `inboxes:read` and `help:read` |
+| `save_ai_text` (adds or changes a text for the team only; a text customers may be told cannot be changed) | `inboxes:manage`; owners, admins and keys |
 | `get_contact`, `lookup_contact` | `contacts:read` |
 | `draft_reply` | `messages:write` |
 | `preview_message_design` | `conversations:read` |
@@ -331,6 +334,8 @@ With `inbox_id` and no `channel_id`, `create_migration` uses the inbox's e-mail 
 `list_custom_fields` returns the workspace's [custom fields](custom-fields.md) (`object`, `key`, `name`, `type`, `options`, `required_on_close`), optionally for `object` `conversation` or `contact`. `set_conversation_fields` takes `conversation_id` and `fields`, values by key (`null` clears one); a value that does not fit answers `field_invalid`. `search_conversations` takes `fields`, an object of key and value, and conversations carry `fields`. Closing with `set_status` or `bulk_update` while a required field is empty answers `field_required`. No tool defines fields.
 
 `search_conversations` also takes `sla_breached_after`, `sla_breached_before` and `sla_policy_id` for conversations that missed a target, and `bulk_update` takes `inbox_id` to move conversations alone. `search_conversations` takes `sla_state` (`on_track`, `due_soon`, `breached`, `met` or `paused`) and `sort` (`last_activity`, or `sla_due` for the earliest [SLA](sla.md) due time first), and conversations carry `sla` when a policy applies. No tool manages policies. `search_conversations` also takes `priority` (one a call), `number` and `sort` `priority`, and `bulk_update` takes `priority`, `team_id` and `remove_team` ([Support workflow](support-workflow.md)).
+
+`search_conversations` also takes `ai_state` and `ai_reason`, such as `not_in_sources` for the questions the [AI agent](ai-agent.md) could not answer. No tool changes the AI agent's key, budget or modes.
 
 ### Resources and prompts
 

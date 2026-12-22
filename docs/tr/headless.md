@@ -78,6 +78,13 @@ Aynı mesaj sonraki bir tekrar oynatmada veya listede de `redacted: true` taşı
 `createYuvaClient()` çerçeveyi `event` olayında iletir, React kancaları mesajı günceller; Swift ve Kotlin SDK'ları
 `YuvaEvent.messageRedacted(_:)` / `YuvaEvent.MessageRedacted(message)` gönderir.
 
+### Yapay zekâ temsilcisi
+
+Kanalda [yapay zekâ temsilcisi](ai-agent.md) kendisi yanıtlıyorsa kişi API'si bunu söyler: gelen kutusunda `ai` (`name`,
+`now`, `ask_consent`, `privacy_url`), konuşmada `ai_handling`, mesajlarının yazarında `ai: true`. Konuşma oluştururken
+ya da mesaj gönderirken `ai_consent: true` müşterinin onayını kaydeder, `ask_person: true` devreder; isteği metin olarak
+da gönderin. "Yapay zekâ" etiketini gösterin ve `ai_handling` doğruyken "Bir kişiyle görüş" sunun.
+
 ### Canlı bağlantı sınırları
 
 `GET /client/v1/realtime`, bir ziyaretçinin ya da bir adresin açık tutabileceklerini sınırlar:
@@ -283,6 +290,10 @@ Kapalı, beklemede ya da ertelenmiş bir konuşmaya ne olacağını `reopen` bel
 Eski mesajları Yuva'ya kopyalarken `false` gönderin.
 
 ## Taslakla yanıtlayan bot
+
+[Yapay zekâ temsilcisi](ai-agent.md) başka bir şeydir: Yuva'nın parçasıdır, Claude ya da OpenAI anahtarınızla
+bilginizden yanıtlar ve [Botlar gönderebilir](#botlar-gönderebilir) ne derse desin kanal kanal açılır. Aşağıdaki kendi
+botunuz sizin kodunuzdur; yalnızca taslak mı yazacağına [Botlar gönderebilir](#botlar-gönderebilir) karar verir.
 
 1. Botunuzu gösteren, `message.created` için bir [webhook](webhooks.md) ekleyin.
 2. [İmzayı doğrulayın](webhooks.md#webhook-imzasını-doğrulayın) ve yalnızca `direction: "in"` ve

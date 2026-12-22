@@ -57,6 +57,7 @@ replaced whole, and `inbox_id` or `idle_minutes` set to `null` clear them.
 | `message_received` | The contact wrote a message. Imported messages and drafts do not count. |
 | `status_changed` | The status changed, also when a contact's message or the end of a snooze reopened it. |
 | `idle` | Nothing was written in an open or pending conversation for `idle_minutes`. |
+| `ai_handed_over` | The [AI agent](ai-agent.md) passed the conversation to the team. |
 
 `idle` is checked every 5 minutes, so a rule fires a few minutes late at most, and once per quiet
 period: the next one starts only after someone writes. A rule's own note or reply never starts a new
@@ -82,10 +83,13 @@ A condition has a `field`, an `operator` and what to compare with: `values` for 
 | `label` | `in`, `not_in` | `in`: has any of the labels. `not_in`: has none of them. |
 | `team` | `in`, `not_in`, `is_set`, `is_not_set` | Team ids. |
 | `assignee` | `is_set`, `is_not_set` | Whether a member is assigned. |
+| `ai_state` | `in`, `not_in` | What the [AI agent](ai-agent.md) does in the conversation: `handling`, `handed_over` or `stopped`. Not for `mail_received`. |
 | `business_hours` | `equals` | `inside` or `outside` the inbox's business hours. An inbox without hours is always inside, except on its [closed days](sla.md#closed-days). |
 
 `equals` is exact, except for `contact_email`; `contains` ignores case. Conditions are checked on the conversation as it is when the
 rule runs, so a rule sees what earlier rules changed.
+
+Rules run before the [AI agent](ai-agent.md), and what the agent writes or changes starts no rule.
 
 ### Contact e-mail
 
