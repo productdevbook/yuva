@@ -14,10 +14,18 @@ import (
 const maxDeviceGrants = 20
 
 // createDeviceGrant signs a member app in on one more device, and the least recently used one out when
-// the member has too many.
-func (s *Server) createDeviceGrant(ctx context.Context, q *store.Queries, by principal, r store.GetOAuthRequestRow, scopes []string, sso *uuid.UUID) (store.OauthGrant, error) {
+// the member has too many. session is the approving one: revokeMemberApps may have ended it while this
+// waited for the lock.
+func (s *Server) createDeviceGrant(ctx context.Context, q *store.Queries, session, by principal, r store.GetOAuthRequestRow, scopes []string) (store.OauthGrant, error) {
 	if err := q.LockDeviceGrants(ctx, by.memberID); err != nil {
 		return store.OauthGrant{}, err
+	}
+	live, err := q.SessionExists(ctx, store.SessionExistsParams{ID: session.sessionID, PersonID: session.personID})
+	if err != nil {
+		return store.OauthGrant{}, err
+	}
+	if !live {
+		return store.OauthGrant{}, errUnauthenticated
 	}
 	device := r.ClientName
 	if r.DeviceName != nil {
@@ -25,7 +33,7 @@ func (s *Server) createDeviceGrant(ctx context.Context, q *store.Queries, by pri
 	}
 	g, err := q.CreateDeviceGrant(ctx, store.CreateDeviceGrantParams{
 		WorkspaceID: by.workspaceID, ID: newID(), MemberID: by.memberID, ClientID: r.ClientRef, Scopes: scopes,
-		Resource: r.Resource, CreatedAt: s.now(), SsoSettingsID: sso, DeviceName: device,
+		Resource: r.Resource, CreatedAt: s.now(), SsoSettingsID: session.ssoSettings, DeviceName: device,
 	})
 	if err != nil {
 		return g, err
@@ -137,7 +145,18 @@ func (s *Server) RevokeMyApp(ctx context.Context, req oas.RevokeMyAppRequestObje
 }
 
 // revokeMemberApps signs the person's member apps out in every workspace, with one audit entry in each.
+// Callers end the person's sessions first; the locks come before the list, so it holds every approval
+// that went ahead of them.
 func (s *Server) revokeMemberApps(ctx context.Context, q *store.Queries, p principal) (int, error) {
+	members, err := q.ListPersonMembers(ctx, p.personID)
+	if err != nil {
+		return 0, err
+	}
+	for _, m := range members {
+		if err := q.LockDeviceGrants(ctx, m.ID); err != nil {
+			return 0, err
+		}
+	}
 	grants, err := s.memberAppGrants(ctx, q, p)
 	if err != nil {
 		return 0, err
@@ -149,9 +168,6 @@ func (s *Server) revokeMemberApps(ctx context.Context, q *store.Queries, p princ
 		n := slices.IndexFunc(grants, func(g store.ListPersonGrantsRow) bool { return g.WorkspaceID != ws })
 		if n < 0 {
 			n = len(grants)
-		}
-		if err := q.LockDeviceGrants(ctx, grants[0].MemberID); err != nil {
-			return 0, err
 		}
 		var revoked []store.ListPersonGrantsRow
 		for _, g := range grants[:n] {

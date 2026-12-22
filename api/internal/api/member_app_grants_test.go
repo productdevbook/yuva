@@ -11,6 +11,8 @@ import (
 	"time"
 	"uuid"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/productdevbook/yuva/api/internal/jobs"
 	"github.com/productdevbook/yuva/api/internal/store"
 )
@@ -492,5 +494,84 @@ func TestDeadDeviceGrantsAreRevoked(t *testing.T) {
 	}
 	if n := h.count("SELECT count(*) FROM oauth_grants WHERE workspace_id = $1 AND revoked_at IS NULL", tm.ws); n != 1 {
 		t.Errorf("%d live grants, want only the assistant's", n)
+	}
+}
+
+// heldDeviceLocks takes the members' device grant locks in a transaction of the test, and run starts
+// call and answers once it waits for that transaction.
+func (h *harness) heldDeviceLocks(ctx context.Context, members ...string) (tx pgx.Tx, run func(call func() response) <-chan response) {
+	h.t.Helper()
+	tx, err := h.st.Pool.Begin(ctx)
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	for _, m := range members {
+		if _, err := tx.Exec(ctx, "SELECT pg_advisory_xact_lock(hashtextextended('yuva_device_grants:' || $1::uuid::text, 0))", m); err != nil {
+			h.t.Fatal(err)
+		}
+	}
+	return tx, func(call func() response) <-chan response {
+		h.t.Helper()
+		done := make(chan response, 1)
+		go func() { done <- call() }()
+		deadline := time.Now().Add(10 * time.Second)
+		for waiting := false; !waiting; time.Sleep(10 * time.Millisecond) {
+			if err := h.st.Pool.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid)))", int32(tx.Conn().PgConn().PID())).Scan(&waiting); err != nil {
+				h.t.Fatal(err)
+			}
+			if time.Now().After(deadline) {
+				h.t.Fatal("the request never waited for the device grant lock")
+			}
+		}
+		return done
+	}
+}
+
+func TestSigningOutEverywhereMeetsAnApproval(t *testing.T) {
+	h := newHarness(t)
+	ctx := context.Background()
+	email := unique("ada") + "@example.com"
+	a := h.bootstrap(email, unique("a"))
+	me, stolen := h.client(), h.client()
+	me.signIn(email)
+	stolen.signIn(email)
+	var member string
+	if err := h.st.Pool.QueryRow(ctx, "SELECT id::text FROM members WHERE workspace_id = $1 AND person_id = $2", a.WorkspaceID, a.PersonID).Scan(&member); err != nil {
+		t.Fatal(err)
+	}
+	live := func() int {
+		return h.count("SELECT count(*) FROM oauth_grants WHERE workspace_id = $1 AND revoked_at IS NULL", a.WorkspaceID)
+	}
+
+	tx, run := h.heldDeviceLocks(ctx, member)
+	defer tx.Rollback(ctx)
+	if _, err := tx.Exec(ctx, `INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, per_device, device_name)
+		SELECT $1, $2, $3, id, '{conversations:read}', $4, now(), true, 'Thief' FROM oauth_clients WHERE client_id = $5`,
+		a.WorkspaceID, uuid.New(), member, testOrigin, iosClient); err != nil {
+		t.Fatal(err)
+	}
+	done := run(func() response { return me.do("DELETE", "/v1/me/sessions", nil) })
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if r := <-done; r.status != http.StatusOK || r.body["revoked"] != 1.0 || r.body["apps_revoked"] != 1.0 || live() != 0 {
+		t.Fatalf("an approval ahead of the sign-out: %d %s, %d live grants", r.status, r.raw, live())
+	}
+
+	stolen.signIn(email)
+	id := h.memberRequest(iosClient, nil)
+	tx, run = h.heldDeviceLocks(ctx, member)
+	defer tx.Rollback(ctx)
+	done = run(func() response {
+		return stolen.do("POST", "/v1/oauth/requests/"+id+"/approve", map[string]any{"workspace_id": a.WorkspaceID, "scopes": []string{"conversations:read"}})
+	})
+	if _, err := tx.Exec(ctx, "DELETE FROM sessions WHERE person_id = $1", a.PersonID); err != nil {
+		t.Fatal(err)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if r := <-done; r.status != http.StatusUnauthorized || r.str("code") != "unauthenticated" || live() != 0 {
+		t.Fatalf("an approval behind the sign-out: %d %s, %d live grants", r.status, r.raw, live())
 	}
 }

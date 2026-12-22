@@ -150,7 +150,7 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 		by := principal{workspaceID: m.WorkspaceID, memberID: m.ID}
 		var g store.OauthGrant
 		if s.firstParty(r.ClientKey) {
-			g, err = s.createDeviceGrant(ctx, q, by, r, scopes, p.ssoSettings)
+			g, err = s.createDeviceGrant(ctx, q, p, by, r, scopes)
 			device = &r
 		} else {
 			g, err = q.UpsertOAuthGrant(ctx, store.UpsertOAuthGrantParams{

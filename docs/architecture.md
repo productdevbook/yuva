@@ -1188,7 +1188,9 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   first-party grants in every workspace, `DELETE /v1/me/apps/{grantId}` revokes one; both take a member
   session or a member app's token, and a single sign-on caller sees only its workspace. A device grant stays
   in that list when the operator no longer lists its client. `DELETE /v1/me/sessions` and removing a passkey
-  revoke them all, with one `oauth_grant.revoked` in each workspace. The hourly event cleanup revokes device
+  revoke them all, with one `oauth_grant.revoked` in each workspace: they take the lock of each of the person's
+  memberships, by workspace id, before they read the grants, and an approval checks under its lock that the
+  approving session still exists, so neither misses the other. The hourly event cleanup revokes device
   grants older than an hour with no unexpired refresh token.
 - Any other grant is one member, one workspace and one client; approving the same client again in that
   workspace replaces the grant's scopes and resource, and its live tokens follow. The 600 requests a
