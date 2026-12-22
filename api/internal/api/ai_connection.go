@@ -36,10 +36,14 @@ var limitAIKeyTests = limit{30, time.Hour}
 type AISettings struct {
 	Off      bool
 	Provider ai.Provider
+	// MaxDocuments caps an inbox's documents (YUVA_AI_MAX_DOCUMENTS); 0 is 200.
+	MaxDocuments int
 }
 
 var aiOperations = map[string]bool{
 	"GetAi": true, "UpdateAi": true, "SetAiConnection": true, "DeleteAiConnection": true, "TestAiConnection": true,
+	"GetInboxAi": true, "UpdateInboxAi": true, "ListAiDocuments": true, "CreateAiDocument": true, "GetAiDocument": true,
+	"UpdateAiDocument": true, "DeleteAiDocument": true, "SearchAiKnowledge": true,
 }
 
 var (

@@ -133,6 +133,22 @@ func (c *client) Check(ctx context.Context, cred Cred) (Models, error) {
 	return found, nil
 }
 
+func (c *client) CountTokens(ctx context.Context, cred Cred, choice Choice, stable string) (int64, error) {
+	if err := cred.check(); err != nil {
+		return 0, err
+	}
+	model, err := ModelOf(cred.Provider, choice)
+	if err != nil {
+		return 0, err
+	}
+	if cred.Provider == OpenAI {
+		return EstimateTokens(OpenAI, stable), nil
+	}
+	ctx, cancel := context.WithTimeout(ctx, callTimeout)
+	defer cancel()
+	return c.claudeCount(ctx, cred, model, stable)
+}
+
 func (c *client) Complete(ctx context.Context, cred Cred, req Request) (Result, error) {
 	if err := cred.check(); err != nil {
 		return Result{}, err

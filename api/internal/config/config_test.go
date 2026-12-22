@@ -169,6 +169,23 @@ func TestAISwitch(t *testing.T) {
 	}
 }
 
+func TestAIMaxDocuments(t *testing.T) {
+	t.Setenv("YUVA_PUBLIC_URL", "http://localhost:8809")
+	t.Setenv("YUVA_MASTER_KEY", devSecrets["YUVA_MASTER_KEY"])
+	for _, tc := range []struct {
+		value, signup string
+		want          int
+		fails         bool
+	}{{"", "", 200, false}, {"", "open", 50, false}, {"7", "open", 7, false}, {"0", "", 0, true}, {"many", "", 0, true}} {
+		t.Setenv("YUVA_AI_MAX_DOCUMENTS", tc.value)
+		t.Setenv("YUVA_SIGNUP", tc.signup)
+		c, err := Load("test")
+		if (err != nil) != tc.fails || c.AIMaxDocuments != tc.want {
+			t.Errorf("%q, sign-up %q: %d, %v", tc.value, tc.signup, c.AIMaxDocuments, err)
+		}
+	}
+}
+
 func TestAIStubNeedsClosedSignup(t *testing.T) {
 	t.Setenv("YUVA_PUBLIC_URL", "http://localhost:8809")
 	t.Setenv("YUVA_MASTER_KEY", devSecrets["YUVA_MASTER_KEY"])

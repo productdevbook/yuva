@@ -292,7 +292,7 @@ func serve(ctx context.Context, cfg config.Config, log *slog.Logger, args []stri
 		SMTPAllowPrivate: cfg.SMTPAllowPrivate,
 		Push:             api.PushSettings{Keys: pushKeys},
 		Slack:            api.SlackSettings{ClientID: cfg.SlackClientID, ClientSecret: cfg.SlackClientSecret, SigningSecret: cfg.SlackSigningSecret},
-		AI:               api.AISettings{Off: !cfg.AI, Provider: ai.New(cfg.AIStub)},
+		AI:               api.AISettings{Off: !cfg.AI, Provider: ai.New(cfg.AIStub), MaxDocuments: cfg.AIMaxDocuments},
 		DisableMCP:       !cfg.MCP,
 		DisablePanel:     !cfg.Panel,
 		DisableWidget:    !cfg.Widget,

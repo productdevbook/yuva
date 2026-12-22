@@ -20,6 +20,9 @@ type Provider interface {
 	// Complete makes one call and never repeats it. The usage of the result is also set when the
 	// provider answered and the error is ErrRefused, ErrCut or ErrSchema: that answer is billed.
 	Complete(ctx context.Context, cred Cred, req Request) (Result, error)
+	// CountTokens is the size of a Request.Stable. Claude counts it, free of charge; OpenAI has no such
+	// call, so it is EstimateTokens there.
+	CountTokens(ctx context.Context, cred Cred, model Choice, stable string) (int64, error)
 }
 
 // New returns the clients of both providers, or the stub of YUVA_AI_STUB.

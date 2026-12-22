@@ -116,3 +116,164 @@ ON CONFLICT (workspace_id, day, inbox_id, purpose, model) DO UPDATE SET
 -- name: SetAiPriceFactor :exec
 UPDATE ai_connections SET price_factor = @price_factor::smallint
 WHERE workspace_id = @workspace_id AND sealed_key = @sealed_key AND price_factor IS DISTINCT FROM @price_factor::smallint;
+
+-- name: GetAiInbox :one
+SELECT * FROM ai_inboxes WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
+
+-- name: LockAiInbox :one
+SELECT * FROM ai_inboxes WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id FOR UPDATE;
+
+-- name: CreateAiInbox :execrows
+INSERT INTO ai_inboxes (workspace_id, inbox_id, created_at, updated_at)
+VALUES (@workspace_id, @inbox_id, @now::timestamptz, @now::timestamptz)
+ON CONFLICT (workspace_id, inbox_id) DO NOTHING;
+
+-- name: UpdateAiInbox :one
+UPDATE ai_inboxes SET name = @name, instructions = @instructions, model = @model, handover_text = @handover_text,
+    handover_translations = @handover_translations, privacy_url = sqlc.narg(privacy_url), ask_consent = @ask_consent,
+    other_languages = @other_languages, use_help_center = @use_help_center, updated_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id
+RETURNING *;
+
+-- name: SetAiTitleIDs :exec
+UPDATE ai_inboxes SET title_ids = @title_ids::uuid[], titles_picked_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
+
+-- name: CountAiDocuments :one
+SELECT count(*) FROM ai_documents WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
+
+-- name: CreateAiDocument :one
+INSERT INTO ai_documents (id, workspace_id, inbox_id, title, locale, kind, audience, body, created_by_member_id, created_at, updated_at)
+VALUES (@id, @workspace_id, @inbox_id, @title, @locale, @kind, @audience, @body, sqlc.narg(member_id), @now::timestamptz, @now::timestamptz)
+RETURNING *;
+
+-- name: ListAiDocuments :many
+SELECT id, workspace_id, inbox_id, title, locale, kind, audience, length(body)::integer AS characters, state, created_by_member_id, created_at, updated_at
+FROM ai_documents
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id
+  AND (sqlc.narg(before)::timestamptz IS NULL OR (created_at, id) < (sqlc.narg(before)::timestamptz, sqlc.narg(before_id)::uuid))
+ORDER BY created_at DESC, id DESC
+LIMIT @lim;
+
+-- name: GetAiDocument :one
+SELECT * FROM ai_documents WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: LockAiDocument :one
+SELECT * FROM ai_documents WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND id = @id FOR UPDATE;
+
+-- name: UpdateAiDocument :one
+UPDATE ai_documents SET title = @title, locale = @locale, audience = @audience, body = @body, state = @state, updated_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- name: SetAiDocumentReady :exec
+UPDATE ai_documents SET state = 'ready' WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: DeleteAiDocument :exec
+DELETE FROM ai_documents WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: ShareHelpCenter :one
+SELECT * FROM help_centers WHERE workspace_id = @workspace_id AND id = @id FOR SHARE;
+
+-- name: GetHelpArticleCenter :one
+SELECT center_id FROM help_articles WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: ShareHelpArticle :one
+SELECT id FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @center_id AND id = @id FOR SHARE;
+
+-- name: ListPublishedHelpTexts :many
+SELECT locale, published_title, published_body, published_keywords, search_config FROM help_article_translations
+WHERE workspace_id = @workspace_id AND article_id = @article_id AND published_at IS NOT NULL
+ORDER BY locale;
+
+-- name: ListPublishedHelpArticleIDs :many
+SELECT a.id FROM help_articles a
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id
+  AND EXISTS (SELECT 1 FROM help_article_translations t
+              WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL)
+ORDER BY a.id;
+
+-- AiSourceHashes tells what is stored of one article or document, to skip it when nothing changed.
+-- name: AiSourceHashes :many
+SELECT locale, position, audience, hash FROM ai_passages
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id
+  AND article_id IS NOT DISTINCT FROM sqlc.narg(article_id)::uuid AND document_id IS NOT DISTINCT FROM sqlc.narg(document_id)::uuid
+ORDER BY locale, position;
+
+-- name: DeleteAiSourcePassages :execrows
+DELETE FROM ai_passages
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id
+  AND article_id IS NOT DISTINCT FROM sqlc.narg(article_id)::uuid AND document_id IS NOT DISTINCT FROM sqlc.narg(document_id)::uuid
+  AND (sqlc.narg(locale)::text IS NULL OR locale = sqlc.narg(locale)::text);
+
+-- name: DeleteAiArticlePassages :exec
+DELETE FROM ai_passages WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND article_id IS NOT NULL;
+
+-- name: SetAiDocumentAudience :exec
+UPDATE ai_passages SET audience = @audience
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND document_id = @document_id::uuid;
+
+-- name: AddAiPassages :exec
+INSERT INTO ai_passages (id, workspace_id, inbox_id, article_id, document_id, locale, position, audience, title, heading, keywords, body, hash, tokens, search_config)
+SELECT unnest(@ids::uuid[]), @workspace_id, @inbox_id, sqlc.narg(article_id)::uuid, sqlc.narg(document_id)::uuid, unnest(@locales::text[]),
+       unnest(@positions::integer[]), @audience, unnest(@titles::text[]), unnest(@headings::text[]), unnest(@keywords::text[]),
+       unnest(@bodies::text[]), unnest(@hashes::text[]), unnest(@tokens::integer[]), unnest(@search_configs::text[]);
+
+-- ReadAiPassages is the only query that hands out passages, for Server.aiPassages: the workspace, inbox and
+-- audience filter is here and nowhere else. An article is there in one language. Without concepts it is every
+-- passage by source and position. With them, form i belongs to concept concepts[i]; a passage ranks by the
+-- rarity of the concepts it has, as ts_rank knows no rare words.
+-- name: ReadAiPassages :many
+WITH reach AS (
+    SELECT p.* FROM ai_passages p
+    WHERE p.workspace_id = @workspace_id AND p.inbox_id = @inbox_id AND (NOT @customers_only::boolean OR p.audience = 'customers')
+), languages AS (
+    SELECT DISTINCT ON (l.article_id) l.article_id, l.locale
+    FROM (SELECT DISTINCT r.article_id, r.locale FROM reach r WHERE r.article_id IS NOT NULL) l
+    ORDER BY l.article_id, array_position(@locales::text[], l.locale) NULLS LAST, l.locale
+), known AS (
+    SELECT r.* FROM reach r LEFT JOIN languages l ON l.article_id = r.article_id
+    WHERE r.article_id IS NULL OR r.locale = l.locale
+), forms AS (
+    SELECT f.concept, plainto_tsquery(CAST(@config::text AS regconfig), translate(f.form, 'İı', 'ii'))
+        || plainto_tsquery(CAST(@fallback_config::text AS regconfig), translate(f.form, 'İı', 'ii'))
+        || plainto_tsquery('simple', ai_fold(f.form)) || to_tsquery('simple', ai_fold(f.prefix)) AS query
+    FROM (SELECT unnest(@concepts::integer[]) AS concept, unnest(@forms::text[]) AS form, unnest(@prefixes::text[]) AS prefix) f
+), wanted AS (
+    SELECT f.concept, string_agg(f.query::text, ' | ')::tsquery AS query FROM forms f WHERE numnode(f.query) > 0 GROUP BY f.concept
+), matches AS (
+    SELECT k.id, ts_rank(k.search, w.query) AS rank, count(*) OVER (PARTITION BY w.concept) AS having_it
+    FROM known k JOIN wanted w ON k.search @@ w.query
+), ranked AS (
+    SELECT m.id, sum(ln(1 + (SELECT count(*) FROM known)::float8 / m.having_it)) AS score, sum(m.rank) AS rank FROM matches m GROUP BY m.id
+)
+SELECT k.id, k.article_id, k.document_id, k.locale, k.position, k.audience, k.title, k.heading,
+       (CASE WHEN @with_bodies::boolean THEN k.body ELSE '' END)::text AS body, k.tokens
+FROM known k LEFT JOIN ranked r ON r.id = k.id
+WHERE cardinality(@concepts::integer[]) = 0 OR r.id IS NOT NULL
+ORDER BY r.score DESC NULLS LAST, r.rank DESC NULLS LAST, coalesce(k.article_id, k.document_id), k.position
+LIMIT sqlc.narg(lim)::integer;
+
+-- name: AiArticleViews :many
+SELECT d.article_id, sum(d.views)::bigint AS views FROM help_article_daily d
+JOIN help_centers c ON c.workspace_id = d.workspace_id AND c.id = d.center_id
+WHERE d.workspace_id = @workspace_id AND c.inbox_id = @inbox_id AND d.day >= @since::date
+GROUP BY d.article_id;
+
+-- name: GetAiContext :one
+SELECT * FROM ai_contexts WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND audience = @audience AND kind = @kind;
+
+-- name: SaveAiContext :one
+INSERT INTO ai_contexts (workspace_id, inbox_id, audience, kind, body, hash, tokens, provider, ref_ids, built_at)
+VALUES (@workspace_id, @inbox_id, @audience, @kind, @body, @hash, @tokens, @provider, @ref_ids::uuid[], @now::timestamptz)
+ON CONFLICT (workspace_id, inbox_id, audience, kind) DO UPDATE SET
+    body = excluded.body, hash = excluded.hash, tokens = excluded.tokens, provider = excluded.provider, ref_ids = excluded.ref_ids,
+    built_at = excluded.built_at
+RETURNING *;
+
+-- name: SetAiContextTokens :exec
+UPDATE ai_contexts SET tokens = @tokens
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND audience = @audience AND kind = @kind AND hash = @hash AND provider = @provider;
+
+-- name: DeleteAiContexts :exec
+DELETE FROM ai_contexts WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;

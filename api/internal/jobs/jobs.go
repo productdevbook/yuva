@@ -117,12 +117,16 @@ const EmailQueue = "email"
 // exports of a contact's data, which copy every file of theirs.
 const ImportQueue = "imports"
 
+// AIIndexQueue holds the jobs that cut articles and documents into passages for the AI agent.
+const AIIndexQueue = "ai_index"
+
 const (
 	DefaultWorkers  = 10
 	WebhookWorkers  = 10
 	OutboundWorkers = 10
 	EmailWorkers    = 10
 	ImportWorkers   = 2
+	AIIndexWorkers  = 2
 )
 
 // Queues starts no migration workers when migrationWorkers is 0 and no analytics workers when
@@ -134,7 +138,7 @@ func Queues(broadcastWorkers, migrationWorkers, analyticsWorkers int) map[string
 	queues := map[string]river.QueueConfig{
 		river.QueueDefault: {MaxWorkers: DefaultWorkers}, BroadcastQueue: {MaxWorkers: broadcastWorkers}, StatusNoticeQueue: {MaxWorkers: 2},
 		StatusCheckQueue: {MaxWorkers: StatusCheckWorkers}, WebhookQueue: {MaxWorkers: WebhookWorkers}, OutboundQueue: {MaxWorkers: OutboundWorkers},
-		EmailQueue: {MaxWorkers: EmailWorkers}, ImportQueue: {MaxWorkers: ImportWorkers},
+		EmailQueue: {MaxWorkers: EmailWorkers}, ImportQueue: {MaxWorkers: ImportWorkers}, AIIndexQueue: {MaxWorkers: AIIndexWorkers},
 	}
 	if migrationWorkers > 0 {
 		queues[MigrationQueue] = river.QueueConfig{MaxWorkers: migrationWorkers}

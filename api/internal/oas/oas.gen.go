@@ -74,6 +74,24 @@ func (e ActivityTargetType) Valid() bool {
 	}
 }
 
+// Defines values for AiAudience.
+const (
+	AiAudienceCustomers AiAudience = "customers"
+	AiAudienceTeam      AiAudience = "team"
+)
+
+// Valid indicates whether the value is a known member of the AiAudience enum.
+func (e AiAudience) Valid() bool {
+	switch e {
+	case AiAudienceCustomers:
+		return true
+	case AiAudienceTeam:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiBudgetState.
 const (
 	AiBudgetOk      AiBudgetState = "ok"
@@ -128,6 +146,39 @@ func (e AiConnectionState) Valid() bool {
 	case AiConnectionFailing:
 		return true
 	case AiConnectionOk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiDocumentKind.
+const (
+	AiDocumentText AiDocumentKind = "text"
+)
+
+// Valid indicates whether the value is a known member of the AiDocumentKind enum.
+func (e AiDocumentKind) Valid() bool {
+	switch e {
+	case AiDocumentText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiDocumentState.
+const (
+	AiDocumentReady   AiDocumentState = "ready"
+	AiDocumentWaiting AiDocumentState = "waiting"
+)
+
+// Valid indicates whether the value is a known member of the AiDocumentState enum.
+func (e AiDocumentState) Valid() bool {
+	switch e {
+	case AiDocumentReady:
+		return true
+	case AiDocumentWaiting:
 		return true
 	default:
 		return false
@@ -1312,7 +1363,11 @@ const (
 	AuditAiBudgetChanged                         AuditAction = "ai.budget_changed"
 	AuditAiConnected                             AuditAction = "ai.connected"
 	AuditAiDisconnected                          AuditAction = "ai.disconnected"
+	AuditAiDocumentAdded                         AuditAction = "ai.document_added"
+	AuditAiDocumentAudienceChanged               AuditAction = "ai.document_audience_changed"
+	AuditAiDocumentDeleted                       AuditAction = "ai.document_deleted"
 	AuditAiKeyReplaced                           AuditAction = "ai.key_replaced"
+	AuditAiSettingsChanged                       AuditAction = "ai.settings_changed"
 	AuditAnalyticsExportCreated                  AuditAction = "analytics_export.created"
 	AuditApiKeyCreated                           AuditAction = "api_key.created"
 	AuditApiKeyRevoked                           AuditAction = "api_key.revoked"
@@ -1431,7 +1486,15 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditAiDisconnected:
 		return true
+	case AuditAiDocumentAdded:
+		return true
+	case AuditAiDocumentAudienceChanged:
+		return true
+	case AuditAiDocumentDeleted:
+		return true
 	case AuditAiKeyReplaced:
+		return true
+	case AuditAiSettingsChanged:
 		return true
 	case AuditAnalyticsExportCreated:
 		return true
@@ -5152,6 +5215,7 @@ func (e HomeUpcomingKind) Valid() bool {
 
 // Defines values for HostedLimit.
 const (
+	LimitAiMaxDocuments          HostedLimit = "YUVA_AI_MAX_DOCUMENTS"
 	LimitChangelogMaxEntries     HostedLimit = "YUVA_CHANGELOG_MAX_ENTRIES"
 	LimitHelpMaxArticles         HostedLimit = "YUVA_HELP_MAX_ARTICLES"
 	LimitMigrationMaxActive      HostedLimit = "YUVA_MIGRATION_MAX_ACTIVE"
@@ -5164,6 +5228,8 @@ const (
 // Valid indicates whether the value is a known member of the HostedLimit enum.
 func (e HostedLimit) Valid() bool {
 	switch e {
+	case LimitAiMaxDocuments:
+		return true
 	case LimitChangelogMaxEntries:
 		return true
 	case LimitHelpMaxArticles:
@@ -9788,6 +9854,10 @@ type Ai struct {
 	Spending *AiSpending `json:"spending,omitempty"`
 }
 
+// AiAudience - `customers`: customers may be told what the text says.
+// - `team`: only for drafts that a member reads first.
+type AiAudience string
+
 // AiBudgetState - `ok`: less than 80% of the monthly budget is spent.
 //   - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
 //   - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
@@ -9855,6 +9925,164 @@ type AiConnectionInput struct {
 // AiConnectionState defines model for AiConnectionState.
 type AiConnectionState string
 
+// AiDocument defines model for AiDocument.
+type AiDocument struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience AiAudience `json:"audience"`
+
+	// Body The text as Markdown. Absent in lists.
+	Body *string `json:"body,omitempty"`
+
+	// Characters The length of the text.
+	Characters int32     `json:"characters"`
+	CreatedAt  time.Time `json:"created_at"`
+
+	// CreatedByMemberId Absent for a document an API key added and once the member left.
+	CreatedByMemberId *uuid.UUID `json:"created_by_member_id,omitempty"`
+	Id                uuid.UUID  `json:"id"`
+	InboxId           uuid.UUID  `json:"inbox_id"`
+
+	// Kind `text`: typed in. More kinds are added over time.
+	Kind AiDocumentKind `json:"kind"`
+
+	// Locale A BCP 47 language tag.
+	//
+	// Examples: en, tr
+	Locale LanguageTag `json:"locale"`
+
+	// State - `waiting`: the present text is not read yet.
+	// - `ready`: the agent uses the present text.
+	//
+	// More states are added over time.
+	State     AiDocumentState `json:"state"`
+	Title     string          `json:"title"`
+	UpdatedAt time.Time       `json:"updated_at"`
+}
+
+// AiDocumentCreate defines model for AiDocumentCreate.
+type AiDocumentCreate struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience AiAudience `json:"audience"`
+
+	// Body Markdown.
+	Body string `json:"body"`
+
+	// Locale The language of the text; the inbox's default language when absent.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Title  string       `json:"title"`
+}
+
+// AiDocumentKind `text`: typed in. More kinds are added over time.
+type AiDocumentKind string
+
+// AiDocumentPage defines model for AiDocumentPage.
+type AiDocumentPage struct {
+	Items []AiDocument `json:"items"`
+
+	// NextCursor Absent on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// AiDocumentState - `waiting`: the present text is not read yet.
+// - `ready`: the agent uses the present text.
+//
+// More states are added over time.
+type AiDocumentState string
+
+// AiDocumentUpdate defines model for AiDocumentUpdate.
+type AiDocumentUpdate struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience *AiAudience `json:"audience,omitempty"`
+
+	// Body Markdown.
+	Body *string `json:"body,omitempty"`
+
+	// Locale A BCP 47 language tag.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Title  *string      `json:"title,omitempty"`
+}
+
+// AiInbox defines model for AiInbox.
+type AiInbox struct {
+	// AskConsent Whether a customer has to agree before the agent answers.
+	AskConsent bool `json:"ask_consent"`
+
+	// HandoverText What a customer reads when the agent hands over to the team; empty for the built-in text.
+	HandoverText string `json:"handover_text"`
+
+	// HandoverTranslations `handover_text` by language tag in lower case.
+	HandoverTranslations map[string]string `json:"handover_translations"`
+	InboxId              uuid.UUID         `json:"inbox_id"`
+
+	// Instructions What the team tells the agent about how to answer.
+	Instructions string `json:"instructions"`
+
+	// Knowledge What the agent has read. An article counts in one language, the center's default or the first it
+	// is published in.
+	Knowledge AiKnowledge   `json:"knowledge"`
+	Model     AiModelChoice `json:"model"`
+
+	// Name The agent's name; `AI agent` by default.
+	Name string `json:"name"`
+
+	// OtherLanguages Whether the agent answers in languages the inbox does not offer.
+	OtherLanguages bool `json:"other_languages"`
+
+	// PrivacyUrl The page about privacy the agent's first message links; absent when there is none.
+	PrivacyUrl *string `json:"privacy_url,omitempty"`
+
+	// SetUp `false` until the agent is set up; the other fields are then the defaults.
+	SetUp bool `json:"set_up"`
+
+	// UseHelpCenter Whether the agent uses the published articles of the inbox's help center.
+	UseHelpCenter bool `json:"use_help_center"`
+}
+
+// AiInboxUpdate defines model for AiInboxUpdate.
+type AiInboxUpdate struct {
+	AskConsent *bool `json:"ask_consent,omitempty"`
+
+	// HandoverText Empty for the built-in text.
+	HandoverText *string `json:"handover_text,omitempty"`
+
+	// HandoverTranslations `handover_text` by language tag. Tags compare without case and are returned in lower case;
+	// `{}` clears them.
+	HandoverTranslations *map[string]string `json:"handover_translations,omitempty"`
+	Instructions         *string            `json:"instructions,omitempty"`
+	Model                *AiModelChoice     `json:"model,omitempty"`
+	Name                 *string            `json:"name,omitempty"`
+	OtherLanguages       *bool              `json:"other_languages,omitempty"`
+
+	// PrivacyUrl An https URL; `null` removes it.
+	PrivacyUrl nullable.Nullable[string] `json:"privacy_url,omitempty"`
+
+	// UseHelpCenter `false` makes the agent forget the articles at once; `true` reads them again.
+	UseHelpCenter *bool `json:"use_help_center,omitempty"`
+}
+
+// AiKnowledge What the agent has read. An article counts in one language, the center's default or the first it
+// is published in.
+type AiKnowledge struct {
+	Articles int32 `json:"articles"`
+
+	// CustomerPassages The passages whose text customers may be told.
+	CustomerPassages int32 `json:"customer_passages"`
+
+	// CustomerTokens The estimated size of `customer_passages` in tokens.
+	CustomerTokens int64 `json:"customer_tokens"`
+
+	// Documents All documents, also those that are still waiting to be read.
+	Documents int32 `json:"documents"`
+	Passages  int32 `json:"passages"`
+}
+
 // AiModel defines model for AiModel.
 type AiModel struct {
 	Choice AiModelChoice `json:"choice"`
@@ -9877,6 +10105,35 @@ type AiModelPrices struct {
 	CacheWrite float64 `json:"cache_write"`
 	Input      float64 `json:"input"`
 	Output     float64 `json:"output"`
+}
+
+// AiPassage A part of a help article or a document; it has either `article_id` or `document_id`.
+type AiPassage struct {
+	ArticleId *uuid.UUID `json:"article_id,omitempty"`
+
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience   AiAudience `json:"audience"`
+	DocumentId *uuid.UUID `json:"document_id,omitempty"`
+
+	// Headings The headings of the sections in this passage, each with the one it stands under before it (`Billing › Refunds`).
+	Headings []string `json:"headings"`
+
+	// Locale A BCP 47 language tag.
+	//
+	// Examples: en, tr
+	Locale LanguageTag `json:"locale"`
+
+	// Text Markdown.
+	Text string `json:"text"`
+
+	// Title The article's or document's title.
+	Title string `json:"title"`
+}
+
+// AiPassages defines model for AiPassages.
+type AiPassages struct {
+	Items []AiPassage `json:"items"`
 }
 
 // AiProvider defines model for AiProvider.
@@ -11190,6 +11447,7 @@ type AnalyticsRangeProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -12296,6 +12554,9 @@ type Attributes map[string]interface{}
 //   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 //     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 //     `to`, in US dollars a month. The target is the workspace.
+//   - `ai.settings_changed`: `fields` among the settings of `PATCH /v1/inboxes/{inboxId}/ai`, never
+//     their texts. `ai.document_added`, `ai.document_deleted`: `document_id`, `title`, `audience`.
+//     `ai.document_audience_changed`: `document_id`, `title`, `from`, `to`. The target is the inbox.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -12472,6 +12733,9 @@ type AuditEntry struct {
 	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 	//   `to`, in US dollars a month. The target is the workspace.
+	// - `ai.settings_changed`: `fields` among the settings of `PATCH /v1/inboxes/{inboxId}/ai`, never
+	//   their texts. `ai.document_added`, `ai.document_deleted`: `document_id`, `title`, `audience`.
+	//   `ai.document_audience_changed`: `document_id`, `title`, `from`, `to`. The target is the inbox.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -13622,6 +13886,7 @@ type BroadcastProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -14522,6 +14787,7 @@ type ChangelogConflictProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -19616,6 +19882,7 @@ type EmailDesignProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -20046,6 +20313,7 @@ type EmailImageProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -21483,6 +21751,7 @@ type HelpConflictProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -22185,6 +22454,7 @@ type HomeWaitingConversation struct {
 // `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 // `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 // `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 type HostedLimit string
 
 // IdeaRef The idea a feedback conversation is linked to.
@@ -22772,8 +23042,8 @@ type InboxUpdate struct {
 	// Purpose `mail` to `support` is always allowed. `support` to `mail` answers `409
 	// purpose_mismatch`, naming what blocks it, while the inbox has a `chat`, `app` or `api`
 	// channel, an untrashed conversation whose `channel_kind` is not `email` (moved in, or
-	// left by a deleted channel), a help center, status page, roadmap board or What's new, or
-	// is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
+	// left by a deleted channel), a help center, status page, roadmap board, What's new or a
+	// document of its AI agent, or is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
 	// off` in the same request), or while mail inboxes belong to it (`product_inbox_id`). A
 	// mail inbox that becomes `support` leaves its product. Teams granted the inbox do not block it. Conversations of
 	// the inbox lose their running SLA targets at once. Audited as `inbox.purpose_changed`.
@@ -25244,6 +25514,7 @@ type MigrationFileProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -26620,6 +26891,7 @@ type Problem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -30987,6 +31259,9 @@ type WorkspaceUpdate struct {
 // ActivityId defines model for ActivityId.
 type ActivityId = uuid.UUID
 
+// AiDocumentId defines model for AiDocumentId.
+type AiDocumentId = uuid.UUID
+
 // AnalyticsAnnotationId defines model for AnalyticsAnnotationId.
 type AnalyticsAnnotationId = uuid.UUID
 
@@ -31558,6 +31833,24 @@ type SetAiConnectionParams struct {
 
 // TestAiConnectionParams defines parameters for TestAiConnection.
 type TestAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteAiDocumentParams defines parameters for DeleteAiDocument.
+type DeleteAiDocumentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetAiDocumentParams defines parameters for GetAiDocument.
+type GetAiDocumentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateAiDocumentParams defines parameters for UpdateAiDocument.
+type UpdateAiDocumentParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -34397,6 +34690,53 @@ type UpdateInboxParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetInboxAiParams defines parameters for GetInboxAi.
+type GetInboxAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateInboxAiParams defines parameters for UpdateInboxAi.
+type UpdateInboxAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListAiDocumentsParams defines parameters for ListAiDocuments.
+type ListAiDocumentsParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateAiDocumentParams defines parameters for CreateAiDocument.
+type CreateAiDocumentParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SearchAiKnowledgeParams defines parameters for SearchAiKnowledge.
+type SearchAiKnowledgeParams struct {
+	Q string `form:"q" json:"q"`
+
+	// Locale The language of `q`; the help center's default language when absent, the inbox's without a center.
+	Locale *LanguageTag `form:"locale,omitempty" json:"locale,omitempty"`
+
+	// Limit 1 to 20; 10 by default.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListChannelsParams defines parameters for ListChannels.
 type ListChannelsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -37037,6 +37377,9 @@ type UpdateAiJSONRequestBody = AiUpdate
 // SetAiConnectionJSONRequestBody defines body for SetAiConnection for application/json ContentType.
 type SetAiConnectionJSONRequestBody = AiConnectionInput
 
+// UpdateAiDocumentJSONRequestBody defines body for UpdateAiDocument for application/json ContentType.
+type UpdateAiDocumentJSONRequestBody = AiDocumentUpdate
+
 // CreateAnalyticsPropertyJSONRequestBody defines body for CreateAnalyticsProperty for application/json ContentType.
 type CreateAnalyticsPropertyJSONRequestBody = AnalyticsPropertyCreate
 
@@ -37405,6 +37748,12 @@ type CreateInboxJSONRequestBody = InboxCreate
 
 // UpdateInboxJSONRequestBody defines body for UpdateInbox for application/json ContentType.
 type UpdateInboxJSONRequestBody = InboxUpdate
+
+// UpdateInboxAiJSONRequestBody defines body for UpdateInboxAi for application/json ContentType.
+type UpdateInboxAiJSONRequestBody = AiInboxUpdate
+
+// CreateAiDocumentJSONRequestBody defines body for CreateAiDocument for application/json ContentType.
+type CreateAiDocumentJSONRequestBody = AiDocumentCreate
 
 // CreateChannelJSONRequestBody defines body for CreateChannel for application/json ContentType.
 type CreateChannelJSONRequestBody = ChannelCreate
@@ -42268,6 +42617,15 @@ type ServerInterface interface {
 	// TestAiConnection Test the connected key
 	// (POST /v1/ai/connection/test)
 	TestAiConnection(w http.ResponseWriter, r *http.Request, params TestAiConnectionParams)
+	// DeleteAiDocument Delete an AI document
+	// (DELETE /v1/ai/documents/{documentId})
+	DeleteAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params DeleteAiDocumentParams)
+	// GetAiDocument Get an AI document
+	// (GET /v1/ai/documents/{documentId})
+	GetAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params GetAiDocumentParams)
+	// UpdateAiDocument Change an AI document
+	// (PATCH /v1/ai/documents/{documentId})
+	UpdateAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params UpdateAiDocumentParams)
 	// ListAnalyticsProperties List analytics properties
 	// (GET /v1/analytics/properties)
 	ListAnalyticsProperties(w http.ResponseWriter, r *http.Request, params ListAnalyticsPropertiesParams)
@@ -43183,6 +43541,21 @@ type ServerInterface interface {
 	// UpdateInbox Update an inbox
 	// (PATCH /v1/inboxes/{inboxId})
 	UpdateInbox(w http.ResponseWriter, r *http.Request, inboxId InboxId, params UpdateInboxParams)
+	// GetInboxAi An inbox's AI agent
+	// (GET /v1/inboxes/{inboxId}/ai)
+	GetInboxAi(w http.ResponseWriter, r *http.Request, inboxId InboxId, params GetInboxAiParams)
+	// UpdateInboxAi Set up or change an inbox's AI agent
+	// (PATCH /v1/inboxes/{inboxId}/ai)
+	UpdateInboxAi(w http.ResponseWriter, r *http.Request, inboxId InboxId, params UpdateInboxAiParams)
+	// ListAiDocuments List an inbox's AI documents
+	// (GET /v1/inboxes/{inboxId}/ai/documents)
+	ListAiDocuments(w http.ResponseWriter, r *http.Request, inboxId InboxId, params ListAiDocumentsParams)
+	// CreateAiDocument Add a text for the AI agent
+	// (POST /v1/inboxes/{inboxId}/ai/documents)
+	CreateAiDocument(w http.ResponseWriter, r *http.Request, inboxId InboxId, params CreateAiDocumentParams)
+	// SearchAiKnowledge Search what an inbox's AI agent knows
+	// (GET /v1/inboxes/{inboxId}/ai/search)
+	SearchAiKnowledge(w http.ResponseWriter, r *http.Request, inboxId InboxId, params SearchAiKnowledgeParams)
 	// ListChannels List an inbox's channels
 	// (GET /v1/inboxes/{inboxId}/channels)
 	ListChannels(w http.ResponseWriter, r *http.Request, inboxId InboxId, params ListChannelsParams)
@@ -46333,6 +46706,156 @@ func (siw *ServerInterfaceWrapper) TestAiConnection(w http.ResponseWriter, r *ht
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.TestAiConnection(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteAiDocument operation middleware
+func (siw *ServerInterfaceWrapper) DeleteAiDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteAiDocumentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteAiDocument(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAiDocument operation middleware
+func (siw *ServerInterfaceWrapper) GetAiDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetAiDocumentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAiDocument(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateAiDocument operation middleware
+func (siw *ServerInterfaceWrapper) UpdateAiDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateAiDocumentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateAiDocument(w, r, documentId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -66147,6 +66670,340 @@ func (siw *ServerInterfaceWrapper) UpdateInbox(w http.ResponseWriter, r *http.Re
 	handler.ServeHTTP(w, r)
 }
 
+// GetInboxAi operation middleware
+func (siw *ServerInterfaceWrapper) GetInboxAi(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inboxId" -------------
+	var inboxId InboxId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inboxId", r.PathValue("inboxId"), &inboxId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inboxId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetInboxAiParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetInboxAi(w, r, inboxId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateInboxAi operation middleware
+func (siw *ServerInterfaceWrapper) UpdateInboxAi(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inboxId" -------------
+	var inboxId InboxId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inboxId", r.PathValue("inboxId"), &inboxId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inboxId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateInboxAiParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateInboxAi(w, r, inboxId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListAiDocuments operation middleware
+func (siw *ServerInterfaceWrapper) ListAiDocuments(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inboxId" -------------
+	var inboxId InboxId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inboxId", r.PathValue("inboxId"), &inboxId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inboxId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListAiDocumentsParams
+
+	// ------------- Optional query parameter "cursor" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cursor", r.URL.Query(), &params.Cursor, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cursor"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cursor", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListAiDocuments(w, r, inboxId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateAiDocument operation middleware
+func (siw *ServerInterfaceWrapper) CreateAiDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inboxId" -------------
+	var inboxId InboxId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inboxId", r.PathValue("inboxId"), &inboxId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inboxId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateAiDocumentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateAiDocument(w, r, inboxId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SearchAiKnowledge operation middleware
+func (siw *ServerInterfaceWrapper) SearchAiKnowledge(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inboxId" -------------
+	var inboxId InboxId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inboxId", r.PathValue("inboxId"), &inboxId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inboxId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SearchAiKnowledgeParams
+
+	// ------------- Required query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "locale" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "locale", r.URL.Query(), &params.Locale, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "locale"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "locale", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SearchAiKnowledge(w, r, inboxId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListChannels operation middleware
 func (siw *ServerInterfaceWrapper) ListChannels(w http.ResponseWriter, r *http.Request) {
 
@@ -81352,6 +82209,14 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/ai/connection", wrapper.DeleteAiConnection)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/ai/connection", wrapper.SetAiConnection)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/connection/test", wrapper.TestAiConnection)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai", wrapper.GetInboxAi)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai", wrapper.UpdateInboxAi)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai/documents", wrapper.ListAiDocuments)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai/documents", wrapper.CreateAiDocument)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai/search", wrapper.SearchAiKnowledge)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.DeleteAiDocument)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.GetAiDocument)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.UpdateAiDocument)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/slack", wrapper.DisconnectSlack)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/slack", wrapper.GetSlack)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/slack", wrapper.UpdateSlack)
@@ -90783,6 +91648,216 @@ func (response TestAiConnection502ApplicationProblemPlusJSONResponse) VisitTestA
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(502)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiDocumentRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     DeleteAiDocumentParams
+}
+
+type DeleteAiDocumentResponseObject interface {
+	VisitDeleteAiDocumentResponse(w http.ResponseWriter) error
+}
+
+type DeleteAiDocument204Response struct {
+}
+
+func (response DeleteAiDocument204Response) VisitDeleteAiDocumentResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteAiDocument401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteAiDocument401ApplicationProblemPlusJSONResponse) VisitDeleteAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiDocument403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteAiDocument403ApplicationProblemPlusJSONResponse) VisitDeleteAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiDocument404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteAiDocument404ApplicationProblemPlusJSONResponse) VisitDeleteAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiDocumentRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     GetAiDocumentParams
+}
+
+type GetAiDocumentResponseObject interface {
+	VisitGetAiDocumentResponse(w http.ResponseWriter) error
+}
+
+type GetAiDocument200JSONResponse AiDocument
+
+func (response GetAiDocument200JSONResponse) VisitGetAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiDocument401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetAiDocument401ApplicationProblemPlusJSONResponse) VisitGetAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiDocument403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAiDocument403ApplicationProblemPlusJSONResponse) VisitGetAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiDocument404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAiDocument404ApplicationProblemPlusJSONResponse) VisitGetAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAiDocumentRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     UpdateAiDocumentParams
+	Body       *UpdateAiDocumentJSONRequestBody
+}
+
+type UpdateAiDocumentResponseObject interface {
+	VisitUpdateAiDocumentResponse(w http.ResponseWriter) error
+}
+
+type UpdateAiDocument200JSONResponse AiDocument
+
+func (response UpdateAiDocument200JSONResponse) VisitUpdateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAiDocument400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateAiDocument400ApplicationProblemPlusJSONResponse) VisitUpdateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAiDocument401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAiDocument401ApplicationProblemPlusJSONResponse) VisitUpdateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAiDocument403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAiDocument403ApplicationProblemPlusJSONResponse) VisitUpdateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAiDocument404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAiDocument404ApplicationProblemPlusJSONResponse) VisitUpdateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -115804,6 +116879,497 @@ func (response UpdateInbox409ApplicationProblemPlusJSONResponse) VisitUpdateInbo
 	return err
 }
 
+type GetInboxAiRequestObject struct {
+	InboxId InboxId `json:"inboxId"`
+	Params  GetInboxAiParams
+}
+
+type GetInboxAiResponseObject interface {
+	VisitGetInboxAiResponse(w http.ResponseWriter) error
+}
+
+type GetInboxAi200JSONResponse AiInbox
+
+func (response GetInboxAi200JSONResponse) VisitGetInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInboxAi401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetInboxAi401ApplicationProblemPlusJSONResponse) VisitGetInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInboxAi403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetInboxAi403ApplicationProblemPlusJSONResponse) VisitGetInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInboxAi404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetInboxAi404ApplicationProblemPlusJSONResponse) VisitGetInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInboxAi409ApplicationProblemPlusJSONResponse Problem
+
+func (response GetInboxAi409ApplicationProblemPlusJSONResponse) VisitGetInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInboxAiRequestObject struct {
+	InboxId InboxId `json:"inboxId"`
+	Params  UpdateInboxAiParams
+	Body    *UpdateInboxAiJSONRequestBody
+}
+
+type UpdateInboxAiResponseObject interface {
+	VisitUpdateInboxAiResponse(w http.ResponseWriter) error
+}
+
+type UpdateInboxAi200JSONResponse AiInbox
+
+func (response UpdateInboxAi200JSONResponse) VisitUpdateInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInboxAi400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateInboxAi400ApplicationProblemPlusJSONResponse) VisitUpdateInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInboxAi401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateInboxAi401ApplicationProblemPlusJSONResponse) VisitUpdateInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInboxAi403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateInboxAi403ApplicationProblemPlusJSONResponse) VisitUpdateInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInboxAi404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateInboxAi404ApplicationProblemPlusJSONResponse) VisitUpdateInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInboxAi409ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateInboxAi409ApplicationProblemPlusJSONResponse) VisitUpdateInboxAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAiDocumentsRequestObject struct {
+	InboxId InboxId `json:"inboxId"`
+	Params  ListAiDocumentsParams
+}
+
+type ListAiDocumentsResponseObject interface {
+	VisitListAiDocumentsResponse(w http.ResponseWriter) error
+}
+
+type ListAiDocuments200JSONResponse AiDocumentPage
+
+func (response ListAiDocuments200JSONResponse) VisitListAiDocumentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAiDocuments400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListAiDocuments400ApplicationProblemPlusJSONResponse) VisitListAiDocumentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAiDocuments401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListAiDocuments401ApplicationProblemPlusJSONResponse) VisitListAiDocumentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAiDocuments403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListAiDocuments403ApplicationProblemPlusJSONResponse) VisitListAiDocumentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAiDocuments404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListAiDocuments404ApplicationProblemPlusJSONResponse) VisitListAiDocumentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAiDocuments409ApplicationProblemPlusJSONResponse Problem
+
+func (response ListAiDocuments409ApplicationProblemPlusJSONResponse) VisitListAiDocumentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAiDocumentRequestObject struct {
+	InboxId InboxId `json:"inboxId"`
+	Params  CreateAiDocumentParams
+	Body    *CreateAiDocumentJSONRequestBody
+}
+
+type CreateAiDocumentResponseObject interface {
+	VisitCreateAiDocumentResponse(w http.ResponseWriter) error
+}
+
+type CreateAiDocument201JSONResponse AiDocument
+
+func (response CreateAiDocument201JSONResponse) VisitCreateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAiDocument400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateAiDocument400ApplicationProblemPlusJSONResponse) VisitCreateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAiDocument401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateAiDocument401ApplicationProblemPlusJSONResponse) VisitCreateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAiDocument403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateAiDocument403ApplicationProblemPlusJSONResponse) VisitCreateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAiDocument404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateAiDocument404ApplicationProblemPlusJSONResponse) VisitCreateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAiDocument409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateAiDocument409ApplicationProblemPlusJSONResponse) VisitCreateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAiDocument422ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateAiDocument422ApplicationProblemPlusJSONResponse) VisitCreateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchAiKnowledgeRequestObject struct {
+	InboxId InboxId `json:"inboxId"`
+	Params  SearchAiKnowledgeParams
+}
+
+type SearchAiKnowledgeResponseObject interface {
+	VisitSearchAiKnowledgeResponse(w http.ResponseWriter) error
+}
+
+type SearchAiKnowledge200JSONResponse AiPassages
+
+func (response SearchAiKnowledge200JSONResponse) VisitSearchAiKnowledgeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchAiKnowledge400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SearchAiKnowledge400ApplicationProblemPlusJSONResponse) VisitSearchAiKnowledgeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchAiKnowledge401ApplicationProblemPlusJSONResponse Problem
+
+func (response SearchAiKnowledge401ApplicationProblemPlusJSONResponse) VisitSearchAiKnowledgeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchAiKnowledge403ApplicationProblemPlusJSONResponse Problem
+
+func (response SearchAiKnowledge403ApplicationProblemPlusJSONResponse) VisitSearchAiKnowledgeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchAiKnowledge404ApplicationProblemPlusJSONResponse Problem
+
+func (response SearchAiKnowledge404ApplicationProblemPlusJSONResponse) VisitSearchAiKnowledgeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchAiKnowledge409ApplicationProblemPlusJSONResponse Problem
+
+func (response SearchAiKnowledge409ApplicationProblemPlusJSONResponse) VisitSearchAiKnowledgeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchAiKnowledge503ApplicationProblemPlusJSONResponse Problem
+
+func (response SearchAiKnowledge503ApplicationProblemPlusJSONResponse) VisitSearchAiKnowledgeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListChannelsRequestObject struct {
 	InboxId InboxId `json:"inboxId"`
 	Params  ListChannelsParams
@@ -135997,6 +137563,15 @@ type StrictServerInterface interface {
 	// TestAiConnection Test the connected key
 	// (POST /v1/ai/connection/test)
 	TestAiConnection(ctx context.Context, request TestAiConnectionRequestObject) (TestAiConnectionResponseObject, error)
+	// DeleteAiDocument Delete an AI document
+	// (DELETE /v1/ai/documents/{documentId})
+	DeleteAiDocument(ctx context.Context, request DeleteAiDocumentRequestObject) (DeleteAiDocumentResponseObject, error)
+	// GetAiDocument Get an AI document
+	// (GET /v1/ai/documents/{documentId})
+	GetAiDocument(ctx context.Context, request GetAiDocumentRequestObject) (GetAiDocumentResponseObject, error)
+	// UpdateAiDocument Change an AI document
+	// (PATCH /v1/ai/documents/{documentId})
+	UpdateAiDocument(ctx context.Context, request UpdateAiDocumentRequestObject) (UpdateAiDocumentResponseObject, error)
 	// ListAnalyticsProperties List analytics properties
 	// (GET /v1/analytics/properties)
 	ListAnalyticsProperties(ctx context.Context, request ListAnalyticsPropertiesRequestObject) (ListAnalyticsPropertiesResponseObject, error)
@@ -136912,6 +138487,21 @@ type StrictServerInterface interface {
 	// UpdateInbox Update an inbox
 	// (PATCH /v1/inboxes/{inboxId})
 	UpdateInbox(ctx context.Context, request UpdateInboxRequestObject) (UpdateInboxResponseObject, error)
+	// GetInboxAi An inbox's AI agent
+	// (GET /v1/inboxes/{inboxId}/ai)
+	GetInboxAi(ctx context.Context, request GetInboxAiRequestObject) (GetInboxAiResponseObject, error)
+	// UpdateInboxAi Set up or change an inbox's AI agent
+	// (PATCH /v1/inboxes/{inboxId}/ai)
+	UpdateInboxAi(ctx context.Context, request UpdateInboxAiRequestObject) (UpdateInboxAiResponseObject, error)
+	// ListAiDocuments List an inbox's AI documents
+	// (GET /v1/inboxes/{inboxId}/ai/documents)
+	ListAiDocuments(ctx context.Context, request ListAiDocumentsRequestObject) (ListAiDocumentsResponseObject, error)
+	// CreateAiDocument Add a text for the AI agent
+	// (POST /v1/inboxes/{inboxId}/ai/documents)
+	CreateAiDocument(ctx context.Context, request CreateAiDocumentRequestObject) (CreateAiDocumentResponseObject, error)
+	// SearchAiKnowledge Search what an inbox's AI agent knows
+	// (GET /v1/inboxes/{inboxId}/ai/search)
+	SearchAiKnowledge(ctx context.Context, request SearchAiKnowledgeRequestObject) (SearchAiKnowledgeResponseObject, error)
 	// ListChannels List an inbox's channels
 	// (GET /v1/inboxes/{inboxId}/channels)
 	ListChannels(ctx context.Context, request ListChannelsRequestObject) (ListChannelsResponseObject, error)
@@ -139711,6 +141301,94 @@ func (sh *strictHandler) TestAiConnection(w http.ResponseWriter, r *http.Request
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(TestAiConnectionResponseObject); ok {
 		if err := validResponse.VisitTestAiConnectionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteAiDocument operation middleware
+func (sh *strictHandler) DeleteAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params DeleteAiDocumentParams) {
+	var request DeleteAiDocumentRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteAiDocument(ctx, request.(DeleteAiDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteAiDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteAiDocumentResponseObject); ok {
+		if err := validResponse.VisitDeleteAiDocumentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAiDocument operation middleware
+func (sh *strictHandler) GetAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params GetAiDocumentParams) {
+	var request GetAiDocumentRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetAiDocument(ctx, request.(GetAiDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAiDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAiDocumentResponseObject); ok {
+		if err := validResponse.VisitGetAiDocumentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateAiDocument operation middleware
+func (sh *strictHandler) UpdateAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params UpdateAiDocumentParams) {
+	var request UpdateAiDocumentRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	var body UpdateAiDocumentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateAiDocument(ctx, request.(UpdateAiDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateAiDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateAiDocumentResponseObject); ok {
+		if err := validResponse.VisitUpdateAiDocumentResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -148827,6 +150505,155 @@ func (sh *strictHandler) UpdateInbox(w http.ResponseWriter, r *http.Request, inb
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateInboxResponseObject); ok {
 		if err := validResponse.VisitUpdateInboxResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetInboxAi operation middleware
+func (sh *strictHandler) GetInboxAi(w http.ResponseWriter, r *http.Request, inboxId InboxId, params GetInboxAiParams) {
+	var request GetInboxAiRequestObject
+
+	request.InboxId = inboxId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetInboxAi(ctx, request.(GetInboxAiRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetInboxAi")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetInboxAiResponseObject); ok {
+		if err := validResponse.VisitGetInboxAiResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateInboxAi operation middleware
+func (sh *strictHandler) UpdateInboxAi(w http.ResponseWriter, r *http.Request, inboxId InboxId, params UpdateInboxAiParams) {
+	var request UpdateInboxAiRequestObject
+
+	request.InboxId = inboxId
+	request.Params = params
+
+	var body UpdateInboxAiJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateInboxAi(ctx, request.(UpdateInboxAiRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateInboxAi")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateInboxAiResponseObject); ok {
+		if err := validResponse.VisitUpdateInboxAiResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListAiDocuments operation middleware
+func (sh *strictHandler) ListAiDocuments(w http.ResponseWriter, r *http.Request, inboxId InboxId, params ListAiDocumentsParams) {
+	var request ListAiDocumentsRequestObject
+
+	request.InboxId = inboxId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListAiDocuments(ctx, request.(ListAiDocumentsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListAiDocuments")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListAiDocumentsResponseObject); ok {
+		if err := validResponse.VisitListAiDocumentsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateAiDocument operation middleware
+func (sh *strictHandler) CreateAiDocument(w http.ResponseWriter, r *http.Request, inboxId InboxId, params CreateAiDocumentParams) {
+	var request CreateAiDocumentRequestObject
+
+	request.InboxId = inboxId
+	request.Params = params
+
+	var body CreateAiDocumentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateAiDocument(ctx, request.(CreateAiDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateAiDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateAiDocumentResponseObject); ok {
+		if err := validResponse.VisitCreateAiDocumentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SearchAiKnowledge operation middleware
+func (sh *strictHandler) SearchAiKnowledge(w http.ResponseWriter, r *http.Request, inboxId InboxId, params SearchAiKnowledgeParams) {
+	var request SearchAiKnowledgeRequestObject
+
+	request.InboxId = inboxId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SearchAiKnowledge(ctx, request.(SearchAiKnowledgeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SearchAiKnowledge")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SearchAiKnowledgeResponseObject); ok {
+		if err := validResponse.VisitSearchAiKnowledgeResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

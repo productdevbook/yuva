@@ -44,6 +44,71 @@ type AiConnection struct {
 	UpdatedAt           time.Time
 }
 
+type AiContext struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Audience    string
+	Kind        string
+	Body        string
+	Hash        string
+	Tokens      int32
+	Provider    string
+	RefIds      []uuid.UUID
+	BuiltAt     time.Time
+}
+
+type AiDocument struct {
+	ID                uuid.UUID
+	WorkspaceID       uuid.UUID
+	InboxID           uuid.UUID
+	Title             string
+	Locale            string
+	Kind              string
+	Audience          string
+	Body              string
+	State             string
+	CreatedByMemberID *uuid.UUID
+	CreatedAt         time.Time
+	UpdatedAt         time.Time
+}
+
+type AiInbox struct {
+	WorkspaceID          uuid.UUID
+	InboxID              uuid.UUID
+	Name                 string
+	Instructions         string
+	Model                string
+	HandoverText         string
+	HandoverTranslations []byte
+	PrivacyUrl           *string
+	AskConsent           bool
+	OtherLanguages       bool
+	UseHelpCenter        bool
+	TitleIds             []uuid.UUID
+	TitlesPickedAt       *time.Time
+	CreatedAt            time.Time
+	UpdatedAt            time.Time
+}
+
+type AiPassage struct {
+	ID           uuid.UUID
+	WorkspaceID  uuid.UUID
+	InboxID      uuid.UUID
+	ArticleID    *uuid.UUID
+	DocumentID   *uuid.UUID
+	Locale       string
+	Position     int32
+	Audience     string
+	Title        string
+	Heading      string
+	Keywords     string
+	Body         string
+	Hash         string
+	Tokens       int32
+	SearchConfig string
+	Search       interface{}
+}
+
 type AiUsageDaily struct {
 	WorkspaceID      uuid.UUID
 	Day              time.Time

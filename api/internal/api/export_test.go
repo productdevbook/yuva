@@ -274,6 +274,42 @@ func (s *Server) InAISlot(ctx context.Context, ws uuid.UUID, purpose string, wor
 	return s.inAISlot(ctx, ws, aiPurpose(purpose), work)
 }
 
+type AIPassage struct {
+	Headings []string
+	Body     string
+	Tokens   int64
+}
+
+func CutPassages(md string) []AIPassage {
+	var out []AIPassage
+	for _, c := range cutPassages(md) {
+		out = append(out, AIPassage{Headings: c.headings, Body: c.body, Tokens: aiTokens(c.body)})
+	}
+	return out
+}
+
+type AIFound struct {
+	ID, Locale, Audience, Title, Body string
+}
+
+// FindAIPassages searches as an answer does: each concept with its forms in locale.
+func (s *Server) FindAIPassages(ctx context.Context, ws, inbox uuid.UUID, teamToo bool, locale string, concepts ...[]string) ([]AIFound, error) {
+	rows, err := aiPassages(ctx, s.st.Queries, aiReach{workspaceID: ws, inboxID: inbox, teamToo: teamToo}, aiSearch{concepts: concepts, locale: locale, limit: 20, bodies: true})
+	var out []AIFound
+	for _, r := range rows {
+		out = append(out, AIFound{ID: r.ID.String(), Locale: r.Locale, Audience: r.Audience, Title: r.Title, Body: r.Body})
+	}
+	return out, err
+}
+
+func (s *Server) AIContext(ctx context.Context, ws, inbox uuid.UUID, teamToo bool, kind string) (store.AiContext, error) {
+	conn, err := s.st.GetAiConnection(ctx, ws)
+	if err != nil {
+		return store.AiContext{}, err
+	}
+	return s.aiContext(ctx, conn, aiReach{workspaceID: ws, inboxID: inbox, teamToo: teamToo}, kind)
+}
+
 func PublicLanguage(tag string) (string, bool) { return publicLanguage(tag) }
 
 func PublicDirection(tag string) string { return publicDirection(tag) }

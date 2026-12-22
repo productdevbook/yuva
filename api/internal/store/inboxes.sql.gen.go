@@ -310,6 +310,7 @@ SELECT
     EXISTS (SELECT 1 FROM status_pages sp WHERE sp.workspace_id = $1 AND sp.inbox_id = $2)::bool AS status_page,
     EXISTS (SELECT 1 FROM roadmap_boards rb WHERE rb.workspace_id = $1 AND rb.inbox_id = $2)::bool AS roadmap_board,
     EXISTS (SELECT 1 FROM changelogs cl WHERE cl.workspace_id = $1 AND cl.inbox_id = $2)::bool AS whats_new,
+    EXISTS (SELECT 1 FROM ai_documents d WHERE d.workspace_id = $1 AND d.inbox_id = $2)::bool AS ai_document,
     EXISTS (SELECT 1 FROM sla_policies p WHERE p.workspace_id = $1 AND $2::uuid = ANY (p.inbox_ids))::bool AS sla_policy,
     EXISTS (SELECT 1 FROM inboxes m WHERE m.workspace_id = $1 AND m.product_inbox_id = $2)::bool AS product_mail
 `
@@ -326,6 +327,7 @@ type InboxSupportLinksRow struct {
 	StatusPage        bool
 	RoadmapBoard      bool
 	WhatsNew          bool
+	AiDocument        bool
 	SlaPolicy         bool
 	ProductMail       bool
 }
@@ -340,6 +342,7 @@ func (q *Queries) InboxSupportLinks(ctx context.Context, arg InboxSupportLinksPa
 		&i.StatusPage,
 		&i.RoadmapBoard,
 		&i.WhatsNew,
+		&i.AiDocument,
 		&i.SlaPolicy,
 		&i.ProductMail,
 	)
