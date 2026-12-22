@@ -10313,6 +10313,10 @@ msgstr "У Help Scout нет разрешения только на чтение
 msgid "Helpful"
 msgstr "Полезно"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "Здесь клиенты сначала должны дать согласие, а по электронной почте этого сделать нельзя. Поэтому агент не отвечает на письма и не пишет для них черновики."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "Здравствуйте! Спросите нас о чём угодно."
@@ -15689,6 +15693,10 @@ msgstr "По одному в строке, все разные, не больш�
 #: src/features/settings/products/Attachments.tsx
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "По одному в строке, например application/pdf или image/*. Оставьте пустым, чтобы использовались настройки сервера."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "Один человек получает не больше одного автоматического письма в час, и в каждом письме сказано, что его написал ИИ."
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
@@ -22691,6 +22699,10 @@ msgstr "Адрес, на который пишут ваши клиенты. Ди
 msgid "The addresses {first} can choose in the From field."
 msgstr "Адреса, которые {first} может выбрать в поле «От»."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "Агент отвечает на письмо сам, только если отправитель подтверждён и письмо отправлено только на этот адрес. Всё остальное становится черновиком."
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Агент отвечает клиентам только по тому, что отмечено здесь как «{told}»."
@@ -27562,6 +27574,10 @@ msgstr "Где сейчас ваша почта."
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "Какие папки и насколько далеко в прошлое."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "На какие письма он отвечает"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

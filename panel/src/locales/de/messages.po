@@ -10313,6 +10313,10 @@ msgstr "Help Scout hat keine reine Leseberechtigung, die App könnte also Daten 
 msgid "Helpful"
 msgstr "Hilfreich"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "Hier müssen Kunden zuerst zustimmen, und per E-Mail kann das niemand. Deshalb beantwortet der Agent keine E-Mails und schreibt auch keine Entwürfe dafür."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "Hallo! Fragen Sie uns alles."
@@ -15689,6 +15693,10 @@ msgstr "Eine Option pro Zeile, alle verschieden, höchstens 100."
 #: src/features/settings/products/Attachments.tsx
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "Einer pro Zeile, z. B. application/pdf oder image/*. Leer lassen, um dem Server zu folgen."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "Eine Person bekommt höchstens eine automatische E-Mail pro Stunde, und in jeder steht, dass eine KI sie geschrieben hat."
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
@@ -22691,6 +22699,10 @@ msgstr "Die Adresse, an die Ihre Kunden schreiben. Unterhaltungen gehen in das P
 msgid "The addresses {first} can choose in the From field."
 msgstr "Die Adressen, die {first} im Von-Feld wählen kann."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "Der Agent beantwortet eine E-Mail nur dann selbst, wenn der Absender nachgewiesen ist und die E-Mail allein an diese Adresse ging. Alles andere wird ein Entwurf."
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Der Agent antwortet Kunden nur aus dem, was hier als „{told}“ aufgeführt ist."
@@ -27562,6 +27574,10 @@ msgstr "Wo Ihre E-Mail jetzt liegt."
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "Welche Ordner und wie weit zurück."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "Welche E-Mails er beantwortet"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

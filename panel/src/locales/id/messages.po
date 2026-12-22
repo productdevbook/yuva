@@ -10313,6 +10313,10 @@ msgstr "Help Scout tidak punya izin hanya-baca, jadi aplikasi bisa mengubah data
 msgid "Helpful"
 msgstr "Membantu"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "Di sini pelanggan harus setuju lebih dulu, dan tidak ada yang bisa melakukannya lewat email. Karena itu agen tidak menjawab email dan tidak menulis draf untuknya."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "Hai! Tanyakan apa saja kepada kami."
@@ -15689,6 +15693,10 @@ msgstr "Satu per baris, semuanya berbeda, maksimal 100."
 #: src/features/settings/products/Attachments.tsx
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "Satu per baris, misalnya application/pdf atau image/*. Kosongkan untuk mengikuti server."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "Satu orang menerima paling banyak satu email otomatis per jam, dan setiap email menyebutkan bahwa AI yang menulisnya."
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
@@ -22691,6 +22699,10 @@ msgstr "Alamat tempat pelanggan Anda menulis. Percakapan masuk ke kotak masuk ya
 msgid "The addresses {first} can choose in the From field."
 msgstr "Alamat yang dapat dipilih {first} di kolom Dari."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "Agen menjawab email sendiri hanya jika pengirimnya terbukti dan email itu ditujukan ke alamat ini saja. Selain itu, semuanya menjadi draf."
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agen menjawab pelanggan hanya dari yang tercantum di sini sebagai “{told}”."
@@ -27562,6 +27574,10 @@ msgstr "Di mana e-mail Anda sekarang."
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "Folder mana, dan sejauh apa ke belakang."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "Email yang dijawabnya"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

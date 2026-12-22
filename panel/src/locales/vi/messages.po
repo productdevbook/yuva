@@ -10313,6 +10313,10 @@ msgstr "Help Scout không có quyền chỉ đọc, nên ứng dụng có thể 
 msgid "Helpful"
 msgstr "Hữu ích"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "Ở đây khách hàng phải đồng ý trước, và không ai có thể làm điều đó qua email. Vì vậy trợ lý không trả lời email nào và cũng không viết bản nháp cho chúng."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "Xin chào! Hỏi chúng tôi bất cứ điều gì."
@@ -15689,6 +15693,10 @@ msgstr "Mỗi dòng một giá trị, không trùng nhau, tối đa 100."
 #: src/features/settings/products/Attachments.tsx
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "Mỗi dòng một loại, ví dụ application/pdf hoặc image/*. Để trống để theo máy chủ."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "Mỗi người nhận tối đa một email tự động mỗi giờ, và mỗi email đều ghi rõ do AI viết."
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
@@ -22691,6 +22699,10 @@ msgstr "Địa chỉ mà khách hàng của bạn viết đến. Các cuộc tr�
 msgid "The addresses {first} can choose in the From field."
 msgstr "Các địa chỉ {first} có thể chọn trong trường Từ."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "Trợ lý chỉ tự trả lời email khi người gửi đã được xác minh và email chỉ gửi đến địa chỉ này. Mọi email khác trở thành bản nháp."
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Trợ lý chỉ trả lời khách hàng từ những gì được ghi ở đây là “{told}”."
@@ -27562,6 +27574,10 @@ msgstr "E-mail của bạn hiện ở đâu."
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "Những thư mục nào, và lùi bao xa."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "Những email được trả lời"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

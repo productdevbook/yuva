@@ -1195,7 +1195,7 @@ customers will see, the languages it answers in for this model and the "Answer i
 result of the saved questions or "You have not tested this agent", and Turn on.
 
 As built (Y-414): Turn on saves that choice of that channel at once, in one call with the tick; other unsaved choices of the
-card stay unsaved. Both the dialog and the card send `seen`; on `409 ai_mode_changed` the modes are read again. Automatic is not offered for e-mail channels yet; the API takes it since Y-422. While a channel is automatic, the card
+card stay unsaved. Both the dialog and the card send `seen`; on `409 ai_mode_changed` the modes are read again. For an e-mail channel (Y-422) the dialog also says which mail is answered: a proven sender, to this address alone, one an hour for each person, each marked as written by an AI, all else a draft; or, where customers must agree first, that mail stays with the team. While a channel is automatic, the card
 names the languages and opens the same dialog to change them. The measured average is shown as the range is, for 1,000
 conversations of three answers, with the number of answers it rests on; a model without one keeps its range.
 
