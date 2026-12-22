@@ -3,6 +3,7 @@ package api_test
 import (
 	"context"
 	"net/http"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -90,8 +91,13 @@ func TestStatusResponseTimesOptIn(t *testing.T) {
 	if !strings.Contains(incident, "Response time during the incident") || !strings.Contains(incident, `class="band" d="M`) {
 		t.Fatalf("the incident page lacks the response times: %s", incident)
 	}
+	ids := regexp.MustCompile(`[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}`)
+	numbers := regexp.MustCompile(`\b(9999|599)\b`)
 	for _, body := range []string{string(js.raw), page, incident} {
-		for _, secret := range []string{"leaked-message", "leaked-error", "9999", "599", "app.example.com", "secret-health-path"} {
+		if n := numbers.FindString(ids.ReplaceAllString(body, "id")); n != "" {
+			t.Fatalf("a public answer shows %q", n)
+		}
+		for _, secret := range []string{"leaked-message", "leaked-error", "app.example.com", "secret-health-path"} {
 			if strings.Contains(body, secret) {
 				t.Fatalf("a public answer shows %q", secret)
 			}

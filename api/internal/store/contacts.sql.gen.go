@@ -497,6 +497,46 @@ func (q *Queries) GetContactIDByExternalID(ctx context.Context, arg GetContactID
 	return contact_id, err
 }
 
+const holdContact = `-- name: HoldContact :one
+SELECT id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
+FROM contacts WHERE workspace_id = $1 AND id = $2 FOR NO KEY UPDATE
+`
+
+type HoldContactParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+type HoldContactRow struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	Name        string
+	Attributes  []byte
+	Blocked     bool
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+	Locale      *string
+	TypedEmail  *string
+}
+
+// Keeps other writers of the contact out, but lets through a message, whose foreign key locks its author.
+func (q *Queries) HoldContact(ctx context.Context, arg HoldContactParams) (HoldContactRow, error) {
+	row := q.db.QueryRow(ctx, holdContact, arg.WorkspaceID, arg.ID)
+	var i HoldContactRow
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.Name,
+		&i.Attributes,
+		&i.Blocked,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Locale,
+		&i.TypedEmail,
+	)
+	return i, err
+}
+
 const listContactActivity = `-- name: ListContactActivity :many
 SELECT c.id, c.last_active_at, count(cv.id) AS conversations,
        count(cv.id) FILTER (WHERE cv.status = 'open') AS open_conversations,

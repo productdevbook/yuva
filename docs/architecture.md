@@ -482,7 +482,10 @@ not the product alias of #210.
   trigger therefore locks the contact and the inbox first, and a creating transaction makes or locks any other
   contact it writes to (the recipients of a new mail, the author of an imported message) before the insert:
   a row lock taken after it can deadlock with another creation. The order is contact, then inbox: a creation
-  that shares or locks the inbox itself, as feedback does for its category, locks the contact before it.
+  that shares or locks the inbox itself, as feedback does for its category, locks the contact before it, and a
+  contact is locked before an external id is added to it. The first server feedback makes the inbox's API channel
+  under an advisory lock per inbox and only shares the inbox row, which its external id already shares. Signing in
+  holds its contacts `FOR NO KEY UPDATE`: a message being sent locks its conversation, then its author by foreign key.
 - The migration plans the numbers of existing conversations in `(created_at, id)` order under a short lock on
   `conversations` that also creates the trigger, then writes them in batches of 1,000.
 - `GET /v1/conversations?number=1234`, a `q` that is exactly `#1234` and `number` of MCP
