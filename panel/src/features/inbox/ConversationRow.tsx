@@ -79,6 +79,7 @@ function Snippet({
         <Trans>typing…</Trans>
       </span>
     )
+  if (handover) return <Handover reason={handover} />
   if (draft && !current)
     return (
       <span className="truncate">
@@ -88,7 +89,6 @@ function Snippet({
         {draft}
       </span>
     )
-  if (handover) return <Handover reason={handover} />
   if (title || !m) return null
   return (
     <span className="flex min-w-0 items-center gap-1">

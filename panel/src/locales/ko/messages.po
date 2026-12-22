@@ -6662,6 +6662,7 @@ msgstr "어시스턴트 연결"
 msgid "Connect Claude or OpenAI"
 msgstr "Claude 또는 OpenAI 연결"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -25084,6 +25085,10 @@ msgstr "이 채널은 다른 계정이나 리전의 Amazon SES로 발송하므�
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "이 채널의 일괄 발송은 Amazon SES를 거치며, SES가 Easy DKIM으로 내 도메인의 서명을 붙입니다. Yuva DKIM은 다른 릴레이용입니다. 대신 SES에서 내 도메인의 Easy DKIM을 설정하세요."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "이 설정은 이 받은 편지함의 모든 자동 채널에 적용됩니다."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."

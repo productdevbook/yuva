@@ -6662,6 +6662,7 @@ msgstr "ਅਸਿਸਟੈਂਟ ਕਨੈਕਟ ਕਰੋ"
 msgid "Connect Claude or OpenAI"
 msgstr "Claude ਜਾਂ OpenAI ਕਨੈਕਟ ਕਰੋ"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -25084,6 +25085,10 @@ msgstr "ਇਹ ਚੈਨਲ ਕਿਸੇ ਹੋਰ ਖਾਤੇ ਜਾਂ ਖੇ
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "ਇਸ ਚੈਨਲ ਦੇ ਬ੍ਰਾਡਕਾਸਟ Amazon SES ਰਾਹੀਂ ਜਾਂਦੇ ਹਨ, ਜੋ Easy DKIM ਰਾਹੀਂ ਤੁਹਾਡੀ ਮੇਲ ਉੱਤੇ ਤੁਹਾਡੇ ਡੋਮੇਨ ਨਾਲ ਸਾਈਨ ਕਰਦਾ ਹੈ। Yuva DKIM ਹੋਰ ਰਿਲੇ ਲਈ ਹੈ; ਇਸਦੀ ਥਾਂ SES ਵਿੱਚ ਆਪਣੇ ਡੋਮੇਨ ਲਈ Easy DKIM ਸੈੱਟ ਅੱਪ ਕਰੋ।"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "ਇਹ ਚੋਣ ਇਸ ਇਨਬਾਕਸ ਦੇ ਹਰ ਆਟੋਮੈਟਿਕ ਚੈਨਲ ’ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।"
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."

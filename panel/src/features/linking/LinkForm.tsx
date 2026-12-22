@@ -31,6 +31,7 @@ export function LinkForm({
   busy,
   ready,
   destructive,
+  locked,
   remove,
   error,
   onSubmit,
@@ -44,6 +45,7 @@ export function LinkForm({
   busy: boolean
   ready: boolean
   destructive?: boolean
+  locked?: boolean
   remove?: Removal & { id: string }
   error: unknown
   onSubmit: () => void
@@ -55,7 +57,7 @@ export function LinkForm({
     <PanelDialog
       title={title}
       description={description}
-      onClose={onClose}
+      onClose={() => !locked && onClose()}
       className="max-h-[90svh] overflow-y-auto"
       finalFocus={finalFocus}
     >
@@ -78,6 +80,7 @@ export function LinkForm({
           busy={busy}
           ready={ready}
           destructive={destructive}
+          locked={locked}
           start={remove && <RemoveButton removal={remove} id={remove.id} onDone={onClose} />}
           onCancel={onClose}
         />

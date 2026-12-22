@@ -68,11 +68,29 @@ function CustomersSee({ inbox, agent }: { inbox: Inbox; agent: AiInbox }) {
   )
 }
 
-function Languages({ agent, others, onOthers }: { agent: AiInbox; others: boolean; onOthers: (on: boolean) => void }) {
+export function Languages({
+  agent,
+  others,
+  onOthers,
+}: {
+  agent: AiInbox
+  others: boolean
+  onOthers: (on: boolean) => void
+}) {
   const { t } = useLingui()
   const list = useLanguageList()
+  const ai = useAi()
   const model = useAnswerModel(agent)
-  if (!model) return <Skeleton className="h-20 w-full" />
+  if (!model)
+    return ai.data ? (
+      <p className="text-sm">
+        <Trans>Connect Claude or OpenAI first.</Trans>
+      </p>
+    ) : ai.error ? (
+      <ErrorAlert error={ai.error} onRetry={() => void ai.refetch()} />
+    ) : (
+      <Skeleton className="h-20 w-full" />
+    )
   const { id } = model
   const passed = list(model.passed_languages)
   const failed = list(model.failed_languages)
@@ -98,7 +116,12 @@ function Languages({ agent, others, onOthers }: { agent: AiInbox; others: boolea
       <CheckLine
         id="agent-other-languages"
         title={t`Answer in other languages too`}
-        hint={<Trans>We have not tested how well this model answers in them.</Trans>}
+        hint={
+          <>
+            <Trans>We have not tested how well this model answers in them.</Trans>{" "}
+            <Trans>This choice holds for every automatic channel of this inbox.</Trans>
+          </>
+        }
         checked={others}
         onChange={onOthers}
       />
@@ -171,9 +194,11 @@ export function AutomaticDialog({
   const errorText = useAiError()
   const languages = useSaveInboxAi(inbox.id)
   const channels = useSaveChannels(inbox.id)
+  const model = useAnswerModel(agent)
   const [others, setOthers] = useState(agent.other_languages)
   const channel = turnOn?.name
   const changed = others !== agent.other_languages
+  const saving = languages.isPending || channels.isPending
   const save = async () => {
     channels.reset()
     if (changed) await languages.mutateAsync({ other_languages: others })
@@ -188,8 +213,9 @@ export function AutomaticDialog({
         turnOn && <Trans>The agent then answers customers by itself, without a member reading the text first.</Trans>
       }
       submit={turnOn ? <Trans>Turn on</Trans> : <Trans>Save</Trans>}
-      busy={languages.isPending || channels.isPending}
-      ready={!!turnOn || changed}
+      busy={saving}
+      locked={saving}
+      ready={!!model && (!!turnOn || changed)}
       error={errorText(languages.error ?? channels.error)}
       onSubmit={() => void save().then(onDone, () => undefined)}
       onClose={onClose}

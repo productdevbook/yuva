@@ -24,11 +24,17 @@ const { AiBar } = await import("@/features/conversation/ai/AiBar")
 const { handover } = await import("@/features/conversation/ai/runs")
 const { ConversationRow } = await import("@/features/inbox/ConversationRow")
 const { answerModel, answersItself, questionResults } = await import("@/features/settings/ai/changes")
+const { Languages } = await import("@/features/settings/ai/AutomaticDialog")
+const { SubmitRow } = await import("@/components/SubmitRow")
+const { writeDraft } = await import("@/features/conversation/drafts")
 const { measuredCost } = await import("@/features/settings/ai/cost")
 
-async function render(element: React.ReactElement) {
+async function render(element: React.ReactElement, seed?: (qc: InstanceType<typeof QueryClient>) => void) {
   const membership = { member_id: "mb_1", role: "owner", workspace: { id: ws, name: "Test" } }
-  const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
+  const qc = new QueryClient({
+    defaultOptions: { queries: { staleTime: Infinity, retry: false, retryOnMount: false } },
+  })
+  seed?.(qc)
   const view = () =>
     h(
       I18nProvider,
@@ -119,6 +125,17 @@ test("a handed-over row tells its reason in both layouts while it waits for the 
   assert.equal((await row({ ai: { state: "handling", since: at } })).match(/The AI agent is answering/g)?.length, 2)
 })
 
+test("an unsent reply does not hide why the conversation was handed over", async () => {
+  const empty = { body: "", mode: "message" as const, files: [], savedFiles: [], articles: [] }
+  writeDraft(c.id, { ...empty, body: "Hello Alex" })
+  try {
+    assert.equal((await row({ ai: handed })).match(/>The customer asked for a person\.</g)?.length, 2)
+    assert.match(await row({}), /Hello Alex/)
+  } finally {
+    writeDraft(c.id, empty)
+  }
+})
+
 function listsAfter(changed: object) {
   const qc = new QueryClient()
   const answering = { ...c, ai: { state: "handling", since: at } } as unknown as ConversationListItem
@@ -151,6 +168,43 @@ test("the languages are those of the model that answers", () => {
     ({ connection: { provider: "openai", models: usable }, providers: [{ provider: "openai", models }] }) as never
   assert.equal(answerModel(ai(["economy", "stronger"]), "stronger")?.id, "large")
   assert.equal(answerModel(ai(["economy"]), "stronger")?.id, "small")
+})
+
+const languages = (seed?: (qc: InstanceType<typeof QueryClient>) => void) =>
+  render(h(Languages as never, { agent: { model: "economy" }, others: false, onOthers: () => {} }), seed)
+
+test("the languages can be chosen only once the model that answers is known", async () => {
+  const choice = /Answer in other languages too/
+  assert.doesNotMatch(await languages(), choice)
+  const failed = await languages((qc) =>
+    qc
+      .getQueryCache()
+      .build(qc, { queryKey: keys.ai(ws) })
+      .setState({ status: "error", error: new Error("offline"), errorUpdateCount: 1, fetchStatus: "idle" })
+  )
+  assert.doesNotMatch(failed, choice)
+  assert.match(failed, /Try again/)
+  assert.match(
+    await languages((qc) => qc.setQueryData(keys.ai(ws), { providers: [] })),
+    /Connect Claude or OpenAI first/
+  )
+  const models = [{ choice: "economy", id: "small", passed_languages: ["tr"], failed_languages: [] }]
+  const connected = {
+    connection: { provider: "openai", models: ["economy"] },
+    providers: [{ provider: "openai", models }],
+  }
+  const known = await languages((qc) => qc.setQueryData(keys.ai(ws), connected))
+  assert.match(known, choice)
+  assert.match(known, /every automatic channel of this inbox/)
+})
+
+test("a form that is saving something it cannot take back cannot be cancelled", async () => {
+  const cancel = async (locked: boolean) =>
+    /<button[^>]*>(?=Cancel)/.exec(
+      await render(h(SubmitRow, { submit: "Turn on", busy: true, locked, onCancel: () => {} }))
+    )?.[0]
+  assert.match((await cancel(true)) ?? "", / disabled/)
+  assert.doesNotMatch((await cancel(false)) ?? "", / disabled=/)
 })
 
 test("a channel that is automatic only when closed answers by itself", () => {
