@@ -63,14 +63,14 @@ export function OldMonitor() {
     })),
   })
   const found = lists.flatMap((l) => l.data ?? []).find((m) => m.id === monitorId)
-  if (found) return <OldAddress to={`/status/monitors/${found.page_id}/${monitorId}`} />
+  if (found) return <OldAddress to={`/status-pages/${found.page_id}/monitors/${monitorId}`} />
   if (pages.isPending || lists.some((l) => l.isPending)) return null
   return <OldAddress to="/status" set={{ tab: "monitors" }} />
 }
 
 export function OldIncident() {
   const { pageId, incidentId } = useRoute("incidents-pageId-incidentId").params
-  return <OldAddress to={`/status/incidents/${pageId}/${incidentId}`} />
+  return <OldAddress to={`/status-pages/${pageId}/incidents/${incidentId}`} />
 }
 
 export function OldIdea() {

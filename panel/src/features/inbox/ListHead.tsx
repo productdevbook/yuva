@@ -10,7 +10,7 @@ import { InputGroupButton } from "@/components/ui/input-group"
 import type { InboxAddress } from "@/features/inbox/address"
 import { FilterMenu } from "@/features/inbox/filters/FilterMenu"
 import { InboxChips } from "@/features/inbox/InboxChips"
-import { useCounts } from "@/features/inbox/queries"
+import { useListCounts } from "@/features/inbox/queries"
 import { Search } from "@/features/inbox/Search"
 import { useListName } from "@/features/inbox/viewNames"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
@@ -46,7 +46,7 @@ export function ListHead({
   const { t, i18n } = useLingui()
   const { navigate } = useRouter()
   const [searching, setSearching] = useState(false)
-  const todo = useCounts(undefined, null, address.product).data?.all
+  const todo = useListCounts(address).data?.all
   const write = () => void navigate(address.href({ new: "1" }))
   useHotkeys({ [SHORTCUTS.newMail]: write })
   const title = useListName(address)

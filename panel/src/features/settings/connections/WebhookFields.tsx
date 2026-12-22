@@ -34,10 +34,12 @@ export function webhookReady(d: WebhookDraft) {
 export function UrlFields({
   draft,
   error,
+  autoFocus,
   onChange,
 }: {
   draft: WebhookDraft
   error: unknown
+  autoFocus?: boolean
   onChange: (draft: WebhookDraft) => void
 }) {
   const { t } = useLingui()
@@ -58,6 +60,7 @@ export function UrlFields({
         }
         type="url"
         required
+        autoFocus={autoFocus}
         maxLength={2000}
         placeholder="https://api.example.com/yuva/webhook"
         value={draft.url}

@@ -2586,6 +2586,7 @@ msgstr "O căsuță personală se deschide doar pentru proprietarul ei; ceilalț
 msgid "A policy that is off keeps its place in the list."
 msgstr "O politică dezactivată își păstrează locul în listă."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Un produs pe care nu îl puteți vedea"
@@ -3504,6 +3505,7 @@ msgstr "După o nouă adresă de redirecționare, e-mailurile către cea veche s
 msgid "After merging"
 msgstr "După îmbinare"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "După primul mesaj"
@@ -3772,6 +3774,7 @@ msgstr "Permite din nou"
 msgid "Allow anonymous users"
 msgstr "Permite utilizatori anonimi"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "Permite vizitatori anonimi"
@@ -4622,6 +4625,7 @@ msgstr "Cere o evaluare după închidere"
 msgid "Ask for a sign-off"
 msgstr "Cere o aprobare"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Cere o adresă de e-mail când ești offline"
@@ -4635,10 +4639,12 @@ msgstr "Cere aprobare"
 msgid "Ask for changes"
 msgstr "Cere modificări"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "Cere e-mailul"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "Cere numele"
@@ -5139,6 +5145,7 @@ msgstr "Trimite semnal doar când sarcina a reușit."
 msgid "before {0}"
 msgstr "înainte {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Înainte de primul mesaj"
@@ -5286,10 +5293,12 @@ msgstr "Boții nu au voie să trimită în acest spațiu de lucru, iar acest ră
 msgid "Bots may send"
 msgstr "Boții pot trimite"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "Jos stânga"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "Jos dreapta"
@@ -8139,6 +8148,7 @@ msgstr "Documentație"
 msgid "Docs site"
 msgstr "Site de documentație"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "Discuțiile din documentație"
@@ -10086,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10203,7 @@ msgid "handle"
 msgstr "identificator"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "Identificator"
 
@@ -12048,10 +12060,12 @@ msgstr "Cea mai recentă activitate"
 msgid "Latest page"
 msgstr "Ultima pagină"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "Culoarea butonului de chat"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "Poziția butonului de chat"
@@ -13262,6 +13276,7 @@ msgstr "Aplicație mobilă"
 msgid "Model"
 msgstr "Model"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Moderat"
@@ -14049,6 +14064,10 @@ msgstr "Apoi alege unde merg."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Nu"
@@ -14499,6 +14518,7 @@ msgstr "Încă nu există politici. Conversațiile nu au ținte de timp de răsp
 msgid "No proactive messages yet"
 msgstr "Încă nu există mesaje proactive"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Niciun produs"
@@ -15007,6 +15027,7 @@ msgid "Not sent"
 msgstr "Netrimise"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Nesetat"
 
@@ -15294,6 +15315,7 @@ msgstr "Încă nimic din care să răspundă"
 msgid "Nothing to pick from yet."
 msgstr "Încă nu există nimic de ales."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15492,11 @@ msgstr "oprit"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15587,7 @@ msgstr "Cele mai vechi primele"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16071,7 @@ msgstr "deschisă"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16359,7 @@ msgstr "opțional"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,10 +16584,13 @@ msgstr "proprietar/depozit"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Proprietarii și administratorii schimbă macrourile comune. Îl poți folosi în orice conversație."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Proprietarii și administratorii schimbă această setare."
@@ -17343,6 +17373,7 @@ msgstr "Platformă"
 msgid "Platforms"
 msgstr "Platforme"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "Redă un sunet la răspunsuri noi"
@@ -17549,6 +17580,7 @@ msgstr "Mesaje proactive"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18939,6 +18971,7 @@ msgstr "Corpul cererii"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "Obligatoriu"
@@ -20708,6 +20741,7 @@ msgstr "Se configurează tenantul…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20861,7 @@ msgstr "Arată"
 msgid "Show a message when a newer version is out"
 msgstr "Afișează un mesaj când apare o versiune mai nouă"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Arată o previzualizare a răspunsurilor noi"
@@ -20928,6 +20963,7 @@ msgstr "Arată zilele"
 msgid "Show the name next to the logo"
 msgstr "Arată numele lângă siglă"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "Afișează numărul de noutăți pe butonul de chat"
@@ -26803,6 +26839,7 @@ msgstr "Vizitatori pe zi"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Vizitatorii pot discuta fără un token de identitate de la backendul tău."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "Vizitatorii își pot trimite conversația prin e-mail"
@@ -27129,6 +27166,7 @@ msgstr "Webhookurile acestui produs"
 msgid "Website"
 msgstr "Site web"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27552,7 @@ msgstr "Când se încheie amânarea unei conversații atribuite mie sau a uneia 
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Când le vine rândul, condițiile se verifică din nou, iar cine nu se mai potrivește este omis. Cine este eliminat de tine nu primește niciodată acest e-mail."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "Când se întreabă"
@@ -28092,6 +28131,10 @@ msgstr "A scris: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Da"

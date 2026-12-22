@@ -21,13 +21,11 @@ export function OriginsField({
   set,
   input,
   refused,
-  disabled,
 }: {
   f: ChatForm
   set: (p: Partial<ChatForm>) => void
   input: ChatInputResult
   refused: boolean
-  disabled?: boolean
 }) {
   const notOrigins = input.ok ? "" : input.bad.join(", ")
   const error = refused ? (
@@ -46,7 +44,6 @@ export function OriginsField({
       hint={<Trans>One per line, 1 to 20. Only pages on these origins can use the widget.</Trans>}
       error={error}
       rows={3}
-      disabled={disabled}
       spellCheck={false}
       placeholder={"https://www.example.com\nhttps://app.example.com"}
       value={f.origins}
@@ -55,22 +52,13 @@ export function OriginsField({
   )
 }
 
-export function AnonymousField({
-  f,
-  set,
-  disabled,
-}: {
-  f: ChatForm
-  set: (p: Partial<ChatForm>) => void
-  disabled?: boolean
-}) {
+export function AnonymousField({ f, set }: { f: ChatForm; set: (p: Partial<ChatForm>) => void }) {
   return (
     <SwitchField
       id="chat-anonymous"
       label={<Trans>Allow anonymous visitors</Trans>}
       hint={<Trans>Visitors can chat without an identity token from your backend.</Trans>}
       checked={f.allowAnonymous}
-      disabled={disabled}
       onChange={(allowAnonymous) => set({ allowAnonymous })}
     />
   )
@@ -81,13 +69,11 @@ export function GreetingField({
   set,
   refused,
   detail,
-  disabled,
 }: {
   f: ChatForm
   set: (p: Partial<ChatForm>) => void
   refused: boolean
   detail?: string
-  disabled?: boolean
 }) {
   const { t } = useLingui()
   const missing = greetingMissing(f.greeting, f.greetings)
@@ -104,7 +90,6 @@ export function GreetingField({
       hint={<Trans>Shown before the first message. The product's greeting when empty.</Trans>}
       error={(refused || missing) && error}
       rows={2}
-      disabled={disabled}
       maxLength={GREETING_MAX}
       placeholder={t`Hi! How can we help?`}
       value={f.greeting}
@@ -119,14 +104,12 @@ export function PreChatFields({
   refused,
   detail,
   noEmailChannel,
-  disabled,
 }: {
   f: ChatForm
   set: (p: Partial<ChatForm>) => void
   refused: ChatField | null
   detail?: string
   noEmailChannel: boolean
-  disabled?: boolean
 }) {
   const { t } = useLingui()
   const asks: Record<ChatPreChatField, string> = { off: t`Off`, optional: t`Optional`, required: t`Required` }
@@ -142,7 +125,6 @@ export function PreChatFields({
           id="chat-ask-name"
           label={<Trans>Ask for name</Trans>}
           error={refused === "pre_chat.name" && detail}
-          disabled={disabled}
           value={f.askName}
           options={options}
           onChange={(askName) => set({ askName })}
@@ -151,7 +133,6 @@ export function PreChatFields({
           id="chat-ask-email-field"
           label={<Trans>Ask for e-mail</Trans>}
           error={refused === "pre_chat.email" && detail}
-          disabled={disabled}
           value={f.askEmail}
           options={options}
           onChange={(askEmail) => set({ askEmail })}
@@ -160,7 +141,7 @@ export function PreChatFields({
           id="chat-ask-when"
           label={<Trans>When to ask</Trans>}
           error={refused === "pre_chat.timing" && detail}
-          disabled={disabled || (f.askName === "off" && f.askEmail === "off")}
+          disabled={f.askName === "off" && f.askEmail === "off"}
           value={f.askWhen}
           options={PRE_CHAT_TIMINGS.map((x) => [x, times[x]] as const)}
           onChange={(askWhen) => set({ askWhen })}
@@ -174,7 +155,6 @@ export function PreChatFields({
         title={<Trans>Ask for an e-mail address when offline</Trans>}
         hint={<Trans>When nobody is available, the window asks where to send the reply.</Trans>}
         checked={f.askEmailOffline}
-        disabled={disabled}
         onChange={(askEmailOffline) => set({ askEmailOffline })}
       />
       {noEmailChannel && (f.askEmail !== "off" || f.askEmailOffline) && (

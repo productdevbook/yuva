@@ -144,7 +144,7 @@ function Monitor({ page, monitor: m, onBack }: { page: StatusPage; monitor: Stat
           title={down ? <Trans>Down since {since}</Trans> : <Trans>It answers normally again</Trans>}
           actions={
             incident ? (
-              <LinkButton variant="outline" size="sm" to={at(`/status/incidents/${page.id}/${incident.id}`)}>
+              <LinkButton variant="outline" size="sm" to={at(`/status-pages/${page.id}/incidents/${incident.id}`)}>
                 <Trans>Open incident</Trans>
               </LinkButton>
             ) : (
@@ -188,7 +188,7 @@ function Monitor({ page, monitor: m, onBack }: { page: StatusPage; monitor: Stat
 
 export function MonitorPage() {
   const { t } = useLingui()
-  const { pageId, monitorId } = useRoute("status-monitors-pageId-monitorId").params
+  const { pageId, monitorId } = useRoute("status-pages-pageId-monitors-monitorId").params
   const { go } = useGo()
   const page = useStatusPage(pageId)
   const monitors = useStatusMonitors(pageId)

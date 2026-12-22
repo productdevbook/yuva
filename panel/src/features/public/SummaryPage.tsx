@@ -1,3 +1,5 @@
+import "@/features/changelog/i18n"
+
 import { Trans, useLingui } from "@lingui/react/macro"
 import { ChevronDownIcon, GlobeIcon, PlusIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"

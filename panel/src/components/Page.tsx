@@ -66,7 +66,7 @@ export function Page({
             <span className="ms-2 font-light text-muted-foreground tabular-nums">{counted}</span>
           )}
         </h1>
-        {!crumbs && <div className="flex items-center gap-2 empty:hidden md:mt-1">{actions}</div>}
+        {!crumbs && <div className="flex min-w-0 flex-wrap items-center gap-2 empty:hidden md:mt-1">{actions}</div>}
       </header>
       {meta && (
         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">{meta}</div>
@@ -87,7 +87,7 @@ export function Page({
             <span className="ms-2 text-base font-normal text-muted-foreground tabular-nums">{counted}</span>
           )}
         </h1>
-        <div className="ms-auto flex items-center gap-2 empty:hidden">{actions}</div>
+        <div className="ms-auto flex min-w-0 flex-wrap items-center gap-2 empty:hidden">{actions}</div>
       </header>
       {sub && <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">{sub}</div>}
     </div>

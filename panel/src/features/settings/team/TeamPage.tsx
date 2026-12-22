@@ -19,6 +19,7 @@ import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { FactsCard } from "@/components/FactsCard"
 import { ListCard } from "@/components/ListCard"
 import { ApiError, api, unwrap, type AssignmentMode, type Team } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
@@ -27,7 +28,7 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { memberName, useInboxes, useMembers, useTeams } from "@/lib/workspace"
 
-function General({ team, editable }: { team: Team; editable: boolean }) {
+function General({ team }: { team: Team }) {
   const teams = useTeams().data ?? []
   const save = useSaveTeam(team)
   const [name, setName] = useState(team.name)
@@ -52,7 +53,6 @@ function General({ team, editable }: { team: Team; editable: boolean }) {
         hint={<Trans>Unique in the workspace; up to 64 characters.</Trans>}
         error={((touched && taken) || conflict) && <Trans>There is already a team with this name.</Trans>}
         maxLength={64}
-        disabled={!editable}
         className="max-w-[400px]"
         value={name}
         onBlur={() => setTouched(true)}
@@ -67,7 +67,6 @@ function General({ team, editable }: { team: Team; editable: boolean }) {
         }
         hint={<Trans>Up to 500 characters.</Trans>}
         maxLength={500}
-        disabled={!editable}
         value={description}
         onChange={setDescription}
       />
@@ -75,7 +74,7 @@ function General({ team, editable }: { team: Team; editable: boolean }) {
   )
 }
 
-function Assignment({ team, editable }: { team: Team; editable: boolean }) {
+function Assignment({ team }: { team: Team }) {
   const { t } = useLingui()
   const save = useSaveTeam(team)
   const [mode, setMode] = useState(team.assignment_mode)
@@ -98,7 +97,6 @@ function Assignment({ team, editable }: { team: Team; editable: boolean }) {
         id="team-assignment"
         label={t`Automatic assignment`}
         value={mode}
-        disabled={!editable}
         onChange={setMode}
         options={[
           { value: "off", title: t`Off`, hint: t`Conversations wait unassigned; a team member takes one.` },
@@ -126,7 +124,6 @@ function Assignment({ team, editable }: { team: Team; editable: boolean }) {
           max={500}
           placeholder={t`No limit`}
           className="max-w-32"
-          disabled={!editable}
           aria-invalid={(touched && bad) || undefined}
           value={cap}
           onBlur={() => setTouched(true)}
@@ -141,6 +138,26 @@ function Assignment({ team, editable }: { team: Team; editable: boolean }) {
         </p>
       </div>
     </SaveCard>
+  )
+}
+
+function TeamFacts({ team }: { team: Team }) {
+  const { t } = useLingui()
+  const modes: Record<AssignmentMode, string> = {
+    off: t`Off`,
+    round_robin: t`Round robin`,
+    least_open: t`Fewest open conversations`,
+  }
+  return (
+    <FactsCard
+      rows={[
+        [t`Name`, <bdi key="name">{team.name}</bdi>],
+        [t`Description`, <bdi key="description">{team.description || "–"}</bdi>],
+        [t`Handle`, team.handle ? `@${team.handle}` : "–"],
+        [t`Automatic assignment`, modes[team.assignment_mode]],
+        [t`Most open conversations per member`, team.assignment_cap ?? t`No limit`],
+      ]}
+    />
   )
 }
 
@@ -371,9 +388,15 @@ export function TeamPage() {
           team ? (
             <>
               <Summary team={team} />
-              <General key={`${team.name}|${team.description}`} team={team} editable={canManage} />
-              <Handle key={team.handle ?? ""} team={team} editable={canManage} />
-              <Assignment key={`${team.assignment_mode}|${team.assignment_cap}`} team={team} editable={canManage} />
+              {canManage ? (
+                <>
+                  <General key={`${team.name}|${team.description}`} team={team} />
+                  <Handle key={team.handle ?? ""} team={team} />
+                  <Assignment key={`${team.assignment_mode}|${team.assignment_cap}`} team={team} />
+                </>
+              ) : (
+                <TeamFacts team={team} />
+              )}
               <Access team={team} editable={canManage} adding={adding} setAdding={setAdding} />
               {canManage && <DeleteTeam team={team} open={deleting} onOpen={setDeleting} />}
             </>

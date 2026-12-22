@@ -5,7 +5,7 @@ import { Link } from "@hamur/adapter-react"
 import { LinkButton } from "@/components/LinkButton"
 import type { InboxAddress } from "@/features/inbox/address"
 import { useAuthorLabel } from "@/features/inbox/authors"
-import { useConversations, useCounts, useDrafts, useMentions } from "@/features/inbox/queries"
+import { useConversations, useListCounts, useDrafts, useMentions } from "@/features/inbox/queries"
 import { useHome } from "@/features/overview/queries"
 import type { ConversationListItem } from "@/lib/api"
 import { useMinute } from "@/lib/sla"
@@ -24,7 +24,7 @@ type Item = {
 export function TodoDone({ address }: { address: InboxAddress }) {
   const { t, i18n } = useLingui()
   const label = useAuthorLabel()
-  const counts = useCounts(undefined, null, address.product).data
+  const counts = useListCounts(address).data
   const drafts = useDrafts({}).data?.pages[0]
   const mentions = useMentions().data?.pages[0]
   const snoozedList = useConversations({ status: ["snoozed"] }, (counts?.snoozed ?? 0) > 0)

@@ -46,7 +46,7 @@ export function PeriodsReady({ m }: { m: Migration }) {
   const any = cells.slice(0, run).some((key) => ready(byMonth.get(key)))
   const since = any ? name(cells[run - 1]) : ""
   const current = cells.find((c) => !passable(c))
-  const copying = current ? name(current) : ""
+  const copying = current && m.state === "copying" ? name(current) : ""
   return (
     <SettingsPart title={<Trans>Periods ready</Trans>}>
       <div className="flex flex-col gap-2 text-sm">

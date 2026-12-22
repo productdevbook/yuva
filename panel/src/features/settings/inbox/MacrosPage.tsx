@@ -21,6 +21,7 @@ import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { SHORTCUT, slugify } from "@/features/settings/slugify"
+import { useReturnFocus } from "@/hooks/use-return-focus"
 import { api, unwrap, type Macro, type MacroVisibility } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -29,6 +30,7 @@ import { useMacros } from "@/lib/workspace"
 export const macroLink = (id: string) => `/settings/macros/${id}`
 
 function NewMacro({ macros, kind, onClose }: { macros: Macro[]; kind: MacroVisibility; onClose: () => void }) {
+  useReturnFocus()
   const { t } = useLingui()
   const { navigate } = useRouter()
   const { workspaceId: ws, canManage } = useSession()

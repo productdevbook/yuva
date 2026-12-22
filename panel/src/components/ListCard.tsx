@@ -164,7 +164,7 @@ export function ListCard({
           )}
         </div>
       }
-      foot={<p>{note}</p>}
+      foot={<p>{editable ? note : <Trans>Owners and admins change this setting.</Trans>}</p>}
     />
   )
 }

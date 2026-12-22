@@ -2586,6 +2586,7 @@ msgstr "กล่องจดหมายส่วนตัวเปิดได
 msgid "A policy that is off keeps its place in the list."
 msgstr "นโยบายที่ปิดอยู่ยังคงอยู่ในตำแหน่งเดิมในรายการ"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "ผลิตภัณฑ์ที่คุณมองไม่เห็น"
@@ -3504,6 +3505,7 @@ msgstr "หลังตั้งที่อยู่ส่งต่อใหม
 msgid "After merging"
 msgstr "หลังรวม"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "หลังข้อความแรก"
@@ -3772,6 +3774,7 @@ msgstr "อนุญาตอีกครั้ง"
 msgid "Allow anonymous users"
 msgstr "อนุญาตผู้ใช้นิรนาม"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "อนุญาตผู้เยี่ยมชมนิรนาม"
@@ -4622,6 +4625,7 @@ msgstr "ขอคะแนนหลังปิด"
 msgid "Ask for a sign-off"
 msgstr "ขอให้ลงนามอนุมัติ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ขอที่อยู่อีเมลเมื่อออฟไลน์"
@@ -4635,10 +4639,12 @@ msgstr "ขอการอนุมัติ"
 msgid "Ask for changes"
 msgstr "ขอให้แก้ไข"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "ขออีเมล"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "ขอชื่อ"
@@ -5139,6 +5145,7 @@ msgstr "ส่งสัญญาณเฉพาะเมื่องานสำ
 msgid "before {0}"
 msgstr "ก่อนหน้า {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "ก่อนข้อความแรก"
@@ -5286,10 +5293,12 @@ msgstr "บอทไม่ได้รับอนุญาตให้ส่ง
 msgid "Bots may send"
 msgstr "อนุญาตให้บอทส่ง"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "ล่างซ้าย"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "ล่างขวา"
@@ -8139,6 +8148,7 @@ msgstr "เอกสาร"
 msgid "Docs site"
 msgstr "ไซต์เอกสาร"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "กระทู้ในเอกสาร"
@@ -10086,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10203,7 @@ msgid "handle"
 msgstr "แฮนด์เดิล"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "แฮนด์เดิล"
 
@@ -12048,10 +12060,12 @@ msgstr "กิจกรรมล่าสุด"
 msgid "Latest page"
 msgstr "หน้าล่าสุด"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "สีปุ่มเปิดแชต"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "ตำแหน่งปุ่มเปิดแชต"
@@ -13262,6 +13276,7 @@ msgstr "แอปมือถือ"
 msgid "Model"
 msgstr "โมเดล"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "มีการกลั่นกรอง"
@@ -14049,6 +14064,10 @@ msgstr "ถัดไป เลือกว่าพวกเขาจะไป�
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "ไม่"
@@ -14499,6 +14518,7 @@ msgstr "ยังไม่มีนโยบาย การสนทนาไ�
 msgid "No proactive messages yet"
 msgstr "ยังไม่มีข้อความเชิงรุก"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "ไม่มีผลิตภัณฑ์"
@@ -15007,6 +15027,7 @@ msgid "Not sent"
 msgstr "ไม่ได้ส่ง"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "ยังไม่ได้ตั้งค่า"
 
@@ -15294,6 +15315,7 @@ msgstr "ยังไม่มีข้อมูลให้ใช้ตอบ"
 msgid "Nothing to pick from yet."
 msgstr "ยังไม่มีให้เลือก"
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15492,11 @@ msgstr "ปิด"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15587,7 @@ msgstr "เก่าสุดก่อน"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16071,7 @@ msgstr "เปิดอยู่"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16359,7 @@ msgstr "ไม่บังคับ"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,10 +16584,13 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "เจ้าของและผู้ดูแลเป็นผู้เปลี่ยนมาโครที่ใช้ร่วมกัน คุณใช้ในการสนทนาใดก็ได้"
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "เจ้าของและผู้ดูแลเป็นผู้เปลี่ยนการตั้งค่านี้"
@@ -17343,6 +17373,7 @@ msgstr "แพลตฟอร์ม"
 msgid "Platforms"
 msgstr "แพลตฟอร์ม"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "เล่นเสียงเมื่อมีการตอบกลับใหม่"
@@ -17549,6 +17580,7 @@ msgstr "ข้อความเชิงรุก"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18939,6 +18971,7 @@ msgstr "เนื้อหาคำขอ"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "จำเป็น"
@@ -20708,6 +20741,7 @@ msgstr "กำลังตั้งค่า tenant…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20861,7 @@ msgstr "แสดง"
 msgid "Show a message when a newer version is out"
 msgstr "แสดงข้อความเมื่อมีเวอร์ชันใหม่กว่า"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "แสดงตัวอย่างการตอบกลับใหม่"
@@ -20928,6 +20963,7 @@ msgstr "แสดงวัน"
 msgid "Show the name next to the logo"
 msgstr "แสดงชื่อข้างโลโก้"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "แสดงจำนวนอัปเดตใหม่บนปุ่มแชต"
@@ -26803,6 +26839,7 @@ msgstr "ผู้เข้าชมต่อวัน"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "ผู้เข้าชมแชตได้โดยไม่ต้องมีโทเค็นตัวตนจากแบ็กเอนด์ของคุณ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "ผู้เยี่ยมชมส่งการสนทนาเข้าอีเมลของตนเองได้"
@@ -27129,6 +27166,7 @@ msgstr "เว็บฮุกของผลิตภัณฑ์นี้"
 msgid "Website"
 msgstr "เว็บไซต์"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27552,7 @@ msgstr "เมื่อครบเวลาที่เลื่อนไว้
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "เมื่อถึงเวลา ระบบตรวจเงื่อนไขอีกครั้งและข้ามผู้ที่ไม่ตรงแล้ว ผู้ที่คุณนำออกจะไม่ได้รับอีเมลนี้"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "ถามเมื่อใด"
@@ -28092,6 +28131,10 @@ msgstr "เขียน: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ใช่"

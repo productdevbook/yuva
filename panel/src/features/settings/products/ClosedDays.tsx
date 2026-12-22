@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { PlusIcon } from "lucide-react"
 import { useState } from "react"
 
+import { OwnersChange } from "@/components/FactsCard"
 import { CheckLine, EditorRow, Optional, RowButton } from "@/components/SettingsBlocks"
 import { Card, CardRow, SearchRows } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
@@ -262,7 +263,7 @@ export function ClosedDays({ inbox, zoneName, locked }: { inbox: Inbox; zoneName
             ))}
         </div>
       }
-      foot={<p>{limit}</p>}
+      foot={locked ? <OwnersChange /> : <p>{limit}</p>}
     />
   )
 }

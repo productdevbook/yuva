@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { EyeIcon } from "lucide-react"
 
+import { LongValue, type FactRow } from "@/components/FactsCard"
 import { RadioCards } from "@/components/RadioCards"
 import { CardPreview } from "@/components/SettingsCard"
 import { CheckLine, RadioList } from "@/components/SettingsBlocks"
@@ -14,6 +15,7 @@ import { PROMISES, type ProductDraft } from "@/features/settings/products/draft"
 import { FeedbackCategories } from "@/features/settings/products/FeedbackCategories"
 import { ProductCard, type CardDraft } from "@/features/settings/products/ProductCard"
 import { ApiError, type Inbox, type InboxPurpose } from "@/lib/api"
+import { useLanguageName } from "@/lib/format"
 
 export function usePromiseText() {
   const { t } = useLingui()
@@ -124,7 +126,8 @@ export function ChatPreview({ d }: { d: ProductDraft }) {
 export function ChatCards({ draft }: { draft: CardDraft }) {
   const { t } = useLingui()
   const promise = usePromiseText()
-  const { d, setD, inbox, locked } = draft
+  const language = useLanguageName()
+  const { d, setD, inbox } = draft
   const set = (p: Partial<ProductDraft>) => setD((x) => ({ ...x, ...p }))
   const promises =
     d.promise && !PROMISES.includes(d.promise) ? [...PROMISES, d.promise].sort((a, b) => a - b) : PROMISES
@@ -143,6 +146,16 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
         title={<Trans>Chat window</Trans>}
         text={<Trans>What customers see when they open a conversation in the chat window or the app.</Trans>}
         note={<Trans>E-mail contacts get a short e-mail with two links for the rating.</Trans>}
+        facts={[
+          [t`Greeting`, <LongValue key="greeting">{d.greeting || t`Hi! Ask us anything.`}</LongValue>],
+          ...Object.entries(d.greetings).map(([lang, text]): FactRow => [
+            language(lang),
+            <LongValue key={lang}>{text}</LongValue>,
+          ]),
+          [t`How do you answer?`, d.mode === "live" ? t`Live chat` : t`Async`],
+          ...(d.mode === "async" ? [[t`Reply time`, d.promise ? promise(d.promise) : t`Not shown`] as FactRow] : []),
+          [t`Ask for a rating after closing`, d.rating ? t`Yes` : t`No`],
+        ]}
         preview={
           <CardPreview icon={<EyeIcon />} label={<Trans>How the customer sees it</Trans>}>
             <div className="max-w-72">
@@ -164,7 +177,6 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
               error={greetingError(error)}
               rows={3}
               maxLength={GREETING_MAX}
-              disabled={locked}
               placeholder={t`Hi! Ask us anything.`}
               value={d.greeting}
               onChange={(greeting) => set({ greeting })}
@@ -174,7 +186,6 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
               texts={d.greetings}
               refused={chatErrorField(error, "branding")}
               detail={error instanceof ApiError ? error.detail : undefined}
-              disabled={locked}
               onChange={(greetings) => set({ greetings })}
             />
             <div className="flex flex-col gap-2">
@@ -185,7 +196,6 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
                 id="mode"
                 label={t`How do you answer?`}
                 value={d.mode}
-                disabled={locked}
                 onChange={(mode) => set({ mode })}
                 options={[
                   {
@@ -207,7 +217,6 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
                   id="inbox-promise"
                   label={<Trans>Reply time</Trans>}
                   hint={<Trans>Shown in the header of the chat window while you answer async.</Trans>}
-                  disabled={locked}
                   value={d.promise ? String(d.promise) : "none"}
                   options={[["none", t`Not shown`], ...promises.map((m) => [String(m), promise(m)] as const)]}
                   onChange={(v) => set({ promise: v === "none" ? null : Number(v) })}
@@ -219,7 +228,6 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
               id="inbox-rating"
               title={<Trans>Ask for a rating after closing</Trans>}
               hint={<Trans>The customer taps thumbs up or down when a conversation is closed.</Trans>}
-              disabled={locked}
               checked={d.rating}
               onChange={(rating) => set({ rating })}
             />
@@ -232,12 +240,21 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
         title={<Trans>Feedback categories</Trans>}
         text={<Trans>People pick one of these when they send feedback from the apps and pages of {name}.</Trans>}
         note={<Trans>At most 20 categories; feedback in a removed one moves to Other when you save.</Trans>}
+        facts={[
+          [
+            t`Feedback categories`,
+            <bdi key="categories">
+              {d.categories
+                .map((x) => x.names[d.locale] || x.names.en || Object.values(x.names)[0] || x.key)
+                .join(", ") || "–"}
+            </bdi>,
+          ],
+        ]}
       >
         <FeedbackCategories
           list={d.categories}
           saved={inbox.feedback_categories}
           locale={d.locale}
-          locked={locked}
           onChange={(categories) => set({ categories })}
         />
       </ProductCard>

@@ -66,7 +66,7 @@ export function LineTabs<T extends string>({
 
   return (
     <div ref={box} className={cn("relative flex items-end shadow-[inset_0_-1px_0_var(--border)]", className)}>
-      <div ref={ruler} aria-hidden className="invisible absolute flex h-0 gap-2 overflow-hidden">
+      <div ref={ruler} aria-hidden className="invisible absolute inset-x-0 flex h-0 gap-2 overflow-hidden">
         {tabs.map(([v, name]) => (
           <span key={v} className="px-2 text-sm font-medium whitespace-nowrap">
             {name}

@@ -1,3 +1,3 @@
-import { OldIncident } from "@/features/public/OldPages"
+import { IncidentPage } from "@/features/status/IncidentPage"
 
-export default OldIncident
+export default IncidentPage

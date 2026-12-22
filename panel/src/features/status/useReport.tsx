@@ -31,7 +31,7 @@ export function useReport(page: StatusPage) {
         kind="incident"
         prefill={prefill}
         onClose={() => setPrefill(undefined)}
-        onDone={(i) => go(`/status/incidents/${page.id}/${i.id}`)}
+        onDone={(i) => go(`/status-pages/${page.id}/incidents/${i.id}`)}
       />
     ),
   }
