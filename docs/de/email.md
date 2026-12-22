@@ -247,6 +247,24 @@ SMTP-Server abgelehnt hat, geht an alle Empfänger. Eine E-Mail mit Bounce geht 
 `To`-Adressen, denn `Cc` und `Bcc` haben sie schon; entfernen Sie zuerst die Markierung am Kontakt. Broadcasts,
 Statusmeldungen und automatische E-Mails werden so nicht erneut gesendet.
 
+## Wenn ein Kanal nicht senden kann
+
+Ein Kanal gilt als gestört, wenn 3 Versuche in Folge über mindestens 15 Minuten am SMTP-Konto scheitern:
+Der Server ist nicht erreichbar, TLS oder die Anmeldung schlägt fehl oder die Absenderadresse wird
+abgelehnt. Ein abgelehnter Empfänger oder eine abgelehnte Nachricht zählt nicht.
+
+- `GET /v1/channels/{channelId}` zeigt dann unter `sending` die Werte `state: failing`,
+  `failing_since`, `last_error` und `last_error_at`, für alle, die den Kanal lesen dürfen.
+- Inhaber und Admins erhalten pro Vorfall eine E-Mail in ihrer Sprache mit dem Fehler und einem Link zum
+  Kanal. Bei einem persönlichen Postfach erhält sie nur dessen Inhaber. Sie geht über das eigene
+  Mailkonto des Servers ([`YUVA_SMTP_*`](configuration.md)); ohne ein solches zeigt nur `sending` den
+  Zustand.
+
+Korrigieren Sie das SMTP-Konto in den Kanaleinstellungen. Die nächste E-Mail, die hinausgeht, oder eine
+Änderung des SMTP-Kontos setzt `sending` wieder auf `ok`. Inzwischen fehlgeschlagene E-Mails lassen
+sich [erneut senden](#eine-fehlgeschlagene-e-mail-erneut-senden). Broadcasts
+[pausieren von selbst](broadcasts.md).
+
 ## E-Mails durchsuchen
 
 Das Suchfeld der Konversationsliste (`q` von `GET /v1/conversations`, `query` von MCP `search_conversations`) nimmt

@@ -1,0 +1,9 @@
+The webhook to hooks.example.com was disabled
+
+Yuva disabled the webhook endpoint of Acme Support at hooks.example.com. It gets no more events until someone enables it again.
+
+Reason: The endpoint answered 410 Gone.
+
+Once the endpoint answers again, enable it in its settings; deliveries of the last 7 days can be sent again from there.
+
+Open the webhook: https://yuva.example.com/settings/webhooks/1

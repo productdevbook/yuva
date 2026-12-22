@@ -1,0 +1,5 @@
+{{template "heading" "Bir webhook devre dışı bırakıldı"}}
+<p style="margin:0 0 16px 0;">Yuva, <strong>{{.Workspace}}</strong> çalışma alanının <strong>{{.Host}}</strong> adresindeki webhook uç noktasını devre dışı bıraktı. Yeniden etkinleştirilene kadar bu uç noktaya olay gönderilmez.</p>
+<p style="margin:0 0 16px 0;">Neden: {{.Reason}}</p>
+<p style="margin:0 0 16px 0;">Uç nokta yeniden yanıt verdiğinde ayarlarından etkinleştirin; son 7 günün teslimatlarını oradan yeniden gönderebilirsiniz.</p>
+{{template "button" (button .URL "Webhook'u açın")}}

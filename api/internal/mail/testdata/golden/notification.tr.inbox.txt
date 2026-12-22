@@ -6,9 +6,14 @@ Acme Support gelen kutusundaki yanıtınız teslim edilemedi: Invoice question.
 Acme Support gelen kutusundaki bir yanıt teslim edilemedi: Invoice question.
 > 552 message too big
 
+Jane Doe Acme Support gelen kutusundaki bir konuşmayı kötü olarak değerlendirdi: Invoice question.
+> Nobody answered my question.
+
 Acme Support gelen kutusundaki bir konuşmanın ertelemesi bitti: Invoice question.
 
 Mehmet size Acme Support gelen kutusunda bir konuşma atadı: Invoice question.
+
+Mehmet Acme Support gelen kutusundaki bir konuşmayı Billing ekibine atadı: Invoice question.
 
 Jane Doe yazdı:
 

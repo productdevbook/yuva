@@ -31,8 +31,25 @@ FROM members m JOIN workspaces w ON w.id = m.workspace_id
 WHERE m.person_id = $1 AND w.deleted_at IS NULL
 ORDER BY m.created_at, m.id;
 
+-- name: ListManagerAddresses :many
+SELECT p.email, p.locale FROM members m JOIN people p ON p.id = m.person_id
+WHERE m.workspace_id = @workspace_id AND m.role IN ('owner', 'admin')
+ORDER BY m.created_at, m.id;
+
+-- name: ListInboxManagerAddresses :many
+-- A personal mailbox has one manager, its owner, whatever their role.
+SELECT p.email, p.locale FROM inboxes i
+JOIN members m ON m.workspace_id = i.workspace_id
+    AND CASE WHEN i.personal THEN m.id = i.owner_member_id ELSE m.role IN ('owner', 'admin') END
+JOIN people p ON p.id = m.person_id
+WHERE i.workspace_id = @workspace_id AND i.id = @inbox_id
+ORDER BY m.created_at, m.id;
+
 -- name: CountOwners :one
 SELECT count(*) FROM members WHERE workspace_id = $1 AND role = 'owner';
+
+-- name: CountMembersAmong :one
+SELECT count(*) FROM members WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]);
 
 -- name: UpdateMemberRole :exec
 UPDATE members SET role = $3 WHERE workspace_id = $1 AND id = $2;

@@ -230,6 +230,22 @@ the same text and files. A mail your SMTP server refused goes to every recipient
 goes to its `To` addresses only, because `Cc` and `Bcc` already have it; first clear the mark on the
 contact. Broadcasts, status notices and automatic mail are not sent again this way.
 
+## When a channel cannot send
+
+A channel stops sending when 3 attempts in a row fail for its SMTP account over at least 15 minutes: the
+server cannot be reached, TLS or the sign-in fails, or the sender address is refused. A refused
+recipient or message does not count.
+
+- `GET /v1/channels/{channelId}` then has `sending` with `state: failing`, `failing_since`,
+  `last_error` and `last_error_at`, for everyone who can read the channel.
+- Owners and admins get one e-mail per incident, in their language, with the error and a link to the
+  channel. For a personal mailbox only its owner gets it. It goes through the server's own mail account
+  ([`YUVA_SMTP_*`](configuration.md)); without one, only `sending` shows the state.
+
+Correct the SMTP account in the channel settings. The next mail that goes out, or a change of the SMTP
+account, sets `sending` back to `ok`. Mail that failed meanwhile can be
+[sent again](#sending-a-failed-mail-again). Broadcasts [pause on their own](broadcasts.md).
+
 ## Searching mail
 
 The search box of the conversation list (`q` of `GET /v1/conversations`, `query` of MCP `search_conversations`)

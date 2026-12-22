@@ -120,6 +120,27 @@ func (q *Queries) ConversationHasReply(ctx context.Context, arg ConversationHasR
 	return replied, err
 }
 
+const lastReplyMember = `-- name: LastReplyMember :one
+SELECT coalesce(author_member_id, sent_by_member_id)::uuid AS member_id FROM messages
+WHERE workspace_id = $1 AND conversation_id = $2
+  AND kind = 'message' AND direction = 'out' AND NOT draft AND author_type IN ('member', 'bot') AND rule IS NULL
+  AND coalesce(author_member_id, sent_by_member_id) IS NOT NULL
+ORDER BY created_at DESC, id DESC
+LIMIT 1
+`
+
+type LastReplyMemberParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) LastReplyMember(ctx context.Context, arg LastReplyMemberParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, lastReplyMember, arg.WorkspaceID, arg.ConversationID)
+	var member_id uuid.UUID
+	err := row.Scan(&member_id)
+	return member_id, err
+}
+
 const rateConversation = `-- name: RateConversation :one
 UPDATE conversations SET rating = $1::text, rating_comment = $2, rated_at = $3::timestamptz, updated_at = $3::timestamptz
 WHERE workspace_id = $4 AND id = $5 AND status = 'closed' AND closed_at = $6

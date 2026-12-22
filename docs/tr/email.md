@@ -243,6 +243,24 @@ Geri dönen e-posta yalnızca `To` adreslerine gider, çünkü `Cc` ve `Bcc` onu
 üzerindeki işareti temizleyin. Toplu gönderimler, durum bildirimleri ve otomatik e-postalar bu yolla
 yeniden gönderilmez.
 
+## Kanal gönderemediğinde
+
+Bir kanalın SMTP hesabı, en az 15 dakikaya yayılan art arda 3 denemede hata verirse kanal gönderemiyor
+sayılır: sunucuya ulaşılamıyordur, TLS ya da oturum açma başarısızdır veya gönderen adresi
+reddediliyordur. Reddedilen bir alıcı ya da ileti sayılmaz.
+
+- Bu durumda `GET /v1/channels/{channelId}` yanıtındaki `sending`, kanalı okuyabilen herkese
+  `state: failing`, `failing_since`, `last_error` ve `last_error_at` değerlerini gösterir.
+- Sahipler ve yöneticiler her olay için kendi dillerinde, hatayı ve kanalın bağlantısını içeren tek bir
+  e-posta alır. Kişisel posta kutusunda e-postayı yalnızca kutunun sahibi alır. E-posta sunucunun kendi
+  posta hesabından ([`YUVA_SMTP_*`](configuration.md)) gider; bu hesap yoksa durum yalnızca
+  `sending` alanında görünür.
+
+SMTP hesabını kanal ayarlarından düzeltin. Gönderilebilen ilk e-posta ya da SMTP hesabındaki bir
+değişiklik `sending` değerini yeniden `ok` yapar. Bu arada başarısız olan e-postaları
+[yeniden gönderebilirsiniz](#başarısız-bir-e-postayı-yeniden-gönderme). Bültenler
+[kendiliğinden duraklar](broadcasts.md).
+
 ## E-postada arama
 
 Konuşma listesinin arama kutusu (`GET /v1/conversations` için `q`, MCP `search_conversations` için `query`) düz

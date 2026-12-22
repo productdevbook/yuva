@@ -387,6 +387,8 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &scheduledSendWorker{s: s})
 	river.AddWorker(workers, &scheduledFailedWorker{s: s})
 	river.AddWorker(workers, &replyFailedWorker{s: s})
+	river.AddWorker(workers, &channelFailingWorker{s: s})
+	river.AddWorker(workers, &webhookDisabledWorker{s: s})
 	river.AddWorker(workers, &mailForwardedWorker{s: s})
 	river.AddWorker(workers, &slaNotifyWorker{s: s})
 	river.AddWorker(workers, &slaSweepWorker{s: s})
@@ -554,6 +556,7 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 	}
 	cfg, err := s.channelSMTP(workspaceID, ch)
 	if err != nil {
+		s.noteSend(ctx, ch, err)
 		return "", err
 	}
 	conv, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: workspaceID, ID: msg.ConversationID})
@@ -671,6 +674,7 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 		attribute.Int("yuva.recipients", len(rcpts)), attribute.Int("yuva.message_bytes", len(raw)))
 	relayID, err := email.SendRelayed(sendCtx, s.sender, cfg, envelope, rcpts, raw)
 	telemetry.End(span, err)
+	s.noteSend(ctx, ch, err, envelope, me.FromAddress)
 	return relayID, err
 }
 
@@ -778,7 +782,7 @@ func (s *Server) channelSMTP(workspaceID uuid.UUID, ch store.EmailChannel) (emai
 	if len(ch.SmtpPassword) > 0 {
 		plain, err := s.secrets.Open(ch.SmtpPassword, smtpSecretContext(workspaceID, ch.ChannelID))
 		if err != nil {
-			return email.SMTPConfig{}, &email.PermanentError{Err: errors.New("the SMTP password cannot be decrypted with this master key")}
+			return email.SMTPConfig{}, &email.PermanentError{Err: &email.AccountError{Err: errors.New("the SMTP password cannot be decrypted with this master key")}}
 		}
 		password = string(plain)
 	}

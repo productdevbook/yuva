@@ -248,9 +248,9 @@ while it is on; a reopened conversation gets no new resolution target.
   queries, later migrations and Go strings). Every access change takes a per-workspace advisory lock
   first, then diffs; a direct revoke that a team still covers sends no `inbox_access.changed`.
   Deleting a team or revoking its grant on an inbox clears `team_id` on the affected conversations in
-  the same transaction, one `conversation.updated` each, no timeline entry; wherever a team is set or
-  kept the team row is locked `FOR SHARE` before the conversation, so a team deleted or revoked
-  mid-change answers `422 team_access`. Team payloads list only the `inbox_ids` the receiver sees;
+  the same transaction, one `conversation.updated` and, since #276, one `team_assigned` timeline event
+  each; wherever a team is set or kept the team row is locked `FOR SHARE` before the conversation, so a
+  team deleted or revoked mid-change answers `422 team_access`. Team payloads list only the `inbox_ids` the receiver sees;
   `team.updated` carries `removed_member_ids` and reaches removed members. Conversation create takes no
   `team_id`; bulk update does (#268); MCP `assign` and `bulk_update` take `team_id` or `remove_team`. The
   assignment columns on `teams` exist and #139 exposes them. `team.updated` is not audited.
@@ -315,7 +315,7 @@ while it is on; a reopened conversation gets no new resolution target.
   - When a due time is set, the same transaction queues `sla_check {conversation_id, target, due_at}` with `ScheduledAt = due_at`, and a warning check at `due_at − warn_minutes`.
   - The job acts only when the stored `t_due_at` still equals its `due_at`: `UPDATE … SET t_breached_at = now() WHERE … AND t_breached_at IS NULL AND t_met_at IS NULL AND t_due_at = $due RETURNING`. Stale jobs do nothing, and each breach fires once.
   - A per-minute sweep catches lost jobs via the `sla_due_at` index.
-- **Breach output.** A breach emits `conversation.sla_breached` and a warning emits `conversation.sla_warning` (realtime and webhooks). Both notify the assignee, or the team's members when there is no assignee, through two new member notification kinds (`sla_warning` push; `sla_breached` push and e-mail).
+- **Breach output.** A breach emits `conversation.sla_breached` and a warning emits `conversation.sla_warning` (realtime and webhooks). Both notify the assignee, or the team's members when there is no assignee, or, without either, the policy's `notify_member_ids`, else everyone with a grant on the inbox (#270, below), through two new member notification kinds (`sla_warning` push; `sla_breached` push and e-mail).
 - **API, stats, reports.** `Conversation.sla` = `{policy_id, due_at, state: on_track | due_soon | breached | met | paused, targets[]}`. `/v1/stats` gains `sla.met` and `sla.breached`, in total, per inbox and per member (`assignee_id_at_outcome`). Y-147 rolls up the met and breached instants of `conversation_sla`.
 - **Endpoints.** `/v1/sla-policies` (CRUD plus `PUT /order`): `inboxes:read` and `inboxes:manage`, owners and admins.
 
@@ -336,6 +336,16 @@ while it is on; a reopened conversation gets no new resolution target.
   policies; agents and limited keys see policies with no inbox list or one naming their inboxes.
   `conversation.updated` is also sent when only `sla` changes. Notification recipients still need
   inbox access; `away` skips team members, not the assignee.
+- **Recipients without an assignee or team (#270, migration 00191).** They used to be nobody, so the target
+  most likely to be missed, on a conversation nobody has taken, told no one. Now, in this order: the team's
+  members, `sla_policies.notify_member_ids` (at most 50), the members with a grant on the inbox (their own or a
+  team's, `member_inbox_access`), the owners and admins. Only members who see the inbox count, and a step
+  without any passes to the next; one whose members are all `away` does not. Owners and admins come last
+  because they see every inbox without having asked for this one. The notification carries the policy that
+  warned or breached and reads its list when it is sent; a policy deleted by then counts as an empty list.
+  An assignee who lost access still hands over to nobody. Removing a member, or their account, strips them from
+  the lists in the same transaction, under the SLA policies' advisory lock that policy writes take, so no write
+  keeps a member who is gone.
 
 **Automation rules (#141).**
 - **Rules.** `automation_rules (workspace_id, id, name, enabled, position, inbox_id nullable, trigger, idle_minutes, conditions jsonb, actions jsonb, created_by, …)`.
@@ -1889,6 +1899,21 @@ notices are no messages and have their own retries. Notes are never sent. The me
 errors are retried, 5xx replies fail at once. An e-mail channel can greet new conversations once
 per contact within a set interval; the greeting is a `system` message with
 `Auto-Submitted: auto-replied`.
+Failing channels (#262): `Channel.sending` of an e-mail channel turns `failing` after 3 consecutive attempts
+through its support SMTP account failed for the account (`email.AccountError`: no connection, TLS, sign-in,
+a password the master key cannot open, a refused sender) over at least 15 minutes. Replies, forwards and
+list mail count; broadcasts, status notices and probes do not, broadcasts have their own pause. A refusal
+of a recipient or a message neither counts nor clears: it says nothing about the account. Postfix refuses
+a sender at `RCPT TO` and Amazon SES after the message, so those replies are recognised by their text. A
+delivered mail or a change of the SMTP account clears it; an attempt that began with the earlier account is
+ignored. The counters are columns of `email_channels` (migration 00192), written under the row's lock after
+the attempt, and an error writing them never repeats a send. A server's answer can name the customer (the
+Amazon SES sandbox does), so in the stored error only the sender's addresses are whole and any other keeps
+its domain. Each change of state emits `inbox.updated`;
+everyone who reads the channel sees `sending`, a personal mailbox's only its owner. Turning `failing`
+queues one `channel_failing` job, which mails the inbox's owners and admins (a personal mailbox: its owner)
+through the server mailer; `failing_notified_at` is claimed before the mail goes, so an incident is mailed at
+most once, and one that ended first not at all.
 Signatures (Y-168): each member has an own signature per inbox (`/v1/me/signatures`, Markdown; an
 empty body means none) and an inbox has a default (`Inbox.signature`, set by owners and admins) with
 `{{member.name}}` and `{{member.title}}`, whose values are flattened to one line and have every ASCII
@@ -2277,7 +2302,9 @@ same on every retry; `webhook-timestamp`; `webhook-signature: v1,<base64 HMAC-SH
 id.timestamp.body>`, space-separated during a rotation). A 2xx answer succeeds; anything else is
 retried after 5 s, 1 min, 5 min, 30 min, 1 h, 2 h, 4 h, 8 h and 9 h (up to 10% jitter), about 24
 hours in all. An endpoint whose every attempt has failed for 24 hours, or that answers `410 Gone`,
-is disabled with the reason shown to members; enabling it again clears the reason, and any
+is disabled with the reason shown to members, which never holds the URL; the same transaction writes the
+audit entry `webhook.disabled` (actor `system`, `host`, `reason`) and queues one mail to owners and admins
+through the server mailer (`disabled_notified_at`, as for failing channels). Enabling it again clears the reason, and any
 delivery can be sent again by hand with the same `webhook-id`. The delivery log keeps the newest
 100 attempts per endpoint (status code, latency, the first 1 KiB of the answer, the error);
 finished deliveries are kept 7 days.
@@ -2693,7 +2720,8 @@ remote images, http(s)):
 
 Six events notify members: the first message of a conversation, from the contact, in a `live`
 or an `async` inbox (every member with access is a candidate); a later contact message in a
-conversation assigned to the member, or in an unassigned one (every member with access);
+conversation assigned to the member, or in an unassigned one (the members of its team, or every member
+with access when it has no team);
 someone else assigning a conversation to the member; and someone else mentioning the member in a
 note. A note names its mentions as member ids (`mentions` on `POST .../messages`, each a member
 who can see the inbox), stored on the message; the server does not parse `@` in the text. A River
@@ -2722,6 +2750,23 @@ read. A follow ends with the access: revoking an inbox, a team or a delegate, lo
 conversation delete the rows in the same transaction, removing the member cascades, and getting the access
 back does not restore them. A merge gives the target the followers of its sources and leaves each member one
 unread followed item.
+
+A conversation given to a team while nobody is assigned notifies that team (`assigned_to_my_team`, #276;
+push on, e-mail off by default), because a team assignment is a request to those people and used to tell
+nobody. Every change of a conversation's team writes a `team_assigned` timeline event with `team_id` and
+`previous_team_id` (either absent), on every path: a member, a key, bulk, a rule, a move to an inbox the
+team cannot see, and a team that was deleted or lost the inbox. The notify job reads the conversation again:
+it sends only while there is no assignee and the team is still that one, to the team's members with access
+except the member who did it; an `away` member and one with the conversation open get the feed item only. A
+rule's assignment is notified 10 seconds later, since automatic assignment is queued after the trigger's
+last rule and must be able to pick a member first; the picked member then gets `assigned_to_me` and the team
+nothing. Later contact messages in an unassigned conversation with a team
+(`message_in_unassigned_conversation`) go to that team only, not to everyone with access: the team is
+responsible, and the others would only learn to ignore the notification. Push for it is therefore on by
+default for the team's members, agents too; their own setting and their setting for the inbox still win. A team without a member who sees
+the inbox falls back to everyone, so no message goes unheard; a team whose members are all `away` does not.
+The first message of a conversation still reaches everyone, and a follower gets `followed_activity` whatever
+their team.
 
 A snooze that ends by itself notifies one member (`snooze_returned`, #264): the assignee, else the
 member who snoozed the conversation, because a snooze is somebody's promise to come back and nothing
@@ -2752,8 +2797,8 @@ follow, without another push. A later `sent` deletes the item in the same transa
 Each member chooses push and e-mail per event, and can override events per inbox. Defaults by
 role: push for everything, except that agents get no push for new `async` conversations and for
 messages in unassigned conversations (owners and admins triage those); e-mail only for messages
-in conversations assigned to the member, for assignments, for mentions and for replies that were not
-delivered, for every role, since being assigned or asked makes anyone responsible.
+in conversations assigned to the member, for assignments, for mentions, for replies that were not
+delivered and for bad ratings, for every role, since being assigned or asked makes anyone responsible.
 
 `GET /v1/me/mentions` lists the notes that mention the calling member, written by someone else,
 newest first, in the conversations the member can see now (losing an inbox hides its mentions), each
@@ -2766,9 +2811,10 @@ serves it. A client keeps it current from `message.created` (a note whose `menti
 member), `conversation.read`, `conversation.moved` and `inbox_access.changed`.
 
 The notification feed (`GET /v1/me/feed`, table `member_feed`) keeps what happened to a member:
-assigned to them, mentioned, an answer to their forward, an SLA target missed in a conversation
-assigned to them, their scheduled message not sent, mail a filter forwarded to them, a conversation
-back from its snooze, activity in a conversation they follow, and a reply that was not delivered. An item is
+assigned to them or to their team, mentioned, an answer to their forward, an SLA target missed in a conversation
+assigned to them (or one without an assignee they are notified of), their scheduled message not sent, mail a filter forwarded to them, a conversation
+back from its snooze, activity in a conversation they follow, a reply that was not delivered, and a bad
+rating of a conversation they handled. An item is
 written when the event happens, for each member it concerns except the one who caused it, whatever
 their push and e-mail settings. Items carry the conversation and, where there is one, the message;
 the list shows only conversations the member can see now. An item is read when the member reads or
@@ -2965,6 +3011,13 @@ turning it on never offers old conversations. Ratings are not stored for spam.
   `POST /client/v1/conversations/{id}/rating`.
 - Members see it on the conversation (`rating`, `closed_at`) and in the thread; `conversation.rated`
   goes to webhooks; `/v1/stats` counts ratings given in its window, in total and per inbox.
+- A `bad` rating notifies one member (`rated_bad`, #277; push and e-mail on by default), because the person who
+  handled the conversation is the one who can still make it right, and a closed conversation is not looked at
+  again. It is the assignee, else the last member who replied (the member who sent a key's draft counts,
+  automatic replies do not); one who cannot see the inbox is passed over, and nobody is told when neither can.
+  It reaches an `away` member too. Push, e-mail and the feed item show the comment. A `good` rating notifies
+  nobody. A close is rated once, so a repeat means a later close: its item replaces the member's unread one
+  (a read or done one stays), and a rating already overtaken by a newer one when the job runs is not sent.
 - E-mail contacts: two minutes after a member or API key closes an e-mail conversation (time to
   undo), a River job checks that it is still closed and unrated, a member or bot replied in it and
   the address is deliverable, then sends one automatic reply in the thread (`Auto-Submitted`, in
@@ -5873,7 +5926,7 @@ they belong to no channel. (#136, migration 00095)
   `member.joined`, `member.role_changed`, `member.removed`, `member.inbox_access_granted`,
   `member.inbox_access_revoked`, `invite.created`, `invite.deleted`, `api_key.created`,
   `api_key.revoked`, `oauth_grant.created`, `oauth_grant.revoked`, `webhook.created`,
-  `webhook.updated`, `webhook.deleted`, `webhook.secret_rotated`, `channel.credentials_changed`, `channel.minimum_version_changed`,
+  `webhook.updated`, `webhook.deleted`, `webhook.disabled` (actor `system`), `webhook.secret_rotated`, `channel.credentials_changed`, `channel.minimum_version_changed`,
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
   `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,

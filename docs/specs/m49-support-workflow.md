@@ -20,13 +20,11 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
 6. [Exists] A failed reply (SMTP or bounce) notifies its author, else the assignee, else the team, else
    the inbox's members. As built (#266): automatic mail (system messages, replies of rules) notifies
    nobody, only the webhook reports it; its bounces are mostly forged senders.
-7. [Change] A conversation given to a team with no member assigned notifies the team, and its later
-   messages reach the team instead of everyone with access. Reason: today team assignment notifies
-   nobody (`classify` in `api/internal/api/notifications.go` reads only `assignee_id`, and
-   `recordChanges` writes no timeline event for a team).
-8. [New] A `bad` rating notifies the assignee, else the last member who replied.
-9. [Change] An SLA warning or breach with no assignee and no team goes to members chosen on the
-   policy, else everyone with a grant on the inbox. Reason: `slaRecipients` returns nobody.
+7. [Exists] A conversation given to a team with no member assigned notifies the team, and its later
+   messages reach the team instead of everyone with access. Reason: team assignment notified nobody.
+8. [Exists] A `bad` rating notifies the assignee, else the last member who replied.
+9. [Exists] An SLA warning or breach with no assignee and no team goes to members chosen on the
+   policy, else everyone with a grant on the inbox, else owners and admins. Reason: it notified nobody.
 10. [Exists] Business hours have closed days. Reason: holiday calendars were left out of M28 for scope.
     They are dates the team types, not a public-holiday database.
 11. [Exists] Changing business hours, time zone or closures recomputes running SLA targets. Reason:
@@ -36,7 +34,7 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
     no undo other than merge [Exists].
 14. [New] A transcript is mail about a conversation, not a message in it. A visitor gets it only at a
     verified address. The mobile SDKs get none: the app keeps the history.
-15. [New] Owners and admins are told of a disabled webhook endpoint and of a failing e-mail channel.
+15. [Exists] Owners and admins are told of a disabled webhook endpoint and of a failing e-mail channel.
 16. [New] Conversations export as a ZIP of JSON or CSV, kept 7 days. Personal mailboxes are never in
     it. Attachments are references, not files. No MCP tool. The archive of one person's data with files
     is M52's contact data export; this one is for periods and inboxes, and the two share the ZIP job
@@ -106,7 +104,7 @@ mentioning oneself follows nothing. A follow or its end sends `conversation.upda
 
 ### 2.5 Notification kinds and webhooks
 
-[New] `NotificationEvents`, `NotificationEventsUpdate`, `PushNotification.event`:
+[Exists] `NotificationEvents`, `NotificationEventsUpdate`, `PushNotification.event`:
 
 | Key | Default push / e-mail | Feed event | Body (en) |
 |---|---|---|---|
@@ -125,6 +123,13 @@ database already accepts all five feed events; the API names each with its own i
 assignee are told while `away`; an `away` member of the team or inbox gets the feed item only. The feed
 item's `text` is the error, its `actor` the author unless the reader is.
 
+[Exists] `assigned_to_my_team`. As built (#276): the feed item's `actor` is the member who assigned it, absent
+for a key or a rule. Later messages keep the kind `message_in_unassigned_conversation`; for the team's members,
+agents too, its push is on by default.
+
+[Exists] `rated_bad`. As built (#277): it also reaches an `away` member. The feed item is about the `rated` event
+message; its `text` is the comment (absent without one), it has no `actor`, the contact is the conversation's.
+
 For a reply that is not the reader's own, `reply_failed` reads "A reply was not delivered: <error>".
 Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for other kinds [Exists].
 
@@ -133,7 +138,9 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
   included. `sdk/go/webhook` gets the type. As built (#266): derived from the stored `message.updated` event;
   a forward's goes only to endpoints with `include_notes`, like its `message.created`, because a forward
   is internal; a second report about the same failure sends nothing.
-- [New] `MessageEvent.type` `team_assigned` with `team_id` and `previous_team_id` (either absent).
+- [Exists] `MessageEvent.type` `team_assigned` with `team_id` and `previous_team_id` (either absent). As built
+  (#276): also when a team is deleted or loses the inbox, which wrote no timeline event before; MCP's
+  message events carry both ids.
 
 ### 2.6 Rule conditions and SLA recipients
 
@@ -146,8 +153,10 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
   (#269): the value has no spaces or commas, as for `from`; the detail starts with the condition's place
   (`conditions[0]: `); a typed address counts once confirmed. The panel's rule editor does not list the
   field yet and drops conditions it does not list when it saves a rule, so #284 adds it before the release.
-- [New] `SlaPolicy.notify_member_ids` (array, at most 50; create and update). `400 validation_failed`
-  "notify_member_ids must be members of the workspace". A removed member is stripped.
+- [Exists] `SlaPolicy.notify_member_ids` (array, at most 50; create and update). `400 validation_failed`
+  "notify_member_ids must be members of the workspace". A removed member is stripped. As built (#270): 51 or
+  more is `400 validation_failed` "notify_member_ids holds at most 50 members"; repeats are dropped; a member
+  without access to the inbox may be listed and is passed over when notifying.
 
 ### 2.7 Closed days
 
@@ -252,16 +261,20 @@ As built (#278):
 
 ### 2.11 Failing channel and disabled webhook
 
-- [New] `Channel.sending` on e-mail channels: `{state: ok|failing, failing_since?, last_error?,
+- [Exists] `Channel.sending` on e-mail channels: `{state: ok|failing, failing_since?, last_error?,
   last_error_at?}`, for those who read channels; a personal mailbox's only for its owner.
 - Failing: at least 3 consecutive send attempts through the channel's support SMTP failed for the
   account (connect, TLS, sign-in, sender refused), over 15 minutes or more. A refused recipient does
   not count. A successful send or a change of the SMTP settings clears it. [Exists] broadcast SMTP
-  has its own pause. `inbox.updated` is sent on each change of state.
-- [New] One mail per incident to owners and admins (personal mailbox: its owner), by the server's own
+  has its own pause. `inbox.updated` is sent on each change of state. As built (#262): replies, forwards and
+  list mail count; a refused recipient or message neither counts nor clears; the three fields are there
+  only while `failing`; `inbox.updated` carries the inbox, so clients read the channel again.
+- [Exists] One mail per incident to owners and admins (personal mailbox: its owner), by the server's own
   mailer, in their language, with the error and a link. The same for a webhook endpoint Yuva disables
   [Exists disabling]; audit `webhook.disabled` by `system` with `host` and `reason`. No server mailer:
-  the state shows in the panel only.
+  the state shows in the panel only. As built (#262): a mail is claimed before it is sent, so at most one
+  goes out, and none when the channel recovered or the endpoint was enabled first; the stored `reason`
+  leaves the URL out, since its path can hold a secret.
 
 ### 2.12 Export
 
@@ -316,15 +329,16 @@ Every new table has `workspace_id` and every query filters by it.
   from `through` over messages).
 - [Exists] **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
   PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
-- **sla recipients**: `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
+- [Exists] **sla recipients** (migration 00191): `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
 - [Exists] **closures**: no table or migration; they live in `inboxes.business_hours` jsonb.
 - **saved files**: `saved_files (id, workspace_id, canned_reply_id, macro_id, storage_key unique,
   filename, content_type, size_bytes, created_at)`, exactly one owner.
 - [Exists] **split**: `conversations.split_from_id` (`SET NULL`), `split_at` (set on both sides), migrations 00189
   and 00190.
 - **transcripts**: `email_confirmations.transcript_conversation_id`; channel setting `transcript`.
-- **channel sending state**: `channels.send_failures`, `failing_since`, `last_send_error`,
-  `last_send_error_at`, `failing_notified_at`; `webhook_endpoints.disabled_notified_at`.
+- **channel sending state** [Exists] (migration 00192): `email_channels.send_failures`, `failing_since`,
+  `last_send_error`, `last_send_error_at`, `failing_notified_at` (beside the SMTP account, not on `channels`);
+  `webhook_endpoints.disabled_notified_at`.
 - **conversation exports**: `conversation_exports` modelled on `analytics_exports` [Exists].
 
 ## 4. Jobs, events, deletion
@@ -349,12 +363,20 @@ Every new table has `workspace_id` and every query filters by it.
   (`retry`, [Exists]) deletes the item. Scheduled messages that never queued keep
   `scheduled_send_failed` [Exists]. As built (#266): when a message sent again fails again, its item comes
   back unread and the e-mail may follow, without a second push.
-- Team: `team_assigned` is notifiable while the conversation has no assignee; recipients are team
+- [Exists] Team: `team_assigned` is notifiable while the conversation has no assignee; recipients are team
   members with access, minus the actor. An unassigned conversation's later messages go to them; a team
-  with none falls back to everyone.
-- Rating: queued from `rate`; a repeated rating of the same close replaces the unread item.
-- SLA: `NotifySLA` uses the order of decision 9; away members are skipped, paused ones not pushed
-  [Exists]; each target still notifies once.
+  with none falls back to everyone. As built (#276): the fallback is for messages only, the assignment itself
+  tells nobody then; the notify job for a rule's assignment runs 10 seconds later, so automatic
+  assignment picks first; `away` members get the feed item only.
+- [Exists] Rating: the `rated` event `rate` writes queues the `notify` job; only `bad` is notifiable. A close is rated
+  once (`409 already_rated` [Exists]), so there is no second rating of the same close; a `bad` rating of a
+  later close replaces the member's unread item. As built (#277): an assignee without access is passed over
+  for the last member who replied; the member who sent a key's draft counts as its author, automatic
+  replies count for nobody; a rating that a newer one overtook before the job ran notifies nobody.
+- [Exists] SLA: `NotifySLA` uses the order of decision 9; away members are skipped, paused ones not pushed;
+  each target still notifies once. As built (#270): a team none of whose members sees the inbox counts as no team;
+  a step whose members are all away does not pass to the next; a breach leaves a feed item for everyone in
+  the step, away ones included; the breach e-mail's footer also names conversations nobody has.
 - [Exists] Reclock: in the inbox update's transaction, as the move to `mail` does: remaining time with
   the old calendar, new due time with the new one, new `sla_check` jobs; breached and met untouched. As built
   (#271): paused targets keep their remaining time, a due time already passed stays, a target warned once
@@ -367,7 +389,8 @@ Every new table has `workspace_id` and every query filters by it.
   lose its pauses and breach late replies again; only a running reply target that a moved message started
   moves to the oldest unanswered message that stayed, or ends without an outcome. A match in a conversation
   of the sender's contact still comes before the `In-Reply-To` one.
-- Transcript and failing mails run as River jobs; audit `conversation.transcript_sent` for member
+- [Exists] Failing mails run as River jobs, `channel_failing` and `webhook_disabled` (#262).
+- Transcript mails run as River jobs; audit `conversation.transcript_sent` for member
   sends (no address, no content).
 - Export: job `conversation_export` streams to object storage; the daily clean-up deletes files after
   7 days; workspace deletion deletes them. Deleting or redacting data (a contact, a conversation for

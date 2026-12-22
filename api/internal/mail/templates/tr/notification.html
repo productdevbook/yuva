@@ -1,7 +1,13 @@
-{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "Bir ziyaretçi") " yanıt bekliyor")) (and .Failed "Bir yanıt teslim edilemedi") (and .Mentions "Bir notta sizden bahsedildi") (and .Returned "Ertelenen bir konuşma geri döndü") (and .Activity "Takip ettiğiniz bir konuşmada yenilik var") "Bir ileti yanıtlandı")}}
+{{template "heading" (or (and (or .Messages .Assigned .Team) (print (or .Contact "Bir ziyaretçi") " yanıt bekliyor")) (and .Failed "Bir yanıt teslim edilemedi") (and .Rated "Bir konuşma kötü olarak değerlendirildi") (and .Mentions "Bir notta sizden bahsedildi") (and .Returned "Ertelenen bir konuşma geri döndü") (and .Activity "Takip ettiğiniz bir konuşmada yenilik var") "Bir ileti yanıtlandı")}}
 {{- range .Failed}}
 <p style="margin:0;"><strong>{{$.Inbox}}</strong> gelen kutusundaki {{if .Own}}yanıtınız{{else}}bir yanıt{{end}} teslim edilemedi{{if $.Subject}}: {{$.Subject}}{{end}}.</p>
 {{template "quote" .Reason}}
+{{- end}}
+{{- if .Rated}}
+<p style="margin:0{{if not .RatedText}} 0 16px 0{{end}};">{{if .Contact}}<strong>{{.Contact}}</strong>{{else}}Bir ziyaretçi{{end}} <strong>{{.Inbox}}</strong> gelen kutusundaki bir konuşmayı kötü olarak değerlendirdi{{if .Subject}}: {{.Subject}}{{end}}.</p>
+{{- if .RatedText}}
+{{template "quote" .RatedText}}
+{{- end}}
 {{- end}}
 {{- if .Returned}}
 <p style="margin:0 0 16px 0;"><strong>{{.Inbox}}</strong> gelen kutusundaki bir konuşmanın ertelemesi bitti{{if .Subject}}: {{.Subject}}{{end}}.</p>
@@ -9,8 +15,11 @@
 {{- if .Assigned}}
 <p style="margin:0 0 16px 0;">{{if .AssignedBy}}<strong>{{.AssignedBy}}</strong> size <strong>{{.Inbox}}</strong> gelen kutusunda bir konuşma atadı{{else}}<strong>{{.Inbox}}</strong> gelen kutusunda size bir konuşma atandı{{end}}{{if .Subject}}: {{.Subject}}{{end}}.</p>
 {{- end}}
+{{- if .Team}}
+<p style="margin:0 0 16px 0;">{{if .TeamBy}}<strong>{{.TeamBy}}</strong> <strong>{{.Inbox}}</strong> gelen kutusundaki bir konuşmayı <strong>{{.Team}}</strong> ekibine atadı{{else}}<strong>{{.Inbox}}</strong> gelen kutusundaki bir konuşma <strong>{{.Team}}</strong> ekibine atandı{{end}}{{if .Subject}}: {{.Subject}}{{end}}.</p>
+{{- end}}
 {{- if .Messages}}
-<p style="margin:0;">{{if .Contact}}<strong>{{.Contact}}</strong>{{else}}Bir ziyaretçi{{end}} yazdı{{if and .Subject (not .Assigned)}} (“{{.Subject}}”){{end}}:</p>
+<p style="margin:0;">{{if .Contact}}<strong>{{.Contact}}</strong>{{else}}Bir ziyaretçi{{end}} yazdı{{if and .Subject (not (or .Assigned .Team))}} (“{{.Subject}}”){{end}}:</p>
 {{range .Messages}}{{template "quote" .}}{{end}}
 {{- if .More}}
 <p class="y-muted" style="margin:0 0 16px 0;font-size:13px;color:#71717a;">…ve {{.More}} mesaj daha.</p>

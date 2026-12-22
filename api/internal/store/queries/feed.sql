@@ -56,6 +56,11 @@ RETURNING id, member_id;
 DELETE FROM member_feed WHERE workspace_id = @workspace_id AND message_id = @message_id::uuid AND event = 'reply_failed'
 RETURNING member_id;
 
+-- name: DeleteEarlierRatedFeed :exec
+DELETE FROM member_feed
+WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id::uuid AND member_id = ANY(@member_ids::uuid[])
+  AND event = 'rated_bad' AND message_id <> @message_id::uuid AND read_at IS NULL AND done_at IS NULL;
+
 -- name: ListFeed :many
 SELECT f.id, f.event, f.conversation_id, f.broadcast_id, f.discussion_id, f.message_id, f.actor, f.created_at,
        (f.read_at IS NOT NULL)::bool AS read, f.done_at, f.snoozed_until, f.snooze_until_reply, f.returned_at, f.sort_at,

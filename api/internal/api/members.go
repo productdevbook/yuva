@@ -197,6 +197,9 @@ func (s *Server) removeMember(ctx context.Context, p principal, memberID uuid.UU
 		if err := q.LockInboxAccess(ctx, p.workspaceID); err != nil {
 			return err
 		}
+		if err := q.LockSLAPolicies(ctx, p.workspaceID); err != nil {
+			return err
+		}
 		target, err := lockedMember(ctx, q, p, memberID)
 		if err != nil {
 			return err
@@ -233,6 +236,9 @@ func (s *Server) removeMember(ctx context.Context, p principal, memberID uuid.UU
 			return err
 		}
 		if err := q.RecordMemberRemoval(ctx, store.RecordMemberRemovalParams{WorkspaceID: p.workspaceID, PersonID: target.PersonID, Now: s.now()}); err != nil {
+			return err
+		}
+		if err := q.StripMemberFromSLAPolicies(ctx, store.StripMemberFromSLAPoliciesParams{WorkspaceID: p.workspaceID, MemberID: target.ID, Now: s.now()}); err != nil {
 			return err
 		}
 		return q.ClearMacroAssignee(ctx, store.ClearMacroAssigneeParams{WorkspaceID: p.workspaceID, MemberID: target.ID.String()})

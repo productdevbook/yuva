@@ -12,6 +12,25 @@ import (
 	"uuid"
 )
 
+const claimWebhookDisabledNotice = `-- name: ClaimWebhookDisabledNotice :execrows
+UPDATE webhook_endpoints SET disabled_notified_at = $1::timestamptz
+WHERE workspace_id = $2 AND id = $3 AND NOT enabled AND disabled_at IS NOT NULL AND disabled_notified_at IS NULL
+`
+
+type ClaimWebhookDisabledNoticeParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) ClaimWebhookDisabledNotice(ctx context.Context, arg ClaimWebhookDisabledNoticeParams) (int64, error) {
+	result, err := q.db.Exec(ctx, claimWebhookDisabledNotice, arg.Now, arg.WorkspaceID, arg.ID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const contactInboxIDs = `-- name: ContactInboxIDs :many
 SELECT x.inbox_id FROM contact_external_ids x WHERE x.workspace_id = $1 AND x.contact_id = $2
 UNION
@@ -117,7 +136,7 @@ func (q *Queries) CreateWebhookDelivery(ctx context.Context, arg CreateWebhookDe
 const createWebhookEndpoint = `-- name: CreateWebhookEndpoint :one
 INSERT INTO webhook_endpoints (id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $10)
-RETURNING id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at
+RETURNING id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at, disabled_notified_at
 `
 
 type CreateWebhookEndpointParams struct {
@@ -164,6 +183,7 @@ func (q *Queries) CreateWebhookEndpoint(ctx context.Context, arg CreateWebhookEn
 		&i.DisabledReason,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.DisabledNotifiedAt,
 	)
 	return i, err
 }
@@ -380,7 +400,7 @@ func (q *Queries) GetWebhookDelivery(ctx context.Context, arg GetWebhookDelivery
 }
 
 const getWebhookEndpoint = `-- name: GetWebhookEndpoint :one
-SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at FROM webhook_endpoints WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at, disabled_notified_at FROM webhook_endpoints WHERE workspace_id = $1 AND id = $2
 `
 
 type GetWebhookEndpointParams struct {
@@ -408,6 +428,7 @@ func (q *Queries) GetWebhookEndpoint(ctx context.Context, arg GetWebhookEndpoint
 		&i.DisabledReason,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.DisabledNotifiedAt,
 	)
 	return i, err
 }
@@ -456,7 +477,7 @@ func (q *Queries) ListDeliveryAttempts(ctx context.Context, arg ListDeliveryAtte
 }
 
 const listEnabledWebhookEndpoints = `-- name: ListEnabledWebhookEndpoints :many
-SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at FROM webhook_endpoints WHERE workspace_id = $1 AND enabled ORDER BY created_at, id
+SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at, disabled_notified_at FROM webhook_endpoints WHERE workspace_id = $1 AND enabled ORDER BY created_at, id
 `
 
 func (q *Queries) ListEnabledWebhookEndpoints(ctx context.Context, workspaceID uuid.UUID) ([]WebhookEndpoint, error) {
@@ -485,6 +506,7 @@ func (q *Queries) ListEnabledWebhookEndpoints(ctx context.Context, workspaceID u
 			&i.DisabledReason,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.DisabledNotifiedAt,
 		); err != nil {
 			return nil, err
 		}
@@ -603,7 +625,7 @@ func (q *Queries) ListWebhookDeliveries(ctx context.Context, arg ListWebhookDeli
 }
 
 const listWebhookEndpoints = `-- name: ListWebhookEndpoints :many
-SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at FROM webhook_endpoints
+SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at, disabled_notified_at FROM webhook_endpoints
 WHERE workspace_id = $1 AND ($2::uuid IS NULL OR inbox_id = $2::uuid)
 ORDER BY created_at, id
 `
@@ -639,6 +661,7 @@ func (q *Queries) ListWebhookEndpoints(ctx context.Context, arg ListWebhookEndpo
 			&i.DisabledReason,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.DisabledNotifiedAt,
 		); err != nil {
 			return nil, err
 		}
@@ -688,7 +711,7 @@ func (q *Queries) LockDeliveriesMentioning(ctx context.Context, arg LockDeliveri
 }
 
 const lockWebhookEndpoint = `-- name: LockWebhookEndpoint :one
-SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at FROM webhook_endpoints WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at, disabled_notified_at FROM webhook_endpoints WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockWebhookEndpointParams struct {
@@ -716,6 +739,7 @@ func (q *Queries) LockWebhookEndpoint(ctx context.Context, arg LockWebhookEndpoi
 		&i.DisabledReason,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.DisabledNotifiedAt,
 	)
 	return i, err
 }
@@ -795,7 +819,7 @@ func (q *Queries) RecordWebhookAttempt(ctx context.Context, arg RecordWebhookAtt
 const rotateWebhookSecret = `-- name: RotateWebhookSecret :one
 UPDATE webhook_endpoints SET previous_secret = secret, previous_secret_until = $1, secret = $2, updated_at = $3
 WHERE workspace_id = $4 AND id = $5
-RETURNING id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at
+RETURNING id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at, disabled_notified_at
 `
 
 type RotateWebhookSecretParams struct {
@@ -832,6 +856,7 @@ func (q *Queries) RotateWebhookSecret(ctx context.Context, arg RotateWebhookSecr
 		&i.DisabledReason,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.DisabledNotifiedAt,
 	)
 	return i, err
 }
@@ -857,9 +882,10 @@ UPDATE webhook_endpoints SET url = $1, description = $2, events = $3, include_no
     disabled_at = CASE WHEN $5::bool THEN NULL ELSE disabled_at END,
     disabled_reason = CASE WHEN $5::bool THEN NULL ELSE disabled_reason END,
     failing_since = CASE WHEN $5::bool AND NOT enabled THEN NULL ELSE failing_since END,
+    disabled_notified_at = CASE WHEN $5::bool THEN NULL ELSE disabled_notified_at END,
     updated_at = $6
 WHERE workspace_id = $7 AND id = $8
-RETURNING id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at
+RETURNING id, workspace_id, inbox_id, url, description, events, include_notes, enabled, secret, previous_secret, previous_secret_until, failing_since, disabled_at, disabled_reason, created_at, updated_at, disabled_notified_at
 `
 
 type UpdateWebhookEndpointParams struct {
@@ -902,6 +928,7 @@ func (q *Queries) UpdateWebhookEndpoint(ctx context.Context, arg UpdateWebhookEn
 		&i.DisabledReason,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.DisabledNotifiedAt,
 	)
 	return i, err
 }

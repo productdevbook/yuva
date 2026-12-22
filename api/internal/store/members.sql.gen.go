@@ -26,6 +26,22 @@ func (q *Queries) ClearMemberRemoval(ctx context.Context, arg ClearMemberRemoval
 	return err
 }
 
+const countMembersAmong = `-- name: CountMembersAmong :one
+SELECT count(*) FROM members WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+`
+
+type CountMembersAmongParams struct {
+	WorkspaceID uuid.UUID
+	Ids         []uuid.UUID
+}
+
+func (q *Queries) CountMembersAmong(ctx context.Context, arg CountMembersAmongParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countMembersAmong, arg.WorkspaceID, arg.Ids)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const countOwners = `-- name: CountOwners :one
 SELECT count(*) FROM members WHERE workspace_id = $1 AND role = 'owner'
 `
@@ -153,6 +169,77 @@ func (q *Queries) GetMemberByPerson(ctx context.Context, arg GetMemberByPersonPa
 		&i.FollowOnMention,
 	)
 	return i, err
+}
+
+const listInboxManagerAddresses = `-- name: ListInboxManagerAddresses :many
+SELECT p.email, p.locale FROM inboxes i
+JOIN members m ON m.workspace_id = i.workspace_id
+    AND CASE WHEN i.personal THEN m.id = i.owner_member_id ELSE m.role IN ('owner', 'admin') END
+JOIN people p ON p.id = m.person_id
+WHERE i.workspace_id = $1 AND i.id = $2
+ORDER BY m.created_at, m.id
+`
+
+type ListInboxManagerAddressesParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+type ListInboxManagerAddressesRow struct {
+	Email  string
+	Locale string
+}
+
+// A personal mailbox has one manager, its owner, whatever their role.
+func (q *Queries) ListInboxManagerAddresses(ctx context.Context, arg ListInboxManagerAddressesParams) ([]ListInboxManagerAddressesRow, error) {
+	rows, err := q.db.Query(ctx, listInboxManagerAddresses, arg.WorkspaceID, arg.InboxID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListInboxManagerAddressesRow
+	for rows.Next() {
+		var i ListInboxManagerAddressesRow
+		if err := rows.Scan(&i.Email, &i.Locale); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listManagerAddresses = `-- name: ListManagerAddresses :many
+SELECT p.email, p.locale FROM members m JOIN people p ON p.id = m.person_id
+WHERE m.workspace_id = $1 AND m.role IN ('owner', 'admin')
+ORDER BY m.created_at, m.id
+`
+
+type ListManagerAddressesRow struct {
+	Email  string
+	Locale string
+}
+
+func (q *Queries) ListManagerAddresses(ctx context.Context, workspaceID uuid.UUID) ([]ListManagerAddressesRow, error) {
+	rows, err := q.db.Query(ctx, listManagerAddresses, workspaceID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListManagerAddressesRow
+	for rows.Next() {
+		var i ListManagerAddressesRow
+		if err := rows.Scan(&i.Email, &i.Locale); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const listMemberPresence = `-- name: ListMemberPresence :many

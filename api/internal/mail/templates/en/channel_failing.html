@@ -1,0 +1,5 @@
+{{template "heading" "A channel cannot send mail"}}
+<p style="margin:0 0 16px 0;">Mail through the channel “{{.Channel}}” of <strong>{{.Inbox}}</strong> ({{.Address}}) has failed since {{.Since}}. Customers do not get replies from it.</p>
+<p style="margin:0 0 16px 0;">The mail server's last answer: {{.Error}}</p>
+<p style="margin:0 0 16px 0;">Check the SMTP account in the channel's settings. Yuva goes back to normal by itself with the next mail that goes out; replies that failed can be sent again from their conversations.</p>
+{{template "button" (button .URL "Open the channel")}}

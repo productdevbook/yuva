@@ -15,11 +15,12 @@ import (
 )
 
 type SLANotifyArgs struct {
-	WorkspaceID    uuid.UUID `json:"workspace_id"`
-	ConversationID uuid.UUID `json:"conversation_id"`
-	Target         string    `json:"target"`
-	DueAt          time.Time `json:"due_at"`
-	Breached       bool      `json:"breached,omitempty"`
+	WorkspaceID    uuid.UUID  `json:"workspace_id"`
+	ConversationID uuid.UUID  `json:"conversation_id"`
+	PolicyID       *uuid.UUID `json:"policy_id,omitempty"`
+	Target         string     `json:"target"`
+	DueAt          time.Time  `json:"due_at"`
+	Breached       bool       `json:"breached,omitempty"`
 }
 
 func (SLANotifyArgs) Kind() string { return "sla_notify" }
@@ -57,6 +58,44 @@ func slaRecipients(ctx context.Context, q *store.Queries, c store.Conversation) 
 	return out, false, nil
 }
 
+// slaNotified are the assignee, else the members of the team, else those the policy names, else those
+// with a grant on the inbox, else the owners and admins; past the assignee, a step nobody of which can
+// see the inbox is passed over. The second result tells whether the conversation is theirs as an assignee.
+func (s *Server) slaNotified(ctx context.Context, c store.Conversation, policyID *uuid.UUID, candidates []store.ListNotificationCandidatesRow) ([]uuid.UUID, bool, error) {
+	if c.AssigneeID != nil {
+		return []uuid.UUID{*c.AssigneeID}, true, nil
+	}
+	team, err := s.teamWithAccess(ctx, c, candidates)
+	if err != nil || len(team) > 0 {
+		return team, false, err
+	}
+	var named []uuid.UUID
+	if policyID != nil {
+		p, err := s.st.GetSLAPolicy(ctx, store.GetSLAPolicyParams{WorkspaceID: c.WorkspaceID, ID: *policyID})
+		if err != nil && !store.IsNotFound(err) {
+			return nil, false, err
+		}
+		named = p.NotifyMemberIds
+	}
+	var chosen, granted, all []uuid.UUID
+	for _, r := range candidates {
+		all = append(all, r.ID)
+		if r.Granted {
+			granted = append(granted, r.ID)
+		}
+		if containsID(named, r.ID) {
+			chosen = append(chosen, r.ID)
+		}
+	}
+	switch {
+	case len(chosen) > 0:
+		return chosen, false, nil
+	case len(granted) > 0:
+		return granted, false, nil
+	}
+	return all, false, nil
+}
+
 // NotifySLA sends the pushes and the e-mail of an SLA warning or breach to the members it
 // concerns who still have access to the inbox and want it.
 func (s *Server) NotifySLA(ctx context.Context, a SLANotifyArgs) error {
@@ -71,16 +110,16 @@ func (s *Server) NotifySLA(ctx context.Context, a SLANotifyArgs) error {
 	if err != nil {
 		return err
 	}
-	who, mine, err := slaRecipients(ctx, s.st.Queries, c)
-	if err != nil || len(who) == 0 {
-		return err
-	}
 	in, err := s.st.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ws, ID: c.InboxID})
 	if err != nil {
 		return err
 	}
 	candidates, err := s.st.ListNotificationCandidates(ctx, store.ListNotificationCandidatesParams{WorkspaceID: ws, InboxID: in.ID})
 	if err != nil {
+		return err
+	}
+	who, mine, err := s.slaNotified(ctx, c, a.PolicyID, candidates)
+	if err != nil || len(who) == 0 {
 		return err
 	}
 	overrides, err := s.st.ListInboxNotificationsOfInbox(ctx, store.ListInboxNotificationsOfInboxParams{WorkspaceID: ws, InboxID: in.ID})

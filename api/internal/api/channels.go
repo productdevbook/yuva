@@ -22,6 +22,7 @@ func (s *Server) channelBody(c store.Channel, e *store.EmailChannel, chat *store
 		out.Email = emailChannelBody(*e)
 		out.Email.Ses = s.emailSesBody(*e, t)
 		out.Email.Verification = s.emailVerificationBody(*e)
+		out.Sending = channelSendingBody(*e)
 		if addr := s.forwardingAddress(*e); addr != "" {
 			out.ForwardingAddress = &addr
 		}
@@ -399,6 +400,11 @@ func (s *Server) UpdateChannel(ctx context.Context, req oas.UpdateChannelRequest
 			saved, err := saveEmailChannel(ctx, q, arg)
 			if err != nil {
 				return err
+			}
+			if prev != nil && !sameSMTP(*prev, saved) {
+				if err := clearSendFailures(ctx, q, events, saved); err != nil {
+					return err
+				}
 			}
 			bc, err := s.emailBroadcastParams(p.workspaceID, c.ID, req.Body.Email, prev)
 			if err != nil {

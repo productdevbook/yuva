@@ -27,6 +27,7 @@ Yanıt politikadır, `201`. Üç hedeften en az birini verin; dakikası olmayan 
 | `inbox_ids`, `channel_kinds`, `label_ids`, `priorities` | Koşullar. Hepsi sağlanmalı; bir listede herhangi bir öğe eşleşir; boş liste her şeyle eşleşir. `channel_kinds` değerleri `email`, `chat`, `app` ve `api`. |
 | `first_reply_minutes`, `next_reply_minutes`, `resolution_minutes` | Hedefler, mesai dakikası olarak. |
 | `warn_minutes` | Uyarının son tarihten ne kadar önce gönderileceği. |
+| `notify_member_ids` | Konuşmanın ne atananı ne ekibi varken [bildirim alan](#üye-bildirimleri) en çok 50 üye. Varsayılan olarak boştur: gelen kutusuna erişim verilmiş herkes. Çalışma alanından ayrılan üye listeden çıkar. |
 
 `PATCH /v1/sla-policies/{slaPolicyId}` gönderdiğinizi değiştirir; `null` bir hedefin izlenmesini
 bırakır ve biri kalmak zorundadır. Bir çalışma alanında en fazla 100 politika olur (`403 sla_policy_limit`).
@@ -140,9 +141,16 @@ politika her şeyle eşleşmeye başlamaz.
 | `sla_warning` | Push | Bir hedefin süresi dolmak üzere. |
 | `sla_breached` | Push ve hemen e-posta | Bir hedef kaçırıldı. |
 
-Atanan üyeye bildirilir; yoksa konuşmanın ekibinin üyelerine; ikisi de yoksa kimseye. Üyenin gelen
-kutusuna hâlâ erişimi olmalıdır. `away` durumundaki üye kendi konuşmaları için yine bildirim alır, ekibinin
-konuşmaları için almaz. Üyeler türleri `PATCH /v1/me/notifications` ile değiştirir (yalnızca üye
+Aşağıdakilerden, gelen kutusuna erişimi olan bir üyesi bulunan ilki bildirim alır:
+
+1. Atanan üye. Biri atanmışken başka kimseye bildirilmez.
+2. Konuşmanın ekibinin üyeleri.
+3. Politikanın `notify_member_ids` listesindeki üyeler.
+4. Gelen kutusuna doğrudan ya da bir ekip üzerinden erişim verilmiş üyeler.
+5. Sahipler ve yöneticiler.
+
+`away` durumundaki üye kendi konuşmaları için yine bildirim alır, diğerleri için almaz; adımdaki herkes
+`away` ise sonraki adıma geçilmez. Üyeler türleri `PATCH /v1/me/notifications` ile değiştirir (yalnızca üye
 oturumları).
 
 ## 8. Durumu okuyun

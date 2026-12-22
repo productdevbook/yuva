@@ -1001,7 +1001,7 @@ func (s *Server) CheckSLA(ctx context.Context, a SLACheckArgs) error {
 		if !a.Warn {
 			ev.conversation(realtime.ConversationUpdated, c, conv)
 		}
-		ev.job(SLANotifyArgs{WorkspaceID: a.WorkspaceID, ConversationID: a.ConversationID, Target: a.Target, DueAt: a.DueAt.UTC(), Breached: !a.Warn}, nil)
+		ev.job(SLANotifyArgs{WorkspaceID: a.WorkspaceID, ConversationID: a.ConversationID, PolicyID: row.PolicyID, Target: a.Target, DueAt: a.DueAt.UTC(), Breached: !a.Warn}, nil)
 		return s.queueSlackSLA(ctx, q, ev, c, SlackSLAArgs{WorkspaceID: a.WorkspaceID, ConversationID: a.ConversationID, Target: a.Target, DueAt: a.DueAt.UTC(), At: now.UTC(), Breached: !a.Warn})
 	})
 }

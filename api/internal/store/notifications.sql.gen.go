@@ -343,7 +343,7 @@ func (q *Queries) ListLivePushSubscriptionIDs(ctx context.Context, arg ListLiveP
 
 const listNotifiableMessages = `-- name: ListNotifiableMessages :many
 SELECT m.id, m.kind, m.body, m.author_type, m.author_member_id, m.author_contact_id, m.sent_by_member_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason,
-       ($1::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name,
+       coalesce(m.event->>'type', '')::text AS event_type, ($1::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name,
        m.imported_author
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -362,8 +362,17 @@ WHERE m.workspace_id = $2 AND m.conversation_id = $3 AND m.created_at > $4 AND m
        OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND m.created_at = $8::timestamptz AND EXISTS (
            SELECT 1 FROM member_feed f
            WHERE f.workspace_id = $2 AND f.member_id = $1::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
-       OR ($9::bool AND m.kind = 'note' AND $1::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM $1::uuid)
-       OR ($10::bool AND m.kind IN ('message', 'note') AND m.author_type IN ('member', 'bot') AND NOT m.draft
+       OR ($9::bool AND m.kind = 'event' AND m.event->>'type' = 'rated' AND EXISTS (
+           SELECT 1 FROM member_feed f
+           WHERE f.workspace_id = $2 AND f.member_id = $1::uuid AND f.message_id = m.id AND f.event = 'rated_bad'))
+       OR ($10::bool AND m.kind = 'event' AND m.event->>'type' = 'team_assigned' AND EXISTS (
+           SELECT 1 FROM member_feed f
+           WHERE f.workspace_id = $2 AND f.member_id = $1::uuid AND f.message_id = m.id AND f.event = 'assigned_to_my_team')
+           AND EXISTS (
+           SELECT 1 FROM conversations c
+           WHERE c.workspace_id = $2 AND c.id = $3 AND c.assignee_id IS NULL AND c.team_id = (m.event->>'team_id')::uuid))
+       OR ($11::bool AND m.kind = 'note' AND $1::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM $1::uuid)
+       OR ($12::bool AND m.kind IN ('message', 'note') AND m.author_type IN ('member', 'bot') AND NOT m.draft
            AND NOT ($1::uuid = ANY(coalesce(m.mentions, '{}')))
            AND m.author_member_id IS DISTINCT FROM $1::uuid AND m.sent_by_member_id IS DISTINCT FROM $1::uuid
            AND EXISTS (
@@ -383,6 +392,8 @@ type ListNotifiableMessagesParams struct {
 	Answers        bool
 	Assigned       bool
 	ReturnedAt     *time.Time
+	Rated          bool
+	Team           bool
 	Mentions       bool
 	Activity       bool
 }
@@ -397,6 +408,7 @@ type ListNotifiableMessagesRow struct {
 	SentByMemberID  *uuid.UUID
 	CreatedAt       time.Time
 	Reason          string
+	EventType       string
 	Mentioned       bool
 	BotName         string
 	ImportedAuthor  []byte
@@ -413,6 +425,8 @@ func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiable
 		arg.Answers,
 		arg.Assigned,
 		arg.ReturnedAt,
+		arg.Rated,
+		arg.Team,
 		arg.Mentions,
 		arg.Activity,
 	)
@@ -433,6 +447,7 @@ func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiable
 			&i.SentByMemberID,
 			&i.CreatedAt,
 			&i.Reason,
+			&i.EventType,
 			&i.Mentioned,
 			&i.BotName,
 			&i.ImportedAuthor,
@@ -449,19 +464,21 @@ func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiable
 
 const listNotificationCandidates = `-- name: ListNotificationCandidates :many
 SELECT m.id, m.role, m.person_id, m.notification_events, m.notification_email_delay,
-       p.email, p.locale, p.availability
+       p.email, p.locale, p.availability, EXISTS (
+           SELECT 1 FROM member_inbox_access im
+           WHERE im.workspace_id = m.workspace_id AND im.inbox_id = $1 AND im.member_id = m.id)::bool AS granted
 FROM members m JOIN people p ON p.id = m.person_id
-WHERE m.workspace_id = $1
-  AND ((m.role IN ('owner', 'admin') AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = m.workspace_id AND pmb.id = $2 AND pmb.personal)) OR EXISTS (
+WHERE m.workspace_id = $2
+  AND ((m.role IN ('owner', 'admin') AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = m.workspace_id AND pmb.id = $1 AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM member_inbox_access im
-      WHERE im.workspace_id = m.workspace_id AND im.inbox_id = $2 AND im.member_id = m.id))
+      WHERE im.workspace_id = m.workspace_id AND im.inbox_id = $1 AND im.member_id = m.id))
 
 ORDER BY m.id
 `
 
 type ListNotificationCandidatesParams struct {
-	WorkspaceID uuid.UUID
 	InboxID     uuid.UUID
+	WorkspaceID uuid.UUID
 }
 
 type ListNotificationCandidatesRow struct {
@@ -473,10 +490,11 @@ type ListNotificationCandidatesRow struct {
 	Email                  string
 	Locale                 string
 	Availability           string
+	Granted                bool
 }
 
 func (q *Queries) ListNotificationCandidates(ctx context.Context, arg ListNotificationCandidatesParams) ([]ListNotificationCandidatesRow, error) {
-	rows, err := q.db.Query(ctx, listNotificationCandidates, arg.WorkspaceID, arg.InboxID)
+	rows, err := q.db.Query(ctx, listNotificationCandidates, arg.InboxID, arg.WorkspaceID)
 	if err != nil {
 		return nil, err
 	}
@@ -493,6 +511,7 @@ func (q *Queries) ListNotificationCandidates(ctx context.Context, arg ListNotifi
 			&i.Email,
 			&i.Locale,
 			&i.Availability,
+			&i.Granted,
 		); err != nil {
 			return nil, err
 		}

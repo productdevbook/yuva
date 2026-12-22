@@ -216,18 +216,16 @@ func (s *Server) SendListMail(ctx context.Context, a ListMailArgs, lastAttempt b
 	if raw, err = signWith(key, raw); err != nil {
 		return err
 	}
-	var password string
-	if len(ch.SmtpPassword) > 0 {
-		plain, err := s.secrets.Open(ch.SmtpPassword, smtpSecretContext(ws, ch.ChannelID))
-		if err != nil {
-			return skip("the SMTP password cannot be decrypted with this master key")
-		}
-		password = string(plain)
+	cfg, err := s.channelSMTP(ws, ch)
+	if err != nil {
+		s.noteSend(ctx, ch, err)
+		return skip(err.Error())
 	}
-	cfg := email.SMTPConfig{Host: ch.SmtpHost, Port: int(ch.SmtpPort), Username: ch.SmtpUsername, Password: password, TLS: ch.SmtpTls}
 	sendCtx, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
-	if err := s.sender.Send(sendCtx, cfg, from, []string{sub.Email}, raw); err != nil {
+	err = s.sender.Send(sendCtx, cfg, from, []string{sub.Email}, raw)
+	s.noteSend(ctx, ch, err, from)
+	if err != nil {
 		if email.IsPermanent(err) || lastAttempt {
 			return skip(err.Error())
 		}

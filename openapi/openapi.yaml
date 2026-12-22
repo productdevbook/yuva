@@ -114,7 +114,8 @@ tags:
       - `warn_minutes` before a due time `conversation.sla_warning` is sent (not when that moment
         has already passed when the target starts or resumes), and at the due time
         `conversation.sla_breached`, each once per target; both notify the assignee, or the
-        members of the conversation's team when it has no assignee.
+        members of the conversation's team when it has no assignee, or, without either, the policy's
+        `notify_member_ids`, else everyone with a grant on the inbox (see the `notifications` tag).
   - name: automation
     description: |
       Rules that act on a conversation after a change: when it is created, when the contact writes,
@@ -589,13 +590,20 @@ tags:
       - `message_in_my_conversation`: a later contact message in a conversation assigned to the
         member.
       - `message_in_unassigned_conversation`: a later contact message in an unassigned
-        conversation; every member with access is a candidate.
+        conversation. When the conversation has a team, that team's members with access are the
+        candidates; without a team, or when no member of it has access, every member with access.
       - `assigned_to_me`: someone else assigned a conversation to the member.
+      - `assigned_to_my_team`: someone else, an API key or a rule gave a conversation without an
+        assignee to a team (a `team_assigned` event). The team's members with access to the inbox are
+        the candidates; nobody when the conversation has an assignee, or another team, by the time
+        members are notified (a rule's assignment waits about ten seconds for automatic assignment).
       - `mentioned`: someone else mentioned the member in a note (`mentions` on the note).
       - `sla_warning`, `sla_breached`: an SLA target of a conversation is due soon or was
         breached (see the `sla` tag). The assignee is the candidate, or, without one, the members
-        of the conversation's team; without either, nobody. The e-mail for `sla_breached` is sent
-        at once, not after `email_delay_minutes`.
+        of the conversation's team; without either, the policy's `notify_member_ids`, else the
+        members with a grant on the inbox (their own or a team's), else the owners and admins.
+        Members who cannot see the inbox do not count, and a step left without anyone passes to the
+        next. The e-mail for `sla_breached` is sent at once, not after `email_delay_minutes`.
       - `forward_answer`: someone answered a forward of the conversation (a `forward` message with
         direction `in`, see `forwardConversation`). Only the member who sent that forward and the
         conversation's assignee are candidates, while they can see the inbox; never the inbox's
@@ -619,6 +627,10 @@ tags:
         every member with access. Automatic mail (system messages and replies of rules) notifies
         nobody. One feed item and one push per message; when it is sent again and fails again, the
         item comes back unread without another push, and when it is sent the item is deleted.
+      - `rated_bad`: the contact rated the closed conversation `bad`. The assignee is the only
+        candidate or, when nobody is assigned or the assignee cannot see the inbox, the last member who
+        replied; nobody when neither can see it. A `good` rating notifies nobody. A close is rated
+        once; when a later close is rated `bad` too, its feed item replaces the member's unread one.
 
       A member gets one kind per message, the first that applies: `mentioned`, then
       `message_in_my_conversation`, then `followed_activity`, then
@@ -629,18 +641,19 @@ tags:
       a member whose open panel reports that it is showing that conversation (the `viewing` frame
       on `/v1/realtime`), and, while the member's `availability` is `away`, everything except
       `message_in_my_conversation`, `assigned_to_me`, `mentioned`, `forward_answer`,
-      `scheduled_send_failed`, `mail_forwarded`, `snooze_returned`, `reply_failed` of their own
+      `scheduled_send_failed`, `mail_forwarded`, `snooze_returned`, `rated_bad`, `reply_failed` of their own
       messages, and the SLA events and `reply_failed` of conversations assigned to them.
 
       Defaults by role (`defaults` in `NotificationSettings`): push for everything except, for
-      agents, `new_async_conversation` and `message_in_unassigned_conversation`; e-mail only for
+      agents, `new_async_conversation` and `message_in_unassigned_conversation` (for the members of the
+      conversation's team its push is on by default, whatever their role); e-mail only for
       `message_in_my_conversation`, `assigned_to_me`, `mentioned`, `sla_breached`,
-      `forward_answer`, `scheduled_send_failed`, `mail_forwarded` and `reply_failed`, for every role.
+      `forward_answer`, `scheduled_send_failed`, `mail_forwarded`, `reply_failed` and `rated_bad`, for every role.
 
       E-mail fallback: when an event with `email: true` is still unread after
       `email_delay_minutes` (15 by default), one e-mail lists the conversation's unread contact
       messages, the notes mentioning the member, the answers to forwards they are a candidate for,
-      that its snooze ended, the replies that were not delivered and, with e-mail on for
+      that its snooze ended, that it was assigned to their team, that it was rated `bad`, the replies that were not delivered and, with e-mail on for
       `followed_activity`, the replies and notes of others since they follow it, and links to it; at most one e-mail per conversation and member
       per hour. It goes to the person's sign-in address in their locale.
   - name: slack
@@ -1933,14 +1946,17 @@ paths:
       summary: Your notifications
       description: |
         What happened that concerns the calling member, newest first, in conversations the member
-        can see now: a conversation assigned to them by someone else (`assigned_to_me`), a note
+        can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
+        nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
         that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-        SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
+        SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+        notified of (`sla_breached`), a scheduled message of
         theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
         (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
         conversation they follow (`followed_activity`, at most one unread item per conversation, about
-        the first message since they read it) and a reply that was not delivered (`reply_failed`, one
-        item per message, deleted when the message is sent after all). The same events push and e-mail notify (see the `notifications` tag),
+        the first message since they read it), a reply that was not delivered (`reply_failed`, one
+        item per message, deleted when the message is sent after all) and a `bad` rating of a conversation
+        they handled (`rated_bad`, at most one unread item per conversation, about the latest rating). The same events push and e-mail notify (see the `notifications` tag),
         but an item is kept whatever the member's notification settings, availability or open
         panel. An item is about exactly one subject: a conversation, a broadcast
         (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -4095,7 +4111,7 @@ paths:
         Owners, admins and API keys not limited to inboxes. Its members lose the access it gave
         them at once (`inbox_access.changed` for each member and inbox whose access flips), and
         conversations assigned to it keep their member but lose the team (one
-        `conversation.updated` each, no timeline entry). Sends `team.deleted`.
+        `conversation.updated` and one `team_assigned` timeline event each). Sends `team.deleted`.
 
         Scope: `inboxes:manage`.
       tags: [teams]
@@ -4191,8 +4207,8 @@ paths:
       description: |
         Owners, admins and API keys not limited to inboxes. Members who had the inbox only through
         this team lose it at once (`inbox_access.changed`); conversations of the inbox assigned to
-        the team lose the team (one `conversation.updated` each, no timeline entry). Sends
-        `team.updated`.
+        the team lose the team (one `conversation.updated` and one `team_assigned` timeline event
+        each). Sends `team.updated`.
 
         Scope: `inboxes:manage`.
       tags: [teams]
@@ -26297,6 +26313,7 @@ components:
         - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
         - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
           `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
+          `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
           `webhook.secret_rotated`: none.
         - `channel.credentials_changed`: `fields` among `smtp` and `broadcast_smtp` (the account
           or its password), `apns` and `fcm` (an app channel's push credentials); never the values.
@@ -26430,6 +26447,7 @@ components:
         - webhook.created
         - webhook.updated
         - webhook.deleted
+        - webhook.disabled
         - webhook.secret_rotated
         - channel.credentials_changed
         - channel.minimum_version_changed
@@ -26518,7 +26536,7 @@ components:
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
         - broadcast.recipients_exported
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
@@ -27610,7 +27628,7 @@ components:
           description: An e-mail when it is still unread after `email_delay_minutes`.
     NotificationEvents:
       type: object
-      required: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, followed_activity, reply_failed]
+      required: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, followed_activity, reply_failed, assigned_to_my_team, rated_bad]
       properties:
         new_live_conversation:
           $ref: "#/components/schemas/NotificationChannels"
@@ -27639,6 +27657,10 @@ components:
         followed_activity:
           $ref: "#/components/schemas/NotificationChannels"
         reply_failed:
+          $ref: "#/components/schemas/NotificationChannels"
+        assigned_to_my_team:
+          $ref: "#/components/schemas/NotificationChannels"
+        rated_bad:
           $ref: "#/components/schemas/NotificationChannels"
     NotificationEventsUpdate:
       type: object
@@ -27671,6 +27693,10 @@ components:
         followed_activity:
           $ref: "#/components/schemas/NotificationChannels"
         reply_failed:
+          $ref: "#/components/schemas/NotificationChannels"
+        assigned_to_my_team:
+          $ref: "#/components/schemas/NotificationChannels"
+        rated_bad:
           $ref: "#/components/schemas/NotificationChannels"
     NotificationSettings:
       type: object
@@ -27744,7 +27770,7 @@ components:
         event:
           type: string
           description: What caused it (see the `notifications` tag), or `test`.
-          enum: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, followed_activity, reply_failed, test]
+          enum: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, followed_activity, reply_failed, assigned_to_my_team, rated_bad, test]
         title:
           type: string
           description: The inbox name and the contact's name.
@@ -29105,6 +29131,8 @@ components:
             `email` channels, when the server has a forwarding domain: another address the channel
             receives mail at, for a mailbox to forward to (its own address would loop).
             `POST …/forwarding-address/rotate` changes it.
+        sending:
+          $ref: "#/components/schemas/ChannelSending"
         origins_seen:
           type: array
           description: |
@@ -29124,6 +29152,34 @@ components:
         updated_at:
           type: string
           format: date-time
+    ChannelSending:
+      type: object
+      description: |
+        `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
+        `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
+        connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
+        does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
+        of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+        owners and admins (for a personal mailbox its owner) get one e-mail from the server.
+      required: [state]
+      properties:
+        state:
+          $ref: "#/components/schemas/ChannelSendingState"
+        failing_since:
+          type: string
+          format: date-time
+          description: The first failure of the row. Only while `failing`.
+        last_error:
+          type: string
+          description: The latest failure, in the mail server's words, at most 500 characters. Of the addresses in it only the sender's are whole; any other keeps its domain (`*@example.com`). Only while `failing`.
+        last_error_at:
+          type: string
+          format: date-time
+          description: Only while `failing`.
+    ChannelSendingState:
+      type: string
+      enum: [ok, failing]
+      x-enum-varnames: [ChannelSendingOk, ChannelSendingFailing]
     ChannelOrigin:
       type: object
       required: [origin, allowed, first_seen_at, last_seen_at]
@@ -29695,7 +29751,8 @@ components:
           type: string
           description: |
             Why Yuva turned the endpoint off: every attempt failed for 24 hours, or it answered
-            `410 Gone`. Absent while enabled or when a member turned it off.
+            `410 Gone`. Owners and admins get one e-mail about it. Absent while enabled or when a
+            member turned it off.
         failing_since:
           type: string
           format: date-time
@@ -31281,8 +31338,8 @@ components:
         `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
         `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
         request. The three carry `broadcast`.
-      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post, broadcast_changes_requested, broadcast_approved, snooze_returned, followed_activity, reply_failed]
-      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost, FeedBroadcastChangesRequested, FeedBroadcastApproved, FeedSnoozeReturned, FeedFollowedActivity, FeedReplyFailed]
+      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post, broadcast_changes_requested, broadcast_approved, snooze_returned, followed_activity, reply_failed, assigned_to_my_team, rated_bad]
+      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost, FeedBroadcastChangesRequested, FeedBroadcastApproved, FeedSnoozeReturned, FeedFollowedActivity, FeedReplyFailed, FeedAssignedToMyTeam, FeedRatedBad]
     FeedState:
       type: string
       description: "`inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done."
@@ -31307,11 +31364,11 @@ components:
         message_id:
           type: string
           format: uuid
-          description: The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
+          description: The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the `team_assigned` event, the `rated` event, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
         actor:
           type: string
           description: |
-            Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
+            Who caused it, for `assigned_to_me`, `assigned_to_my_team` and `mentioned` the member, for `forward_answer` the
             contact, for `followed_activity` the member or API key that replied or wrote the note, or the
             name, else the address, of a teammate who is no member and replied from their own mail client
             (absent for the contact's message), for `reply_failed` who wrote the message (absent when the
@@ -31321,6 +31378,7 @@ components:
           type: string
           description: |
             For `mentioned`, `forward_answer` and `followed_activity`, the message's plain text on one line; for
+            `rated_bad` the rating's comment (absent without one); for
             `reply_failed` why it was not delivered (absent while it is being sent again); for
             `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
             and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
@@ -32806,8 +32864,8 @@ components:
             for the panel, API keys and contacts.
     EventType:
       type: string
-      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, split_from, split_to, spam_flagged, unsubscribed]
-      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SplitFrom, SplitTo, SpamFlagged, EventTypeUnsubscribed]
+      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, split_from, split_to, spam_flagged, unsubscribed, team_assigned]
+      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SplitFrom, SplitTo, SpamFlagged, EventTypeUnsubscribed, TeamAssigned]
     EventReason:
       type: string
       description: "`snooze_ended`: `snooze_until` passed and the conversation opened again."
@@ -32836,6 +32894,16 @@ components:
           type: string
           format: uuid
           description: The previous assignee (`assigned`, `unassigned`).
+        team_id:
+          type: string
+          format: uuid
+          description: "`team_assigned` only: the new team; absent when the team was removed."
+        previous_team_id:
+          type: string
+          format: uuid
+          description: |
+            `team_assigned` only: the previous team, which may be deleted by now; absent when there was
+            none.
         auto:
           type: boolean
           description: |
@@ -36346,7 +36414,9 @@ components:
           $ref: "#/components/schemas/ContactRef"
     InboxUpdatedEvent:
       type: object
-      description: An inbox's settings changed, or an import into it (`import`) started, changed state or ended.
+      description: |
+        An inbox's settings changed, an import into it (`import`) started, changed state or ended, or
+        `sending` of one of its e-mail channels changed state: read its channels again.
       required: [id, type, workspace_id, inbox_id, created_at, data]
       properties:
         id:
@@ -36710,7 +36780,7 @@ components:
       description: |
         Conditions are all-of; an empty list matches anything, and within a list any entry
         matches. A target without minutes is not tracked.
-      required: [id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, warn_minutes, created_at, updated_at]
+      required: [id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, warn_minutes, notify_member_ids, created_at, updated_at]
       properties:
         id:
           type: string
@@ -36759,6 +36829,14 @@ components:
           type: integer
           format: int32
           description: How long before a due time `conversation.sla_warning` is sent; `0` sends none.
+        notify_member_ids:
+          type: array
+          description: |
+            Members notified of a warning or breach while the conversation has neither an assignee nor
+            a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+          items:
+            type: string
+            format: uuid
         created_at:
           type: string
           format: date-time
@@ -36822,6 +36900,16 @@ components:
           minimum: 0
           maximum: 1440
           default: 15
+        notify_member_ids:
+          type: array
+          maxItems: 50
+          description: |
+            Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
+            breach while the conversation has neither an assignee nor a team; empty, the default, means
+            everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+          items:
+            type: string
+            format: uuid
     SlaPolicyUpdate:
       type: object
       description: Only what is sent changes; `null` stops tracking a target. At least one target must remain.
@@ -36875,6 +36963,13 @@ components:
           format: int32
           minimum: 0
           maximum: 1440
+        notify_member_ids:
+          type: array
+          maxItems: 50
+          description: Replaces the list; empty means everyone with a grant on the inbox.
+          items:
+            type: string
+            format: uuid
     SlaPolicyList:
       type: object
       required: [items]

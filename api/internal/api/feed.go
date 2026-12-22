@@ -18,9 +18,11 @@ import (
 )
 
 var feedEventOf = map[notificationEvent]oas.FeedEvent{
-	oas.AssignedToMe:  oas.FeedAssignedToMe,
-	oas.Mentioned:     oas.FeedMentioned,
-	oas.ForwardAnswer: oas.FeedForwardAnswer,
+	oas.AssignedToMe:     oas.FeedAssignedToMe,
+	oas.AssignedToMyTeam: oas.FeedAssignedToMyTeam,
+	oas.Mentioned:        oas.FeedMentioned,
+	oas.ForwardAnswer:    oas.FeedForwardAnswer,
+	oas.RatedBad:         oas.FeedRatedBad,
 }
 
 // recordFeed keeps a notification for each member; at is the time of the message it is about, so that
@@ -279,7 +281,7 @@ func (s *Server) ListFeed(ctx context.Context, req oas.ListFeedRequestObject) (o
 		if r.Actor != "" {
 			it.Actor = &r.Actor
 		}
-		if (ev == oas.FeedMentioned || ev == oas.FeedForwardAnswer || ev == oas.FeedFollowedActivity) && r.Body != "" {
+		if (ev == oas.FeedMentioned || ev == oas.FeedForwardAnswer || ev == oas.FeedFollowedActivity || ev == oas.FeedRatedBad) && r.Body != "" {
 			t := previewText(r.Body)
 			it.Text = &t
 		}

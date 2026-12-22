@@ -3,8 +3,10 @@ package api
 import (
 	"context"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
+	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
 	"github.com/productdevbook/yuva/api/internal/realtime"
@@ -95,6 +97,36 @@ func (s *Server) rate(ctx context.Context, q *store.Queries, events *eventBatch,
 	events.conversation(realtime.ConversationUpdated, updated, body)
 	events.conversation(realtime.MessageCreated, updated, messageBody(msg, nil))
 	return updated, nil
+}
+
+func ratedBad(t oas.EventType, r *oas.Rating) bool {
+	return t == oas.Rated && r != nil && *r == oas.Bad
+}
+
+// ratedBadMember is who hears of a bad rating while it is the conversation's latest: the assignee, else
+// the last member who replied; whoever cannot see the inbox is passed over.
+func (s *Server) ratedBadMember(ctx context.Context, m store.GetMessageRow, c store.Conversation) ([]uuid.UUID, error) {
+	if c.RatedAt == nil || !c.RatedAt.Equal(m.CreatedAt) {
+		return nil, nil
+	}
+	candidates, err := s.st.ListNotificationCandidates(ctx, store.ListNotificationCandidatesParams{WorkspaceID: c.WorkspaceID, InboxID: c.InboxID})
+	if err != nil {
+		return nil, err
+	}
+	sees := func(id uuid.UUID) bool {
+		return slices.ContainsFunc(candidates, func(r store.ListNotificationCandidatesRow) bool { return r.ID == id })
+	}
+	if c.AssigneeID != nil && sees(*c.AssigneeID) {
+		return []uuid.UUID{*c.AssigneeID}, nil
+	}
+	last, err := s.st.LastReplyMember(ctx, store.LastReplyMemberParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
+	if store.IsNotFound(err) || (err == nil && !sees(last)) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return []uuid.UUID{last}, nil
 }
 
 func (s *Server) RateClientConversation(ctx context.Context, req oas.RateClientConversationRequestObject) (oas.RateClientConversationResponseObject, error) {

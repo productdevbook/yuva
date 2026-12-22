@@ -1,0 +1,9 @@
+Der Webhook an {{.Host}} wurde deaktiviert
+
+Yuva hat den Webhook-Endpunkt von {{.Workspace}} bei {{.Host}} deaktiviert. Er erhält keine Ereignisse mehr, bis ihn jemand wieder aktiviert.
+
+Grund: {{.Reason}}
+
+Sobald der Endpunkt wieder antwortet, aktivieren Sie ihn in seinen Einstellungen; Zustellungen der letzten 7 Tage lassen sich dort erneut senden.
+
+Webhook öffnen: {{.URL}}

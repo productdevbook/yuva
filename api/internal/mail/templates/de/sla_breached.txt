@@ -4,4 +4,4 @@ Die Unterhaltung mit {{if .Contact}}{{.Contact}}{{else}}einem Besucher{{end}}{{i
 
 Unterhaltung öffnen: {{.URL}}
 
-Sie erhalten diese E-Mail, weil die Unterhaltung Ihnen oder Ihrem Team zugewiesen ist. Wählen Sie, welche E-Mails Sie erhalten: {{.SettingsURL}}
+Sie erhalten diese E-Mail, weil die Unterhaltung Ihnen, Ihrem Team oder noch niemandem zugewiesen ist. Wählen Sie, welche E-Mails Sie erhalten: {{.SettingsURL}}

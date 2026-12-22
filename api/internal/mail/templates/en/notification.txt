@@ -1,13 +1,18 @@
-{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}a visitor{{end}} is waiting for an answer{{else if .Failed}}{{.Inbox}}: a reply was not delivered{{else if .Mentions}}{{.Inbox}}: you were mentioned in a note{{else if .Returned}}{{.Inbox}}: a snoozed conversation is back{{else if .Activity}}{{.Inbox}}: news in a conversation you follow{{else}}{{.Inbox}}: a forward was answered{{end}}
+{{if or .Messages .Assigned .Team}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}a visitor{{end}} is waiting for an answer{{else if .Failed}}{{.Inbox}}: a reply was not delivered{{else if .Rated}}{{.Inbox}}: a conversation was rated bad{{else if .Mentions}}{{.Inbox}}: you were mentioned in a note{{else if .Returned}}{{.Inbox}}: a snoozed conversation is back{{else if .Activity}}{{.Inbox}}: news in a conversation you follow{{else}}{{.Inbox}}: a forward was answered{{end}}
 
 {{range .Failed}}{{if .Own}}Your reply{{else}}A reply{{end}} in {{$.Inbox}} was not delivered{{if $.Subject}}: {{$.Subject}}{{end}}.
 > {{.Reason}}
+
+{{end}}{{if .Rated}}{{if .Contact}}{{.Contact}}{{else}}A visitor{{end}} rated a conversation in {{.Inbox}} bad{{if .Subject}}: {{.Subject}}{{end}}.{{if .RatedText}}
+> {{.RatedText}}{{end}}
 
 {{end}}{{if .Returned}}The snooze of a conversation in {{.Inbox}} ended{{if .Subject}}: {{.Subject}}{{end}}.
 
 {{end}}{{if .Assigned}}{{if .AssignedBy}}{{.AssignedBy}} assigned you{{else}}You were assigned{{end}} a conversation in {{.Inbox}}{{if .Subject}}: {{.Subject}}{{end}}.
 
-{{end}}{{if .Messages}}{{if .Contact}}{{.Contact}}{{else}}A visitor{{end}} wrote{{if and .Subject (not .Assigned)}} about "{{.Subject}}"{{end}}:
+{{end}}{{if .Team}}{{if .TeamBy}}{{.TeamBy}} assigned a conversation in {{.Inbox}} to {{.Team}}{{else}}A conversation in {{.Inbox}} was assigned to {{.Team}}{{end}}{{if .Subject}}: {{.Subject}}{{end}}.
+
+{{end}}{{if .Messages}}{{if .Contact}}{{.Contact}}{{else}}A visitor{{end}} wrote{{if and .Subject (not (or .Assigned .Team))}} about "{{.Subject}}"{{end}}:
 {{range .Messages}}
 > {{.}}{{end}}
 {{if .More}}…and {{.More}} more.

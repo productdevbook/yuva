@@ -101,7 +101,7 @@ Ekip olaylarında `inbox_id` yoktur. Bir gelen kutusuyla sınırlı uç nokta, o
 | Kural | Ayrıntı |
 |---|---|
 | Yeniden deneme | 5 sn, 1 dk, 5 dk, 30 dk, 1 sa, 2 sa, 4 sa, 8 sa, 9 sa sonra, %10'a kadar sapmayla. Yönlendirmeler başarısız sayılır. |
-| Devre dışı | 24 saatlik başarısızlıktan ya da bir `410 Gone` yanıtından sonra. Panelden yeniden etkinleştirin. |
+| Devre dışı | 24 saatlik başarısızlıktan ya da bir `410 Gone` yanıtından sonra. Sunucu e-posta gönderiyorsa sahipler ve yöneticiler nedeni ve bağlantıyı içeren tek bir e-posta alır; denetim kaydına `webhook.disabled` yazılır. Panelden yeniden etkinleştirin. |
 | Anahtarı yenileme | `POST /v1/webhooks/{webhookId}/secret`; eski anahtar 24 saat daha imzalamaya devam eder. |
 | Kayıt | Son 100 deneme: `GET /v1/webhooks/{webhookId}/deliveries`, `GET /v1/webhooks/{webhookId}/attempts`. |
 | Yeniden teslim | `POST /v1/webhooks/{webhookId}/deliveries/{deliveryId}/redeliver`. |

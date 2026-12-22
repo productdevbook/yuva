@@ -1,7 +1,13 @@
-{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "Ein Besucher") " wartet auf eine Antwort")) (and .Failed "Eine Antwort wurde nicht zugestellt") (and .Mentions "Sie wurden in einer Notiz erwähnt") (and .Returned "Eine zurückgestellte Unterhaltung ist zurück") (and .Activity "Neues in einer Unterhaltung, der Sie folgen") "Eine Weiterleitung wurde beantwortet")}}
+{{template "heading" (or (and (or .Messages .Assigned .Team) (print (or .Contact "Ein Besucher") " wartet auf eine Antwort")) (and .Failed "Eine Antwort wurde nicht zugestellt") (and .Rated "Eine Unterhaltung wurde schlecht bewertet") (and .Mentions "Sie wurden in einer Notiz erwähnt") (and .Returned "Eine zurückgestellte Unterhaltung ist zurück") (and .Activity "Neues in einer Unterhaltung, der Sie folgen") "Eine Weiterleitung wurde beantwortet")}}
 {{- range .Failed}}
 <p style="margin:0;">{{if .Own}}Ihre Antwort{{else}}Eine Antwort{{end}} in <strong>{{$.Inbox}}</strong> wurde nicht zugestellt{{if $.Subject}}: {{$.Subject}}{{end}}.</p>
 {{template "quote" .Reason}}
+{{- end}}
+{{- if .Rated}}
+<p style="margin:0{{if not .RatedText}} 0 16px 0{{end}};">{{if .Contact}}<strong>{{.Contact}}</strong>{{else}}Ein Besucher{{end}} hat eine Unterhaltung in <strong>{{.Inbox}}</strong> schlecht bewertet{{if .Subject}}: {{.Subject}}{{end}}.</p>
+{{- if .RatedText}}
+{{template "quote" .RatedText}}
+{{- end}}
 {{- end}}
 {{- if .Returned}}
 <p style="margin:0 0 16px 0;">Die Zurückstellung einer Unterhaltung in <strong>{{.Inbox}}</strong> ist beendet{{if .Subject}}: {{.Subject}}{{end}}.</p>
@@ -9,8 +15,11 @@
 {{- if .Assigned}}
 <p style="margin:0 0 16px 0;">{{if .AssignedBy}}<strong>{{.AssignedBy}}</strong> hat Ihnen{{else}}Ihnen wurde{{end}} eine Unterhaltung in <strong>{{.Inbox}}</strong> zugewiesen{{if .Subject}}: {{.Subject}}{{end}}.</p>
 {{- end}}
+{{- if .Team}}
+<p style="margin:0 0 16px 0;">{{if .TeamBy}}<strong>{{.TeamBy}}</strong> hat eine Unterhaltung in <strong>{{.Inbox}}</strong> an <strong>{{.Team}}</strong> zugewiesen{{else}}Eine Unterhaltung in <strong>{{.Inbox}}</strong> wurde an <strong>{{.Team}}</strong> zugewiesen{{end}}{{if .Subject}}: {{.Subject}}{{end}}.</p>
+{{- end}}
 {{- if .Messages}}
-<p style="margin:0;">{{if .Contact}}<strong>{{.Contact}}</strong>{{else}}Ein Besucher{{end}} schrieb{{if and .Subject (not .Assigned)}} zu „{{.Subject}}“{{end}}:</p>
+<p style="margin:0;">{{if .Contact}}<strong>{{.Contact}}</strong>{{else}}Ein Besucher{{end}} schrieb{{if and .Subject (not (or .Assigned .Team))}} zu „{{.Subject}}“{{end}}:</p>
 {{range .Messages}}{{template "quote" .}}{{end}}
 {{- if .More}}
 <p class="y-muted" style="margin:0 0 16px 0;font-size:13px;color:#71717a;">…und {{.More}} weitere.</p>

@@ -4,4 +4,4 @@ The conversation with {{if .Contact}}{{.Contact}}{{else}}a visitor{{end}}{{if .S
 
 Open the conversation: {{.URL}}
 
-You get this e-mail because the conversation is yours or your team's. Choose which e-mails you get: {{.SettingsURL}}
+You get this e-mail because the conversation is yours or your team's, or nobody has it yet. Choose which e-mails you get: {{.SettingsURL}}

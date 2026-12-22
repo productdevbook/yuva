@@ -1279,6 +1279,7 @@ const (
 	AuditTrashEmptied                            AuditAction = "trash.emptied"
 	AuditWebhookCreated                          AuditAction = "webhook.created"
 	AuditWebhookDeleted                          AuditAction = "webhook.deleted"
+	AuditWebhookDisabled                         AuditAction = "webhook.disabled"
 	AuditWebhookSecretRotated                    AuditAction = "webhook.secret_rotated"
 	AuditWebhookUpdated                          AuditAction = "webhook.updated"
 	AuditWorkspaceBotsMaySendChanged             AuditAction = "workspace.bots_may_send_changed"
@@ -1473,6 +1474,8 @@ func (e AuditAction) Valid() bool {
 	case AuditWebhookCreated:
 		return true
 	case AuditWebhookDeleted:
+		return true
+	case AuditWebhookDisabled:
 		return true
 	case AuditWebhookSecretRotated:
 		return true
@@ -2720,6 +2723,24 @@ const (
 func (e ChannelOriginSeenEventType) Valid() bool {
 	switch e {
 	case ChannelOriginSeenEventTypeChannelOriginSeen:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChannelSendingState.
+const (
+	ChannelSendingFailing ChannelSendingState = "failing"
+	ChannelSendingOk      ChannelSendingState = "ok"
+)
+
+// Valid indicates whether the value is a known member of the ChannelSendingState enum.
+func (e ChannelSendingState) Valid() bool {
+	switch e {
+	case ChannelSendingFailing:
+		return true
+	case ChannelSendingOk:
 		return true
 	default:
 		return false
@@ -4413,6 +4434,7 @@ const (
 	SplitFrom                 EventType = "split_from"
 	SplitTo                   EventType = "split_to"
 	StatusChanged             EventType = "status_changed"
+	TeamAssigned              EventType = "team_assigned"
 	Unassigned                EventType = "unassigned"
 )
 
@@ -4447,6 +4469,8 @@ func (e EventType) Valid() bool {
 		return true
 	case StatusChanged:
 		return true
+	case TeamAssigned:
+		return true
 	case Unassigned:
 		return true
 	default:
@@ -4472,6 +4496,7 @@ func (e FeedChangedEventType) Valid() bool {
 // Defines values for FeedEvent.
 const (
 	FeedAssignedToMe               FeedEvent = "assigned_to_me"
+	FeedAssignedToMyTeam           FeedEvent = "assigned_to_my_team"
 	FeedBroadcastApprovalRequested FeedEvent = "broadcast_approval_requested"
 	FeedBroadcastApproved          FeedEvent = "broadcast_approved"
 	FeedBroadcastChangesRequested  FeedEvent = "broadcast_changes_requested"
@@ -4480,6 +4505,7 @@ const (
 	FeedForwardAnswer              FeedEvent = "forward_answer"
 	FeedMailForwarded              FeedEvent = "mail_forwarded"
 	FeedMentioned                  FeedEvent = "mentioned"
+	FeedRatedBad                   FeedEvent = "rated_bad"
 	FeedReplyFailed                FeedEvent = "reply_failed"
 	FeedScheduledSendFailed        FeedEvent = "scheduled_send_failed"
 	FeedSlaBreached                FeedEvent = "sla_breached"
@@ -4490,6 +4516,8 @@ const (
 func (e FeedEvent) Valid() bool {
 	switch e {
 	case FeedAssignedToMe:
+		return true
+	case FeedAssignedToMyTeam:
 		return true
 	case FeedBroadcastApprovalRequested:
 		return true
@@ -4506,6 +4534,8 @@ func (e FeedEvent) Valid() bool {
 	case FeedMailForwarded:
 		return true
 	case FeedMentioned:
+		return true
+	case FeedRatedBad:
 		return true
 	case FeedReplyFailed:
 		return true
@@ -7028,6 +7058,7 @@ func (e Priority) Valid() bool {
 // Defines values for PushNotificationEvent.
 const (
 	AssignedToMe                    PushNotificationEvent = "assigned_to_me"
+	AssignedToMyTeam                PushNotificationEvent = "assigned_to_my_team"
 	FollowedActivity                PushNotificationEvent = "followed_activity"
 	ForwardAnswer                   PushNotificationEvent = "forward_answer"
 	MailForwarded                   PushNotificationEvent = "mail_forwarded"
@@ -7036,6 +7067,7 @@ const (
 	MessageInUnassignedConversation PushNotificationEvent = "message_in_unassigned_conversation"
 	NewAsyncConversation            PushNotificationEvent = "new_async_conversation"
 	NewLiveConversation             PushNotificationEvent = "new_live_conversation"
+	RatedBad                        PushNotificationEvent = "rated_bad"
 	ReplyFailed                     PushNotificationEvent = "reply_failed"
 	ScheduledSendFailed             PushNotificationEvent = "scheduled_send_failed"
 	SlaBreached                     PushNotificationEvent = "sla_breached"
@@ -7048,6 +7080,8 @@ const (
 func (e PushNotificationEvent) Valid() bool {
 	switch e {
 	case AssignedToMe:
+		return true
+	case AssignedToMyTeam:
 		return true
 	case FollowedActivity:
 		return true
@@ -7064,6 +7098,8 @@ func (e PushNotificationEvent) Valid() bool {
 	case NewAsyncConversation:
 		return true
 	case NewLiveConversation:
+		return true
+	case RatedBad:
 		return true
 	case ReplyFailed:
 		return true
@@ -11845,6 +11881,7 @@ type Attributes map[string]interface{}
 //   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
 //   - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 //     `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
+//     `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
 //     `webhook.secret_rotated`: none.
 //   - `channel.credentials_changed`: `fields` among `smtp` and `broadcast_smtp` (the account
 //     or its password), `apns` and `fcm` (an app channel's push credentials); never the values.
@@ -12014,6 +12051,7 @@ type AuditEntry struct {
 	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
 	// - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 	//   `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
+	//   `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
 	//   `webhook.secret_rotated`: none.
 	// - `channel.credentials_changed`: `fields` among `smtp` and `broadcast_smtp` (the account
 	//   or its password), `apns` and `fcm` (an app channel's push credentials); never the values.
@@ -14661,6 +14699,14 @@ type Channel struct {
 	// `allowed`, sends the `channel.origin_seen` realtime event.
 	OriginsSeen *[]ChannelOrigin `json:"origins_seen,omitempty"`
 
+	// Sending `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
+	// `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
+	// connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
+	// does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
+	// of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+	// owners and admins (for a personal mailbox its owner) get one e-mail from the server.
+	Sending *ChannelSending `json:"sending,omitempty"`
+
 	// Settings Free-form settings, stored as given. The settings Yuva acts on are in `email` and `chat`.
 	Settings  ChannelSettings `json:"settings"`
 	UpdatedAt time.Time       `json:"updated_at"`
@@ -14770,6 +14816,27 @@ type ChannelOriginSeenEvent struct {
 
 // ChannelOriginSeenEventType defines model for ChannelOriginSeenEvent.Type.
 type ChannelOriginSeenEventType string
+
+// ChannelSending `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
+// `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
+// connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
+// does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
+// of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+// owners and admins (for a personal mailbox its owner) get one e-mail from the server.
+type ChannelSending struct {
+	// FailingSince The first failure of the row. Only while `failing`.
+	FailingSince *time.Time `json:"failing_since,omitempty"`
+
+	// LastError The latest failure, in the mail server's words, at most 500 characters. Of the addresses in it only the sender's are whole; any other keeps its domain (`*@example.com`). Only while `failing`.
+	LastError *string `json:"last_error,omitempty"`
+
+	// LastErrorAt Only while `failing`.
+	LastErrorAt *time.Time          `json:"last_error_at,omitempty"`
+	State       ChannelSendingState `json:"state"`
+}
+
+// ChannelSendingState defines model for ChannelSendingState.
+type ChannelSendingState string
 
 // ChannelSettings Free-form settings, stored as given. The settings Yuva acts on are in `email` and `chat`.
 type ChannelSettings map[string]interface{}
@@ -20236,7 +20303,7 @@ type FeedInboxCount struct {
 
 // FeedItem Exactly one of `conversation`, `broadcast` and `discussion` is present.
 type FeedItem struct {
-	// Actor Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
+	// Actor Who caused it, for `assigned_to_me`, `assigned_to_my_team` and `mentioned` the member, for `forward_answer` the
 	// contact, for `followed_activity` the member or API key that replied or wrote the note, or the
 	// name, else the address, of a teammate who is no member and replied from their own mail client
 	// (absent for the contact's message), for `reply_failed` who wrote the message (absent when the
@@ -20256,7 +20323,7 @@ type FeedItem struct {
 	Event FeedEvent `json:"event"`
 	Id    uuid.UUID `json:"id"`
 
-	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
+	// MessageId The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the `team_assigned` event, the `rated` event, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
 	MessageId *uuid.UUID `json:"message_id,omitempty"`
 	Read      bool       `json:"read"`
 
@@ -20278,6 +20345,7 @@ type FeedItem struct {
 	State FeedState `json:"state"`
 
 	// Text For `mentioned`, `forward_answer` and `followed_activity`, the message's plain text on one line; for
+	// `rated_bad` the rating's comment (absent without one); for
 	// `reply_failed` why it was not delivered (absent while it is being sent again); for
 	// `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
 	// and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
@@ -22362,7 +22430,8 @@ type InboxUpdate struct {
 	Timezone *string `json:"timezone,omitempty"`
 }
 
-// InboxUpdatedEvent An inbox's settings changed, or an import into it (`import`) started, changed state or ended.
+// InboxUpdatedEvent An inbox's settings changed, an import into it (`import`) started, changed state or ended, or
+// `sending` of one of its e-mail channels changed state: read its channels again.
 type InboxUpdatedEvent struct {
 	CreatedAt   time.Time             `json:"created_at"`
 	Data        Inbox                 `json:"data"`
@@ -24064,6 +24133,10 @@ type MessageEvent struct {
 	PreviousInboxId *uuid.UUID          `json:"previous_inbox_id,omitempty"`
 	PreviousStatus  *ConversationStatus `json:"previous_status,omitempty"`
 
+	// PreviousTeamId `team_assigned` only: the previous team, which may be deleted by now; absent when there was
+	// none.
+	PreviousTeamId *uuid.UUID `json:"previous_team_id,omitempty"`
+
 	// Rating `rated` only: the contact's rating; the message body is their comment.
 	Rating *Rating `json:"rating,omitempty"`
 
@@ -24083,7 +24156,10 @@ type MessageEvent struct {
 	// A member's own spam change writes no event.
 	SpamReason *SpamReason         `json:"spam_reason,omitempty"`
 	Status     *ConversationStatus `json:"status,omitempty"`
-	Type       EventType           `json:"type"`
+
+	// TeamId `team_assigned` only: the new team; absent when the team was removed.
+	TeamId *uuid.UUID `json:"team_id,omitempty"`
+	Type   EventType  `json:"type"`
 }
 
 // MessageFailureReason `smtp`: the mail server refused the message for good, or the last attempt to hand it over
@@ -25575,6 +25651,7 @@ type NotificationChannels struct {
 // NotificationEvents defines model for NotificationEvents.
 type NotificationEvents struct {
 	AssignedToMe                    NotificationChannels `json:"assigned_to_me"`
+	AssignedToMyTeam                NotificationChannels `json:"assigned_to_my_team"`
 	FollowedActivity                NotificationChannels `json:"followed_activity"`
 	ForwardAnswer                   NotificationChannels `json:"forward_answer"`
 	MailForwarded                   NotificationChannels `json:"mail_forwarded"`
@@ -25583,6 +25660,7 @@ type NotificationEvents struct {
 	MessageInUnassignedConversation NotificationChannels `json:"message_in_unassigned_conversation"`
 	NewAsyncConversation            NotificationChannels `json:"new_async_conversation"`
 	NewLiveConversation             NotificationChannels `json:"new_live_conversation"`
+	RatedBad                        NotificationChannels `json:"rated_bad"`
 	ReplyFailed                     NotificationChannels `json:"reply_failed"`
 	ScheduledSendFailed             NotificationChannels `json:"scheduled_send_failed"`
 	SlaBreached                     NotificationChannels `json:"sla_breached"`
@@ -25593,6 +25671,7 @@ type NotificationEvents struct {
 // NotificationEventsUpdate Some events and their channels.
 type NotificationEventsUpdate struct {
 	AssignedToMe                    *NotificationChannels `json:"assigned_to_me,omitempty"`
+	AssignedToMyTeam                *NotificationChannels `json:"assigned_to_my_team,omitempty"`
 	FollowedActivity                *NotificationChannels `json:"followed_activity,omitempty"`
 	ForwardAnswer                   *NotificationChannels `json:"forward_answer,omitempty"`
 	MailForwarded                   *NotificationChannels `json:"mail_forwarded,omitempty"`
@@ -25601,6 +25680,7 @@ type NotificationEventsUpdate struct {
 	MessageInUnassignedConversation *NotificationChannels `json:"message_in_unassigned_conversation,omitempty"`
 	NewAsyncConversation            *NotificationChannels `json:"new_async_conversation,omitempty"`
 	NewLiveConversation             *NotificationChannels `json:"new_live_conversation,omitempty"`
+	RatedBad                        *NotificationChannels `json:"rated_bad,omitempty"`
 	ReplyFailed                     *NotificationChannels `json:"reply_failed,omitempty"`
 	ScheduledSendFailed             *NotificationChannels `json:"scheduled_send_failed,omitempty"`
 	SlaBreached                     *NotificationChannels `json:"sla_breached,omitempty"`
@@ -27130,6 +27210,10 @@ type SlaPolicy struct {
 	// NextReplyMinutes Business minutes for each next reply; absent when not tracked.
 	NextReplyMinutes *int32 `json:"next_reply_minutes,omitempty"`
 
+	// NotifyMemberIds Members notified of a warning or breach while the conversation has neither an assignee nor
+	// a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+	NotifyMemberIds []uuid.UUID `json:"notify_member_ids"`
+
 	// Position Its place in the order, from 0.
 	Position   int32      `json:"position"`
 	Priorities []Priority `json:"priorities"`
@@ -27152,9 +27236,14 @@ type SlaPolicyCreate struct {
 	InboxIds *[]uuid.UUID `json:"inbox_ids,omitempty"`
 
 	// LabelIds Labels of the workspace (`400 validation_failed` otherwise).
-	LabelIds          *[]uuid.UUID `json:"label_ids,omitempty"`
-	Name              string       `json:"name"`
-	NextReplyMinutes  *int32       `json:"next_reply_minutes,omitempty"`
+	LabelIds         *[]uuid.UUID `json:"label_ids,omitempty"`
+	Name             string       `json:"name"`
+	NextReplyMinutes *int32       `json:"next_reply_minutes,omitempty"`
+
+	// NotifyMemberIds Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
+	// breach while the conversation has neither an assignee nor a team; empty, the default, means
+	// everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+	NotifyMemberIds   *[]uuid.UUID `json:"notify_member_ids,omitempty"`
 	Priorities        *[]Priority  `json:"priorities,omitempty"`
 	ResolutionMinutes *int32       `json:"resolution_minutes,omitempty"`
 	WarnMinutes       *int32       `json:"warn_minutes,omitempty"`
@@ -27179,6 +27268,9 @@ type SlaPolicyUpdate struct {
 	LabelIds          *[]uuid.UUID             `json:"label_ids,omitempty"`
 	Name              *string                  `json:"name,omitempty"`
 	NextReplyMinutes  nullable.Nullable[int32] `json:"next_reply_minutes,omitempty"`
+
+	// NotifyMemberIds Replaces the list; empty means everyone with a grant on the inbox.
+	NotifyMemberIds   *[]uuid.UUID             `json:"notify_member_ids,omitempty"`
 	Priorities        *[]Priority              `json:"priorities,omitempty"`
 	ResolutionMinutes nullable.Nullable[int32] `json:"resolution_minutes,omitempty"`
 	WarnMinutes       *int32                   `json:"warn_minutes,omitempty"`
@@ -29949,7 +30041,8 @@ type WebhookEndpoint struct {
 	DisabledAt  *time.Time `json:"disabled_at,omitempty"`
 
 	// DisabledReason Why Yuva turned the endpoint off: every attempt failed for 24 hours, or it answered
-	// `410 Gone`. Absent while enabled or when a member turned it off.
+	// `410 Gone`. Owners and admins get one e-mail about it. Absent while enabled or when a
+	// member turned it off.
 	DisabledReason *string            `json:"disabled_reason,omitempty"`
 	Enabled        bool               `json:"enabled"`
 	Events         []WebhookEventType `json:"events"`

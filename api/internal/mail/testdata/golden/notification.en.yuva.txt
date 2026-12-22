@@ -6,9 +6,14 @@ Your reply in Acme Support was not delivered: Invoice question.
 A reply in Acme Support was not delivered: Invoice question.
 > 552 message too big
 
+Jane Doe rated a conversation in Acme Support bad: Invoice question.
+> Nobody answered my question.
+
 The snooze of a conversation in Acme Support ended: Invoice question.
 
 Mehmet assigned you a conversation in Acme Support: Invoice question.
+
+Mehmet assigned a conversation in Acme Support to Billing: Invoice question.
 
 Jane Doe wrote:
 

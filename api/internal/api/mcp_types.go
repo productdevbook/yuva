@@ -154,6 +154,8 @@ type mcpEvent struct {
 	Status                   string      `json:"status,omitempty"`
 	PreviousStatus           string      `json:"previous_status,omitempty"`
 	AssigneeID               *uuid.UUID  `json:"assignee_id,omitempty"`
+	TeamID                   *uuid.UUID  `json:"team_id,omitempty" jsonschema:"team_assigned events: the new team, absent when the team was removed"`
+	PreviousTeamID           *uuid.UUID  `json:"previous_team_id,omitempty"`
 	InboxID                  *uuid.UUID  `json:"inbox_id,omitempty"`
 	SpamReason               string      `json:"spam_reason,omitempty" jsonschema:"spam_flagged events: why Yuva put it in Spam by itself: dmarc, relay (the receiving server marked it) or brand (a known brand's name from another domain)"`
 	AddedLabels              []uuid.UUID `json:"added_labels,omitempty"`
@@ -208,7 +210,7 @@ func messageOut(m oas.Message) mcpMessage {
 		out.Design = &mcpMessageDesign{ID: d.Id, Name: d.Name, Version: d.Version, Locale: deref((*string)(d.Locale))}
 	}
 	if m.Event != nil {
-		ev := &mcpEvent{Type: string(m.Event.Type), AssigneeID: m.Event.AssigneeId, InboxID: m.Event.InboxId}
+		ev := &mcpEvent{Type: string(m.Event.Type), AssigneeID: m.Event.AssigneeId, TeamID: m.Event.TeamId, PreviousTeamID: m.Event.PreviousTeamId, InboxID: m.Event.InboxId}
 		if m.Event.SpamReason != nil {
 			ev.SpamReason = string(*m.Event.SpamReason)
 		}

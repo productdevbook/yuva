@@ -25,7 +25,9 @@ SELECT * FROM inbox_notifications WHERE workspace_id = $1 AND inbox_id = $2;
 
 -- name: ListNotificationCandidates :many
 SELECT m.id, m.role, m.person_id, m.notification_events, m.notification_email_delay,
-       p.email, p.locale, p.availability
+       p.email, p.locale, p.availability, EXISTS (
+           SELECT 1 FROM member_inbox_access im
+           WHERE im.workspace_id = m.workspace_id AND im.inbox_id = @inbox_id AND im.member_id = m.id)::bool AS granted
 FROM members m JOIN people p ON p.id = m.person_id
 WHERE m.workspace_id = @workspace_id
   AND ((m.role IN ('owner', 'admin') AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = m.workspace_id AND pmb.id = @inbox_id AND pmb.personal)) OR EXISTS (
@@ -102,7 +104,7 @@ ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = e
 -- What the member's settings leave out is left out here, before the limit, so it never fills the page.
 -- name: ListNotifiableMessages :many
 SELECT m.id, m.kind, m.body, m.author_type, m.author_member_id, m.author_contact_id, m.sent_by_member_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason,
-       (@member_id::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name,
+       coalesce(m.event->>'type', '')::text AS event_type, (@member_id::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name,
        m.imported_author
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -121,6 +123,15 @@ WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AN
        OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND m.created_at = sqlc.narg(returned_at)::timestamptz AND EXISTS (
            SELECT 1 FROM member_feed f
            WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
+       OR (@rated::bool AND m.kind = 'event' AND m.event->>'type' = 'rated' AND EXISTS (
+           SELECT 1 FROM member_feed f
+           WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'rated_bad'))
+       OR (@team::bool AND m.kind = 'event' AND m.event->>'type' = 'team_assigned' AND EXISTS (
+           SELECT 1 FROM member_feed f
+           WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'assigned_to_my_team')
+           AND EXISTS (
+           SELECT 1 FROM conversations c
+           WHERE c.workspace_id = @workspace_id AND c.id = @conversation_id AND c.assignee_id IS NULL AND c.team_id = (m.event->>'team_id')::uuid))
        OR (@mentions::bool AND m.kind = 'note' AND @member_id::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM @member_id::uuid)
        OR (@activity::bool AND m.kind IN ('message', 'note') AND m.author_type IN ('member', 'bot') AND NOT m.draft
            AND NOT (@member_id::uuid = ANY(coalesce(m.mentions, '{}')))

@@ -91,6 +91,29 @@ func (q *Queries) CountUnreadFeed(ctx context.Context, arg CountUnreadFeedParams
 	return count, err
 }
 
+const deleteEarlierRatedFeed = `-- name: DeleteEarlierRatedFeed :exec
+DELETE FROM member_feed
+WHERE workspace_id = $1 AND conversation_id = $2::uuid AND member_id = ANY($3::uuid[])
+  AND event = 'rated_bad' AND message_id <> $4::uuid AND read_at IS NULL AND done_at IS NULL
+`
+
+type DeleteEarlierRatedFeedParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	MemberIds      []uuid.UUID
+	MessageID      uuid.UUID
+}
+
+func (q *Queries) DeleteEarlierRatedFeed(ctx context.Context, arg DeleteEarlierRatedFeedParams) error {
+	_, err := q.db.Exec(ctx, deleteEarlierRatedFeed,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.MemberIds,
+		arg.MessageID,
+	)
+	return err
+}
+
 const deleteOldFeed = `-- name: DeleteOldFeed :execrows
 DELETE FROM member_feed
 WHERE workspace_id = $1 AND sort_at < $2 AND snoozed_until IS NULL AND NOT snooze_until_reply

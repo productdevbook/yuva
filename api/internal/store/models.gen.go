@@ -1301,6 +1301,11 @@ type EmailChannel struct {
 	VerifyRelayMessageID    *string
 	VerifySentAt            *time.Time
 	SendingChangedAt        *time.Time
+	SendFailures            int32
+	FailingSince            *time.Time
+	LastSendError           *string
+	LastSendErrorAt         *time.Time
+	FailingNotifiedAt       *time.Time
 }
 
 type EmailConfirmation struct {
@@ -2662,6 +2667,7 @@ type SlaPolicy struct {
 	WarnMinutes       int32
 	CreatedAt         time.Time
 	UpdatedAt         time.Time
+	NotifyMemberIds   []uuid.UUID
 }
 
 type SlackConnectState struct {
@@ -3185,6 +3191,7 @@ type WebhookEndpoint struct {
 	DisabledReason      *string
 	CreatedAt           time.Time
 	UpdatedAt           time.Time
+	DisabledNotifiedAt  *time.Time
 }
 
 type Workspace struct {

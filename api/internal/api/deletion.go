@@ -496,6 +496,9 @@ func (s *Server) deletePerson(ctx context.Context, person store.Person, byOperat
 			if err := q.LockInboxAccess(ctx, ws); err != nil {
 				return err
 			}
+			if err := q.LockSLAPolicies(ctx, ws); err != nil {
+				return err
+			}
 		}
 		if _, err := q.LockPersonWorkspaces(ctx, person.ID); err != nil {
 			return err
@@ -552,6 +555,9 @@ func (s *Server) deletePerson(ctx context.Context, person store.Person, byOperat
 				return err
 			}
 			if err := q.ClearMacroAssignee(ctx, store.ClearMacroAssigneeParams{WorkspaceID: m.WorkspaceID, MemberID: m.MemberID.String()}); err != nil {
+				return err
+			}
+			if err := q.StripMemberFromSLAPolicies(ctx, store.StripMemberFromSLAPoliciesParams{WorkspaceID: m.WorkspaceID, MemberID: m.MemberID, Now: s.now()}); err != nil {
 				return err
 			}
 			if err := s.deleteMemberDrafts(ctx, tx, q, m.WorkspaceID, m.MemberID); err != nil {
