@@ -289,6 +289,17 @@ func TestBroadcastClickRules(t *testing.T) {
 		t.Fatalf("sent to %v", got)
 	}
 
+	for _, m := range [][2]string{{"bob@example.org", "ada@example.org"}, {"cem@example.org", "bob@example.org"}} {
+		bt.owner.expect(http.StatusOK, "POST", "/v1/contacts/"+bt.contactID(t, m[0])+"/merge", map[string]any{"source_id": bt.contactID(t, m[1])})
+		after := bt.draft(t, nil)
+		if got := bt.matched(t, after, nil, []map[string]any{clickRule("clicked", source)}); got[0] == 0 {
+			t.Fatalf("%s merged into %s: the click is lost: %v", m[1], m[0], got)
+		}
+		if got := bt.matched(t, after, nil, []map[string]any{clickRule("not_clicked", source)}); got[0] != 0 {
+			t.Fatalf("%s merged into %s: who clicked counts as not clicked: %v", m[1], m[0], got)
+		}
+	}
+
 	old := bt.draft(t, map[string]any{"audience": bt.audience(nil, []map[string]any{clickRule("clicked", source)})})
 	bt.exec(t, "UPDATE broadcasts SET finished_at = $3 WHERE workspace_id = $1 AND id = $2", bt.ws, source, t0.AddDate(0, 0, -401))
 	it := bt.review(t, old, "audience_rules")

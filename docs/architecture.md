@@ -3601,7 +3601,8 @@ Decisions:
   `broadcasts.audience_at`, set with the first page of the audience so that one taken across midnight keeps one day, and
   for a triggered e-mail from the contact's due time. A click rule can be answered while its source exists and finished
   at most 400 days ago, as deliveries are purged by finish. The review's `audience_rules` item, listed when there are
-  rules, blocks otherwise; taking the audience checks again after reading each page, in its transaction and without
+  rules, blocks otherwise. A contact merge, also of a visitor who signs in, moves the source's deliveries to the target;
+  where both were on a broadcast the target's stays and takes over `sent_at` and `clicked_at` it lacks. Taking the audience checks again after reading each page, in its transaction and without
   locking the source, and pauses with `audience_rules` before anyone is added, so the audience never widens. Misses count
   as `excluded.filtered` and `not_matching`. No open tracking.
   A `tag` rule (`has` any of 1 to 10 contact tags, `has_not` none) follows the same path: deleting a tag does not touch

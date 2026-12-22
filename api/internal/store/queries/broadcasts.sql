@@ -346,6 +346,19 @@ WHERE workspace_id = @workspace_id AND broadcast_id = @broadcast_id AND contact_
 UPDATE broadcast_deliveries SET clicked_at = @now::timestamptz
 WHERE workspace_id = @workspace_id AND id = @id AND clicked_at IS NULL;
 
+-- A merge moves the source's deliveries to the target. Where both were on a broadcast, the target's stays and
+-- learns that the person was sent it and clicked.
+-- name: MoveContactBroadcastDeliveries :exec
+WITH known AS (
+    UPDATE broadcast_deliveries t SET sent_at = coalesce(t.sent_at, f.sent_at), clicked_at = coalesce(t.clicked_at, f.clicked_at)
+    FROM broadcast_deliveries f
+    WHERE f.workspace_id = @workspace_id AND f.contact_id = @from_contact
+      AND t.workspace_id = f.workspace_id AND t.broadcast_id = f.broadcast_id AND t.contact_id = @to_contact)
+UPDATE broadcast_deliveries d SET contact_id = @to_contact
+WHERE d.workspace_id = @workspace_id AND d.contact_id = @from_contact
+  AND NOT EXISTS (SELECT 1 FROM broadcast_deliveries o
+                  WHERE o.workspace_id = d.workspace_id AND o.broadcast_id = d.broadcast_id AND o.contact_id = @to_contact);
+
 -- name: ListBroadcastDeliveries :many
 SELECT d.*, c.name AS contact_name FROM broadcast_deliveries d
 JOIN contacts c ON c.workspace_id = d.workspace_id AND c.id = d.contact_id

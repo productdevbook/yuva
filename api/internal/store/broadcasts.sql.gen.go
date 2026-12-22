@@ -2072,6 +2072,31 @@ func (q *Queries) MarkDeliveryUnsubscribed(ctx context.Context, arg MarkDelivery
 	return result.RowsAffected(), nil
 }
 
+const moveContactBroadcastDeliveries = `-- name: MoveContactBroadcastDeliveries :exec
+WITH known AS (
+    UPDATE broadcast_deliveries t SET sent_at = coalesce(t.sent_at, f.sent_at), clicked_at = coalesce(t.clicked_at, f.clicked_at)
+    FROM broadcast_deliveries f
+    WHERE f.workspace_id = $2 AND f.contact_id = $3
+      AND t.workspace_id = f.workspace_id AND t.broadcast_id = f.broadcast_id AND t.contact_id = $1)
+UPDATE broadcast_deliveries d SET contact_id = $1
+WHERE d.workspace_id = $2 AND d.contact_id = $3
+  AND NOT EXISTS (SELECT 1 FROM broadcast_deliveries o
+                  WHERE o.workspace_id = d.workspace_id AND o.broadcast_id = d.broadcast_id AND o.contact_id = $1)
+`
+
+type MoveContactBroadcastDeliveriesParams struct {
+	ToContact   uuid.UUID
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+}
+
+// A merge moves the source's deliveries to the target. Where both were on a broadcast, the target's stays and
+// learns that the person was sent it and clicked.
+func (q *Queries) MoveContactBroadcastDeliveries(ctx context.Context, arg MoveContactBroadcastDeliveriesParams) error {
+	_, err := q.db.Exec(ctx, moveContactBroadcastDeliveries, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	return err
+}
+
 const queuedBroadcastDeliveries = `-- name: QueuedBroadcastDeliveries :one
 SELECT count(*)::bigint AS queued,
        coalesce(CASE WHEN bool_or(next_attempt_at IS NULL) THEN NULL ELSE min(next_attempt_at) END, 'epoch')::timestamptz AS next_attempt
