@@ -18026,6 +18026,10 @@ msgstr "mbox 파일로 읽습니다."
 msgid "Read automation rules and their run log"
 msgstr "자동화 규칙과 실행 로그 읽기"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "문의 전에 읽은 글"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "일괄 발송과 이메일 디자인 읽기"

@@ -18026,6 +18026,10 @@ msgstr "Citit ca fișier mbox."
 msgid "Read automation rules and their run log"
 msgstr "Citirea regulilor de automatizare și a jurnalului lor de rulări"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "Citit înainte de a scrie"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "Citește mesajele în masă și designurile de e-mail"

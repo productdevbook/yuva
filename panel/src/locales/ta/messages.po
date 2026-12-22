@@ -18026,6 +18026,10 @@ msgstr "mbox கோப்பாகப் படிக்கப்பட்டத
 msgid "Read automation rules and their run log"
 msgstr "தானியங்கி விதிகளையும் அவற்றின் இயக்கப் பதிவையும் படிக்கவும்"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "எழுதும் முன் படித்தது"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "ஒளிபரப்புகளையும் மின்னஞ்சல் வடிவமைப்புகளையும் படி"

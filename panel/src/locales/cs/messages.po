@@ -18026,6 +18026,10 @@ msgstr "Přečteno jako soubor mbox."
 msgid "Read automation rules and their run log"
 msgstr "Číst pravidla automatizace a jejich záznam spuštění"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "Přečteno před napsáním"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "Číst hromadné zprávy a e-mailové návrhy"

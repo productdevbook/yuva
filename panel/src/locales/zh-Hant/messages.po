@@ -18026,6 +18026,10 @@ msgstr "按 mbox 檔案讀取。"
 msgid "Read automation rules and their run log"
 msgstr "讀取自動化規則及其執行記錄"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "來訊前閱讀的文章"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "讀取群發和郵件設計"

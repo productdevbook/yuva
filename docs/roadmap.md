@@ -852,7 +852,7 @@ Accept: every board element the panel report lists as not built reads real data.
 
 ## M47 — App updates
 
-Status: done in `v0.8.0`; issue #241, plan `docs/specs/app-updates.md`.
+Status: done in `v0.8.0`, verified on 2026-12-22; issue #241, plan `docs/specs/app-updates.md`.
 
 - **M47.1 API:** `updates` on app channels, the App Store lookup, `app_update` in the client's inbox settings, MCP.
 - **M47.2 SDKs:** the soft prompt and the required screen in `sdk/swift` and `sdk/kotlin`, headless state, `onUpdate`.

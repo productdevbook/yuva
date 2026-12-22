@@ -18026,6 +18026,10 @@ msgstr "Dibaca sebagai fail mbox."
 msgid "Read automation rules and their run log"
 msgstr "Membaca peraturan automasi dan log larian mereka"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "Dibaca sebelum menulis"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "Baca siaran dan reka bentuk e-mel"
