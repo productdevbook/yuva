@@ -11578,7 +11578,7 @@ msgstr "ಅದು ಆರಂಭಿಸಿದ ಸದಸ್ಯರ ಬ್ರೌಸರ
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "ಇದಕ್ಕೆ ಆರ್ಕೈವ್ ಮಾಡದ ಸಾರ್ವಜನಿಕ ಪಟ್ಟಿ ಮತ್ತು ಕಳುಹಿಸಬಲ್ಲ ಚಾನಲ್ ಬೇಕು."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "ಇದಕ್ಕೆ ಖಾತೆ, ನಿರ್ಧಾರ ಅಥವಾ ಕ್ರಮ ಬೇಕು."
 
@@ -15525,7 +15525,7 @@ msgstr "ಇನ್ನೂ ಏನೂ ಕಳುಹಿಸಿಲ್ಲ."
 msgid "Nothing snoozed"
 msgstr "ಯಾವುದೂ ಸ್ನೂಜ್ ಆಗಿಲ್ಲ"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "ಏಜೆಂಟ್‌ಗೆ ತಿಳಿದಿರುವುದರಲ್ಲಿ ಇದಕ್ಕೆ ಉತ್ತರವಿಲ್ಲ."
 
@@ -23031,7 +23031,7 @@ msgstr "From ಕ್ಷೇತ್ರದಲ್ಲಿ {first} ಆಯ್ಕೆ ಮಾ
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "ಇಲ್ಲಿ “{told}” ಎಂದು ಪಟ್ಟಿ ಮಾಡಿರುವುದರಿಂದ ಮಾತ್ರ ಏಜೆಂಟ್ ಗ್ರಾಹಕರಿಗೆ ಉತ್ತರಿಸುತ್ತದೆ."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "ಏಜೆಂಟ್ ಈ ಭಾಷೆಯಲ್ಲಿ ತಾನಾಗಿ ಉತ್ತರಿಸುವುದಿಲ್ಲ."
 
@@ -23051,7 +23051,7 @@ msgstr "ಏಜೆಂಟ್ ತಕ್ಷಣ ಇದನ್ನು ಬಳಸುವು
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "ನಂತರ ಏಜೆಂಟ್ ಗ್ರಾಹಕರಿಗೆ ತಾನೇ ಉತ್ತರಿಸುತ್ತದೆ, ಮೊದಲು ಯಾವ ಸದಸ್ಯರೂ ಪಠ್ಯವನ್ನು ಓದುವುದಿಲ್ಲ."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "ಏಜೆಂಟ್ ಅನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ."
 
@@ -23097,7 +23097,7 @@ msgstr "AI ಏಜೆಂಟ್ ಎಲ್ಲಾ ಇನ್‌ಬಾಕ್ಸ್‌�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI ಏಜೆಂಟ್ ನಿಮ್ಮ ಸ್ವಂತ ಕೀಯೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಪೂರೈಕೆದಾರರು ನಿಮಗೆ ನೇರವಾಗಿ ಬಿಲ್ ಮಾಡುತ್ತಾರೆ."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "ಉತ್ತರ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಉತ್ತೀರ್ಣವಾಗಲಿಲ್ಲ ಅಥವಾ ಬಳಸಲು ಯೋಗ್ಯವಾಗಿರಲಿಲ್ಲ."
 
@@ -23197,7 +23197,7 @@ msgstr "ನೀವು ಸೈನ್ ಇನ್ ಆಗಿರುವ ಬ್ರೌಸ�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "ನೀವು ಸೈನ್ ಇನ್ ಆಗಿರುವ ಬ್ರೌಸರ್‌ಗಳು ಮತ್ತು ಸಾಧನಗಳು. ಯಾವುದಾದರೂ ಗುರುತಾಗದಿದ್ದರೆ ಉಳಿದವುಗಳಿಂದ ಸೈನ್ ಔಟ್ ಮಾಡಿ."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "ಬಜೆಟ್ ಮಧ್ಯದಲ್ಲೇ ಮುಗಿಯಿತು."
 
@@ -23381,7 +23381,7 @@ msgstr "ಸಂಭಾಷಣೆಗಳು ಇರುವಲ್ಲೇ ಇರುತ್�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "ಪ್ರಸ್ತುತ ವಿಳಾಸ ತಕ್ಷಣ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ. ಅದನ್ನು ಕರೆ ಮಾಡುವ ಎಲ್ಲವನ್ನೂ ನವೀಕರಿಸಿ."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "ಗ್ರಾಹಕರು ಒಬ್ಬ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಮಾತನಾಡಲು ಕೇಳಿದರು."
 
@@ -23402,7 +23402,7 @@ msgstr "ಗ್ರಾಹಕರು ಧನ್ಯವಾದ ಮಾತ್ರ ಹೇಳ
 msgid "The customer reads"
 msgstr "ಗ್ರಾಹಕರು ಓದುವುದು"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "ಗ್ರಾಹಕರು ಫೈಲ್‌ಗಳನ್ನು ಮಾತ್ರ ಕಳುಹಿಸಿದರು."
 
@@ -24241,7 +24241,7 @@ msgstr "ಪೂರೈಕೆದಾರರು ನಿಧಾನಿಸಲು ಕೇಳ�
 msgid "The provider declined to answer"
 msgstr "ಪೂರೈಕೆದಾರರು ಉತ್ತರಿಸಲು ನಿರಾಕರಿಸಿದರು"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "ಪೂರೈಕೆದಾರರು ಉತ್ತರಿಸಲಿಲ್ಲ, ಅಥವಾ ಕೀ ಅಥವಾ ಖಾತೆಯಲ್ಲಿ ಸಮಸ್ಯೆ ಇದೆ ಎಂದು ತಿಳಿಸಿದ್ದಾರೆ."
 
@@ -24841,7 +24841,7 @@ msgstr "ಅಂತಹ ಉತ್ಪನ್ನ ಇಲ್ಲ, ಅಥವಾ ಅದು 
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "ಉತ್ತರಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ. ಲೇಖನ ಪ್ರಕಟಿಸಿ ಅಥವಾ ಗ್ರಾಹಕರಿಗೆ ಹೇಳಬಹುದಾದ ಪಠ್ಯ ಸೇರಿಸಿ."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "ಸಂದೇಶಗಳು ಅಥವಾ ಉತ್ತರಗಳು ತುಂಬಾ ಹೆಚ್ಚಾಗಿದ್ದವು."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "ನಿಮ್ಮ ಸೂಚನೆಗಳು ಹಾಗೆ ಹೇಳುತ್ತವೆ."
 

@@ -13,7 +13,8 @@ import {
   channelModes,
   type ChannelModes,
 } from "@/features/settings/ai/changes"
-import { useAi, useSaveChannels } from "@/features/settings/ai/queries"
+import { useSaveChannels } from "@/features/settings/ai/queries"
+import { useAi } from "@/features/settings/ai/useAi"
 import { useAiError } from "@/features/settings/ai/text"
 import { PickField } from "@/features/settings/inputs"
 import type { AiChannelInput, AiInbox, AiMode, ChannelKind, Inbox } from "@/lib/api"

@@ -11578,7 +11578,7 @@ msgstr "Πρέπει να ολοκληρωθεί στο πρόγραμμα πε�
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Χρειάζεται μια δημόσια λίστα που δεν είναι αρχειοθετημένη και ένα κανάλι που μπορεί να στέλνει."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Χρειάζεται λογαριασμός, απόφαση ή ενέργεια."
 
@@ -15525,7 +15525,7 @@ msgstr "Τίποτα δεν έχει σταλεί ακόμη."
 msgid "Nothing snoozed"
 msgstr "Τίποτα σε αναβολή"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Τίποτα από όσα ξέρει ο πράκτορας δεν απαντά σε αυτό."
 
@@ -23031,7 +23031,7 @@ msgstr "Οι διευθύνσεις που μπορεί να επιλέξει ο
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Ο πράκτορας απαντά στους πελάτες μόνο από όσα αναφέρονται εδώ ως «{told}»."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Ο πράκτορας δεν απαντά μόνος του σε αυτή τη γλώσσα."
 
@@ -23051,7 +23051,7 @@ msgstr "Ο πράκτορας σταματά αμέσως να το χρησιμ
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Στη συνέχεια ο πράκτορας απαντά μόνος του στους πελάτες, χωρίς να διαβάσει πρώτα το κείμενο κάποιο μέλος."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Ο πράκτορας απενεργοποιήθηκε."
 
@@ -23097,7 +23097,7 @@ msgstr "Ο πράκτορας ΤΝ σταματά σε όλα τα εισερχ�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Ο πράκτορας ΤΝ λειτουργεί με το δικό σας κλειδί. Ο πάροχος χρεώνει απευθείας εσάς."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Η απάντηση δεν πέρασε τον έλεγχο ή δεν ήταν αξιοποιήσιμη."
 
@@ -23197,7 +23197,7 @@ msgstr "Τα προγράμματα περιήγησης και οι συσκε�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Τα προγράμματα περιήγησης και οι συσκευές όπου είστε συνδεδεμένοι. Αποσυνδέστε τα υπόλοιπα αν δεν αναγνωρίζετε κάποιο."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Ο προϋπολογισμός εξαντλήθηκε στην πορεία."
 
@@ -23381,7 +23381,7 @@ msgstr "Οι συζητήσεις μένουν εκεί που είναι. Δι�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Η τρέχουσα διεύθυνση σταματά να λειτουργεί αμέσως. Ενημερώστε ό,τι την καλεί."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Ο πελάτης ζήτησε άνθρωπο."
 
@@ -23402,7 +23402,7 @@ msgstr "Ο πελάτης απλώς ευχαρίστησε."
 msgid "The customer reads"
 msgstr "Ο πελάτης διαβάζει"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Ο πελάτης έστειλε μόνο αρχεία."
 
@@ -24241,7 +24241,7 @@ msgstr "Ο πάροχος ζήτησε να επιβραδύνετε"
 msgid "The provider declined to answer"
 msgstr "Ο πάροχος αρνήθηκε να απαντήσει"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Ο πάροχος δεν απάντησε ή αναφέρει πρόβλημα με το κλειδί ή τον λογαριασμό."
 
@@ -24841,7 +24841,7 @@ msgstr "Δεν υπάρχει τέτοιο προϊόν ή δεν είναι α�
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Δεν υπάρχει ακόμη υλικό για απαντήσεις. Δημοσιεύστε ένα άρθρο ή προσθέστε κείμενο που μπορεί να ειπωθεί σε πελάτες."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Υπήρχαν πάρα πολλά μηνύματα ή απαντήσεις."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Το λένε οι οδηγίες σας."
 

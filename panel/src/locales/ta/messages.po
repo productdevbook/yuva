@@ -11578,7 +11578,7 @@ msgstr "இது தொடங்கிய உறுப்பினரின் 
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "இதற்குக் காப்பகப்படுத்தப்படாத பொதுப் பட்டியலும், அனுப்பக்கூடிய சேனலும் தேவை."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "இதற்குக் கணக்கு, முடிவு அல்லது செயல் தேவை."
 
@@ -15525,7 +15525,7 @@ msgstr "இதுவரை எதுவும் அனுப்பப்பட�
 msgid "Nothing snoozed"
 msgstr "உறக்கநிலையில் எதுவும் இல்லை"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "ஏஜென்ட்டுக்குத் தெரிந்த எதிலும் இதற்குப் பதில் இல்லை."
 
@@ -23031,7 +23031,7 @@ msgstr "{first} From புலத்தில் தேர்ந்தெடு�
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "இங்கே “{told}” எனக் குறிப்பிடப்பட்டதிலிருந்து மட்டுமே ஏஜென்ட் வாடிக்கையாளர்களுக்குப் பதிலளிக்கும்."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "ஏஜென்ட் இந்த மொழியில் தானாகப் பதிலளிக்காது."
 
@@ -23051,7 +23051,7 @@ msgstr "ஏஜென்ட் உடனே இதைப் பயன்படு
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "அதன்பின், ஓர் உறுப்பினர் உரையை முதலில் படிக்காமலேயே ஏஜென்ட் வாடிக்கையாளர்களுக்குத் தானே பதிலளிக்கிறது."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "ஏஜென்ட் முடக்கப்பட்டது."
 
@@ -23097,7 +23097,7 @@ msgstr "AI ஏஜென்ட் எல்லா இன்பாக்ஸ்க�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI ஏஜென்ட் உங்கள் சொந்த விசையுடன் இயங்குகிறது. வழங்குநர் உங்களிடம் நேரடியாகக் கட்டணம் வசூலிப்பார்."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "பதில் சரிபார்ப்பில் தேறவில்லை அல்லது பயன்படுத்தக்கூடியதாக இல்லை."
 
@@ -23197,7 +23197,7 @@ msgstr "நீங்கள் உள்நுழைந்துள்ள உல�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "நீங்கள் உள்நுழைந்துள்ள உலாவிகளும் சாதனங்களும். எதையாவது அடையாளம் தெரியவில்லை என்றால் மற்றவற்றிலிருந்து வெளியேறவும்."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "பட்ஜெட் பாதியில் தீர்ந்துவிட்டது."
 
@@ -23381,7 +23381,7 @@ msgstr "உரையாடல்கள் இருக்கும் இடத�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "தற்போதைய முகவரி உடனே வேலை செய்வதை நிறுத்தும். அதை அழைக்கும் அனைத்தையும் புதுப்பிக்கவும்."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "வாடிக்கையாளர் ஒரு நபரிடம் பேசக் கேட்டார்."
 
@@ -23402,7 +23402,7 @@ msgstr "வாடிக்கையாளர் நன்றி மட்டு�
 msgid "The customer reads"
 msgstr "வாடிக்கையாளர் படிப்பது"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "வாடிக்கையாளர் கோப்புகளை மட்டுமே அனுப்பினார்."
 
@@ -24241,7 +24241,7 @@ msgstr "வழங்குநர் மெதுவாகச் செல்ல�
 msgid "The provider declined to answer"
 msgstr "வழங்குநர் பதிலளிக்க மறுத்தார்"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "வழங்குநர் பதிலளிக்கவில்லை, அல்லது விசையில் அல்லது கணக்கில் சிக்கல் இருப்பதாகத் தெரிவிக்கிறார்."
 
@@ -24841,7 +24841,7 @@ msgstr "அப்படி ஒரு தயாரிப்பு இல்லை
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "பதிலளிக்க இன்னும் எதுவும் இல்லை. ஒரு கட்டுரையை வெளியிடுங்கள் அல்லது வாடிக்கையாளர்களிடம் சொல்லக்கூடிய உரையைச் சேர்க்கவும்."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "செய்திகள் அல்லது பதில்கள் மிக அதிகமாக இருந்தன."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "உங்கள் அறிவுறுத்தல்கள் அப்படிச் சொல்கின்றன."
 

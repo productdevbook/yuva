@@ -11578,7 +11578,7 @@ msgstr "Annak a tagnak a böngészőjében kell véget érnie, aki elindította.
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Nyilvános, nem archivált listára és olyan csatornára van szükség, amely tud küldeni."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Ehhez fiók, döntés vagy művelet kell."
 
@@ -15525,7 +15525,7 @@ msgstr "Még nincs elküldve semmi."
 msgid "Nothing snoozed"
 msgstr "Semmi sincs elhalasztva"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Semmi, amit az ügynök tud, nem válaszol erre."
 
@@ -23031,7 +23031,7 @@ msgstr "A címek, amelyeket {first} választhat a Feladó mezőben."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Az ügynök csak abból válaszol az ügyfeleknek, ami itt így szerepel: „{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Az ügynök ezen a nyelven nem válaszol magától."
 
@@ -23051,7 +23051,7 @@ msgstr "Az ügynök azonnal nem használja többé."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Az ügynök ezután magától válaszol az ügyfeleknek, anélkül hogy egy tag előbb elolvasná a szöveget."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Az ügynököt kikapcsolták."
 
@@ -23097,7 +23097,7 @@ msgstr "Az MI-ügynök minden postafiókban leáll. Később újra csatlakoztath
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Az MI-ügynök a saját kulcsoddal működik. A szolgáltató közvetlenül neked számláz."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "A válasz nem ment át az ellenőrzésen, vagy nem volt használható."
 
@@ -23197,7 +23197,7 @@ msgstr "A böngészők és eszközök, amelyeken be vagy jelentkezve, minden mun
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "A böngészők és eszközök, amelyeken be van jelentkezve. Ha valamelyiket nem ismeri fel, jelentkeztesse ki a többit."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "A keret útközben elfogyott."
 
@@ -23381,7 +23381,7 @@ msgstr "A beszélgetések a helyükön maradnak. Csak a mentett nézet törlődi
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "A jelenlegi cím azonnal megszűnik működni. Frissítsen mindent, ami hívja."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Az ügyfél emberrel szeretett volna beszélni."
 
@@ -23402,7 +23402,7 @@ msgstr "Az ügyfél csak megköszönte."
 msgid "The customer reads"
 msgstr "Az ügyfél ezt olvassa"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Az ügyfél csak fájlokat küldött."
 
@@ -24241,7 +24241,7 @@ msgstr "A szolgáltató lassításra kért"
 msgid "The provider declined to answer"
 msgstr "A szolgáltató nem volt hajlandó válaszolni"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "A szolgáltató nem válaszolt, vagy hibát jelez a kulccsal vagy a fiókkal kapcsolatban."
 
@@ -24841,7 +24841,7 @@ msgstr "Nincs ilyen termék, vagy nem érhető el számodra"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Még nincs miből válaszolni. Tegyél közzé egy cikket, vagy adj hozzá egy szöveget, amely elmondható az ügyfeleknek."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Túl sok üzenet vagy válasz volt."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Az utasításaid ezt írják elő."
 

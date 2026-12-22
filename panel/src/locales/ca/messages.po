@@ -11578,7 +11578,7 @@ msgstr "Ha d'acabar al navegador del membre que l'ha iniciat. Torna-la a iniciar
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Cal una llista pública no arxivada i un canal que pugui enviar."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Cal un compte, una decisió o una acció."
 
@@ -15525,7 +15525,7 @@ msgstr "Encara no s’ha enviat res."
 msgid "Nothing snoozed"
 msgstr "Res ajornat"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Res del que sap l’agent respon això."
 
@@ -23031,7 +23031,7 @@ msgstr "Les adreces que {first} pot triar al camp De."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "L’agent respon als clients només amb el que aquí apareix com a «{told}»."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "L’agent no respon tot sol en aquesta llengua."
 
@@ -23051,7 +23051,7 @@ msgstr "L’agent deixa d’utilitzar-lo de seguida."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "A partir d’aleshores l’agent respon els clients tot sol, sense que cap membre llegeixi abans el text."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "S’ha desactivat l’agent."
 
@@ -23097,7 +23097,7 @@ msgstr "L’agent d’IA s’atura a totes les safates. Més endavant pots torna
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "L’agent d’IA funciona amb la teva pròpia clau. El proveïdor et factura directament."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "La resposta no ha superat la comprovació o no es podia utilitzar."
 
@@ -23197,7 +23197,7 @@ msgstr "Els navegadors i dispositius en què has iniciat la sessió, vàlids a t
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Els navegadors i dispositius on heu iniciat la sessió. Tanqueu la resta si no en reconeixeu algun."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "El pressupost s’ha acabat pel camí."
 
@@ -23381,7 +23381,7 @@ msgstr "Les converses es queden on són. Només se suprimeix la vista desada."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "L'adreça actual deixa de funcionar a l'instant. Actualitzeu tot el que la crida."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "El client ha demanat parlar amb una persona."
 
@@ -23402,7 +23402,7 @@ msgstr "El client només ha donat les gràcies."
 msgid "The customer reads"
 msgstr "El client llegeix"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "El client només ha enviat fitxers."
 
@@ -24241,7 +24241,7 @@ msgstr "El proveïdor ha demanat d'alentir"
 msgid "The provider declined to answer"
 msgstr "El proveïdor s’ha negat a respondre"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "El proveïdor no ha respost o informa d’un problema amb la clau o el compte."
 
@@ -24841,7 +24841,7 @@ msgstr "No existeix aquest producte, o no el tens obert"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Encara no hi ha res amb què respondre. Publica un article o afegeix un text que es pugui dir als clients."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Hi havia massa missatges o respostes."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Ho diuen les teves instruccions."
 

@@ -11578,7 +11578,7 @@ msgstr "Deve terminare nel browser del membro che l’ha avviata. Avviala di nuo
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Serve una lista pubblica non archiviata e un canale che possa inviare."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Serve un account, una decisione o un’azione."
 
@@ -15525,7 +15525,7 @@ msgstr "Ancora nulla di inviato."
 msgid "Nothing snoozed"
 msgstr "Niente di posticipato"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Nulla di ciò che l’agente sa risponde a questo."
 
@@ -23031,7 +23031,7 @@ msgstr "Gli indirizzi che {first} può scegliere nel campo Da."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "L’agente risponde ai clienti solo con ciò che qui è indicato come “{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "L’agente non risponde da solo in questa lingua."
 
@@ -23051,7 +23051,7 @@ msgstr "L’agente smette subito di usarlo."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Da quel momento l’agente risponde ai clienti da solo, senza che un membro legga prima il testo."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "L’agente è stato disattivato."
 
@@ -23097,7 +23097,7 @@ msgstr "L’agente IA si ferma in tutte le caselle. Potrai collegare di nuovo un
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "L’agente IA funziona con la tua chiave. Il fornitore ti fattura direttamente."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "La risposta non ha superato il controllo o non era utilizzabile."
 
@@ -23197,7 +23197,7 @@ msgstr "I browser e i dispositivi su cui hai effettuato l’accesso, validi in t
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "I browser e i dispositivi su cui hai effettuato l'accesso. Esci dagli altri se non ne riconosci uno."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Il budget è finito a metà strada."
 
@@ -23381,7 +23381,7 @@ msgstr "Le conversazioni restano dove sono. Viene eliminata solo la vista salvat
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "L'indirizzo attuale smette di funzionare subito. Aggiorna tutto ciò che lo chiama."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Il cliente ha chiesto di una persona."
 
@@ -23402,7 +23402,7 @@ msgstr "Il cliente ha solo ringraziato."
 msgid "The customer reads"
 msgstr "Il cliente legge"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Il cliente ha inviato solo file."
 
@@ -24241,7 +24241,7 @@ msgstr "Il provider ha chiesto di rallentare"
 msgid "The provider declined to answer"
 msgstr "Il fornitore ha rifiutato di rispondere"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Il fornitore non ha risposto o segnala un problema con la chiave o l’account."
 
@@ -24841,7 +24841,7 @@ msgstr "Questo prodotto non esiste, oppure non è aperto per te"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Non c’è ancora nulla con cui rispondere. Pubblica un articolo o aggiungi un testo che si può dire ai clienti."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "C’erano troppi messaggi o risposte."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Lo dicono le tue istruzioni."
 

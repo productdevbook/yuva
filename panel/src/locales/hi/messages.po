@@ -11578,7 +11578,7 @@ msgstr "इसे उसी सदस्य के ब्राउज़र म�
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "इसके लिए एक सार्वजनिक लिस्ट चाहिए जो संग्रहीत न हो, और एक चैनल जो भेज सके।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "इसके लिए खाता, फ़ैसला या कार्रवाई चाहिए।"
 
@@ -15525,7 +15525,7 @@ msgstr "अभी कुछ भेजा नहीं गया।"
 msgid "Nothing snoozed"
 msgstr "कुछ स्नूज़ नहीं है"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "एजेंट जो जानता है, उसमें इसका जवाब नहीं है।"
 
@@ -23031,7 +23031,7 @@ msgstr "वे पते जो {first} From फ़ील्ड में चु
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "एजेंट ग्राहकों को सिर्फ़ उसी से जवाब देता है जो यहाँ “{told}” के रूप में दर्ज है।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "एजेंट इस भाषा में अपने आप जवाब नहीं देता।"
 
@@ -23051,7 +23051,7 @@ msgstr "एजेंट तुरंत इसका इस्तेमाल �
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "इसके बाद एजेंट ग्राहकों को ख़ुद जवाब देता है, पहले कोई सदस्य टेक्स्ट नहीं पढ़ता।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "एजेंट बंद कर दिया गया।"
 
@@ -23097,7 +23097,7 @@ msgstr "AI एजेंट हर इनबॉक्स में रुक ज�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI एजेंट आपकी अपनी कुंजी से चलता है। प्रदाता आपसे सीधे शुल्क लेता है।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "जवाब जाँच में पास नहीं हुआ या इस्तेमाल लायक नहीं था।"
 
@@ -23197,7 +23197,7 @@ msgstr "वे ब्राउज़र और डिवाइस जिन प�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "वे ब्राउज़र और डिवाइस जिन पर आप साइन इन हैं। कोई अनजान लगे तो बाकी से साइन आउट करें।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "बजट बीच में खत्म हो गया।"
 
@@ -23381,7 +23381,7 @@ msgstr "बातचीत वहीं रहती है जहाँ वह 
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "मौजूदा पता तुरंत काम करना बंद कर देता है। जो भी इसे कॉल करता है, उसे अपडेट करें।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "ग्राहक ने किसी व्यक्ति से बात करनी चाही।"
 
@@ -23402,7 +23402,7 @@ msgstr "ग्राहक ने सिर्फ़ धन्यवाद क�
 msgid "The customer reads"
 msgstr "ग्राहक यह पढ़ता है"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "ग्राहक ने सिर्फ़ फ़ाइलें भेजीं।"
 
@@ -24241,7 +24241,7 @@ msgstr "प्रदाता ने धीमा करने को कहा"
 msgid "The provider declined to answer"
 msgstr "प्रदाता ने जवाब देने से मना किया"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "प्रदाता ने जवाब नहीं दिया, या वह कुंजी या खाते में समस्या बता रहा है।"
 
@@ -24841,7 +24841,7 @@ msgstr "ऐसा कोई प्रोडक्ट नहीं है, या
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "जवाब देने के लिए अभी कुछ नहीं है। लेख प्रकाशित करें या ऐसा टेक्स्ट जोड़ें जो ग्राहकों को बताया जा सके।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "बहुत ज़्यादा संदेश या जवाब थे।"
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "आपके निर्देशों में यही लिखा है।"
 

@@ -11578,7 +11578,7 @@ msgstr "Musí skončit v prohlížeči člena, který ji zahájil. Zahajte ji zn
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Vyžaduje veřejný seznam, který není archivovaný, a kanál, který umí odesílat."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Je potřeba účet, rozhodnutí nebo úkon."
 
@@ -15525,7 +15525,7 @@ msgstr "Zatím nic neodesláno."
 msgid "Nothing snoozed"
 msgstr "Nic odloženo"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Nic z toho, co agent zná, na to neodpovídá."
 
@@ -23031,7 +23031,7 @@ msgstr "Adresy, které může {first} vybrat v poli Od."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agent odpovídá zákazníkům jen z toho, co je zde uvedeno jako „{told}“."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agent v tomto jazyce sám neodpovídá."
 
@@ -23051,7 +23051,7 @@ msgstr "Agent ho hned přestane používat."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Agent pak odpovídá zákazníkům sám, aniž by text předtím četl člen týmu."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agent byl vypnut."
 
@@ -23097,7 +23097,7 @@ msgstr "AI agent se zastaví ve všech schránkách. Klíč můžete později zn
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI agent pracuje s vaším vlastním klíčem. Poskytovatel účtuje přímo vám."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Odpověď neprošla kontrolou nebo nebyla použitelná."
 
@@ -23197,7 +23197,7 @@ msgstr "Prohlížeče a zařízení, ve kterých jste přihlášeni, platné ve 
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Prohlížeče a zařízení, na kterých jste přihlášeni. Pokud některé nepoznáváte, ostatní odhlaste."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Rozpočet cestou došel."
 
@@ -23381,7 +23381,7 @@ msgstr "Konverzace zůstanou, kde jsou. Smaže se jen uložený pohled."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Stávající adresa přestane fungovat okamžitě. Aktualizujte vše, co ji volá."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Zákazník chtěl mluvit s člověkem."
 
@@ -23402,7 +23402,7 @@ msgstr "Zákazník jen poděkoval."
 msgid "The customer reads"
 msgstr "Zákazník čte"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Zákazník poslal jen soubory."
 
@@ -24241,7 +24241,7 @@ msgstr "Poskytovatel požádal o zpomalení"
 msgid "The provider declined to answer"
 msgstr "Poskytovatel odmítl odpovědět"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Poskytovatel neodpověděl nebo hlásí problém s klíčem či účtem."
 
@@ -24841,7 +24841,7 @@ msgstr "Takový produkt neexistuje, nebo pro vás není otevřen"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Zatím není z čeho odpovídat. Zveřejněte článek nebo přidejte text, který se smí říct zákazníkům."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Zpráv nebo odpovědí bylo příliš mnoho."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Říkají to vaše pokyny."
 

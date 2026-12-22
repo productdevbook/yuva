@@ -11,7 +11,8 @@ import {
   waitingMessage,
 } from "@/features/conversation/ai/runs"
 import { drafts } from "@/features/settings/ai/changes"
-import { inboxAi, useAi } from "@/features/settings/ai/queries"
+import { inboxAi } from "@/features/settings/ai/queries"
+import { useAi } from "@/features/settings/ai/useAi"
 import { api, unwrap, type AiRun, type Conversation, type Inbox, type Message } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { keys } from "@/lib/keys"

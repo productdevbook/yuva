@@ -7,7 +7,7 @@ import { Kbd } from "@/components/ui/kbd"
 import { Spinner } from "@/components/ui/spinner"
 import { handover } from "@/features/conversation/ai/runs"
 import { useCurrent } from "@/features/conversation/current"
-import { useReasonText } from "@/features/settings/ai/text"
+import { useReasonText } from "@/features/settings/ai/reasons"
 import type { Message } from "@/lib/api"
 import { keyLabel, SHORTCUTS } from "@/lib/shortcuts"
 

@@ -11578,7 +11578,7 @@ msgstr "Это нужно завершить в браузере участни�
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Нужен публичный список, не находящийся в архиве, и канал, который может отправлять."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Нужна учётная запись, решение или действие."
 
@@ -15525,7 +15525,7 @@ msgstr "Пока ничего не отправлено."
 msgid "Nothing snoozed"
 msgstr "Нет отложенных"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Ничто из того, что знает агент, не отвечает на это."
 
@@ -23031,7 +23031,7 @@ msgstr "Адреса, которые {first} может выбрать в пол
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Агент отвечает клиентам только по тому, что отмечено здесь как «{told}»."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Агент не отвечает на этом языке сам."
 
@@ -23051,7 +23051,7 @@ msgstr "Агент сразу перестаёт его использовать
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "После этого агент отвечает клиентам сам, и участник не читает текст заранее."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Агент выключен."
 
@@ -23097,7 +23097,7 @@ msgstr "ИИ-агент остановится во всех ящиках. По�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "ИИ-агент работает с вашим собственным ключом. Провайдер выставляет счёт напрямую вам."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Ответ не прошёл проверку или был непригоден."
 
@@ -23197,7 +23197,7 @@ msgstr "Браузеры и устройства, где вы вошли; дей
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Браузеры и устройства, на которых вы вошли. Если какое-то вам незнакомо, выйдите на остальных."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Бюджет закончился в процессе."
 
@@ -23381,7 +23381,7 @@ msgstr "Беседы остаются на месте. Удаляется тол
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Текущий адрес перестаёт работать сразу. Обновите всё, что его вызывает."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Клиент попросил человека."
 
@@ -23402,7 +23402,7 @@ msgstr "Клиент только поблагодарил."
 msgid "The customer reads"
 msgstr "Клиент читает"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Клиент прислал только файлы."
 
@@ -24241,7 +24241,7 @@ msgstr "Провайдер попросил замедлиться"
 msgid "The provider declined to answer"
 msgstr "Провайдер отказался отвечать"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Провайдер не ответил или сообщает о проблеме с ключом или счётом."
 
@@ -24841,7 +24841,7 @@ msgstr "Такого продукта нет, или он вам недосту�
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Пока не по чему отвечать. Опубликуйте статью или добавьте текст, который можно сообщать клиентам."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Было слишком много сообщений или ответов."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Так говорят ваши инструкции."
 

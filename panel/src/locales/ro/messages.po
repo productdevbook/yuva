@@ -11578,7 +11578,7 @@ msgstr "Trebuie să se încheie în browserul membrului care a pornit-o. Porneș
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Are nevoie de o listă publică, nearhivată, și de un canal care poate trimite."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "E nevoie de un cont, o decizie sau o acțiune."
 
@@ -15525,7 +15525,7 @@ msgstr "Încă nimic trimis."
 msgid "Nothing snoozed"
 msgstr "Nimic amânat"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Nimic din ce știe agentul nu răspunde la asta."
 
@@ -23031,7 +23031,7 @@ msgstr "Adresele pe care {first} le poate alege în câmpul De."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agentul le răspunde clienților doar din ce este trecut aici ca „{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agentul nu răspunde singur în această limbă."
 
@@ -23051,7 +23051,7 @@ msgstr "Agentul încetează imediat să îl folosească."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Apoi agentul le răspunde singur clienților, fără ca un membru să citească textul înainte."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agentul a fost dezactivat."
 
@@ -23097,7 +23097,7 @@ msgstr "Agentul AI se oprește în toate căsuțele. Poți conecta din nou o che
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Agentul AI lucrează cu propria ta cheie. Furnizorul îți facturează direct."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Răspunsul nu a trecut de verificare sau nu putea fi folosit."
 
@@ -23197,7 +23197,7 @@ msgstr "Browserele și dispozitivele pe care ești conectat, valabile în toate 
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Browserele și dispozitivele pe care sunteți conectat. Deconectați-le pe celelalte dacă nu recunoașteți unul."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Bugetul s-a terminat pe parcurs."
 
@@ -23381,7 +23381,7 @@ msgstr "Conversațiile rămân unde sunt. Se șterge doar vizualizarea salvată.
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Adresa actuală nu mai funcționează imediat. Actualizați tot ce o apelează."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Clientul a cerut o persoană."
 
@@ -23402,7 +23402,7 @@ msgstr "Clientul doar a mulțumit."
 msgid "The customer reads"
 msgstr "Clientul citește"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Clientul a trimis doar fișiere."
 
@@ -24241,7 +24241,7 @@ msgstr "Furnizorul a cerut să încetinești"
 msgid "The provider declined to answer"
 msgstr "Furnizorul a refuzat să răspundă"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Furnizorul nu a răspuns sau semnalează o problemă cu cheia ori contul."
 
@@ -24841,7 +24841,7 @@ msgstr "Nu există un astfel de produs sau nu este deschis pentru tine"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Încă nu există nimic din care să răspundă. Publică un articol sau adaugă un text care se poate spune clienților."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Au fost prea multe mesaje sau răspunsuri."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Așa spun instrucțiunile tale."
 

@@ -11578,7 +11578,7 @@ msgstr "開始したメンバーのブラウザーで完了する必要があり
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "アーカイブされていない公開リストと、送信できるチャンネルが必要です。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "アカウントの確認、判断、または操作が必要です。"
 
@@ -15525,7 +15525,7 @@ msgstr "まだ何も送信されていません。"
 msgid "Nothing snoozed"
 msgstr "スヌーズ中のものはありません"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "エージェントの知識に、この質問への答えがありません。"
 
@@ -23031,7 +23031,7 @@ msgstr "{first} さんが From 欄で選べるアドレス。"
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "エージェントは、ここで「{told}」となっているものだけをもとに顧客に回答します。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "エージェントはこの言語では自動で回答しません。"
 
@@ -23051,7 +23051,7 @@ msgstr "エージェントはすぐにこのテキストを使わなくなりま
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "以後、メンバーが先に文面を読むことなく、エージェントが自分で顧客に回答します。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "エージェントがオフになりました。"
 
@@ -23097,7 +23097,7 @@ msgstr "すべての受信トレイで AI エージェントが停止します�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI エージェントは自分のキーで動作します。料金はプロバイダーから直接請求されます。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "回答が確認を通らなかったか、使えないものでした。"
 
@@ -23197,7 +23197,7 @@ msgstr "サインイン中のブラウザーと端末で、すべてのワーク
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "サインインしているブラウザとデバイスです。見覚えのないものがあれば、残りをサインアウトしてください。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "途中で予算がなくなりました。"
 
@@ -23381,7 +23381,7 @@ msgstr "会話はそのまま残ります。削除されるのは保存したビ
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "現在のアドレスはすぐに使えなくなります。呼び出している箇所をすべて更新してください。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "顧客が人による対応を希望しました。"
 
@@ -23402,7 +23402,7 @@ msgstr "顧客はお礼を述べただけです。"
 msgid "The customer reads"
 msgstr "顧客に表示される内容"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "顧客はファイルだけを送信しました。"
 
@@ -24241,7 +24241,7 @@ msgstr "プロバイダーから速度を落とすよう求められました"
 msgid "The provider declined to answer"
 msgstr "プロバイダーが回答を拒否しました"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "プロバイダーが応答しなかったか、キーまたはアカウントの問題を報告しています。"
 
@@ -24841,7 +24841,7 @@ msgstr "そのような製品は存在しないか、アクセスできません
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "回答のもとになる情報がまだありません。記事を公開するか、顧客に伝えてよいテキストを追加してください。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "メッセージまたは回答が多すぎました。"
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "指示でそう決められています。"
 

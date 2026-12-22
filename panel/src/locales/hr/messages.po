@@ -11578,7 +11578,7 @@ msgstr "Mora završiti u pregledniku člana koji ju je započeo. Započnite je p
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Potreban je javni popis koji nije arhiviran i kanal koji može slati."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Potreban je račun, odluka ili radnja."
 
@@ -15525,7 +15525,7 @@ msgstr "Još ništa nije poslano."
 msgid "Nothing snoozed"
 msgstr "Nema odgođenih"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Ništa što agent zna ne odgovara na ovo."
 
@@ -23031,7 +23031,7 @@ msgstr "Adrese koje {first} može odabrati u polju Od."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agent odgovara kupcima samo iz onoga što je ovdje navedeno kao „{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agent na ovom jeziku ne odgovara sam."
 
@@ -23051,7 +23051,7 @@ msgstr "Agent ga odmah prestaje koristiti."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Agent tada sam odgovara kupcima, a da član tima prije toga ne pročita tekst."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agent je isključen."
 
@@ -23097,7 +23097,7 @@ msgstr "AI agent staje u svim pretincima. Ključ možete kasnije ponovno povezat
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI agent radi s vašim vlastitim ključem. Pružatelj naplaćuje izravno vama."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Odgovor nije prošao provjeru ili nije bio upotrebljiv."
 
@@ -23197,7 +23197,7 @@ msgstr "Preglednici i uređaji na kojima ste prijavljeni, vrijede u svim vašim 
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Preglednici i uređaji na kojima ste prijavljeni. Odjavite ostale ako neki ne prepoznajete."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Proračun je putem potrošen."
 
@@ -23381,7 +23381,7 @@ msgstr "Razgovori ostaju gdje jesu. Briše se samo spremljeni prikaz."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Trenutna adresa prestaje raditi odmah. Ažurirajte sve što je poziva."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Kupac je tražio osobu."
 
@@ -23402,7 +23402,7 @@ msgstr "Kupac je samo zahvalio."
 msgid "The customer reads"
 msgstr "Kupac čita"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Kupac je poslao samo datoteke."
 
@@ -24241,7 +24241,7 @@ msgstr "Pružatelj je zatražio usporavanje"
 msgid "The provider declined to answer"
 msgstr "Pružatelj je odbio odgovoriti"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Pružatelj nije odgovorio ili javlja problem s ključem ili računom."
 
@@ -24841,7 +24841,7 @@ msgstr "Takav proizvod ne postoji ili vam nije otvoren"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Još nema iz čega odgovarati. Objavite članak ili dodajte tekst koji se smije reći kupcima."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Bilo je previše poruka ili odgovora."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Tako kažu vaše upute."
 

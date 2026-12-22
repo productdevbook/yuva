@@ -11578,7 +11578,7 @@ msgstr "Den måste avslutas i webbläsaren hos medlemmen som startade den. Start
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Det kräver en offentlig lista som inte är arkiverad, och en kanal som kan skicka."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Det krävs ett konto, ett beslut eller en åtgärd."
 
@@ -15525,7 +15525,7 @@ msgstr "Inget skickat ännu."
 msgid "Nothing snoozed"
 msgstr "Inget snoozat"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Inget av det agenten vet besvarar detta."
 
@@ -23031,7 +23031,7 @@ msgstr "De adresser {first} kan välja i Från-fältet."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agenten svarar kunder bara utifrån det som här listas som ”{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agenten svarar inte själv på det här språket."
 
@@ -23051,7 +23051,7 @@ msgstr "Agenten slutar använda den genast."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Agenten svarar sedan kunderna själv, utan att en medlem läser texten först."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agenten stängdes av."
 
@@ -23097,7 +23097,7 @@ msgstr "AI-agenten stannar i alla brevlådor. Du kan ansluta en nyckel igen sena
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI-agenten arbetar med din egen nyckel. Leverantören fakturerar dig direkt."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Svaret klarade inte kontrollen eller gick inte att använda."
 
@@ -23197,7 +23197,7 @@ msgstr "De webbläsare och enheter du är inloggad på, giltiga i alla dina arbe
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "De webbläsare och enheter du är inloggad på. Logga ut de andra om du inte känner igen någon."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Budgeten tog slut på vägen."
 
@@ -23381,7 +23381,7 @@ msgstr "Konversationerna ligger kvar. Bara den sparade vyn tas bort."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Den nuvarande adressen slutar fungera direkt. Uppdatera allt som anropar den."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Kunden bad att få tala med en människa."
 
@@ -23402,7 +23402,7 @@ msgstr "Kunden sa bara tack."
 msgid "The customer reads"
 msgstr "Kunden läser"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Kunden skickade bara filer."
 
@@ -24241,7 +24241,7 @@ msgstr "Leverantören bad om att sakta ner"
 msgid "The provider declined to answer"
 msgstr "Leverantören avböjde att svara"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Leverantören svarade inte eller rapporterar ett problem med nyckeln eller kontot."
 
@@ -24841,7 +24841,7 @@ msgstr "Produkten finns inte, eller är inte öppen för dig"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Det finns inget att svara utifrån ännu. Publicera en artikel eller lägg till en text som får berättas för kunder."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Det var för många meddelanden eller svar."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Dina instruktioner säger det."
 

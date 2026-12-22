@@ -11578,7 +11578,7 @@ msgstr "يجب أن ينتهي في متصفح العضو الذي بدأه. ا�
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "تحتاج إلى قائمة عامة غير مؤرشفة وقناة قادرة على الإرسال."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "يتطلب الأمر حسابًا أو قرارًا أو إجراءً."
 
@@ -15525,7 +15525,7 @@ msgstr "لم يُرسل شيء بعد."
 msgid "Nothing snoozed"
 msgstr "لا شيء مؤجل"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "لا شيء مما يعرفه الوكيل يجيب عن هذا."
 
@@ -23031,7 +23031,7 @@ msgstr "العناوين التي يمكن لـ {first} اختيارها في ح
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "يجيب الوكيل العملاء فقط مما هو مدرج هنا بصفة «{told}»."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "لا يجيب الوكيل بهذه اللغة من تلقاء نفسه."
 
@@ -23051,7 +23051,7 @@ msgstr "يتوقف الوكيل عن استخدامه فورًا."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "بعد ذلك يجيب الوكيل العملاء بنفسه، من دون أن يقرأ أحد الأعضاء النص أولًا."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "تم إيقاف تشغيل الوكيل."
 
@@ -23097,7 +23097,7 @@ msgstr "يتوقف وكيل الذكاء الاصطناعي في كل صنادي
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "يعمل وكيل الذكاء الاصطناعي بمفتاحك الخاص. يحاسبك المزوّد مباشرة."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "لم تجتز الإجابة الفحص أو لم تكن صالحة للاستخدام."
 
@@ -23197,7 +23197,7 @@ msgstr "المتصفحات والأجهزة المسجّل عليها الدخو
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "المتصفحات والأجهزة التي سجّلت الدخول عليها. سجّل الخروج من البقية إذا لم تتعرف على أحدها."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "نفدت الميزانية في منتصف الطريق."
 
@@ -23381,7 +23381,7 @@ msgstr "تبقى المحادثات في مكانها. يُحذف العرض ا�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "يتوقف العنوان الحالي عن العمل فورًا. حدّث كل ما يستدعيه."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "طلب العميل التحدث إلى شخص."
 
@@ -23402,7 +23402,7 @@ msgstr "اكتفى العميل بالشكر."
 msgid "The customer reads"
 msgstr "ما يقرؤه العميل"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "أرسل العميل ملفات فقط."
 
@@ -24241,7 +24241,7 @@ msgstr "طلب المزوّد التباطؤ"
 msgid "The provider declined to answer"
 msgstr "امتنع المزوّد عن الإجابة"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "لم يرد المزوّد أو أبلغ عن مشكلة في المفتاح أو الحساب."
 
@@ -24841,7 +24841,7 @@ msgstr "لا يوجد هذا المنتج، أو أنه غير متاح لك"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "لا يوجد بعد ما يُجاب منه. انشر مقالًا أو أضف نصًا يمكن إخبار العملاء به."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "كان هناك عدد كبير جدًا من الرسائل أو الإجابات."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "هذا ما تنص عليه تعليماتك."
 

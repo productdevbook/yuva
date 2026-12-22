@@ -11578,7 +11578,7 @@ msgstr "必須在發起它的成員的瀏覽器中結束。請在這裡重新開
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "需要一個未封存的公開列表，以及一個可傳送的管道。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "這需要帳號、決定或操作。"
 
@@ -15525,7 +15525,7 @@ msgstr "尚未發送任何內容。"
 msgid "Nothing snoozed"
 msgstr "沒有已推遲的內容"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "代理所知的內容無法回答這個問題。"
 
@@ -23031,7 +23031,7 @@ msgstr "{first}可在寄件者欄位中選擇的地址。"
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "代理只根據此處標為「{told}」的內容回答客戶。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "代理不會自動用這種語言回答。"
 
@@ -23051,7 +23051,7 @@ msgstr "代理會立即停止使用它。"
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "此後代理會自行回答客戶，不會先由成員閱讀內容。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "代理已關閉。"
 
@@ -23097,7 +23097,7 @@ msgstr "AI 代理會在所有收件匣停止。你以後可以重新連接金鑰
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI 代理使用你自己的金鑰。供應商直接向你收費。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "回答未通過檢查，或無法使用。"
 
@@ -23197,7 +23197,7 @@ msgstr "你已登入的瀏覽器和裝置，在你所有的工作區中有效。
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "你已登入的瀏覽器和裝置。如果有不認識的，請登出其餘的。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "預算中途用完了。"
 
@@ -23381,7 +23381,7 @@ msgstr "對話維持原樣,只會刪除已儲存的檢視。"
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "目前的位址會立即失效。請更新所有呼叫它的地方。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "客戶要求真人服務。"
 
@@ -23402,7 +23402,7 @@ msgstr "客戶只是道了謝。"
 msgid "The customer reads"
 msgstr "客戶看到的內容"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "客戶只傳送了檔案。"
 
@@ -24241,7 +24241,7 @@ msgstr "供應商要求放慢速度"
 msgid "The provider declined to answer"
 msgstr "供應商拒絕回答"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "供應商沒有回應，或回報金鑰或帳號有問題。"
 
@@ -24841,7 +24841,7 @@ msgstr "沒有這個產品,或你無權存取"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "還沒有可用來回答的內容。請發布文章，或新增可以告訴客戶的文字。"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "訊息或回答過多。"
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "你的指示如此要求。"
 

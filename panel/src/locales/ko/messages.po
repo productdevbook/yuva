@@ -11578,7 +11578,7 @@ msgstr "시작한 멤버의 브라우저에서 끝내야 합니다. 여기서 �
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "보관되지 않은 공개 리스트와 발송 가능한 채널이 필요합니다."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "계정 확인, 결정 또는 조치가 필요합니다."
 
@@ -15525,7 +15525,7 @@ msgstr "아직 보낸 것이 없습니다."
 msgid "Nothing snoozed"
 msgstr "다시 알림 설정한 항목 없음"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "에이전트가 아는 내용 중에 이 질문의 답이 없습니다."
 
@@ -23031,7 +23031,7 @@ msgstr "{first}이(가) 보낸 사람 필드에서 선택할 수 있는 주소�
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "에이전트는 여기에서 “{told}”(으)로 표시된 내용으로만 고객에게 답합니다."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "에이전트가 이 언어로는 스스로 답변하지 않습니다."
 
@@ -23051,7 +23051,7 @@ msgstr "에이전트가 즉시 이 텍스트를 사용하지 않습니다."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "이후 에이전트가 고객에게 직접 답변하며, 멤버가 내용을 먼저 읽지 않습니다."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "에이전트가 꺼졌습니다."
 
@@ -23097,7 +23097,7 @@ msgstr "모든 받은 편지함에서 AI 에이전트가 멈춥니다. 나중에
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI 에이전트는 내 키로 작동합니다. 요금은 제공업체가 직접 청구합니다."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "답변이 검사를 통과하지 못했거나 사용할 수 없었습니다."
 
@@ -23197,7 +23197,7 @@ msgstr "로그인한 브라우저와 기기이며 모든 워크스페이스에�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "로그인되어 있는 브라우저와 기기입니다. 모르는 항목이 있으면 나머지를 로그아웃하세요."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "도중에 예산이 다 떨어졌습니다."
 
@@ -23381,7 +23381,7 @@ msgstr "대화는 그대로 남습니다. 저장된 보기만 삭제됩니다."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "현재 주소는 즉시 작동하지 않게 됩니다. 이 주소를 호출하는 모든 곳을 업데이트하세요."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "고객이 사람과의 상담을 요청했습니다."
 
@@ -23402,7 +23402,7 @@ msgstr "고객이 감사 인사만 했습니다."
 msgid "The customer reads"
 msgstr "고객이 읽는 내용"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "고객이 파일만 보냈습니다."
 
@@ -24241,7 +24241,7 @@ msgstr "제공업체가 속도를 늦추라고 요청했습니다"
 msgid "The provider declined to answer"
 msgstr "제공업체가 답변을 거절함"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "제공업체가 응답하지 않았거나 키 또는 계정에 문제가 있다고 알렸습니다."
 
@@ -24841,7 +24841,7 @@ msgstr "해당 제품이 없거나 접근할 수 없습니다"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "아직 답변에 쓸 내용이 없습니다. 문서를 게시하거나 고객에게 알려도 되는 텍스트를 추가하세요."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "메시지나 답변이 너무 많았습니다."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "지침에 그렇게 되어 있습니다."
 

@@ -11578,7 +11578,7 @@ msgstr "ต้องจบในเบราว์เซอร์ของสม
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "ต้องมีรายชื่อสาธารณะที่ไม่ได้เก็บถาวร และช่องทางที่ส่งได้"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "ต้องใช้บัญชี การตัดสินใจ หรือการดำเนินการ"
 
@@ -15525,7 +15525,7 @@ msgstr "ยังไม่ได้ส่งอะไร"
 msgid "Nothing snoozed"
 msgstr "ไม่มีรายการที่เลื่อนไว้ก่อน"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "ไม่มีสิ่งใดที่เอเจนต์รู้ตอบคำถามนี้ได้"
 
@@ -23031,7 +23031,7 @@ msgstr "ที่อยู่ที่ {first} เลือกได้ในช
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "เอเจนต์ตอบลูกค้าจากสิ่งที่ระบุที่นี่ว่า “{told}” เท่านั้น"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "เอเจนต์ไม่ตอบเป็นภาษานี้ด้วยตัวเอง"
 
@@ -23051,7 +23051,7 @@ msgstr "เอเจนต์หยุดใช้ข้อความนี้
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "จากนั้นเอเจนต์จะตอบลูกค้าเอง โดยไม่มีสมาชิกอ่านข้อความก่อน"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "เอเจนต์ถูกปิด"
 
@@ -23097,7 +23097,7 @@ msgstr "เอเจนต์ AI จะหยุดในทุกกล่อ�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "เอเจนต์ AI ทำงานด้วยคีย์ของคุณเอง ผู้ให้บริการเรียกเก็บเงินจากคุณโดยตรง"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "คำตอบไม่ผ่านการตรวจหรือใช้ไม่ได้"
 
@@ -23197,7 +23197,7 @@ msgstr "เบราว์เซอร์และอุปกรณ์ที่
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "เบราว์เซอร์และอุปกรณ์ที่คุณเข้าสู่ระบบอยู่ ออกจากระบบที่เหลือหากมีที่คุณไม่รู้จัก"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "งบหมดระหว่างทาง"
 
@@ -23381,7 +23381,7 @@ msgstr "การสนทนายังอยู่ที่เดิม ม�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "ที่อยู่ปัจจุบันจะใช้ไม่ได้ทันที อัปเดตทุกอย่างที่เรียกใช้ที่อยู่นี้"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "ลูกค้าขอคุยกับคน"
 
@@ -23402,7 +23402,7 @@ msgstr "ลูกค้าเพียงแค่ขอบคุณ"
 msgid "The customer reads"
 msgstr "ลูกค้าอ่าน"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "ลูกค้าส่งมาแต่ไฟล์"
 
@@ -24241,7 +24241,7 @@ msgstr "ผู้ให้บริการขอให้ช้าลง"
 msgid "The provider declined to answer"
 msgstr "ผู้ให้บริการปฏิเสธที่จะตอบ"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "ผู้ให้บริการไม่ตอบ หรือแจ้งว่ามีปัญหากับคีย์หรือบัญชี"
 
@@ -24841,7 +24841,7 @@ msgstr "ไม่มีผลิตภัณฑ์นี้ หรือคุ�
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "ยังไม่มีข้อมูลให้ใช้ตอบ เผยแพร่บทความหรือเพิ่มข้อความที่บอกลูกค้าได้"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "มีข้อความหรือคำตอบมากเกินไป"
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "คำแนะนำของคุณระบุไว้เช่นนั้น"
 

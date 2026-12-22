@@ -11578,7 +11578,7 @@ msgstr "Nó phải kết thúc trong trình duyệt của thành viên đã bắ
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Cần một danh sách công khai chưa lưu trữ và một kênh có thể gửi."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Việc này cần một tài khoản, một quyết định hoặc một thao tác."
 
@@ -15525,7 +15525,7 @@ msgstr "Chưa gửi gì."
 msgid "Nothing snoozed"
 msgstr "Không có gì tạm hoãn"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Không điều gì trợ lý biết trả lời được câu này."
 
@@ -23031,7 +23031,7 @@ msgstr "Các địa chỉ {first} có thể chọn trong trường Từ."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Trợ lý chỉ trả lời khách hàng từ những gì được ghi ở đây là “{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Trợ lý không tự trả lời bằng ngôn ngữ này."
 
@@ -23051,7 +23051,7 @@ msgstr "Trợ lý ngừng dùng văn bản này ngay lập tức."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Sau đó trợ lý tự trả lời khách hàng mà không có thành viên nào đọc nội dung trước."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Trợ lý đã bị tắt."
 
@@ -23097,7 +23097,7 @@ msgstr "Trợ lý AI dừng ở mọi hộp thư. Bạn có thể kết nối l�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Trợ lý AI hoạt động bằng khóa của chính bạn. Nhà cung cấp tính phí trực tiếp cho bạn."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Câu trả lời không qua được bước kiểm tra hoặc không dùng được."
 
@@ -23197,7 +23197,7 @@ msgstr "Các trình duyệt và thiết bị bạn đang đăng nhập, có hi�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Các trình duyệt và thiết bị bạn đang đăng nhập. Hãy đăng xuất các nơi còn lại nếu bạn không nhận ra nơi nào."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Ngân sách hết giữa chừng."
 
@@ -23381,7 +23381,7 @@ msgstr "Các cuộc trò chuyện vẫn ở nguyên chỗ. Chỉ chế độ xem
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Địa chỉ hiện tại ngừng hoạt động ngay. Hãy cập nhật mọi thứ đang gọi nó."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Khách hàng yêu cầu gặp người thật."
 
@@ -23402,7 +23402,7 @@ msgstr "Khách hàng chỉ cảm ơn."
 msgid "The customer reads"
 msgstr "Khách hàng đọc"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Khách hàng chỉ gửi tệp."
 
@@ -24241,7 +24241,7 @@ msgstr "Nhà cung cấp yêu cầu chậm lại"
 msgid "The provider declined to answer"
 msgstr "Nhà cung cấp từ chối trả lời"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Nhà cung cấp không trả lời, hoặc báo có vấn đề với khóa hay tài khoản."
 
@@ -24841,7 +24841,7 @@ msgstr "Không có sản phẩm này, hoặc bạn không được mở nó"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Chưa có gì để trả lời. Xuất bản một bài viết hoặc thêm văn bản được nói với khách hàng."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Có quá nhiều tin nhắn hoặc câu trả lời."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Hướng dẫn của bạn quy định như vậy."
 

@@ -11578,7 +11578,7 @@ msgstr "Це потрібно завершити в браузері учасн�
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Потрібен публічний список, який не в архіві, і канал, що може надсилати."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Потрібен обліковий запис, рішення або дія."
 
@@ -15525,7 +15525,7 @@ msgstr "Поки що нічого не надіслано."
 msgid "Nothing snoozed"
 msgstr "Немає відкладених"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Ніщо з того, що знає агент, не відповідає на це."
 
@@ -23031,7 +23031,7 @@ msgstr "Адреси, які {first} може вибрати в полі «Ві�
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Агент відповідає клієнтам лише з того, що позначено тут як «{told}»."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Агент не відповідає цією мовою самостійно."
 
@@ -23051,7 +23051,7 @@ msgstr "Агент одразу перестає його використову
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Після цього агент відповідає клієнтам сам, і учасник не читає текст заздалегідь."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Агента вимкнено."
 
@@ -23097,7 +23097,7 @@ msgstr "ШІ-агент зупиниться в усіх скриньках. П�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "ШІ-агент працює з вашим власним ключем. Провайдер виставляє рахунок безпосередньо вам."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Відповідь не пройшла перевірку або була непридатна."
 
@@ -23197,7 +23197,7 @@ msgstr "Браузери та пристрої, де ви ввійшли; діє
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Браузери та пристрої, на яких ви ввійшли. Якщо якийсь вам незнайомий, вийдіть на решті."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Бюджет закінчився в процесі."
 
@@ -23381,7 +23381,7 @@ msgstr "Розмови залишаються на місці. Видаляєт�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Поточна адреса перестає працювати одразу. Оновіть усе, що її викликає."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Клієнт попросив людину."
 
@@ -23402,7 +23402,7 @@ msgstr "Клієнт лише подякував."
 msgid "The customer reads"
 msgstr "Клієнт читає"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Клієнт надіслав лише файли."
 
@@ -24241,7 +24241,7 @@ msgstr "Провайдер попросив сповільнитися"
 msgid "The provider declined to answer"
 msgstr "Провайдер відмовився відповідати"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Провайдер не відповів або повідомляє про проблему з ключем чи рахунком."
 
@@ -24841,7 +24841,7 @@ msgstr "Такого продукту немає, або він вам недо�
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Поки немає з чого відповідати. Опублікуйте статтю або додайте текст, який можна казати клієнтам."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Було забагато повідомлень або відповідей."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Так кажуть ваші інструкції."
 

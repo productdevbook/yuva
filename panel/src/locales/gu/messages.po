@@ -11578,7 +11578,7 @@ msgstr "તે શરૂ કરનાર સભ્યના બ્રાઉઝ�
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "તેના માટે આર્કાઇવ ન થયેલી જાહેર લિસ્ટ અને મોકલી શકે તેવી ચેનલ જોઈએ."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "આ માટે ખાતું, નિર્ણય કે પગલું જરૂરી છે."
 
@@ -15525,7 +15525,7 @@ msgstr "હજી કંઈ મોકલ્યું નથી."
 msgid "Nothing snoozed"
 msgstr "કંઈ સ્નૂઝ કર્યું નથી"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "એજન્ટ જે જાણે છે તેમાં આનો જવાબ નથી."
 
@@ -23031,7 +23031,7 @@ msgstr "{first} From ફીલ્ડમાં પસંદ કરી શકે �
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "એજન્ટ ગ્રાહકોને ફક્ત અહીં “{told}” તરીકે નોંધાયેલી બાબતોમાંથી જવાબ આપે છે."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "એજન્ટ આ ભાષામાં જાતે જવાબ આપતો નથી."
 
@@ -23051,7 +23051,7 @@ msgstr "એજન્ટ તરત જ તેનો ઉપયોગ બંધ ક
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "પછી એજન્ટ ગ્રાહકોને જાતે જવાબ આપે છે, પહેલાં કોઈ સભ્ય લખાણ વાંચતો નથી."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "એજન્ટ બંધ કરાયો."
 
@@ -23097,7 +23097,7 @@ msgstr "AI એજન્ટ દરેક ઇનબૉક્સમાં અટક
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI એજન્ટ તમારી પોતાની કીથી ચાલે છે. પ્રદાતા તમને સીધું બિલ આપે છે."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "જવાબ તપાસમાં પાસ ન થયો અથવા વાપરવા યોગ્ય ન હતો."
 
@@ -23197,7 +23197,7 @@ msgstr "તમે સાઇન ઇન કરેલા બ્રાઉઝર અ�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "જે બ્રાઉઝર અને ડિવાઇસ પર તમે સાઇન ઇન છો. કોઈ ન ઓળખાય તો બાકીનામાંથી સાઇન આઉટ કરો."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "બજેટ અધવચ્ચે પૂરું થયું."
 
@@ -23381,7 +23381,7 @@ msgstr "વાતચીતો જ્યાં છે ત્યાં જ રહ�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "વર્તમાન સરનામું તરત કામ કરવાનું બંધ કરે છે. તેને કૉલ કરતી દરેક વસ્તુ અપડેટ કરો."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "ગ્રાહકે માણસ સાથે વાત કરવા માગ્યું."
 
@@ -23402,7 +23402,7 @@ msgstr "ગ્રાહકે માત્ર આભાર માન્યો."
 msgid "The customer reads"
 msgstr "ગ્રાહક આ વાંચે છે"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "ગ્રાહકે ફક્ત ફાઇલો મોકલી."
 
@@ -24241,7 +24241,7 @@ msgstr "પ્રદાતાએ ધીમા પડવા કહ્યું"
 msgid "The provider declined to answer"
 msgstr "પ્રદાતાએ જવાબ આપવાની ના પાડી"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "પ્રદાતાએ જવાબ ન આપ્યો, અથવા કી કે ખાતામાં સમસ્યા જણાવે છે."
 
@@ -24841,7 +24841,7 @@ msgstr "આવી કોઈ પ્રોડક્ટ નથી, અથવા ત
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "જવાબ આપવા માટે હજી કંઈ નથી. લેખ પ્રકાશિત કરો અથવા ગ્રાહકોને કહી શકાય એવું ટેક્સ્ટ ઉમેરો."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "ઘણા બધા સંદેશા કે જવાબો હતા."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "તમારી સૂચનાઓમાં એમ છે."
 

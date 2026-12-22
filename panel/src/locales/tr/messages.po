@@ -11578,7 +11578,7 @@ msgstr "İşlem, onu başlatan üyenin tarayıcısında bitmeli. Burada yeniden 
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Herkese açık, arşivlenmemiş bir liste ve gönderebilen bir kanal gerekir."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Bir hesap, bir karar ya da bir işlem gerekiyor."
 
@@ -15525,7 +15525,7 @@ msgstr "Henüz bir şey gönderilmedi."
 msgid "Nothing snoozed"
 msgstr "Ertelenen bir şey yok"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Temsilcinin bildiği hiçbir şey bunu yanıtlamıyor."
 
@@ -23031,7 +23031,7 @@ msgstr "{first} adlı üyenin Kimden alanında seçebileceği adresler."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Temsilci müşterilere yalnızca burada “{told}” olarak listelenenlerden yanıt verir."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Temsilci bu dilde kendi başına yanıt vermiyor."
 
@@ -23051,7 +23051,7 @@ msgstr "Temsilci bunu kullanmayı hemen bırakır."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Bundan sonra temsilci müşterilere kendisi yanıt verir; metni önceden bir üye okumaz."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Temsilci kapatıldı."
 
@@ -23097,7 +23097,7 @@ msgstr "Yapay zekâ temsilcisi tüm gelen kutularında durur. Daha sonra yeniden
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Yapay zekâ temsilcisi kendi anahtarınızla çalışır. Sağlayıcı sizi doğrudan faturalandırır."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Yanıt denetimden geçmedi ya da kullanılabilir değildi."
 
@@ -23197,7 +23197,7 @@ msgstr "Oturum açtığınız tarayıcılar ve cihazlar; tüm çalışma alanlar
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Oturum açtığınız tarayıcılar ve cihazlar. Tanımadığınız varsa diğerlerinden çıkış yapın."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Bütçe yolda bitti."
 
@@ -23381,7 +23381,7 @@ msgstr "Konuşmalar yerinde kalır. Yalnızca kayıtlı görünüm silinir."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Mevcut adres hemen çalışmaz hale gelir. Onu çağıran her şeyi güncelleyin."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Müşteri bir insanla görüşmek istedi."
 
@@ -23402,7 +23402,7 @@ msgstr "Müşteri yalnızca teşekkür etti."
 msgid "The customer reads"
 msgstr "Müşterinin okuduğu"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Müşteri yalnızca dosya gönderdi."
 
@@ -24241,7 +24241,7 @@ msgstr "Sağlayıcı yavaşlamayı istedi"
 msgid "The provider declined to answer"
 msgstr "Sağlayıcı yanıtlamayı reddetti"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Sağlayıcı yanıt vermedi ya da anahtarda veya hesapta bir sorun bildiriyor."
 
@@ -24841,7 +24841,7 @@ msgstr "Böyle bir ürün yok veya size açık değil"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Henüz yanıt verecek bilgi yok. Bir makale yayımlayın ya da müşterilere söylenebilecek bir metin ekleyin."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Çok fazla mesaj ya da yanıt vardı."
 
@@ -28758,7 +28758,7 @@ msgstr "Kimlik sağlayıcınız"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Kimlik sağlayıcınız e-posta adresinizi doğrulamamış, bu yüzden Yuva ona güvenemez. Yöneticinizden orada doğrulatmasını isteyin."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Talimatlarınız böyle diyor."
 

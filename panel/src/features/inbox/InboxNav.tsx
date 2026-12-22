@@ -26,7 +26,7 @@ import { STATUS_VIEWS, toAutomatic, type InboxAddress, type InboxView } from "@/
 import { useCounts, useDrafts, useMentions } from "@/features/inbox/queries"
 import { useViewNames } from "@/features/inbox/viewNames"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
-import { useAi } from "@/features/settings/ai/queries"
+import { useAi } from "@/features/settings/ai/useAi"
 import { useHome } from "@/features/overview/queries"
 import { useProducts } from "@/lib/products"
 import { useInboxes } from "@/lib/workspace"

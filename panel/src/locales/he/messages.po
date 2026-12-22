@@ -11578,7 +11578,7 @@ msgstr "הוא חייב להסתיים בדפדפן של חבר הצוות שה�
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "נדרשת רשימה ציבורית שאינה בארכיון, וערוץ שיכול לשלוח."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "נדרשים כאן חשבון, החלטה או פעולה."
 
@@ -15525,7 +15525,7 @@ msgstr "עדיין לא נשלח דבר."
 msgid "Nothing snoozed"
 msgstr "שום דבר לא הושהה"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "שום דבר שהסוכן יודע אינו עונה על כך."
 
@@ -23031,7 +23031,7 @@ msgstr "הכתובות ש-{first} יכול לבחור בשדה ״מאת״."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "הסוכן עונה ללקוחות רק מתוך מה שמופיע כאן כ\"{told}\"."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "הסוכן לא עונה מעצמו בשפה הזאת."
 
@@ -23051,7 +23051,7 @@ msgstr "הסוכן מפסיק להשתמש בו מיד."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "מכאן הסוכן עונה ללקוחות בעצמו, בלי שחבר צוות קורא קודם את הטקסט."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "הסוכן כובה."
 
@@ -23097,7 +23097,7 @@ msgstr "סוכן ה-AI נעצר בכל תיבות הדואר. אפשר לחבר 
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "סוכן ה-AI עובד עם המפתח שלכם. הספק מחייב אתכם ישירות."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "התשובה לא עברה את הבדיקה או שלא הייתה שמישה."
 
@@ -23197,7 +23197,7 @@ msgstr "הדפדפנים והמכשירים שבהם אתם מחוברים, תק
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "הדפדפנים והמכשירים שאתם מחוברים בהם. נתקו את השאר אם אינכם מכירים אחד מהם."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "התקציב נגמר באמצע הדרך."
 
@@ -23381,7 +23381,7 @@ msgstr "השיחות נשארות במקומן. רק התצוגה השמורה �
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "הכתובת הנוכחית מפסיקה לעבוד מיד. עדכנו כל מה שקורא לה."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "הלקוח ביקש לדבר עם אדם."
 
@@ -23402,7 +23402,7 @@ msgstr "הלקוח רק אמר תודה."
 msgid "The customer reads"
 msgstr "מה שהלקוח קורא"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "הלקוח שלח רק קבצים."
 
@@ -24241,7 +24241,7 @@ msgstr "הספק ביקש להאט"
 msgid "The provider declined to answer"
 msgstr "הספק סירב לענות"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "הספק לא ענה, או שהוא מדווח על בעיה במפתח או בחשבון."
 
@@ -24841,7 +24841,7 @@ msgstr "אין מוצר כזה, או שהוא לא פתוח בפניך"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "עדיין אין ממה לענות. פרסמו מאמר או הוסיפו טקסט שמותר לספר ללקוחות."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "היו יותר מדי הודעות או תשובות."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "כך קובעות ההנחיות שלכם."
 

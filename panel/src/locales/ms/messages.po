@@ -11578,7 +11578,7 @@ msgstr "Ia mesti tamat dalam pelayar ahli yang memulakannya. Mulakan semula di s
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Memerlukan senarai awam yang tidak diarkibkan, dan saluran yang boleh menghantar."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Ia memerlukan akaun, keputusan atau tindakan."
 
@@ -15525,7 +15525,7 @@ msgstr "Belum ada apa dihantar."
 msgid "Nothing snoozed"
 msgstr "Tiada yang ditangguhkan"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Tiada apa yang ejen tahu menjawab soalan ini."
 
@@ -23031,7 +23031,7 @@ msgstr "Alamat yang boleh dipilih {first} dalam medan Daripada."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Ejen menjawab pelanggan hanya daripada apa yang disenaraikan di sini sebagai “{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Ejen tidak menjawab sendiri dalam bahasa ini."
 
@@ -23051,7 +23051,7 @@ msgstr "Ejen berhenti menggunakannya serta-merta."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Ejen kemudian menjawab pelanggan sendiri, tanpa ahli membaca teksnya dahulu."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Ejen telah dimatikan."
 
@@ -23097,7 +23097,7 @@ msgstr "Ejen AI berhenti di semua peti masuk. Anda boleh menyambungkan kunci sem
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Ejen AI berfungsi dengan kunci anda sendiri. Penyedia mengebil anda secara terus."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Jawapan tidak lulus semakan atau tidak boleh digunakan."
 
@@ -23197,7 +23197,7 @@ msgstr "Pelayar dan peranti tempat anda log masuk, sah dalam semua ruang kerja a
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Pelayar dan peranti tempat anda log masuk. Log keluar yang lain jika anda tidak mengenali salah satu."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Bajet habis di pertengahan jalan."
 
@@ -23381,7 +23381,7 @@ msgstr "Perbualan kekal di tempatnya. Hanya paparan tersimpan yang dipadam."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Alamat semasa berhenti berfungsi serta-merta. Kemas kini segala yang memanggilnya."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Pelanggan meminta seorang manusia."
 
@@ -23402,7 +23402,7 @@ msgstr "Pelanggan hanya mengucapkan terima kasih."
 msgid "The customer reads"
 msgstr "Yang dibaca pelanggan"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Pelanggan hanya menghantar fail."
 
@@ -24241,7 +24241,7 @@ msgstr "Penyedia meminta diperlahankan"
 msgid "The provider declined to answer"
 msgstr "Penyedia enggan menjawab"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Penyedia tidak menjawab atau melaporkan masalah pada kunci atau akaun."
 
@@ -24841,7 +24841,7 @@ msgstr "Produk itu tiada, atau ia tidak terbuka kepada anda"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Belum ada bahan untuk menjawab. Terbitkan artikel atau tambah teks yang boleh diberitahu kepada pelanggan."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Terlalu banyak mesej atau jawapan."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Arahan anda menyatakan begitu."
 

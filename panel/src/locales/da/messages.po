@@ -11578,7 +11578,7 @@ msgstr "Den skal slutte i browseren hos det medlem, der startede den. Start den 
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Den kræver en offentlig liste, der ikke er arkiveret, og en kanal, der kan sende."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Det kræver en konto, en beslutning eller en handling."
 
@@ -15525,7 +15525,7 @@ msgstr "Intet sendt endnu."
 msgid "Nothing snoozed"
 msgstr "Intet udsat"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Intet af det, agenten ved, besvarer dette."
 
@@ -23031,7 +23031,7 @@ msgstr "De adresser, {first} kan vælge i Fra-feltet."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agenten svarer kun kunder ud fra det, der her er angivet som “{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agenten svarer ikke selv på dette sprog."
 
@@ -23051,7 +23051,7 @@ msgstr "Agenten holder straks op med at bruge den."
 msgid "The agent then answers customers by itself, without a member reading the text first."
 msgstr "Agenten svarer derefter selv kunderne, uden at et medlem læser teksten først."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agenten blev slået fra."
 
@@ -23097,7 +23097,7 @@ msgstr "AI-agenten stopper i alle postkasser. Du kan forbinde en nøgle igen sen
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI-agenten arbejder med din egen nøgle. Udbyderen fakturerer dig direkte."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Svaret bestod ikke kontrollen eller kunne ikke bruges."
 
@@ -23197,7 +23197,7 @@ msgstr "De browsere og enheder, du er logget ind på, gyldige i alle dine arbejd
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "De browsere og enheder, du er logget ind på. Log ud af resten, hvis du ikke kender en."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Budgettet slap op undervejs."
 
@@ -23381,7 +23381,7 @@ msgstr "Samtalerne bliver, hvor de er. Kun den gemte visning forsvinder."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Den nuværende adresse holder op med at virke med det samme. Opdatér alt, der kalder den."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Kunden bad om at tale med et menneske."
 
@@ -23402,7 +23402,7 @@ msgstr "Kunden sagde kun tak."
 msgid "The customer reads"
 msgstr "Kunden læser"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Kunden sendte kun filer."
 
@@ -24241,7 +24241,7 @@ msgstr "Udbyderen bad om at sætte farten ned"
 msgid "The provider declined to answer"
 msgstr "Udbyderen afviste at svare"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Udbyderen svarede ikke eller melder om et problem med nøglen eller kontoen."
 
@@ -24841,7 +24841,7 @@ msgstr "Det produkt findes ikke, eller det er ikke åbent for dig"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Der er endnu intet at svare ud fra. Udgiv en artikel, eller tilføj en tekst, der må fortælles til kunder."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Der var for mange beskeder eller svar."
 
@@ -28758,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Det siger dine instruktioner."
 
