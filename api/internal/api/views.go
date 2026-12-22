@@ -621,15 +621,16 @@ func (s *Server) UpdateView(ctx context.Context, req oas.UpdateViewRequestObject
 		if err := mayWriteView(p, v.Visibility, v.Object); err != nil {
 			return err
 		}
-		if _, err := q.LockSavedView(ctx, store.LockSavedViewParams{WorkspaceID: p.workspaceID, ID: v.ID}); store.IsNotFound(err) {
-			return errViewGone
-		} else if err != nil {
-			return err
-		}
+		// Deleting a tag, label, team or field locks it before the views that name it.
 		if b.Filters != nil {
 			if arg.Filters, err = s.checkViewFilters(ctx, q, p, *b.Filters, v.Object); err != nil {
 				return err
 			}
+		}
+		if _, err := q.LockSavedView(ctx, store.LockSavedViewParams{WorkspaceID: p.workspaceID, ID: v.ID}); store.IsNotFound(err) {
+			return errViewGone
+		} else if err != nil {
+			return err
 		}
 		out, err = q.UpdateSavedView(ctx, arg)
 		if store.IsNotFound(err) {

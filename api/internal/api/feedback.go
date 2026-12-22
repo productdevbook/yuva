@@ -238,6 +238,9 @@ func (s *Server) CreateClientFeedback(ctx context.Context, req oas.CreateClientF
 		confirm       *typedConfirmation
 	)
 	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID}); err != nil {
+			return err
+		}
 		if err := s.requireInboxCategory(ctx, q, cp.workspaceID, cp.inboxID, fb.Category); err != nil {
 			return err
 		}
