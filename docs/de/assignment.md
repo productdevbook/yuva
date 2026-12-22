@@ -56,6 +56,9 @@ angefasst, außer wenn sie wieder geöffnet wird (unten).
 Betrachtet werden Unterhaltungen, wenn sie entstehen und wenn ein Kontakt sie wieder öffnet. Eine von Hand
 aus der Zuweisung genommene Unterhaltung bleibt unzugewiesen.
 
+In einem Kanal, in dem der KI-Agent selbst antwortet, wartet eine über die API ohne Nachricht angelegte
+Unterhaltung auf die erste Nachricht des Kunden: Der Agent übernimmt sie, sonst wird sie dann zugewiesen.
+
 ## 4. Wenn niemand verfügbar ist
 
 Die Unterhaltung wartet. Sie erhält das Feld `assign_waiting_since` (ein

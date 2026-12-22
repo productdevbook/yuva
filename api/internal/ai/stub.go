@@ -32,6 +32,9 @@ type Stub struct {
 
 func NewStub() *Stub { return &Stub{slow: stubSlow, cached: map[string]bool{}} }
 
+// EveryLanguage lets the agent answer by itself in every language: the stub has no release test.
+func (s *Stub) EveryLanguage() bool { return true }
+
 func (s *Stub) check(cred Cred) error {
 	if err := cred.check(); err != nil {
 		return err

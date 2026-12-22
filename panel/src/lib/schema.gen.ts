@@ -5114,6 +5114,13 @@ export interface paths {
          *     behalf of the conversation's contact and is allowed with an API key only. Messages and notes
          *     posted with an API key have a `bot` author unless they are `in`.
          *
+         *     `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+         *     it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+         *     event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+         *     keeps the message as history: the status stays and the AI agent never takes it for the question.
+         *     Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+         *     `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
+         *
          *     Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
          *     workspace's `bots_may_send` is off, a key's outgoing message must be a draft
          *     (`403 bot_sending_disabled`).
@@ -14728,13 +14735,16 @@ export interface paths {
          *     was created and at most 1,000 events of the workspace; further back it gets
          *     `resync_required`. `typing`, `presence` and `inbox.updated` have no `id` and are not
          *     replayed. `message.*` carries only messages (no notes or internal events),
-         *     and `conversation.updated` only the status and a feedback's progress (a change to either
-         *     sends it; show a progress change as a line in the thread). `typing` (a member typing), `read` (how far
+         *     and `conversation.updated` only the status, a feedback's progress and `ai_handling` (a change to one
+         *     of them sends it; show a progress change as a line in the thread). `typing` with the author `bot` (the AI
+         *     agent writes an answer) comes for every inbox; `typing` of a member, `read` (how far
          *     members have read) and `presence` (whether someone is available; sent after `ready` and
          *     whenever it changes) come only for `live` inboxes. `inbox.updated` carries the inbox's
          *     public settings, the same `ClientInbox` as `GET /client/v1/channels/{channel_key}`, whenever
          *     a member changes the inbox (mode, business hours, branding, greeting) or the session's
-         *     channel, or the status of its published page changes; replace the settings shown with it.
+         *     channel, or the status of its published page changes; replace the settings shown with it. One follows
+         *     within half a minute when the AI agent stops or starts answering by itself (`ai`), at opening hours
+         *     for example.
          *     A connection resumed with `last_event_id` gets one `inbox.updated` right after `ready`
          *     with the current settings and status, since changes made while disconnected are not
          *     replayed; one opened without it starts from the settings fetched just before.
@@ -15069,13 +15079,26 @@ export interface paths {
          * @description `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
          *     it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
          *     With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-         *     customers see nothing of the agent. Answering by itself is not available yet.
+         *     customers see nothing of the agent.
+         *
+         *     With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+         *     or replied since the conversation was last closed. Its first text says that it is an AI. While it
+         *     handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+         *     the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+         *     limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+         *     notified. A text its own check refused is kept as a draft.
          *
          *     Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-         *     a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-         *     Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-         *     the team when it no longer answers by itself. Owners and admins with a member session.
+         *     a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+         *     is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+         *     customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+         *     provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+         *     longer answers by itself. Owners and admins with a member session.
          *     Recorded as `ai.mode_changed`.
+         *
+         *     `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+         *     `other_languages` stores the inbox's setting together with the modes: both or neither
+         *     (recorded as `ai.settings_changed` when it changes).
          */
         put: operations["setChannelAi"];
         post?: never;
@@ -22083,6 +22106,12 @@ export interface components {
             /** @description Stores an outgoing message as a draft instead of delivering it. */
             draft?: boolean;
             /**
+             * @description `in` messages only (`400 validation_failed` otherwise). `true` reopens the conversation; `false`
+             *     keeps the message as history: the status stays and the AI agent does not answer it. Absent, the
+             *     message reopens only in a channel where the AI agent answers by itself (AI mode `automatic`).
+             */
+            reopen?: boolean;
+            /**
              * @description Files of canned replies and macros the caller sees (`files`), copied onto the message;
              *     see `createMessage`.
              */
@@ -22311,6 +22340,8 @@ export interface components {
             html?: string;
             client_id?: string;
             draft?: boolean;
+            /** @description `true` reopens the conversation with an `in` message, `false` keeps it as history; see `MessageCreate`. */
+            reopen?: boolean;
             /** @description `false` sends an e-mailed reply without the author's signature; see `MessageCreate`. */
             signature?: boolean;
             /** @description Notes only; repeat the field once per member id. */
@@ -22693,8 +22724,8 @@ export interface components {
          * @description Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
          *     name, each with its value as it would appear in the query string (lists
          *     comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-         *     or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-         *     are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+         *     or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+         *     and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
          *     deleted label, team, contact tag or conversation field drops out of every view's filters.
          */
         SavedViewFilters: {
@@ -28768,13 +28799,16 @@ export interface components {
             typing: boolean;
         };
         TypingAuthor: {
-            /** @enum {string} */
-            type: "member" | "contact";
+            /**
+             * @description `bot`: the AI agent writes an answer.
+             * @enum {string}
+             */
+            type: "member" | "contact" | "bot";
             /** Format: uuid */
             member_id?: string;
             /** Format: uuid */
             contact_id?: string;
-            /** @description The member's display name. */
+            /** @description The member's display name, or the AI agent's name. */
             name?: string;
         };
         Typing: {
@@ -29016,6 +29050,11 @@ export interface components {
              */
             whats_new?: components["schemas"]["ClientInboxWhatsNew"];
             /**
+             * @description Absent unless the inbox's AI agent answers customers of the session's channel by itself, at all
+             *     hours or a part of them, and can work. An `inbox.updated` frame brings every change.
+             */
+            ai?: components["schemas"]["ClientInboxAi"];
+            /**
              * @description `app` channels only; absent for `chat` channels and from servers older than this field.
              *     An `inbox.updated` frame brings every change.
              */
@@ -29099,6 +29138,8 @@ export interface components {
             /** @description As on `ClientConversation`. */
             can_rate: boolean;
             rating?: components["schemas"]["Rating"];
+            /** @description As on `ClientConversation`. */
+            ai_handling?: boolean;
             /**
              * Format: date-time
              * @description As on `ClientConversation`.
@@ -29149,6 +29190,11 @@ export interface components {
             /** @description The contact's rating since the last close; absent when they have not rated it. */
             rating?: components["schemas"]["Rating"];
             /**
+             * @description The AI agent answers in this conversation now: offer "Talk to a person", which sends `ask_person`.
+             *     Turns `false` when the team takes over. Absent from servers older than this field.
+             */
+            ai_handling?: boolean;
+            /**
              * Format: date-time
              * @description When a member last moved messages out of it into a new conversation, or created it that
              *     way; absent otherwise. Load its messages again when it changes.
@@ -29169,6 +29215,8 @@ export interface components {
         };
         ClientMessageAuthor: {
             type: components["schemas"]["AuthorType"];
+            /** @description `true` for the inbox's AI agent (type `bot`): show the label "AI" beside the name; absent otherwise. */
+            ai?: boolean;
             /** @description `member` and `bot` only: the display name, possibly empty for a member. */
             name?: string;
             /** @description `member` and `bot` only. */
@@ -29230,6 +29278,17 @@ export interface components {
             /** @description The page's title; ignored without a kept `page_url`. */
             page_title?: string;
             /**
+             * @description The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+             *     hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+             */
+            ask_person?: boolean;
+            /**
+             * @description The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+             *     asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+             *     where the agent is off.
+             */
+            ai_consent?: boolean;
+            /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
              */
@@ -29242,6 +29301,17 @@ export interface components {
             page_url?: string;
             /** @description The page's title; ignored without a kept `page_url`. */
             page_title?: string;
+            /**
+             * @description The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+             *     hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+             */
+            ask_person?: boolean;
+            /**
+             * @description The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+             *     asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+             *     where the agent is off.
+             */
+            ai_consent?: boolean;
             /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -29270,6 +29340,17 @@ export interface components {
              */
             proactive_message_id?: string;
             /**
+             * @description The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+             *     hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+             */
+            ask_person?: boolean;
+            /**
+             * @description The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+             *     asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+             *     where the agent is off.
+             */
+            ai_consent?: boolean;
+            /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
              */
@@ -29293,6 +29374,17 @@ export interface components {
              * @description The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
              */
             proactive_message_id?: string;
+            /**
+             * @description The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+             *     hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+             */
+            ask_person?: boolean;
+            /**
+             * @description The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+             *     asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+             *     where the agent is off.
+             */
+            ai_consent?: boolean;
             /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -29444,7 +29536,7 @@ export interface components {
             typing: boolean;
             author: components["schemas"]["ClientMessageAuthor"];
         };
-        /** @description A member is typing a reply (`live` inboxes). No `id`; not replayed. */
+        /** @description A member is typing a reply (`live` inboxes), or the AI agent writes an answer (every inbox, author `bot`). No `id`; not replayed. */
         ClientTypingEvent: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -30957,6 +31049,23 @@ export interface components {
             id: string;
             name: string;
             slug: string;
+        };
+        /** @description The AI agent that answers first on the session's channel. */
+        ClientInboxAi: {
+            /** @description The name the team gave it, as on its messages. */
+            name: string;
+            /**
+             * @description It answers a new conversation at this moment. `false` outside the hours it answers in and while
+             *     the team's budget for it is used up; the team answers then.
+             */
+            now: boolean;
+            /**
+             * @description Ask the customer before the first message and send `ai_consent` once they agree. Without it the
+             *     message goes to the team and the agent reads nothing.
+             */
+            ask_consent: boolean;
+            /** @description The team's page about privacy, to link where the agent is named; absent when there is none. */
+            privacy_url?: string;
         };
         /**
          * @description The inbox's published status page: its overall state and what is open on it. Drafts,
@@ -35353,6 +35462,13 @@ export interface components {
              * @example claude-haiku-5-5
              */
             id: string;
+            /** @description Languages the agent may answer in by itself with this model, as it passed Yuva's test in them. */
+            passed_languages: components["schemas"]["LanguageTag"][];
+            /**
+             * @description Languages this model failed the test in: the agent writes a draft and hands over, whatever
+             *     `other_languages` says. A language in neither list was not tested and needs `other_languages`.
+             */
+            failed_languages: components["schemas"]["LanguageTag"][];
             prices?: components["schemas"]["AiModelPrices"];
         };
         /** @description List prices in US dollars for a million tokens. For owners and admins signed in to the panel. */
@@ -35402,7 +35518,7 @@ export interface components {
             handover_translations: {
                 [key: string]: string;
             };
-            /** @description The page about privacy the agent's first message links; absent when there is none. */
+            /** @description The page about privacy client apps link where they name the agent; absent when there is none. */
             privacy_url?: string;
             /** @description Whether a customer has to agree before the agent answers. */
             ask_consent: boolean;
@@ -35413,6 +35529,28 @@ export interface components {
             knowledge: components["schemas"]["AiKnowledge"];
             /** @description What the agent does in each of the inbox's channels. */
             channels: components["schemas"]["AiChannel"][];
+            /**
+             * @description What answers the agent sent by itself in this inbox really cost, for each model that wrote at least
+             *     50 of them. For owners and admins signed in to the panel; absent for others.
+             */
+            measured?: components["schemas"]["AiMeasuredCost"][];
+        };
+        AiMeasuredCost: {
+            /**
+             * @description The provider's name of the model, as `AiModel.id`.
+             * @example claude-haiku-5-5
+             */
+            model: string;
+            /**
+             * Format: int64
+             * @description The answers the average is made of. Questions back, greetings and handovers do not count.
+             */
+            answers: number;
+            /**
+             * Format: double
+             * @description The average of one answer in US dollars, every call for it included.
+             */
+            average_cost_usd: number;
         };
         /**
          * @description What the agent has read. An article counts in one language, the center's default or the first it
@@ -35603,14 +35741,31 @@ export interface components {
         /**
          * @description - `off`: nothing; no text of a customer leaves the server for the agent.
          *     - `drafts`: a draft for every question that waits; a member sends it.
+         *     - `automatic`: the agent answers customers by itself and hands over to the team when it is
+         *       unsure or asked for a person. For `chat`, `app` and `api` channels.
          *
          *     More modes are added over time.
          * @enum {string}
          */
-        AiMode: "off" | "drafts";
+        AiMode: "off" | "drafts" | "automatic";
         AiChannelInput: {
             mode: components["schemas"]["AiMode"];
             /** @description Outside the inbox's business hours; as `mode` when absent. */
+            closed_mode?: components["schemas"]["AiMode"];
+            /**
+             * @description The channel's modes the caller read before. When they are others now, nothing changes
+             *     (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+             */
+            seen?: components["schemas"]["AiChannelModes"];
+            /**
+             * @description Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+             *     inbox. Absent, it stays as it is.
+             */
+            other_languages?: boolean;
+        };
+        AiChannelModes: {
+            mode: components["schemas"]["AiMode"];
+            /** @description Absent when it is as `mode`, as in `AiChannel`. */
             closed_mode?: components["schemas"]["AiMode"];
         };
         AiChannel: {
@@ -35629,12 +35784,13 @@ export interface components {
         };
         /**
          * @description - `draft`: a draft for the team.
+         *     - `answer`: an answer the agent sent by itself, or its handover.
          *     - `summary`: the note for the team at a handover; `hand_over` means that there is none.
          *
          *     More purposes are added over time.
          * @enum {string}
          */
-        AiRunPurpose: "draft" | "summary";
+        AiRunPurpose: "draft" | "answer" | "summary";
         /** @enum {string} */
         AiVerdict: "right" | "wrong";
         AiRunVerdictInput: {
@@ -35665,7 +35821,10 @@ export interface components {
              * @description The member who asked for it; absent when a customer's message started it.
              */
             requested_by_member_id?: string;
-            /** @description Only `answer` and `ask` make a draft. */
+            /**
+             * @description Only `answer` and `ask` make a draft. With the purpose `answer`, `greeting` and `thanks` were
+             *     sent too; a second `thanks` passed the conversation to the team without a text.
+             */
             outcome: components["schemas"]["AiOutcome"];
             /** @description Only for `hand_over`. */
             reason?: components["schemas"]["AiHandoverReason"];
@@ -35673,7 +35832,7 @@ export interface components {
             language: components["schemas"]["LanguageTag"];
             /**
              * Format: uuid
-             * @description The draft, or the message it became, or the summary's note; absent when there was none or it was discarded.
+             * @description The draft, or the message it became, or the answer that was sent, or the summary's note; absent when there was none or it was discarded.
              */
             reply_message_id?: string;
             sources: components["schemas"]["AiRunSource"][];
@@ -36291,6 +36450,12 @@ export interface components {
          *     give a comma-separated list. Without it, every priority.
          */
         PriorityFilter: components["schemas"]["Priority"][];
+        /**
+         * @description Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
+         *     the parameter or give a comma-separated list. A conversation the agent never took part in since it was
+         *     last closed has none and never matches. Not a filter of saved views.
+         */
+        AiStateFilter: components["schemas"]["AiState"][];
         /**
          * @description Only conversations of these kinds, e.g. `feedback` for the feedback view. Repeat the
          *     parameter (`kind=feedback&kind=conversation`) or give a comma-separated list
@@ -42189,6 +42354,12 @@ export interface operations {
                  *     give a comma-separated list. Without it, every priority.
                  */
                 priority?: components["parameters"]["PriorityFilter"];
+                /**
+                 * @description Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
+                 *     the parameter or give a comma-separated list. A conversation the agent never took part in since it was
+                 *     last closed has none and never matches. Not a filter of saved views.
+                 */
+                ai_state?: components["parameters"]["AiStateFilter"];
                 /** @description A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team). */
                 assignee?: string;
                 /** @description Only conversations assigned to this team. */

@@ -5097,6 +5097,7 @@ msgid "Auto-reply"
 msgstr "תשובה אוטומטית"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "אוטומטי"

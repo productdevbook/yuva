@@ -644,6 +644,9 @@ func (s *Server) clientInbox(ctx context.Context, q *store.Queries, in store.Inb
 	if out.Status, err = s.clientStatus(ctx, q, in.ID, in.WorkspaceID); err != nil {
 		return out, err
 	}
+	if out.Ai, err = s.clientInboxAI(ctx, q, in, chat.ChannelID); err != nil {
+		return out, err
+	}
 	if out.Help, err = s.clientHelpInbox(ctx, q, in); err != nil {
 		return out, err
 	}

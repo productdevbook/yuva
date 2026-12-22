@@ -1300,7 +1300,7 @@ func (q *Queries) ListContactClientInfo(ctx context.Context, arg ListContactClie
 }
 
 const listContactConversationIDs = `-- name: ListContactConversationIDs :many
-SELECT id, status, feedback_progress, split_at FROM conversations WHERE workspace_id = $1 AND inbox_id = $2 AND contact_id = $3 AND trashed_at IS NULL
+SELECT id, status, feedback_progress, split_at, ai_state FROM conversations WHERE workspace_id = $1 AND inbox_id = $2 AND contact_id = $3 AND trashed_at IS NULL
   AND conversation_visible_to(draft_of, NULL)
 `
 
@@ -1315,6 +1315,7 @@ type ListContactConversationIDsRow struct {
 	Status           string
 	FeedbackProgress *string
 	SplitAt          *time.Time
+	AiState          *string
 }
 
 func (q *Queries) ListContactConversationIDs(ctx context.Context, arg ListContactConversationIDsParams) ([]ListContactConversationIDsRow, error) {
@@ -1331,6 +1332,7 @@ func (q *Queries) ListContactConversationIDs(ctx context.Context, arg ListContac
 			&i.Status,
 			&i.FeedbackProgress,
 			&i.SplitAt,
+			&i.AiState,
 		); err != nil {
 			return nil, err
 		}
@@ -1465,7 +1467,7 @@ SELECT DISTINCT c.id FROM conversations c
 JOIN messages m ON m.workspace_id = c.workspace_id AND m.conversation_id = c.id
 LEFT JOIN contact_reads r ON r.workspace_id = c.workspace_id AND r.conversation_id = c.id
 WHERE c.workspace_id = $1 AND c.contact_id = $2 AND c.trashed_at IS NULL
-  AND m.kind = 'message' AND m.direction = 'out' AND m.author_type = 'member' AND m.delivery_state IS NULL AND NOT m.draft
+  AND m.kind = 'message' AND m.direction = 'out' AND (m.author_type = 'member' OR m.author_ai) AND m.delivery_state IS NULL AND NOT m.draft
   AND m.redacted_at IS NULL
   AND (r.last_read_at IS NULL OR (m.created_at, m.id) > (r.last_read_at, r.last_read_message_id))
   AND (c.continuity_through IS NULL OR m.created_at > c.continuity_through)
@@ -1641,7 +1643,7 @@ SELECT m.id, m.created_at FROM messages m
 JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
 LEFT JOIN contact_reads r ON r.workspace_id = m.workspace_id AND r.conversation_id = m.conversation_id
 WHERE m.workspace_id = $1 AND m.conversation_id = $2
-  AND m.kind = 'message' AND m.direction = 'out' AND m.author_type = 'member' AND m.delivery_state IS NULL AND NOT m.draft
+  AND m.kind = 'message' AND m.direction = 'out' AND (m.author_type = 'member' OR m.author_ai) AND m.delivery_state IS NULL AND NOT m.draft
   AND m.redacted_at IS NULL
   AND (r.last_read_at IS NULL OR (m.created_at, m.id) > (r.last_read_at, r.last_read_message_id))
   AND (c.continuity_through IS NULL OR m.created_at > c.continuity_through)

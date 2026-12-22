@@ -59,6 +59,7 @@ func TestSavedViewFiltersUseTheListParser(t *testing.T) {
 		"channel_kind": {"channel_kind": "fax"},
 		"sla_state":    {"sla_state": "late"},
 		"sort":         {"sort": "oldest"},
+		"ai_state":     {"ai_state": "handling"},
 	} {
 		r := tm.owner.do("POST", "/v1/views", map[string]any{"visibility": "personal", "name": "Bad", "filters": filters})
 		expectField(t, r, http.StatusBadRequest, "validation_failed", param)

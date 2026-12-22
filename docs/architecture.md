@@ -1036,6 +1036,21 @@ discarded or replaced `409 ai_draft_gone`, until they clear the field and send t
 message sends as their own when the agent's draft is gone, since nobody is there to decide, and stays a draft with
 `send_error` when another reply was sent from it. Redacting the reply also empties the stored copies of the agent's
 draft and of the drafts members wrote from it and deleted; a member's waiting draft stays.
+On a chat, app or API channel with the mode `automatic` the agent answers by itself (`ai_claim.go`, `ai_automatic.go`). The
+transaction that stores the customer's message claims it: `handling`, a deadline 3 minutes away and
+`conversation.updated`; assignment and notifications skip the message. The answer is stored only if, with the
+conversation locked, everything that allowed it still holds, so a member's reply, assignment, takeover, move, trash or
+redaction during the call stops the text, and so do a replaced key, another mode, a language no longer allowed, a spent
+budget or a consent now asked for (those leave the text to the team as a draft); the run row makes a job that runs twice send once. The text has the author
+`bot` with `ai: true`, starts with a fixed sentence that says it is an AI, sets the conversation to `pending`, stops the
+SLA reply clocks and triggers no rule; a visitor who left gets it by continuity mail. Only public articles are named, as
+cards. A text whose check failed, or in a language the release test does not cover, becomes a draft and the
+conversation is handed over; every run ends with a text or with the team told.
+A customer's message posted by a key (`direction: in`) leaves the status of a closed, pending or snoozed conversation, except
+in a channel with the mode `automatic`: there it reopens as one by chat or mail does, with the same events, rules,
+assignment and SLA targets. `reopen: true` or `false` in the request decides over that. `false` marks the message as history
+(`messages.history`): the agent never takes it for the question; a server that copies old messages into Yuva sends it. A conversation created
+without a message where the agent answers by itself is assigned when the customer writes and the agent does not take it.
 A conversation the agent handles (`conversations.ai_state = 'handling'`) leaves it only through `leaveHandling`, in the
 transaction of whatever ends it. When a customer waits, that sends the notification held back until then, to
 everyone it concerns but the member who acted, and queues automatic assignment if nobody is assigned. If it
@@ -2320,15 +2335,21 @@ inline thread inside a product's own panel.
   `inboxes:read`) when they see the inbox, never a webhook.
 - Contacts see their own conversations of the inbox, messages only (no notes, no internal events),
   conversation status, and of members only the display name and initials.
+- Where the AI agent answers by itself, `ClientInbox.ai` says so (its name, whether it answers now, whether to ask for a
+  consent first, the privacy page), `ai_handling` marks a conversation it handles and `ai` its messages and typing. A
+  message with `ask_person` hands the conversation to the team in the same transaction, without a model call;
+  `ai_consent` stores `conversations.ai_consent_at`, and with `ask_consent` on no text of the conversation reaches the
+  provider before it. Where the agent is off both are ignored. Handover reasons, documents and costs stay on `/v1`.
 - `live` inboxes show who is available: members with access to the inbox, with an open
   `/v1/realtime` connection, not set to `away`, while the inbox is within business hours. They also
-  show members typing and how far members have read.
+  show members typing and how far members have read; the AI agent's typing (`bot`) shows in every mode.
 - `async` inboxes show the expected reply time instead and no presence.
 - While the inbox is closed, the web widget shows `opens_at` on Home and in the thread header, in the visitor's language
   and time zone, and reads the settings again at that time. The shadcn chat block does the same in its header.
 - When a member changes the inbox or the session's chat or app channel, open client connections of
   that inbox get an `inbox.updated` frame with the same public settings as
-  `GET /client/v1/channels/{key}` (sent only when they differ from what the connection last saw).
+  `GET /client/v1/channels/{key}` (sent only when they differ from what the connection last saw). The agent's hours, budget and a refused key change
+  without an event, so its part is compared on each heartbeat too.
   The frame has no id and is not replayed (a channel change travels as a signal like typing), so
   a connection that resumes with `last_event_id` gets one `inbox.updated` frame with the current
   settings and status right after `ready`, whatever it missed while away.

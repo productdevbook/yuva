@@ -248,13 +248,16 @@ func (e AiKnowledgeUse) Valid() bool {
 
 // Defines values for AiMode.
 const (
-	AiModeDrafts AiMode = "drafts"
-	AiModeOff    AiMode = "off"
+	AiModeAutomatic AiMode = "automatic"
+	AiModeDrafts    AiMode = "drafts"
+	AiModeOff       AiMode = "off"
 )
 
 // Valid indicates whether the value is a known member of the AiMode enum.
 func (e AiMode) Valid() bool {
 	switch e {
+	case AiModeAutomatic:
+		return true
 	case AiModeDrafts:
 		return true
 	case AiModeOff:
@@ -389,6 +392,7 @@ func (e AiRegion) Valid() bool {
 
 // Defines values for AiRunPurpose.
 const (
+	AiRunAnswer  AiRunPurpose = "answer"
 	AiRunDraft   AiRunPurpose = "draft"
 	AiRunSummary AiRunPurpose = "summary"
 )
@@ -396,6 +400,8 @@ const (
 // Valid indicates whether the value is a known member of the AiRunPurpose enum.
 func (e AiRunPurpose) Valid() bool {
 	switch e {
+	case AiRunAnswer:
+		return true
 	case AiRunDraft:
 		return true
 	case AiRunSummary:
@@ -9347,6 +9353,7 @@ func (e TriggeredSkipReason) Valid() bool {
 
 // Defines values for TypingAuthorType.
 const (
+	TypingAuthorTypeBot     TypingAuthorType = "bot"
 	TypingAuthorTypeContact TypingAuthorType = "contact"
 	TypingAuthorTypeMember  TypingAuthorType = "member"
 )
@@ -9354,6 +9361,8 @@ const (
 // Valid indicates whether the value is a known member of the TypingAuthorType enum.
 func (e TypingAuthorType) Valid() bool {
 	switch e {
+	case TypingAuthorTypeBot:
+		return true
 	case TypingAuthorTypeContact:
 		return true
 	case TypingAuthorTypeMember:
@@ -10402,6 +10411,8 @@ type AiChannel struct {
 
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10414,6 +10425,30 @@ type AiChannelInput struct {
 
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//
+	// More modes are added over time.
+	Mode AiMode `json:"mode"`
+
+	// OtherLanguages Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+	// inbox. Absent, it stays as it is.
+	OtherLanguages *bool `json:"other_languages,omitempty"`
+
+	// Seen The channel's modes the caller read before. When they are others now, nothing changes
+	// (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+	Seen *AiChannelModes `json:"seen,omitempty"`
+}
+
+// AiChannelModes defines model for AiChannelModes.
+type AiChannelModes struct {
+	// ClosedMode Absent when it is as `mode`, as in `AiChannel`.
+	ClosedMode *AiMode `json:"closed_mode,omitempty"`
+
+	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
+	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10615,8 +10650,12 @@ type AiInbox struct {
 
 	// Knowledge What the agent has read. An article counts in one language, the center's default or the first it
 	// is published in.
-	Knowledge AiKnowledge   `json:"knowledge"`
-	Model     AiModelChoice `json:"model"`
+	Knowledge AiKnowledge `json:"knowledge"`
+
+	// Measured What answers the agent sent by itself in this inbox really cost, for each model that wrote at least
+	// 50 of them. For owners and admins signed in to the panel; absent for others.
+	Measured *[]AiMeasuredCost `json:"measured,omitempty"`
+	Model    AiModelChoice     `json:"model"`
 
 	// Name The agent's name; `AI agent` by default.
 	Name string `json:"name"`
@@ -10624,7 +10663,7 @@ type AiInbox struct {
 	// OtherLanguages Whether the agent also answers by itself in languages Yuva has not tested with this model.
 	OtherLanguages bool `json:"other_languages"`
 
-	// PrivacyUrl The page about privacy the agent's first message links; absent when there is none.
+	// PrivacyUrl The page about privacy client apps link where they name the agent; absent when there is none.
 	PrivacyUrl *string `json:"privacy_url,omitempty"`
 
 	// SetUp `false` until the agent is set up; the other fields are then the defaults.
@@ -10682,8 +10721,24 @@ type AiKnowledge struct {
 // - `search`: the agent searched for passages.
 type AiKnowledgeUse string
 
+// AiMeasuredCost defines model for AiMeasuredCost.
+type AiMeasuredCost struct {
+	// Answers The answers the average is made of. Questions back, greetings and handovers do not count.
+	Answers int64 `json:"answers"`
+
+	// AverageCostUsd The average of one answer in US dollars, every call for it included.
+	AverageCostUsd float64 `json:"average_cost_usd"`
+
+	// Model The provider's name of the model, as `AiModel.id`.
+	//
+	// Examples: claude-haiku-5-5
+	Model string `json:"model"`
+}
+
 // AiMode - `off`: nothing; no text of a customer leaves the server for the agent.
-// - `drafts`: a draft for every question that waits; a member sends it.
+//   - `drafts`: a draft for every question that waits; a member sends it.
+//   - `automatic`: the agent answers customers by itself and hands over to the team when it is
+//     unsure or asked for a person. For `chat`, `app` and `api` channels.
 //
 // More modes are added over time.
 type AiMode string
@@ -10692,10 +10747,17 @@ type AiMode string
 type AiModel struct {
 	Choice AiModelChoice `json:"choice"`
 
+	// FailedLanguages Languages this model failed the test in: the agent writes a draft and hands over, whatever
+	// `other_languages` says. A language in neither list was not tested and needs `other_languages`.
+	FailedLanguages []LanguageTag `json:"failed_languages"`
+
 	// Id The provider's name of the model.
 	//
 	// Examples: claude-haiku-5-5
 	Id string `json:"id"`
+
+	// PassedLanguages Languages the agent may answer in by itself with this model, as it passed Yuva's test in them.
+	PassedLanguages []LanguageTag `json:"passed_languages"`
 
 	// Prices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
 	Prices *AiModelPrices `json:"prices,omitempty"`
@@ -10988,7 +11050,8 @@ type AiRun struct {
 	// Ms How long the calls took together.
 	Ms int64 `json:"ms"`
 
-	// Outcome Only `answer` and `ask` make a draft.
+	// Outcome Only `answer` and `ask` make a draft. With the purpose `answer`, `greeting` and `thanks` were
+	// sent too; a second `thanks` passed the conversation to the team without a text.
 	Outcome      AiOutcome `json:"outcome"`
 	OutputTokens int64     `json:"output_tokens"`
 
@@ -10996,6 +11059,7 @@ type AiRun struct {
 	PromptVersion int32 `json:"prompt_version"`
 
 	// Purpose - `draft`: a draft for the team.
+	// - `answer`: an answer the agent sent by itself, or its handover.
 	// - `summary`: the note for the team at a handover; `hand_over` means that there is none.
 	//
 	// More purposes are added over time.
@@ -11004,7 +11068,7 @@ type AiRun struct {
 	// Reason Only for `hand_over`.
 	Reason *AiHandoverReason `json:"reason,omitempty"`
 
-	// ReplyMessageId The draft, or the message it became, or the summary's note; absent when there was none or it was discarded.
+	// ReplyMessageId The draft, or the message it became, or the answer that was sent, or the summary's note; absent when there was none or it was discarded.
 	ReplyMessageId *uuid.UUID `json:"reply_message_id,omitempty"`
 
 	// RequestedByMemberId The member who asked for it; absent when a customer's message started it.
@@ -11030,6 +11094,7 @@ type AiRunPage struct {
 }
 
 // AiRunPurpose - `draft`: a draft for the team.
+// - `answer`: an answer the agent sent by itself, or its handover.
 // - `summary`: the note for the team at a handover; `hand_over` means that there is none.
 //
 // More purposes are added over time.
@@ -16881,6 +16946,10 @@ type ClientContactUpdatedEventType string
 
 // ClientConversation defines model for ClientConversation.
 type ClientConversation struct {
+	// AiHandling The AI agent answers in this conversation now: offer "Talk to a person", which sends `ask_person`.
+	// Turns `false` when the team takes over. Absent from servers older than this field.
+	AiHandling *bool `json:"ai_handling,omitempty"`
+
 	// CanRate The contact may rate it now with `POST /client/v1/conversations/{id}/rating`: the inbox
 	// asks for ratings (`ask_for_rating`), the conversation is not a `feedback` (feedback is
 	// never rated), it is closed, was closed at most 30
@@ -16918,6 +16987,15 @@ type ClientConversation struct {
 
 // ClientConversationCreate defines model for ClientConversationCreate.
 type ClientConversationCreate struct {
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool `json:"ask_person,omitempty"`
+
 	// Body The first message. Required unless files are attached.
 	Body *string `json:"body,omitempty"`
 
@@ -16944,8 +17022,16 @@ type ClientConversationCreate struct {
 
 // ClientConversationCreateMultipart defines model for ClientConversationCreateMultipart.
 type ClientConversationCreateMultipart struct {
-	Body     *string `json:"body,omitempty"`
-	ClientId *string `json:"client_id,omitempty"`
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool   `json:"ask_person,omitempty"`
+	Body      *string `json:"body,omitempty"`
+	ClientId  *string `json:"client_id,omitempty"`
 
 	// ClientInfo Replaces the session's `client_info` from this request on, so an SDK can refresh it
 	// without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -17017,6 +17103,9 @@ type ClientConversationRemovedEventType string
 
 // ClientConversationStatus defines model for ClientConversationStatus.
 type ClientConversationStatus struct {
+	// AiHandling As on `ClientConversation`.
+	AiHandling *bool `json:"ai_handling,omitempty"`
+
 	// CanRate As on `ClientConversation`.
 	CanRate bool `json:"can_rate"`
 
@@ -17374,6 +17463,10 @@ type ClientHelpSearchResults struct {
 // ClientInbox The inbox's public settings. `live` inboxes carry `presence`; `async` inboxes never do and
 // show `expected_reply_minutes` instead.
 type ClientInbox struct {
+	// Ai Absent unless the inbox's AI agent answers customers of the session's channel by itself, at all
+	// hours or a part of them, and can work. An `inbox.updated` frame brings every change.
+	Ai *ClientInboxAi `json:"ai,omitempty"`
+
 	// AppUpdate `app` channels only; absent for `chat` channels and from servers older than this field.
 	// An `inbox.updated` frame brings every change.
 	AppUpdate *ClientAppUpdate `json:"app_update,omitempty"`
@@ -17450,6 +17543,23 @@ type ClientInbox struct {
 	// server with `YUVA_WHATS_NEW=off`); show the What's new tile only then. An
 	// `inbox.updated` frame brings every change.
 	WhatsNew *ClientInboxWhatsNew `json:"whats_new,omitempty"`
+}
+
+// ClientInboxAi The AI agent that answers first on the session's channel.
+type ClientInboxAi struct {
+	// AskConsent Ask the customer before the first message and send `ai_consent` once they agree. Without it the
+	// message goes to the team and the agent reads nothing.
+	AskConsent bool `json:"ask_consent"`
+
+	// Name The name the team gave it, as on its messages.
+	Name string `json:"name"`
+
+	// Now It answers a new conversation at this moment. `false` outside the hours it answers in and while
+	// the team's budget for it is used up; the team answers then.
+	Now bool `json:"now"`
+
+	// PrivacyUrl The team's page about privacy, to link where the agent is named; absent when there is none.
+	PrivacyUrl *string `json:"privacy_url,omitempty"`
 }
 
 // ClientInboxBranding defines model for ClientInboxBranding.
@@ -17613,6 +17723,9 @@ type ClientMessage struct {
 
 // ClientMessageAuthor defines model for ClientMessageAuthor.
 type ClientMessageAuthor struct {
+	// Ai `true` for the inbox's AI agent (type `bot`): show the label "AI" beside the name; absent otherwise.
+	Ai *bool `json:"ai,omitempty"`
+
 	// AvatarUrl `bot` only, when the bot has an avatar.
 	AvatarUrl *string `json:"avatar_url,omitempty"`
 
@@ -17628,6 +17741,15 @@ type ClientMessageAuthor struct {
 
 // ClientMessageCreate defines model for ClientMessageCreate.
 type ClientMessageCreate struct {
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool `json:"ask_person,omitempty"`
+
 	// Body Plain text. Required unless files are attached.
 	Body *string `json:"body,omitempty"`
 
@@ -17647,8 +17769,16 @@ type ClientMessageCreate struct {
 
 // ClientMessageCreateMultipart defines model for ClientMessageCreateMultipart.
 type ClientMessageCreateMultipart struct {
-	Body     *string `json:"body,omitempty"`
-	ClientId *string `json:"client_id,omitempty"`
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool   `json:"ask_person,omitempty"`
+	Body      *string `json:"body,omitempty"`
+	ClientId  *string `json:"client_id,omitempty"`
 
 	// ClientInfo Replaces the session's `client_info` from this request on, so an SDK can refresh it
 	// without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -17980,7 +18110,7 @@ type ClientTyping struct {
 	Typing         bool                `json:"typing"`
 }
 
-// ClientTypingEvent A member is typing a reply (`live` inboxes). No `id`; not replayed.
+// ClientTypingEvent A member is typing a reply (`live` inboxes), or the AI agent writes an answer (every inbox, author `bot`). No `id`; not replayed.
 type ClientTypingEvent struct {
 	ConversationId uuid.UUID             `json:"conversation_id"`
 	CreatedAt      time.Time             `json:"created_at"`
@@ -25994,6 +26124,11 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
+	// Reopen `in` messages only (`400 validation_failed` otherwise). `true` reopens the conversation; `false`
+	// keeps the message as history: the status stays and the AI agent does not answer it. Absent, the
+	// message reopens only in a channel where the AI agent answers by itself (AI mode `automatic`).
+	Reopen *bool `json:"reopen,omitempty"`
+
 	// SavedFileIds Files of canned replies and macros the caller sees (`files`), copied onto the message;
 	// see `createMessage`.
 	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
@@ -26054,6 +26189,9 @@ type MessageCreateMultipart struct {
 
 	// Mentions Notes only; repeat the field once per member id.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
+
+	// Reopen `true` reopens the conversation with an `in` message, `false` keeps it as history; see `MessageCreate`.
+	Reopen *bool `json:"reopen,omitempty"`
 
 	// SavedFileIds Repeat the field once per saved file id.
 	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
@@ -29340,8 +29478,8 @@ type SavedView struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+	// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Id      uuid.UUID        `json:"id"`
@@ -29368,8 +29506,8 @@ type SavedViewCreate struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+	// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Name    string           `json:"name"`
@@ -29389,8 +29527,8 @@ type SavedViewCreate struct {
 // SavedViewFilters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 // name, each with its value as it would appear in the query string (lists
 // comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 // deleted label, team, contact tag or conversation field drops out of every view's filters.
 type SavedViewFilters map[string]string
 
@@ -29412,8 +29550,8 @@ type SavedViewUpdate struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+	// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters  *SavedViewFilters `json:"filters,omitempty"`
 	Name     *string           `json:"name,omitempty"`
@@ -31909,12 +32047,14 @@ type TypingAuthor struct {
 	ContactId *uuid.UUID `json:"contact_id,omitempty"`
 	MemberId  *uuid.UUID `json:"member_id,omitempty"`
 
-	// Name The member's display name.
-	Name *string          `json:"name,omitempty"`
+	// Name The member's display name, or the AI agent's name.
+	Name *string `json:"name,omitempty"`
+
+	// Type `bot`: the AI agent writes an answer.
 	Type TypingAuthorType `json:"type"`
 }
 
-// TypingAuthorType defines model for TypingAuthor.Type.
+// TypingAuthorType `bot`: the AI agent writes an answer.
 type TypingAuthorType string
 
 // TypingCreate defines model for TypingCreate.
@@ -32866,6 +33006,9 @@ type AiDocumentId = uuid.UUID
 
 // AiQuestionId defines model for AiQuestionId.
 type AiQuestionId = uuid.UUID
+
+// AiStateFilter defines model for AiStateFilter.
+type AiStateFilter = []AiState
 
 // AnalyticsAnnotationId defines model for AnalyticsAnnotationId.
 type AnalyticsAnnotationId = uuid.UUID
@@ -35187,6 +35330,11 @@ type ListConversationsParams struct {
 	// Priority Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
 	// give a comma-separated list. Without it, every priority.
 	Priority *PriorityFilter `form:"priority,omitempty" json:"priority,omitempty"`
+
+	// AiState Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
+	// the parameter or give a comma-separated list. A conversation the agent never took part in since it was
+	// last closed has none and never matches. Not a filter of saved views.
+	AiState *AiStateFilter `form:"ai_state,omitempty" json:"ai_state,omitempty"`
 
 	// Assignee A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team).
 	Assignee *string `form:"assignee,omitempty" json:"assignee,omitempty"`
@@ -49316,13 +49464,26 @@ type ClientInterface interface {
 	// `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
 	// it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
 	// With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-	// customers see nothing of the agent. Answering by itself is not available yet.
+	// customers see nothing of the agent.
+	//
+	// With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+	// or replied since the conversation was last closed. Its first text says that it is an AI. While it
+	// handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+	// the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+	// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+	// notified. A text its own check refused is kept as a draft.
 	//
 	// Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-	// Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-	// the team when it no longer answers by itself. Owners and admins with a member session.
+	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+	// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+	// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
+	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -49334,13 +49495,26 @@ type ClientInterface interface {
 	// `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
 	// it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
 	// With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-	// customers see nothing of the agent. Answering by itself is not available yet.
+	// customers see nothing of the agent.
+	//
+	// With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+	// or replied since the conversation was last closed. Its first text says that it is an AI. While it
+	// handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+	// the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+	// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+	// notified. A text its own check refused is kept as a draft.
 	//
 	// Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-	// Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-	// the team when it no longer answers by itself. Owners and admins with a member session.
+	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+	// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+	// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
+	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -51465,6 +51639,13 @@ type ClientInterface interface {
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
 	//
+	// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+	// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+	// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+	// keeps the message as history: the status stays and the AI agent never takes it for the question.
+	// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+	// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
+	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
 	// (`403 bot_sending_disabled`).
@@ -51663,6 +51844,13 @@ type ClientInterface interface {
 	// Members post replies (`message`, direction `out`) and notes. An `in` message is written on
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
+	//
+	// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+	// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+	// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+	// keeps the message as history: the status stays and the AI agent never takes it for the question.
+	// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+	// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -67678,13 +67866,26 @@ func (c *Client) UpdateChannel(ctx context.Context, channelId ChannelId, params 
 // `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
 // it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
 // With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-// customers see nothing of the agent. Answering by itself is not available yet.
+// customers see nothing of the agent.
+//
+// With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+// or replied since the conversation was last closed. Its first text says that it is an AI. While it
+// handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+// the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+// notified. A text its own check refused is kept as a draft.
 //
 // Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-// Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-// the team when it no longer answers by itself. Owners and admins with a member session.
+// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+// longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
+//
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
 //
 // Takes any type of body and a specified content type.
 //
@@ -67706,13 +67907,26 @@ func (c *Client) SetChannelAiWithBody(ctx context.Context, channelId ChannelId, 
 // `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
 // it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
 // With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-// customers see nothing of the agent. Answering by itself is not available yet.
+// customers see nothing of the agent.
+//
+// With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+// or replied since the conversation was last closed. Its first text says that it is an AI. While it
+// handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+// the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+// notified. A text its own check refused is kept as a draft.
 //
 // Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-// Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-// the team when it no longer answers by itself. Owners and admins with a member session.
+// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+// longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
+//
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -70957,6 +71171,13 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
 //
+// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+// keeps the message as history: the status stays and the AI agent never takes it for the question.
+// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
+//
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft
 // (`403 bot_sending_disabled`).
@@ -71165,6 +71386,13 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // Members post replies (`message`, direction `out`) and notes. An `in` message is written on
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
+//
+// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+// keeps the message as history: the status stays and the AI agent never takes it for the question.
+// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 //
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -101649,6 +101877,18 @@ func NewListConversationsRequest(server string, params *ListConversationsParams)
 		if params.Priority != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "priority", *params.Priority, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AiState != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ai_state", *params.AiState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -133131,13 +133371,26 @@ type ClientWithResponsesInterface interface {
 	// `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
 	// it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
 	// With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-	// customers see nothing of the agent. Answering by itself is not available yet.
+	// customers see nothing of the agent.
+	//
+	// With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+	// or replied since the conversation was last closed. Its first text says that it is an AI. While it
+	// handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+	// the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+	// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+	// notified. A text its own check refused is kept as a draft.
 	//
 	// Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-	// Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-	// the team when it no longer answers by itself. Owners and admins with a member session.
+	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+	// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+	// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
+	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -133149,13 +133402,26 @@ type ClientWithResponsesInterface interface {
 	// `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
 	// it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
 	// With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-	// customers see nothing of the agent. Answering by itself is not available yet.
+	// customers see nothing of the agent.
+	//
+	// With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+	// or replied since the conversation was last closed. Its first text says that it is an AI. While it
+	// handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+	// the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+	// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+	// notified. A text its own check refused is kept as a draft.
 	//
 	// Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-	// Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-	// the team when it no longer answers by itself. Owners and admins with a member session.
+	// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+	// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+	// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
+	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135388,6 +135654,13 @@ type ClientWithResponsesInterface interface {
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
 	//
+	// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+	// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+	// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+	// keeps the message as history: the status stays and the AI agent never takes it for the question.
+	// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+	// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
+	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
 	// (`403 bot_sending_disabled`).
@@ -135586,6 +135859,13 @@ type ClientWithResponsesInterface interface {
 	// Members post replies (`message`, direction `out`) and notes. An `in` message is written on
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
+	//
+	// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+	// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+	// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+	// keeps the message as history: the status stays and the AI agent never takes it for the question.
+	// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+	// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -197274,13 +197554,26 @@ func (c *ClientWithResponses) UpdateChannelWithResponse(ctx context.Context, cha
 // `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
 // it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
 // With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-// customers see nothing of the agent. Answering by itself is not available yet.
+// customers see nothing of the agent.
+//
+// With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+// or replied since the conversation was last closed. Its first text says that it is an AI. While it
+// handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+// the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+// notified. A text its own check refused is kept as a draft.
 //
 // Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-// Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-// the team when it no longer answers by itself. Owners and admins with a member session.
+// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+// longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
+//
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -197298,13 +197591,26 @@ func (c *ClientWithResponses) SetChannelAiWithBodyWithResponse(ctx context.Conte
 // `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
 // it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
 // With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-// customers see nothing of the agent. Answering by itself is not available yet.
+// customers see nothing of the agent.
+//
+// With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+// or replied since the conversation was last closed. Its first text says that it is an AI. While it
+// handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+// the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+// limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+// notified. A text its own check refused is kept as a draft.
 //
 // Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-// Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-// the team when it no longer answers by itself. Owners and admins with a member session.
+// a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+// is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+// customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+// longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
+//
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -200209,6 +200515,13 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
 //
+// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+// keeps the message as history: the status stays and the AI agent never takes it for the question.
+// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
+//
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft
 // (`403 bot_sending_disabled`).
@@ -200413,6 +200726,13 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // Members post replies (`message`, direction `out`) and notes. An `in` message is written on
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
+//
+// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+// keeps the message as history: the status stays and the AI agent never takes it for the question.
+// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 //
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft

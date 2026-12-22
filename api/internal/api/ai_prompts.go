@@ -242,23 +242,3 @@ func aiTurnLines(turns []aiTurn) string {
 	}
 	return b.String()
 }
-
-type aiLine struct{ greeting, thanks string }
-
-var aiLines = map[string]aiLine{
-	"en": {"How can I help?", "You're welcome. If it still doesn't work, tell me here or ask for a person."},
-	"tr": {"Size nasıl yardımcı olabilirim?", "Rica ederim. Sorun sürüyorsa buraya yazın ya da bir kişiyle görüşmek istediğinizi söyleyin."},
-	"de": {"Wie kann ich helfen?", "Gern geschehen. Wenn es noch nicht klappt, schreiben Sie es hier oder fragen Sie nach einer Person."},
-}
-
-func aiLineFor(language string, outcome oas.AiOutcome) string {
-	code, _ := publicLanguage(language)
-	l, ok := aiLines[code]
-	if !ok {
-		l = aiLines["en"]
-	}
-	if outcome == oas.AiOutcomeThanks {
-		return l.thanks
-	}
-	return l.greeting
-}
