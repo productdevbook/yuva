@@ -16,6 +16,7 @@ const (
 	aiAgentName       = "AI agent"
 	aiInstructionsMax = 4000
 	aiHandoverMax     = 500
+	aiMeasuredLeast   = 50
 )
 
 var errAISupportOnly = problem(http.StatusConflict, "purpose_mismatch", "the AI agent works in support inboxes only")
@@ -71,6 +72,17 @@ func (s *Server) aiInboxOut(ctx context.Context, q *store.Queries, p principal, 
 	}
 	for _, c := range channels {
 		out.Channels = append(out.Channels, oas.AiChannel{ChannelId: c.ChannelID, Mode: oas.AiMode(c.Mode), ClosedMode: (*oas.AiMode)(c.ClosedMode)})
+	}
+	if memberSession(p) && requireManager(p) == nil {
+		rows, err := q.MeasureAiAnswers(ctx, store.MeasureAiAnswersParams{WorkspaceID: p.workspaceID, InboxID: inboxID, Least: aiMeasuredLeast})
+		if err != nil {
+			return out, err
+		}
+		measured := make([]oas.AiMeasuredCost, len(rows))
+		for i, r := range rows {
+			measured[i] = oas.AiMeasuredCost{Model: r.Model, Answers: r.Answers, AverageCostUsd: r.AverageMicros / aiMicros}
+		}
+		out.Measured = &measured
 	}
 	a, err := q.GetAiInbox(ctx, store.GetAiInboxParams{WorkspaceID: p.workspaceID, InboxID: inboxID})
 	if store.IsNotFound(err) {

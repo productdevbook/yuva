@@ -2744,6 +2744,46 @@ func (q *Queries) MarkAiSourceWithdrawn(ctx context.Context, arg MarkAiSourceWit
 	return err
 }
 
+const measureAiAnswers = `-- name: MeasureAiAnswers :many
+SELECT model::text AS model, count(*) AS answers, avg(cost_micros)::float8 AS average_micros FROM ai_runs
+WHERE workspace_id = $1 AND inbox_id = $2 AND purpose = 'answer' AND outcome = 'answer' AND model IS NOT NULL
+GROUP BY model HAVING count(*) >= $3::bigint
+ORDER BY model
+`
+
+type MeasureAiAnswersParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Least       int64
+}
+
+type MeasureAiAnswersRow struct {
+	Model         string
+	Answers       int64
+	AverageMicros float64
+}
+
+// What an answer the agent sent by itself cost on average, for the models with enough of them.
+func (q *Queries) MeasureAiAnswers(ctx context.Context, arg MeasureAiAnswersParams) ([]MeasureAiAnswersRow, error) {
+	rows, err := q.db.Query(ctx, measureAiAnswers, arg.WorkspaceID, arg.InboxID, arg.Least)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []MeasureAiAnswersRow
+	for rows.Next() {
+		var i MeasureAiAnswersRow
+		if err := rows.Scan(&i.Model, &i.Answers, &i.AverageMicros); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const moveMergedAiRuns = `-- name: MoveMergedAiRuns :exec
 UPDATE ai_runs SET conversation_id = $1::uuid WHERE workspace_id = $2 AND conversation_id = ANY($3::uuid[])
 `

@@ -740,6 +740,9 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 	if arg.Priorities, err = enumList(prm.Priority, "priority must be low, normal, high or urgent"); err != nil {
 		return none, onParam("priority", err)
 	}
+	if arg.AiStates, err = enumList(prm.AiState, "ai_state must be handling, handed_over or stopped"); err != nil {
+		return none, onParam("ai_state", err)
+	}
 	if prm.Assignee != nil {
 		switch a := strings.TrimSpace(*prm.Assignee); a {
 		case assigneeMe:

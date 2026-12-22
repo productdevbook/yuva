@@ -10582,8 +10582,12 @@ type AiInbox struct {
 
 	// Knowledge What the agent has read. An article counts in one language, the center's default or the first it
 	// is published in.
-	Knowledge AiKnowledge   `json:"knowledge"`
-	Model     AiModelChoice `json:"model"`
+	Knowledge AiKnowledge `json:"knowledge"`
+
+	// Measured What answers the agent sent by itself in this inbox really cost, for each model that wrote at least
+	// 50 of them. For owners and admins signed in to the panel; absent for others.
+	Measured *[]AiMeasuredCost `json:"measured,omitempty"`
+	Model    AiModelChoice     `json:"model"`
 
 	// Name The agent's name; `AI agent` by default.
 	Name string `json:"name"`
@@ -10649,6 +10653,20 @@ type AiKnowledge struct {
 // - `search`: the agent searched for passages.
 type AiKnowledgeUse string
 
+// AiMeasuredCost defines model for AiMeasuredCost.
+type AiMeasuredCost struct {
+	// Answers The answers the average is made of. Questions back, greetings and handovers do not count.
+	Answers int64 `json:"answers"`
+
+	// AverageCostUsd The average of one answer in US dollars, every call for it included.
+	AverageCostUsd float64 `json:"average_cost_usd"`
+
+	// Model The provider's name of the model, as `AiModel.id`.
+	//
+	// Examples: claude-haiku-5-5
+	Model string `json:"model"`
+}
+
 // AiMode - `off`: nothing; no text of a customer leaves the server for the agent.
 //   - `drafts`: a draft for every question that waits; a member sends it.
 //   - `automatic`: the agent answers customers by itself and hands over to the team when it is
@@ -10661,10 +10679,17 @@ type AiMode string
 type AiModel struct {
 	Choice AiModelChoice `json:"choice"`
 
+	// FailedLanguages Languages this model failed the test in: the agent writes a draft and hands over, whatever
+	// `other_languages` says. A language in neither list was not tested and needs `other_languages`.
+	FailedLanguages []LanguageTag `json:"failed_languages"`
+
 	// Id The provider's name of the model.
 	//
 	// Examples: claude-haiku-5-5
 	Id string `json:"id"`
+
+	// PassedLanguages Languages the agent may answer in by itself with this model, as it passed Yuva's test in them.
+	PassedLanguages []LanguageTag `json:"passed_languages"`
 
 	// Prices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
 	Prices *AiModelPrices `json:"prices,omitempty"`
@@ -29307,8 +29332,8 @@ type SavedView struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+	// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Id      uuid.UUID        `json:"id"`
@@ -29335,8 +29360,8 @@ type SavedViewCreate struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+	// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Name    string           `json:"name"`
@@ -29356,8 +29381,8 @@ type SavedViewCreate struct {
 // SavedViewFilters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 // name, each with its value as it would appear in the query string (lists
 // comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 // deleted label, team, contact tag or conversation field drops out of every view's filters.
 type SavedViewFilters map[string]string
 
@@ -29379,8 +29404,8 @@ type SavedViewUpdate struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+	// and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters  *SavedViewFilters `json:"filters,omitempty"`
 	Name     *string           `json:"name,omitempty"`
@@ -32836,6 +32861,9 @@ type AiDocumentId = uuid.UUID
 // AiQuestionId defines model for AiQuestionId.
 type AiQuestionId = uuid.UUID
 
+// AiStateFilter defines model for AiStateFilter.
+type AiStateFilter = []AiState
+
 // AnalyticsAnnotationId defines model for AnalyticsAnnotationId.
 type AnalyticsAnnotationId = uuid.UUID
 
@@ -35099,6 +35127,11 @@ type ListConversationsParams struct {
 	// Priority Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
 	// give a comma-separated list. Without it, every priority.
 	Priority *PriorityFilter `form:"priority,omitempty" json:"priority,omitempty"`
+
+	// AiState Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
+	// the parameter or give a comma-separated list. A conversation the agent never took part in since it was
+	// last closed has none and never matches. Not a filter of saved views.
+	AiState *AiStateFilter `form:"ai_state,omitempty" json:"ai_state,omitempty"`
 
 	// Assignee A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team).
 	Assignee *string `form:"assignee,omitempty" json:"assignee,omitempty"`
@@ -60845,6 +60878,19 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "priority"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "priority", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "ai_state" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "ai_state", r.URL.Query(), &params.AiState, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ai_state"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ai_state", Err: err})
 		}
 		return
 	}

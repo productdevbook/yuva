@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"math"
 	"net/http"
 	"slices"
 	"strings"
@@ -1268,6 +1269,93 @@ func TestAIAnswerShowsTyping(t *testing.T) {
 	for _, want := range []string{`"typing":true`, `"typing":false`} {
 		if m := ws.nextOf("typing"); !strings.Contains(string(m.Data), want) || !strings.Contains(string(m.Data), `"type":"bot"`) || !strings.Contains(string(m.Data), `"AI agent"`) || !strings.Contains(string(m.Data), conv) {
 			t.Errorf("want %s, got %s", want, m.Data)
+		}
+	}
+}
+
+func TestConversationsByAIState(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "async", true)
+	cs := ct.session(h, map[string]any{})
+	conv := map[string]string{}
+	for _, state := range []string{"handling", "handed_over", "stopped", "none"} {
+		conv[state] = cs.start("Refund?")
+		if state != "none" {
+			h.exec("UPDATE conversations SET ai_state = $2, ai_since = now(), ai_reason = CASE WHEN $2 = 'handed_over' THEN 'asked' END WHERE id = $1", conv[state], state)
+		}
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv["stopped"], map[string]any{"priority": "high"})
+	list := func(c *client, query string) []string {
+		var got []string
+		for _, it := range items(c.expect(http.StatusOK, "GET", "/v1/conversations?limit=100&"+query, nil)) {
+			got = append(got, it["id"].(string))
+		}
+		slices.Sort(got)
+		return got
+	}
+	for query, want := range map[string][]string{
+		"ai_state=handling":                          {conv["handling"]},
+		"ai_state=handling,handed_over":              {conv["handling"], conv["handed_over"]},
+		"ai_state=handed_over&ai_state=stopped":      {conv["handed_over"], conv["stopped"]},
+		"ai_state=handed_over,stopped&priority=high": {conv["stopped"]},
+		"ai_state=handling&status=closed":            nil,
+		"ai_state=handling&inbox_id=" + ct.chatInbox: {conv["handling"]},
+		"ai_state=handling,stopped&sort=priority":    {conv["handling"], conv["stopped"]},
+	} {
+		slices.Sort(want)
+		if got := list(ct.owner, query); !slices.Equal(got, want) {
+			t.Errorf("%s: %v, want %v", query, got, want)
+		}
+	}
+	expectField(t, ct.owner.do("GET", "/v1/conversations?ai_state=busy", nil), http.StatusBadRequest, "validation_failed", "ai_state")
+	if got := list(newTeam(t, h).owner, "ai_state=handling,handed_over,stopped"); len(got) != 0 {
+		t.Errorf("another workspace lists %v", got)
+	}
+}
+
+func TestAIMeasuredCost(t *testing.T) {
+	t.Parallel()
+	h, ct, _ := newAITeam(t, newStepAI())
+	conv := ct.session(h, map[string]any{}).start("Refund?")
+	runs := func(n int, purpose, outcome, model string, micros int) {
+		h.exec(`INSERT INTO ai_runs (id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, mode, outcome, language,
+				passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens,
+				cache_write_tokens, output_tokens, cost_micros, ms, created_at)
+			SELECT gen_random_uuid(), $1, $2, gen_random_uuid(), $3, $4, false, 'automatic', $5, 'en', '{}', '{}', '{}', '{}', false, $6, 1, 0, 0, 0, 0,
+				$7::bigint + (i % 2) * 2, 0, now() FROM generate_series(1, $8::int) i`, ct.ws, conv, ct.chatInbox, purpose, outcome, model, micros, n)
+	}
+	measured := func(c *client) []any {
+		t.Helper()
+		got, ok := c.expect(http.StatusOK, "GET", ct.aiPath(""), nil).body["measured"].([]any)
+		if !ok {
+			t.Fatal("measured is absent")
+		}
+		return got
+	}
+	runs(49, "answer", "answer", "claude-haiku-5-5", 999)
+	runs(60, "answer", "hand_over", "claude-haiku-5-5", 9)
+	runs(60, "draft", "answer", "claude-haiku-5-5", 9)
+	if got := measured(ct.owner); len(got) != 0 {
+		t.Fatalf("49 answers: %v", got)
+	}
+	runs(1, "answer", "answer", "claude-haiku-5-5", 947)
+	runs(50, "answer", "answer", "claude-sonnet-5-6", 15_999)
+	got := measured(ct.owner)
+	if len(got) != 2 {
+		t.Fatalf("measured %v", got)
+	}
+	economy, stronger := got[0].(map[string]any), got[1].(map[string]any)
+	if economy["model"] != "claude-haiku-5-5" || economy["answers"] != float64(50) || math.Abs(economy["average_cost_usd"].(float64)-0.000999) > 1e-9 {
+		t.Errorf("economy %v", economy)
+	}
+	if stronger["model"] != "claude-sonnet-5-6" || stronger["answers"] != float64(50) || math.Abs(stronger["average_cost_usd"].(float64)-0.016) > 1e-9 {
+		t.Errorf("stronger %v", stronger)
+	}
+	ct.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+ct.chatInbox+"/members/"+ct.agentID, nil)
+	for name, c := range map[string]*client{"an agent": ct.agent, "an API key": ct.apiKey(h)} {
+		if got := c.expect(http.StatusOK, "GET", ct.aiPath(""), nil).body; got["measured"] != nil {
+			t.Errorf("%s reads %v", name, got["measured"])
 		}
 	}
 }

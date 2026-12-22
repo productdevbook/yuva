@@ -85,7 +85,10 @@ func (s *Server) aiBody(ctx context.Context, p principal) (oas.Ai, error) {
 			if err != nil {
 				return out, err
 			}
-			model := oas.AiModel{Choice: oas.AiModelChoice(choice), Id: m.ID}
+			model := oas.AiModel{
+				Choice: oas.AiModelChoice(choice), Id: m.ID,
+				PassedLanguages: append([]oas.LanguageTag{}, m.PassedLanguages...), FailedLanguages: append([]oas.LanguageTag{}, m.FailedLanguages...),
+			}
 			if managing {
 				model.Prices = aiPrices(m.Prices)
 			}

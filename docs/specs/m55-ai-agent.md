@@ -899,11 +899,11 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 
 | Operation | Who | Result |
 |---|---|---|
-| `GET /v1/ai` **[Exists]** | read | `Ai`: connection without the key, model choices, state; key hint, prices, budget and `spending` (month, state, spent, the customers' daily limit, what they spent today, rest until) for owners and admins in the panel only |
+| `GET /v1/ai` **[Exists]** | read | `Ai`: connection without the key, model choices with the languages each passed and failed the release test in, state; key hint, prices, budget and `spending` (month, state, spent, the customers' daily limit, what they spent today, rest until) for owners and admins in the panel only |
 | `PUT /v1/ai/connection` **[Exists]** `{provider, key, region?, provider_workspace_id?}` | panel | tests, then stores |
 | `POST /v1/ai/connection/test`, `DELETE /v1/ai/connection` **[Exists]** | panel | `200 Ai`, `204` |
 | `PATCH /v1/ai` **[Exists]** `{monthly_budget_usd}` | panel | `200 Ai` |
-| `GET`, `PATCH /v1/inboxes/{inboxId}/ai` **[Exists]** | read, manage | `AiInbox` with knowledge counts and channels; `name`, `model` and `use_help_center` by manage; all that customers get to see or that steers answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`, `ask_consent`, `other_languages`) panel only |
+| `GET`, `PATCH /v1/inboxes/{inboxId}/ai` **[Exists]** | read, manage | `AiInbox` with knowledge counts, channels and, for owners and admins in the panel, `measured`: for each model with 50 texts sent as an `answer` or more, their number and average cost (handovers, questions back and greetings do not count); `name`, `model` and `use_help_center` by manage; all that customers get to see or that steers answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`, `ask_consent`, `other_languages`) panel only |
 | `PUT /v1/channels/{channelId}/ai` **[Exists]** `{mode, closed_mode?}` | panel | `200` |
 | `GET`, `POST /v1/inboxes/{inboxId}/ai/documents` (JSON text **[Exists]**, multipart file **[New]**) | read, manage; for `customers` see 3.2 | page; `201 AiDocument` |
 | `GET`, `PATCH`, `DELETE /v1/ai/documents/{id}` **[Exists]**; `GET .../file`; `POST .../retry` **[New]** | read, manage; for `customers` see 3.2 | |
@@ -917,7 +917,8 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | `GET`, `POST /v1/inboxes/{inboxId}/ai/questions/run` **[Exists]** `{confirm_cost_usd}` | panel | expected cost, how many wait; `202`, answers all again |
 | `GET /v1/ai/report?from&to&timezone&inbox_id` | read | 11.5 |
 
-**[Change]** `GET /v1/conversations`: filters `ai_state` and `ai_reason`, also in saved views; `HelpArticle.ai_use`.
+**[Exists]** `GET /v1/conversations`: filter `ai_state`, a list, not in saved views yet (`400`), read through
+`conversations_ai_state_idx` (migration 00224). **[Change]** the filter `ai_reason`, both in saved views; `HelpArticle.ai_use`.
 **[Exists]** `Conversation.ai` `{state, reason?, since}`, `MessageAuthor.ai`, `Message.ai_draft`, `EventType`
 `ai_handed_over` and `ai_stopped` with `MessageEvent.ai_reason`.
 

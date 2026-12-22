@@ -22528,8 +22528,8 @@ export interface components {
          * @description Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
          *     name, each with its value as it would appear in the query string (lists
          *     comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-         *     or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-         *     are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+         *     or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+         *     and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
          *     deleted label, team, contact tag or conversation field drops out of every view's filters.
          */
         SavedViewFilters: {
@@ -35261,6 +35261,13 @@ export interface components {
              * @example claude-haiku-5-5
              */
             id: string;
+            /** @description Languages the agent may answer in by itself with this model, as it passed Yuva's test in them. */
+            passed_languages: components["schemas"]["LanguageTag"][];
+            /**
+             * @description Languages this model failed the test in: the agent writes a draft and hands over, whatever
+             *     `other_languages` says. A language in neither list was not tested and needs `other_languages`.
+             */
+            failed_languages: components["schemas"]["LanguageTag"][];
             prices?: components["schemas"]["AiModelPrices"];
         };
         /** @description List prices in US dollars for a million tokens. For owners and admins signed in to the panel. */
@@ -35321,6 +35328,28 @@ export interface components {
             knowledge: components["schemas"]["AiKnowledge"];
             /** @description What the agent does in each of the inbox's channels. */
             channels: components["schemas"]["AiChannel"][];
+            /**
+             * @description What answers the agent sent by itself in this inbox really cost, for each model that wrote at least
+             *     50 of them. For owners and admins signed in to the panel; absent for others.
+             */
+            measured?: components["schemas"]["AiMeasuredCost"][];
+        };
+        AiMeasuredCost: {
+            /**
+             * @description The provider's name of the model, as `AiModel.id`.
+             * @example claude-haiku-5-5
+             */
+            model: string;
+            /**
+             * Format: int64
+             * @description The answers the average is made of. Questions back, greetings and handovers do not count.
+             */
+            answers: number;
+            /**
+             * Format: double
+             * @description The average of one answer in US dollars, every call for it included.
+             */
+            average_cost_usd: number;
         };
         /**
          * @description What the agent has read. An article counts in one language, the center's default or the first it
@@ -36199,6 +36228,12 @@ export interface components {
          *     give a comma-separated list. Without it, every priority.
          */
         PriorityFilter: components["schemas"]["Priority"][];
+        /**
+         * @description Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
+         *     the parameter or give a comma-separated list. A conversation the agent never took part in since it was
+         *     last closed has none and never matches. Not a filter of saved views.
+         */
+        AiStateFilter: components["schemas"]["AiState"][];
         /**
          * @description Only conversations of these kinds, e.g. `feedback` for the feedback view. Repeat the
          *     parameter (`kind=feedback&kind=conversation`) or give a comma-separated list
@@ -41987,6 +42022,12 @@ export interface operations {
                  *     give a comma-separated list. Without it, every priority.
                  */
                 priority?: components["parameters"]["PriorityFilter"];
+                /**
+                 * @description Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
+                 *     the parameter or give a comma-separated list. A conversation the agent never took part in since it was
+                 *     last closed has none and never matches. Not a filter of saved views.
+                 */
+                ai_state?: components["parameters"]["AiStateFilter"];
                 /** @description A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team). */
                 assignee?: string;
                 /** @description Only conversations assigned to this team. */

@@ -692,3 +692,10 @@ SELECT EXISTS (
     WHERE r.workspace_id = @workspace_id AND r.conversation_id = @conversation_id AND r.purpose = 'answer' AND r.outcome = 'thanks' AND r.id <> @run_id
       AND (c.closed_at IS NULL OR r.created_at > c.closed_at)
 ) AS thanked;
+
+-- What an answer the agent sent by itself cost on average, for the models with enough of them.
+-- name: MeasureAiAnswers :many
+SELECT model::text AS model, count(*) AS answers, avg(cost_micros)::float8 AS average_micros FROM ai_runs
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND purpose = 'answer' AND outcome = 'answer' AND model IS NOT NULL
+GROUP BY model HAVING count(*) >= @least::bigint
+ORDER BY model;
