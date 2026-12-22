@@ -291,19 +291,26 @@ final class Accounts {
         } catch {
             result = .failure(error)
         }
-        guard changes[id] == change, let index = items.firstIndex(where: { $0.id == id }) else { return }
+        guard changes[id] == change, self.account(id) != nil else { return }
         switch result {
         case .success(let me):
-            guard let current = Account(server: account.server, memberID: account.memberID, me: me, at: dependencies.clock.now()) else {
-                return await leave(id)
-            }
-            items[index] = current
-            troubles[id] = nil
-            save()
+            guard show(me, of: id) else { return await leave(id) }
             outbox(id)?.start()
         case .failure(let error):
             await handle(error, of: id)
         }
+    }
+
+    /// Says whether the person is still a member.
+    @discardableResult
+    func show(_ me: Me, of id: Account.ID) -> Bool {
+        guard let index = items.firstIndex(where: { $0.id == id && $0.state != .signedOut }) else { return true }
+        let old = items[index]
+        guard let current = Account(server: old.server, memberID: old.memberID, me: me, at: dependencies.clock.now()) else { return false }
+        items[index] = current
+        troubles[id] = nil
+        save()
+        return true
     }
 
     nonisolated static func concernsTheSignIn(_ error: any Error) -> Bool {

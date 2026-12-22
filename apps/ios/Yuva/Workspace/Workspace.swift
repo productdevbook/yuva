@@ -61,6 +61,9 @@ final class Workspace {
         }
     }
 
+    /// What the server says about the person belongs to the list of workspaces too.
+    func show(_ me: Me) { accounts.show(me, of: account.id) }
+
     // MARK: Shared between the screens
 
     func loadDirectory() async {

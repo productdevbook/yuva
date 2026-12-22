@@ -94,11 +94,11 @@ actor FakeYuva: Transport {
             let token = Self.form(request)["token"]!
             grants.removeAll { $0.refresh == token || $0.used[token] != nil }
             return answer(request, 200, "")
-        case "/v1/me":
+        case "/v1/me" where answers["\(request.httpMethod!) /v1/me"] == nil:
             let answer = me(request)
             await gates["/v1/me"]?.pass()
             return answer
-        case "/v1/me/devices" where answers["POST /v1/me/devices"] == nil:
+        case "/v1/me/devices" where request.httpMethod == "POST" && answers["POST /v1/me/devices"] == nil:
             guard let grant = grants.first(where: { $0.access == access(of: request) }) else { return expired(request) }
             return answer(request, 201, #"{"id":"device-\#(grant.member)","platform":"ios"}"#)
         case let path:

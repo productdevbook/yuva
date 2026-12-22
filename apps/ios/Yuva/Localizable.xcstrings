@@ -355,6 +355,70 @@
         }
       }
     },
+    "1 Hour" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Stunde"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Saat"
+          }
+        }
+      }
+    },
+    "A conversation is assigned to me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mir wird eine Unterhaltung zugewiesen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir konuşma bana atandığında"
+          }
+        }
+      }
+    },
+    "A conversation is assigned to my team" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meinem Team wird eine Unterhaltung zugewiesen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir konuşma ekibime atandığında"
+          }
+        }
+      }
+    },
+    "A conversation is rated bad" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Unterhaltung wird schlecht bewertet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir konuşma kötü olarak değerlendirildiğinde"
+          }
+        }
+      }
+    },
     "A customer was not satisfied" : {
       "localizations" : {
         "de" : {
@@ -367,6 +431,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bir müşteri memnun kalmadı"
+          }
+        }
+      }
+    },
+    "A later message from the contact." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine spätere Nachricht des Kontakts."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kişiden gelen sonraki bir mesaj."
+          }
+        }
+      }
+    },
+    "A later message from the contact while nobody is assigned." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine spätere Nachricht des Kontakts, solange niemand zugewiesen ist."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kimse atanmamışken kişiden gelen sonraki bir mesaj."
+          }
+        }
+      }
+    },
+    "A mail filter notifies me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Mailfilter benachrichtigt mich"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir posta filtresi beni bilgilendiriyor"
+          }
+        }
+      }
+    },
+    "A message from the contact, or a reply or note from someone else." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Nachricht des Kontakts oder eine Antwort oder Notiz von jemand anderem."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kişiden gelen bir mesaj ya da başka birinin yanıtı veya notu."
+          }
+        }
+      }
+    },
+    "A reply could not be delivered" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Antwort konnte nicht zugestellt werden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir yanıt teslim edilemedi"
           }
         }
       }
@@ -403,6 +547,22 @@
         }
       }
     },
+    "A scheduled mail could not be sent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine geplante Mail konnte nicht gesendet werden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamanlanmış bir posta gönderilemedi"
+          }
+        }
+      }
+    },
     "A scheduled message was not sent" : {
       "localizations" : {
         "de" : {
@@ -415,6 +575,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zamanlanmış bir ileti gönderilmedi"
+          }
+        }
+      }
+    },
+    "A snoozed conversation comes back" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine zurückgestellte Unterhaltung kommt zurück"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ertelenen bir konuşma geri döner"
           }
         }
       }
@@ -479,6 +655,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etkinlik"
+          }
+        }
+      }
+    },
+    "Activity in a conversation I follow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivität in einer Unterhaltung, der ich folge"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takip ettiğim bir konuşmada hareket"
           }
         }
       }
@@ -563,6 +755,22 @@
         }
       }
     },
+    "Added" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzugefügt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eklendi"
+          }
+        }
+      }
+    },
     "Added %@" : {
       "localizations" : {
         "de" : {
@@ -575,6 +783,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eklendi: %@"
+          }
+        }
+      }
+    },
+    "Added to the end of your e-mailed replies, per inbox. Chat replies and notes carry none." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird je Posteingang ans Ende deiner per E-Mail gesendeten Antworten gesetzt. Chat-Antworten und Notizen tragen keine."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelen kutusu başına, e-postayla gönderilen yanıtlarınızın sonuna eklenir. Sohbet yanıtlarında ve notlarda bulunmaz."
           }
         }
       }
@@ -739,6 +963,38 @@
         }
       }
     },
+    "An SLA target is due soon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein SLA-Ziel ist bald fällig"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir SLA hedefinin süresi dolmak üzere"
+          }
+        }
+      }
+    },
+    "An SLA target was breached" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein SLA-Ziel wurde verletzt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir SLA hedefi aşıldı"
+          }
+        }
+      }
+    },
     "Another contact" : {
       "localizations" : {
         "de" : {
@@ -799,6 +1055,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uygulama Kabul Edilmiyor"
+          }
+        }
+      }
+    },
+    "Applies at once; earlier conversations stay as they are." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gilt sofort; frühere Unterhaltungen bleiben, wie sie sind."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hemen geçerli olur; önceki konuşmalar olduğu gibi kalır."
+          }
+        }
+      }
+    },
+    "As for All Inboxes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie für alle Posteingänge"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Gelen Kutularındaki Gibi"
+          }
+        }
+      }
+    },
+    "As for All Inboxes (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie für alle Posteingänge (%@)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Gelen Kutularındaki Gibi (%@)"
           }
         }
       }
@@ -963,6 +1267,38 @@
         }
       }
     },
+    "Away" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abwesend"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uzakta"
+          }
+        }
+      }
+    },
+    "Away until %@, then automatic again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abwesend bis %@, danach wieder automatisch."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tarihine kadar uzakta, sonra yeniden otomatik."
+          }
+        }
+      }
+    },
     "Back from snooze" : {
       "localizations" : {
         "de" : {
@@ -975,6 +1311,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ertelemeden döndü"
+          }
+        }
+      }
+    },
+    "Back to Defaults" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf Standard zurücksetzen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsayılanlara Dön"
           }
         }
       }
@@ -1007,6 +1359,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bot"
+          }
+        }
+      }
+    },
+    "By Inbox" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach Posteingang"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelen Kutusuna Göre"
+          }
+        }
+      }
+    },
+    "Cache" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önbellek"
           }
         }
       }
@@ -1055,6 +1439,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hazır Yanıt"
+          }
+        }
+      }
+    },
+    "Changed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geändert"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Değiştirildi"
           }
         }
       }
@@ -1155,6 +1555,38 @@
         }
       }
     },
+    "Choose Photo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto auswählen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoğraf Seç"
+          }
+        }
+      }
+    },
+    "Clear Cache" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache leeren"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önbelleği Temizle"
+          }
+        }
+      }
+    },
     "Close" : {
       "localizations" : {
         "de" : {
@@ -1251,6 +1683,22 @@
         }
       }
     },
+    "Conversations and attachments kept on this device. Replies, notes and drafts that were not sent stay." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Gerät gespeicherte Unterhaltungen und Anhänge. Nicht gesendete Antworten, Notizen und Entwürfe bleiben."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu aygıtta saklanan konuşmalar ve ekler. Gönderilmemiş yanıtlar, notlar ve taslaklar kalır."
+          }
+        }
+      }
+    },
     "Customer" : {
       "localizations" : {
         "de" : {
@@ -1263,6 +1711,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Müşteri"
+          }
+        }
+      }
+    },
+    "Days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tage"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günler"
+          }
+        }
+      }
+    },
+    "Default" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsayılan"
           }
         }
       }
@@ -1283,6 +1763,22 @@
         }
       }
     },
+    "Delete Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto löschen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesabı Sil"
+          }
+        }
+      }
+    },
     "Details" : {
       "localizations" : {
         "de" : {
@@ -1295,6 +1791,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ayrıntılar"
+          }
+        }
+      }
+    },
+    "Devices and Apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geräte und Apps"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aygıtlar ve Uygulamalar"
           }
         }
       }
@@ -1411,6 +1923,38 @@
         }
       }
     },
+    "Email Delay" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-Mail-Verzögerung"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-posta Gecikmesi"
+          }
+        }
+      }
+    },
+    "Email Only" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur E-Mail"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca E-posta"
+          }
+        }
+      }
+    },
     "Enter an address such as support.example.com." : {
       "localizations" : {
         "de" : {
@@ -1423,6 +1967,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "support.example.com gibi bir adres girin."
+          }
+        }
+      }
+    },
+    "Every Day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeden Tag"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her Gün"
           }
         }
       }
@@ -1475,6 +2035,150 @@
         }
       }
     },
+    "Follow Conversations Automatically" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterhaltungen automatisch folgen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşmaları Otomatik Takip Et"
+          }
+        }
+      }
+    },
+    "For 1 Day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für 1 Tag"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Gün Boyunca"
+          }
+        }
+      }
+    },
+    "For 1 Hour" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für 1 Stunde"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Saat Boyunca"
+          }
+        }
+      }
+    },
+    "For 7 Days" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für 7 Tage"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 Gün Boyunca"
+          }
+        }
+      }
+    },
+    "For 8 Hours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für 8 Stunden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8 Saat Boyunca"
+          }
+        }
+      }
+    },
+    "For conversations assigned to me, or to my team when nobody is assigned." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für mir zugewiesene Unterhaltungen oder für mein Team, wenn niemand zugewiesen ist."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bana atanan konuşmalar için; kimse atanmadıysa ekibime."
+          }
+        }
+      }
+    },
+    "For conversations assigned to me, or where I replied last and nobody is assigned." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für mir zugewiesene Unterhaltungen oder solche, in denen ich zuletzt geantwortet habe und niemand zugewiesen ist."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bana atanan konuşmalar ya da kimse atanmamışken son yanıtı benim yazdığım konuşmalar için."
+          }
+        }
+      }
+    },
+    "For forwards I sent, and for conversations assigned to me." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Weiterleitungen, die ich gesendet habe, und mir zugewiesene Unterhaltungen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gönderdiğim iletiler ve bana atanan konuşmalar için."
+          }
+        }
+      }
+    },
+    "For the panel, notifications and e-mails, in all your workspaces and on all your devices. This app uses the language of your device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für das Panel, Mitteilungen und E-Mails, in allen deinen Arbeitsbereichen und auf allen deinen Geräten. Diese App verwendet die Sprache deines Geräts."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panel, bildirimler ve e-postalar için; tüm çalışma alanlarınızda ve tüm aygıtlarınızda geçerlidir. Bu uygulama aygıtınızın dilini kullanır."
+          }
+        }
+      }
+    },
     "For You" : {
       "localizations" : {
         "de" : {
@@ -1503,6 +2207,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eski üye"
+          }
+        }
+      }
+    },
+    "From" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başlangıç"
           }
         }
       }
@@ -1603,6 +2323,38 @@
         }
       }
     },
+    "How Long?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie lange?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne Kadar Süre?"
+          }
+        }
+      }
+    },
+    "In working hours, with the panel open, you show as online in live chats. While away you never show as online." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Arbeitszeiten erscheinst du bei geöffnetem Panel in Live-Chats als online. Solange du abwesend bist, erscheinst du nie als online."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışma saatlerinde, panel açıkken canlı sohbetlerde çevrimiçi görünürsünüz. Uzaktayken asla çevrimiçi görünmezsiniz."
+          }
+        }
+      }
+    },
     "Inbox" : {
       "localizations" : {
         "de" : {
@@ -1667,6 +2419,38 @@
         }
       }
     },
+    "It goes out only if the conversation is still unread by then. Missed reply times, scheduled mail and mail filters do not wait." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird nur gesendet, wenn die Unterhaltung bis dahin ungelesen ist. Verpasste Antwortzeiten, geplante Mails und Mailfilter warten nicht."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca konuşma o zamana kadar hâlâ okunmamışsa gönderilir. Kaçırılan yanıt süreleri, zamanlanmış e-postalar ve posta filtreleri beklemez."
+          }
+        }
+      }
+    },
+    "It is added again when you open Yuva the next time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wird wieder hinzugefügt, wenn du Yuva das nächste Mal öffnest."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yuva’yı bir sonraki açışınızda yeniden eklenir."
+          }
+        }
+      }
+    },
     "it needs a person to decide or act" : {
       "localizations" : {
         "de" : {
@@ -1695,6 +2479,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "yanıt sınırına ulaştı"
+          }
+        }
+      }
+    },
+    "It stops getting notifications until the app is opened again. To stop it for good, sign the app out." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es erhält keine Mitteilungen mehr, bis die App wieder geöffnet wird. Um sie dauerhaft zu stoppen, melde die App ab."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama yeniden açılana kadar bildirim almaz. Tamamen durdurmak için uygulamanın oturumunu kapatın."
           }
         }
       }
@@ -1807,6 +2607,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Etiketler…"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dil"
+          }
+        }
+      }
+    },
+    "Last Delivered" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt zugestellt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son Teslim"
+          }
+        }
+      }
+    },
+    "Last Push Failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Push fehlgeschlagen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son Bildirim Gönderilemedi"
+          }
+        }
+      }
+    },
+    "Last push failed: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzter Push fehlgeschlagen: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son bildirim gönderilemedi: %@"
+          }
+        }
+      }
+    },
+    "Last used %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt verwendet %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son kullanım: %@"
           }
         }
       }
@@ -1935,6 +2815,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Okunmadı İşaretle"
+          }
+        }
+      }
+    },
+    "Markdown. %@ and %@ are replaced with your name and title." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown. %1$@ und %2$@ werden durch deinen Namen und deine Position ersetzt."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Markdown. %1$@ ve %2$@, adınız ve unvanınızla değiştirilir."
           }
         }
       }
@@ -2163,6 +3059,22 @@
         }
       }
     },
+    "Never used" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie verwendet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiç kullanılmadı"
+          }
+        }
+      }
+    },
     "New" : {
       "localizations" : {
         "de" : {
@@ -2179,6 +3091,38 @@
         }
       }
     },
+    "New conversation in a live inbox" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Unterhaltung in einem Live-Posteingang"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canlı bir gelen kutusunda yeni konuşma"
+          }
+        }
+      }
+    },
+    "New conversation in an async inbox" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Unterhaltung in einem asynchronen Posteingang"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşzamansız bir gelen kutusunda yeni konuşma"
+          }
+        }
+      }
+    },
     "New in a conversation you follow" : {
       "localizations" : {
         "de" : {
@@ -2191,6 +3135,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Takip ettiğiniz konuşmada yenilik"
+          }
+        }
+      }
+    },
+    "New message in a conversation assigned to me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Nachricht in einer mir zugewiesenen Unterhaltung"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bana atanmış bir konuşmada yeni mesaj"
+          }
+        }
+      }
+    },
+    "New message in an unassigned conversation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Nachricht in einer nicht zugewiesenen Unterhaltung"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atanmamış bir konuşmada yeni mesaj"
           }
         }
       }
@@ -2275,6 +3251,38 @@
         }
       }
     },
+    "No Devices" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Geräte"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aygıt Yok"
+          }
+        }
+      }
+    },
+    "No Inboxes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Posteingänge"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelen Kutusu Yok"
+          }
+        }
+      }
+    },
     "No Labels" : {
       "localizations" : {
         "de" : {
@@ -2307,6 +3315,22 @@
         }
       }
     },
+    "No new conversations are assigned to you; you are notified only about your own." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dir werden keine neuen Unterhaltungen zugewiesen; du wirst nur über deine eigenen benachrichtigt."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size yeni konuşma atanmaz; yalnızca kendi konuşmalarınızla ilgili bildirim alırsınız."
+          }
+        }
+      }
+    },
     "No Open Conversations" : {
       "localizations" : {
         "de" : {
@@ -2319,6 +3343,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Açık Konuşma Yok"
+          }
+        }
+      }
+    },
+    "No push notifications from %@ to %@, in every workspace; e-mails wait until the quiet hours end. Times are in %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Push-Benachrichtigungen von %1$@ bis %2$@, in jedem Arbeitsbereich; E-Mails warten, bis die Ruhezeiten enden. Zeitzone: %3$@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm çalışma alanlarında %1$@ ile %2$@ arasında anlık bildirim gönderilmez; e-postalar sessiz saatler bitene kadar bekler. Saat dilimi: %3$@."
+          }
+        }
+      }
+    },
+    "No Signature" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Signatur"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İmza Yok"
           }
         }
       }
@@ -2383,6 +3439,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hiç Kimse"
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yok"
           }
         }
       }
@@ -2495,6 +3567,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gönderilmedi. Konuşmaya bakın, sonra yeniden gönderin."
+          }
+        }
+      }
+    },
+    "Not Set" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht festgelegt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlanmadı"
           }
         }
       }
@@ -2639,6 +3727,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sizden söz eden notlar burada görünür."
+          }
+        }
+      }
+    },
+    "Nothing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiçbiri"
           }
         }
       }
@@ -2899,6 +4003,54 @@
         }
       }
     },
+    "Pause Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen pausieren"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirimleri Duraklat"
+          }
+        }
+      }
+    },
+    "Paused" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duraklatıldı"
+          }
+        }
+      }
+    },
+    "Paused until %@. Your activity still fills; nothing is pushed or e-mailed until then." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert bis %@. Deine Aktivität füllt sich weiter; bis dahin wird nichts gepusht oder per E-Mail gesendet."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tarihine kadar duraklatıldı. Etkinliğiniz dolmaya devam eder; o zamana kadar anlık bildirim ya da e-posta gönderilmez."
+          }
+        }
+      }
+    },
     "Pending" : {
       "localizations" : {
         "de" : {
@@ -2947,6 +4099,70 @@
         }
       }
     },
+    "Profile" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil"
+          }
+        }
+      }
+    },
+    "Push and Email" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push und E-Mail"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anlık ve E-posta"
+          }
+        }
+      }
+    },
+    "Push Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Push-Benachrichtigungen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anlık Bildirimler"
+          }
+        }
+      }
+    },
+    "Push Only" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Push"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca Anlık"
+          }
+        }
+      }
+    },
     "push_fallback" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2966,6 +4182,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yuva'da yeni etkinlik var"
+          }
+        }
+      }
+    },
+    "Quiet Hours" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruhezeiten"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessiz Saatler"
           }
         }
       }
@@ -3018,6 +4250,22 @@
         }
       }
     },
+    "Remove" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaldır"
+          }
+        }
+      }
+    },
     "Remove %@" : {
       "localizations" : {
         "de" : {
@@ -3030,6 +4278,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ dosyasını kaldır"
+          }
+        }
+      }
+    },
+    "Remove %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ entfernen?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kaldırılsın mı?"
+          }
+        }
+      }
+    },
+    "Remove Device" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerät entfernen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aygıtı Kaldır"
           }
         }
       }
@@ -3050,6 +4330,22 @@
         }
       }
     },
+    "Remove Photo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto entfernen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoğrafı Kaldır"
+          }
+        }
+      }
+    },
     "Remove Star" : {
       "localizations" : {
         "de" : {
@@ -3062,6 +4358,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yıldızı Kaldır"
+          }
+        }
+      }
+    },
+    "Removed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaldırıldı"
           }
         }
       }
@@ -3206,6 +4518,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Şu duyuruya yanıt: %@"
+          }
+        }
+      }
+    },
+    "Resume Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt fortsetzen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi Sürdür"
           }
         }
       }
@@ -3450,6 +4778,22 @@
         }
       }
     },
+    "Send Test Notification" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testmitteilung senden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deneme Bildirimi Gönder"
+          }
+        }
+      }
+    },
     "Sending…" : {
       "localizations" : {
         "de" : {
@@ -3526,6 +4870,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beklemede Yap"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarlar"
           }
         }
       }
@@ -3674,6 +5034,22 @@
         }
       }
     },
+    "Sign Out Other Apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Apps abmelden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diğer Uygulamalardan Çıkış Yap"
+          }
+        }
+      }
+    },
     "Signature" : {
       "localizations" : {
         "de" : {
@@ -3690,18 +5066,18 @@
         }
       }
     },
-    "Signed In As" : {
+    "Signed in %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Angemeldet als"
+            "value" : "Angemeldet %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giriş Yapan"
+            "value" : "%@ tarihinde oturum açıldı"
           }
         }
       }
@@ -3718,6 +5094,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Çıkış Yapıldı"
+          }
+        }
+      }
+    },
+    "Signed-In Apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angemeldete Apps"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum Açılmış Uygulamalar"
           }
         }
       }
@@ -3834,6 +5226,38 @@
         }
       }
     },
+    "Someone answers a forward" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jemand antwortet auf eine Weiterleitung"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biri bir iletiyi yanıtladı"
+          }
+        }
+      }
+    },
+    "Someone mentions me in a note" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mich erwähnt jemand in einer Notiz"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biri beni bir notta andığında"
+          }
+        }
+      }
+    },
     "Something happened" : {
       "localizations" : {
         "de" : {
@@ -3930,6 +5354,22 @@
         }
       }
     },
+    "Stops push notifications and notification e-mails for a while, in every workspace. Your activity still fills." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppt Push- und Benachrichtigungs-E-Mails für eine Weile, in jedem Arbeitsbereich. Deine Aktivität füllt sich weiter."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anlık bildirimleri ve bildirim e-postalarını tüm çalışma alanlarında bir süreliğine durdurur. Etkinliğiniz dolmaya devam eder."
+          }
+        }
+      }
+    },
     "Take Over" : {
       "localizations" : {
         "de" : {
@@ -3974,6 +5414,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ekipler"
+          }
+        }
+      }
+    },
+    "Test sent. It should arrive in a few seconds." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test gesendet. Er sollte in wenigen Sekunden ankommen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deneme gönderildi. Birkaç saniye içinde gelmesi gerekir."
           }
         }
       }
@@ -4026,6 +5482,22 @@
         }
       }
     },
+    "The apps signed in as you, in all your workspaces. This app can sign out only itself; you sign out the others in the panel." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Apps, die in allen deinen Arbeitsbereichen als du angemeldet sind. Diese App kann nur sich selbst abmelden; die anderen meldest du im Panel ab."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm çalışma alanlarınızda sizin adınıza oturum açmış uygulamalar. Bu uygulama yalnızca kendi oturumunu kapatabilir; diğerlerini panelde kapatırsınız."
+          }
+        }
+      }
+    },
     "the budget is used up" : {
       "localizations" : {
         "de" : {
@@ -4054,6 +5526,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "müşteri bir kişiyle görüşmek istedi"
+          }
+        }
+      }
+    },
+    "The first message of a conversation in an inbox that shows a reply time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die erste Nachricht einer Unterhaltung in einem Posteingang, der eine Antwortzeit anzeigt."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıt süresi gösteren bir gelen kutusunda bir konuşmanın ilk mesajı."
+          }
+        }
+      }
+    },
+    "The first message of a conversation in an inbox that shows who is available." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die erste Nachricht einer Unterhaltung in einem Posteingang, der anzeigt, wer verfügbar ist."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kimin müsait olduğunu gösteren bir gelen kutusunda bir konuşmanın ilk mesajı."
           }
         }
       }
@@ -4154,6 +5658,22 @@
         }
       }
     },
+    "This App" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese App"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Uygulama"
+          }
+        }
+      }
+    },
     "This conversation" : {
       "localizations" : {
         "de" : {
@@ -4182,6 +5702,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bu Konuşma Artık Yok"
+          }
+        }
+      }
+    },
+    "This Device" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Aygıt"
           }
         }
       }
@@ -4218,6 +5754,22 @@
         }
       }
     },
+    "This photo cannot be read. Choose another one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Foto kann nicht gelesen werden. Wähle ein anderes."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu fotoğraf okunamıyor. Başka bir fotoğraf seçin."
+          }
+        }
+      }
+    },
     "This server does not accept the Yuva app. Ask its administrator to update Yuva or to turn member apps on." : {
       "localizations" : {
         "de" : {
@@ -4234,6 +5786,22 @@
         }
       }
     },
+    "This server does not send push notifications to phones." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Server sendet keine Push-Benachrichtigungen an Telefone."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sunucu telefonlara anlık bildirim göndermiyor."
+          }
+        }
+      }
+    },
     "Time" : {
       "localizations" : {
         "de" : {
@@ -4246,6 +5814,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zaman"
+          }
+        }
+      }
+    },
+    "Time Zone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitzone"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat Dilimi"
+          }
+        }
+      }
+    },
+    "To" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitiş"
           }
         }
       }
@@ -4458,6 +6058,22 @@
         }
       }
     },
+    "Unknown Device" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekanntes Gerät"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilinmeyen Aygıt"
+          }
+        }
+      }
+    },
     "Unread" : {
       "localizations" : {
         "de" : {
@@ -4502,6 +6118,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ tarihine kadar"
+          }
+        }
+      }
+    },
+    "Until I Change It" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis ich es ändere"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ben Değiştirene Kadar"
           }
         }
       }
@@ -4566,6 +6198,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ adresini kullanın."
+          }
+        }
+      }
+    },
+    "Use the Inbox’s Default" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard des Posteingangs verwenden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelen Kutusunun Varsayılanını Kullan"
+          }
+        }
+      }
+    },
+    "Use the Settings of All Inboxes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen aller Posteingänge verwenden"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm Gelen Kutularının Ayarlarını Kullan"
           }
         }
       }
@@ -4646,6 +6310,198 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sizi ilgilendirenler burada görünür."
+          }
+        }
+      }
+    },
+    "When a filter of a mail inbox names you for a mail that arrived." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn ein Filter eines Mail-Posteingangs dich für eine eingegangene Mail nennt."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir posta gelen kutusunun filtresi, gelen bir posta için sizi seçtiğinde."
+          }
+        }
+      }
+    },
+    "When a message I sent fails or bounces, or one in a conversation I am responsible for." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn eine Nachricht, die ich gesendet habe, fehlschlägt oder zurückkommt, oder eine in einer Unterhaltung, für die ich zuständig bin."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gönderdiğim ya da sorumlu olduğum bir konuşmadaki bir mesaj başarısız olduğunda veya geri döndüğünde."
+          }
+        }
+      }
+    },
+    "When a message you scheduled stays a draft because it was refused." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn eine geplante Nachricht abgelehnt wurde und als Entwurf bleibt."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamanladığınız bir ileti reddedildiği için taslak olarak kaldığında."
+          }
+        }
+      }
+    },
+    "When a teammate adds you to a note with @." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn ein Teammitglied dich mit @ zu einer Notiz hinzufügt."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir ekip arkadaşı sizi @ ile bir nota eklediğinde."
+          }
+        }
+      }
+    },
+    "When I Reply or Write a Note" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn ich antworte oder eine Notiz schreibe"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıt Verdiğimde ya da Not Yazdığımda"
+          }
+        }
+      }
+    },
+    "When it is given to a team I am in and nobody is assigned." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn sie an ein Team geht, in dem ich bin, und niemand zugewiesen ist."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konuşma içinde olduğum bir ekibe verildiğinde ve kimse atanmamışken."
+          }
+        }
+      }
+    },
+    "When someone else assigns it to you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn jemand anderes sie dir zuweist."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başka biri onu size atadığında."
+          }
+        }
+      }
+    },
+    "When Someone Mentions Me in a Note" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn mich jemand in einer Notiz erwähnt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biri Beni Bir Notta Andığında"
+          }
+        }
+      }
+    },
+    "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn die Zurückstellung einer mir zugewiesenen Unterhaltung endet oder einer, die ich zurückgestellt habe und der niemand zugewiesen ist."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bana atanmış bir konuşmanın ya da kimseye atanmamışken benim ertelediğim bir konuşmanın ertelemesi bittiğinde."
+          }
+        }
+      }
+    },
+    "When to Notify You" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wann du benachrichtigt wirst"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne Zaman Bildirim Alırsınız"
+          }
+        }
+      }
+    },
+    "While your status is Away, only what is yours reaches you: conversations assigned to you, assignments and mentions." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solange dein Status „Abwesend“ ist, erreicht dich nur, was dir gehört: dir zugewiesene Unterhaltungen, Zuweisungen und Erwähnungen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durumunuz Uzakta iken yalnızca size ait olanlar ulaşır: size atanan konuşmalar, atamalar ve bahsetmeler."
+          }
+        }
+      }
+    },
+    "Workspace" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeitsbereich"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışma Alanı"
           }
         }
       }
@@ -4746,6 +6602,22 @@
         }
       }
     },
+    "You delete your account on your server’s page in the browser." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du löschst dein Konto im Browser auf der Seite deines Servers."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesabınızı tarayıcıda, sunucunuzun sayfasında silersiniz."
+          }
+        }
+      }
+    },
     "You were mentioned" : {
       "localizations" : {
         "de" : {
@@ -4794,6 +6666,22 @@
         }
       }
     },
+    "Your Own" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kendi İmzanız"
+          }
+        }
+      }
+    },
     "Your Own Server" : {
       "localizations" : {
         "de" : {
@@ -4810,6 +6698,38 @@
         }
       }
     },
+    "Your phone and computer stay silent in these hours; what you missed waits in the app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Telefon und dein Computer bleiben in diesen Stunden stumm; was du verpasst hast, wartet in der App."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu saatlerde telefonunuz ve bilgisayarınız sessiz kalır; kaçırdıklarınız uygulamada bekler."
+          }
+        }
+      }
+    },
+    "Your quiet hours follow this zone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Ruhezeiten folgen dieser Zone."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessiz saatleriniz bu saat dilimine göre işler."
+          }
+        }
+      }
+    },
     "Your reply was not delivered" : {
       "localizations" : {
         "de" : {
@@ -4822,6 +6742,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yanıtınız teslim edilmedi"
+          }
+        }
+      }
+    },
+    "Your sign-in codes and notification e-mails go to this address. It cannot be changed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Anmeldecodes und Benachrichtigungs-E-Mails gehen an diese Adresse. Sie lässt sich nicht ändern."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oturum açma kodlarınız ve bildirim e-postalarınız bu adrese gider. Değiştirilemez."
+          }
+        }
+      }
+    },
+    "Your Status" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Status"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durumunuz"
+          }
+        }
+      }
+    },
+    "Your team sees your name and photo in all your workspaces. Customers see your name only." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Team sieht deinen Namen und dein Foto in allen deinen Arbeitsbereichen. Kunden sehen nur deinen Namen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekibiniz adınızı ve fotoğrafınızı tüm çalışma alanlarınızda görür. Müşteriler yalnızca adınızı görür."
           }
         }
       }

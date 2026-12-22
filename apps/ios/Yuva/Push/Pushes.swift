@@ -14,7 +14,7 @@ final class Pushes {
         var patience = Duration.seconds(20)
     }
 
-    enum Registration { case registered, notOffered, failed }
+    enum Registration { case registered, notOffered, failed, removed }
 
     /// What a notification is about.
     struct Route: Hashable {
@@ -114,6 +114,9 @@ final class Pushes {
         }
         showBadge()
     }
+
+    /// The member removed this device. It is registered again when the app comes to the front.
+    func removed(_ id: Account.ID) { registrations[id] = .removed }
 
     private func registerAll() {
         isOutdated = true
