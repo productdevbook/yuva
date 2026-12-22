@@ -227,7 +227,9 @@ temizlemek için `null`). Ekibin konuşmanın gelen kutusuna yetkisi olmalıdır
 gelen kutusuna yetkisi varsa korur. Bir ekibi silmek ya da gelen kutusu yetkisini kaldırmak, ilgili
 konuşmalarda `team_id` değerini temizler; her biri için bir `conversation.updated` gönderilir.
 Konuşmada ekip varsa `team_id` bulunur; bu ayrı bir alandır ve `assignee=unassigned` ekip ne olursa olsun
-hâlâ "üye yok" demektir. Toplu güncelleme ve `POST /v1/conversations` ekip almaz.
+hâlâ "üye yok" demektir. `POST /v1/conversations/bulk` da `team_id` ve `priority` alır: ekibin gelen
+kutusuna yetkisi olmayan bir konuşma, `team_access` koduyla `failed` içinde listelenir.
+`POST /v1/conversations` ekip almaz.
 
 | Liste filtresi | Gösterir |
 |---|---|

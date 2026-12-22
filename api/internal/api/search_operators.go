@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"strconv"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -159,6 +160,39 @@ func parseSearchOperators(q string, loc *time.Location) (string, []searchOperato
 }
 
 func slicesClone(rs []rune) []rune { return append([]rune(nil), rs...) }
+
+// searchedNumber is the conversation number a q of only # and digits asks for; one too large to be a
+// number asks for 0, which no conversation has.
+func searchedNumber(q *string) (int64, bool) {
+	if q == nil {
+		return 0, false
+	}
+	digits, ok := strings.CutPrefix(*q, "#")
+	if !ok || digits == "" || strings.Trim(digits, "0123456789") != "" {
+		return 0, false
+	}
+	n, err := strconv.ParseInt(digits, 10, 64)
+	if err != nil {
+		return 0, true
+	}
+	return n, true
+}
+
+// findNumbers keeps the one conversation that every number names, itself or through a merge.
+func findNumbers(ctx context.Context, q *store.Queries, arg *store.ListConversationsParams, numbers []int64) error {
+	for _, n := range numbers {
+		id, err := q.FindConversationByNumber(ctx, store.FindConversationByNumberParams{WorkspaceID: arg.WorkspaceID, Number: n})
+		if err != nil && !store.IsNotFound(err) {
+			return err
+		}
+		if err != nil || arg.ConversationID != nil && *arg.ConversationID != id {
+			arg.OpImpossible = true
+			return nil
+		}
+		arg.ConversationID = &id
+	}
+	return nil
+}
 
 func likeContains(v string) string {
 	r := strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`)

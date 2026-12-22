@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"log/slog"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -474,6 +475,16 @@ func (s *Server) importMigrationMessage(ctx context.Context, m store.Migration, 
 			}
 			if blocked {
 				return done(migrate.StateSkipped, migrate.ReasonBlocked, nil)
+			}
+			if authorContact != nil && *authorContact != contact {
+				// The conversation locks its contact and the message below its author; two imports take them in one order.
+				pair := []uuid.UUID{contact, *authorContact}
+				slices.SortFunc(pair, uuid.UUID.Compare)
+				for _, id := range pair {
+					if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: id}); err != nil {
+						return err
+					}
+				}
 			}
 			status := plan.Status
 			if status == "" {

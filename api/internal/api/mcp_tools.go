@@ -125,6 +125,8 @@ func defineTool[In, Out any](name, title, description string, ann mcp.ToolAnnota
 
 var conversationStatuses = []any{"open", "pending", "snoozed", "closed"}
 
+var conversationPriorities = []any{"low", "normal", "high", "urgent"}
+
 var slaStates = []any{"on_track", "due_soon", "breached", "met", "paused"}
 
 type mcpPage[T any] struct {
@@ -134,8 +136,10 @@ type mcpPage[T any] struct {
 
 type searchConversationsIn struct {
 	Query             string            `json:"query,omitempty" jsonschema:"full-text search over subject, messages, notes and contact; -word excludes. Operators, each also negated with a leading -: from:, to:, cc:, subject: (from:me and to:me are the caller), has:attachment, is:starred, in:inbox|starred|snoozed|sent|archive|trash|drafts|scheduled, after:YYYY-MM-DD, before:YYYY-MM-DD; address values need 3 or more characters and no space or comma; a quoted value is for subject:, e.g. subject:\"quarterly invoice\""`
+	Number            *int64            `json:"number,omitempty" jsonschema:"only the conversation with this number, the one people quote as #1234, or the conversation it was merged into"`
 	InboxID           *uuid.UUID        `json:"inbox_id,omitempty"`
 	Status            string            `json:"status,omitempty"`
+	Priority          string            `json:"priority,omitempty" jsonschema:"only conversations of this priority"`
 	Assignee          string            `json:"assignee,omitempty" jsonschema:"a member id, me or unassigned"`
 	TeamID            *uuid.UUID        `json:"team_id,omitempty" jsonschema:"only conversations assigned to this team, from list_teams"`
 	LabelID           *uuid.UUID        `json:"label_id,omitempty"`
@@ -144,7 +148,7 @@ type searchConversationsIn struct {
 	SLAState          string            `json:"sla_state,omitempty" jsonschema:"only conversations whose SLA is in this state"`
 	Origin            string            `json:"origin,omitempty" jsonschema:"outbound: only replies to mail the team sent (any broadcast, triggered e-mail or designed outreach); support: only the other conversations; both when empty"`
 	Automatic         *bool             `json:"automatic,omitempty" jsonschema:"true: only conversations opened by automatic mail in mail inboxes that nobody wrote in since; false: leave them out; both when absent"`
-	Sort              string            `json:"sort,omitempty" jsonschema:"last_activity (the default); sla_due: the earliest SLA due time first, breached ones leading; waiting: whoever waits longest for a reply (waiting_since) first, then the rest by last activity"`
+	Sort              string            `json:"sort,omitempty" jsonschema:"last_activity (the default); sla_due: the earliest SLA due time first, breached ones leading; waiting: whoever waits longest for a reply (waiting_since) first, then the rest by last activity; priority: urgent, high, normal, then low, each by last activity"`
 	SLABreachedAfter  *time.Time        `json:"sla_breached_after,omitempty" jsonschema:"only conversations that missed an SLA target at or after this time"`
 	SLABreachedBefore *time.Time        `json:"sla_breached_before,omitempty" jsonschema:"only conversations that missed an SLA target before this time"`
 	SLAPolicyID       *uuid.UUID        `json:"sla_policy_id,omitempty" jsonschema:"only conversations that missed a target of this SLA policy"`
@@ -557,6 +561,9 @@ type bulkIn struct {
 	SnoozeUntil     *time.Time  `json:"snooze_until,omitempty" jsonschema:"required with status snoozed"`
 	AssigneeID      *uuid.UUID  `json:"assignee_id,omitempty" jsonschema:"assign to this member"`
 	Unassign        bool        `json:"unassign,omitempty" jsonschema:"true removes the assignee"`
+	TeamID          *uuid.UUID  `json:"team_id,omitempty" jsonschema:"assign to this team from list_teams; a conversation whose inbox the team is not granted is refused"`
+	RemoveTeam      bool        `json:"remove_team,omitempty" jsonschema:"true removes the team"`
+	Priority        string      `json:"priority,omitempty"`
 	AddLabels       []uuid.UUID `json:"add_labels,omitempty"`
 	RemoveLabels    []uuid.UUID `json:"remove_labels,omitempty"`
 	InboxID         *uuid.UUID  `json:"inbox_id,omitempty" jsonschema:"move them to this inbox, as move_conversation does; goes alone, without other changes"`
@@ -683,11 +690,11 @@ func deliveryRefused(p principal) *apiError {
 var mcpTools = append([]mcpTool{
 	defineTool("search_conversations", "Search conversations",
 		"Lists conversations in the inboxes you can see, most recent activity first, with filters and full-text search. Maps to GET /v1/conversations.",
-		readOnly, map[string][]any{"status": conversationStatuses, "sla_state": slaStates, "sort": {"last_activity", "sla_due", "waiting"}, "origin": {"support", "outbound"}}, mcpTool{ops: []string{"ListConversations"}},
+		readOnly, map[string][]any{"status": conversationStatuses, "sla_state": slaStates, "priority": conversationPriorities, "sort": {"last_activity", "sla_due", "waiting", "priority"}, "origin": {"support", "outbound"}}, mcpTool{ops: []string{"ListConversations"}},
 		func(ctx context.Context, c *mcpCall, in searchConversationsIn) (mcpPage[mcpConversation], error) {
 			params := oas.ListConversationsParams{
-				InboxId: in.InboxID, ContactId: in.ContactID, LabelId: in.LabelID, Status: optList(optString[oas.ConversationStatus](in.Status)),
-				Assignee: optString[string](in.Assignee), TeamId: in.TeamID, Q: optString[string](in.Query), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
+				Number: in.Number, InboxId: in.InboxID, ContactId: in.ContactID, LabelId: in.LabelID, Status: optList(optString[oas.ConversationStatus](in.Status)),
+				Priority: optList(optString[oas.Priority](in.Priority)), Assignee: optString[string](in.Assignee), TeamId: in.TeamID, Q: optString[string](in.Query), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
 				SlaState: optList(optString[oas.SlaState](in.SLAState)), Sort: optString[oas.ListConversationsParamsSort](in.Sort),
 				Origin: optString[oas.ConversationOrigin](in.Origin), Automatic: in.Automatic, SlaBreachedAfter: in.SLABreachedAfter, SlaBreachedBefore: in.SLABreachedBefore, SlaPolicyId: in.SLAPolicyID,
 			}
@@ -993,11 +1000,12 @@ var mcpTools = append([]mcpTool{
 			return conversationOut(oas.Conversation(res.(oas.MoveConversation200JSONResponse))), nil
 		}),
 	defineTool("bulk_update", "Change several conversations",
-		"Applies one change to up to 100 conversations: status, assignee, labels to add and to remove, spam, or a move to another inbox. Each conversation is changed on its own; refused ones are listed in failed. spam applies to the sender, and each updated conversation's spam_spread says how many other conversations changed with it; sending the opposite spam undoes it. Maps to POST /v1/conversations/bulk.",
-		idempotent, map[string][]any{"status": conversationStatuses}, mcpTool{ops: []string{"BulkUpdateConversations"}, scopes: []oas.ApiKeyScope{oas.ConversationsWrite}},
+		"Applies one change to up to 100 conversations: status, priority, assignee, team, labels to add and to remove, spam, or a move to another inbox. Each conversation is changed on its own; refused ones are listed in failed. spam applies to the sender, and each updated conversation's spam_spread says how many other conversations changed with it; sending the opposite spam undoes it. Maps to POST /v1/conversations/bulk.",
+		idempotent, map[string][]any{"status": conversationStatuses, "priority": conversationPriorities}, mcpTool{ops: []string{"BulkUpdateConversations"}, scopes: []oas.ApiKeyScope{oas.ConversationsWrite}},
 		func(ctx context.Context, c *mcpCall, in bulkIn) (bulkOut, error) {
 			b := oas.ConversationBulkUpdate{
 				ConversationIds: in.ConversationIDs, Status: optString[oas.ConversationStatus](in.Status), SnoozeUntil: in.SnoozeUntil, InboxId: in.InboxID, Spam: in.Spam,
+				Priority: optString[oas.Priority](in.Priority),
 			}
 			switch {
 			case in.Unassign && in.AssigneeID != nil:
@@ -1006,6 +1014,14 @@ var mcpTools = append([]mcpTool{
 				b.AssigneeId = nullable.NewNullNullable[uuid.UUID]()
 			case in.AssigneeID != nil:
 				b.AssigneeId = nullable.NewNullableWithValue(*in.AssigneeID)
+			}
+			switch {
+			case in.TeamID != nil && in.RemoveTeam:
+				return bulkOut{}, errValidation("send team_id or remove_team, not both")
+			case in.TeamID != nil:
+				b.TeamId = nullable.NewNullableWithValue(*in.TeamID)
+			case in.RemoveTeam:
+				b.TeamId = nullable.NewNullNullable[uuid.UUID]()
 			}
 			if in.AddLabels != nil {
 				b.AddLabels = &in.AddLabels

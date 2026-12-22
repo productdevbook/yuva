@@ -977,10 +977,18 @@ func (s *Server) importDeskMessage(ctx context.Context, m store.Migration, team 
 		_ = json.Unmarshal(thread.Plan, &plan)
 		var conv store.Conversation
 		newConv := thread.ConversationID == nil
+		otherAuthor := !msg.Note && msg.Direction == string(oas.In) &&
+			(msg.Author.ID != requester.ID || (msg.Author.Email != "" && msg.Author.Email != requester.Email))
 		if newConv {
 			contact, err := s.deskContact(ctx, q, m, requester)
 			if err != nil {
 				return err
+			}
+			if otherAuthor {
+				// Before the conversation: its number stays locked, and a contact that someone else is creating must not be waited for then.
+				if _, err := s.deskContact(ctx, q, m, msg.Author); err != nil && !errors.Is(err, errDeskBlocked) {
+					return err
+				}
 			}
 			var channel *uuid.UUID
 			if requester.Email != "" {
@@ -1059,7 +1067,7 @@ func (s *Server) importDeskMessage(ctx context.Context, m store.Migration, team 
 			p := store.ImportMessageParams{ID: msgID, WorkspaceID: ws, ConversationID: conv.ID, Direction: &dir, Body: visible, Html: html, CreatedAt: at, ImportedAt: &now}
 			if dir == string(oas.In) {
 				contact := conv.ContactID
-				if msg.Author.ID != requester.ID || (msg.Author.Email != "" && msg.Author.Email != requester.Email) {
+				if otherAuthor {
 					id, err := s.deskContact(ctx, q, m, msg.Author)
 					if errors.Is(err, errDeskBlocked) {
 						return nil

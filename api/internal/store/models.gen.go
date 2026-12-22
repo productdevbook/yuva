@@ -992,6 +992,12 @@ type Conversation struct {
 	ClientInfoAt          *time.Time
 	SpamSender            bool
 	Automatic             bool
+	Number                int64
+}
+
+type ConversationCounter struct {
+	WorkspaceID uuid.UUID
+	LastNumber  int64
 }
 
 type ConversationLabel struct {
@@ -1032,6 +1038,7 @@ type ConversationRedirect struct {
 	ToID        uuid.UUID
 	EmailToken  *string
 	CreatedAt   time.Time
+	FromNumber  *int64
 }
 
 type ConversationSla struct {

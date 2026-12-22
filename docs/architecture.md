@@ -36,7 +36,7 @@ articles of a product next to the documentation on its own site (see "Help cente
 | Inbox | One product or brand. Branding, languages, business hours, mode (`live` or `async`), expected reply time, identity secret, webhooks. |
 | Channel | How messages reach an inbox: `email`, `chat` (web widget), `app` (mobile SDKs), `api` (server-to-server, e.g. a feedback form). An inbox has any number of channels. |
 | Contact | The person writing in. Known by an external user id from the host app (per inbox), one or more e-mail addresses (unique within the workspace), or an anonymous visitor id. Contacts belong to the workspace, not to an inbox; a contact lists the inboxes it has a conversation or external id in (cut to the inboxes the reader may see), and the contact list filters by inbox. |
-| Conversation | A thread between a contact and an inbox. Status `open`, `pending`, `snoozed`, `closed`; assignee; labels; priority; the channel it started on. |
+| Conversation | A thread between a contact and an inbox. A number, unique in its workspace, quoted as `#1234`. Status `open`, `pending`, `snoozed`, `closed`; assignee; labels; priority; the channel it started on. |
 | Message | One entry in a conversation: `message` (to or from the contact), `note` (members only) or `event` (assigned, closed, …). Has attachments and a per-channel delivery state. |
 
 Feedback is a conversation that starts on the `app` or `api` channel with a `feedback` kind and
@@ -132,7 +132,7 @@ is called change. Decisions:
   apps that want their own look build on `YuvaClient`.
 
 Members change up to 100 conversations in one request (`POST /v1/conversations/bulk`: status,
-assignee, labels to add and remove); each is checked against the caller's inbox access and
+priority, assignee, team, labels to add and remove); each is checked against the caller's inbox access and
 changed in its own transaction with the same events and webhooks as a single change, and the
 answer lists which changed and which were refused.
 
@@ -220,9 +220,9 @@ while it is on; a reopened conversation gets no new resolution target.
   the same transaction, one `conversation.updated` each, no timeline entry; wherever a team is set or
   kept the team row is locked `FOR SHARE` before the conversation, so a team deleted or revoked
   mid-change answers `422 team_access`. Team payloads list only the `inbox_ids` the receiver sees;
-  `team.updated` carries `removed_member_ids` and reaches removed members. Bulk update and conversation
-  create take no `team_id`; MCP `assign` takes `team_id` or `remove_team`. The assignment columns on
-  `teams` exist and #139 exposes them. `team.updated` is not audited.
+  `team.updated` carries `removed_member_ids` and reaches removed members. Conversation create takes no
+  `team_id`; bulk update does (#268); MCP `assign` and `bulk_update` take `team_id` or `remove_team`. The
+  assignment columns on `teams` exist and #139 exposes them. `team.updated` is not audited.
 
 **Automatic assignment (#139).**
 - **Settings.** `inboxes.assignment_mode` and `teams.assignment_mode` (`off | round_robin | least_open`), and `assignment_cap` (1–500, null for no cap).
@@ -440,13 +440,48 @@ while it is on; a reopened conversation gets no new resolution target.
   close without them. A "reply to linked" with close still sends and leaves a conversation open when
   its required field is missing.
 
+**Conversation numbers (M49, #267).** `conversations.number` (migration 00176) counts from 1 in each
+workspace in the order of creation and is never reused; `Conversation` and `ConversationSummary` carry it,
+so lists, the feed, realtime and webhooks do too. `/client/v1` and the widget do not: a sequential number
+tells a customer the team's volume. Customers learn it from a reply that uses `{{conversation.number}}`. It is
+not the product alias of #210.
+
+- A `BEFORE INSERT` trigger takes the next value of `conversation_counters`, so every creation path has one.
+  The counter row stays locked until the transaction ends, which serialises creation in a workspace. The
+  trigger therefore locks the contact and the inbox first, and a creating transaction makes or locks any other
+  contact it writes to (the recipients of a new mail, the author of an imported message) before the insert:
+  a row lock taken after it can deadlock with another creation.
+- The migration plans the numbers of existing conversations in `(created_at, id)` order under a short lock on
+  `conversations` that also creates the trigger, then writes them in batches of 1,000.
+- `GET /v1/conversations?number=1234`, a `q` that is exactly `#1234` and `number` of MCP
+  `search_conversations` find the conversation or, through `conversation_redirects.from_number`, the one it was
+  merged into. An unknown number, one the caller cannot see and one of another workspace are the same empty
+  list; the other filters still apply. Conversations merged before the migration have no number.
+
+**Priority in lists (M49, #263).** `priority` (repeated or comma separated) filters `GET /v1/conversations` and
+every number of `GET /v1/conversations/counts` but `trash`, which stays the number emptying the trash confirms.
+`sort=priority` lists `urgent`, `high`, `normal`, `low`, each by last activity, then id, all descending. Saved
+views and their counts take both through the list's parser, and MCP `search_conversations` takes one `priority` and the sort.
+
+- The rank is the place in `{low,normal,high,urgent}`, computed, not stored. `conversations_priority_idx` (migration
+  00177) holds it with the activity and id, all descending, so a page and its cursor are one index range. The
+  list is planned for its own parameters, as for `sort=waiting`: a generic plan cannot use the index.
+- Its cursor carries the rank and has its own kind, so a cursor of another order is `400 validation_failed`.
+  `scheduled=mine` has an order of its own and refuses `sort=priority`, as it refuses `sla_due`.
+
+**Priority and team in bulk (M49, #268).** `ConversationBulkUpdate` takes `priority` and `team_id` (`null` removes the
+team), and each id goes through the single change, so events, SLA policies and rules follow as for `PATCH`. An
+unknown priority or a team of another workspace is `400 validation_failed` for the whole request; a team without
+the conversation's inbox lists that id in `failed` with `422 team_access`. Neither combines with `inbox_id` or `trashed`.
+
 **Settings objects (M45 API, package K).** `Label.description`, `Inbox.description`, `Inbox.languages` and
 `Inbox.channel_counts` (email, chat, app, api; one grouped read). Canned replies, macros and custom
 fields take `inbox_ids`: empty means every inbox, the writer must see each one, lists take `inbox_id` for
 that inbox plus the unrestricted ones, and `required_on_close` of a field applies only in its inboxes. The
 scope is for display and for rules: a rule's canned-reply action outside the reply's inboxes fails the
 run. Deleting an inbox strips its id from the three arrays in the same transaction. Canned replies take
-`{{contact.name}}`, `{{contact.first_name}}`, `{{member.name}}`, `{{member.first_name}}` and `{{inbox.name}}`
+`{{contact.name}}`, `{{contact.first_name}}`, `{{member.name}}`, `{{member.first_name}}`, `{{inbox.name}}` and
+`{{conversation.number}}` (the bare digits)
 (`GET /v1/canned-replies/variables` lists them; an unknown `{{...}}` is `400` at save); the composer
 expands them on insert and a rule reply is expanded by the server, with the inbox name for the member and
 empty text for an empty value. `POST /v1/macros/{id}/preview` (`conversations:read`) answers the expanded
@@ -5391,7 +5426,7 @@ Feedback did in M18. Planned after 0.1.0; issues in `backlog.md`. Decisions:
 - **Search operators.** `q` of `GET /v1/conversations` (and MCP `search_conversations`) takes `from:`,
   `to:`, `cc:`, `subject:`, `has:attachment`, `is:starred`, `in:<folder>`, `before:` and `after:`
   (`key:value`, `key:"quoted"`, `-key:value`), parsed on the server by one function that leaves the
-  rest as the full-text query. A term with another key or a value that does not fit stays text. Every
+  rest as the full-text query. A `q` of only `#` and digits is a conversation number. A term with another key or a value that does not fit stays text. Every
   operator is one condition ANDed with the other parameters, a negated one its NOT; they look only at
   sent messages, never at drafts, and `from:me`, `to:me` and the member folders (`starred`, `sent`,
   `drafts`, `scheduled`) mean the calling member. Dates are midnight in the request's `timezone`.

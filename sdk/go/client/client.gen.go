@@ -9222,6 +9222,7 @@ func (e ListConversationsParamsScheduled) Valid() bool {
 // Defines values for ListConversationsParamsSort.
 const (
 	ListConversationsSortLastActivity ListConversationsParamsSort = "last_activity"
+	ListConversationsSortPriority     ListConversationsParamsSort = "priority"
 	ListConversationsSortSlaDue       ListConversationsParamsSort = "sla_due"
 	ListConversationsSortWaiting      ListConversationsParamsSort = "waiting"
 )
@@ -9230,6 +9231,8 @@ const (
 func (e ListConversationsParamsSort) Valid() bool {
 	switch e {
 	case ListConversationsSortLastActivity:
+		return true
+	case ListConversationsSortPriority:
 		return true
 	case ListConversationsSortSlaDue:
 		return true
@@ -16607,6 +16610,11 @@ type Conversation struct {
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
 
+	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
+	// creation, never changed and never reused; people quote it as `#1234`. It is not on
+	// `/client/v1`, where it would show the team's volume.
+	Number int64 `json:"number"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page     *SourcePage `json:"page,omitempty"`
 	Priority Priority    `json:"priority"`
@@ -16697,6 +16705,7 @@ type ConversationBulkUpdate struct {
 	// InboxId Moves the conversations to this inbox, each as `POST /v1/conversations/{conversationId}/move`
 	// does. Alone, without other changes.
 	InboxId      *uuid.UUID   `json:"inbox_id,omitempty"`
+	Priority     *Priority    `json:"priority,omitempty"`
 	RemoveLabels *[]uuid.UUID `json:"remove_labels,omitempty"`
 
 	// SnoozeUntil Required with status `snoozed`.
@@ -16705,6 +16714,10 @@ type ConversationBulkUpdate struct {
 	// Spam Flag (`true`) or unflag (`false`) as spam, as `PATCH` does.
 	Spam   *bool               `json:"spam,omitempty"`
 	Status *ConversationStatus `json:"status,omitempty"`
+
+	// TeamId A team of the workspace; `null` removes the team. A conversation whose inbox the team is
+	// not granted is listed in `failed` with `team_access`. The member assignee is not changed.
+	TeamId nullable.Nullable[uuid.UUID] `json:"team_id,omitempty"`
 
 	// Trashed `true` moves the conversations to the trash, `false` restores them. Alone, without
 	// other changes. Owners, admins and keys and tokens with `conversations:delete`.
@@ -16774,7 +16787,7 @@ type ConversationCounts struct {
 	Teams []CountByID `json:"teams"`
 
 	// Trash Conversations in the trash the caller sees (as `trashed=true` lists them), whatever
-	// `kind`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
+	// `kind`, `priority`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
 	// `confirm_count`. `0` for callers who see no trash.
 	Trash      int64 `json:"trash"`
 	Unassigned int64 `json:"unassigned"`
@@ -17063,6 +17076,11 @@ type ConversationListItem struct {
 	// MessageCount Messages to or from the contact: sent messages, not drafts, notes, events or
 	// forwards. A redacted message still counts; its line stays in the timeline.
 	MessageCount int64 `json:"message_count"`
+
+	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
+	// creation, never changed and never reused; people quote it as `#1234`. It is not on
+	// `/client/v1`, where it would show the team's volume.
+	Number int64 `json:"number"`
 
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page *SourcePage `json:"page,omitempty"`
@@ -17398,8 +17416,11 @@ type ConversationSummary struct {
 	Contact ConversationContact `json:"contact"`
 	Id      uuid.UUID           `json:"id"`
 	InboxId uuid.UUID           `json:"inbox_id"`
-	Status  ConversationStatus  `json:"status"`
-	Subject string              `json:"subject"`
+
+	// Number As `Conversation.number`.
+	Number  int64              `json:"number"`
+	Status  ConversationStatus `json:"status"`
+	Subject string             `json:"subject"`
 
 	// WaitingSince Only in `GET /v1/drafts`: since when the contact waits for a reply, as
 	// `ConversationListItem.waiting_since` counts it. Absent when nobody waits.
@@ -27419,6 +27440,11 @@ type StatusIncidentConversation struct {
 	// forwards. A redacted message still counts; its line stays in the timeline.
 	MessageCount int64 `json:"message_count"`
 
+	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
+	// creation, never changed and never reused; people quote it as `#1234`. It is not on
+	// `/client/v1`, where it would show the team's volume.
+	Number int64 `json:"number"`
+
 	// Page The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
 	Page *SourcePage `json:"page,omitempty"`
 
@@ -29904,6 +29930,9 @@ type OAuthRequestId = uuid.UUID
 // PasskeyId defines model for PasskeyId.
 type PasskeyId = uuid.UUID
 
+// PriorityFilter defines model for PriorityFilter.
+type PriorityFilter = []Priority
+
 // ProductInboxFilter defines model for ProductInboxFilter.
 type ProductInboxFilter = uuid.UUID
 
@@ -31595,6 +31624,11 @@ type ListConversationsParams struct {
 	// whose inboxes the caller can see answers `404`. A mail inbox's id stands for that inbox alone.
 	ProductInboxId *ProductInboxFilter `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
 
+	// Number Only the conversation with this number, or the one it was merged into. The list is empty
+	// when there is none or the caller cannot see it; every other filter still applies, so a
+	// conversation in spam or in the trash needs `spam=true` or `trashed=true`.
+	Number *int64 `form:"number,omitempty" json:"number,omitempty"`
+
 	// ContactId Only this contact's conversations. A contact of another workspace answers `404`.
 	ContactId *uuid.UUID `form:"contact_id,omitempty" json:"contact_id,omitempty"`
 
@@ -31602,6 +31636,10 @@ type ListConversationsParams struct {
 	// do. Repeat the parameter or give a comma-separated list. Without it every status is
 	// listed, snoozed included.
 	Status *[]ConversationStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Priority Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+	// give a comma-separated list. Without it, every priority.
+	Priority *PriorityFilter `form:"priority,omitempty" json:"priority,omitempty"`
 
 	// Assignee A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team).
 	Assignee *string `form:"assignee,omitempty" json:"assignee,omitempty"`
@@ -31688,14 +31726,15 @@ type ListConversationsParams struct {
 
 	// Scheduled `mine` lists only the conversations holding a message the calling member scheduled, the
 	// Scheduled folder, ordered by the earliest `scheduled_at` among them (not with
-	// `sort=sla_due`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
+	// `sort=sla_due` or `sort=priority`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
 	Scheduled *ListConversationsParamsScheduled `form:"scheduled,omitempty" json:"scheduled,omitempty"`
 
 	// Sort `last_activity` (the default): most recent activity first. `sla_due`: conversations
 	// with a running SLA target first, the earliest `sla.due_at` first (so breached ones
 	// lead), then the others by most recent activity. `waiting`: conversations whose contact
 	// waits for a reply first, the earliest `waiting_since` first, then the others by most
-	// recent activity. A cursor continues only the order it
+	// recent activity. `priority`: `urgent`, `high`, `normal`, then `low`, each by most recent
+	// activity. A cursor continues only the order it
 	// came from (`400 validation_failed` otherwise).
 	Sort *ListConversationsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
@@ -31773,6 +31812,10 @@ type GetConversationCountsParams struct {
 	// parameter (`kind=feedback&kind=conversation`) or give a comma-separated list
 	// (`kind=feedback,conversation`).
 	Kind *ConversationKinds `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// Priority Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+	// give a comma-separated list. Without it, every priority.
+	Priority *PriorityFilter `form:"priority,omitempty" json:"priority,omitempty"`
 
 	// Purpose Only conversations of inboxes with this `purpose`; without it, every inbox.
 	Purpose *InboxPurposeFilter `form:"purpose,omitempty" json:"purpose,omitempty"`
@@ -45401,7 +45444,7 @@ type ClientInterface interface {
 
 	// ListConversations List conversations
 	//
-	// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+	// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
 	// full-text search over the subject, the messages and notes, and the contact; a negated term
 	// (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 	// Conversations in the trash are listed only with `trashed=true`.
@@ -45421,6 +45464,9 @@ type ClientInterface interface {
 	// holding a space or comma, a date before year 1 or after year 9999) is searched as text, so `ratio:3:1`
 	// and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
 	// `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
+	//
+	// A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+	// `number` parameter does. `#` anywhere else is searched as text.
 	//
 	// Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
 	//
@@ -45475,16 +45521,18 @@ type ClientInterface interface {
 	// BulkUpdateConversationsWithBody Change several conversations at once
 	//
 	// Applies one change to up to 100 conversations: a status (with `snooze_until` for
-	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-	// conversation is changed in its own transaction, records the same `event` messages and
-	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+	// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+	// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+	// records the same `event` messages and emits the same events and webhooks as
+	// `PATCH /v1/conversations/{conversationId}`.
 	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
-	// `validation_failed`; one that would close without a required custom field with
-	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-	// member, a past `snooze_until`) is refused with `400` and changes nothing.
+	// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+	// one that would close without a required custom field with
+	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+	// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 	//
 	// `inbox_id` moves the conversations to that inbox, each as
 	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -45512,16 +45560,18 @@ type ClientInterface interface {
 	// BulkUpdateConversations Change several conversations at once
 	//
 	// Applies one change to up to 100 conversations: a status (with `snooze_until` for
-	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-	// conversation is changed in its own transaction, records the same `event` messages and
-	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+	// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+	// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+	// records the same `event` messages and emits the same events and webhooks as
+	// `PATCH /v1/conversations/{conversationId}`.
 	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
-	// `validation_failed`; one that would close without a required custom field with
-	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-	// member, a past `snooze_until`) is refused with `400` and changes nothing.
+	// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+	// one that would close without a required custom field with
+	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+	// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 	//
 	// `inbox_id` moves the conversations to that inbox, each as
 	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -45557,7 +45607,7 @@ type ClientInterface interface {
 	// the panel's Conversations view sends `kind=conversation`, its Feedback section
 	// `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
 	// that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-	// the inboxes of that product.
+	// the inboxes of that product. `priority` counts only the conversations of those priorities.
 	//
 	// `pending` and `snoozed` count the conversations in those statuses, under the same filters,
 	// spam left out; every other count is of open conversations.
@@ -62093,7 +62143,7 @@ func (c *Client) ListContactVisits(ctx context.Context, contactId ContactId, par
 
 // ListConversations List conversations
 //
-// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
 // full-text search over the subject, the messages and notes, and the contact; a negated term
 // (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 // Conversations in the trash are listed only with `trashed=true`.
@@ -62113,6 +62163,9 @@ func (c *Client) ListContactVisits(ctx context.Context, contactId ContactId, par
 // holding a space or comma, a date before year 1 or after year 9999) is searched as text, so `ratio:3:1`
 // and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
 // `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
+//
+// A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+// `number` parameter does. `#` anywhere else is searched as text.
 //
 // Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
 //
@@ -62197,16 +62250,18 @@ func (c *Client) CreateConversation(ctx context.Context, params *CreateConversat
 // BulkUpdateConversationsWithBody Change several conversations at once
 //
 // Applies one change to up to 100 conversations: a status (with `snooze_until` for
-// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-// conversation is changed in its own transaction, records the same `event` messages and
-// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+// records the same `event` messages and emits the same events and webhooks as
+// `PATCH /v1/conversations/{conversationId}`.
 // `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 // `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
-// `validation_failed`; one that would close without a required custom field with
-// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-// member, a past `snooze_until`) is refused with `400` and changes nothing.
+// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+// one that would close without a required custom field with
+// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 //
 // `inbox_id` moves the conversations to that inbox, each as
 // `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -62244,16 +62299,18 @@ func (c *Client) BulkUpdateConversationsWithBody(ctx context.Context, params *Bu
 // BulkUpdateConversations Change several conversations at once
 //
 // Applies one change to up to 100 conversations: a status (with `snooze_until` for
-// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-// conversation is changed in its own transaction, records the same `event` messages and
-// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+// records the same `event` messages and emits the same events and webhooks as
+// `PATCH /v1/conversations/{conversationId}`.
 // `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 // `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
-// `validation_failed`; one that would close without a required custom field with
-// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-// member, a past `snooze_until`) is refused with `400` and changes nothing.
+// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+// one that would close without a required custom field with
+// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 //
 // `inbox_id` moves the conversations to that inbox, each as
 // `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -62299,7 +62356,7 @@ func (c *Client) BulkUpdateConversations(ctx context.Context, params *BulkUpdate
 // the panel's Conversations view sends `kind=conversation`, its Feedback section
 // `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
 // that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-// the inboxes of that product.
+// the inboxes of that product. `priority` counts only the conversations of those priorities.
 //
 // `pending` and `snoozed` count the conversations in those statuses, under the same filters,
 // spam left out; every other count is of open conversations.
@@ -90106,6 +90163,18 @@ func NewListConversationsRequest(server string, params *ListConversationsParams)
 
 		}
 
+		if params.Number != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "number", *params.Number, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.ContactId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "contact_id", *params.ContactId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
@@ -90121,6 +90190,18 @@ func NewListConversationsRequest(server string, params *ListConversationsParams)
 		if params.Status != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Priority != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "priority", *params.Priority, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -90682,6 +90763,18 @@ func NewGetConversationCountsRequest(server string, params *GetConversationCount
 		if params.Kind != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", *params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Priority != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "priority", *params.Priority, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -119747,7 +119840,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListConversationsWithResponse List conversations
 	//
-	// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+	// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
 	// full-text search over the subject, the messages and notes, and the contact; a negated term
 	// (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 	// Conversations in the trash are listed only with `trashed=true`.
@@ -119767,6 +119860,9 @@ type ClientWithResponsesInterface interface {
 	// holding a space or comma, a date before year 1 or after year 9999) is searched as text, so `ratio:3:1`
 	// and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
 	// `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
+	//
+	// A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+	// `number` parameter does. `#` anywhere else is searched as text.
 	//
 	// Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
 	//
@@ -119823,16 +119919,18 @@ type ClientWithResponsesInterface interface {
 	// BulkUpdateConversationsWithBodyWithResponse Change several conversations at once
 	//
 	// Applies one change to up to 100 conversations: a status (with `snooze_until` for
-	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-	// conversation is changed in its own transaction, records the same `event` messages and
-	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+	// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+	// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+	// records the same `event` messages and emits the same events and webhooks as
+	// `PATCH /v1/conversations/{conversationId}`.
 	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
-	// `validation_failed`; one that would close without a required custom field with
-	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-	// member, a past `snooze_until`) is refused with `400` and changes nothing.
+	// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+	// one that would close without a required custom field with
+	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+	// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 	//
 	// `inbox_id` moves the conversations to that inbox, each as
 	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -119860,16 +119958,18 @@ type ClientWithResponsesInterface interface {
 	// BulkUpdateConversationsWithResponse Change several conversations at once
 	//
 	// Applies one change to up to 100 conversations: a status (with `snooze_until` for
-	// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-	// conversation is changed in its own transaction, records the same `event` messages and
-	// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+	// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+	// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+	// records the same `event` messages and emits the same events and webhooks as
+	// `PATCH /v1/conversations/{conversationId}`.
 	// `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 	// `PATCH` does; each updated conversation carries its own `spam_spread`.
 	// A conversation the caller cannot see (or of another workspace) is listed in `failed`
 	// with `not_found`; one whose inbox the new assignee cannot access with
-	// `validation_failed`; one that would close without a required custom field with
-	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-	// member, a past `snooze_until`) is refused with `400` and changes nothing.
+	// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+	// one that would close without a required custom field with
+	// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+	// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 	//
 	// `inbox_id` moves the conversations to that inbox, each as
 	// `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -119905,7 +120005,7 @@ type ClientWithResponsesInterface interface {
 	// the panel's Conversations view sends `kind=conversation`, its Feedback section
 	// `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
 	// that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-	// the inboxes of that product.
+	// the inboxes of that product. `priority` counts only the conversations of those priorities.
 	//
 	// `pending` and `snoozed` count the conversations in those statuses, under the same filters,
 	// spam left out; every other count is of open conversations.
@@ -144376,6 +144476,8 @@ type GetConversationCountsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ConversationCounts
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
 	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
 	ApplicationproblemJSON401 *Problem
 	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
@@ -144387,6 +144489,11 @@ type GetConversationCountsResponse struct {
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetConversationCountsResponse) GetJSON200() *ConversationCounts {
 	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetConversationCountsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
 }
 
 // GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
@@ -176954,7 +177061,7 @@ func (c *ClientWithResponses) ListContactVisitsWithResponse(ctx context.Context,
 
 // ListConversationsWithResponse List conversations
 //
-// Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
 // full-text search over the subject, the messages and notes, and the contact; a negated term
 // (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
 // Conversations in the trash are listed only with `trashed=true`.
@@ -176974,6 +177081,9 @@ func (c *ClientWithResponses) ListContactVisitsWithResponse(ctx context.Context,
 // holding a space or comma, a date before year 1 or after year 9999) is searched as text, so `ratio:3:1`
 // and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
 // `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
+//
+// A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+// `number` parameter does. `#` anywhere else is searched as text.
 //
 // Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
 //
@@ -177048,16 +177158,18 @@ func (c *ClientWithResponses) CreateConversationWithResponse(ctx context.Context
 // BulkUpdateConversationsWithBodyWithResponse Change several conversations at once
 //
 // Applies one change to up to 100 conversations: a status (with `snooze_until` for
-// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-// conversation is changed in its own transaction, records the same `event` messages and
-// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+// records the same `event` messages and emits the same events and webhooks as
+// `PATCH /v1/conversations/{conversationId}`.
 // `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 // `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
-// `validation_failed`; one that would close without a required custom field with
-// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-// member, a past `snooze_until`) is refused with `400` and changes nothing.
+// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+// one that would close without a required custom field with
+// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 //
 // `inbox_id` moves the conversations to that inbox, each as
 // `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -177091,16 +177203,18 @@ func (c *ClientWithResponses) BulkUpdateConversationsWithBodyWithResponse(ctx co
 // BulkUpdateConversationsWithResponse Change several conversations at once
 //
 // Applies one change to up to 100 conversations: a status (with `snooze_until` for
-// `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-// conversation is changed in its own transaction, records the same `event` messages and
-// emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+// `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+// it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+// records the same `event` messages and emits the same events and webhooks as
+// `PATCH /v1/conversations/{conversationId}`.
 // `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
 // `PATCH` does; each updated conversation carries its own `spam_spread`.
 // A conversation the caller cannot see (or of another workspace) is listed in `failed`
 // with `not_found`; one whose inbox the new assignee cannot access with
-// `validation_failed`; one that would close without a required custom field with
-// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-// member, a past `snooze_until`) is refused with `400` and changes nothing.
+// `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+// one that would close without a required custom field with
+// `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+// member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 //
 // `inbox_id` moves the conversations to that inbox, each as
 // `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -177142,7 +177256,7 @@ func (c *ClientWithResponses) BulkUpdateConversationsWithResponse(ctx context.Co
 // the panel's Conversations view sends `kind=conversation`, its Feedback section
 // `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
 // that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-// the inboxes of that product.
+// the inboxes of that product. `priority` counts only the conversations of those priorities.
 //
 // `pending` and `snoozed` count the conversations in those statuses, under the same filters,
 // spam left out; every other count is of open conversations.
@@ -201534,6 +201648,13 @@ func ParseGetConversationCountsResponse(rsp *http.Response) (*GetConversationCou
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Problem

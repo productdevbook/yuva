@@ -6,13 +6,13 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
 
 ## 1. Decisions
 
-1. [New] A conversation has a number, unique in its workspace, from 1. Quoted as `#1234`. It is a plain
+1. [Exists] A conversation has a number, unique in its workspace, from 1. Quoted as `#1234`. It is a plain
    counter, not the product alias of #210. The client API and the widget do not carry it: a sequential
    number tells a customer the team's volume. Customers learn it from mail that uses the variable.
-2. [New] Priority is a list filter, a sort and part of bulk changes. [Exists] the field, its four values,
-   automation `set_priority`, SLA matching and the row badge.
-3. [Change] Bulk change takes `team_id` and `priority`. Reason: triage of many conversations needs both;
-   `docs/architecture.md` (Team workflow, #138 as built) says bulk takes no `team_id`.
+2. [Exists] Priority is a list filter and a sort. It is part of bulk changes. [Exists] the field, its four
+   values, automation `set_priority`, SLA matching and the row badge.
+3. [Exists] Bulk change takes `team_id` and `priority`. Reason: triage of many conversations needs both.
+   This replaces the "no `team_id`" of #138 as built.
 4. [New] A snooze that ends by time notifies one member: the assignee, else the member who snoozed. A
    reopen by a customer message does not.
 5. [New] Members follow conversations. Following is personal; only the member adds or removes it.
@@ -48,28 +48,33 @@ All lists, objects and errors follow the existing problem format. Another worksp
 
 ### 2.1 Numbers
 
-- [New] `Conversation.number`, `ConversationSummary.number` (integer, required, >= 1); so list items,
+- [Exists] `Conversation.number`, `ConversationSummary.number` (integer, required, >= 1); so list items,
   single reads, feed items, mentions, realtime and webhook payloads carry it.
-- [New] `GET /v1/conversations?number=1234`: that conversation, or the one it was merged into; empty
-  when none is visible. Other filters still apply.
-- [New] `q` that is exactly `#<digits>` searches by number (same redirect). `#` elsewhere stays text.
-- [New] Variable `{{conversation.number}}` in saved replies, macro bodies and rule replies; listed by
+- [Exists] `GET /v1/conversations?number=1234`: that conversation, or the one it was merged into; empty
+  when none is visible. Other filters still apply. As built: `number` below 1 is `400 validation_failed`;
+  `number` and a `q` of another conversation's number give an empty list.
+- [Exists] `q` that is exactly `#<digits>` searches by number (same redirect). `#` elsewhere stays text.
+- [Exists] Variable `{{conversation.number}}` in saved replies, macro bodies and rule replies; listed by
   `GET /v1/canned-replies/variables`. With no conversation yet (new mail) it expands to "".
+  As built: the value is the bare digits, so a reply writes `#{{conversation.number}}`.
 
 ### 2.2 Priority
 
-- [New] `priority` on `GET /v1/conversations` and `GET /v1/conversations/counts` (repeated or comma
+- [Exists] `priority` on `GET /v1/conversations` and `GET /v1/conversations/counts` (repeated or comma
   separated `Priority`); `400 validation_failed` "priority must be low, normal, high or urgent".
-  Saved views take it through `conversationFilter` [Exists].
-- [New] `sort=priority`: urgent, high, normal, low, then `last_activity_at` and id descending; own
+  Saved views take it through `conversationFilter` [Exists]. As built: it limits every count but `trash`, the
+  number that emptying the trash confirms.
+- [Exists] `sort=priority`: urgent, high, normal, low, then `last_activity_at` and id descending; own
   cursor kind. The `sort` error becomes "sort must be last_activity, sla_due, waiting or priority".
   `scheduled=mine` refuses it as it refuses `sla_due`.
-- [Change] `ConversationBulkUpdate` gains `priority` and `team_id` (uuid or null). Unknown team:
+- [Exists] `ConversationBulkUpdate` has `priority` and `team_id` (uuid or null). Unknown team:
   whole request `400 validation_failed` "team_id must be a team of the workspace". A team without the
   inbox: that id in `failed` with `422 team_access` [Exists]. Each id goes through
-  `changeConversationBySender`, so events, SLA and rules run as for one.
-- [Change] MCP `bulk_update` takes `priority`, `team_id`, `remove_team`; `search_conversations` takes
-  `priority`, `sort=priority` and `number`.
+  `changeConversationBySender`, so events, SLA and rules run as for one. As built: both combine with the
+  other changes, but not with `inbox_id` or `trashed`, which go alone.
+- [Exists] MCP `bulk_update` takes `priority`, `team_id`, `remove_team`.
+- [Exists] MCP `search_conversations` takes `priority`, `sort=priority` and `number`. As built: one priority a
+  call, as its `status` and `sla_state`.
 
 ### 2.3 Snooze return
 
@@ -253,13 +258,18 @@ filter ids, never content.
 
 Every new table has `workspace_id` and every query filters by it.
 
-- **conversation numbers**: `conversation_counters (workspace_id PK, last_number bigint)`;
+- **conversation numbers** [Exists]: `conversation_counters (workspace_id PK, last_number bigint)`;
   `conversations.number bigint NOT NULL`, unique `(workspace_id, number)`; a `BEFORE INSERT` trigger
   takes the next value, which covers all creation paths (ingress, client, compose, API, feedback,
   migration); backfill in `(created_at, id)` order. The counter row stays locked to commit, which
   serialises creation per workspace; a creating transaction takes its other row locks before the
   insert, so two creations cannot deadlock on the counter; numbers are never reused. `conversation_redirects.from_number`.
-- **priority sort**: index `(workspace_id, priority rank, last_activity_at DESC, id DESC)`.
+  As built (migration 00176): what a creator writes after the insert is locked by the trigger (its contact
+  and inbox) or before it (other contacts). `from_number` is nullable: earlier merges deleted their
+  source and have no number.
+- **priority sort** [Exists]: index `(workspace_id, priority rank DESC, last_activity_at DESC, id DESC)`. As built
+  (migration 00177): the rank is the place in `{low,normal,high,urgent}`, descending like the other columns, so
+  a cursor is one index range.
 - **snooze return and feed events**: `conversations.snoozed_by_member_id` (`SET NULL`),
   `snooze_returned_at`; `member_feed_event_check` gains all five events of 2.5 at once.
 - **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,

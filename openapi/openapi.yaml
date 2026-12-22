@@ -6146,7 +6146,7 @@ paths:
       operationId: listConversations
       summary: List conversations
       description: |
-        Most recent activity (message or note) first, or by SLA due time or waiting time (`sort`), in the inboxes the caller can see. `q` is a
+        Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
         full-text search over the subject, the messages and notes, and the contact; a negated term
         (`-word`, `-"some phrase"`) excludes every conversation in which any of those contains it.
         Conversations in the trash are listed only with `trashed=true`.
@@ -6167,6 +6167,9 @@ paths:
         and URLs still work. `from:me`, `to:me`, `is:starred` and `in:starred`, `sent`, `drafts` and
         `scheduled` need a member session. `q` has at most 200 characters and 20 operators.
 
+        A `q` that is only `#` and digits (`#1234`) finds the conversation with that number, as the
+        `number` parameter does. `#` anywhere else is searched as text.
+
         Scope: `conversations:read`; with `trashed=true` also `conversations:delete`.
 
         Each item carries the contact (id, name, first e-mail address), a preview of the last
@@ -6186,6 +6189,16 @@ paths:
             type: string
             format: uuid
         - $ref: "#/components/parameters/ProductInboxFilter"
+        - name: number
+          in: query
+          description: |
+            Only the conversation with this number, or the one it was merged into. The list is empty
+            when there is none or the caller cannot see it; every other filter still applies, so a
+            conversation in spam or in the trash needs `spam=true` or `trashed=true`.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
         - name: contact_id
           in: query
           description: Only this contact's conversations. A contact of another workspace answers `404`.
@@ -6202,6 +6215,7 @@ paths:
             type: array
             items:
               $ref: "#/components/schemas/ConversationStatus"
+        - $ref: "#/components/parameters/PriorityFilter"
         - name: assignee
           in: query
           description: A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team).
@@ -6349,7 +6363,7 @@ paths:
           description: |
             `mine` lists only the conversations holding a message the calling member scheduled, the
             Scheduled folder, ordered by the earliest `scheduled_at` among them (not with
-            `sort=sla_due`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
+            `sort=sla_due` or `sort=priority`; `sort=waiting` orders them by waiting time). Member sessions only (`400 validation_failed` for API keys).
           schema:
             type: string
             enum: [mine]
@@ -6361,13 +6375,14 @@ paths:
             with a running SLA target first, the earliest `sla.due_at` first (so breached ones
             lead), then the others by most recent activity. `waiting`: conversations whose contact
             waits for a reply first, the earliest `waiting_since` first, then the others by most
-            recent activity. A cursor continues only the order it
+            recent activity. `priority`: `urgent`, `high`, `normal`, then `low`, each by most recent
+            activity. A cursor continues only the order it
             came from (`400 validation_failed` otherwise).
           schema:
             type: string
-            enum: [last_activity, sla_due, waiting]
+            enum: [last_activity, sla_due, waiting, priority]
             default: last_activity
-            x-enum-varnames: [ListConversationsSortLastActivity, ListConversationsSortSlaDue, ListConversationsSortWaiting]
+            x-enum-varnames: [ListConversationsSortLastActivity, ListConversationsSortSlaDue, ListConversationsSortWaiting, ListConversationsSortPriority]
         - name: sla_state
           in: query
           description: |
@@ -6617,7 +6632,7 @@ paths:
         the panel's Conversations view sends `kind=conversation`, its Feedback section
         `kind=feedback`. Without it every kind is counted. `purpose` counts only the inboxes of
         that purpose: the panel's Mail section sends `purpose=mail`. `product_inbox_id` counts only
-        the inboxes of that product.
+        the inboxes of that product. `priority` counts only the conversations of those priorities.
 
         `pending` and `snoozed` count the conversations in those statuses, under the same filters,
         spam left out; every other count is of open conversations.
@@ -6642,6 +6657,7 @@ paths:
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
         - $ref: "#/components/parameters/ConversationKinds"
+        - $ref: "#/components/parameters/PriorityFilter"
         - $ref: "#/components/parameters/InboxPurposeFilter"
         - $ref: "#/components/parameters/ProductInboxFilter"
       responses:
@@ -6651,6 +6667,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ConversationCounts"
+        "400":
+          $ref: "#/components/responses/Problem"
         "401":
           $ref: "#/components/responses/Problem"
         "403":
@@ -7174,16 +7192,18 @@ paths:
       summary: Change several conversations at once
       description: |
         Applies one change to up to 100 conversations: a status (with `snooze_until` for
-        `snoozed`), an assignee (`null` unassigns), labels to add and labels to remove. Each
-        conversation is changed in its own transaction, records the same `event` messages and
-        emits the same events and webhooks as `PATCH /v1/conversations/{conversationId}`.
+        `snoozed`), a `priority`, an assignee (`null` unassigns), a team (`team_id`, `null` removes
+        it), labels to add and labels to remove. Each conversation is changed in its own transaction,
+        records the same `event` messages and emits the same events and webhooks as
+        `PATCH /v1/conversations/{conversationId}`.
         `spam` flags or unflags them as spam (the Spam view's "Not spam"), for their senders as
         `PATCH` does; each updated conversation carries its own `spam_spread`.
         A conversation the caller cannot see (or of another workspace) is listed in `failed`
         with `not_found`; one whose inbox the new assignee cannot access with
-        `validation_failed`; one that would close without a required custom field with
-        `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label or
-        member, a past `snooze_until`) is refused with `400` and changes nothing.
+        `validation_failed`; one whose inbox the team is not granted with `team_access` (status 422);
+        one that would close without a required custom field with
+        `field_required` and `field`. A request that is invalid as a whole (no change, an unknown label,
+        member, team or priority, a past `snooze_until`) is refused with `400` and changes nothing.
 
         `inbox_id` moves the conversations to that inbox, each as
         `POST /v1/conversations/{conversationId}/move` does, and goes alone, without other changes
@@ -24722,6 +24742,16 @@ components:
       schema:
         type: string
         format: uuid
+    PriorityFilter:
+      name: priority
+      in: query
+      description: |
+        Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
+        give a comma-separated list. Without it, every priority.
+      schema:
+        type: array
+        items:
+          $ref: "#/components/schemas/Priority"
     ConversationKinds:
       name: kind
       in: query
@@ -29182,11 +29212,19 @@ components:
       enum: [low, normal, high, urgent]
     Conversation:
       type: object
-      required: [id, inbox_id, inbox_purpose, contact_id, kind, subject, status, priority, spam, automatic, labels, fields, last_activity_at, created_at, updated_at]
+      required: [id, number, inbox_id, inbox_purpose, contact_id, kind, subject, status, priority, spam, automatic, labels, fields, last_activity_at, created_at, updated_at]
       properties:
         id:
           type: string
           format: uuid
+        number:
+          type: integer
+          format: int64
+          minimum: 1
+          description: |
+            Read-only. The conversation's number in its workspace, counted from 1 in the order of
+            creation, never changed and never reused; people quote it as `#1234`. It is not on
+            `/client/v1`, where it would show the team's volume.
         inbox_id:
           type: string
           format: uuid
@@ -29517,6 +29555,14 @@ components:
           type: [string, "null"]
           format: uuid
           description: A member; `null` unassigns.
+        priority:
+          $ref: "#/components/schemas/Priority"
+        team_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            A team of the workspace; `null` removes the team. A conversation whose inbox the team is
+            not granted is listed in `failed` with `team_access`. The member assignee is not changed.
         add_labels:
           type: array
           maxItems: 50
@@ -29900,11 +29946,16 @@ components:
     ConversationSummary:
       type: object
       description: Enough of a conversation to show where an item belongs.
-      required: [id, inbox_id, subject, status, contact]
+      required: [id, number, inbox_id, subject, status, contact]
       properties:
         id:
           type: string
           format: uuid
+        number:
+          type: integer
+          format: int64
+          minimum: 1
+          description: As `Conversation.number`.
         inbox_id:
           type: string
           format: uuid
@@ -30646,7 +30697,7 @@ components:
           format: int64
           description: |
             Conversations in the trash the caller sees (as `trashed=true` lists them), whatever
-            `kind`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
+            `kind`, `priority`, `purpose` or `product_inbox_id`: the number `POST /v1/conversations/trash/empty` takes as
             `confirm_count`. `0` for callers who see no trash.
         feedback:
           type: integer

@@ -85,7 +85,7 @@ func TestCannedReplyVariablesAndScopes(t *testing.T) {
 	billing := tm.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Billing", "slug": "billing"}).body["inbox"].(map[string]any)["id"].(string)
 
 	vars := items(tm.owner.expect(http.StatusOK, "GET", "/v1/canned-replies/variables", nil))
-	if len(vars) != 5 || vars[0]["key"] != "contact.name" || vars[0]["description"] == "" {
+	if len(vars) != 6 || vars[0]["key"] != "contact.name" || vars[0]["description"] == "" {
 		t.Fatalf("variables %v", vars)
 	}
 	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/canned-replies", map[string]any{"shortcut": "x", "title": "X", "body": "Hi {{contact.nickname}}"})
