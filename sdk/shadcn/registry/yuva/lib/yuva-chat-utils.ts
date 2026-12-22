@@ -85,6 +85,12 @@ export interface YuvaChatLabels {
   detailsSkip: string
   detailsFailed: string
   detailsLimited: string
+  ai: string
+  aiFirst: string
+  privacyPolicy: string
+  aiAsk: string
+  askPerson: string
+  askPersonMessage: string
 }
 
 export const defaultYuvaChatLabels: YuvaChatLabels = {
@@ -172,6 +178,12 @@ export const defaultYuvaChatLabels: YuvaChatLabels = {
   detailsSkip: "Skip",
   detailsFailed: "Could not save your details. Try again.",
   detailsLimited: "Too many attempts. Wait a moment and try again.",
+  ai: "AI",
+  aiFirst: "An AI agent answers first.",
+  privacyPolicy: "Privacy policy",
+  aiAsk: "Ask the AI agent",
+  askPerson: "Talk to a person",
+  askPersonMessage: "I'd like to talk to a person.",
 }
 
 export function chatErrorText(error: unknown, labels: YuvaChatLabels): string {

@@ -35,6 +35,10 @@ msgstr "{name} har deltaget i samtalen"
 msgid "A bug, an idea, a thank-you"
 msgstr "En fejl, en idé, en tak"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "Alle samtaler"
 msgid "All systems operational"
 msgstr "Alle systemer kører"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "En AI-agent svarer først."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "Er der noget, du vil tilføje? (valgfrit)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "Spørg AI-agenten"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "Hvordan klarede vi os?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "Jeg vil gerne tale med en person."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "Årsag fundet"
 
@@ -303,6 +319,10 @@ msgstr "Delvist nedbrud"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "Drevet af {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "Privatlivspolitik"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "Status"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "Tag et skærmbillede"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "Tal med en person"
 
 #: src/panel/home.ts
 msgid "Talk to us"

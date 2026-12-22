@@ -35,6 +35,10 @@ msgstr "{name}님이 대화에 참여했습니다"
 msgid "A bug, an idea, a thank-you"
 msgstr "버그, 아이디어, 감사 인사"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "모든 대화"
 msgid "All systems operational"
 msgstr "모든 시스템 정상"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "AI 에이전트가 먼저 답변합니다."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "추가로 하실 말씀이 있나요? (선택 사항)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "AI 에이전트에게 질문하기"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "어떠셨나요?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "담당자와 대화하고 싶습니다."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "원인 파악됨"
 
@@ -303,6 +319,10 @@ msgstr "부분 장애"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "{brand} 제공"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "개인정보 처리방침"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "상태"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "스크린샷 찍기"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "담당자와 대화하기"
 
 #: src/panel/home.ts
 msgid "Talk to us"

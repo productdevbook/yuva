@@ -8,6 +8,7 @@ import {
   readTab,
   writeStored,
   writeTab,
+  type AiChoice,
   type AnsweredMessage,
   type AppHandle,
   type AppKind,
@@ -35,6 +36,7 @@ import {
 import { createYuvaClient, randomId, type YuvaClient } from "../client/client"
 import { jwtSubject } from "../client/subject"
 import { addStyles } from "../styles"
+import { aiIntro, aiLabel, spokenName } from "./ai"
 import { awayLine } from "./away"
 import { askFor, Details, type Ask } from "./details"
 import { focusKeeper, type FocusKeeper } from "./focus"
@@ -92,6 +94,8 @@ interface Pending {
   reported?: boolean
   help_article_id?: string
   proactive?: AnsweredMessage
+  ask_person?: boolean
+  ai_consent?: boolean
 }
 
 interface RatingDraft {
@@ -142,7 +146,7 @@ export class Chat implements PanelController {
   #conversationCursor: string | undefined
   #threads = new Map<string, Thread>()
   #pending: Pending[] = []
-  #typing = new Map<string, { name: string; timer: ReturnType<typeof setTimeout> }>()
+  #typing = new Map<string, { author: ClientMessage["author"]; timer: ReturnType<typeof setTimeout> }>()
   #view: View | null = null
   #run = 0
   #destroyed = false
@@ -187,10 +191,13 @@ export class Chat implements PanelController {
   #suggestTimer: ReturnType<typeof setTimeout> | undefined
   #suggestOff = false
   #suggest = el("div", "suggest")
+  #aiIntro = el("div")
+  #person: HTMLButtonElement
   #details: Details
   #transcript: Transcript
   #menuOpen = false
   #preChatOff = false
+  #aiChoice: AiChoice | null = null
   #missed = 0
   #loaded = ""
   ready: Promise<void>
@@ -342,7 +349,10 @@ export class Chat implements PanelController {
       refresh: () => this.#client.refresh(),
       changed: () => this.#render(),
     })
-    this.#composer.append(this.#jump, this.#suggest, this.#fileNote, box)
+    this.#aiIntro.setAttribute("role", "group")
+    this.#aiIntro.setAttribute("aria-labelledby", "yuva-ai")
+    this.#person = textButton("", "link soft person", () => void this.#askPerson())
+    this.#composer.append(this.#jump, this.#aiIntro, this.#suggest, this.#fileNote, box, this.#person)
 
     this.#emailInput.type = "email"
     this.#emailInput.required = true
@@ -547,6 +557,7 @@ export class Chat implements PanelController {
     this.#prefill = tab.prefill ?? ""
     this.#suggestOff = tab.suggest_off ?? false
     this.#preChatOff = tab.pre_chat_off ?? false
+    this.#aiChoice = tab.ai_choice ?? null
     this.#proactive = tab.proactive ?? null
     if (tab.open && !this.#acted && !this.#host.isOpen()) this.#host.reopen()
   }
@@ -563,6 +574,7 @@ export class Chat implements PanelController {
     this.#proactive = null
     this.#suggestOff = false
     this.#preChatOff = false
+    this.#aiChoice = null
     this.#details.clear()
     this.#textarea.value = ""
     this.#files = []
@@ -592,6 +604,7 @@ export class Chat implements PanelController {
       prefill: this.#prefill && this.#drafts.new === this.#prefill ? this.#prefill : undefined,
       suggest_off: this.#suggestOff || undefined,
       pre_chat_off: this.#preChatOff || undefined,
+      ai_choice: this.#aiChoice ?? undefined,
       proactive: this.#proactive ?? undefined,
     }
     writeTab(this.#client.channel, this.#tab)
@@ -686,9 +699,7 @@ export class Chat implements PanelController {
     this.#loaded = locale
   }
 
-  #t(descriptor: MessageDescriptor): string {
-    return this.#i18n._(descriptor)
-  }
+  #t = (descriptor: MessageDescriptor): string => this.#i18n._(descriptor)
 
   #start(): Promise<void> {
     if (this.#destroyed) return Promise.resolve()
@@ -1012,9 +1023,17 @@ export class Chat implements PanelController {
         break
       case "conversation.updated": {
         const conversation = this.#conversations.get(message.data.id)
-        const { status, can_rate, rating, split_at = conversation?.split_at } = message.data
+        const { status, can_rate, rating } = message.data
+        const { split_at = conversation?.split_at, ai_handling = conversation?.ai_handling } = message.data
         if (conversation)
-          this.#conversations.set(conversation.id, { ...conversation, status, can_rate, rating, split_at })
+          this.#conversations.set(conversation.id, {
+            ...conversation,
+            status,
+            can_rate,
+            rating,
+            split_at,
+            ai_handling,
+          })
         if (!can_rate) this.#ratings.delete(message.data.id)
         this.#dropSplit()
         break
@@ -1037,8 +1056,8 @@ export class Chat implements PanelController {
         const previous = this.#typing.get(id)
         if (previous) clearTimeout(previous.timer)
         if (message.data.typing) {
-          const name = message.data.author.name ?? ""
-          this.#typing.set(id, { name, timer: setTimeout(() => this.#typing.delete(id) && this.#render(), 8000) })
+          const { author } = message.data
+          this.#typing.set(id, { author, timer: setTimeout(() => this.#typing.delete(id) && this.#render(), 8000) })
         } else this.#typing.delete(id)
         break
       }
@@ -1154,7 +1173,8 @@ export class Chat implements PanelController {
   }
 
   #announce(message: ClientMessage): void {
-    this.#live.textContent = `${message.author.name || this.#inbox?.name || ""}: ${message.body.slice(0, 200)}`
+    const name = spokenName(message.author, this.#t) || this.#inbox?.name || ""
+    this.#live.textContent = `${name}: ${message.body.slice(0, 200)}`
   }
 
   #syncUnread(): void {
@@ -1411,12 +1431,25 @@ export class Chat implements PanelController {
     const pending: Pending = { client_id: randomId(), conversation: id, body, files, state: "sending" }
     if (article) pending.help_article_id = article
     if (proactive) pending.proactive = proactive
-    this.#pending.push(pending)
+    if (id === null && this.#aiChoice === "agent") pending.ai_consent = true
+    if (id === null && this.#aiChoice === "person") pending.ask_person = true
     delete this.#drafts[draftKey(id)]
     if (this.#view?.kind === "thread" && this.#view.id === id) this.#textarea.value = ""
     this.#autosize()
     this.#renderChips()
     this.#syncSend()
+    await this.#post(pending)
+  }
+
+  async #askPerson(): Promise<void> {
+    const id = this.#view?.kind === "thread" ? this.#view.id : null
+    if (!id || this.#pending.some((p) => p.conversation === id && p.ask_person)) return
+    const body = this.#t(msg`I'd like to talk to a person.`)
+    await this.#post({ client_id: randomId(), conversation: id, body, files: [], state: "sending", ask_person: true })
+  }
+
+  async #post(pending: Pending): Promise<void> {
+    this.#pending.push(pending)
     this.#save()
     this.#render()
     this.#scrollToEnd()
@@ -1427,7 +1460,8 @@ export class Chat implements PanelController {
     const run = this.#run
     pending.state = "sending"
     this.#render()
-    const input = { body: pending.body, files: pending.files, client_id: pending.client_id }
+    const { body, files, client_id, ask_person, ai_consent } = pending
+    const input = { body, files, client_id, ask_person, ai_consent }
     try {
       if (pending.conversation === null) {
         const { help_article_id, proactive } = pending
@@ -1437,6 +1471,7 @@ export class Chat implements PanelController {
           proactive_message_id: proactive?.id,
         })
         const id = created.conversation.id
+        this.#aiChoice = null
         if (!this.#conversations.has(id)) this.#conversations.set(id, created.conversation)
         if (!this.#threads.has(id)) {
           const messages = proactive ? [openerOf({ ...proactive, at: created.conversation.created_at })] : []
@@ -1455,6 +1490,9 @@ export class Chat implements PanelController {
       } else {
         const message = await this.#client.sendMessage(pending.conversation, input)
         this.#upsertMessage(message, true)
+        const conversation = this.#conversations.get(message.conversation_id)
+        if (ask_person && conversation?.ai_handling)
+          this.#conversations.set(conversation.id, { ...conversation, ai_handling: false })
         this.#report(pending, message.conversation_id)
       }
       this.#pending = this.#pending.filter((p) => p !== pending)
@@ -1693,6 +1731,7 @@ export class Chat implements PanelController {
     this.#shotButton.title = this.#t(msg`Take a screenshot`)
     this.#sendButton.setAttribute("aria-label", this.#t(msg`Send`))
     this.#sendButton.title = this.#t(msg`Send`)
+    this.#person.textContent = this.#t(msg`Talk to a person`)
     this.#drop.innerHTML = icons.attach
     this.#drop.append(this.#t(msg`Drop files to attach`))
     this.#hint.replaceChildren(el("kbd", "", this.#t(msg`Enter`)), this.#t(msg`to send`))
@@ -2156,7 +2195,11 @@ export class Chat implements PanelController {
           const avatar = this.#avatar(team)
           avatar.style.marginBlockEnd = "22px"
           node.append(avatar, stack)
-          if (team.name) stack.append(el("div", "author", team.name))
+          if (team.name || author.ai) {
+            const line = el("div", "author", team.name)
+            if (author.ai) line.append(" ", aiLabel(this.#t))
+            stack.append(line)
+          }
         }
         group = { mine, key, at: created || new Date().toISOString(), node, stack }
       }
@@ -2213,6 +2256,8 @@ export class Chat implements PanelController {
     this.#textarea.readOnly = this.#details.busy
     this.#syncSend()
 
+    this.#renderAi(conversation, pending)
+
     const transcript = this.#transcript
     transcript.draw(id)
     if (transcript.element.hidden) transcript.element.remove()
@@ -2224,14 +2269,19 @@ export class Chat implements PanelController {
     if (typing) {
       const line = el("div", "typing")
       line.setAttribute("role", "status")
-      const name = typing.name
+      const name = spokenName(typing.author, this.#t)
       const dots = el("div", "dots")
       dots.append(el("i"), el("i"), el("i"))
       line.append(
-        this.#avatar({ name }),
+        this.#avatar({ name: typing.author.name }),
         dots,
         el("span", "sr", name ? this.#t(msg`${name} is typing…`) : this.#t(msg`Typing…`))
       )
+      if (typing.author.ai) {
+        const label = aiLabel(this.#t)
+        label.setAttribute("aria-hidden", "true")
+        line.append(label)
+      }
       nodes.push(line)
     }
 
@@ -2241,6 +2291,27 @@ export class Chat implements PanelController {
     if (!sameThread) this.#showDraft(id)
     this.#renderSuggestions()
     if (!sameThread || atEnd) this.#scrollToEnd()
+  }
+
+  #renderAi(conversation: ClientConversation | undefined, pending: Pending[]): void {
+    const ai = this.#inbox?.ai
+    const first = !conversation && this.#view?.kind === "thread" && this.#view.id === null && pending.length === 0
+    const shown = first && ai?.now ? ai : null
+    this.#aiIntro.hidden = !shown
+    this.#aiIntro.className = shown?.ask_consent ? "card ai-intro" : "ai-intro"
+    this.#aiIntro.replaceChildren(
+      ...(shown
+        ? aiIntro(shown, this.#aiChoice, this.#t, (choice) => {
+            this.#aiChoice = choice
+            this.#save()
+            this.#render()
+            this.#textarea.focus()
+          })
+        : [])
+    )
+    if (shown) this.#textarea.setAttribute("aria-describedby", "yuva-ai")
+    else this.#textarea.removeAttribute("aria-describedby")
+    this.#person.hidden = !conversation?.ai_handling || pending.some((p) => p.ask_person)
   }
 
   #groupMeta(entries: Entry[], last: boolean, mine: boolean, at: string, id: string | null): HTMLElement | null {

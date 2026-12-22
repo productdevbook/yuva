@@ -199,6 +199,28 @@ describe("language and page", () => {
     expect(form!.body).toContain('name="proactive_message_id"\r\n\r\np1\r\n')
   })
 
+  test("messages carry the consent to the AI agent and the request for a person, also with files", async () => {
+    const { client, requests } = setup()
+    const files = [new File(["x"], "x.png")]
+    await client.startConversation({ body: "Hello", client_id: "m1", page_url: null, ai_consent: true })
+    await client.startConversation({ files, client_id: "m2", ai_consent: true, ask_person: true })
+    await client.askPerson("c1", { client_id: "m3", page_url: null })
+    await client.askPerson("c1", { body: "Bir kişiyle görüşmek istiyorum.", client_id: "m4", page_url: null })
+    await client.sendMessage("c1", { files, client_id: "m5" })
+    const [, consent, form, asked, translated, plain] = requests
+    expect(JSON.parse(consent!.body)).toEqual({ body: "Hello", client_id: "m1", ai_consent: true })
+    expect(form!.body).toContain('name="ask_person"\r\n\r\ntrue\r\n')
+    expect(form!.body).toContain('name="ai_consent"\r\n\r\ntrue\r\n')
+    expect(asked!.route).toBe("POST /client/v1/conversations/c1/messages")
+    expect(JSON.parse(asked!.body)).toEqual({
+      body: "I'd like to talk to a person.",
+      client_id: "m3",
+      ask_person: true,
+    })
+    expect(JSON.parse(translated!.body)).toMatchObject({ body: "Bir kişiyle görüşmek istiyorum.", ask_person: true })
+    expect(plain!.body).not.toMatch(/ask_person|ai_consent/)
+  })
+
   test("feedback about a help article carries help_article_id and the article's locale", async () => {
     const { client, requests } = setup()
     await client.sendFeedback({ body: "No dates", help_article_id: "a1", locale: "tr", allow_email: false })

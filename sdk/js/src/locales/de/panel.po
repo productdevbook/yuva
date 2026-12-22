@@ -35,6 +35,10 @@ msgstr "{name} ist der Unterhaltung beigetreten"
 msgid "A bug, an idea, a thank-you"
 msgstr "Ein Fehler, eine Idee, ein Dankeschön"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "KI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "Alle Unterhaltungen"
 msgid "All systems operational"
 msgstr "Alle Systeme laufen"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "Zuerst antwortet ein KI-Agent."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "Möchten Sie noch etwas ergänzen? (optional)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "KI-Agenten fragen"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "Wie zufrieden waren Sie?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "Ich möchte mit einer Person sprechen."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "Ursache gefunden"
 
@@ -303,6 +319,10 @@ msgstr "Teilausfall"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "Bereitgestellt von {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "Status"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "Screenshot aufnehmen"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "Mit einer Person sprechen"
 
 #: src/panel/home.ts
 msgid "Talk to us"

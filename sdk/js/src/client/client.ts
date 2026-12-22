@@ -99,6 +99,8 @@ export interface MessageInput {
   client_id?: string
   page_url?: string | null
   page_title?: string
+  ask_person?: boolean
+  ai_consent?: boolean
 }
 
 export interface ConversationInput extends MessageInput {
@@ -529,6 +531,11 @@ export class YuvaClient {
     )
   }
 
+  askPerson(conversationId: string, input: MessageInput = {}): Promise<ClientMessage> {
+    const body = input.body ?? "I'd like to talk to a person."
+    return this.sendMessage(conversationId, { ...input, body, ask_person: true })
+  }
+
   markRead(conversationId: string, messageId?: string): Promise<ClientReadState> {
     return this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/read`, {
       method: "POST",
@@ -747,12 +754,22 @@ export class YuvaClient {
     const headers = this.#idempotency(client_id)
     const page_url = page.page_url ?? undefined
     const page_title = page_url ? page.page_title : undefined
-    const { help_article_id, proactive_message_id } = page
+    const { help_article_id, proactive_message_id, ask_person, ai_consent } = page
     if (files.length === 0)
       return {
         method: "POST",
         headers,
-        json: { body, subject, client_id, page_url, page_title, help_article_id, proactive_message_id },
+        json: {
+          body,
+          subject,
+          client_id,
+          page_url,
+          page_title,
+          help_article_id,
+          proactive_message_id,
+          ask_person,
+          ai_consent,
+        },
       }
     const fields: [string, string][] = []
     if (subject) fields.push(["subject", subject])
@@ -762,6 +779,8 @@ export class YuvaClient {
     if (page_title) fields.push(["page_title", page_title])
     if (help_article_id) fields.push(["help_article_id", help_article_id])
     if (proactive_message_id) fields.push(["proactive_message_id", proactive_message_id])
+    if (ask_person) fields.push(["ask_person", "true"])
+    if (ai_consent) fields.push(["ai_consent", "true"])
     const boundary = `yuva-${client_id.replace(/[^\w-]/g, "").slice(0, 60)}-${client_id.length}`
     headers["Content-Type"] = `multipart/form-data; boundary=${boundary}`
     return { method: "POST", headers, body: multipart(fields, files, boundary) }

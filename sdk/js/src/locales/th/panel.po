@@ -35,6 +35,10 @@ msgstr "{name} เข้าร่วมการสนทนา"
 msgid "A bug, an idea, a thank-you"
 msgstr "บั๊ก ไอเดีย หรือคำขอบคุณ"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "การสนทนาทั้งหมด"
 msgid "All systems operational"
 msgstr "ทุกระบบทำงานปกติ"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "เอเจนต์ AI จะตอบก่อน"
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "ต้องการเพิ่มเติมอะไรไหม (ไม่บังคับ)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "ถามเอเจนต์ AI"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "เราทำได้ดีแค่ไหน"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "ต้องการคุยกับเจ้าหน้าที่"
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "พบสาเหตุแล้ว"
 
@@ -303,6 +319,10 @@ msgstr "ขัดข้องบางส่วน"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "ขับเคลื่อนโดย {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "นโยบายความเป็นส่วนตัว"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "สถานะ"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "จับภาพหน้าจอ"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "คุยกับเจ้าหน้าที่"
 
 #: src/panel/home.ts
 msgid "Talk to us"

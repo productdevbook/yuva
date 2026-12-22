@@ -35,6 +35,8 @@ export interface UseYuvaChatOptions {
   helpArticleId?: string
 }
 
+export type YuvaChatAiChoice = "agent" | "person"
+
 export type YuvaChatMessageStatus = "sent" | "sending" | "error"
 
 export interface YuvaChatFile {
@@ -54,6 +56,8 @@ export interface YuvaChatMessage {
   files: YuvaChatFile[]
   createdAt: string
   status: YuvaChatMessageStatus
+  askPerson?: boolean
+  aiConsent?: boolean
 }
 
 export interface YuvaChatDraft {
@@ -102,6 +106,11 @@ export interface YuvaChatState {
   asking: YuvaChatAsk | null
   saveDetails(details: ClientContactUpdate): Promise<void>
   skipDetails(): void
+  aiFirst: NonNullable<ClientInbox["ai"]> | null
+  aiChoice: YuvaChatAiChoice | null
+  chooseAi(choice: YuvaChatAiChoice): void
+  canAskPerson: boolean
+  askPerson(body: string): Promise<void>
 }
 
 const NEW_DRAFT = ""
@@ -214,6 +223,7 @@ export function useYuvaChat({
   const [messageCursor, setMessageCursor] = React.useState<string | undefined>()
   const [typing, setTypingAuthor] = React.useState<ClientMessage["author"] | null>(null)
   const [skippedBy, setSkippedBy] = React.useState<string | null>(null)
+  const [aiChoice, setAiChoice] = React.useState<YuvaChatAiChoice | null>(null)
   const [drafts, setDrafts] = React.useState<Record<string, YuvaChatDraft>>({})
   const [, redraw] = React.useReducer((count: number) => count + 1, 0)
 
@@ -321,7 +331,10 @@ export function useYuvaChat({
         const known = listed.current.find((item) => item.id === id)
         const split_at = event.data.split_at ?? known?.split_at
         setConversations((list) =>
-          list.map((item) => (item.id === id ? { ...item, status, can_rate, rating, split_at } : item))
+          list.map((item) => {
+            const { ai_handling = item.ai_handling } = event.data
+            return item.id === id ? { ...item, status, can_rate, rating, split_at, ai_handling } : item
+          })
         )
         if (known && split_at !== known.split_at) reloadSoon()
       } else if (
@@ -415,6 +428,7 @@ export function useYuvaChat({
       forget()
       setConversations([])
       setDrafts({})
+      setAiChoice(null)
     }
   }, [client, loadConversations, loadThread, forget])
 
@@ -488,7 +502,13 @@ export function useYuvaChat({
     async (local: YuvaChatMessage) => {
       if (!client || owner.current !== client) return
       const clientId = local.clientId!
-      const input = { body: local.body || undefined, files: files.current.get(clientId), client_id: clientId }
+      const input = {
+        body: local.body || undefined,
+        files: files.current.get(clientId),
+        client_id: clientId,
+        ask_person: local.askPerson,
+        ai_consent: local.aiConsent,
+      }
       setMessages((list) => merge(list, { ...local, status: "sending" }))
       try {
         const id = active.current
@@ -496,10 +516,13 @@ export function useYuvaChat({
         if (id) {
           sent = await client.sendMessage(id, input)
           if (owner.current !== client) return
+          if (local.askPerson)
+            setConversations((list) => list.map((item) => (item.id === id ? { ...item, ai_handling: false } : item)))
         } else {
           const created = await client.startConversation({ ...input, help_article_id: helpArticle.current })
           if (owner.current !== client) return
           sent = created.message
+          setAiChoice(null)
           active.current = created.conversation.id
           setActiveId(created.conversation.id)
           setConversations((list) => upsertConversation(list, created.conversation))
@@ -516,10 +539,8 @@ export function useYuvaChat({
     [client]
   )
 
-  const send = React.useCallback(
-    async ({ body, files: picked = [] }: YuvaChatSendInput) => {
-      const text = body?.trim() ?? ""
-      if (!client || (!text && picked.length === 0)) return
+  const post = React.useCallback(
+    async (text: string, picked: File[], choices: Pick<YuvaChatMessage, "askPerson" | "aiConsent">) => {
       const clientId = newId()
       files.current.set(clientId, picked)
       const local: YuvaChatMessage = {
@@ -533,12 +554,33 @@ export function useYuvaChat({
         files: picked.map((file) => ({ name: file.name, size: file.size, type: file.type })),
         createdAt: new Date().toISOString(),
         status: "sending",
+        ...choices,
       }
       typingOut.current.on = false
       if (typingOut.current.idle) clearTimeout(typingOut.current.idle)
       await deliver(local)
     },
-    [client, deliver]
+    [deliver]
+  )
+
+  const send = React.useCallback(
+    async ({ body, files: picked = [] }: YuvaChatSendInput) => {
+      const text = body?.trim() ?? ""
+      if (!client || (!text && picked.length === 0)) return
+      const choice = active.current ? null : aiChoice
+      await post(text, picked, {
+        askPerson: choice === "person" || undefined,
+        aiConsent: choice === "agent" || undefined,
+      })
+    },
+    [client, post, aiChoice]
+  )
+
+  const askPerson = React.useCallback(
+    async (body: string) => {
+      if (client && active.current) await post(body, [], { askPerson: true })
+    },
+    [client, post]
   )
 
   const retry = React.useCallback(
@@ -707,5 +749,10 @@ export function useYuvaChat({
     asking,
     saveDetails,
     skipDetails,
+    aiFirst: activeId === null && messages.length === 0 && inbox?.ai?.now ? inbox.ai : null,
+    aiChoice,
+    chooseAi: setAiChoice,
+    canAskPerson: !!conversation?.ai_handling && !messages.some((item) => item.askPerson),
+    askPerson,
   }
 }

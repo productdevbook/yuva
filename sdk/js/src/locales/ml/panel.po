@@ -35,6 +35,10 @@ msgstr "{name} സംഭാഷണത്തിൽ ചേർന്നു"
 msgid "A bug, an idea, a thank-you"
 msgstr "ഒരു ബഗ്, ഒരു ആശയം, ഒരു നന്ദി"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "എല്ലാ സംഭാഷണങ്ങളും"
 msgid "All systems operational"
 msgstr "എല്ലാ സിസ്റ്റങ്ങളും പ്രവർത്തിക്കുന്നു"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "ആദ്യം ഒരു AI ഏജന്റ് മറുപടി നൽകും."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "എന്തെങ്കിലും ചേർക്കാനുണ്ടോ? (ഓപ്ഷണൽ)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "AI ഏജന്റിനോട് ചോദിക്കുക"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "ഞങ്ങൾ എങ്ങനെയായിരുന്നു?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "എനിക്ക് ഒരു വ്യക്തിയോട് സംസാരിക്കണം."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "കാരണം കണ്ടെത്തി"
 
@@ -303,6 +319,10 @@ msgstr "ഭാഗിക തടസ്സം"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "{brand} നൽകുന്നത്"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "സ്വകാര്യതാ നയം"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "നില"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "സ്ക്രീൻഷോട്ട് എടുക്കുക"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "ഒരു വ്യക്തിയോട് സംസാരിക്കുക"
 
 #: src/panel/home.ts
 msgid "Talk to us"

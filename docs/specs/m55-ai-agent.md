@@ -615,7 +615,7 @@ answers); longer cache lifetimes (dearer writes, no measured traffic yet); batch
 
 ## 6. What the customer sees
 
-### 6.1 It is an AI, first sentence, author and fixed texts **[Exists]**, label and e-mail footer **[New]** (D4)
+### 6.1 It is an AI, first sentence, author, fixed texts and the widget's label **[Exists]**, mobile label and e-mail footer **[New]** (D4)
 
 - The first AI text of a conversation, a greeting included, starts with a sentence the server adds, in the answer's
   language: "I'm the AI agent of {inbox}. You can ask for a person at any time." It cannot be edited or turned off.
@@ -629,6 +629,9 @@ answers); longer cache lifetimes (dearer writes, no measured traffic yet); batch
   languages, chosen by the answer's language (M53's resolver), else English.
 - As built (Y-411): the sentence comes once in a conversation, also after a close, and again only when every text that
   could have carried it was redacted. The footer follows with Y-422.
+- As built (Y-413): the widget shows the label on messages and typing, in the reply preview as "{name} (AI)", which is
+  also what screen readers hear. The line stands above the message box of a new conversation while `ClientInbox.ai.now`
+  is true, and describes the box to screen readers.
 
 ### 6.2 Sources **[Exists]**
 
@@ -636,7 +639,7 @@ Up to 3 public articles named by the answer go as cards **[Exists]**, in the con
 with the text fallback for older clients. Documents and team-only articles are never named to the customer.
 The run keeps every source for the team.
 
-### 6.3 Asking for a person: API **[Exists]**, buttons **[New]**
+### 6.3 Asking for a person: API and the widget's button **[Exists]**, mobile buttons **[New]**
 
 - "Talk to a person" stands under the composer while the AI is handling, in the widget and mobile SDKs. It sends
   an ordinary customer message ("I'd like to talk to a person.", in their language) with `ask_person: true`.
@@ -646,6 +649,7 @@ The run keeps every source for the team.
 - As built (Y-412): `askForPerson` (`ai_client.go`) hands over (`asked`) with the message, in a conversation the AI
   handles or would have taken with it, also without a consent or a budget. The summary for the team follows as after any
   handover (5.3 D), and only with a consent where one is asked for.
+- As built (Y-413): the button is shown while `ai_handling` is true and leaves the text in the message box alone.
 
 ### 6.4 Drafts **[Exists]**
 
@@ -747,7 +751,8 @@ As built (Y-410): `ai_handover.go`, migrations 00222 and 00223.
 9. **[Exists]** Moving to another inbox stops the AI and discards its draft (the sources are the other inbox's).
    Merging: `handling` ends through `leaveHandling` on every side; then `handed_over` on any side wins, else `stopped`;
    AI drafts of the sources are discarded, runs move to the target. Consent stays only when every merged conversation
-   with a customer's message had it; otherwise it is cleared and the widget asks again. As built
+   with a customer's message had it; otherwise it is cleared and the team answers: the widget asks only before the first
+   message, since `/client/v1` does not say whether a conversation has a consent. As built
    (Y-404): moving and merging discard edited drafts too. Splitting discards every draft, since it
    answers both halves, redacts the summaries for the same reason (Y-410), and empties the stored copies of both, which a
    redaction in the other half would not find; it ends `handling` in both halves, each with its own notification and assignment; it moves the runs of the messages that move; the new conversation starts without consent.
@@ -844,9 +849,11 @@ As built (Y-398):
   paragraph for the team's privacy page: "Our support chat is answered first by an AI agent. Your messages are
   sent to {provider} to write the answer. Do not send passwords or card numbers. You can ask for a person at any
   time." It says that it is not legal advice.
-- **Consent (D5)**: with `ask_consent` on, the widget asks once per conversation: "Ask the AI agent" or "Talk to
-  a person". Until the client sends `ai_consent: true` no text goes to the provider, drafts included. Clients
-  that cannot ask, and e-mail, stay without AI. The time is stored on the conversation.
+- **Consent (D5)**, widget **[Exists]**: with `ask_consent` on, the widget asks once per conversation, before its first
+  message: "Ask the AI agent" or "Talk to a person". The choice can be changed until that message is sent, which carries
+  `ai_consent` or `ask_person`; a message sent without a choice carries neither and goes to the team. Until the client
+  sends `ai_consent: true` no text goes to the provider, drafts included. Clients that cannot ask, and e-mail, stay
+  without AI. The time is stored on the conversation.
 - **Kept in Yuva**: messages and drafts as any message; runs without text (ids, reason, model, tokens, cost);
   daily cost totals without people; tries are not stored; saved questions are, with their last answer, since a
   member saved them.
@@ -1167,10 +1174,10 @@ As built (Y-406): `api/cmd/ai-release-test`, its work in `api/internal/ai/eval`,
 
 ## 13. SDKs
 
-- **Widget** **[New]**: label "AI", the line before the first message with the privacy link, "Talk to a person",
+- **Widget** **[Exists]**: label "AI", the line before the first message with the privacy link, "Talk to a person",
   consent card, typing by the AI. Strings in all 47 catalogs. `yuva.js` grows by at most 1 KB gzip and the panel
-  chunk by 2 KB. Headless client: `askPerson()`, `aiConsent` on send. shadcn blocks: label, button, consent
-  card.
+  chunk by 2 KB. Headless client: `askPerson()`, and `ask_person` and `ai_consent` on send, named as on the wire like
+  every other field there. shadcn item `yuva-chat-ai`: label, button, consent card.
 - **Swift and Kotlin** **[New]**: `ai` on the author, `aiHandling`, the same label, line, button and consent
   card, `askPerson()`. Older app versions keep working: they treat `bot` as the team and show its typing
   **[Exists]**, and the first sentence says it is an AI.

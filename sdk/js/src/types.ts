@@ -180,6 +180,8 @@ export interface AnsweredMessage {
   at: string
 }
 
+export type AiChoice = "agent" | "person"
+
 export interface TabState {
   sub: string | null
   open: boolean
@@ -188,6 +190,7 @@ export interface TabState {
   prefill?: string
   suggest_off?: boolean
   pre_chat_off?: boolean
+  ai_choice?: AiChoice
   proactive?: AnsweredMessage
 }
 
