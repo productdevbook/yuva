@@ -118,6 +118,9 @@ this month's. Pass a `name`, or it is called "October news (copy)".
 
 Owners, admins and keys with `broadcasts:write` can duplicate; nothing is sent.
 
+In the panel, choose **Duplicate** in a row's menu under Broadcasts or Triggered, or under **More actions** on the page
+of a broadcast or triggered e-mail (`Shift+D`). The new draft opens.
+
 ## 3. Review and send
 
 "Review and send" shows the checklist the server runs when you schedule. Items marked as blocking stop
@@ -368,6 +371,9 @@ cannot read a later page, the connection is cut: check that the download finishe
 Owners, admins and keys not limited to inboxes may export, with `broadcasts:read` and `contacts:read`; others get
 `403 forbidden`. Each finished export is in the [audit log](operations.md#audit-log) as `broadcast.recipients_exported`,
 with the number of recipients and the names of the filters used, never their values. Assistants cannot export recipients.
+
+In the panel, owners and admins press **Download CSV** above the recipients of a broadcast, or on the **Sent** tab of a
+triggered e-mail. The file has everyone the current search, status and language keep, also beyond the rows shown.
 
 ### Goal
 

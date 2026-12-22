@@ -288,5 +288,6 @@ textarea.field { padding: 10px 12px; min-block-size: 96px; resize: vertical; inl
 .notice.impact-minor { border-inline-start-color: var(--yuva-warn); }
 .notice.impact-major { border-inline-start-color: #ea580c; }
 .notice.impact-critical { border-inline-start-color: var(--yuva-danger); }
+.drop { position: absolute; inset: 8px; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 24px; border: 2px dashed var(--yuva-brand); border-radius: 12px; background: var(--yuva-bg); color: var(--yuva-fg); font-weight: 500; text-align: center; opacity: 0.94; pointer-events: none; }
 .sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `

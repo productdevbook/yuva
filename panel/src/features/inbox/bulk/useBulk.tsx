@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
 import { useListActions } from "@/features/inbox/memberState"
-import { useBulkTeam, useBulkUpdateConversations, useCounts, useDeleteConversations } from "@/features/inbox/queries"
+import { useBulkUpdateConversations, useCounts, useDeleteConversations } from "@/features/inbox/queries"
 import { spamBulkDone } from "@/features/conversation/spamText"
 import { useStar } from "@/features/inbox/star"
 import type { Selection } from "@/hooks/use-selection"
@@ -12,8 +12,10 @@ import {
   type ConversationBulkFailure,
   type ConversationBulkUpdate,
   type ConversationListItem,
+  type Priority,
 } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
+import { useEnumText } from "@/lib/enums"
 import { useErrorText } from "@/lib/errors"
 import { useSession } from "@/lib/session"
 import { toast } from "@/lib/toast"
@@ -44,12 +46,12 @@ function statusOf(c: ConversationListItem): Change {
 export function useBulk(rows: ConversationListItem[], sel: Selection) {
   const { t } = useLingui()
   const errorText = useErrorText()
+  const enums = useEnumText()
   const me = useSession().membership.member_id
   const [confirm, dialog] = useConfirm()
   const [failures, setFailures] = useState<ConversationBulkFailure[]>([])
   const updater = useBulkUpdateConversations()
   const remover = useDeleteConversations()
-  const teams = useBulkTeam()
   const star = useStar()
   const member = useListActions()
   const chosen = rows.filter((c) => sel.has(c.id))
@@ -88,7 +90,8 @@ export function useBulk(rows: ConversationListItem[], sel: Selection) {
   ) => {
     if (failed.length > 0) setFailures(failed)
     if (done.size === 0) return
-    sel.stop()
+    if (failed.length > 0) sel.keep(failed.map((f) => f.id))
+    else sel.stop()
     toast(text(done.size, spread), async () => {
       for (const g of groupBack(
         before.filter((c) => done.has(c.id)),
@@ -119,7 +122,7 @@ export function useBulk(rows: ConversationListItem[], sel: Selection) {
     dialog,
     failures,
     clearFailures: () => setFailures([]),
-    busy: updater.isPending || remover.isPending || teams.isPending,
+    busy: updater.isPending || remover.isPending,
     allMine,
     anyUnread,
     allStarred,
@@ -202,16 +205,21 @@ export function useBulk(rows: ConversationListItem[], sel: Selection) {
         () => toggle(every)
       )
     },
-    team: (teamId: string | null) =>
-      teams.mutate(
-        { ids: chosen.map((c) => c.id), teamId },
-        {
-          onSuccess: () => {
-            toast(t`Team changed`)
-            sel.stop()
-          },
-          onError: fail,
-        }
+    priority: (priority: Priority) => {
+      const level = enums.priority[priority]
+      return change(
+        chosen.filter((c) => c.priority !== priority),
+        { priority },
+        () => t`Priority set to ${level}`,
+        (c) => ({ priority: c.priority })
+      )
+    },
+    team: (id: string | null) =>
+      change(
+        chosen.filter((c) => (c.team_id ?? null) !== id),
+        { team_id: id },
+        () => t`Team changed`,
+        (c) => ({ team_id: c.team_id ?? null })
       ),
     read: () => {
       const ids = chosen.filter((c) => !!c.unread === anyUnread).map((c) => c.id)

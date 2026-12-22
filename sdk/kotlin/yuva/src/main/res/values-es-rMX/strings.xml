@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Este tipo de archivo no se puede enviar.</string>
     <string name="yuva_error_generic">Algo salió mal.</string>
     <string name="yuva_error_network">Sin conexión. Revisa tu internet e inténtalo de nuevo.</string>
+    <string name="yuva_error_outbox_full">Hay demasiados mensajes pendientes de envío.</string>
     <string name="yuva_error_retry">Reintentar</string>
     <string name="yuva_feedback_allow_email">Respóndeme también por correo</string>
     <string name="yuva_feedback_cancel">Cancelar</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Abre la página de estado</string>
     <string name="yuva_status_closed">Cerrada</string>
     <string name="yuva_thread_attach">Adjuntar una imagen</string>
-    <string name="yuva_thread_failed">No enviado. Toca para reintentar.</string>
+    <string name="yuva_thread_not_sent">No enviado</string>
+    <string name="yuva_thread_waiting">Pendiente de envío</string>
+    <string name="yuva_thread_delete">Eliminar</string>
     <string name="yuva_thread_placeholder">Escribe un mensaje…</string>
     <string name="yuva_thread_seen">Visto</string>
     <string name="yuva_thread_send">Enviar</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">Quitar %1$s</string>
     <string name="yuva_attachment_too_many">Puedes adjuntar hasta %1$d archivos.</string>
     <string name="yuva_feedback_attachment">Adjunto</string>
+    <string name="yuva_help_title">Centro de ayuda</string>
+    <string name="yuva_help_search">Buscar ayuda</string>
+    <string name="yuva_help_popular">Artículos populares</string>
+    <string name="yuva_help_message_us">Escríbenos</string>
+    <string name="yuva_help_still_stuck">¿Sigues sin resolverlo?</string>
+    <string name="yuva_help_no_results">No se encontraron artículos.</string>
+    <string name="yuva_help_helpful">¿Te fue útil?</string>
+    <string name="yuva_help_yes">Sí</string>
+    <string name="yuva_help_no">No</string>
+    <string name="yuva_help_thanks">Gracias por tus comentarios</string>
+    <string name="yuva_help_related">Artículos relacionados</string>
+    <string name="yuva_help_loading">Cargando…</string>
+    <string name="yuva_help_failed">No se pudo cargar. Inténtalo de nuevo.</string>
+    <string name="yuva_help_gone">Este artículo ya no está disponible.</string>
 </resources>

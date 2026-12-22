@@ -1,11 +1,18 @@
 import { defineComponent, h, onMounted, ref, watch, type PropType } from "vue"
 import { useRuntimeConfig } from "#imports"
-import type { IdentityTokenSource, Layout } from "../../types"
+import type { YuvaChatElement } from "../../element"
+import { followIdentity } from "../../identity"
+import type {
+  ChatConversationDetail,
+  ComposeOptions,
+  IdentityTokenSource,
+  LauncherMode,
+  Layout,
+  Theme,
+} from "../../types"
 import type { DiscussionDetailEvent, DiscussionPostDetail, PageFeedbackDetail, PageRatingDetail } from "../../docs"
 import type { ReaderProfile } from "../../client/api"
 import type { SubscribeDetail, SubscribeErrorDetail } from "../../subscribe"
-
-type Tokened = HTMLElement & { setIdentityToken(source: IdentityTokenSource | null): void }
 
 const shared = {
   channel: String,
@@ -17,7 +24,13 @@ const shared = {
 
 const docsProps = { ...shared, page: String, pageTitle: String }
 
-const chatProps = { ...shared, layout: String as PropType<Layout>, open: Boolean }
+const chatProps = {
+  ...shared,
+  layout: String as PropType<Layout>,
+  launcher: String as PropType<LauncherMode>,
+  theme: String as PropType<Theme>,
+  open: Boolean,
+}
 
 const subscribeProps = {
   ...shared,
@@ -51,17 +64,18 @@ function setup(
   listeners: Record<string, (event: Event) => void>
 ) {
   const config = useRuntimeConfig().public.yuva
-  const element = ref<Tokened | null>(null)
+  const element = ref<HTMLElement | null>(null)
   const route = config?.identity ? identityRoute(config.identity) : undefined
+
+  const token = () => (props.identityToken === undefined ? route : props.identityToken)
+  const follow = followIdentity(tag, token)
 
   onMounted(() => {
     void load()
     watch(
-      () => (props.identityToken === undefined ? route : props.identityToken),
-      (source) => {
-        const target = element.value
-        if (!target || typeof source !== "function") return
-        void customElements.whenDefined(tag).then(() => target.setIdentityToken(source))
+      () => (token() ? typeof token() : "none"),
+      () => {
+        if (element.value) void follow(element.value)
       },
       { immediate: true }
     )
@@ -139,24 +153,57 @@ export const YuvaDiscussions = defineComponent({
   },
 })
 
-export const YuvaChat = defineComponent({
+export interface YuvaChatMethods {
+  readonly element: YuvaChatElement | null
+  open(): Promise<void>
+  close(): Promise<void>
+  compose(options?: ComposeOptions): Promise<void>
+}
+
+const chatComponent = defineComponent({
   name: "YuvaChat",
   props: chatProps,
   emits: {
     unread: (_: { count: number }) => true,
+    open: () => true,
+    close: () => true,
+    conversationStarted: (_: ChatConversationDetail) => true,
+    messageSent: (_: ChatConversationDetail) => true,
   },
   setup(props, { emit, expose }) {
     const { element, render } = setup(
       "yuva-chat",
       () => import("../../chat"),
       props,
-      (p) => ({ layout: p.layout, open: p.open || undefined }),
-      { onYuvaUnread: detail<{ count: number }>((d) => emit("unread", d)) }
+      (p) => ({ layout: p.layout, launcher: p.launcher, theme: p.theme, open: p.open || undefined }),
+      {
+        onYuvaUnread: detail<{ count: number }>((d) => emit("unread", d)),
+        onYuvaOpen: () => emit("open"),
+        onYuvaClose: () => emit("close"),
+        onYuvaConversationStarted: detail<ChatConversationDetail>((d) => emit("conversationStarted", d)),
+        onYuvaMessageSent: detail<ChatConversationDetail>((d) => emit("messageSent", d)),
+      }
     )
-    expose({ element })
+    const call = async (method: (chat: YuvaChatElement) => Promise<void> | void) => {
+      await customElements.whenDefined("yuva-chat")
+      if (element.value) await method(element.value as unknown as YuvaChatElement)
+    }
+    expose({
+      element,
+      open: () => call((chat) => chat.open()),
+      close: () => call((chat) => chat.close()),
+      compose: (options?: ComposeOptions) => call((chat) => chat.compose(options)),
+    })
     return render
   },
 })
+
+type ChatInstance = InstanceType<typeof chatComponent>
+
+// `open` is a prop and an exposed method; a template ref reads the method.
+export const YuvaChat = chatComponent as typeof chatComponent & {
+  new (...args: any[]): Omit<ChatInstance, keyof YuvaChatMethods> & YuvaChatMethods
+}
 
 export const YuvaSubscribe = defineComponent({
   name: "YuvaSubscribe",

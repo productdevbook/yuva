@@ -30,6 +30,7 @@ const API_FILTERS = [
   "label_id",
   "team",
   "team_id",
+  "priority",
   "sla_state",
   "sla_breached_after",
   "sla_breached_before",
@@ -66,6 +67,7 @@ const kindFilters: Record<InboxKind, ConversationFilters> = {
 const ORDERS: Record<string, ConversationFilters["sort"]> = {
   oldest: "waiting",
   due: "sla_due",
+  priority: "priority",
   recent: "last_activity",
 }
 

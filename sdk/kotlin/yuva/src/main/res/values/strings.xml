@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">This kind of file can\'t be sent.</string>
     <string name="yuva_error_generic">Something went wrong.</string>
     <string name="yuva_error_network">No connection. Check your internet and try again.</string>
+    <string name="yuva_error_outbox_full">Too many messages are waiting to be sent.</string>
     <string name="yuva_error_retry">Try again</string>
     <string name="yuva_feedback_allow_email">Reply to me by e-mail too</string>
     <string name="yuva_feedback_cancel">Cancel</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Opens the status page</string>
     <string name="yuva_status_closed">Closed</string>
     <string name="yuva_thread_attach">Attach an image</string>
-    <string name="yuva_thread_failed">Not sent. Tap to retry.</string>
+    <string name="yuva_thread_not_sent">Not sent</string>
+    <string name="yuva_thread_waiting">Waiting to send</string>
+    <string name="yuva_thread_delete">Delete</string>
     <string name="yuva_thread_placeholder">Write a message…</string>
     <string name="yuva_thread_seen">Seen</string>
     <string name="yuva_thread_send">Send</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">Remove %1$s</string>
     <string name="yuva_attachment_too_many">You can attach up to %1$d files.</string>
     <string name="yuva_feedback_attachment">Attachment</string>
+    <string name="yuva_help_title">Help center</string>
+    <string name="yuva_help_search">Search for help</string>
+    <string name="yuva_help_popular">Popular articles</string>
+    <string name="yuva_help_message_us">Message us</string>
+    <string name="yuva_help_still_stuck">Still stuck?</string>
+    <string name="yuva_help_no_results">No articles found.</string>
+    <string name="yuva_help_helpful">Was this helpful?</string>
+    <string name="yuva_help_yes">Yes</string>
+    <string name="yuva_help_no">No</string>
+    <string name="yuva_help_thanks">Thanks for your feedback</string>
+    <string name="yuva_help_related">Related articles</string>
+    <string name="yuva_help_loading">Loading…</string>
+    <string name="yuva_help_failed">Could not load this. Try again.</string>
+    <string name="yuva_help_gone">This article is no longer available.</string>
 </resources>

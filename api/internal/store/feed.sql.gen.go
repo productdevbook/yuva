@@ -810,7 +810,7 @@ WHERE f.workspace_id = $2 AND f.id IN (
     ORDER BY x.snoozed_until
     LIMIT $3
     FOR UPDATE SKIP LOCKED)
-RETURNING f.member_id
+RETURNING f.member_id, f.conversation_id, f.event
 `
 
 type WakeDueFeedParams struct {
@@ -819,19 +819,25 @@ type WakeDueFeedParams struct {
 	Lim         int32
 }
 
-func (q *Queries) WakeDueFeed(ctx context.Context, arg WakeDueFeedParams) ([]uuid.UUID, error) {
+type WakeDueFeedRow struct {
+	MemberID       uuid.UUID
+	ConversationID *uuid.UUID
+	Event          string
+}
+
+func (q *Queries) WakeDueFeed(ctx context.Context, arg WakeDueFeedParams) ([]WakeDueFeedRow, error) {
 	rows, err := q.db.Query(ctx, wakeDueFeed, arg.Now, arg.WorkspaceID, arg.Lim)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var items []uuid.UUID
+	var items []WakeDueFeedRow
 	for rows.Next() {
-		var member_id uuid.UUID
-		if err := rows.Scan(&member_id); err != nil {
+		var i WakeDueFeedRow
+		if err := rows.Scan(&i.MemberID, &i.ConversationID, &i.Event); err != nil {
 			return nil, err
 		}
-		items = append(items, member_id)
+		items = append(items, i)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err

@@ -135,6 +135,10 @@ msgid "Dismiss"
 msgstr "关闭"
 
 #: src/panel/chat.ts
+msgid "Drop files to attach"
+msgstr "松开即可添加附件"
+
+#: src/panel/chat.ts
 msgid "E-mail address"
 msgstr "电子邮件地址"
 
@@ -439,6 +443,10 @@ msgstr "新鲜事"
 #: src/panel/chat.ts
 msgid "Write a message…"
 msgstr "输入消息…"
+
+#: src/panel/chat.ts
+msgid "You can attach up to {maxFiles} files."
+msgstr "最多可添加 {maxFiles} 个附件。"
 
 #: src/panel/chat.ts
 msgid "You seem to be offline."

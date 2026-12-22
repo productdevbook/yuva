@@ -135,6 +135,10 @@ msgid "Dismiss"
 msgstr "Descarta"
 
 #: src/panel/chat.ts
+msgid "Drop files to attach"
+msgstr "Deixeu anar els fitxers per adjuntar-los"
+
+#: src/panel/chat.ts
 msgid "E-mail address"
 msgstr "Adreça electrònica"
 
@@ -439,6 +443,10 @@ msgstr "Novetats"
 #: src/panel/chat.ts
 msgid "Write a message…"
 msgstr "Escriu un missatge…"
+
+#: src/panel/chat.ts
+msgid "You can attach up to {maxFiles} files."
+msgstr "Podeu adjuntar fins a {maxFiles} fitxers."
 
 #: src/panel/chat.ts
 msgid "You seem to be offline."

@@ -4009,6 +4009,10 @@ msgstr "Otra página ya usa esta dirección, ahora o antes."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Otra página verificó este dominio primero y solo una reclamación verificada conserva un nombre. Quita el dominio o empieza de nuevo cuando la otra página lo libere."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Otra persona ya tiene esta dirección de correo."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Otra respuesta guardada ya usa este atajo."
@@ -4112,7 +4116,7 @@ msgstr "Responde conversaciones en sus buzones."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Responde al correo que llega a {name} mientras su propietario está ausente."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Cualquiera"
 
@@ -5838,6 +5842,7 @@ msgstr "Se elige al mapear"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -6442,7 +6447,6 @@ msgstr "Conversación para probarlo"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7819,6 +7823,7 @@ msgstr "Descargar {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Descárgalo y descomprímelo, y sube el archivo .mbox de la carpeta Takeout › Mail. El archivo .mbox dentro del .zip está comprimido y no se puede leer desde ahí."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Descargar CSV"
@@ -7957,14 +7962,18 @@ msgstr "Vence pronto, la más cercana en {left}"
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
 
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Duplicar"
+
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Duplicates"
 msgstr "Duplicados"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8173,6 +8182,7 @@ msgstr "Editar"
 msgid "Edit {0}"
 msgstr "Editar {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Editar {name}"
@@ -8651,6 +8661,10 @@ msgstr "Exportar"
 msgid "Export all matches (CSV)"
 msgstr "Exportar todas las coincidencias (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "Exportar todas las coincidencias"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8999,7 +9013,6 @@ msgstr "Primera respuesta, mediana"
 msgid "First rows of the file"
 msgstr "Primeras filas del archivo"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Visto por primera vez"
@@ -9807,6 +9820,10 @@ msgstr "Alta"
 #: src/features/inbox/Search.tsx
 msgid "highest priority first"
 msgstr "mayor prioridad primero"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "Mayor prioridad primero"
 
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
@@ -11254,7 +11271,6 @@ msgstr "Última ejecución {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "Última ejecución {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "Visto por última vez"
@@ -12774,7 +12790,6 @@ msgstr "No me ha llegado el correo del ticket; ¿cuándo llegará?"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13304,6 +13319,7 @@ msgstr "A continuación, elige adónde van."
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13414,6 +13430,11 @@ msgstr "Sin condiciones: la regla se ejecuta para toda conversación que el disp
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "Sin confirmación"
+
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "No hay ninguna conversación #{number}"
 
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
@@ -13832,6 +13853,7 @@ msgstr "No se midió ningún objetivo en este periodo."
 msgid "no team"
 msgstr "sin equipo"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Sin equipo"
@@ -13921,10 +13943,6 @@ msgstr "Nadie más lo ve."
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "No se encontró a nadie"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "Hasta ahora no se ha encontrado a nadie"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15133,7 +15151,6 @@ msgstr "abierto"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -15196,6 +15213,7 @@ msgstr "Abrir plugins de ChatGPT"
 msgid "Open Claude connectors"
 msgstr "Abrir conectores de Claude"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -16338,7 +16356,6 @@ msgstr "Texto sin formato. Los enlaces funcionan."
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "Plan"
@@ -16522,6 +16539,8 @@ msgstr "Imprimir…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16534,6 +16553,7 @@ msgid "Priority customers"
 msgstr "Clientes prioritarios"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "Prioridad establecida en {level}"
 
@@ -16608,7 +16628,6 @@ msgstr "Backend de producción"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -17334,6 +17353,7 @@ msgid "remove {drop}"
 msgstr "quitar {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Quitar {email}"
@@ -17495,10 +17515,6 @@ msgstr "Quitar el proveedor…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "Quitar destacado"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "Quitar el equipo"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -18241,6 +18257,7 @@ msgstr "Rotarlo detiene al instante los tokens firmados con el secreto actual."
 msgid "Round robin"
 msgstr "Por turnos"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Acciones de la fila"
@@ -18464,8 +18481,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "Guarda la lista tal como está ahora: pestaña, filtros, búsqueda y orden."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "Guarda la lista de personas tal como está ahora: su pestaña, búsqueda, orden y filtros de atributos. Los bloqueados y no entregables no se guardan."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "Guarda la lista de personas tal como está ahora: su pestaña, búsqueda, orden y filtros."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18810,6 +18827,7 @@ msgstr "Buscado, sin artículo"
 msgid "searches"
 msgstr "búsquedas"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Buscando…"
@@ -18924,6 +18942,10 @@ msgstr "Seleccionar los {total}"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "Seleccionar todo lo mostrado"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "Selecciona como máximo {max} personas para exportarlas"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -21318,7 +21340,7 @@ msgstr "Comprobación TCP"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23707,6 +23729,10 @@ msgstr "Esta página aún no es pública, así que los visitantes no ven nada ha
 msgid "This period"
 msgstr "Este periodo"
 
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Esta persona también escribe a un buzón al que no tienes acceso. Pide a un administrador que cambie sus direcciones de correo."
+
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."
 msgstr "Esta persona rechazó correos como este, así que no puede enviarse con un diseño. Envíalo sin diseño."
@@ -23827,6 +23853,10 @@ msgstr "Este equipo no cubre el buzón de la conversación."
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "Este equipo ya no existe."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "Este equipo no tiene acceso a la bandeja de entrada"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."
@@ -24984,7 +25014,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "Se usa en la asignación y en los filtros; la descripción aparece bajo el nombre en la lista de equipos."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26319,6 +26348,7 @@ msgstr "Escribió: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

@@ -130,6 +130,7 @@ export function useErrorText() {
       return t`This person unsubscribed from everything, reported a mail as spam or had their data erased, so the team cannot add them again.`
     if (err.code === "suppressed")
       return t`Mail to this address bounced or was reported as spam, so it cannot be added.`
+    if (err.code === "email_taken") return t`Another person already has this e-mail address.`
     if (err.code === "invalid_email") return t`This is not a valid e-mail address.`
     if (err.code === "confirmation_limit")
       return t`This address got as many confirmation mails as allowed for now. Try again tomorrow.`

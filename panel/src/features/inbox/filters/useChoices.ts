@@ -5,6 +5,7 @@ import type { InboxAddress } from "@/features/inbox/address"
 import { useSentBroadcasts, useSites } from "@/features/inbox/filters/queries"
 import type { SlaState } from "@/lib/api"
 import { useFeedbackCategories } from "@/lib/categories"
+import { PRIORITIES, useEnumText } from "@/lib/enums"
 import { useSourceText } from "@/lib/source"
 import { useSlaText } from "@/lib/useSla"
 import { useCustomFields, useLabels, useMembers, useMyTeams, useTeams } from "@/lib/workspace"
@@ -12,12 +13,19 @@ import { useCustomFields, useLabels, useMembers, useMyTeams, useTeams } from "@/
 const SLA_STATES: SlaState[] = ["breached", "due_soon", "on_track", "paused", "met"]
 const CHANNELS = ["email", "chat", "app"] as const
 
-export type Choice = { key: string; label: string; options: [string, string][]; input?: "text" | "number" | "date" }
+export type Choice = {
+  key: string
+  label: string
+  options: [string, string][]
+  several?: boolean
+  input?: "text" | "number" | "date"
+}
 
 export function useChoices(address: InboxAddress): Choice[] {
   const { t } = useLingui()
   const sourceText = useSourceText()
   const slaText = useSlaText()
+  const text = useEnumText()
   const members = useMembers().data ?? []
   const labels = useLabels().data ?? []
   const teams = useTeams().data ?? []
@@ -49,6 +57,7 @@ export function useChoices(address: InboxAddress): Choice[] {
           : [],
     },
     { key: "unread", label: t`Read`, options: [["1", t`Unread only`]] },
+    { key: "priority", label: t`Priority`, several: true, options: PRIORITIES.map((p) => [p, text.priority[p]]) },
     { key: "label_id", label: t`Label`, options: labels.map((l) => [l.id, l.name]) },
     { key: "team_id", label: t`Team`, options: teams.map((x) => [x.id, x.name]) },
     { key: "team", label: t`My teams`, options: inMyTeam ? [["mine", t`My teams`]] : [] },
@@ -94,6 +103,7 @@ export function useChoices(address: InboxAddress): Choice[] {
       options: [
         ["oldest", t`Waiting longest`],
         ["due", t`Due first`],
+        ["priority", t`Highest priority first`],
         ["recent", t`Latest activity`],
       ],
     },

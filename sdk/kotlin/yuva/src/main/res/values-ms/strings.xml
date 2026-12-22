@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Jenis fail ini tidak boleh dihantar.</string>
     <string name="yuva_error_generic">Sesuatu telah berlaku.</string>
     <string name="yuva_error_network">Tiada sambungan. Semak internet anda dan cuba lagi.</string>
+    <string name="yuva_error_outbox_full">Terlalu banyak mesej menunggu untuk dihantar.</string>
     <string name="yuva_error_retry">Cuba lagi</string>
     <string name="yuva_feedback_allow_email">Balas saya melalui e-mel juga</string>
     <string name="yuva_feedback_cancel">Batal</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Membuka halaman status</string>
     <string name="yuva_status_closed">Ditutup</string>
     <string name="yuva_thread_attach">Lampirkan imej</string>
-    <string name="yuva_thread_failed">Tidak dihantar. Ketik untuk cuba lagi.</string>
+    <string name="yuva_thread_not_sent">Tidak dihantar</string>
+    <string name="yuva_thread_waiting">Menunggu untuk dihantar</string>
+    <string name="yuva_thread_delete">Padam</string>
     <string name="yuva_thread_placeholder">Tulis mesej…</string>
     <string name="yuva_thread_seen">Dilihat</string>
     <string name="yuva_thread_send">Hantar</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">Alih keluar %1$s</string>
     <string name="yuva_attachment_too_many">Anda boleh melampirkan sehingga %1$d fail.</string>
     <string name="yuva_feedback_attachment">Lampiran</string>
+    <string name="yuva_help_title">Pusat bantuan</string>
+    <string name="yuva_help_search">Cari bantuan</string>
+    <string name="yuva_help_popular">Artikel popular</string>
+    <string name="yuva_help_message_us">Hantar mesej kepada kami</string>
+    <string name="yuva_help_still_stuck">Masih tersekat?</string>
+    <string name="yuva_help_no_results">Tiada artikel ditemui.</string>
+    <string name="yuva_help_helpful">Adakah ini membantu?</string>
+    <string name="yuva_help_yes">Ya</string>
+    <string name="yuva_help_no">Tidak</string>
+    <string name="yuva_help_thanks">Terima kasih atas maklum balas anda</string>
+    <string name="yuva_help_related">Artikel berkaitan</string>
+    <string name="yuva_help_loading">Memuatkan…</string>
+    <string name="yuva_help_failed">Tidak dapat dimuatkan. Cuba lagi.</string>
+    <string name="yuva_help_gone">Artikel ini tidak lagi tersedia.</string>
 </resources>

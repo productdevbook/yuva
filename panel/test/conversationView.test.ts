@@ -17,6 +17,7 @@ const { ConversationView } = await import("@/features/conversation/ConversationV
 
 const conversation = {
   id: "cv_1",
+  number: 1234,
   workspace_id: ws,
   inbox_id: "ib_1",
   inbox_purpose: "support",
@@ -65,4 +66,6 @@ test("a loaded conversation renders its title on a direct load", async () => {
   qc.clear()
   assert.equal(error, undefined)
   assert.match(html, /Order went missing/)
+  const text = html.replace(/<!-- -->/g, "")
+  assert.equal(text.match(/#1234/g)?.length, 2)
 })

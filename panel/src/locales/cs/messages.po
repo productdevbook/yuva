@@ -4009,6 +4009,10 @@ msgstr "Tuto adresu už používá jiná stránka, nyní nebo dříve."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Jiná stránka tuto doménu ověřila dříve a název drží jen ověřený nárok. Doménu odeberte, nebo začněte znovu, až ji druhá stránka uvolní."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Tuto e-mailovou adresu už má jiná osoba."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Jiná uložená odpověď už tuto zkratku používá."
@@ -4112,7 +4116,7 @@ msgstr "Odpovídá na konverzace ve svých schránkách."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Odpovídá na poštu pro {name}, když je vlastník pryč."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Jakýkoli"
 
@@ -5838,6 +5842,7 @@ msgstr "Vybráno při mapování"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -6442,7 +6447,6 @@ msgstr "Konverzace pro vyzkoušení"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7819,6 +7823,7 @@ msgstr "Stáhnout {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Stáhněte a rozbalte, pak nahrajte soubor .mbox ze složky Takeout › Mail. Soubor .mbox uvnitř .zip je komprimovaný a nelze ho odtud číst."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Stáhnout CSV"
@@ -7957,14 +7962,18 @@ msgstr "Brzy končí, nejbližší za {left}"
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
 
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Duplikovat"
+
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Duplicates"
 msgstr "Duplicity"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8173,6 +8182,7 @@ msgstr "Upravit"
 msgid "Edit {0}"
 msgstr "Upravit {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Upravit {name}"
@@ -8651,6 +8661,10 @@ msgstr "Exportovat"
 msgid "Export all matches (CSV)"
 msgstr "Exportovat všechny shody (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "Exportovat všechny shody"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8999,7 +9013,6 @@ msgstr "První odpověď, medián"
 msgid "First rows of the file"
 msgstr "První řádky souboru"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Poprvé spatřen"
@@ -9807,6 +9820,10 @@ msgstr "Vysoká"
 #: src/features/inbox/Search.tsx
 msgid "highest priority first"
 msgstr "nejvyšší priorita první"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "Nejvyšší priorita první"
 
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
@@ -11254,7 +11271,6 @@ msgstr "Poslední běh {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "Poslední běh {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "Naposledy spatřen"
@@ -12774,7 +12790,6 @@ msgstr "Můj e-mail s lístkem nedorazil; kdy dorazí?"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13304,6 +13319,7 @@ msgstr "Dále vyberte, kam půjdou."
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13414,6 +13430,11 @@ msgstr "Žádné podmínky: pravidlo se spustí pro každou konverzaci, na ktero
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "Bez potvrzení"
+
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "Konverzace #{number} neexistuje"
 
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
@@ -13832,6 +13853,7 @@ msgstr "V tomto období nebyl změřen žádný cíl."
 msgid "no team"
 msgstr "žádný tým"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Žádný tým"
@@ -13921,10 +13943,6 @@ msgstr "Nikdo jiný ji nevidí."
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "Nikdo nenalezen"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "Zatím nikdo nenalezen"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15133,7 +15151,6 @@ msgstr "otevřeno"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -15196,6 +15213,7 @@ msgstr "Otevřít pluginy ChatGPT"
 msgid "Open Claude connectors"
 msgstr "Otevřít konektory Claude"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -16338,7 +16356,6 @@ msgstr "Prostý text. Odkazy fungují."
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "Tarif"
@@ -16522,6 +16539,8 @@ msgstr "Tisk…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16534,6 +16553,7 @@ msgid "Priority customers"
 msgstr "Prioritní zákazníci"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "Priorita nastavena na {level}"
 
@@ -16608,7 +16628,6 @@ msgstr "Produkční backend"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -17334,6 +17353,7 @@ msgid "remove {drop}"
 msgstr "odebrat {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Odebrat {email}"
@@ -17495,10 +17515,6 @@ msgstr "Odebrat poskytovatele…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "Odebrat hvězdičku"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "Odebrat tým"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -18241,6 +18257,7 @@ msgstr "Obnovením přestanou okamžitě platit tokeny podepsané stávajícím 
 msgid "Round robin"
 msgstr "Střídavě"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Akce řádku"
@@ -18464,8 +18481,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "Uloží seznam tak, jak je teď: kartu, filtry, hledání a řazení."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "Uloží seznam osob tak, jak je nyní: jeho kartu, hledání, řazení a filtry atributů. Blokované a nedoručitelné se neukládají."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "Uloží seznam osob tak, jak je nyní: jeho kartu, hledání, řazení a filtry."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18810,6 +18827,7 @@ msgstr "Hledáno, bez článku"
 msgid "searches"
 msgstr "hledání"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Hledání…"
@@ -18924,6 +18942,10 @@ msgstr "Vybrat všech {total}"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "Vybrat všechny zobrazené"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "Pro export vyberte nejvýše {max} osob"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -21318,7 +21340,7 @@ msgstr "Kontrola TCP"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23707,6 +23729,10 @@ msgstr "Tato stránka zatím není veřejná, takže návštěvníci nic neuvid�
 msgid "This period"
 msgstr "Toto období"
 
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Tato osoba píše i do schránky, ke které nemáte přístup. O změnu jejích e-mailových adres požádejte správce."
+
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."
 msgstr "Tato osoba takové e-maily odmítla, proto nemůže odejít v návrhu. Pošlete ho bez návrhu."
@@ -23827,6 +23853,10 @@ msgstr "Tento tým nepokrývá schránku konverzace."
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "Tento tým už neexistuje."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "Tento tým nemá ke schránce přístup"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."
@@ -24984,7 +25014,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "Používá se při přiřazování a ve filtrech; popis se zobrazuje pod názvem v seznamu týmů."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26319,6 +26348,7 @@ msgstr "Napsáno: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

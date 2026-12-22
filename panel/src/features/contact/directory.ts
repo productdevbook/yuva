@@ -1,18 +1,17 @@
 import { useMemo } from "react"
 
-import { useContactCounts, type Attributes } from "@/features/contact/peopleQueries"
+import { useContactCounts } from "@/features/contact/peopleQueries"
 import { useContactDirectory } from "@/features/contact/queries"
+import { queryOf } from "@/features/contact/views"
 import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
-import type { Contact } from "@/lib/api"
+import { ApiError, type Contact } from "@/lib/api"
 import { useProduct } from "@/lib/products"
 
 export const TABS = ["all", "customers", "visitors"] as const
 export type PeopleTab = (typeof TABS)[number] | "recent" | "duplicates" | "companies"
 
 export const CHECKS = ["open", "blocked", "undeliverable"] as const
-
-const ATTRIBUTE = /^attribute\.[A-Za-z0-9_.-]{1,64}$/
 
 function attribute(c: Contact, key: string) {
   const v = c.attributes?.[key]
@@ -34,43 +33,37 @@ export function useDirectory() {
   const tab: PeopleTab =
     raw === "recent" || raw === "duplicates" || raw === "companies" ? raw : (TABS.find((x) => x === raw) ?? "all")
   const value = (key: string) => params.get(key) ?? ""
-  const q = useDebounced(value("q").trim(), 250)
-  const recent = tab === "recent" || value("sort") === "last_seen"
-  const pairs = [...params.entries()].filter(([k, v]) => ATTRIBUTE.test(k) && v)
-  const key = pairs.map(([k, v]) => `${k}=${v}`).join("&")
-  const attributes = useMemo(() => Object.fromEntries(new URLSearchParams(key)) as Attributes, [key])
-  const query = useContactDirectory(
-    q,
-    { kind: tab === "customers" ? "known" : tab === "visitors" ? "visitor" : undefined, open: value("open") === "1" },
-    product,
-    recent ? "last_seen" : "created",
-    attributes
-  )
-  const counts = useContactCounts(q, product, attributes)
-  const loaded = useMemo(() => query.data?.pages.flatMap((p) => p.items) ?? [], [query.data])
-  const people = loaded.filter(
-    (c) => (value("blocked") !== "1" || c.blocked) && (value("undeliverable") !== "1" || c.undeliverable.length > 0)
-  )
-  const filters = [...CHECKS.filter((f) => value(f)), ...Object.keys(attributes)]
+  const matching = { ...queryOf(params), product_inbox_id: product || undefined }
+  const q = useDebounced(matching.q ?? "", 250)
+  const asked = { ...matching, q: q || undefined }
+  const query = useContactDirectory(asked)
+  const counts = useContactCounts(asked)
+  const people = useMemo(() => query.data?.pages.flatMap((p) => p.items) ?? [], [query.data])
+  const filters = [
+    ...CHECKS.filter((f) => value(f) === "1"),
+    ...Object.keys(matching).filter((k) => k.startsWith("attribute.")),
+  ]
+  const { error } = query
+  const refused = error instanceof ApiError && error.status === 400 && !error.detail?.startsWith("q ") ? error : null
   return {
     query,
     counts: counts.data,
     people,
     tab,
-    recent,
+    recent: matching.sort === "last_seen",
     product,
+    matching,
+    refused,
     q: value("q"),
     value,
     set,
-    attributes,
-    plans: choices(loaded.map(planOf), value("attribute.plan")),
+    plans: choices(people.map(planOf), value("attribute.plan")),
     countries: choices(
-      loaded.map((c) => attribute(c, "country")),
+      people.map((c) => attribute(c, "country")),
       value("attribute.country")
     ),
     filters,
     narrowed: !!q || filters.length > 0,
-    partly: people.length < loaded.length && query.hasNextPage,
     clear: () => set(Object.fromEntries([...filters, "q"].map((f) => [f, ""]))),
   }
 }

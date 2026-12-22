@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Файл такого типа отправить нельзя.</string>
     <string name="yuva_error_generic">Что-то пошло не так.</string>
     <string name="yuva_error_network">Нет соединения. Проверьте интернет и повторите попытку.</string>
+    <string name="yuva_error_outbox_full">Слишком много сообщений ожидает отправки.</string>
     <string name="yuva_error_retry">Повторить</string>
     <string name="yuva_feedback_allow_email">Отвечайте мне также по e-mail</string>
     <string name="yuva_feedback_cancel">Отмена</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Открывает страницу статуса</string>
     <string name="yuva_status_closed">Закрыт</string>
     <string name="yuva_thread_attach">Прикрепить изображение</string>
-    <string name="yuva_thread_failed">Не отправлено. Нажмите, чтобы повторить.</string>
+    <string name="yuva_thread_not_sent">Не отправлено</string>
+    <string name="yuva_thread_waiting">Ожидает отправки</string>
+    <string name="yuva_thread_delete">Удалить</string>
     <string name="yuva_thread_placeholder">Напишите сообщение…</string>
     <string name="yuva_thread_seen">Прочитано</string>
     <string name="yuva_thread_send">Отправить</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">Удалить %1$s</string>
     <string name="yuva_attachment_too_many">Можно прикрепить не более %1$d файлов.</string>
     <string name="yuva_feedback_attachment">Вложение</string>
+    <string name="yuva_help_title">Справочный центр</string>
+    <string name="yuva_help_search">Поиск в справке</string>
+    <string name="yuva_help_popular">Популярные статьи</string>
+    <string name="yuva_help_message_us">Написать нам</string>
+    <string name="yuva_help_still_stuck">Остались вопросы?</string>
+    <string name="yuva_help_no_results">Статьи не найдены.</string>
+    <string name="yuva_help_helpful">Это было полезно?</string>
+    <string name="yuva_help_yes">Да</string>
+    <string name="yuva_help_no">Нет</string>
+    <string name="yuva_help_thanks">Спасибо за ваш отзыв</string>
+    <string name="yuva_help_related">Похожие статьи</string>
+    <string name="yuva_help_loading">Загрузка…</string>
+    <string name="yuva_help_failed">Не удалось загрузить. Повторите попытку.</string>
+    <string name="yuva_help_gone">Эта статья больше недоступна.</string>
 </resources>

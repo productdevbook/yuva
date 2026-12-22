@@ -6,18 +6,15 @@ import { applyEvent } from "@/lib/live"
 import { useSession } from "@/lib/session"
 import { useLiveContext } from "@/lib/workspace"
 
-export type Attributes = Record<`attribute.${string}`, string>
-
 export type DirectoryQuery = {
   q?: string
   kind?: "known" | "visitor"
   has_open?: boolean
+  blocked?: boolean
+  undeliverable?: boolean
   product_inbox_id?: string
   sort?: "created" | "last_seen"
-}
-
-export function contactQuery(base: DirectoryQuery, attributes: Attributes) {
-  return { ...base, ...attributes } as DirectoryQuery
+  [attribute: `attribute.${string}`]: string
 }
 
 export function duplicatesKey(ws: string) {
@@ -102,46 +99,14 @@ export function useClearUndeliverable(contactId: string) {
   return { ...update, mutate: (email: string) => update.mutate({ clear_undeliverable: [email] }) }
 }
 
-export type DirectoryFilter = { kind?: "known" | "visitor"; open?: boolean }
-
-export function useContactDirectory(
-  q: string,
-  filter: DirectoryFilter,
-  productId?: string,
-  sort: "created" | "last_seen" = "last_seen",
-  attributes: Attributes = {}
-) {
+export function useContactDirectory(query: DirectoryQuery) {
   const { workspaceId: ws } = useSession()
   return useInfiniteQuery({
-    queryKey: [
-      ...keys.contactSearch(ws),
-      "directory",
-      q,
-      filter.kind ?? "",
-      !!filter.open,
-      productId ?? "",
-      sort,
-      attributes,
-    ],
+    queryKey: [...keys.contactSearch(ws), "directory", query],
     queryFn: ({ pageParam }) =>
       unwrap(
         api.GET("/v1/contacts", {
-          params: {
-            query: {
-              ...contactQuery(
-                {
-                  q: q || undefined,
-                  product_inbox_id: productId || undefined,
-                  kind: filter.kind,
-                  has_open: filter.open ? true : undefined,
-                  sort: q ? undefined : sort,
-                },
-                attributes
-              ),
-              cursor: pageParam,
-              limit: 50,
-            },
-          },
+          params: { query: { ...query, sort: query.q ? undefined : query.sort, cursor: pageParam, limit: 50 } },
         })
       ),
     initialPageParam: undefined as string | undefined,
