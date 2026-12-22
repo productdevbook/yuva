@@ -54356,7 +54356,7 @@ components:
           format: date-time
     HelpArticleSummary:
       type: object
-      required: [id, center_id, number, position, paths, visibility, translations, created_at, updated_at]
+      required: [id, center_id, number, position, paths, visibility, ai_use, translations, created_at, updated_at]
       properties:
         id:
           type: string
@@ -54381,6 +54381,8 @@ components:
             type: string
         visibility:
           $ref: "#/components/schemas/HelpVisibility"
+        ai_use:
+          $ref: "#/components/schemas/HelpAiUse"
         translations:
           type: array
           items:

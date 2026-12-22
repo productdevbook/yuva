@@ -372,7 +372,7 @@ func (s *Server) ListHelpArticles(ctx context.Context, req oas.ListHelpArticlesR
 		item := oas.HelpArticleSummary{
 			Id: a.ID, CenterId: a.CenterID, CollectionId: a.CollectionID, Number: a.Number, Position: a.Position, Paths: a.Paths,
 			CreatedByMemberId: a.CreatedByMemberID, CreatedByApiKeyId: a.CreatedByApiKeyID, CreatedAt: a.CreatedAt, UpdatedAt: a.UpdatedAt,
-			Visibility: oas.HelpVisibility(a.Visibility), Translations: []oas.HelpArticleTranslationSummary{},
+			Visibility: oas.HelpVisibility(a.Visibility), AiUse: oas.HelpAiUse(a.AiUse), Translations: []oas.HelpArticleTranslationSummary{},
 		}
 		for _, t := range ts {
 			if t.ArticleID != a.ID {

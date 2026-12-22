@@ -22862,6 +22862,14 @@ type HelpArticleSignalType string
 
 // HelpArticleSummary defines model for HelpArticleSummary.
 type HelpArticleSummary struct {
+	// AiUse What the inbox's AI agent does with the published article.
+	//
+	// - `default`: customers may be told what a public article says; an internal one serves only drafts
+	//   that a member reads first.
+	// - `never`: the agent does not use it.
+	// - `answers`: customers may be told what the article says, also when it is internal. The agent
+	//   never links or names an internal article to them.
+	AiUse    HelpAiUse `json:"ai_use"`
 	CenterId uuid.UUID `json:"center_id"`
 
 	// CollectionId Absent for an article in no collection.

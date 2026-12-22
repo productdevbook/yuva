@@ -34412,6 +34412,7 @@ export interface components {
             position: number;
             paths: string[];
             visibility: components["schemas"]["HelpVisibility"];
+            ai_use: components["schemas"]["HelpAiUse"];
             translations: components["schemas"]["HelpArticleTranslationSummary"][];
             /** Format: uuid */
             created_by_member_id?: string;

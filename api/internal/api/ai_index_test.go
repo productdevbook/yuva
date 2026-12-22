@@ -376,6 +376,12 @@ func TestAITeamOnlyArticles(t *testing.T) {
 	forgot("marked for answers")
 	known("marked for answers", 2, 0, 1, 2)
 	patch(map[string]any{"ai_use": "never"}, "internal", "never")
+	if items := ht.owner.expect(http.StatusOK, "GET", ht.path("/articles"), nil).body["items"].([]any); !slices.ContainsFunc(items, func(v any) bool {
+		a := v.(map[string]any)
+		return a["id"] == id && a["ai_use"] == "never"
+	}) {
+		t.Errorf("the list does not say how the agent uses an article: %v", items)
+	}
 	forgot("not used")
 	known("not used", 0, 0, 0, 1)
 	ht.owner.expect(http.StatusOK, "PUT", ht.path("/articles/"+id+"/translations/en"), map[string]any{"base_version": 1, "title": "Refund limits", "body": "Approve goldfish refunds twice."})
