@@ -71,6 +71,7 @@ const usageText = `usage:
   yuva master-key rotate [--batch <n>]   (re-seals what YUVA_MASTER_KEY_PREVIOUS sealed under YUVA_MASTER_KEY)
   yuva master-key check [--batch <n>]    (exits non-zero while anything is not under YUVA_MASTER_KEY alone)
   yuva vapid-keys                (prints a new Web Push key pair)
+  yuva push-relay                (sends other servers' encrypted notifications to the member apps; needs no database)
   yuva templates render [--dir templates/email]   (writes each gallery template's preview.<locale>.html)
   yuva mcp stdio --url <server> --key <key>   (bridges stdio to the server's /mcp; or YUVA_URL, YUVA_API_KEY)`
 
@@ -85,6 +86,13 @@ func main() {
 	defer stop()
 	if os.Args[1] == "vapid-keys" {
 		if err := vapidKeys(); err != nil {
+			log.Error("fatal", slog.Any("error", err))
+			os.Exit(1)
+		}
+		return
+	}
+	if os.Args[1] == "push-relay" {
+		if err := pushRelay(ctx, log, os.Args[2:]); err != nil {
 			log.Error("fatal", slog.Any("error", err))
 			os.Exit(1)
 		}
