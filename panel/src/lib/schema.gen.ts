@@ -5161,6 +5161,19 @@ export interface paths {
          *     A repeated `client_id` in the same conversation returns the stored message with `200`
          *     instead of writing it again.
          *
+         *     `ai_draft_id` says that a member's outgoing message was written from a draft of the AI agent
+         *     that waits in this conversation. The message goes exactly as given, with the member as
+         *     author; in the same transaction it gets `ai_draft: true`, the agent's run
+         *     (`GET /v1/conversations/{id}/ai-runs`) gets it as `reply_message_id`, with `draft_edited`
+         *     when the text differs in more than white space and formatting, and the agent's draft is deleted
+         *     (`draft.deleted` with an empty body). With `draft: true` or `send_at` the member's draft only
+         *     keeps it and the agent's draft goes on waiting for everyone. A draft of the agent from before
+         *     the customer's newest message can be used while it waits. When another reply was already sent
+         *     from it the answer is `409 ai_draft_sent`; when it was discarded, replaced after the
+         *     customer wrote again, or is not in this conversation, `409 ai_draft_gone`. Nothing is
+         *     stored then; without `ai_draft_id` the text goes as the member's own reply. Notes, `in`
+         *     messages and API keys answer `400 validation_failed`.
+         *
          *     A message or note posted by a member moves that member's read cursor to it in the same
          *     transaction, with the same `conversation.read` event as `POST .../read`.
          *
@@ -5909,6 +5922,10 @@ export interface paths {
          *     scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
          *     `400 validation_failed`.
          *
+         *     `ai_draft_id` sets or, with `null`, clears the draft of the AI agent a member's own reply draft
+         *     was written from; edits without it keep it. A new one must wait in the conversation
+         *     (`409 ai_draft_sent`, `409 ai_draft_gone`, as on `createMessage`, and nothing is changed).
+         *
          *     In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
          *     index, from 0; a picture no longer named is sent as an ordinary file.
          *
@@ -5954,6 +5971,15 @@ export interface paths {
          *     is no longer offered). A draft with the card of a help article that is internal by now is
          *     refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
          *     cannot be sent to a customer`).
+         *
+         *     A member's draft with `ai_draft_id` goes as that member wrote it and uses the AI agent's
+         *     draft up in the same transaction, as on `createMessage`. When another reply was already sent
+         *     from the agent's draft it answers `409 ai_draft_sent`, when the agent's draft no longer waits
+         *     `409 ai_draft_gone`, and the member's draft stays; `ai_draft_id: null` on
+         *     `PATCH /v1/messages/{id}` lets it go as the member's own reply, sent with a new
+         *     `Idempotency-Key`, since a kept key repeats the refusal. A scheduled draft whose
+         *     agent's draft no longer waits goes as the member's own reply at its time; one whose
+         *     agent's draft was sent by then stays a draft with `send_error`.
          *
          *     Members always may, their own drafts and those written with an API key (another member's
          *     draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
@@ -21792,6 +21818,13 @@ export interface components {
              *     Absent otherwise, and never shown to customers.
              */
             ai_draft?: boolean;
+            /**
+             * Format: uuid
+             * @description On a member's own draft: the draft of the AI agent it was written from, as set on
+             *     `createMessage` or `updateMessage`. It stays when that draft is gone. Absent when unset
+             *     and on sent messages (`ai_draft`).
+             */
+            ai_draft_id?: string;
             /** @description Members a note mentions (notes only; absent when it mentions nobody). */
             mentions?: string[];
             /**
@@ -22118,6 +22151,12 @@ export interface components {
             design_id?: string;
             /** @description One of the design's versions to send instead of the contact's; needs `design_id`. */
             design_locale?: components["schemas"]["LanguageTag"];
+            /**
+             * Format: uuid
+             * @description A member's outgoing messages only: the waiting draft of the AI agent in this conversation
+             *     the text was written from. See `createMessage`.
+             */
+            ai_draft_id?: string;
         };
         ConversationForward: {
             to: components["schemas"]["Email"][];
@@ -22299,6 +22338,8 @@ export interface components {
             /** Format: uuid */
             design_id?: string;
             design_locale?: components["schemas"]["LanguageTag"];
+            /** Format: uuid */
+            ai_draft_id?: string;
             files?: string[];
         };
         /** @description Only the fields sent change. */
@@ -22343,6 +22384,13 @@ export interface components {
             design_id?: string | null;
             /** @description One of the design's versions; `null` goes back to the contact's. Absent keeps it, unless `design_id` names another design. */
             design_locale?: string | null;
+            /**
+             * Format: uuid
+             * @description A member's own reply draft only: the waiting draft of the AI agent the text was written
+             *     from, checked as on `createMessage` when it changes; `null` makes the draft the
+             *     member's own again. Absent keeps it.
+             */
+            ai_draft_id?: string | null;
         };
         MessagePage: {
             items: components["schemas"]["Message"][];

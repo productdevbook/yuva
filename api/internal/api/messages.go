@@ -88,9 +88,10 @@ type messageInput struct {
 	undrafted bool
 	designID  *uuid.UUID
 	locale    *string
+	aiDraftID *uuid.UUID
 }
 
-var memberFormFields = []string{"kind", "direction", "body", "html", "client_id", "draft", "signature", "mentions", "article_ids", "macro_id", "then", "to", "cc", "bcc", "from_address", "format", "send_at", "design_id", "design_locale", "saved_file_ids"}
+var memberFormFields = []string{"kind", "direction", "body", "html", "client_id", "draft", "signature", "mentions", "article_ids", "macro_id", "then", "to", "cc", "bcc", "from_address", "format", "send_at", "design_id", "design_locale", "saved_file_ids", "ai_draft_id"}
 
 func (in *messageInput) close() {
 	for _, f := range in.files {
@@ -145,6 +146,9 @@ func (s *Server) validateMessage(p principal, in *messageInput) error {
 		}
 	default:
 		return errValidation("kind must be message or note")
+	}
+	if in.aiDraftID != nil && (in.kind != string(oas.MessageKindMessage) || in.direction != string(oas.Out) || p.memberRef() == nil) {
+		return errAIDraftOwner
 	}
 	if len(in.mentions) > 0 && in.kind != string(oas.MessageKindNote) {
 		return errValidation("only a note can mention members")
@@ -412,6 +416,13 @@ func (s *Server) readMultipart(r *multipart.Reader, workspaceID uuid.UUID, field
 				return nil, errValidation("saved_file_ids must be saved file ids")
 			}
 			in.saved = append(in.saved, id)
+		case "ai_draft_id":
+			id, err := uuid.Parse(strings.TrimSpace(v))
+			if err != nil {
+				in.close()
+				return nil, errValidation("ai_draft_id must be a message id")
+			}
+			in.aiDraftID = &id
 		case "subject":
 			in.subject = &v
 		case "format":
@@ -565,6 +576,9 @@ func messageBody(m messageRow, atts []store.Attachment) oas.Message {
 	}
 	if m.Draft && m.DraftTo != nil && *m.DraftTo != "" {
 		out.DraftToAddress = (*oas.Email)(m.DraftTo)
+	}
+	if m.Draft {
+		out.AiDraftId = m.AiDraftID
 	}
 	if isMarkdown(m.Format) {
 		out.Format = new(oas.MessageFormatMarkdown)
@@ -741,6 +755,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		in.from = (*string)(b.FromAddress)
 		in.sendAt, in.undrafted = b.SendAt, b.Draft != nil && !*b.Draft
 		in.designID, in.locale = b.DesignId, (*string)(b.DesignLocale)
+		in.aiDraftID = b.AiDraftId
 	case req.MultipartBody != nil:
 		limits, err := s.channelLimits(ctx, s.st.Queries, p.workspaceID, conv.ChannelID)
 		if err != nil {
@@ -770,6 +785,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			return oas.CreateMessage200JSONResponse(prev.body()), nil
 		}
 	}
+	written := in.body
 	if err := s.addSavedFiles(ctx, p, conv, in); err != nil {
 		return nil, err
 	}
@@ -854,6 +870,12 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		if err != nil {
 			return err
 		}
+		var source store.GetMessageRow
+		if in.aiDraftID != nil {
+			if source, err = waitingAIDraft(ctx, q, c, *in.aiDraftID, false); err != nil {
+				return err
+			}
+		}
 		now := s.now()
 		outgoing := in.kind == string(oas.MessageKindMessage) && in.direction == string(oas.Out)
 		var keptFrom, keptTo *string
@@ -899,6 +921,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			ID: newID(), WorkspaceID: p.workspaceID, ConversationID: c.ID, Kind: in.kind, Body: in.body,
 			Html: in.html, ClientID: in.clientID, CreatedAt: now, Draft: in.draft, Via: p.viaClient(), Mentions: in.mentions,
 			EmailDesignID: in.designID, EmailDesignLocale: in.locale, Format: &in.format, DraftTo: keptTo,
+			AiDraft: in.aiDraftID != nil && !in.draft, AiDraftID: in.aiDraftID,
 		}
 		if len(in.articles) > 0 {
 			_, cards, err = s.helpCards(ctx, q, c, in.articles)
@@ -1003,6 +1026,11 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			}
 		}
 		events.conversation(realtime.MessageCreated, c, withEmail(messageBody(msg, atts), summary))
+		if in.aiDraftID != nil {
+			if err := s.useAIDraft(ctx, q, events, c, source, msg.ID, written, in.body); err != nil {
+				return err
+			}
+		}
 		if in.direction == string(oas.In) {
 			if err := tellOfHeldWith(ctx, q, events, c, msg.ID); err != nil {
 				return err

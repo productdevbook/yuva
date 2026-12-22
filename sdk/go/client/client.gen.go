@@ -25766,7 +25766,12 @@ type MentionsSeen struct {
 type Message struct {
 	// AiDraft `true` for a message that began as a draft of the AI agent. Whoever sent it is its `author`.
 	// Absent otherwise, and never shown to customers.
-	AiDraft     *bool         `json:"ai_draft,omitempty"`
+	AiDraft *bool `json:"ai_draft,omitempty"`
+
+	// AiDraftId On a member's own draft: the draft of the AI agent it was written from, as set on
+	// `createMessage` or `updateMessage`. It stays when that draft is gone. Absent when unset
+	// and on sent messages (`ai_draft`).
+	AiDraftId   *uuid.UUID    `json:"ai_draft_id,omitempty"`
 	Attachments []Attachment  `json:"attachments"`
 	Author      MessageAuthor `json:"author"`
 
@@ -25928,6 +25933,10 @@ type MessageCardKind string
 
 // MessageCreate defines model for MessageCreate.
 type MessageCreate struct {
+	// AiDraftId A member's outgoing messages only: the waiting draft of the AI agent in this conversation
+	// the text was written from. See `createMessage`.
+	AiDraftId *uuid.UUID `json:"ai_draft_id,omitempty"`
+
 	// ArticleIds Outgoing messages only: help articles of the inbox's center to send as cards. Each must
 	// have a published translation and be public (`400 validation_failed` otherwise, for an
 	// internal one `article_ids: {id} is internal and cannot be sent to a customer`); the card
@@ -26012,6 +26021,8 @@ type MessageCreateKind string
 
 // MessageCreateMultipart defines model for MessageCreateMultipart.
 type MessageCreateMultipart struct {
+	AiDraftId *uuid.UUID `json:"ai_draft_id,omitempty"`
+
 	// ArticleIds Outgoing messages only, published public articles; repeat the field once per article id.
 	ArticleIds *[]uuid.UUID `json:"article_ids,omitempty"`
 
@@ -26418,6 +26429,11 @@ type MessageUnsubscribe struct {
 
 // MessageUpdate Only the fields sent change.
 type MessageUpdate struct {
+	// AiDraftId A member's own reply draft only: the waiting draft of the AI agent the text was written
+	// from, checked as on `createMessage` when it changes; `null` makes the draft the
+	// member's own again. Absent keeps it.
+	AiDraftId nullable.Nullable[uuid.UUID] `json:"ai_draft_id,omitempty"`
+
 	// Bcc New mail drafts only; replaces the stored Bcc.
 	Bcc  *[]Email `json:"bcc,omitempty"`
 	Body *string  `json:"body,omitempty"`
@@ -51496,6 +51512,19 @@ type ClientInterface interface {
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
 	//
+	// `ai_draft_id` says that a member's outgoing message was written from a draft of the AI agent
+	// that waits in this conversation. The message goes exactly as given, with the member as
+	// author; in the same transaction it gets `ai_draft: true`, the agent's run
+	// (`GET /v1/conversations/{id}/ai-runs`) gets it as `reply_message_id`, with `draft_edited`
+	// when the text differs in more than white space and formatting, and the agent's draft is deleted
+	// (`draft.deleted` with an empty body). With `draft: true` or `send_at` the member's draft only
+	// keeps it and the agent's draft goes on waiting for everyone. A draft of the agent from before
+	// the customer's newest message can be used while it waits. When another reply was already sent
+	// from it the answer is `409 ai_draft_sent`; when it was discarded, replaced after the
+	// customer wrote again, or is not in this conversation, `409 ai_draft_gone`. Nothing is
+	// stored then; without `ai_draft_id` the text goes as the member's own reply. Notes, `in`
+	// messages and API keys answer `400 validation_failed`.
+	//
 	// A message or note posted by a member moves that member's read cursor to it in the same
 	// transaction, with the same `conversation.read` event as `POST .../read`.
 	//
@@ -51681,6 +51710,19 @@ type ClientInterface interface {
 	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
+	//
+	// `ai_draft_id` says that a member's outgoing message was written from a draft of the AI agent
+	// that waits in this conversation. The message goes exactly as given, with the member as
+	// author; in the same transaction it gets `ai_draft: true`, the agent's run
+	// (`GET /v1/conversations/{id}/ai-runs`) gets it as `reply_message_id`, with `draft_edited`
+	// when the text differs in more than white space and formatting, and the agent's draft is deleted
+	// (`draft.deleted` with an empty body). With `draft: true` or `send_at` the member's draft only
+	// keeps it and the agent's draft goes on waiting for everyone. A draft of the agent from before
+	// the customer's newest message can be used while it waits. When another reply was already sent
+	// from it the answer is `409 ai_draft_sent`; when it was discarded, replaced after the
+	// customer wrote again, or is not in this conversation, `409 ai_draft_gone`. Nothing is
+	// stored then; without `ai_draft_id` the text goes as the member's own reply. Notes, `in`
+	// messages and API keys answer `400 validation_failed`.
 	//
 	// A message or note posted by a member moves that member's read cursor to it in the same
 	// transaction, with the same `conversation.read` event as `POST .../read`.
@@ -56579,6 +56621,10 @@ type ClientInterface interface {
 	// scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 	// `400 validation_failed`.
 	//
+	// `ai_draft_id` sets or, with `null`, clears the draft of the AI agent a member's own reply draft
+	// was written from; edits without it keep it. A new one must wait in the conversation
+	// (`409 ai_draft_sent`, `409 ai_draft_gone`, as on `createMessage`, and nothing is changed).
+	//
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
@@ -56603,6 +56649,10 @@ type ClientInterface interface {
 	// It changes nothing on the conversation, and on a scheduled draft it changes what the
 	// scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 	// `400 validation_failed`.
+	//
+	// `ai_draft_id` sets or, with `null`, clears the draft of the AI agent a member's own reply draft
+	// was written from; edits without it keep it. A new one must wait in the conversation
+	// (`409 ai_draft_sent`, `409 ai_draft_gone`, as on `createMessage`, and nothing is changed).
 	//
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
@@ -56751,6 +56801,15 @@ type ClientInterface interface {
 	// refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
 	// cannot be sent to a customer`).
 	//
+	// A member's draft with `ai_draft_id` goes as that member wrote it and uses the AI agent's
+	// draft up in the same transaction, as on `createMessage`. When another reply was already sent
+	// from the agent's draft it answers `409 ai_draft_sent`, when the agent's draft no longer waits
+	// `409 ai_draft_gone`, and the member's draft stays; `ai_draft_id: null` on
+	// `PATCH /v1/messages/{id}` lets it go as the member's own reply, sent with a new
+	// `Idempotency-Key`, since a kept key repeats the refusal. A scheduled draft whose
+	// agent's draft no longer waits goes as the member's own reply at its time; one whose
+	// agent's draft was sent by then stays a draft with `send_error`.
+	//
 	// Members always may, their own drafts and those written with an API key (another member's
 	// draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 	// workspace's `bots_may_send` (`403 bot_sending_disabled`).
@@ -56808,6 +56867,15 @@ type ClientInterface interface {
 	// is no longer offered). A draft with the card of a help article that is internal by now is
 	// refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
 	// cannot be sent to a customer`).
+	//
+	// A member's draft with `ai_draft_id` goes as that member wrote it and uses the AI agent's
+	// draft up in the same transaction, as on `createMessage`. When another reply was already sent
+	// from the agent's draft it answers `409 ai_draft_sent`, when the agent's draft no longer waits
+	// `409 ai_draft_gone`, and the member's draft stays; `ai_draft_id: null` on
+	// `PATCH /v1/messages/{id}` lets it go as the member's own reply, sent with a new
+	// `Idempotency-Key`, since a kept key repeats the refusal. A scheduled draft whose
+	// agent's draft no longer waits goes as the member's own reply at its time; one whose
+	// agent's draft was sent by then stays a draft with `send_error`.
 	//
 	// Members always may, their own drafts and those written with an API key (another member's
 	// draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
@@ -70936,6 +71004,19 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
 //
+// `ai_draft_id` says that a member's outgoing message was written from a draft of the AI agent
+// that waits in this conversation. The message goes exactly as given, with the member as
+// author; in the same transaction it gets `ai_draft: true`, the agent's run
+// (`GET /v1/conversations/{id}/ai-runs`) gets it as `reply_message_id`, with `draft_edited`
+// when the text differs in more than white space and formatting, and the agent's draft is deleted
+// (`draft.deleted` with an empty body). With `draft: true` or `send_at` the member's draft only
+// keeps it and the agent's draft goes on waiting for everyone. A draft of the agent from before
+// the customer's newest message can be used while it waits. When another reply was already sent
+// from it the answer is `409 ai_draft_sent`; when it was discarded, replaced after the
+// customer wrote again, or is not in this conversation, `409 ai_draft_gone`. Nothing is
+// stored then; without `ai_draft_id` the text goes as the member's own reply. Notes, `in`
+// messages and API keys answer `400 validation_failed`.
+//
 // A message or note posted by a member moves that member's read cursor to it in the same
 // transaction, with the same `conversation.read` event as `POST .../read`.
 //
@@ -71131,6 +71212,19 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 //
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
+//
+// `ai_draft_id` says that a member's outgoing message was written from a draft of the AI agent
+// that waits in this conversation. The message goes exactly as given, with the member as
+// author; in the same transaction it gets `ai_draft: true`, the agent's run
+// (`GET /v1/conversations/{id}/ai-runs`) gets it as `reply_message_id`, with `draft_edited`
+// when the text differs in more than white space and formatting, and the agent's draft is deleted
+// (`draft.deleted` with an empty body). With `draft: true` or `send_at` the member's draft only
+// keeps it and the agent's draft goes on waiting for everyone. A draft of the agent from before
+// the customer's newest message can be used while it waits. When another reply was already sent
+// from it the answer is `409 ai_draft_sent`; when it was discarded, replaced after the
+// customer wrote again, or is not in this conversation, `409 ai_draft_gone`. Nothing is
+// stored then; without `ai_draft_id` the text goes as the member's own reply. Notes, `in`
+// messages and API keys answer `400 validation_failed`.
 //
 // A message or note posted by a member moves that member's read cursor to it in the same
 // transaction, with the same `conversation.read` event as `POST .../read`.
@@ -79239,6 +79333,10 @@ func (c *Client) DeleteMessage(ctx context.Context, messageId MessageId, params 
 // scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 // `400 validation_failed`.
 //
+// `ai_draft_id` sets or, with `null`, clears the draft of the AI agent a member's own reply draft
+// was written from; edits without it keep it. A new one must wait in the conversation
+// (`409 ai_draft_sent`, `409 ai_draft_gone`, as on `createMessage`, and nothing is changed).
+//
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
 //
@@ -79273,6 +79371,10 @@ func (c *Client) UpdateMessageWithBody(ctx context.Context, messageId MessageId,
 // It changes nothing on the conversation, and on a scheduled draft it changes what the
 // scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 // `400 validation_failed`.
+//
+// `ai_draft_id` sets or, with `null`, clears the draft of the AI agent a member's own reply draft
+// was written from; edits without it keep it. A new one must wait in the conversation
+// (`409 ai_draft_sent`, `409 ai_draft_gone`, as on `createMessage`, and nothing is changed).
 //
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
@@ -79491,6 +79593,15 @@ func (c *Client) UnscheduleMessage(ctx context.Context, messageId MessageId, par
 // refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
 // cannot be sent to a customer`).
 //
+// A member's draft with `ai_draft_id` goes as that member wrote it and uses the AI agent's
+// draft up in the same transaction, as on `createMessage`. When another reply was already sent
+// from the agent's draft it answers `409 ai_draft_sent`, when the agent's draft no longer waits
+// `409 ai_draft_gone`, and the member's draft stays; `ai_draft_id: null` on
+// `PATCH /v1/messages/{id}` lets it go as the member's own reply, sent with a new
+// `Idempotency-Key`, since a kept key repeats the refusal. A scheduled draft whose
+// agent's draft no longer waits goes as the member's own reply at its time; one whose
+// agent's draft was sent by then stays a draft with `send_error`.
+//
 // Members always may, their own drafts and those written with an API key (another member's
 // draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 // workspace's `bots_may_send` (`403 bot_sending_disabled`).
@@ -79558,6 +79669,15 @@ func (c *Client) SendMessageWithBody(ctx context.Context, messageId MessageId, p
 // is no longer offered). A draft with the card of a help article that is internal by now is
 // refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
 // cannot be sent to a customer`).
+//
+// A member's draft with `ai_draft_id` goes as that member wrote it and uses the AI agent's
+// draft up in the same transaction, as on `createMessage`. When another reply was already sent
+// from the agent's draft it answers `409 ai_draft_sent`, when the agent's draft no longer waits
+// `409 ai_draft_gone`, and the member's draft stays; `ai_draft_id: null` on
+// `PATCH /v1/messages/{id}` lets it go as the member's own reply, sent with a new
+// `Idempotency-Key`, since a kept key repeats the refusal. A scheduled draft whose
+// agent's draft no longer waits goes as the member's own reply at its time; one whose
+// agent's draft was sent by then stays a draft with `send_error`.
 //
 // Members always may, their own drafts and those written with an API key (another member's
 // draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
@@ -135315,6 +135435,19 @@ type ClientWithResponsesInterface interface {
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
 	//
+	// `ai_draft_id` says that a member's outgoing message was written from a draft of the AI agent
+	// that waits in this conversation. The message goes exactly as given, with the member as
+	// author; in the same transaction it gets `ai_draft: true`, the agent's run
+	// (`GET /v1/conversations/{id}/ai-runs`) gets it as `reply_message_id`, with `draft_edited`
+	// when the text differs in more than white space and formatting, and the agent's draft is deleted
+	// (`draft.deleted` with an empty body). With `draft: true` or `send_at` the member's draft only
+	// keeps it and the agent's draft goes on waiting for everyone. A draft of the agent from before
+	// the customer's newest message can be used while it waits. When another reply was already sent
+	// from it the answer is `409 ai_draft_sent`; when it was discarded, replaced after the
+	// customer wrote again, or is not in this conversation, `409 ai_draft_gone`. Nothing is
+	// stored then; without `ai_draft_id` the text goes as the member's own reply. Notes, `in`
+	// messages and API keys answer `400 validation_failed`.
+	//
 	// A message or note posted by a member moves that member's read cursor to it in the same
 	// transaction, with the same `conversation.read` event as `POST .../read`.
 	//
@@ -135500,6 +135633,19 @@ type ClientWithResponsesInterface interface {
 	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
+	//
+	// `ai_draft_id` says that a member's outgoing message was written from a draft of the AI agent
+	// that waits in this conversation. The message goes exactly as given, with the member as
+	// author; in the same transaction it gets `ai_draft: true`, the agent's run
+	// (`GET /v1/conversations/{id}/ai-runs`) gets it as `reply_message_id`, with `draft_edited`
+	// when the text differs in more than white space and formatting, and the agent's draft is deleted
+	// (`draft.deleted` with an empty body). With `draft: true` or `send_at` the member's draft only
+	// keeps it and the agent's draft goes on waiting for everyone. A draft of the agent from before
+	// the customer's newest message can be used while it waits. When another reply was already sent
+	// from it the answer is `409 ai_draft_sent`; when it was discarded, replaced after the
+	// customer wrote again, or is not in this conversation, `409 ai_draft_gone`. Nothing is
+	// stored then; without `ai_draft_id` the text goes as the member's own reply. Notes, `in`
+	// messages and API keys answer `400 validation_failed`.
 	//
 	// A message or note posted by a member moves that member's read cursor to it in the same
 	// transaction, with the same `conversation.read` event as `POST .../read`.
@@ -140688,6 +140834,10 @@ type ClientWithResponsesInterface interface {
 	// scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 	// `400 validation_failed`.
 	//
+	// `ai_draft_id` sets or, with `null`, clears the draft of the AI agent a member's own reply draft
+	// was written from; edits without it keep it. A new one must wait in the conversation
+	// (`409 ai_draft_sent`, `409 ai_draft_gone`, as on `createMessage`, and nothing is changed).
+	//
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
@@ -140712,6 +140862,10 @@ type ClientWithResponsesInterface interface {
 	// It changes nothing on the conversation, and on a scheduled draft it changes what the
 	// scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 	// `400 validation_failed`.
+	//
+	// `ai_draft_id` sets or, with `null`, clears the draft of the AI agent a member's own reply draft
+	// was written from; edits without it keep it. A new one must wait in the conversation
+	// (`409 ai_draft_sent`, `409 ai_draft_gone`, as on `createMessage`, and nothing is changed).
 	//
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
@@ -140872,6 +141026,15 @@ type ClientWithResponsesInterface interface {
 	// refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
 	// cannot be sent to a customer`).
 	//
+	// A member's draft with `ai_draft_id` goes as that member wrote it and uses the AI agent's
+	// draft up in the same transaction, as on `createMessage`. When another reply was already sent
+	// from the agent's draft it answers `409 ai_draft_sent`, when the agent's draft no longer waits
+	// `409 ai_draft_gone`, and the member's draft stays; `ai_draft_id: null` on
+	// `PATCH /v1/messages/{id}` lets it go as the member's own reply, sent with a new
+	// `Idempotency-Key`, since a kept key repeats the refusal. A scheduled draft whose
+	// agent's draft no longer waits goes as the member's own reply at its time; one whose
+	// agent's draft was sent by then stays a draft with `send_error`.
+	//
 	// Members always may, their own drafts and those written with an API key (another member's
 	// draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 	// workspace's `bots_may_send` (`403 bot_sending_disabled`).
@@ -140929,6 +141092,15 @@ type ClientWithResponsesInterface interface {
 	// is no longer offered). A draft with the card of a help article that is internal by now is
 	// refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
 	// cannot be sent to a customer`).
+	//
+	// A member's draft with `ai_draft_id` goes as that member wrote it and uses the AI agent's
+	// draft up in the same transaction, as on `createMessage`. When another reply was already sent
+	// from the agent's draft it answers `409 ai_draft_sent`, when the agent's draft no longer waits
+	// `409 ai_draft_gone`, and the member's draft stays; `ai_draft_id: null` on
+	// `PATCH /v1/messages/{id}` lets it go as the member's own reply, sent with a new
+	// `Idempotency-Key`, since a kept key repeats the refusal. A scheduled draft whose
+	// agent's draft no longer waits goes as the member's own reply at its time; one whose
+	// agent's draft was sent by then stays a draft with `send_error`.
 	//
 	// Members always may, their own drafts and those written with an API key (another member's
 	// draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
@@ -200084,6 +200256,19 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
 //
+// `ai_draft_id` says that a member's outgoing message was written from a draft of the AI agent
+// that waits in this conversation. The message goes exactly as given, with the member as
+// author; in the same transaction it gets `ai_draft: true`, the agent's run
+// (`GET /v1/conversations/{id}/ai-runs`) gets it as `reply_message_id`, with `draft_edited`
+// when the text differs in more than white space and formatting, and the agent's draft is deleted
+// (`draft.deleted` with an empty body). With `draft: true` or `send_at` the member's draft only
+// keeps it and the agent's draft goes on waiting for everyone. A draft of the agent from before
+// the customer's newest message can be used while it waits. When another reply was already sent
+// from it the answer is `409 ai_draft_sent`; when it was discarded, replaced after the
+// customer wrote again, or is not in this conversation, `409 ai_draft_gone`. Nothing is
+// stored then; without `ai_draft_id` the text goes as the member's own reply. Notes, `in`
+// messages and API keys answer `400 validation_failed`.
+//
 // A message or note posted by a member moves that member's read cursor to it in the same
 // transaction, with the same `conversation.read` event as `POST .../read`.
 //
@@ -200275,6 +200460,19 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 //
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
+//
+// `ai_draft_id` says that a member's outgoing message was written from a draft of the AI agent
+// that waits in this conversation. The message goes exactly as given, with the member as
+// author; in the same transaction it gets `ai_draft: true`, the agent's run
+// (`GET /v1/conversations/{id}/ai-runs`) gets it as `reply_message_id`, with `draft_edited`
+// when the text differs in more than white space and formatting, and the agent's draft is deleted
+// (`draft.deleted` with an empty body). With `draft: true` or `send_at` the member's draft only
+// keeps it and the agent's draft goes on waiting for everyone. A draft of the agent from before
+// the customer's newest message can be used while it waits. When another reply was already sent
+// from it the answer is `409 ai_draft_sent`; when it was discarded, replaced after the
+// customer wrote again, or is not in this conversation, `409 ai_draft_gone`. Nothing is
+// stored then; without `ai_draft_id` the text goes as the member's own reply. Notes, `in`
+// messages and API keys answer `400 validation_failed`.
 //
 // A message or note posted by a member moves that member's read cursor to it in the same
 // transaction, with the same `conversation.read` event as `POST .../read`.
@@ -207389,6 +207587,10 @@ func (c *ClientWithResponses) DeleteMessageWithResponse(ctx context.Context, mes
 // scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 // `400 validation_failed`.
 //
+// `ai_draft_id` sets or, with `null`, clears the draft of the AI agent a member's own reply draft
+// was written from; edits without it keep it. A new one must wait in the conversation
+// (`409 ai_draft_sent`, `409 ai_draft_gone`, as on `createMessage`, and nothing is changed).
+//
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
 //
@@ -207419,6 +207621,10 @@ func (c *ClientWithResponses) UpdateMessageWithBodyWithResponse(ctx context.Cont
 // It changes nothing on the conversation, and on a scheduled draft it changes what the
 // scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
 // `400 validation_failed`.
+//
+// `ai_draft_id` sets or, with `null`, clears the draft of the AI agent a member's own reply draft
+// was written from; edits without it keep it. A new one must wait in the conversation
+// (`409 ai_draft_sent`, `409 ai_draft_gone`, as on `createMessage`, and nothing is changed).
 //
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
@@ -207621,6 +207827,15 @@ func (c *ClientWithResponses) UnscheduleMessageWithResponse(ctx context.Context,
 // refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
 // cannot be sent to a customer`).
 //
+// A member's draft with `ai_draft_id` goes as that member wrote it and uses the AI agent's
+// draft up in the same transaction, as on `createMessage`. When another reply was already sent
+// from the agent's draft it answers `409 ai_draft_sent`, when the agent's draft no longer waits
+// `409 ai_draft_gone`, and the member's draft stays; `ai_draft_id: null` on
+// `PATCH /v1/messages/{id}` lets it go as the member's own reply, sent with a new
+// `Idempotency-Key`, since a kept key repeats the refusal. A scheduled draft whose
+// agent's draft no longer waits goes as the member's own reply at its time; one whose
+// agent's draft was sent by then stays a draft with `send_error`.
+//
 // Members always may, their own drafts and those written with an API key (another member's
 // draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
 // workspace's `bots_may_send` (`403 bot_sending_disabled`).
@@ -207684,6 +207899,15 @@ func (c *ClientWithResponses) SendMessageWithBodyWithResponse(ctx context.Contex
 // is no longer offered). A draft with the card of a help article that is internal by now is
 // refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
 // cannot be sent to a customer`).
+//
+// A member's draft with `ai_draft_id` goes as that member wrote it and uses the AI agent's
+// draft up in the same transaction, as on `createMessage`. When another reply was already sent
+// from the agent's draft it answers `409 ai_draft_sent`, when the agent's draft no longer waits
+// `409 ai_draft_gone`, and the member's draft stays; `ai_draft_id: null` on
+// `PATCH /v1/messages/{id}` lets it go as the member's own reply, sent with a new
+// `Idempotency-Key`, since a kept key repeats the refusal. A scheduled draft whose
+// agent's draft no longer waits goes as the member's own reply at its time; one whose
+// agent's draft was sent by then stays a draft with `send_error`.
 //
 // Members always may, their own drafts and those written with an API key (another member's
 // draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
