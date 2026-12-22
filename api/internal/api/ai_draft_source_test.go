@@ -45,8 +45,11 @@ func usedUp(t *testing.T, ct chatTeam, conv, source string, m map[string]any, me
 	if run["reply_message_id"] != m["id"] || run["draft_edited"] != edited || len(run["sources"].([]any)) != 1 {
 		t.Errorf("run %v, want the reply %v, edited %v", run, m["id"], edited)
 	}
-	if messageByID(ct.owner, conv, source) != nil {
-		t.Error("the agent's draft is still there")
+	listed := func(id any) bool {
+		return slices.ContainsFunc(messages(ct.owner, conv), func(l map[string]any) bool { return l["id"] == id })
+	}
+	if listed(source) || !listed(m["id"]) {
+		t.Errorf("listed: the agent's draft %v, the reply %v", listed(source), listed(m["id"]))
 	}
 }
 
