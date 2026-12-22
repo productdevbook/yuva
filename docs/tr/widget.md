@@ -35,6 +35,46 @@ document.querySelector("yuva-chat").setIdentityToken(async () => {
 Anonim ziyaretçiler için `null` döndürün. Giriş yapıldıktan sonra yeniden çağırın, çıkış yapıldıktan
 sonra `signOut()` çağırın.
 
+## 4. Kendi düğmeniz
+
+`launcher="hidden"` yüzen düğmeyi kaldırır. Sohbeti sayfanızdaki herhangi bir şeyden açın:
+
+```html
+<yuva-chat channel="yuva_pk_xxxxxxxxxxxxxxxx" launcher="hidden"></yuva-chat>
+<button id="ask">Bu siparişi sorun</button>
+<script>
+  const chat = document.querySelector("yuva-chat");
+  document.getElementById("ask").addEventListener("click", () => chat.compose({ text: "I have a question about order 42." }));
+  chat.addEventListener("yuva-conversation-started", (event) => console.log(event.detail.conversationId));
+</script>
+```
+
+`compose()`, metin mesaj alanında hazır olarak yeni bir konuşma açar. Ziyaretçi metni değiştirebilir ve kendisi
+göndermeden hiçbir şey gitmez. Daha önce yazdığı metin kalır, sizinki onun altına eklenir. Panel kapanınca odak
+düğmenize döner.
+
+React'te `useyuva/react` içindeki `<YuvaChat>` nitelikleri prop olarak alır:
+
+```tsx
+import { useRef } from "react";
+import { YuvaChat, type YuvaChatHandle } from "useyuva/react";
+
+function Support() {
+  const chat = useRef<YuvaChatHandle>(null);
+  return (
+    <>
+      <button onClick={() => chat.current?.compose({ text: "Hello" })}>Contact us</button>
+      <YuvaChat ref={chat} server="https://support.example.com" channel="yuva_pk_…" launcher="hidden" />
+    </>
+  );
+}
+```
+
+Olayları `onOpen`, `onClose`, `onUnread`, `onConversationStarted` ve `onMessageSent`'tir. Nuxt'ta
+`<YuvaChat launcher="hidden" />` `@open`, `@close`, `@unread`, `@conversation-started` ve `@message-sent`
+olaylarını yayar. İkisinde de ref üzerinde `open()`, `close()`, `compose()` ve `<yuva-chat>` öğesinin kendisi
+olan `element` bulunur.
+
 ## Ziyaretçi neler görür
 
 Panel bir ana ekranla açılır: kimlerin çevrimiçi olduğu, devam edilecek son konuşma ve yeni mesaj
@@ -159,6 +199,7 @@ olarak gösterir ve reddedilen bir origin'i izin verilene çevirmeyi önerir.
 | `channel` | Sohbet kanalının genel anahtarı. Zorunlu. |
 | `server` | Yuva sunucusunun adresi. Varsayılan, `yuva.js`'nin yüklendiği yer. |
 | `layout` | `launcher` (varsayılan) ya da sayfanızın içinde bir akış için `embedded`; ona bir yükseklik verin. |
+| `launcher` | `hidden`: yüzen düğme yoktur; sohbeti aşağıdaki metotlarla açın. |
 | `locale` | [47 dilden](#diller) biri; örneğin `en`, `tr`, `de`, `pt-BR` ya da `ar`. Varsayılan tarayıcının dili; Yuva'da olmayan bir dil İngilizceye döner. |
 | `dir` | `ltr` ya da `rtl`. Varsayılan, dilin yazım yönü. |
 | `identity-token` | Bir token metni; genellikle `setIdentityToken` daha iyidir. |
@@ -175,10 +216,17 @@ Pencere 47 dil konuşur: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, `pt-BR`
 | Üye | Anlamı |
 |---|---|
 | `open()`, `close()`, `toggle()`, `isOpen` | Düğmenin açtığı panel. |
+| `compose({ text? })` | Mesaj alanında `text` ile yeni bir konuşma açar; metin kendiliğinden gönderilmez. |
+| `yuva-open`, `yuva-close` olayları | Düğmenin paneli açıldı ya da kapandı. `embedded` düzeni bunları göndermez. |
+| `yuva-conversation-started` olayı | Ziyaretçi bir konuşma başlattı, Geri bildirim uygulamasından da olabilir; `detail.conversationId`. |
+| `yuva-message-sent` olayı | Ziyaretçinin bu sekmede gönderdiği mesaj sunucuya ulaştı, konuşmanın ilk mesajı da dahil; `detail.conversationId`. |
 | `unread`, `yuva-unread` olayı | Henüz görülmemiş yanıtlar; olayda `detail.count` bulunur. |
 | `setIdentityToken(fn)`, `signOut()` | Oturum açmış kullanıcılar, yukarıdaki gibi. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Kapalı bir konuşmayı değerlendirir; yapamadığında `409 already_rated` ya da `rating_unavailable`. |
 | `openApp(kind, params?)` | Paneli bir uygulamada açar: `"help"` (`{ article }` ya da `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` o fikri açar) ya da `"whats-new"` (`{ entry }` o kaydı açar). |
+
+Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yukarı doğru yayılır, yani `document`
+üzerinde dinleyebilirsiniz; `yuva-unread` olayını öğenin kendisinde dinleyin.
 
 ### Kanal ayarları
 

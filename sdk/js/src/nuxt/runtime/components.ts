@@ -1,6 +1,7 @@
 import { defineComponent, h, onMounted, ref, watch, type PropType } from "vue"
 import { useRuntimeConfig } from "#imports"
-import type { IdentityTokenSource, Layout } from "../../types"
+import type { YuvaChatElement } from "../../element"
+import type { ChatConversationDetail, ComposeOptions, IdentityTokenSource, LauncherMode, Layout } from "../../types"
 import type { DiscussionDetailEvent, DiscussionPostDetail, PageFeedbackDetail, PageRatingDetail } from "../../docs"
 import type { ReaderProfile } from "../../client/api"
 import type { SubscribeDetail, SubscribeErrorDetail } from "../../subscribe"
@@ -17,7 +18,12 @@ const shared = {
 
 const docsProps = { ...shared, page: String, pageTitle: String }
 
-const chatProps = { ...shared, layout: String as PropType<Layout>, open: Boolean }
+const chatProps = {
+  ...shared,
+  layout: String as PropType<Layout>,
+  launcher: String as PropType<LauncherMode>,
+  open: Boolean,
+}
 
 const subscribeProps = {
   ...shared,
@@ -139,24 +145,57 @@ export const YuvaDiscussions = defineComponent({
   },
 })
 
-export const YuvaChat = defineComponent({
+export interface YuvaChatMethods {
+  readonly element: YuvaChatElement | null
+  open(): Promise<void>
+  close(): Promise<void>
+  compose(options?: ComposeOptions): Promise<void>
+}
+
+const chatComponent = defineComponent({
   name: "YuvaChat",
   props: chatProps,
   emits: {
     unread: (_: { count: number }) => true,
+    open: () => true,
+    close: () => true,
+    conversationStarted: (_: ChatConversationDetail) => true,
+    messageSent: (_: ChatConversationDetail) => true,
   },
   setup(props, { emit, expose }) {
     const { element, render } = setup(
       "yuva-chat",
       () => import("../../chat"),
       props,
-      (p) => ({ layout: p.layout, open: p.open || undefined }),
-      { onYuvaUnread: detail<{ count: number }>((d) => emit("unread", d)) }
+      (p) => ({ layout: p.layout, launcher: p.launcher, open: p.open || undefined }),
+      {
+        onYuvaUnread: detail<{ count: number }>((d) => emit("unread", d)),
+        onYuvaOpen: () => emit("open"),
+        onYuvaClose: () => emit("close"),
+        onYuvaConversationStarted: detail<ChatConversationDetail>((d) => emit("conversationStarted", d)),
+        onYuvaMessageSent: detail<ChatConversationDetail>((d) => emit("messageSent", d)),
+      }
     )
-    expose({ element })
+    const call = async (method: (chat: YuvaChatElement) => Promise<void> | void) => {
+      await customElements.whenDefined("yuva-chat")
+      if (element.value) await method(element.value as unknown as YuvaChatElement)
+    }
+    expose({
+      element,
+      open: () => call((chat) => chat.open()),
+      close: () => call((chat) => chat.close()),
+      compose: (options?: ComposeOptions) => call((chat) => chat.compose(options)),
+    })
     return render
   },
 })
+
+type ChatInstance = InstanceType<typeof chatComponent>
+
+// `open` is a prop and an exposed method; a template ref reads the method.
+export const YuvaChat = chatComponent as typeof chatComponent & {
+  new (...args: any[]): Omit<ChatInstance, keyof YuvaChatMethods> & YuvaChatMethods
+}
 
 export const YuvaSubscribe = defineComponent({
   name: "YuvaSubscribe",

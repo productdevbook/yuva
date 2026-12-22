@@ -306,15 +306,22 @@ navigates to the file while the pointer is over the panel.
 
 ## 5. SDK surface
 
-- **[New]** `compose(options?: {text?: string})`: opens a new conversation, `text` prefills the
-  composer (editable, never sent by itself).
-- **[New]** attribute `launcher="hidden"`: no launcher, preview or proactive bubble; `open()` and the
-  rest work. Title and sound still follow the settings.
-- **[Exists]** `yuva-open` (document it), `yuva-unread`. **[New]** `yuva-close`,
-  `yuva-conversation-started` `{conversationId}`, `yuva-message-sent` `{conversationId}`; bubbling,
-  composed, no message content.
-- **[New]** `useyuva/react` `<YuvaChat>` (it has wrappers for other elements, none for chat).
-  **[Change]** The Nuxt `<YuvaChat>` exists and forwards only `unread`. Both take `theme`, `launcher`, the events, and `open`, `close`, `compose` through a ref.
+- **[Exists]** `compose(options?: {text?: string})`: opens a new conversation, `text` prefills the
+  composer (editable, never sent by itself). As built: text the visitor typed stays and `text` goes below it; an
+  earlier prefill they did not touch is replaced; the same text is not added twice. The prefill counts as unsent
+  text in 4.2 and is not searched for suggestions (4.6) until the visitor edits it.
+- **[Exists]** attribute `launcher="hidden"`: no launcher, preview or proactive bubble; `open()` and the
+  rest work. Title and sound still follow the settings. As built: it changes live, the panel takes the launcher's
+  place at the bottom, and closing gives focus back to the element that had it when a method opened the panel.
+  4.3 and 4.7 read the attribute for the bubbles they add.
+- **[Exists]** `yuva-open`, `yuva-unread`, `yuva-close`, `yuva-conversation-started` `{conversationId}`,
+  `yuva-message-sent` `{conversationId}`; no message content, all bubbling and composed except `yuva-unread`,
+  which stays on the element. As built: `yuva-close` follows only a `yuva-open`, and neither fires for the embedded
+  layout. A conversation's first message fires both `yuva-conversation-started` and `yuva-message-sent`, as does the
+  Feedback app; a message is reported once, by the tab that sent it, when the server has it.
+- **[Exists]** `<YuvaChat>` in `useyuva/react` and `useyuva/nuxt`: `launcher`, the events, and `open`, `close`,
+  `compose` through a ref (also `element`). **[New]** Both take `theme` with 4.8. As built: a `channel` set after the
+  element is on the page starts the chat as one present from the beginning does.
 - **[New]** headless: `client.updateContact({name?, email?})`, `sendMessage` sends the current page
   unless `clientInfo: false` or `page_url: null`, `startConversation` takes `proactive_message_id`,
   `createYuvaClient({locale})`.

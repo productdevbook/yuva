@@ -4,4 +4,4 @@ YuvaChatElement.loadPanel = () => import("./yuva-chat")
 define()
 
 export { define, YuvaChatElement }
-export type { IdentityTokenSource, Layout } from "./types"
+export type { ChatConversationDetail, ComposeOptions, IdentityTokenSource, LauncherMode, Layout } from "./types"

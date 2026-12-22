@@ -8,6 +8,16 @@ export type ClientConversation = components["schemas"]["ClientConversation"]
 
 export type Layout = "launcher" | "embedded"
 
+export type LauncherMode = "hidden"
+
+export interface ComposeOptions {
+  text?: string
+}
+
+export interface ChatConversationDetail {
+  conversationId: string
+}
+
 export interface LauncherStyle {
   position: "right" | "left"
   color?: string
@@ -45,6 +55,7 @@ export interface PanelHost {
   setUpdates(count: number): void
   setLauncher(style: LauncherStyle): void
   refused(): void
+  emit(type: "yuva-conversation-started" | "yuva-message-sent", detail: ChatConversationDetail): void
 }
 
 export interface PanelController {
@@ -55,6 +66,7 @@ export interface PanelController {
   identityChanged(): void
   signOut(): Promise<void>
   openApp(kind: AppKind, params?: AppParams): Promise<void>
+  compose(text?: string): Promise<void>
   rate(conversationId: string, rating: Rating, comment?: string): Promise<ClientConversation>
   destroy(): void
 }

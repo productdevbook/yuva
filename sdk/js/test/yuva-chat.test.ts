@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, test } from "bun:test"
+import { afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test"
 import { define, YuvaChatElement } from "../src/element"
 import { directionOf, resolveLocale } from "../src/i18n"
 import type {
@@ -1334,6 +1334,210 @@ describe("<yuva-chat> realtime", () => {
       } finally {
         Object.defineProperty(globalThis, "sessionStorage", real)
       }
+    })
+  })
+
+  describe("the site's own launch", () => {
+    const thread: ClientConversation = {
+      id: "c1",
+      kind: "conversation",
+      subject: "Hello",
+      status: "open",
+      unread: false,
+      can_rate: false,
+      created_at: at,
+    }
+    const names = ["yuva-open", "yuva-close", "yuva-conversation-started", "yuva-message-sent"]
+    const seen: [string, unknown][] = []
+    const record = (event: Event) => {
+      expect(event.bubbles && event.composed).toBe(true)
+      seen.push([event.type, (event as CustomEvent).detail])
+    }
+
+    beforeEach(() => {
+      seen.length = 0
+      for (const name of names) document.addEventListener(name, record)
+    })
+    afterEach(() => {
+      for (const name of names) document.removeEventListener(name, record)
+    })
+
+    function serve(answer?: (clientId: string) => Promise<Response>): string[] {
+      const requests: string[] = []
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        requests.push(route)
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, inbox)
+        if (route === "POST /client/v1/session") return reply(201, session)
+        if (route === "GET /client/v1/session") return reply(200, { ...session, token: undefined })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: [] })
+        if (init?.method === "POST" && /\/(conversations|messages)$/.test(route)) {
+          const { body, client_id } = JSON.parse(String(init.body)) as { body: string; client_id: string }
+          if (answer) return answer(client_id)
+          const sent = message(client_id, body, "contact", client_id)
+          return reply(201, route.endsWith("messages") ? sent : { conversation: thread, message: sent })
+        }
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      return requests
+    }
+
+    const chat = (attributes: Record<string, string> = {}) =>
+      mount({ channel: "pk_test", server: "http://yuva.test", locale: "en", ...attributes })
+    const field = (element: YuvaChatElement) => panel(element).querySelector<HTMLTextAreaElement>("textarea")!
+    const type = (element: YuvaChatElement, text: string) => {
+      field(element).value = text
+      field(element).dispatchEvent(new Event("input", { bubbles: true }))
+    }
+    const send = (element: YuvaChatElement) =>
+      field(element).dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+    const settled = () => new Promise((resolve) => setTimeout(resolve, 40))
+
+    test("compose opens a new conversation with the text, focused and not sent", async () => {
+      const requests = serve()
+      const element = chat()
+      await element.compose({ text: "I have a question about order 42." })
+      expect(element.isOpen).toBe(true)
+      expect(field(element).value).toBe("I have a question about order 42.")
+      expect(shadow(element).activeElement).toBe(field(element))
+      expect(panel(element).querySelector<HTMLButtonElement>(".send")!.disabled).toBe(false)
+      await settled()
+      expect(requests.some((route) => route.startsWith("POST"))).toBe(false)
+      expect(seen).toEqual([["yuva-open", null]])
+    })
+
+    test("compose replaces its own untouched text and keeps what the visitor typed", async () => {
+      serve()
+      const element = chat()
+      await element.compose({ text: "About plan A" })
+      await element.compose({ text: "About plan B" })
+      expect(field(element).value).toBe("About plan B")
+      type(element, "My own words")
+      await element.compose()
+      expect(field(element).value).toBe("My own words")
+      await element.compose({ text: "About plan C" })
+      await element.compose({ text: "About plan C" })
+      expect(field(element).value).toBe("My own words\n\nAbout plan C")
+    })
+
+    test("composed text survives an identity token that arrives later", async () => {
+      serve()
+      const token = (sub: string) => `h.${btoa(JSON.stringify({ sub }))}.s`
+      sessionStorage.setItem(
+        "yuva:pk_test:tab",
+        JSON.stringify({ sub: "u1", open: false, view: { kind: "home" }, drafts: {} })
+      )
+      const element = chat()
+      await element.compose({ text: "About plan A" })
+      element.setIdentityToken(async () => token("u1"))
+      await until(() => sockets.length > 0)
+      await settled()
+      expect(field(element).value).toBe("About plan A")
+    })
+
+    test("a hidden launcher leaves the methods working and gives focus back to the site's button", async () => {
+      serve()
+      const own = document.createElement("button")
+      document.body.append(own)
+      const element = chat({ launcher: "hidden" })
+      expect(launcher(element)).toBeNull()
+      own.focus()
+      await element.open()
+      await until(() => panel(element).querySelector(".home") !== null)
+      expect(launcher(element)).toBeNull()
+      expect(panel(element).hidden).toBe(false)
+      expect(document.activeElement).toBe(element)
+
+      element.close()
+      expect(panel(element).hidden).toBe(true)
+      expect(document.activeElement).toBe(own)
+      await element.compose({ text: "Hello" })
+      expect(field(element).value).toBe("Hello")
+      await element.toggle()
+      expect(element.isOpen).toBe(false)
+    })
+
+    test("the launcher attribute works live without closing the panel or moving focus", async () => {
+      serve()
+      const element = chat()
+      await element.compose({ text: "Hello" })
+      element.setAttribute("launcher", "hidden")
+      expect(launcher(element)).toBeNull()
+      expect(panel(element).hidden).toBe(false)
+      expect(shadow(element).activeElement).toBe(field(element))
+      element.removeAttribute("launcher")
+      expect(launcher(element)?.getAttribute("aria-label")).toBe("Close chat")
+      expect(shadow(element).activeElement).toBe(field(element))
+    })
+
+    test("events tell when the chat closes, a conversation starts and a message is sent, without content", async () => {
+      serve()
+      const element = chat()
+      await element.compose({ text: "Hello" })
+      send(element)
+      await until(() => seen.length === 3)
+      type(element, "One more thing")
+      send(element)
+      await until(() => seen.length === 4)
+      element.close()
+      element.close()
+      expect(seen).toEqual([
+        ["yuva-open", null],
+        ["yuva-conversation-started", { conversationId: "c1" }],
+        ["yuva-message-sent", { conversationId: "c1" }],
+        ["yuva-message-sent", { conversationId: "c1" }],
+        ["yuva-close", null],
+      ])
+    })
+
+    test("a failed message is reported once, when realtime shows it arrived", async () => {
+      let clientId = ""
+      serve(async (id) => {
+        clientId = id
+        throw new TypeError("offline")
+      })
+      const element = chat()
+      await element.compose({ text: "Hello" })
+      send(element)
+      await until(() => panel(element).textContent?.includes("Not sent.") ?? false)
+      await until(() => sockets.length > 0)
+      expect(seen.map(([name]) => name)).toEqual(["yuva-open"])
+
+      for (const id of [1, 2])
+        sockets[0]!.receive({
+          id,
+          type: "message.created",
+          conversation_id: "c1",
+          created_at: at,
+          data: message("m1", "Hello", "contact", clientId),
+        })
+      expect(seen.map(([name]) => name)).toEqual(["yuva-open", "yuva-conversation-started", "yuva-message-sent"])
+    })
+
+    test("a chat closed while it loads reports neither open nor close", async () => {
+      serve()
+      const element = chat()
+      const opening = element.open()
+      element.close()
+      await opening
+      await settled()
+      expect(seen).toEqual([])
+    })
+
+    test("a channel set after the element is on the page resumes the visitor's session", async () => {
+      const requests = serve()
+      localStorage.setItem(
+        "yuva:pk_test",
+        JSON.stringify({ visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } })
+      )
+      const element = mount({ server: "http://yuva.test", locale: "en" })
+      element.setAttribute("channel", "pk_test")
+      for (let i = 0; i < 150 && sockets.length === 0; i++) await new Promise((resolve) => setTimeout(resolve, 10))
+      expect(requests).toContain("GET /client/v1/conversations")
+      expect(sockets).toHaveLength(1)
     })
   })
 

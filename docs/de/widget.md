@@ -37,6 +37,45 @@ document.querySelector("yuva-chat").setIdentityToken(async () => {
 Geben Sie für anonyme Besucher `null` zurück. Rufen Sie die Methode nach der Anmeldung erneut auf und
 nach der Abmeldung `signOut()`.
 
+## 4. Ihre eigene Schaltfläche
+
+`launcher="hidden"` entfernt den schwebenden Launcher. Öffnen Sie den Chat von einer beliebigen Stelle Ihrer Seite:
+
+```html
+<yuva-chat channel="yuva_pk_xxxxxxxxxxxxxxxx" launcher="hidden"></yuva-chat>
+<button id="ask">Frage zu dieser Bestellung</button>
+<script>
+  const chat = document.querySelector("yuva-chat");
+  document.getElementById("ask").addEventListener("click", () => chat.compose({ text: "I have a question about order 42." }));
+  chat.addEventListener("yuva-conversation-started", (event) => console.log(event.detail.conversationId));
+</script>
+```
+
+`compose()` öffnet eine neue Unterhaltung mit dem Text im Nachrichtenfeld. Der Besucher kann ihn ändern, und nichts
+wird gesendet, bevor er es selbst sendet. Bereits getippter Text bleibt stehen, Ihrer kommt darunter. Schließt sich
+das Panel, kehrt der Fokus zu Ihrer Schaltfläche zurück.
+
+In React nimmt `<YuvaChat>` aus `useyuva/react` die Attribute als Props:
+
+```tsx
+import { useRef } from "react";
+import { YuvaChat, type YuvaChatHandle } from "useyuva/react";
+
+function Support() {
+  const chat = useRef<YuvaChatHandle>(null);
+  return (
+    <>
+      <button onClick={() => chat.current?.compose({ text: "Hello" })}>Contact us</button>
+      <YuvaChat ref={chat} server="https://support.example.com" channel="yuva_pk_…" launcher="hidden" />
+    </>
+  );
+}
+```
+
+Die Ereignisse sind `onOpen`, `onClose`, `onUnread`, `onConversationStarted` und `onMessageSent`. In Nuxt sendet
+`<YuvaChat launcher="hidden" />` `@open`, `@close`, `@unread`, `@conversation-started` und `@message-sent`. In
+beiden hat ein Ref `open()`, `close()`, `compose()` und `element`, das `<yuva-chat>` selbst.
+
 ## Was Besucher sehen
 
 Das Panel öffnet mit einem Startbildschirm: wer erreichbar ist, die letzte Unterhaltung zum
@@ -169,6 +208,7 @@ Panel zeigt es im Setup als „Chat auf Ihrer Website geladen“ und bietet an, 
 | `channel` | Der öffentliche Schlüssel des Chat-Kanals. Pflicht. |
 | `server` | URL des Yuva-Servers. Standard ist die Herkunft von `yuva.js`. |
 | `layout` | `launcher` (Standard) oder `embedded` für einen Verlauf in Ihrer Seite; geben Sie ihm eine Höhe. |
+| `launcher` | `hidden`: kein schwebender Launcher; öffnen Sie den Chat mit den Methoden unten. |
 | `locale` | Eine der [47 Sprachen](#sprachen), etwa `en`, `tr`, `de`, `pt-BR` oder `ar`. Standard ist die Sprache des Browsers; eine Sprache, die Yuva nicht hat, fällt auf Englisch zurück. |
 | `dir` | `ltr` oder `rtl`. Standard ist die Schreibrichtung der Sprache. |
 | `identity-token` | Ein Token als String; `setIdentityToken` ist meist besser. |
@@ -185,10 +225,17 @@ Das Widget spricht 47 Sprachen: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | Member | Bedeutung |
 |---|---|
 | `open()`, `close()`, `toggle()`, `isOpen` | Das Fenster des Launchers. |
+| `compose({ text? })` | Öffnet eine neue Unterhaltung mit `text` im Nachrichtenfeld; er wird nie von selbst gesendet. |
+| Ereignisse `yuva-open`, `yuva-close` | Das Fenster des Launchers wurde geöffnet oder geschlossen. Das Layout `embedded` sendet sie nicht. |
+| Ereignis `yuva-conversation-started` | Der Besucher hat eine Unterhaltung begonnen, auch über die Feedback-App; `detail.conversationId`. |
+| Ereignis `yuva-message-sent` | Der Server hat eine in diesem Tab gesendete Nachricht des Besuchers, auch die erste einer Unterhaltung; `detail.conversationId`. |
 | `unread`, Ereignis `yuva-unread` | Noch nicht gesehene Antworten; das Ereignis hat `detail.count`. |
 | `setIdentityToken(fn)`, `signOut()` | Angemeldete Nutzer, wie oben. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Bewertet eine geschlossene Unterhaltung; `409 already_rated` oder `rating_unavailable`, wenn das nicht geht. |
 | `openApp(kind, params?)` | Öffnet das Panel in einer App: `"help"` (`{ article }` oder `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` öffnet diese Idee) oder `"whats-new"` (`{ entry }` öffnet diesen Eintrag). |
+
+Ereignisse enthalten nie den Nachrichtentext. Alle außer `yuva-unread` steigen auf, Sie können also auf `document`
+lauschen; auf `yuva-unread` lauschen Sie am Element selbst.
 
 ### Kanaleinstellungen
 

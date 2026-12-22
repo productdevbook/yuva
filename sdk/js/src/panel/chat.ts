@@ -91,6 +91,7 @@ interface Pending {
   files: File[]
   state: "sending" | "failed" | "refused"
   status?: number
+  reported?: boolean
   help_article_id?: string
 }
 
@@ -137,6 +138,7 @@ export class Chat implements PanelController {
   #foreignTab = false
   #acted = false
   #drafts: Record<string, string> = {}
+  #prefill = ""
   #resuming = false
   #reconnecting = false
   #files: File[] = []
@@ -342,6 +344,24 @@ export class Chat implements PanelController {
     await this.ready
     await this.#start()
     if (this.#phase === "ready") await this.#openApp(kind, params)
+  }
+
+  async compose(text = ""): Promise<void> {
+    await this.ready
+    await this.#start()
+    if (this.#phase !== "ready") return
+    if (text.trim()) this.#prefillNew(text)
+    this.#go({ kind: "thread", id: null })
+    this.#showDraft(null)
+  }
+
+  #prefillNew(text: string): void {
+    const own = this.#drafts.new
+    this.#foreignTab = false
+    if (own && `\n\n${own}\n\n`.includes(`\n\n${text}\n\n`)) return
+    if (own && own !== this.#prefill) this.#drafts.new = `${own}\n\n${text}`
+    else this.#drafts.new = this.#prefill = text
+    this.#dropSuggestions()
   }
 
   closed(): void {
@@ -889,9 +909,11 @@ export class Chat implements PanelController {
       if (index >= 0) thread.messages[index] = message
       else thread.messages = [...thread.messages, message].sort(byCreated)
     }
-    if (message.client_id && this.#pending.some((p) => p.client_id === message.client_id)) {
-      this.#pending = this.#pending.filter((p) => p.client_id !== message.client_id)
+    const sent = message.client_id && this.#pending.find((p) => p.client_id === message.client_id)
+    if (sent) {
+      this.#pending = this.#pending.filter((p) => p !== sent)
       this.#save(false)
+      this.#report(sent, id)
     }
     const conversation = this.#conversations.get(id)
     if (!conversation) {
@@ -935,6 +957,13 @@ export class Chat implements PanelController {
     }
     this.#syncUnread()
     this.#markRead()
+  }
+
+  #report(pending: Pending, conversationId: string): void {
+    if (pending.reported) return
+    pending.reported = true
+    if (pending.conversation === null) this.#host.emit("yuva-conversation-started", { conversationId })
+    this.#host.emit("yuva-message-sent", { conversationId })
   }
 
   #announce(message: ClientMessage): void {
@@ -1150,9 +1179,11 @@ export class Chat implements PanelController {
           this.#suggestOff = false
         }
         this.#upsertMessage(created.message, false)
+        this.#report(pending, id)
       } else {
         const message = await this.#client.sendMessage(pending.conversation, input)
         this.#upsertMessage(message, true)
+        this.#report(pending, message.conversation_id)
       }
       this.#pending = this.#pending.filter((p) => p !== pending)
       if (run !== this.#run) this.#dropDelivered(pending)
@@ -1388,6 +1419,8 @@ export class Chat implements PanelController {
           if (!this.#conversations.has(id)) this.#conversations.set(id, result.conversation)
           if (!this.#threads.has(id)) this.#threads.set(id, { messages: [], complete: true, loading: false })
           this.#upsertMessage(result.message, false)
+          this.#host.emit("yuva-conversation-started", { conversationId: id })
+          this.#host.emit("yuva-message-sent", { conversationId: id })
         },
         viewConversation: (id) => void this.#openThread(id),
         seenUpdates: () => this.#setUpdates(0),

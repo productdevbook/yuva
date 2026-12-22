@@ -1975,6 +1975,10 @@ inline thread inside a product's own panel.
 - While the first message of a new conversation is typed (12 characters, 600 ms pause), the widget sends its first
   200 characters to the help search without `final`, so drafts stay out of the search report, and shows up to three
   articles above the composer. It needs no session; an opened article is sent as `help_article_id`.
+- The host page can use its own button: `launcher="hidden"` removes the launcher, `compose({ text })` opens a new
+  conversation with editable text that only the visitor sends, and the element's events (`yuva-open`, `yuva-close`,
+  `yuva-unread`, `yuva-conversation-started`, `yuva-message-sent`) carry ids or a count, never message content.
+  `<YuvaChat>` in `useyuva/react` and `useyuva/nuxt` wraps all of it.
 - Each panel language is its own content-hashed chunk (`/widget/yuva-panel-<locale>-<hash>.js`), so
   `/yuva-chat.js` carries no catalog and a visitor downloads one.
 - Home offers apps inside the same panel, loaded on first use from a chunk of their own

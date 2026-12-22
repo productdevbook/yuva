@@ -1,9 +1,11 @@
 import {
   createContext,
   createElement,
+  forwardRef,
   useCallback,
   useContext,
   useEffect,
+  useImperativeHandle,
   useMemo,
   useRef,
   useState,
@@ -14,6 +16,8 @@ import {
 import type { ClientChangelog, ClientConversation, ClientHelp, ClientMessage, ClientWhatsNewEntry } from "./client/api"
 import type { Help, IdentityTokenSource, MessageInput, YuvaClient } from "./client/client"
 import type { DiscussionDetailEvent, DiscussionPostDetail, PageFeedbackDetail, PageRatingDetail } from "./docs"
+import type { YuvaChatElement } from "./element"
+import type { ChatConversationDetail, ComposeOptions, LauncherMode, Layout } from "./types"
 import type { SubscribeDetail, SubscribeErrorDetail } from "./subscribe"
 import type { ReaderProfile } from "./client/api"
 import type { Analytics, AnalyticsMethods, AnalyticsOptions } from "./analytics"
@@ -416,7 +420,8 @@ function useYuvaElement(
   load: () => Promise<unknown>,
   props: ElementProps,
   extra: Record<string, string | undefined>,
-  handlers: Handlers
+  handlers: Handlers,
+  attach?: (element: HTMLElement | null) => void
 ): ReactElement {
   const [element, setElement] = useState<HTMLElement | null>(null)
   const latest = useRef(handlers)
@@ -471,7 +476,14 @@ function useYuvaElement(
     return () => listeners.forEach((off) => off())
   }, [element, events])
 
-  return createElement(tag, { ref: setElement, className, style })
+  const ref = useCallback(
+    (node: HTMLElement | null) => {
+      setElement(node)
+      attach?.(node)
+    },
+    [attach]
+  )
+  return createElement(tag, { ref, className, style })
 }
 
 const loadDocs = () => import("./docs")
@@ -516,6 +528,63 @@ export function YuvaSubscribe({ onSubscribe, onError, ...props }: YuvaSubscribeP
     { "yuva-subscribe": onSubscribe, "yuva-subscribe-error": onError }
   )
 }
+
+export interface YuvaChatProps extends Omit<YuvaDocsProps, "page" | "pageTitle"> {
+  layout?: Layout
+  launcher?: LauncherMode
+  open?: boolean
+  onOpen?: () => void
+  onClose?: () => void
+  onUnread?: (detail: { count: number }) => void
+  onConversationStarted?: (detail: ChatConversationDetail) => void
+  onMessageSent?: (detail: ChatConversationDetail) => void
+}
+
+export interface YuvaChatHandle {
+  readonly element: YuvaChatElement | null
+  open(): Promise<void>
+  close(): Promise<void>
+  compose(options?: ComposeOptions): Promise<void>
+}
+
+export const YuvaChat = forwardRef<YuvaChatHandle, YuvaChatProps>(function YuvaChat(
+  { onOpen, onClose, onUnread, onConversationStarted, onMessageSent, ...props },
+  ref
+) {
+  const holder = useRef<YuvaChatElement | null>(null)
+  const attach = useCallback((element: HTMLElement | null) => {
+    holder.current = element as YuvaChatElement | null
+  }, [])
+  useImperativeHandle(ref, () => {
+    const call = async (method: (element: YuvaChatElement) => Promise<void> | void) => {
+      await customElements.whenDefined("yuva-chat")
+      if (holder.current) await method(holder.current)
+    }
+    return {
+      get element() {
+        return holder.current
+      },
+      open: () => call((element) => element.open()),
+      close: () => call((element) => element.close()),
+      compose: (options) => call((element) => element.compose(options)),
+    }
+  }, [])
+  return useYuvaElement(
+    "yuva-chat",
+    () => import("./chat"),
+    props,
+    // The element starts as soon as `layout` or `open` is set, so the channel is set before them.
+    { channel: props.channel, layout: props.layout, launcher: props.launcher, open: props.open ? "true" : undefined },
+    {
+      "yuva-open": onOpen,
+      "yuva-close": onClose,
+      "yuva-unread": onUnread,
+      "yuva-conversation-started": onConversationStarted,
+      "yuva-message-sent": onMessageSent,
+    },
+    attach
+  )
+})
 
 export interface YuvaAnalyticsProps extends Omit<AnalyticsOptions, "key"> {
   publicKey: string

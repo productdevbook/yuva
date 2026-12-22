@@ -16,6 +16,7 @@ import {
   type IdentityTokenSource,
   type AppKind,
   type AppParams,
+  type ComposeOptions,
   type ClientConversation,
   type Layout,
   type LauncherStyle,
@@ -56,6 +57,7 @@ const styles = `
   color: var(--yuva-fg);
 }
 :host([position="left"]) { right: auto; left: 20px; }
+:host([launcher="hidden"]) { --yuva-above: 0px; }
 @media (prefers-color-scheme: dark) {
   :host {
     --yuva-bg: #09090b;
@@ -127,10 +129,10 @@ const styles = `
 .panel[hidden] { display: none; }
 :host(:not([layout="embedded"])) .panel {
   position: absolute;
-  bottom: 72px;
+  bottom: var(--yuva-above, 72px);
   right: 0;
   inline-size: min(400px, calc(100vw - 32px));
-  block-size: min(720px, calc(100vh - 112px));
+  block-size: min(720px, calc(100vh - 40px - var(--yuva-above, 72px)));
   box-shadow: var(--yuva-shadow);
 }
 :host([position="left"]:not([layout="embedded"])) .panel { right: auto; left: 0; }
@@ -162,6 +164,7 @@ export class YuvaChatElement extends HTMLElement {
     "channel",
     "server",
     "layout",
+    "launcher",
     "locale",
     "dir",
     "identity-token",
@@ -184,6 +187,8 @@ export class YuvaChatElement extends HTMLElement {
   #updates = 0
   #identity: IdentityTokenSource | null = null
   #refused = false
+  #opener: Element | null = null
+  #boots = 0
   #narrow = matchMedia("(max-width: 480px)")
 
   constructor() {
@@ -243,17 +248,28 @@ export class YuvaChatElement extends HTMLElement {
     await (await this.#ensureController()).openApp(kind, params)
   }
 
+  async compose(options?: ComposeOptions): Promise<void> {
+    await this.open()
+    if (!this.#open) return
+    await (await this.#ensureController()).compose(options?.text)
+  }
+
   connectedCallback(): void {
     document.addEventListener("keydown", this.#onTab)
     this.#narrow.addEventListener("change", this.#syncModal)
     this.#render()
+    this.#boot()
+  }
+
+  #boot(): void {
+    const boot = ++this.#boots
     const channel = this.channel
     if (this.layout === "embedded" || this.hasAttribute("open") || !channel) return
     const stored = readStored(channel)
     if (stored.launcher) this.#applyLauncher(stored.launcher)
     if (readTab(channel)?.open) return void this.#ensureController()
     const idle = () => {
-      if (!this.isConnected || this.#controller || this.channel !== channel) return
+      if (!this.isConnected || this.#controller || this.#boots !== boot) return
       if (stored.session) void this.#ensureController()
       else this.#styleLauncher(channel)
     }
@@ -310,8 +326,10 @@ export class YuvaChatElement extends HTMLElement {
       this.#dropController()
       this.#refused = false
       this.#render()
+      this.#boot()
       return
     }
+    if (name === "launcher") return this.#placeLauncher()
     this.#render()
     if (this.#controller) void this.#controller.then((controller) => controller.update())
   }
@@ -323,23 +341,32 @@ export class YuvaChatElement extends HTMLElement {
   async #show(focus: boolean): Promise<void> {
     if (this.#open || this.#refused) return
     this.#open = true
+    this.#opener = focus ? document.activeElement : null
     this.toggleAttribute("open-panel", true)
     this.#syncLauncher()
     const controller = await this.#ensureController()
     if (!this.#open) return
     this.#panel.hidden = false
     controller.opened(focus)
-    if (this.layout !== "embedded") this.dispatchEvent(new Event("yuva-open", { bubbles: true, composed: true }))
+    if (this.layout !== "embedded") this.#emit("yuva-open")
   }
 
   close(): void {
     if (!this.#open || this.layout === "embedded") return
+    const shown = !this.#panel.hidden
+    const inside = this.#root.activeElement !== null
     this.#open = false
     this.toggleAttribute("open-panel", false)
     this.#panel.hidden = true
     this.#syncLauncher()
-    this.#launcher?.focus()
+    if (this.#launcher) this.#launcher.focus()
+    else if (inside && this.#opener instanceof HTMLElement) this.#opener.focus()
     if (this.#controller) void this.#controller.then((controller) => controller.closed())
+    if (shown) this.#emit("yuva-close")
+  }
+
+  #emit(type: string, detail?: unknown): void {
+    this.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }))
   }
 
   toggle(): Promise<void> | void {
@@ -402,6 +429,7 @@ export class YuvaChatElement extends HTMLElement {
           },
           setLauncher: (style) => this.#applyLauncher(style),
           refused: () => this.#refuse(),
+          emit: (type, detail) => this.#emit(type, detail),
         })
       )
       .then(async (controller) => {
@@ -415,10 +443,13 @@ export class YuvaChatElement extends HTMLElement {
     if (this.#refused) return
     this.#refused = true
     console.warn(`Yuva: channel ${this.channel} is unknown or does not allow ${location.origin}`)
+    const shown = this.layout === "launcher" && !this.#panel.hidden
     this.#open = false
     this.toggleAttribute("open-panel", false)
+    this.#panel.hidden = true
     this.#dropController()
     this.#render()
+    if (shown) this.#emit("yuva-close")
   }
 
   #applyLauncher(style: LauncherStyle): void {
@@ -452,6 +483,17 @@ export class YuvaChatElement extends HTMLElement {
       return
     }
 
+    this.#root.replaceChildren(...head, this.#panel)
+    this.#placeLauncher()
+    if (this.hasAttribute("open") && !this.#open) void this.#show(false)
+  }
+
+  #placeLauncher(): void {
+    this.#launcher?.remove()
+    this.#launcher = null
+    this.#badge = null
+    if (this.#refused || this.layout === "embedded") return
+    if (this.getAttribute("launcher") === "hidden") return this.#syncModal()
     const launcher = document.createElement("button")
     launcher.type = "button"
     launcher.className = "launcher"
@@ -461,9 +503,8 @@ export class YuvaChatElement extends HTMLElement {
     this.#badge = document.createElement("span")
     this.#badge.className = "badge"
     this.#badge.setAttribute("aria-hidden", "true")
-    this.#root.replaceChildren(...head, launcher, this.#panel)
+    this.#panel.before(launcher)
     this.#syncLauncher()
-    if (this.hasAttribute("open") && !this.#open) void this.#show(false)
   }
 
   #syncLauncher(): void {

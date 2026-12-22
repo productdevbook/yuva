@@ -34,6 +34,45 @@ document.querySelector("yuva-chat").setIdentityToken(async () => {
 
 Return `null` for anonymous visitors. Call it again after sign-in, and `signOut()` after sign-out.
 
+## 4. Your own button
+
+`launcher="hidden"` removes the floating launcher. Open the chat from anything on your page:
+
+```html
+<yuva-chat channel="yuva_pk_xxxxxxxxxxxxxxxx" launcher="hidden"></yuva-chat>
+<button id="ask">Ask about this order</button>
+<script>
+  const chat = document.querySelector("yuva-chat");
+  document.getElementById("ask").addEventListener("click", () => chat.compose({ text: "I have a question about order 42." }));
+  chat.addEventListener("yuva-conversation-started", (event) => console.log(event.detail.conversationId));
+</script>
+```
+
+`compose()` opens a new conversation with the text in the message field. The visitor can change it, and nothing is
+sent until they send it. Text they had already typed stays, with yours below it. When the panel closes, focus
+returns to your button.
+
+In React, `<YuvaChat>` from `useyuva/react` takes the attributes as props:
+
+```tsx
+import { useRef } from "react";
+import { YuvaChat, type YuvaChatHandle } from "useyuva/react";
+
+function Support() {
+  const chat = useRef<YuvaChatHandle>(null);
+  return (
+    <>
+      <button onClick={() => chat.current?.compose({ text: "Hello" })}>Contact us</button>
+      <YuvaChat ref={chat} server="https://support.example.com" channel="yuva_pk_…" launcher="hidden" />
+    </>
+  );
+}
+```
+
+Its events are `onOpen`, `onClose`, `onUnread`, `onConversationStarted` and `onMessageSent`. In Nuxt,
+`<YuvaChat launcher="hidden" />` emits `@open`, `@close`, `@unread`, `@conversation-started` and
+`@message-sent`. In both, a ref has `open()`, `close()`, `compose()` and `element`, the `<yuva-chat>` itself.
+
 ## What visitors see
 
 The panel opens on a home screen: who is available, the latest conversation to continue and a button
@@ -154,6 +193,7 @@ shows it as "Chat loaded on your site" in setup and offers to allow a refused or
 | `channel` | The chat channel's public key. Required. |
 | `server` | Yuva server URL. Defaults to where `yuva.js` came from. |
 | `layout` | `launcher` (default) or `embedded`, for a thread inside your page; give it a height. |
+| `launcher` | `hidden`: no floating launcher; open the chat with the methods below. |
 | `locale` | One of the 47 [languages](#languages), such as `en`, `tr`, `de`, `pt-BR` or `ar`. Defaults to the browser's language; a language Yuva does not have falls back to English. |
 | `dir` | `ltr` or `rtl`. Defaults to the locale's direction. |
 | `identity-token` | A token string; `setIdentityToken` is usually better. |
@@ -170,10 +210,17 @@ The widget speaks 47 languages: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | Member | Meaning |
 |---|---|
 | `open()`, `close()`, `toggle()`, `isOpen` | The launcher's panel. |
+| `compose({ text? })` | Opens a new conversation with `text` in the message field, never sent by itself. |
+| `yuva-open`, `yuva-close` events | The launcher's panel opened or closed. Not sent by the `embedded` layout. |
+| `yuva-conversation-started` event | The visitor started a conversation, also from the Feedback app; `detail.conversationId`. |
+| `yuva-message-sent` event | The server has a message the visitor sent in this tab, also the first one of a conversation; `detail.conversationId`. |
 | `unread`, `yuva-unread` event | Replies not yet seen; the event has `detail.count`. |
 | `setIdentityToken(fn)`, `signOut()` | Signed-in users, as above. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Rates a closed conversation; `409 already_rated` or `rating_unavailable` when it cannot. |
 | `openApp(kind, params?)` | Opens the panel on an app: `"help"` (`{ article }` or `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` opens that idea) or `"whats-new"` (`{ entry }` opens that entry). |
+
+Events never carry message text. All of them bubble, so you can listen on `document`, except `yuva-unread`: listen
+for that one on the element.
 
 ### Channel settings
 
