@@ -65,7 +65,7 @@ func IsAccountError(err error) bool {
 }
 
 // senderRefused reports a refusal of the sender given after MAIL FROM: Postfix answers it at RCPT
-// TO, Amazon SES after the message.
+// TO, Amazon SES and Exchange after the message.
 func senderRefused(err error, from string) bool {
 	code, enhanced, ok := Reply(err)
 	if !ok {
@@ -73,6 +73,7 @@ func senderRefused(err error, from string) bool {
 	}
 	text := strings.ToLower(err.Error())
 	return code == 530 || code == 535 || enhanced == "5.1.7" || enhanced == "5.1.8" ||
+		enhanced == "5.7.60" || enhanced == "5.2.252" || strings.Contains(text, "sendasdenied") ||
 		strings.Contains(text, "sender address rejected") ||
 		(strings.Contains(text, "not verified") && strings.Contains(text, strings.ToLower(from)))
 }
