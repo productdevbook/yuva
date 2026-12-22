@@ -243,7 +243,6 @@ msgstr "{0, plural, one {صفحة واحدة} two {صفحتان} few {# صفحا
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #. placeholder {0}: m.member_count
-#: src/app/NavSheet.tsx
 #: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
@@ -537,7 +536,9 @@ msgid "{0} unanswered · {1} waiting"
 msgstr "{0} بلا رد · {1} في الانتظار"
 
 #. placeholder {0}: home.inbox.waiting
+#. placeholder {0}: i18n.number(count ?? 0)
 #: src/app/ProductItems.tsx
+#: src/app/SideMenu.tsx
 msgid "{0} waiting"
 msgstr "{0} في الانتظار"
 
@@ -789,10 +790,6 @@ msgstr "{count} إعدادات"
 #: src/components/TriggerMenu.tsx
 msgid "{count} suggestions"
 msgstr "{count} اقتراحات"
-
-#: src/app/NavSheet.tsx
-msgid "{count} to do"
-msgstr "{count} مهام"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "{created, plural, one {# new} other {# new}}"
@@ -1241,6 +1238,7 @@ msgstr "أُعيد فتح {n}"
 msgid "{n} restored"
 msgstr "تمت استعادة {n}"
 
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 msgid "{n} selected"
@@ -1571,10 +1569,6 @@ msgstr "ليس لدى {product} بيانات مرسل لتذييل الرسال�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
 msgstr "{product}: يستقبل أحداث هذا المنتج فقط"
-
-#: src/app/NavSheet.tsx
-msgid "{productCount, plural, one {# product} other {# products}}"
-msgstr "{productCount, plural, one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}"
 
 #: src/features/migrations/text.ts
 msgid "{provider} accepts no passwords over IMAP. This mailbox connects only with “Sign in with Microsoft”: go back and pick Outlook.com and Microsoft 365."
@@ -5055,6 +5049,7 @@ msgstr "متاح حتى {until}"
 msgid "Awaiting sign-off"
 msgstr "بانتظار الموافقة"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/account/MemberAccount.tsx
@@ -5351,6 +5346,7 @@ msgstr "منتهك، تحقق متأخرًا في {at}"
 msgid "Breaches"
 msgstr "التجاوزات"
 
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -6121,6 +6117,7 @@ msgstr "يُختار عند الربط"
 msgid "Claude workspace ID"
 msgstr "معرّف مساحة عمل Claude"
 
+#: src/components/List.tsx
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -6148,6 +6145,7 @@ msgid "Clear the search"
 msgstr "مسح البحث"
 
 #: src/app/ShortcutSheet.tsx
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -7009,6 +7007,7 @@ msgstr "يحسب مشاهدات الصفحة العامة دون ملفات تع
 msgid "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 msgstr "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 
+#: src/app/NewMenu.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/public/CreatePage.tsx
 msgid "Create"
@@ -10296,6 +10295,11 @@ msgstr "المساعدة"
 msgid "Help and feedback inside your iOS or Android app"
 msgstr "المساعدة والملاحظات داخل تطبيق iOS أو Android"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+msgid "Help and shortcuts"
+msgstr "المساعدة والاختصارات"
+
 #: src/features/conversation/useActions.ts
 msgid "Help article"
 msgstr "مقالة مساعدة"
@@ -11043,7 +11047,6 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "في Zoho Mail، افتح Settings › Mail accounts › IMAP access وفعّل IMAP."
 
 #: src/app/places.ts
-#: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
@@ -11061,6 +11064,11 @@ msgstr "في Zoho Mail، افتح Settings › Mail accounts › IMAP access و�
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
+msgid "Inbox"
+msgstr "صندوق الوارد"
+
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
 msgid "Inbox"
 msgstr "صندوق الوارد"
 
@@ -12713,6 +12721,12 @@ msgstr "الرئيسية"
 msgid "Main language"
 msgstr "اللغة الرئيسية"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+#: src/app/TabBar.tsx
+msgid "Main menu"
+msgstr "القائمة الرئيسية"
+
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/text.ts
 msgid "Maintenance"
@@ -13324,13 +13338,18 @@ msgstr "أشهر"
 msgid "Months from the newest on the left"
 msgstr "الأشهر من الأحدث على اليسار"
 
-#: src/app/TabBar.tsx
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
 msgid "More"
 msgstr "المزيد"
 
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
+msgid "More"
+msgstr "المزيد"
+
 #: src/app/ShortcutSheet.tsx
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/ActionMenu.tsx
@@ -14032,6 +14051,10 @@ msgstr "اللغة التالية"
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Next mail on {local} ({utc} UTC), at this broadcast’s pace."
 msgstr "البريد التالي في {local} ({utc} UTC)، بوتيرة هذه الرسالة الجماعية."
+
+#: src/components/List.tsx
+msgid "Next page"
+msgstr "الصفحة التالية"
 
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
@@ -15375,7 +15398,6 @@ msgid "Notification settings"
 msgstr "إعدادات الإشعارات"
 
 #: src/app/BellLink.tsx
-#: src/app/TabBar.tsx
 #: src/components/Toasts.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/conversation/details/Notifications.tsx
@@ -15398,6 +15420,7 @@ msgstr "تُحفظ الإشعارات لمدة 90 يومًا."
 msgid "Notifications are on again"
 msgstr "الإشعارات مفعّلة مجددًا"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 msgid "Notifications paused"
 msgstr "الإشعارات متوقفة مؤقتًا"
@@ -15766,6 +15789,7 @@ msgstr "إلغاء الاشتراك بنقرة واحدة في تطبيق الب
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "تعمل الاختصارات ذات الحرف الواحد بمجرد الضغط على المفتاح خارج حقل النص."
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/settings/team/useMemberStatus.ts
@@ -16269,10 +16293,6 @@ msgstr "فتح صندوق الوارد"
 msgid "Open the inbox settings"
 msgstr "فتح إعدادات صندوق الوارد"
 
-#: src/app/AppSidebar.tsx
-msgid "Open the menu"
-msgstr "فتح القائمة"
-
 #: src/features/migrations/guides.ts
 msgid "Open the Microsoft Entra admin center or the Azure portal, go to App registrations and choose New registration. Name it “Yuva”."
 msgstr "افتح Microsoft Entra admin center أو بوابة Azure، وانتقل إلى App registrations واختر New registration. سمِّه «Yuva»."
@@ -16555,7 +16575,6 @@ msgstr "تجاوز الحد"
 msgid "Over time"
 msgstr "عبر الزمن"
 
-#: src/app/AppHeader.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
@@ -17335,8 +17354,8 @@ msgstr "مثبّتة في أعلى قائمتك"
 msgid "Place"
 msgstr "مكان"
 
-#: src/app/AppHeader.tsx
-#: src/app/TabBar.tsx
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
 msgid "Places"
 msgstr "أماكن"
 
@@ -17500,6 +17519,10 @@ msgstr "المحادثة السابقة"
 msgid "Previous language"
 msgstr "اللغة السابقة"
 
+#: src/components/List.tsx
+msgid "Previous page"
+msgstr "الصفحة السابقة"
+
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "الفترة السابقة"
@@ -17618,7 +17641,6 @@ msgid "Production backend"
 msgstr "الخلفية البرمجية للإنتاج"
 
 #: src/app/CommandMenu.tsx
-#: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/conversation/details/Person.tsx
@@ -18947,6 +18969,7 @@ msgid "Reported failure"
 msgstr "إخفاق مُبلَّغ عنه"
 
 #: src/app/places.ts
+#: src/app/TabBar.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Reports"
 msgstr "التقارير"
@@ -19710,6 +19733,8 @@ msgstr "الشاشة"
 msgid "SDK"
 msgstr "SDK"
 
+#: src/app/PhoneTop.tsx
+#: src/app/Sidebar.tsx
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
@@ -19846,10 +19871,6 @@ msgstr "البحث في القوائم"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Search macros"
 msgstr "البحث في الماكرو"
-
-#: src/app/AppHeader.tsx
-msgid "Search or jump to…"
-msgstr "ابحث أو انتقل إلى…"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
@@ -20023,6 +20044,7 @@ msgstr "تحديد {person}"
 msgid "Select {text}"
 msgstr "تحديد {text}"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {title}"
@@ -20037,10 +20059,15 @@ msgstr "اختر عددًا لفتح المحادثات الحاملة لذلك 
 msgid "Select all"
 msgstr "تحديد الكل"
 
+#: src/components/List.tsx
+msgid "Select all {all}"
+msgstr "تحديد الكل ({all})"
+
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Select all {total}"
 msgstr "تحديد الكل ({total})"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -21752,6 +21779,7 @@ msgid "Sort"
 msgstr "ترتيب"
 
 #: src/components/DataTable.tsx
+#: src/components/List.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "الترتيب حسب هذا العمود"
@@ -26599,6 +26627,7 @@ msgstr "استخدم أصولًا مثل https://www.example.com، بلا مسا
 msgid "Use the current list"
 msgstr "استخدام القائمة الحالية"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "استخدام السمة الداكنة"
@@ -26607,6 +26636,7 @@ msgstr "استخدام السمة الداكنة"
 msgid "Use the help center"
 msgstr "استخدام مركز المساعدة"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "استخدام السمة الفاتحة"

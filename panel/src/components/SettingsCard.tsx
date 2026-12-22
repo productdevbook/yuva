@@ -34,7 +34,7 @@ export function CardHeading({
   return (
     <div className="flex flex-col gap-0.5">
       {title && (
-        <h2 id={id} className="flex flex-wrap items-center gap-2 text-[15px] leading-snug font-medium">
+        <h2 id={id} className="flex flex-wrap items-center gap-2 text-base leading-[22px] font-semibold">
           {title}
           {badge}
         </h2>
@@ -45,7 +45,7 @@ export function CardHeading({
 }
 
 export function CardBody({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("flex min-w-0 flex-col gap-3 px-4 py-3.5 sm:px-[18px]", className)}>{children}</div>
+  return <div className={cn("flex min-w-0 flex-col gap-3 px-4 py-3.5", className)}>{children}</div>
 }
 
 export function Card({
@@ -83,14 +83,14 @@ export function Card({
       id={id}
       aria-labelledby={title ? heading : undefined}
       className={cn(
-        "flex min-w-0 scroll-mt-16 flex-col overflow-hidden rounded-[10px] border bg-card text-card-foreground",
+        "flex min-w-0 scroll-mt-16 flex-col overflow-hidden rounded-xl border bg-card text-card-foreground",
         tone === "danger" && "border-destructive/30",
         tone === "warn" && "border-warn/30",
         className
       )}
     >
       {top && (
-        <div className={cn("flex gap-3 px-4 py-3.5 sm:px-[18px]", tone === "warn" && "bg-warn/[0.04]")}>
+        <div className={cn("flex gap-3 px-4 py-3.5", tone === "warn" && "bg-warn/[0.04]")}>
           {icon && (
             <span
               className={cn(
@@ -128,7 +128,7 @@ export function CardFoot({
   return (
     <div
       className={cn(
-        "flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2 border-t bg-band px-4 py-1.5 text-[13px] text-muted-foreground sm:px-[18px] [&>p]:min-w-0 [&>p]:flex-1",
+        "flex min-h-12 flex-wrap items-center gap-x-4 gap-y-2 border-t px-4 py-1.5 text-[13px] text-muted-foreground [&>p]:min-w-0 [&>p]:flex-1",
         tone === "danger" && "border-destructive/20 bg-destructive/5 text-destructive",
         tone === "warn" && "border-warn/20 bg-warn/5"
       )}
@@ -149,7 +149,7 @@ export function CardPreview({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex min-w-0 flex-col gap-2 border-t bg-band px-4 py-3 sm:px-[18px]">
+    <div className="flex min-w-0 flex-col gap-2 border-t bg-band px-4 py-3">
       <p className="flex items-center gap-1.5 text-xs text-muted-foreground [&_svg]:size-3.5">
         {icon}
         {label}
@@ -181,7 +181,7 @@ export function CardRow({
   children?: React.ReactNode
 }) {
   const style = cn(
-    "flex min-h-12 min-w-0 items-center gap-3 border-t px-4 py-2 text-sm first:border-t-0 sm:min-h-11 sm:px-[18px] [section>&:first-child]:border-t-0",
+    "flex min-h-12 min-w-0 items-center gap-3 border-t px-4 py-2 text-sm first:border-t-0 sm:min-h-11 [section>&:first-child]:border-t-0",
     to && "outline-none hover:bg-muted/60 focus-visible:bg-muted",
     className
   )
@@ -221,7 +221,7 @@ export function CardRows({ children, label }: { children: React.ReactNode; label
 
 export function CardHead({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-3 border-t bg-band px-4 py-1.5 text-xs font-medium text-muted-foreground sm:px-[18px]">
+    <div className="flex items-center gap-3 border-t bg-band px-4 py-1.5 text-xs font-medium text-muted-foreground">
       {children}
     </div>
   )
@@ -239,7 +239,7 @@ export function CardSearch({
   count?: React.ReactNode
 }) {
   return (
-    <div className="flex items-center gap-2 px-4 text-[13px] text-muted-foreground sm:px-[18px]">
+    <div className="flex items-center gap-2 px-4 text-[13px] text-muted-foreground">
       <SearchIcon aria-hidden className="size-4 shrink-0" />
       <input
         type="search"
@@ -458,13 +458,13 @@ export function AttentionCard({
     <section
       role={tone === "bad" ? "alert" : "status"}
       className={cn(
-        "flex min-w-0 flex-col overflow-hidden rounded-[10px] border bg-card",
+        "flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card",
         tone === "warn" && "border-warn/40",
         tone === "bad" && "border-destructive/40",
         tone === "good" && "border-good/40"
       )}
     >
-      <div className="flex items-start gap-3 px-4 py-3.5 sm:px-[18px]">
+      <div className="flex items-start gap-3 px-4 py-3.5">
         <span
           aria-hidden
           className={cn(

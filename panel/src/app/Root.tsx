@@ -27,7 +27,7 @@ function ToastHost() {
 }
 
 function ThemeColor() {
-  const content = useDark() ? "#151312" : "#faf8f6"
+  const content = useDark() ? "#0d0d0d" : "#f5f4f1"
   useHead({
     meta: ["light", "dark"].map((scheme) => ({
       name: "theme-color",

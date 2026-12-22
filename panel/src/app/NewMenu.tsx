@@ -20,7 +20,7 @@ const NewBroadcastDialog = lazy(() =>
   import("@/features/broadcasts/NewBroadcastDialog").then((m) => ({ default: m.NewBroadcastDialog }))
 )
 
-export function NewMenu({ compact }: { compact?: boolean }) {
+export function NewMenu({ compact, tool }: { compact?: boolean; tool?: string }) {
   const { t } = useLingui()
   const { navigate } = useRouter()
   const inboxLink = useInboxLink()
@@ -38,10 +38,14 @@ export function NewMenu({ compact }: { compact?: boolean }) {
   return (
     <>
       <MenuButton
-        align="end"
+        align={tool ? "start" : "end"}
         className="w-64"
         button={
-          compact ? (
+          tool ? (
+            <button type="button" className={tool} aria-label={t`Create`} title={t`Create`}>
+              <PlusIcon aria-hidden />
+            </button>
+          ) : compact ? (
             <Button variant="ghost" size="icon" className="size-10" aria-label={t`New`} title={t`New`}>
               <PlusIcon />
             </Button>

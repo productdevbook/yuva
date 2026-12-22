@@ -1,11 +1,11 @@
 import { Suspense, useEffect, useState, type ReactNode } from "react"
 import { Outlet, useHead, useRoute, useRouter } from "@hamur/adapter-react"
 
-import { AppHeader } from "@/app/AppHeader"
-import { AppSidebar } from "@/app/AppSidebar"
 import { ConnectionBanner } from "@/app/ConnectionBanner"
 import { useIsPhone, usePhoneChrome } from "@/app/frame"
-import { toggleNavSheet } from "@/app/navSheetState"
+import { toggleNavSheet, useNavSheet } from "@/app/navSheetState"
+import { PhoneTop } from "@/app/PhoneTop"
+import { Sidebar } from "@/app/Sidebar"
 import { scoped, usePlaces, useWorkspacePages } from "@/app/places"
 import { TabBar } from "@/app/TabBar"
 import { useInboxLink } from "@/features/inbox/address"
@@ -20,6 +20,7 @@ import { useSession } from "@/lib/session"
 import { SHORTCUTS } from "@/lib/shortcuts"
 import { cn } from "@/lib/utils"
 
+const NavSheet = lazy(() => import("@/app/NavSheet").then((m) => ({ default: m.NavSheet })))
 const CommandMenu = lazy(() => import("@/app/CommandMenu").then((m) => ({ default: m.CommandMenu })))
 const ShortcutSheet = lazy(() => import("@/app/ShortcutSheet").then((m) => ({ default: m.ShortcutSheet })))
 const RequiredFieldsHost = lazy(() =>
@@ -42,11 +43,14 @@ export function AppShell({ children }: { children?: ReactNode }) {
   const inboxLink = useInboxLink()
   const path = useRoute().path
   const inInbox = /^\/inbox(\/|$)/.test(path)
-  const pane = /^\/broadcasts\/designs\/[^/]+$/.test(path)
-  const [layer, setLayer] = useState<"commands" | "keys" | null>(null)
   const phone = useIsPhone()
+  const pane = /^\/broadcasts\/designs\/[^/]+$/.test(path) || (inInbox && !phone)
+  const [layer, setLayer] = useState<"commands" | "keys" | null>(null)
   const chrome = usePhoneChrome()
-  const header = !phone || chrome.header
+  const [sheet] = useNavSheet()
+  const [sheetUsed, setSheetUsed] = useState(false)
+  if (sheet && !sheetUsed) setSheetUsed(true)
+  const header = phone && chrome.header
   const tabBar = phone && chrome.tabBar && !pane
   useRealtime(workspaceId, membership.member_id)
   useEffect(() => {
@@ -97,29 +101,29 @@ export function AppShell({ children }: { children?: ReactNode }) {
     <>
       <Title />
       <div
-        className={cn("flex w-full flex-col", pane ? "h-svh min-h-0" : "min-h-svh")}
+        className={cn("flex w-full bg-ground", pane ? "h-svh min-h-0" : "min-h-svh")}
         style={{ "--tab-inset": tabBar ? "var(--tab-bar)" : "0px" } as React.CSSProperties}
       >
-        {header ? (
-          <AppHeader onSearch={() => setLayer("commands")} onKeys={() => setLayer("keys")} />
-        ) : (
-          <AppSidebar onKeys={() => setLayer("keys")} className="hidden" />
-        )}
-        <main
-          className={cn(
-            "flex min-w-0 flex-1 flex-col bg-background",
-            pane && "min-h-0 overflow-hidden",
-            tabBar && "pb-(--tab-bar)"
-          )}
-        >
-          <ConnectionBanner />
-          <Suspense fallback={null}>{children ?? <Outlet />}</Suspense>
-        </main>
+        <Sidebar onSearch={() => setLayer("commands")} onKeys={() => setLayer("keys")} />
+        <div className={cn("flex min-w-0 flex-1 flex-col", pane && "min-h-0")}>
+          {header && <PhoneTop onSearch={() => setLayer("commands")} />}
+          <main
+            className={cn(
+              "flex min-w-0 flex-1 flex-col",
+              pane && "min-h-0 overflow-hidden",
+              tabBar && "pb-(--tab-bar)"
+            )}
+          >
+            <ConnectionBanner />
+            <Suspense fallback={null}>{children ?? <Outlet />}</Suspense>
+          </main>
+        </div>
         {tabBar && <TabBar />}
       </div>
       <Suspense fallback={null}>
         {layer === "commands" && <CommandMenu onClose={() => setLayer(null)} onKeys={() => setLayer("keys")} />}
         {layer === "keys" && <ShortcutSheet onClose={() => setLayer(null)} />}
+        {sheetUsed && <NavSheet onKeys={() => setLayer("keys")} />}
         <RequiredFieldsHost />
       </Suspense>
     </>

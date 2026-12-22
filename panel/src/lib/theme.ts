@@ -20,7 +20,7 @@ function apply() {
   const dark = t === "dark" || (t === "system" && media.matches)
   document.documentElement.classList.toggle("dark", dark)
   for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'))
-    meta.content = dark ? "#151312" : "#faf8f6"
+    meta.content = dark ? "#0d0d0d" : "#f5f4f1"
 }
 
 export function setTheme(t: Theme) {

@@ -243,7 +243,6 @@ msgstr "{0, plural, one {# பக்கம்} other {# பக்கங்கள
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #. placeholder {0}: m.member_count
-#: src/app/NavSheet.tsx
 #: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
@@ -537,7 +536,9 @@ msgid "{0} unanswered · {1} waiting"
 msgstr "{0} பதிலளிக்கப்படாதவை · {1} காத்திருப்பவை"
 
 #. placeholder {0}: home.inbox.waiting
+#. placeholder {0}: i18n.number(count ?? 0)
 #: src/app/ProductItems.tsx
+#: src/app/SideMenu.tsx
 msgid "{0} waiting"
 msgstr "{0} காத்திருக்கின்றன"
 
@@ -789,10 +790,6 @@ msgstr "{count} அமைப்புகள்"
 #: src/components/TriggerMenu.tsx
 msgid "{count} suggestions"
 msgstr "{count} பரிந்துரைகள்"
-
-#: src/app/NavSheet.tsx
-msgid "{count} to do"
-msgstr "{count} செய்ய வேண்டியவை"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "{created, plural, one {# new} other {# new}}"
@@ -1241,6 +1238,7 @@ msgstr "{n} மீண்டும் திறக்கப்பட்டன"
 msgid "{n} restored"
 msgstr "{n} மீட்டெடுக்கப்பட்டது"
 
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 msgid "{n} selected"
@@ -1571,10 +1569,6 @@ msgstr "{product} க்கு அடிக்குறிப்புக்க�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
 msgstr "{product}: இந்தத் தயாரிப்பின் நிகழ்வுகளை மட்டும் பெறும்"
-
-#: src/app/NavSheet.tsx
-msgid "{productCount, plural, one {# product} other {# products}}"
-msgstr "{productCount, plural, one {# தயாரிப்பு} other {# தயாரிப்புகள்}}"
 
 #: src/features/migrations/text.ts
 msgid "{provider} accepts no passwords over IMAP. This mailbox connects only with “Sign in with Microsoft”: go back and pick Outlook.com and Microsoft 365."
@@ -5055,6 +5049,7 @@ msgstr "{until} வரை கிடைக்கிறது"
 msgid "Awaiting sign-off"
 msgstr "ஒப்புதலுக்குக் காத்திருக்கிறது"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/account/MemberAccount.tsx
@@ -5351,6 +5346,7 @@ msgstr "மீறப்பட்டது, {at} அன்று தாமதம�
 msgid "Breaches"
 msgstr "மீறல்கள்"
 
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -6121,6 +6117,7 @@ msgstr "இணைக்கும்போது தேர்ந்தெடு�
 msgid "Claude workspace ID"
 msgstr "Claude பணியிட ID"
 
+#: src/components/List.tsx
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -6148,6 +6145,7 @@ msgid "Clear the search"
 msgstr "தேடலை அழி"
 
 #: src/app/ShortcutSheet.tsx
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -7009,6 +7007,7 @@ msgstr "பொதுப் பக்கத்தின் பக்கப் ப
 msgid "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 msgstr "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 
+#: src/app/NewMenu.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/public/CreatePage.tsx
 msgid "Create"
@@ -10296,6 +10295,11 @@ msgstr "உதவி"
 msgid "Help and feedback inside your iOS or Android app"
 msgstr "உங்கள் iOS அல்லது Android ஆப்பிற்குள் உதவியும் கருத்தும்"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+msgid "Help and shortcuts"
+msgstr "உதவி மற்றும் குறுக்குவழிகள்"
+
 #: src/features/conversation/useActions.ts
 msgid "Help article"
 msgstr "உதவிக் கட்டுரை"
@@ -11043,7 +11047,6 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Zoho Mail-இல் Settings › Mail accounts › IMAP access திறந்து IMAP-ஐ இயக்குங்கள்."
 
 #: src/app/places.ts
-#: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
@@ -11061,6 +11064,11 @@ msgstr "Zoho Mail-இல் Settings › Mail accounts › IMAP access திற
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
+msgid "Inbox"
+msgstr "இன்பாக்ஸ்"
+
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
 msgid "Inbox"
 msgstr "இன்பாக்ஸ்"
 
@@ -12713,6 +12721,12 @@ msgstr "முதன்மை"
 msgid "Main language"
 msgstr "முதன்மை மொழி"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+#: src/app/TabBar.tsx
+msgid "Main menu"
+msgstr "முதன்மை மெனு"
+
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/text.ts
 msgid "Maintenance"
@@ -13324,13 +13338,18 @@ msgstr "மாதங்கள்"
 msgid "Months from the newest on the left"
 msgstr "இடதுபுறம் புதியது முதல் மாதங்கள்"
 
-#: src/app/TabBar.tsx
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
 msgid "More"
 msgstr "மேலும்"
 
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
+msgid "More"
+msgstr "மேலும்"
+
 #: src/app/ShortcutSheet.tsx
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/ActionMenu.tsx
@@ -14032,6 +14051,10 @@ msgstr "அடுத்த மொழி"
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Next mail on {local} ({utc} UTC), at this broadcast’s pace."
 msgstr "அடுத்த அஞ்சல் {local} ({utc} UTC), இந்த ஒளிபரப்பின் வேகத்தில்."
+
+#: src/components/List.tsx
+msgid "Next page"
+msgstr "அடுத்த பக்கம்"
 
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
@@ -15375,7 +15398,6 @@ msgid "Notification settings"
 msgstr "அறிவிப்பு அமைப்புகள்"
 
 #: src/app/BellLink.tsx
-#: src/app/TabBar.tsx
 #: src/components/Toasts.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/conversation/details/Notifications.tsx
@@ -15398,6 +15420,7 @@ msgstr "அறிவிப்புகள் 90 நாட்கள் வைக�
 msgid "Notifications are on again"
 msgstr "அறிவிப்புகள் மீண்டும் இயக்கத்தில் உள்ளன"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 msgid "Notifications paused"
 msgstr "அறிவிப்புகள் இடைநிறுத்தப்பட்டன"
@@ -15766,6 +15789,7 @@ msgstr "அவர்களின் அஞ்சல் ஆப்பில் ஒ
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "ஒரு எழுத்துக் குறுக்குவழிகள் உரைப் புலத்துக்கு வெளியே விசையை அழுத்தியவுடன் செயல்படும்."
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/settings/team/useMemberStatus.ts
@@ -16269,10 +16293,6 @@ msgstr "இன்பாக்ஸைத் திற"
 msgid "Open the inbox settings"
 msgstr "இன்பாக்ஸ் அமைப்புகளைத் திற"
 
-#: src/app/AppSidebar.tsx
-msgid "Open the menu"
-msgstr "பட்டியலைத் திற"
-
 #: src/features/migrations/guides.ts
 msgid "Open the Microsoft Entra admin center or the Azure portal, go to App registrations and choose New registration. Name it “Yuva”."
 msgstr "Microsoft Entra admin center அல்லது Azure portal-ஐத் திறந்து, App registrations-க்குச் சென்று New registration தேர்ந்தெடுங்கள். “Yuva” எனப் பெயரிடுங்கள்."
@@ -16555,7 +16575,6 @@ msgstr "வரம்பை மீறியது"
 msgid "Over time"
 msgstr "காலப்போக்கில்"
 
-#: src/app/AppHeader.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
@@ -17335,8 +17354,8 @@ msgstr "உங்கள் பட்டியலின் மேலே பொர
 msgid "Place"
 msgstr "இடம்"
 
-#: src/app/AppHeader.tsx
-#: src/app/TabBar.tsx
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
 msgid "Places"
 msgstr "இடங்கள்"
 
@@ -17500,6 +17519,10 @@ msgstr "முந்தைய உரையாடல்"
 msgid "Previous language"
 msgstr "முந்தைய மொழி"
 
+#: src/components/List.tsx
+msgid "Previous page"
+msgstr "முந்தைய பக்கம்"
+
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "முந்தைய காலம்"
@@ -17618,7 +17641,6 @@ msgid "Production backend"
 msgstr "உற்பத்திப் பின்தளம்"
 
 #: src/app/CommandMenu.tsx
-#: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/conversation/details/Person.tsx
@@ -18947,6 +18969,7 @@ msgid "Reported failure"
 msgstr "புகாரளிக்கப்பட்ட தோல்வி"
 
 #: src/app/places.ts
+#: src/app/TabBar.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Reports"
 msgstr "அறிக்கைகள்"
@@ -19710,6 +19733,8 @@ msgstr "திரை"
 msgid "SDK"
 msgstr "SDK"
 
+#: src/app/PhoneTop.tsx
+#: src/app/Sidebar.tsx
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
@@ -19846,10 +19871,6 @@ msgstr "பட்டியல்களைத் தேடு"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Search macros"
 msgstr "மேக்ரோக்களைத் தேடு"
-
-#: src/app/AppHeader.tsx
-msgid "Search or jump to…"
-msgstr "தேடு அல்லது செல்…"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
@@ -20023,6 +20044,7 @@ msgstr "{person} ஐத் தேர்ந்தெடு"
 msgid "Select {text}"
 msgstr "{text} ஐத் தேர்ந்தெடு"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {title}"
@@ -20037,10 +20059,15 @@ msgstr "அந்த லேபிளுள்ள உரையாடல்கள�
 msgid "Select all"
 msgstr "அனைத்தையும் தேர்ந்தெடு"
 
+#: src/components/List.tsx
+msgid "Select all {all}"
+msgstr "அனைத்து {all} ஐயும் தேர்ந்தெடு"
+
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Select all {total}"
 msgstr "அனைத்து {total} ஐயும் தேர்ந்தெடு"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -21752,6 +21779,7 @@ msgid "Sort"
 msgstr "வரிசைப்படுத்து"
 
 #: src/components/DataTable.tsx
+#: src/components/List.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "இந்த நெடுவரிசையால் வரிசைப்படுத்து"
@@ -26599,6 +26627,7 @@ msgstr "https://www.example.com போன்ற மூலங்களைப் �
 msgid "Use the current list"
 msgstr "தற்போதைய பட்டியலைப் பயன்படுத்து"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "இருண்ட தீமைப் பயன்படுத்து"
@@ -26607,6 +26636,7 @@ msgstr "இருண்ட தீமைப் பயன்படுத்து"
 msgid "Use the help center"
 msgstr "உதவி மையத்தைப் பயன்படுத்து"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "ஒளி தீமைப் பயன்படுத்து"

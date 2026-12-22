@@ -9,12 +9,15 @@ import { cn } from "@/lib/utils"
 
 const WorkspaceItems = lazy(() => import("@/app/WorkspaceItems").then((m) => ({ default: m.WorkspaceItems })))
 
-export function WorkspaceMark({ name, logo }: { name: string; logo?: string }) {
-  if (logo) return <img src={logo} alt="" className="size-7 shrink-0 rounded-lg object-cover" />
+export function WorkspaceMark({ name, logo, className }: { name: string; logo?: string; className?: string }) {
+  if (logo) return <img src={logo} alt="" className={cn("size-7 shrink-0 rounded-lg object-cover", className)} />
   return (
     <span
       aria-hidden
-      className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary text-sm font-medium text-primary-foreground"
+      className={cn(
+        "grid size-7 shrink-0 place-items-center rounded-lg bg-[#1f4e96] text-sm font-semibold text-white",
+        className
+      )}
     >
       {[...name.trim()][0]?.toLocaleUpperCase()}
     </span>

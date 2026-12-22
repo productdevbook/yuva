@@ -11,6 +11,7 @@ import { useSettingsAreas, type SettingsArea } from "@/features/settings/pages"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { lazy } from "@/lib/lazy"
+import { pageTitle } from "@/components/Page"
 import { cn } from "@/lib/utils"
 
 function SettingsNav({ part, areas }: { part: string; areas: SettingsArea[] }) {
@@ -61,22 +62,24 @@ export function SettingsIndex() {
   const areas = useSettingsAreas().filter((a) => a.parts.length > 0)
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="flex flex-col gap-6 py-4">
-        <h1 className="px-4 text-xl font-medium">{t`Settings`}</h1>
+      <div className="flex flex-col gap-4 px-4 pt-4 pb-24">
+        <h1 className={pageTitle}>{t`Settings`}</h1>
         {areas.map((a) => (
           <nav key={a.key} aria-label={a.label} className="flex flex-col">
-            <h2 className="px-4 pb-2 text-xs font-medium text-muted-foreground">{a.label}</h2>
-            {a.parts.map((p) => (
-              <Link
-                key={p.key}
-                to={p.to}
-                className="flex min-h-12 items-center gap-3 border-t px-4 text-sm font-medium last:border-b hover:bg-muted [&_svg]:size-4 [&_svg]:text-muted-foreground"
-              >
-                <p.icon />
-                <span className="flex-1">{p.label}</span>
-                <ChevronRightIcon className="rtl:rotate-180" />
-              </Link>
-            ))}
+            <h2 className="px-1 pb-2 text-xs font-medium text-ink-quiet">{a.label}</h2>
+            <div className="overflow-hidden rounded-xl border bg-card">
+              {a.parts.map((p) => (
+                <Link
+                  key={p.key}
+                  to={p.to}
+                  className="flex min-h-12 items-center gap-3 border-t px-4 text-sm font-medium first:border-t-0 hover:bg-muted [&_svg]:size-4 [&_svg]:text-ink-quiet"
+                >
+                  <p.icon />
+                  <span className="flex-1">{p.label}</span>
+                  <ChevronRightIcon className="rtl:rotate-180" />
+                </Link>
+              ))}
+            </div>
           </nav>
         ))}
       </div>
@@ -136,10 +139,10 @@ function SettingsBody({
     <header className="mb-2 flex items-center gap-3">
       {icon}
       <div className="flex min-w-0 flex-col">
-        <h1 className="text-[22px] leading-tight font-medium break-words" dir="auto">
+        <h1 className={pageTitle} dir="auto">
           {heading}
         </h1>
-        {intro && <div className="text-[13px] text-muted-foreground">{intro}</div>}
+        {intro && <div className="text-ink-quiet">{intro}</div>}
       </div>
     </header>
   )
@@ -148,13 +151,11 @@ function SettingsBody({
       {bar}
       <div className="flex min-h-[calc(100%-52px)] items-stretch">
         {!narrow && (
-          <aside className="w-60 shrink-0 border-e px-3 py-4">
-            {side ?? <SettingsNav part={part} areas={areas} />}
-          </aside>
+          <aside className="w-60 shrink-0 px-3 py-6 xl:ps-8">{side ?? <SettingsNav part={part} areas={areas} />}</aside>
         )}
         <main
           className={cn(
-            "flex w-full min-w-0 flex-col gap-3 px-4 pt-5 pb-16 md:px-8 md:pt-8 lg:px-12",
+            "flex w-full min-w-0 flex-col gap-4 px-4 pt-6 pb-16 md:px-6 xl:px-8",
             wide ? undefined : list ? "max-w-[calc(56rem+6rem)]" : "max-w-[calc(688px+6rem)]"
           )}
         >

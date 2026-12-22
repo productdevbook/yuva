@@ -243,7 +243,6 @@ msgstr "{0, plural, other {# trang}}"
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #. placeholder {0}: m.member_count
-#: src/app/NavSheet.tsx
 #: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
@@ -537,7 +536,9 @@ msgid "{0} unanswered · {1} waiting"
 msgstr "{0} chưa trả lời · {1} đang chờ"
 
 #. placeholder {0}: home.inbox.waiting
+#. placeholder {0}: i18n.number(count ?? 0)
 #: src/app/ProductItems.tsx
+#: src/app/SideMenu.tsx
 msgid "{0} waiting"
 msgstr "{0} đang chờ"
 
@@ -789,10 +790,6 @@ msgstr "{count} cài đặt"
 #: src/components/TriggerMenu.tsx
 msgid "{count} suggestions"
 msgstr "{count} đề xuất"
-
-#: src/app/NavSheet.tsx
-msgid "{count} to do"
-msgstr "{count} việc cần làm"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "{created, plural, one {# new} other {# new}}"
@@ -1241,6 +1238,7 @@ msgstr "Đã mở lại {n}"
 msgid "{n} restored"
 msgstr "Đã khôi phục {n}"
 
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 msgid "{n} selected"
@@ -1571,10 +1569,6 @@ msgstr "{product} chưa có thông tin người gửi cho chân thư"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
 msgstr "{product}: chỉ nhận sự kiện của sản phẩm này"
-
-#: src/app/NavSheet.tsx
-msgid "{productCount, plural, one {# product} other {# products}}"
-msgstr "{productCount, plural, other {# sản phẩm}}"
 
 #: src/features/migrations/text.ts
 msgid "{provider} accepts no passwords over IMAP. This mailbox connects only with “Sign in with Microsoft”: go back and pick Outlook.com and Microsoft 365."
@@ -5055,6 +5049,7 @@ msgstr "Có sẵn đến {until}"
 msgid "Awaiting sign-off"
 msgstr "Chờ phê duyệt"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/account/MemberAccount.tsx
@@ -5351,6 +5346,7 @@ msgstr "Vi phạm, đạt muộn lúc {at}"
 msgid "Breaches"
 msgstr "Vi phạm"
 
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -6121,6 +6117,7 @@ msgstr "Chọn khi ánh xạ"
 msgid "Claude workspace ID"
 msgstr "ID không gian làm việc Claude"
 
+#: src/components/List.tsx
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -6148,6 +6145,7 @@ msgid "Clear the search"
 msgstr "Xóa tìm kiếm"
 
 #: src/app/ShortcutSheet.tsx
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -7009,6 +7007,7 @@ msgstr "Đếm lượt xem trang công khai mà không dùng cookie."
 msgid "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 msgstr "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 
+#: src/app/NewMenu.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/public/CreatePage.tsx
 msgid "Create"
@@ -10296,6 +10295,11 @@ msgstr "Trợ giúp"
 msgid "Help and feedback inside your iOS or Android app"
 msgstr "Trợ giúp và phản hồi ngay trong ứng dụng iOS hoặc Android của bạn"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+msgid "Help and shortcuts"
+msgstr "Trợ giúp và phím tắt"
+
 #: src/features/conversation/useActions.ts
 msgid "Help article"
 msgstr "Bài viết trợ giúp"
@@ -11043,7 +11047,6 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Trong Zoho Mail, mở Settings › Mail accounts › IMAP access và bật IMAP."
 
 #: src/app/places.ts
-#: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
@@ -11061,6 +11064,11 @@ msgstr "Trong Zoho Mail, mở Settings › Mail accounts › IMAP access và b�
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
+msgid "Inbox"
+msgstr "Hộp thư"
+
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
 msgid "Inbox"
 msgstr "Hộp thư"
 
@@ -12713,6 +12721,12 @@ msgstr "Chính"
 msgid "Main language"
 msgstr "Ngôn ngữ chính"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+#: src/app/TabBar.tsx
+msgid "Main menu"
+msgstr "Menu chính"
+
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/text.ts
 msgid "Maintenance"
@@ -13324,13 +13338,18 @@ msgstr "Tháng"
 msgid "Months from the newest on the left"
 msgstr "Các tháng, mới nhất ở bên trái"
 
-#: src/app/TabBar.tsx
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
 msgid "More"
 msgstr "Thêm"
 
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
+msgid "More"
+msgstr "Thêm"
+
 #: src/app/ShortcutSheet.tsx
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/ActionMenu.tsx
@@ -14032,6 +14051,10 @@ msgstr "Ngôn ngữ tiếp theo"
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Next mail on {local} ({utc} UTC), at this broadcast’s pace."
 msgstr "Thư tiếp theo lúc {local} ({utc} UTC), theo tốc độ của thư hàng loạt này."
+
+#: src/components/List.tsx
+msgid "Next page"
+msgstr "Trang sau"
 
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
@@ -15375,7 +15398,6 @@ msgid "Notification settings"
 msgstr "Cài đặt thông báo"
 
 #: src/app/BellLink.tsx
-#: src/app/TabBar.tsx
 #: src/components/Toasts.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/conversation/details/Notifications.tsx
@@ -15398,6 +15420,7 @@ msgstr "Thông báo được giữ 90 ngày."
 msgid "Notifications are on again"
 msgstr "Đã bật lại thông báo"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 msgid "Notifications paused"
 msgstr "Đã tạm dừng thông báo"
@@ -15766,6 +15789,7 @@ msgstr "Hủy đăng ký một chạm trong ứng dụng thư của họ"
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "Phím tắt một chữ cái hoạt động ngay khi bạn nhấn phím ngoài ô văn bản."
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/settings/team/useMemberStatus.ts
@@ -16269,10 +16293,6 @@ msgstr "Mở hộp thư"
 msgid "Open the inbox settings"
 msgstr "Mở cài đặt hộp thư"
 
-#: src/app/AppSidebar.tsx
-msgid "Open the menu"
-msgstr "Mở menu"
-
 #: src/features/migrations/guides.ts
 msgid "Open the Microsoft Entra admin center or the Azure portal, go to App registrations and choose New registration. Name it “Yuva”."
 msgstr "Mở Microsoft Entra admin center hoặc cổng Azure, vào App registrations và chọn New registration. Đặt tên “Yuva”."
@@ -16555,7 +16575,6 @@ msgstr "vượt giới hạn"
 msgid "Over time"
 msgstr "Theo thời gian"
 
-#: src/app/AppHeader.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
@@ -17335,8 +17354,8 @@ msgstr "Được ghim lên đầu danh sách của bạn"
 msgid "Place"
 msgstr "Địa điểm"
 
-#: src/app/AppHeader.tsx
-#: src/app/TabBar.tsx
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
 msgid "Places"
 msgstr "Địa điểm"
 
@@ -17500,6 +17519,10 @@ msgstr "Cuộc trò chuyện trước"
 msgid "Previous language"
 msgstr "Ngôn ngữ trước"
 
+#: src/components/List.tsx
+msgid "Previous page"
+msgstr "Trang trước"
+
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Kỳ trước"
@@ -17618,7 +17641,6 @@ msgid "Production backend"
 msgstr "Backend production"
 
 #: src/app/CommandMenu.tsx
-#: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/conversation/details/Person.tsx
@@ -18947,6 +18969,7 @@ msgid "Reported failure"
 msgstr "Lỗi được báo cáo"
 
 #: src/app/places.ts
+#: src/app/TabBar.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Reports"
 msgstr "Báo cáo"
@@ -19710,6 +19733,8 @@ msgstr "Màn hình"
 msgid "SDK"
 msgstr "SDK"
 
+#: src/app/PhoneTop.tsx
+#: src/app/Sidebar.tsx
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
@@ -19846,10 +19871,6 @@ msgstr "Tìm danh sách"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Search macros"
 msgstr "Tìm macro"
-
-#: src/app/AppHeader.tsx
-msgid "Search or jump to…"
-msgstr "Tìm kiếm hoặc chuyển đến…"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
@@ -20023,6 +20044,7 @@ msgstr "Chọn {person}"
 msgid "Select {text}"
 msgstr "Chọn {text}"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {title}"
@@ -20037,10 +20059,15 @@ msgstr "Chọn một số để mở các cuộc trò chuyện có nhãn đó. N
 msgid "Select all"
 msgstr "Chọn tất cả"
 
+#: src/components/List.tsx
+msgid "Select all {all}"
+msgstr "Chọn tất cả {all}"
+
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Select all {total}"
 msgstr "Chọn tất cả {total}"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -21752,6 +21779,7 @@ msgid "Sort"
 msgstr "Sắp xếp"
 
 #: src/components/DataTable.tsx
+#: src/components/List.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "Sắp xếp theo cột này"
@@ -26599,6 +26627,7 @@ msgstr "Dùng origin như https://www.example.com, không có đường dẫn."
 msgid "Use the current list"
 msgstr "Dùng danh sách hiện tại"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "Dùng giao diện tối"
@@ -26607,6 +26636,7 @@ msgstr "Dùng giao diện tối"
 msgid "Use the help center"
 msgstr "Dùng trung tâm trợ giúp"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Dùng giao diện sáng"

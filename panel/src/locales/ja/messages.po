@@ -243,7 +243,6 @@ msgstr "{0, plural, other {# ページ}}"
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #. placeholder {0}: m.member_count
-#: src/app/NavSheet.tsx
 #: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
@@ -537,7 +536,9 @@ msgid "{0} unanswered · {1} waiting"
 msgstr "未回答 {0} · 待機中 {1}"
 
 #. placeholder {0}: home.inbox.waiting
+#. placeholder {0}: i18n.number(count ?? 0)
 #: src/app/ProductItems.tsx
+#: src/app/SideMenu.tsx
 msgid "{0} waiting"
 msgstr "{0} 件待機中"
 
@@ -789,10 +790,6 @@ msgstr "{count} 件の設定"
 #: src/components/TriggerMenu.tsx
 msgid "{count} suggestions"
 msgstr "候補 {count} 件"
-
-#: src/app/NavSheet.tsx
-msgid "{count} to do"
-msgstr "未対応 {count} 件"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "{created, plural, one {# new} other {# new}}"
@@ -1241,6 +1238,7 @@ msgstr "{n} 件を再開しました"
 msgid "{n} restored"
 msgstr "{n} 件を復元しました"
 
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 msgid "{n} selected"
@@ -1571,10 +1569,6 @@ msgstr "{product} にはフッター用の送信者情報がありません"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
 msgstr "{product}：この製品のイベントのみ受信"
-
-#: src/app/NavSheet.tsx
-msgid "{productCount, plural, one {# product} other {# products}}"
-msgstr "{productCount, plural, other {# 件の製品}}"
 
 #: src/features/migrations/text.ts
 msgid "{provider} accepts no passwords over IMAP. This mailbox connects only with “Sign in with Microsoft”: go back and pick Outlook.com and Microsoft 365."
@@ -5055,6 +5049,7 @@ msgstr "{until} まで利用可能"
 msgid "Awaiting sign-off"
 msgstr "承認待ち"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/account/MemberAccount.tsx
@@ -5351,6 +5346,7 @@ msgstr "違反、{at} に遅れて達成"
 msgid "Breaches"
 msgstr "超過"
 
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -6121,6 +6117,7 @@ msgstr "マッピング時に選択"
 msgid "Claude workspace ID"
 msgstr "Claude ワークスペース ID"
 
+#: src/components/List.tsx
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -6148,6 +6145,7 @@ msgid "Clear the search"
 msgstr "検索をクリア"
 
 #: src/app/ShortcutSheet.tsx
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -7009,6 +7007,7 @@ msgstr "Cookie を使わずに公開ページの閲覧数をカウントしま�
 msgid "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 msgstr "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 
+#: src/app/NewMenu.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/public/CreatePage.tsx
 msgid "Create"
@@ -10296,6 +10295,11 @@ msgstr "ヘルプ"
 msgid "Help and feedback inside your iOS or Android app"
 msgstr "iOS または Android アプリ内のヘルプとフィードバック"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+msgid "Help and shortcuts"
+msgstr "ヘルプとショートカット"
+
 #: src/features/conversation/useActions.ts
 msgid "Help article"
 msgstr "ヘルプ記事"
@@ -11043,7 +11047,6 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Zoho Mail で、設定 › メールアカウント › IMAP アクセス を開き、IMAP をオンにします。"
 
 #: src/app/places.ts
-#: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
@@ -11061,6 +11064,11 @@ msgstr "Zoho Mail で、設定 › メールアカウント › IMAP アクセ�
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
+msgid "Inbox"
+msgstr "受信トレイ"
+
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
 msgid "Inbox"
 msgstr "受信トレイ"
 
@@ -12713,6 +12721,12 @@ msgstr "メイン"
 msgid "Main language"
 msgstr "メイン言語"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+#: src/app/TabBar.tsx
+msgid "Main menu"
+msgstr "メインメニュー"
+
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/text.ts
 msgid "Maintenance"
@@ -13324,13 +13338,18 @@ msgstr "月"
 msgid "Months from the newest on the left"
 msgstr "左が最新の月"
 
-#: src/app/TabBar.tsx
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
 msgid "More"
 msgstr "その他"
 
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
+msgid "More"
+msgstr "その他"
+
 #: src/app/ShortcutSheet.tsx
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/ActionMenu.tsx
@@ -14032,6 +14051,10 @@ msgstr "次の言語"
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Next mail on {local} ({utc} UTC), at this broadcast’s pace."
 msgstr "次のメールは {local}({utc} UTC)に、この一斉配信のペースで送信されます。"
+
+#: src/components/List.tsx
+msgid "Next page"
+msgstr "次のページ"
 
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
@@ -15375,7 +15398,6 @@ msgid "Notification settings"
 msgstr "通知設定"
 
 #: src/app/BellLink.tsx
-#: src/app/TabBar.tsx
 #: src/components/Toasts.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/conversation/details/Notifications.tsx
@@ -15398,6 +15420,7 @@ msgstr "通知は 90 日間保持されます。"
 msgid "Notifications are on again"
 msgstr "通知を再開しました"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 msgid "Notifications paused"
 msgstr "通知を一時停止中"
@@ -15766,6 +15789,7 @@ msgstr "メールアプリでのワンクリック配信停止"
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "1 文字のショートカットは、テキスト欄の外でキーを押すとすぐに実行されます。"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/settings/team/useMemberStatus.ts
@@ -16269,10 +16293,6 @@ msgstr "受信トレイを開く"
 msgid "Open the inbox settings"
 msgstr "受信トレイの設定を開く"
 
-#: src/app/AppSidebar.tsx
-msgid "Open the menu"
-msgstr "メニューを開く"
-
 #: src/features/migrations/guides.ts
 msgid "Open the Microsoft Entra admin center or the Azure portal, go to App registrations and choose New registration. Name it “Yuva”."
 msgstr "Microsoft Entra 管理センターまたは Azure portal を開き、アプリの登録 から 新規登録 を選びます。名前は「Yuva」にします。"
@@ -16555,7 +16575,6 @@ msgstr "上限超過"
 msgid "Over time"
 msgstr "経時変化"
 
-#: src/app/AppHeader.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
@@ -17335,8 +17354,8 @@ msgstr "リストの先頭に固定済み"
 msgid "Place"
 msgstr "場所"
 
-#: src/app/AppHeader.tsx
-#: src/app/TabBar.tsx
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
 msgid "Places"
 msgstr "場所"
 
@@ -17500,6 +17519,10 @@ msgstr "前の会話"
 msgid "Previous language"
 msgstr "前の言語"
 
+#: src/components/List.tsx
+msgid "Previous page"
+msgstr "前のページ"
+
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "前の期間"
@@ -17618,7 +17641,6 @@ msgid "Production backend"
 msgstr "本番バックエンド"
 
 #: src/app/CommandMenu.tsx
-#: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/conversation/details/Person.tsx
@@ -18947,6 +18969,7 @@ msgid "Reported failure"
 msgstr "報告された失敗"
 
 #: src/app/places.ts
+#: src/app/TabBar.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Reports"
 msgstr "レポート"
@@ -19710,6 +19733,8 @@ msgstr "画面"
 msgid "SDK"
 msgstr "SDK"
 
+#: src/app/PhoneTop.tsx
+#: src/app/Sidebar.tsx
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
@@ -19846,10 +19871,6 @@ msgstr "リストを検索"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Search macros"
 msgstr "マクロを検索"
-
-#: src/app/AppHeader.tsx
-msgid "Search or jump to…"
-msgstr "検索またはジャンプ…"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
@@ -20023,6 +20044,7 @@ msgstr "{person} を選択"
 msgid "Select {text}"
 msgstr "{text} を選択"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {title}"
@@ -20037,10 +20059,15 @@ msgstr "件数を選択すると、そのラベルの会話が開きます。削
 msgid "Select all"
 msgstr "すべて選択"
 
+#: src/components/List.tsx
+msgid "Select all {all}"
+msgstr "{all} 件すべてを選択"
+
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Select all {total}"
 msgstr "{total} 件すべてを選択"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -21752,6 +21779,7 @@ msgid "Sort"
 msgstr "並べ替え"
 
 #: src/components/DataTable.tsx
+#: src/components/List.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "この列で並べ替え"
@@ -26599,6 +26627,7 @@ msgstr "https://www.example.com のようなオリジンを、パスなしで指
 msgid "Use the current list"
 msgstr "現在のリストを使う"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "ダークテーマを使う"
@@ -26607,6 +26636,7 @@ msgstr "ダークテーマを使う"
 msgid "Use the help center"
 msgstr "ヘルプセンターを使う"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "ライトテーマを使う"

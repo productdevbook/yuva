@@ -243,7 +243,6 @@ msgstr "{0, plural, other {# 個頁面}}"
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #. placeholder {0}: m.member_count
-#: src/app/NavSheet.tsx
 #: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
@@ -537,7 +536,9 @@ msgid "{0} unanswered · {1} waiting"
 msgstr "{0} 個未回答 · {1} 個待審批"
 
 #. placeholder {0}: home.inbox.waiting
+#. placeholder {0}: i18n.number(count ?? 0)
 #: src/app/ProductItems.tsx
+#: src/app/SideMenu.tsx
 msgid "{0} waiting"
 msgstr "{0} 個待處理"
 
@@ -789,10 +790,6 @@ msgstr "{count} 項設定"
 #: src/components/TriggerMenu.tsx
 msgid "{count} suggestions"
 msgstr "{count} 則建議"
-
-#: src/app/NavSheet.tsx
-msgid "{count} to do"
-msgstr "{count} 項待辦"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "{created, plural, one {# new} other {# new}}"
@@ -1241,6 +1238,7 @@ msgstr "已重新開啟 {n} 則"
 msgid "{n} restored"
 msgstr "已恢復 {n} 項"
 
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 msgid "{n} selected"
@@ -1571,10 +1569,6 @@ msgstr "{product}沒有頁尾所需的寄件者資訊"
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
 msgstr "{product}：只接收此產品的事件"
-
-#: src/app/NavSheet.tsx
-msgid "{productCount, plural, one {# product} other {# products}}"
-msgstr "{productCount, plural, other {# 個產品}}"
 
 #: src/features/migrations/text.ts
 msgid "{provider} accepts no passwords over IMAP. This mailbox connects only with “Sign in with Microsoft”: go back and pick Outlook.com and Microsoft 365."
@@ -5055,6 +5049,7 @@ msgstr "可用至 {until}"
 msgid "Awaiting sign-off"
 msgstr "等待簽核"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/account/MemberAccount.tsx
@@ -5351,6 +5346,7 @@ msgstr "已違反，於 {at} 延遲達成"
 msgid "Breaches"
 msgstr "超時"
 
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -6121,6 +6117,7 @@ msgstr "對映時選擇"
 msgid "Claude workspace ID"
 msgstr "Claude 工作區 ID"
 
+#: src/components/List.tsx
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -6148,6 +6145,7 @@ msgid "Clear the search"
 msgstr "清除搜尋"
 
 #: src/app/ShortcutSheet.tsx
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -7009,6 +7007,7 @@ msgstr "在不使用 Cookie 的情況下統計公開頁面的瀏覽量。"
 msgid "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 msgstr "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 
+#: src/app/NewMenu.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/public/CreatePage.tsx
 msgid "Create"
@@ -10296,6 +10295,11 @@ msgstr "說明"
 msgid "Help and feedback inside your iOS or Android app"
 msgstr "iOS 或 Android 應用程式內的幫助與反饋"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+msgid "Help and shortcuts"
+msgstr "說明與快速鍵"
+
 #: src/features/conversation/useActions.ts
 msgid "Help article"
 msgstr "說明文章"
@@ -11043,7 +11047,6 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "在 Zoho Mail 中,開啟「設定 › 郵件帳戶 › IMAP 存取」並開啟 IMAP。"
 
 #: src/app/places.ts
-#: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
@@ -11061,6 +11064,11 @@ msgstr "在 Zoho Mail 中,開啟「設定 › 郵件帳戶 › IMAP 存取」並
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
+msgid "Inbox"
+msgstr "收件匣"
+
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
 msgid "Inbox"
 msgstr "收件匣"
 
@@ -12713,6 +12721,12 @@ msgstr "主要"
 msgid "Main language"
 msgstr "主要語言"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+#: src/app/TabBar.tsx
+msgid "Main menu"
+msgstr "主選單"
+
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/text.ts
 msgid "Maintenance"
@@ -13324,13 +13338,18 @@ msgstr "月"
 msgid "Months from the newest on the left"
 msgstr "月份從最新的開始，位於左側"
 
-#: src/app/TabBar.tsx
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
 msgid "More"
 msgstr "更多"
 
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
+msgid "More"
+msgstr "更多"
+
 #: src/app/ShortcutSheet.tsx
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/ActionMenu.tsx
@@ -14032,6 +14051,10 @@ msgstr "下一種語言"
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Next mail on {local} ({utc} UTC), at this broadcast’s pace."
 msgstr "下一封郵件將在 {local}({utc} UTC)按此群發的速度發出。"
+
+#: src/components/List.tsx
+msgid "Next page"
+msgstr "下一頁"
 
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
@@ -15375,7 +15398,6 @@ msgid "Notification settings"
 msgstr "通知設定"
 
 #: src/app/BellLink.tsx
-#: src/app/TabBar.tsx
 #: src/components/Toasts.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/conversation/details/Notifications.tsx
@@ -15398,6 +15420,7 @@ msgstr "通知保留 90 天。"
 msgid "Notifications are on again"
 msgstr "通知已重新開啟"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 msgid "Notifications paused"
 msgstr "通知已暫停"
@@ -15766,6 +15789,7 @@ msgstr "在其郵件應用程式中一鍵退訂"
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "在文字框之外按下單字母快捷鍵即刻生效。"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/settings/team/useMemberStatus.ts
@@ -16269,10 +16293,6 @@ msgstr "開啟收件匣"
 msgid "Open the inbox settings"
 msgstr "開啟收件匣設定"
 
-#: src/app/AppSidebar.tsx
-msgid "Open the menu"
-msgstr "開啟選單"
-
 #: src/features/migrations/guides.ts
 msgid "Open the Microsoft Entra admin center or the Azure portal, go to App registrations and choose New registration. Name it “Yuva”."
 msgstr "開啟 Microsoft Entra 管理中心或 Azure 門戶,進入「應用程式註冊」並選擇「新註冊」。命名為「Yuva」。"
@@ -16555,7 +16575,6 @@ msgstr "已超過上限"
 msgid "Over time"
 msgstr "隨時間變化"
 
-#: src/app/AppHeader.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
@@ -17335,8 +17354,8 @@ msgstr "已置頂到你的列表頂部"
 msgid "Place"
 msgstr "地點"
 
-#: src/app/AppHeader.tsx
-#: src/app/TabBar.tsx
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
 msgid "Places"
 msgstr "地點"
 
@@ -17500,6 +17519,10 @@ msgstr "上一個對話"
 msgid "Previous language"
 msgstr "上一種語言"
 
+#: src/components/List.tsx
+msgid "Previous page"
+msgstr "上一頁"
+
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "上一時段"
@@ -17618,7 +17641,6 @@ msgid "Production backend"
 msgstr "生產環境後端"
 
 #: src/app/CommandMenu.tsx
-#: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/conversation/details/Person.tsx
@@ -18947,6 +18969,7 @@ msgid "Reported failure"
 msgstr "回報的失敗"
 
 #: src/app/places.ts
+#: src/app/TabBar.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Reports"
 msgstr "報告"
@@ -19710,6 +19733,8 @@ msgstr "螢幕"
 msgid "SDK"
 msgstr "SDK"
 
+#: src/app/PhoneTop.tsx
+#: src/app/Sidebar.tsx
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
@@ -19846,10 +19871,6 @@ msgstr "搜尋名單"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Search macros"
 msgstr "搜尋巨集"
-
-#: src/app/AppHeader.tsx
-msgid "Search or jump to…"
-msgstr "搜尋或跳轉…"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
@@ -20023,6 +20044,7 @@ msgstr "選取 {person}"
 msgid "Select {text}"
 msgstr "選擇{text}"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {title}"
@@ -20037,10 +20059,15 @@ msgstr "點選數字可開啟帶有該標籤的對話。刪除標籤後，它會
 msgid "Select all"
 msgstr "全選"
 
+#: src/components/List.tsx
+msgid "Select all {all}"
+msgstr "選取全部 {all} 項"
+
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Select all {total}"
 msgstr "全選 {total} 個"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -21752,6 +21779,7 @@ msgid "Sort"
 msgstr "排序"
 
 #: src/components/DataTable.tsx
+#: src/components/List.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "依此欄排序"
@@ -26599,6 +26627,7 @@ msgstr "使用類似 https://www.example.com 的來源,不含路徑。"
 msgid "Use the current list"
 msgstr "使用目前清單"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "使用深色主題"
@@ -26607,6 +26636,7 @@ msgstr "使用深色主題"
 msgid "Use the help center"
 msgstr "使用說明中心"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "使用淺色主題"

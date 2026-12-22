@@ -25,9 +25,17 @@ import {
 import { useAiOff } from "@/features/settings/ai/useAi"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
-type Page = { to: string; label: string; keys?: string; icon?: LucideIcon; records?: string }
+type Page = { to: string; label: string; keys?: string; icon?: LucideIcon; records?: string; side?: boolean }
 
-export type Place = { key: string; to: string; label: string; icon: LucideIcon; pages: Page[]; also?: string[] }
+export type Place = {
+  key: string
+  to: string
+  label: string
+  icon: LucideIcon
+  pages: Page[]
+  also?: string[]
+  group?: boolean
+}
 
 export function usePlaces(): Place[] {
   const { t } = useLingui()
@@ -59,6 +67,7 @@ export function usePlaces(): Place[] {
       to: "/broadcasts",
       label: t`Campaigns`,
       icon: MegaphoneIcon,
+      group: true,
       pages: [
         { to: "/broadcasts", label: t`Broadcasts`, keys: SHORTCUTS.broadcasts, icon: MegaphoneIcon },
         { to: "/broadcasts/triggered", label: t`Triggered`, icon: ZapIcon },
@@ -71,8 +80,9 @@ export function usePlaces(): Place[] {
       to: "/knowledge",
       label: t`Public pages`,
       icon: GlobeIcon,
+      group: true,
       pages: [
-        { to: "/public", label: t`Summary`, icon: LayoutGridIcon },
+        { to: "/public", label: t`Summary`, icon: LayoutGridIcon, side: false },
         { to: "/knowledge", label: t`Help center`, keys: SHORTCUTS.helpCenter, icon: BookOpenIcon },
         { to: "/updates", label: t`Updates`, keys: SHORTCUTS.updates, icon: SparklesIcon },
         { to: "/board", label: t`Roadmap`, keys: SHORTCUTS.roadmap, icon: MapIcon },
@@ -91,14 +101,15 @@ export function usePlaces(): Place[] {
       to: "/insights",
       label: t`Reports`,
       icon: ChartNoAxesColumnIcon,
+      group: true,
       pages: [
         { to: "/insights", label: t`Summary`, icon: LayoutDashboardIcon },
         { to: "/analytics", label: t`Visitors`, keys: SHORTCUTS.analytics, icon: ChartLineIcon },
         { to: "/reports", label: t`Support`, keys: SHORTCUTS.reports, icon: HeadsetIcon },
-        { to: "/reports/sla", label: t`Response times`, icon: ClockIcon },
-        { to: "/reports/team", label: t`Team performance`, icon: UsersIcon },
-        { to: "/reports/ratings", label: t`Satisfaction`, icon: ThumbsUpIcon },
-        { to: "/reports/ai", label: t`AI agent`, icon: SparklesIcon },
+        { to: "/reports/sla", label: t`Response times`, icon: ClockIcon, side: false },
+        { to: "/reports/team", label: t`Team performance`, icon: UsersIcon, side: false },
+        { to: "/reports/ratings", label: t`Satisfaction`, icon: ThumbsUpIcon, side: false },
+        { to: "/reports/ai", label: t`AI agent`, icon: SparklesIcon, side: false },
       ].filter((p) => !noAi || p.to !== "/reports/ai"),
     },
     {

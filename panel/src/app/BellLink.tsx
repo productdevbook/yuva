@@ -2,11 +2,9 @@ import { useLingui } from "@lingui/react/macro"
 import { BellIcon } from "lucide-react"
 import { Link } from "@hamur/adapter-react"
 
-import { buttonVariants } from "@/components/ui/button"
 import { useFeedUnread } from "@/features/notifications/queries"
-import { cn } from "@/lib/utils"
 
-export function BellLink() {
+export function BellLink({ className, size = "size-4" }: { className: string; size?: string }) {
   const { t, i18n } = useLingui()
   const unread = useFeedUnread().data ?? 0
   const count = new Intl.NumberFormat(i18n.locale, { notation: "compact" }).format(unread)
@@ -15,10 +13,14 @@ export function BellLink() {
       to="/notifications"
       aria-label={unread ? t`Notifications, ${count} unread` : t`Notifications`}
       title={t`Notifications`}
-      className={cn(buttonVariants({ variant: "outline" }), "gap-1.5 px-2.5")}
+      className={className}
     >
-      <BellIcon />
-      {unread > 0 && <span className="text-xs font-medium tabular-nums">{count}</span>}
+      <BellIcon aria-hidden className={size} />
+      {unread > 0 && (
+        <span className="absolute -end-1.5 -top-1.5 h-[18px] min-w-[18px] rounded-full bg-brand px-1 text-center text-xs leading-[18px] font-semibold text-white tabular-nums">
+          {count}
+        </span>
+      )}
     </Link>
   )
 }

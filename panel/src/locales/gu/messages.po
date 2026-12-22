@@ -243,7 +243,6 @@ msgstr "{0, plural, one {# પેજ} other {# પેજ}}"
 #. placeholder {0}: bulk.online
 #. placeholder {0}: c.complained
 #. placeholder {0}: m.member_count
-#: src/app/NavSheet.tsx
 #: src/app/WorkspaceItems.tsx
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
@@ -537,7 +536,9 @@ msgid "{0} unanswered · {1} waiting"
 msgstr "{0} જવાબ વગરના · {1} રાહ જોતા"
 
 #. placeholder {0}: home.inbox.waiting
+#. placeholder {0}: i18n.number(count ?? 0)
 #: src/app/ProductItems.tsx
+#: src/app/SideMenu.tsx
 msgid "{0} waiting"
 msgstr "{0} રાહ જુએ છે"
 
@@ -789,10 +790,6 @@ msgstr "{count} સેટિંગ્સ"
 #: src/components/TriggerMenu.tsx
 msgid "{count} suggestions"
 msgstr "{count} સૂચનો"
-
-#: src/app/NavSheet.tsx
-msgid "{count} to do"
-msgstr "{count} કરવાનું"
 
 #: src/features/migrations/ReviewStep.tsx
 msgid "{created, plural, one {# new} other {# new}}"
@@ -1241,6 +1238,7 @@ msgstr "{n} ફરી ખોલ્યા"
 msgid "{n} restored"
 msgstr "{n} પુનઃસ્થાપિત કર્યા"
 
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 msgid "{n} selected"
@@ -1571,10 +1569,6 @@ msgstr "{product} પાસે ફૂટર માટે મોકલનાર�
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "{product}: receives only this product’s events"
 msgstr "{product}: ફક્ત આ ઉત્પાદનની ઇવેન્ટ મેળવે છે"
-
-#: src/app/NavSheet.tsx
-msgid "{productCount, plural, one {# product} other {# products}}"
-msgstr "{productCount, plural, one {# ઉત્પાદન} other {# ઉત્પાદનો}}"
 
 #: src/features/migrations/text.ts
 msgid "{provider} accepts no passwords over IMAP. This mailbox connects only with “Sign in with Microsoft”: go back and pick Outlook.com and Microsoft 365."
@@ -5055,6 +5049,7 @@ msgstr "{until} સુધી ઉપલબ્ધ"
 msgid "Awaiting sign-off"
 msgstr "મંજૂરીની રાહમાં"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/account/MemberAccount.tsx
@@ -5351,6 +5346,7 @@ msgstr "ભંગ, {at} એ મોડું પૂર્ણ થયું"
 msgid "Breaches"
 msgstr "ચૂક"
 
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/TopBar.tsx
@@ -6121,6 +6117,7 @@ msgstr "મેપિંગ વખતે પસંદ થાય છે"
 msgid "Claude workspace ID"
 msgstr "Claude વર્કસ્પેસ ID"
 
+#: src/components/List.tsx
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -6148,6 +6145,7 @@ msgid "Clear the search"
 msgstr "શોધ સાફ કરો"
 
 #: src/app/ShortcutSheet.tsx
+#: src/components/List.tsx
 #: src/components/SelectionBar.tsx
 #: src/components/SelectList.tsx
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -7009,6 +7007,7 @@ msgstr "કુકી વિના જાહેર પેજના પેજ વ�
 msgid "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 msgstr "Counts when a subscription becomes confirmed, not when it is still waiting for the person to confirm. People an import added never start it."
 
+#: src/app/NewMenu.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/public/CreatePage.tsx
 msgid "Create"
@@ -10296,6 +10295,11 @@ msgstr "મદદ"
 msgid "Help and feedback inside your iOS or Android app"
 msgstr "તમારી iOS કે Android ઍપની અંદર મદદ અને ફીડબૅક"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+msgid "Help and shortcuts"
+msgstr "મદદ અને શૉર્ટકટ"
+
 #: src/features/conversation/useActions.ts
 msgid "Help article"
 msgstr "મદદ લેખ"
@@ -11043,7 +11047,6 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Zoho Mail માં Settings › Mail accounts › IMAP access ખોલો અને IMAP ચાલુ કરો."
 
 #: src/app/places.ts
-#: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/lists/NewListDialog.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
@@ -11061,6 +11064,11 @@ msgstr "Zoho Mail માં Settings › Mail accounts › IMAP access ખોલ
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
+msgid "Inbox"
+msgstr "ઇનબૉક્સ"
+
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
 msgid "Inbox"
 msgstr "ઇનબૉક્સ"
 
@@ -12713,6 +12721,12 @@ msgstr "મુખ્ય"
 msgid "Main language"
 msgstr "મુખ્ય ભાષા"
 
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
+#: src/app/TabBar.tsx
+msgid "Main menu"
+msgstr "મુખ્ય મેનુ"
+
 #: src/features/status/IncidentPage.tsx
 #: src/features/status/text.ts
 msgid "Maintenance"
@@ -13324,13 +13338,18 @@ msgstr "મહિના"
 msgid "Months from the newest on the left"
 msgstr "મહિના, ડાબી બાજુ સૌથી નવો"
 
-#: src/app/TabBar.tsx
 #: src/components/LineTabs.tsx
 #: src/components/UnderlineNav.tsx
 msgid "More"
 msgstr "વધુ"
 
+#: src/app/TabBar.tsx
+msgctxt "tab bar"
+msgid "More"
+msgstr "વધુ"
+
 #: src/app/ShortcutSheet.tsx
+#: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/header/ActionMenu.tsx
@@ -14032,6 +14051,10 @@ msgstr "આગલી ભાષા"
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Next mail on {local} ({utc} UTC), at this broadcast’s pace."
 msgstr "આગલો મેઇલ {local} ({utc} UTC) એ, આ બ્રૉડકાસ્ટની ગતિએ."
+
+#: src/components/List.tsx
+msgid "Next page"
+msgstr "આગલું પાનું"
 
 #: src/features/discussions/Thread.tsx
 msgid "Next post"
@@ -15375,7 +15398,6 @@ msgid "Notification settings"
 msgstr "સૂચના સેટિંગ્સ"
 
 #: src/app/BellLink.tsx
-#: src/app/TabBar.tsx
 #: src/components/Toasts.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/conversation/details/Notifications.tsx
@@ -15398,6 +15420,7 @@ msgstr "સૂચનાઓ 90 દિવસ સુધી રખાય છે."
 msgid "Notifications are on again"
 msgstr "સૂચનાઓ ફરી ચાલુ છે"
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 msgid "Notifications paused"
 msgstr "સૂચનાઓ થોભાવી"
@@ -15766,6 +15789,7 @@ msgstr "તેમની મેઇલ ઍપમાં એક-ક્લિક અ�
 msgid "One-letter shortcuts act as soon as you press the key outside a text field."
 msgstr "એક અક્ષરના શૉર્ટકટ ટેક્સ્ટ ફીલ્ડની બહાર કી દબાવતાં જ કામ કરે છે."
 
+#: src/app/MemberMenu.tsx
 #: src/app/MemberRow.tsx
 #: src/app/StatusItems.tsx
 #: src/features/settings/team/useMemberStatus.ts
@@ -16269,10 +16293,6 @@ msgstr "ઇનબૉક્સ ખોલો"
 msgid "Open the inbox settings"
 msgstr "ઇનબૉક્સ સેટિંગ્સ ખોલો"
 
-#: src/app/AppSidebar.tsx
-msgid "Open the menu"
-msgstr "મેનૂ ખોલો"
-
 #: src/features/migrations/guides.ts
 msgid "Open the Microsoft Entra admin center or the Azure portal, go to App registrations and choose New registration. Name it “Yuva”."
 msgstr "Microsoft Entra admin center અથવા Azure portal ખોલો, App registrations પર જાઓ અને New registration પસંદ કરો. તેને “Yuva” નામ આપો."
@@ -16555,7 +16575,6 @@ msgstr "મર્યાદા વટાવી"
 msgid "Over time"
 msgstr "સમય સાથે"
 
-#: src/app/AppHeader.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
 #: src/features/auth/FocusField.tsx
@@ -17335,8 +17354,8 @@ msgstr "તમારા લિસ્ટની ટોચ પર પિન કર�
 msgid "Place"
 msgstr "સ્થળ"
 
-#: src/app/AppHeader.tsx
-#: src/app/TabBar.tsx
+#: src/app/NavSheet.tsx
+#: src/app/Sidebar.tsx
 msgid "Places"
 msgstr "સ્થળો"
 
@@ -17500,6 +17519,10 @@ msgstr "અગાઉની વાતચીત"
 msgid "Previous language"
 msgstr "પાછલી ભાષા"
 
+#: src/components/List.tsx
+msgid "Previous page"
+msgstr "પાછલું પાનું"
+
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "અગાઉનો સમયગાળો"
@@ -17618,7 +17641,6 @@ msgid "Production backend"
 msgstr "પ્રોડક્શન બૅકએન્ડ"
 
 #: src/app/CommandMenu.tsx
-#: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
 #: src/features/conversation/details/Person.tsx
@@ -18947,6 +18969,7 @@ msgid "Reported failure"
 msgstr "જાણ કરેલી નિષ્ફળતા"
 
 #: src/app/places.ts
+#: src/app/TabBar.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Reports"
 msgstr "અહેવાલ"
@@ -19710,6 +19733,8 @@ msgstr "સ્ક્રીન"
 msgid "SDK"
 msgstr "SDK"
 
+#: src/app/PhoneTop.tsx
+#: src/app/Sidebar.tsx
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
@@ -19846,10 +19871,6 @@ msgstr "સૂચિઓ શોધો"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Search macros"
 msgstr "મેક્રો શોધો"
-
-#: src/app/AppHeader.tsx
-msgid "Search or jump to…"
-msgstr "શોધો અથવા અહીં જાઓ…"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
@@ -20023,6 +20044,7 @@ msgstr "{person} પસંદ કરો"
 msgid "Select {text}"
 msgstr "{text} પસંદ કરો"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {title}"
@@ -20037,10 +20059,15 @@ msgstr "તે લેબલવાળી વાતચીતો ખોલવા �
 msgid "Select all"
 msgstr "બધું પસંદ કરો"
 
+#: src/components/List.tsx
+msgid "Select all {all}"
+msgstr "બધા {all} પસંદ કરો"
+
 #: src/features/inbox/bulk/BulkBar.tsx
 msgid "Select all {total}"
 msgstr "બધા {total} પસંદ કરો"
 
+#: src/components/List.tsx
 #: src/components/RowTable.tsx
 #: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/broadcasts/lists/SubscriberTable.tsx
@@ -21752,6 +21779,7 @@ msgid "Sort"
 msgstr "ક્રમ"
 
 #: src/components/DataTable.tsx
+#: src/components/List.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "આ કૉલમ મુજબ ગોઠવો"
@@ -26599,6 +26627,7 @@ msgstr "https://www.example.com જેવા ઓરિજિન વાપરો,
 msgid "Use the current list"
 msgstr "હાલની યાદી વાપરો"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the dark theme"
 msgstr "ડાર્ક થીમ વાપરો"
@@ -26607,6 +26636,7 @@ msgstr "ડાર્ક થીમ વાપરો"
 msgid "Use the help center"
 msgstr "મદદ કેન્દ્ર વાપરો"
 
+#: src/app/Sidebar.tsx
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "લાઇટ થીમ વાપરો"

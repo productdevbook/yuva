@@ -50,8 +50,8 @@ export default defineConfig(({ dev }) => ({
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1.0" },
         { name: "color-scheme", content: "light dark" },
-        { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#faf8f6" },
-        { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#151312" },
+        { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#f5f4f1" },
+        { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#0d0d0d" },
       ],
       link: [
         { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -67,8 +67,8 @@ export default defineConfig(({ dev }) => ({
       start_url: "/",
       scope: "/",
       display: "standalone",
-      background_color: "#faf8f6",
-      theme_color: "#faf8f6",
+      background_color: "#f5f4f1",
+      theme_color: "#f5f4f1",
       icons: [
         { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
         { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
