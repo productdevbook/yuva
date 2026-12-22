@@ -50,7 +50,7 @@ var (
 var webhookEventTypes = []oas.WebhookEventType{
 	oas.WebhookEventTypeConversationCreated, oas.WebhookEventTypeConversationUpdated, oas.WebhookEventTypeConversationRated,
 	oas.WebhookEventTypeConversationTrashed, oas.WebhookEventTypeConversationRestored, oas.WebhookEventTypeConversationDeleted,
-	oas.WebhookEventTypeMessageCreated, oas.WebhookEventTypeMessageRedacted,
+	oas.WebhookEventTypeMessageCreated, oas.WebhookEventTypeMessageRedacted, oas.WebhookEventTypeMessageFailed,
 	oas.WebhookEventTypeFeedbackCreated, oas.WebhookEventTypeContactUpdated, oas.WebhookEventTypeContactDeleted,
 	oas.WebhookEventTypeDraftCreated, oas.WebhookEventTypeDraftUpdated, oas.WebhookEventTypeDraftDeleted,
 	oas.WebhookEventTypeDiscussionCreated, oas.WebhookEventTypeDiscussionPostCreated, oas.WebhookEventTypeDiscussionAnswered,
@@ -523,6 +523,8 @@ func webhookSource(e pendingEvent) bool {
 		return true
 	case realtime.ContactDeleted:
 		return e.deleted != nil
+	case realtime.MessageUpdated:
+		return e.failed != ""
 	}
 	return false
 }
@@ -533,7 +535,7 @@ func (s *Server) queueWebhooks(ctx context.Context, tx pgx.Tx, q *store.Queries,
 	var jobs []river.InsertManyParams
 	for i, e := range items {
 		if e.onlyMember == nil && webhookSource(e) {
-			jobs = append(jobs, river.InsertManyParams{Args: WebhookFanoutArgs{WorkspaceID: workspaceID, EventID: ids[i], Deleted: e.deleted}})
+			jobs = append(jobs, river.InsertManyParams{Args: WebhookFanoutArgs{WorkspaceID: workspaceID, EventID: ids[i], Deleted: e.deleted, Failed: e.failed}})
 		}
 	}
 	if len(jobs) == 0 {
@@ -556,6 +558,8 @@ type WebhookFanoutArgs struct {
 	WorkspaceID uuid.UUID       `json:"workspace_id"`
 	EventID     int64           `json:"event_id"`
 	Deleted     *deletedContact `json:"deleted,omitempty"`
+	// Failed makes a message.updated event the message.failed webhook.
+	Failed oas.MessageFailureReason `json:"failed,omitempty"`
 }
 
 func (WebhookFanoutArgs) Kind() string { return "webhook_fanout" }
@@ -672,7 +676,7 @@ func (s *Server) webhookContact(ctx context.Context, q *store.Queries, workspace
 }
 
 // webhookPayloads turns a stored event into the webhooks it causes and the inboxes they concern.
-func (s *Server) webhookPayloads(ctx context.Context, q *store.Queries, ev store.Event, deleted *deletedContact) ([]webhookOut, []uuid.UUID, error) {
+func (s *Server) webhookPayloads(ctx context.Context, q *store.Queries, ev store.Event, deleted *deletedContact, failed oas.MessageFailureReason) ([]webhookOut, []uuid.UUID, error) {
 	ws := ev.WorkspaceID
 	payload := func(typ string, inbox *uuid.UUID, data any) []byte {
 		return mustJSON(webhookPayload{Type: typ, Timestamp: ev.CreatedAt.UTC(), WorkspaceID: ws, InboxID: inbox, Data: data})
@@ -763,6 +767,20 @@ func (s *Server) webhookPayloads(ctx context.Context, q *store.Queries, ev store
 		return []webhookOut{{typ: ev.Type, note: m.Kind == oas.MessageKindNote || m.Kind == oas.MessageKindForward, body: payload(ev.Type, &inbox, oas.WebhookMessageData{
 			Message: m, Conversation: conv, Contact: *contact,
 		})}}, []uuid.UUID{inbox}, nil
+	case realtime.MessageUpdated:
+		var m oas.Message
+		if err := json.Unmarshal(ev.Payload, &m); err != nil {
+			return nil, nil, err
+		}
+		if failed == "" || ev.InboxID == nil {
+			return nil, nil, nil
+		}
+		d := oas.WebhookMessageFailedData{ConversationId: m.ConversationId, MessageId: m.Id, Reason: failed, Message: m}
+		if m.Delivery != nil && m.Delivery.Error != nil {
+			d.Error = *m.Delivery.Error
+		}
+		typ := string(oas.WebhookEventTypeMessageFailed)
+		return []webhookOut{{typ: typ, note: m.Kind == oas.MessageKindForward, body: payload(typ, ev.InboxID, d)}}, []uuid.UUID{*ev.InboxID}, nil
 	case realtime.ContactUpdated:
 		var c oas.Contact
 		if err := json.Unmarshal(ev.Payload, &c); err != nil {
@@ -895,7 +913,7 @@ func (s *Server) FanOutWebhooks(ctx context.Context, a WebhookFanoutArgs) error 
 		if err != nil {
 			return err
 		}
-		hooks, inboxes, err := s.webhookPayloads(ctx, q, ev, a.Deleted)
+		hooks, inboxes, err := s.webhookPayloads(ctx, q, ev, a.Deleted, a.Failed)
 		if err != nil || len(hooks) == 0 {
 			return err
 		}

@@ -241,6 +241,9 @@ func (s *Server) moveConversation(ctx context.Context, q *store.Queries, events 
 	if err != nil {
 		return out, err
 	}
+	if err := q.DeleteLostFollowsOfConversation(ctx, store.DeleteLostFollowsOfConversationParams{WorkspaceID: p.workspaceID, ConversationID: cur.ID}); err != nil {
+		return out, err
+	}
 	if err := q.UnlinkConversationIdea(ctx, store.UnlinkConversationIdeaParams{WorkspaceID: p.workspaceID, ConversationID: cur.ID}); err != nil {
 		return out, err
 	}

@@ -1,0 +1,3 @@
+{{.Inbox}} · {{if .Contact}}{{.Contact}}{{else}}Besucher{{end}}
+
+{{if .Actor}}{{.Actor}}{{else}}Jemand{{end}}{{if .Preview}}: {{.Preview}}{{else}} hat einen Anhang gesendet{{end}}

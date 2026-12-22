@@ -341,39 +341,58 @@ func (q *Queries) ListLivePushSubscriptionIDs(ctx context.Context, arg ListLiveP
 }
 
 const listNotifiableMessages = `-- name: ListNotifiableMessages :many
-SELECT id, kind, body, author_member_id, author_contact_id, created_at FROM messages
-WHERE workspace_id = $1 AND conversation_id = $2 AND created_at > $3 AND redacted_at IS NULL
-  AND ((kind = 'message' AND author_type = 'contact')
-       OR (kind = 'forward' AND direction = 'in')
-       OR (kind = 'event' AND event->>'type' = 'assigned' AND (event->>'assignee_id')::uuid = $4::uuid
-           AND author_member_id IS DISTINCT FROM $4::uuid)
-       OR (kind = 'note' AND $4::uuid = ANY(mentions) AND author_member_id IS DISTINCT FROM $4::uuid))
-ORDER BY created_at, id
+SELECT m.id, m.kind, m.body, m.author_type, m.author_member_id, m.author_contact_id, m.sent_by_member_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason,
+       ($1::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name,
+       m.imported_author
+FROM messages m
+LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
+WHERE m.workspace_id = $2 AND m.conversation_id = $3 AND m.created_at > $4 AND m.redacted_at IS NULL
+  AND ((m.kind = 'message' AND m.author_type = 'contact')
+       OR (m.kind = 'forward' AND m.direction = 'in')
+       OR (m.kind = 'event' AND m.event->>'type' = 'assigned' AND (m.event->>'assignee_id')::uuid = $1::uuid
+           AND m.author_member_id IS DISTINCT FROM $1::uuid)
+       OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND EXISTS (
+           SELECT 1 FROM member_feed f
+           WHERE f.workspace_id = $2 AND f.member_id = $1::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
+       OR (m.kind = 'note' AND $1::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM $1::uuid)
+       OR (m.kind IN ('message', 'note') AND m.author_type IN ('member', 'bot') AND NOT m.draft
+           AND m.author_member_id IS DISTINCT FROM $1::uuid AND m.sent_by_member_id IS DISTINCT FROM $1::uuid
+           AND EXISTS (
+               SELECT 1 FROM conversation_followers cf
+               WHERE cf.workspace_id = m.workspace_id AND cf.conversation_id = m.conversation_id AND cf.member_id = $1::uuid
+                 AND cf.created_at <= m.created_at)))
+ORDER BY m.created_at, m.id
 LIMIT 50
 `
 
 type ListNotifiableMessagesParams struct {
+	MemberID       uuid.UUID
 	WorkspaceID    uuid.UUID
 	ConversationID uuid.UUID
 	After          time.Time
-	MemberID       uuid.UUID
 }
 
 type ListNotifiableMessagesRow struct {
 	ID              uuid.UUID
 	Kind            string
 	Body            string
+	AuthorType      string
 	AuthorMemberID  *uuid.UUID
 	AuthorContactID *uuid.UUID
+	SentByMemberID  *uuid.UUID
 	CreatedAt       time.Time
+	Reason          string
+	Mentioned       bool
+	BotName         string
+	ImportedAuthor  []byte
 }
 
 func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiableMessagesParams) ([]ListNotifiableMessagesRow, error) {
 	rows, err := q.db.Query(ctx, listNotifiableMessages,
+		arg.MemberID,
 		arg.WorkspaceID,
 		arg.ConversationID,
 		arg.After,
-		arg.MemberID,
 	)
 	if err != nil {
 		return nil, err
@@ -386,9 +405,15 @@ func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiable
 			&i.ID,
 			&i.Kind,
 			&i.Body,
+			&i.AuthorType,
 			&i.AuthorMemberID,
 			&i.AuthorContactID,
+			&i.SentByMemberID,
 			&i.CreatedAt,
+			&i.Reason,
+			&i.Mentioned,
+			&i.BotName,
+			&i.ImportedAuthor,
 		); err != nil {
 			return nil, err
 		}
@@ -483,6 +508,62 @@ func (q *Queries) ListPushSubscriptions(ctx context.Context, personID uuid.UUID)
 			&i.LastSuccessAt,
 			&i.LastFailureAt,
 			&i.LastError,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listUnreadFailedReplies = `-- name: ListUnreadFailedReplies :many
+SELECT f.message_id::uuid AS message_id, f.created_at, coalesce(m.delivery_error, '')::text AS error,
+       (coalesce(m.author_member_id, m.sent_by_member_id) IS NOT DISTINCT FROM $1::uuid)::bool AS own
+FROM member_feed f JOIN messages m ON m.workspace_id = f.workspace_id AND m.id = f.message_id
+WHERE f.workspace_id = $2 AND f.member_id = $1::uuid AND f.conversation_id = $3::uuid
+  AND f.event = 'reply_failed' AND f.read_at IS NULL AND f.done_at IS NULL AND f.created_at > $4
+  AND m.delivery_state = 'failed' AND m.redacted_at IS NULL
+ORDER BY f.created_at, f.id
+LIMIT 50
+`
+
+type ListUnreadFailedRepliesParams struct {
+	MemberID       uuid.UUID
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	After          time.Time
+}
+
+type ListUnreadFailedRepliesRow struct {
+	MessageID uuid.UUID
+	CreatedAt time.Time
+	Error     string
+	Own       bool
+}
+
+// Dated by the failure, not by the message, which its author has read.
+func (q *Queries) ListUnreadFailedReplies(ctx context.Context, arg ListUnreadFailedRepliesParams) ([]ListUnreadFailedRepliesRow, error) {
+	rows, err := q.db.Query(ctx, listUnreadFailedReplies,
+		arg.MemberID,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.After,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListUnreadFailedRepliesRow
+	for rows.Next() {
+		var i ListUnreadFailedRepliesRow
+		if err := rows.Scan(
+			&i.MessageID,
+			&i.CreatedAt,
+			&i.Error,
+			&i.Own,
 		); err != nil {
 			return nil, err
 		}
@@ -603,21 +684,26 @@ func (q *Queries) SetConnectionViewing(ctx context.Context, arg SetConnectionVie
 }
 
 const setMemberNotifications = `-- name: SetMemberNotifications :exec
-UPDATE members SET notification_events = $1, notification_email_delay = $2
-WHERE workspace_id = $3 AND id = $4
+UPDATE members SET notification_events = $1, notification_email_delay = $2,
+    follow_on_reply = $3, follow_on_mention = $4
+WHERE workspace_id = $5 AND id = $6
 `
 
 type SetMemberNotificationsParams struct {
-	Events      []byte
-	EmailDelay  *int32
-	WorkspaceID uuid.UUID
-	ID          uuid.UUID
+	Events          []byte
+	EmailDelay      *int32
+	FollowOnReply   bool
+	FollowOnMention bool
+	WorkspaceID     uuid.UUID
+	ID              uuid.UUID
 }
 
 func (q *Queries) SetMemberNotifications(ctx context.Context, arg SetMemberNotificationsParams) error {
 	_, err := q.db.Exec(ctx, setMemberNotifications,
 		arg.Events,
 		arg.EmailDelay,
+		arg.FollowOnReply,
+		arg.FollowOnMention,
 		arg.WorkspaceID,
 		arg.ID,
 	)

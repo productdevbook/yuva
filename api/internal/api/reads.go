@@ -99,23 +99,28 @@ func (s *Server) MarkConversationUnread(ctx context.Context, req oas.MarkConvers
 		if err != nil {
 			return err
 		}
-		if err := q.MarkConversationUnread(ctx, store.MarkConversationUnreadParams{WorkspaceID: p.workspaceID, MemberID: p.memberID, ConversationID: c.ID, Now: s.now()}); err != nil {
-			return err
-		}
-		out = oas.ConversationRead{ConversationId: c.ID, MemberId: p.memberID, Unread: true}
-		read, err := q.GetConversationRead(ctx, store.GetConversationReadParams{WorkspaceID: p.workspaceID, MemberID: p.memberID, ConversationID: c.ID})
-		if err == nil {
-			out.LastReadMessageId = &read.LastReadMessageID
-		} else if !store.IsNotFound(err) {
-			return err
-		}
-		events.conversation(realtime.ConversationRead, c, out)
-		return nil
+		out, err = s.markUnread(ctx, q, events, p.memberID, c)
+		return err
 	})
 	if err != nil {
 		return nil, err
 	}
 	return oas.MarkConversationUnread200JSONResponse(out), nil
+}
+
+func (s *Server) markUnread(ctx context.Context, q *store.Queries, events *eventBatch, memberID uuid.UUID, c store.Conversation) (oas.ConversationRead, error) {
+	out := oas.ConversationRead{ConversationId: c.ID, MemberId: memberID, Unread: true}
+	if err := q.MarkConversationUnread(ctx, store.MarkConversationUnreadParams{WorkspaceID: c.WorkspaceID, MemberID: memberID, ConversationID: c.ID, Now: s.now()}); err != nil {
+		return out, err
+	}
+	read, err := q.GetConversationRead(ctx, store.GetConversationReadParams{WorkspaceID: c.WorkspaceID, MemberID: memberID, ConversationID: c.ID})
+	if err == nil {
+		out.LastReadMessageId = &read.LastReadMessageID
+	} else if !store.IsNotFound(err) {
+		return out, err
+	}
+	events.conversation(realtime.ConversationRead, c, out)
+	return out, nil
 }
 
 func (s *Server) PinConversation(ctx context.Context, req oas.PinConversationRequestObject) (oas.PinConversationResponseObject, error) {

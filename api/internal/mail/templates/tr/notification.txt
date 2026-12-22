@@ -1,12 +1,20 @@
-{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}bir ziyaretçi{{end}} yanıt bekliyor{{else if .Mentions}}{{.Inbox}}: bir notta sizden bahsedildi{{else}}{{.Inbox}}: bir ileti yanıtlandı{{end}}
+{{if or .Messages .Assigned}}{{.Inbox}}: {{if .Contact}}{{.Contact}}{{else}}bir ziyaretçi{{end}} yanıt bekliyor{{else if .Failed}}{{.Inbox}}: bir yanıt teslim edilemedi{{else if .Mentions}}{{.Inbox}}: bir notta sizden bahsedildi{{else if .Returned}}{{.Inbox}}: ertelenen bir konuşma geri döndü{{else if .Activity}}{{.Inbox}}: takip ettiğiniz bir konuşmada yenilik var{{else}}{{.Inbox}}: bir ileti yanıtlandı{{end}}
 
-{{if .Assigned}}{{if .AssignedBy}}{{.AssignedBy}} size {{.Inbox}} gelen kutusunda bir konuşma atadı{{else}}{{.Inbox}} gelen kutusunda size bir konuşma atandı{{end}}{{if .Subject}}: {{.Subject}}{{end}}.
+{{range .Failed}}{{$.Inbox}} gelen kutusundaki {{if .Own}}yanıtınız{{else}}bir yanıt{{end}} teslim edilemedi{{if $.Subject}}: {{$.Subject}}{{end}}.
+> {{.Reason}}
+
+{{end}}{{if .Returned}}{{.Inbox}} gelen kutusundaki bir konuşmanın ertelemesi bitti{{if .Subject}}: {{.Subject}}{{end}}.
+
+{{end}}{{if .Assigned}}{{if .AssignedBy}}{{.AssignedBy}} size {{.Inbox}} gelen kutusunda bir konuşma atadı{{else}}{{.Inbox}} gelen kutusunda size bir konuşma atandı{{end}}{{if .Subject}}: {{.Subject}}{{end}}.
 
 {{end}}{{if .Messages}}{{if .Contact}}{{.Contact}}{{else}}Bir ziyaretçi{{end}} yazdı{{if and .Subject (not .Assigned)}} ("{{.Subject}}"){{end}}:
 {{range .Messages}}
 > {{.}}{{end}}
 {{if .More}}…ve {{.More}} mesaj daha.
 {{end}}
+{{end}}{{range .Activity}}{{if .By}}{{.By}}{{else}}Biri{{end}} takip ettiğiniz bir konuşmada yazdı:
+> {{.Text}}
+
 {{end}}{{range .Mentions}}{{if .By}}{{.By}}{{else}}Biri{{end}} bir notta sizden bahsetti:
 > {{.Text}}
 

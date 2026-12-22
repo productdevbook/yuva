@@ -993,11 +993,20 @@ type Conversation struct {
 	SpamSender            bool
 	Automatic             bool
 	Number                int64
+	SnoozedByMemberID     *uuid.UUID
+	SnoozeReturnedAt      *time.Time
 }
 
 type ConversationCounter struct {
 	WorkspaceID uuid.UUID
 	LastNumber  int64
+}
+
+type ConversationFollower struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	MemberID       uuid.UUID
+	CreatedAt      time.Time
 }
 
 type ConversationLabel struct {
@@ -1841,6 +1850,8 @@ type Member struct {
 	NotificationEmailDelay *int32
 	Title                  string
 	LastActiveAt           *time.Time
+	FollowOnReply          bool
+	FollowOnMention        bool
 }
 
 type MemberAddress struct {

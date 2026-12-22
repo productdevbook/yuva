@@ -605,24 +605,44 @@ tags:
       - `mail_forwarded`: a mail filter's `forward_to_member` action named the member for an
         e-mail that arrived. Only that member is the candidate, while they read the inbox; the
         e-mail is sent at once.
+      - `snooze_returned`: the snooze of a conversation ended by itself. The assignee is the only
+        candidate or, while nobody is assigned, the member who snoozed it; nobody when a key or a
+        rule snoozed it or the member lost access. A contact's message that reopens the
+        conversation earlier is an ordinary message, not this event.
+      - `followed_activity`: a message of the contact, a reply sent by someone else (a member or an
+        API key) or a note of someone else in a conversation the member follows (`PUT
+        /v1/conversations/{id}/follow`). Automatic replies, forwards and timeline events are none.
+      - `reply_failed`: a reply, new mail or forward could not be delivered: the mail server refused
+        it for good, the last attempt failed, or it bounced. Attempts that will be repeated are none.
+        The candidate is its author (for a draft an API key wrote, the member who sent it); when that
+        is nobody who sees the inbox, the assignee, else the members of the conversation's team, else
+        every member with access. Automatic mail (system messages and replies of rules) notifies
+        nobody. One feed item and one push per message; when it is sent again and fails again, the
+        item comes back unread without another push, and when it is sent the item is deleted.
+
+      A member gets one kind per message, the first that applies: `mentioned`, then
+      `message_in_my_conversation`, then `followed_activity`, then
+      `message_in_unassigned_conversation` or the `new_` events. The first that applies counts even
+      when its push and e-mail are off.
 
       Never notified: the member who caused it (their own assignment), conversations marked spam,
       a member whose open panel reports that it is showing that conversation (the `viewing` frame
       on `/v1/realtime`), and, while the member's `availability` is `away`, everything except
       `message_in_my_conversation`, `assigned_to_me`, `mentioned`, `forward_answer`,
-      `scheduled_send_failed`, `mail_forwarded` and the SLA events of conversations assigned to
-      them.
+      `scheduled_send_failed`, `mail_forwarded`, `snooze_returned`, `reply_failed` of their own
+      messages, and the SLA events and `reply_failed` of conversations assigned to them.
 
       Defaults by role (`defaults` in `NotificationSettings`): push for everything except, for
       agents, `new_async_conversation` and `message_in_unassigned_conversation`; e-mail only for
       `message_in_my_conversation`, `assigned_to_me`, `mentioned`, `sla_breached`,
-      `forward_answer`, `scheduled_send_failed` and `mail_forwarded`, for every role.
+      `forward_answer`, `scheduled_send_failed`, `mail_forwarded` and `reply_failed`, for every role.
 
       E-mail fallback: when an event with `email: true` is still unread after
       `email_delay_minutes` (15 by default), one e-mail lists the conversation's unread contact
-      messages, the notes mentioning the member and the answers to forwards they are a candidate
-      for, and links to it; at most one e-mail per conversation and member per hour. It goes
-      to the person's sign-in address in their locale.
+      messages, the notes mentioning the member, the answers to forwards they are a candidate for,
+      that its snooze ended, the replies that were not delivered and, with e-mail on for
+      `followed_activity`, the replies and notes of others since they follow it, and links to it; at most one e-mail per conversation and member
+      per hour. It goes to the person's sign-in address in their locale.
   - name: slack
     description: |
       A workspace connects Slack through OAuth v2 with the Slack app the server's operator
@@ -1916,8 +1936,11 @@ paths:
         can see now: a conversation assigned to them by someone else (`assigned_to_me`), a note
         that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
         SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
-        theirs that failed (`scheduled_send_failed`) and an e-mail a mail filter forwarded to them
-        (`mail_forwarded`). The same events push and e-mail notify (see the `notifications` tag),
+        theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
+        (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
+        conversation they follow (`followed_activity`, at most one unread item per conversation, about
+        the first message since they read it) and a reply that was not delivered (`reply_failed`, one
+        item per message, deleted when the message is sent after all). The same events push and e-mail notify (see the `notifications` tag),
         but an item is kept whatever the member's notification settings, availability or open
         panel. An item is about exactly one subject: a conversation, a broadcast
         (`broadcast_approval_requested`, shown to members who can see its inbox) or a discussion
@@ -6432,6 +6455,13 @@ paths:
             without it, both. Member sessions only (`400 validation_failed` for API keys).
           schema:
             type: boolean
+        - name: following
+          in: query
+          description: |
+            `true` lists only the conversations the calling member follows, `false` only the others;
+            without it, both. Member sessions and OAuth tokens (`400 validation_failed` for API keys).
+          schema:
+            type: boolean
         - $ref: "#/components/parameters/InboxPurposeFilter"
         - name: starred
           in: query
@@ -8352,6 +8382,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ConversationPin"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/conversations/{conversationId}/follow:
+    put:
+      operationId: followConversation
+      summary: Follow a conversation
+      description: |
+        Adds the calling member to the conversation's `follower_ids`. Followers are notified of the
+        contact's messages and of others' replies and notes in it (`followed_activity`, see the
+        `notifications` tag). Reading the conversation is enough, so a delegate of a personal mailbox
+        may follow; nobody adds another member. Following again changes nothing; a change sends
+        `conversation.updated`. A follow ends when the member loses access to the inbox, when the
+        conversation moves to an inbox they cannot see and when they leave the workspace. For a
+        member session or an OAuth token with `conversations:read`; an API key gets `403
+        member_session_required`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ConversationId"
+      responses:
+        "204":
+          description: The member follows the conversation.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: unfollowConversation
+      summary: Stop following a conversation
+      description: |
+        Takes the calling member out of the conversation's `follower_ids`; without a follow it changes
+        nothing. Access, refusals and events as for following.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ConversationId"
+      responses:
+        "204":
+          description: The member does not follow the conversation.
         "401":
           $ref: "#/components/responses/Problem"
         "403":
@@ -23659,6 +23734,30 @@ webhooks:
       responses:
         "200":
           description: Any 2xx answer counts as delivered.
+  message.failed:
+    post:
+      operationId: webhookMessageFailed
+      summary: An outgoing message was not delivered
+      description: |
+        The e-mail of an outgoing message turned `failed`: the mail server refused it for good or the
+        last attempt failed (`reason` `smtp`), or it bounced (`bounce`). Automatic mail is included;
+        forwards (kind `forward`) only for endpoints with `include_notes`. Attempts that will be
+        repeated send nothing. A message that is sent again and fails again sends it again.
+      tags: [webhooks]
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/WebhookIdHeader"
+        - $ref: "#/components/parameters/WebhookTimestampHeader"
+        - $ref: "#/components/parameters/WebhookSignatureHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WebhookMessageFailedPayload"
+      responses:
+        "200":
+          description: Any 2xx answer counts as delivered.
   feedback.created:
     post:
       operationId: webhookFeedbackCreated
@@ -26902,7 +27001,7 @@ components:
           description: An e-mail when it is still unread after `email_delay_minutes`.
     NotificationEvents:
       type: object
-      required: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded]
+      required: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, followed_activity, reply_failed]
       properties:
         new_live_conversation:
           $ref: "#/components/schemas/NotificationChannels"
@@ -26925,6 +27024,12 @@ components:
         scheduled_send_failed:
           $ref: "#/components/schemas/NotificationChannels"
         mail_forwarded:
+          $ref: "#/components/schemas/NotificationChannels"
+        snooze_returned:
+          $ref: "#/components/schemas/NotificationChannels"
+        followed_activity:
+          $ref: "#/components/schemas/NotificationChannels"
+        reply_failed:
           $ref: "#/components/schemas/NotificationChannels"
     NotificationEventsUpdate:
       type: object
@@ -26952,9 +27057,15 @@ components:
           $ref: "#/components/schemas/NotificationChannels"
         mail_forwarded:
           $ref: "#/components/schemas/NotificationChannels"
+        snooze_returned:
+          $ref: "#/components/schemas/NotificationChannels"
+        followed_activity:
+          $ref: "#/components/schemas/NotificationChannels"
+        reply_failed:
+          $ref: "#/components/schemas/NotificationChannels"
     NotificationSettings:
       type: object
-      required: [events, defaults, email_delay_minutes, inboxes]
+      required: [events, defaults, email_delay_minutes, follow_on_reply, follow_on_mention, inboxes]
       properties:
         events:
           $ref: "#/components/schemas/NotificationEvents"
@@ -26965,6 +27076,16 @@ components:
           minimum: 5
           maximum: 1440
           description: How long an event stays unread before the e-mail fallback is sent.
+        follow_on_reply:
+          type: boolean
+          description: |
+            The member follows a conversation when they send a message or write a note in it; off
+            unless the member turns it on, and only for what they write after that.
+        follow_on_mention:
+          type: boolean
+          description: |
+            The member follows a conversation when someone else mentions them in a note; off unless
+            the member turns it on, and only for later mentions.
         inboxes:
           type: array
           description: Per-inbox overrides, for inboxes the member can still see.
@@ -26980,6 +27101,10 @@ components:
           type: integer
           minimum: 5
           maximum: 1440
+        follow_on_reply:
+          type: boolean
+        follow_on_mention:
+          type: boolean
     InboxNotifications:
       type: object
       required: [inbox_id, events, updated_at]
@@ -27010,23 +27135,26 @@ components:
         event:
           type: string
           description: What caused it (see the `notifications` tag), or `test`.
-          enum: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, test]
+          enum: [new_live_conversation, new_async_conversation, message_in_my_conversation, message_in_unassigned_conversation, assigned_to_me, mentioned, sla_warning, sla_breached, forward_answer, scheduled_send_failed, mail_forwarded, snooze_returned, followed_activity, reply_failed, test]
         title:
           type: string
           description: The inbox name and the contact's name.
           examples: ["Support · Ayşe Yılmaz"]
         body:
           type: string
-          description: The start of the message (at most 140 characters), or what happened.
+          description: |
+            The start of the message (at most 140 characters), or what happened. For a reply or note
+            in a followed conversation the author's name comes first: `Olivia: on its way`.
         url:
           type: string
           description: |
             Path to open, relative to the server's public URL:
-            `/conversations/{id}?workspace_id={workspace}` (`/` for a test).
+            `/conversations/{id}?workspace_id={workspace}` (`/` for a test), for `reply_failed` with
+            `&message_id={message}`.
           examples: ["/conversations/0199a3f0-7c1e-7b4a-9d2e-3f1c2b4a5d6e?workspace_id=0199a3f0-0000-7000-8000-000000000001"]
         tag:
           type: string
-          description: "`conversation-{id}`, or `test`."
+          description: "`conversation-{id}`, for `reply_failed` `reply-failed-{message}`, or `test`."
         conversation_id:
           type: string
           format: uuid
@@ -28845,7 +28973,7 @@ components:
           format: int64
     WebhookEventType:
       type: string
-      enum: [conversation.created, conversation.updated, conversation.rated, conversation.trashed, conversation.restored, conversation.deleted, message.created, message.redacted, feedback.created, contact.updated, contact.deleted, draft.created, draft.updated, draft.deleted, discussion.created, discussion.post_created, discussion.answered, discussion.updated, subscription.created, subscription.updated, broadcast.updated, analytics.alert, status.component.updated, status.incident.created, status.incident.updated, status.incident.resolved, status.monitor.down, status.monitor.up, help.article.published, help.article.unpublished, help.article.deleted, discussion.stage_changed, changelog.entry.published, changelog.entry.unpublished, changelog.entry.deleted, team.created, team.updated, team.deleted, issue_link.created, issue_link.updated, issue_link.deleted, conversation.sla_warning, conversation.sla_breached, automation.triggered]
+      enum: [conversation.created, conversation.updated, conversation.rated, conversation.trashed, conversation.restored, conversation.deleted, message.created, message.redacted, message.failed, feedback.created, contact.updated, contact.deleted, draft.created, draft.updated, draft.deleted, discussion.created, discussion.post_created, discussion.answered, discussion.updated, subscription.created, subscription.updated, broadcast.updated, analytics.alert, status.component.updated, status.incident.created, status.incident.updated, status.incident.resolved, status.monitor.down, status.monitor.up, help.article.published, help.article.unpublished, help.article.deleted, discussion.stage_changed, changelog.entry.published, changelog.entry.unpublished, changelog.entry.deleted, team.created, team.updated, team.deleted, issue_link.created, issue_link.updated, issue_link.deleted, conversation.sla_warning, conversation.sla_breached, automation.triggered]
       description: |
         `automation.triggered` cannot be listed in an endpoint's `events`: it is sent only to the
         endpoint a rule's `send_webhook` action names.
@@ -28871,7 +28999,7 @@ components:
             $ref: "#/components/schemas/WebhookEventType"
         include_notes:
           type: boolean
-          description: "`message.created` and `message.redacted` also for members' notes, and those and the draft events also for forwards (kind `forward`)."
+          description: "`message.created` and `message.redacted` also for members' notes, and those, `message.failed` and the draft events also for forwards (kind `forward`)."
         enabled:
           type: boolean
         disabled_at:
@@ -29122,6 +29250,30 @@ components:
           $ref: "#/components/schemas/Conversation"
         contact:
           $ref: "#/components/schemas/WebhookContact"
+    MessageFailureReason:
+      type: string
+      description: |
+        `smtp`: the mail server refused the message for good, or the last attempt to hand it over
+        failed. `bounce`: it was handed over and came back.
+      enum: [smtp, bounce]
+      x-enum-varnames: [MessageFailureSmtp, MessageFailureBounce]
+    WebhookMessageFailedData:
+      type: object
+      required: [conversation_id, message_id, reason, error, message]
+      properties:
+        conversation_id:
+          type: string
+          format: uuid
+        message_id:
+          type: string
+          format: uuid
+        reason:
+          $ref: "#/components/schemas/MessageFailureReason"
+        error:
+          type: string
+          description: What the mail server or the delivery report said; the same as `message.delivery.error`.
+        message:
+          $ref: "#/components/schemas/Message"
     WebhookContactData:
       type: object
       required: [contact]
@@ -29168,6 +29320,14 @@ components:
           properties:
             data:
               $ref: "#/components/schemas/WebhookMessageData"
+    WebhookMessageFailedPayload:
+      allOf:
+        - $ref: "#/components/schemas/WebhookPayloadBase"
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: "#/components/schemas/WebhookMessageFailedData"
     WebhookFeedbackPayload:
       allOf:
         - $ref: "#/components/schemas/WebhookPayloadBase"
@@ -29457,7 +29617,7 @@ components:
       enum: [low, normal, high, urgent]
     Conversation:
       type: object
-      required: [id, number, inbox_id, inbox_purpose, contact_id, kind, subject, status, priority, spam, automatic, labels, fields, last_activity_at, created_at, updated_at]
+      required: [id, number, inbox_id, inbox_purpose, contact_id, kind, subject, status, priority, spam, automatic, follower_ids, labels, fields, last_activity_at, created_at, updated_at]
       properties:
         id:
           type: string
@@ -29557,6 +29717,12 @@ components:
         snooze_until:
           type: string
           format: date-time
+        snooze_returned_at:
+          type: string
+          format: date-time
+          description: |
+            Read-only. When its snooze ended by itself and opened it again; absent otherwise. The next
+            change of status or the next reply a member or key sends clears it.
         priority:
           $ref: "#/components/schemas/Priority"
         spam:
@@ -29592,6 +29758,14 @@ components:
           type: string
           format: uuid
           description: The assigned team; absent when none. Independent of `assignee_id`.
+        follower_ids:
+          type: array
+          description: |
+            Read-only. The members who follow it, the first follower first; empty when nobody does.
+            Each member adds and removes only themselves (`PUT` and `DELETE .../follow`).
+          items:
+            type: string
+            format: uuid
         assign_waiting_since:
           type: string
           format: date-time
@@ -30265,8 +30439,8 @@ components:
         `broadcast_approval_requested`: someone asks the member to sign off a broadcast;
         `broadcast_changes_requested` and `broadcast_approved`: a reviewer answered the member's
         request. The three carry `broadcast`.
-      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post, broadcast_changes_requested, broadcast_approved]
-      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost, FeedBroadcastChangesRequested, FeedBroadcastApproved]
+      enum: [assigned_to_me, mentioned, forward_answer, sla_breached, scheduled_send_failed, mail_forwarded, broadcast_approval_requested, discussion_post, broadcast_changes_requested, broadcast_approved, snooze_returned, followed_activity, reply_failed]
+      x-enum-varnames: [FeedAssignedToMe, FeedMentioned, FeedForwardAnswer, FeedSlaBreached, FeedScheduledSendFailed, FeedMailForwarded, FeedBroadcastApprovalRequested, FeedDiscussionPost, FeedBroadcastChangesRequested, FeedBroadcastApproved, FeedSnoozeReturned, FeedFollowedActivity, FeedReplyFailed]
     FeedState:
       type: string
       description: "`inbox`: neither done nor snoozed; `snoozed`: waiting for a time or a reply; `done`: marked done."
@@ -30291,17 +30465,21 @@ components:
         message_id:
           type: string
           format: uuid
-          description: The message it is about (the note, the forward answer, the failed message, the forwarded e-mail); absent for `sla_breached`.
+          description: The message it is about (the note, the forward answer, the failed message, the forwarded e-mail, the `status_changed` event of an ended snooze, the contact's message, reply or note in a followed conversation, the message that was not delivered); absent for `sla_breached`.
         actor:
           type: string
           description: |
             Who caused it, for `assigned_to_me` and `mentioned` the member, for `forward_answer` the
-            contact, for `broadcast_approval_requested` the member or API key that asked, for
+            contact, for `followed_activity` the member or API key that replied or wrote the note, or the
+            name, else the address, of a teammate who is no member and replied from their own mail client
+            (absent for the contact's message), for `reply_failed` who wrote the message (absent when the
+            member did, or when the author is unknown), for `broadcast_approval_requested` the member or API key that asked, for
             `broadcast_changes_requested` and `broadcast_approved` the reviewer; absent otherwise.
         text:
           type: string
           description: |
-            For `mentioned` and `forward_answer`, the message's plain text on one line; for
+            For `mentioned`, `forward_answer` and `followed_activity`, the message's plain text on one line; for
+            `reply_failed` why it was not delivered (absent while it is being sent again); for
             `broadcast_approval_requested` the author's note and for `broadcast_changes_requested`
             and `broadcast_approved` the reviewer's comment. Cut to 140 characters with `…` when longer.
         sla:
@@ -31734,6 +31912,11 @@ components:
       type: string
       enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, spam_flagged, unsubscribed]
       x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SpamFlagged, EventTypeUnsubscribed]
+    EventReason:
+      type: string
+      description: "`snooze_ended`: `snooze_until` passed and the conversation opened again."
+      enum: [snooze_ended]
+      x-enum-varnames: [EventReasonSnoozeEnded]
     SpamReason:
       type: string
       description: |
@@ -31766,6 +31949,9 @@ components:
           $ref: "#/components/schemas/ConversationStatus"
         previous_status:
           $ref: "#/components/schemas/ConversationStatus"
+        reason:
+          $ref: "#/components/schemas/EventReason"
+          description: "`status_changed` only: why Yuva changed the status by itself; absent otherwise."
         added_labels:
           type: array
           items:

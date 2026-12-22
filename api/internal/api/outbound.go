@@ -384,6 +384,7 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &slaCheckWorker{s: s})
 	river.AddWorker(workers, &scheduledSendWorker{s: s})
 	river.AddWorker(workers, &scheduledFailedWorker{s: s})
+	river.AddWorker(workers, &replyFailedWorker{s: s})
 	river.AddWorker(workers, &mailForwardedWorker{s: s})
 	river.AddWorker(workers, &slaNotifyWorker{s: s})
 	river.AddWorker(workers, &slaSweepWorker{s: s})
@@ -458,16 +459,6 @@ func (s *Server) SendEmails(ctx context.Context, workspaceID uuid.UUID, ids []uu
 	if err != nil || len(msgs) == 0 {
 		return err
 	}
-	set := func(state string, detail *string) error {
-		return s.inTx(ctx, workspaceID, func(q *store.Queries, events *eventBatch) error {
-			for _, m := range msgs {
-				if err := s.setDeliveryTx(ctx, q, events, workspaceID, m.ID, state, detail); err != nil {
-					return err
-				}
-			}
-			return nil
-		})
-	}
 	relayID, sendErr := s.sendQueued(ctx, workspaceID, msgs)
 	if sendErr == nil {
 		return s.inTx(ctx, workspaceID, func(q *store.Queries, events *eventBatch) error {
@@ -490,7 +481,14 @@ func (s *Server) SendEmails(ctx context.Context, workspaceID uuid.UUID, ids []uu
 		return redacted
 	}
 	detail := truncateRunes(sendErr.Error(), maxDeliveryError)
-	return set(deliveryFailed, &detail)
+	return s.inTx(ctx, workspaceID, func(q *store.Queries, events *eventBatch) error {
+		for _, m := range msgs {
+			if err := s.failDeliveryTx(ctx, q, events, workspaceID, m.ID, oas.MessageFailureSmtp, detail); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
 }
 
 // sendQueued returns the Message-ID the relay put on the mail in place of ours, or "".
@@ -831,6 +829,35 @@ func (s *Server) setDeliveryTx(ctx context.Context, q *store.Queries, events *ev
 		return err
 	}
 	events.conversation(realtime.MessageUpdated, c, withEmail(messageBody(messageRow(m), atts[m.ID]), ems[m.ID]))
+	if state != deliverySent {
+		return nil
+	}
+	told, err := q.DeleteReplyFailedFeed(ctx, store.DeleteReplyFailedFeedParams{WorkspaceID: workspaceID, MessageID: m.ID})
+	s.feedChangedAfter(ctx, q, workspaceID, told)
+	return err
+}
+
+// failDeliveryTx marks an outgoing message failed. Only the change to failed sends message.failed and
+// notifies members: a second report about the same failure does not.
+func (s *Server) failDeliveryTx(ctx context.Context, q *store.Queries, events *eventBatch, workspaceID, messageID uuid.UUID, reason oas.MessageFailureReason, detail string) error {
+	before, err := q.LockMessage(ctx, store.LockMessageParams{WorkspaceID: workspaceID, ID: messageID})
+	if store.IsNotFound(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if err := s.setDeliveryTx(ctx, q, events, workspaceID, messageID, deliveryFailed, &detail); err != nil {
+		return err
+	}
+	if before.DeliveryState != nil && *before.DeliveryState == deliveryFailed {
+		return nil
+	}
+	events.lastFailed(reason)
+	if automaticMail(before.AuthorType, before.Rule) {
+		return nil
+	}
+	events.job(ReplyFailedArgs{WorkspaceID: workspaceID, MessageID: messageID, At: s.now()}, nil)
 	return nil
 }
 

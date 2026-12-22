@@ -888,6 +888,11 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 				return err
 			}
 		}
+		if outgoing {
+			if c, err = s.clearSnoozeReturned(ctx, q, events, c, now); err != nil {
+				return err
+			}
+		}
 		if err := q.TouchConversation(ctx, store.TouchConversationParams{
 			WorkspaceID: p.workspaceID, ID: c.ID, Now: now, IsMessage: in.kind == string(oas.MessageKindMessage),
 		}); err != nil {
@@ -895,6 +900,11 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		}
 		if err := s.addUsage(ctx, q, p.workspaceID, 0, 1, total); err != nil {
 			return err
+		}
+		if in.direction != string(oas.In) {
+			if err := s.followBySettings(ctx, q, events, p, c.ID, in.mentions, now); err != nil {
+				return err
+			}
 		}
 		events.conversation(realtime.MessageCreated, c, withEmail(messageBody(msg, atts), summary))
 		if arg.AuthorMemberID != nil {

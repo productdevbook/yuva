@@ -249,8 +249,12 @@ func (s *Server) ListFeed(ctx context.Context, req oas.ListFeedRequestObject) (o
 		if r.Actor != "" {
 			it.Actor = &r.Actor
 		}
-		if (ev == oas.FeedMentioned || ev == oas.FeedForwardAnswer) && r.Body != "" {
+		if (ev == oas.FeedMentioned || ev == oas.FeedForwardAnswer || ev == oas.FeedFollowedActivity) && r.Body != "" {
 			t := previewText(r.Body)
+			it.Text = &t
+		}
+		if ev == oas.FeedReplyFailed && r.DeliveryError != "" {
+			t := previewText(r.DeliveryError)
 			it.Text = &t
 		}
 		if (ev == oas.FeedBroadcastApprovalRequested || ev == oas.FeedBroadcastChangesRequested || ev == oas.FeedBroadcastApproved) && r.FeedText != "" {

@@ -11,6 +11,7 @@ import (
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/base64"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -32,6 +33,27 @@ var (
 	ErrTimestampTooNew  = errors.New("webhook: webhook-timestamp is too far in the future")
 	ErrInvalidSignature = errors.New("webhook: no signature matches")
 )
+
+// EventMessageFailed is the `type` of a webhook about an outgoing message that was not delivered; its
+// `data` is a MessageFailed.
+const EventMessageFailed = "message.failed"
+
+// The reasons of a MessageFailed: the mail server refused the message for good or the last attempt
+// failed, or it bounced after it was handed over.
+const (
+	MessageFailedSMTP   = "smtp"
+	MessageFailedBounce = "bounce"
+)
+
+// MessageFailed is the `data` of a `message.failed` webhook. Message is the message as the API returns
+// it; decode it into the Message of the client package.
+type MessageFailed struct {
+	ConversationID string          `json:"conversation_id"`
+	MessageID      string          `json:"message_id"`
+	Reason         string          `json:"reason"`
+	Error          string          `json:"error"`
+	Message        json.RawMessage `json:"message"`
+}
 
 func key(secret string) ([]byte, error) {
 	k, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(strings.TrimSpace(secret), secretPrefix))

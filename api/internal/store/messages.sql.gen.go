@@ -45,7 +45,7 @@ func (q *Queries) CallerDraftInConversation(ctx context.Context, arg CallerDraft
 const clearConversationSubject = `-- name: ClearConversationSubject :one
 UPDATE conversations SET subject = '', updated_at = $1::timestamptz
 WHERE workspace_id = $2 AND id = $3
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at
 `
 
 type ClearConversationSubjectParams struct {
@@ -111,6 +111,8 @@ func (q *Queries) ClearConversationSubject(ctx context.Context, arg ClearConvers
 		&i.SpamSender,
 		&i.Automatic,
 		&i.Number,
+		&i.SnoozedByMemberID,
+		&i.SnoozeReturnedAt,
 	)
 	return i, err
 }
@@ -134,7 +136,7 @@ func (q *Queries) ClearEmailSubjects(ctx context.Context, arg ClearEmailSubjects
 const clearFeedbackText = `-- name: ClearFeedbackText :one
 UPDATE conversations SET feedback = feedback || '{"text": "", "attachment_count": 0}'::jsonb, updated_at = $1::timestamptz
 WHERE workspace_id = $2 AND id = $3 AND kind = 'feedback'
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at
 `
 
 type ClearFeedbackTextParams struct {
@@ -200,6 +202,8 @@ func (q *Queries) ClearFeedbackText(ctx context.Context, arg ClearFeedbackTextPa
 		&i.SpamSender,
 		&i.Automatic,
 		&i.Number,
+		&i.SnoozedByMemberID,
+		&i.SnoozeReturnedAt,
 	)
 	return i, err
 }
@@ -1982,7 +1986,7 @@ func (q *Queries) ListMessagesDesc(ctx context.Context, arg ListMessagesDescPara
 }
 
 const lockMessage = `-- name: LockMessage :one
-SELECT id, conversation_id, draft, scheduled_at FROM messages WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, conversation_id, draft, scheduled_at, delivery_state, redacted_at, author_type, rule FROM messages WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockMessageParams struct {
@@ -1995,6 +1999,10 @@ type LockMessageRow struct {
 	ConversationID uuid.UUID
 	Draft          bool
 	ScheduledAt    *time.Time
+	DeliveryState  *string
+	RedactedAt     *time.Time
+	AuthorType     string
+	Rule           []byte
 }
 
 func (q *Queries) LockMessage(ctx context.Context, arg LockMessageParams) (LockMessageRow, error) {
@@ -2005,6 +2013,10 @@ func (q *Queries) LockMessage(ctx context.Context, arg LockMessageParams) (LockM
 		&i.ConversationID,
 		&i.Draft,
 		&i.ScheduledAt,
+		&i.DeliveryState,
+		&i.RedactedAt,
+		&i.AuthorType,
+		&i.Rule,
 	)
 	return i, err
 }

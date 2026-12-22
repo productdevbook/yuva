@@ -1,5 +1,13 @@
 Acme Support: Jane Doe yanıt bekliyor
 
+Acme Support gelen kutusundaki yanıtınız teslim edilemedi: Invoice question.
+> 550 5.1.1 user unknown
+
+Acme Support gelen kutusundaki bir yanıt teslim edilemedi: Invoice question.
+> 552 message too big
+
+Acme Support gelen kutusundaki bir konuşmanın ertelemesi bitti: Invoice question.
+
 Mehmet size Acme Support gelen kutusunda bir konuşma atadı: Invoice question.
 
 Jane Doe yazdı:
@@ -7,6 +15,9 @@ Jane Doe yazdı:
 > Hello, my invoice is wrong.
 > Can you also send a copy to accounting?
 …ve 2 mesaj daha.
+
+Ayşe takip ettiğiniz bir konuşmada yazdı:
+> I asked accounting for the copy.
 
 Mehmet bir notta sizden bahsetti:
 > @you can you take this one?

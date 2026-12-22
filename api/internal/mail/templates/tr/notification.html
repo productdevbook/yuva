@@ -1,4 +1,11 @@
-{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "Bir ziyaretçi") " yanıt bekliyor")) (and .Mentions "Bir notta sizden bahsedildi") "Bir ileti yanıtlandı")}}
+{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "Bir ziyaretçi") " yanıt bekliyor")) (and .Failed "Bir yanıt teslim edilemedi") (and .Mentions "Bir notta sizden bahsedildi") (and .Returned "Ertelenen bir konuşma geri döndü") (and .Activity "Takip ettiğiniz bir konuşmada yenilik var") "Bir ileti yanıtlandı")}}
+{{- range .Failed}}
+<p style="margin:0;"><strong>{{$.Inbox}}</strong> gelen kutusundaki {{if .Own}}yanıtınız{{else}}bir yanıt{{end}} teslim edilemedi{{if $.Subject}}: {{$.Subject}}{{end}}.</p>
+{{template "quote" .Reason}}
+{{- end}}
+{{- if .Returned}}
+<p style="margin:0 0 16px 0;"><strong>{{.Inbox}}</strong> gelen kutusundaki bir konuşmanın ertelemesi bitti{{if .Subject}}: {{.Subject}}{{end}}.</p>
+{{- end}}
 {{- if .Assigned}}
 <p style="margin:0 0 16px 0;">{{if .AssignedBy}}<strong>{{.AssignedBy}}</strong> size <strong>{{.Inbox}}</strong> gelen kutusunda bir konuşma atadı{{else}}<strong>{{.Inbox}}</strong> gelen kutusunda size bir konuşma atandı{{end}}{{if .Subject}}: {{.Subject}}{{end}}.</p>
 {{- end}}
@@ -8,6 +15,10 @@
 {{- if .More}}
 <p class="y-muted" style="margin:0 0 16px 0;font-size:13px;color:#71717a;">…ve {{.More}} mesaj daha.</p>
 {{- end}}
+{{- end}}
+{{- range .Activity}}
+<p style="margin:0;">{{if .By}}<strong>{{.By}}</strong>{{else}}Biri{{end}} takip ettiğiniz bir konuşmada yazdı:</p>
+{{template "quote" .Text}}
 {{- end}}
 {{- range .Mentions}}
 <p style="margin:0;">{{if .By}}<strong>{{.By}}</strong>{{else}}Biri{{end}} bir notta sizden bahsetti:</p>

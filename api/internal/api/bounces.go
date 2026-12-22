@@ -16,6 +16,7 @@ import (
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/email"
+	"github.com/productdevbook/yuva/api/internal/oas"
 	"github.com/productdevbook/yuva/api/internal/realtime"
 	"github.com/productdevbook/yuva/api/internal/store"
 )
@@ -83,7 +84,7 @@ func (s *Server) recordBounce(ctx context.Context, ws uuid.UUID, messageID *uuid
 		if err := q.MarkCopiesDelivered(ctx, store.MarkCopiesDeliveredParams{WorkspaceID: ws, MessageID: *messageID}); err != nil {
 			return err
 		}
-		return s.setDeliveryTx(ctx, q, events, ws, *messageID, deliveryFailed, &detail)
+		return s.failDeliveryTx(ctx, q, events, ws, *messageID, oas.MessageFailureBounce, detail)
 	})
 }
 

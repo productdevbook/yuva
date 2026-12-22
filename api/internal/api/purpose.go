@@ -125,6 +125,9 @@ func fillPurposes(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, 
 
 func conversationBody(ctx context.Context, q *store.Queries, c store.Conversation, labels []uuid.UUID) (oas.Conversation, error) {
 	out := conversationFields(c, labels)
+	if err := fillFollowers(ctx, q, c.WorkspaceID, &out); err != nil {
+		return out, err
+	}
 	return out, fillPurposes(ctx, q, c.WorkspaceID, &out)
 }
 

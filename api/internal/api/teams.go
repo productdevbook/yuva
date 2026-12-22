@@ -150,6 +150,9 @@ func clearTeam(ctx context.Context, q *store.Queries, events *eventBatch, worksp
 	if err := fillPurposes(ctx, q, workspaceID, refs...); err != nil {
 		return err
 	}
+	if err := fillFollowers(ctx, q, workspaceID, refs...); err != nil {
+		return err
+	}
 	if err := fillImportSources(ctx, q, workspaceID, refs...); err != nil {
 		return err
 	}
@@ -255,7 +258,7 @@ func changeAccess(ctx context.Context, q *store.Queries, events *eventBatch, wor
 		return false, err
 	}
 	accessFlips(events, before, after)
-	return true, nil
+	return true, dropLostFollows(ctx, q, events, workspaceID, members)
 }
 
 func (s *Server) ListTeams(ctx context.Context, _ oas.ListTeamsRequestObject) (oas.ListTeamsResponseObject, error) {

@@ -642,6 +642,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		if c, err = s.clearAutomatic(ctx, q, events, c, now); err != nil {
 			return err
 		}
+		if c, err = s.clearSnoozeReturned(ctx, q, events, c, now); err != nil {
+			return err
+		}
 		summary, err := s.dispatchOutgoing(ctx, q, events, p, c, plan, msg, now)
 		if err != nil {
 			return err
@@ -661,6 +664,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			return err
 		}
 		if err := s.addUsage(ctx, q, p.workspaceID, 0, 1, total); err != nil {
+			return err
+		}
+		if err := s.followBySettings(ctx, q, events, p, c.ID, nil, now); err != nil {
 			return err
 		}
 		out = withEmail(messageBody(msg, atts), summary)
