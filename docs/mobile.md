@@ -3,6 +3,8 @@
 Native SDKs for iOS (SwiftUI) and Android (Jetpack Compose) give your app a conversation list, a
 thread with attachments, a feedback form, your help center, What's new and roadmap, and an unread count.
 
+This page is about the SDKs for your own app. The apps your team answers from are [Member apps](member-apps.md).
+
 ## 1. Create an app channel
 
 In the panel: Settings → the inbox → Channels → App. Copy the channel's public key (`yuva_pk_…`);

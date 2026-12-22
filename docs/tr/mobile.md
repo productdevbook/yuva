@@ -4,6 +4,8 @@ iOS (SwiftUI) ve Android (Jetpack Compose) için yerel SDK'lar uygulamanıza bir
 gönderilebilen bir konuşma akışı, bir geri bildirim formu, yardım merkeziniz, Yenilikler ve yol haritanız ile
 bir okunmamış sayacı ekler.
 
+Bu sayfa kendi uygulamanıza eklediğiniz SDK'ları anlatır. Ekibinizin yanıt verdiği uygulamalar [Üye uygulamaları](member-apps.md) sayfasındadır.
+
 ## 1. Uygulama kanalı oluşturun
 
 Panelde: Ayarlar → gelen kutusu → Müşteriler nereden yazıyor → Mobil uygulama. Kanalın genel

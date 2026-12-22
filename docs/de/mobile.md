@@ -4,6 +4,8 @@ Native SDKs für iOS (SwiftUI) und Android (Jetpack Compose) geben Ihrer App ein
 einen Verlauf mit Anhängen, ein Feedback-Formular, Ihr Hilfecenter, Neuigkeiten und Roadmap sowie einen
 Ungelesen-Zähler.
 
+Hier geht es um die SDKs für Ihre eigene App. Die Apps, in denen Ihr Team antwortet, stehen unter [Mitglieds-Apps](member-apps.md).
+
 ## 1. Einen App-Kanal anlegen
 
 Im Panel: Settings → den Posteingang → Channels → App. Kopieren Sie den öffentlichen Schlüssel des
