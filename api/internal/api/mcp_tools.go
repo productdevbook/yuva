@@ -29,6 +29,8 @@ type mcpTool struct {
 	add    func(srv *mcp.Server, c *mcpCall)
 	// analytics tools are listed only while the server has analytics on.
 	analytics bool
+	// ai tools are listed only while the server has the AI agent on.
+	ai bool
 }
 
 func (t mcpTool) listed(p principal) bool { return t.refusal(p) == nil }
@@ -145,6 +147,8 @@ type searchConversationsIn struct {
 	LabelID           *uuid.UUID        `json:"label_id,omitempty"`
 	ContactID         *uuid.UUID        `json:"contact_id,omitempty"`
 	Spam              bool              `json:"spam,omitempty" jsonschema:"true lists only conversations flagged as spam"`
+	AIState           string            `json:"ai_state,omitempty" jsonschema:"only conversations the AI agent is handling, handed_over to the team or stopped in"`
+	AIReason          string            `json:"ai_reason,omitempty" jsonschema:"only conversations it handed over for this reason, such as not_in_sources: nothing it knows answers the question"`
 	SLAState          string            `json:"sla_state,omitempty" jsonschema:"only conversations whose SLA is in this state"`
 	Origin            string            `json:"origin,omitempty" jsonschema:"outbound: only replies to mail the team sent (any broadcast, triggered e-mail or designed outreach); support: only the other conversations; both when empty"`
 	Automatic         *bool             `json:"automatic,omitempty" jsonschema:"true: only conversations opened by automatic mail in mail inboxes that nobody wrote in since; false: leave them out; both when absent"`
@@ -692,11 +696,12 @@ func deliveryRefused(p principal) *apiError {
 var mcpTools = append([]mcpTool{
 	defineTool("search_conversations", "Search conversations",
 		"Lists conversations in the inboxes you can see, most recent activity first, with filters and full-text search. Maps to GET /v1/conversations.",
-		readOnly, map[string][]any{"status": conversationStatuses, "sla_state": slaStates, "priority": conversationPriorities, "sort": {"last_activity", "sla_due", "waiting", "priority"}, "origin": {"support", "outbound"}}, mcpTool{ops: []string{"ListConversations"}},
+		readOnly, map[string][]any{"status": conversationStatuses, "ai_state": aiStates, "ai_reason": aiReasons, "sla_state": slaStates, "priority": conversationPriorities, "sort": {"last_activity", "sla_due", "waiting", "priority"}, "origin": {"support", "outbound"}}, mcpTool{ops: []string{"ListConversations"}},
 		func(ctx context.Context, c *mcpCall, in searchConversationsIn) (mcpPage[mcpConversation], error) {
 			params := oas.ListConversationsParams{
 				Number: in.Number, InboxId: in.InboxID, ContactId: in.ContactID, LabelId: in.LabelID, Status: optList(optString[oas.ConversationStatus](in.Status)),
 				Priority: optList(optString[oas.Priority](in.Priority)), Assignee: optString[string](in.Assignee), TeamId: in.TeamID, Q: optString[string](in.Query), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
+				AiState: optList(optString[oas.AiState](in.AIState)), AiReason: optList(optString[oas.AiHandoverReason](in.AIReason)),
 				SlaState: optList(optString[oas.SlaState](in.SLAState)), Sort: optString[oas.ListConversationsParamsSort](in.Sort),
 				Origin: optString[oas.ConversationOrigin](in.Origin), Automatic: in.Automatic, SlaBreachedAfter: in.SLABreachedAfter, SlaBreachedBefore: in.SLABreachedBefore, SlaPolicyId: in.SLAPolicyID,
 			}
@@ -1043,4 +1048,4 @@ var mcpTools = append([]mcpTool{
 			}
 			return contactOut(oas.Contact(res.(oas.MergeContact200JSONResponse))), nil
 		}),
-}, slices.Concat(mcpSetupTools, mcpContactTools, mcpListTools, mcpBroadcastTools, mcpDesignTools, mcpMigrationTools, mcpAnalyticsTools, mcpStatusTools, mcpHelpTools, mcpRoadmapTools, mcpChangelogTools, mcpInitTools, mcpTeamTools, mcpIssueTools, mcpFieldTools, mcpReportTools)...)
+}, slices.Concat(mcpSetupTools, mcpContactTools, mcpListTools, mcpBroadcastTools, mcpDesignTools, mcpMigrationTools, mcpAnalyticsTools, mcpStatusTools, mcpHelpTools, mcpRoadmapTools, mcpChangelogTools, mcpInitTools, mcpTeamTools, mcpIssueTools, mcpFieldTools, mcpReportTools, mcpAITools)...)

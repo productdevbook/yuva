@@ -774,7 +774,7 @@ Reason: otherwise it is "message in an unassigned conversation", which is off by
 and admins would hear of a conversation that no member was ever told about.
 
 **Handover**, in one transaction: `leaveHandling` with a reason; a timeline event `ai_handed_over`; the customer's
-notice; rules with that trigger (7.1) **[New]**, then assignment; then the summary as its own job.
+notice; rules with that trigger (7.1), then assignment; then the summary as its own job.
 
 | Reason | Meaning |
 |---|---|
@@ -822,9 +822,10 @@ As built (Y-410): `ai_handover.go`, migrations 00222 and 00223.
 ## 7. Effects on what exists
 
 1. **[Exists]** Rules run first and unchanged. The AI's own messages and status changes trigger none (`noRules`), so
-   nothing loops. **[New]** Trigger `ai_handed_over` and condition `ai_state`. The handover transaction queues the
+   nothing loops. **[Exists]** Trigger `ai_handed_over` and condition `ai_state`. The handover transaction queues the
    `AutomationRunArgs` of this trigger itself, keyed by the timeline event's id; `assignAfter` learns the trigger, so
-   assignment follows those rules.
+   assignment follows those rules. When the same message also runs a rule with `assign_pool`, that assignment waits until the
+   handover's rules ran or their job failed for good; a job that fails for good still queues the assignment it had to.
 2. **[Exists]** (D7) After a text of the AI (answer, question, greeting or thanks line) the status becomes `pending` and
    the state stays `handling` without a deadline; a customer's reply reopens it **[Exists]**; `leaveHandling` makes it
    `open` when a customer waits. A run that sends no text never sets `pending`. The AI never closes: a rule with the
@@ -857,7 +858,7 @@ As built (Y-410): `ai_handover.go`, migrations 00222 and 00223.
 
 ## 8. Cost and budget
 
-### 8.1 Meter **[Exists]**, shown per run and in the report **[New]**
+### 8.1 Meter **[Exists]**, shown per run and in the report's API **[Exists]**, the report's page **[New]**
 
 Every call writes its tokens and its cost in millionths of a dollar from the compiled prices, with the regional
 factor of 2.2. Shown: on each run ("$0.0009"), on drafts, tries and saved questions, per month on the setup page,
@@ -988,13 +989,13 @@ All have `workspace_id` with cascade, and composite foreign keys as elsewhere.
 | `ai_document_parts` (key document, first_page) **[Exists]** | inbox_id, pages, attempts, body; only while a PDF is read or failed |
 | `ai_passages` **[Exists]** | inbox_id, article_id or document_id, locale, position, audience, title, heading, keywords, body, hash, tokens, search_config, search (GIN) |
 | `ai_contexts` (key inbox, audience, kind) **[Exists]** | kind (`titles`, `whole`), body, hash, tokens, provider, ref_ids, built_at |
-| `ai_runs` **[Exists]** | conversation_id, message_id, inbox_id, purpose (`answer`, `draft`, `summary`), requested (kept when the member is gone), requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids and given_ids (what the model was given), article_ids and document_ids (what the text names), team_content, model, prompt_version, input, cache_read, cache_write and output tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at; unique (workspace_id, message_id, purpose) where no member requested it |
+| `ai_runs` **[Exists]** | conversation_id, message_id, inbox_id, purpose (`answer`, `draft`, `summary`), requested (kept when the member is gone), requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids and given_ids (what the model was given), article_ids and document_ids (what the text names), team_content, model, prompt_version, input, cache_read, cache_write and output tokens, cost_micros, ms, draft_edited_at, draft_discarded_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at; unique (workspace_id, message_id, purpose) where no member requested it |
 | `ai_usage_daily` **[Exists]** | day, inbox_id (empty for key tests), purpose, model, calls, input, cache_read, cache_write and output tokens, cost_micros |
 | `ai_questions` **[Exists]** | inbox_id, question, locale, expect (`answer`, `hand_over`), expected article and document ids, message_id (cascade), read_message_ids, created_by_member_id, times; run_id, run_at and run_error of a run under way or stopped; last run: outcome, reason, answer, language, sources, model, cost, ran_at, verdict, verdict_by; the run before it: outcome, reason, answer, verdict, ran_at |
 
 Columns: `conversations.ai_state`, `ai_reason`, `ai_since`, `ai_deadline`, `ai_held`, `ai_message_id`, `ai_consent_at` **[Exists]**;
 `messages.author_ai`, `messages.ai_draft`, `messages.ai_draft_id`, `help_articles.ai_use` **[Exists]**. The check on `automation_rules.trigger` (00113, last
-widened in 00137) gains `ai_handed_over`; its down step deletes the rules that use it, as 00137 does. Runs older than
+widened in 00137) has `ai_handed_over` since 00235 **[Exists]**; its down step deletes the rules that use it, as 00137 does. Runs older than
 13 months are deleted **[Exists]**, but for those of a draft that still waits; the daily totals stay.
 
 ### 10.2 Operations
@@ -1022,10 +1023,10 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | `PUT /v1/ai/runs/{id}/verdict` **[Exists]** `{verdict: right or wrong}` | members | `200` |
 | `/v1/inboxes/{inboxId}/ai/questions`, `/v1/ai/questions/{id}` **[Exists]** | panel; reads read | list, add, change with verdict, delete |
 | `GET`, `POST /v1/inboxes/{inboxId}/ai/questions/run` **[Exists]** `{confirm_cost_usd}` | panel | expected cost, how many wait; `202`, answers all again |
-| `GET /v1/ai/report?from&to&timezone&inbox_id` | read | 11.5 |
+| `GET /v1/ai/report?from&to&timezone&inbox_id` **[Exists]** | `inboxes:read`; the cost only for owners and admins in the panel | 11.5 |
 
-**[Exists]** `GET /v1/conversations`: filter `ai_state`, a list, not in saved views yet (`400`), read through
-`conversations_ai_state_idx` (migration 00224). **[Change]** the filter `ai_reason`, both in saved views.
+**[Exists]** `GET /v1/conversations`: filters `ai_state` and `ai_reason`, lists, also in saved views, read through
+`conversations_ai_state_idx` (migration 00224); `ai_reason` finds conversations that are `handed_over` now.
 **[Exists]** `HelpArticle.ai_use`, `Conversation.ai` `{state, reason?, since}`, `MessageAuthor.ai`, `Message.ai_draft`, `ai_draft_id` on a member's own draft, `EventType`
 `ai_handed_over` and `ai_stopped` with `MessageEvent.ai_reason`.
 
@@ -1117,14 +1118,16 @@ As built (Y-412), `ai_client.go`:
 
 ### 10.4 Events, webhooks, MCP
 
-- **[New]** Webhook and feed type `conversation.ai_handed_over` `{conversation, reason, message_id}`;
-  `sdk/go/webhook` gets it. AI answers are `message.created` and drafts `draft.created` **[Exists]** with
+- **[Exists]** Webhook and feed type `conversation.ai_handed_over` `{conversation, reason, message_id}`, sent only to
+  endpoints that list it; `message_id` is the customer's message that waits, absent when none does.
+  `sdk/go/webhook` has it. AI answers are `message.created` and drafts `draft.created` **[Exists]** with
   `author.ai`. Realtime only: `ai.updated` for settings, documents, budget.
-- **[New]** MCP: `get_ai_agent`, `search_ai_knowledge` (needs `help:read` too), `get_ai_report` (read),
+- **[Exists]** MCP (`mcp_ai.go`): `get_ai_agent`, `search_ai_knowledge` (needs `help:read` too), `get_ai_report` (read),
   `save_ai_text` (a typed document, always `team` with no `audience` input; a member opens it to customers in the
   panel). Reason: a customer's message that tricks an assistant must not plant an answer for every customer. No tool
   for the key, budget, modes, tries or saved questions. `search_conversations` takes the new filters. Architecture's
-  rule that customer text comes only as `customer_content` holds **[Exists]**.
+  rule that customer text comes only as `customer_content` holds **[Exists]**. As built (Y-420): `save_ai_text` also changes a typed text for
+  the team; one open to customers is refused to every caller, a key with `help:publish` included, with the document locked.
 
 ## 11. Panel
 
@@ -1220,13 +1223,27 @@ the sources are changed. "Run again" asks with the estimate and sends that amoun
 dialog shows the new one and asks again. No realtime event tells of a run, so the open list asks every 3 seconds while
 a question waits, and stops when nothing moved for five minutes.
 
-### 11.5 Report, Reports › AI agent
+### 11.5 Report: API **[Exists]**, Reports › AI agent **[New]**
 
 Conversations the AI answered; handed over, by reason; **closed without a person** (no member reply and not
 reopened in 72 hours, named exactly so and never "resolved"); drafts sent unchanged, edited, discarded; ratings
 beside the team's; answers marked wrong; cost by day, inbox and purpose. "Questions without an answer" opens the
 list filtered by `ai_reason=not_in_sources`, each with "Write the missing answer" (article or text). CSV as
 other reports.
+
+As built (Y-419): `ai_report.go`, migrations 00235 and 00236.
+
+- Only support inboxes the caller sees count; conversations in the trash do not. Everything but the cost counts in the inbox
+  the conversation is in now, as in the team's reports, so a caller learns nothing about one moved to an inbox they do not see. Days are those of `timezone`, but the
+  cost has the UTC days it is stored in.
+- Answered, drafts and answers marked wrong come from `ai_runs`. Handovers come from the timeline events: a customer who
+  asks for a person, a limit, a passed deadline and a mode turned off hand over without a run.
+- Closed without a person looks at the conversation's last answer of the period and the first close after it, once 72
+  hours have passed. A member's reply since the close before that answer, or one in the 72 hours
+  after, rules it out, as a reopening does.
+- A draft is discarded when somebody deletes it (`ai_runs.draft_discarded_at`, kept since 00235). One that a newer draft,
+  a move or a withdrawn source removed is not counted.
+- A rating belongs to the team when a member replied in the turn that was rated, else to the AI when it did.
 
 ### 11.6 Conversation, "Why this answer", drafts, handling and inbox **[Exists]**
 
@@ -1275,6 +1292,7 @@ Sources are linked where they are now; one the member may not see has neither ti
 | `ai_draft_source_test.go` | `ai_draft_id` kept, cleared, private and refused; sent with and without edits, stored and direct; two members at once; a retry with files; every way the AI draft can be gone; scheduled; redaction of the reply and of the question; mail signature and Markdown |
 | `ai_leak_test.go` | Passages of another inbox, workspace, team-only or withdrawn text never reach a request (the stub records every prompt); another inbox's, unseen, personal, trashed or spam conversation in Try it and drafts; no contact data in it; masking; foreign links and images removed |
 | `ai_handover_test.go` | Each reason and each way out of `handling`, `YUVA_AI=off` included; notice in three languages; an agent of a live inbox with default settings is notified by a handover on the third message; waiting list, SLA, summary, trigger, webhook |
+| `ai_report_test.go` | Every figure of 11.5; who sees which inbox and the cost; the filters and saved views; rules of the trigger before assignment, none for the AI's other events; the webhook only for endpoints that list it |
 | `ai_budget_test.go` | Warning once, stop, daily share and network limit in both modes, parallel calls never pass it, a timed-out call stays counted, month change, a flooded workspace does not delay another, a database error starts no paid call |
 | `ai_client_test.go` | `ClientInbox.ai` with each cause of a change, `ai_handling` and `ai` over HTTP and the socket, `ask_person` and `ai_consent` in JSON and multipart and where the AI is off, nothing private on `/client/v1` |
 | `ai_privacy_test.go` | Consent (Try it and drafts too), redaction with every stored copy and a run in flight, contact and document deletion, merge with and without consent, move, retention |

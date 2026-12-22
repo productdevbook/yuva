@@ -204,6 +204,7 @@ type AiRun struct {
 	Verdict             *string
 	VerdictByMemberID   *uuid.UUID
 	CreatedAt           time.Time
+	DraftDiscardedAt    *time.Time
 }
 
 type AiUsageDaily struct {

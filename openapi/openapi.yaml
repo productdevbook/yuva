@@ -4683,8 +4683,8 @@ paths:
         `conversation_created` the conversations created there (not imported ones). At most 1000 are
         evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
         conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
-        conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-        validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+        conversations are left out. `status_changed`, `idle` and `ai_handed_over` have no past triggers to
+        try (`400 validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
         what they would change; what makes a run fail (a required field, a held-back reply, a
         contact's 20 tags) is not tried. Only ids are returned, never customer text.
 
@@ -7042,6 +7042,7 @@ paths:
               $ref: "#/components/schemas/ConversationStatus"
         - $ref: "#/components/parameters/PriorityFilter"
         - $ref: "#/components/parameters/AiStateFilter"
+        - $ref: "#/components/parameters/AiReasonFilter"
         - name: assignee
           in: query
           description: A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team).
@@ -24548,6 +24549,42 @@ paths:
           $ref: "#/components/responses/Problem"
         "502":
           $ref: "#/components/responses/Problem"
+  /v1/ai/report:
+    get:
+      operationId: getAiReport
+      summary: What the AI agent did
+      description: |
+        What the AI agent answered, handed over and drafted from `from` to `to` in `timezone`, over the support
+        inboxes the caller can see or in `inbox_id` (`409 purpose_mismatch` for a mail inbox). At most 13
+        months, which is how long the agent's runs are kept. Trashed conversations are left out. As in
+        `GET /v1/reports`, everything counts in the inbox the conversation is in now.
+
+        `cost` is only for owners and admins signed in to the panel; agents, API keys and OAuth tokens do not
+        get it. Scope: `inboxes:read`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ReportFrom"
+        - $ref: "#/components/parameters/ReportTo"
+        - $ref: "#/components/parameters/ReportTimezone"
+        - $ref: "#/components/parameters/ReportInboxId"
+      responses:
+        "200":
+          description: The report.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiReport"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
   /v1/inboxes/{inboxId}/ai:
     get:
       operationId: getInboxAi
@@ -27347,6 +27384,26 @@ webhooks:
       responses:
         "200":
           description: Any 2xx answer counts as delivered.
+  conversation.ai_handed_over:
+    post:
+      operationId: webhookConversationAiHandedOver
+      summary: The AI agent passed a conversation to the team
+      description: Sent each time the agent hands over, not when a member takes the conversation from it.
+      tags: [webhooks]
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/WebhookIdHeader"
+        - $ref: "#/components/parameters/WebhookTimestampHeader"
+        - $ref: "#/components/parameters/WebhookSignatureHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WebhookConversationAiHandedOverPayload"
+      responses:
+        "200":
+          description: Any 2xx answer counts as delivered.
   automation.triggered:
     post:
       operationId: webhookAutomationTriggered
@@ -28006,11 +28063,22 @@ components:
       description: |
         Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
         the parameter or give a comma-separated list. A conversation the agent never took part in since it was
-        last closed has none and never matches. Not a filter of saved views.
+        last closed has none and never matches.
       schema:
         type: array
         items:
           $ref: "#/components/schemas/AiState"
+    AiReasonFilter:
+      name: ai_reason
+      in: query
+      description: |
+        Only conversations the AI agent handed over for one of these reasons (`ai.reason`), e.g.
+        `ai_reason=not_in_sources` for the questions without an answer. Repeat the parameter or give a
+        comma-separated list. The reason goes when the conversation is closed.
+      schema:
+        type: array
+        items:
+          $ref: "#/components/schemas/AiHandoverReason"
     ConversationKinds:
       name: kind
       in: query
@@ -32212,7 +32280,7 @@ components:
           format: int64
     WebhookEventType:
       type: string
-      enum: [conversation.created, conversation.updated, conversation.rated, conversation.trashed, conversation.restored, conversation.deleted, message.created, message.redacted, message.failed, feedback.created, contact.updated, contact.deleted, draft.created, draft.updated, draft.deleted, discussion.created, discussion.post_created, discussion.answered, discussion.updated, subscription.created, subscription.updated, broadcast.updated, analytics.alert, status.component.updated, status.incident.created, status.incident.updated, status.incident.resolved, status.monitor.down, status.monitor.up, help.article.published, help.article.unpublished, help.article.deleted, discussion.stage_changed, changelog.entry.published, changelog.entry.unpublished, changelog.entry.deleted, team.created, team.updated, team.deleted, issue_link.created, issue_link.updated, issue_link.deleted, conversation.sla_warning, conversation.sla_breached, automation.triggered]
+      enum: [conversation.created, conversation.updated, conversation.rated, conversation.trashed, conversation.restored, conversation.deleted, message.created, message.redacted, message.failed, feedback.created, contact.updated, contact.deleted, draft.created, draft.updated, draft.deleted, discussion.created, discussion.post_created, discussion.answered, discussion.updated, subscription.created, subscription.updated, broadcast.updated, analytics.alert, status.component.updated, status.incident.created, status.incident.updated, status.incident.resolved, status.monitor.down, status.monitor.up, help.article.published, help.article.unpublished, help.article.deleted, discussion.stage_changed, changelog.entry.published, changelog.entry.unpublished, changelog.entry.deleted, team.created, team.updated, team.deleted, issue_link.created, issue_link.updated, issue_link.deleted, conversation.sla_warning, conversation.sla_breached, conversation.ai_handed_over, automation.triggered]
       description: |
         `automation.triggered` cannot be listed in an endpoint's `events`: it is sent only to the
         endpoint a rule's `send_webhook` action names.
@@ -37042,8 +37110,8 @@ components:
         Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
         name, each with its value as it would appear in the query string (lists
         comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-        or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
-        and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+        or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and
+        `limit` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
         deleted label, team, contact tag or conversation field drops out of every view's filters.
       additionalProperties:
         type: string
@@ -39625,9 +39693,11 @@ components:
         (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
         `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
         mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-        `mail` inbox, and the only trigger of a personal mailbox's filters.
-      enum: [conversation_created, message_received, status_changed, idle, mail_received]
-      x-enum-varnames: [AutomationTriggerConversationCreated, AutomationTriggerMessageReceived, AutomationTriggerStatusChanged, AutomationTriggerIdle, AutomationTriggerMailReceived]
+        `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+        agent passed the conversation to the team, before automatic assignment looks for somebody.
+        Nothing else the agent does triggers a rule.
+      enum: [conversation_created, message_received, status_changed, idle, mail_received, ai_handed_over]
+      x-enum-varnames: [AutomationTriggerConversationCreated, AutomationTriggerMessageReceived, AutomationTriggerStatusChanged, AutomationTriggerIdle, AutomationTriggerMailReceived, AutomationTriggerAiHandedOver]
     AutomationConditionField:
       type: string
       description: |
@@ -39651,14 +39721,16 @@ components:
           with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
         - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
           inbox without hours is always inside, except on its closed days.
+        - `ai_state` (`in`, `not_in`; `AiState` values): what the AI agent does in the conversation. One the
+          agent has no part in has no state, so only `not_in` holds.
         - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
           `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
           brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
           characters (no spaces or commas for addresses); `has_attachment` (`equals` `true` or
           `false`): it carries a file that is not shown inline. Other triggers refuse them (`400
           validation_failed`).
-      enum: [channel_kind, kind, feedback_category, priority, status, subject, body, contact_attribute, contact_email, custom_field, label, team, assignee, business_hours, from, to, cc, has_attachment, list_id]
-      x-enum-varnames: [AutomationFieldChannelKind, AutomationFieldKind, AutomationFieldFeedbackCategory, AutomationFieldPriority, AutomationFieldStatus, AutomationFieldSubject, AutomationFieldBody, AutomationFieldContactAttribute, AutomationFieldContactEmail, AutomationFieldCustomField, AutomationFieldLabel, AutomationFieldTeam, AutomationFieldAssignee, AutomationFieldBusinessHours, AutomationFieldFrom, AutomationFieldTo, AutomationFieldCc, AutomationFieldHasAttachment, AutomationFieldListId]
+      enum: [channel_kind, kind, feedback_category, priority, status, subject, body, contact_attribute, contact_email, custom_field, label, team, assignee, business_hours, from, to, cc, has_attachment, list_id, ai_state]
+      x-enum-varnames: [AutomationFieldChannelKind, AutomationFieldKind, AutomationFieldFeedbackCategory, AutomationFieldPriority, AutomationFieldStatus, AutomationFieldSubject, AutomationFieldBody, AutomationFieldContactAttribute, AutomationFieldContactEmail, AutomationFieldCustomField, AutomationFieldLabel, AutomationFieldTeam, AutomationFieldAssignee, AutomationFieldBusinessHours, AutomationFieldFrom, AutomationFieldTo, AutomationFieldCc, AutomationFieldHasAttachment, AutomationFieldListId, AutomationFieldAiState]
     AutomationConditionOperator:
       type: string
       enum: [in, not_in, equals, not_equals, contains, not_contains, is_set, is_not_set]
@@ -40289,6 +40361,52 @@ components:
           properties:
             data:
               $ref: "#/components/schemas/WebhookConversationSlaData"
+    ConversationAiHandedOverEvent:
+      type: object
+      description: The AI agent passed the conversation to the team; `conversation.updated` comes before it.
+      required: [id, type, workspace_id, inbox_id, conversation_id, created_at, data]
+      properties:
+        id:
+          type: integer
+          format: int64
+        type:
+          type: string
+          enum: [conversation.ai_handed_over]
+          x-enum-varnames: [ConversationHandedOverEvent]
+        workspace_id:
+          type: string
+          format: uuid
+        inbox_id:
+          type: string
+          format: uuid
+        conversation_id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        data:
+          $ref: "#/components/schemas/ConversationAiHandedOverData"
+    ConversationAiHandedOverData:
+      type: object
+      required: [conversation, reason]
+      properties:
+        conversation:
+          $ref: "#/components/schemas/Conversation"
+        reason:
+          $ref: "#/components/schemas/AiHandoverReason"
+        message_id:
+          type: string
+          format: uuid
+          description: The customer's message that waits for the team; absent when none does.
+    WebhookConversationAiHandedOverPayload:
+      allOf:
+        - $ref: "#/components/schemas/WebhookPayloadBase"
+        - type: object
+          required: [data]
+          properties:
+            data:
+              $ref: "#/components/schemas/ConversationAiHandedOverData"
     InboxAccessVia:
       type: string
       description: "`direct`: the member has their own grant (and may have teams' too); `team`: only through teams."
@@ -40409,6 +40527,7 @@ components:
         - $ref: "#/components/schemas/ChannelOriginSeenEvent"
         - $ref: "#/components/schemas/TeamEvent"
         - $ref: "#/components/schemas/ConversationSlaEvent"
+        - $ref: "#/components/schemas/ConversationAiHandedOverEvent"
         - $ref: "#/components/schemas/ConversationReadEvent"
         - $ref: "#/components/schemas/ContactReadEvent"
         - $ref: "#/components/schemas/ConversationPinEvent"
@@ -40452,6 +40571,7 @@ components:
           team.deleted: "#/components/schemas/TeamEvent"
           conversation.sla_warning: "#/components/schemas/ConversationSlaEvent"
           conversation.sla_breached: "#/components/schemas/ConversationSlaEvent"
+          conversation.ai_handed_over: "#/components/schemas/ConversationAiHandedOverEvent"
           conversation.read: "#/components/schemas/ConversationReadEvent"
           contact.read: "#/components/schemas/ContactReadEvent"
           conversation.pin: "#/components/schemas/ConversationPinEvent"
@@ -40522,6 +40642,7 @@ components:
         - $ref: "#/components/schemas/ChannelOriginSeenEvent"
         - $ref: "#/components/schemas/TeamEvent"
         - $ref: "#/components/schemas/ConversationSlaEvent"
+        - $ref: "#/components/schemas/ConversationAiHandedOverEvent"
         - $ref: "#/components/schemas/ConversationReadEvent"
         - $ref: "#/components/schemas/ContactReadEvent"
         - $ref: "#/components/schemas/ConversationPinEvent"
@@ -40586,6 +40707,7 @@ components:
           team.deleted: "#/components/schemas/TeamEvent"
           conversation.sla_warning: "#/components/schemas/ConversationSlaEvent"
           conversation.sla_breached: "#/components/schemas/ConversationSlaEvent"
+          conversation.ai_handed_over: "#/components/schemas/ConversationAiHandedOverEvent"
           conversation.read: "#/components/schemas/ConversationReadEvent"
           contact.read: "#/components/schemas/ContactReadEvent"
           conversation.pin: "#/components/schemas/ConversationPinEvent"
@@ -57087,6 +57209,150 @@ components:
         More reasons are added over time.
       enum: [asked, not_in_sources, needs_person, instructions, unsure, language, attachment, limit, provider, budget, turned_off]
       x-enum-varnames: [AiHandoverAsked, AiHandoverNotInSources, AiHandoverNeedsPerson, AiHandoverInstructions, AiHandoverUnsure, AiHandoverLanguage, AiHandoverAttachment, AiHandoverLimit, AiHandoverProvider, AiHandoverBudget, AiHandoverTurnedOff]
+    AiReport:
+      type: object
+      required: [from, to, timezone, conversations_answered, closed_without_person, handed_over, handover_reasons, drafts, ratings, marked_wrong]
+      properties:
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        timezone:
+          type: string
+        conversations_answered:
+          type: integer
+          format: int64
+          description: Conversations with at least one answer the agent sent by itself in the period.
+        closed_without_person:
+          type: integer
+          format: int64
+          description: |
+            Those of `conversations_answered` that were closed after the agent's last answer of the period, with no
+            reply of a member and not reopened in the 72 hours after. It says nothing about whether the customer was
+            helped. One closed less than 72 hours ago is not counted yet.
+        handed_over:
+          type: integer
+          format: int64
+          description: How often the agent passed a conversation to the team.
+        handover_reasons:
+          type: array
+          description: The handovers by reason, the most frequent first.
+          items:
+            $ref: "#/components/schemas/AiReportReason"
+        drafts:
+          $ref: "#/components/schemas/AiReportDrafts"
+        ratings:
+          $ref: "#/components/schemas/AiReportRatings"
+        marked_wrong:
+          type: integer
+          format: int64
+          description: Answers and drafts of the period that a member marked as wrong.
+        cost:
+          $ref: "#/components/schemas/AiReportCost"
+    AiReportReason:
+      type: object
+      required: [reason, count]
+      properties:
+        reason:
+          $ref: "#/components/schemas/AiHandoverReason"
+        count:
+          type: integer
+          format: int64
+    AiReportDrafts:
+      type: object
+      description: |
+        What became of the drafts written in the period. One that still waits, or that a newer draft or a changed
+        source replaced, is in none of them.
+      required: [sent_unchanged, sent_edited, discarded]
+      properties:
+        sent_unchanged:
+          type: integer
+          format: int64
+        sent_edited:
+          type: integer
+          format: int64
+        discarded:
+          type: integer
+          format: int64
+          description: Discarded by a member or a key. Not counted from before the server kept it.
+    AiReportRatings:
+      type: object
+      description: |
+        The ratings given in the period, by who wrote to the customer since the conversation was closed the time
+        before: `team` when a member replied, `ai` when only the agent did. Other ratings are in neither.
+      required: [ai, team]
+      properties:
+        ai:
+          $ref: "#/components/schemas/ReportRatings"
+        team:
+          $ref: "#/components/schemas/ReportRatings"
+    AiReportCost:
+      type: object
+      description: |
+        What the agent cost by Yuva's own calculation from the list prices, the same sum by day, by inbox and by
+        purpose. Its days are UTC days, whatever `timezone` is.
+      required: [total_usd, days, inboxes, purposes]
+      properties:
+        total_usd:
+          type: number
+          format: double
+        days:
+          type: array
+          description: Days with a cost, oldest first.
+          items:
+            $ref: "#/components/schemas/AiReportCostDay"
+        inboxes:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiReportCostInbox"
+        purposes:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiReportCostPurpose"
+    AiReportCostDay:
+      type: object
+      required: [day, cost_usd]
+      properties:
+        day:
+          type: string
+          format: date
+        cost_usd:
+          type: number
+          format: double
+    AiReportCostInbox:
+      type: object
+      required: [cost_usd]
+      properties:
+        inbox_id:
+          type: string
+          format: uuid
+          description: Absent for tests of the key, which belong to no inbox.
+        cost_usd:
+          type: number
+          format: double
+    AiReportCostPurpose:
+      type: object
+      required: [purpose, cost_usd]
+      properties:
+        purpose:
+          $ref: "#/components/schemas/AiPurpose"
+        cost_usd:
+          type: number
+          format: double
+    AiPurpose:
+      type: string
+      description: |
+        - `answer`: an answer the agent sends by itself.
+        - `draft`: a draft for the team.
+        - `summary`: the note after a handover.
+        - `try`: Try it.
+        - `question`: saved questions.
+        - `file`: reading a file.
+        - `test`: a test of the key.
+      enum: [answer, draft, summary, try, question, file, test]
+      x-enum-varnames: [AiPurposeAnswer, AiPurposeDraft, AiPurposeSummary, AiPurposeTry, AiPurposeQuestion, AiPurposeFile, AiPurposeTest]
     AiKnowledgeUse:
       type: string
       description: |

@@ -21,6 +21,8 @@ const (
 	aiSummaryOutput = 400
 	aiSummaryRunes  = 800
 	aiSummaryAfter  = 2
+
+	eventAIHandedOver = string(oas.ConversationHandedOverEvent)
 )
 
 // aiLeaving is how a conversation leaves the AI agent. Zero: somebody else took it over.
@@ -79,7 +81,7 @@ func (s *Server) leaveHandling(ctx context.Context, q *store.Queries, ev *eventB
 		ev.conversation(realtime.ConversationUpdated, left, body)
 	}
 	if how.handover != "" {
-		err = s.writeEvent(ctx, q, ev, p, left, oas.MessageEvent{Type: oas.AiHandedOver, AiReason: &how.handover}, now)
+		err = s.announceHandover(ctx, q, ev, p, left, how.handover, waits, now)
 	} else if left.Status != string(oas.ConversationStatusClosed) {
 		err = s.writeEvent(ctx, q, ev, p, left, oas.MessageEvent{Type: oas.AiStopped}, now)
 	}
@@ -88,6 +90,19 @@ func (s *Server) leaveHandling(ctx context.Context, q *store.Queries, ev *eventB
 	}
 	tellOfWaiting(ev, left, *waits, p.memberRef())
 	return left, waits, nil
+}
+
+// announceHandover writes the timeline event, which triggers the rules, and the event feeds and webhooks carry.
+func (s *Server) announceHandover(ctx context.Context, q *store.Queries, ev *eventBatch, p principal, c store.Conversation, reason oas.AiHandoverReason, waits *uuid.UUID, now time.Time) error {
+	if err := s.writeEvent(ctx, q, ev, p, c, oas.MessageEvent{Type: oas.AiHandedOver, AiReason: &reason}, now); err != nil {
+		return err
+	}
+	body, err := oneConversation(ctx, q, c)
+	if err != nil {
+		return err
+	}
+	ev.conversation(eventAIHandedOver, c, oas.ConversationAiHandedOverData{Conversation: body, Reason: reason, MessageId: waits})
+	return nil
 }
 
 func aiWaits(ctx context.Context, q *store.Queries, c store.Conversation) (*uuid.UUID, error) {

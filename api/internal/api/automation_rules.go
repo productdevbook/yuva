@@ -38,6 +38,7 @@ var automationFieldOps = map[oas.AutomationConditionField][]oas.AutomationCondit
 	oas.AutomationFieldFeedbackCategory: {oas.AutomationOpIn, oas.AutomationOpNotIn},
 	oas.AutomationFieldPriority:         {oas.AutomationOpIn, oas.AutomationOpNotIn},
 	oas.AutomationFieldStatus:           {oas.AutomationOpIn, oas.AutomationOpNotIn},
+	oas.AutomationFieldAiState:          {oas.AutomationOpIn, oas.AutomationOpNotIn},
 	oas.AutomationFieldSubject:          {oas.AutomationOpContains, oas.AutomationOpNotContains},
 	oas.AutomationFieldBody:             {oas.AutomationOpContains, oas.AutomationOpNotContains},
 	oas.AutomationFieldContactAttribute: {oas.AutomationOpEquals, oas.AutomationOpNotEquals, oas.AutomationOpContains, oas.AutomationOpNotContains, oas.AutomationOpIsSet, oas.AutomationOpIsNotSet},
@@ -109,7 +110,7 @@ func (f *automationRuleFields) check(ctx context.Context, q *store.Queries, ws u
 		return err
 	}
 	if !f.trigger.Valid() {
-		return errValidation("trigger must be conversation_created, message_received, status_changed, idle or mail_received")
+		return errValidation("trigger must be conversation_created, message_received, status_changed, idle, mail_received or ai_handed_over")
 	}
 	if f.trigger == oas.AutomationTriggerIdle {
 		if f.idle == nil || *f.idle < 5 || *f.idle > 43200 {
@@ -265,6 +266,12 @@ func checkCondition(ctx context.Context, q *store.Queries, ws uuid.UUID, c *oas.
 		for _, v := range vals {
 			if !oas.ConversationStatus(v).Valid() {
 				return bad("must be open, pending, snoozed or closed")
+			}
+		}
+	case oas.AutomationFieldAiState:
+		for _, v := range vals {
+			if !oas.AiState(v).Valid() {
+				return bad("must be handling, handed_over or stopped")
 			}
 		}
 	case oas.AutomationFieldLabel, oas.AutomationFieldTeam:
@@ -689,10 +696,10 @@ func (s *Server) PreviewAutomationRule(ctx context.Context, req oas.PreviewAutom
 	mail := b.Trigger == oas.AutomationTriggerMailReceived
 	switch b.Trigger {
 	case oas.AutomationTriggerMailReceived, oas.AutomationTriggerMessageReceived, oas.AutomationTriggerConversationCreated:
-	case oas.AutomationTriggerStatusChanged, oas.AutomationTriggerIdle:
-		return nil, errValidation("status_changed and idle have no past triggers to try")
+	case oas.AutomationTriggerStatusChanged, oas.AutomationTriggerIdle, oas.AutomationTriggerAiHandedOver:
+		return nil, errValidation("status_changed, idle and ai_handed_over have no past triggers to try")
 	default:
-		return nil, errValidation("trigger must be conversation_created, message_received, status_changed, idle or mail_received")
+		return nil, errValidation("trigger must be conversation_created, message_received, status_changed, idle, mail_received or ai_handed_over")
 	}
 	if mail && in.Purpose != string(oas.InboxPurposeMail) {
 		return nil, errValidation("the mail_received trigger needs the inbox_id of a mail inbox")

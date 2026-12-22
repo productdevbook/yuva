@@ -3649,6 +3649,7 @@ msgstr "ذكاء اصطناعي"
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/rules/text.ts
 msgid "AI agent"
 msgstr "وكيل الذكاء الاصطناعي"
 
@@ -10372,6 +10373,8 @@ msgstr "تم التسليم"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
 msgid "Handed over to the team"
 msgstr "تم التسليم إلى الفريق"
 

@@ -3649,6 +3649,7 @@ msgstr "AI"
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/rules/text.ts
 msgid "AI agent"
 msgstr "AI ஏஜென்ட்"
 
@@ -10372,6 +10373,8 @@ msgstr "ஒப்படைக்கப்பட்டது"
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
 msgid "Handed over to the team"
 msgstr "குழுவிடம் ஒப்படைக்கப்பட்டது"
 

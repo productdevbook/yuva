@@ -48,7 +48,7 @@ var aiOperations = map[string]bool{
 	"RetryAiDocument": true, "ConfirmAiDocument": true, "SearchAiKnowledge": true, "TryAi": true,
 	"SetChannelAi": true, "RequestAiDraft": true, "ListAiRuns": true, "SetAiRunVerdict": true,
 	"ListAiQuestions": true, "CreateAiQuestion": true, "GetAiQuestion": true, "UpdateAiQuestion": true, "DeleteAiQuestion": true,
-	"GetAiQuestionRun": true, "RunAiQuestions": true,
+	"GetAiQuestionRun": true, "RunAiQuestions": true, "GetAiReport": true,
 }
 
 var (

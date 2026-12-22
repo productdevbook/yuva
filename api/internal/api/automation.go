@@ -70,6 +70,8 @@ type AutomationRunArgs struct {
 	Reopen bool `json:"reopen,omitempty"`
 	// AIMessageID is the claimed message the AI agent answers once the rules ran.
 	AIMessageID *uuid.UUID `json:"ai_message_id,omitempty"`
+	// HandoverEventID is the handover of the same transaction, whose rules run before any assignment.
+	HandoverEventID int64 `json:"handover_event_id,omitempty"`
 }
 
 func (AutomationRunArgs) Kind() string { return "automation_run" }
@@ -126,8 +128,13 @@ func automationTriggerOf(e pendingEvent) (oas.AutomationTrigger, *uuid.UUID, boo
 		if m.Kind == oas.MessageKindMessage && m.Direction != nil && *m.Direction == oas.In {
 			return oas.AutomationTriggerMessageReceived, &m.ID, true
 		}
-		if m.Kind == oas.MessageKindEvent && m.Event != nil && m.Event.Type == oas.StatusChanged {
-			return oas.AutomationTriggerStatusChanged, nil, true
+		if m.Kind == oas.MessageKindEvent && m.Event != nil {
+			switch m.Event.Type {
+			case oas.StatusChanged:
+				return oas.AutomationTriggerStatusChanged, nil, true
+			case oas.AiHandedOver:
+				return oas.AutomationTriggerAiHandedOver, nil, true
+			}
 		}
 	}
 	return "", nil, false
@@ -219,6 +226,16 @@ func (s *Server) queueAutomations(ctx context.Context, tx pgx.Tx, q *store.Queri
 		}
 		queued = append(queued, s.aiAnswerJob(workspaceID, claim))
 	}
+	for _, h := range runs {
+		if h.Trigger != string(oas.AutomationTriggerAiHandedOver) {
+			continue
+		}
+		for i, r := range runs {
+			if r.ConversationID == h.ConversationID && r.Trigger != h.Trigger {
+				runs[i].HandoverEventID = h.EventID
+			}
+		}
+	}
 	for _, r := range runs {
 		queued = append(queued, river.InsertManyParams{Args: r})
 	}
@@ -229,10 +246,10 @@ func (s *Server) queueAutomations(ctx context.Context, tx pgx.Tx, q *store.Queri
 	return err
 }
 
-// assignAfter picks the run job of the conversation that queues its assignment: conversation_created
-// first, then message_received, then status_changed; -1 when none runs.
+// assignAfter picks the run job of the conversation that queues its assignment: ai_handed_over first,
+// then conversation_created, message_received and status_changed; -1 when none runs.
 func assignAfter(runs []AutomationRunArgs, conversation uuid.UUID) int {
-	for _, trigger := range []oas.AutomationTrigger{oas.AutomationTriggerConversationCreated, oas.AutomationTriggerMessageReceived, oas.AutomationTriggerMailReceived, oas.AutomationTriggerStatusChanged} {
+	for _, trigger := range []oas.AutomationTrigger{oas.AutomationTriggerAiHandedOver, oas.AutomationTriggerConversationCreated, oas.AutomationTriggerMessageReceived, oas.AutomationTriggerMailReceived, oas.AutomationTriggerStatusChanged} {
 		for i, r := range runs {
 			if r.ConversationID == conversation && r.Trigger == string(trigger) {
 				return i
@@ -248,7 +265,20 @@ type automationRunWorker struct {
 }
 
 func (w *automationRunWorker) Work(ctx context.Context, job *river.Job[AutomationRunArgs]) error {
-	return w.s.RunAutomations(ctx, job.Args)
+	err := w.s.RunAutomations(ctx, job.Args)
+	var snooze *rivertype.JobSnoozeError
+	if err != nil && job.Attempt >= job.MaxAttempts && !errors.As(err, &snooze) {
+		last, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+		defer cancel()
+		return errors.Join(err, w.s.GiveUpAutomations(last, job.Args))
+	}
+	return err
+}
+
+// GiveUpAutomations queues the assignment that waited for rules whose job failed for good.
+func (s *Server) GiveUpAutomations(ctx context.Context, a AutomationRunArgs) error {
+	a.AIMessageID = nil
+	return s.assignAfterRules(ctx, a)
 }
 
 // RunAutomations applies the enabled rules of the trigger to the conversation in order, each in
@@ -330,10 +360,13 @@ func (s *Server) assignAfterRules(ctx context.Context, a AutomationRunArgs) erro
 		if !assign {
 			return nil
 		}
-		if err := q.ReleaseForRules(ctx, store.ReleaseForRulesParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID}); err != nil {
-			return err
+		// The handover's rules may still hold the conversation.
+		if a.HandoverEventID == 0 {
+			if err := q.ReleaseForRules(ctx, store.ReleaseForRulesParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID}); err != nil {
+				return err
+			}
 		}
-		_, err := s.jobs.InsertTx(ctx, tx, AutoAssignArgs{WorkspaceID: a.WorkspaceID, ConversationID: a.ConversationID, Reopen: reopen}, nil)
+		_, err := s.jobs.InsertTx(ctx, tx, AutoAssignArgs{WorkspaceID: a.WorkspaceID, ConversationID: a.ConversationID, Reopen: reopen, HandoverEventID: a.HandoverEventID}, nil)
 		return err
 	})
 }
@@ -863,6 +896,8 @@ func (s *Server) ruleMatches(ctx context.Context, q *store.Queries, c store.Conv
 			ok = matchSet(cond.Operator, &c.Priority, cond.Values)
 		case oas.AutomationFieldStatus:
 			ok = matchSet(cond.Operator, &c.Status, cond.Values)
+		case oas.AutomationFieldAiState:
+			ok = matchSet(cond.Operator, c.AiState, cond.Values)
 		case oas.AutomationFieldSubject:
 			ok = matchText(cond.Operator, c.Subject, c.Subject != "", cond.Value)
 		case oas.AutomationFieldBody:

@@ -499,6 +499,11 @@ func (s *Server) DeleteMessage(ctx context.Context, req oas.DeleteMessageRequest
 		for _, a := range atts {
 			keys = append(keys, a.StorageKey)
 		}
+		if m.AuthorAi {
+			if err := q.MarkAiDraftDiscarded(ctx, store.MarkAiDraftDiscardedParams{WorkspaceID: p.workspaceID, MessageID: m.ID, Now: s.now()}); err != nil {
+				return err
+			}
+		}
 		if _, err := q.DeleteDraft(ctx, store.DeleteDraftParams{WorkspaceID: p.workspaceID, ID: m.ID}); err != nil {
 			return err
 		}

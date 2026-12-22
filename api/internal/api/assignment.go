@@ -68,6 +68,8 @@ type AutoAssignArgs struct {
 	WorkspaceID    uuid.UUID `json:"workspace_id"`
 	ConversationID uuid.UUID `json:"conversation_id"`
 	Reopen         bool      `json:"reopen,omitempty"`
+	// HandoverEventID is a handover whose rules decide before a member is looked for.
+	HandoverEventID int64 `json:"handover_event_id,omitempty"`
 }
 
 func (AutoAssignArgs) Kind() string { return "auto_assign" }
@@ -226,6 +228,15 @@ func (s *Server) liveWorkspace(ctx context.Context, ws uuid.UUID) (bool, error) 
 func (s *Server) AutoAssign(ctx context.Context, a AutoAssignArgs) error {
 	if ok, err := s.liveWorkspace(ctx, a.WorkspaceID); err != nil || !ok {
 		return err
+	}
+	if a.HandoverEventID != 0 {
+		waits, err := s.st.AutomationRunWaits(ctx, a.WorkspaceID, a.HandoverEventID, string(oas.AutomationTriggerAiHandedOver))
+		if err != nil {
+			return err
+		}
+		if waits {
+			return river.JobSnooze(time.Second)
+		}
 	}
 	return s.inTx(ctx, a.WorkspaceID, func(q *store.Queries, ev *eventBatch) error {
 		ev.assign = true

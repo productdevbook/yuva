@@ -2643,8 +2643,8 @@ export interface paths {
          *     `conversation_created` the conversations created there (not imported ones). At most 1000 are
          *     evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
          *     conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
-         *     conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-         *     validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+         *     conversations are left out. `status_changed`, `idle` and `ai_handed_over` have no past triggers to
+         *     try (`400 validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
          *     what they would change; what makes a run fail (a required field, a held-back reply, a
          *     contact's 20 tags) is not tried. Only ids are returned, never customer text.
          *
@@ -14871,6 +14871,32 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ai/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What the AI agent did
+         * @description What the AI agent answered, handed over and drafted from `from` to `to` in `timezone`, over the support
+         *     inboxes the caller can see or in `inbox_id` (`409 purpose_mismatch` for a mail inbox). At most 13
+         *     months, which is how long the agent's runs are kept. Trashed conversations are left out. As in
+         *     `GET /v1/reports`, everything counts in the inbox the conversation is in now.
+         *
+         *     `cost` is only for owners and admins signed in to the panel; agents, API keys and OAuth tokens do not
+         *     get it. Scope: `inboxes:read`.
+         */
+        get: operations["getAiReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/inboxes/{inboxId}/ai": {
         parameters: {
             query?: never;
@@ -16905,6 +16931,26 @@ export interface webhooks {
          * @description Sent once per target, when it passes its due time unmet.
          */
         post: operations["webhookConversationSlaBreached"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "conversation.ai_handed_over": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The AI agent passed a conversation to the team
+         * @description Sent each time the agent hands over, not when a member takes the conversation from it.
+         */
+        post: operations["webhookConversationAiHandedOver"];
         delete?: never;
         options?: never;
         head?: never;
@@ -19524,7 +19570,7 @@ export interface components {
          *     endpoint a rule's `send_webhook` action names.
          * @enum {string}
          */
-        WebhookEventType: "conversation.created" | "conversation.updated" | "conversation.rated" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "message.created" | "message.redacted" | "message.failed" | "feedback.created" | "contact.updated" | "contact.deleted" | "draft.created" | "draft.updated" | "draft.deleted" | "discussion.created" | "discussion.post_created" | "discussion.answered" | "discussion.updated" | "subscription.created" | "subscription.updated" | "broadcast.updated" | "analytics.alert" | "status.component.updated" | "status.incident.created" | "status.incident.updated" | "status.incident.resolved" | "status.monitor.down" | "status.monitor.up" | "help.article.published" | "help.article.unpublished" | "help.article.deleted" | "discussion.stage_changed" | "changelog.entry.published" | "changelog.entry.unpublished" | "changelog.entry.deleted" | "team.created" | "team.updated" | "team.deleted" | "issue_link.created" | "issue_link.updated" | "issue_link.deleted" | "conversation.sla_warning" | "conversation.sla_breached" | "automation.triggered";
+        WebhookEventType: "conversation.created" | "conversation.updated" | "conversation.rated" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "message.created" | "message.redacted" | "message.failed" | "feedback.created" | "contact.updated" | "contact.deleted" | "draft.created" | "draft.updated" | "draft.deleted" | "discussion.created" | "discussion.post_created" | "discussion.answered" | "discussion.updated" | "subscription.created" | "subscription.updated" | "broadcast.updated" | "analytics.alert" | "status.component.updated" | "status.incident.created" | "status.incident.updated" | "status.incident.resolved" | "status.monitor.down" | "status.monitor.up" | "help.article.published" | "help.article.unpublished" | "help.article.deleted" | "discussion.stage_changed" | "changelog.entry.published" | "changelog.entry.unpublished" | "changelog.entry.deleted" | "team.created" | "team.updated" | "team.deleted" | "issue_link.created" | "issue_link.updated" | "issue_link.deleted" | "conversation.sla_warning" | "conversation.sla_breached" | "conversation.ai_handed_over" | "automation.triggered";
         WebhookEndpoint: {
             /** Format: uuid */
             id: string;
@@ -22840,8 +22886,8 @@ export interface components {
          * @description Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
          *     name, each with its value as it would appear in the query string (lists
          *     comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-         *     or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
-         *     and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+         *     or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and
+         *     `limit` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
          *     deleted label, team, contact tag or conversation field drops out of every view's filters.
          */
         SavedViewFilters: {
@@ -24724,10 +24770,12 @@ export interface components {
          *     (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
          *     `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
          *     mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-         *     `mail` inbox, and the only trigger of a personal mailbox's filters.
+         *     `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+         *     agent passed the conversation to the team, before automatic assignment looks for somebody.
+         *     Nothing else the agent does triggers a rule.
          * @enum {string}
          */
-        AutomationTrigger: "conversation_created" | "message_received" | "status_changed" | "idle" | "mail_received";
+        AutomationTrigger: "conversation_created" | "message_received" | "status_changed" | "idle" | "mail_received" | "ai_handed_over";
         /**
          * @description What a condition tests, and the operators it takes:
          *     - `channel_kind` (`in`, `not_in`; `ChannelKind` values), `kind` (`ConversationKind`),
@@ -24749,6 +24797,8 @@ export interface components {
          *       with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
          *     - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
          *       inbox without hours is always inside, except on its closed days.
+         *     - `ai_state` (`in`, `not_in`; `AiState` values): what the AI agent does in the conversation. One the
+         *       agent has no part in has no state, so only `not_in` holds.
          *     - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
          *       `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
          *       brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -24757,7 +24807,7 @@ export interface components {
          *       validation_failed`).
          * @enum {string}
          */
-        AutomationConditionField: "channel_kind" | "kind" | "feedback_category" | "priority" | "status" | "subject" | "body" | "contact_attribute" | "contact_email" | "custom_field" | "label" | "team" | "assignee" | "business_hours" | "from" | "to" | "cc" | "has_attachment" | "list_id";
+        AutomationConditionField: "channel_kind" | "kind" | "feedback_category" | "priority" | "status" | "subject" | "body" | "contact_attribute" | "contact_email" | "custom_field" | "label" | "team" | "assignee" | "business_hours" | "from" | "to" | "cc" | "has_attachment" | "list_id" | "ai_state";
         /** @enum {string} */
         AutomationConditionOperator: "in" | "not_in" | "equals" | "not_equals" | "contains" | "not_contains" | "is_set" | "is_not_set";
         /**
@@ -25145,6 +25195,37 @@ export interface components {
         WebhookConversationSlaPayload: components["schemas"]["WebhookPayloadBase"] & {
             data: components["schemas"]["WebhookConversationSlaData"];
         };
+        /** @description The AI agent passed the conversation to the team; `conversation.updated` comes before it. */
+        ConversationAiHandedOverEvent: {
+            /** Format: int64 */
+            id: number;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "conversation.ai_handed_over";
+            /** Format: uuid */
+            workspace_id: string;
+            /** Format: uuid */
+            inbox_id: string;
+            /** Format: uuid */
+            conversation_id: string;
+            /** Format: date-time */
+            created_at: string;
+            data: components["schemas"]["ConversationAiHandedOverData"];
+        };
+        ConversationAiHandedOverData: {
+            conversation: components["schemas"]["Conversation"];
+            reason: components["schemas"]["AiHandoverReason"];
+            /**
+             * Format: uuid
+             * @description The customer's message that waits for the team; absent when none does.
+             */
+            message_id?: string;
+        };
+        WebhookConversationAiHandedOverPayload: components["schemas"]["WebhookPayloadBase"] & {
+            data: components["schemas"]["ConversationAiHandedOverData"];
+        };
         /**
          * @description `direct`: the member has their own grant (and may have teams' too); `team`: only through teams.
          * @enum {string}
@@ -25219,7 +25300,7 @@ export interface components {
             type: "resync_required";
         };
         /** @description An event as `GET /v1/events` returns it, told apart by `type`; the same objects realtime and webhooks carry. */
-        StoredEvent: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["ChannelOriginSeenEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["ChangelogEntryEvent"];
+        StoredEvent: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["ChannelOriginSeenEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationAiHandedOverEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["ChangelogEntryEvent"];
         EventPage: {
             events: components["schemas"]["StoredEvent"][];
             /**
@@ -25238,7 +25319,7 @@ export interface components {
             id: number;
         };
         /** @description One server message on `/v1/realtime`, told apart by `type`. */
-        RealtimeMessage: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["ChannelOriginSeenEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["MigrationProgressEvent"] | components["schemas"]["MigrationForwardingConfirmationEvent"] | components["schemas"]["BroadcastProgressEvent"] | components["schemas"]["StatusNoticeEvent"] | components["schemas"]["StatusPageEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["HelpArticleSignal"] | components["schemas"]["ChangelogEntryEvent"] | components["schemas"]["ChangelogEntrySignal"] | components["schemas"]["RoadmapBoardSignal"] | components["schemas"]["HelpImportEvent"] | components["schemas"]["HelpImportProgressEvent"] | components["schemas"]["HelpCenterSignal"] | components["schemas"]["ChangelogSignal"] | components["schemas"]["ListImportEvent"] | components["schemas"]["ListImportProgressEvent"] | components["schemas"]["TypingEvent"] | components["schemas"]["MemberPresenceEvent"] | components["schemas"]["FeedChangedEvent"] | components["schemas"]["ContactPresenceEvent"] | components["schemas"]["ViewingEvent"] | components["schemas"]["RealtimeReady"] | components["schemas"]["RealtimeResyncRequired"];
+        RealtimeMessage: components["schemas"]["ConversationEvent"] | components["schemas"]["ConversationDeletedEvent"] | components["schemas"]["ConversationMovedEvent"] | components["schemas"]["MessageCreatedEvent"] | components["schemas"]["MessageUpdatedEvent"] | components["schemas"]["DraftEvent"] | components["schemas"]["ContactUpdatedEvent"] | components["schemas"]["ContactDeletedEvent"] | components["schemas"]["InboxCreatedEvent"] | components["schemas"]["InboxUpdatedEvent"] | components["schemas"]["InboxDeletedEvent"] | components["schemas"]["InboxAccessChangedEvent"] | components["schemas"]["ChannelOriginSeenEvent"] | components["schemas"]["TeamEvent"] | components["schemas"]["ConversationSlaEvent"] | components["schemas"]["ConversationAiHandedOverEvent"] | components["schemas"]["ConversationReadEvent"] | components["schemas"]["ContactReadEvent"] | components["schemas"]["ConversationPinEvent"] | components["schemas"]["ConversationParticipantsEvent"] | components["schemas"]["DiscussionEvent"] | components["schemas"]["DiscussionStageEvent"] | components["schemas"]["IssueLinkEvent"] | components["schemas"]["SubscriptionEvent"] | components["schemas"]["BroadcastEvent"] | components["schemas"]["MigrationEvent"] | components["schemas"]["AnalyticsAlertEvent"] | components["schemas"]["StatusComponentEvent"] | components["schemas"]["StatusIncidentEvent"] | components["schemas"]["StatusMonitorEvent"] | components["schemas"]["MigrationProgressEvent"] | components["schemas"]["MigrationForwardingConfirmationEvent"] | components["schemas"]["BroadcastProgressEvent"] | components["schemas"]["StatusNoticeEvent"] | components["schemas"]["StatusPageEvent"] | components["schemas"]["HelpArticleEvent"] | components["schemas"]["HelpArticleSignal"] | components["schemas"]["ChangelogEntryEvent"] | components["schemas"]["ChangelogEntrySignal"] | components["schemas"]["RoadmapBoardSignal"] | components["schemas"]["HelpImportEvent"] | components["schemas"]["HelpImportProgressEvent"] | components["schemas"]["HelpCenterSignal"] | components["schemas"]["ChangelogSignal"] | components["schemas"]["ListImportEvent"] | components["schemas"]["ListImportProgressEvent"] | components["schemas"]["TypingEvent"] | components["schemas"]["MemberPresenceEvent"] | components["schemas"]["FeedChangedEvent"] | components["schemas"]["ContactPresenceEvent"] | components["schemas"]["ViewingEvent"] | components["schemas"]["RealtimeReady"] | components["schemas"]["RealtimeResyncRequired"];
         /**
          * @description `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
          *     hours. `away`: never shown as available.
@@ -36318,6 +36399,111 @@ export interface components {
          * @enum {string}
          */
         AiHandoverReason: "asked" | "not_in_sources" | "needs_person" | "instructions" | "unsure" | "language" | "attachment" | "limit" | "provider" | "budget" | "turned_off";
+        AiReport: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            timezone: string;
+            /**
+             * Format: int64
+             * @description Conversations with at least one answer the agent sent by itself in the period.
+             */
+            conversations_answered: number;
+            /**
+             * Format: int64
+             * @description Those of `conversations_answered` that were closed after the agent's last answer of the period, with no
+             *     reply of a member and not reopened in the 72 hours after. It says nothing about whether the customer was
+             *     helped. One closed less than 72 hours ago is not counted yet.
+             */
+            closed_without_person: number;
+            /**
+             * Format: int64
+             * @description How often the agent passed a conversation to the team.
+             */
+            handed_over: number;
+            /** @description The handovers by reason, the most frequent first. */
+            handover_reasons: components["schemas"]["AiReportReason"][];
+            drafts: components["schemas"]["AiReportDrafts"];
+            ratings: components["schemas"]["AiReportRatings"];
+            /**
+             * Format: int64
+             * @description Answers and drafts of the period that a member marked as wrong.
+             */
+            marked_wrong: number;
+            cost?: components["schemas"]["AiReportCost"];
+        };
+        AiReportReason: {
+            reason: components["schemas"]["AiHandoverReason"];
+            /** Format: int64 */
+            count: number;
+        };
+        /**
+         * @description What became of the drafts written in the period. One that still waits, or that a newer draft or a changed
+         *     source replaced, is in none of them.
+         */
+        AiReportDrafts: {
+            /** Format: int64 */
+            sent_unchanged: number;
+            /** Format: int64 */
+            sent_edited: number;
+            /**
+             * Format: int64
+             * @description Discarded by a member or a key. Not counted from before the server kept it.
+             */
+            discarded: number;
+        };
+        /**
+         * @description The ratings given in the period, by who wrote to the customer since the conversation was closed the time
+         *     before: `team` when a member replied, `ai` when only the agent did. Other ratings are in neither.
+         */
+        AiReportRatings: {
+            ai: components["schemas"]["ReportRatings"];
+            team: components["schemas"]["ReportRatings"];
+        };
+        /**
+         * @description What the agent cost by Yuva's own calculation from the list prices, the same sum by day, by inbox and by
+         *     purpose. Its days are UTC days, whatever `timezone` is.
+         */
+        AiReportCost: {
+            /** Format: double */
+            total_usd: number;
+            /** @description Days with a cost, oldest first. */
+            days: components["schemas"]["AiReportCostDay"][];
+            inboxes: components["schemas"]["AiReportCostInbox"][];
+            purposes: components["schemas"]["AiReportCostPurpose"][];
+        };
+        AiReportCostDay: {
+            /** Format: date */
+            day: string;
+            /** Format: double */
+            cost_usd: number;
+        };
+        AiReportCostInbox: {
+            /**
+             * Format: uuid
+             * @description Absent for tests of the key, which belong to no inbox.
+             */
+            inbox_id?: string;
+            /** Format: double */
+            cost_usd: number;
+        };
+        AiReportCostPurpose: {
+            purpose: components["schemas"]["AiPurpose"];
+            /** Format: double */
+            cost_usd: number;
+        };
+        /**
+         * @description - `answer`: an answer the agent sends by itself.
+         *     - `draft`: a draft for the team.
+         *     - `summary`: the note after a handover.
+         *     - `try`: Try it.
+         *     - `question`: saved questions.
+         *     - `file`: reading a file.
+         *     - `test`: a test of the key.
+         * @enum {string}
+         */
+        AiPurpose: "answer" | "draft" | "summary" | "try" | "question" | "file" | "test";
         /**
          * @description - `whole`: everything the agent knows fits in one request, so nothing is searched.
          *     - `search`: the agent searched for passages.
@@ -36681,9 +36867,15 @@ export interface components {
         /**
          * @description Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
          *     the parameter or give a comma-separated list. A conversation the agent never took part in since it was
-         *     last closed has none and never matches. Not a filter of saved views.
+         *     last closed has none and never matches.
          */
         AiStateFilter: components["schemas"]["AiState"][];
+        /**
+         * @description Only conversations the AI agent handed over for one of these reasons (`ai.reason`), e.g.
+         *     `ai_reason=not_in_sources` for the questions without an answer. Repeat the parameter or give a
+         *     comma-separated list. The reason goes when the conversation is closed.
+         */
+        AiReasonFilter: components["schemas"]["AiHandoverReason"][];
         /**
          * @description Only conversations of these kinds, e.g. `feedback` for the feedback view. Repeat the
          *     parameter (`kind=feedback&kind=conversation`) or give a comma-separated list
@@ -42585,9 +42777,15 @@ export interface operations {
                 /**
                  * @description Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
                  *     the parameter or give a comma-separated list. A conversation the agent never took part in since it was
-                 *     last closed has none and never matches. Not a filter of saved views.
+                 *     last closed has none and never matches.
                  */
                 ai_state?: components["parameters"]["AiStateFilter"];
+                /**
+                 * @description Only conversations the AI agent handed over for one of these reasons (`ai.reason`), e.g.
+                 *     `ai_reason=not_in_sources` for the questions without an answer. Repeat the parameter or give a
+                 *     comma-separated list. The reason goes when the conversation is closed.
+                 */
+                ai_reason?: components["parameters"]["AiReasonFilter"];
                 /** @description A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team). */
                 assignee?: string;
                 /** @description Only conversations assigned to this team. */
@@ -57441,6 +57639,46 @@ export interface operations {
             502: components["responses"]["Problem"];
         };
     };
+    getAiReport: {
+        parameters: {
+            query: {
+                /** @description First local day of the report, in `timezone`. */
+                from: components["parameters"]["ReportFrom"];
+                /**
+                 * @description Last local day of the report, included; before the same day 13 months after `from`.
+                 *     Days after today are empty.
+                 */
+                to: components["parameters"]["ReportTo"];
+                /** @description IANA time zone whose days, weeks and months the report uses; the panel sends the browser's. */
+                timezone?: components["parameters"]["ReportTimezone"];
+                /** @description Only this inbox (`404` when the caller cannot see it). */
+                inbox_id?: components["parameters"]["ReportInboxId"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The report. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiReport"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
     getInboxAi: {
         parameters: {
             query?: never;
@@ -60513,6 +60751,39 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["WebhookConversationSlaPayload"];
+            };
+        };
+        responses: {
+            /** @description Any 2xx answer counts as delivered. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    webhookConversationAiHandedOver: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The delivery's id, the same on every retry; use it to ignore duplicates. */
+                "webhook-id": components["parameters"]["WebhookIdHeader"];
+                /** @description Unix seconds of this attempt. Refuse values far from your clock. */
+                "webhook-timestamp": components["parameters"]["WebhookTimestampHeader"];
+                /**
+                 * @description Space-separated `v1,<base64>` signatures: HMAC-SHA256 over
+                 *     `<webhook-id>.<webhook-timestamp>.<body>` with the base64-decoded part of the
+                 *     `whsec_` secret (Standard Webhooks). Two during a secret rotation.
+                 */
+                "webhook-signature": components["parameters"]["WebhookSignatureHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WebhookConversationAiHandedOverPayload"];
             };
         };
         responses: {
