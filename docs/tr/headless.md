@@ -89,9 +89,40 @@ Bir bağlantı en çok 1.000 olayı tekrar oynatır ve oturumu oluşturulmadan �
 `last_event_id` ile şimdi arasında daha fazlası varsa `resync_required` gönderir: süresi dolmuş bir konum gibi
 HTTP üzerinden yeniden yükleyin.
 
-### Ziyaretçinin e-posta adresi
+### Ziyaretçinin dili
 
-Bir ziyaretçinin yazdığı adres (`PUT /client/v1/contact/email`, geri bildirim formu ya da bir
+`/client/v1` isteklerinde ziyaretçinin dilini `Accept-Language` ile gönderin. `inbox.chat.greeting` ve
+`inbox.branding.greeting` o zaman karşılamayı o dilde taşır (`de-AT` için `de` metni de kullanılır), yoksa varsayılan
+karşılamayı. Tarayıcı bir WebSocket'e başlık ekleyemez; bu yüzden aynı etiketi `GET /client/v1/realtime` isteğine
+`?locale=` olarak verin: `inbox.updated` olayları onu kullanır. Dil etiketi olmayan bir değer `400` yanıtını alır.
+
+Metinleri `greeting` alanının yanındaki `greeting_translations` ile ayarlayın; sohbet kanalında `chat`, gelen
+kutusunda `branding` içinde: dil etiketinden metne bir nesne, her biri en çok 500 karakterlik en çok 50 metin.
+Kanalın karşılaması gelen kutusununkinin önüne geçer. Alanı içermeyen bir güncelleme metinleri korur, `{}` siler;
+metin varken `greeting` boş olamaz.
+
+### Ziyaretçinin adı ve e-posta adresi
+
+Bir sohbet kanalı bunları istiyorsa oturum ve kanal yanıtlarındaki `inbox.chat.pre_chat` bunu söyler: `name` ve
+`email` ayrı ayrı `off`, `optional` ya da `required`, `timing` ise `before_first_message` ya da
+`after_first_message` olur. İkisi de `off` ise alan gelmez. Bilgileri istemciniz sorar ve `required` kuralını o
+uygular; sunucu bunlar olmadan gelen mesajı asla reddetmez. Birini ya da ikisini `PUT /client/v1/contact` ile
+gönderin:
+
+```bash
+curl -X PUT https://support.example.com/client/v1/contact \
+  -H "Authorization: Bearer $SESSION_TOKEN" -H "Origin: https://www.example.com" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
+```
+
+- Yanıt kişidir. Ad yalnızca kişinin adı yokken ya da hâlâ ziyaretçinin daha önce yazdığı adken kullanılır:
+  ekibinizin verdiği ad kalır ve yanıtta o görünür.
+- `403 forbidden`: kanal o alanı istemiyordur ya da oturum açmış bir kişi ad göndermiştir (onu
+  [kimlik token'ı](identity.md) adlandırır). Hiçbir şey kaydedilmez; formu kaldırıp devam edin.
+- `email`, `ask_email_offline` açıkken de kabul edilir ve yazılan her adres gibi işlenir:
+
+Bir ziyaretçinin yazdığı adres (`PUT /client/v1/contact` ya da `PUT /client/v1/contact/email`, geri bildirim formu ya da bir
 [kimlik token'ındaki](identity.md) onaylanmamış `email`) ayrı tutulur. Ona yalnızca tek bir onay bağlantısı
 gönderilir ve yanıtlar ancak onaylandıktan sonra e-postayla gider. Kişideki `email_confirmation` durumu söyler:
 
@@ -139,6 +170,23 @@ taşıyan olaylarda ve webhook'larda okur; MCP'nin `get_conversation` ve `get_co
 `customer_content` içinde döndürür. `/client/v1` onu hiçbir zaman döndürmez. Sunucu aldığını saklar: hiçbir
 şey göndermemek için `createYuvaClient()`'a `clientInfo: false` verin, widget'ta `client-info="off"`
 kullanın ya da Swift ve Kotlin yapılandırmasında `sendsClientInfo: false` ayarlayın.
+
+### Ziyaretçinin bulunduğu sayfa
+
+`POST /client/v1/conversations` ve `POST /client/v1/conversations/{id}/messages` (JSON ya da multipart)
+`page_url` ve `page_title` alır:
+
+```json
+{"body": "KDV dahil mi?", "page_url": "https://www.example.com/pricing?plan=pro", "page_title": "Fiyatlar"}
+```
+
+Sunucu adresi sorgu ve parça (fragment) olmadan, yalnızca o origin'e izin veren bir `chat` kanalında saklar. Geri
+kalan her şey, 300 karakterden uzun bir başlık da, atılır: sayfa bir mesajı asla reddettirmez. Üyeler, ziyaretçinin
+sayfa taşıyan en son mesajının sayfasını konuşmada `latest_page` (`url`, `title`, `seen_at`) olarak okur; konuşmanın
+başladığı sayfa yanındaki `page` alanındadır. Yalnızca son sayfa saklanır, geçmiş tutulmaz ve konuşmayla birlikte
+silinir; birleştirme daha yeni olanı tutar. `conversation.updated` adres değiştiğinde gönderilir, aynı sayfadan gelen
+başka bir mesajda gönderilmez. `/client/v1` onu hiçbir zaman döndürmez. Widget ve `createYuvaClient()` sayfayı konuşma
+başlarken gönderir, sonraki mesajlarla henüz göndermez.
 
 Tarayıcı dışında bir `app` kanalının anahtarını kullanın; `chat` kanalları yalnızca izin verilen
 origin'leri kabul eder. React hook'ları `useyuva/react` içinde; tüm seçenekler

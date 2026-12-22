@@ -262,15 +262,21 @@ func (s *Server) mergeInto(ctx context.Context, q *store.Queries, events *eventB
 	if err := q.RetargetConversationRedirects(ctx, store.RetargetConversationRedirectsParams{WorkspaceID: ws, ToID: tid, FromIds: sources}); err != nil {
 		return err
 	}
-	lastMessage, lastActivity := target.LastMessageAt, target.LastActivityAt
+	lastMessage, lastActivity, page := target.LastMessageAt, target.LastActivityAt, target
 	for _, c := range from {
 		if err := q.CreateConversationRedirect(ctx, store.CreateConversationRedirectParams{FromID: c.ID, WorkspaceID: ws, ToID: tid, EmailToken: c.EmailToken, FromNumber: c.Number, Now: now}); err != nil {
 			return err
 		}
 		lastMessage = latest(lastMessage, c.LastMessageAt)
 		lastActivity = later(lastActivity, &c.LastActivityAt)
+		if c.LatestPageAt != nil && (page.LatestPageAt == nil || c.LatestPageAt.After(*page.LatestPageAt)) {
+			page = c
+		}
 	}
-	updated, err := q.SetMergedConversationTimes(ctx, store.SetMergedConversationTimesParams{WorkspaceID: ws, ID: tid, LastMessageAt: lastMessage, LastActivityAt: lastActivity, Now: now})
+	updated, err := q.SetMergedConversationTimes(ctx, store.SetMergedConversationTimesParams{
+		WorkspaceID: ws, ID: tid, LastMessageAt: lastMessage, LastActivityAt: lastActivity,
+		LatestPageUrl: page.LatestPageUrl, LatestPageTitle: page.LatestPageTitle, LatestPageAt: page.LatestPageAt, Now: now,
+	})
 	if err != nil {
 		return err
 	}

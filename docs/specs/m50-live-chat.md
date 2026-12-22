@@ -11,19 +11,20 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
 1. **[Exists]** Contact scope stays: a contact session sees only its own conversations of one inbox;
    no channel gives the widget a new cookie or tracks a visitor. New browser state lives in the
    widget's own `localStorage` and `sessionStorage` keys.
-2. **[New]** Reply preview is on by default, reply sound off by default, both per chat channel. A
+2. **[Exists]** (the settings; the widget side is 4.3) Reply preview is on by default, reply sound off by default, both per chat channel. A
    sound that starts on existing sites after an upgrade would surprise the site's owner. The visitor
    can mute. No browser Notification permission is requested.
-3. **[New]** Pre-chat fields are asked and enforced by the widget. The server does not refuse a
+3. **[Exists]** (the server side; the widget side is 4.4) Pre-chat fields are asked and enforced by the widget. The server does not refuse a
    message without them: older widgets, headless clients and the mobile SDKs keep working, as a
    page URL never refuses a conversation today.
-4. **[New]** A name typed by a visitor fills the contact's name only while it is empty or still the
+4. **[Exists]** A name typed by a visitor fills the contact's name only while it is empty or still the
    visitor's own earlier text. A name a member or an identity token gave is never overwritten.
 5. **[New]** The next opening time is computed by the server (`opens_at`), once, for every client,
    so daylight saving is handled in one place. It skips the closed days of M49 (`BusinessHours.closures`),
    whichever of the two lands second adds that.
-6. **[Change]** The greeting becomes per language. Reason: the widget speaks 47 languages and the
-   greeting is one string. The existing string stays the default.
+6. **[Exists]** (the server side; the widget and the SDKs do not send their own locale yet) The greeting is per
+   language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
+   default.
 7. **[New]** A proactive message is a channel setting evaluated in the browser. Nothing is sent to
    the server when it is shown or dismissed, so there are no view counts; the panel shows only how
    many conversations each one started. No journeys, A/B tests, exit intent or targeting by
@@ -45,13 +46,17 @@ token with `inboxes:manage`; agents get `403 forbidden`. `PATCH /v1/channels/{id
 `chat` as a whole **[Exists]**; every field added here **keeps its stored value when absent**, as
 `discussions` and `announce_updates` do, so older clients do not reset it.
 
-### 2.1 Notifications **[New]**
+### 2.1 Notifications **[Exists]**
 
 `ChatChannel`, `ChatChannelInput`, `ClientChatSettings`: `reply_preview` (boolean, default
 `true`), `reply_sound` (boolean, default `false`). Absent in `ClientChatSettings` (older server)
 means `false`.
 
-### 2.2 Pre-chat **[New]**
+As built: migration 00184 (`chat_channels.reply_preview`, `reply_sound`). `ClientChatSettings` always sends both
+and answers `false` for both on an `app` channel, whose SDKs have neither, as it answers `discussions` `off`.
+Turning a setting on or off is sent to open widgets as `inbox.updated`. The MCP channel tools return both fields.
+
+### 2.2 Pre-chat **[Exists]**
 
 `ChatChannel.pre_chat`, `ChatChannelInput.pre_chat`:
 
@@ -91,6 +96,17 @@ Column `contacts.typed_name` (migration: contact typed name). `name` is set only
 or equals `typed_name`. Realtime `contact.updated` and the `contact.updated` webhook as for a typed
 address. The confirmation mail never quotes the typed name. Deleted with the contact.
 
+As built: migration 00185 (`contacts.typed_name`, `chat_channels.pre_chat_name`, `pre_chat_email`,
+`pre_chat_timing`). Any other change of the name (a member, a key, an identity token, a merge) empties
+`typed_name`, so a member who renames a contact and later puts the visitor's text back keeps it. A name that is not
+stored is no error: the answer is `200` with the name that holds, and no event is sent when nothing changed. White
+space and control characters collapse to one space. A disallowed field answers `403` before the limits and the
+other checks. A contact named by a token keeps that name also against the browser's earlier anonymous session, unless
+the token's name is the very text the visitor typed. A sign-in that merges the visitor into an existing contact gives
+that contact the visitor's name only when it has none and the token has none. An `app` channel has no `pre_chat`: it is absent in
+`ClientChatSettings` and a name answers `403`, while `email` follows `ask_email_offline`. The MCP channel tools
+return `pre_chat` and take it whole.
+
 ### 2.3 Next opening **[New]**
 
 `ClientInbox.opens_at` (date-time, UTC): present only when `open_now` is false and business hours are
@@ -98,7 +114,7 @@ enabled with at least one interval. It is the first interval start after now in 
 that is not on a closed day (M49), searched to 8 days past the end of the current closure; absent
 otherwise (also with hours disabled during a closure). No schema change.
 
-### 2.4 Greeting per language **[Change]**
+### 2.4 Greeting per language **[Exists]**
 
 `InboxBranding.greeting_translations` and `ChatChannel`/`ChatChannelInput.greeting_translations`:
 object of language tag to text, at most 50 entries, each 1 to 500 characters. Absent keeps, `{}`
@@ -116,9 +132,21 @@ On `/client/v1`, `chat.greeting` and `branding.greeting` carry the text for the 
 is the team's choice). The channel's greeting and its translations win over the inbox's; the maps are
 never sent to clients. `GET /client/v1/realtime` takes `locale` (language tag), since a browser cannot
 set headers on a WebSocket; `inbox.updated` frames use it. The widget, headless client and SDKs send
-`Accept-Language` with their own locale on session and channel requests.
+`Accept-Language` with their own locale on session and channel requests **[New]**.
 
-### 2.5 Latest page **[New]**
+As built: migration 00186 (`chat_channels.greeting_translations`); the inbox's texts are in its `branding` JSON.
+Keys are stored and returned in lower case. Two more messages: `<field>.greeting_translations keys must be unique: <tag>`
+for tags that differ only in case and `<field>.greeting_translations.<tag> must be plain text` for a NUL character.
+Absent keeps also when the same request empties the greeting, so a client that does not know the field gets the
+`greeting is required` error instead of deleting the texts; send `{}` with it. `ChatChannel` always has the map,
+`InboxBranding` only when it is not empty, and `/client/v1` has its own `ClientInboxBranding` without it. A header
+that lists several languages takes the first one that has a text, before the default string: a browser set to
+`en, tr;q=0.5` gets the Turkish text unless `en` has one too. `locale` on the WebSocket stands in for the
+handshake's `Accept-Language` in every localized text of the frames, and a value that is no language tag answers
+`400 validation_failed` (`locale must be a language tag such as en or tr`). A change that leaves a connection's own
+text as it was sends it no `inbox.updated`.
+
+### 2.5 Latest page **[Exists]**
 
 `ClientMessageCreate` and its multipart form: `page_url`, `page_title` with the limits and the rule of
 conversation start **[Exists]** (origin and path, chat channel with an allowed origin, else dropped;
@@ -128,6 +156,14 @@ each contact message that carries a kept page. Columns `conversations.latest_pag
 no history. A change of URL sends `conversation.updated` (realtime and webhook); the same URL does
 not. A merge keeps the newer of the two. Trash, deletion and retention remove it with the
 conversation. Never returned on `/client/v1`.
+
+As built: migration 00187 (00188 validates its checks outside the lock), without a backfill: a conversation from before has no `latest_page` until a message
+carries a page. `title` is empty again when the last kept page came without one, also on the same URL. A title that is
+too long or holds a NUL character is dropped alone and the URL stays, at the start too. Page feedback sets it as a
+start does. A message into a trashed conversation: the new conversation keeps the trashed one's start `page`, and its
+`latest_page` is the message's page, else the trashed one's latest with its own `seen_at`. List items carry it as
+well. `conversation.updated` for the page is separate from the one a reopened conversation or a changed
+`client_info` sends for the same message. The widget and the headless client do not send the page with later messages yet.
 
 ### 2.6 Proactive messages **[New]**
 
@@ -188,7 +224,7 @@ MCP: `list_proactive_messages`, `create_proactive_message`, `update_proactive_me
 ## 3. Jobs and events
 
 No new jobs. No new realtime types. `inbox.updated` **[Exists]** carries every new setting.
-`conversation.updated` gains `latest_page`. Widget DOM events are in 5.
+`conversation.updated` gains `latest_page` **[Exists]**. Widget DOM events are in 5.
 
 ## 4. Widget screens and states
 

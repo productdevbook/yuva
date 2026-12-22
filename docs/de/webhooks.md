@@ -41,7 +41,7 @@ eine `webhook-id`, die Sie schon verarbeitet haben, und sortieren Sie nach `time
 | Typ | Wann | `data` |
 |---|---|---|
 | `conversation.created` | Eine Unterhaltung hat begonnen, Feedback eingeschlossen | `conversation`, `contact` |
-| `conversation.updated` | Status, Zuständige, Priorität, Labels, Betreff oder Spam-Markierung haben sich geändert, oder sie wurde verschoben | `conversation`, `contact` |
+| `conversation.updated` | Status, Zuständige, Priorität, Labels, Betreff oder Spam-Markierung haben sich geändert, sie wurde verschoben, oder der Besucher schrieb von einer anderen Seite (`latest_page`) | `conversation`, `contact` |
 | `conversation.rated` | Der Kontakt hat sie bewertet (`conversation.rating`) | `conversation`, `contact` |
 | `conversation.trashed`, `conversation.restored` | Eine Unterhaltung wurde in den [Papierkorb](headless.md#unterhaltungen-löschen) gelegt oder wiederhergestellt | `conversation`, `contact` |
 | `conversation.deleted` | Der Papierkorb hat sie 30 Tage nach dem Ablegen endgültig gelöscht | `conversation` nur mit `id`, `inbox_id`, `contact_id` |

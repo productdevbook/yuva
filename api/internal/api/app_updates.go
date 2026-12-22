@@ -67,7 +67,7 @@ func appUpdatesByID(ctx context.Context, q *store.Queries, workspaceID uuid.UUID
 	return out, nil
 }
 
-func appUpdateMessage(raw []byte) map[string]string {
+func languageTexts(raw []byte) map[string]string {
 	out := map[string]string{}
 	_ = json.Unmarshal(raw, &out)
 	return out
@@ -78,7 +78,7 @@ func appUpdatesBody(r *store.AppUpdateSetting) oas.AppUpdates {
 		return oas.AppUpdates{Prompt: true, Message: map[string]string{}}
 	}
 	return oas.AppUpdates{
-		Prompt: r.Prompt, Message: appUpdateMessage(r.Message),
+		Prompt: r.Prompt, Message: languageTexts(r.Message),
 		Ios: oas.AppUpdatesIos{
 			AppStoreUrl: r.IosAppStoreUrl, MinimumVersion: r.IosMinimumVersion, LatestVersion: r.IosLatestVersion,
 			MinimumOsVersion: r.IosMinimumOsVersion, StoreUrl: r.IosStoreUrl, CheckedAt: r.IosCheckedAt, LastError: r.IosLastError,
@@ -101,7 +101,7 @@ func clientAppUpdate(ctx context.Context, q *store.Queries, chat store.ChatChann
 		return &oas.ClientAppUpdate{Prompt: true}, nil
 	}
 	out := &oas.ClientAppUpdate{Prompt: r.Prompt}
-	if text, ok := inLanguage(appUpdateMessage(r.Message), accept, strings.ToLower(defaultLocale)); ok {
+	if text, ok := inLanguage(languageTexts(r.Message), accept, strings.ToLower(defaultLocale)); ok {
 		out.Message = &text
 	}
 	if r.IosLatestVersion != nil {

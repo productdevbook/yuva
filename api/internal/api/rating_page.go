@@ -277,6 +277,9 @@ func (s *Server) ratingTarget(ctx context.Context, q *store.Queries, token strin
 	}
 	get := q.GetConversation
 	if lock {
+		if err := shareLockConversationContact(ctx, q, ref.workspaceID, ref.conversationID); err != nil {
+			return store.Conversation{}, store.Inbox{}, false, err
+		}
 		get = func(ctx context.Context, arg store.GetConversationParams) (store.Conversation, error) {
 			return q.LockConversation(ctx, store.LockConversationParams(arg))
 		}

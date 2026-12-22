@@ -190,8 +190,8 @@ Sie erstellen einen neuen.
 | Datei | Inhalt |
 |---|---|
 | `manifest.json` | Wann es erstellt wurde, die Optionen, wie viel von allem, und was warum fehlt. |
-| `contact.json` | Name, Adressen, externe IDs, Attribute, Tags, Sprache, Gerät, ob blockiert. |
-| `conversations/<id>.json` | Eine Datei je Unterhaltung, Spam und Papierkorb eingeschlossen: Betreff, Posteingang, Status, Zeiten, Bewertung, Feedback, eigene Felder und Nachrichten. |
+| `contact.json` | Name (auch wie vom Besucher eingegeben), Adressen, externe IDs, Attribute, Tags, Sprache, Gerät, ob blockiert. |
+| `conversations/<id>.json` | Eine Datei je Unterhaltung, Spam und Papierkorb eingeschlossen: Betreff, Posteingang, Status, Zeiten, Bewertung, Feedback, eigene Felder, die erste und die letzte Seite und Nachrichten. |
 | `attachments/<Nachrichten-ID>/<Name>` | Die Dateien dieser Nachrichten, außer bei `include_attachments` `false`. |
 | `participations.json` | Nachrichten, die diese Person in Unterhaltungen anderer geschrieben hat. |
 | `subscriptions.json`, `consent.json`, `suppressions.json` | Mailinglisten, der Einwilligungsnachweis und Adressen, die keine E-Mails bekommen. |

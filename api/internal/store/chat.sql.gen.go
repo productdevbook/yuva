@@ -98,6 +98,22 @@ func (q *Queries) ContactLastSeen(ctx context.Context, arg ContactLastSeenParams
 	return last_seen, err
 }
 
+const contactNameTyped = `-- name: ContactNameTyped :one
+SELECT coalesce(name <> '' AND name = typed_name, false)::bool FROM contacts WHERE workspace_id = $1 AND id = $2
+`
+
+type ContactNameTypedParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) ContactNameTyped(ctx context.Context, arg ContactNameTypedParams) (bool, error) {
+	row := q.db.QueryRow(ctx, contactNameTyped, arg.WorkspaceID, arg.ID)
+	var column_1 bool
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
 const countContactEmails = `-- name: CountContactEmails :one
 SELECT count(*) FROM contact_emails WHERE workspace_id = $1 AND contact_id = $2
 `
@@ -413,29 +429,35 @@ func (q *Queries) DeleteStaleConnections(ctx context.Context, arg DeleteStaleCon
 }
 
 const findChatChannelByKey = `-- name: FindChatChannelByKey :one
-SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, c.inbox_id, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
+SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, cc.pre_chat_name, cc.pre_chat_email, cc.pre_chat_timing, cc.greeting_translations, c.inbox_id, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
 JOIN channels c ON c.workspace_id = cc.workspace_id AND c.id = cc.channel_id
 JOIN workspaces w ON w.id = cc.workspace_id
 WHERE cc.public_key = $1 AND w.deleted_at IS NULL
 `
 
 type FindChatChannelByKeyRow struct {
-	WorkspaceID        uuid.UUID
-	ChannelID          uuid.UUID
-	PublicKey          string
-	AllowedOrigins     []string
-	AllowAnonymous     bool
-	AskEmailOffline    bool
-	Greeting           string
-	LauncherPosition   *string
-	LauncherColor      *string
-	Platforms          []string
-	Discussions        string
-	AnnounceUpdates    bool
-	InboxID            uuid.UUID
-	Kind               string
-	AttachmentMaxBytes *int64
-	AttachmentTypes    []string
+	WorkspaceID          uuid.UUID
+	ChannelID            uuid.UUID
+	PublicKey            string
+	AllowedOrigins       []string
+	AllowAnonymous       bool
+	AskEmailOffline      bool
+	Greeting             string
+	LauncherPosition     *string
+	LauncherColor        *string
+	Platforms            []string
+	Discussions          string
+	AnnounceUpdates      bool
+	ReplyPreview         bool
+	ReplySound           bool
+	PreChatName          string
+	PreChatEmail         string
+	PreChatTiming        string
+	GreetingTranslations []byte
+	InboxID              uuid.UUID
+	Kind                 string
+	AttachmentMaxBytes   *int64
+	AttachmentTypes      []string
 }
 
 // The widget names only the channel's public key, so the channel is found before the workspace is
@@ -456,6 +478,12 @@ func (q *Queries) FindChatChannelByKey(ctx context.Context, publicKey string) (F
 		&i.Platforms,
 		&i.Discussions,
 		&i.AnnounceUpdates,
+		&i.ReplyPreview,
+		&i.ReplySound,
+		&i.PreChatName,
+		&i.PreChatEmail,
+		&i.PreChatTiming,
+		&i.GreetingTranslations,
 		&i.InboxID,
 		&i.Kind,
 		&i.AttachmentMaxBytes,
@@ -524,7 +552,7 @@ func (q *Queries) FindEmailConfirmationByHeaderAnyWorkspace(ctx context.Context,
 }
 
 const getChatChannel = `-- name: GetChatChannel :one
-SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates FROM chat_channels WHERE workspace_id = $1 AND channel_id = $2
+SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations FROM chat_channels WHERE workspace_id = $1 AND channel_id = $2
 `
 
 type GetChatChannelParams struct {
@@ -548,6 +576,12 @@ func (q *Queries) GetChatChannel(ctx context.Context, arg GetChatChannelParams) 
 		&i.Platforms,
 		&i.Discussions,
 		&i.AnnounceUpdates,
+		&i.ReplyPreview,
+		&i.ReplySound,
+		&i.PreChatName,
+		&i.PreChatEmail,
+		&i.PreChatTiming,
+		&i.GreetingTranslations,
 	)
 	return i, err
 }
@@ -745,7 +779,7 @@ func (q *Queries) GetLatestPublicMessagePosition(ctx context.Context, arg GetLat
 }
 
 const getSessionChannel = `-- name: GetSessionChannel :one
-SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
+SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, cc.pre_chat_name, cc.pre_chat_email, cc.pre_chat_timing, cc.greeting_translations, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
 JOIN channels c ON c.workspace_id = cc.workspace_id AND c.id = cc.channel_id
 WHERE cc.workspace_id = $1 AND cc.channel_id = $2
 `
@@ -756,21 +790,27 @@ type GetSessionChannelParams struct {
 }
 
 type GetSessionChannelRow struct {
-	WorkspaceID        uuid.UUID
-	ChannelID          uuid.UUID
-	PublicKey          string
-	AllowedOrigins     []string
-	AllowAnonymous     bool
-	AskEmailOffline    bool
-	Greeting           string
-	LauncherPosition   *string
-	LauncherColor      *string
-	Platforms          []string
-	Discussions        string
-	AnnounceUpdates    bool
-	Kind               string
-	AttachmentMaxBytes *int64
-	AttachmentTypes    []string
+	WorkspaceID          uuid.UUID
+	ChannelID            uuid.UUID
+	PublicKey            string
+	AllowedOrigins       []string
+	AllowAnonymous       bool
+	AskEmailOffline      bool
+	Greeting             string
+	LauncherPosition     *string
+	LauncherColor        *string
+	Platforms            []string
+	Discussions          string
+	AnnounceUpdates      bool
+	ReplyPreview         bool
+	ReplySound           bool
+	PreChatName          string
+	PreChatEmail         string
+	PreChatTiming        string
+	GreetingTranslations []byte
+	Kind                 string
+	AttachmentMaxBytes   *int64
+	AttachmentTypes      []string
 }
 
 func (q *Queries) GetSessionChannel(ctx context.Context, arg GetSessionChannelParams) (GetSessionChannelRow, error) {
@@ -789,6 +829,12 @@ func (q *Queries) GetSessionChannel(ctx context.Context, arg GetSessionChannelPa
 		&i.Platforms,
 		&i.Discussions,
 		&i.AnnounceUpdates,
+		&i.ReplyPreview,
+		&i.ReplySound,
+		&i.PreChatName,
+		&i.PreChatEmail,
+		&i.PreChatTiming,
+		&i.GreetingTranslations,
 		&i.Kind,
 		&i.AttachmentMaxBytes,
 		&i.AttachmentTypes,
@@ -937,6 +983,29 @@ func (q *Queries) InboxSendingEmailChannel(ctx context.Context, arg InboxSending
 	return i, err
 }
 
+const keepContactTypedName = `-- name: KeepContactTypedName :exec
+UPDATE contacts SET typed_name = CASE WHEN name <> $1::text OR $2::bool THEN $1::text END
+WHERE workspace_id = $3 AND id = $4 AND typed_name IS DISTINCT FROM $1::text
+`
+
+type KeepContactTypedNameParams struct {
+	Name        string
+	Given       bool
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+// A name equal to one the visitor did not give stays protected from their next one.
+func (q *Queries) KeepContactTypedName(ctx context.Context, arg KeepContactTypedNameParams) error {
+	_, err := q.db.Exec(ctx, keepContactTypedName,
+		arg.Name,
+		arg.Given,
+		arg.WorkspaceID,
+		arg.ID,
+	)
+	return err
+}
+
 const latestEmailConfirmation = `-- name: LatestEmailConfirmation :one
 SELECT email, expires_at, bounced_at, confirmed_at, held_at FROM email_confirmations
 WHERE workspace_id = $1 AND contact_id = $2
@@ -1015,7 +1084,7 @@ func (q *Queries) ListAvailableMembers(ctx context.Context, arg ListAvailableMem
 }
 
 const listChatChannels = `-- name: ListChatChannels :many
-SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates FROM chat_channels WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
+SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations FROM chat_channels WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
 `
 
 type ListChatChannelsParams struct {
@@ -1045,6 +1114,12 @@ func (q *Queries) ListChatChannels(ctx context.Context, arg ListChatChannelsPara
 			&i.Platforms,
 			&i.Discussions,
 			&i.AnnounceUpdates,
+			&i.ReplyPreview,
+			&i.ReplySound,
+			&i.PreChatName,
+			&i.PreChatEmail,
+			&i.PreChatTiming,
+			&i.GreetingTranslations,
 		); err != nil {
 			return nil, err
 		}
@@ -1161,7 +1236,7 @@ func (q *Queries) ListContactConversationIDs(ctx context.Context, arg ListContac
 }
 
 const listContactConversations = `-- name: ListContactConversations :many
-SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, c.automatic, c.number, c.snoozed_by_member_id, c.snooze_returned_at FROM conversations c
+SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, c.automatic, c.number, c.snoozed_by_member_id, c.snooze_returned_at, c.latest_page_url, c.latest_page_title, c.latest_page_at FROM conversations c
 WHERE c.workspace_id = $1 AND c.inbox_id = $2 AND c.contact_id = $3 AND c.trashed_at IS NULL
   AND conversation_visible_to(c.draft_of, NULL)
   AND ($4::text[] IS NULL OR c.kind = ANY($4::text[]))
@@ -1254,6 +1329,9 @@ func (q *Queries) ListContactConversations(ctx context.Context, arg ListContactC
 			&i.Number,
 			&i.SnoozedByMemberID,
 			&i.SnoozeReturnedAt,
+			&i.LatestPageUrl,
+			&i.LatestPageTitle,
+			&i.LatestPageAt,
 		); err != nil {
 			return nil, err
 		}
@@ -1940,16 +2018,13 @@ const moveContactConversations = `-- name: MoveContactConversations :many
 WITH moved AS (
     UPDATE conversations SET contact_id = $1, updated_at = $2
     WHERE conversations.workspace_id = $3 AND conversations.contact_id = $4
-    RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at),
+    RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at),
 seen AS (
     UPDATE contacts t SET last_active_at = greatest(t.last_active_at, f.last_active_at)
     FROM contacts f
     WHERE t.workspace_id = $3 AND t.id = $1 AND f.workspace_id = $3
-      AND f.id = $4 AND f.last_active_at IS NOT NULL),
-notes AS (
-    UPDATE contact_notes SET contact_id = $1
-    WHERE contact_notes.workspace_id = $3 AND contact_notes.contact_id = $4)
-SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at FROM moved
+      AND f.id = $4 AND f.last_active_at IS NOT NULL)
+SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at FROM moved
 `
 
 type MoveContactConversationsParams struct {
@@ -2015,6 +2090,9 @@ type MoveContactConversationsRow struct {
 	Number                int64
 	SnoozedByMemberID     *uuid.UUID
 	SnoozeReturnedAt      *time.Time
+	LatestPageUrl         *string
+	LatestPageTitle       *string
+	LatestPageAt          *time.Time
 }
 
 func (q *Queries) MoveContactConversations(ctx context.Context, arg MoveContactConversationsParams) ([]MoveContactConversationsRow, error) {
@@ -2087,6 +2165,9 @@ func (q *Queries) MoveContactConversations(ctx context.Context, arg MoveContactC
 			&i.Number,
 			&i.SnoozedByMemberID,
 			&i.SnoozeReturnedAt,
+			&i.LatestPageUrl,
+			&i.LatestPageTitle,
+			&i.LatestPageAt,
 		); err != nil {
 			return nil, err
 		}
@@ -2131,6 +2212,21 @@ func (q *Queries) MoveContactMessages(ctx context.Context, arg MoveContactMessag
 	return err
 }
 
+const moveContactNotes = `-- name: MoveContactNotes :exec
+UPDATE contact_notes SET contact_id = $1 WHERE workspace_id = $2 AND contact_id = $3
+`
+
+type MoveContactNotesParams struct {
+	ToContact   uuid.UUID
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+}
+
+func (q *Queries) MoveContactNotes(ctx context.Context, arg MoveContactNotesParams) error {
+	_, err := q.db.Exec(ctx, moveContactNotes, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	return err
+}
+
 const openConnection = `-- name: OpenConnection :exec
 INSERT INTO realtime_connections (id, workspace_id, member_id, contact_id, seen_at)
 VALUES ($1, $2, $3, $4, $5)
@@ -2157,30 +2253,43 @@ func (q *Queries) OpenConnection(ctx context.Context, arg OpenConnectionParams) 
 
 const saveChatChannel = `-- name: SaveChatChannel :one
 INSERT INTO chat_channels (workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline,
-                           greeting, launcher_position, launcher_color, platforms, discussions, announce_updates)
+                           greeting, launcher_position, launcher_color, platforms, discussions, announce_updates,
+                           reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing,
+                           greeting_translations)
 VALUES ($1, $2, $3, $4, $5, $6,
-        $7, $8, $9, $10, $11, $12)
+        $7, $8, $9, $10, $11, $12,
+        $13, $14, $15, $16, $17,
+        $18)
 ON CONFLICT (workspace_id, channel_id) DO UPDATE SET
     allowed_origins = excluded.allowed_origins, allow_anonymous = excluded.allow_anonymous,
     ask_email_offline = excluded.ask_email_offline, greeting = excluded.greeting,
     launcher_position = excluded.launcher_position, launcher_color = excluded.launcher_color,
-    platforms = excluded.platforms, discussions = excluded.discussions, announce_updates = excluded.announce_updates
-RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates
+    platforms = excluded.platforms, discussions = excluded.discussions, announce_updates = excluded.announce_updates,
+    reply_preview = excluded.reply_preview, reply_sound = excluded.reply_sound,
+    pre_chat_name = excluded.pre_chat_name, pre_chat_email = excluded.pre_chat_email, pre_chat_timing = excluded.pre_chat_timing,
+    greeting_translations = excluded.greeting_translations
+RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations
 `
 
 type SaveChatChannelParams struct {
-	WorkspaceID      uuid.UUID
-	ChannelID        uuid.UUID
-	PublicKey        string
-	AllowedOrigins   []string
-	AllowAnonymous   bool
-	AskEmailOffline  bool
-	Greeting         string
-	LauncherPosition *string
-	LauncherColor    *string
-	Platforms        []string
-	Discussions      string
-	AnnounceUpdates  bool
+	WorkspaceID          uuid.UUID
+	ChannelID            uuid.UUID
+	PublicKey            string
+	AllowedOrigins       []string
+	AllowAnonymous       bool
+	AskEmailOffline      bool
+	Greeting             string
+	LauncherPosition     *string
+	LauncherColor        *string
+	Platforms            []string
+	Discussions          string
+	AnnounceUpdates      bool
+	ReplyPreview         bool
+	ReplySound           bool
+	PreChatName          string
+	PreChatEmail         string
+	PreChatTiming        string
+	GreetingTranslations []byte
 }
 
 func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams) (ChatChannel, error) {
@@ -2197,6 +2306,12 @@ func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams
 		arg.Platforms,
 		arg.Discussions,
 		arg.AnnounceUpdates,
+		arg.ReplyPreview,
+		arg.ReplySound,
+		arg.PreChatName,
+		arg.PreChatEmail,
+		arg.PreChatTiming,
+		arg.GreetingTranslations,
 	)
 	var i ChatChannel
 	err := row.Scan(
@@ -2212,6 +2327,12 @@ func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams
 		&i.Platforms,
 		&i.Discussions,
 		&i.AnnounceUpdates,
+		&i.ReplyPreview,
+		&i.ReplySound,
+		&i.PreChatName,
+		&i.PreChatEmail,
+		&i.PreChatTiming,
+		&i.GreetingTranslations,
 	)
 	return i, err
 }
@@ -2232,29 +2353,34 @@ func (q *Queries) SeeConnection(ctx context.Context, arg SeeConnectionParams) er
 }
 
 const seeContactSession = `-- name: SeeContactSession :exec
-WITH s AS (
-    UPDATE contact_sessions SET last_seen_at = greatest(contact_sessions.last_seen_at, $1::timestamptz)
-    WHERE contact_sessions.workspace_id = $2 AND contact_sessions.id = $3
+WITH ct AS (
+    SELECT contacts.workspace_id, contacts.id FROM contacts
+    JOIN contact_sessions x ON x.workspace_id = contacts.workspace_id AND x.contact_id = contacts.id
+    WHERE x.workspace_id = $1 AND x.id = $2
+    FOR NO KEY UPDATE OF contacts),
+s AS (
+    UPDATE contact_sessions SET last_seen_at = greatest(contact_sessions.last_seen_at, $3::timestamptz)
+    FROM ct WHERE contact_sessions.workspace_id = ct.workspace_id AND contact_sessions.id = $2 AND contact_sessions.contact_id = ct.id
     RETURNING contact_sessions.workspace_id, contact_sessions.contact_id, contact_sessions.last_seen_at)
 UPDATE contacts SET last_active_at = greatest(coalesce(contacts.last_active_at, s.last_seen_at), s.last_seen_at)
 FROM s WHERE contacts.workspace_id = s.workspace_id AND contacts.id = s.contact_id
 `
 
 type SeeContactSessionParams struct {
-	Now         time.Time
 	WorkspaceID uuid.UUID
 	ID          uuid.UUID
+	Now         time.Time
 }
 
 func (q *Queries) SeeContactSession(ctx context.Context, arg SeeContactSessionParams) error {
-	_, err := q.db.Exec(ctx, seeContactSession, arg.Now, arg.WorkspaceID, arg.ID)
+	_, err := q.db.Exec(ctx, seeContactSession, arg.WorkspaceID, arg.ID, arg.Now)
 	return err
 }
 
 const setChatChannelKey = `-- name: SetChatChannelKey :one
 UPDATE chat_channels SET public_key = $1
 WHERE workspace_id = $2 AND channel_id = $3
-RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates
+RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations
 `
 
 type SetChatChannelKeyParams struct {
@@ -2279,12 +2405,19 @@ func (q *Queries) SetChatChannelKey(ctx context.Context, arg SetChatChannelKeyPa
 		&i.Platforms,
 		&i.Discussions,
 		&i.AnnounceUpdates,
+		&i.ReplyPreview,
+		&i.ReplySound,
+		&i.PreChatName,
+		&i.PreChatEmail,
+		&i.PreChatTiming,
+		&i.GreetingTranslations,
 	)
 	return i, err
 }
 
 const setContactIdentity = `-- name: SetContactIdentity :one
-UPDATE contacts SET name = $1, locale = $2, attributes = $3, updated_at = $4
+UPDATE contacts SET name = $1, typed_name = CASE WHEN name = $1 THEN typed_name END,
+    locale = $2, attributes = $3, updated_at = $4
 WHERE workspace_id = $5 AND id = $6
 RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
 `
@@ -2397,17 +2530,64 @@ func (q *Queries) SetContactTypedEmail(ctx context.Context, arg SetContactTypedE
 	return i, err
 }
 
+const setContactTypedName = `-- name: SetContactTypedName :one
+UPDATE contacts SET name = $1::text, typed_name = $1::text, updated_at = $2
+WHERE workspace_id = $3 AND id = $4 AND (name = '' OR name = typed_name) AND name <> $1::text
+RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
+`
+
+type SetContactTypedNameParams struct {
+	Name        string
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+type SetContactTypedNameRow struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	Name        string
+	Attributes  []byte
+	Blocked     bool
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+	Locale      *string
+	TypedEmail  *string
+}
+
+func (q *Queries) SetContactTypedName(ctx context.Context, arg SetContactTypedNameParams) (SetContactTypedNameRow, error) {
+	row := q.db.QueryRow(ctx, setContactTypedName,
+		arg.Name,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ID,
+	)
+	var i SetContactTypedNameRow
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.Name,
+		&i.Attributes,
+		&i.Blocked,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Locale,
+		&i.TypedEmail,
+	)
+	return i, err
+}
+
 const setConversationClientInfo = `-- name: SetConversationClientInfo :one
 WITH c AS (
     UPDATE conversations SET client_info = $1::jsonb, client_info_at = $2::timestamptz
     WHERE conversations.workspace_id = $3 AND conversations.id = $4
       AND (conversations.client_info_at IS NULL OR conversations.client_info_at <= $2::timestamptz)
-    RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at),
+    RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at),
 ct AS (
     UPDATE contacts SET client_info = c.client_info, client_info_at = c.client_info_at
     FROM c WHERE contacts.workspace_id = c.workspace_id AND contacts.id = c.contact_id
       AND (contacts.client_info_at IS NULL OR contacts.client_info_at <= c.client_info_at))
-SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at FROM c
+SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at FROM c
 `
 
 type SetConversationClientInfoParams struct {
@@ -2473,6 +2653,9 @@ type SetConversationClientInfoRow struct {
 	Number                int64
 	SnoozedByMemberID     *uuid.UUID
 	SnoozeReturnedAt      *time.Time
+	LatestPageUrl         *string
+	LatestPageTitle       *string
+	LatestPageAt          *time.Time
 }
 
 func (q *Queries) SetConversationClientInfo(ctx context.Context, arg SetConversationClientInfoParams) (SetConversationClientInfoRow, error) {
@@ -2539,6 +2722,9 @@ func (q *Queries) SetConversationClientInfo(ctx context.Context, arg SetConversa
 		&i.Number,
 		&i.SnoozedByMemberID,
 		&i.SnoozeReturnedAt,
+		&i.LatestPageUrl,
+		&i.LatestPageTitle,
+		&i.LatestPageAt,
 	)
 	return i, err
 }
@@ -2547,7 +2733,7 @@ const setConversationContactRead = `-- name: SetConversationContactRead :one
 UPDATE conversations SET last_read_by_contact_at = $1
 WHERE workspace_id = $2 AND id = $3
   AND (last_read_by_contact_at IS NULL OR last_read_by_contact_at < $1)
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at
 `
 
 type SetConversationContactReadParams struct {
@@ -2615,6 +2801,9 @@ func (q *Queries) SetConversationContactRead(ctx context.Context, arg SetConvers
 		&i.Number,
 		&i.SnoozedByMemberID,
 		&i.SnoozeReturnedAt,
+		&i.LatestPageUrl,
+		&i.LatestPageTitle,
+		&i.LatestPageAt,
 	)
 	return i, err
 }
@@ -2681,30 +2870,36 @@ func (q *Queries) TakeEmailConfirmation(ctx context.Context, arg TakeEmailConfir
 }
 
 const touchContactSession = `-- name: TouchContactSession :exec
-WITH s AS (
-    UPDATE contact_sessions SET last_seen_at = $1::timestamptz, expires_at = $2::timestamptz
-    WHERE contact_sessions.workspace_id = $3 AND contact_sessions.id = $4
-      AND contact_sessions.last_seen_at < $5::timestamptz
+WITH ct AS (
+    SELECT contacts.workspace_id, contacts.id FROM contacts
+    JOIN contact_sessions x ON x.workspace_id = contacts.workspace_id AND x.contact_id = contacts.id
+    WHERE x.workspace_id = $1 AND x.id = $2 AND x.last_seen_at < $3::timestamptz
+    FOR NO KEY UPDATE OF contacts),
+s AS (
+    UPDATE contact_sessions SET last_seen_at = $4::timestamptz, expires_at = $5::timestamptz
+    FROM ct WHERE contact_sessions.workspace_id = ct.workspace_id AND contact_sessions.id = $2
+      AND contact_sessions.contact_id = ct.id AND contact_sessions.last_seen_at < $3::timestamptz
     RETURNING contact_sessions.workspace_id, contact_sessions.contact_id, contact_sessions.last_seen_at)
 UPDATE contacts SET last_active_at = greatest(coalesce(contacts.last_active_at, s.last_seen_at), s.last_seen_at)
 FROM s WHERE contacts.workspace_id = s.workspace_id AND contacts.id = s.contact_id
 `
 
 type TouchContactSessionParams struct {
-	Now         time.Time
-	ExpiresAt   time.Time
 	WorkspaceID uuid.UUID
 	ID          uuid.UUID
 	StaleBefore time.Time
+	Now         time.Time
+	ExpiresAt   time.Time
 }
 
+// The contact is locked before its session, the order a merge deletes them in.
 func (q *Queries) TouchContactSession(ctx context.Context, arg TouchContactSessionParams) error {
 	_, err := q.db.Exec(ctx, touchContactSession,
-		arg.Now,
-		arg.ExpiresAt,
 		arg.WorkspaceID,
 		arg.ID,
 		arg.StaleBefore,
+		arg.Now,
+		arg.ExpiresAt,
 	)
 	return err
 }

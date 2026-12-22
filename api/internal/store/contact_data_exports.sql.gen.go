@@ -330,7 +330,7 @@ func (q *Queries) GetContactDataExport(ctx context.Context, arg GetContactDataEx
 }
 
 const getExportedContact = `-- name: GetExportedContact :one
-SELECT id, name, attributes, blocked, created_at, updated_at, locale, typed_email, last_active_at, client_info, client_info_at
+SELECT id, name, attributes, blocked, created_at, updated_at, locale, typed_email, typed_name, last_active_at, client_info, client_info_at
 FROM contacts WHERE workspace_id = $1 AND id = $2
 `
 
@@ -348,6 +348,7 @@ type GetExportedContactRow struct {
 	UpdatedAt    time.Time
 	Locale       *string
 	TypedEmail   *string
+	TypedName    *string
 	LastActiveAt *time.Time
 	ClientInfo   []byte
 	ClientInfoAt *time.Time
@@ -365,6 +366,7 @@ func (q *Queries) GetExportedContact(ctx context.Context, arg GetExportedContact
 		&i.UpdatedAt,
 		&i.Locale,
 		&i.TypedEmail,
+		&i.TypedName,
 		&i.LastActiveAt,
 		&i.ClientInfo,
 		&i.ClientInfoAt,
@@ -422,7 +424,7 @@ func (q *Queries) ListContactDataExports(ctx context.Context, arg ListContactDat
 const listExportedConversations = `-- name: ListExportedConversations :many
 SELECT c.id, c.number, c.subject, i.name AS inbox_name, c.kind, c.channel_kind, c.status, c.spam, c.trashed_at, c.created_at,
        c.last_message_at, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.feedback, c.fields, c.page_url, c.page_title,
-       c.client_info, c.client_info_at
+       c.latest_page_url, c.latest_page_title, c.latest_page_at, c.client_info, c.client_info_at
 FROM conversations c
 JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 WHERE c.workspace_id = $1 AND c.contact_id = $2 AND NOT i.personal AND c.draft_of IS NULL
@@ -440,27 +442,30 @@ type ListExportedConversationsParams struct {
 }
 
 type ListExportedConversationsRow struct {
-	ID            uuid.UUID
-	Number        int64
-	Subject       string
-	InboxName     string
-	Kind          string
-	ChannelKind   *string
-	Status        string
-	Spam          bool
-	TrashedAt     *time.Time
-	CreatedAt     time.Time
-	LastMessageAt *time.Time
-	ClosedAt      *time.Time
-	Rating        *string
-	RatingComment *string
-	RatedAt       *time.Time
-	Feedback      []byte
-	Fields        []byte
-	PageUrl       *string
-	PageTitle     *string
-	ClientInfo    []byte
-	ClientInfoAt  *time.Time
+	ID              uuid.UUID
+	Number          int64
+	Subject         string
+	InboxName       string
+	Kind            string
+	ChannelKind     *string
+	Status          string
+	Spam            bool
+	TrashedAt       *time.Time
+	CreatedAt       time.Time
+	LastMessageAt   *time.Time
+	ClosedAt        *time.Time
+	Rating          *string
+	RatingComment   *string
+	RatedAt         *time.Time
+	Feedback        []byte
+	Fields          []byte
+	PageUrl         *string
+	PageTitle       *string
+	LatestPageUrl   *string
+	LatestPageTitle *string
+	LatestPageAt    *time.Time
+	ClientInfo      []byte
+	ClientInfoAt    *time.Time
 }
 
 func (q *Queries) ListExportedConversations(ctx context.Context, arg ListExportedConversationsParams) ([]ListExportedConversationsRow, error) {
@@ -498,6 +503,9 @@ func (q *Queries) ListExportedConversations(ctx context.Context, arg ListExporte
 			&i.Fields,
 			&i.PageUrl,
 			&i.PageTitle,
+			&i.LatestPageUrl,
+			&i.LatestPageTitle,
+			&i.LatestPageAt,
 			&i.ClientInfo,
 			&i.ClientInfoAt,
 		); err != nil {

@@ -17,7 +17,8 @@ SELECT id, workspace_id, name, attributes, blocked, created_at, updated_at, loca
 FROM contacts WHERE workspace_id = $1 AND id = $2 FOR NO KEY UPDATE;
 
 -- name: UpdateContact :one
-UPDATE contacts SET name = @name, attributes = @attributes, blocked = @blocked, updated_at = @now
+UPDATE contacts SET name = @name, typed_name = CASE WHEN name = @name THEN typed_name END,
+    attributes = @attributes, blocked = @blocked, updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email;
 

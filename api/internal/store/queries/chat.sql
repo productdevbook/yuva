@@ -1,13 +1,20 @@
 -- name: SaveChatChannel :one
 INSERT INTO chat_channels (workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline,
-                           greeting, launcher_position, launcher_color, platforms, discussions, announce_updates)
+                           greeting, launcher_position, launcher_color, platforms, discussions, announce_updates,
+                           reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing,
+                           greeting_translations)
 VALUES (@workspace_id, @channel_id, @public_key, @allowed_origins, @allow_anonymous, @ask_email_offline,
-        @greeting, sqlc.narg(launcher_position), sqlc.narg(launcher_color), @platforms, @discussions, @announce_updates)
+        @greeting, sqlc.narg(launcher_position), sqlc.narg(launcher_color), @platforms, @discussions, @announce_updates,
+        @reply_preview, @reply_sound, @pre_chat_name, @pre_chat_email, @pre_chat_timing,
+        @greeting_translations)
 ON CONFLICT (workspace_id, channel_id) DO UPDATE SET
     allowed_origins = excluded.allowed_origins, allow_anonymous = excluded.allow_anonymous,
     ask_email_offline = excluded.ask_email_offline, greeting = excluded.greeting,
     launcher_position = excluded.launcher_position, launcher_color = excluded.launcher_color,
-    platforms = excluded.platforms, discussions = excluded.discussions, announce_updates = excluded.announce_updates
+    platforms = excluded.platforms, discussions = excluded.discussions, announce_updates = excluded.announce_updates,
+    reply_preview = excluded.reply_preview, reply_sound = excluded.reply_sound,
+    pre_chat_name = excluded.pre_chat_name, pre_chat_email = excluded.pre_chat_email, pre_chat_timing = excluded.pre_chat_timing,
+    greeting_translations = excluded.greeting_translations
 RETURNING *;
 
 -- name: GetChatChannel :one
@@ -60,19 +67,30 @@ JOIN contacts ct ON ct.workspace_id = s.workspace_id AND ct.id = s.contact_id
 JOIN workspaces w ON w.id = s.workspace_id
 WHERE s.token_hash = $1 AND s.expires_at > $2 AND w.deleted_at IS NULL;
 
+-- The contact is locked before its session, the order a merge deletes them in.
 -- name: TouchContactSession :exec
-WITH s AS (
+WITH ct AS (
+    SELECT contacts.workspace_id, contacts.id FROM contacts
+    JOIN contact_sessions x ON x.workspace_id = contacts.workspace_id AND x.contact_id = contacts.id
+    WHERE x.workspace_id = @workspace_id AND x.id = @id AND x.last_seen_at < @stale_before::timestamptz
+    FOR NO KEY UPDATE OF contacts),
+s AS (
     UPDATE contact_sessions SET last_seen_at = @now::timestamptz, expires_at = @expires_at::timestamptz
-    WHERE contact_sessions.workspace_id = @workspace_id AND contact_sessions.id = @id
-      AND contact_sessions.last_seen_at < @stale_before::timestamptz
+    FROM ct WHERE contact_sessions.workspace_id = ct.workspace_id AND contact_sessions.id = @id
+      AND contact_sessions.contact_id = ct.id AND contact_sessions.last_seen_at < @stale_before::timestamptz
     RETURNING contact_sessions.workspace_id, contact_sessions.contact_id, contact_sessions.last_seen_at)
 UPDATE contacts SET last_active_at = greatest(coalesce(contacts.last_active_at, s.last_seen_at), s.last_seen_at)
 FROM s WHERE contacts.workspace_id = s.workspace_id AND contacts.id = s.contact_id;
 
 -- name: SeeContactSession :exec
-WITH s AS (
+WITH ct AS (
+    SELECT contacts.workspace_id, contacts.id FROM contacts
+    JOIN contact_sessions x ON x.workspace_id = contacts.workspace_id AND x.contact_id = contacts.id
+    WHERE x.workspace_id = @workspace_id AND x.id = @id
+    FOR NO KEY UPDATE OF contacts),
+s AS (
     UPDATE contact_sessions SET last_seen_at = greatest(contact_sessions.last_seen_at, @now::timestamptz)
-    WHERE contact_sessions.workspace_id = @workspace_id AND contact_sessions.id = @id
+    FROM ct WHERE contact_sessions.workspace_id = ct.workspace_id AND contact_sessions.id = @id AND contact_sessions.contact_id = ct.id
     RETURNING contact_sessions.workspace_id, contact_sessions.contact_id, contact_sessions.last_seen_at)
 UPDATE contacts SET last_active_at = greatest(coalesce(contacts.last_active_at, s.last_seen_at), s.last_seen_at)
 FROM s WHERE contacts.workspace_id = s.workspace_id AND contacts.id = s.contact_id;
@@ -101,11 +119,11 @@ seen AS (
     UPDATE contacts t SET last_active_at = greatest(t.last_active_at, f.last_active_at)
     FROM contacts f
     WHERE t.workspace_id = @workspace_id AND t.id = @to_contact AND f.workspace_id = @workspace_id
-      AND f.id = @from_contact AND f.last_active_at IS NOT NULL),
-notes AS (
-    UPDATE contact_notes SET contact_id = @to_contact
-    WHERE contact_notes.workspace_id = @workspace_id AND contact_notes.contact_id = @from_contact)
+      AND f.id = @from_contact AND f.last_active_at IS NOT NULL)
 SELECT * FROM moved;
+
+-- name: MoveContactNotes :exec
+UPDATE contact_notes SET contact_id = @to_contact WHERE workspace_id = @workspace_id AND contact_id = @from_contact;
 
 -- name: MoveContactMessages :exec
 UPDATE messages SET author_contact_id = @to_contact
@@ -117,7 +135,8 @@ UPDATE contact_emails e SET contact_id = @to_contact::uuid,
 WHERE e.workspace_id = @workspace_id::uuid AND e.contact_id = @from_contact::uuid;
 
 -- name: SetContactIdentity :one
-UPDATE contacts SET name = @name, locale = sqlc.narg(locale), attributes = @attributes, updated_at = @now
+UPDATE contacts SET name = @name, typed_name = CASE WHEN name = @name THEN typed_name END,
+    locale = sqlc.narg(locale), attributes = @attributes, updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email;
 
@@ -125,6 +144,19 @@ RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, l
 UPDATE contacts SET typed_email = sqlc.narg(typed_email), updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email;
+
+-- name: SetContactTypedName :one
+UPDATE contacts SET name = @name::text, typed_name = @name::text, updated_at = @now
+WHERE workspace_id = @workspace_id AND id = @id AND (name = '' OR name = typed_name) AND name <> @name::text
+RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email;
+
+-- A name equal to one the visitor did not give stays protected from their next one.
+-- name: KeepContactTypedName :exec
+UPDATE contacts SET typed_name = CASE WHEN name <> @name::text OR @given::bool THEN @name::text END
+WHERE workspace_id = @workspace_id AND id = @id AND typed_name IS DISTINCT FROM @name::text;
+
+-- name: ContactNameTyped :one
+SELECT coalesce(name <> '' AND name = typed_name, false)::bool FROM contacts WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: CountContactEmails :one
 SELECT count(*) FROM contact_emails WHERE workspace_id = $1 AND contact_id = $2;

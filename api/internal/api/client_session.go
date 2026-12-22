@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"strings"
 	"time"
+	"unicode"
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
@@ -96,6 +97,9 @@ func chatChannelOf(ch store.FindChatChannelByKeyRow) store.ChatChannel {
 		WorkspaceID: ch.WorkspaceID, ChannelID: ch.ChannelID, PublicKey: ch.PublicKey, AllowedOrigins: ch.AllowedOrigins,
 		AllowAnonymous: ch.AllowAnonymous, AskEmailOffline: ch.AskEmailOffline, Greeting: ch.Greeting,
 		LauncherPosition: ch.LauncherPosition, LauncherColor: ch.LauncherColor, Platforms: ch.Platforms, Discussions: ch.Discussions, AnnounceUpdates: ch.AnnounceUpdates,
+		ReplyPreview: ch.ReplyPreview, ReplySound: ch.ReplySound,
+		PreChatName: ch.PreChatName, PreChatEmail: ch.PreChatEmail, PreChatTiming: ch.PreChatTiming,
+		GreetingTranslations: ch.GreetingTranslations,
 	}
 }
 
@@ -318,14 +322,20 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 		return contactRow{}, err
 	}
 	merge := visitorContact != nil && *visitorContact != id
+	var (
+		visitorName  string
+		visitorTyped bool
+	)
 	if merge {
 		if err := lockSpamSenders(ctx, q, ws, *visitorContact, id); err != nil {
 			return contactRow{}, err
 		}
 		if visitorContact.Compare(id) < 0 {
-			if _, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: *visitorContact}); err != nil && !store.IsNotFound(err) {
+			v, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: *visitorContact})
+			if err != nil && !store.IsNotFound(err) {
 				return contactRow{}, err
 			}
+			visitorName = v.Name
 		}
 	}
 	held, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: id})
@@ -334,9 +344,11 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	}
 	cur := store.LockContactRow(held)
 	if merge && visitorContact.Compare(id) > 0 {
-		if _, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: *visitorContact}); err != nil && !store.IsNotFound(err) {
+		v, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: *visitorContact})
+		if err != nil && !store.IsNotFound(err) {
 			return contactRow{}, err
 		}
+		visitorName = v.Name
 	}
 	if verify {
 		if err := q.VerifyContactExternalID(ctx, store.VerifyContactExternalIDParams{WorkspaceID: ws, InboxID: inbox.ID, ExternalID: c.sub}); err != nil {
@@ -349,6 +361,9 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 		}
 	}
 	if merge {
+		if visitorTyped, err = q.ContactNameTyped(ctx, store.ContactNameTypedParams{WorkspaceID: ws, ID: *visitorContact}); err != nil && !store.IsNotFound(err) {
+			return contactRow{}, err
+		}
 		if err := s.mergeContact(ctx, q, events, ws, *visitorContact, id); err != nil {
 			return contactRow{}, err
 		}
@@ -385,6 +400,10 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	if c.name != nil && *c.name != "" && (!fillOnly || name == "") {
 		name = *c.name
 	}
+	typed := name == "" && visitorName != "" && visitorTyped
+	if name == "" {
+		name = visitorName
+	}
 	if c.locale != nil && (!fillOnly || locale == nil) {
 		locale = c.locale
 	}
@@ -415,6 +434,11 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	r, err := q.SetContactIdentity(ctx, store.SetContactIdentityParams{WorkspaceID: ws, ID: id, Name: name, Locale: locale, Attributes: attrs, Now: now})
 	if err != nil {
 		return contactRow{}, err
+	}
+	if typed {
+		if err := q.KeepContactTypedName(ctx, store.KeepContactTypedNameParams{WorkspaceID: ws, ID: id, Name: name, Given: true}); err != nil {
+			return contactRow{}, err
+		}
 	}
 	if c.attrs != nil || created {
 		previous := cur.Attributes
@@ -453,9 +477,56 @@ func externalIDPlaces(ctx context.Context, q *store.Queries, ws, inboxID, contac
 // mergeContact moves an anonymous visitor's conversations, messages and verified addresses to the
 // identified contact and deletes the visitor's contact.
 func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID) error {
-	now := s.now()
-	moved, err := q.MoveContactConversations(ctx, store.MoveContactConversationsParams{WorkspaceID: ws, FromContact: from, ToContact: to, Now: now})
+	if _, err := s.moveContactRows(ctx, q, events, ws, from, to, false); err != nil {
+		return err
+	}
+	if _, err := q.DeleteContact(ctx, store.DeleteContactParams{WorkspaceID: ws, ID: from}); err != nil {
+		return err
+	}
+	events.add(realtime.ContactDeleted, nil, nil, oas.ContactRef{Id: from})
+	return nil
+}
+
+// moveContactRows gives a contact's rows to the one it is merged into; the caller holds both. Rows
+// others were still adding to it are waited for by locking it and moved in a second pass. The
+// first pass comes before that lock, so nobody who holds a row it moves waits for the contact. It
+// locks discussions before conversations, as linking feedback to an idea does.
+func (s *Server) moveContactRows(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID, externalIDs bool) (int, error) {
+	if _, err := q.LockContactDiscussions(ctx, store.LockContactDiscussionsParams{WorkspaceID: ws, ContactID: from}); err != nil {
+		return 0, err
+	}
+	conversations := store.MoveContactConversationsParams{WorkspaceID: ws, FromContact: from, ToContact: to, Now: s.now()}
+	moved, err := q.MoveContactConversations(ctx, conversations)
 	if err != nil {
+		return 0, err
+	}
+	if err := moveContactChildren(ctx, q, events, ws, from, to, externalIDs); err != nil {
+		return 0, err
+	}
+	if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: from}); err != nil && !store.IsNotFound(err) {
+		return 0, err
+	}
+	late, err := q.MoveContactConversations(ctx, conversations)
+	if err != nil {
+		return 0, err
+	}
+	moved = append(moved, late...)
+	if err := moveContactChildren(ctx, q, events, ws, from, to, externalIDs); err != nil {
+		return 0, err
+	}
+	for _, row := range moved {
+		c := store.Conversation(row)
+		body, err := oneConversation(ctx, q, c)
+		if err != nil {
+			return 0, err
+		}
+		events.conversation(realtime.ConversationUpdated, c, body)
+	}
+	return len(moved), nil
+}
+
+func moveContactChildren(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID, externalIDs bool) error {
+	if err := q.MoveContactNotes(ctx, store.MoveContactNotesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
 	if err := q.MoveContactMessages(ctx, store.MoveContactMessagesParams{WorkspaceID: ws, FromContact: &from, ToContact: &to}); err != nil {
@@ -467,13 +538,10 @@ func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eve
 	if err := q.MoveContactPushDevices(ctx, store.MoveContactPushDevicesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
-	for _, row := range moved {
-		c := store.Conversation(row)
-		body, err := oneConversation(ctx, q, c)
-		if err != nil {
+	if externalIDs {
+		if err := q.MoveContactExternalIDs(ctx, store.MoveContactExternalIDsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 			return err
 		}
-		events.conversation(realtime.ConversationUpdated, c, body)
 	}
 	if err := moveDiscussions(ctx, q, ws, from, to); err != nil {
 		return err
@@ -482,6 +550,9 @@ func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eve
 		return err
 	}
 	if err := q.MoveContactSubscriptions(ctx, store.MoveContactSubscriptionsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
+		return err
+	}
+	if err := q.CopyInboxMailOptOuts(ctx, store.CopyInboxMailOptOutsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
 	if err := moveContactAnalytics(ctx, q, ws, from, to); err != nil {
@@ -496,14 +567,7 @@ func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eve
 	if err := q.MoveOutOfOfficeReplies(ctx, store.MoveOutOfOfficeRepliesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
-	if err := q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return err
-	}
-	if _, err := q.DeleteContact(ctx, store.DeleteContactParams{WorkspaceID: ws, ID: from}); err != nil {
-		return err
-	}
-	events.add(realtime.ContactDeleted, nil, nil, oas.ContactRef{Id: from})
-	return nil
+	return q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: ws, FromContact: from, ToContact: to})
 }
 
 func (s *Server) clientContactBody(ctx context.Context, q *store.Queries, c contactRow, identified bool) (oas.ClientContact, error) {
@@ -526,23 +590,27 @@ func (s *Server) clientContactBody(ctx context.Context, q *store.Queries, c cont
 
 func (s *Server) clientInbox(ctx context.Context, q *store.Queries, in store.Inbox, chat store.ChatChannel, limits attachLimits) (oas.ClientInbox, error) {
 	b := inboxBody(in)
-	out := oas.ClientInbox{
-		Id: in.ID, Name: in.Name, Branding: b.Branding, DefaultLocale: in.DefaultLocale, Timezone: in.Timezone,
-		Mode: b.Mode, BusinessHours: b.BusinessHours, OpenNow: inboxOpen(in, s.now()),
-		Chat: oas.ClientChatSettings{
-			Greeting: chat.Greeting, LauncherPosition: oas.Right, LauncherColor: chat.LauncherColor,
-			AskEmailOffline: chat.AskEmailOffline, AllowAnonymous: chat.AllowAnonymous, Discussions: clientDiscussionMode(chat),
-			AnnounceUpdates: &chat.AnnounceUpdates,
-		},
-		AskForRating: in.AskForRating,
-	}
+	web := len(chat.AllowedOrigins) > 0
 	var accept string
 	if r := requestFrom(ctx); r != nil {
 		accept = r.Header.Get("Accept-Language")
 	}
+	out := oas.ClientInbox{
+		Id: in.ID, Name: in.Name, Branding: clientBranding(b.Branding, accept), DefaultLocale: in.DefaultLocale, Timezone: in.Timezone,
+		Mode: b.Mode, BusinessHours: b.BusinessHours, OpenNow: inboxOpen(in, s.now()),
+		Chat: oas.ClientChatSettings{
+			Greeting: greetingIn(accept, chat.Greeting, languageTexts(chat.GreetingTranslations)), LauncherPosition: oas.Right, LauncherColor: chat.LauncherColor,
+			AskEmailOffline: chat.AskEmailOffline, AllowAnonymous: chat.AllowAnonymous, Discussions: clientDiscussionMode(chat),
+			AnnounceUpdates: &chat.AnnounceUpdates, ReplyPreview: boolPtr(web && chat.ReplyPreview), ReplySound: boolPtr(web && chat.ReplySound),
+		},
+		AskForRating: in.AskForRating,
+	}
+	if web && (chat.PreChatName != string(oas.PreChatOff) || chat.PreChatEmail != string(oas.PreChatOff)) {
+		out.Chat.PreChat = new(preChatBody(chat))
+	}
 	out.FeedbackCategories, out.FeedbackCategoryItems = clientCategories(inboxCategories(in), accept, in.DefaultLocale)
-	if out.Chat.Greeting == "" && b.Branding.Greeting != nil {
-		out.Chat.Greeting = *b.Branding.Greeting
+	if out.Chat.Greeting == "" && out.Branding.Greeting != nil {
+		out.Chat.Greeting = *out.Branding.Greeting
 	}
 	if out.Chat.LauncherColor == nil {
 		out.Chat.LauncherColor = b.Branding.Color
@@ -608,10 +676,20 @@ func (s *Server) DeleteClientSession(ctx context.Context, _ oas.DeleteClientSess
 	return oas.DeleteClientSession204Response{}, nil
 }
 
+var (
+	errNameNotAsked  = problem(http.StatusForbidden, "forbidden", "this channel does not ask for a name")
+	errEmailNotAsked = problem(http.StatusForbidden, "forbidden", "this channel does not ask for an e-mail address")
+	errNamedByToken  = problem(http.StatusForbidden, "forbidden", "a signed-in contact is named by the identity token")
+)
+
+func asksEmail(chat store.ChatChannel) bool {
+	return chat.AskEmailOffline || chat.PreChatEmail != string(oas.PreChatOff)
+}
+
 func (s *Server) SetClientContactEmail(ctx context.Context, req oas.SetClientContactEmailRequestObject) (oas.SetClientContactEmailResponseObject, error) {
 	cp := contactFrom(ctx)
-	if !cp.chat.AskEmailOffline {
-		return nil, problem(http.StatusForbidden, "forbidden", "this channel does not ask for an e-mail address")
+	if !asksEmail(cp.chat) {
+		return nil, errEmailNotAsked
 	}
 	if err := s.rateLimit(ctx, s.writeChecks(ctx, cp)...); err != nil {
 		return nil, err
@@ -620,22 +698,96 @@ func (s *Server) SetClientContactEmail(ctx context.Context, req oas.SetClientCon
 	if err != nil {
 		return nil, err
 	}
+	out, err := s.saveTypedDetails(ctx, cp, nil, &addr)
+	if err != nil {
+		return nil, err
+	}
+	return oas.SetClientContactEmail200JSONResponse(out), nil
+}
+
+func (s *Server) UpdateClientContact(ctx context.Context, req oas.UpdateClientContactRequestObject) (oas.UpdateClientContactResponseObject, error) {
+	cp := contactFrom(ctx)
+	b := req.Body
+	if b.Name != nil {
+		if cp.chat.PreChatName == string(oas.PreChatOff) {
+			return nil, errNameNotAsked
+		}
+		if cp.identified {
+			return nil, errNamedByToken
+		}
+	}
+	if b.Email != nil && !asksEmail(cp.chat) {
+		return nil, errEmailNotAsked
+	}
+	if err := s.rateLimit(ctx, s.writeChecks(ctx, cp)...); err != nil {
+		return nil, err
+	}
+	if b.Name == nil && b.Email == nil {
+		return nil, errValidation("give name or email")
+	}
+	var name, addr *string
+	if b.Name != nil {
+		n, err := trimmed(strings.Join(strings.FieldsFunc(*b.Name, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) }), " "), 1, 200, "name")
+		if err != nil {
+			return nil, err
+		}
+		name = &n
+	}
+	if b.Email != nil {
+		a, err := normalizeEmail(oas.Email(*b.Email))
+		if err != nil {
+			return nil, err
+		}
+		addr = &a
+	}
+	out, err := s.saveTypedDetails(ctx, cp, name, addr)
+	if err != nil {
+		return nil, err
+	}
+	return oas.UpdateClientContact200JSONResponse(out), nil
+}
+
+// saveTypedDetails stores what a visitor typed about themselves: the name only over an empty one or
+// their own earlier one, the address as an unconfirmed one that gets a confirmation link.
+func (s *Server) saveTypedDetails(ctx context.Context, cp contactPrincipal, name, addr *string) (oas.ClientContact, error) {
 	var (
 		out     oas.ClientContact
 		confirm *typedConfirmation
 	)
-	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		r, err := q.SetContactTypedEmail(ctx, store.SetContactTypedEmailParams{WorkspaceID: cp.workspaceID, ID: cp.contactID, TypedEmail: &addr, Now: s.now()})
+	err := s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		locked, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID})
 		if err != nil {
 			return err
 		}
-		if confirm, err = s.confirmTypedEmail(ctx, q, cp, addr); err != nil {
+		c, changed := contactRow(locked), false
+		if name != nil {
+			r, err := q.SetContactTypedName(ctx, store.SetContactTypedNameParams{WorkspaceID: cp.workspaceID, ID: cp.contactID, Name: *name, Now: s.now()})
+			if err != nil && !store.IsNotFound(err) {
+				return err
+			}
+			if err == nil {
+				if err := q.RefreshContactSearch(ctx, store.RefreshContactSearchParams{WorkspaceID: cp.workspaceID, ID: cp.contactID}); err != nil {
+					return err
+				}
+				c, changed = contactRow(r), true
+			} else if err := q.KeepContactTypedName(ctx, store.KeepContactTypedNameParams{WorkspaceID: cp.workspaceID, ID: cp.contactID, Name: *name}); err != nil {
+				return err
+			}
+		}
+		if addr != nil {
+			r, err := q.SetContactTypedEmail(ctx, store.SetContactTypedEmailParams{WorkspaceID: cp.workspaceID, ID: cp.contactID, TypedEmail: addr, Now: s.now()})
+			if err != nil {
+				return err
+			}
+			if confirm, err = s.confirmTypedEmail(ctx, q, cp, *addr); err != nil {
+				return err
+			}
+			c, changed = contactRow(r), true
+		}
+		if out, err = s.clientContactBody(ctx, q, c, cp.identified); err != nil || !changed {
 			return err
 		}
-		if out, err = s.clientContactBody(ctx, q, contactRow(r), cp.identified); err != nil {
-			return err
-		}
-		body, err := s.contactBody(ctx, q, cp.workspaceID, allInboxScope, contactRow(r))
+		body, err := s.contactBody(ctx, q, cp.workspaceID, allInboxScope, c)
 		if err != nil {
 			return err
 		}
@@ -643,22 +795,17 @@ func (s *Server) SetClientContactEmail(ctx context.Context, req oas.SetClientCon
 		return nil
 	})
 	if err != nil {
-		return nil, err
+		return out, err
 	}
 	held, err := s.sendTypedConfirmation(ctx, confirm)
+	if err != nil || !held {
+		return out, err
+	}
+	c, err := s.st.GetContact(ctx, store.GetContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID})
 	if err != nil {
-		return nil, err
+		return out, err
 	}
-	if held {
-		c, err := s.st.GetContact(ctx, store.GetContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID})
-		if err != nil {
-			return nil, err
-		}
-		if out, err = s.clientContactBody(ctx, s.st.Queries, c, cp.identified); err != nil {
-			return nil, err
-		}
-	}
-	return oas.SetClientContactEmail200JSONResponse(out), nil
+	return s.clientContactBody(ctx, s.st.Queries, c, cp.identified)
 }
 
 func (s *Server) confirmTypedEmail(ctx context.Context, q *store.Queries, cp contactPrincipal, addr string) (*typedConfirmation, error) {

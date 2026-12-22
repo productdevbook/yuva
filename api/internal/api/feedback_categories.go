@@ -89,13 +89,8 @@ func categoryName(c oas.InboxFeedbackCategory, accept, def string) string {
 // inLanguage picks the text for a reader from texts by lowercase language tag: their own language
 // (zh-Hans-CN, then zh-Hans, then zh), the default one, English, else the first. It reports false only when there are no texts.
 func inLanguage(texts map[string]string, accept, def string) (string, bool) {
-	for _, tag := range acceptedLanguages(accept) {
-		for tag != "" {
-			if n, ok := texts[tag]; ok {
-				return n, true
-			}
-			tag = tag[:max(strings.LastIndexByte(tag, '-'), 0)]
-		}
+	if n, ok := inOwnLanguage(texts, accept); ok {
+		return n, true
 	}
 	for _, tag := range []string{def, "en"} {
 		if n, ok := texts[tag]; ok {
@@ -109,6 +104,18 @@ func inLanguage(texts map[string]string, accept, def string) (string, bool) {
 	slices.Sort(keys)
 	if len(keys) > 0 {
 		return texts[keys[0]], true
+	}
+	return "", false
+}
+
+func inOwnLanguage(texts map[string]string, accept string) (string, bool) {
+	for _, tag := range acceptedLanguages(accept) {
+		for tag != "" {
+			if n, ok := texts[tag]; ok {
+				return n, true
+			}
+			tag = tag[:max(strings.LastIndexByte(tag, '-'), 0)]
+		}
 	}
 	return "", false
 }

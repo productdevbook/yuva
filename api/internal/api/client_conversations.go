@@ -7,6 +7,7 @@ import (
 	"mime"
 	"strings"
 	"time"
+	"unicode/utf8"
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
@@ -16,7 +17,7 @@ import (
 )
 
 var (
-	clientMessageFields      = []string{"body", "client_id", "client_info"}
+	clientMessageFields      = []string{"body", "client_id", "page_url", "page_title", "client_info"}
 	clientConversationFields = []string{"subject", "body", "client_id", "page_url", "page_title", "help_article_id", "client_info"}
 )
 
@@ -432,7 +433,7 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 	if err := s.useClientInfo(ctx, &cp, info); err != nil {
 		return nil, err
 	}
-	page, title := startPage(cp, rawPage, rawTitle)
+	page, title := visitorPage(cp, rawPage, rawTitle)
 	if in.clientID != nil {
 		prev, err := s.st.FindContactMessageByClientID(ctx, store.FindContactMessageByClientIDParams{
 			WorkspaceID: cp.workspaceID, InboxID: cp.inboxID, ContactID: cp.contactID, ClientID: *in.clientID,
@@ -470,10 +471,11 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 		if in.subject != nil {
 			subject = *in.subject
 		}
-		channelID := cp.channelID
+		channelID, now := cp.channelID, s.now()
 		c, err := q.CreateConversation(ctx, store.CreateConversationParams{
 			ID: newID(), WorkspaceID: cp.workspaceID, InboxID: cp.inboxID, ContactID: cp.contactID, ChannelID: &channelID,
-			Subject: subject, Priority: string(oas.Normal), PageUrl: page, PageTitle: title, HelpArticleID: article, Now: s.now(),
+			Subject: subject, Priority: string(oas.Normal), PageUrl: page, PageTitle: title,
+			LatestPageUrl: page, LatestPageTitle: title, LatestPageAt: pageSeenAt(page, now), HelpArticleID: article, Now: now,
 		})
 		if err != nil {
 			return err
@@ -504,10 +506,10 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 	return oas.CreateClientConversation201JSONResponse(out), nil
 }
 
-// startPage is the page a conversation starts on, without query and fragment, kept only for a chat
-// channel that allows the page's origin; anything else is dropped, so the page never refuses a
-// conversation.
-func startPage(cp contactPrincipal, rawPage, rawTitle *string) (*string, *string) {
+// visitorPage is the page a conversation starts on or a message is sent from, without query and
+// fragment, kept only for a chat channel that allows the page's origin; anything else is dropped, so
+// the page never refuses a conversation or message.
+func visitorPage(cp contactPrincipal, rawPage, rawTitle *string) (*string, *string) {
 	if rawPage == nil || strings.TrimSpace(*rawPage) == "" {
 		return nil, nil
 	}
@@ -516,10 +518,35 @@ func startPage(cp contactPrincipal, rawPage, rawTitle *string) (*string, *string
 		return nil, nil
 	}
 	title, err := pageTitle(rawTitle)
-	if err != nil {
+	if err != nil || (title != nil && (strings.ContainsRune(*title, 0) || !utf8.ValidString(*title))) {
 		return &page, nil
 	}
 	return &page, title
+}
+
+func pageSeenAt(page *string, now time.Time) *time.Time {
+	if page == nil {
+		return nil
+	}
+	return &now
+}
+
+// setLatestPage keeps the page of the contact's message on its conversation. One that existed before
+// hears conversation.updated when the URL changed.
+func (s *Server) setLatestPage(ctx context.Context, q *store.Queries, events *eventBatch, c store.Conversation, page, title *string, isNew bool) (store.Conversation, error) {
+	if page == nil {
+		return c, nil
+	}
+	updated, err := q.SetConversationLatestPage(ctx, store.SetConversationLatestPageParams{WorkspaceID: c.WorkspaceID, ID: c.ID, Url: *page, Title: title, Now: s.now()})
+	if err != nil || isNew || sameString(c.LatestPageUrl, updated.LatestPageUrl) {
+		return updated, err
+	}
+	body, err := oneConversation(ctx, q, updated)
+	if err != nil {
+		return updated, err
+	}
+	events.conversation(realtime.ConversationUpdated, updated, body)
+	return updated, nil
 }
 
 func (s *Server) clientConversationCreated(ctx context.Context, cp contactPrincipal, convID, msgID uuid.UUID) (oas.ClientConversationCreated, error) {
@@ -553,11 +580,13 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 		return nil, err
 	}
 	var in *messageInput
+	var rawPage, rawTitle *string
 	var info []byte
 	switch {
 	case req.JSONBody != nil:
 		b := req.JSONBody
 		in = &messageInput{clientID: b.ClientId}
+		rawPage, rawTitle = b.PageUrl, b.PageTitle
 		if b.Body != nil {
 			in.body = *b.Body
 		}
@@ -569,6 +598,12 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 		var err error
 		if in, err = s.readMultipart(req.MultipartBody, cp.workspaceID, clientMessageFields, cp.attach); err != nil {
 			return nil, err
+		}
+		if v, ok := in.extra["page_url"]; ok {
+			rawPage = &v
+		}
+		if v, ok := in.extra["page_title"]; ok {
+			rawTitle = &v
 		}
 		if v, ok := in.extra["client_info"]; ok {
 			if info, err = parseClientInfoField(v); err != nil {
@@ -586,6 +621,7 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 	if err := s.useClientInfo(ctx, &cp, info); err != nil {
 		return nil, err
 	}
+	page, title := visitorPage(cp, rawPage, rawTitle)
 	stored, err := s.putUploads(ctx, in)
 	if err != nil {
 		return nil, err
@@ -596,6 +632,9 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 		created = true
 	)
 	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: cp.workspaceID, ContactID: cp.contactID}); err != nil {
+			return err
+		}
 		c, err := clientConversationFollowing(ctx, q, cp, req.ConversationId, true)
 		if err != nil {
 			return err
@@ -622,6 +661,9 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 			}
 		}
 		mark := len(events.items)
+		if c, err = s.setLatestPage(ctx, q, events, c, page, title, isNew); err != nil {
+			return err
+		}
 		if c, err = s.writeClientInfo(ctx, q, events, cp, c, isNew); err != nil {
 			return err
 		}
@@ -654,7 +696,7 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 
 // replaceTrashedConversation is where a message to a conversation in the trash goes: the
 // conversation that already holds a message with its client_id, the trashed one included, so a
-// retry answers the original; else a new conversation with the trashed one's kind, subject, page
+// retry answers the original; else a new conversation with the trashed one's kind, subject, pages
 // and feedback context, whose conversation.created the caller queues once the message exists.
 func (s *Server) replaceTrashedConversation(ctx context.Context, q *store.Queries, cp contactPrincipal, trashed store.Conversation, in *messageInput) (store.Conversation, bool, error) {
 	if in.clientID != nil {
@@ -686,7 +728,8 @@ func (s *Server) replaceTrashedConversation(ctx context.Context, q *store.Querie
 	c, err := q.CreateConversation(ctx, store.CreateConversationParams{
 		ID: newID(), WorkspaceID: cp.workspaceID, InboxID: cp.inboxID, ContactID: cp.contactID, ChannelID: &channelID,
 		Subject: trashed.Subject, Priority: string(oas.Normal), Kind: &trashed.Kind, Feedback: feedback,
-		PageUrl: trashed.PageUrl, PageTitle: trashed.PageTitle, HelpArticleID: trashed.HelpArticleID, Now: s.now(),
+		PageUrl: trashed.PageUrl, PageTitle: trashed.PageTitle,
+		LatestPageUrl: trashed.LatestPageUrl, LatestPageTitle: trashed.LatestPageTitle, LatestPageAt: trashed.LatestPageAt, HelpArticleID: trashed.HelpArticleID, Now: s.now(),
 	})
 	return c, err == nil, err
 }

@@ -145,7 +145,7 @@ Replies are e-mailed to a typed address only after the visitor confirms it: anyo
 nothing but the confirmation link goes to it before. Confirmation links are limited: 3 a day per address from
 one network, 10 a day per address on the server, 6 a day per visitor, 30 a day per network and workspace, and
 2,000 a day per workspace. When a limit holds a link back, none goes out and the visitor's
-`email_confirmation` has the state `limited` ([details](headless.md#the-visitors-e-mail-address)). An `email`
+`email_confirmation` has the state `limited` ([details](headless.md#the-visitors-name-and-e-mail-address)). An `email`
 in an identity token that your backend has not marked `email_verified` gets one confirmation link in the same
 way, while `email_verified: true` makes it the visitor's address at once.
 
@@ -263,8 +263,12 @@ for that one on the element.
 | Anonymous visitors (`allow_anonymous`) | Visitors without an identity token may chat. |
 | Ask for e-mail (`ask_email_offline`) | Ask for an address when nobody is available. Unread replies are mailed after `YUVA_CHAT_EMAIL_DELAY` (default 5 minutes). Needs an e-mail channel in the inbox. |
 | Greeting (`greeting`) | Shown before the first message. |
+| Greeting by language (`greeting_translations`) | Up to 50 texts by language tag, such as `{"tr": "Merhaba", "pt-BR": "Olá"}`; every other language sees `greeting`, which is then required. The browser's languages decide, in their order: add a text in the default greeting's language too, or a visitor who also lists `tr` gets that one. Set over the API or [MCP](mcp.md). |
 | Launcher (`launcher`) | `position` and `color` (`#rrggbb`). |
 | Announce updates (`announce_updates`) | Off by default. The launcher shows the number of unread [What's new](whats-new.md#4-in-the-widget) entries while no messages are unread. |
+| Reply preview (`reply_preview`) | On by default. Allows a preview of a new reply above the closed launcher. The widget reads the setting, but does not show previews yet. |
+| Reply sound (`reply_sound`) | Off by default. Allows a short sound for a new reply. The widget reads the setting but does not play one yet. |
+| Pre-chat form (`pre_chat`) | Off by default. `name` and `email` are each `off`, `optional` or `required`; `timing` is `before_first_message` or `after_first_message`. Asks anonymous visitors only. The server never refuses a message without these details. The widget reads the setting but does not show the form yet. |
 
 Over the API: `POST /v1/inboxes/{inboxId}/channels` with `kind: "chat"` and a `chat` object, as an
 owner or admin.

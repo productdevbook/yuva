@@ -194,7 +194,7 @@ func validSlug(s string, field string) error {
 	return nil
 }
 
-func validBranding(b oas.InboxBranding) error {
+func validBranding(b *oas.InboxBranding) error {
 	if b.Color != nil && !colorPattern.MatchString(*b.Color) {
 		return errValidation("branding.color must be #rrggbb")
 	}
@@ -206,6 +206,16 @@ func validBranding(b oas.InboxBranding) error {
 	}
 	if b.Greeting != nil && len([]rune(*b.Greeting)) > 500 {
 		return errValidation("branding.greeting must be at most 500 characters")
+	}
+	if b.GreetingTranslations != nil {
+		texts, err := greetingTranslations("branding", deref(b.Greeting), *b.GreetingTranslations)
+		if err != nil {
+			return err
+		}
+		b.GreetingTranslations = nil
+		if len(texts) > 0 {
+			b.GreetingTranslations = new(oas.GreetingTranslations(texts))
+		}
 	}
 	return nil
 }
@@ -282,7 +292,7 @@ func (f *inboxFields) validate() error {
 	if f.replyMinutes != nil && (*f.replyMinutes < 1 || *f.replyMinutes > 43200) {
 		return errValidation("expected_reply_minutes must be 1 to 43200")
 	}
-	if err := validBranding(f.branding); err != nil {
+	if err := validBranding(&f.branding); err != nil {
 		return err
 	}
 	if err := f.assignment.validate(); err != nil {
@@ -594,7 +604,11 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			f.mode = string(*b.Mode)
 		}
 		if b.Branding != nil {
+			stored := f.branding.GreetingTranslations
 			f.branding = *b.Branding
+			if f.branding.GreetingTranslations == nil {
+				f.branding.GreetingTranslations = stored
+			}
 		}
 		if b.BusinessHours != nil {
 			f.hours = *b.BusinessHours

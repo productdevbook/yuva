@@ -109,6 +109,18 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 	}
 	var out oas.Message
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if b.To != nil {
+			m, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: p.workspaceID, ID: req.MessageId})
+			if store.IsNotFound(err) {
+				return errMessageGone
+			}
+			if err != nil {
+				return err
+			}
+			if err := shareLockConversationContact(ctx, q, p.workspaceID, m.ConversationID); err != nil {
+				return err
+			}
+		}
 		c, err := lockDraft(ctx, q, p, req.MessageId)
 		if err != nil {
 			return err

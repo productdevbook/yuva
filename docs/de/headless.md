@@ -92,9 +92,41 @@ Eine Verbindung spielt höchstens 1.000 Ereignisse erneut ab und nichts von vor 
 Liegen zwischen `last_event_id` und jetzt mehr, sendet sie `resync_required`: Laden Sie über HTTP neu, wie bei
 einer abgelaufenen Position.
 
-### E-Mail-Adresse des Besuchers
+### Sprache des Besuchers
 
-Eine Adresse, die ein Besucher eingibt (`PUT /client/v1/contact/email`, das Feedback-Formular oder ein
+Senden Sie die Sprache des Besuchers als `Accept-Language` mit den Anfragen an `/client/v1`. `inbox.chat.greeting`
+und `inbox.branding.greeting` enthalten dann die Begrüßung in dieser Sprache (`de-AT` nimmt auch einen Text für
+`de`), sonst die Standardbegrüßung. Ein Browser kann bei einem WebSocket keine Header setzen; geben Sie
+`GET /client/v1/realtime` deshalb denselben Tag als `?locale=` mit: Die `inbox.updated`-Ereignisse verwenden ihn.
+Ein Wert, der kein Sprach-Tag ist, ergibt `400`.
+
+Die Texte setzen Sie mit `greeting_translations` neben `greeting`, in `chat` eines Chat-Kanals oder in `branding`
+eines Posteingangs: ein Objekt von Sprach-Tag zu Text, höchstens 50 mit je bis zu 500 Zeichen. Die Begrüßung des
+Kanals geht der des Posteingangs vor. Ein Update ohne das Feld behält die Texte, `{}` löscht sie; `greeting` darf
+nicht leer sein, solange es Texte gibt.
+
+### Name und E-Mail-Adresse des Besuchers
+
+Fragt ein Chat-Kanal danach, steht das in `inbox.chat.pre_chat` der Sitzungs- und Kanalantworten: `name` und
+`email` sind jeweils `off`, `optional` oder `required`, `timing` ist `before_first_message` oder
+`after_first_message`. Sind beide `off`, fehlt das Feld. Ihr Client fragt danach und setzt `required` durch; der
+Server lehnt eine Nachricht ohne die Angaben nie ab. Senden Sie eine oder beide mit `PUT /client/v1/contact`:
+
+```bash
+curl -X PUT https://support.example.com/client/v1/contact \
+  -H "Authorization: Bearer $SESSION_TOKEN" -H "Origin: https://www.example.com" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
+```
+
+- Die Antwort ist der Kontakt. Der Name gilt nur, solange der Kontakt keinen hat oder noch den, den der Besucher
+  zuvor eingegeben hat: Ein von Ihrem Team vergebener Name bleibt und steht in der Antwort.
+- `403 forbidden`: Der Kanal fragt nicht nach diesem Feld, oder ein angemeldeter Kontakt hat einen Namen gesendet
+  (ihn benennt das [Identity-Token](identity.md)). Nichts wird gespeichert; blenden Sie das Formular aus und machen
+  Sie weiter.
+- `email` ist auch bei aktivem `ask_email_offline` erlaubt und wird wie jede eingegebene Adresse behandelt:
+
+Eine Adresse, die ein Besucher eingibt (`PUT /client/v1/contact` oder `PUT /client/v1/contact/email`, das Feedback-Formular oder ein
 unbestätigtes `email` in einem [Identity-Token](identity.md)), wird getrennt gehalten. Nur ein
 Bestätigungslink geht an sie, und Antworten werden erst nach der Bestätigung per E-Mail gesendet.
 `email_confirmation` am Kontakt zeigt den Stand:
@@ -143,6 +175,23 @@ seine Konversationen) sowie in den Ereignissen und Webhooks, die sie tragen; `ge
 `get_contact` über MCP liefern ihn in `customer_content`. `/client/v1` liefert ihn nie. Der Server speichert,
 was er bekommt: Um nichts zu senden, übergeben Sie `clientInfo: false` an `createYuvaClient()`, setzen
 `client-info="off"` am Widget oder `sendsClientInfo: false` in der Swift- und Kotlin-Konfiguration.
+
+### Die Seite, auf der der Besucher ist
+
+`POST /client/v1/conversations` und `POST /client/v1/conversations/{id}/messages` (JSON oder Multipart) nehmen
+`page_url` und `page_title`:
+
+```json
+{"body": "Ist die MwSt. enthalten?", "page_url": "https://www.example.com/pricing?plan=pro", "page_title": "Preise"}
+```
+
+Der Server speichert die Adresse ohne Query und Fragment, und nur bei einem `chat`-Kanal, der ihren Origin erlaubt.
+Alles andere wird verworfen, auch ein Titel über 300 Zeichen: Die Seite führt nie zur Ablehnung einer Nachricht.
+Mitglieder lesen die Seite der neuesten Nachricht des Besuchers, die eine trug, als `latest_page` (`url`, `title`,
+`seen_at`) an der Konversation, neben `page`, wo sie begann. Nur die letzte Seite wird gespeichert, kein Verlauf, und
+sie wird mit der Konversation gelöscht; beim Zusammenführen bleibt die neuere. `conversation.updated` wird gesendet,
+wenn sich die Adresse ändert, nicht bei einer weiteren Nachricht von derselben Seite. `/client/v1` liefert sie nie. Das
+Widget und `createYuvaClient()` senden die Seite beim Start einer Konversation, noch nicht mit späteren Nachrichten.
 
 Außerhalb eines Browsers verwenden Sie den Schlüssel eines `app`-Kanals; `chat`-Kanäle akzeptieren
 nur ihre erlaubten Origins. React-Hooks liegen in `useyuva/react`; alle Optionen stehen in der

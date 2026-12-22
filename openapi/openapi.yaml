@@ -22261,7 +22261,8 @@ paths:
         when the channel is a chat channel and the page's origin is one of its allowed origins;
         otherwise `page_url` and `page_title` are dropped and the conversation starts without a
         page. The page never refuses a conversation. It is shown as `page` on the conversation and
-        counted per page, and never joined to a visitor of Analytics.
+        counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+        first `latest_page`, which later messages move.
       tags: [client]
       security:
         - contactSession: []
@@ -22360,13 +22361,21 @@ paths:
         Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
         repeated `client_id` in the same conversation returns the stored message with `200`.
         Into a conversation a member moved to the trash, the message starts a new conversation
-        with the same kind, subject and page: the answer's `conversation_id` names it, and
+        with the same kind, subject and page (and this message's page, when kept, as its
+        `latest_page`): the answer's `conversation_id` names it, and
         `conversation.created` announces it. A `client_id` already used in the trashed
         conversation answers that message with `200` and starts nothing. A message to a
         conversation merged into another lands in that one; the answer's `conversation_id` names
         it.
         Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
         per IP address and per channel.
+
+        `page_url` is the page the visitor is on, kept by the same rule as for starting a
+        conversation: without query and fragment, only on a chat channel that allows its origin,
+        otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+        kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+        changes, not when the visitor writes again from the same page. A repeated `client_id`
+        changes nothing.
       tags: [client]
       security:
         - contactSession: []
@@ -22577,6 +22586,48 @@ paths:
           $ref: "#/components/responses/Problem"
         "429":
           $ref: "#/components/responses/Problem"
+  /client/v1/contact:
+    put:
+      operationId: updateClientContact
+      summary: Leave a name and an e-mail address
+      description: |
+        Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+        least one.
+
+        `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+        identity token: the token names that contact. Line breaks and control characters become
+        spaces. It becomes the contact's name only while the contact has none or still has the one the
+        visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+
+        `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+        kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+
+        A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+        by the client only: a message without these details is never refused.
+      tags: [client]
+      security:
+        - contactSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientContactUpdate"
+      responses:
+        "200":
+          description: The contact.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientContact"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /client/v1/contact/email:
     put:
       operationId: setClientContactEmail
@@ -22596,7 +22647,8 @@ paths:
         `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
         address that bounced before is stored but not mailed and shows `undeliverable`: ask for
         another one.
-        Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+        Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+        is not `off`), else `403 forbidden`.
       tags: [client]
       security:
         - contactSession: []
@@ -23045,6 +23097,18 @@ paths:
             type: integer
             format: int64
             minimum: 0
+        - name: locale
+          in: query
+          description: |
+            The language of the texts in the frames (the greeting, category names, the update prompt).
+            A browser cannot set `Accept-Language` on a WebSocket, so this takes its place; the
+            handshake's header is used when absent. Any tag a browser reports is taken, extensions and
+            capitals included; the texts are found by it and then by its parents.
+          schema:
+            type: string
+            pattern: "^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*$"
+            maxLength: 35
+            examples: [en, en-US-u-hc-h12]
       responses:
         "101":
           description: |
@@ -24032,8 +24096,8 @@ webhooks:
       operationId: webhookConversationUpdated
       summary: A conversation changed
       description: |
-        Status, assignee, priority, labels, subject or spam flag changed, or it moved to
-        another contact.
+        Status, assignee, priority, labels, subject or spam flag changed, it moved to another
+        contact, or the visitor wrote from another page (`latest_page`).
       tags: [webhooks]
       security: []
       parameters:
@@ -27774,6 +27838,40 @@ components:
         greeting:
           type: string
           maxLength: 500
+        greeting_translations:
+          $ref: "#/components/schemas/GreetingTranslations"
+    ClientInboxBranding:
+      type: object
+      properties:
+        color:
+          type: string
+          pattern: "^#[0-9a-fA-F]{6}$"
+          examples: ["#2563eb"]
+        logo_url:
+          type: string
+          format: uri
+          maxLength: 2000
+        greeting:
+          type: string
+          maxLength: 500
+          description: |
+            In the request's language (`Accept-Language`: each tag, then its parents) when the inbox has
+            a text for it, else the inbox's default greeting.
+    GreetingTranslations:
+      type: object
+      description: |
+        The greeting by language tag; a visitor with no text for their language or a parent of it gets
+        `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+        lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+        `InboxBranding` when there are none.
+      maxProperties: 50
+      propertyNames:
+        $ref: "#/components/schemas/LanguageTag"
+      additionalProperties:
+        type: string
+        minLength: 1
+        maxLength: 500
+      examples: [{tr: Merhaba, pt-br: Olá}]
     Inbox:
       type: object
       required: [id, name, slug, description, languages, purpose, product_inbox_id, owner_member_id, branding, default_locale, timezone, mode, business_hours, feedback_categories, assignment_mode, ask_for_rating, sender, signature, created_at, updated_at]
@@ -30250,6 +30348,15 @@ components:
         page:
           $ref: "#/components/schemas/SourcePage"
           description: The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
+        latest_page:
+          $ref: "#/components/schemas/ConversationLatestPage"
+          readOnly: true
+          description: |
+            Read-only. The page the visitor was on when they sent their latest message that carried
+            a kept `page_url`, the first message included. Only the last one is kept, no history; a
+            merge keeps the newest. Absent when none did, and on older conversations until the
+            visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
+            returns it.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           readOnly: true
@@ -37657,10 +37764,31 @@ components:
         color:
           type: string
           pattern: "^#[0-9a-fA-F]{6}$"
+    ChatPreChatField:
+      type: string
+      enum: [off, optional, required]
+      x-enum-varnames: [PreChatOff, PreChatOptional, PreChatRequired]
+    ChatPreChatTiming:
+      type: string
+      enum: [before_first_message, after_first_message]
+      x-enum-varnames: [PreChatBeforeFirstMessage, PreChatAfterFirstMessage]
+    ChatPreChat:
+      type: object
+      description: |
+        What the widget asks a visitor without an identity token for, and when. `required` is
+        enforced by the widget only: the server never refuses a message without these details.
+      required: [name, email, timing]
+      properties:
+        name:
+          $ref: "#/components/schemas/ChatPreChatField"
+        email:
+          $ref: "#/components/schemas/ChatPreChatField"
+        timing:
+          $ref: "#/components/schemas/ChatPreChatTiming"
     ChatChannel:
       type: object
       description: Settings of a `chat` (web widget) channel.
-      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher, discussions, announce_updates]
+      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, greeting_translations, launcher, discussions, announce_updates, reply_preview, reply_sound, pre_chat]
       properties:
         public_key:
           type: string
@@ -37681,6 +37809,8 @@ components:
         greeting:
           type: string
           description: Shown before the first message; the inbox branding greeting when empty.
+        greeting_translations:
+          $ref: "#/components/schemas/GreetingTranslations"
         launcher:
           $ref: "#/components/schemas/ChatLauncher"
         discussions:
@@ -37688,6 +37818,14 @@ components:
         announce_updates:
           type: boolean
           description: The widget's launcher shows the number of unread What's new entries while no messages are unread.
+        reply_preview:
+          type: boolean
+          description: The widget may preview a new reply above the launcher while the chat is closed.
+        reply_sound:
+          type: boolean
+          description: The widget may play a short sound for a new reply; the visitor can mute it.
+        pre_chat:
+          $ref: "#/components/schemas/ChatPreChat"
     ChatChannelInput:
       type: object
       required: [allowed_origins]
@@ -37707,6 +37845,8 @@ components:
         greeting:
           type: string
           maxLength: 500
+        greeting_translations:
+          $ref: "#/components/schemas/GreetingTranslations"
         launcher:
           $ref: "#/components/schemas/ChatLauncher"
         discussions:
@@ -37715,6 +37855,17 @@ components:
         announce_updates:
           type: boolean
           description: Defaults to false; on an update, absent keeps the current setting.
+        reply_preview:
+          type: boolean
+          description: Defaults to true; on an update, absent keeps the current setting.
+        reply_sound:
+          type: boolean
+          description: Defaults to false; on an update, absent keeps the current setting.
+        pre_chat:
+          $ref: "#/components/schemas/ChatPreChat"
+          description: |
+            Defaults to both fields `off` and `before_first_message`; on an update, absent keeps the
+            current setting.
     AppPlatform:
       type: string
       enum: [ios, android]
@@ -38499,6 +38650,21 @@ components:
           description: Without query and fragment.
         page_title:
           type: string
+    ConversationLatestPage:
+      type: object
+      description: The page a visitor's latest message was sent from.
+      required: [url, seen_at]
+      properties:
+        url:
+          type: string
+          description: Without query and fragment.
+        title:
+          type: string
+          description: The page's title; absent when the message carried none.
+        seen_at:
+          type: string
+          format: date-time
+          description: When that message was sent.
     DiscussionMode:
       type: string
       description: |
@@ -42759,7 +42925,10 @@ components:
       properties:
         greeting:
           type: string
-          description: The channel greeting, else the inbox branding greeting, else empty.
+          description: |
+            The channel greeting, else the inbox branding greeting, else empty; in the request's
+            language (`Accept-Language`: each tag, then its parents) when that greeting has a text for
+            it, else its default text.
         launcher_position:
           $ref: "#/components/schemas/ChatLauncherPosition"
         launcher_color:
@@ -42778,6 +42947,21 @@ components:
             Show the unread count of What's new entries on the launcher while there are no unread
             messages. The Home tile shows the count whatever this says. Servers sent it from the
             release that added What's new on; absent means `false`.
+        reply_preview:
+          type: boolean
+          description: |
+            Preview a new reply above the launcher while the chat is closed. Always `false` on `app`
+            channels; absent (an older server) means `false`.
+        reply_sound:
+          type: boolean
+          description: |
+            Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
+            channels; absent (an older server) means `false`.
+        pre_chat:
+          $ref: "#/components/schemas/ChatPreChat"
+          description: |
+            Ask an anonymous visitor for these details and send them with `PUT /client/v1/contact`.
+            Absent when both fields are `off` and always on `app` channels.
     ClientInbox:
       type: object
       description: |
@@ -42791,7 +42975,7 @@ components:
         name:
           type: string
         branding:
-          $ref: "#/components/schemas/InboxBranding"
+          $ref: "#/components/schemas/ClientInboxBranding"
         default_locale:
           $ref: "#/components/schemas/LanguageTag"
         timezone:
@@ -43156,6 +43340,14 @@ components:
           minLength: 1
           maxLength: 200
           description: Makes the request idempotent within the conversation.
+        page_url:
+          type: string
+          maxLength: 2000
+          description: The page the visitor is on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
+        page_title:
+          type: string
+          maxLength: 300
+          description: The page's title; ignored without a kept `page_url`.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           description: |
@@ -43171,6 +43363,14 @@ components:
           type: string
           minLength: 1
           maxLength: 200
+        page_url:
+          type: string
+          maxLength: 2000
+          description: The page the visitor is on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
+        page_title:
+          type: string
+          maxLength: 300
+          description: The page's title; ignored without a kept `page_url`.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           description: |
@@ -43277,6 +43477,19 @@ components:
           format: uuid
         unread:
           type: boolean
+    ClientContactUpdate:
+      type: object
+      description: At least one field.
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        email:
+          type: string
+          format: email
+          maxLength: 320
+          x-go-type: string
     ClientEmailUpdate:
       type: object
       required: [email]

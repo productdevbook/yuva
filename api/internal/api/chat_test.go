@@ -104,6 +104,753 @@ func (cs contactSession) start(body string) string {
 	return r.body["conversation"].(map[string]any)["id"].(string)
 }
 
+func TestChatReplyNotifications(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	other := newChatTeam(t, h, "live", true)
+	path := "/v1/channels/" + ct.channel
+	pair := func(chat any) string {
+		m := chat.(map[string]any)
+		return fmt.Sprint(m["reply_preview"], " ", m["reply_sound"])
+	}
+	check := func(when, want string) {
+		t.Helper()
+		member := pair(ct.owner.expect(http.StatusOK, "GET", path, nil).body["chat"])
+		c := h.client()
+		c.origin = ct.origin
+		client := pair(c.expect(http.StatusOK, "GET", "/client/v1/channels/"+ct.key, nil).body["chat"])
+		if member != want || client != want {
+			t.Fatalf("%s: member %s, client %s, want %s", when, member, client, want)
+		}
+	}
+	input := func(fields map[string]any) map[string]any {
+		chat := map[string]any{"allowed_origins": []string{ct.origin}, "allow_anonymous": true}
+		for k, v := range fields {
+			chat[k] = v
+		}
+		return map[string]any{"chat": chat}
+	}
+	check("default", "true false")
+
+	cs := ct.session(h, map[string]any{})
+	if got := pair(cs.body["inbox"].(map[string]any)["chat"]); got != "true false" {
+		t.Fatalf("session: %s", got)
+	}
+	ws, _, err := dialContact(h, cs.token, ct.origin, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ws.ready()
+	frame := func(want string) {
+		t.Helper()
+		m := ws.nextNot("presence")
+		var data map[string]any
+		if err := json.Unmarshal(m.Data, &data); err != nil || m.Type != "inbox.updated" {
+			t.Fatalf("frame %s: %s %v", m.Type, m.Data, err)
+		}
+		if got := pair(data["chat"]); got != want {
+			t.Fatalf("inbox.updated carries %s, want %s", got, want)
+		}
+	}
+
+	if got := pair(ct.owner.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hi there", "reply_preview": false, "reply_sound": true})).body["chat"]); got != "false true" {
+		t.Fatalf("PATCH answers %s", got)
+	}
+	frame("false true")
+	check("changed", "false true")
+
+	ct.owner.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hello"}))
+	frame("false true")
+	check("absent keeps", "false true")
+
+	key := h.client()
+	key.bearer = ct.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "setup", "scopes": []string{"inboxes:read", "inboxes:manage"}}).str("secret")
+	key.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hello", "reply_sound": false}))
+	frame("false false")
+	check("a key with inboxes:manage", "false false")
+
+	oauth := h.client()
+	oauth.bearer = h.oauthToken(ct.owner, ct.ws, "Claude Code", testOrigin, []string{"inboxes:read", "inboxes:manage"})
+	oauth.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hello", "reply_preview": true}))
+	frame("true false")
+	oauth.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hello", "reply_preview": false}))
+	frame("false false")
+
+	mcp := h.mcpSession(h.oauthToken(ct.owner, ct.ws, "Claude Code", testOrigin+"/mcp", []string{"inboxes:read", "inboxes:manage"}))
+	up, errText := callTool(t, mcp, "update_chat_channel", map[string]any{"channel_id": ct.channel, "reply_sound": true})
+	if errText != "" || pair(up) != "false true" {
+		t.Fatalf("update_chat_channel: %v %s", up, errText)
+	}
+	frame("false true")
+	if up, errText = callTool(t, mcp, "update_chat_channel", map[string]any{"channel_id": ct.channel, "greeting": "Welcome"}); errText != "" || pair(up) != "false true" {
+		t.Fatalf("update_chat_channel without the fields: %v %s", up, errText)
+	}
+	frame("false true")
+	check("MCP", "false true")
+
+	if r := ct.agent.expect(http.StatusForbidden, "PATCH", path, input(map[string]any{"reply_sound": false})); r.str("code") != "forbidden" {
+		t.Fatalf("agent: %v", r.body)
+	}
+	if r := other.owner.expect(http.StatusNotFound, "PATCH", path, input(map[string]any{"reply_sound": false})); r.str("code") != "not_found" {
+		t.Fatalf("another workspace: %v", r.body)
+	}
+	check("refused writes", "false true")
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/members/"+ct.agentID, map[string]any{"role": "admin"})
+	ct.agent.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Welcome", "reply_preview": true}))
+	check("an admin", "true true")
+
+	for want, fields := range map[string]map[string]any{"true false": {}, "false true": {"reply_preview": false, "reply_sound": true}} {
+		args := map[string]any{"inbox_id": ct.chatInbox, "name": "Docs", "origins": []string{"https://docs.example"}}
+		for k, v := range fields {
+			args[k] = v
+		}
+		if ch, errText := callTool(t, mcp, "create_chat_channel", args); errText != "" || pair(ch) != want {
+			t.Fatalf("create_chat_channel with %v: %v %s", fields, ch, errText)
+		}
+	}
+
+	app := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{"kind": "app", "name": "App"})
+	if got := pair(h.client().expect(http.StatusOK, "GET", "/client/v1/channels/"+app.body["app"].(map[string]any)["public_key"].(string), nil).body["chat"]); got != "false false" {
+		t.Fatalf("an app channel: %s", got)
+	}
+}
+
+func TestPreChatSettings(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	other := newChatTeam(t, h, "live", true)
+	path := "/v1/channels/" + ct.channel
+	form := func(chat any) string {
+		f, ok := chat.(map[string]any)["pre_chat"].(map[string]any)
+		if !ok {
+			return "absent"
+		}
+		return fmt.Sprint(f["name"], " ", f["email"], " ", f["timing"])
+	}
+	pre := func(name, email, timing string) map[string]any {
+		return map[string]any{"name": name, "email": email, "timing": timing}
+	}
+	input := func(fields map[string]any) map[string]any {
+		chat := map[string]any{"allowed_origins": []string{ct.origin}, "allow_anonymous": true}
+		for k, v := range fields {
+			chat[k] = v
+		}
+		return map[string]any{"chat": chat}
+	}
+	check := func(when, member, client string) {
+		t.Helper()
+		c := h.client()
+		c.origin = ct.origin
+		gotMember := form(ct.owner.expect(http.StatusOK, "GET", path, nil).body["chat"])
+		gotClient := form(c.expect(http.StatusOK, "GET", "/client/v1/channels/"+ct.key, nil).body["chat"])
+		if gotMember != member || gotClient != client {
+			t.Fatalf("%s: member %s, client %s, want %s and %s", when, gotMember, gotClient, member, client)
+		}
+	}
+	const off = "off off before_first_message"
+	check("default", off, "absent")
+
+	cs := ct.session(h, map[string]any{})
+	ws, _, err := dialContact(h, cs.token, ct.origin, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ws.ready()
+	const after = "required optional after_first_message"
+	ct.owner.expect(http.StatusOK, "PATCH", path, input(map[string]any{"pre_chat": pre("required", "optional", "after_first_message")}))
+	m := ws.nextNot("presence")
+	var data map[string]any
+	if err := json.Unmarshal(m.Data, &data); err != nil || m.Type != "inbox.updated" || form(data["chat"]) != after {
+		t.Fatalf("frame %s: %s %v", m.Type, m.Data, err)
+	}
+	check("changed", after, after)
+	ct.owner.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hello"}))
+	check("absent keeps", after, after)
+
+	for want, bad := range map[string]map[string]any{
+		"chat.pre_chat.name must be off, optional or required":                     pre("always", "off", "before_first_message"),
+		"chat.pre_chat.email must be off, optional or required":                    pre("off", "", "before_first_message"),
+		"chat.pre_chat.timing must be before_first_message or after_first_message": pre("off", "off", "never"),
+	} {
+		r := ct.owner.expect(http.StatusBadRequest, "PATCH", path, input(map[string]any{"pre_chat": bad}))
+		if r.str("code") != "validation_failed" || r.str("detail") != want {
+			t.Fatalf("%v: %s", bad, r.raw)
+		}
+		ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/inboxes/"+ct.chatInbox+"/channels",
+			map[string]any{"kind": "chat", "name": "Docs", "chat": input(map[string]any{"pre_chat": bad})["chat"]})
+	}
+	ct.agent.expectProblem(http.StatusForbidden, "forbidden", "PATCH", path, input(map[string]any{"pre_chat": pre("off", "off", "before_first_message")}))
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "PATCH", path, input(map[string]any{"pre_chat": pre("off", "off", "before_first_message")}))
+	check("refused writes", after, after)
+
+	key := h.client()
+	key.bearer = ct.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "setup", "scopes": []string{"inboxes:read", "inboxes:manage"}}).str("secret")
+	key.expect(http.StatusOK, "PATCH", path, input(map[string]any{"pre_chat": pre("off", "off", "after_first_message")}))
+	check("both off", "off off after_first_message", "absent")
+
+	mcp := h.mcpSession(h.oauthToken(ct.owner, ct.ws, "Claude Code", testOrigin+"/mcp", []string{"inboxes:read", "inboxes:manage"}))
+	for _, args := range []map[string]any{{"pre_chat": pre("off", "required", "before_first_message")}, {"greeting": "Welcome"}} {
+		args["channel_id"] = ct.channel
+		if up, errText := callTool(t, mcp, "update_chat_channel", args); errText != "" || form(up) != "off required before_first_message" {
+			t.Fatalf("update_chat_channel with %v: %v %s", args, up, errText)
+		}
+	}
+	check("MCP", "off required before_first_message", "off required before_first_message")
+	if _, errText := callTool(t, mcp, "update_chat_channel", map[string]any{"channel_id": ct.channel, "pre_chat": pre("always", "off", "before_first_message")}); errText == "" {
+		t.Fatal("update_chat_channel took an unknown value")
+	}
+	for want, fields := range map[string]map[string]any{off: {}, after: {"pre_chat": pre("required", "optional", "after_first_message")}} {
+		args := map[string]any{"inbox_id": ct.chatInbox, "name": "Docs", "origins": []string{"https://docs.example"}}
+		for k, v := range fields {
+			args[k] = v
+		}
+		if ch, errText := callTool(t, mcp, "create_chat_channel", args); errText != "" || form(ch) != want {
+			t.Fatalf("create_chat_channel with %v: %v %s", fields, ch, errText)
+		}
+	}
+}
+
+func TestGreetingTranslations(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	other := newChatTeam(t, h, "live", true)
+	channel, inbox := "/v1/channels/"+ct.channel, "/v1/inboxes/"+ct.chatInbox
+	chat := func(fields map[string]any) map[string]any {
+		body := map[string]any{"allowed_origins": []string{ct.origin}, "allow_anonymous": true}
+		for k, v := range fields {
+			body[k] = v
+		}
+		return map[string]any{"chat": body}
+	}
+	branding := func(fields map[string]any) map[string]any { return map[string]any{"branding": fields} }
+	texts := func(at any) string {
+		b, _ := json.Marshal(at.(map[string]any)["greeting_translations"])
+		return string(b)
+	}
+	greetings := func(in map[string]any) string {
+		return fmt.Sprint(in["chat"].(map[string]any)["greeting"], " / ", in["branding"].(map[string]any)["greeting"])
+	}
+	visitor := func(language string) *client {
+		c := h.client()
+		c.origin = ct.origin
+		c.language = language
+		return c
+	}
+	check := func(when, language, want string) {
+		t.Helper()
+		c := visitor(language)
+		public := c.expect(http.StatusOK, "GET", "/client/v1/channels/"+ct.key, nil)
+		started := c.expect(http.StatusCreated, "POST", "/client/v1/session", map[string]any{"channel_key": ct.key})
+		c.bearer = started.str("token")
+		current := c.expect(http.StatusOK, "GET", "/client/v1/session", nil)
+		for _, r := range []response{public, started, current} {
+			in, ok := r.body["inbox"].(map[string]any)
+			if !ok {
+				in = r.body
+			}
+			if got := greetings(in); got != want {
+				t.Fatalf("%s, %q: %s, want %s", when, language, got, want)
+			}
+			if strings.Contains(string(r.raw), "greeting_translations") {
+				t.Fatalf("%s: the client API sends the texts of every language: %s", when, r.raw)
+			}
+		}
+	}
+
+	ct.owner.expect(http.StatusOK, "PATCH", inbox, branding(map[string]any{"greeting": "Inbox"}))
+	check("no translations", "tr", "Hi there / Inbox")
+	if got := texts(ct.owner.expect(http.StatusOK, "GET", channel, nil).body["chat"]); got != "{}" {
+		t.Fatalf("a channel without texts answers %s", got)
+	}
+
+	in := ct.owner.expect(http.StatusOK, "PATCH", inbox, branding(map[string]any{"greeting": "Inbox", "greeting_translations": map[string]string{"tr": "Kutu", "de": "Postfach"}}))
+	if got := texts(in.body["branding"]); got != `{"de":"Postfach","tr":"Kutu"}` {
+		t.Fatalf("branding stored %s", got)
+	}
+	check("only the inbox has texts", "tr", "Hi there / Kutu")
+	ch := ct.owner.expect(http.StatusOK, "PATCH", channel, chat(map[string]any{"greeting": "Hello", "greeting_translations": map[string]string{"tr": " Merhaba ", "pt-BR": "Oi", "zh-Hant": "您好"}}))
+	if got := texts(ch.body["chat"]); got != `{"pt-br":"Oi","tr":"Merhaba","zh-hant":"您好"}` {
+		t.Fatalf("channel stored %s", got)
+	}
+	for language, want := range map[string]string{
+		"":                          "Hello / Inbox",
+		"tr":                        "Merhaba / Kutu",
+		"TR-tr":                     "Merhaba / Kutu",
+		"pt-br":                     "Oi / Inbox",
+		"pt":                        "Hello / Inbox",
+		"zh-Hant-HK":                "您好 / Inbox",
+		"de-AT":                     "Hello / Postfach",
+		"fr, en;q=0.9":              "Hello / Inbox",
+		"fr, pt-BR;q=0.4, tr;q=0.8": "Merhaba / Kutu",
+		"*":                         "Hello / Inbox",
+	} {
+		check("both have texts", language, want)
+	}
+
+	ct.owner.expect(http.StatusOK, "PATCH", channel, chat(map[string]any{"greeting": "Hello again"}))
+	ct.owner.expect(http.StatusOK, "PATCH", inbox, branding(map[string]any{"greeting": "Inbox", "color": "#112233"}))
+	ct.owner.expect(http.StatusOK, "PATCH", inbox, map[string]any{"ask_for_rating": true})
+	check("payloads without the field keep the texts", "tr", "Merhaba / Kutu")
+	check("payloads without the field keep the texts", "fr", "Hello again / Inbox")
+
+	many, full := map[string]string{}, map[string]string{}
+	for i := range 51 {
+		tag := "x" + string(rune('a'+i/26)) + string(rune('a'+i%26))
+		many[tag] = "x"
+		if i < 50 {
+			full[tag] = strings.Repeat("ş", 500)
+		}
+	}
+	for want, bad := range map[string]map[string]any{
+		"greeting_translations has at most 50 languages":                       {"greeting": "Hello", "greeting_translations": many},
+		"greeting_translations.pt-BR must be 1 to 500 characters":              {"greeting": "Hello", "greeting_translations": map[string]string{"pt-BR": " "}},
+		"greeting_translations.tr must be 1 to 500 characters":                 {"greeting": "Hello", "greeting_translations": map[string]string{"tr": strings.Repeat("x", 501)}},
+		"greeting_translations.tr must be plain text":                          {"greeting": "Hello", "greeting_translations": map[string]string{"tr": "a\x00b"}},
+		"greeting_translations keys must be language tags such as tr or pt-BR": {"greeting": "Hello", "greeting_translations": map[string]string{"tr_TR": "x"}},
+		"greeting_translations keys must be unique: pt-br":                     {"greeting": "Hello", "greeting_translations": map[string]string{"pt-BR": "x", "pt-br": "y"}},
+		"greeting is required when greeting_translations is set":               {"greeting": " ", "greeting_translations": map[string]string{"tr": "x"}},
+	} {
+		for path, body := range map[string]map[string]any{channel: chat(bad), inbox: branding(bad)} {
+			field := "chat."
+			if path == inbox {
+				field = "branding."
+			}
+			if r := ct.owner.expect(http.StatusBadRequest, "PATCH", path, body); r.str("code") != "validation_failed" || r.str("detail") != field+want {
+				t.Fatalf("%s: %s, want %s", path, r.raw, field+want)
+			}
+		}
+		ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", inbox+"/channels", map[string]any{"kind": "chat", "name": "Docs", "chat": chat(bad)["chat"]})
+		ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/inboxes", map[string]any{"name": "Docs", "slug": "docs", "branding": bad})
+	}
+	for _, body := range []map[string]any{{}, {"greeting": ""}} {
+		if r := ct.owner.expect(http.StatusBadRequest, "PATCH", channel, chat(body)); r.str("detail") != "chat.greeting is required when greeting_translations is set" {
+			t.Fatalf("emptying a translated greeting: %s", r.raw)
+		}
+		if r := ct.owner.expect(http.StatusBadRequest, "PATCH", inbox, branding(body)); r.str("detail") != "branding.greeting is required when greeting_translations is set" {
+			t.Fatalf("emptying a translated greeting: %s", r.raw)
+		}
+	}
+	set := map[string]any{"greeting": "Hello", "greeting_translations": map[string]string{"tr": "Selam"}}
+	ct.agent.expectProblem(http.StatusForbidden, "forbidden", "PATCH", channel, chat(set))
+	ct.agent.expectProblem(http.StatusForbidden, "forbidden", "PATCH", inbox, branding(set))
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "PATCH", channel, chat(set))
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "PATCH", inbox, branding(set))
+	check("refused writes", "tr", "Merhaba / Kutu")
+
+	cs := ct.session(h, map[string]any{})
+	if _, status, err := dialContact(h, cs.token, ct.origin, "?locale=tr_TR"); err == nil || status != http.StatusBadRequest {
+		t.Fatalf("locale=tr_TR: %d %v", status, err)
+	}
+	dial := func(query, language string) *wsClient {
+		t.Helper()
+		ws, _, err := dialContactWith(h, cs.token, http.Header{"Origin": {ct.origin}, "Accept-Language": {language}}, query)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ws.ready()
+		return ws
+	}
+	turkish, german, header := dial("?locale=tr-TR", "de"), dial("?locale=de", "tr"), dial("", "tr")
+	frame := func(ws *wsClient, want string) {
+		t.Helper()
+		m := ws.nextNot("presence")
+		var data map[string]any
+		if err := json.Unmarshal(m.Data, &data); err != nil || m.Type != "inbox.updated" || greetings(data) != want || strings.Contains(string(m.Data), "greeting_translations") {
+			t.Fatalf("frame %s: %s %v, want %s", m.Type, m.Data, err, want)
+		}
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", channel, chat(map[string]any{"greeting": "Hello again", "greeting_translations": map[string]string{"tr": "Selam"}}))
+	frame(turkish, "Selam / Kutu")
+	frame(header, "Selam / Kutu")
+	german.quiet(300*time.Millisecond, "presence")
+	ct.owner.expect(http.StatusOK, "PATCH", channel, chat(map[string]any{"greeting": "", "greeting_translations": map[string]string{}}))
+	frame(turkish, "Kutu / Kutu")
+	frame(header, "Kutu / Kutu")
+	frame(german, "Postfach / Postfach")
+	check("the inbox's greeting stands in", "de", "Postfach / Postfach")
+	ct.owner.expect(http.StatusOK, "PATCH", inbox, branding(map[string]any{"greeting": "Inbox", "greeting_translations": map[string]string{}}))
+	frame(turkish, "Inbox / Inbox")
+	frame(german, "Inbox / Inbox")
+	if got := texts(ct.owner.expect(http.StatusOK, "GET", inbox, nil).body["branding"]); got != "null" {
+		t.Fatalf("cleared branding answers %s", got)
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", channel, chat(map[string]any{"greeting": "Hello", "greeting_translations": full}))
+
+	mcp := h.mcpSession(h.oauthToken(ct.owner, ct.ws, "Claude Code", testOrigin+"/mcp", []string{"inboxes:read", "inboxes:manage"}))
+	for _, step := range []struct {
+		args map[string]any
+		want string
+	}{
+		{map[string]any{"greeting_translations": map[string]string{"pt-BR": "Oi"}}, `{"pt-br":"Oi"}`},
+		{map[string]any{"greeting": "Welcome"}, `{"pt-br":"Oi"}`},
+		{map[string]any{"greeting": "", "greeting_translations": map[string]string{}}, "null"},
+	} {
+		step.args["channel_id"] = ct.channel
+		if up, errText := callTool(t, mcp, "update_chat_channel", step.args); errText != "" || texts(up) != step.want {
+			t.Fatalf("update_chat_channel with %v: %v %s", step.args, up, errText)
+		}
+	}
+	create := map[string]any{"inbox_id": ct.chatInbox, "name": "Docs", "origins": []string{"https://docs.example"}, "greeting_translations": map[string]string{"tr": "Selam"}}
+	if _, errText := callTool(t, mcp, "create_chat_channel", create); !strings.Contains(errText, "chat.greeting is required when greeting_translations is set") {
+		t.Fatalf("create_chat_channel without a greeting: %q", errText)
+	}
+	create["greeting"] = "Hello"
+	if made, errText := callTool(t, mcp, "create_chat_channel", create); errText != "" || texts(made) != `{"tr":"Selam"}` {
+		t.Fatalf("create_chat_channel: %v %s", made, errText)
+	}
+}
+
+func TestLatestPage(t *testing.T) {
+	t.Parallel()
+	h := privateHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	other := newChatTeam(t, h, "live", true)
+	rcv := newReceiver(t)
+	ct.owner.expect(http.StatusCreated, "POST", "/v1/webhooks", map[string]any{"url": rcv.srv.URL, "events": []string{"conversation.updated"}})
+	cs := ct.session(h, map[string]any{})
+	path := func(conv string) string { return "/client/v1/conversations/" + conv + "/messages" }
+	start := func(cs contactSession, fields map[string]any) string {
+		t.Helper()
+		fields["body"], fields["client_id"] = "Hi", unique("c")
+		r := cs.expect(http.StatusCreated, "POST", "/client/v1/conversations", fields)
+		if strings.Contains(string(r.raw), "latest_page") {
+			t.Fatalf("the contact sees the latest page: %s", r.raw)
+		}
+		return r.body["conversation"].(map[string]any)["id"].(string)
+	}
+	say := func(conv string, fields map[string]any) string {
+		t.Helper()
+		fields["body"], fields["client_id"] = "More", unique("c")
+		return cs.expect(http.StatusCreated, "POST", path(conv), fields).str("conversation_id")
+	}
+	check := func(when, conv, url, title string, at time.Time) {
+		t.Helper()
+		r := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil)
+		got, _ := r.body["latest_page"].(map[string]any)
+		if url == "" {
+			if r.body["latest_page"] != nil {
+				t.Fatalf("%s: latest page %v, want none", when, got)
+			}
+			return
+		}
+		seen, err := time.Parse(time.RFC3339Nano, fmt.Sprint(got["seen_at"]))
+		gotTitle, _ := got["title"].(string)
+		if err != nil || got["url"] != url || gotTitle != title || !seen.Equal(at.Truncate(time.Microsecond)) {
+			t.Fatalf("%s: latest page %v, want %s %q at %s", when, got, url, title, at)
+		}
+	}
+	after := lastEvent(ct.owner)
+	events := func(when string, want ...string) {
+		t.Helper()
+		var urls []string
+		for _, e := range eventsOf(ct.owner, after, "conversation.updated") {
+			p, _ := e["data"].(map[string]any)["latest_page"].(map[string]any)
+			urls = append(urls, fmt.Sprint(p["url"]))
+		}
+		if !slices.Equal(urls, want) {
+			t.Fatalf("%s: conversation.updated with %v, want %v", when, urls, want)
+		}
+		after = lastEvent(ct.owner)
+	}
+
+	pricing, billing := ct.origin+"/pricing", ct.origin+"/docs/billing"
+	conv := start(cs, map[string]any{"page_url": pricing + "?plan=pro#faq", "page_title": "Pricing"})
+	first := h.clock.Now()
+	check("start", conv, pricing, "Pricing", first)
+	if it := listed(ct.owner.expect(http.StatusOK, "GET", "/v1/conversations", nil), conv); it["latest_page"] == nil || it["latest_page"].(map[string]any)["url"] != pricing {
+		t.Fatalf("list item: %v", it["latest_page"])
+	}
+	members := ct.owner.dial("")
+	defer members.close()
+
+	h.clock.Advance(time.Minute)
+	for name, fields := range map[string]map[string]any{
+		"no page":        {},
+		"title alone":    {"page_title": "Billing"},
+		"foreign origin": {"page_url": "https://elsewhere.example/docs", "page_title": "Elsewhere"},
+		"no address":     {"page_url": "docs/billing"},
+		"long address":   {"page_url": ct.origin + "/" + strings.Repeat("a", 2000)},
+	} {
+		say(conv, fields)
+		check(name, conv, pricing, "Pricing", first)
+	}
+	events("dropped pages")
+	say(conv, map[string]any{"page_url": pricing + "?plan=team", "page_title": "Plans"})
+	check("same page", conv, pricing, "Plans", h.clock.Now())
+	events("same page")
+
+	h.clock.Advance(time.Minute)
+	say(conv, map[string]any{"page_url": billing + "#vat", "page_title": "Billing"})
+	check("another page", conv, billing, "Billing", h.clock.Now())
+	events("another page", billing)
+	if m := members.nextOf("conversation.updated"); !strings.Contains(string(m.Data), billing) {
+		t.Fatalf("realtime: %s", m.Data)
+	}
+	h.runWebhooks(ct.ws)
+	if hooks := rcv.take(); len(hooks) != 1 || !strings.Contains(string(hooks[0].body), `"latest_page":{`) || !strings.Contains(string(hooks[0].body), billing) {
+		t.Fatalf("webhooks: %v", hooks)
+	}
+	origin := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil).body["page"].(map[string]any)
+	if origin["page_url"] != pricing || origin["page_title"] != "Pricing" {
+		t.Fatalf("the start page moved: %v", origin)
+	}
+
+	h.clock.Advance(time.Minute)
+	for _, title := range []string{strings.Repeat("a", 301), "Bil\x00ling"} {
+		say(conv, map[string]any{"page_url": billing, "page_title": title})
+		check("unusable title", conv, billing, "", h.clock.Now())
+	}
+	withFile := cs.upload(path(conv), map[string]string{"body": "A file", "client_id": "file-1", "page_url": pricing + "?a=1", "page_title": "Pricing"}, []file{{"a.txt", "text/plain", []byte("a")}})
+	if withFile.status != http.StatusCreated {
+		t.Fatalf("multipart: %d %s", withFile.status, withFile.raw)
+	}
+	sent := h.clock.Now()
+	check("multipart", conv, pricing, "Pricing", sent)
+	h.clock.Advance(time.Minute)
+	cs.expect(http.StatusOK, "POST", path(conv), map[string]any{"body": "A file", "client_id": "file-1", "page_url": billing})
+	check("repeated client_id", conv, pricing, "Pricing", sent)
+	events("multipart and its retry", pricing)
+	for _, p := range []string{"/client/v1/conversations", "/client/v1/conversations/" + conv, path(conv)} {
+		if r := cs.expect(http.StatusOK, "GET", p, nil); strings.Contains(string(r.raw), "latest_page") {
+			t.Fatalf("GET %s shows the latest page: %s", p, r.raw)
+		}
+	}
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "GET", "/v1/conversations/"+conv, nil)
+	stranger := other.session(h, map[string]any{})
+	stranger.expectProblem(http.StatusNotFound, "not_found", "POST", path(conv), map[string]any{"body": "x", "client_id": unique("c"), "page_url": other.origin + "/x"})
+
+	second := start(cs, map[string]any{"page_url": billing, "page_title": "Billing"})
+	newer := h.clock.Now()
+	h.clock.Advance(time.Minute)
+	ct.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+conv+"/merge", map[string]any{"source_ids": []string{second}})
+	check("merge of a newer page", conv, billing, "Billing", newer)
+	bare := start(cs, map[string]any{})
+	check("start without a page", bare, "", "", newer)
+	ct.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+conv+"/merge", map[string]any{"source_ids": []string{bare}})
+	check("merge of none", conv, billing, "Billing", newer)
+	target := start(cs, map[string]any{"page_url": pricing})
+	later := h.clock.Now()
+	ct.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+target+"/merge", map[string]any{"source_ids": []string{conv}})
+	check("merge of an older page", target, pricing, "", later)
+
+	h.clock.Advance(time.Minute)
+	ct.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+target, nil)
+	fresh := say(target, map[string]any{"page_url": billing, "page_title": "Billing"})
+	check("replaced trashed conversation", fresh, billing, "Billing", h.clock.Now())
+	check("trashed conversation", target, pricing, "", later)
+	created := eventsOf(ct.owner, after, "conversation.created")
+	if p, _ := created[len(created)-1]["data"].(map[string]any)["latest_page"].(map[string]any); p["url"] != billing {
+		t.Fatalf("conversation.created of the replacement: %v", created[len(created)-1])
+	}
+	replaced := h.clock.Now()
+	h.clock.Advance(time.Minute)
+	ct.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+fresh, nil)
+	check("replacement without a page", say(fresh, map[string]any{}), billing, "Billing", replaced)
+
+	fb := cs.expect(http.StatusCreated, "POST", "/client/v1/feedback", map[string]any{"category": "bug", "body": "It breaks", "page_url": pricing, "page_title": "Pricing"})
+	check("feedback", fb.body["conversation"].(map[string]any)["id"].(string), pricing, "Pricing", h.clock.Now())
+
+	at := newAppTeam(t, h, true)
+	app := h.client()
+	r := app.expect(http.StatusCreated, "POST", "/client/v1/session", map[string]any{"channel_key": at.key})
+	app.bearer = r.str("token")
+	appConv := app.expect(http.StatusCreated, "POST", "/client/v1/conversations", map[string]any{"body": "Hi", "client_id": unique("c")}).body["conversation"].(map[string]any)["id"].(string)
+	app.expect(http.StatusCreated, "POST", path(appConv), map[string]any{"body": "More", "client_id": unique("c"), "page_url": "https://app.example/x"})
+	if got := at.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+appConv, nil); got.body["latest_page"] != nil {
+		t.Fatalf("app channel: %s", got.raw)
+	}
+}
+
+func TestClientContactDetails(t *testing.T) {
+	t.Parallel()
+	h := privateHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	const put = "/client/v1/contact"
+	ask := func(name, email string, offline bool) {
+		t.Helper()
+		ct.owner.expect(http.StatusOK, "PATCH", "/v1/channels/"+ct.channel, map[string]any{"chat": map[string]any{
+			"allowed_origins": []string{ct.origin}, "allow_anonymous": true, "ask_email_offline": offline,
+			"pre_chat": map[string]any{"name": name, "email": email, "timing": "before_first_message"},
+		}})
+	}
+	refused := func(cs contactSession, status int, code, detail string, body map[string]any) {
+		t.Helper()
+		if r := cs.expect(status, "PUT", put, body); r.str("code") != code || r.str("detail") != detail {
+			t.Fatalf("%v: %s", body, r.raw)
+		}
+	}
+	stored := func(contact string) response {
+		t.Helper()
+		return ct.owner.expect(http.StatusOK, "GET", "/v1/contacts/"+contact, nil)
+	}
+	const noName, noEmail = "this channel does not ask for a name", "this channel does not ask for an e-mail address"
+	addr := func() string { return unique("visitor") + "@example.com" }
+
+	cs := ct.session(h, map[string]any{})
+	ask("off", "off", false)
+	refused(cs, http.StatusForbidden, "forbidden", noName, map[string]any{"name": "Ada"})
+	refused(cs, http.StatusForbidden, "forbidden", noEmail, map[string]any{"email": addr()})
+	cs.expectProblem(http.StatusForbidden, "forbidden", "PUT", put+"/email", map[string]any{"email": addr()})
+	refused(cs, http.StatusBadRequest, "validation_failed", "give name or email", map[string]any{})
+
+	ask("required", "off", false)
+	refused(cs, http.StatusForbidden, "forbidden", noEmail, map[string]any{"name": "Ada", "email": addr()})
+	ask("off", "off", true)
+	refused(cs, http.StatusForbidden, "forbidden", noName, map[string]any{"name": "Ada", "email": addr()})
+	cs.expect(http.StatusOK, "PUT", put, map[string]any{"email": addr()})
+
+	ask("required", "optional", false)
+	cs = ct.session(h, map[string]any{})
+	cs.expect(http.StatusOK, "PUT", put+"/email", map[string]any{"email": addr()})
+	cs = ct.session(h, map[string]any{})
+	for _, name := range []string{"", " \r\n\t ", strings.Repeat("x", 201)} {
+		refused(cs, http.StatusBadRequest, "validation_failed", "name must be 1 to 200 characters", map[string]any{"name": name})
+	}
+	refused(cs, http.StatusBadRequest, "validation_failed", "email is not a valid address", map[string]any{"name": "Ada", "email": "nope"})
+	if c := stored(cs.contactID); c.str("name") != "" {
+		t.Fatalf("a refused request stored the name: %s", c.raw)
+	}
+
+	rcv := newReceiver(t)
+	ct.owner.expect(http.StatusCreated, "POST", "/v1/webhooks", map[string]any{"url": rcv.srv.URL, "events": []string{"contact.updated"}})
+	members := ct.owner.dial("")
+	members.ready()
+	typed := addr()
+	r := cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": " Ada\r\nLove\u0085lace\u2028\u0007 ", "email": typed})
+	if r.str("name") != "Ada Love lace" || r.str("typed_email") != typed || r.str("id") != cs.contactID || r.body["identified"] != false || r.body["email"] != nil {
+		t.Fatalf("both fields: %s", r.raw)
+	}
+	var frame map[string]any
+	if err := json.Unmarshal(members.nextOf("contact.updated").Data, &frame); err != nil || frame["name"] != "Ada Love lace" {
+		t.Fatalf("contact.updated: %v %v", frame, err)
+	}
+	h.runWebhooks(ct.ws)
+	if hooks := rcv.take(); len(hooks) != 1 || !strings.Contains(string(hooks[0].body), "Ada Love lace") {
+		t.Fatalf("%d contact.updated webhooks", len(hooks))
+	}
+	msg := h.mail.wait(t, typed, 1)[0]
+	if strings.Contains(msg.Subject+msg.Text+msg.HTML+msg.To, "Ada") {
+		t.Fatalf("the confirmation mail quotes the name: %q %q", msg.Subject, msg.Text)
+	}
+	if found := ct.owner.expect(http.StatusOK, "GET", "/v1/contacts?q=lace", nil).body["items"].([]any); len(found) != 1 {
+		t.Fatalf("search by the typed name found %d contacts", len(found))
+	}
+
+	if r = cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Grace"}); r.str("name") != "Grace" || r.str("typed_email") != typed {
+		t.Fatalf("the visitor's own correction: %s", r.raw)
+	}
+	typedName := func(contact, want string) {
+		t.Helper()
+		if n := h.count("SELECT count(*) FROM contacts WHERE id = $1 AND coalesce(typed_name, '') = $2", contact, want); n != 1 {
+			t.Fatalf("typed_name is not %q", want)
+		}
+	}
+	keeps := func(when, want string) {
+		t.Helper()
+		if r := cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Visitor"}); r.str("name") != want || stored(cs.contactID).str("name") != want {
+			t.Fatalf("%s: %s, want %s", when, r.raw, want)
+		}
+	}
+	for _, name := range []string{"Grace Hopper", "Grace"} {
+		ct.owner.expect(http.StatusOK, "PATCH", "/v1/contacts/"+cs.contactID, map[string]any{"name": name})
+		keeps("a member's name", name)
+		typedName(cs.contactID, "Visitor")
+	}
+	cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Grace"})
+	typedName(cs.contactID, "")
+	keeps("a member's name the visitor typed too", "Grace")
+	h.runWebhooks(ct.ws)
+	rcv.take()
+	keeps("a member's name", "Grace")
+	h.runWebhooks(ct.ws)
+	if n := len(rcv.take()); n != 0 {
+		t.Fatalf("%d webhooks for a name that was not stored", n)
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/contacts/"+cs.contactID, map[string]any{"name": ""})
+	keeps("an emptied name", "Visitor")
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/contacts/"+cs.contactID, map[string]any{"attributes": map[string]any{"plan": "pro"}})
+	if r = cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Ada"}); r.str("name") != "Ada" {
+		t.Fatalf("a member's change of another field locked the name: %s", r.raw)
+	}
+
+	ada := ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1", "name": "Ada Token"}), "visitor_id": cs.visitor})
+	refused(ada, http.StatusForbidden, "forbidden", "a signed-in contact is named by the identity token", map[string]any{"name": "Mallory", "email": addr()})
+	if ada.contactID != cs.contactID || stored(ada.contactID).str("name") != "Ada Token" {
+		t.Fatal("the token's name was not kept")
+	}
+	keeps("the token's name, from the browser's earlier session", "Ada Token")
+	next := addr()
+	if r = ada.expect(http.StatusOK, "PUT", put, map[string]any{"email": next}); r.str("typed_email") != next || r.body["identified"] != true {
+		t.Fatalf("an identified contact's address: %s", r.raw)
+	}
+
+	early := ct.session(h, map[string]any{})
+	becomes := func(visitor string) string {
+		return ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "nameless"}), "visitor_id": visitor}).contactID
+	}
+	if becomes(early.visitor) != early.contactID {
+		t.Fatal("the first visitor did not become the contact")
+	}
+	later := ct.session(h, map[string]any{})
+	later.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Typed"})
+	becomes(later.visitor)
+	typedName(early.contactID, "Typed")
+	if r = early.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Corrected"}); r.str("name") != "Corrected" {
+		t.Fatalf("a name typed before signing in cannot be corrected: %s", r.raw)
+	}
+
+	for _, tc := range []struct {
+		sub, has, token, want string
+	}{
+		{"known-1", "", "", "Typed"},
+		{"known-2", "", "Token", "Token"},
+		{"known-3", "Member", "", "Member"},
+	} {
+		known := ct.owner.expect(http.StatusCreated, "POST", "/v1/contacts", map[string]any{"name": tc.has, "external_ids": []map[string]any{{"inbox_id": ct.chatInbox, "external_id": tc.sub}}}).str("id")
+		visitor := ct.session(h, map[string]any{})
+		visitor.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Typed"})
+		claims := map[string]any{"sub": tc.sub}
+		if tc.token != "" {
+			claims["name"] = tc.token
+		}
+		signed := ct.session(h, map[string]any{"identity_token": ct.token(h, claims), "visitor_id": visitor.visitor})
+		if got := stored(known).str("name"); signed.contactID != known || got != tc.want {
+			t.Fatalf("%s: contact %s of %s is named %q, want %q", tc.sub, signed.contactID, known, got, tc.want)
+		}
+	}
+
+	app := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{"kind": "app", "name": "App", "app": map[string]any{"allow_anonymous": true}})
+	mobile := h.client()
+	mobile.bearer = mobile.expect(http.StatusCreated, "POST", "/client/v1/session", map[string]any{"channel_key": app.body["app"].(map[string]any)["public_key"]}).str("token")
+	mobile.expectProblem(http.StatusForbidden, "forbidden", "PUT", put, map[string]any{"name": "Ada"})
+	mobile.expect(http.StatusOK, "PUT", put, map[string]any{"email": addr()})
+
+	member := h.client()
+	member.origin = ct.origin
+	member.expectProblem(http.StatusUnauthorized, "unauthenticated", "PUT", put, map[string]any{"name": "Ada"})
+	member.bearer = ct.apiKey(h).bearer
+	member.expectProblem(http.StatusUnauthorized, "unauthenticated", "PUT", put, map[string]any{"name": "Ada"})
+	other := newChatTeam(t, h, "live", true)
+	cs.origin = other.origin
+	cs.expectProblem(http.StatusForbidden, "origin_not_allowed", "PUT", put, map[string]any{"name": "Ada"})
+	cs.origin = ct.origin
+
+	for i := 0; ; i++ {
+		r := cs.do("PUT", put, map[string]any{})
+		if r.status == http.StatusTooManyRequests && r.str("code") == "rate_limited" {
+			break
+		}
+		if r.status != http.StatusBadRequest || i == 1000 {
+			t.Fatalf("request %d: %d %s", i, r.status, r.raw)
+		}
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/contacts/"+cs.contactID, map[string]any{"blocked": true})
+	cs.expectProblem(http.StatusForbidden, "contact_blocked", "PUT", put, map[string]any{"name": "Ada"})
+}
+
 func TestIdentityTokenValidation(t *testing.T) {
 	h := newHarness(t)
 	ct := newChatTeam(t, h, "live", false)
@@ -262,6 +1009,7 @@ func TestClientOriginsAndAnonymous(t *testing.T) {
 			{"POST", "/client/v1/conversations/" + conv + "/messages", map[string]any{"body": "x", "client_id": unique("c")}},
 			{"POST", "/client/v1/conversations/" + conv + "/read", map[string]any{}},
 			{"PUT", "/client/v1/contact/email", map[string]any{"email": "success@simulator.amazonses.com"}},
+			{"PUT", "/client/v1/contact", map[string]any{"name": "Ada"}},
 			{"DELETE", "/client/v1/session", nil},
 		} {
 			r := cs.do(call.method, call.path, call.body)
@@ -1285,5 +2033,24 @@ func TestSignInWaitsForTheConversationFirst(t *testing.T) {
 	}
 	if r := <-done; r.status != http.StatusCreated {
 		t.Fatalf("sign-in: %d %s", r.status, r.raw)
+	}
+}
+
+func TestClientRealtimeTakesABrowsersLanguageTag(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	cs := ct.session(h, map[string]any{})
+	for _, tag := range []string{"tr", "TR", "zh-Hans-CN", "en-x-test", "en-US-u-hc-h12"} {
+		ws, status, err := dialContact(h, cs.token, ct.origin, "?locale="+tag)
+		if err != nil {
+			t.Fatalf("%s: %d %v", tag, status, err)
+		}
+		ws.close()
+	}
+	for _, tag := range []string{"en-x", "en-", "e", "en_US", "en%2Ctr"} {
+		if _, status, err := dialContact(h, cs.token, ct.origin, "?locale="+tag); err == nil || status != http.StatusBadRequest {
+			t.Fatalf("%s: %d %v, want 400", tag, status, err)
+		}
 	}
 }

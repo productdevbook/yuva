@@ -422,27 +422,30 @@ type exportedMessage struct {
 }
 
 type exportedConversation struct {
-	ID            uuid.UUID       `json:"id"`
-	Number        int64           `json:"number"`
-	Subject       string          `json:"subject"`
-	Inbox         string          `json:"inbox"`
-	Kind          string          `json:"kind"`
-	Channel       *string         `json:"channel,omitempty"`
-	Status        string          `json:"status"`
-	Spam          bool            `json:"spam"`
-	TrashedAt     *time.Time      `json:"trashed_at,omitempty"`
-	CreatedAt     time.Time       `json:"created_at"`
-	LastMessageAt *time.Time      `json:"last_message_at,omitempty"`
-	ClosedAt      *time.Time      `json:"closed_at,omitempty"`
-	Rating        *string         `json:"rating,omitempty"`
-	RatingComment *string         `json:"rating_comment,omitempty"`
-	RatedAt       *time.Time      `json:"rated_at,omitempty"`
-	Feedback      json.RawMessage `json:"feedback,omitempty"`
-	Fields        json.RawMessage `json:"custom_fields,omitempty"`
-	PageURL       *string         `json:"page_url,omitempty"`
-	PageTitle     *string         `json:"page_title,omitempty"`
-	Device        json.RawMessage `json:"device_info,omitempty"`
-	DeviceAt      *time.Time      `json:"device_info_at,omitempty"`
+	ID              uuid.UUID       `json:"id"`
+	Number          int64           `json:"number"`
+	Subject         string          `json:"subject"`
+	Inbox           string          `json:"inbox"`
+	Kind            string          `json:"kind"`
+	Channel         *string         `json:"channel,omitempty"`
+	Status          string          `json:"status"`
+	Spam            bool            `json:"spam"`
+	TrashedAt       *time.Time      `json:"trashed_at,omitempty"`
+	CreatedAt       time.Time       `json:"created_at"`
+	LastMessageAt   *time.Time      `json:"last_message_at,omitempty"`
+	ClosedAt        *time.Time      `json:"closed_at,omitempty"`
+	Rating          *string         `json:"rating,omitempty"`
+	RatingComment   *string         `json:"rating_comment,omitempty"`
+	RatedAt         *time.Time      `json:"rated_at,omitempty"`
+	Feedback        json.RawMessage `json:"feedback,omitempty"`
+	Fields          json.RawMessage `json:"custom_fields,omitempty"`
+	PageURL         *string         `json:"page_url,omitempty"`
+	PageTitle       *string         `json:"page_title,omitempty"`
+	LatestPageURL   *string         `json:"latest_page_url,omitempty"`
+	LatestPageTitle *string         `json:"latest_page_title,omitempty"`
+	LatestPageAt    *time.Time      `json:"latest_page_at,omitempty"`
+	Device          json.RawMessage `json:"device_info,omitempty"`
+	DeviceAt        *time.Time      `json:"device_info_at,omitempty"`
 }
 
 func (a *contactArchive) create(name string) (io.Writer, error) {
@@ -591,7 +594,7 @@ func (a *contactArchive) contact(ctx context.Context) error {
 		tags = append(tags, t.Name)
 	}
 	return a.object("contact.json", map[string]any{
-		"id": c.ID, "name": c.Name, "emails": a.emails, "typed_email": c.TypedEmail, "external_ids": ids, "attributes": json.RawMessage(c.Attributes),
+		"id": c.ID, "name": c.Name, "emails": a.emails, "typed_email": c.TypedEmail, "typed_name": c.TypedName, "external_ids": ids, "attributes": json.RawMessage(c.Attributes),
 		"tags": tags, "language": c.Locale, "blocked": c.Blocked, "created_at": c.CreatedAt, "updated_at": c.UpdatedAt, "last_active_at": c.LastActiveAt,
 		"device_info": rawOrNil(c.ClientInfo), "device_info_at": c.ClientInfoAt,
 	})
@@ -631,7 +634,8 @@ func (a *contactArchive) conversation(ctx context.Context, c store.ListExportedC
 		ID: c.ID, Number: c.Number, Subject: c.Subject, Inbox: c.InboxName, Kind: c.Kind, Channel: c.ChannelKind, Status: c.Status, Spam: c.Spam,
 		TrashedAt: c.TrashedAt, CreatedAt: c.CreatedAt, LastMessageAt: c.LastMessageAt, ClosedAt: c.ClosedAt, Rating: c.Rating,
 		RatingComment: c.RatingComment, RatedAt: c.RatedAt, Feedback: rawOrNil(c.Feedback), Fields: rawOrNil(c.Fields),
-		PageURL: c.PageUrl, PageTitle: c.PageTitle, Device: rawOrNil(c.ClientInfo), DeviceAt: c.ClientInfoAt,
+		PageURL: c.PageUrl, PageTitle: c.PageTitle, LatestPageURL: c.LatestPageUrl, LatestPageTitle: c.LatestPageTitle, LatestPageAt: c.LatestPageAt,
+		Device: rawOrNil(c.ClientInfo), DeviceAt: c.ClientInfoAt,
 	}
 	var files []exportedFile
 	err := a.list("conversations/"+c.ID.String()+".json", head, "messages", func(add func(v any) error) error {

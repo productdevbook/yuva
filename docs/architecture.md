@@ -90,6 +90,16 @@ broken client shows up in its own error log instead of as a silently wrong devic
 keep their own copy: the conversation's latest value with `client_info_at` answers what support asks,
 and the integrator guide is `docs/headless.md` ("App and device details").
 
+Latest page (migrations 00187 and 00188). A visitor's message (JSON or multipart) takes `page_url` and `page_title` by the rule
+of a conversation's start: origin and path, only on a chat channel that allows the origin, dropped otherwise, never a
+refusal. `conversations.latest_page_url`, `latest_page_title` and `latest_page_at` hold the page of the last message
+that carried one, set at the start too (page feedback included) and shown to members as `Conversation.latest_page`
+`{url, title?, seen_at}`; `page` stays where the conversation started, and pages, sites and reports still count that
+one. Only the last page is kept, no history: the conversation answers "where is the visitor now" without becoming a
+record of their browsing, and it goes with the row. `conversation.updated` (realtime and webhook) is sent when the URL
+changes, not for a new title or time. A conversation merge keeps the newer of the two; the conversation that replaces
+a trashed one takes the message's page, else the trashed one's latest. `/client/v1` never returns it.
+
 Feedback has its own place (M18). It stays a conversation, so replies, notes, assignment, e-mail
 fallback, events and webhooks are the ones every conversation has; only where it is shown and what it
 is called change. Decisions:
@@ -454,7 +464,17 @@ not the product alias of #210.
   that shares or locks the inbox itself, as feedback does for its category, locks the contact before it, and a
   contact is locked before an external id is added to it. The first server feedback makes the inbox's API channel
   under an advisory lock per inbox and only shares the inbox row, which its external id already shares. Signing in
-  holds its contacts `FOR NO KEY UPDATE`: a message being sent locks its conversation, then its author by foreign key.
+  and merging contacts hold them `FOR NO KEY UPDATE`, so a foreign key to them still passes.
+- Merging contacts (by a member or at sign-in) against what is written meanwhile: whatever locks a conversation, a
+  discussion or a board and then needs the contact (a message or mail from them, also one posted with an API key, a
+  rating, new recipients of a composed draft, a reader's posts, votes and follows) first takes the contact's advisory
+  lock shared, which a merge, a deletion of the contact or of the reader's account and a post marked as spam take
+  exclusively before any row (`LockSpamSender`). The merge locks the contact's discussions, then its conversations (the
+  order linking feedback to an idea uses), moves the contact's rows, then locks the contact `FOR UPDATE`, which waits
+  for every insert whose foreign key names it and refuses new ones, moves what came meanwhile in a second pass,
+  conversations included, and deletes the contact. A deletion locks in the same order. A new table with a foreign key
+  to `contacts` whose rows a merge keeps is added to `moveContactChildren`; an inbox's mail opt-out of either contact
+  stays. Marking a session as seen and following a confirmation link lock the contact before the session or the link.
 - The migration plans the numbers of existing conversations in `(created_at, id)` order under a short lock on
   `conversations` that also creates the trigger, then writes them in batches of 1,000.
 - `GET /v1/conversations?number=1234`, a `q` that is exactly `#1234` and `number` of MCP
@@ -1156,7 +1176,8 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   is made from the name as the panel does, with `-2`, `-3` … when taken; the identity secret is not
   returned), `create_chat_channel` (`CreateChannel` with kind `chat`; anonymous on and discussions
   `off` unless given), `update_chat_channel` (`GetChannel`, then `UpdateChannel` with the current
-  chat settings and the added and removed origins, anonymous, discussions and greeting changed),
+  chat settings and the added and removed origins, anonymous, discussions, greeting,
+  `greeting_translations`, `reply_preview`, `reply_sound` and `pre_chat` changed),
   `create_app_channel` (`CreateChannel` with kind `app`; platforms both and anonymous off unless given),
   `update_app_channel` (`GetChannel`, then `UpdateChannel` with name, platforms and anonymous as given) and
   `get_install_snippet` (`GetChannel`; the code for `html`, `react`, `nextjs`, `nuxt`, `vue`,
@@ -1335,6 +1356,11 @@ when they arrive by e-mail or inside a valid identity token: an address a visito
 widget or the feedback form is kept apart (`typed_email`), and nothing but its confirmation link is
 mailed to it: replies (continuity mail) go only to the contact's own addresses. It becomes one of
 their addresses only when someone opens the confirmation link Yuva mails to it and confirms there.
+A name an anonymous visitor types (`PUT /client/v1/contact`, only when the channel's `pre_chat.name` is not `off`) is
+kept in `contacts.typed_name` (migration 00185) and becomes the contact's `name` only while that is empty or still
+equals it; any other change of the name empties `typed_name`, so a name a member or an identity token gave is not
+overwritten (typing exactly that name empties `typed_name` too). When the visitor signs in to an existing contact, the
+visitor's name fills that contact's name only if it is empty and the token has none, and stays a typed one if it was. Sessions with an identity token are refused (`403`). The confirmation mail never quotes it.
 The link (`/email/confirm?token=…`, valid 24 hours, not sent for an address a contact already has)
 is limited (#185) to 3 rows per contact and hour and, taken all or nothing after the transaction
 commits when a mail is due, 3 a day per normalized address and caller network (IPv4 /24, IPv6 /48),
@@ -2026,7 +2052,19 @@ inline thread inside a product's own panel.
 
 - A `chat` channel has a public key (not a secret; it is embedded in pages and can be rotated), the
   exact origins whose pages may use it, whether anonymous visitors may chat, whether to ask for an
-  e-mail address when nobody is available, a greeting and launcher overrides. `/client/v1` answers
+  e-mail address when nobody is available, a greeting, launcher overrides, and whether the widget may
+  preview a new reply (`reply_preview`, on by default) and play a sound for it (`reply_sound`, off by
+  default; both `false` to `app` channels; absent on an update keeps them, migration 00184), and what to ask
+  anonymous visitors for (`pre_chat` `{name, email, timing}`: `name` and `email` each `off`, `optional` or `required`,
+  off by default, `timing` `before_first_message` or `after_first_message`; absent on an update keeps it, absent to clients when both are
+  off and on `app` channels, migration 00185). `PUT /client/v1/contact` takes the name and address in one transaction;
+  `required` is enforced by the widget only, so the server never refuses a message without them and older clients keep
+  working. The channel's greeting and the inbox's `branding.greeting` each take `greeting_translations`, up to 50
+  texts by language tag (lower case; the channel's in `chat_channels`, migration 00186, the inbox's in `branding`;
+  absent on an update keeps them). `/client/v1` sends one text and never the map: the request's `Accept-Language`
+  (by q-weight, each tag and then its parents), else the default greeting, whose language is the team's choice, so there
+  is no fallback to `default_locale` or English; the channel's greeting with its texts wins over the inbox's.
+  `/client/v1` answers
   browsers only from origins some chat channel allows (CORS) and then checks the session's own
   channel: a request for a chat channel must carry one of its origins, and one without an `Origin`
   header is refused. The server's own origin (`YUVA_PUBLIC_URL`) counts as allowed for every chat
@@ -2146,7 +2184,7 @@ inline thread inside a product's own panel.
   apps get it as `app_update` in `ClientInbox`, with or without a session. `app_update_settings` (migration
   00175) holds it; a channel without a row has the defaults (the prompt on, nothing blocked), so channels
   older than the table need none. `message` is a map of language tag to text, picked for the request's
-  language as feedback category names are (a WebSocket's frames use its handshake's `Accept-Language`).
+  language as feedback category names are (a WebSocket's frames use its `locale` parameter, else its handshake's `Accept-Language`).
   The iOS version comes from Apple's lookup service, asked about the App Store link's app and country,
   else `push.apns.bundle_id` in `us`: by the save that names another app, before its transaction, and by a
   sweep every minute that takes at most 8 apps not checked for 6 hours, 6 seconds apart and never two

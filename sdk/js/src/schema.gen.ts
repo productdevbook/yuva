@@ -13420,7 +13420,8 @@ export interface paths {
          *     when the channel is a chat channel and the page's origin is one of its allowed origins;
          *     otherwise `page_url` and `page_title` are dropped and the conversation starts without a
          *     page. The page never refuses a conversation. It is shown as `page` on the conversation and
-         *     counted per page, and never joined to a visitor of Analytics.
+         *     counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+         *     first `latest_page`, which later messages move.
          */
         post: operations["createClientConversation"];
         delete?: never;
@@ -13468,13 +13469,21 @@ export interface paths {
          * @description Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
          *     repeated `client_id` in the same conversation returns the stored message with `200`.
          *     Into a conversation a member moved to the trash, the message starts a new conversation
-         *     with the same kind, subject and page: the answer's `conversation_id` names it, and
+         *     with the same kind, subject and page (and this message's page, when kept, as its
+         *     `latest_page`): the answer's `conversation_id` names it, and
          *     `conversation.created` announces it. A `client_id` already used in the trashed
          *     conversation answers that message with `200` and starts nothing. A message to a
          *     conversation merged into another lands in that one; the answer's `conversation_id` names
          *     it.
          *     Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
          *     per IP address and per channel.
+         *
+         *     `page_url` is the page the visitor is on, kept by the same rule as for starting a
+         *     conversation: without query and fragment, only on a chat channel that allows its origin,
+         *     otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+         *     kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+         *     changes, not when the visitor writes again from the same page. A repeated `client_id`
+         *     changes nothing.
          */
         post: operations["createClientMessage"];
         delete?: never;
@@ -13594,6 +13603,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/client/v1/contact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Leave a name and an e-mail address
+         * @description Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+         *     least one.
+         *
+         *     `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+         *     identity token: the token names that contact. Line breaks and control characters become
+         *     spaces. It becomes the contact's name only while the contact has none or still has the one the
+         *     visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+         *
+         *     `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+         *     kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+         *
+         *     A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+         *     by the client only: a message without these details is never refused.
+         */
+        put: operations["updateClientContact"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/client/v1/contact/email": {
         parameters: {
             query?: never;
@@ -13618,7 +13659,8 @@ export interface paths {
          *     `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
          *     address that bounced before is stored but not mailed and shows `undeliverable`: ask for
          *     another one.
-         *     Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+         *     Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+         *     is not `off`), else `403 forbidden`.
          */
         put: operations["setClientContactEmail"];
         post?: never;
@@ -14624,8 +14666,8 @@ export interface webhooks {
         put?: never;
         /**
          * A conversation changed
-         * @description Status, assignee, priority, labels, subject or spam flag changed, or it moved to
-         *     another contact.
+         * @description Status, assignee, priority, labels, subject or spam flag changed, it moved to another
+         *     contact, or the visitor wrote from another page (`latest_page`).
          */
         post: operations["webhookConversationUpdated"];
         delete?: never;
@@ -16741,6 +16783,31 @@ export interface components {
             /** Format: uri */
             logo_url?: string;
             greeting?: string;
+            greeting_translations?: components["schemas"]["GreetingTranslations"];
+        };
+        ClientInboxBranding: {
+            /** @example #2563eb */
+            color?: string;
+            /** Format: uri */
+            logo_url?: string;
+            /**
+             * @description In the request's language (`Accept-Language`: each tag, then its parents) when the inbox has
+             *     a text for it, else the inbox's default greeting.
+             */
+            greeting?: string;
+        };
+        /**
+         * @description The greeting by language tag; a visitor with no text for their language or a parent of it gets
+         *     `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+         *     lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+         *     `InboxBranding` when there are none.
+         * @example {
+         *       "tr": "Merhaba",
+         *       "pt-br": "Olá"
+         *     }
+         */
+        GreetingTranslations: {
+            [key: string]: string;
         };
         Inbox: {
             /** Format: uuid */
@@ -18377,6 +18444,14 @@ export interface components {
             feedback?: components["schemas"]["Feedback"];
             /** @description The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise. */
             page?: components["schemas"]["SourcePage"];
+            /**
+             * @description Read-only. The page the visitor was on when they sent their latest message that carried
+             *     a kept `page_url`, the first message included. Only the last one is kept, no history; a
+             *     merge keeps the newest. Absent when none did, and on older conversations until the
+             *     visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
+             *     returns it.
+             */
+            readonly latest_page?: components["schemas"]["ConversationLatestPage"];
             /**
              * @description Read-only. The app and device details the contact's widget or SDK sent with its latest
              *     message in this conversation that carried them; absent when none did. Written by the
@@ -23452,6 +23527,19 @@ export interface components {
             position?: components["schemas"]["ChatLauncherPosition"];
             color?: string;
         };
+        /** @enum {string} */
+        ChatPreChatField: "off" | "optional" | "required";
+        /** @enum {string} */
+        ChatPreChatTiming: "before_first_message" | "after_first_message";
+        /**
+         * @description What the widget asks a visitor without an identity token for, and when. `required` is
+         *     enforced by the widget only: the server never refuses a message without these details.
+         */
+        ChatPreChat: {
+            name: components["schemas"]["ChatPreChatField"];
+            email: components["schemas"]["ChatPreChatField"];
+            timing: components["schemas"]["ChatPreChatTiming"];
+        };
         /** @description Settings of a `chat` (web widget) channel. */
         ChatChannel: {
             /**
@@ -23467,10 +23555,16 @@ export interface components {
             ask_email_offline: boolean;
             /** @description Shown before the first message; the inbox branding greeting when empty. */
             greeting: string;
+            greeting_translations: components["schemas"]["GreetingTranslations"];
             launcher: components["schemas"]["ChatLauncher"];
             discussions: components["schemas"]["DiscussionMode"];
             /** @description The widget's launcher shows the number of unread What's new entries while no messages are unread. */
             announce_updates: boolean;
+            /** @description The widget may preview a new reply above the launcher while the chat is closed. */
+            reply_preview: boolean;
+            /** @description The widget may play a short sound for a new reply; the visitor can mute it. */
+            reply_sound: boolean;
+            pre_chat: components["schemas"]["ChatPreChat"];
         };
         ChatChannelInput: {
             allowed_origins: components["schemas"]["Origin"][];
@@ -23479,11 +23573,21 @@ export interface components {
             /** @description Defaults to true. */
             ask_email_offline?: boolean;
             greeting?: string;
+            greeting_translations?: components["schemas"]["GreetingTranslations"];
             launcher?: components["schemas"]["ChatLauncher"];
             /** @description Defaults to `moderated`; on an update, absent keeps the current setting. */
             discussions?: components["schemas"]["DiscussionMode"];
             /** @description Defaults to false; on an update, absent keeps the current setting. */
             announce_updates?: boolean;
+            /** @description Defaults to true; on an update, absent keeps the current setting. */
+            reply_preview?: boolean;
+            /** @description Defaults to false; on an update, absent keeps the current setting. */
+            reply_sound?: boolean;
+            /**
+             * @description Defaults to both fields `off` and `before_first_message`; on an update, absent keeps the
+             *     current setting.
+             */
+            pre_chat?: components["schemas"]["ChatPreChat"];
         };
         /** @enum {string} */
         AppPlatform: "ios" | "android";
@@ -24005,6 +24109,18 @@ export interface components {
             /** @description Without query and fragment. */
             page_url: string;
             page_title?: string;
+        };
+        /** @description The page a visitor's latest message was sent from. */
+        ConversationLatestPage: {
+            /** @description Without query and fragment. */
+            url: string;
+            /** @description The page's title; absent when the message carried none. */
+            title?: string;
+            /**
+             * Format: date-time
+             * @description When that message was sent.
+             */
+            seen_at: string;
         };
         /**
          * @description Discussions on the channel's documentation pages. `off`: none. `moderated` (default): a
@@ -26931,7 +27047,11 @@ export interface components {
             members: components["schemas"]["ClientMember"][];
         };
         ClientChatSettings: {
-            /** @description The channel greeting, else the inbox branding greeting, else empty. */
+            /**
+             * @description The channel greeting, else the inbox branding greeting, else empty; in the request's
+             *     language (`Accept-Language`: each tag, then its parents) when that greeting has a text for
+             *     it, else its default text.
+             */
             greeting: string;
             launcher_position: components["schemas"]["ChatLauncherPosition"];
             /** @description The channel's launcher color, else the inbox branding color; absent when neither is set. */
@@ -26946,6 +27066,21 @@ export interface components {
              *     release that added What's new on; absent means `false`.
              */
             announce_updates?: boolean;
+            /**
+             * @description Preview a new reply above the launcher while the chat is closed. Always `false` on `app`
+             *     channels; absent (an older server) means `false`.
+             */
+            reply_preview?: boolean;
+            /**
+             * @description Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
+             *     channels; absent (an older server) means `false`.
+             */
+            reply_sound?: boolean;
+            /**
+             * @description Ask an anonymous visitor for these details and send them with `PUT /client/v1/contact`.
+             *     Absent when both fields are `off` and always on `app` channels.
+             */
+            pre_chat?: components["schemas"]["ChatPreChat"];
         };
         /**
          * @description The inbox's public settings. `live` inboxes carry `presence`; `async` inboxes never do and
@@ -26955,7 +27090,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             name: string;
-            branding: components["schemas"]["InboxBranding"];
+            branding: components["schemas"]["ClientInboxBranding"];
             default_locale: components["schemas"]["LanguageTag"];
             timezone: string;
             mode: components["schemas"]["InboxMode"];
@@ -27208,6 +27343,10 @@ export interface components {
             body?: string;
             /** @description Makes the request idempotent within the conversation. */
             client_id?: string;
+            /** @description The page the visitor is on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow. */
+            page_url?: string;
+            /** @description The page's title; ignored without a kept `page_url`. */
+            page_title?: string;
             /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -27217,6 +27356,10 @@ export interface components {
         ClientMessageCreateMultipart: {
             body?: string;
             client_id?: string;
+            /** @description The page the visitor is on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow. */
+            page_url?: string;
+            /** @description The page's title; ignored without a kept `page_url`. */
+            page_title?: string;
             /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -27282,6 +27425,12 @@ export interface components {
             /** Format: uuid */
             last_read_message_id?: string;
             unread: boolean;
+        };
+        /** @description At least one field. */
+        ClientContactUpdate: {
+            name?: string;
+            /** Format: email */
+            email?: string;
         };
         ClientEmailUpdate: {
             email: components["schemas"]["Email"];
@@ -52565,6 +52714,34 @@ export interface operations {
             429: components["responses"]["Problem"];
         };
     };
+    updateClientContact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientContactUpdate"];
+            };
+        };
+        responses: {
+            /** @description The contact. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientContact"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+        };
+    };
     setClientContactEmail: {
         parameters: {
             query?: never;
@@ -52867,6 +53044,13 @@ export interface operations {
                 token?: string;
                 /** @description Replay the events after this one before streaming live ones. */
                 last_event_id?: number;
+                /**
+                 * @description The language of the texts in the frames (the greeting, category names, the update prompt).
+                 *     A browser cannot set `Accept-Language` on a WebSocket, so this takes its place; the
+                 *     handshake's header is used when absent. Any tag a browser reports is taken, extensions and
+                 *     capitals included; the texts are found by it and then by its parents.
+                 */
+                locale?: string;
             };
             header?: never;
             path?: never;

@@ -70,7 +70,7 @@ RETURNING e.storage_key;
 SELECT storage_key FROM contact_data_exports WHERE workspace_id = @workspace_id;
 
 -- name: GetExportedContact :one
-SELECT id, name, attributes, blocked, created_at, updated_at, locale, typed_email, last_active_at, client_info, client_info_at
+SELECT id, name, attributes, blocked, created_at, updated_at, locale, typed_email, typed_name, last_active_at, client_info, client_info_at
 FROM contacts WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: ListExportedExternalIDs :many
@@ -83,7 +83,7 @@ ORDER BY i.name, x.external_id;
 -- name: ListExportedConversations :many
 SELECT c.id, c.number, c.subject, i.name AS inbox_name, c.kind, c.channel_kind, c.status, c.spam, c.trashed_at, c.created_at,
        c.last_message_at, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.feedback, c.fields, c.page_url, c.page_title,
-       c.client_info, c.client_info_at
+       c.latest_page_url, c.latest_page_title, c.latest_page_at, c.client_info, c.client_info_at
 FROM conversations c
 JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 WHERE c.workspace_id = @workspace_id AND c.contact_id = @contact_id AND NOT i.personal AND c.draft_of IS NULL

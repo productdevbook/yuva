@@ -58,6 +58,8 @@ func chatChannelBody(c store.ChatChannel) *oas.ChatChannel {
 		PublicKey: c.PublicKey, AllowAnonymous: c.AllowAnonymous, AskEmailOffline: c.AskEmailOffline,
 		Greeting: c.Greeting, AllowedOrigins: make([]oas.Origin, len(c.AllowedOrigins)),
 		Launcher: oas.ChatLauncher{Color: c.LauncherColor}, Discussions: oas.DiscussionMode(c.Discussions), AnnounceUpdates: c.AnnounceUpdates,
+		ReplyPreview: c.ReplyPreview, ReplySound: c.ReplySound, PreChat: preChatBody(c),
+		GreetingTranslations: languageTexts(c.GreetingTranslations),
 	}
 	for i, o := range c.AllowedOrigins {
 		out.AllowedOrigins[i] = oas.Origin(o)
@@ -67,6 +69,24 @@ func chatChannelBody(c store.ChatChannel) *oas.ChatChannel {
 		out.Launcher.Position = &p
 	}
 	return out
+}
+
+func preChatBody(c store.ChatChannel) oas.ChatPreChat {
+	return oas.ChatPreChat{Name: oas.ChatPreChatField(c.PreChatName), Email: oas.ChatPreChatField(c.PreChatEmail), Timing: oas.ChatPreChatTiming(c.PreChatTiming)}
+}
+
+func setPreChat(out *store.SaveChatChannelParams, in oas.ChatPreChat) error {
+	if !in.Name.Valid() {
+		return errValidation("chat.pre_chat.name must be off, optional or required")
+	}
+	if !in.Email.Valid() {
+		return errValidation("chat.pre_chat.email must be off, optional or required")
+	}
+	if !in.Timing.Valid() {
+		return errValidation("chat.pre_chat.timing must be before_first_message or after_first_message")
+	}
+	out.PreChatName, out.PreChatEmail, out.PreChatTiming = string(in.Name), string(in.Email), string(in.Timing)
+	return nil
 }
 
 func appChannelBody(c store.ChatChannel) *oas.AppChannel {
@@ -80,7 +100,8 @@ func appChannelBody(c store.ChatChannel) *oas.AppChannel {
 func appChannelParams(workspaceID, channelID uuid.UUID, in *oas.AppChannelInput, cur *store.ChatChannel) (store.SaveChatChannelParams, error) {
 	out := store.SaveChatChannelParams{
 		WorkspaceID: workspaceID, ChannelID: channelID, AskEmailOffline: true, AllowedOrigins: []string{}, Platforms: allPlatforms,
-		Discussions: string(oas.DiscussionModeOff),
+		Discussions: string(oas.DiscussionModeOff), GreetingTranslations: []byte("{}"),
+		PreChatName: string(oas.PreChatOff), PreChatEmail: string(oas.PreChatOff), PreChatTiming: string(oas.PreChatBeforeFirstMessage),
 	}
 	if cur != nil {
 		out.PublicKey, out.AllowAnonymous = cur.PublicKey, cur.AllowAnonymous
@@ -119,14 +140,16 @@ func appChannelParams(workspaceID, channelID uuid.UUID, in *oas.AppChannelInput,
 func chatChannelParams(workspaceID, channelID uuid.UUID, in *oas.ChatChannelInput, cur *store.ChatChannel) (store.SaveChatChannelParams, error) {
 	out := store.SaveChatChannelParams{
 		WorkspaceID: workspaceID, ChannelID: channelID, AskEmailOffline: true, Platforms: []string{},
-		Discussions: string(oas.DiscussionModeModerated),
+		Discussions: string(oas.DiscussionModeModerated), ReplyPreview: true,
+		PreChatName: string(oas.PreChatOff), PreChatEmail: string(oas.PreChatOff), PreChatTiming: string(oas.PreChatBeforeFirstMessage),
 	}
 	if cur != nil {
 		out.PublicKey = cur.PublicKey
 		if cur.Discussions != "" {
 			out.Discussions = cur.Discussions
 		}
-		out.AnnounceUpdates = cur.AnnounceUpdates
+		out.AnnounceUpdates, out.ReplyPreview, out.ReplySound = cur.AnnounceUpdates, cur.ReplyPreview, cur.ReplySound
+		out.PreChatName, out.PreChatEmail, out.PreChatTiming = cur.PreChatName, cur.PreChatEmail, cur.PreChatTiming
 	} else {
 		out.PublicKey = newChatKey()
 	}
@@ -159,6 +182,17 @@ func chatChannelParams(workspaceID, channelID uuid.UUID, in *oas.ChatChannelInpu
 	if in.AnnounceUpdates != nil {
 		out.AnnounceUpdates = *in.AnnounceUpdates
 	}
+	if in.ReplyPreview != nil {
+		out.ReplyPreview = *in.ReplyPreview
+	}
+	if in.ReplySound != nil {
+		out.ReplySound = *in.ReplySound
+	}
+	if in.PreChat != nil {
+		if err := setPreChat(&out, *in.PreChat); err != nil {
+			return out, err
+		}
+	}
 	if in.Greeting != nil {
 		g, err := trimmed(*in.Greeting, 0, 500, "chat.greeting")
 		if err != nil {
@@ -166,6 +200,17 @@ func chatChannelParams(workspaceID, channelID uuid.UUID, in *oas.ChatChannelInpu
 		}
 		out.Greeting = g
 	}
+	var translations map[string]string
+	if in.GreetingTranslations != nil {
+		translations = *in.GreetingTranslations
+	} else if cur != nil {
+		translations = languageTexts(cur.GreetingTranslations)
+	}
+	texts, err := greetingTranslations("chat", out.Greeting, translations)
+	if err != nil {
+		return out, err
+	}
+	out.GreetingTranslations = mustJSON(texts)
 	if l := in.Launcher; l != nil {
 		if l.Position != nil {
 			if !l.Position.Valid() {

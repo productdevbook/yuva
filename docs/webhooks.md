@@ -39,7 +39,7 @@ or out of order: skip a `webhook-id` you have handled and order by `timestamp`.
 | Type | When | `data` |
 |---|---|---|
 | `conversation.created` | A conversation started, feedback included | `conversation`, `contact` |
-| `conversation.updated` | Status, assignee, priority, labels, subject or spam flag changed, or it moved | `conversation`, `contact` |
+| `conversation.updated` | Status, assignee, priority, labels, subject or spam flag changed, it moved, or the visitor wrote from another page (`latest_page`) | `conversation`, `contact` |
 | `conversation.rated` | The contact rated it (`conversation.rating`) | `conversation`, `contact` |
 | `conversation.trashed`, `conversation.restored` | A conversation was moved to the [Trash](headless.md#deleting-conversations) or brought back | `conversation`, `contact` |
 | `conversation.deleted` | The Trash deleted it for good, 30 days after it was trashed | `conversation` with only `id`, `inbox_id`, `contact_id` |

@@ -2738,6 +2738,45 @@ func (e ChatLauncherPosition) Valid() bool {
 	}
 }
 
+// Defines values for ChatPreChatField.
+const (
+	PreChatOff      ChatPreChatField = "off"
+	PreChatOptional ChatPreChatField = "optional"
+	PreChatRequired ChatPreChatField = "required"
+)
+
+// Valid indicates whether the value is a known member of the ChatPreChatField enum.
+func (e ChatPreChatField) Valid() bool {
+	switch e {
+	case PreChatOff:
+		return true
+	case PreChatOptional:
+		return true
+	case PreChatRequired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChatPreChatTiming.
+const (
+	PreChatAfterFirstMessage  ChatPreChatTiming = "after_first_message"
+	PreChatBeforeFirstMessage ChatPreChatTiming = "before_first_message"
+)
+
+// Valid indicates whether the value is a known member of the ChatPreChatTiming enum.
+func (e ChatPreChatTiming) Valid() bool {
+	switch e {
+	case PreChatAfterFirstMessage:
+		return true
+	case PreChatBeforeFirstMessage:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ClientContactUpdatedEventType.
 const (
 	ClientContactUpdatedEventTypeContactUpdated ClientContactUpdatedEventType = "contact.updated"
@@ -14715,12 +14754,31 @@ type ChatChannel struct {
 	// Greeting Shown before the first message; the inbox branding greeting when empty.
 	Greeting string `json:"greeting"`
 
+	// GreetingTranslations The greeting by language tag; a visitor with no text for their language or a parent of it gets
+	// `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+	// lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+	// `InboxBranding` when there are none.
+	//
+	//
+	// Examples: {"pt-br":"Olá","tr":"Merhaba"}
+	GreetingTranslations GreetingTranslations `json:"greeting_translations"`
+
 	// Launcher The floating launcher. Absent values fall back to the inbox branding.
 	Launcher ChatLauncher `json:"launcher"`
+
+	// PreChat What the widget asks a visitor without an identity token for, and when. `required` is
+	// enforced by the widget only: the server never refuses a message without these details.
+	PreChat ChatPreChat `json:"pre_chat"`
 
 	// PublicKey Identifies the channel to the widget (`channel_key`). Not a secret: it is embedded in
 	// web pages. Rotate it with `POST /v1/channels/{id}/public-key`.
 	PublicKey string `json:"public_key"`
+
+	// ReplyPreview The widget may preview a new reply above the launcher while the chat is closed.
+	ReplyPreview bool `json:"reply_preview"`
+
+	// ReplySound The widget may play a short sound for a new reply; the visitor can mute it.
+	ReplySound bool `json:"reply_sound"`
 }
 
 // ChatChannelInput defines model for ChatChannelInput.
@@ -14739,8 +14797,27 @@ type ChatChannelInput struct {
 	Discussions *DiscussionMode `json:"discussions,omitempty"`
 	Greeting    *string         `json:"greeting,omitempty"`
 
+	// GreetingTranslations The greeting by language tag; a visitor with no text for their language or a parent of it gets
+	// `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+	// lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+	// `InboxBranding` when there are none.
+	//
+	//
+	// Examples: {"pt-br":"Olá","tr":"Merhaba"}
+	GreetingTranslations *GreetingTranslations `json:"greeting_translations,omitempty"`
+
 	// Launcher The floating launcher. Absent values fall back to the inbox branding.
 	Launcher *ChatLauncher `json:"launcher,omitempty"`
+
+	// PreChat Defaults to both fields `off` and `before_first_message`; on an update, absent keeps the
+	// current setting.
+	PreChat *ChatPreChat `json:"pre_chat,omitempty"`
+
+	// ReplyPreview Defaults to true; on an update, absent keeps the current setting.
+	ReplyPreview *bool `json:"reply_preview,omitempty"`
+
+	// ReplySound Defaults to false; on an update, absent keeps the current setting.
+	ReplySound *bool `json:"reply_sound,omitempty"`
 }
 
 // ChatLauncher The floating launcher. Absent values fall back to the inbox branding.
@@ -14751,6 +14828,20 @@ type ChatLauncher struct {
 
 // ChatLauncherPosition defines model for ChatLauncherPosition.
 type ChatLauncherPosition string
+
+// ChatPreChat What the widget asks a visitor without an identity token for, and when. `required` is
+// enforced by the widget only: the server never refuses a message without these details.
+type ChatPreChat struct {
+	Email  ChatPreChatField  `json:"email"`
+	Name   ChatPreChatField  `json:"name"`
+	Timing ChatPreChatTiming `json:"timing"`
+}
+
+// ChatPreChatField defines model for ChatPreChatField.
+type ChatPreChatField string
+
+// ChatPreChatTiming defines model for ChatPreChatTiming.
+type ChatPreChatTiming string
 
 // ClientAppUpdate Which versions of the app are current, for the update prompt. Compare the installed version
 // number by number: below `minimum_version` the app must be updated; below `latest_version`
@@ -14855,12 +14946,26 @@ type ClientChatSettings struct {
 	// Discussions `off` on `app` channels.
 	Discussions DiscussionMode `json:"discussions"`
 
-	// Greeting The channel greeting, else the inbox branding greeting, else empty.
+	// Greeting The channel greeting, else the inbox branding greeting, else empty; in the request's
+	// language (`Accept-Language`: each tag, then its parents) when that greeting has a text for
+	// it, else its default text.
 	Greeting string `json:"greeting"`
 
 	// LauncherColor The channel's launcher color, else the inbox branding color; absent when neither is set.
 	LauncherColor    *string              `json:"launcher_color,omitempty"`
 	LauncherPosition ChatLauncherPosition `json:"launcher_position"`
+
+	// PreChat Ask an anonymous visitor for these details and send them with `PUT /client/v1/contact`.
+	// Absent when both fields are `off` and always on `app` channels.
+	PreChat *ChatPreChat `json:"pre_chat,omitempty"`
+
+	// ReplyPreview Preview a new reply above the launcher while the chat is closed. Always `false` on `app`
+	// channels; absent (an older server) means `false`.
+	ReplyPreview *bool `json:"reply_preview,omitempty"`
+
+	// ReplySound Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
+	// channels; absent (an older server) means `false`.
+	ReplySound *bool `json:"reply_sound,omitempty"`
 }
 
 // ClientContact defines model for ClientContact.
@@ -14884,6 +14989,12 @@ type ClientContact struct {
 	//
 	// Examples: owner@example.com
 	TypedEmail *Email `json:"typed_email,omitempty"`
+}
+
+// ClientContactUpdate At least one field.
+type ClientContactUpdate struct {
+	Email *string `json:"email,omitempty"`
+	Name  *string `json:"name,omitempty"`
 }
 
 // ClientContactUpdatedEvent The session's contact changed in what `ClientContact` shows.
@@ -15378,7 +15489,7 @@ type ClientInbox struct {
 	// `attachment_too_large` or 415 `attachment_type_not_allowed` anyway. An empty `types`
 	// accepts no file: hide the attach button.
 	Attachments ClientAttachmentLimits `json:"attachments"`
-	Branding    InboxBranding          `json:"branding"`
+	Branding    ClientInboxBranding    `json:"branding"`
 
 	// BusinessHours When `enabled` is false the inbox counts as always open.
 	BusinessHours BusinessHours      `json:"business_hours"`
@@ -15432,6 +15543,17 @@ type ClientInbox struct {
 	// server with `YUVA_WHATS_NEW=off`); show the What's new tile only then. An
 	// `inbox.updated` frame brings every change.
 	WhatsNew *ClientInboxWhatsNew `json:"whats_new,omitempty"`
+}
+
+// ClientInboxBranding defines model for ClientInboxBranding.
+type ClientInboxBranding struct {
+	// Color Examples: #2563eb
+	Color *string `json:"color,omitempty"`
+
+	// Greeting In the request's language (`Accept-Language`: each tag, then its parents) when the inbox has
+	// a text for it, else the inbox's default greeting.
+	Greeting *string `json:"greeting,omitempty"`
+	LogoUrl  *string `json:"logo_url,omitempty"`
 }
 
 // ClientInboxHelp The inbox's published help center.
@@ -15608,6 +15730,12 @@ type ClientMessageCreate struct {
 	// ClientInfo Replaces the session's `client_info` from this request on, so an SDK can refresh it
 	// without a new session. In multipart, a `client_info` part holding the JSON object.
 	ClientInfo *ClientInfo `json:"client_info,omitempty"`
+
+	// PageTitle The page's title; ignored without a kept `page_url`.
+	PageTitle *string `json:"page_title,omitempty"`
+
+	// PageUrl The page the visitor is on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
+	PageUrl *string `json:"page_url,omitempty"`
 }
 
 // ClientMessageCreateMultipart defines model for ClientMessageCreateMultipart.
@@ -15619,6 +15747,12 @@ type ClientMessageCreateMultipart struct {
 	// without a new session. In multipart, a `client_info` part holding the JSON object.
 	ClientInfo *ClientInfo           `json:"client_info,omitempty"`
 	Files      *[]openapi_types.File `json:"files,omitempty"`
+
+	// PageTitle The page's title; ignored without a kept `page_url`.
+	PageTitle *string `json:"page_title,omitempty"`
+
+	// PageUrl The page the visitor is on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
+	PageUrl *string `json:"page_url,omitempty"`
 }
 
 // ClientMessageEvent A message was added or changed. `message.redacted`: a member removed its content; `data`
@@ -16847,6 +16981,13 @@ type Conversation struct {
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
 
+	// LatestPage Read-only. The page the visitor was on when they sent their latest message that carried
+	// a kept `page_url`, the first message included. Only the last one is kept, no history; a
+	// merge keeps the newest. Absent when none did, and on older conversations until the
+	// visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
+	// returns it.
+	LatestPage *ConversationLatestPage `json:"latest_page,omitempty"`
+
 	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
 	// creation, never changed and never reused; people quote it as `#1234`. It is not on
 	// `/client/v1`, where it would show the team's volume.
@@ -17210,6 +17351,18 @@ type ConversationIncidentList struct {
 // ConversationKind `feedback` conversations carry `feedback` metadata; everything else is `conversation`.
 type ConversationKind string
 
+// ConversationLatestPage The page a visitor's latest message was sent from.
+type ConversationLatestPage struct {
+	// SeenAt When that message was sent.
+	SeenAt time.Time `json:"seen_at"`
+
+	// Title The page's title; absent when the message carried none.
+	Title *string `json:"title,omitempty"`
+
+	// Url Without query and fragment.
+	Url string `json:"url"`
+}
+
 // ConversationListItem A conversation with what a list row shows.
 type ConversationListItem struct {
 	// AssignWaitingSince Automatic assignment found nobody eligible at this time and the conversation waits for
@@ -17317,6 +17470,13 @@ type ConversationListItem struct {
 	// anything, and in conversations the contact only reaches by e-mail. A `contact.read`
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
+
+	// LatestPage Read-only. The page the visitor was on when they sent their latest message that carried
+	// a kept `page_url`, the first message included. Only the last one is kept, no history; a
+	// merge keeps the newest. Absent when none did, and on older conversations until the
+	// visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
+	// returns it.
+	LatestPage *ConversationLatestPage `json:"latest_page,omitempty"`
 
 	// MessageCount Messages to or from the contact: sent messages, not drafts, notes, events or
 	// forwards. A redacted message still counts; its line stays in the timeline.
@@ -20245,6 +20405,14 @@ type GrafanaWebhookBody struct {
 // GrafanaWebhookBodyState defines model for GrafanaWebhookBody.State.
 type GrafanaWebhookBodyState string
 
+// GreetingTranslations The greeting by language tag; a visitor with no text for their language or a parent of it gets
+// `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+// lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+// `InboxBranding` when there are none.
+//
+// Examples: {"pt-br":"Olá","tr":"Merhaba"}
+type GreetingTranslations map[string]string
+
 // Health defines model for Health.
 type Health struct {
 	Status HealthStatus `json:"status"`
@@ -21676,7 +21844,16 @@ type InboxBranding struct {
 	// Color Examples: #2563eb
 	Color    *string `json:"color,omitempty"`
 	Greeting *string `json:"greeting,omitempty"`
-	LogoUrl  *string `json:"logo_url,omitempty"`
+
+	// GreetingTranslations The greeting by language tag; a visitor with no text for their language or a parent of it gets
+	// `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+	// lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+	// `InboxBranding` when there are none.
+	//
+	//
+	// Examples: {"pt-br":"Olá","tr":"Merhaba"}
+	GreetingTranslations *GreetingTranslations `json:"greeting_translations,omitempty"`
+	LogoUrl              *string               `json:"logo_url,omitempty"`
 }
 
 // InboxChannelCounts How many channels of each kind the inbox has; on `GET /v1/inboxes` and `GET /v1/inboxes/{id}`.
@@ -27750,7 +27927,14 @@ type StatusIncidentConversation struct {
 	// anything, and in conversations the contact only reaches by e-mail. A `contact.read`
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
-	LinkedAt            time.Time  `json:"linked_at"`
+
+	// LatestPage Read-only. The page the visitor was on when they sent their latest message that carried
+	// a kept `page_url`, the first message included. Only the last one is kept, no history; a
+	// merge keeps the newest. Absent when none did, and on older conversations until the
+	// visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
+	// returns it.
+	LatestPage *ConversationLatestPage `json:"latest_page,omitempty"`
+	LinkedAt   time.Time               `json:"linked_at"`
 
 	// MessageCount Messages to or from the contact: sent messages, not drafts, notes, events or
 	// forwards. A redacted message still counts; its line stays in the timeline.
@@ -35990,6 +36174,9 @@ type CreatePageRatingJSONRequestBody = PageRatingCreate
 // CreateClientSubscriptionJSONRequestBody defines body for CreateClientSubscription for application/json ContentType.
 type CreateClientSubscriptionJSONRequestBody = ClientSubscriptionCreate
 
+// UpdateClientContactJSONRequestBody defines body for UpdateClientContact for application/json ContentType.
+type UpdateClientContactJSONRequestBody = ClientContactUpdate
+
 // SetClientContactEmailJSONRequestBody defines body for SetClientContactEmail for application/json ContentType.
 type SetClientContactEmailJSONRequestBody = ClientEmailUpdate
 
@@ -41125,6 +41312,9 @@ type ServerInterface interface {
 	// GetClientWhatsNewEntry A What's new entry
 	// (GET /client/v1/channels/{channel_key}/whats-new/{entryId})
 	GetClientWhatsNewEntry(w http.ResponseWriter, r *http.Request, channelKey ClientWhatsNewChannelKey, entryId ChangelogEntryId, params GetClientWhatsNewEntryParams)
+	// UpdateClientContact Leave a name and an e-mail address
+	// (PUT /client/v1/contact)
+	UpdateClientContact(w http.ResponseWriter, r *http.Request)
 	// SetClientContactEmail Leave an e-mail address for replies
 	// (PUT /client/v1/contact/email)
 	SetClientContactEmail(w http.ResponseWriter, r *http.Request)
@@ -43769,6 +43959,20 @@ func (siw *ServerInterfaceWrapper) GetClientWhatsNewEntry(w http.ResponseWriter,
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetClientWhatsNewEntry(w, r, channelKey, entryId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateClientContact operation middleware
+func (siw *ServerInterfaceWrapper) UpdateClientContact(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateClientContact(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -79721,6 +79925,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/rating", wrapper.RateClientConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/typing", wrapper.SetClientTyping)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/feedback", wrapper.CreateClientFeedback)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/client/v1/contact", wrapper.UpdateClientContact)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/client/v1/contact/email", wrapper.SetClientContactEmail)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/push-devices", wrapper.RegisterClientPushDevice)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/client/v1/push-devices/{pushDeviceId}", wrapper.DeleteClientPushDevice)
@@ -85661,6 +85866,86 @@ func (response GetClientWhatsNewEntry404ApplicationProblemPlusJSONResponse) Visi
 type GetClientWhatsNewEntry429ApplicationProblemPlusJSONResponse Problem
 
 func (response GetClientWhatsNewEntry429ApplicationProblemPlusJSONResponse) VisitGetClientWhatsNewEntryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateClientContactRequestObject struct {
+	Body *UpdateClientContactJSONRequestBody
+}
+
+type UpdateClientContactResponseObject interface {
+	VisitUpdateClientContactResponse(w http.ResponseWriter) error
+}
+
+type UpdateClientContact200JSONResponse ClientContact
+
+func (response UpdateClientContact200JSONResponse) VisitUpdateClientContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateClientContact400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateClientContact400ApplicationProblemPlusJSONResponse) VisitUpdateClientContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateClientContact401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateClientContact401ApplicationProblemPlusJSONResponse) VisitUpdateClientContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateClientContact403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateClientContact403ApplicationProblemPlusJSONResponse) VisitUpdateClientContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateClientContact429ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateClientContact429ApplicationProblemPlusJSONResponse) VisitUpdateClientContactResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -133157,6 +133442,9 @@ type StrictServerInterface interface {
 	// GetClientWhatsNewEntry A What's new entry
 	// (GET /client/v1/channels/{channel_key}/whats-new/{entryId})
 	GetClientWhatsNewEntry(ctx context.Context, request GetClientWhatsNewEntryRequestObject) (GetClientWhatsNewEntryResponseObject, error)
+	// UpdateClientContact Leave a name and an e-mail address
+	// (PUT /client/v1/contact)
+	UpdateClientContact(ctx context.Context, request UpdateClientContactRequestObject) (UpdateClientContactResponseObject, error)
 	// SetClientContactEmail Leave an e-mail address for replies
 	// (PUT /client/v1/contact/email)
 	SetClientContactEmail(ctx context.Context, request SetClientContactEmailRequestObject) (SetClientContactEmailResponseObject, error)
@@ -135574,6 +135862,37 @@ func (sh *strictHandler) GetClientWhatsNewEntry(w http.ResponseWriter, r *http.R
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetClientWhatsNewEntryResponseObject); ok {
 		if err := validResponse.VisitGetClientWhatsNewEntryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateClientContact operation middleware
+func (sh *strictHandler) UpdateClientContact(w http.ResponseWriter, r *http.Request) {
+	var request UpdateClientContactRequestObject
+
+	var body UpdateClientContactJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateClientContact(ctx, request.(UpdateClientContactRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateClientContact")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateClientContactResponseObject); ok {
+		if err := validResponse.VisitUpdateClientContactResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

@@ -106,8 +106,8 @@ Tags: [New], [Change] (with the reason), [Exists].
 - [Exists] Who: owners, admins and unlimited keys or grants, scopes `contacts:read` and `conversations:read`; agents
   `403 forbidden`. Not in MCP.
 - [Exists] ZIP: `manifest.json` (format version 1, created_at, what was left out and why, counts), `contact.json`
-  (profile, addresses, external ids, attributes, tags, language, device info, blocked), `conversations/<id>.json`
-  (subject, inbox, status, times, rating, feedback category and details, custom fields, messages with time,
+  (profile, typed name, addresses, external ids, attributes, tags, language, device info, blocked), `conversations/<id>.json`
+  (subject, inbox, status, times, rating, feedback category and details, custom fields, start and latest page, messages with time,
   direction, author kind, text, HTML, attachment names, redaction mark), `attachments/<message id>/<name>`,
   `participations.json` (messages this person wrote in others' conversations), `subscriptions.json`,
   `consent.json`, `suppressions.json`, `mailings.json` (broadcast name, sent, state, clicked, replied,

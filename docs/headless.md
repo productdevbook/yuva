@@ -87,9 +87,39 @@ seconds, keep backing off while it repeats, and reconnect only when the page or 
 A connection replays at most 1,000 events and nothing from before its session was created. When more lie
 between `last_event_id` and now it sends `resync_required`: reload over HTTP, as for an expired position.
 
-### The visitor's e-mail address
+### The visitor's language
 
-An address a visitor types (`PUT /client/v1/contact/email`, the feedback form, or an unconfirmed `email` in an
+Send the visitor's language as `Accept-Language` on `/client/v1` requests. `inbox.chat.greeting` and
+`inbox.branding.greeting` then carry the greeting in that language (`de-AT` also takes a `de` text), or the default
+greeting when there is none. A browser cannot set headers on a WebSocket, so give `GET /client/v1/realtime` the
+same tag as `?locale=`: its `inbox.updated` frames use it. A value that is no language tag answers `400`.
+
+Set the texts with `greeting_translations` next to `greeting`, in `chat` on a chat channel or in `branding` on an
+inbox: an object of language tag to text, at most 50 of up to 500 characters each. A channel's greeting wins over
+the inbox's. An update without the field keeps the texts and `{}` clears them; `greeting` cannot be empty while
+there are any.
+
+### The visitor's name and e-mail address
+
+When a chat channel asks for them, `inbox.chat.pre_chat` on the session and channel answers says so: `name` and
+`email` are each `off`, `optional` or `required`, and `timing` is `before_first_message` or
+`after_first_message`. It is absent when both are `off`. Your client asks for them and enforces `required`; the server
+never refuses a message without them. Send one or both with `PUT /client/v1/contact`:
+
+```bash
+curl -X PUT https://support.example.com/client/v1/contact \
+  -H "Authorization: Bearer $SESSION_TOKEN" -H "Origin: https://www.example.com" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
+```
+
+- It answers the contact. The name is used only while the contact has none or still has the one the visitor typed
+  before: a name your team gave stays, and the answer shows it.
+- `403 forbidden`: the channel does not ask for that field, or a signed-in contact sent a name (the
+  [identity token](identity.md) names them). Nothing is stored; drop the form and go on.
+- `email` is also allowed when `ask_email_offline` is on, and is treated like any typed address:
+
+An address a visitor types (`PUT /client/v1/contact` or `PUT /client/v1/contact/email`, the feedback form, or an unconfirmed `email` in an
 [identity token](identity.md)) is kept apart. Nothing but one confirmation link is mailed to it, and replies
 are e-mailed only after it is confirmed. `email_confirmation` on the contact says where it stands:
 
@@ -137,6 +167,23 @@ conversations), and in the events and webhooks that carry them; MCP's `get_conve
 return it inside `customer_content`. `/client/v1` never returns it. The server keeps what it gets: to send
 nothing, pass `clientInfo: false` to `createYuvaClient()`, set `client-info="off"` on the widget, or
 `sendsClientInfo: false` in the Swift and Kotlin configuration.
+
+### The page the visitor is on
+
+`POST /client/v1/conversations` and `POST /client/v1/conversations/{id}/messages` (JSON or multipart) take
+`page_url` and `page_title`:
+
+```json
+{"body": "Is VAT included?", "page_url": "https://www.example.com/pricing?plan=pro", "page_title": "Pricing"}
+```
+
+The server keeps the address without query and fragment, and only on a `chat` channel that allows its origin.
+Anything else is dropped, also a title over 300 characters: the page never refuses a message. Members read the page
+of the visitor's latest message that carried one as `latest_page` (`url`, `title`, `seen_at`) on the conversation,
+next to `page`, where it started. Only the last page is kept, no history, and it goes with the conversation; a merge
+keeps the newer one. `conversation.updated` is sent when the address changes, not for another message from the same
+page. `/client/v1` never returns it. The widget and `createYuvaClient()` send the page when a conversation starts, not
+with later messages yet.
 
 Outside a browser, use an `app` channel's key; `chat` channels accept only their allowed origins.
 React hooks are in `useyuva/react`; every option is in the [SDK README](../sdk/js/README.md).
