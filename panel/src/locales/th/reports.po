@@ -398,6 +398,10 @@ msgstr "ป้ายกำกับ"
 msgid "Load and first reply"
 msgstr "การโหลดและการตอบกลับครั้งแรก"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "โหลดเพิ่ม"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "ต่ำสุดในหมู่สมาชิก"

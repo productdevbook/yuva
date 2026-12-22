@@ -398,6 +398,10 @@ msgstr "Метка"
 msgid "Load and first reply"
 msgstr "Нагрузка и первый ответ"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Загрузить ещё"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Минимум среди участников"

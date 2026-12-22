@@ -398,6 +398,10 @@ msgstr "Tunniste"
 msgid "Load and first reply"
 msgstr "Lataus ja ensimmäinen vastaus"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Lataa lisää"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Alhaisin jäsenten joukossa"

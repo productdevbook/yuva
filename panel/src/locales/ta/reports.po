@@ -398,6 +398,10 @@ msgstr "லேபிள்"
 msgid "Load and first reply"
 msgstr "ஏற்றம் மற்றும் முதல் பதில்"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "மேலும் ஏற்று"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "உறுப்பினர்களில் மிகக் குறைவு"

@@ -398,6 +398,10 @@ msgstr "Ετικέτα"
 msgid "Load and first reply"
 msgstr "Φόρτος και πρώτη απάντηση"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Φόρτωση περισσότερων"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Το χαμηλότερο ανάμεσα στα μέλη"

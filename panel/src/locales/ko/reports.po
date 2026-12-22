@@ -398,6 +398,10 @@ msgstr "레이블"
 msgid "Load and first reply"
 msgstr "로드와 첫 답장"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "더 보기"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "멤버 중 최저"

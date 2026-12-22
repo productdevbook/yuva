@@ -398,6 +398,10 @@ msgstr "Etiket"
 msgid "Load and first reply"
 msgstr "Yük ve ilk yanıt"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Daha fazla yükle"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Üyeler arasında en düşük"

@@ -398,6 +398,10 @@ msgstr "Мітка"
 msgid "Load and first reply"
 msgstr "Навантаження та перша відповідь"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Завантажити ще"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Мінімум серед учасників"

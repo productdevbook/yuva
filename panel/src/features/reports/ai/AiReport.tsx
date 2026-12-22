@@ -19,7 +19,7 @@ import { useProduct } from "@/lib/products"
 import { useSession } from "@/lib/session"
 import { isSupport, useInboxes } from "@/lib/workspace"
 
-function Figures({ report, period }: { report: Report; period: ReportPeriod }) {
+function Figures({ report, period, stale }: { report: Report; period: ReportPeriod; stale: boolean }) {
   const { t, i18n } = useLingui()
   const inboxes = useInboxes().data ?? []
   const number = new Intl.NumberFormat(i18n.locale)
@@ -44,7 +44,7 @@ function Figures({ report, period }: { report: Report; period: ReportPeriod }) {
           </span>
           <Download
             query={period.query}
-            disabled={!period.valid}
+            disabled={!period.valid || stale}
             download={() => downloadAiReport(report, (id) => inboxes.find((i) => i.id === id)?.name ?? "")}
           />
         </>
@@ -169,7 +169,7 @@ export function AiReport({ period }: { period: ReportPeriod }) {
     )
   return (
     <>
-      <Figures report={data} period={period} />
+      <Figures report={data} period={period} stale={report.isPlaceholderData} />
       <Unanswered period={period} />
       <Reasons report={data} />
       <Ratings report={data} />

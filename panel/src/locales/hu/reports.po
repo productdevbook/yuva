@@ -398,6 +398,10 @@ msgstr "Címke"
 msgid "Load and first reply"
 msgstr "Terhelés és első válasz"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Továbbiak betöltése"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Legalacsonyabb a tagok között"

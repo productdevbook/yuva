@@ -398,6 +398,10 @@ msgstr "Rótulo"
 msgid "Load and first reply"
 msgstr "Carga e primeira resposta"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Carregar mais"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "O mais baixo entre os membros"

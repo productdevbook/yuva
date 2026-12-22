@@ -398,6 +398,10 @@ msgstr "లేబుల్"
 msgid "Load and first reply"
 msgstr "లోడ్ మరియు మొదటి జవాబు"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "మరిన్ని లోడ్ చేయండి"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "సభ్యులలో అతి తక్కువ"

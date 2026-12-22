@@ -398,6 +398,10 @@ msgstr "Štítek"
 msgid "Load and first reply"
 msgstr "Zátěž a první odpověď"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Načíst další"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Nejnižší mezi členy"

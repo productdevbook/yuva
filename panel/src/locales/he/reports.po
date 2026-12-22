@@ -398,6 +398,10 @@ msgstr "תווית"
 msgid "Load and first reply"
 msgstr "טעינה ותשובה ראשונה"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "טעינת עוד"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "הנמוך ביותר בין חברי הצוות"

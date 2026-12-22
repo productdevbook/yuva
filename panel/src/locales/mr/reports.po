@@ -398,6 +398,10 @@ msgstr "लेबल"
 msgid "Load and first reply"
 msgstr "लोड आणि पहिले उत्तर"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "आणखी लोड करा"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "सदस्यांमध्ये सर्वात कमी"

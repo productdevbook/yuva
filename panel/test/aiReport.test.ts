@@ -73,15 +73,32 @@ const question = {
 
 const unanswered: ConversationFilters = { ai_reason: ["not_in_sources"] }
 
-async function page(data: AiReport, { role = "owner", items = [] as object[], center = true } = {}) {
+function fail(qc: InstanceType<typeof QueryClient>, queryKey: readonly unknown[]) {
+  qc.removeQueries({ queryKey, exact: true })
+  const query = qc.getQueryCache().build(qc, { queryKey })
+  query.setState({ status: "error", error: new Error("offline"), fetchStatus: "idle" })
+}
+
+async function page(
+  data: AiReport,
+  { role = "owner", items = [] as object[], center = true, next = undefined as string | undefined, failed = "" } = {}
+) {
   const membership = { member_id: "mb_1", role, workspace: { id: ws, name: "Test", timezone: report.timezone } }
   const qc = new QueryClient({
     defaultOptions: { queries: { staleTime: Infinity, retry: false, retryOnMount: false } },
   })
   qc.setQueryData(keys.inboxes(ws), [{ id: inboxId, name: "Kite", purpose: "support" }])
   qc.setQueryData(keys.helpCenters(ws), center ? [{ id: "hc_1", inbox_id: inboxId }] : [])
-  qc.setQueryData(keys.conversations(ws, unanswered), { pages: [{ items }], pageParams: [undefined] })
-  qc.setQueryData([...keys.stats(ws), "ai-report", { ...range, timezone: report.timezone, inbox_id: undefined }], data)
+  qc.setQueryData(keys.conversations(ws, unanswered), {
+    pages: [{ items, next_cursor: next }],
+    pageParams: [undefined],
+  })
+  if (failed === "list") fail(qc, keys.conversations(ws, unanswered))
+  if (failed === "centers") fail(qc, keys.helpCenters(ws))
+  qc.setQueryData(
+    [...keys.stats(ws), "ai-report", role !== "agent", { ...range, timezone: report.timezone, inbox_id: undefined }],
+    data
+  )
   const period = { range, product: "", valid: true, query: { ...range, granularity: "day" } }
   const view = () =>
     h(
@@ -116,6 +133,30 @@ test("the cost is shown only when the API sends it", async () => {
   const html = await page({ ...report, cost })
   for (const title of ["Cost by day", "Cost by inbox", "Cost by purpose"]) assert.ok(html.includes(title), title)
   assert.match(html, /Tests of the key/)
+})
+
+test("a cost that was read before the member became an agent is not shown", async () => {
+  const html = await page({ ...report, cost }, { role: "agent" })
+  assert.match(html, /Closed without a person/)
+  assert.doesNotMatch(html, /Cost by|Tests of the key/)
+})
+
+test("a list or a help center lookup that failed says so and can be tried again", async () => {
+  for (const data of [report, nothing]) {
+    const html = await page(data, { failed: "list" })
+    assert.match(html, /Questions without an answer/)
+    assert.match(html, /Try again/)
+  }
+  const html = await page(report, { role: "agent", items: [question], failed: "centers" })
+  assert.match(html, /Can I pay by invoice\?/)
+  assert.match(html, /Try again/)
+  assert.doesNotMatch(await page(report, { items: [question] }), /Try again/)
+})
+
+test("the questions after the first page can be loaded", async () => {
+  assert.match(await page(report, { items: [question], next: "c2" }), /Load more/)
+  assert.match(await page(nothing, { next: "c2" }), /Load more/)
+  assert.doesNotMatch(await page(report, { items: [question] }), /Load more/)
 })
 
 test("a period in which the agent did nothing says so, and the team's ratings do not hide it", async () => {

@@ -398,6 +398,10 @@ msgstr "ラベル"
 msgid "Load and first reply"
 msgstr "読み込みと初回返信"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "さらに読み込む"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "メンバー中で最低"

@@ -398,6 +398,10 @@ msgstr "标签"
 msgid "Load and first reply"
 msgstr "加载和首次回复"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "加载更多"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "成员中最低"

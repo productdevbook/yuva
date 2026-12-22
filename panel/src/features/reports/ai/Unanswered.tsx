@@ -78,6 +78,20 @@ function Row({ c }: { c: ConversationListItem }) {
   )
 }
 
+function Questions({ label, items }: { label: string; items: ConversationListItem[] }) {
+  const centers = useHelpCenterOf("")
+  return (
+    <>
+      {centers.data === undefined && <ListError error={centers.error} onRetry={() => void centers.refetch()} />}
+      <ul aria-label={label}>
+        {items.map((c) => (
+          <Row key={c.id} c={c} />
+        ))}
+      </ul>
+    </>
+  )
+}
+
 export function Unanswered({ period: { product }, quiet }: { period: ReportPeriod; quiet?: boolean }) {
   const { t, i18n } = useLingui()
   const list = useConversations({
@@ -88,7 +102,8 @@ export function Unanswered({ period: { product }, quiet }: { period: ReportPerio
   const items = list.data?.pages.flatMap((p) => p.items) ?? []
   const number = new Intl.NumberFormat(i18n.locale)
   const label = t`Questions without an answer`
-  if (quiet && items.length === 0) return null
+  const more = list.hasNextPage && (all || items.length <= SHOWN)
+  if (quiet && list.data && items.length === 0 && !more) return null
   return (
     <Card
       title={label}
@@ -108,10 +123,25 @@ export function Unanswered({ period: { product }, quiet }: { period: ReportPerio
         </LinkButton>
       }
       footer={
-        items.length > SHOWN && (
-          <Button variant="outline" size="sm" className="ms-auto bg-background" onClick={() => setAll(!all)}>
-            {all ? <Trans>Show fewer</Trans> : <Trans>Show all</Trans>}
-          </Button>
+        (items.length > SHOWN || more) && (
+          <div className="ms-auto flex flex-wrap items-center gap-2">
+            {more && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="bg-background"
+                disabled={list.isFetchingNextPage}
+                onClick={() => void list.fetchNextPage()}
+              >
+                <Trans>Load more</Trans>
+              </Button>
+            )}
+            {items.length > SHOWN && (
+              <Button variant="outline" size="sm" className="bg-background" onClick={() => setAll(!all)}>
+                {all ? <Trans>Show fewer</Trans> : <Trans>Show all</Trans>}
+              </Button>
+            )}
+          </div>
         )
       }
     >
@@ -126,12 +156,9 @@ export function Unanswered({ period: { product }, quiet }: { period: ReportPerio
           <Trans>No conversations here.</Trans>
         </p>
       ) : (
-        <ul aria-label={label}>
-          {(all ? items : items.slice(0, SHOWN)).map((c) => (
-            <Row key={c.id} c={c} />
-          ))}
-        </ul>
+        <Questions label={label} items={all ? items : items.slice(0, SHOWN)} />
       )}
+      {list.isFetchNextPageError && <ListError error={list.error} onRetry={() => void list.fetchNextPage()} />}
     </Card>
   )
 }

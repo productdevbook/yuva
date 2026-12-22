@@ -8,13 +8,14 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
 export function useAiReport({ range, product, valid }: ReportPeriod, enabled: boolean) {
-  const { workspaceId: ws } = useSession()
+  const { workspaceId: ws, canManage } = useSession()
   const { timezone } = useReportZone()
   const query = { ...range, timezone, inbox_id: product || undefined }
   return useQuery({
-    queryKey: [...keys.stats(ws), "ai-report", query],
+    queryKey: [...keys.stats(ws), "ai-report", canManage, query],
     queryFn: () => unwrap(api.GET("/v1/ai/report", { params: { query } })),
     enabled: valid && enabled,
+    select: (r) => (canManage ? r : { ...r, cost: undefined }),
     staleTime: 60_000,
     placeholderData: keepPreviousData,
   })

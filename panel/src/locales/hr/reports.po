@@ -398,6 +398,10 @@ msgstr "Oznaka"
 msgid "Load and first reply"
 msgstr "Opterećenje i prvi odgovor"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Učitaj više"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Najniže među članovima"

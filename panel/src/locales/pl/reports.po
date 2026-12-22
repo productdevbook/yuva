@@ -398,6 +398,10 @@ msgstr "Etykieta"
 msgid "Load and first reply"
 msgstr "Obciążenie i pierwsza odpowiedź"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Wczytaj więcej"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Najniższy wśród członków"

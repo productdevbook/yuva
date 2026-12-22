@@ -398,6 +398,10 @@ msgstr "Nhãn"
 msgid "Load and first reply"
 msgstr "Tải và trả lời đầu tiên"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Tải thêm"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Thấp nhất trong các thành viên"

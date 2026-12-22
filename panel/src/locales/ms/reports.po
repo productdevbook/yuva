@@ -398,6 +398,10 @@ msgstr "Label"
 msgid "Load and first reply"
 msgstr "Muatan dan balasan pertama"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Muatkan lagi"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Paling rendah dalam kalangan ahli"

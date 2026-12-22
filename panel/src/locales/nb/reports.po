@@ -398,6 +398,10 @@ msgstr "Etikett"
 msgid "Load and first reply"
 msgstr "Belastning og første svar"
 
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "Last inn mer"
+
 #: src/features/reports/ratings/RatingsAside.tsx
 msgid "Lowest among members"
 msgstr "Lavest blant medlemmene"
