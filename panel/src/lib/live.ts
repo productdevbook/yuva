@@ -165,9 +165,8 @@ function updateLists(qc: QueryClient, ctx: LiveContext, c: Conversation, patch: 
       continue
     }
     if (!base) continue
-    const item: ConversationListItem = { ...base, ...c, ...patch }
+    const item: ConversationListItem = { ...base, ...c, ...patch, ai: c.ai }
     if (!c.sla) delete item.sla
-    if (!c.ai) delete item.ai
     item.snooze_returned_at = c.snooze_returned_at
     if ((f.sort === "sla_due" || f.sla_state?.length) && slaMark(base) !== slaMark(item)) {
       void qc.invalidateQueries({ queryKey: key, exact: true })
