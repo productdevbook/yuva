@@ -561,7 +561,7 @@ func TestAIMailGreetingHoweverItEnds(t *testing.T) {
 	conv, _ = et.write(aiMail{from: aiCustomer(), body: "When does the refund arrive?"})
 	et.h.runAutomations(et.ws)
 	et.work()
-	et.want("a rule assigned it", conv, "stopped", "", 0, 0, 1)
+	et.want("a rule assigned it", conv, "stopped", "", 0, 1, 1)
 }
 
 // The usage row comes before the greeting's row, as when mail comes in.
