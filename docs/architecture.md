@@ -6401,7 +6401,9 @@ they belong to no channel. (#136, migration 00095)
   seconds each, no longer than the request. Nothing in it is run and nothing it links to is fetched.
   The original lies in object storage, is served only as a download to people with access to the inbox, and is deleted
   with the document, the inbox or the workspace, or when it is replaced. The text a model wrote out from a PDF serves
-  drafts only until an owner or admin in the panel confirmed it. Reading never costs more than was confirmed for it. `ai_document_parts` holds the pages of a PDF while it is
+  drafts only until an owner or admin in the panel confirmed it. No call is made that is
+  expected to cost more than was confirmed for the reading; pages with more than the 6,000 tokens counted for each can
+  take the last call, of at most three pages, over it by the difference. `ai_document_parts` holds the pages of a PDF while it is
   read.
 - A prompt of the AI agent holds the inbox's name, description and instructions, the passages, the last 12
   public messages up to the customer's last one with e-mail addresses, card numbers and IBANs masked, the

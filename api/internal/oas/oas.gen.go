@@ -10527,7 +10527,8 @@ type AiDocument struct {
 	// Characters The length of the text.
 	Characters int32 `json:"characters"`
 
-	// CostLimitUsd The most it may cost, as confirmed. Only for owners and admins in the panel.
+	// CostLimitUsd The most it may cost, as confirmed; unusually dense pages in the last call can go over it. Only for
+	// owners and admins in the panel.
 	CostLimitUsd *float64 `json:"cost_limit_usd,omitempty"`
 
 	// CostUsd What reading the present PDF cost so far, a call under way counted with the most it can cost.
@@ -10619,7 +10620,8 @@ type AiDocumentFileUpload struct {
 	// BaseVersion The `version` of the document that gets the file.
 	BaseVersion string `json:"base_version"`
 
-	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+	// other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 }
@@ -10638,7 +10640,8 @@ type AiDocumentPage struct {
 
 // AiDocumentRetry defines model for AiDocumentRetry.
 type AiDocumentRetry struct {
-	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent.
+	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent; unusually dense pages
+	// in the last call can go over it.
 	ConfirmCostUsd *float64 `json:"confirm_cost_usd,omitempty"`
 }
 
@@ -10676,7 +10679,8 @@ type AiDocumentUpload struct {
 	// - `team`: only for drafts that a member reads first.
 	Audience AiAudience `json:"audience"`
 
-	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+	// other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 

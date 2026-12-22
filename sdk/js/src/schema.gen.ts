@@ -14898,8 +14898,10 @@ export interface paths {
          *     in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
          *     costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
          *     longest answer to all pages: without it, or with less, nothing is stored and `409
-         *     confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
-         *     was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+         *     confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+         *     pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+         *     tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+         *     what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
          *     spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
          *     `confirmAiDocument` its text serves drafts for the team only.
          *
@@ -35636,7 +35638,8 @@ export interface components {
             cost_usd?: number;
             /**
              * Format: double
-             * @description The most it may cost, as confirmed. Only for owners and admins in the panel.
+             * @description The most it may cost, as confirmed; unusually dense pages in the last call can go over it. Only for
+             *     owners and admins in the panel.
              */
             cost_limit_usd?: number;
             /**
@@ -35678,7 +35681,8 @@ export interface components {
             audience: components["schemas"]["AiAudience"];
             /**
              * Format: double
-             * @description The most reading the PDF may cost. Ignored for other files, which cost nothing.
+             * @description The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+             *     other files, which cost nothing.
              */
             confirm_cost_usd?: number;
         };
@@ -35689,14 +35693,16 @@ export interface components {
             base_version: string;
             /**
              * Format: double
-             * @description The most reading the PDF may cost. Ignored for other files, which cost nothing.
+             * @description The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+             *     other files, which cost nothing.
              */
             confirm_cost_usd?: number;
         };
         AiDocumentRetry: {
             /**
              * Format: double
-             * @description The most reading the pages that are left may cost, on top of what was spent.
+             * @description The most reading the pages that are left may cost, on top of what was spent; unusually dense pages
+             *     in the last call can go over it.
              */
             confirm_cost_usd?: number;
         };

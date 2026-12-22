@@ -257,8 +257,10 @@ As built (Y-416), files:
   $0.0075 for a single page (Economy, regional price). The dialog says it and asks before it starts.
 - **What was confirmed is the ceiling** (`cost_limit_micros`). The most a call can cost is counted before it is made,
   in the same statement that compares it with the ceiling, and replaced by the real cost afterwards, so also repeated
-  and halved parts and a crash stay within it. A call that could pass it is not made: the reading stops as `failed`
-  with `cost_limit`, and `retry` asks for the cost of the pages that are left.
+  and halved parts and a crash stay within it. A call that is expected to pass it is not made: the reading stops as `failed`
+  with `cost_limit`, and `retry` asks for the cost of the pages that are left. The input is an estimate, 6,000 tokens a
+  page: the file gives no cheap sure bound, since fonts can map one byte to many characters. Denser pages can take the
+  last call, of at most three pages, over the ceiling by the difference; it is counted, and no further call is made.
 - **A person checks it first.** A model can misread a price, a date or a phone number, and step C compares answers
   with that same text, so it can never notice. A PDF meant for customers gets the state `to_review`: its passages
   count as `team`, so they serve drafts only, until an owner or admin has opened the text beside the original and
@@ -284,7 +286,8 @@ As built (Y-416): `ai_read.go`, migrations 00231 and 00232.
 - Encrypted means any encryption, also a PDF that opens without a password but forbids copying.
 - DOCX: heading levels come from the styles, those they are based on and their outline level, since Word translates
   the names. What a tracked change deleted and hidden text are left out: hidden directly, by its character, paragraph
-  or table style, by a style these are based on or by the document's defaults.
+  or table style, by a style these are based on or by the document's defaults. Only `w:vanish` = false on the run itself
+  shows it again: a style that says so does not, the safe reading of what Word does with a derived style.
 - Every parser counts while it reads and ends with the request. DOCX: tokens, depth, cells, definitions and the size
   of one tag. HTML: no tree is built; the page is read tag by tag into the few elements `HTMLToMarkdown` needs, with
   limits on tags, depth, output and work, and converted 64 KB at a time. PDF: pdfcpu's own limits, one PDF at a time,

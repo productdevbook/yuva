@@ -10573,7 +10573,8 @@ type AiDocument struct {
 	// Characters The length of the text.
 	Characters int32 `json:"characters"`
 
-	// CostLimitUsd The most it may cost, as confirmed. Only for owners and admins in the panel.
+	// CostLimitUsd The most it may cost, as confirmed; unusually dense pages in the last call can go over it. Only for
+	// owners and admins in the panel.
 	CostLimitUsd *float64 `json:"cost_limit_usd,omitempty"`
 
 	// CostUsd What reading the present PDF cost so far, a call under way counted with the most it can cost.
@@ -10665,7 +10666,8 @@ type AiDocumentFileUpload struct {
 	// BaseVersion The `version` of the document that gets the file.
 	BaseVersion string `json:"base_version"`
 
-	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+	// other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 }
@@ -10684,7 +10686,8 @@ type AiDocumentPage struct {
 
 // AiDocumentRetry defines model for AiDocumentRetry.
 type AiDocumentRetry struct {
-	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent.
+	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent; unusually dense pages
+	// in the last call can go over it.
 	ConfirmCostUsd *float64 `json:"confirm_cost_usd,omitempty"`
 }
 
@@ -10722,7 +10725,8 @@ type AiDocumentUpload struct {
 	// - `team`: only for drafts that a member reads first.
 	Audience AiAudience `json:"audience"`
 
-	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+	// other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 
@@ -54693,8 +54697,10 @@ type ClientInterface interface {
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
 	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
 	// longest answer to all pages: without it, or with less, nothing is stored and `409
-	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
-	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+	// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+	// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+	// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -54723,8 +54729,10 @@ type ClientInterface interface {
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
 	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
 	// longest answer to all pages: without it, or with less, nothing is stored and `409
-	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
-	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+	// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+	// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+	// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -75880,8 +75888,10 @@ func (c *Client) ListAiDocuments(ctx context.Context, inboxId InboxId, params *L
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
 // costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
 // longest answer to all pages: without it, or with less, nothing is stored and `409
-// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
-// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -75920,8 +75930,10 @@ func (c *Client) CreateAiDocumentWithBody(ctx context.Context, inboxId InboxId, 
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
 // costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
 // longest answer to all pages: without it, or with less, nothing is stored and `409
-// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
-// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -139266,8 +139278,10 @@ type ClientWithResponsesInterface interface {
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
 	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
 	// longest answer to all pages: without it, or with less, nothing is stored and `409
-	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
-	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+	// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+	// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+	// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -139296,8 +139310,10 @@ type ClientWithResponsesInterface interface {
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
 	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
 	// longest answer to all pages: without it, or with less, nothing is stored and `409
-	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
-	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+	// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+	// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+	// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -205466,8 +205482,10 @@ func (c *ClientWithResponses) ListAiDocumentsWithResponse(ctx context.Context, i
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
 // costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
 // longest answer to all pages: without it, or with less, nothing is stored and `409
-// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
-// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -205502,8 +205520,10 @@ func (c *ClientWithResponses) CreateAiDocumentWithBodyWithResponse(ctx context.C
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
 // costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
 // longest answer to all pages: without it, or with less, nothing is stored and `409
-// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
-// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that is expected to
+// pass what was confirmed; the reading stops as `failed` with `cost_limit` instead. A page counts as 6,000
+// tokens to read. Pages with more text than that can take the last call, of at most three pages, over
+// what was confirmed by the difference. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
