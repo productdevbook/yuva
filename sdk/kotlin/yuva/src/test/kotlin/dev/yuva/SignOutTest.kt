@@ -1,5 +1,6 @@
 package dev.yuva
 
+import java.io.File
 import java.io.IOException
 import java.time.Instant
 import kotlinx.coroutines.async
@@ -37,6 +38,23 @@ internal data class Recorded(
     val appId: String? = null,
 )
 
+internal data class Posted(
+    val path: String,
+    val clientId: String,
+    val conversationId: String,
+    val body: String,
+    val bearer: String?,
+    val helpArticleId: String? = null,
+)
+
+internal data class HelpCall(
+    val method: String,
+    val path: String,
+    val query: Map<String, String?>,
+    val body: Map<String, String>,
+    val bearer: String?,
+)
+
 internal class FakeServer : Interceptor {
     val requests = mutableListOf<Recorded>()
     val languages = mutableListOf<String?>()
@@ -47,8 +65,67 @@ internal class FakeServer : Interceptor {
     @Volatile var emailReply = 404 to ""
     val emails = mutableListOf<String?>()
     val uploads = mutableListOf<Pair<String, String>>()
+    @Volatile var acceptsMessages = false
+    val posts = mutableListOf<Posted>()
+    private val stored = mutableListOf<Posted>()
+    private val refusals = ArrayDeque<Triple<Int, String, String?>>()
+    private val help = mutableListOf<HelpCall>()
+    private val helpReplies = mutableMapOf<String, Pair<Int, String>>()
     private var issued = 0
     private val identifiedTokens = mutableSetOf<String>()
+
+    val accepted: List<Posted> @Synchronized get() = stored.toList()
+
+    val attempts: List<Posted> @Synchronized get() = posts.toList()
+
+    @Synchronized fun helpCalls(suffix: String): List<HelpCall> = help.filter { it.path.endsWith(suffix) }
+
+    @Synchronized fun replyHelp(request: String, status: Int, body: String = "") {
+        helpReplies[request] = status to body
+    }
+
+    @Synchronized fun refuse(status: Int, code: String, retryAfter: String? = null) {
+        refusals += Triple(status, code, retryAfter)
+    }
+
+    private fun field(text: String, name: String): String {
+        val json = runCatching { YuvaClient.json.parseToJsonElement(text).jsonObject }.getOrNull()
+        if (json != null) return json[name]?.jsonPrimitive?.contentOrNull.orEmpty()
+        return text.substringAfter("name=\"$name\"", "").substringAfter("\r\n\r\n", "").substringBefore("\r\n")
+    }
+
+    private fun receive(path: String, text: String, bearer: String?): Triple<Int, String, String?> {
+        val clientId = field(text, "client_id")
+        val asked = path.split("/").getOrNull(4)
+        val found = stored.firstOrNull { it.clientId == clientId }
+        val id = found?.conversationId ?: asked ?: "new${stored.size + 1}"
+        val post = Posted(path, clientId, id, field(text, "body"), bearer, field(text, "help_article_id").ifEmpty { null })
+        posts += post
+        refusals.removeFirstOrNull()?.let { (status, code, retryAfter) ->
+            return Triple(status, """{"status":$status,"code":"$code","detail":"refused"}""", retryAfter)
+        }
+        if (!acceptsMessages) return Triple(404, "", null)
+        if (found == null) stored += post
+        val answer = if (asked != null) message(post) else """{"conversation":${conversation(id)},"message":${message(post)}}"""
+        return Triple(201, answer, null)
+    }
+
+    private fun message(post: Posted) =
+        """{"id":"m-${post.clientId}","conversation_id":"${post.conversationId}","direction":"in",""" +
+            """"author":{"type":"contact"},"body":"${post.body}","client_id":"${post.clientId}",""" +
+            """"attachments":[],"created_at":"2099-01-01T00:00:00Z"}"""
+
+    private fun conversation(id: String) =
+        """{"id":"$id","kind":"conversation","subject":"","status":"open","created_at":"2026-01-01T00:00:00Z"}"""
+
+    private fun read(path: String): String {
+        val parts = path.trim('/').split("/")
+        if (parts.size == 3) return items(stored.map { it.conversationId }.distinct().map(::conversation))
+        if (parts.size == 4) return conversation(parts[3])
+        return items(stored.filter { it.conversationId == parts[3] }.reversed().map(::message))
+    }
+
+    private fun items(values: List<String>) = """{"items":${values.joinToString(",", "[", "]")}}"""
 
     @Synchronized override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
@@ -68,9 +145,27 @@ internal class FakeServer : Interceptor {
         )
         if (offline) throw IOException("offline")
         val path = request.url.encodedPath
+        if (path.startsWith(HELP)) {
+            help += HelpCall(
+                request.method,
+                path,
+                request.url.queryParameterNames.associateWith { request.url.queryParameter(it) },
+                fields.orEmpty().mapValues { it.value.jsonPrimitive.content },
+                request.header("Authorization"),
+            )
+        }
         if (request.body?.contentType()?.type == "multipart") uploads += path to text
         val subscription = path.startsWith("/client/v1/subscriptions/")
+        var retryAfter: String? = null
         val (code, body) = when {
+            path.startsWith(HELP) ->
+                helpReplies[request.method + " " + path.removePrefix(HELP)] ?: (404 to """{"status":404,"code":"not_found"}""")
+            request.method == "POST" && path.startsWith("/client/v1/conversations") -> {
+                val (status, answer, wait) = receive(path, text, request.header("Authorization")?.removePrefix("Bearer "))
+                retryAfter = wait
+                status to answer
+            }
+            request.method == "GET" && acceptsMessages && path.startsWith("/client/v1/conversations") -> 200 to read(path)
             request.method == "DELETE" && path == "/client/v1/session" -> 204 to ""
             request.method == "POST" && path == "/client/v1/session" -> {
                 val token = "t${++issued}"
@@ -108,6 +203,7 @@ internal class FakeServer : Interceptor {
             .code(code)
             .message("")
             .body(body.toResponseBody(YuvaClient.JSON_TYPE))
+            .apply { retryAfter?.let { header("Retry-After", it) } }
             .build()
     }
 
@@ -122,16 +218,21 @@ internal class FakeServer : Interceptor {
         """"mode":"live","open_now":true,"feedback_categories":[]$inboxExtra}"""
 }
 
+private const val HELP = "/client/v1/channels/pk/help"
+
 private const val SUBSCRIPTIONS = """{"items":[""" +
     """{"list":{"id":"news","name":"News","description":"Monthly","double_opt_in":false},"state":"subscribed"},""" +
     """{"list":{"id":"double","name":"Beta","description":"","double_opt_in":true}}]}"""
 
 internal const val IDENTITY_TOKEN = "e30.eyJzdWIiOiJ1MSJ9.sig"
 
+private const val ANOTHER_IDENTITY_TOKEN = "e30.eyJzdWIiOiJ1MiJ9.sig"
+
 internal fun client(
     server: FakeServer,
     store: MemoryStore,
     maxAttachmentSize: Long = YuvaConfiguration.DEFAULT_MAX_ATTACHMENT_SIZE,
+    outbox: File? = null,
     identity: (suspend () -> String?)? = null,
 ) = YuvaClient(
     YuvaConfiguration("https://yuva.test", "pk", identity, maxAttachmentSize),
@@ -140,6 +241,7 @@ internal fun client(
     null,
     "dev.test",
     clock = { 0 },
+    outboxStore = OutboxStore(outbox),
 )
 
 private fun saved(token: String) = StoredSession(token = token, expiresAt = Instant.now().plusSeconds(3600), subject = "u1")
@@ -203,6 +305,20 @@ class SignOutTest {
         yuva.start()
         assertNull(server.requests.last { it.method == "POST" }.identityToken)
         assertEquals(1, server.requests.count { it.method == "POST" && it.identityToken != null })
+    }
+
+    @Test
+    fun theNextUserDoesNotGetTheHelpAnswers() = runBlocking {
+        val server = FakeServer()
+        val article = YuvaHelpArticle(id = "a1", locale = "en", title = "Hi", updatedAt = Instant.EPOCH)
+        val yuva = client(server, MemoryStore(saved("old"))) { ANOTHER_IDENTITY_TOKEN }
+        yuva.keepHelpRating(YuvaHelpRating.UP, article)
+        yuva.start()
+        assertNull(yuva.helpRating(article))
+
+        yuva.keepHelpRating(YuvaHelpRating.UP, article)
+        yuva.signOut()
+        assertNull(yuva.helpRating(article))
     }
 
     @Test

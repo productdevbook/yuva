@@ -324,6 +324,9 @@ Every new table has `workspace_id` and every query filters by it.
   a cursor is one index range.
 - [Exists] **snooze return and feed events**: `conversations.snoozed_by_member_id` (`SET NULL`),
   `snooze_returned_at`; `member_feed_event_check` gains all five events of 2.5 at once.
+- [Exists] **failed replies**: `messages.failure_notified` (the one push was given out, also after the feed item was
+  deleted) and `notification_emails.failed_through` (the e-mail fallback's progress over failures, apart
+  from `through` over messages).
 - [Exists] **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
   PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
 - [Exists] **sla recipients** (migration 00191): `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
@@ -348,11 +351,12 @@ Every new table has `workspace_id` and every query filters by it.
   notes (not system or automatic ones, not events). One kind per member per message: mentioned, then
   the assignee's kind, then `followed_activity`, then the unassigned or new kinds. The actor and a
   member viewing get none; away followers get none. At most one unread followed feed item per
-  conversation. Access is checked at send time; revoking access, moving a conversation and removing a
+  conversation: a merge and the end of an item's snooze drop the others, keeping the one that came back.
+  Access is checked at send time; revoking access, moving a conversation and removing a
   member delete the rows in the same transaction. Merge unions followers. As built (#265): lowering a role and
   removing a delegate end follows too; the member who sends another author's draft is an actor as well; an
   away or viewing follower still gets the feed item, only push and e-mail are left out; an unread item that
-  is snoozed also counts as the one item; a merge leaves one unread item per member.
+  is snoozed also counts as the one item.
 - [Exists] Failed reply: queued in the transaction of `setDeliveryTx` when the state becomes `failed`, from
   both `SendEmails` and `recordBounce`. Retries in progress queue nothing. One feed item and push
   per message (unique on message and event); the push URL adds `&message_id=`. A later `sent`

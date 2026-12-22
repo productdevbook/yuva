@@ -5,6 +5,7 @@ import YuvaKit
 enum Screen: Identifiable {
     case conversations(YuvaConversationsSection?)
     case feedback(YuvaUpload?)
+    case help(article: String?, query: String?)
 
     var id: String {
         switch self {
@@ -12,6 +13,7 @@ enum Screen: Identifiable {
         case .conversations(.messages): "messages"
         case .conversations(.feedback): "feedbackList"
         case .feedback: "feedback"
+        case .help: "help"
         }
     }
 
@@ -21,6 +23,9 @@ enum Screen: Identifiable {
         case "onlyMessages": self = .conversations(.messages)
         case "onlyFeedback": self = .conversations(.feedback)
         case "feedback": self = .feedback(nil)
+        case "help":
+            let defaults = UserDefaults.standard
+            self = .help(article: defaults.string(forKey: "YuvaArticle"), query: defaults.string(forKey: "YuvaQuery"))
         default: return nil
         }
     }
@@ -81,6 +86,10 @@ struct ContentView: View {
                         screen = .feedback(captureScreen())
                     }
                     .accessibilityIdentifier("example.feedback")
+                    ScreenRow("Help center", systemImage: "questionmark.circle.fill", tint: .indigo) {
+                        screen = .help(article: nil, query: nil)
+                    }
+                    .accessibilityIdentifier("example.help")
                 }
                 .disabled(client == nil)
                 if identified, !userId.isEmpty, let client {
@@ -101,6 +110,8 @@ struct ContentView: View {
                     YuvaConversationsView(client: client, openConversationId: $openConversationId, section: section)
                 case .feedback(let screenshot):
                     YuvaFeedbackView(client: client, screenshot: screenshot, screen: "example.home") { self.screen = nil }
+                case .help(let article, let query):
+                    YuvaHelpView(client: client, article: article, query: query)
                 }
             }
         }

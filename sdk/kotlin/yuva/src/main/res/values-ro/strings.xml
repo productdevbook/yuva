@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Acest tip de fișier nu poate fi trimis.</string>
     <string name="yuva_error_generic">Ceva nu a mers bine.</string>
     <string name="yuva_error_network">Fără conexiune. Verifică internetul și încearcă din nou.</string>
+    <string name="yuva_error_outbox_full">Prea multe mesaje așteaptă să fie trimise.</string>
     <string name="yuva_error_retry">Încearcă din nou</string>
     <string name="yuva_feedback_allow_email">Răspunde-mi și prin e-mail</string>
     <string name="yuva_feedback_cancel">Anulează</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Deschide pagina de stare</string>
     <string name="yuva_status_closed">Închisă</string>
     <string name="yuva_thread_attach">Atașează o imagine</string>
-    <string name="yuva_thread_failed">Netrimis. Atinge pentru a reîncerca.</string>
+    <string name="yuva_thread_not_sent">Netrimis</string>
+    <string name="yuva_thread_waiting">În așteptarea trimiterii</string>
+    <string name="yuva_thread_delete">Șterge</string>
     <string name="yuva_thread_placeholder">Scrie un mesaj…</string>
     <string name="yuva_thread_seen">Văzut</string>
     <string name="yuva_thread_send">Trimite</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">Elimină %1$s</string>
     <string name="yuva_attachment_too_many">Poți atașa cel mult %1$d fișiere.</string>
     <string name="yuva_feedback_attachment">Atașament</string>
+    <string name="yuva_help_title">Centru de ajutor</string>
+    <string name="yuva_help_search">Caută ajutor</string>
+    <string name="yuva_help_popular">Articole populare</string>
+    <string name="yuva_help_message_us">Scrie-ne</string>
+    <string name="yuva_help_still_stuck">Încă ai probleme?</string>
+    <string name="yuva_help_no_results">Nu s-a găsit niciun articol.</string>
+    <string name="yuva_help_helpful">A fost de ajutor?</string>
+    <string name="yuva_help_yes">Da</string>
+    <string name="yuva_help_no">Nu</string>
+    <string name="yuva_help_thanks">Mulțumim pentru feedback</string>
+    <string name="yuva_help_related">Articole conexe</string>
+    <string name="yuva_help_loading">Se încarcă…</string>
+    <string name="yuva_help_failed">Nu s-a putut încărca. Încearcă din nou.</string>
+    <string name="yuva_help_gone">Acest articol nu mai este disponibil.</string>
 </resources>

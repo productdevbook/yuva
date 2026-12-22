@@ -396,7 +396,7 @@ func (s *Server) classify(ctx context.Context, ws uuid.UUID, m store.GetMessageR
 			return "", nil, nil
 		}
 		if snoozeEnded(ev.Reason) {
-			if c.SnoozeReturnedAt == nil {
+			if c.SnoozeReturnedAt == nil || !c.SnoozeReturnedAt.Equal(m.CreatedAt) {
 				return "", nil, nil
 			}
 			only, err := s.st.ListFeedMembersOfMessage(ctx, store.ListFeedMembersOfMessageParams{WorkspaceID: ws, MessageID: m.ID, Event: string(oas.FeedSnoozeReturned)})
@@ -497,11 +497,16 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 	}
 	if m.Kind == string(oas.MessageKindMessage) && m.AuthorType == string(oas.AuthorTypeContact) {
 		now := s.now()
-		woken, err := s.st.WakeFeedOnReply(ctx, store.WakeFeedOnReplyParams{Now: &now, WorkspaceID: ws, ConversationID: c.ID})
-		if err != nil {
+		if err := s.st.InTx(ctx, func(q *store.Queries) error {
+			woken, err := q.WakeFeedOnReply(ctx, store.WakeFeedOnReplyParams{Now: &now, WorkspaceID: ws, ConversationID: c.ID})
+			if err != nil || len(woken) == 0 {
+				return err
+			}
+			s.feedChangedAfter(ctx, q, ws, woken)
+			return s.dropRepeatedFollowed(ctx, q, ws, c.ID)
+		}); err != nil {
 			return err
 		}
-		s.feedChanged(ctx, ws, woken...)
 	}
 	in, err := s.st.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ws, ID: c.InboxID})
 	if err != nil {
@@ -861,10 +866,6 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 	} else if !store.IsNotFound(err) {
 		return nil, err
 	}
-	items, err := s.st.ListNotifiableMessages(ctx, store.ListNotifiableMessagesParams{WorkspaceID: ws, ConversationID: c.ID, After: after, MemberID: r.ID})
-	if err != nil {
-		return nil, err
-	}
 	overrides, err := s.st.ListInboxNotificationsOfInbox(ctx, store.ListInboxNotificationsOfInboxParams{WorkspaceID: ws, InboxID: c.InboxID})
 	if err != nil {
 		return nil, err
@@ -875,41 +876,21 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 			events = applyNotificationEvents(events, parseNotificationUpdate(o.Events))
 		}
 	}
-	answers := map[uuid.UUID]bool{}
-	for _, it := range items {
-		if it.Kind != string(oas.MessageKindForward) || !events.ForwardAnswer.Email {
-			continue
-		}
-		only, err := s.forwardAnswerMembers(ctx, ws, it.ID, c)
-		if err != nil {
-			return nil, err
-		}
-		answers[it.ID] = containsID(only, r.ID)
+	var returned *time.Time
+	if events.SnoozeReturned.Email {
+		returned = c.SnoozeReturnedAt
 	}
-	items = slices.DeleteFunc(items, func(it store.ListNotifiableMessagesRow) bool {
-		if it.Reason == string(oas.EventReasonSnoozeEnded) {
-			return !events.SnoozeReturned.Email || c.SnoozeReturnedAt == nil
-		}
-		if it.EventType == string(oas.TeamAssigned) {
-			return !events.AssignedToMyTeam.Email || r.Availability == "away"
-		}
-		if it.EventType == string(oas.Rated) {
-			return !events.RatedBad.Email
-		}
-		if isActivity(it) {
-			return !events.FollowedActivity.Email || r.Availability == "away"
-		}
-		switch it.Kind {
-		case string(oas.MessageKindNote):
-			return !events.Mentioned.Email
-		case string(oas.MessageKindForward):
-			return !answers[it.ID]
-		}
-		return mentionsOnly
+	items, err := s.st.ListNotifiableMessages(ctx, store.ListNotifiableMessagesParams{
+		WorkspaceID: ws, ConversationID: c.ID, After: after, MemberID: r.ID, Assigned: assigned, Messages: !mentionsOnly, Mentions: events.Mentioned.Email,
+		Answers: events.ForwardAnswer.Email, Activity: events.FollowedActivity.Email && r.Availability != "away", ReturnedAt: returned,
+		Rated: events.RatedBad.Email, Team: events.AssignedToMyTeam.Email && r.Availability != "away",
 	})
+	if err != nil {
+		return nil, err
+	}
 	var failed []store.ListUnreadFailedRepliesRow
 	if events.ReplyFailed.Email {
-		if failed, err = s.st.ListUnreadFailedReplies(ctx, store.ListUnreadFailedRepliesParams{WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, After: last.Through}); err != nil {
+		if failed, err = s.st.ListUnreadFailedReplies(ctx, store.ListUnreadFailedRepliesParams{WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, After: last.FailedThrough}); err != nil {
 			return nil, err
 		}
 	}
@@ -917,11 +898,12 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 		return nil, nil
 	}
 	var times []time.Time
+	through, failedThrough := last.Through, last.FailedThrough
 	for _, it := range items {
-		times = append(times, it.CreatedAt)
+		times, through = append(times, it.CreatedAt), later(through, &it.CreatedAt)
 	}
 	for _, f := range failed {
-		times = append(times, f.CreatedAt)
+		times, failedThrough = append(times, f.CreatedAt), later(failedThrough, &f.CreatedAt)
 	}
 	delay := time.Duration(emailDelayMinutes(r.NotificationEmailDelay)) * time.Minute
 	due := slices.MinFunc(times, time.Time.Compare).Add(delay)
@@ -1010,7 +992,7 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 	}
 	msg.To = r.Email
 	if err := s.st.RecordNotificationEmail(ctx, store.RecordNotificationEmailParams{
-		WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, Now: now, Through: slices.MaxFunc(times, time.Time.Compare),
+		WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, Now: now, Through: through, FailedThrough: failedThrough,
 	}); err != nil {
 		return nil, err
 	}
