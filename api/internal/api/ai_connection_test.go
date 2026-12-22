@@ -151,6 +151,11 @@ func TestAIConnectReplaceAndDisconnect(t *testing.T) {
 		t.Fatalf("connected: %v", out)
 	}
 	economy := out["providers"].([]any)[0].(map[string]any)["models"].([]any)[0].(map[string]any)
+	for _, list := range []string{"passed_languages", "failed_languages"} {
+		if _, ok := economy[list].([]any); !ok {
+			t.Errorf("%s: %v", list, economy[list])
+		}
+	}
 	if p := economy["prices"].(map[string]any); economy["id"] != "claude-haiku-5-5" || p["input"] != 0.1 || p["cache_read"] != 0.01 || p["cache_write"] != 0.125 || p["output"] != 0.5 {
 		t.Fatalf("economy: %v", economy)
 	}

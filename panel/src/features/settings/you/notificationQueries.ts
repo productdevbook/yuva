@@ -15,6 +15,16 @@ export function useNotificationSettings() {
   return useQuery({ queryKey: keys.notifications(ws), queryFn: () => unwrap(api.GET("/v1/me/notifications")) })
 }
 
+export function useMemberDevices() {
+  const { workspaceId: ws } = useSession()
+  return useQuery({
+    queryKey: keys.myDevices(ws),
+    queryFn: () => unwrap(api.GET("/v1/me/devices")).then((r) => r.items),
+    refetchOnMount: "always",
+    refetchOnWindowFocus: "always",
+  })
+}
+
 export function useSaveSettings() {
   const qc = useQueryClient()
   const { workspaceId: ws } = useSession()

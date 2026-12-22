@@ -94,7 +94,7 @@ fest, und es gibt nichts einzustellen.
 |---|---|---|
 | `default` | 10 | Zuweisung, Automatisierung, SLA-Prüfungen, Benachrichtigungen, Snooze-Aufwecken, Webhook-Fan-out, Aufbewahrung und alles, was nur die Datenbank liest und schreibt. |
 | `webhooks` | 10 | Webhook-Zustellungen. |
-| `outbound` | 10 | Web Push, App-Push (APNs und FCM), Slack-Beiträge und Issue-Tracker-Sync. |
+| `outbound` | 10 | Web Push, Push an Mitglieds-Apps (über das Relay), App-Push (APNs und FCM), Slack-Beiträge und Issue-Tracker-Sync. |
 | `email` | 10 | E-Mails über das SMTP-Konto eines Workspace: Antworten, Listen-E-Mails und Zustellbarkeitsprüfungen. |
 | `imports` | 2 | Importe von Help Centern. |
 
@@ -397,6 +397,7 @@ Befehle, die eine ID oder ein Secret ausgeben, schreiben nur das auf stdout.
 | `ingest-email --to <address> [--from <address>]` | Stellt eine Rohnachricht von stdin zu ([E-Mail](email.md#beliebiger-mta-yuva-ingest-email)). |
 | `master-key rotate\|check [--batch <n>]` | Versiegelt gespeicherte Geheimnisse unter dem neuen Master-Key neu oder meldet, was noch nicht darunter liegt ([Master-Key rotieren](#master-key-rotieren)). |
 | `vapid-keys` | Gibt ein neues Web-Push-Schlüsselpaar aus. Braucht keine Datenbank. |
+| `push-relay` | Betreibt ein Push-Relay für Mitglieds-Apps ([Ein Relay betreiben](member-apps.md#ein-relay-betreiben)). Braucht keine Datenbank. |
 
 Alles andere (Chat- und App-Kanäle, Mitglieder, Webhooks, Identitäts-Secrets) verwalten Sie im Panel
 oder über `/v1`.

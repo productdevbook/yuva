@@ -3,7 +3,6 @@ package api
 import (
 	"bytes"
 	"context"
-	"strconv"
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
@@ -141,10 +140,10 @@ func (in *messageInput) aiChoices() error {
 		if !ok {
 			continue
 		}
-		var err error
-		if *to, err = strconv.ParseBool(v); err != nil {
+		if v != "true" && v != "false" {
 			return errValidation(name + " must be true or false")
 		}
+		*to = v == "true"
 	}
 	return nil
 }

@@ -16,6 +16,7 @@ import (
 	"unicode"
 
 	"github.com/productdevbook/yuva/api/internal/migrate/helpdesk"
+	"github.com/productdevbook/yuva/api/internal/webhook"
 )
 
 type Config struct {
@@ -95,6 +96,10 @@ type Config struct {
 	// MemberApps lets the built-in clients of Yuva's own iOS and Android apps sign in
 	// (YUVA_MEMBER_APPS, on by default).
 	MemberApps bool
+
+	// PushRelay is the base URL of the relay that pushes to member apps go through (YUVA_PUSH_RELAY);
+	// empty for none.
+	PushRelay string
 
 	PanelAnalyticsKey string
 
@@ -350,16 +355,8 @@ func Load(version string) (Config, error) {
 	if c.Storage.S3PathStyle, err = boolEnv("YUVA_S3_PATH_STYLE", false); err != nil {
 		return c, err
 	}
-	for _, v := range list(env("YUVA_TRUSTED_PROXIES", "")) {
-		p, err := netip.ParsePrefix(v)
-		if err != nil {
-			a, aerr := netip.ParseAddr(v)
-			if aerr != nil {
-				return c, fmt.Errorf("YUVA_TRUSTED_PROXIES: %q is not an IP address or CIDR range", v)
-			}
-			p = netip.PrefixFrom(a, a.BitLen())
-		}
-		c.TrustedProxies = append(c.TrustedProxies, p.Masked())
+	if c.TrustedProxies, err = trustedProxies(); err != nil {
+		return c, err
 	}
 	if c.WebhookAllowPrivate, err = boolEnv("YUVA_WEBHOOK_ALLOW_PRIVATE", false); err != nil {
 		return c, err
@@ -390,6 +387,9 @@ func Load(version string) (Config, error) {
 	}
 	c.OAuthFirstPartyClients = strings.FieldsFunc(os.Getenv("YUVA_OAUTH_FIRST_PARTY_CLIENTS"), func(r rune) bool { return r == ',' || r == ' ' })
 	if c.MemberApps, err = switchEnv("YUVA_MEMBER_APPS", true); err != nil {
+		return c, err
+	}
+	if c.PushRelay, err = pushRelay(env("YUVA_PUSH_RELAY", defaultPushRelay), c.WebhookAllowPrivate); err != nil {
 		return c, err
 	}
 	if c.Panel, err = switchEnv("YUVA_PANEL", true); err != nil {
@@ -857,6 +857,19 @@ func countSet(vs ...string) int {
 	return n
 }
 
+const defaultPushRelay = "https://push.useyuva.com"
+
+func pushRelay(v string, allowPrivate bool) (string, error) {
+	if strings.EqualFold(v, "off") {
+		return "", nil
+	}
+	u, err := webhook.CheckURL(v, allowPrivate)
+	if err != nil || u.Scheme != "https" || u.RawQuery != "" {
+		return "", fmt.Errorf("YUVA_PUSH_RELAY must be off or an https URL on a public address, such as %s, got %q", defaultPushRelay, v)
+	}
+	return strings.TrimRight(u.String(), "/"), nil
+}
+
 func (c *Config) loadVAPID() error {
 	v := &c.VAPID
 	if (v.PublicKey == "") != (v.PrivateKey == "") {
@@ -940,6 +953,22 @@ func lowerList(v string) []string {
 		out = append(out, strings.ToLower(item))
 	}
 	return out
+}
+
+func trustedProxies() ([]netip.Prefix, error) {
+	var out []netip.Prefix
+	for _, v := range list(env("YUVA_TRUSTED_PROXIES", "")) {
+		p, err := netip.ParsePrefix(v)
+		if err != nil {
+			a, aerr := netip.ParseAddr(v)
+			if aerr != nil {
+				return nil, fmt.Errorf("YUVA_TRUSTED_PROXIES: %q is not an IP address or CIDR range", v)
+			}
+			p = netip.PrefixFrom(a, a.BitLen())
+		}
+		out = append(out, p.Masked())
+	}
+	return out, nil
 }
 
 func metricsAddr() string {

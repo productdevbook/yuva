@@ -180,6 +180,8 @@ Eintrag. Für einen eigenen Bildschirm hat der Client `whatsNew({ locale, cursor
 Kontakt angelegt, 120 Lesezugriffe pro Minute und Adresse, eine Minute lang cachebar. Ohne veröffentlichten
 Changelog antworten sie mit `404 whats_new_off`.
 
+Die [iOS- und Android-SDKs](mobile.md#views) zeigen die Neuigkeiten auch in Ihrer App, mit Ungelesen-Zahl.
+
 ## 5. Einen Eintrag an Abonnenten mailen
 
 Bei einem veröffentlichten Eintrag wählen Inhaber und Admins Per E-Mail an Abonnenten senden: bis zu 10

@@ -195,18 +195,23 @@ type Client struct {
 }
 
 func NewClient(allowPrivate bool, r Resolver) *Client {
+	return NewClientTimeout(allowPrivate, r, Timeout)
+}
+
+// NewClientTimeout is NewClient for a target that may take longer than Timeout to answer.
+func NewClientTimeout(allowPrivate bool, r Resolver, timeout time.Duration) *Client {
 	if r == nil {
 		r = net.DefaultResolver
 	}
 	c := &Client{AllowPrivate: allowPrivate, Resolver: r}
 	c.http = &http.Client{
-		Timeout: Timeout,
+		Timeout: timeout,
 		Transport: &http.Transport{
 			Proxy:                  nil,
 			DialContext:            c.dial,
 			DisableKeepAlives:      true,
 			TLSHandshakeTimeout:    Timeout,
-			ResponseHeaderTimeout:  Timeout,
+			ResponseHeaderTimeout:  timeout,
 			MaxResponseHeaderBytes: 64 << 10,
 		},
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },

@@ -139,14 +139,10 @@ func (s *Server) draftWithAI(ctx context.Context, d aiDraft) error {
 func (s *Server) endWithoutAnswer(ctx context.Context, d aiDraft, cause error) error {
 	reason := oas.AiHandoverUnsure
 	var refused *apiError
-	if stop, ok := errors.AsType[aiStop](cause); ok {
-		reason = oas.AiHandoverReason(stop)
-	} else if out, ok := errors.AsType[aiKeepsOut](cause); ok {
-		reason = oas.AiHandoverReason(out)
+	if why, ok := aiReasonOf(cause); ok {
+		reason = why
 	} else if errors.Is(cause, errAINoKnowledge) {
 		reason = oas.AiHandoverNotInSources
-	} else if errors.Is(cause, errAIConsentMissing) {
-		reason = oas.AiHandoverTurnedOff
 	} else if !errors.Is(cause, errAISilent) && !errors.As(cause, &refused) {
 		return cause
 	}
@@ -299,18 +295,22 @@ func (s *Server) writeAIDraft(ctx context.Context, d aiDraft) error {
 	work, cancel := context.WithTimeout(ctx, most)
 	defer cancel()
 	for last := false; ; last = true {
+		agent := st.agent
 		run := aiRun{
 			conn: st.conn, inbox: st.inbox, agent: st.agent, model: aiChoice(st.agent, st.conn), purpose: d.purpose(), customer: d.member == nil, teamToo: !d.sends, check: d.sends, conversation: c.ID,
 			gate: func(ctx context.Context) error {
-				now, _, err := s.aiDraftWanted(ctx, s.st.Queries, d, false)
+				now, read, err := s.aiDraftWanted(ctx, s.st.Queries, d, false)
 				if err == nil && now.InboxID != c.InboxID {
 					err = errAISilent
+				}
+				if err == nil {
+					agent = read.agent
 				}
 				return err
 			},
 		}
 		if d.sends {
-			run.released = s.aiReleased(st.conn, run.model, st.agent)
+			run.released = func(language string) bool { return s.aiReleased(st.conn, run.model, agent, language) }
 		}
 		if run.turns, run.situation, err = s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c); err != nil {
 			return err
@@ -324,8 +324,17 @@ func (s *Server) writeAIDraft(ctx context.Context, d aiDraft) error {
 		if err != nil && work.Err() != nil && ctx.Err() == nil {
 			res.outcome, res.reason, res.text, err = oas.AiOutcomeHandOver, oas.AiHandoverProvider, "", nil
 		}
+		if why, ok := aiReasonOf(err); ok && d.sends && res.refused != "" {
+			res.outcome, res.reason, res.text, err = oas.AiOutcomeHandOver, why, "", nil
+		}
 		if err != nil {
 			return err
+		}
+		if res.stale && !last {
+			if c, st.agent, err = s.aiAgain(ctx, d, st.inbox.ID); err != nil {
+				return err
+			}
+			continue
 		}
 		if d.member == nil && res.reason == oas.AiHandoverBudget && len(res.steps) == 0 {
 			if d.sends {
@@ -377,7 +386,11 @@ func (s *Server) storeAIDraft(ctx context.Context, d aiDraft, read store.Convers
 				return err
 			}
 		}
-		// Before the conversation, as whoever changes the inbox or withdraws knowledge does; the run's row needs the inbox.
+		// All before the conversation and in the order of whoever changes them: the connection with its key and budget,
+		// the inbox, which the run's row needs, the agent with its knowledge, the channel's mode.
+		if _, err := q.ShareLockAiConnection(ctx, d.workspaceID); err != nil && !store.IsNotFound(err) {
+			return err
+		}
 		if _, err := q.ShareInboxPurpose(ctx, store.ShareInboxPurposeParams{WorkspaceID: d.workspaceID, ID: st.inbox.ID}); store.IsNotFound(err) {
 			return errAISilent
 		} else if err != nil {
@@ -388,7 +401,21 @@ func (s *Server) storeAIDraft(ctx context.Context, d aiDraft, read store.Convers
 		} else if err != nil {
 			return err
 		}
-		c, _, err := s.aiDraftWanted(ctx, q, d, true)
+		if read.ChannelID != nil {
+			if err := q.ShareLockAiChannel(ctx, store.ShareLockAiChannelParams{WorkspaceID: d.workspaceID, ChannelID: *read.ChannelID}); err != nil {
+				return err
+			}
+		}
+		c, now, err := s.aiDraftWanted(ctx, q, d, true)
+		if d.sends {
+			var why oas.AiHandoverReason
+			if why, err = s.aiWithheld(ctx, q, d, c, now, run, res, err); err == nil && why != "" && res.outcome != oas.AiOutcomeHandOver {
+				if writes {
+					res.refused = res.text
+				}
+				res.outcome, res.reason, res.text, writes = oas.AiOutcomeHandOver, why, "", false
+			}
+		}
 		if (errors.Is(err, errAISilent) || errors.Is(err, errAIRefused)) && res.reason == oas.AiHandoverProvider {
 			// The refused key this run found has turned the connection failing.
 			c, err = s.aiFailedRunWanted(ctx, q, d)

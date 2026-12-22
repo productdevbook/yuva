@@ -31,6 +31,7 @@ var (
 	errAIQuestionGone     = problem(http.StatusNotFound, "not_found", "question not found")
 	errAIQuestionLimit    = problem(http.StatusConflict, "limit_reached", "an inbox has at most 200 saved questions")
 	errAIQuestionAnswered = problem(http.StatusConflict, "ai_question_answered_again", "a newer run answered the question; look at its text first")
+	errAIQuestionSource   = problem(http.StatusConflict, "ai_question_source_gone", "the message was redacted or is no longer in the conversation")
 	errAICostMismatch     = problem(http.StatusConflict, "confirm_cost_mismatch", "the run is expected to cost more than confirm_cost_usd")
 )
 
@@ -230,6 +231,9 @@ func (s *Server) CreateAiQuestion(ctx context.Context, req oas.CreateAiQuestionR
 	if b.Question == nil && b.ConversationId == nil && b.RunId == nil {
 		return nil, errValidation("give question, conversation_id or run_id")
 	}
+	if b.MessageId != nil && b.ConversationId == nil {
+		return nil, errValidation("message_id needs conversation_id")
+	}
 	if !b.Expect.Valid() {
 		return nil, errValidation("expect must be answer or hand_over")
 	}
@@ -322,7 +326,23 @@ func aiQuestionFrom(ctx context.Context, q *store.Queries, p principal, inboxID 
 			return err
 		}
 		if m.RedactedAt != nil {
-			return errAINoQuestion
+			return errAIQuestionSource
+		}
+		message, body = m.ID, m.Body
+	} else if b.MessageId != nil {
+		c, err := aiConversation(ctx, q, p, &inboxID, *b.ConversationId, true)
+		if err != nil {
+			return err
+		}
+		m, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: p.workspaceID, ID: *b.MessageId})
+		if store.IsNotFound(err) || err == nil && (m.ConversationID != c.ID || m.RedactedAt != nil) {
+			return errAIQuestionSource
+		}
+		if err != nil {
+			return err
+		}
+		if m.Kind != string(oas.MessageKindMessage) || m.Direction == nil || *m.Direction != string(oas.In) || m.Draft {
+			return errValidation("message_id must be a message of the customer")
 		}
 		message, body = m.ID, m.Body
 	} else {

@@ -183,7 +183,7 @@ func (s *Server) queueAutomations(ctx context.Context, tx pgx.Tx, q *store.Queri
 		}
 	}
 	pools := slices.DeleteFunc(assignTriggers(ev.items), func(t assignTrigger) bool {
-		return slices.ContainsFunc(ev.aiClaims, func(claim aiClaim) bool { return claim.automatic && claim.conversation == t.conversation })
+		return slices.Contains(ev.aiAwaits, t.conversation) || ev.answersItself(t.conversation)
 	})
 	for _, id := range ev.aiLeft {
 		if !slices.ContainsFunc(pools, func(t assignTrigger) bool { return t.conversation == id }) {

@@ -411,6 +411,11 @@ msgstr "{0, plural, other {แสดงผลิตภัณฑ์ทั้ง�
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, other {มีคนรอการตอบกลับมา # วันแล้ว}}"
 
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, other {เอเจนต์จะตอบคำถาม # ข้ออีกครั้ง ไม่มีการส่งสิ่งใดถึงลูกค้า}}"
+
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
 msgid "{0} · member since {since}"
@@ -785,6 +790,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, other {# ผลิตภัณฑ์}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, other {ยังมีคำถามที่ต้องตอบอีก # ข้อ}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -2586,6 +2595,10 @@ msgstr "แอปเวอร์ชันใหม่พร้อมการป
 msgid "A new version of Yuva is ready."
 msgstr "Yuva เวอร์ชันใหม่พร้อมแล้ว"
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "การรันครั้งใหม่กว่าได้ตอบคำถามนี้แล้ว ดูคำตอบใหม่ก่อน"
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "หน้าจะปรากฏที่นี่เมื่อมีคะแนนหรือคำถามแรก"
@@ -3304,6 +3317,11 @@ msgstr "เพิ่มบุคคล"
 msgid "Add product"
 msgstr "เพิ่มผลิตภัณฑ์"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "เพิ่มคำถาม"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
 msgstr "เพิ่มคะแนนและคำถามใต้เอกสารบนเว็บไซต์ของคุณเอง ข้อมูลจะส่งมาที่นี่พร้อมหน้าที่เกี่ยวข้อง"
@@ -3986,6 +4004,10 @@ msgstr "การตอบกลับ บันทึก และการส�
 msgid "An analytics property of the inbox raised an alert"
 msgstr "พร็อพเพอร์ตีการวิเคราะห์ของกล่องข้อความส่งการแจ้งเตือน"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "คำตอบ"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "คำตอบได้รับการยอมรับใน <0>{title}</0>"
@@ -4052,6 +4074,10 @@ msgstr "รายการในไฟล์ zip คลายแล้วมี�
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "เครื่องหมายอัศเจรีย์และตัวพิมพ์เล็ก 1 ถึง 20 ตัว"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "มีการใช้แหล่งที่มาที่คาดไว้"
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "ที่อยู่รูปภาพ https"
@@ -4063,6 +4089,10 @@ msgstr "รูปภาพ https"
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "มีการนำเข้าที่กำลังทำงานอยู่ในศูนย์ช่วยเหลือนี้แล้ว"
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "กล่องข้อความหนึ่งมีคำถามที่บันทึกไว้ได้ไม่เกิน {most} ข้อ ลบออกหนึ่งข้อก่อน"
 
 #: src/features/settings/ai/text.ts
 msgid "An inbox can have at most {most} texts."
@@ -4292,7 +4322,7 @@ msgstr "พื้นที่ทำงานอื่นพิสูจน์ท
 msgid "Another workspace proved this address later"
 msgstr "เวิร์กสเปซอื่นพิสูจน์ที่อยู่นี้ภายหลัง"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "คำตอบ"
 
@@ -5603,6 +5633,10 @@ msgstr "โดยทีม"
 #: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "เข้ามา"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "ผลลัพธ์ตอนนี้"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -7015,6 +7049,7 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "การคัดลอกจะทำต่อจากจุดที่หยุดเมื่อเชื่อมต่อใหม่"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "ค่าใช้จ่าย"
@@ -7530,6 +7565,7 @@ msgstr "ผู้รับมอบสิทธิ์"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7555,6 +7591,7 @@ msgstr "ลบ"
 msgid "Delete “{name}”?"
 msgstr "ลบ “{name}” ไหม"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "ลบ “{title}” หรือไม่"
@@ -7849,6 +7886,7 @@ msgstr "ลบกล่องจดหมายส่วนตัวของค
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -8504,6 +8542,10 @@ msgstr "อีเมล"
 msgid "E-mail address"
 msgstr "ที่อยู่อีเมล"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "ที่อยู่อีเมล หมายเลขบัตร และ IBAN จะถูกแทนที่เมื่อบันทึก"
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8695,6 +8737,7 @@ msgstr "ประหยัด"
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9193,6 +9236,16 @@ msgstr "Example Ltd."
 #: src/features/status/MonitorForm.tsx
 msgid "Expected every"
 msgstr "คาดว่าจะมาทุก"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "ผลลัพธ์ที่คาดไว้"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "แหล่งที่มาที่คาดไว้"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
@@ -10177,7 +10230,7 @@ msgstr "ได้รับแต่ไม่ได้คลิกอะไรเ
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10252,6 +10305,10 @@ msgstr "ส่งต่อ {name}"
 msgid "Hand over to {who}"
 msgstr "มอบต่อให้ {who}"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "ส่งต่อให้ทีม"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10264,7 +10321,7 @@ msgstr "ส่งต่อแล้ว"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "ส่งต่อให้ทีมแล้ว"
 
@@ -11373,6 +11430,10 @@ msgstr "เป็นหนึ่งใน"
 msgid "is set"
 msgstr "ตั้งค่าแล้ว"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "คำตอบนี้ถูกต้องไหม"
+
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
 msgstr "Issue"
@@ -11535,6 +11596,10 @@ msgstr "หยุดถาวร สิ่งที่นำเข้าแล�
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "หยุดถาวร สิ่งที่นำเข้าแล้วยังอยู่ และโทเค็นของ Yuva จะถูกลบ ไม่มีอะไรเปลี่ยนแปลงใน {provider}"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "จะไม่ได้รับการแจ้งเตือนจนกว่าจะเปิดแอปอีกครั้ง หากต้องการหยุดถาวร ให้ออกจากระบบของแอปในหน้าโปรไฟล์"
 
 #: src/features/conversation/ai/AiBar.tsx
 msgid "It stops when you take over or send a reply."
@@ -13388,6 +13453,7 @@ msgstr "แอปมือถือ"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "โมเดล"
@@ -14260,6 +14326,10 @@ msgstr "ยังไม่มีบรอดคาสต์ของกล่อ
 msgid "No broadcasts yet"
 msgstr "ยังไม่มีบรอดคาสต์"
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "ยังไม่มีเบราว์เซอร์หรือโทรศัพท์ที่ได้รับการแจ้งเตือนแบบพุช"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
 msgstr "ยังไม่มีคำตอบสำเร็จรูป เพิ่มในการตั้งค่า"
@@ -14433,6 +14503,10 @@ msgstr "ไม่มีรายการที่ตรงกับตัวก
 msgid "No events recorded."
 msgstr "ไม่มีเหตุการณ์ที่บันทึกไว้"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "ไม่มีการใช้แหล่งที่มาที่คาดไว้"
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "ยังไม่มีการส่งออก"
@@ -14551,6 +14625,7 @@ msgid "No locked discussions."
 msgstr "ไม่มีกระทู้ที่ล็อก"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "ไม่มีให้ใช้แล้ว"
 
@@ -14694,6 +14769,10 @@ msgstr "ไม่มีการทำงานใน 30 วันที่ผ�
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "ยังไม่มีกลุ่มผู้รับที่บันทึกไว้"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "ยังไม่มีคำถามที่บันทึกไว้"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -15033,6 +15112,22 @@ msgstr "ไม่ใช่ผู้ดูแล"
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "ไม่ใช่ origin: {notOrigins} ใช้เฉพาะ scheme และ host เช่น https://www.example.com"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "ไม่ได้ตอบในการรันครั้งล่าสุด: ใช้เอเจนต์หรือการสนทนาของลูกค้าไม่ได้"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "ไม่ได้ตอบในการรันครั้งล่าสุด: งบหมดแล้ว"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "ไม่ได้ตอบในการรันครั้งล่าสุด: ผู้ให้บริการไม่ตอบ"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "ไม่เป็นไปตามที่คาด"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "ไม่เลย"
@@ -15133,6 +15228,10 @@ msgstr "ไม่ได้ทำงาน"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Not run"
+msgstr "ยังไม่ได้รัน"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
 msgstr "ยังไม่ได้รัน"
 
 #: src/features/compose/MailForm.tsx
@@ -17942,11 +18041,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "วางสององค์ประกอบนี้ไว้ใต้ทุกหน้า ผู้อ่านให้คะแนนและถามคำถามที่นั่น และคุณตอบที่นี่"
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "คำถาม"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "ถามกลับ"
 
@@ -18464,12 +18564,10 @@ msgid "Remove {0}?"
 msgstr "ลบ {0} หรือไม่"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "นำ {dn} ออก"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "นำ {dn} ออกหรือไม่"
 
@@ -18497,6 +18595,7 @@ msgstr "นำ {first} ออก…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "นำ {name} ออก"
 
@@ -18507,6 +18606,7 @@ msgstr "นำ {name} ออกจากพื้นที่ทำงานห�
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "ลบ {name} หรือไม่"
 
@@ -18979,7 +19079,7 @@ msgstr "ตอบกลับบรอดคาสต์"
 msgid "Reply to everyone"
 msgstr "ตอบกลับทุกคน"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "ตอบคำขอบคุณ"
 
@@ -19334,6 +19434,11 @@ msgstr "การเพิกถอนทำให้สิทธิ์เข้
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "การเพิกถอนทำให้สิทธิ์เข้าถึงสิ้นสุดทันที หากต้องการใช้อีกครั้ง ให้เชื่อมต่อใหม่"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "ถูกต้อง"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "ทันทีหลังสมัครรับ ผู้คนได้รับอีเมลสั้น ๆ ยืนยันการสมัคร พร้อมลิงก์ยกเลิกการสมัครรับ"
@@ -19462,10 +19567,18 @@ msgstr "กฎทำงานตามลำดับนี้ แต่ละ�
 msgid "Run a check"
 msgstr "ตรวจสอบ"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "รันอีกครั้ง"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "ลำดับการทำงาน"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "รันอีกครั้งหลังมีการเปลี่ยนแปลงเพื่อดูว่าอะไรต่างไป"
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19547,6 +19660,7 @@ msgstr "วันเสาร์"
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19601,6 +19715,13 @@ msgstr "บันทึกโน้ต"
 msgid "Save now"
 msgstr "บันทึกตอนนี้"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "บันทึกคำถาม"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "บันทึกเป้าหมาย"
@@ -19613,6 +19734,10 @@ msgstr "บันทึกคำตอบที่คุณเขียนบ่
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "บันทึกคำตอบที่คุณเขียนบ่อย เอเจนต์แทรกในช่องเขียนด้วย / และทางลัด"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "บันทึกคำถามไว้ถามอีกครั้งหลังมีการเปลี่ยนแปลง"
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19624,6 +19749,10 @@ msgstr "บันทึกกลุ่มผู้รับนี้"
 msgid "Save this filter"
 msgstr "บันทึกตัวกรองนี้"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "บันทึกสิ่งที่ลูกค้าถามที่นี่หรือใน “ลองใช้” แล้วรันคำถามอีกครั้งหลังมีการเปลี่ยนแปลงเพื่อดูว่าอะไรต่างไป"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19634,7 +19763,9 @@ msgstr "บันทึกตัวกรองนี้"
 msgid "Saved"
 msgstr "บันทึกแล้ว"
 
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "คำถามที่บันทึกไว้"
 
@@ -19653,6 +19784,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "บันทึกแล้ว จะอยู่ในฉบับร่างจนกว่าคุณจะส่ง"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "บันทึกแล้ว"
 
@@ -19802,6 +19934,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "ค้นหา"
@@ -21867,6 +22001,7 @@ msgstr "ต้นทาง"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "แหล่งที่มา"
 
@@ -22953,6 +23088,10 @@ msgstr "เอเจนต์ AI ทำงานด้วยคีย์ขอ�
 msgid "The answer did not pass the check, or was not usable."
 msgstr "คำตอบไม่ผ่านการตรวจหรือใช้ไม่ได้"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "คำตอบควรใช้อย่างน้อยหนึ่งแหล่งในนี้"
+
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
 msgstr "คำตอบใช้ไม่ได้"
@@ -23258,6 +23397,10 @@ msgstr "ลูกค้าส่งมาแต่ไฟล์"
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "ลูกค้ากดนิ้วโป้งขึ้นหรือลงเมื่อการสนทนาปิด"
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "ข้อความของลูกค้าถูกลบหรือย้ายแล้ว จึงบันทึกคำถามนี้ไม่ได้อีกต่อไป"
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "ส่วนที่เป็นเส้นประยังไม่สมบูรณ์ ส่วนวันที่นำมาเทียบสมบูรณ์แล้ว"
@@ -23387,6 +23530,10 @@ msgstr "เหตุการณ์ที่คุณเลือกจะส่
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "ถ้อยคำที่พวกเขาเห็นข้างช่องทำเครื่องหมายหรือลายเซ็นทุกคำ"
+
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "ค่าใช้จ่ายที่คาดไว้เพิ่มขึ้นหลังจากที่คุณดู ตรวจสอบแล้วยืนยันอีกครั้ง"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
@@ -24474,6 +24621,10 @@ msgstr "อีเมลตั๋วไม่มา จะมาเมื่อ�
 msgid "The ticket mail is late; I opened an issue."
 msgstr "เมลตั๋วล่าช้า ฉันเปิดปัญหาไว้แล้ว"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "ผลลัพธ์ครั้งก่อน"
+
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
 msgstr "เวลาที่ผู้เขียนขอผ่านไปแล้ว เลือกเวลาใหม่"
@@ -24904,6 +25055,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "ย้อนกลับไม่ได้ พิมพ์ “{name}” เพื่อยืนยัน"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -25158,6 +25310,10 @@ msgstr "สูงกว่าเวอร์ชันในสโตร์ ท�
 msgid "This is an admin key. Create a normal API key."
 msgstr "นี่คือคีย์ผู้ดูแล สร้างคีย์ API ปกติ"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "คาดว่าจะมีค่าใช้จ่ายประมาณ {cost} และนับรวมในงบ"
+
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
 msgstr "ผู้สมัครรับจะเห็นประกาศแบบนี้ ไม่มีการส่งอะไร"
@@ -25410,6 +25566,15 @@ msgstr "เซิร์ฟเวอร์นี้ไม่มีการนำ
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "เซิร์ฟเวอร์นี้ไม่มีโดเมนของคุณเอง ขอให้ผู้ดูแลเปิดใช้"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "เซิร์ฟเวอร์นี้ไม่ส่งการแจ้งเตือนแบบพุชไปยังเบราว์เซอร์"
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "เซิร์ฟเวอร์นี้ไม่ส่งการแจ้งเตือนแบบพุชไปยังโทรศัพท์"
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
@@ -26362,6 +26527,7 @@ msgstr "จนถึงเช้าวันพรุ่งนี้"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "ไม่มีชื่อ"
 
@@ -26972,6 +27138,7 @@ msgstr "กำลังรอ"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "รอ"
@@ -28133,6 +28300,11 @@ msgstr "การเขียน @{shown} ในบันทึกจะแจ�
 msgid "Written by"
 msgstr "เขียนโดย"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "ผิด"
+
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
 msgid "Wrong answer"
@@ -28729,6 +28901,10 @@ msgstr "ทีมของคุณเห็นชื่อและสีนี
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "ทีมของคุณลงชื่อเข้าใช้ Yuva ผ่านผู้ให้บริการยืนยันตัวตนของบริษัท"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "ความเห็นของทีมคุณ"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

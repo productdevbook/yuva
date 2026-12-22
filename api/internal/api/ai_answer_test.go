@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"math"
 	"net/http"
 	"slices"
 	"strings"
@@ -1048,7 +1049,7 @@ func TestAIAnswerStops(t *testing.T) {
 		{"a message arrives", func(cs contactSession, conv string) { cs.say(conv, "When is the refund coming?") }, "handling", "", 1},
 		{"the source is withdrawn", func(_ contactSession, _ string) {
 			ct.owner.expect(http.StatusNoContent, "DELETE", "/v1/ai/documents/"+doc, nil)
-		}, "handed_over", "not_in_sources", 2},
+		}, "handed_over", "not_in_sources", 1},
 	} {
 		cs := ct.session(h, map[string]any{})
 		conv := cs.start("Refund?")
@@ -1071,8 +1072,11 @@ func TestAIAnswerStops(t *testing.T) {
 		if calls != tc.calls {
 			t.Errorf("%s: %d calls", tc.name, calls)
 		}
-		if n := h.count("SELECT count(*) FROM messages WHERE conversation_id = $1 AND author_ai AND kind = 'message'", conv); n != 0 {
+		if n := h.count("SELECT count(*) FROM messages WHERE conversation_id = $1 AND author_ai AND kind = 'message' AND NOT draft", conv); n != 0 {
 			t.Errorf("%s: %d texts", tc.name, n)
+		}
+		if n := h.count("SELECT count(*) FROM messages WHERE conversation_id = $1 AND author_ai AND draft", conv); (n == 1) != (tc.name == "the mode changes") {
+			t.Errorf("%s: %d drafts", tc.name, n)
 		}
 		if n := h.count("SELECT count(*) FROM conversations WHERE id = $1 AND coalesce(ai_state, '') = $2 AND coalesce(ai_reason, '') = $3", conv, tc.state, tc.reason); n != 1 {
 			t.Errorf("%s: not %q for %q", tc.name, tc.state, tc.reason)
@@ -1092,6 +1096,192 @@ func TestAIAnswerStops(t *testing.T) {
 			ct.aiMode(ct.channel, "automatic")
 		}
 		h.dropJobs(ct.ws, "ai_answer", "ai_let_go")
+	}
+}
+
+// What allowed the answer changes while the model writes it (call 1) or while it is checked (call 2).
+func TestAIAnswerIsAllowedAgain(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	fake.tested = true
+	h, ct, _ := newAnsweringTeam(t, fake)
+	languages := func(on bool) func() {
+		return func() { ct.owner.expect(http.StatusOK, "PATCH", ct.aiPath(""), map[string]any{"other_languages": on}) }
+	}
+	languages(true)()
+	keys := 0
+	replace := func() {
+		keys++
+		ct.owner.expect(http.StatusOK, "PUT", "/v1/ai/connection", claudeKey(fmt.Sprintf("sk-ant-api03-another-%d-ABCD", keys)))
+	}
+	spend := func() {
+		h.exec("UPDATE ai_budgets SET spent_micros = spent_micros + 20000000 WHERE workspace_id = $1", ct.ws)
+	}
+	refund := func() {
+		h.exec("UPDATE ai_budgets SET spent_micros = 0, day_customer_micros = 0 WHERE workspace_id = $1", ct.ws)
+	}
+	consent := func(on bool) func() {
+		return func() { ct.owner.expect(http.StatusOK, "PATCH", ct.aiPath(""), map[string]any{"ask_consent": on}) }
+	}
+	mode := func(mode string) func() { return func() { ct.aiMode(ct.channel, mode) } }
+	for _, tc := range []struct {
+		name, reason string
+		call         int
+		act, undo    func()
+	}{
+		{"the key is replaced", "provider", 1, replace, nil},
+		{"the key is replaced", "provider", 2, replace, nil},
+		{"other languages go off", "language", 1, languages(false), languages(true)},
+		{"other languages go off", "language", 2, languages(false), languages(true)},
+		{"the budget is spent", "budget", 1, spend, refund},
+		{"the budget is spent", "budget", 2, spend, refund},
+		{"a consent is needed", "turned_off", 1, consent(true), consent(false)},
+		{"a consent is needed", "turned_off", 2, consent(true), consent(false)},
+		{"the mode changes", "turned_off", 2, mode("drafts"), mode("automatic")},
+	} {
+		conv := ct.session(h, map[string]any{}).start("Refund?")
+		asked := messageID(ct.owner, conv, "Refund?")
+		h.clock.Advance(4 * time.Second)
+		calls := 0
+		fake.script(func(step string, _ ai.Request) (any, error) {
+			if calls++; calls == tc.call {
+				tc.act()
+			}
+			if step == "check" {
+				return checkPasses, nil
+			}
+			return answers("It takes five days.", "1"), nil
+		})
+		h.runAIDrafts(ct.ws)
+		state, reason := aiStateOf(ct.owner, conv)
+		if state != "handed_over" || reason != tc.reason || calls != tc.call || len(aiSaid(ct.owner, conv)) != 0 {
+			t.Errorf("%s in call %d: %s for %s, %d calls, said %q", tc.name, tc.call, state, reason, calls, aiSaid(ct.owner, conv))
+		}
+		if drafts := aiDrafts(ct.owner, conv); len(drafts) != 1 || drafts[0]["body"] != "It takes five days." {
+			t.Errorf("%s in call %d: drafts %v", tc.name, tc.call, drafts)
+		}
+		if _, over := h.toldOf(ct.ws, asked); over != 1 {
+			t.Errorf("%s in call %d: %d notifications of the handover", tc.name, tc.call, over)
+		}
+		if tc.undo != nil {
+			tc.undo()
+		}
+		h.dropJobs(ct.ws, "ai_let_go", "ai_summary")
+	}
+	conv := ct.session(h, map[string]any{}).start("When is my refund coming?")
+	h.clock.Advance(4 * time.Second)
+	fake.script(nil)
+	h.runAIDrafts(ct.ws)
+	if len(aiSaid(ct.owner, conv)) != 1 {
+		t.Error("no answer once all of it is allowed again")
+	}
+}
+
+// apiConversation is a new conversation without a message in an API channel of the chat's inbox.
+func (ct chatTeam) apiConversation(key *client, channel string) string {
+	return key.expect(http.StatusCreated, "POST", "/v1/conversations", map[string]any{"inbox_id": ct.chatInbox, "contact_id": ct.contact, "channel_id": channel}).str("id")
+}
+
+func TestAPIMessageReopens(t *testing.T) {
+	t.Parallel()
+	h, ct, _ := newAnsweringTeam(t, newStepAI())
+	channel := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{"kind": "api", "name": "Server"}).str("id")
+	ct.aiMode(channel, "automatic")
+	key := ct.apiKey(h)
+	asks := func(more map[string]any) map[string]any {
+		body := map[string]any{"kind": "message", "direction": "in", "body": "When is my refund coming?"}
+		for k, v := range more {
+			body[k] = v
+		}
+		return body
+	}
+	for name, set := range map[string]map[string]any{
+		"closed": {"status": "closed"}, "pending": {"status": "pending"}, "snoozed": {"status": "snoozed", "snooze_until": h.clock.Now().Add(24 * time.Hour)},
+	} {
+		conv := ct.apiConversation(key, channel)
+		ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, set)
+		h.dropJobs(ct.ws, "notify", "ai_answer")
+
+		post(key, conv, asks(map[string]any{"reopen": false}))
+		got := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil)
+		if state, _ := aiStateOf(ct.owner, conv); got.str("status") != name || state != "" || len(h.jobs("ai_answer", ct.ws)) != 0 {
+			t.Errorf("history in a %s conversation: %s, %q", name, got.str("status"), state)
+		}
+
+		changes := len(timeline(ct.owner, conv, "status_changed"))
+		post(key, conv, asks(nil))
+		got = ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil)
+		if state, _ := aiStateOf(ct.owner, conv); got.str("status") != "open" || got.body["snooze_until"] != nil || state != "handling" {
+			t.Errorf("a question in a %s conversation: %s, %q", name, got.str("status"), state)
+		}
+		if n := len(timeline(ct.owner, conv, "status_changed")); n != changes+1 {
+			t.Errorf("a question in a %s conversation: %d changes of the status, want %d", name, n, changes+1)
+		}
+		h.handOver(ct.ws, conv, "unsure", "en")
+		if h.heldNotice(ct.ws) == nil || !waitsForTeam(ct.owner, conv) {
+			t.Errorf("a handover of a %s conversation told nobody", name)
+		}
+	}
+	conv := ct.apiConversation(key, channel)
+	for name, body := range map[string]map[string]any{
+		"an answer": {"kind": "message", "direction": "out", "draft": true, "body": "x", "reopen": false},
+		"a note":    {"kind": "note", "body": "x", "reopen": false},
+	} {
+		if r := key.do("POST", "/v1/conversations/"+conv+"/messages", body); r.status != http.StatusBadRequest {
+			t.Errorf("reopen with %s: %d %s", name, r.status, r.raw)
+		}
+	}
+	if r := key.upload("/v1/conversations/"+conv+"/messages", map[string]string{"kind": "message", "direction": "in", "body": "x", "reopen": "0"}, nil); r.status != http.StatusBadRequest {
+		t.Errorf("reopen=0 in a form: %d %s", r.status, r.raw)
+	}
+}
+
+func TestAIComesBeforeAssignment(t *testing.T) {
+	t.Parallel()
+	h, ct, _ := newAnsweringTeam(t, newStepAI())
+	channel := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{"kind": "api", "name": "Server"}).str("id")
+	ct.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+ct.chatInbox+"/members/"+ct.agentID, nil)
+	h.online(ct.ws, ct.agentID)
+	key := ct.apiKey(h)
+	asks := map[string]any{"kind": "message", "direction": "in", "body": "Refund?"}
+
+	ct.aiMode(channel, "automatic")
+	conv := ct.apiConversation(key, channel)
+	h.runAssignments(ct.ws)
+	if a := assigneeOf(ct.owner, conv); a != "" {
+		t.Fatalf("assigned to %q before the customer wrote", a)
+	}
+	post(key, conv, asks)
+	h.runAssignments(ct.ws)
+	if state, _ := aiStateOf(ct.owner, conv); state != "handling" || assigneeOf(ct.owner, conv) != "" {
+		t.Errorf("the agent did not take the message: %q, assigned to %q", state, assigneeOf(ct.owner, conv))
+	}
+
+	for _, mode := range []string{"off", "drafts"} {
+		ct.aiMode(channel, "automatic")
+		late := ct.apiConversation(key, channel)
+		post(key, late, map[string]any{"kind": "message", "direction": "in", "body": "An old question", "reopen": false})
+		ct.aiMode(channel, mode)
+		h.runAssignments(ct.ws)
+		if a := assigneeOf(ct.owner, late); a != "" {
+			t.Errorf("%s: assigned to %q before the customer wrote", mode, a)
+		}
+		post(key, late, asks)
+		h.runAssignments(ct.ws)
+		if a := assigneeOf(ct.owner, late); a != ct.agentID {
+			t.Errorf("%s: a message the agent leaves alone went to %q", mode, a)
+		}
+		ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+late, map[string]any{"assignee_id": nil})
+		post(key, late, asks)
+		h.runAssignments(ct.ws)
+		if a := assigneeOf(ct.owner, late); a != "" {
+			t.Errorf("%s: unassigned by hand, then assigned to %q", mode, a)
+		}
+		at := ct.apiConversation(key, channel)
+		h.runAssignments(ct.ws)
+		if a := assigneeOf(ct.owner, at); a != ct.agentID {
+			t.Errorf("%s: a new conversation went to %q", mode, a)
+		}
 	}
 }
 
@@ -1268,6 +1458,93 @@ func TestAIAnswerShowsTyping(t *testing.T) {
 	for _, want := range []string{`"typing":true`, `"typing":false`} {
 		if m := ws.nextOf("typing"); !strings.Contains(string(m.Data), want) || !strings.Contains(string(m.Data), `"type":"bot"`) || !strings.Contains(string(m.Data), `"AI agent"`) || !strings.Contains(string(m.Data), conv) {
 			t.Errorf("want %s, got %s", want, m.Data)
+		}
+	}
+}
+
+func TestConversationsByAIState(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "async", true)
+	cs := ct.session(h, map[string]any{})
+	conv := map[string]string{}
+	for _, state := range []string{"handling", "handed_over", "stopped", "none"} {
+		conv[state] = cs.start("Refund?")
+		if state != "none" {
+			h.exec("UPDATE conversations SET ai_state = $2, ai_since = now(), ai_reason = CASE WHEN $2 = 'handed_over' THEN 'asked' END WHERE id = $1", conv[state], state)
+		}
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv["stopped"], map[string]any{"priority": "high"})
+	list := func(c *client, query string) []string {
+		var got []string
+		for _, it := range items(c.expect(http.StatusOK, "GET", "/v1/conversations?limit=100&"+query, nil)) {
+			got = append(got, it["id"].(string))
+		}
+		slices.Sort(got)
+		return got
+	}
+	for query, want := range map[string][]string{
+		"ai_state=handling":                          {conv["handling"]},
+		"ai_state=handling,handed_over":              {conv["handling"], conv["handed_over"]},
+		"ai_state=handed_over&ai_state=stopped":      {conv["handed_over"], conv["stopped"]},
+		"ai_state=handed_over,stopped&priority=high": {conv["stopped"]},
+		"ai_state=handling&status=closed":            nil,
+		"ai_state=handling&inbox_id=" + ct.chatInbox: {conv["handling"]},
+		"ai_state=handling,stopped&sort=priority":    {conv["handling"], conv["stopped"]},
+	} {
+		slices.Sort(want)
+		if got := list(ct.owner, query); !slices.Equal(got, want) {
+			t.Errorf("%s: %v, want %v", query, got, want)
+		}
+	}
+	expectField(t, ct.owner.do("GET", "/v1/conversations?ai_state=busy", nil), http.StatusBadRequest, "validation_failed", "ai_state")
+	if got := list(newTeam(t, h).owner, "ai_state=handling,handed_over,stopped"); len(got) != 0 {
+		t.Errorf("another workspace lists %v", got)
+	}
+}
+
+func TestAIMeasuredCost(t *testing.T) {
+	t.Parallel()
+	h, ct, _ := newAITeam(t, newStepAI())
+	conv := ct.session(h, map[string]any{}).start("Refund?")
+	runs := func(n int, purpose, outcome, model string, micros int) {
+		h.exec(`INSERT INTO ai_runs (id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, mode, outcome, language,
+				passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens,
+				cache_write_tokens, output_tokens, cost_micros, ms, created_at)
+			SELECT gen_random_uuid(), $1, $2, gen_random_uuid(), $3, $4, false, 'automatic', $5, 'en', '{}', '{}', '{}', '{}', false, $6, 1, 0, 0, 0, 0,
+				$7::bigint + (i % 2) * 2, 0, now() FROM generate_series(1, $8::int) i`, ct.ws, conv, ct.chatInbox, purpose, outcome, model, micros, n)
+	}
+	measured := func(c *client) []any {
+		t.Helper()
+		got, ok := c.expect(http.StatusOK, "GET", ct.aiPath(""), nil).body["measured"].([]any)
+		if !ok {
+			t.Fatal("measured is absent")
+		}
+		return got
+	}
+	runs(49, "answer", "answer", "claude-haiku-5-5", 999)
+	runs(60, "answer", "hand_over", "claude-haiku-5-5", 9)
+	runs(60, "draft", "answer", "claude-haiku-5-5", 9)
+	if got := measured(ct.owner); len(got) != 0 {
+		t.Fatalf("49 answers: %v", got)
+	}
+	runs(1, "answer", "answer", "claude-haiku-5-5", 947)
+	runs(50, "answer", "answer", "claude-sonnet-5-6", 15_999)
+	got := measured(ct.owner)
+	if len(got) != 2 {
+		t.Fatalf("measured %v", got)
+	}
+	economy, stronger := got[0].(map[string]any), got[1].(map[string]any)
+	if economy["model"] != "claude-haiku-5-5" || economy["answers"] != float64(50) || math.Abs(economy["average_cost_usd"].(float64)-0.000999) > 1e-9 {
+		t.Errorf("economy %v", economy)
+	}
+	if stronger["model"] != "claude-sonnet-5-6" || stronger["answers"] != float64(50) || math.Abs(stronger["average_cost_usd"].(float64)-0.016) > 1e-9 {
+		t.Errorf("stronger %v", stronger)
+	}
+	ct.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+ct.chatInbox+"/members/"+ct.agentID, nil)
+	for name, c := range map[string]*client{"an agent": ct.agent, "an API key": ct.apiKey(h)} {
+		if got := c.expect(http.StatusOK, "GET", ct.aiPath(""), nil).body; got["measured"] != nil {
+			t.Errorf("%s reads %v", name, got["measured"])
 		}
 	}
 }

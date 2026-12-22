@@ -178,6 +178,9 @@ and the discussion endpoints with `kind=idea` of the [headless client](headless.
 
 ## In your app
 
+The [iOS and Android SDKs](mobile.md#views) show the board in your app, with a row in the conversations view
+and a view of its own.
+
 An [app channel](mobile.md)'s public key reads the public board of its inbox, without a session and without an
 `Origin` header:
 

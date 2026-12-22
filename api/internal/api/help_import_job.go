@@ -802,12 +802,13 @@ func (r *helpImportRun) importArticle(ctx context.Context, a helpdesk.HelpArticl
 	pending := len(helpdesk.HTMLLinks(a.HTML, base)) > 0
 
 	var (
-		saved   store.HelpArticleTranslation
-		act     helpImportAction
-		created bool
+		saved    store.HelpArticleTranslation
+		act      helpImportAction
+		created  bool
+		internal bool
 	)
 	err = r.s.inTx(ctx, ws, func(q *store.Queries, _ *eventBatch) error {
-		created, act = false, helpActWrite
+		created, internal, act = false, false, helpActWrite
 		if _, err := q.LockHelpCenter(ctx, store.LockHelpCenterParams{WorkspaceID: ws, ID: r.center.ID}); err != nil {
 			return err
 		}
@@ -852,9 +853,13 @@ func (r *helpImportRun) importArticle(ctx context.Context, a helpdesk.HelpArticl
 			if err != nil {
 				return err
 			}
+			visibility := helpPublic
+			if a.Restricted {
+				visibility, internal = helpInternal, true
+			}
 			fresh, err := q.CreateHelpArticle(ctx, store.CreateHelpArticleParams{
 				ID: newID(), WorkspaceID: ws, CenterID: r.center.ID, CollectionID: colID, Number: number, Position: position, Paths: []string{},
-				Visibility: helpPublic, MemberID: member, ApiKeyID: key, Now: now,
+				Visibility: visibility, MemberID: member, ApiKeyID: key, Now: now,
 			})
 			if err != nil {
 				return err
@@ -915,6 +920,9 @@ func (r *helpImportRun) importArticle(ctx context.Context, a helpdesk.HelpArticl
 	}
 	if cut {
 		r.counts.Truncated++
+	}
+	if internal {
+		r.counts.Internal++
 	}
 	if created {
 		r.counts.TranslationsCreated++

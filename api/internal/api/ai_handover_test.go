@@ -488,6 +488,48 @@ func TestAIHandoverTellsAgents(t *testing.T) {
 	expectPushes(t, f.take(), owner, "new_async_conversation")
 }
 
+func TestAIHandoverTellsWhateverIsRedacted(t *testing.T) {
+	t.Parallel()
+	h, f := pushHarness(t)
+	nt := newNotifyTeam(t, h)
+	agent := f.subscribe(nt.agent)
+	email := nt.agent.expect(http.StatusOK, "GET", "/v1/me", nil).body["person"].(map[string]any)["email"].(string)
+	nt.agent.expect(http.StatusOK, "PATCH", "/v1/me/notifications", map[string]any{"events": map[string]any{"new_live_conversation": map[string]any{"push": true, "email": true}}})
+	for _, tc := range []struct {
+		name   string
+		redact []string
+		tells  string
+	}{
+		{"the last message", []string{"Second question"}, "First question"},
+		{"every message", []string{"First question", "Second question"}, "…"},
+	} {
+		conv := nt.open(h, nt.live, "First question")
+		nt.write(h, conv, "Second question")
+		nt.aiHandles(conv)
+		h.emailChecks(nt.ws)
+		h.handOver(nt.ws, conv, "unsure", "en")
+		for _, text := range tc.redact {
+			nt.owner.expect(http.StatusOK, "POST", "/v1/messages/"+messageID(nt.owner, conv, text)+"/redact", nil)
+		}
+		h.runNotifications(nt.ws)
+		got := expectPushes(t, f.take(), agent, "new_live_conversation")
+		if body, _ := got[0].payload["body"].(string); !strings.Contains(body, tc.tells) || strings.Contains(body, "Second") {
+			t.Errorf("%s redacted: the push says %q", tc.name, body)
+		}
+		checks, before := h.emailChecks(nt.ws), len(h.mail.to(email))
+		if len(checks) != 1 {
+			t.Fatalf("%s redacted: %d mails to check", tc.name, len(checks))
+		}
+		h.clock.Advance(2 * time.Hour)
+		if next, err := h.srv.SendNotificationEmail(context.Background(), checks[0]); err != nil || next != nil {
+			t.Fatalf("%s redacted: next %v, %v", tc.name, next, err)
+		}
+		if mails := h.mail.to(email)[before:]; len(mails) != 1 || !strings.Contains(mails[0].Text, "> "+tc.tells) || strings.Contains(mails[0].Text, "Second") {
+			t.Errorf("%s redacted: mails %+v", tc.name, mails)
+		}
+	}
+}
+
 func TestAISummary(t *testing.T) {
 	t.Parallel()
 	fake := newStepAI()

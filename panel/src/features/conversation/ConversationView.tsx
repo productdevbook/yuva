@@ -67,6 +67,9 @@ const PersonTagsDialog = lazy(() =>
 const TranscriptDialog = lazy(() =>
   import("@/features/conversation/TranscriptDialog").then((m) => ({ default: m.TranscriptDialog }))
 )
+const QuestionDialog = lazy(() =>
+  import("@/features/settings/ai/QuestionDialog").then((m) => ({ default: m.QuestionDialog }))
+)
 const LinkDialog = lazy(() => import("@/features/linking/LinkDialog").then((m) => ({ default: m.LinkDialog })))
 
 type Props = {
@@ -244,6 +247,14 @@ function Loaded({
         {open === "print" && <PrintDialog title={title} thread={thread} ctx={ctx} onClose={() => setOpen(null)} />}
         {open === "tags" && <PersonTagsDialog contactId={c.contact_id} onClose={() => setOpen(null)} />}
         {open === "transcript" && <TranscriptDialog c={c} onClose={() => setOpen(null)} />}
+        {ai.saving && (
+          <QuestionDialog
+            inboxId={c.inbox_id}
+            origin={{ conversationId: c.id, run: { id: ai.saving.id, messageId: ai.saving.message_id } }}
+            locale={ai.saving.language}
+            onClose={() => ai.setSaving(null)}
+          />
+        )}
         {splitting && <SplitDialog c={c} m={splitting} onClose={() => setOpen(null)} />}
         {leaving && <UnsubscribeDialog m={leaving} ctx={ctx} onClose={() => setOpen(null)} />}
         {open && typeof open === "object" && "forward" in open && (

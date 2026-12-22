@@ -626,6 +626,25 @@ func (q *Queries) ClearAiHeld(ctx context.Context, arg ClearAiHeldParams) (Conve
 	return i, err
 }
 
+const conversationWasAssigned = `-- name: ConversationWasAssigned :one
+SELECT EXISTS (
+    SELECT 1 FROM messages
+    WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'event' AND event->>'type' IN ('assigned', 'unassigned')
+) AS was
+`
+
+type ConversationWasAssignedParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) ConversationWasAssigned(ctx context.Context, arg ConversationWasAssignedParams) (bool, error) {
+	row := q.db.QueryRow(ctx, conversationWasAssigned, arg.WorkspaceID, arg.ConversationID)
+	var was bool
+	err := row.Scan(&was)
+	return was, err
+}
+
 const countAiAnswersSinceClose = `-- name: CountAiAnswersSinceClose :one
 SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
 WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
@@ -2744,6 +2763,46 @@ func (q *Queries) MarkAiSourceWithdrawn(ctx context.Context, arg MarkAiSourceWit
 	return err
 }
 
+const measureAiAnswers = `-- name: MeasureAiAnswers :many
+SELECT model::text AS model, count(*) AS answers, avg(cost_micros)::float8 AS average_micros FROM ai_runs
+WHERE workspace_id = $1 AND inbox_id = $2 AND purpose = 'answer' AND outcome = 'answer' AND model IS NOT NULL
+GROUP BY model HAVING count(*) >= $3::bigint
+ORDER BY model
+`
+
+type MeasureAiAnswersParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Least       int64
+}
+
+type MeasureAiAnswersRow struct {
+	Model         string
+	Answers       int64
+	AverageMicros float64
+}
+
+// What an answer the agent sent by itself cost on average, for the models with enough of them.
+func (q *Queries) MeasureAiAnswers(ctx context.Context, arg MeasureAiAnswersParams) ([]MeasureAiAnswersRow, error) {
+	rows, err := q.db.Query(ctx, measureAiAnswers, arg.WorkspaceID, arg.InboxID, arg.Least)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []MeasureAiAnswersRow
+	for rows.Next() {
+		var i MeasureAiAnswersRow
+		if err := rows.Scan(&i.Model, &i.Answers, &i.AverageMicros); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const moveMergedAiRuns = `-- name: MoveMergedAiRuns :exec
 UPDATE ai_runs SET conversation_id = $1::uuid WHERE workspace_id = $2 AND conversation_id = ANY($3::uuid[])
 `
@@ -3684,6 +3743,20 @@ func (q *Queries) ShareHelpCenter(ctx context.Context, arg ShareHelpCenterParams
 		&i.ArticleComments,
 	)
 	return i, err
+}
+
+const shareLockAiChannel = `-- name: ShareLockAiChannel :exec
+SELECT 1 FROM ai_channels WHERE workspace_id = $1 AND channel_id = $2 FOR SHARE
+`
+
+type ShareLockAiChannelParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+}
+
+func (q *Queries) ShareLockAiChannel(ctx context.Context, arg ShareLockAiChannelParams) error {
+	_, err := q.db.Exec(ctx, shareLockAiChannel, arg.WorkspaceID, arg.ChannelID)
+	return err
 }
 
 const shareLockAiConnection = `-- name: ShareLockAiConnection :one

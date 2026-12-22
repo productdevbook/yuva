@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"maps"
 	"net/http"
+	"os"
 	"slices"
 	"strings"
 	"sync"
@@ -231,6 +233,39 @@ func TestHelpScoutReaderAgainstFixtures(t *testing.T) {
 	reqs := srv.Requests()
 	onlyGETs(t, reqs, "/v2/oauth2/token")
 	withinBudget(t, reqs, "api.helpscout.net", helpdesktest.HelpScoutLimit/2, 0)
+}
+
+func TestHelpScoutDocsArticleTakesTheCollectionItIsIn(t *testing.T) {
+	srv, cfg, _ := fixtureConfig(t)
+	move := func(article, collection string) {
+		raw, err := os.ReadFile("helpdesktest/testdata/helpscout_docs/" + article)
+		if err != nil {
+			t.Fatal(err)
+		}
+		srv.Override("helpscout_docs/"+article, bytes.Replace(raw, []byte(`"col-a"`), []byte(`"`+collection+`"`), 1))
+	}
+	move("article_art-1.json", "col-b")
+	move("article_art-2.json", "col-new")
+	h := helpdesk.NewHelpScoutDocs(cfg, helpdesktest.DocsKey, "", &helpdesk.Budget{})
+	restricted := map[string]bool{}
+	c := helpdesk.ArticleCursor{}
+	for {
+		page, err := h.HelpArticles(context.Background(), "", c)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, a := range page.Articles {
+			restricted[a.ID] = a.Restricted
+		}
+		c = page.Next
+		if page.End {
+			break
+		}
+	}
+	want := map[string]bool{"art-1": true, "art-2": true, "art-3": false, "art-4": true}
+	if !maps.Equal(restricted, want) {
+		t.Errorf("restricted: %v", restricted)
+	}
 }
 
 // A minute never sees more than half the reported limit, nor more than five incremental requests.

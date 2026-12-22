@@ -8,6 +8,7 @@ export function useErrorText() {
   const { t, i18n } = useLingui()
   return (err: unknown, designed = false): string => {
     if (!(err instanceof ApiError)) return t`Could not reach the server. Check your connection and try again.`
+    if (err.code === "push_disabled") return t`This server does not send push notifications to phones.`
     if (err.code === "email_opted_out")
       return t`This person opted out of mail like this, so it cannot go out in a design. Send it without a design.`
     if (err.code === "sender_identity_missing")

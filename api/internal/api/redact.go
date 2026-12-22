@@ -349,7 +349,7 @@ func htmlText(src string) string {
 // A push being sent right now cannot be stopped.
 func (s *Server) dropPushes(ctx context.Context, messageID uuid.UUID) {
 	ctx = context.WithoutCancel(ctx)
-	params := river.NewJobListParams().Kinds(PushArgs{}.Kind()).First(1000).
+	params := river.NewJobListParams().Kinds(PushArgs{}.Kind(), DevicePushArgs{}.Kind()).First(1000).
 		States(rivertype.JobStateAvailable, rivertype.JobStateCancelled, rivertype.JobStateCompleted, rivertype.JobStateDiscarded,
 			rivertype.JobStatePending, rivertype.JobStateRetryable, rivertype.JobStateScheduled).
 		Where("args->>'message_id' = @message_id", river.NamedArgs{"message_id": messageID.String()})

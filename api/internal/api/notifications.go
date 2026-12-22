@@ -488,17 +488,41 @@ func conversationPath(ws, conv uuid.UUID) string {
 	return "/conversations/" + conv.String() + "?workspace_id=" + ws.String()
 }
 
+// redactedPreview stands for the text of a redacted message in the notification of a handover.
+const redactedPreview = "…"
+
+// messageToTell reads the message of a notification, which is off when somebody redacted it. The one of a handover
+// stands for everything the customer still waits for: it is told with the newest message left, or without a text when
+// none is.
+func (s *Server) messageToTell(ctx context.Context, ws, id uuid.UUID, handover bool) (store.GetMessageRow, bool, error) {
+	m, err := s.st.GetMessage(ctx, store.GetMessageParams{WorkspaceID: ws, ID: id})
+	if err != nil {
+		return m, false, unlessNotFound(err)
+	}
+	if m.RedactedAt == nil || !handover {
+		return m, m.RedactedAt == nil, nil
+	}
+	waits, err := aiWaits(ctx, s.st.Queries, store.Conversation{WorkspaceID: ws, ID: m.ConversationID})
+	if err != nil || waits == nil {
+		return m, false, err
+	}
+	if m, err = s.st.GetMessage(ctx, store.GetMessageParams{WorkspaceID: ws, ID: *waits}); err != nil {
+		return m, false, unlessNotFound(err)
+	}
+	if m.RedactedAt != nil {
+		m.Body = redactedPreview
+	}
+	return m, true, nil
+}
+
 // Notify sends the pushes and schedules the e-mail fallbacks a new message causes.
 func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 	ws := a.WorkspaceID
 	if live, err := s.workspaceLive(ctx, ws); err != nil || !live {
 		return err
 	}
-	m, err := s.st.GetMessage(ctx, store.GetMessageParams{WorkspaceID: ws, ID: a.MessageID})
-	if store.IsNotFound(err) || (err == nil && m.RedactedAt != nil) {
-		return nil
-	}
-	if err != nil {
+	m, tells, err := s.messageToTell(ctx, ws, a.MessageID, a.Handover)
+	if err != nil || !tells {
 		return err
 	}
 	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: m.ConversationID})
@@ -537,7 +561,7 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 		return err
 	}
 	if ev != "" {
-		if err := s.queueSlack(ctx, ws, in.ID, m.ID, ev); err != nil {
+		if err := s.queueSlack(ctx, ws, in.ID, m.ID, ev, a.Handover); err != nil {
 			return err
 		}
 	}
@@ -667,32 +691,30 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 		events = applyNotificationEvents(events, perMember[r.ID])
 		ch := notificationChannelsFor(events, ev)
 		if grouped {
-			if ch.Push && s.push != nil {
+			if ch.Push && s.pushOn() {
 				jobs = append(jobs, replyNotifyArgs(ws, *c.BroadcastID, r.ID, now))
 			}
 			continue
 		}
-		if ch.Push && s.push != nil {
-			subs, err := s.pushSubscriptionsFor(ctx, r.PersonID, ws, now)
+		if ch.Push && s.pushOn() {
+			targets, err := s.pushTargetsFor(ctx, r.ID, r.PersonID, ws, now)
 			if err != nil {
 				return err
 			}
-			if len(subs) > 0 {
+			if len(targets) > 0 {
 				payload, err := s.pushPayload(ev, r.Locale, ws, c, in, contact, actor, team, m)
 				if err != nil {
 					return err
 				}
-				for _, id := range subs {
-					args := s.pushArgs(&ws, id, payload, in, c)
-					args.MessageID = &m.ID
-					jobs = append(jobs, river.InsertManyParams{Args: args, InsertOpts: pushOpts()})
-				}
+				args := s.pushArgs(&ws, payload, in, c)
+				args.MessageID = &m.ID
+				jobs = append(jobs, pushJobs(targets, args)...)
 			}
 		}
 		if ch.Email {
 			at := now.Add(time.Duration(emailDelayMinutes(r.NotificationEmailDelay)) * time.Minute)
 			jobs = append(jobs, river.InsertManyParams{
-				Args:       NotificationEmailArgs{WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID},
+				Args:       NotificationEmailArgs{WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, Handover: a.Handover},
 				InsertOpts: notificationEmailOpts(at),
 			})
 		}
@@ -773,13 +795,13 @@ func (s *Server) pushPayload(ev notificationEvent, locale string, ws uuid.UUID, 
 	}, nil
 }
 
-func (s *Server) pushArgs(ws *uuid.UUID, sub uuid.UUID, p oas.PushNotification, in store.Inbox, c store.Conversation) PushArgs {
+func (s *Server) pushArgs(ws *uuid.UUID, p oas.PushNotification, in store.Inbox, c store.Conversation) PushArgs {
 	ttl, urgency := asyncNotificationTTL, "normal"
 	if in.Mode == string(oas.Live) {
 		ttl, urgency = liveNotificationTTL, "high"
 	}
 	return PushArgs{
-		WorkspaceID: ws, SubscriptionID: sub, Payload: mustJSON(p), TTL: int(ttl / time.Second), Urgency: urgency,
+		WorkspaceID: ws, Payload: mustJSON(p), TTL: int(ttl / time.Second), Urgency: urgency,
 		Topic: strings.ReplaceAll(c.ID.String(), "-", ""),
 	}
 }
@@ -788,6 +810,7 @@ type NotificationEmailArgs struct {
 	WorkspaceID    uuid.UUID `json:"workspace_id"`
 	MemberID       uuid.UUID `json:"member_id"`
 	ConversationID uuid.UUID `json:"conversation_id"`
+	Handover       bool      `json:"handover,omitempty"`
 }
 
 func (NotificationEmailArgs) Kind() string { return "notification_email" }
@@ -915,6 +938,21 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 	})
 	if err != nil {
 		return nil, err
+	}
+	if a.Handover && !mentionsOnly && len(items) == 0 {
+		waits, err := aiWaits(ctx, s.st.Queries, c)
+		if err != nil {
+			return nil, err
+		}
+		if waits != nil {
+			m, tells, err := s.messageToTell(ctx, ws, *waits, true)
+			if err != nil {
+				return nil, err
+			}
+			if tells && m.CreatedAt.After(after) {
+				items = append(items, store.ListNotifiableMessagesRow{ID: m.ID, Kind: m.Kind, Body: m.Body, AuthorType: m.AuthorType, CreatedAt: m.CreatedAt})
+			}
+		}
 	}
 	var failed []store.ListUnreadFailedRepliesRow
 	if events.ReplyFailed.Email {
@@ -1145,16 +1183,6 @@ func (s *Server) personMute(ctx context.Context, personID uuid.UUID, now time.Ti
 		m.quietUntil = &end
 	}
 	return m, nil
-}
-
-// pushSubscriptionsFor lists the subscriptions a notification in the workspace goes to now: none
-// while the person paused notifications or is inside their quiet hours.
-func (s *Server) pushSubscriptionsFor(ctx context.Context, personID, ws uuid.UUID, now time.Time) ([]uuid.UUID, error) {
-	m, err := s.personMute(ctx, personID, now)
-	if err != nil || m.noPush() {
-		return nil, err
-	}
-	return s.st.ListLivePushSubscriptionIDs(ctx, store.ListLivePushSubscriptionIDsParams{PersonID: personID, Now: now, WorkspaceID: &ws})
 }
 
 // notificationsPaused tells whether notification e-mails to the person wait out their pause.
