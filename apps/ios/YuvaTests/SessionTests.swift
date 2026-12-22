@@ -18,7 +18,7 @@ struct SessionTests {
     }
 
     private func session() -> Session {
-        Session(id: "a", server: Server(issuer: yuva.issuer), transport: yuva, store: store, clock: clock.session)
+        Session(id: "a", server: Server(issuer: yuva.issuer), transport: yuva, store: store, revocations: Revocations(store: MemoryStore()), clock: clock.session)
     }
 
     private func saved() throws -> Tokens? { try store.value(Tokens.self, for: "a") }
@@ -117,6 +117,26 @@ struct SessionTests {
             try await session.send(Me.request, as: Me.self)
         }
         #expect(try saved() != nil)
+    }
+
+    @Test func tokensThatWereNotSavedAreSavedAgainBeforeTheyAreUsed() async throws {
+        let session = try await signedIn()
+        await yuva.expireAccess()
+        store.refuseWrites(1)
+        _ = try await session.send(Me.request, as: Me.self)
+        #expect(try saved()?.refresh == "rt2")
+    }
+
+    @Test func tokensThatCannotBeSavedAreNotUsed() async throws {
+        let session = try await signedIn()
+        await yuva.expireAccess()
+        store.refuseWrites(3)
+        await #expect(throws: KeychainError.self) { try await session.send(Me.request, as: Me.self) }
+        #expect(await yuva.count("/v1/me") == 1)
+        #expect(try saved()?.refresh == "rt1")
+        _ = try await session.send(Me.request, as: Me.self)
+        #expect(await refreshes() == ["rt1"])
+        #expect(try saved()?.refresh == "rt2")
     }
 
     @Test func closingWaitsForTheRefreshAndReturnsItsToken() async throws {

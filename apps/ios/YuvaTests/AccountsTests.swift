@@ -88,6 +88,73 @@ struct AccountsTests {
         #expect(try revocations.keys().isEmpty)
     }
 
+    /// Starts a refresh whose answer takes a while; what is sent after it is answered at once.
+    private func slowRefresh(_ accounts: Accounts) async -> Task<Void, Never> {
+        await yuva.expireAccess()
+        await yuva.change { $0.refreshDelay = .milliseconds(300) }
+        let sent = await yuva.count("/oauth/token")
+        let refresh = Task { await accounts.refresh(id("m1")) }
+        while await yuva.count("/oauth/token") == sent { await Task.yield() }
+        await yuva.change { $0.refreshDelay = .zero }
+        return refresh
+    }
+
+    @Test func signingInAgainDuringASignOutKeepsTheNewSignIn() async throws {
+        let accounts = accounts()
+        try await signIn(accounts)
+        let refresh = await slowRefresh(accounts)
+        let signOut = Task { await accounts.signOut(id("m1")) }
+        while !accounts.items.isEmpty { await Task.yield() }
+        try await signIn(accounts)
+        await refresh.value
+        await signOut.value
+        #expect(try tokens.value(Tokens.self, for: id("m1"))?.refresh == "rt2")
+        #expect(await yuva.liveGrants == 1)
+        let again = self.accounts()
+        await again.refreshAll()
+        #expect(again.items.map(\.state) == [.active])
+    }
+
+    @Test func aSignOutCutShortByTheEndOfTheAppReachesTheServerLater() async throws {
+        let first = accounts()
+        try await signIn(first)
+        let refresh = await slowRefresh(first)
+        let signOut = Task { await first.signOut(id("m1")) }
+        while !first.items.isEmpty { await Task.yield() }
+        #expect(try revocations.keys().count == 1)
+        await accounts().refreshAll()
+        #expect(await yuva.liveGrants == 0)
+        await refresh.value
+        await signOut.value
+    }
+
+    @Test func aNewSignInThatCannotBeSavedLeavesTheOldOne() async throws {
+        let accounts = accounts()
+        try await signIn(accounts)
+        tokens.refuseWrites(1)
+        await #expect(throws: KeychainError.self) { try await signIn(accounts) }
+        #expect(await yuva.forms("/oauth/revoke").map { $0["token"] } == ["rt2"])
+        #expect(try revocations.keys().isEmpty)
+        #expect(try tokens.value(Tokens.self, for: id("m1"))?.refresh == "rt1")
+        await accounts.refresh(id("m1"))
+        #expect(accounts.items.map(\.state) == [.active])
+    }
+
+    @Test func aLateAnswerDoesNotUndoASignOut() async throws {
+        let accounts = accounts()
+        try await signIn(accounts)
+        await yuva.change { $0.meDelay = .milliseconds(300) }
+        let sent = await yuva.count("/v1/me")
+        let late = Task { await accounts.refresh(id("m1")) }
+        while await yuva.count("/v1/me") == sent { await Task.yield() }
+        await yuva.change { $0.meDelay = .zero }
+        await yuva.endGrants(of: "m1")
+        await accounts.refresh(id("m1"))
+        #expect(accounts.items.map(\.state) == [.signedOut])
+        await late.value
+        #expect(accounts.items.map(\.state) == [.signedOut])
+    }
+
     @Test func invalidGrantSignsOutThatWorkspaceOnly() async throws {
         let accounts = accounts()
         try await signIn(accounts)

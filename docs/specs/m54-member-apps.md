@@ -270,7 +270,8 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
 Tokens and device keys in the Keychain (access group shared with the notification extension, this
 device only) and the Android Keystore. iOS tokens **[Exists]** (#369), as built: one refresh at a time inside the app,
 repeated with the same token when the answer is lost, for less than the server's 60 seconds, and the new pair
-is saved before it is used. The access group, and a lock so that the app and the extension do not refresh at
+is saved before it is used. For each account refreshing, signing in again and signing out wait for each other, and
+a grant to revoke is noted in the Keychain before the account is forgotten. The access group, and a lock so that the app and the extension do not refresh at
 once, come with the extension. The cache holds lists and conversations opened in the last 30 days, in
 app-private storage excluded from backups. It is wiped on sign-out (which also calls
 `DELETE /v1/me/devices/{id}` and `/oauth/revoke`), `invalid_grant` and `not_a_member`. Redaction,

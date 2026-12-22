@@ -33,6 +33,7 @@ actor FakeYuva: Transport {
     var appsOff = false
     var meProblem: (status: Int, code: String)?
     var refreshDelay = Duration.zero
+    var meDelay = Duration.zero
 
     init(issuer: String = "https://support.example.com") { self.issuer = issuer }
 
@@ -72,10 +73,12 @@ actor FakeYuva: Transport {
             return try token(request)
         case "/oauth/revoke":
             let token = Self.form(request)["token"]!
-            grants.removeAll { $0.refresh == token }
+            grants.removeAll { $0.refresh == token || $0.used[token] != nil }
             return answer(request, 200, "")
         case "/v1/me":
-            return me(request)
+            let answer = me(request)
+            if meDelay > .zero { try? await Task.sleep(for: meDelay) }
+            return answer
         default:
             return answer(request, 404, "<html>")
         }
@@ -149,9 +152,21 @@ actor FakeYuva: Transport {
 final class MemoryStore: SecretStore, @unchecked Sendable {
     private let lock = NSLock()
     private var items: [String: Data] = [:]
+    private var refusals = 0
+
+    /// Fails the next writes, as a Keychain in trouble does.
+    func refuseWrites(_ count: Int) { lock.withLock { refusals = count } }
 
     func read(_ key: String) throws -> Data? { lock.withLock { items[key] } }
-    func write(_ data: Data, for key: String) throws { lock.withLock { items[key] = data } }
+    func write(_ data: Data, for key: String) throws {
+        try lock.withLock {
+            if refusals > 0 {
+                refusals -= 1
+                throw KeychainError(status: errSecNotAvailable)
+            }
+            items[key] = data
+        }
+    }
     func delete(_ key: String) throws { lock.withLock { items[key] = nil } }
     func keys() throws -> [String] { lock.withLock { Array(items.keys) } }
 }
