@@ -662,7 +662,8 @@ tags:
       The AI agent works with a Claude or OpenAI key that the workspace connects itself; Yuva
       supplies no model and the workspace pays the provider. A workspace has at most one connection.
       Only owners and admins signed in to the panel connect, test or remove a key or change the
-      budget. `YUVA_AI=off` removes the feature: these endpoints answer `404`.
+      budget. Each support inbox has its own agent, which knows the published articles of the inbox's
+      help center and the texts added for it. `YUVA_AI=off` removes the feature: these endpoints answer `404`.
   - name: slack
     description: |
       A workspace connects Slack through OAuth v2 with the Slack app the server's operator
@@ -23553,6 +23554,323 @@ paths:
           $ref: "#/components/responses/Problem"
         "502":
           $ref: "#/components/responses/Problem"
+  /v1/inboxes/{inboxId}/ai:
+    get:
+      operationId: getInboxAi
+      summary: An inbox's AI agent
+      description: |
+        The AI agent of a support inbox: its settings and how much it knows. An inbox whose agent was
+        never set up answers the defaults with `set_up: false`. `409 purpose_mismatch` for a mail
+        inbox, a personal mailbox included. Scope: `inboxes:read`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/InboxId"
+      responses:
+        "200":
+          description: The inbox's AI agent.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiInbox"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+    patch:
+      operationId: updateInboxAi
+      summary: Set up or change an inbox's AI agent
+      description: |
+        Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+        its help center's published articles are then read in the background. `409 purpose_mismatch`
+        for a mail inbox.
+
+        Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+        the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+        `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+        member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/InboxId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiInboxUpdate"
+      responses:
+        "200":
+          description: The inbox's AI agent.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiInbox"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/inboxes/{inboxId}/ai/documents:
+    get:
+      operationId: listAiDocuments
+      summary: List an inbox's AI documents
+      description: |
+        The texts added for the AI agent beside the help center, newest first, without their `body`.
+        `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/InboxId"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: One page.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiDocumentPage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+    post:
+      operationId: createAiDocument
+      summary: Add a text for the AI agent
+      description: |
+        Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+        inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+        from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+        hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+
+        Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+        needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+        OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/InboxId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiDocumentCreate"
+      responses:
+        "201":
+          description: The document.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiDocument"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "422":
+          $ref: "#/components/responses/Problem"
+  /v1/inboxes/{inboxId}/ai/search:
+    get:
+      operationId: searchAiKnowledge
+      summary: Search what an inbox's AI agent knows
+      description: |
+        The passages of published help articles and documents that the words of `q` find, best first,
+        without a model: a word few passages have counts more than one that many have. Each article is
+        searched in one language: `locale`, else the center's default, else the first it is published
+        in. Team-only passages are included and marked by `audience`. `q` is cut to 20 different words;
+        one without words is refused with `400 query_empty`. `409 purpose_mismatch` for a mail inbox.
+        Scopes: `inboxes:read` and `help:read`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/InboxId"
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 200
+        - name: locale
+          in: query
+          description: The language of `q`; the help center's default language when absent, the inbox's without a center.
+          schema:
+            $ref: "#/components/schemas/LanguageTag"
+        - name: limit
+          in: query
+          description: 1 to 20; 10 by default.
+          schema:
+            type: integer
+            format: int32
+            minimum: 1
+            maximum: 20
+      responses:
+        "200":
+          description: The best passages.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiPassages"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "503":
+          $ref: "#/components/responses/Problem"
+  /v1/inboxes/{inboxId}/ai/try:
+    post:
+      operationId: tryAi
+      summary: Try an inbox's AI agent
+      description: |
+        Answers a question as the agent would answer a customer, from the texts customers may be told,
+        or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+        conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+        `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+        minute when the provider is slow.
+
+        The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+        the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+        `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+        refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+        purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+        (`429 rate_limited`). Owners and admins with a member session.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/InboxId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiTryRequest"
+      responses:
+        "200":
+          description: What the agent would do.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiTry"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+        "503":
+          $ref: "#/components/responses/Problem"
+  /v1/ai/documents/{documentId}:
+    get:
+      operationId: getAiDocument
+      summary: Get an AI document
+      description: "One document with its text. Scopes: `inboxes:read` and `help:read`."
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/AiDocumentId"
+      responses:
+        "200":
+          description: The document.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiDocument"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    patch:
+      operationId: updateAiDocument
+      summary: Change an AI document
+      description: |
+        Absent fields stay as they are. A changed text, title or language is read again in the
+        background; until then the agent uses what it read before. A changed `audience` holds at once.
+
+        Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+        document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+        has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+        recorded as `ai.document_audience_changed`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/AiDocumentId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiDocumentUpdate"
+      responses:
+        "200":
+          description: The document.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiDocument"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteAiDocument
+      summary: Delete an AI document
+      description: |
+        The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+        `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/AiDocumentId"
+      responses:
+        "204":
+          description: Deleted.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
   /v1/slack:
     get:
       operationId: getSlack
@@ -26245,6 +26563,13 @@ components:
       schema:
         type: string
         enum: ["1", "true", "0", "false"]
+    AiDocumentId:
+      name: documentId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     HelpCenterId:
       name: centerId
       in: path
@@ -26775,6 +27100,9 @@ components:
         - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
           last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
           `to`, in US dollars a month. The target is the workspace.
+        - `ai.settings_changed`: `fields` among the settings of `PATCH /v1/inboxes/{inboxId}/ai`, never
+          their texts. `ai.document_added`, `ai.document_deleted`: `document_id`, `title`, `audience`.
+          `ai.document_audience_changed`: `document_id`, `title`, `from`, `to`. The target is the inbox.
 
         Details never make an action fail: when they would be too long, lists are replaced by
         `<name>_count` and `truncated` is `true`.
@@ -26894,7 +27222,11 @@ components:
         - ai.key_replaced
         - ai.disconnected
         - ai.budget_changed
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditChannelProactiveMessageCreated, AuditChannelProactiveMessageUpdated, AuditChannelProactiveMessageDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported, AuditAiConnected, AuditAiKeyReplaced, AuditAiDisconnected, AuditAiBudgetChanged]
+        - ai.settings_changed
+        - ai.document_added
+        - ai.document_deleted
+        - ai.document_audience_changed
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditChannelProactiveMessageCreated, AuditChannelProactiveMessageUpdated, AuditChannelProactiveMessageDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported, AuditAiConnected, AuditAiKeyReplaced, AuditAiDisconnected, AuditAiBudgetChanged, AuditAiSettingsChanged, AuditAiDocumentAdded, AuditAiDocumentDeleted, AuditAiDocumentAudienceChanged]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
@@ -28751,8 +29083,8 @@ components:
             `mail` to `support` is always allowed. `support` to `mail` answers `409
             purpose_mismatch`, naming what blocks it, while the inbox has a `chat`, `app` or `api`
             channel, an untrashed conversation whose `channel_kind` is not `email` (moved in, or
-            left by a deleted channel), a help center, status page, roadmap board or What's new, or
-            is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
+            left by a deleted channel), a help center, status page, roadmap board, What's new or a
+            document of its AI agent, or is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
             off` in the same request), or while mail inboxes belong to it (`product_inbox_id`). A
             mail inbox that becomes `support` leaves its product. Teams granted the inbox do not block it. Conversations of
             the inbox lose their running SLA targets at once. Audited as `inbox.purpose_changed`.
@@ -53039,8 +53371,9 @@ components:
         `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
         `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
         `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
-      enum: [YUVA_MIGRATION_SOURCES, YUVA_MIGRATION_MAX_ACTIVE, YUVA_MIGRATION_MAX_BYTES, YUVA_MIGRATION_UPLOAD_MAX_BYTES, YUVA_HELP_MAX_ARTICLES, YUVA_ROADMAP_MAX_IDEAS, YUVA_CHANGELOG_MAX_ENTRIES]
-      x-enum-varnames: [LimitMigrationSources, LimitMigrationMaxActive, LimitMigrationMaxBytes, LimitMigrationUploadMaxBytes, LimitHelpMaxArticles, LimitRoadmapMaxIdeas, LimitChangelogMaxEntries]
+        `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
+      enum: [YUVA_MIGRATION_SOURCES, YUVA_MIGRATION_MAX_ACTIVE, YUVA_MIGRATION_MAX_BYTES, YUVA_MIGRATION_UPLOAD_MAX_BYTES, YUVA_HELP_MAX_ARTICLES, YUVA_ROADMAP_MAX_IDEAS, YUVA_CHANGELOG_MAX_ENTRIES, YUVA_AI_MAX_DOCUMENTS]
+      x-enum-varnames: [LimitMigrationSources, LimitMigrationMaxActive, LimitMigrationMaxBytes, LimitMigrationUploadMaxBytes, LimitHelpMaxArticles, LimitRoadmapMaxIdeas, LimitChangelogMaxEntries, LimitAiMaxDocuments]
     Problem:
       type: object
       description: An RFC 9457 problem document.
@@ -53314,6 +53647,386 @@ components:
           description: |
             Only for `anthropic`: the Claude workspace to work in, for a key that belongs to a whole
             organization.
+    AiInbox:
+      type: object
+      required: [inbox_id, set_up, name, instructions, model, handover_text, handover_translations, ask_consent, other_languages, use_help_center, knowledge]
+      properties:
+        inbox_id:
+          type: string
+          format: uuid
+        set_up:
+          type: boolean
+          description: "`false` until the agent is set up; the other fields are then the defaults."
+        name:
+          type: string
+          description: The agent's name; `AI agent` by default.
+        instructions:
+          type: string
+          description: What the team tells the agent about how to answer.
+        model:
+          $ref: "#/components/schemas/AiModelChoice"
+        handover_text:
+          type: string
+          description: What a customer reads when the agent hands over to the team; empty for the built-in text.
+        handover_translations:
+          type: object
+          description: "`handover_text` by language tag in lower case."
+          additionalProperties:
+            type: string
+        privacy_url:
+          type: string
+          description: The page about privacy the agent's first message links; absent when there is none.
+        ask_consent:
+          type: boolean
+          description: Whether a customer has to agree before the agent answers.
+        other_languages:
+          type: boolean
+          description: Whether the agent also answers by itself in languages Yuva has not tested with this model.
+        use_help_center:
+          type: boolean
+          description: Whether the agent uses the published articles of the inbox's help center.
+        knowledge:
+          $ref: "#/components/schemas/AiKnowledge"
+    AiKnowledge:
+      type: object
+      description: |
+        What the agent has read. An article counts in one language, the center's default or the first it
+        is published in.
+      required: [articles, documents, passages, customer_passages, customer_tokens]
+      properties:
+        articles:
+          type: integer
+          format: int32
+        documents:
+          type: integer
+          format: int32
+          description: All documents, also those that are still waiting to be read.
+        passages:
+          type: integer
+          format: int32
+        customer_passages:
+          type: integer
+          format: int32
+          description: The passages whose text customers may be told.
+        customer_tokens:
+          type: integer
+          format: int64
+          description: The estimated size of `customer_passages` in tokens.
+    AiInboxUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 40
+        instructions:
+          type: string
+          maxLength: 4000
+        model:
+          $ref: "#/components/schemas/AiModelChoice"
+        handover_text:
+          type: string
+          maxLength: 500
+          description: Empty for the built-in text.
+        handover_translations:
+          type: object
+          description: |
+            `handover_text` by language tag. Tags compare without case and are returned in lower case;
+            `{}` clears them.
+          maxProperties: 50
+          propertyNames:
+            $ref: "#/components/schemas/LanguageTag"
+          additionalProperties:
+            type: string
+            minLength: 1
+            maxLength: 500
+        privacy_url:
+          type: [string, "null"]
+          maxLength: 2000
+          description: An https URL; `null` removes it.
+        ask_consent:
+          type: boolean
+        other_languages:
+          type: boolean
+          description: Whether the agent also answers by itself in languages Yuva has not tested with this model.
+        use_help_center:
+          type: boolean
+          description: "`false` makes the agent forget the articles at once; `true` reads them again."
+    AiAudience:
+      type: string
+      description: |
+        - `customers`: customers may be told what the text says.
+        - `team`: only for drafts that a member reads first.
+      enum: [customers, team]
+      x-enum-varnames: [AiAudienceCustomers, AiAudienceTeam]
+    AiDocumentKind:
+      type: string
+      description: "`text`: typed in. More kinds are added over time."
+      enum: [text]
+      x-enum-varnames: [AiDocumentText]
+    AiDocumentState:
+      type: string
+      description: |
+        - `waiting`: the present text is not read yet.
+        - `ready`: the agent uses the present text.
+
+        More states are added over time.
+      enum: [waiting, ready]
+      x-enum-varnames: [AiDocumentWaiting, AiDocumentReady]
+    AiDocument:
+      type: object
+      required: [id, inbox_id, title, locale, kind, audience, state, characters, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        inbox_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        locale:
+          $ref: "#/components/schemas/LanguageTag"
+        kind:
+          $ref: "#/components/schemas/AiDocumentKind"
+        audience:
+          $ref: "#/components/schemas/AiAudience"
+        state:
+          $ref: "#/components/schemas/AiDocumentState"
+        body:
+          type: string
+          description: The text as Markdown. Absent in lists.
+        characters:
+          type: integer
+          format: int32
+          description: The length of the text.
+        created_by_member_id:
+          type: string
+          format: uuid
+          description: Absent for a document an API key added and once the member left.
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    AiDocumentPage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiDocument"
+        next_cursor:
+          type: string
+          description: Absent on the last page.
+    AiDocumentCreate:
+      type: object
+      required: [title, body, audience]
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 200
+        body:
+          type: string
+          minLength: 1
+          maxLength: 100000
+          description: Markdown.
+        locale:
+          $ref: "#/components/schemas/LanguageTag"
+          description: The language of the text; the inbox's default language when absent.
+        audience:
+          $ref: "#/components/schemas/AiAudience"
+    AiDocumentUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 3
+          maxLength: 200
+        body:
+          type: string
+          minLength: 1
+          maxLength: 100000
+          description: Markdown.
+        locale:
+          $ref: "#/components/schemas/LanguageTag"
+        audience:
+          $ref: "#/components/schemas/AiAudience"
+    AiPassage:
+      type: object
+      description: A part of a help article or a document; it has either `article_id` or `document_id`.
+      required: [title, headings, text, locale, audience]
+      properties:
+        article_id:
+          type: string
+          format: uuid
+        document_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          description: The article's or document's title.
+        headings:
+          type: array
+          description: The headings of the sections in this passage, each with the one it stands under before it (`Billing › Refunds`).
+          items:
+            type: string
+        text:
+          type: string
+          description: Markdown.
+        locale:
+          $ref: "#/components/schemas/LanguageTag"
+        audience:
+          $ref: "#/components/schemas/AiAudience"
+    AiPassages:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiPassage"
+    AiTryRequest:
+      type: object
+      description: Either `question` or `conversation_id`.
+      properties:
+        question:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        conversation_id:
+          type: string
+          format: uuid
+        model:
+          $ref: "#/components/schemas/AiModelChoice"
+          description: The inbox's choice when absent.
+    AiTry:
+      type: object
+      required: [outcome, language, question, sources, knowledge, prompt_version, steps, cost_usd]
+      properties:
+        outcome:
+          $ref: "#/components/schemas/AiOutcome"
+        reason:
+          $ref: "#/components/schemas/AiHandoverReason"
+          description: Only for `hand_over`.
+        text:
+          type: string
+          description: What the customer would read, as plain text. Absent for `hand_over`.
+        refused_text:
+          type: string
+          description: |
+            An answer that did not pass the check, or that could not be checked, so the customer would not
+            get it. Only for `hand_over` with the reason `unsure` or `budget`; with `budget` the money ran
+            out before the check.
+        language:
+          $ref: "#/components/schemas/LanguageTag"
+          description: The language of the customer.
+        question:
+          type: string
+          description: |
+            The question as the agent understood it, complete without the messages before it. E-mail
+            addresses, card numbers and IBANs are replaced.
+        sources:
+          type: array
+          description: The passages the answer names, a refused one included.
+          items:
+            $ref: "#/components/schemas/AiPassage"
+        knowledge:
+          $ref: "#/components/schemas/AiKnowledgeUse"
+        prompt_version:
+          type: integer
+          format: int32
+          description: The version of the agent's built-in rules.
+        steps:
+          type: array
+          description: Each call to the model in order, repeated ones included.
+          items:
+            $ref: "#/components/schemas/AiStep"
+        cost_usd:
+          type: number
+          format: double
+          description: The cost of all steps by Yuva's own count.
+    AiOutcome:
+      type: string
+      description: |
+        - `answer`: an answer with its sources.
+        - `ask`: a question back to the customer.
+        - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+        - `hand_over`: the team has to answer.
+      enum: [answer, ask, greeting, thanks, hand_over]
+      x-enum-varnames: [AiOutcomeAnswer, AiOutcomeAsk, AiOutcomeGreeting, AiOutcomeThanks, AiOutcomeHandOver]
+    AiHandoverReason:
+      type: string
+      description: |
+        - `asked`: the customer asked for a person.
+        - `not_in_sources`: nothing the agent knows answers it.
+        - `needs_person`: it needs an account, a decision or an action.
+        - `instructions`: the team's instructions say so.
+        - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+          not usable.
+        - `provider`: the provider did not answer or refused the key.
+        - `budget`: the budget ran out on the way.
+
+        More reasons are added over time.
+      enum: [asked, not_in_sources, needs_person, instructions, unsure, provider, budget]
+      x-enum-varnames: [AiHandoverAsked, AiHandoverNotInSources, AiHandoverNeedsPerson, AiHandoverInstructions, AiHandoverUnsure, AiHandoverProvider, AiHandoverBudget]
+    AiKnowledgeUse:
+      type: string
+      description: |
+        - `whole`: everything the agent knows fits in one request, so nothing is searched.
+        - `search`: the agent searched for passages.
+      enum: [whole, search]
+      x-enum-varnames: [AiKnowledgeWhole, AiKnowledgeSearch]
+    AiStep:
+      type: object
+      required: [step, model, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_usd, ms]
+      properties:
+        step:
+          type: string
+          description: |
+            `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+            with its sources.
+          enum: [understand, answer, check]
+          x-enum-varnames: [AiStepUnderstand, AiStepAnswer, AiStepCheck]
+        model:
+          type: string
+          description: The provider's name of the model.
+        input_tokens:
+          type: integer
+          format: int64
+          description: Without the tokens read from or written to the provider's cache.
+        cache_read_tokens:
+          type: integer
+          format: int64
+        cache_write_tokens:
+          type: integer
+          format: int64
+        output_tokens:
+          type: integer
+          format: int64
+        cost_usd:
+          type: number
+          format: double
+        ms:
+          type: integer
+          format: int64
+          description: How long the call took.
+        error:
+          $ref: "#/components/schemas/AiStepError"
+          description: Only for a call that gave no usable answer.
+    AiStepError:
+      type: string
+      description: |
+        - `busy`, `down`: the provider was overloaded or did not answer; the call is repeated.
+        - `refused`: the provider declined the request.
+        - `cut`: the answer was longer than allowed.
+        - `schema`: the answer did not have the agreed form; the call is repeated once.
+        - `key`, `credit`, `model`: as in `AiConnection.last_error`.
+      enum: [busy, down, refused, cut, schema, key, credit, model]
+      x-enum-varnames: [AiStepErrorBusy, AiStepErrorDown, AiStepErrorRefused, AiStepErrorCut, AiStepErrorSchema, AiStepErrorKey, AiStepErrorCredit, AiStepErrorModel]
     SlackConnection:
       type: object
       required: [available, connected, reply_command, redirect_url, events_url]

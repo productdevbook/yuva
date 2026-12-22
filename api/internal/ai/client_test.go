@@ -459,6 +459,30 @@ func TestRecordedAnswers(t *testing.T) {
 	}
 }
 
+func TestCountTokens(t *testing.T) {
+	p := newProvider(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"input_tokens":1234}`))
+	})
+	n, err := p.CountTokens(t.Context(), claudeCred, Economy, "The stable text.")
+	if err != nil || n != 1234 {
+		t.Fatalf("%d tokens, %v", n, err)
+	}
+	sent := p.all()
+	if len(sent) != 1 || sent[0].host != "api.anthropic.com" || sent[0].path != "/v1/messages/count_tokens" ||
+		sent[0].body["model"] != models[Anthropic][Economy].ID || !strings.Contains(asJSON(t, sent[0].body["system"]), `"The stable text."`) {
+		t.Errorf("sent %+v", sent)
+	}
+	n, err = p.CountTokens(t.Context(), openaiCred, Stronger, "The stable text.")
+	if err != nil || n != EstimateTokens(OpenAI, "The stable text.") || len(p.all()) != 1 {
+		t.Errorf("OpenAI: %d tokens, %v, %d calls", n, err, len(p.all()))
+	}
+	refused := newProvider(t, func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusUnauthorized) })
+	if _, err := refused.CountTokens(t.Context(), claudeCred, Economy, "Text."); err == nil {
+		t.Error("a refused key counts")
+	}
+}
+
 func TestRecordedErrors(t *testing.T) {
 	for _, tc := range []struct {
 		name       string

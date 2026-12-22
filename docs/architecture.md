@@ -718,7 +718,8 @@ panel (embedded SPA) ─────────► /v1 + WS ──────�
   notifications on the default queue: `webhooks` (10 workers, webhook deliveries only), `outbound`
   (10: member Web Push, app push, Slack posts and events, issue-tracker sync), `email` (10: sending
   through a channel's SMTP: replies, list mail, deliverability and migration probes) and `imports`
-  (2: help-center imports). Each job kind sets its queue in its own insert options.
+  (2: help-center imports). `ai_index` (2) cuts articles and documents into passages for the AI agent, so a
+  large import never delays replies. Each job kind sets its queue in its own insert options.
 - Rate limits count in Postgres so every replica shares them (#134): `rate_limits` (UNLOGGED, one
   row per key) holds a fixed window that starts with the key's first request; one upsert per check
   counts and answers, and several keys go in one statement when a batch is checked (analytics server
@@ -6108,6 +6109,25 @@ they belong to no channel. (#136, migration 00095)
   counted in full. The key test before a first connection is counted without a limit. Owners and admins
   get one mail a month at 80% and one when a day's share is spent. `ai_usage_daily` keeps calls, tokens
   and cost by day, inbox, purpose and model, without people or text.
+- What an inbox's AI agent knows is stored apart from its sources: `ai_documents` (texts typed in for it) and
+  `ai_passages` (parts of these and of the published articles, each with `audience` `customers` or `team`).
+  Passages are read through one function, `aiPassages`, whose query alone filters by workspace, inbox and
+  audience. Taking a text from customers (unpublishing or deleting an article or translation, deleting a
+  document, making it team-only) takes its passages and the inbox's built prompt texts (`ai_contexts`) with it
+  in the same transaction. A text customers may be told is written by an owner or admin in the panel or by a
+  key with `inboxes:manage` and `help:publish`, never by an OAuth token. All of it goes with the inbox.
+  Whoever writes passages or built texts holds the inbox's `ai_inboxes` row, locked after the help center and
+  the article and before a document.
+- A prompt of the AI agent holds the inbox's name, description and instructions, the passages, the last 12
+  public messages up to the customer's last one with e-mail addresses, card numbers and IBANs masked, the
+  channel kind, the platform, the title of the help article the customer came from, whether the team is open and
+  how many files the customer sent. It never holds a name, address, attribute, note, page address, file or
+  other conversation that Yuva stores beside them (`ai_leak_test.go`); what customers write about themselves in
+  their messages is sent as they wrote it. `aiConversation` stands before every model call that uses a
+  conversation: the caller sees it, it is in the support inbox whose knowledge is used, not trashed or spam,
+  and the customer agreed where the inbox asks for that. Links in an answer that are not in the passages given
+  or a source article's own address, images and HTML are removed. `POST /v1/inboxes/{inboxId}/ai/try` stores
+  no question and no answer, not even for an `Idempotency-Key`; only its cost is counted.
 
 ## Hosting for others later
 

@@ -72,6 +72,24 @@ func (e ActivityTargetType) Valid() bool {
 	}
 }
 
+// Defines values for AiAudience.
+const (
+	AiAudienceCustomers AiAudience = "customers"
+	AiAudienceTeam      AiAudience = "team"
+)
+
+// Valid indicates whether the value is a known member of the AiAudience enum.
+func (e AiAudience) Valid() bool {
+	switch e {
+	case AiAudienceCustomers:
+		return true
+	case AiAudienceTeam:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiBudgetState.
 const (
 	AiBudgetOk      AiBudgetState = "ok"
@@ -132,6 +150,90 @@ func (e AiConnectionState) Valid() bool {
 	}
 }
 
+// Defines values for AiDocumentKind.
+const (
+	AiDocumentText AiDocumentKind = "text"
+)
+
+// Valid indicates whether the value is a known member of the AiDocumentKind enum.
+func (e AiDocumentKind) Valid() bool {
+	switch e {
+	case AiDocumentText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiDocumentState.
+const (
+	AiDocumentReady   AiDocumentState = "ready"
+	AiDocumentWaiting AiDocumentState = "waiting"
+)
+
+// Valid indicates whether the value is a known member of the AiDocumentState enum.
+func (e AiDocumentState) Valid() bool {
+	switch e {
+	case AiDocumentReady:
+		return true
+	case AiDocumentWaiting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiHandoverReason.
+const (
+	AiHandoverAsked        AiHandoverReason = "asked"
+	AiHandoverBudget       AiHandoverReason = "budget"
+	AiHandoverInstructions AiHandoverReason = "instructions"
+	AiHandoverNeedsPerson  AiHandoverReason = "needs_person"
+	AiHandoverNotInSources AiHandoverReason = "not_in_sources"
+	AiHandoverProvider     AiHandoverReason = "provider"
+	AiHandoverUnsure       AiHandoverReason = "unsure"
+)
+
+// Valid indicates whether the value is a known member of the AiHandoverReason enum.
+func (e AiHandoverReason) Valid() bool {
+	switch e {
+	case AiHandoverAsked:
+		return true
+	case AiHandoverBudget:
+		return true
+	case AiHandoverInstructions:
+		return true
+	case AiHandoverNeedsPerson:
+		return true
+	case AiHandoverNotInSources:
+		return true
+	case AiHandoverProvider:
+		return true
+	case AiHandoverUnsure:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiKnowledgeUse.
+const (
+	AiKnowledgeSearch AiKnowledgeUse = "search"
+	AiKnowledgeWhole  AiKnowledgeUse = "whole"
+)
+
+// Valid indicates whether the value is a known member of the AiKnowledgeUse enum.
+func (e AiKnowledgeUse) Valid() bool {
+	switch e {
+	case AiKnowledgeSearch:
+		return true
+	case AiKnowledgeWhole:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiModelChoice.
 const (
 	AiModelEconomy  AiModelChoice = "economy"
@@ -144,6 +246,33 @@ func (e AiModelChoice) Valid() bool {
 	case AiModelEconomy:
 		return true
 	case AiModelStronger:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiOutcome.
+const (
+	AiOutcomeAnswer   AiOutcome = "answer"
+	AiOutcomeAsk      AiOutcome = "ask"
+	AiOutcomeGreeting AiOutcome = "greeting"
+	AiOutcomeHandOver AiOutcome = "hand_over"
+	AiOutcomeThanks   AiOutcome = "thanks"
+)
+
+// Valid indicates whether the value is a known member of the AiOutcome enum.
+func (e AiOutcome) Valid() bool {
+	switch e {
+	case AiOutcomeAnswer:
+		return true
+	case AiOutcomeAsk:
+		return true
+	case AiOutcomeGreeting:
+		return true
+	case AiOutcomeHandOver:
+		return true
+	case AiOutcomeThanks:
 		return true
 	default:
 		return false
@@ -183,6 +312,63 @@ func (e AiRegion) Valid() bool {
 	case AiRegionGlobal:
 		return true
 	case AiRegionUs:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiStepStep.
+const (
+	AiStepAnswer     AiStepStep = "answer"
+	AiStepCheck      AiStepStep = "check"
+	AiStepUnderstand AiStepStep = "understand"
+)
+
+// Valid indicates whether the value is a known member of the AiStepStep enum.
+func (e AiStepStep) Valid() bool {
+	switch e {
+	case AiStepAnswer:
+		return true
+	case AiStepCheck:
+		return true
+	case AiStepUnderstand:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiStepError.
+const (
+	AiStepErrorBusy    AiStepError = "busy"
+	AiStepErrorCredit  AiStepError = "credit"
+	AiStepErrorCut     AiStepError = "cut"
+	AiStepErrorDown    AiStepError = "down"
+	AiStepErrorKey     AiStepError = "key"
+	AiStepErrorModel   AiStepError = "model"
+	AiStepErrorRefused AiStepError = "refused"
+	AiStepErrorSchema  AiStepError = "schema"
+)
+
+// Valid indicates whether the value is a known member of the AiStepError enum.
+func (e AiStepError) Valid() bool {
+	switch e {
+	case AiStepErrorBusy:
+		return true
+	case AiStepErrorCredit:
+		return true
+	case AiStepErrorCut:
+		return true
+	case AiStepErrorDown:
+		return true
+	case AiStepErrorKey:
+		return true
+	case AiStepErrorModel:
+		return true
+	case AiStepErrorRefused:
+		return true
+	case AiStepErrorSchema:
 		return true
 	default:
 		return false
@@ -1310,7 +1496,11 @@ const (
 	AuditAiBudgetChanged                         AuditAction = "ai.budget_changed"
 	AuditAiConnected                             AuditAction = "ai.connected"
 	AuditAiDisconnected                          AuditAction = "ai.disconnected"
+	AuditAiDocumentAdded                         AuditAction = "ai.document_added"
+	AuditAiDocumentAudienceChanged               AuditAction = "ai.document_audience_changed"
+	AuditAiDocumentDeleted                       AuditAction = "ai.document_deleted"
 	AuditAiKeyReplaced                           AuditAction = "ai.key_replaced"
+	AuditAiSettingsChanged                       AuditAction = "ai.settings_changed"
 	AuditAnalyticsExportCreated                  AuditAction = "analytics_export.created"
 	AuditApiKeyCreated                           AuditAction = "api_key.created"
 	AuditApiKeyRevoked                           AuditAction = "api_key.revoked"
@@ -1429,7 +1619,15 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditAiDisconnected:
 		return true
+	case AuditAiDocumentAdded:
+		return true
+	case AuditAiDocumentAudienceChanged:
+		return true
+	case AuditAiDocumentDeleted:
+		return true
 	case AuditAiKeyReplaced:
+		return true
+	case AuditAiSettingsChanged:
 		return true
 	case AuditAnalyticsExportCreated:
 		return true
@@ -5150,6 +5348,7 @@ func (e HomeUpcomingKind) Valid() bool {
 
 // Defines values for HostedLimit.
 const (
+	LimitAiMaxDocuments          HostedLimit = "YUVA_AI_MAX_DOCUMENTS"
 	LimitChangelogMaxEntries     HostedLimit = "YUVA_CHANGELOG_MAX_ENTRIES"
 	LimitHelpMaxArticles         HostedLimit = "YUVA_HELP_MAX_ARTICLES"
 	LimitMigrationMaxActive      HostedLimit = "YUVA_MIGRATION_MAX_ACTIVE"
@@ -5162,6 +5361,8 @@ const (
 // Valid indicates whether the value is a known member of the HostedLimit enum.
 func (e HostedLimit) Valid() bool {
 	switch e {
+	case LimitAiMaxDocuments:
+		return true
 	case LimitChangelogMaxEntries:
 		return true
 	case LimitHelpMaxArticles:
@@ -9834,6 +10035,10 @@ type Ai struct {
 	Spending *AiSpending `json:"spending,omitempty"`
 }
 
+// AiAudience - `customers`: customers may be told what the text says.
+// - `team`: only for drafts that a member reads first.
+type AiAudience string
+
 // AiBudgetState - `ok`: less than 80% of the monthly budget is spent.
 //   - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
 //   - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
@@ -9901,6 +10106,182 @@ type AiConnectionInput struct {
 // AiConnectionState defines model for AiConnectionState.
 type AiConnectionState string
 
+// AiDocument defines model for AiDocument.
+type AiDocument struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience AiAudience `json:"audience"`
+
+	// Body The text as Markdown. Absent in lists.
+	Body *string `json:"body,omitempty"`
+
+	// Characters The length of the text.
+	Characters int32     `json:"characters"`
+	CreatedAt  time.Time `json:"created_at"`
+
+	// CreatedByMemberId Absent for a document an API key added and once the member left.
+	CreatedByMemberId *uuid.UUID `json:"created_by_member_id,omitempty"`
+	Id                uuid.UUID  `json:"id"`
+	InboxId           uuid.UUID  `json:"inbox_id"`
+
+	// Kind `text`: typed in. More kinds are added over time.
+	Kind AiDocumentKind `json:"kind"`
+
+	// Locale A BCP 47 language tag.
+	//
+	// Examples: en, tr
+	Locale LanguageTag `json:"locale"`
+
+	// State - `waiting`: the present text is not read yet.
+	// - `ready`: the agent uses the present text.
+	//
+	// More states are added over time.
+	State     AiDocumentState `json:"state"`
+	Title     string          `json:"title"`
+	UpdatedAt time.Time       `json:"updated_at"`
+}
+
+// AiDocumentCreate defines model for AiDocumentCreate.
+type AiDocumentCreate struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience AiAudience `json:"audience"`
+
+	// Body Markdown.
+	Body string `json:"body"`
+
+	// Locale The language of the text; the inbox's default language when absent.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Title  string       `json:"title"`
+}
+
+// AiDocumentKind `text`: typed in. More kinds are added over time.
+type AiDocumentKind string
+
+// AiDocumentPage defines model for AiDocumentPage.
+type AiDocumentPage struct {
+	Items []AiDocument `json:"items"`
+
+	// NextCursor Absent on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// AiDocumentState - `waiting`: the present text is not read yet.
+// - `ready`: the agent uses the present text.
+//
+// More states are added over time.
+type AiDocumentState string
+
+// AiDocumentUpdate defines model for AiDocumentUpdate.
+type AiDocumentUpdate struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience *AiAudience `json:"audience,omitempty"`
+
+	// Body Markdown.
+	Body *string `json:"body,omitempty"`
+
+	// Locale A BCP 47 language tag.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Title  *string      `json:"title,omitempty"`
+}
+
+// AiHandoverReason - `asked`: the customer asked for a person.
+//   - `not_in_sources`: nothing the agent knows answers it.
+//   - `needs_person`: it needs an account, a decision or an action.
+//   - `instructions`: the team's instructions say so.
+//   - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+//     not usable.
+//   - `provider`: the provider did not answer or refused the key.
+//   - `budget`: the budget ran out on the way.
+//
+// More reasons are added over time.
+type AiHandoverReason string
+
+// AiInbox defines model for AiInbox.
+type AiInbox struct {
+	// AskConsent Whether a customer has to agree before the agent answers.
+	AskConsent bool `json:"ask_consent"`
+
+	// HandoverText What a customer reads when the agent hands over to the team; empty for the built-in text.
+	HandoverText string `json:"handover_text"`
+
+	// HandoverTranslations `handover_text` by language tag in lower case.
+	HandoverTranslations map[string]string `json:"handover_translations"`
+	InboxId              uuid.UUID         `json:"inbox_id"`
+
+	// Instructions What the team tells the agent about how to answer.
+	Instructions string `json:"instructions"`
+
+	// Knowledge What the agent has read. An article counts in one language, the center's default or the first it
+	// is published in.
+	Knowledge AiKnowledge   `json:"knowledge"`
+	Model     AiModelChoice `json:"model"`
+
+	// Name The agent's name; `AI agent` by default.
+	Name string `json:"name"`
+
+	// OtherLanguages Whether the agent also answers by itself in languages Yuva has not tested with this model.
+	OtherLanguages bool `json:"other_languages"`
+
+	// PrivacyUrl The page about privacy the agent's first message links; absent when there is none.
+	PrivacyUrl *string `json:"privacy_url,omitempty"`
+
+	// SetUp `false` until the agent is set up; the other fields are then the defaults.
+	SetUp bool `json:"set_up"`
+
+	// UseHelpCenter Whether the agent uses the published articles of the inbox's help center.
+	UseHelpCenter bool `json:"use_help_center"`
+}
+
+// AiInboxUpdate defines model for AiInboxUpdate.
+type AiInboxUpdate struct {
+	AskConsent *bool `json:"ask_consent,omitempty"`
+
+	// HandoverText Empty for the built-in text.
+	HandoverText *string `json:"handover_text,omitempty"`
+
+	// HandoverTranslations `handover_text` by language tag. Tags compare without case and are returned in lower case;
+	// `{}` clears them.
+	HandoverTranslations *map[string]string `json:"handover_translations,omitempty"`
+	Instructions         *string            `json:"instructions,omitempty"`
+	Model                *AiModelChoice     `json:"model,omitempty"`
+	Name                 *string            `json:"name,omitempty"`
+
+	// OtherLanguages Whether the agent also answers by itself in languages Yuva has not tested with this model.
+	OtherLanguages *bool `json:"other_languages,omitempty"`
+
+	// PrivacyUrl An https URL; `null` removes it.
+	PrivacyUrl nullable.Nullable[string] `json:"privacy_url,omitempty"`
+
+	// UseHelpCenter `false` makes the agent forget the articles at once; `true` reads them again.
+	UseHelpCenter *bool `json:"use_help_center,omitempty"`
+}
+
+// AiKnowledge What the agent has read. An article counts in one language, the center's default or the first it
+// is published in.
+type AiKnowledge struct {
+	Articles int32 `json:"articles"`
+
+	// CustomerPassages The passages whose text customers may be told.
+	CustomerPassages int32 `json:"customer_passages"`
+
+	// CustomerTokens The estimated size of `customer_passages` in tokens.
+	CustomerTokens int64 `json:"customer_tokens"`
+
+	// Documents All documents, also those that are still waiting to be read.
+	Documents int32 `json:"documents"`
+	Passages  int32 `json:"passages"`
+}
+
+// AiKnowledgeUse - `whole`: everything the agent knows fits in one request, so nothing is searched.
+// - `search`: the agent searched for passages.
+type AiKnowledgeUse string
+
 // AiModel defines model for AiModel.
 type AiModel struct {
 	Choice AiModelChoice `json:"choice"`
@@ -9923,6 +10304,41 @@ type AiModelPrices struct {
 	CacheWrite float64 `json:"cache_write"`
 	Input      float64 `json:"input"`
 	Output     float64 `json:"output"`
+}
+
+// AiOutcome - `answer`: an answer with its sources.
+// - `ask`: a question back to the customer.
+// - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+// - `hand_over`: the team has to answer.
+type AiOutcome string
+
+// AiPassage A part of a help article or a document; it has either `article_id` or `document_id`.
+type AiPassage struct {
+	ArticleId *uuid.UUID `json:"article_id,omitempty"`
+
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience   AiAudience `json:"audience"`
+	DocumentId *uuid.UUID `json:"document_id,omitempty"`
+
+	// Headings The headings of the sections in this passage, each with the one it stands under before it (`Billing › Refunds`).
+	Headings []string `json:"headings"`
+
+	// Locale A BCP 47 language tag.
+	//
+	// Examples: en, tr
+	Locale LanguageTag `json:"locale"`
+
+	// Text Markdown.
+	Text string `json:"text"`
+
+	// Title The article's or document's title.
+	Title string `json:"title"`
+}
+
+// AiPassages defines model for AiPassages.
+type AiPassages struct {
+	Items []AiPassage `json:"items"`
 }
 
 // AiProvider defines model for AiProvider.
@@ -9962,6 +10378,95 @@ type AiSpending struct {
 	// - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
 	//   ends or the budget is raised.
 	State AiBudgetState `json:"state"`
+}
+
+// AiStep defines model for AiStep.
+type AiStep struct {
+	CacheReadTokens  int64   `json:"cache_read_tokens"`
+	CacheWriteTokens int64   `json:"cache_write_tokens"`
+	CostUsd          float64 `json:"cost_usd"`
+
+	// Error Only for a call that gave no usable answer.
+	Error *AiStepError `json:"error,omitempty"`
+
+	// InputTokens Without the tokens read from or written to the provider's cache.
+	InputTokens int64 `json:"input_tokens"`
+
+	// Model The provider's name of the model.
+	Model string `json:"model"`
+
+	// Ms How long the call took.
+	Ms           int64 `json:"ms"`
+	OutputTokens int64 `json:"output_tokens"`
+
+	// Step `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+	// with its sources.
+	Step AiStepStep `json:"step"`
+}
+
+// AiStepStep `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+// with its sources.
+type AiStepStep string
+
+// AiStepError - `busy`, `down`: the provider was overloaded or did not answer; the call is repeated.
+// - `refused`: the provider declined the request.
+// - `cut`: the answer was longer than allowed.
+// - `schema`: the answer did not have the agreed form; the call is repeated once.
+// - `key`, `credit`, `model`: as in `AiConnection.last_error`.
+type AiStepError string
+
+// AiTry defines model for AiTry.
+type AiTry struct {
+	// CostUsd The cost of all steps by Yuva's own count.
+	CostUsd float64 `json:"cost_usd"`
+
+	// Knowledge - `whole`: everything the agent knows fits in one request, so nothing is searched.
+	// - `search`: the agent searched for passages.
+	Knowledge AiKnowledgeUse `json:"knowledge"`
+
+	// Language The language of the customer.
+	//
+	// Examples: en, tr
+	Language LanguageTag `json:"language"`
+
+	// Outcome - `answer`: an answer with its sources.
+	// - `ask`: a question back to the customer.
+	// - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+	// - `hand_over`: the team has to answer.
+	Outcome AiOutcome `json:"outcome"`
+
+	// PromptVersion The version of the agent's built-in rules.
+	PromptVersion int32 `json:"prompt_version"`
+
+	// Question The question as the agent understood it, complete without the messages before it. E-mail
+	// addresses, card numbers and IBANs are replaced.
+	Question string `json:"question"`
+
+	// Reason Only for `hand_over`.
+	Reason *AiHandoverReason `json:"reason,omitempty"`
+
+	// RefusedText An answer that did not pass the check, or that could not be checked, so the customer would not
+	// get it. Only for `hand_over` with the reason `unsure` or `budget`; with `budget` the money ran
+	// out before the check.
+	RefusedText *string `json:"refused_text,omitempty"`
+
+	// Sources The passages the answer names, a refused one included.
+	Sources []AiPassage `json:"sources"`
+
+	// Steps Each call to the model in order, repeated ones included.
+	Steps []AiStep `json:"steps"`
+
+	// Text What the customer would read, as plain text. Absent for `hand_over`.
+	Text *string `json:"text,omitempty"`
+}
+
+// AiTryRequest Either `question` or `conversation_id`.
+type AiTryRequest struct {
+	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
+
+	// Model The inbox's choice when absent.
+	Model    *AiModelChoice `json:"model,omitempty"`
+	Question *string        `json:"question,omitempty"`
 }
 
 // AiUpdate defines model for AiUpdate.
@@ -11236,6 +11741,7 @@ type AnalyticsRangeProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -12342,6 +12848,9 @@ type Attributes map[string]interface{}
 //   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 //     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 //     `to`, in US dollars a month. The target is the workspace.
+//   - `ai.settings_changed`: `fields` among the settings of `PATCH /v1/inboxes/{inboxId}/ai`, never
+//     their texts. `ai.document_added`, `ai.document_deleted`: `document_id`, `title`, `audience`.
+//     `ai.document_audience_changed`: `document_id`, `title`, `from`, `to`. The target is the inbox.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -12518,6 +13027,9 @@ type AuditEntry struct {
 	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 	//   `to`, in US dollars a month. The target is the workspace.
+	// - `ai.settings_changed`: `fields` among the settings of `PATCH /v1/inboxes/{inboxId}/ai`, never
+	//   their texts. `ai.document_added`, `ai.document_deleted`: `document_id`, `title`, `audience`.
+	//   `ai.document_audience_changed`: `document_id`, `title`, `from`, `to`. The target is the inbox.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -13668,6 +14180,7 @@ type BroadcastProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -14568,6 +15081,7 @@ type ChangelogConflictProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -19662,6 +20176,7 @@ type EmailDesignProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -20092,6 +20607,7 @@ type EmailImageProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -21529,6 +22045,7 @@ type HelpConflictProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -22231,6 +22748,7 @@ type HomeWaitingConversation struct {
 // `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 // `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 // `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 type HostedLimit string
 
 // IdeaRef The idea a feedback conversation is linked to.
@@ -22818,8 +23336,8 @@ type InboxUpdate struct {
 	// Purpose `mail` to `support` is always allowed. `support` to `mail` answers `409
 	// purpose_mismatch`, naming what blocks it, while the inbox has a `chat`, `app` or `api`
 	// channel, an untrashed conversation whose `channel_kind` is not `email` (moved in, or
-	// left by a deleted channel), a help center, status page, roadmap board or What's new, or
-	// is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
+	// left by a deleted channel), a help center, status page, roadmap board, What's new or a
+	// document of its AI agent, or is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
 	// off` in the same request), or while mail inboxes belong to it (`product_inbox_id`). A
 	// mail inbox that becomes `support` leaves its product. Teams granted the inbox do not block it. Conversations of
 	// the inbox lose their running SLA targets at once. Audited as `inbox.purpose_changed`.
@@ -25290,6 +25808,7 @@ type MigrationFileProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -26666,6 +27185,7 @@ type Problem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -31033,6 +31553,9 @@ type WorkspaceUpdate struct {
 // ActivityId defines model for ActivityId.
 type ActivityId = uuid.UUID
 
+// AiDocumentId defines model for AiDocumentId.
+type AiDocumentId = uuid.UUID
+
 // AnalyticsAnnotationId defines model for AnalyticsAnnotationId.
 type AnalyticsAnnotationId = uuid.UUID
 
@@ -31658,6 +32181,24 @@ type SetAiConnectionParams struct {
 
 // TestAiConnectionParams defines parameters for TestAiConnection.
 type TestAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteAiDocumentParams defines parameters for DeleteAiDocument.
+type DeleteAiDocumentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetAiDocumentParams defines parameters for GetAiDocument.
+type GetAiDocumentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateAiDocumentParams defines parameters for UpdateAiDocument.
+type UpdateAiDocumentParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -34497,6 +35038,59 @@ type UpdateInboxParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetInboxAiParams defines parameters for GetInboxAi.
+type GetInboxAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateInboxAiParams defines parameters for UpdateInboxAi.
+type UpdateInboxAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListAiDocumentsParams defines parameters for ListAiDocuments.
+type ListAiDocumentsParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateAiDocumentParams defines parameters for CreateAiDocument.
+type CreateAiDocumentParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SearchAiKnowledgeParams defines parameters for SearchAiKnowledge.
+type SearchAiKnowledgeParams struct {
+	Q string `form:"q" json:"q"`
+
+	// Locale The language of `q`; the help center's default language when absent, the inbox's without a center.
+	Locale *LanguageTag `form:"locale,omitempty" json:"locale,omitempty"`
+
+	// Limit 1 to 20; 10 by default.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TryAiParams defines parameters for TryAi.
+type TryAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListChannelsParams defines parameters for ListChannels.
 type ListChannelsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -37152,6 +37746,9 @@ type UpdateAiJSONRequestBody = AiUpdate
 // SetAiConnectionJSONRequestBody defines body for SetAiConnection for application/json ContentType.
 type SetAiConnectionJSONRequestBody = AiConnectionInput
 
+// UpdateAiDocumentJSONRequestBody defines body for UpdateAiDocument for application/json ContentType.
+type UpdateAiDocumentJSONRequestBody = AiDocumentUpdate
+
 // CreateAnalyticsPropertyJSONRequestBody defines body for CreateAnalyticsProperty for application/json ContentType.
 type CreateAnalyticsPropertyJSONRequestBody = AnalyticsPropertyCreate
 
@@ -37520,6 +38117,15 @@ type CreateInboxJSONRequestBody = InboxCreate
 
 // UpdateInboxJSONRequestBody defines body for UpdateInbox for application/json ContentType.
 type UpdateInboxJSONRequestBody = InboxUpdate
+
+// UpdateInboxAiJSONRequestBody defines body for UpdateInboxAi for application/json ContentType.
+type UpdateInboxAiJSONRequestBody = AiInboxUpdate
+
+// CreateAiDocumentJSONRequestBody defines body for CreateAiDocument for application/json ContentType.
+type CreateAiDocumentJSONRequestBody = AiDocumentCreate
+
+// TryAiJSONRequestBody defines body for TryAi for application/json ContentType.
+type TryAiJSONRequestBody = AiTryRequest
 
 // CreateChannelJSONRequestBody defines body for CreateChannel for application/json ContentType.
 type CreateChannelJSONRequestBody = ChannelCreate
@@ -44117,6 +44723,51 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
 	TestAiConnection(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteAiDocument Delete an AI document
+	//
+	// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+	// `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
+	//
+	// Corresponds with DELETE /v1/ai/documents/{documentId} (the `DeleteAiDocument` operationId).
+	DeleteAiDocument(ctx context.Context, documentId AiDocumentId, params *DeleteAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAiDocument Get an AI document
+	//
+	// One document with its text. Scopes: `inboxes:read` and `help:read`.
+	//
+	// Corresponds with GET /v1/ai/documents/{documentId} (the `GetAiDocument` operationId).
+	GetAiDocument(ctx context.Context, documentId AiDocumentId, params *GetAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAiDocumentWithBody Change an AI document
+	//
+	// Absent fields stay as they are. A changed text, title or language is read again in the
+	// background; until then the agent uses what it read before. A changed `audience` holds at once.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+	// recorded as `ai.document_audience_changed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+	UpdateAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAiDocument Change an AI document
+	//
+	// Absent fields stay as they are. A changed text, title or language is read again in the
+	// background; until then the agent uses what it read before. A changed `audience` holds at once.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+	// recorded as `ai.document_audience_changed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+	UpdateAiDocument(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAnalyticsProperties List analytics properties
 	//
@@ -51413,6 +52064,139 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v1/inboxes/{inboxId} (the `UpdateInbox` operationId).
 	UpdateInbox(ctx context.Context, inboxId InboxId, params *UpdateInboxParams, body UpdateInboxJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetInboxAi An inbox's AI agent
+	//
+	// The AI agent of a support inbox: its settings and how much it knows. An inbox whose agent was
+	// never set up answers the defaults with `set_up: false`. `409 purpose_mismatch` for a mail
+	// inbox, a personal mailbox included. Scope: `inboxes:read`.
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai (the `GetInboxAi` operationId).
+	GetInboxAi(ctx context.Context, inboxId InboxId, params *GetInboxAiParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateInboxAiWithBody Set up or change an inbox's AI agent
+	//
+	// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+	// its help center's published articles are then read in the background. `409 purpose_mismatch`
+	// for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+	// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+	// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+	// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+	UpdateInboxAiWithBody(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateInboxAi Set up or change an inbox's AI agent
+	//
+	// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+	// its help center's published articles are then read in the background. `409 purpose_mismatch`
+	// for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+	// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+	// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+	// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+	UpdateInboxAi(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, body UpdateInboxAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAiDocuments List an inbox's AI documents
+	//
+	// The texts added for the AI agent beside the help center, newest first, without their `body`.
+	// `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
+	ListAiDocuments(ctx context.Context, inboxId InboxId, params *ListAiDocumentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAiDocumentWithBody Add a text for the AI agent
+	//
+	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+	// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+	CreateAiDocumentWithBody(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAiDocument Add a text for the AI agent
+	//
+	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+	// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+	CreateAiDocument(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, body CreateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SearchAiKnowledge Search what an inbox's AI agent knows
+	//
+	// The passages of published help articles and documents that the words of `q` find, best first,
+	// without a model: a word few passages have counts more than one that many have. Each article is
+	// searched in one language: `locale`, else the center's default, else the first it is published
+	// in. Team-only passages are included and marked by `audience`. `q` is cut to 20 different words;
+	// one without words is refused with `400 query_empty`. `409 purpose_mismatch` for a mail inbox.
+	// Scopes: `inboxes:read` and `help:read`.
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
+	SearchAiKnowledge(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TryAiWithBody Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAiWithBody(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TryAi Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAi(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListChannels List an inbox's channels
 	//
@@ -59495,6 +60279,91 @@ func (c *Client) SetAiConnection(ctx context.Context, params *SetAiConnectionPar
 // Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
 func (c *Client) TestAiConnection(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTestAiConnectionRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteAiDocument Delete an AI document
+//
+// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+// `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
+//
+// Corresponds with DELETE /v1/ai/documents/{documentId} (the `DeleteAiDocument` operationId).
+func (c *Client) DeleteAiDocument(ctx context.Context, documentId AiDocumentId, params *DeleteAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteAiDocumentRequest(c.Server, documentId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAiDocument Get an AI document
+//
+// One document with its text. Scopes: `inboxes:read` and `help:read`.
+//
+// Corresponds with GET /v1/ai/documents/{documentId} (the `GetAiDocument` operationId).
+func (c *Client) GetAiDocument(ctx context.Context, documentId AiDocumentId, params *GetAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAiDocumentRequest(c.Server, documentId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAiDocumentWithBody Change an AI document
+//
+// Absent fields stay as they are. A changed text, title or language is read again in the
+// background; until then the agent uses what it read before. A changed `audience` holds at once.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+// recorded as `ai.document_audience_changed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+func (c *Client) UpdateAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAiDocumentRequestWithBody(c.Server, documentId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAiDocument Change an AI document
+//
+// Absent fields stay as they are. A changed text, title or language is read again in the
+// background; until then the agent uses what it read before. A changed `audience` holds at once.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+// recorded as `ai.document_audience_changed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+func (c *Client) UpdateAiDocument(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAiDocumentRequest(c.Server, documentId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -71011,6 +71880,229 @@ func (c *Client) UpdateInboxWithBody(ctx context.Context, inboxId InboxId, param
 // Corresponds with PATCH /v1/inboxes/{inboxId} (the `UpdateInbox` operationId).
 func (c *Client) UpdateInbox(ctx context.Context, inboxId InboxId, params *UpdateInboxParams, body UpdateInboxJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateInboxRequest(c.Server, inboxId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetInboxAi An inbox's AI agent
+//
+// The AI agent of a support inbox: its settings and how much it knows. An inbox whose agent was
+// never set up answers the defaults with `set_up: false`. `409 purpose_mismatch` for a mail
+// inbox, a personal mailbox included. Scope: `inboxes:read`.
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai (the `GetInboxAi` operationId).
+func (c *Client) GetInboxAi(ctx context.Context, inboxId InboxId, params *GetInboxAiParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetInboxAiRequest(c.Server, inboxId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateInboxAiWithBody Set up or change an inbox's AI agent
+//
+// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+// its help center's published articles are then read in the background. `409 purpose_mismatch`
+// for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+func (c *Client) UpdateInboxAiWithBody(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateInboxAiRequestWithBody(c.Server, inboxId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateInboxAi Set up or change an inbox's AI agent
+//
+// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+// its help center's published articles are then read in the background. `409 purpose_mismatch`
+// for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+func (c *Client) UpdateInboxAi(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, body UpdateInboxAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateInboxAiRequest(c.Server, inboxId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAiDocuments List an inbox's AI documents
+//
+// The texts added for the AI agent beside the help center, newest first, without their `body`.
+// `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
+func (c *Client) ListAiDocuments(ctx context.Context, inboxId InboxId, params *ListAiDocumentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAiDocumentsRequest(c.Server, inboxId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAiDocumentWithBody Add a text for the AI agent
+//
+// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+func (c *Client) CreateAiDocumentWithBody(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAiDocumentRequestWithBody(c.Server, inboxId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAiDocument Add a text for the AI agent
+//
+// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+func (c *Client) CreateAiDocument(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, body CreateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAiDocumentRequest(c.Server, inboxId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SearchAiKnowledge Search what an inbox's AI agent knows
+//
+// The passages of published help articles and documents that the words of `q` find, best first,
+// without a model: a word few passages have counts more than one that many have. Each article is
+// searched in one language: `locale`, else the center's default, else the first it is published
+// in. Team-only passages are included and marked by `audience`. `q` is cut to 20 different words;
+// one without words is refused with `400 query_empty`. `409 purpose_mismatch` for a mail inbox.
+// Scopes: `inboxes:read` and `help:read`.
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
+func (c *Client) SearchAiKnowledge(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchAiKnowledgeRequest(c.Server, inboxId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TryAiWithBody Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *Client) TryAiWithBody(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTryAiRequestWithBody(c.Server, inboxId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TryAi Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *Client) TryAi(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTryAiRequest(c.Server, inboxId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -83595,6 +84687,166 @@ func NewTestAiConnectionRequest(server string, params *TestAiConnectionParams) (
 	if err != nil {
 		return nil, err
 	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteAiDocumentRequest constructs an http.Request for the DeleteAiDocument method
+func NewDeleteAiDocumentRequest(server string, documentId AiDocumentId, params *DeleteAiDocumentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/documents/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetAiDocumentRequest constructs an http.Request for the GetAiDocument method
+func NewGetAiDocumentRequest(server string, documentId AiDocumentId, params *GetAiDocumentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/documents/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateAiDocumentRequest calls the generic UpdateAiDocument builder with application/json body
+func NewUpdateAiDocumentRequest(server string, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAiDocumentRequestWithBody(server, documentId, params, "application/json", bodyReader)
+}
+
+// NewUpdateAiDocumentRequestWithBody constructs an http.Request for the UpdateAiDocument method, with any body, and a specified content type
+func NewUpdateAiDocumentRequestWithBody(server string, documentId AiDocumentId, params *UpdateAiDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/documents/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -104749,6 +106001,436 @@ func NewUpdateInboxRequestWithBody(server string, inboxId InboxId, params *Updat
 	return req, nil
 }
 
+// NewGetInboxAiRequest constructs an http.Request for the GetInboxAi method
+func NewGetInboxAiRequest(server string, inboxId InboxId, params *GetInboxAiParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateInboxAiRequest calls the generic UpdateInboxAi builder with application/json body
+func NewUpdateInboxAiRequest(server string, inboxId InboxId, params *UpdateInboxAiParams, body UpdateInboxAiJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateInboxAiRequestWithBody(server, inboxId, params, "application/json", bodyReader)
+}
+
+// NewUpdateInboxAiRequestWithBody constructs an http.Request for the UpdateInboxAi method, with any body, and a specified content type
+func NewUpdateInboxAiRequestWithBody(server string, inboxId InboxId, params *UpdateInboxAiParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListAiDocumentsRequest constructs an http.Request for the ListAiDocuments method
+func NewListAiDocumentsRequest(server string, inboxId InboxId, params *ListAiDocumentsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai/documents", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateAiDocumentRequest calls the generic CreateAiDocument builder with application/json body
+func NewCreateAiDocumentRequest(server string, inboxId InboxId, params *CreateAiDocumentParams, body CreateAiDocumentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAiDocumentRequestWithBody(server, inboxId, params, "application/json", bodyReader)
+}
+
+// NewCreateAiDocumentRequestWithBody constructs an http.Request for the CreateAiDocument method, with any body, and a specified content type
+func NewCreateAiDocumentRequestWithBody(server string, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai/documents", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSearchAiKnowledgeRequest constructs an http.Request for the SearchAiKnowledge method
+func NewSearchAiKnowledgeRequest(server string, inboxId InboxId, params *SearchAiKnowledgeParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai/search", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewTryAiRequest calls the generic TryAi builder with application/json body
+func NewTryAiRequest(server string, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTryAiRequestWithBody(server, inboxId, params, "application/json", bodyReader)
+}
+
+// NewTryAiRequestWithBody constructs an http.Request for the TryAi method, with any body, and a specified content type
+func NewTryAiRequestWithBody(server string, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai/try", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListChannelsRequest constructs an http.Request for the ListChannels method
 func NewListChannelsRequest(server string, inboxId InboxId, params *ListChannelsParams) (*http.Request, error) {
 	var err error
@@ -122358,6 +124040,55 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
 	TestAiConnectionWithResponse(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*TestAiConnectionResponse, error)
 
+	// DeleteAiDocumentWithResponse Delete an AI document
+	//
+	// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+	// `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/ai/documents/{documentId} (the `DeleteAiDocument` operationId).
+	DeleteAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *DeleteAiDocumentParams, reqEditors ...RequestEditorFn) (*DeleteAiDocumentResponse, error)
+
+	// GetAiDocumentWithResponse Get an AI document
+	//
+	// One document with its text. Scopes: `inboxes:read` and `help:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/ai/documents/{documentId} (the `GetAiDocument` operationId).
+	GetAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *GetAiDocumentParams, reqEditors ...RequestEditorFn) (*GetAiDocumentResponse, error)
+
+	// UpdateAiDocumentWithBodyWithResponse Change an AI document
+	//
+	// Absent fields stay as they are. A changed text, title or language is read again in the
+	// background; until then the agent uses what it read before. A changed `audience` holds at once.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+	// recorded as `ai.document_audience_changed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+	UpdateAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiDocumentResponse, error)
+
+	// UpdateAiDocumentWithResponse Change an AI document
+	//
+	// Absent fields stay as they are. A changed text, title or language is read again in the
+	// background; until then the agent uses what it read before. A changed `audience` holds at once.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+	// recorded as `ai.document_audience_changed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+	UpdateAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiDocumentResponse, error)
+
 	// ListAnalyticsPropertiesWithResponse List analytics properties
 	//
 	// The properties the caller can see, oldest first, with today's visitors (in each property's
@@ -130021,6 +131752,145 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /v1/inboxes/{inboxId} (the `UpdateInbox` operationId).
 	UpdateInboxWithResponse(ctx context.Context, inboxId InboxId, params *UpdateInboxParams, body UpdateInboxJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInboxResponse, error)
+
+	// GetInboxAiWithResponse An inbox's AI agent
+	//
+	// The AI agent of a support inbox: its settings and how much it knows. An inbox whose agent was
+	// never set up answers the defaults with `set_up: false`. `409 purpose_mismatch` for a mail
+	// inbox, a personal mailbox included. Scope: `inboxes:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai (the `GetInboxAi` operationId).
+	GetInboxAiWithResponse(ctx context.Context, inboxId InboxId, params *GetInboxAiParams, reqEditors ...RequestEditorFn) (*GetInboxAiResponse, error)
+
+	// UpdateInboxAiWithBodyWithResponse Set up or change an inbox's AI agent
+	//
+	// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+	// its help center's published articles are then read in the background. `409 purpose_mismatch`
+	// for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+	// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+	// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+	// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+	UpdateInboxAiWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateInboxAiResponse, error)
+
+	// UpdateInboxAiWithResponse Set up or change an inbox's AI agent
+	//
+	// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+	// its help center's published articles are then read in the background. `409 purpose_mismatch`
+	// for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+	// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+	// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+	// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+	UpdateInboxAiWithResponse(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, body UpdateInboxAiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInboxAiResponse, error)
+
+	// ListAiDocumentsWithResponse List an inbox's AI documents
+	//
+	// The texts added for the AI agent beside the help center, newest first, without their `body`.
+	// `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
+	ListAiDocumentsWithResponse(ctx context.Context, inboxId InboxId, params *ListAiDocumentsParams, reqEditors ...RequestEditorFn) (*ListAiDocumentsResponse, error)
+
+	// CreateAiDocumentWithBodyWithResponse Add a text for the AI agent
+	//
+	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+	// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+	CreateAiDocumentWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAiDocumentResponse, error)
+
+	// CreateAiDocumentWithResponse Add a text for the AI agent
+	//
+	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+	// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+	CreateAiDocumentWithResponse(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, body CreateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAiDocumentResponse, error)
+
+	// SearchAiKnowledgeWithResponse Search what an inbox's AI agent knows
+	//
+	// The passages of published help articles and documents that the words of `q` find, best first,
+	// without a model: a word few passages have counts more than one that many have. Each article is
+	// searched in one language: `locale`, else the center's default, else the first it is published
+	// in. Team-only passages are included and marked by `audience`. `q` is cut to 20 different words;
+	// one without words is refused with `400 query_empty`. `409 purpose_mismatch` for a mail inbox.
+	// Scopes: `inboxes:read` and `help:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
+	SearchAiKnowledgeWithResponse(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*SearchAiKnowledgeResponse, error)
+
+	// TryAiWithBodyWithResponse Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAiWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TryAiResponse, error)
+
+	// TryAiWithResponse Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAiWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*TryAiResponse, error)
 
 	// ListChannelsWithResponse List an inbox's channels
 	//
@@ -140599,6 +142469,192 @@ func (r TestAiConnectionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r TestAiConnectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAiDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteAiDocumentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteAiDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAiDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAiDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAiDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAiDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAiDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiDocument
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAiDocumentResponse) GetJSON200() *AiDocument {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetAiDocumentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetAiDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAiDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAiDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAiDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAiDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAiDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiDocument
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAiDocumentResponse) GetJSON200() *AiDocument {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateAiDocumentResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateAiDocumentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateAiDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAiDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAiDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAiDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAiDocumentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -161421,6 +163477,483 @@ func (r UpdateInboxResponse) ContentType() string {
 	return ""
 }
 
+type GetInboxAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiInbox
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetInboxAiResponse) GetJSON200() *AiInbox {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetInboxAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetInboxAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetInboxAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r GetInboxAiResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r GetInboxAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetInboxAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetInboxAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetInboxAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateInboxAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiInbox
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateInboxAiResponse) GetJSON200() *AiInbox {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateInboxAiResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateInboxAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateInboxAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateInboxAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateInboxAiResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateInboxAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateInboxAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateInboxAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateInboxAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAiDocumentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiDocumentPage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAiDocumentsResponse) GetJSON200() *AiDocumentPage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListAiDocumentsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListAiDocumentsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListAiDocumentsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListAiDocumentsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r ListAiDocumentsResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAiDocumentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAiDocumentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAiDocumentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAiDocumentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAiDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AiDocument
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateAiDocumentResponse) GetJSON201() *AiDocument {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateAiDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAiDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAiDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAiDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SearchAiKnowledgeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiPassages
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationproblemJSON503 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SearchAiKnowledgeResponse) GetJSON200() *AiPassages {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON503 returns the response for an HTTP 503 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON503() *Problem {
+	return r.ApplicationproblemJSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r SearchAiKnowledgeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchAiKnowledgeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchAiKnowledgeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchAiKnowledgeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TryAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiTry
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+	// ApplicationproblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationproblemJSON503 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TryAiResponse) GetJSON200() *AiTry {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON503 returns the response for an HTTP 503 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON503() *Problem {
+	return r.ApplicationproblemJSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r TryAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TryAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TryAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TryAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListChannelsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -181113,6 +183646,79 @@ func (c *ClientWithResponses) TestAiConnectionWithResponse(ctx context.Context, 
 	return ParseTestAiConnectionResponse(rsp)
 }
 
+// DeleteAiDocumentWithResponse Delete an AI document
+//
+// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+// `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/ai/documents/{documentId} (the `DeleteAiDocument` operationId).
+func (c *ClientWithResponses) DeleteAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *DeleteAiDocumentParams, reqEditors ...RequestEditorFn) (*DeleteAiDocumentResponse, error) {
+	rsp, err := c.DeleteAiDocument(ctx, documentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAiDocumentResponse(rsp)
+}
+
+// GetAiDocumentWithResponse Get an AI document
+//
+// One document with its text. Scopes: `inboxes:read` and `help:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/ai/documents/{documentId} (the `GetAiDocument` operationId).
+func (c *ClientWithResponses) GetAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *GetAiDocumentParams, reqEditors ...RequestEditorFn) (*GetAiDocumentResponse, error) {
+	rsp, err := c.GetAiDocument(ctx, documentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAiDocumentResponse(rsp)
+}
+
+// UpdateAiDocumentWithBodyWithResponse Change an AI document
+//
+// Absent fields stay as they are. A changed text, title or language is read again in the
+// background; until then the agent uses what it read before. A changed `audience` holds at once.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+// recorded as `ai.document_audience_changed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+func (c *ClientWithResponses) UpdateAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiDocumentResponse, error) {
+	rsp, err := c.UpdateAiDocumentWithBody(ctx, documentId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAiDocumentResponse(rsp)
+}
+
+// UpdateAiDocumentWithResponse Change an AI document
+//
+// Absent fields stay as they are. A changed text, title or language is read again in the
+// background; until then the agent uses what it read before. A changed `audience` holds at once.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+// recorded as `ai.document_audience_changed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+func (c *ClientWithResponses) UpdateAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiDocumentResponse, error) {
+	rsp, err := c.UpdateAiDocument(ctx, documentId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAiDocumentResponse(rsp)
+}
+
 // ListAnalyticsPropertiesWithResponse List analytics properties
 //
 // The properties the caller can see, oldest first, with today's visitors (in each property's
@@ -191307,6 +193913,199 @@ func (c *ClientWithResponses) UpdateInboxWithResponse(ctx context.Context, inbox
 		return nil, err
 	}
 	return ParseUpdateInboxResponse(rsp)
+}
+
+// GetInboxAiWithResponse An inbox's AI agent
+//
+// The AI agent of a support inbox: its settings and how much it knows. An inbox whose agent was
+// never set up answers the defaults with `set_up: false`. `409 purpose_mismatch` for a mail
+// inbox, a personal mailbox included. Scope: `inboxes:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai (the `GetInboxAi` operationId).
+func (c *ClientWithResponses) GetInboxAiWithResponse(ctx context.Context, inboxId InboxId, params *GetInboxAiParams, reqEditors ...RequestEditorFn) (*GetInboxAiResponse, error) {
+	rsp, err := c.GetInboxAi(ctx, inboxId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetInboxAiResponse(rsp)
+}
+
+// UpdateInboxAiWithBodyWithResponse Set up or change an inbox's AI agent
+//
+// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+// its help center's published articles are then read in the background. `409 purpose_mismatch`
+// for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+func (c *ClientWithResponses) UpdateInboxAiWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateInboxAiResponse, error) {
+	rsp, err := c.UpdateInboxAiWithBody(ctx, inboxId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateInboxAiResponse(rsp)
+}
+
+// UpdateInboxAiWithResponse Set up or change an inbox's AI agent
+//
+// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+// its help center's published articles are then read in the background. `409 purpose_mismatch`
+// for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+func (c *ClientWithResponses) UpdateInboxAiWithResponse(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, body UpdateInboxAiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInboxAiResponse, error) {
+	rsp, err := c.UpdateInboxAi(ctx, inboxId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateInboxAiResponse(rsp)
+}
+
+// ListAiDocumentsWithResponse List an inbox's AI documents
+//
+// The texts added for the AI agent beside the help center, newest first, without their `body`.
+// `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
+func (c *ClientWithResponses) ListAiDocumentsWithResponse(ctx context.Context, inboxId InboxId, params *ListAiDocumentsParams, reqEditors ...RequestEditorFn) (*ListAiDocumentsResponse, error) {
+	rsp, err := c.ListAiDocuments(ctx, inboxId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAiDocumentsResponse(rsp)
+}
+
+// CreateAiDocumentWithBodyWithResponse Add a text for the AI agent
+//
+// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+func (c *ClientWithResponses) CreateAiDocumentWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAiDocumentResponse, error) {
+	rsp, err := c.CreateAiDocumentWithBody(ctx, inboxId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAiDocumentResponse(rsp)
+}
+
+// CreateAiDocumentWithResponse Add a text for the AI agent
+//
+// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+func (c *ClientWithResponses) CreateAiDocumentWithResponse(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, body CreateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAiDocumentResponse, error) {
+	rsp, err := c.CreateAiDocument(ctx, inboxId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAiDocumentResponse(rsp)
+}
+
+// SearchAiKnowledgeWithResponse Search what an inbox's AI agent knows
+//
+// The passages of published help articles and documents that the words of `q` find, best first,
+// without a model: a word few passages have counts more than one that many have. Each article is
+// searched in one language: `locale`, else the center's default, else the first it is published
+// in. Team-only passages are included and marked by `audience`. `q` is cut to 20 different words;
+// one without words is refused with `400 query_empty`. `409 purpose_mismatch` for a mail inbox.
+// Scopes: `inboxes:read` and `help:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
+func (c *ClientWithResponses) SearchAiKnowledgeWithResponse(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*SearchAiKnowledgeResponse, error) {
+	rsp, err := c.SearchAiKnowledge(ctx, inboxId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchAiKnowledgeResponse(rsp)
+}
+
+// TryAiWithBodyWithResponse Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *ClientWithResponses) TryAiWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TryAiResponse, error) {
+	rsp, err := c.TryAiWithBody(ctx, inboxId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTryAiResponse(rsp)
+}
+
+// TryAiWithResponse Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *ClientWithResponses) TryAiWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*TryAiResponse, error) {
+	rsp, err := c.TryAi(ctx, inboxId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTryAiResponse(rsp)
 }
 
 // ListChannelsWithResponse List an inbox's channels
@@ -202935,6 +205734,150 @@ func ParseTestAiConnectionResponse(rsp *http.Response) (*TestAiConnectionRespons
 			return nil, err
 		}
 		response.ApplicationproblemJSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteAiDocumentResponse parses an HTTP response from a DeleteAiDocumentWithResponse call
+func ParseDeleteAiDocumentResponse(rsp *http.Response) (*DeleteAiDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteAiDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAiDocumentResponse parses an HTTP response from a GetAiDocumentWithResponse call
+func ParseGetAiDocumentResponse(rsp *http.Response) (*GetAiDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAiDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiDocument
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateAiDocumentResponse parses an HTTP response from a UpdateAiDocumentWithResponse call
+func ParseUpdateAiDocumentResponse(rsp *http.Response) (*UpdateAiDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAiDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiDocument
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 
@@ -219437,6 +222380,393 @@ func ParseUpdateInboxResponse(rsp *http.Response) (*UpdateInboxResponse, error) 
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetInboxAiResponse parses an HTTP response from a GetInboxAiWithResponse call
+func ParseGetInboxAiResponse(rsp *http.Response) (*GetInboxAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetInboxAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiInbox
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateInboxAiResponse parses an HTTP response from a UpdateInboxAiWithResponse call
+func ParseUpdateInboxAiResponse(rsp *http.Response) (*UpdateInboxAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateInboxAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiInbox
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAiDocumentsResponse parses an HTTP response from a ListAiDocumentsWithResponse call
+func ParseListAiDocumentsResponse(rsp *http.Response) (*ListAiDocumentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAiDocumentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiDocumentPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateAiDocumentResponse parses an HTTP response from a CreateAiDocumentWithResponse call
+func ParseCreateAiDocumentResponse(rsp *http.Response) (*CreateAiDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAiDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AiDocument
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSearchAiKnowledgeResponse parses an HTTP response from a SearchAiKnowledgeWithResponse call
+func ParseSearchAiKnowledgeResponse(rsp *http.Response) (*SearchAiKnowledgeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchAiKnowledgeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiPassages
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTryAiResponse parses an HTTP response from a TryAiWithResponse call
+func ParseTryAiResponse(rsp *http.Response) (*TryAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TryAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiTry
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON503 = &dest
 
 	}
 

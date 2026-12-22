@@ -278,6 +278,105 @@ func (s *Server) InAISlot(ctx context.Context, ws uuid.UUID, purpose string, wor
 	return s.inAISlot(ctx, ws, aiPurpose(purpose), work)
 }
 
+// AIRanked is a passage in the choice of what the model reads: the Number-th of its source.
+type AIRanked struct {
+	Source         string
+	Number, Tokens int
+}
+
+func ChooseAIPassages(known, words, picked []AIRanked) []AIRanked {
+	ids := map[uuid.UUID]AIRanked{}
+	sources := map[string]*uuid.UUID{}
+	place := map[AIRanked]uuid.UUID{}
+	rows := func(in []AIRanked) []store.ReadAiPassagesRow {
+		out := make([]store.ReadAiPassagesRow, len(in))
+		for i, p := range in {
+			if _, ok := place[p]; !ok {
+				place[p] = newID()
+				ids[place[p]] = p
+			}
+			if sources[p.Source] == nil {
+				sources[p.Source] = new(newID())
+			}
+			out[i] = store.ReadAiPassagesRow{ID: place[p], DocumentID: sources[p.Source], Tokens: int32(p.Tokens)}
+		}
+		return out
+	}
+	var out []AIRanked
+	for _, id := range choosePassages(rows(known), rows(words), rows(picked)) {
+		out = append(out, ids[id])
+	}
+	return out
+}
+
+func MaskPersonal(s string) string { return maskPersonal(s) }
+
+// CleanAIText cleans a text whose sources hold passages.
+func CleanAIText(s string, passages ...string) string {
+	return cleanAIText(s, addressesIn(passages...))
+}
+
+type AIAnswer struct {
+	Outcome, Reason, Text string
+}
+
+// AnswerAI asks an inbox's agent. asked says that its last text was a question or a greeting; teamToo and no check
+// make it a draft.
+func (s *Server) AnswerAI(ctx context.Context, ws, inbox uuid.UUID, asked, draft bool, said ...string) (AIAnswer, error) {
+	run := aiRun{model: ai.Economy, purpose: aiForAnswer, customer: true, teamToo: draft, check: !draft, asked: asked, situation: aiSituation{channel: "chat"}}
+	var err error
+	if run.inbox, err = s.st.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ws, ID: inbox}); err != nil {
+		return AIAnswer{}, err
+	}
+	if run.agent, err = s.st.GetAiInbox(ctx, store.GetAiInboxParams{WorkspaceID: ws, InboxID: inbox}); err != nil {
+		return AIAnswer{}, err
+	}
+	if run.conn, err = s.st.GetAiConnection(ctx, ws); err != nil {
+		return AIAnswer{}, err
+	}
+	for i, text := range said {
+		run.turns = append(run.turns, aiTurn{team: (len(said)-i)%2 == 0, text: text})
+	}
+	res, err := s.answerAI(ctx, run)
+	return AIAnswer{Outcome: string(res.outcome), Reason: string(res.reason), Text: res.text}, err
+}
+
+type AIPassage struct {
+	Headings []string
+	Body     string
+	Tokens   int64
+}
+
+func CutPassages(md string) []AIPassage {
+	var out []AIPassage
+	for _, c := range cutPassages(md) {
+		out = append(out, AIPassage{Headings: c.headings, Body: c.body, Tokens: aiTokens(c.body)})
+	}
+	return out
+}
+
+type AIFound struct {
+	ID, Locale, Audience, Title, Body string
+}
+
+// FindAIPassages searches as an answer does: each concept with its forms in locale.
+func (s *Server) FindAIPassages(ctx context.Context, ws, inbox uuid.UUID, teamToo bool, locale string, concepts ...[]string) ([]AIFound, error) {
+	rows, err := aiPassages(ctx, s.st.Queries, aiReach{workspaceID: ws, inboxID: inbox, teamToo: teamToo}, aiSearch{concepts: concepts, locale: locale, limit: 20, bodies: true})
+	var out []AIFound
+	for _, r := range rows {
+		out = append(out, AIFound{ID: r.ID.String(), Locale: r.Locale, Audience: r.Audience, Title: r.Title, Body: r.Body})
+	}
+	return out, err
+}
+
+func (s *Server) AIContext(ctx context.Context, ws, inbox uuid.UUID, teamToo bool, kind string) (store.AiContext, error) {
+	conn, err := s.st.GetAiConnection(ctx, ws)
+	if err != nil {
+		return store.AiContext{}, err
+	}
+	return s.aiContext(ctx, conn, aiReach{workspaceID: ws, inboxID: inbox, teamToo: teamToo}, kind)
+}
+
 func PublicLanguage(tag string) (string, bool) { return publicLanguage(tag) }
 
 func PublicDirection(tag string) string { return publicDirection(tag) }

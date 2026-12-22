@@ -43,7 +43,15 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 
 	"GetDeliverability": {oas.InboxesRead},
 
-	"GetAi": {oas.InboxesRead},
+	"GetAi":             {oas.InboxesRead},
+	"GetInboxAi":        {oas.InboxesRead},
+	"UpdateInboxAi":     {oas.InboxesManage},
+	"ListAiDocuments":   {oas.InboxesRead, oas.HelpRead},
+	"CreateAiDocument":  {oas.InboxesManage},
+	"GetAiDocument":     {oas.InboxesRead, oas.HelpRead},
+	"UpdateAiDocument":  {oas.InboxesManage},
+	"DeleteAiDocument":  {oas.InboxesManage},
+	"SearchAiKnowledge": {oas.InboxesRead, oas.HelpRead},
 
 	"GetSlack":          {oas.InboxesRead},
 	"ListSlackChannels": {oas.InboxesRead},

@@ -603,6 +603,9 @@ func (s *Server) deleteHelpArticle(ctx context.Context, q *store.Queries, ev *ev
 			return err
 		}
 	}
+	if err := forgetArticle(ctx, q, c, a.ID, nil); err != nil {
+		return err
+	}
 	if _, err := q.DeleteHelpArticle(ctx, store.DeleteHelpArticleParams{WorkspaceID: c.WorkspaceID, CenterID: c.ID, ID: a.ID}); err != nil {
 		return err
 	}
@@ -746,6 +749,9 @@ func (s *Server) DeleteHelpArticleTranslation(ctx context.Context, req oas.Delet
 			if err := s.touchHelpCenter(ctx, q, c); err != nil {
 				return err
 			}
+			if err := forgetArticle(ctx, q, c, a.ID, &t.Locale); err != nil {
+				return err
+			}
 		}
 		ev.add(helpEventDeleted, &c.InboxID, nil, helpEventData(c, a, &t.Locale))
 		return nil
@@ -815,6 +821,9 @@ func (s *Server) publishHelpTranslation(ctx context.Context, q *store.Queries, e
 		if err := s.touchHelpCenter(ctx, q, c); err != nil {
 			return oas.HelpArticleTranslation{}, err
 		}
+		if err := learnArticle(ctx, q, ev, c, a.ID); err != nil {
+			return oas.HelpArticleTranslation{}, err
+		}
 		data := helpEventData(c, a, &t.Locale)
 		data.Title, data.Url = t.PublishedTitle, s.helpPublicURL(c, a.Number, t)
 		ev.add(helpEventPublished, &c.InboxID, nil, data)
@@ -861,6 +870,9 @@ func (s *Server) unpublishHelpTranslation(ctx context.Context, q *store.Queries,
 			return oas.HelpArticleTranslation{}, err
 		}
 		if err := s.touchHelpCenter(ctx, q, c); err != nil {
+			return oas.HelpArticleTranslation{}, err
+		}
+		if err := forgetArticle(ctx, q, c, a.ID, &t.Locale); err != nil {
 			return oas.HelpArticleTranslation{}, err
 		}
 		data := helpEventData(c, a, &t.Locale)

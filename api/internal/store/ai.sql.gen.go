@@ -12,6 +12,52 @@ import (
 	"uuid"
 )
 
+const addAiPassages = `-- name: AddAiPassages :exec
+INSERT INTO ai_passages (id, workspace_id, inbox_id, article_id, document_id, locale, position, audience, title, heading, keywords, body, hash, tokens, search_config)
+SELECT unnest($1::uuid[]), $2, $3, $4::uuid, $5::uuid, unnest($6::text[]),
+       unnest($7::integer[]), $8, unnest($9::text[]), unnest($10::text[]), unnest($11::text[]),
+       unnest($12::text[]), unnest($13::text[]), unnest($14::integer[]), unnest($15::text[])
+`
+
+type AddAiPassagesParams struct {
+	Ids           []uuid.UUID
+	WorkspaceID   uuid.UUID
+	InboxID       uuid.UUID
+	ArticleID     *uuid.UUID
+	DocumentID    *uuid.UUID
+	Locales       []string
+	Positions     []int32
+	Audience      string
+	Titles        []string
+	Headings      []string
+	Keywords      []string
+	Bodies        []string
+	Hashes        []string
+	Tokens        []int32
+	SearchConfigs []string
+}
+
+func (q *Queries) AddAiPassages(ctx context.Context, arg AddAiPassagesParams) error {
+	_, err := q.db.Exec(ctx, addAiPassages,
+		arg.Ids,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.ArticleID,
+		arg.DocumentID,
+		arg.Locales,
+		arg.Positions,
+		arg.Audience,
+		arg.Titles,
+		arg.Headings,
+		arg.Keywords,
+		arg.Bodies,
+		arg.Hashes,
+		arg.Tokens,
+		arg.SearchConfigs,
+	)
+	return err
+}
+
 const addAiUsage = `-- name: AddAiUsage :exec
 INSERT INTO ai_usage_daily AS u (workspace_id, day, inbox_id, purpose, model, calls, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros)
 VALUES ($1, $2::date, (SELECT i.id FROM inboxes i WHERE i.workspace_id = $1 AND i.id = $3::uuid),
@@ -50,6 +96,96 @@ func (q *Queries) AddAiUsage(ctx context.Context, arg AddAiUsageParams) error {
 		arg.CostMicros,
 	)
 	return err
+}
+
+const aiArticleViews = `-- name: AiArticleViews :many
+SELECT d.article_id, sum(d.views)::bigint AS views FROM help_article_daily d
+JOIN help_centers c ON c.workspace_id = d.workspace_id AND c.id = d.center_id
+WHERE d.workspace_id = $1 AND c.inbox_id = $2 AND d.day >= $3::date
+GROUP BY d.article_id
+`
+
+type AiArticleViewsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Since       time.Time
+}
+
+type AiArticleViewsRow struct {
+	ArticleID uuid.UUID
+	Views     int64
+}
+
+func (q *Queries) AiArticleViews(ctx context.Context, arg AiArticleViewsParams) ([]AiArticleViewsRow, error) {
+	rows, err := q.db.Query(ctx, aiArticleViews, arg.WorkspaceID, arg.InboxID, arg.Since)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []AiArticleViewsRow
+	for rows.Next() {
+		var i AiArticleViewsRow
+		if err := rows.Scan(&i.ArticleID, &i.Views); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const aiSourceHashes = `-- name: AiSourceHashes :many
+SELECT locale, position, audience, hash FROM ai_passages
+WHERE workspace_id = $1 AND inbox_id = $2
+  AND article_id IS NOT DISTINCT FROM $3::uuid AND document_id IS NOT DISTINCT FROM $4::uuid
+ORDER BY locale, position
+`
+
+type AiSourceHashesParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	ArticleID   *uuid.UUID
+	DocumentID  *uuid.UUID
+}
+
+type AiSourceHashesRow struct {
+	Locale   string
+	Position int32
+	Audience string
+	Hash     string
+}
+
+// AiSourceHashes tells what is stored of one article or document, to skip it when nothing changed.
+func (q *Queries) AiSourceHashes(ctx context.Context, arg AiSourceHashesParams) ([]AiSourceHashesRow, error) {
+	rows, err := q.db.Query(ctx, aiSourceHashes,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.ArticleID,
+		arg.DocumentID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []AiSourceHashesRow
+	for rows.Next() {
+		var i AiSourceHashesRow
+		if err := rows.Scan(
+			&i.Locale,
+			&i.Position,
+			&i.Audience,
+			&i.Hash,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const claimAiFailingNotice = `-- name: ClaimAiFailingNotice :execrows
@@ -95,6 +231,124 @@ func (q *Queries) ClaimAiWarning(ctx context.Context, arg ClaimAiWarningParams) 
 	return i, err
 }
 
+const countAiCustomerFiles = `-- name: CountAiCustomerFiles :one
+SELECT count(*) FROM attachments f JOIN messages m ON m.workspace_id = f.workspace_id AND m.id = f.message_id
+WHERE f.workspace_id = $1 AND f.conversation_id = $2 AND NOT f.inline
+  AND m.kind = 'message' AND m.direction = 'in' AND NOT m.draft
+`
+
+type CountAiCustomerFilesParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) CountAiCustomerFiles(ctx context.Context, arg CountAiCustomerFilesParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countAiCustomerFiles, arg.WorkspaceID, arg.ConversationID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
+const countAiDocuments = `-- name: CountAiDocuments :one
+SELECT count(*) FROM ai_documents WHERE workspace_id = $1 AND inbox_id = $2
+`
+
+type CountAiDocumentsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) CountAiDocuments(ctx context.Context, arg CountAiDocumentsParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countAiDocuments, arg.WorkspaceID, arg.InboxID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
+const createAiDocument = `-- name: CreateAiDocument :one
+INSERT INTO ai_documents (id, workspace_id, inbox_id, title, locale, kind, audience, body, created_by_member_id, created_at, updated_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::timestamptz, $10::timestamptz)
+RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at
+`
+
+type CreateAiDocumentParams struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Title       string
+	Locale      string
+	Kind        string
+	Audience    string
+	Body        string
+	MemberID    *uuid.UUID
+	Now         time.Time
+}
+
+func (q *Queries) CreateAiDocument(ctx context.Context, arg CreateAiDocumentParams) (AiDocument, error) {
+	row := q.db.QueryRow(ctx, createAiDocument,
+		arg.ID,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Title,
+		arg.Locale,
+		arg.Kind,
+		arg.Audience,
+		arg.Body,
+		arg.MemberID,
+		arg.Now,
+	)
+	var i AiDocument
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Title,
+		&i.Locale,
+		&i.Kind,
+		&i.Audience,
+		&i.Body,
+		&i.State,
+		&i.CreatedByMemberID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const createAiInbox = `-- name: CreateAiInbox :execrows
+INSERT INTO ai_inboxes (workspace_id, inbox_id, created_at, updated_at)
+VALUES ($1, $2, $3::timestamptz, $3::timestamptz)
+ON CONFLICT (workspace_id, inbox_id) DO NOTHING
+`
+
+type CreateAiInboxParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Now         time.Time
+}
+
+func (q *Queries) CreateAiInbox(ctx context.Context, arg CreateAiInboxParams) (int64, error) {
+	result, err := q.db.Exec(ctx, createAiInbox, arg.WorkspaceID, arg.InboxID, arg.Now)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const deleteAiArticlePassages = `-- name: DeleteAiArticlePassages :exec
+DELETE FROM ai_passages WHERE workspace_id = $1 AND inbox_id = $2 AND article_id IS NOT NULL
+`
+
+type DeleteAiArticlePassagesParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) DeleteAiArticlePassages(ctx context.Context, arg DeleteAiArticlePassagesParams) error {
+	_, err := q.db.Exec(ctx, deleteAiArticlePassages, arg.WorkspaceID, arg.InboxID)
+	return err
+}
+
 const deleteAiConnection = `-- name: DeleteAiConnection :one
 DELETE FROM ai_connections WHERE workspace_id = $1 RETURNING provider
 `
@@ -104,6 +358,86 @@ func (q *Queries) DeleteAiConnection(ctx context.Context, workspaceID uuid.UUID)
 	var provider string
 	err := row.Scan(&provider)
 	return provider, err
+}
+
+const deleteAiContexts = `-- name: DeleteAiContexts :exec
+DELETE FROM ai_contexts WHERE workspace_id = $1 AND inbox_id = $2
+`
+
+type DeleteAiContextsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) DeleteAiContexts(ctx context.Context, arg DeleteAiContextsParams) error {
+	_, err := q.db.Exec(ctx, deleteAiContexts, arg.WorkspaceID, arg.InboxID)
+	return err
+}
+
+const deleteAiDocument = `-- name: DeleteAiDocument :exec
+DELETE FROM ai_documents WHERE workspace_id = $1 AND id = $2
+`
+
+type DeleteAiDocumentParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) DeleteAiDocument(ctx context.Context, arg DeleteAiDocumentParams) error {
+	_, err := q.db.Exec(ctx, deleteAiDocument, arg.WorkspaceID, arg.ID)
+	return err
+}
+
+const deleteAiSourcePassages = `-- name: DeleteAiSourcePassages :execrows
+DELETE FROM ai_passages
+WHERE workspace_id = $1 AND inbox_id = $2
+  AND article_id IS NOT DISTINCT FROM $3::uuid AND document_id IS NOT DISTINCT FROM $4::uuid
+  AND ($5::text IS NULL OR locale = $5::text)
+`
+
+type DeleteAiSourcePassagesParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	ArticleID   *uuid.UUID
+	DocumentID  *uuid.UUID
+	Locale      *string
+}
+
+func (q *Queries) DeleteAiSourcePassages(ctx context.Context, arg DeleteAiSourcePassagesParams) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteAiSourcePassages,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.ArticleID,
+		arg.DocumentID,
+		arg.Locale,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const getAiArticleTitle = `-- name: GetAiArticleTitle :one
+SELECT t.published_title::text AS title FROM help_articles a
+JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = $1 AND c.published
+JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
+WHERE a.workspace_id = $2 AND a.id = $3
+ORDER BY (t.locale = c.default_locale) DESC, t.locale
+LIMIT 1
+`
+
+type GetAiArticleTitleParams struct {
+	InboxID     uuid.UUID
+	WorkspaceID uuid.UUID
+	ArticleID   uuid.UUID
+}
+
+// GetAiArticleTitle names the article a conversation came from, while it is published in this inbox's center.
+func (q *Queries) GetAiArticleTitle(ctx context.Context, arg GetAiArticleTitleParams) (string, error) {
+	row := q.db.QueryRow(ctx, getAiArticleTitle, arg.InboxID, arg.WorkspaceID, arg.ArticleID)
+	var title string
+	err := row.Scan(&title)
+	return title, err
 }
 
 const getAiBudget = `-- name: GetAiBudget :one
@@ -162,6 +496,161 @@ func (q *Queries) GetAiConnection(ctx context.Context, workspaceID uuid.UUID) (A
 	return i, err
 }
 
+const getAiContext = `-- name: GetAiContext :one
+SELECT workspace_id, inbox_id, audience, kind, body, hash, tokens, provider, ref_ids, built_at FROM ai_contexts WHERE workspace_id = $1 AND inbox_id = $2 AND audience = $3 AND kind = $4
+`
+
+type GetAiContextParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Audience    string
+	Kind        string
+}
+
+func (q *Queries) GetAiContext(ctx context.Context, arg GetAiContextParams) (AiContext, error) {
+	row := q.db.QueryRow(ctx, getAiContext,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Audience,
+		arg.Kind,
+	)
+	var i AiContext
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Audience,
+		&i.Kind,
+		&i.Body,
+		&i.Hash,
+		&i.Tokens,
+		&i.Provider,
+		&i.RefIds,
+		&i.BuiltAt,
+	)
+	return i, err
+}
+
+const getAiDocument = `-- name: GetAiDocument :one
+SELECT id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at FROM ai_documents WHERE workspace_id = $1 AND id = $2
+`
+
+type GetAiDocumentParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) GetAiDocument(ctx context.Context, arg GetAiDocumentParams) (AiDocument, error) {
+	row := q.db.QueryRow(ctx, getAiDocument, arg.WorkspaceID, arg.ID)
+	var i AiDocument
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Title,
+		&i.Locale,
+		&i.Kind,
+		&i.Audience,
+		&i.Body,
+		&i.State,
+		&i.CreatedByMemberID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const getAiInbox = `-- name: GetAiInbox :one
+SELECT workspace_id, inbox_id, name, instructions, model, handover_text, handover_translations, privacy_url, ask_consent, other_languages, use_help_center, title_ids, titles_picked_at, created_at, updated_at FROM ai_inboxes WHERE workspace_id = $1 AND inbox_id = $2
+`
+
+type GetAiInboxParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) GetAiInbox(ctx context.Context, arg GetAiInboxParams) (AiInbox, error) {
+	row := q.db.QueryRow(ctx, getAiInbox, arg.WorkspaceID, arg.InboxID)
+	var i AiInbox
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Name,
+		&i.Instructions,
+		&i.Model,
+		&i.HandoverText,
+		&i.HandoverTranslations,
+		&i.PrivacyUrl,
+		&i.AskConsent,
+		&i.OtherLanguages,
+		&i.UseHelpCenter,
+		&i.TitleIds,
+		&i.TitlesPickedAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const getHelpArticleCenter = `-- name: GetHelpArticleCenter :one
+SELECT center_id FROM help_articles WHERE workspace_id = $1 AND id = $2
+`
+
+type GetHelpArticleCenterParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) GetHelpArticleCenter(ctx context.Context, arg GetHelpArticleCenterParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, getHelpArticleCenter, arg.WorkspaceID, arg.ID)
+	var center_id uuid.UUID
+	err := row.Scan(&center_id)
+	return center_id, err
+}
+
+const listAiArticleAddresses = `-- name: ListAiArticleAddresses :many
+SELECT a.id, a.number, t.locale, t.published_slug::text AS slug FROM help_articles a
+JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_slug IS NOT NULL
+WHERE a.workspace_id = $1 AND a.center_id = $2 AND a.id = ANY ($3::uuid[])
+`
+
+type ListAiArticleAddressesParams struct {
+	WorkspaceID uuid.UUID
+	CenterID    uuid.UUID
+	ArticleIds  []uuid.UUID
+}
+
+type ListAiArticleAddressesRow struct {
+	ID     uuid.UUID
+	Number int32
+	Locale string
+	Slug   string
+}
+
+func (q *Queries) ListAiArticleAddresses(ctx context.Context, arg ListAiArticleAddressesParams) ([]ListAiArticleAddressesRow, error) {
+	rows, err := q.db.Query(ctx, listAiArticleAddresses, arg.WorkspaceID, arg.CenterID, arg.ArticleIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiArticleAddressesRow
+	for rows.Next() {
+		var i ListAiArticleAddressesRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Number,
+			&i.Locale,
+			&i.Slug,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listAiConnectionsToTest = `-- name: ListAiConnectionsToTest :many
 SELECT a.workspace_id FROM ai_connections a JOIN workspaces w ON w.id = a.workspace_id
 WHERE a.state = 'failing' AND a.checked_at <= $1::timestamptz AND a.failing_since > $2::timestamptz AND w.deleted_at IS NULL
@@ -188,6 +677,210 @@ func (q *Queries) ListAiConnectionsToTest(ctx context.Context, arg ListAiConnect
 			return nil, err
 		}
 		items = append(items, workspace_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiDocuments = `-- name: ListAiDocuments :many
+SELECT id, workspace_id, inbox_id, title, locale, kind, audience, length(body)::integer AS characters, state, created_by_member_id, created_at, updated_at
+FROM ai_documents
+WHERE workspace_id = $1 AND inbox_id = $2
+  AND ($3::timestamptz IS NULL OR (created_at, id) < ($3::timestamptz, $4::uuid))
+ORDER BY created_at DESC, id DESC
+LIMIT $5
+`
+
+type ListAiDocumentsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Before      *time.Time
+	BeforeID    *uuid.UUID
+	Lim         int32
+}
+
+type ListAiDocumentsRow struct {
+	ID                uuid.UUID
+	WorkspaceID       uuid.UUID
+	InboxID           uuid.UUID
+	Title             string
+	Locale            string
+	Kind              string
+	Audience          string
+	Characters        int32
+	State             string
+	CreatedByMemberID *uuid.UUID
+	CreatedAt         time.Time
+	UpdatedAt         time.Time
+}
+
+func (q *Queries) ListAiDocuments(ctx context.Context, arg ListAiDocumentsParams) ([]ListAiDocumentsRow, error) {
+	rows, err := q.db.Query(ctx, listAiDocuments,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Before,
+		arg.BeforeID,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiDocumentsRow
+	for rows.Next() {
+		var i ListAiDocumentsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.WorkspaceID,
+			&i.InboxID,
+			&i.Title,
+			&i.Locale,
+			&i.Kind,
+			&i.Audience,
+			&i.Characters,
+			&i.State,
+			&i.CreatedByMemberID,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiTurns = `-- name: ListAiTurns :many
+WITH asked AS (
+    SELECT q.created_at, q.id FROM messages q
+    WHERE q.workspace_id = $2 AND q.conversation_id = $3 AND q.kind = 'message' AND q.direction = 'in'
+      AND NOT q.draft AND q.redacted_at IS NULL AND q.body ~ '\S'
+    ORDER BY q.created_at DESC, q.id DESC LIMIT 1
+)
+SELECT m.id, (m.direction = 'out')::boolean AS team, left(m.body, $1::integer)::text AS body
+FROM messages m, asked
+WHERE m.workspace_id = $2 AND m.conversation_id = $3 AND m.kind = 'message' AND m.author_type <> 'system'
+  AND NOT m.draft AND m.redacted_at IS NULL AND m.body ~ '\S' AND (m.created_at, m.id) <= (asked.created_at, asked.id)
+ORDER BY m.created_at DESC, m.id DESC
+LIMIT $4
+`
+
+type ListAiTurnsParams struct {
+	Chars          int32
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	Lim            int32
+}
+
+type ListAiTurnsRow struct {
+	ID   uuid.UUID
+	Team bool
+	Body string
+}
+
+// ListAiTurns is what a prompt holds of a conversation, newest first: the public messages up to the customer's
+// last one with a text.
+func (q *Queries) ListAiTurns(ctx context.Context, arg ListAiTurnsParams) ([]ListAiTurnsRow, error) {
+	rows, err := q.db.Query(ctx, listAiTurns,
+		arg.Chars,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiTurnsRow
+	for rows.Next() {
+		var i ListAiTurnsRow
+		if err := rows.Scan(&i.ID, &i.Team, &i.Body); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listPublishedHelpArticleIDs = `-- name: ListPublishedHelpArticleIDs :many
+SELECT a.id FROM help_articles a
+WHERE a.workspace_id = $1 AND a.center_id = $2
+  AND EXISTS (SELECT 1 FROM help_article_translations t
+              WHERE t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL)
+ORDER BY a.id
+`
+
+type ListPublishedHelpArticleIDsParams struct {
+	WorkspaceID uuid.UUID
+	CenterID    uuid.UUID
+}
+
+func (q *Queries) ListPublishedHelpArticleIDs(ctx context.Context, arg ListPublishedHelpArticleIDsParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listPublishedHelpArticleIDs, arg.WorkspaceID, arg.CenterID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listPublishedHelpTexts = `-- name: ListPublishedHelpTexts :many
+SELECT locale, published_title, published_body, published_keywords, search_config FROM help_article_translations
+WHERE workspace_id = $1 AND article_id = $2 AND published_at IS NOT NULL
+ORDER BY locale
+`
+
+type ListPublishedHelpTextsParams struct {
+	WorkspaceID uuid.UUID
+	ArticleID   uuid.UUID
+}
+
+type ListPublishedHelpTextsRow struct {
+	Locale            string
+	PublishedTitle    *string
+	PublishedBody     *string
+	PublishedKeywords *string
+	SearchConfig      string
+}
+
+func (q *Queries) ListPublishedHelpTexts(ctx context.Context, arg ListPublishedHelpTextsParams) ([]ListPublishedHelpTextsRow, error) {
+	rows, err := q.db.Query(ctx, listPublishedHelpTexts, arg.WorkspaceID, arg.ArticleID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListPublishedHelpTextsRow
+	for rows.Next() {
+		var i ListPublishedHelpTextsRow
+		if err := rows.Scan(
+			&i.Locale,
+			&i.PublishedTitle,
+			&i.PublishedBody,
+			&i.PublishedKeywords,
+			&i.SearchConfig,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
@@ -226,6 +919,68 @@ func (q *Queries) LockAiConnection(ctx context.Context, workspaceID uuid.UUID) (
 	return i, err
 }
 
+const lockAiDocument = `-- name: LockAiDocument :one
+SELECT id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at FROM ai_documents WHERE workspace_id = $1 AND inbox_id = $2 AND id = $3 FOR UPDATE
+`
+
+type LockAiDocumentParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) LockAiDocument(ctx context.Context, arg LockAiDocumentParams) (AiDocument, error) {
+	row := q.db.QueryRow(ctx, lockAiDocument, arg.WorkspaceID, arg.InboxID, arg.ID)
+	var i AiDocument
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Title,
+		&i.Locale,
+		&i.Kind,
+		&i.Audience,
+		&i.Body,
+		&i.State,
+		&i.CreatedByMemberID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const lockAiInbox = `-- name: LockAiInbox :one
+SELECT workspace_id, inbox_id, name, instructions, model, handover_text, handover_translations, privacy_url, ask_consent, other_languages, use_help_center, title_ids, titles_picked_at, created_at, updated_at FROM ai_inboxes WHERE workspace_id = $1 AND inbox_id = $2 FOR UPDATE
+`
+
+type LockAiInboxParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) LockAiInbox(ctx context.Context, arg LockAiInboxParams) (AiInbox, error) {
+	row := q.db.QueryRow(ctx, lockAiInbox, arg.WorkspaceID, arg.InboxID)
+	var i AiInbox
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Name,
+		&i.Instructions,
+		&i.Model,
+		&i.HandoverText,
+		&i.HandoverTranslations,
+		&i.PrivacyUrl,
+		&i.AskConsent,
+		&i.OtherLanguages,
+		&i.UseHelpCenter,
+		&i.TitleIds,
+		&i.TitlesPickedAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const openAiBudget = `-- name: OpenAiBudget :one
 INSERT INTO ai_budgets AS b (workspace_id, month, spent_micros, day, day_customer_micros)
 VALUES ($1, $2::date, 0, $3::date, 0)
@@ -257,6 +1012,114 @@ func (q *Queries) OpenAiBudget(ctx context.Context, arg OpenAiBudgetParams) (AiB
 		&i.DayStoppedAt,
 	)
 	return i, err
+}
+
+const readAiPassages = `-- name: ReadAiPassages :many
+WITH reach AS (
+    SELECT p.id, p.workspace_id, p.inbox_id, p.article_id, p.document_id, p.locale, p.position, p.audience, p.title, p.heading, p.keywords, p.body, p.hash, p.tokens, p.search_config, p.search FROM ai_passages p
+    WHERE p.workspace_id = $5 AND p.inbox_id = $6 AND (NOT $7::boolean OR p.audience = 'customers')
+), languages AS (
+    SELECT DISTINCT ON (l.article_id) l.article_id, l.locale
+    FROM (SELECT DISTINCT r.article_id, r.locale FROM reach r WHERE r.article_id IS NOT NULL) l
+    ORDER BY l.article_id, array_position($8::text[], l.locale) NULLS LAST, l.locale
+), known AS (
+    SELECT r.id, r.workspace_id, r.inbox_id, r.article_id, r.document_id, r.locale, r.position, r.audience, r.title, r.heading, r.keywords, r.body, r.hash, r.tokens, r.search_config, r.search FROM reach r LEFT JOIN languages l ON l.article_id = r.article_id
+    WHERE r.article_id IS NULL OR r.locale = l.locale
+), forms AS (
+    SELECT f.concept, plainto_tsquery(CAST($9::text AS regconfig), translate(f.form, 'İı', 'ii'))
+        || plainto_tsquery(CAST($10::text AS regconfig), translate(f.form, 'İı', 'ii'))
+        || plainto_tsquery('simple', ai_fold(f.form)) || to_tsquery('simple', ai_fold(f.prefix)) AS query
+    FROM (SELECT unnest($2::integer[]) AS concept, unnest($11::text[]) AS form, unnest($12::text[]) AS prefix) f
+), wanted AS (
+    SELECT f.concept, string_agg(f.query::text, ' | ')::tsquery AS query FROM forms f WHERE numnode(f.query) > 0 GROUP BY f.concept
+), matches AS (
+    SELECT k.id, ts_rank(k.search, w.query) AS rank, count(*) OVER (PARTITION BY w.concept) AS having_it
+    FROM known k JOIN wanted w ON k.search @@ w.query
+), ranked AS (
+    SELECT m.id, sum(ln(1 + (SELECT count(*) FROM known)::float8 / m.having_it)) AS score, sum(m.rank) AS rank FROM matches m GROUP BY m.id
+)
+SELECT k.id, k.article_id, k.document_id, k.locale, k.position, k.audience, k.title, k.heading,
+       (CASE WHEN $1::boolean THEN k.body ELSE '' END)::text AS body, k.tokens
+FROM known k LEFT JOIN ranked r ON r.id = k.id
+WHERE (cardinality($2::integer[]) = 0 OR r.id IS NOT NULL) AND (cardinality($3::uuid[]) = 0 OR k.id = ANY($3::uuid[]))
+ORDER BY r.score DESC NULLS LAST, r.rank DESC NULLS LAST, coalesce(k.article_id, k.document_id), k.position
+LIMIT $4::integer
+`
+
+type ReadAiPassagesParams struct {
+	WithBodies     bool
+	Concepts       []int32
+	Ids            []uuid.UUID
+	Lim            *int32
+	WorkspaceID    uuid.UUID
+	InboxID        uuid.UUID
+	CustomersOnly  bool
+	Locales        []string
+	Config         string
+	FallbackConfig string
+	Forms          []string
+	Prefixes       []string
+}
+
+type ReadAiPassagesRow struct {
+	ID         uuid.UUID
+	ArticleID  *uuid.UUID
+	DocumentID *uuid.UUID
+	Locale     string
+	Position   int32
+	Audience   string
+	Title      string
+	Heading    string
+	Body       string
+	Tokens     int32
+}
+
+// ReadAiPassages is the only query that hands out passages, for Server.aiPassages: the workspace, inbox and
+// audience filter is here and nowhere else. An article is there in one language. Without concepts it is every
+// passage by source and position, or those of ids. With them, form i belongs to concept concepts[i]; a passage ranks by the
+// rarity of the concepts it has, as ts_rank knows no rare words.
+func (q *Queries) ReadAiPassages(ctx context.Context, arg ReadAiPassagesParams) ([]ReadAiPassagesRow, error) {
+	rows, err := q.db.Query(ctx, readAiPassages,
+		arg.WithBodies,
+		arg.Concepts,
+		arg.Ids,
+		arg.Lim,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.CustomersOnly,
+		arg.Locales,
+		arg.Config,
+		arg.FallbackConfig,
+		arg.Forms,
+		arg.Prefixes,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ReadAiPassagesRow
+	for rows.Next() {
+		var i ReadAiPassagesRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.ArticleID,
+			&i.DocumentID,
+			&i.Locale,
+			&i.Position,
+			&i.Audience,
+			&i.Title,
+			&i.Heading,
+			&i.Body,
+			&i.Tokens,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const reserveAiBudget = `-- name: ReserveAiBudget :one
@@ -362,6 +1225,57 @@ func (q *Queries) SaveAiConnection(ctx context.Context, arg SaveAiConnectionPara
 	return err
 }
 
+const saveAiContext = `-- name: SaveAiContext :one
+INSERT INTO ai_contexts (workspace_id, inbox_id, audience, kind, body, hash, tokens, provider, ref_ids, built_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::uuid[], $10::timestamptz)
+ON CONFLICT (workspace_id, inbox_id, audience, kind) DO UPDATE SET
+    body = excluded.body, hash = excluded.hash, tokens = excluded.tokens, provider = excluded.provider, ref_ids = excluded.ref_ids,
+    built_at = excluded.built_at
+RETURNING workspace_id, inbox_id, audience, kind, body, hash, tokens, provider, ref_ids, built_at
+`
+
+type SaveAiContextParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Audience    string
+	Kind        string
+	Body        string
+	Hash        string
+	Tokens      int32
+	Provider    string
+	RefIds      []uuid.UUID
+	Now         time.Time
+}
+
+func (q *Queries) SaveAiContext(ctx context.Context, arg SaveAiContextParams) (AiContext, error) {
+	row := q.db.QueryRow(ctx, saveAiContext,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Audience,
+		arg.Kind,
+		arg.Body,
+		arg.Hash,
+		arg.Tokens,
+		arg.Provider,
+		arg.RefIds,
+		arg.Now,
+	)
+	var i AiContext
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Audience,
+		&i.Kind,
+		&i.Body,
+		&i.Hash,
+		&i.Tokens,
+		&i.Provider,
+		&i.RefIds,
+		&i.BuiltAt,
+	)
+	return i, err
+}
+
 const setAiBudget = `-- name: SetAiBudget :exec
 UPDATE ai_connections SET monthly_budget_usd = $1, updated_at = $2::timestamptz
 WHERE workspace_id = $3
@@ -419,6 +1333,70 @@ func (q *Queries) SetAiConnectionOk(ctx context.Context, arg SetAiConnectionOkPa
 	return err
 }
 
+const setAiContextTokens = `-- name: SetAiContextTokens :exec
+UPDATE ai_contexts SET tokens = $1
+WHERE workspace_id = $2 AND inbox_id = $3 AND audience = $4 AND kind = $5 AND hash = $6 AND provider = $7
+`
+
+type SetAiContextTokensParams struct {
+	Tokens      int32
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Audience    string
+	Kind        string
+	Hash        string
+	Provider    string
+}
+
+func (q *Queries) SetAiContextTokens(ctx context.Context, arg SetAiContextTokensParams) error {
+	_, err := q.db.Exec(ctx, setAiContextTokens,
+		arg.Tokens,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Audience,
+		arg.Kind,
+		arg.Hash,
+		arg.Provider,
+	)
+	return err
+}
+
+const setAiDocumentAudience = `-- name: SetAiDocumentAudience :exec
+UPDATE ai_passages SET audience = $1
+WHERE workspace_id = $2 AND inbox_id = $3 AND document_id = $4::uuid
+`
+
+type SetAiDocumentAudienceParams struct {
+	Audience    string
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	DocumentID  uuid.UUID
+}
+
+func (q *Queries) SetAiDocumentAudience(ctx context.Context, arg SetAiDocumentAudienceParams) error {
+	_, err := q.db.Exec(ctx, setAiDocumentAudience,
+		arg.Audience,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.DocumentID,
+	)
+	return err
+}
+
+const setAiDocumentReady = `-- name: SetAiDocumentReady :exec
+UPDATE ai_documents SET state = 'ready' WHERE workspace_id = $1 AND id = $2
+`
+
+type SetAiDocumentReadyParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) SetAiDocumentReady(ctx context.Context, arg SetAiDocumentReadyParams) error {
+	_, err := q.db.Exec(ctx, setAiDocumentReady, arg.WorkspaceID, arg.ID)
+	return err
+}
+
 const setAiPriceFactor = `-- name: SetAiPriceFactor :exec
 UPDATE ai_connections SET price_factor = $1::smallint
 WHERE workspace_id = $2 AND sealed_key = $3 AND price_factor IS DISTINCT FROM $1::smallint
@@ -432,6 +1410,28 @@ type SetAiPriceFactorParams struct {
 
 func (q *Queries) SetAiPriceFactor(ctx context.Context, arg SetAiPriceFactorParams) error {
 	_, err := q.db.Exec(ctx, setAiPriceFactor, arg.PriceFactor, arg.WorkspaceID, arg.SealedKey)
+	return err
+}
+
+const setAiTitleIDs = `-- name: SetAiTitleIDs :exec
+UPDATE ai_inboxes SET title_ids = $1::uuid[], titles_picked_at = $2::timestamptz
+WHERE workspace_id = $3 AND inbox_id = $4
+`
+
+type SetAiTitleIDsParams struct {
+	TitleIds    []uuid.UUID
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+func (q *Queries) SetAiTitleIDs(ctx context.Context, arg SetAiTitleIDsParams) error {
+	_, err := q.db.Exec(ctx, setAiTitleIDs,
+		arg.TitleIds,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.InboxID,
+	)
 	return err
 }
 
@@ -458,6 +1458,74 @@ func (q *Queries) SettleAiBudget(ctx context.Context, arg SettleAiBudgetParams) 
 		arg.Month,
 	)
 	return err
+}
+
+const shareHelpArticle = `-- name: ShareHelpArticle :one
+SELECT id FROM help_articles WHERE workspace_id = $1 AND center_id = $2 AND id = $3 FOR SHARE
+`
+
+type ShareHelpArticleParams struct {
+	WorkspaceID uuid.UUID
+	CenterID    uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) ShareHelpArticle(ctx context.Context, arg ShareHelpArticleParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, shareHelpArticle, arg.WorkspaceID, arg.CenterID, arg.ID)
+	var id uuid.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
+const shareHelpCenter = `-- name: ShareHelpCenter :one
+SELECT id, workspace_id, inbox_id, name, description, slug, default_locale, locales, logo_url, accent_color, site_url, chat_channel_id, analytics_property_id, agents_may_publish, published, next_collection_number, next_article_number, changed_at, created_at, updated_at, custom_domain, domain_token, domain_state, domain_problem, domain_checked_at, domain_check_at, domain_verified_at, domain_missing_since, domain_claimed_at, cf_hostname_id, cf_status, cf_ssl_status, cf_errors, cf_checked_at FROM help_centers WHERE workspace_id = $1 AND id = $2 FOR SHARE
+`
+
+type ShareHelpCenterParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) ShareHelpCenter(ctx context.Context, arg ShareHelpCenterParams) (HelpCenter, error) {
+	row := q.db.QueryRow(ctx, shareHelpCenter, arg.WorkspaceID, arg.ID)
+	var i HelpCenter
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Name,
+		&i.Description,
+		&i.Slug,
+		&i.DefaultLocale,
+		&i.Locales,
+		&i.LogoUrl,
+		&i.AccentColor,
+		&i.SiteUrl,
+		&i.ChatChannelID,
+		&i.AnalyticsPropertyID,
+		&i.AgentsMayPublish,
+		&i.Published,
+		&i.NextCollectionNumber,
+		&i.NextArticleNumber,
+		&i.ChangedAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.CustomDomain,
+		&i.DomainToken,
+		&i.DomainState,
+		&i.DomainProblem,
+		&i.DomainCheckedAt,
+		&i.DomainCheckAt,
+		&i.DomainVerifiedAt,
+		&i.DomainMissingSince,
+		&i.DomainClaimedAt,
+		&i.CfHostnameID,
+		&i.CfStatus,
+		&i.CfSslStatus,
+		&i.CfErrors,
+		&i.CfCheckedAt,
+	)
+	return i, err
 }
 
 const stopAiDay = `-- name: StopAiDay :exec
@@ -502,4 +1570,109 @@ type TouchAiConnectionCheckParams struct {
 func (q *Queries) TouchAiConnectionCheck(ctx context.Context, arg TouchAiConnectionCheckParams) error {
 	_, err := q.db.Exec(ctx, touchAiConnectionCheck, arg.Now, arg.WorkspaceID)
 	return err
+}
+
+const updateAiDocument = `-- name: UpdateAiDocument :one
+UPDATE ai_documents SET title = $1, locale = $2, audience = $3, body = $4, state = $5, updated_at = $6::timestamptz
+WHERE workspace_id = $7 AND id = $8
+RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at
+`
+
+type UpdateAiDocumentParams struct {
+	Title       string
+	Locale      string
+	Audience    string
+	Body        string
+	State       string
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) UpdateAiDocument(ctx context.Context, arg UpdateAiDocumentParams) (AiDocument, error) {
+	row := q.db.QueryRow(ctx, updateAiDocument,
+		arg.Title,
+		arg.Locale,
+		arg.Audience,
+		arg.Body,
+		arg.State,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ID,
+	)
+	var i AiDocument
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Title,
+		&i.Locale,
+		&i.Kind,
+		&i.Audience,
+		&i.Body,
+		&i.State,
+		&i.CreatedByMemberID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const updateAiInbox = `-- name: UpdateAiInbox :one
+UPDATE ai_inboxes SET name = $1, instructions = $2, model = $3, handover_text = $4,
+    handover_translations = $5, privacy_url = $6, ask_consent = $7,
+    other_languages = $8, use_help_center = $9, updated_at = $10::timestamptz
+WHERE workspace_id = $11 AND inbox_id = $12
+RETURNING workspace_id, inbox_id, name, instructions, model, handover_text, handover_translations, privacy_url, ask_consent, other_languages, use_help_center, title_ids, titles_picked_at, created_at, updated_at
+`
+
+type UpdateAiInboxParams struct {
+	Name                 string
+	Instructions         string
+	Model                string
+	HandoverText         string
+	HandoverTranslations []byte
+	PrivacyUrl           *string
+	AskConsent           bool
+	OtherLanguages       bool
+	UseHelpCenter        bool
+	Now                  time.Time
+	WorkspaceID          uuid.UUID
+	InboxID              uuid.UUID
+}
+
+func (q *Queries) UpdateAiInbox(ctx context.Context, arg UpdateAiInboxParams) (AiInbox, error) {
+	row := q.db.QueryRow(ctx, updateAiInbox,
+		arg.Name,
+		arg.Instructions,
+		arg.Model,
+		arg.HandoverText,
+		arg.HandoverTranslations,
+		arg.PrivacyUrl,
+		arg.AskConsent,
+		arg.OtherLanguages,
+		arg.UseHelpCenter,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.InboxID,
+	)
+	var i AiInbox
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.Name,
+		&i.Instructions,
+		&i.Model,
+		&i.HandoverText,
+		&i.HandoverTranslations,
+		&i.PrivacyUrl,
+		&i.AskConsent,
+		&i.OtherLanguages,
+		&i.UseHelpCenter,
+		&i.TitleIds,
+		&i.TitlesPickedAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
 }

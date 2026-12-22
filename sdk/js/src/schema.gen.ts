@@ -14242,6 +14242,162 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/inboxes/{inboxId}/ai": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * An inbox's AI agent
+         * @description The AI agent of a support inbox: its settings and how much it knows. An inbox whose agent was
+         *     never set up answers the defaults with `set_up: false`. `409 purpose_mismatch` for a mail
+         *     inbox, a personal mailbox included. Scope: `inboxes:read`.
+         */
+        get: operations["getInboxAi"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Set up or change an inbox's AI agent
+         * @description Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+         *     its help center's published articles are then read in the background. `409 purpose_mismatch`
+         *     for a mail inbox.
+         *
+         *     Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+         *     the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+         *     `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+         *     member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+         */
+        patch: operations["updateInboxAi"];
+        trace?: never;
+    };
+    "/v1/inboxes/{inboxId}/ai/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List an inbox's AI documents
+         * @description The texts added for the AI agent beside the help center, newest first, without their `body`.
+         *     `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
+         */
+        get: operations["listAiDocuments"];
+        put?: never;
+        /**
+         * Add a text for the AI agent
+         * @description Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+         *     inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+         *     from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+         *     hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+         *
+         *     Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+         *     needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+         *     OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+         */
+        post: operations["createAiDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/inboxes/{inboxId}/ai/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search what an inbox's AI agent knows
+         * @description The passages of published help articles and documents that the words of `q` find, best first,
+         *     without a model: a word few passages have counts more than one that many have. Each article is
+         *     searched in one language: `locale`, else the center's default, else the first it is published
+         *     in. Team-only passages are included and marked by `audience`. `q` is cut to 20 different words;
+         *     one without words is refused with `400 query_empty`. `409 purpose_mismatch` for a mail inbox.
+         *     Scopes: `inboxes:read` and `help:read`.
+         */
+        get: operations["searchAiKnowledge"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/inboxes/{inboxId}/ai/try": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Try an inbox's AI agent
+         * @description Answers a question as the agent would answer a customer, from the texts customers may be told,
+         *     or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+         *     conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+         *     `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+         *     minute when the provider is slow.
+         *
+         *     The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+         *     the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+         *     `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+         *     refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+         *     purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+         *     (`429 rate_limited`). Owners and admins with a member session.
+         */
+        post: operations["tryAi"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/documents/{documentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get an AI document
+         * @description One document with its text. Scopes: `inboxes:read` and `help:read`.
+         */
+        get: operations["getAiDocument"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete an AI document
+         * @description The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+         *     `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
+         */
+        delete: operations["deleteAiDocument"];
+        options?: never;
+        head?: never;
+        /**
+         * Change an AI document
+         * @description Absent fields stay as they are. A changed text, title or language is read again in the
+         *     background; until then the agent uses what it read before. A changed `audience` holds at once.
+         *
+         *     Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+         *     document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+         *     has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+         *     recorded as `ai.document_audience_changed`.
+         */
+        patch: operations["updateAiDocument"];
+        trace?: never;
+    };
     "/v1/slack": {
         parameters: {
             query?: never;
@@ -16111,6 +16267,9 @@ export interface components {
          *     - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
          *       last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
          *       `to`, in US dollars a month. The target is the workspace.
+         *     - `ai.settings_changed`: `fields` among the settings of `PATCH /v1/inboxes/{inboxId}/ai`, never
+         *       their texts. `ai.document_added`, `ai.document_deleted`: `document_id`, `title`, `audience`.
+         *       `ai.document_audience_changed`: `document_id`, `title`, `from`, `to`. The target is the inbox.
          *
          *     Details never make an action fail: when they would be too long, lists are replaced by
          *     `<name>_count` and `truncated` is `true`.
@@ -16120,7 +16279,7 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed" | "ai.settings_changed" | "ai.document_added" | "ai.document_deleted" | "ai.document_audience_changed";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
@@ -17380,8 +17539,8 @@ export interface components {
              * @description `mail` to `support` is always allowed. `support` to `mail` answers `409
              *     purpose_mismatch`, naming what blocks it, while the inbox has a `chat`, `app` or `api`
              *     channel, an untrashed conversation whose `channel_kind` is not `email` (moved in, or
-             *     left by a deleted channel), a help center, status page, roadmap board or What's new, or
-             *     is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
+             *     left by a deleted channel), a help center, status page, roadmap board, What's new or a
+             *     document of its AI agent, or is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
              *     off` in the same request), or while mail inboxes belong to it (`product_inbox_id`). A
              *     mail inbox that becomes `support` leaves its product. Teams granted the inbox do not block it. Conversations of
              *     the inbox lose their running SLA targets at once. Audited as `inbox.purpose_changed`.
@@ -33631,9 +33790,10 @@ export interface components {
          *     `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
          *     `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
          *     `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+         *     `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
          * @enum {string}
          */
-        HostedLimit: "YUVA_MIGRATION_SOURCES" | "YUVA_MIGRATION_MAX_ACTIVE" | "YUVA_MIGRATION_MAX_BYTES" | "YUVA_MIGRATION_UPLOAD_MAX_BYTES" | "YUVA_HELP_MAX_ARTICLES" | "YUVA_ROADMAP_MAX_IDEAS" | "YUVA_CHANGELOG_MAX_ENTRIES";
+        HostedLimit: "YUVA_MIGRATION_SOURCES" | "YUVA_MIGRATION_MAX_ACTIVE" | "YUVA_MIGRATION_MAX_BYTES" | "YUVA_MIGRATION_UPLOAD_MAX_BYTES" | "YUVA_HELP_MAX_ARTICLES" | "YUVA_ROADMAP_MAX_IDEAS" | "YUVA_CHANGELOG_MAX_ENTRIES" | "YUVA_AI_MAX_DOCUMENTS";
         /** @description An RFC 9457 problem document. */
         Problem: {
             /** @description A URI that identifies the problem type. */
@@ -33849,6 +34009,272 @@ export interface components {
              */
             provider_workspace_id?: string;
         };
+        AiInbox: {
+            /** Format: uuid */
+            inbox_id: string;
+            /** @description `false` until the agent is set up; the other fields are then the defaults. */
+            set_up: boolean;
+            /** @description The agent's name; `AI agent` by default. */
+            name: string;
+            /** @description What the team tells the agent about how to answer. */
+            instructions: string;
+            model: components["schemas"]["AiModelChoice"];
+            /** @description What a customer reads when the agent hands over to the team; empty for the built-in text. */
+            handover_text: string;
+            /** @description `handover_text` by language tag in lower case. */
+            handover_translations: {
+                [key: string]: string;
+            };
+            /** @description The page about privacy the agent's first message links; absent when there is none. */
+            privacy_url?: string;
+            /** @description Whether a customer has to agree before the agent answers. */
+            ask_consent: boolean;
+            /** @description Whether the agent also answers by itself in languages Yuva has not tested with this model. */
+            other_languages: boolean;
+            /** @description Whether the agent uses the published articles of the inbox's help center. */
+            use_help_center: boolean;
+            knowledge: components["schemas"]["AiKnowledge"];
+        };
+        /**
+         * @description What the agent has read. An article counts in one language, the center's default or the first it
+         *     is published in.
+         */
+        AiKnowledge: {
+            /** Format: int32 */
+            articles: number;
+            /**
+             * Format: int32
+             * @description All documents, also those that are still waiting to be read.
+             */
+            documents: number;
+            /** Format: int32 */
+            passages: number;
+            /**
+             * Format: int32
+             * @description The passages whose text customers may be told.
+             */
+            customer_passages: number;
+            /**
+             * Format: int64
+             * @description The estimated size of `customer_passages` in tokens.
+             */
+            customer_tokens: number;
+        };
+        AiInboxUpdate: {
+            name?: string;
+            instructions?: string;
+            model?: components["schemas"]["AiModelChoice"];
+            /** @description Empty for the built-in text. */
+            handover_text?: string;
+            /**
+             * @description `handover_text` by language tag. Tags compare without case and are returned in lower case;
+             *     `{}` clears them.
+             */
+            handover_translations?: {
+                [key: string]: string;
+            };
+            /** @description An https URL; `null` removes it. */
+            privacy_url?: string | null;
+            ask_consent?: boolean;
+            /** @description Whether the agent also answers by itself in languages Yuva has not tested with this model. */
+            other_languages?: boolean;
+            /** @description `false` makes the agent forget the articles at once; `true` reads them again. */
+            use_help_center?: boolean;
+        };
+        /**
+         * @description - `customers`: customers may be told what the text says.
+         *     - `team`: only for drafts that a member reads first.
+         * @enum {string}
+         */
+        AiAudience: "customers" | "team";
+        /**
+         * @description `text`: typed in. More kinds are added over time.
+         * @enum {string}
+         */
+        AiDocumentKind: "text";
+        /**
+         * @description - `waiting`: the present text is not read yet.
+         *     - `ready`: the agent uses the present text.
+         *
+         *     More states are added over time.
+         * @enum {string}
+         */
+        AiDocumentState: "waiting" | "ready";
+        AiDocument: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            inbox_id: string;
+            title: string;
+            locale: components["schemas"]["LanguageTag"];
+            kind: components["schemas"]["AiDocumentKind"];
+            audience: components["schemas"]["AiAudience"];
+            state: components["schemas"]["AiDocumentState"];
+            /** @description The text as Markdown. Absent in lists. */
+            body?: string;
+            /**
+             * Format: int32
+             * @description The length of the text.
+             */
+            characters: number;
+            /**
+             * Format: uuid
+             * @description Absent for a document an API key added and once the member left.
+             */
+            created_by_member_id?: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        AiDocumentPage: {
+            items: components["schemas"]["AiDocument"][];
+            /** @description Absent on the last page. */
+            next_cursor?: string;
+        };
+        AiDocumentCreate: {
+            title: string;
+            /** @description Markdown. */
+            body: string;
+            /** @description The language of the text; the inbox's default language when absent. */
+            locale?: components["schemas"]["LanguageTag"];
+            audience: components["schemas"]["AiAudience"];
+        };
+        AiDocumentUpdate: {
+            title?: string;
+            /** @description Markdown. */
+            body?: string;
+            locale?: components["schemas"]["LanguageTag"];
+            audience?: components["schemas"]["AiAudience"];
+        };
+        /** @description A part of a help article or a document; it has either `article_id` or `document_id`. */
+        AiPassage: {
+            /** Format: uuid */
+            article_id?: string;
+            /** Format: uuid */
+            document_id?: string;
+            /** @description The article's or document's title. */
+            title: string;
+            /** @description The headings of the sections in this passage, each with the one it stands under before it (`Billing › Refunds`). */
+            headings: string[];
+            /** @description Markdown. */
+            text: string;
+            locale: components["schemas"]["LanguageTag"];
+            audience: components["schemas"]["AiAudience"];
+        };
+        AiPassages: {
+            items: components["schemas"]["AiPassage"][];
+        };
+        /** @description Either `question` or `conversation_id`. */
+        AiTryRequest: {
+            question?: string;
+            /** Format: uuid */
+            conversation_id?: string;
+            /** @description The inbox's choice when absent. */
+            model?: components["schemas"]["AiModelChoice"];
+        };
+        AiTry: {
+            outcome: components["schemas"]["AiOutcome"];
+            /** @description Only for `hand_over`. */
+            reason?: components["schemas"]["AiHandoverReason"];
+            /** @description What the customer would read, as plain text. Absent for `hand_over`. */
+            text?: string;
+            /**
+             * @description An answer that did not pass the check, or that could not be checked, so the customer would not
+             *     get it. Only for `hand_over` with the reason `unsure` or `budget`; with `budget` the money ran
+             *     out before the check.
+             */
+            refused_text?: string;
+            /** @description The language of the customer. */
+            language: components["schemas"]["LanguageTag"];
+            /**
+             * @description The question as the agent understood it, complete without the messages before it. E-mail
+             *     addresses, card numbers and IBANs are replaced.
+             */
+            question: string;
+            /** @description The passages the answer names, a refused one included. */
+            sources: components["schemas"]["AiPassage"][];
+            knowledge: components["schemas"]["AiKnowledgeUse"];
+            /**
+             * Format: int32
+             * @description The version of the agent's built-in rules.
+             */
+            prompt_version: number;
+            /** @description Each call to the model in order, repeated ones included. */
+            steps: components["schemas"]["AiStep"][];
+            /**
+             * Format: double
+             * @description The cost of all steps by Yuva's own count.
+             */
+            cost_usd: number;
+        };
+        /**
+         * @description - `answer`: an answer with its sources.
+         *     - `ask`: a question back to the customer.
+         *     - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+         *     - `hand_over`: the team has to answer.
+         * @enum {string}
+         */
+        AiOutcome: "answer" | "ask" | "greeting" | "thanks" | "hand_over";
+        /**
+         * @description - `asked`: the customer asked for a person.
+         *     - `not_in_sources`: nothing the agent knows answers it.
+         *     - `needs_person`: it needs an account, a decision or an action.
+         *     - `instructions`: the team's instructions say so.
+         *     - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+         *       not usable.
+         *     - `provider`: the provider did not answer or refused the key.
+         *     - `budget`: the budget ran out on the way.
+         *
+         *     More reasons are added over time.
+         * @enum {string}
+         */
+        AiHandoverReason: "asked" | "not_in_sources" | "needs_person" | "instructions" | "unsure" | "provider" | "budget";
+        /**
+         * @description - `whole`: everything the agent knows fits in one request, so nothing is searched.
+         *     - `search`: the agent searched for passages.
+         * @enum {string}
+         */
+        AiKnowledgeUse: "whole" | "search";
+        AiStep: {
+            /**
+             * @description `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+             *     with its sources.
+             * @enum {string}
+             */
+            step: "understand" | "answer" | "check";
+            /** @description The provider's name of the model. */
+            model: string;
+            /**
+             * Format: int64
+             * @description Without the tokens read from or written to the provider's cache.
+             */
+            input_tokens: number;
+            /** Format: int64 */
+            cache_read_tokens: number;
+            /** Format: int64 */
+            cache_write_tokens: number;
+            /** Format: int64 */
+            output_tokens: number;
+            /** Format: double */
+            cost_usd: number;
+            /**
+             * Format: int64
+             * @description How long the call took.
+             */
+            ms: number;
+            /** @description Only for a call that gave no usable answer. */
+            error?: components["schemas"]["AiStepError"];
+        };
+        /**
+         * @description - `busy`, `down`: the provider was overloaded or did not answer; the call is repeated.
+         *     - `refused`: the provider declined the request.
+         *     - `cut`: the answer was longer than allowed.
+         *     - `schema`: the answer did not have the agreed form; the call is repeated once.
+         *     - `key`, `credit`, `model`: as in `AiConnection.last_error`.
+         * @enum {string}
+         */
+        AiStepError: "busy" | "down" | "refused" | "cut" | "schema" | "key" | "credit" | "model";
         SlackConnection: {
             /** @description `false` when the server has no Slack app configured; every other Slack endpoint then answers `409 slack_not_configured`. */
             available: boolean;
@@ -34222,6 +34648,7 @@ export interface components {
         StatusMonitorToken: string;
         /** @description `1` or `true` reports a failure. */
         StatusHeartbeatFail: "1" | "true" | "0" | "false";
+        AiDocumentId: string;
         HelpCenterId: string;
         RoadmapBoardId: string;
         HelpCollectionId: string;
@@ -54144,6 +54571,301 @@ export interface operations {
             409: components["responses"]["Problem"];
             429: components["responses"]["Problem"];
             502: components["responses"]["Problem"];
+        };
+    };
+    getInboxAi: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The inbox's AI agent. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiInbox"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    updateInboxAi: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiInboxUpdate"];
+            };
+        };
+        responses: {
+            /** @description The inbox's AI agent. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiInbox"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    listAiDocuments: {
+        parameters: {
+            query?: {
+                /** @description The `next_cursor` of the previous page. */
+                cursor?: components["parameters"]["Cursor"];
+                /** @description Page size, 1 to 100; 25 by default. */
+                limit?: components["parameters"]["Limit"];
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One page. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiDocumentPage"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    createAiDocument: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiDocumentCreate"];
+            };
+        };
+        responses: {
+            /** @description The document. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiDocument"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
+        };
+    };
+    searchAiKnowledge: {
+        parameters: {
+            query: {
+                q: string;
+                /** @description The language of `q`; the help center's default language when absent, the inbox's without a center. */
+                locale?: components["schemas"]["LanguageTag"];
+                /** @description 1 to 20; 10 by default. */
+                limit?: number;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The best passages. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiPassages"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            503: components["responses"]["Problem"];
+        };
+    };
+    tryAi: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiTryRequest"];
+            };
+        };
+        responses: {
+            /** @description What the agent would do. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiTry"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+            503: components["responses"]["Problem"];
+        };
+    };
+    getAiDocument: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                documentId: components["parameters"]["AiDocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The document. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiDocument"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteAiDocument: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                documentId: components["parameters"]["AiDocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    updateAiDocument: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                documentId: components["parameters"]["AiDocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiDocumentUpdate"];
+            };
+        };
+        responses: {
+            /** @description The document. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiDocument"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
         };
     };
     getSlack: {

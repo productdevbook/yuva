@@ -191,19 +191,20 @@ finds a failure. A sweep each minute queues `ai_test` for connections last teste
 
 | Source | Tag | Used for |
 |---|---|---|
-| Published help articles of the inbox's center, every published language | [New] use of [Exists] articles | answers and drafts |
+| Published help articles of the inbox's center, every published language | [Exists] | answers and drafts |
 | Team-only articles (M53 `visibility: internal`) | [New], after M53 | drafts; answers when marked |
-| Uploaded files and typed texts | [New] | as chosen when added |
+| Typed texts | [Exists] | as chosen when added |
+| Uploaded files | [New] | as chosen when added |
 
 Never sources: unpublished article text, notes, other conversations, saved replies, contacts, website crawls. An
 article can be excluded (`ai_use: never`). The center need not be public; without one, documents alone are
 enough. There is no minimum number of articles; the panel says when there is nothing to answer from.
 
-### 3.2 Documents **[New]**
+### 3.2 Documents, typed text **[Exists]**, files **[New]**
 
-- **Typed text**: title (3 to 200 characters) and Markdown (up to 100,000 characters). The quickest way to teach
+- **Typed text** **[Exists]**: title (3 to 200 characters) and Markdown (up to 100,000 characters). The quickest way to teach
   one answer; also what "Write the missing answer" opens.
-- **Files**: PDF, DOCX, Markdown, plain text, HTML. At most 10 MiB, 100 PDF pages and 400,000 characters of text
+- **Files** **[New]**: PDF, DOCX, Markdown, plain text, HTML. At most 10 MiB, 100 PDF pages and 400,000 characters of text
   per file, 200 documents per inbox (`YUVA_AI_MAX_DOCUMENTS`, 50 with open sign-up). Type is sniffed from the
   bytes **[Exists]**. Encrypted, empty and unreadable files fail with a reason. No spreadsheets, slides or
   images.
@@ -217,6 +218,11 @@ enough. There is no minimum number of articles; the panel says when there is not
   rule of `mayPublishHelp` (`help.go`) **[Exists]**.
 - The stored text can be read and corrected in the panel. Replacing the file makes the text again. The original
   stays in object storage and is served to members with access to the inbox only, as a download.
+
+As built (Y-399): `api/internal/api/ai_documents.go`. Only typed text is accepted, so `kind` is `text` and `state`
+`waiting` or `ready`; the columns and states of files come with Y-416. Adding the first document sets the agent up.
+A changed text, title or language keeps the old passages until the job has read the new ones, except when the
+audience changes with it: then they go at once, since nobody opened the old text to the new audience.
 
 ### 3.3 Reading files **[New]**
 
@@ -249,7 +255,7 @@ says; it is never linked. Setting it needs the publish right of the center. Docu
 the prompt. A draft that used team-only content is marked "Uses team-only content" with the sources, before the
 member sends it.
 
-### 3.5 Passages and indexing **[New]**
+### 3.5 Passages and indexing **[Exists]**, drafts of withdrawn sources **[New]**
 
 - Articles and documents are cut at h2 and h3 into passages of 200 to 500 tokens (hard limit 800), small
   neighbours joined, each with title and heading path. Text without headings is cut at paragraphs with 50 tokens
@@ -259,7 +265,7 @@ member sends it.
   Latin accents folded (`ş` to `s`, `ö` to `o`, `ß` to `s`) by `translate`, no extension. Title A; headings and the
   article's `keywords` B, on every passage of the article; text C.
 - **Token estimates** **[Exists]** (`ai.EstimateTokens`; digits and punctuation count one token each, emoji and other
-  symbols one a byte; the counting call is **[New]**) are made in Go and must not be too low, because reservations rest on them: 2 characters a
+  symbols one a byte) are made in Go and must not be too low, because reservations rest on them: 2 characters a
   token for Claude (its tokenizer gives about 30% more tokens than older ones, and Turkish about 1.3 times
   English), 3 for OpenAI, 1 for scripts without spaces. For Claude the size of a built stable text (5.2) is counted
   once with the free token counting call and kept with its hash; the estimate is the fallback.
@@ -268,10 +274,23 @@ member sends it.
   Unchanged content is skipped by hash.
 - **Withdrawing.** Unpublishing, deleting or making an article team-only, and deleting a document or narrowing its
   audience, removes or re-marks its passages and deletes the inbox's built stable texts **in the same
-  transaction**. Pending AI drafts whose run was given that source are discarded; one a member already edited is
+  transaction**. **[New]**: pending AI drafts whose run was given that source are discarded; one a member already edited is
   marked "A source of this draft was withdrawn". An answer being written at that moment is caught before it is sent
   (5.1 step 6). A text already sent stays sent.
 - Articles are indexed only for inboxes whose agent is set up.
+
+As built (Y-399):
+
+- `ai_index.go`. A cut at h1 too. A section over 500 tokens is cut between its blocks; a block of up to 800 stays
+  whole, a longer one is cut between lines, sentences, then words. `heading` holds one path (`Billing › Refunds`) a
+  line, a line for each section joined in the passage. Sizes are counted with Claude's estimate, the higher one, so
+  passages do not depend on the provider.
+- Accents are folded by the SQL function `ai_fold`: letters are taken apart with `normalize`, their marks removed, and
+  `translate` handles those that do not come apart (`ı`, `ß`, `ø`, `ł`, `đ`, `æ`). Both sides of a search use it.
+- The article's jobs are not unique: River would drop a second one while the first, which already read the old text,
+  is still running. An article or document whose hashes and audience are unchanged is not written again.
+- Knowledge is kept up to date with `YUVA_AI=off` too. `use_help_center: false` removes the articles' passages at once.
+- Team-only articles and `ai_use` do not exist yet, so an article's passages are always `customers` (Y-417).
 
 ## 4. When it answers
 
@@ -374,7 +393,7 @@ The queue comes with its first job.
 renewed every 5 seconds. A sweep every minute hands over what is past its deadline, so a crash never strands a
 customer.
 
-### 5.2 What the model is given
+### 5.2 What the model is given **[Exists]**
 
 - **Stable part** (cached): our rules, the inbox's name and description, the team's instructions (at most 4,000
   characters), and in whole mode the knowledge; for step A the numbered list of titles. It is built once, stored
@@ -397,11 +416,29 @@ customer's language; at most 120 words, plain text, steps as lines; one question
 hand over when asked, when it needs a person or an account, or when the passages do not answer. The prompt has a
 version number that is stored with every run.
 
-### 5.3 Steps
+As built (Y-399): `aiContext` (`ai_search.go`) builds and stores the stable part without our rules, which Y-400 puts
+before it; the prompt version belongs to them. Numbers stand for passages in `whole` and for articles and documents
+in `titles`; `ai_contexts.ref_ids` holds the ids in that order. The row says whose tokens it counts and is built
+again when the provider changes. Building and withdrawing take the lock on `ai_inboxes`, so a withdrawn text cannot come back.
+Changing the inbox's name or description or the center's languages deletes the built texts too. With more than 500
+titles, documents come first, then articles by views of 30 days; the choice is kept in `ai_inboxes.title_ids`.
+
+As built (Y-400):
+
+- The rules, schemas and `aiPromptVersion` are in `ai_prompts.go`; the pipeline is `answerAI` (`ai_pipeline.go`),
+  the same for tries, drafts and automatic answers. Until runs are stored (Y-403) the version is in the answer of
+  Try it.
+- The conversation ends with the customer's last text; a reply after it is not sent. The oldest message is cut to fit
+  the 1,500 tokens. Texts are masked before they are cut (`ai_text.go`), so no half of a number stays.
+- The context line also has the number of the customer's files. The platform is what the client reported; the article
+  title is there only while the article is public in this inbox's center.
+- A prompt over 60,000 tokens is not sent; the outcome is `unsure`.
+
+### 5.3 Steps **[Exists]**, D and drafts mode **[New]**
 
 | Step | Call | Input / output limit | When |
 |---|---|---|---|
-| A. Understand | Economy | titles ≤ 10,000 cached, rules 500, conversation ≤ 1,500 / 400 | search mode only |
+| A. Understand | Economy | titles ≤ 10,000 cached, rules 500, conversation ≤ 1,500 / 800 | search mode only |
 | B. Answer | inbox's choice | stable ≤ 2,500 (whole mode: + ≤ 30,000), passages ≤ 3,000, conversation ≤ 1,500 / 700 (Sonnet 2,500, thinking counts) | question only |
 | C. Check | Economy | the passages named, ≤ 4,000, question, context line, instructions, text / 150 | automatic, for `answer` and `ask` |
 | D. Summary | Economy | conversation ≤ 1,500 / 200 | at handover, from the second customer message on |
@@ -435,7 +472,27 @@ version number that is stored with every run.
 - In `drafts` mode `greeting`, `thanks` and `hand_over` make no draft; the reason shows in the conversation. One pending
   AI draft per conversation; a new message replaces it unless a member edited it.
 
-### 5.4 Finding the passages **[New]**
+As built (Y-400):
+
+- Step A may write 800 tokens: 8 concepts of 6 forms in two languages do not fit in 400 in Turkish or German.
+- After thanks that are not believed, whole mode asks step B once more with `answer`, `ask` and `hand_over` as the only
+  actions, which are also all that search mode offers. Greeting and thanks cost a step B in whole mode, where there
+  is no step A.
+- The run is told whether the agent's last text was a question or a greeting (`asked`); then another `ask` or
+  `greeting` is a handover (`unsure`). Y-403 and Y-411 set it; a try has no earlier agent text.
+- The fixed lines exist in English, Turkish and German; other languages get English until Y-411.
+- A bare address without `https://` counts as a link too, with a country ending as well (`example.de`), and an e-mail
+  address must stand in the passages given. Two sentences without a space ("Kapatın.Ve sonra") are no address when the
+  second starts with one of a few capitalised words that are also country endings.
+- Only tags with the names of HTML are removed and only entities with a semicolon are read, so `<your-name>` and
+  `&section=` in a link stay.
+- Open: that step C makes a model refuse a true sentence about another platform is not shown yet. The fixture
+  `another_platform.json` is written by hand and shows only what the check reads and that its refusal hands over. The
+  answers of a real model are recorded with the owner's key in Y-406 and Y-407.
+- `busy` and `down` are tried two more times after 2 and 10 seconds or the time the provider names, an answer that
+  breaks the schema once. A run ends after 90 seconds.
+
+### 5.4 Finding the passages **[Exists]**
 
 - **Whole mode**: when the passages this mode may use (3.4) are at most 30,000 tokens for Economy or 3,000 for
   Stronger, all of them go into the stable part and step A is skipped. Nothing can be missed in search. About 30
@@ -460,6 +517,16 @@ version number that is stored with every run.
   no fixed scale.
 - Known limit: Chinese, Japanese and Thai have no word search in Postgres; above whole mode they depend on the
   titles and headings.
+
+As built (Y-399): the word ranking is `aiPassages` with the query `ReadAiPassages`. In a search too, an article is there
+in one language only: the one asked for, else the center's default, else the first it is published in. Otherwise
+its translations would take several places and make its words look common.
+
+As built (Y-400): the best passage and two that the picks brought are taken first, so long passages cannot use up the
+3,000 tokens before them; then the next best up to 6. Each pick brings one passage before any pick brings a second. A short
+article or document goes in whole after that, as far as the tokens last, so there can be more than 6 passages.
+Without a concept from step A the words of the question are searched. The titles list has headings in the center's
+language; in a translation with as many sections a picked heading stands for the section of the same place.
 
 ### 5.5 Cost of one answer
 
@@ -650,12 +717,14 @@ As built (Y-398):
   was not marked for answers; a draft may hold team-only text, so a member reads it first. Its output is a fixed
   schema; links are limited to known ones; step C rejects what the passages do not say. The team's
   instructions are repeated to customers if the model is tricked: the field says "Do not write secrets here."
-- **[New]** One gate stands before every model call that uses a conversation's text: answers, drafts, "Draft with
+- **[Exists]** One gate stands before every model call that uses a conversation's text: answers, drafts, "Draft with
   AI", Try it, questions saved from a conversation and the summary. The caller may see it (`visibleConversation`,
   `access.go` **[Exists]**), it belongs to the inbox whose knowledge is used, the inbox is a support inbox and not a
   personal mailbox, it is not trashed or spam, and consent is given where `ask_consent` is on. A mismatch is
-  `404 not_found`, missing consent `409 ai_consent_missing`.
-- **[New]** Every query for passages filters by `workspace_id`, `inbox_id` and audience, in one function used by
+  `404 not_found`, missing consent `409 ai_consent_missing`. As built (Y-400): `aiConversation`, asked again before
+  every call of a run, so a conversation trashed meanwhile is not sent on. Until clients can send a consent (D5),
+  `ask_consent` on means that it is missing. Try it is its only caller so far.
+- **[Exists]** Every query for passages filters by `workspace_id`, `inbox_id` and audience, in one function used by
   answers, drafts, tries and MCP. OpenAI cache keys are a hash of workspace and inbox; Claude caches belong to
   the key's workspace.
 - **[New]** Documents are treated as data too, also while reading a PDF. HTML is never rendered from model
@@ -710,11 +779,11 @@ All have `workspace_id` with cascade, and composite foreign keys as elsewhere.
 |---|---|
 | `ai_connections` (key `workspace_id`) **[Exists]** | provider, region, price_factor (percent, empty until a call told it), sealed_key, key_hint, provider_workspace_id, has_stronger, state (`ok`, `failing`), failing_since, failing_notified_at, last_error (`key`, `credit`, `model`), last_error_at, checked_at, monthly_budget_usd, connected_by_member_id and connected_at (of the present key), times |
 | `ai_budgets` (key `workspace_id`, month) **[Exists]** | spent_micros (reservations included), day, day_customer_micros, warned_at, stopped_at, day_stopped_at |
-| `ai_inboxes` (key inbox) | name, instructions, model, handover_text, handover_translations, privacy_url, ask_consent, other_languages, use_help_center, times |
+| `ai_inboxes` (key inbox) **[Exists]** | name, instructions, model, handover_text, handover_translations, privacy_url, ask_consent, other_languages, use_help_center, title_ids, titles_picked_at, times |
 | `ai_channels` (key channel) | inbox_id, mode, closed_mode |
-| `ai_documents` | inbox_id, title, locale, kind, audience, body, storage_key, filename, size_bytes, pages, hash, state (`waiting`, `reading`, `to_review`, `ready`, `failed`), reviewed_by_member_id, reviewed_at, error, cost_micros, created_by_member_id, times |
-| `ai_passages` | inbox_id, article_id or document_id, locale, position, audience, title, heading, keywords, body, hash, tokens, search_config, search (GIN) |
-| `ai_contexts` (key inbox, audience, kind) | kind (`titles`, `whole`), body, hash, tokens, built_at |
+| `ai_documents` **[Exists]** | inbox_id, title, locale, kind, audience, body, state (`waiting`, `ready`), created_by_member_id, times. **[New]** with files: storage_key, filename, size_bytes, pages, hash, states `reading`, `to_review` and `failed`, reviewed_by_member_id, reviewed_at, error, cost_micros |
+| `ai_passages` **[Exists]** | inbox_id, article_id or document_id, locale, position, audience, title, heading, keywords, body, hash, tokens, search_config, search (GIN) |
+| `ai_contexts` (key inbox, audience, kind) **[Exists]** | kind (`titles`, `whole`), body, hash, tokens, provider, ref_ids, built_at |
 | `ai_runs` | conversation_id, message_id, inbox_id, purpose (`answer`, `draft`, `summary`), requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage and source ids, model, prompt_version, input, cache_read, cache_write and output tokens, cost_micros, ms, verdict, verdict_by, created_at; unique (workspace_id, message_id, purpose) where no member requested it |
 | `ai_usage_daily` **[Exists]** | day, inbox_id (empty for key tests), purpose, model, calls, input, cache_read, cache_write and output tokens, cost_micros |
 | `ai_questions` | inbox_id, question, locale, expect (`answer`, `hand_over`), source ids, message_id (cascade), last run: outcome, text, sources, model, cost, at, verdict, verdict_by |
@@ -724,7 +793,7 @@ Columns: `conversations.ai_state`, `ai_reason`, `ai_since`, `ai_deadline`, `ai_m
 widened in 00137) gains `ai_handed_over`; its down step deletes the rules that use it, as 00137 does. Runs older than
 13 months are deleted; the daily totals stay.
 
-### 10.2 Operations **[New]**
+### 10.2 Operations
 
 "Panel" means an owner or admin signed in to the panel. "Manage" also allows keys and tokens with `inboxes:manage`.
 Reads need `inboxes:read` and access to the inbox; reads of documents and passages need `help:read` as well, because
@@ -737,13 +806,13 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | `PUT /v1/ai/connection` **[Exists]** `{provider, key, region?, provider_workspace_id?}` | panel | tests, then stores |
 | `POST /v1/ai/connection/test`, `DELETE /v1/ai/connection` **[Exists]** | panel | `200 Ai`, `204` |
 | `PATCH /v1/ai` **[Exists]** `{monthly_budget_usd}` | panel | `200 Ai` |
-| `GET`, `PATCH /v1/inboxes/{inboxId}/ai` | read, manage | `AiInbox` with channels and knowledge counts; `name`, `model` and `use_help_center` by manage; all that customers get to see or that steers answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`, `ask_consent`, `other_languages`) panel only |
+| `GET`, `PATCH /v1/inboxes/{inboxId}/ai` **[Exists]** | read, manage | `AiInbox` with knowledge counts (channels **[New]**); `name`, `model` and `use_help_center` by manage; all that customers get to see or that steers answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`, `ask_consent`, `other_languages`) panel only |
 | `PUT /v1/channels/{channelId}/ai` `{mode, closed_mode?}` | panel | `200` |
-| `GET`, `POST /v1/inboxes/{inboxId}/ai/documents` (JSON text or multipart file) | read, manage; for `customers` see 3.2 | page; `201 AiDocument` |
-| `GET`, `PATCH`, `DELETE /v1/ai/documents/{id}`; `GET .../file`; `POST .../retry` | read, manage; for `customers` see 3.2 | |
+| `GET`, `POST /v1/inboxes/{inboxId}/ai/documents` (JSON text **[Exists]**, multipart file **[New]**) | read, manage; for `customers` see 3.2 | page; `201 AiDocument` |
+| `GET`, `PATCH`, `DELETE /v1/ai/documents/{id}` **[Exists]**; `GET .../file`; `POST .../retry` **[New]** | read, manage; for `customers` see 3.2 | |
 | `POST /v1/ai/documents/{id}/confirm` | panel | `to_review` becomes `ready` |
-| `GET /v1/inboxes/{inboxId}/ai/search?q=&locale=` | read | the passages the words find, each with its `audience`; no model |
-| `POST /v1/inboxes/{inboxId}/ai/try` `{question or conversation_id, model?}` | panel | text, outcome, sources, steps, cost; nothing stored or sent; the conversation passes the gate of 9.1 |
+| `GET /v1/inboxes/{inboxId}/ai/search?q=&locale=&limit=` **[Exists]** | read | the passages the words find, each with its `audience`; no model |
+| `POST /v1/inboxes/{inboxId}/ai/try` **[Exists]** `{question or conversation_id, model?}` | panel | text, outcome, sources, steps, cost; nothing stored or sent; the conversation passes the gate of 9.1 |
 | `POST /v1/conversations/{id}/ai-draft` | members who may reply | `202`; the draft arrives as `draft.created` |
 | `GET /v1/conversations/{id}/ai-runs` | `conversations:read` | runs, newest first |
 | `PUT /v1/ai/runs/{id}/verdict` `{verdict: right or wrong}` | members | `200` |
@@ -760,13 +829,25 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | 400 `ai_key_refused` | `the provider refused this key`; `this is an admin key; create a normal API key`; `this key needs the Claude workspace id`; `this key has no access to {model}` |
 | 400 `ai_no_credit` | `the key works but the account has no credit or reached its spend limit` |
 | 409 `ai_not_connected` | `connect Claude or OpenAI first` |
-| 409 `ai_no_knowledge` | `publish an article or add a document before the AI can answer` |
-| 409 `ai_consent_missing` | `the customer has not agreed to the AI agent yet` |
+| 409 `ai_no_knowledge` **[Exists]** | `publish an article or add a document before the AI can answer` |
+| 409 `ai_consent_missing` **[Exists]** | `the customer has not agreed to the AI agent yet` |
 | 409 `ai_paused` | `the monthly budget is spent`; `the provider refuses the key` |
 | 409 `purpose_mismatch` **[Exists]** | `the AI agent works in support inboxes only` |
 | 422 `document_unreadable` | `the file is encrypted`; `the file has no text`; `a PDF can have at most 100 pages` |
 | 422 `hosted_limit` | `an inbox can have at most {n} documents` |
 | 502 `ai_provider_error` | `the provider did not answer; try again` |
+
+Rows without a tag are **[New]**. As built (Y-399): `GET /v1/inboxes/{inboxId}/ai` always answers, with the defaults and
+`set_up: false` before the first `PATCH` or document; a mail inbox gets `409 purpose_mismatch` on every operation of
+the agent. An inbox with documents cannot become a mail inbox. Changes are audited as `ai.settings_changed` (field
+names only), `ai.document_added`, `ai.document_deleted` and `ai.document_audience_changed`. `hosted_limit` names
+`YUVA_AI_MAX_DOCUMENTS`.
+
+As built (Y-400): Try it works as an automatic answer would, with what customers may be told and with step C; the text
+C refused, or could not check before the budget ran out, comes as `refused_text`. Its answer names the `reason`, `knowledge` (`whole` or `search`) and
+`prompt_version` too. One try runs at a time in a workspace, a second gets `429`. An `Idempotency-Key` is ignored,
+since keeping the answer for it would store it. The budget spent before the first call is `409 ai_paused`, later in the run
+the reason `budget`; a provider that fails is the reason `provider`, not `502`.
 
 `YUVA_AI=off` removes the feature: its routes answer `404`, no model is called and the panel hides it; the sweep
 still lets conversations in `handling` go (6.5). Default `on`; it does nothing without a key. **[Exists]** for the

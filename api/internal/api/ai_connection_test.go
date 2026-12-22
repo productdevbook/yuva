@@ -28,6 +28,8 @@ type fakeAI struct {
 	err    error
 	seen   []ai.Cred
 	during func()
+	// counted are the stable texts whose tokens were counted.
+	counted []string
 }
 
 func newFakeAI() *fakeAI {
@@ -47,6 +49,16 @@ func (f *fakeAI) Check(_ context.Context, cred ai.Cred) (ai.Models, error) {
 		return ai.Models{}, err
 	}
 	return found, nil
+}
+
+func (f *fakeAI) CountTokens(_ context.Context, _ ai.Cred, _ ai.Choice, stable string) (int64, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.counted = append(f.counted, stable)
+	if f.err != nil {
+		return 0, f.err
+	}
+	return 4242, nil
 }
 
 func (f *fakeAI) fail(e *ai.Error) {

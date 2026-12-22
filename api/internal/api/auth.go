@@ -351,6 +351,9 @@ func workspaceFromQuery(r *http.Request) error {
 	return nil
 }
 
+// unstoredOperations promise to store nothing, so no answer of theirs is kept for an Idempotency-Key.
+var unstoredOperations = map[string]bool{"TryAi": true}
+
 func (s *Server) authenticate(next oas.StrictHandlerFunc, operationID string) oas.StrictHandlerFunc {
 	return func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
 		ctx = context.WithValue(ctx, requestKey, r)
@@ -427,8 +430,10 @@ func (s *Server) authenticate(next oas.StrictHandlerFunc, operationID string) oa
 			case p.isGrant():
 				callerType, callerID = callerOAuthGrant, p.grantID
 			}
-			if replayed, err := s.claimIdempotency(ctx, w, r, p.workspaceID, callerType, callerID); err != nil || replayed {
-				return nil, err
+			if !unstoredOperations[operationID] {
+				if replayed, err := s.claimIdempotency(ctx, w, r, p.workspaceID, callerType, callerID); err != nil || replayed {
+					return nil, err
+				}
 			}
 		}
 		if p.workspaceID != (uuid.UUID{}) {

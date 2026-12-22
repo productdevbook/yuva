@@ -665,6 +665,11 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 		if err != nil {
 			return err
 		}
+		if in.Name != cur.Name || in.Description != cur.Description {
+			if err := dropAIContexts(ctx, q, p.workspaceID, in.ID); err != nil {
+				return err
+			}
+		}
 		if b.FeedbackCategories != nil {
 			if in, err = s.setFeedbackCategories(ctx, q, in, *b.FeedbackCategories); err != nil {
 				return err
