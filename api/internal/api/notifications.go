@@ -635,7 +635,11 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 		if r.Availability == "away" && !mine {
 			continue
 		}
-		events := applyNotificationEvents(roleNotificationDefaults(r.Role), parseNotificationUpdate(r.NotificationEvents))
+		defaults := roleNotificationDefaults(r.Role)
+		if ev == oas.MessageInUnassignedConversation && only != nil {
+			defaults.MessageInUnassignedConversation.Push = true
+		}
+		events := applyNotificationEvents(defaults, parseNotificationUpdate(r.NotificationEvents))
 		events = applyNotificationEvents(events, perMember[r.ID])
 		ch := notificationChannelsFor(events, ev)
 		if grouped {

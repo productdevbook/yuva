@@ -15185,7 +15185,7 @@ type ChannelSending struct {
 	// FailingSince The first failure of the row. Only while `failing`.
 	FailingSince *time.Time `json:"failing_since,omitempty"`
 
-	// LastError The latest failure, in the mail server's words, at most 500 characters. Only while `failing`.
+	// LastError The latest failure, in the mail server's words, at most 500 characters. Of the addresses in it only the sender's are whole; any other keeps its domain (`*@example.com`). Only while `failing`.
 	LastError *string `json:"last_error,omitempty"`
 
 	// LastErrorAt Only while `failing`.

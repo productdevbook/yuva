@@ -678,7 +678,7 @@ func (s *Server) sendQueued(ctx context.Context, workspaceID uuid.UUID, msgs []m
 		attribute.Int("yuva.recipients", len(rcpts)), attribute.Int("yuva.message_bytes", len(raw)))
 	relayID, err := email.SendRelayed(sendCtx, s.sender, cfg, envelope, rcpts, raw)
 	telemetry.End(span, err)
-	s.noteSend(ctx, ch, err)
+	s.noteSend(ctx, ch, err, envelope, me.FromAddress)
 	return relayID, err
 }
 

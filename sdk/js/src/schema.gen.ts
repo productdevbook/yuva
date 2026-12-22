@@ -17930,7 +17930,7 @@ export interface components {
              * @description The first failure of the row. Only while `failing`.
              */
             failing_since?: string;
-            /** @description The latest failure, in the mail server's words, at most 500 characters. Only while `failing`. */
+            /** @description The latest failure, in the mail server's words, at most 500 characters. Of the addresses in it only the sender's are whole; any other keeps its domain (`*@example.com`). Only while `failing`. */
             last_error?: string;
             /**
              * Format: date-time

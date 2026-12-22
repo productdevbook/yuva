@@ -20,6 +20,7 @@ import (
 	"net/textproto"
 	"net/url"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"text/template"
@@ -222,7 +223,17 @@ var addressRe = regexp.MustCompile(`(?:"[^"\r\n]*"|[^\s<>"'(),;:@\[\]]+)@([A-Za-
 
 // RedactAddresses keeps only the domain of every e-mail address in s, for logs.
 func RedactAddresses(s string) string {
-	return addressRe.ReplaceAllString(s, "*@$1")
+	return RedactAddressesExcept(s)
+}
+
+// RedactAddressesExcept is RedactAddresses that leaves the addresses in keep whole.
+func RedactAddressesExcept(s string, keep ...string) string {
+	return addressRe.ReplaceAllStringFunc(s, func(addr string) string {
+		if slices.ContainsFunc(keep, func(k string) bool { return strings.EqualFold(k, addr) }) {
+			return addr
+		}
+		return "*" + addr[strings.LastIndexByte(addr, '@'):]
+	})
 }
 
 // RedactError is err with RedactAddresses applied to its text, for logs, traces and job errors.

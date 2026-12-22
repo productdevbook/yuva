@@ -36,21 +36,22 @@ func channelSendingBody(e store.EmailChannel) *oas.ChannelSending {
 	}
 }
 
-// noteSend records the outcome of a send through ch's support SMTP account. Its own failure is only
-// logged: returning it would send a delivered mail again.
-func (s *Server) noteSend(ctx context.Context, ch store.EmailChannel, sendErr error) {
+// noteSend records the outcome of a send through ch's support SMTP account. A server's answer may name
+// the customer, so of its addresses only senders and the channel's are kept whole. Its own failure is
+// only logged: returning it would send a delivered mail again.
+func (s *Server) noteSend(ctx context.Context, ch store.EmailChannel, sendErr error, senders ...string) {
 	if sendErr == nil && ch.SendFailures == 0 {
 		return
 	}
 	if sendErr != nil && (!email.IsAccountError(sendErr) || ctx.Err() != nil) {
 		return
 	}
-	if err := s.recordSend(ctx, ch, sendErr); err != nil {
+	if err := s.recordSend(ctx, ch, sendErr, senders); err != nil {
 		s.log.WarnContext(ctx, "channel sending state", slog.String("channel_id", ch.ChannelID.String()), slog.Any("error", err))
 	}
 }
 
-func (s *Server) recordSend(ctx context.Context, ch store.EmailChannel, sendErr error) error {
+func (s *Server) recordSend(ctx context.Context, ch store.EmailChannel, sendErr error, senders []string) error {
 	return s.inTx(ctx, ch.WorkspaceID, func(q *store.Queries, events *eventBatch) error {
 		cur, err := q.LockEmailChannel(ctx, store.LockEmailChannelParams{WorkspaceID: ch.WorkspaceID, ChannelID: ch.ChannelID})
 		if store.IsNotFound(err) {
@@ -75,9 +76,10 @@ func (s *Server) recordSend(ctx context.Context, ch store.EmailChannel, sendErr 
 		}
 		next.SendFailures++
 		next.LastSendErrorAt = &at
+		reason := mail.RedactAddressesExcept(sendErr.Error(), append([]string{cur.Address}, senders...)...)
 		if err := q.SetEmailChannelSendFailure(ctx, store.SetEmailChannelSendFailureParams{
 			WorkspaceID: cur.WorkspaceID, ChannelID: cur.ChannelID, SendFailures: next.SendFailures, FailingSince: *next.FailingSince,
-			LastSendError: truncateRunes(sendErr.Error(), maxDeliveryError), LastSendErrorAt: at,
+			LastSendError: truncateRunes(reason, maxDeliveryError), LastSendErrorAt: at,
 		}); err != nil {
 			return err
 		}
