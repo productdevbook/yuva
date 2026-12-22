@@ -739,6 +739,9 @@ func TestAIRunsAreKeptThirteenMonths(t *testing.T) {
 	if n := runs(kept); n != 0 {
 		t.Errorf("%d runs after the draft was sent", n)
 	}
+	if n := h.count("SELECT count(*) FROM ai_usage_daily WHERE workspace_id = $1 AND purpose = 'draft'", ct.ws); n == 0 {
+		t.Error("the daily totals went with the runs")
+	}
 }
 
 func TestAIVerdictWhileConversationMoves(t *testing.T) {

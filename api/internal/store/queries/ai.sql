@@ -473,6 +473,10 @@ UPDATE ai_runs SET reply_message_id = @reply_id::uuid,
     draft_edited_at = CASE WHEN @edited::boolean THEN coalesce(draft_edited_at, @now::timestamptz) ELSE draft_edited_at END
 WHERE workspace_id = @workspace_id AND reply_message_id = @ai_draft_id::uuid;
 
+-- MarkAiDraftDiscarded runs before the draft is deleted, which takes its id from the run.
+-- name: MarkAiDraftDiscarded :exec
+UPDATE ai_runs SET draft_discarded_at = @now::timestamptz WHERE workspace_id = @workspace_id AND reply_message_id = @message_id::uuid;
+
 -- name: MarkAiSourceWithdrawn :exec
 UPDATE ai_runs SET source_withdrawn_at = coalesce(source_withdrawn_at, @now::timestamptz)
 WHERE workspace_id = @workspace_id AND reply_message_id = @message_id::uuid;

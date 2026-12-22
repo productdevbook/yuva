@@ -126,8 +126,13 @@ func automationTriggerOf(e pendingEvent) (oas.AutomationTrigger, *uuid.UUID, boo
 		if m.Kind == oas.MessageKindMessage && m.Direction != nil && *m.Direction == oas.In {
 			return oas.AutomationTriggerMessageReceived, &m.ID, true
 		}
-		if m.Kind == oas.MessageKindEvent && m.Event != nil && m.Event.Type == oas.StatusChanged {
-			return oas.AutomationTriggerStatusChanged, nil, true
+		if m.Kind == oas.MessageKindEvent && m.Event != nil {
+			switch m.Event.Type {
+			case oas.StatusChanged:
+				return oas.AutomationTriggerStatusChanged, nil, true
+			case oas.AiHandedOver:
+				return oas.AutomationTriggerAiHandedOver, nil, true
+			}
 		}
 	}
 	return "", nil, false
@@ -229,10 +234,10 @@ func (s *Server) queueAutomations(ctx context.Context, tx pgx.Tx, q *store.Queri
 	return err
 }
 
-// assignAfter picks the run job of the conversation that queues its assignment: conversation_created
-// first, then message_received, then status_changed; -1 when none runs.
+// assignAfter picks the run job of the conversation that queues its assignment: ai_handed_over first,
+// then conversation_created, message_received and status_changed; -1 when none runs.
 func assignAfter(runs []AutomationRunArgs, conversation uuid.UUID) int {
-	for _, trigger := range []oas.AutomationTrigger{oas.AutomationTriggerConversationCreated, oas.AutomationTriggerMessageReceived, oas.AutomationTriggerMailReceived, oas.AutomationTriggerStatusChanged} {
+	for _, trigger := range []oas.AutomationTrigger{oas.AutomationTriggerAiHandedOver, oas.AutomationTriggerConversationCreated, oas.AutomationTriggerMessageReceived, oas.AutomationTriggerMailReceived, oas.AutomationTriggerStatusChanged} {
 		for i, r := range runs {
 			if r.ConversationID == conversation && r.Trigger == string(trigger) {
 				return i
@@ -863,6 +868,8 @@ func (s *Server) ruleMatches(ctx context.Context, q *store.Queries, c store.Conv
 			ok = matchSet(cond.Operator, &c.Priority, cond.Values)
 		case oas.AutomationFieldStatus:
 			ok = matchSet(cond.Operator, &c.Status, cond.Values)
+		case oas.AutomationFieldAiState:
+			ok = matchSet(cond.Operator, c.AiState, cond.Values)
 		case oas.AutomationFieldSubject:
 			ok = matchText(cond.Operator, c.Subject, c.Subject != "", cond.Value)
 		case oas.AutomationFieldBody:

@@ -100,6 +100,7 @@ export const OPERATORS: Record<AutomationConditionField, AutomationConditionOper
   feedback_category: MEMBER,
   priority: MEMBER,
   status: MEMBER,
+  ai_state: MEMBER,
   label: MEMBER,
   team: [...MEMBER, ...SET],
   subject: TEXT,
@@ -138,6 +139,7 @@ export function useAutomationText() {
     status_changed: t`The status changes`,
     idle: t`A conversation is idle`,
     mail_received: t`A mail arrives`,
+    ai_handed_over: t`Handed over to the team`,
   }
   const field: Record<AutomationConditionField, string> = {
     channel_kind: t`Channel`,
@@ -145,6 +147,7 @@ export function useAutomationText() {
     feedback_category: t`Feedback category`,
     priority: t`Priority`,
     status: t`Status`,
+    ai_state: t`AI agent`,
     subject: t`Subject`,
     body: t`Message text`,
     contact_attribute: t`Contact attribute`,

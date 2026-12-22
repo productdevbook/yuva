@@ -191,6 +191,7 @@ export function useApiText() {
       "team.deleted": t`A team was deleted`,
       "conversation.sla_warning": t`An SLA target is due soon`,
       "conversation.sla_breached": t`An SLA target was breached`,
+      "conversation.ai_handed_over": t`Handed over to the team`,
       "automation.triggered": t`An automation rule ran its webhook action`,
     } satisfies Record<WebhookEventType, string>,
     scope: {

@@ -1485,7 +1485,7 @@ func (q *Queries) GetAiQuestion(ctx context.Context, arg GetAiQuestionParams) (A
 }
 
 const getAiRun = `-- name: GetAiRun :one
-SELECT id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at FROM ai_runs WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at, draft_discarded_at FROM ai_runs WHERE workspace_id = $1 AND id = $2
 `
 
 type GetAiRunParams struct {
@@ -1528,6 +1528,7 @@ func (q *Queries) GetAiRun(ctx context.Context, arg GetAiRunParams) (AiRun, erro
 		&i.Verdict,
 		&i.VerdictByMemberID,
 		&i.CreatedAt,
+		&i.DraftDiscardedAt,
 	)
 	return i, err
 }
@@ -2210,7 +2211,7 @@ func (q *Queries) ListAiReadMessages(ctx context.Context, arg ListAiReadMessages
 }
 
 const listAiRuns = `-- name: ListAiRuns :many
-SELECT id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at FROM ai_runs
+SELECT id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at, draft_discarded_at FROM ai_runs
 WHERE workspace_id = $1 AND conversation_id = $2
   AND ($3::timestamptz IS NULL OR (created_at, id) < ($3::timestamptz, $4::uuid))
 ORDER BY created_at DESC, id DESC
@@ -2272,6 +2273,7 @@ func (q *Queries) ListAiRuns(ctx context.Context, arg ListAiRunsParams) ([]AiRun
 			&i.Verdict,
 			&i.VerdictByMemberID,
 			&i.CreatedAt,
+			&i.DraftDiscardedAt,
 		); err != nil {
 			return nil, err
 		}
@@ -2810,6 +2812,22 @@ func (q *Queries) LockAiQuestionTexts(ctx context.Context, arg LockAiQuestionTex
 		return nil, err
 	}
 	return items, nil
+}
+
+const markAiDraftDiscarded = `-- name: MarkAiDraftDiscarded :exec
+UPDATE ai_runs SET draft_discarded_at = $1::timestamptz WHERE workspace_id = $2 AND reply_message_id = $3::uuid
+`
+
+type MarkAiDraftDiscardedParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+}
+
+// MarkAiDraftDiscarded runs before the draft is deleted, which takes its id from the run.
+func (q *Queries) MarkAiDraftDiscarded(ctx context.Context, arg MarkAiDraftDiscardedParams) error {
+	_, err := q.db.Exec(ctx, markAiDraftDiscarded, arg.Now, arg.WorkspaceID, arg.MessageID)
+	return err
 }
 
 const markAiDraftEdited = `-- name: MarkAiDraftEdited :exec
@@ -3517,7 +3535,7 @@ func (q *Queries) SetAiRunReply(ctx context.Context, arg SetAiRunReplyParams) er
 const setAiRunVerdict = `-- name: SetAiRunVerdict :one
 UPDATE ai_runs SET verdict = $1::text, verdict_by_member_id = $2::uuid
 WHERE workspace_id = $3 AND id = $4 AND conversation_id = $5
-RETURNING id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at
+RETURNING id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at, draft_discarded_at
 `
 
 type SetAiRunVerdictParams struct {
@@ -3570,6 +3588,7 @@ func (q *Queries) SetAiRunVerdict(ctx context.Context, arg SetAiRunVerdictParams
 		&i.Verdict,
 		&i.VerdictByMemberID,
 		&i.CreatedAt,
+		&i.DraftDiscardedAt,
 	)
 	return i, err
 }

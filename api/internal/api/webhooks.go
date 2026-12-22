@@ -64,6 +64,7 @@ var webhookEventTypes = []oas.WebhookEventType{
 	oas.WebhookEventTypeTeamCreated, oas.WebhookEventTypeTeamUpdated, oas.WebhookEventTypeTeamDeleted,
 	oas.WebhookEventTypeIssueLinkCreated, oas.WebhookEventTypeIssueLinkUpdated, oas.WebhookEventTypeIssueLinkDeleted,
 	oas.WebhookEventTypeConversationSlaWarning, oas.WebhookEventTypeConversationSlaBreached,
+	oas.WebhookEventTypeConversationAiHandedOver,
 }
 
 func webhookSecretContext(workspaceID, endpointID uuid.UUID) []byte {
@@ -519,7 +520,7 @@ func webhookSource(e pendingEvent) bool {
 		helpEventPublished, helpEventUnpublish, helpEventDeleted,
 		changelogEventPublished, changelogEventUnpublished, changelogEventDeleted,
 		eventTeamCreated, eventTeamUpdated, eventTeamDeleted, eventSLAWarning, eventSLABreached,
-		eventIssueLinkCreated, eventIssueLinkUpdated, eventIssueLinkDeleted:
+		eventIssueLinkCreated, eventIssueLinkUpdated, eventIssueLinkDeleted, eventAIHandedOver:
 		return true
 	case realtime.ContactDeleted:
 		return e.deleted != nil
@@ -799,7 +800,7 @@ func (s *Server) webhookPayloads(ctx context.Context, q *store.Queries, ev store
 		}
 		return []webhookOut{{typ: ev.Type, body: payload(ev.Type, nil, oas.WebhookContactData{Contact: wc})}}, inboxes, nil
 	case eventDiscussionCreated, eventDiscussionPostCreated, eventDiscussionAnswered, eventDiscussionUpdated, eventDiscussionStageChanged,
-		eventIssueLinkCreated, eventIssueLinkUpdated, eventIssueLinkDeleted:
+		eventIssueLinkCreated, eventIssueLinkUpdated, eventIssueLinkDeleted, eventAIHandedOver:
 		if ev.InboxID == nil {
 			return nil, nil, nil
 		}
