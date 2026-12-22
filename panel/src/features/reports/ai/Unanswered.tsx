@@ -9,9 +9,12 @@ import { MenuButton } from "@/components/MenuButton"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Button } from "@/components/ui/button"
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
+import { Skeleton } from "@/components/ui/skeleton"
+import { useMessages } from "@/features/conversation/queries"
 import { inboxHref } from "@/features/inbox/address"
 import { useConversations } from "@/features/inbox/queries"
 import { useHelpCenterOf } from "@/features/product/queries"
+import { askedIn } from "@/features/reports/ai/data"
 import { articleLink, newTextLink } from "@/features/reports/ai/links"
 import { Card } from "@/features/reports/Card"
 import type { ReportPeriod } from "@/features/reports/period"
@@ -22,18 +25,19 @@ import { useInboxes } from "@/lib/workspace"
 
 const SHOWN = 7
 
-function WriteAnswer({ c, titleId }: { c: ConversationListItem; titleId: string }) {
+type Asked = { c: ConversationListItem; titleId: string; question: string; loading: boolean }
+
+function WriteAnswer({ c, titleId, question, loading }: Asked) {
   const { canManage } = useSession()
   const center = useHelpCenterOf(c.inbox_id).data
-  const subject = c.subject.trim()
-  const article = center && articleLink(center.id, subject)
-  const text = canManage && newTextLink(c.inbox_id, subject)
+  const article = center && articleLink(center.id, question)
+  const text = canManage && newTextLink(c.inbox_id, question)
   if (!article && !text) return null
   return (
     <MenuButton
       align="end"
       button={
-        <Button variant="outline" size="sm" className="max-sm:h-10" aria-describedby={titleId}>
+        <Button variant="outline" size="sm" className="max-sm:h-10" disabled={loading} aria-describedby={titleId}>
           <Trans>Write the missing answer</Trans>
           <ChevronDownIcon data-icon="inline-end" />
         </Button>
@@ -53,11 +57,14 @@ function WriteAnswer({ c, titleId }: { c: ConversationListItem; titleId: string 
   )
 }
 
-function Row({ c }: { c: ConversationListItem }) {
+function Row({ c, reads }: { c: ConversationListItem; reads: boolean }) {
   const { t, i18n } = useLingui()
   const inbox = useInboxes().data?.find((i) => i.id === c.inbox_id)?.name
   const titleId = `unanswered-${c.id}`
-  const title = c.subject.trim() || c.last_message?.text || t`No subject`
+  const asks = reads && !c.subject.trim()
+  const messages = useMessages(asks ? c.id : undefined)
+  const loading = asks && messages.isPending
+  const question = askedIn(c, messages.data?.pages.flatMap((p) => p.items) ?? [])
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t px-4 py-2.5 sm:px-[18px]">
       <Link
@@ -65,7 +72,7 @@ function Row({ c }: { c: ConversationListItem }) {
         className="flex min-w-0 flex-1 basis-56 flex-col rounded-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span id={titleId} className="truncate font-medium" dir="auto">
-          {title}
+          {loading ? <Skeleton className="my-0.5 h-4 w-64 max-w-full" /> : question || t`No subject`}
         </span>
         <span className="truncate text-[13px] text-muted-foreground">
           {[c.contact.name || c.contact.email, inbox, c.ai && formatShort(c.ai.since, i18n.locale)]
@@ -73,7 +80,7 @@ function Row({ c }: { c: ConversationListItem }) {
             .join(" · ")}
         </span>
       </Link>
-      <WriteAnswer c={c} titleId={titleId} />
+      <WriteAnswer c={c} titleId={titleId} question={question} loading={loading} />
     </li>
   )
 }
@@ -84,8 +91,8 @@ function Questions({ label, items }: { label: string; items: ConversationListIte
     <>
       {centers.data === undefined && <ListError error={centers.error} onRetry={() => void centers.refetch()} />}
       <ul aria-label={label}>
-        {items.map((c) => (
-          <Row key={c.id} c={c} />
+        {items.map((c, i) => (
+          <Row key={c.id} c={c} reads={i < SHOWN} />
         ))}
       </ul>
     </>
