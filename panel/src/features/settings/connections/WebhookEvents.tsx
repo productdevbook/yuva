@@ -3,6 +3,7 @@ import { ChevronRightIcon } from "lucide-react"
 import { useState } from "react"
 
 import { SearchField } from "@/components/SearchField"
+import { useAiOff } from "@/features/settings/ai/useAi"
 import { useApiText, WEBHOOK_EVENTS } from "@/features/settings/connections/apiText"
 import { CheckLine, CheckList } from "@/components/SettingsBlocks"
 import type { WebhookEventType } from "@/lib/api"
@@ -10,9 +11,11 @@ import { cn } from "@/lib/utils"
 
 type Group = { key: string; label: string; events: WebhookEventType[] }
 
-function useGroups(): Group[] {
+function useGroups(value: WebhookEventType[]): Group[] {
   const { t } = useLingui()
-  const by = (test: (e: WebhookEventType) => boolean) => WEBHOOK_EVENTS.filter(test)
+  const noAi = useAiOff()
+  const offered = WEBHOOK_EVENTS.filter((e) => !noAi || e !== "conversation.ai_handed_over" || value.includes(e))
+  const by = (test: (e: WebhookEventType) => boolean) => offered.filter(test)
   return [
     { key: "conversations", label: t`Conversations`, events: by((e) => e.startsWith("conversation.")) },
     {
@@ -50,14 +53,14 @@ export function WebhookEvents({
 }) {
   const { t } = useLingui()
   const text = useApiText()
-  const groups = useGroups()
+  const groups = useGroups(value)
   const [query, setQuery] = useState("")
   const [open, setOpen] = useState<string[]>(() =>
     groups.filter((g) => g.events.some((e) => value.includes(e))).map((g) => g.key)
   )
   const q = query.trim().toLocaleLowerCase()
   const match = (e: WebhookEventType) => !q || e.includes(q) || text.event[e].toLocaleLowerCase().includes(q)
-  const total = WEBHOOK_EVENTS.length
+  const total = groups.reduce((n, g) => n + g.events.length, 0)
   const picked = value.length
   return (
     <div className="flex flex-col gap-2">
