@@ -3,7 +3,7 @@ import { ArchiveIcon } from "lucide-react"
 import { useState } from "react"
 
 import { BulkFailures, type BulkFailure } from "@/components/BulkFailures"
-import { SelectionBar } from "@/components/SelectionBar"
+import { ListBulk } from "@/components/List"
 import { Button } from "@/components/ui/button"
 import { useBulkDesigns } from "@/features/designs/designQueries"
 import { useHotkeys } from "@/hooks/use-hotkeys"
@@ -44,8 +44,8 @@ export function ArchiveDesigns({ designs, selection }: { designs: EmailDesignSum
     })
   useHotkeys({ [SHORTCUTS.deleteForever]: ask })
   return (
-    <SelectionBar selection={selection}>
-      <Button variant="destructive" disabled={bulk.isPending} onClick={ask}>
+    <ListBulk selection={selection}>
+      <Button variant="outline" size="sm" disabled={bulk.isPending} onClick={ask}>
         <ArchiveIcon data-icon="inline-start" />
         <Trans>Archive</Trans>
       </Button>
@@ -58,6 +58,6 @@ export function ArchiveDesigns({ designs, selection }: { designs: EmailDesignSum
         }}
       />
       {dialog}
-    </SelectionBar>
+    </ListBulk>
   )
 }

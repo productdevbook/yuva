@@ -47,10 +47,6 @@ msgstr "一个设计最多可包含 200 个区块。"
 msgid "A design can hold one message block."
 msgstr "一个设计只能有一个消息块。"
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "设计决定了群发、触发邮件和对话回复的外观。已安排的群发会沿用安排时的版本；之后更改设计不会改变它。"
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "没有备用值的字段可能留下空缺,如“你好 ,”。"
@@ -221,6 +217,10 @@ msgstr "下"
 msgid "Brand"
 msgstr "品牌"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "面包屑导航"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "浏览模板库"
@@ -249,10 +249,6 @@ msgstr "按钮文字"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "按钮"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "营销活动"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "设计设置"
 msgid "Designer"
 msgstr "设计器"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "在手机上隐藏"
 msgid "Hidden on wide screens"
 msgstr "在宽屏上隐藏"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "群发和回复在邮件中的样子。由所有者和管理员编辑。"
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "人文体"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "图片最大 10 MB。"
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "在对话中"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "原文（{language}）"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "所有者和管理员创建设计。已归档的设计会离开列表并保留其版本；使用它们的草稿仍会发送。"
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "所有者和管理员创建邮件设计并发送群发。"
 
@@ -1231,6 +1229,10 @@ msgstr "显示为"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "显示深色"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "显示更多"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

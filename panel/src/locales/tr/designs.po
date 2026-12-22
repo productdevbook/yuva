@@ -47,10 +47,6 @@ msgstr "Bir tasarımda en fazla 200 blok olabilir."
 msgid "A design can hold one message block."
 msgstr "Bir tasarımda tek mesaj bloğu olabilir."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "Tasarım; bültenlerin, tetiklemeli e-postaların ve konuşmalardaki yanıtların görünümüdür. Zamanlanmış bir bülten, zamanlandığı sürümle gider; tasarımı sonradan değiştirmek onu etkilemez."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Yedek metni olmayan bir alan “Merhaba ,” gibi bir boşluk bırakabilir."
@@ -221,6 +217,10 @@ msgstr "Alt"
 msgid "Brand"
 msgstr "Marka"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Sayfa yolu"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Galeriye göz at"
@@ -249,10 +249,6 @@ msgstr "Düğme yazısı"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Düğmeler"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Kampanyalar"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Tasarım ayarları"
 msgid "Designer"
 msgstr "Tasarımcı"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Telefonlarda gizli"
 msgid "Hidden on wide screens"
 msgstr "Geniş ekranlarda gizli"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Bültenlerin ve yanıtların e-posta görünümü. Sahipler ve yöneticiler düzenler."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Hümanist"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "Görseller en fazla 10 MB olabilir."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "Konuşmalarda"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Özgün ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "Tasarımları sahipler ve yöneticiler oluşturur. Arşivlenen tasarımlar listeden çıkar ve sürümlerini korur; onları kullanan taslaklar yine de gönderilir."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "E-posta tasarımlarını sahipler ve yöneticiler yapar, bültenleri onlar gönderir."
 
@@ -1231,6 +1229,10 @@ msgstr "Gösterim"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Koyu renkleri göster"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Daha fazla göster"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

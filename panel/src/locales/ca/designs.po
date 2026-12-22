@@ -47,10 +47,6 @@ msgstr "Un disseny pot tenir com a màxim 200 blocs."
 msgid "A design can hold one message block."
 msgstr "Un disseny només pot tenir un bloc de missatge."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "Un disseny és l’aspecte que tenen els enviaments massius, els correus activats i les respostes a les converses. Un enviament massiu programat surt amb la versió amb què es va programar; canviar el disseny després no el canvia."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Un camp sense valor alternatiu pot deixar un buit, com «Hola ,»."
@@ -221,6 +217,10 @@ msgstr "A baix"
 msgid "Brand"
 msgstr "Marca"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Ruta de navegació"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Explora la galeria"
@@ -249,10 +249,6 @@ msgstr "Text del botó"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Botons"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Campanyes"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Configuració del disseny"
 msgid "Designer"
 msgstr "Dissenyador"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Amagat als telèfons"
 msgid "Hidden on wide screens"
 msgstr "Amagat a pantalles amples"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Com es veuen els enviaments i les respostes al correu. Els propietaris i els administradors els editen."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Humanista"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "Les imatges poden fer com a màxim 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "A les converses"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Original ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "Els propietaris i administradors creen dissenys. Els dissenys arxivats surten de la llista i conserven les seves versions; els esborranys que els fan servir continuen enviant-se."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Els propietaris i administradors fan dissenys de correu i envien enviaments massius."
 
@@ -1231,6 +1229,10 @@ msgstr "Mostra com a"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Mostra els colors foscos"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Mostra'n més"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

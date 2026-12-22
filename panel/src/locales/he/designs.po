@@ -47,10 +47,6 @@ msgstr "עיצוב יכול להכיל עד 200 בלוקים."
 msgid "A design can hold one message block."
 msgstr "בעיצוב אחד יכול להיות בלוק הודעה אחד."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "עיצוב הוא איך שליחות המוניות, דוא״ל מופעל ותשובות בשיחות נראים. שליחה המונית מתוזמנת יוצאת עם הגרסה שבה תוזמנה; שינוי העיצוב אחר כך לא משנה אותה."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "שדה בלי ערך חלופי יכול להשאיר חור, כמו „שלום ,”."
@@ -221,6 +217,10 @@ msgstr "למטה"
 msgid "Brand"
 msgstr "מותג"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "שביל ניווט"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "עיון בגלריה"
@@ -249,10 +249,6 @@ msgstr "טקסט הכפתור"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "כפתורים"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "קמפיינים"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "הגדרות עיצוב"
 msgid "Designer"
 msgstr "מעצב"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "מוסתר בטלפונים"
 msgid "Hidden on wide screens"
 msgstr "מוסתר במסכים רחבים"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "איך שליחות המוניות ותשובות נראות בדוא״ל. בעלים ומנהלים עורכים אותן."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "הומניסטי"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "תמונות יכולות להיות עד 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "בשיחות"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "מקור ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "בעלים ומנהלים יוצרים עיצובים. עיצובים בארכיון עוזבים את הרשימה ושומרים את הגרסאות שלהם; טיוטות שמשתמשות בהם עדיין נשלחות."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "בעלים ומנהלים יוצרים עיצובי אימייל ושולחים שליחות המוניות."
 
@@ -1231,6 +1229,10 @@ msgstr "הצגה בתור"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "הצגת צבעים כהים"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "הצג עוד"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

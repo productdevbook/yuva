@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { Link } from "@hamur/adapter-react"
 
+import { Pill } from "@/components/Pill"
 import { ProductMark } from "@/components/ProductMark"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -15,15 +16,17 @@ import { productOf, useProducts } from "@/lib/products"
 import { toast } from "@/lib/toast"
 import { cn } from "@/lib/utils"
 
-const GRID = "grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 xl:grid-cols-4"
+const GRID = "grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
 
 export function DesignGridSkeleton() {
   return (
     <div aria-hidden className={GRID}>
       {Array.from({ length: 8 }, (_, i) => (
-        <div key={i} className="flex flex-col gap-2">
-          <Skeleton className="aspect-3/4 w-full" />
-          <Skeleton className="h-4 w-2/3" />
+        <div key={i} className="flex flex-col overflow-hidden rounded-xl border bg-card">
+          <Skeleton className="h-40 w-full rounded-none" />
+          <div className="p-4">
+            <Skeleton className="h-4 w-2/3" />
+          </div>
         </div>
       ))}
     </div>
@@ -48,8 +51,8 @@ export function DesignGrid({
   const many = (products?.length ?? 0) > 1
   return (
     <div className="flex flex-col gap-3">
-      {selection && (
-        <label className="flex w-fit items-center gap-2 text-sm text-muted-foreground">
+      {selection && selection.count === 0 && (
+        <label className="flex w-fit items-center gap-2 text-[13px] text-ink-quiet">
           <Checkbox
             aria-label={t`Select all designs shown`}
             checked={selection.all}
@@ -69,25 +72,23 @@ export function DesignGrid({
               key={d.id}
               data-row-id={d.id}
               data-state={chosen ? "selected" : undefined}
-              className="group/card relative flex min-w-0 flex-col gap-2"
+              className={cn(
+                "group/card relative flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-line-strong",
+                chosen && "border-brand hover:border-brand",
+                cursorId === d.id && !chosen && "border-line-strong"
+              )}
             >
-              <div
-                className={cn(
-                  "rounded-xl transition-shadow group-hover/card:ring-2 group-hover/card:ring-ring/50",
-                  chosen && "ring-2 ring-primary",
-                  cursorId === d.id && "ring-2 ring-ring"
-                )}
-              >
+              <div className="h-40 overflow-hidden border-b bg-ground px-8 pt-3">
                 <DesignThumb id={d.id} inboxId={d.inbox_id} title={t`Preview of ${name}`} />
               </div>
-              <div className="flex min-w-0 flex-col gap-0.5 text-sm">
+              <div className="flex min-w-0 flex-col gap-0.5 px-4 py-3">
                 <Link
                   to={`${designLink(d.id)}${search}`}
-                  className="truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline"
+                  className="truncate font-medium outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
                 >
                   {name}
                 </Link>
-                <span className="flex min-w-0 items-center gap-2 text-muted-foreground">
+                <span className="flex min-w-0 items-center gap-2 text-[13px] text-ink-quiet">
                   {many &&
                     (product ? (
                       <span className="flex min-w-0 items-center gap-1.5">
@@ -104,9 +105,9 @@ export function DesignGrid({
                   )}
                 </span>
                 {d.for_conversations && (
-                  <span className="w-fit rounded-full border px-2 text-xs leading-5 text-muted-foreground">
+                  <Pill className="mt-1">
                     <Trans>In conversations</Trans>
-                  </span>
+                  </Pill>
                 )}
                 {d.archived_at && (
                   <Button

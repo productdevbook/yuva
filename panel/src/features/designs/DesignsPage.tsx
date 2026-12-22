@@ -7,19 +7,16 @@ import { Navigate, useRouter } from "@hamur/adapter-react"
 
 import { scoped } from "@/app/places"
 import { EmptyPage } from "@/components/EmptyPage"
+import { ListEmpty, ListFoot, ListFrame, ListSearch, ListTabs, ListTools } from "@/components/List"
 import { ListError } from "@/components/ListError"
 import { LinkButton } from "@/components/LinkButton"
 import { Page } from "@/components/Page"
 import { ScopeChip } from "@/components/ScopeChip"
-import { SearchField } from "@/components/SearchField"
-import { Box } from "@/features/broadcasts/Box"
-import { CampaignNav } from "@/features/broadcasts/CampaignNav"
-import { CountTabs } from "@/features/broadcasts/CountTabs"
+import { Button } from "@/components/ui/button"
 import { ArchiveDesigns } from "@/features/designs/ArchiveDesigns"
 import { DesignGrid, DesignGridSkeleton } from "@/features/designs/DesignGrid"
 import { designLink, useDesigns } from "@/features/designs/designQueries"
 import { useListCursor } from "@/features/inbox/listCursor"
-import { MoreButton } from "@/features/inbox/MoreButton"
 import { useAddress } from "@/hooks/use-address"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useQueryString } from "@/hooks/use-query"
@@ -37,16 +34,19 @@ function DesignList() {
   const inbox = useProductInbox()
   const product = useProduct().id
   const archived = params.get("archived") === "true"
+  const talk = !archived && params.get("for") === "conversations"
   const q = params.get("q") ?? ""
   const query = useDebounced(q.trim(), 250)
   const designs = useDesigns(inbox, query, archived)
-  const rows = (designs.data?.pages.flatMap((p) => p.items) ?? []).filter((d) => !archived || d.archived_at)
+  const all = (designs.data?.pages.flatMap((p) => p.items) ?? []).filter((d) => !archived || d.archived_at)
+  const rows = talk ? all.filter((d) => d.for_conversations) : all
   const scroller = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const gallery = scoped("/broadcasts/designs/new", product)
   const open = (id: string) => void navigate(`${designLink(id)}${search}`)
   const { cursorId, moveCursor, openCursor } = useListCursor(rows, null, open, true, scroller, true, true)
-  const selection = useSelection(archived ? [] : rows.map((d) => d.id), `${inbox}|${query}|${archived}`)
+  const selection = useSelection(archived ? [] : rows.map((d) => d.id), `${inbox}|${query}|${archived}|${talk}`)
+  const tab = archived ? "archived" : talk ? "conversations" : "used"
   usePageActions({
     title: t`Designs`,
     actions: [
@@ -68,15 +68,8 @@ function DesignList() {
   })
   return (
     <Page
-      title={t`Campaigns`}
-      count={designs.data && !archived && !query ? rows.length : undefined}
-      sub={
-        <Trans>
-          A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes
-          with the version it was scheduled with; changing the design later does not change it.
-        </Trans>
-      }
-      tabs={<CampaignNav />}
+      title={t`Designs`}
+      note={t`How broadcasts and replies look in e-mail. Owners and admins edit them.`}
       scroller={scroller}
       actions={
         <LinkButton to={gallery}>
@@ -85,68 +78,88 @@ function DesignList() {
         </LinkButton>
       }
     >
-      <SearchField
-        input={input}
-        label={t`Search designs`}
-        value={q}
-        onChange={(next) => set({ q: next })}
-        onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
-      />
       {designs.error && !designs.data ? (
         <ListError error={designs.error} onRetry={() => void designs.refetch()} />
-      ) : designs.isPending || rows.length > 0 ? (
-        <Box
-          head={
-            selection.count > 0 ? (
-              <ArchiveDesigns designs={rows} selection={selection} />
-            ) : (
-              <CountTabs
-                label={t`Show`}
-                value={archived ? "archived" : "used"}
-                items={[
-                  ["used", t`In use`, archived ? undefined : rows.length],
-                  ["archived", t`Archived`, archived ? rows.length : undefined],
-                ]}
-                onChange={(v) => set({ archived: v === "archived" ? "true" : "" })}
-              />
-            )
+      ) : !designs.isPending && rows.length === 0 && !query && tab === "used" ? (
+        <EmptyPage
+          icon={<PaletteIcon />}
+          title={<Trans>No designs yet</Trans>}
+          action={
+            <LinkButton variant="outline" to={gallery}>
+              <Trans>Browse the gallery</Trans>
+            </LinkButton>
           }
-          actions={selection.count === 0 && <ScopeChip />}
-        >
-          <div className="p-4">
-            {designs.isPending ? (
+        />
+      ) : (
+        <ListFrame>
+          <ListTabs
+            label={t`Show`}
+            current={tab}
+            tabs={[
+              {
+                key: "used",
+                label: t`In use`,
+                count: tab === "used" && designs.data ? rows.length : undefined,
+                onPick: () => set({ archived: "", for: "" }),
+              },
+              {
+                key: "conversations",
+                label: t`In conversations`,
+                count: tab === "conversations" && designs.data ? rows.length : undefined,
+                onPick: () => set({ archived: "", for: "conversations" }),
+              },
+              {
+                key: "archived",
+                label: t`Archived`,
+                count: tab === "archived" && designs.data ? rows.length : undefined,
+                onPick: () => set({ archived: "true", for: "" }),
+              },
+            ]}
+          />
+          <ListTools>
+            <ListSearch
+              input={input}
+              label={t`Search designs`}
+              value={q}
+              onChange={(next) => set({ q: next })}
+              onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
+            />
+            <ScopeChip />
+          </ListTools>
+          {selection.count > 0 && <ArchiveDesigns designs={rows} selection={selection} />}
+          {designs.isPending ? (
+            <div className="p-4">
               <DesignGridSkeleton />
-            ) : (
+            </div>
+          ) : rows.length > 0 ? (
+            <div className="p-4">
               <DesignGrid
                 rows={rows}
                 cursorId={cursorId}
                 selection={archived ? undefined : selection}
                 search={search}
               />
-            )}
-          </div>
-        </Box>
-      ) : (
-        <EmptyPage
-          icon={<PaletteIcon />}
-          title={query || archived ? <Trans>No designs match.</Trans> : <Trans>No designs yet</Trans>}
-          action={
-            !query &&
-            !archived && (
-              <LinkButton variant="outline" to={gallery}>
-                <Trans>Browse the gallery</Trans>
-              </LinkButton>
-            )
-          }
-        />
+            </div>
+          ) : (
+            <ListEmpty title={<Trans>No designs match.</Trans>} />
+          )}
+          {designs.hasNextPage && (
+            <ListFoot
+              range=""
+              page={
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={designs.isFetchingNextPage}
+                  onClick={() => void designs.fetchNextPage()}
+                >
+                  <Trans>Show more</Trans>
+                </Button>
+              }
+            />
+          )}
+        </ListFrame>
       )}
-      <MoreButton query={designs} />
-      <p className="text-center text-sm text-muted-foreground">
-        <Trans>
-          Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them
-          still send.
-        </Trans>
-      </p>
     </Page>
   )
 }
@@ -158,7 +171,7 @@ export function DesignsPage() {
   if (new URLSearchParams(search).has("template")) return <Navigate to={`/broadcasts/designs/new${search}`} replace />
   if (canManage) return <DesignList />
   return (
-    <Page title={t`Campaigns`} tabs={<CampaignNav />}>
+    <Page title={t`Designs`}>
       <EmptyPage
         icon={<PaletteIcon />}
         title={<Trans>E-mail designs</Trans>}

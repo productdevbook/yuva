@@ -47,10 +47,6 @@ msgstr "Egy dizájn legfeljebb 200 blokkot tartalmazhat."
 msgid "A design can hold one message block."
 msgstr "Egy sablonban egy üzenetblokk lehet."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "A dizájn határozza meg, hogyan néznek ki a tömeges levelek, az eseményre induló e-mailek és a beszélgetésekben küldött válaszok. Az ütemezett tömeges levél azzal a verzióval megy ki, amellyel ütemezték; a dizájn későbbi módosítása nem változtat rajta."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "A tartalék érték nélküli mező rést hagyhat, például „Szia ,”."
@@ -221,6 +217,10 @@ msgstr "Alul"
 msgid "Brand"
 msgstr "Márka"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Morzsamenü"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Galéria böngészése"
@@ -249,10 +249,6 @@ msgstr "Gomb szövege"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Gombok"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Kampányok"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Dizájnbeállítások"
 msgid "Designer"
 msgstr "Tervező"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Telefonokon rejtett"
 msgid "Hidden on wide screens"
 msgstr "Széles képernyőkön rejtett"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Így néznek ki a tömeges levelek és a válaszok az e-mailben. A tulajdonosok és az adminisztrátorok szerkesztik őket."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Humanista"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "A képek legfeljebb 10 MB-osak lehetnek."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "A beszélgetésekben"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Eredeti ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "A dizájnokat a tulajdonosok és adminok hozzák létre. Az archivált dizájnok kikerülnek a listából, de megtartják a verzióikat; az őket használó piszkozatok továbbra is elküldhetők."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "A tulajdonosok és adminok hoznak létre e-mail-dizájnokat és küldenek tömeges leveleket."
 
@@ -1231,6 +1229,10 @@ msgstr "Megjelenítés mint"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Sötét színek megjelenítése"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Továbbiak megjelenítése"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

@@ -47,10 +47,6 @@ msgstr "ડિઝાઇનમાં વધુમાં વધુ 200 બ્લ�
 msgid "A design can hold one message block."
 msgstr "એક ડિઝાઇનમાં એક સંદેશ બ્લૉક હોઈ શકે."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "ડિઝાઇન એટલે બ્રૉડકાસ્ટ, ટ્રિગર થયેલા ઇમેઇલ અને વાતચીતોમાંના જવાબો કેવા દેખાય તે. શેડ્યૂલ કરેલો બ્રૉડકાસ્ટ જે સંસ્કરણ સાથે શેડ્યૂલ થયો તેની સાથે જાય છે; પછીથી ડિઝાઇન બદલવાથી તે બદલાતો નથી."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "ફૉલબૅક વિનાનું ફીલ્ડ “નમસ્તે ,” જેવી ખાલી જગ્યા છોડી શકે."
@@ -221,6 +217,10 @@ msgstr "નીચે"
 msgid "Brand"
 msgstr "બ્રાન્ડ"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "બ્રેડક્રમ્બ"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "ગૅલરી જુઓ"
@@ -249,10 +249,6 @@ msgstr "બટન ટેક્સ્ટ"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "બટન"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "ઝુંબેશો"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "ડિઝાઇન સેટિંગ્સ"
 msgid "Designer"
 msgstr "ડિઝાઇનર"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "ફોન પર છુપાવેલું"
 msgid "Hidden on wide screens"
 msgstr "પહોળી સ્ક્રીન પર છુપાવેલું"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "ઈ-મેઇલમાં બ્રૉડકાસ્ટ અને જવાબો કેવા દેખાય છે. માલિકો અને એડમિન તેમને સંપાદિત કરે છે."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "હ્યુમેનિસ્ટ"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "ઇમેજ વધુમાં વધુ 10 MB હોઈ શકે."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "વાતચીતોમાં"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "મૂળ ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "ડિઝાઇન માલિકો અને એડમિન બનાવે છે. આર્કાઇવ કરેલી ડિઝાઇન યાદીમાંથી જાય છે અને તેમના સંસ્કરણ રાખે છે; તેમને વાપરતા ડ્રાફ્ટ હજી મોકલાય છે."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "માલિકો અને ઍડમિન ઇમેઇલ ડિઝાઇન બનાવે છે અને બ્રૉડકાસ્ટ મોકલે છે."
 
@@ -1231,6 +1229,10 @@ msgstr "આ તરીકે બતાવો"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "ઘેરા રંગ બતાવો"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "વધુ બતાવો"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

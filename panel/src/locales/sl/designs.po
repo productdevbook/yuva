@@ -47,10 +47,6 @@ msgstr "Oblika ima lahko največ 200 blokov."
 msgid "A design can hold one message block."
 msgstr "Zasnova lahko vsebuje en blok sporočila."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "Zasnova določa, kako izgledajo množična sporočila, sproščena e-sporočila in odgovori v pogovorih. Načrtovano množično sporočilo gre z različico, s katero je bilo načrtovano; poznejša sprememba zasnove je ne spremeni."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Polje brez nadomestne vrednosti lahko pusti vrzel, na primer »Pozdravljeni ,«."
@@ -221,6 +217,10 @@ msgstr "Spodaj"
 msgid "Brand"
 msgstr "Znamka"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Drobtinice"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Prebrskaj galerijo"
@@ -249,10 +249,6 @@ msgstr "Besedilo gumba"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Gumbi"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Kampanje"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Nastavitve oblike"
 msgid "Designer"
 msgstr "Oblikovalnik"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Skrito na telefonih"
 msgid "Hidden on wide screens"
 msgstr "Skrito na širokih zaslonih"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Kako so množična sporočila in odgovori videti v e-pošti. Urejajo jih lastniki in skrbniki."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Humanistična"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "Slike so lahko velike največ 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "V pogovorih"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Izvirnik ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "Zasnove ustvarjajo lastniki in skrbniki. Arhivirane zasnove izginejo s seznama in obdržijo svoje različice; osnutki, ki jih uporabljajo, se še vedno pošljejo."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Lastniki in skrbniki ustvarjajo oblike e-pošte in pošiljajo množična sporočila."
 
@@ -1231,6 +1229,10 @@ msgstr "Pokaži kot"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Pokaži temne barve"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Pokaži več"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

@@ -47,10 +47,6 @@ msgstr "В дизайне может быть не более 200 блоков."
 msgid "A design can hold one message block."
 msgstr "В дизайне может быть один блок сообщения."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "Оформление определяет, как выглядят рассылки, автоматические письма и ответы в разговорах. Запланированная рассылка уходит с той версией, с которой была запланирована; позднейшее изменение оформления её не меняет."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Поле без запасного значения может оставить пробел, например «Здравствуйте, ,»."
@@ -221,6 +217,10 @@ msgstr "Снизу"
 msgid "Brand"
 msgstr "Бренд"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Навигационная цепочка"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Открыть галерею"
@@ -249,10 +249,6 @@ msgstr "Текст кнопки"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Кнопки"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Кампании"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Настройки дизайна"
 msgid "Designer"
 msgstr "Конструктор"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Скрыто на телефонах"
 msgid "Hidden on wide screens"
 msgstr "Скрыто на широких экранах"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Как рассылки и ответы выглядят в письме. Их редактируют владельцы и администраторы."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Гуманистический"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "Изображения могут быть не больше 10 МБ."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "В разговорах"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Оригинал ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "Оформления создают владельцы и администраторы. Архивные оформления уходят из списка и сохраняют свои версии; черновики, которые их используют, всё равно отправляются."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Дизайны писем создают и рассылки отправляют владельцы и администраторы."
 
@@ -1231,6 +1229,10 @@ msgstr "Показывать как"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Показать тёмные цвета"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Показать ещё"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

@@ -47,10 +47,6 @@ msgstr "Ένα σχέδιο μπορεί να έχει το πολύ 200 μπλ�
 msgid "A design can hold one message block."
 msgstr "Ένα σχέδιο μπορεί να έχει ένα μπλοκ μηνύματος."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "Ένα σχέδιο καθορίζει πώς φαίνονται οι μαζικές αποστολές, τα e-mail που ενεργοποιούνται και οι απαντήσεις στις συνομιλίες. Μια προγραμματισμένη μαζική αποστολή φεύγει με την έκδοση με την οποία προγραμματίστηκε· μια μεταγενέστερη αλλαγή του σχεδίου δεν την αλλάζει."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Ένα πεδίο χωρίς εφεδρική τιμή μπορεί να αφήσει κενό, όπως «Γεια σας ,»."
@@ -221,6 +217,10 @@ msgstr "Κάτω"
 msgid "Brand"
 msgstr "Επωνυμία"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Διαδρομή πλοήγησης"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Περιήγηση στη συλλογή"
@@ -249,10 +249,6 @@ msgstr "Κείμενο κουμπιού"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Κουμπιά"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Καμπάνιες"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Ρυθμίσεις σχεδίου"
 msgid "Designer"
 msgstr "Σχεδιαστής"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Κρυμμένο σε κινητά"
 msgid "Hidden on wide screens"
 msgstr "Κρυμμένο σε φαρδιές οθόνες"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Πώς φαίνονται οι μαζικές αποστολές και οι απαντήσεις στο e-mail. Τις επεξεργάζονται οι κάτοχοι και οι διαχειριστές."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Ανθρωπιστική"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "Οι εικόνες μπορούν να είναι το πολύ 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "Στις συνομιλίες"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Πρωτότυπο ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "Τα σχέδια τα δημιουργούν οι ιδιοκτήτες και οι διαχειριστές. Τα αρχειοθετημένα σχέδια φεύγουν από τη λίστα και κρατούν τις εκδόσεις τους· τα πρόχειρα που τα χρησιμοποιούν εξακολουθούν να αποστέλλονται."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Οι ιδιοκτήτες και οι διαχειριστές φτιάχνουν σχέδια e-mail και στέλνουν μαζικές αποστολές."
 
@@ -1231,6 +1229,10 @@ msgstr "Εμφάνιση ως"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Εμφάνιση σκούρων χρωμάτων"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Εμφάνιση περισσότερων"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

@@ -47,10 +47,6 @@ msgstr "1 つのデザインに含められるブロックは最大 200 個で�
 msgid "A design can hold one message block."
 msgstr "1つのデザインに置けるメッセージブロックは1つです。"
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "デザインは、一斉配信、トリガーメール、会話内の返信の見た目を決めるものです。予約済みの一斉配信は予約時のバージョンで送信され、後でデザインを変更しても影響しません。"
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "代替値のない項目は、「こんにちは 様」のように空白になることがあります。"
@@ -221,6 +217,10 @@ msgstr "下"
 msgid "Brand"
 msgstr "ブランド"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "パンくずリスト"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "ギャラリーを見る"
@@ -249,10 +249,6 @@ msgstr "ボタンのテキスト"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "ボタン"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "キャンペーン"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "デザインの設定"
 msgid "Designer"
 msgstr "デザイナー"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "スマートフォンで非表示"
 msgid "Hidden on wide screens"
 msgstr "ワイド画面で非表示"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "一斉配信と返信がメールでどう見えるか。オーナーと管理者が編集します。"
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "ヒューマニスト"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "画像は最大 10 MB です。"
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "会話内"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "原文（{language}）"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "デザインを作成できるのはオーナーと管理者です。アーカイブしたデザインは一覧から消えますがバージョンは残り、それを使う下書きも引き続き送信されます。"
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "オーナーと管理者がメールデザインを作成し、一斉配信を送信します。"
 
@@ -1231,6 +1229,10 @@ msgstr "表示形式"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "暗い色を表示"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "さらに表示"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

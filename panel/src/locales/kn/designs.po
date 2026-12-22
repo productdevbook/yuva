@@ -47,10 +47,6 @@ msgstr "ಒಂದು ವಿನ್ಯಾಸ ಗರಿಷ್ಠ 200 ಬ್ಲಾ�
 msgid "A design can hold one message block."
 msgstr "ಒಂದು ವಿನ್ಯಾಸದಲ್ಲಿ ಒಂದು ಸಂದೇಶ ಬ್ಲಾಕ್ ಇರಬಹುದು."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "ವಿನ್ಯಾಸ ಎಂದರೆ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು, ಪ್ರಚೋದಿತ ಇ-ಮೇಲ್‌ಗಳು ಮತ್ತು ಸಂಭಾಷಣೆಗಳಲ್ಲಿನ ಉತ್ತರಗಳು ಹೇಗೆ ಕಾಣುತ್ತವೆ ಎಂಬುದು. ನಿಗದಿತ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ಅದನ್ನು ನಿಗದಿಪಡಿಸಿದ ಆವೃತ್ತಿಯೊಂದಿಗೆ ಹೋಗುತ್ತದೆ; ನಂತರ ವಿನ್ಯಾಸ ಬದಲಾಯಿಸಿದರೆ ಅದು ಬದಲಾಗುವುದಿಲ್ಲ."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "ಫಾಲ್‌ಬ್ಯಾಕ್ ಇಲ್ಲದ ಫೀಲ್ಡ್ “ನಮಸ್ಕಾರ ,” ನಂತೆ ಖಾಲಿ ಜಾಗ ಬಿಡಬಹುದು."
@@ -221,6 +217,10 @@ msgstr "ಕೆಳಗೆ"
 msgid "Brand"
 msgstr "ಬ್ರ್ಯಾಂಡ್"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "ಬ್ರೆಡ್‌ಕ್ರಂಬ್"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "ಗ್ಯಾಲರಿ ನೋಡಿ"
@@ -249,10 +249,6 @@ msgstr "ಬಟನ್ ಪಠ್ಯ"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "ಬಟನ್‌ಗಳು"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "ಅಭಿಯಾನಗಳು"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "ವಿನ್ಯಾಸ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 msgid "Designer"
 msgstr "ವಿನ್ಯಾಸಕ"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "ಫೋನ್‌ಗಳಲ್ಲಿ ಮರೆಮಾಡಲಾಗಿದೆ"
 msgid "Hidden on wide screens"
 msgstr "ವಿಶಾಲ ಪರದೆಗಳಲ್ಲಿ ಮರೆಮಾಡಲಾಗಿದೆ"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "ಇ-ಮೇಲ್‌ನಲ್ಲಿ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ಗಳು ಮತ್ತು ಉತ್ತರಗಳು ಹೇಗೆ ಕಾಣುತ್ತವೆ. ಮಾಲೀಕರು ಮತ್ತು ನಿರ್ವಾಹಕರು ಅವುಗಳನ್ನು ಸಂಪಾದಿಸುತ್ತಾರೆ."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "ಹ್ಯೂಮನಿಸ್ಟ್"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "ಚಿತ್ರಗಳು ಗರಿಷ್ಠ 10 MB ಇರಬಹುದು."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "ಸಂಭಾಷಣೆಗಳಲ್ಲಿ"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "ಮೂಲ ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "ವಿನ್ಯಾಸಗಳನ್ನು ಮಾಲೀಕರು ಮತ್ತು ನಿರ್ವಾಹಕರು ರಚಿಸುತ್ತಾರೆ. ಆರ್ಕೈವ್ ಮಾಡಿದ ವಿನ್ಯಾಸಗಳು ಪಟ್ಟಿಯಿಂದ ಹೊರಹೋಗಿ ತಮ್ಮ ಆವೃತ್ತಿಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ; ಅವುಗಳನ್ನು ಬಳಸುವ ಡ್ರಾಫ್ಟ್‌ಗಳು ಇನ್ನೂ ಕಳುಹಿಸುತ್ತವೆ."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "ಮಾಲೀಕರು ಮತ್ತು ನಿರ್ವಾಹಕರು ಇಮೇಲ್ ವಿನ್ಯಾಸಗಳನ್ನು ಮಾಡುತ್ತಾರೆ ಮತ್ತು ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ಗಳನ್ನು ಕಳುಹಿಸುತ್ತಾರೆ."
 
@@ -1231,6 +1229,10 @@ msgstr "ಹೀಗೆ ತೋರಿಸಿ"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "ಗಾಢ ಬಣ್ಣಗಳನ್ನು ತೋರಿಸಿ"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "ಇನ್ನಷ್ಟು ತೋರಿಸಿ"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

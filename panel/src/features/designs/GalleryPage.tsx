@@ -3,10 +3,9 @@ import "@/features/designs/i18n"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { FilePlusIcon, TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
-import { Navigate, useRouter } from "@hamur/adapter-react"
+import { Navigate } from "@hamur/adapter-react"
 
 import { scoped } from "@/app/places"
-import { BackButton } from "@/components/BackButton"
 import { Choices } from "@/components/Choices"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
@@ -123,7 +122,6 @@ function Selected({
 export function GalleryPage() {
   const { t, i18n } = useLingui()
   const { canManage } = useSession()
-  const { navigate } = useRouter()
   const { params, set } = useAddress()
   const product = useProduct().id
   const category = useCategory()
@@ -146,11 +144,8 @@ export function GalleryPage() {
     <Page
       title={t`New design`}
       heading={<Trans>Template gallery</Trans>}
-      back={
-        <BackButton onClick={() => void navigate(scoped("/broadcasts/designs", product))}>
-          <Trans>Designs</Trans>
-        </BackButton>
-      }
+      crumbs={{ trail: [{ label: t`Designs`, to: scoped("/broadcasts/designs", product) }], name: t`New design` }}
+      note={t`Pick a template; it is copied as a design and you can change everything in it.`}
       actions={
         <Button variant="outline" onClick={() => open(null)}>
           <Trans>Start from an empty page</Trans>
@@ -158,9 +153,6 @@ export function GalleryPage() {
       }
       aside={wide && <Selected template={picked} locale={locale} onClose={() => set({ template: "" })} />}
     >
-      <p className="-mt-2 text-sm text-muted-foreground">
-        <Trans>Pick a template; it is copied as a design and you can change everything in it.</Trans>
-      </p>
       <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
         <LineTabs
           className="min-w-0 flex-1"

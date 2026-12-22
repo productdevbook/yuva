@@ -47,10 +47,6 @@ msgstr "ดีไซน์หนึ่งมีบล็อกได้สูง
 msgid "A design can hold one message block."
 msgstr "หนึ่งดีไซน์มีบล็อกข้อความได้หนึ่งบล็อก"
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "ดีไซน์คือรูปลักษณ์ของบรอดคาสต์ อีเมลที่ถูกทริกเกอร์ และการตอบกลับในการสนทนา บรอดคาสต์ที่ตั้งเวลาไว้จะใช้เวอร์ชันที่ตั้งเวลา การเปลี่ยนดีไซน์ภายหลังไม่กระทบรายการนั้น"
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "ฟิลด์ที่ไม่มีค่าสำรองอาจทิ้งช่องว่าง เช่น “สวัสดี ,”"
@@ -221,6 +217,10 @@ msgstr "ล่าง"
 msgid "Brand"
 msgstr "แบรนด์"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "เส้นทางนำทาง"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "ดูแกลเลอรี"
@@ -249,10 +249,6 @@ msgstr "ข้อความปุ่ม"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "ปุ่ม"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "แคมเปญ"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "การตั้งค่าดีไซน์"
 msgid "Designer"
 msgstr "เครื่องมือออกแบบ"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "ซ่อนบนโทรศัพท์"
 msgid "Hidden on wide screens"
 msgstr "ซ่อนบนหน้าจอกว้าง"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "หน้าตาของบรอดคาสต์และการตอบกลับในอีเมล เจ้าของและผู้ดูแลเป็นผู้แก้ไข"
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "ฮิวแมนิสต์"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "รูปภาพใหญ่ได้สูงสุด 10 MB"
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "ในการสนทนา"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "ต้นฉบับ ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "เจ้าของและผู้ดูแลเป็นผู้สร้างดีไซน์ ดีไซน์ที่เก็บถาวรจะออกจากรายการแต่คงเวอร์ชันไว้ ฉบับร่างที่ใช้ดีไซน์เหล่านั้นยังส่งได้"
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "เจ้าของและผู้ดูแลสร้างดีไซน์อีเมลและส่งบรอดคาสต์"
 
@@ -1231,6 +1229,10 @@ msgstr "แสดงเป็น"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "แสดงสีเข้ม"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "แสดงเพิ่มเติม"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

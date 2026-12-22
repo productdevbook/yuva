@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import {
+  ChevronRightIcon,
   CircleCheckIcon,
   MonitorIcon,
   MoonIcon,
@@ -10,7 +11,7 @@ import {
   TriangleAlertIcon,
   Undo2Icon,
 } from "lucide-react"
-import { useRouter } from "@hamur/adapter-react"
+import { Link, useRouter } from "@hamur/adapter-react"
 
 import { Choices } from "@/components/Choices"
 import { IconButton } from "@/components/IconButton"
@@ -97,6 +98,15 @@ export function DesignerHeader({
   const count = issues.length
   return (
     <header className="flex shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2">
+      <nav aria-label={t`Breadcrumb`} className="flex items-center gap-1 text-[13px] text-ink-quiet max-sm:hidden">
+        <Link
+          to={`/broadcasts/designs${search}`}
+          className="rounded outline-none hover:text-ink hover:underline focus-visible:underline"
+        >
+          <Trans>Designs</Trans>
+        </Link>
+        <ChevronRightIcon aria-hidden className="size-3.5 rtl:rotate-180" />
+      </nav>
       <Input
         aria-label={t`Design name`}
         className="w-40 flex-1 max-sm:basis-full md:max-w-72"

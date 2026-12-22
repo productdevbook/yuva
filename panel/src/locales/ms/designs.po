@@ -47,10 +47,6 @@ msgstr "Satu reka bentuk boleh mengandungi paling banyak 200 blok."
 msgid "A design can hold one message block."
 msgstr "Satu reka bentuk boleh ada satu blok mesej."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "Reka bentuk ialah rupa siaran, e-mel tercetus dan balasan dalam perbualan. Siaran berjadual dihantar dengan versi semasa ia dijadualkan; mengubah reka bentuk kemudian tidak mengubahnya."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Medan tanpa nilai ganti boleh meninggalkan ruang kosong, seperti “Hai ,”."
@@ -221,6 +217,10 @@ msgstr "Bawah"
 msgid "Brand"
 msgstr "Jenama"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Jejak navigasi"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Layari galeri"
@@ -249,10 +249,6 @@ msgstr "Teks butang"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Butang"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Kempen"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Tetapan reka bentuk"
 msgid "Designer"
 msgstr "Pereka"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Disembunyikan pada telefon"
 msgid "Hidden on wide screens"
 msgstr "Disembunyikan pada skrin lebar"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Rupa siaran dan balasan dalam e-mel. Pemilik dan pentadbir yang menyuntingnya."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Humanis"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "Imej boleh sebesar paling banyak 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "Dalam perbualan"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Asal ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "Pemilik dan pentadbir membuat reka bentuk. Reka bentuk yang diarkibkan meninggalkan senarai dan mengekalkan versinya; draf yang menggunakannya masih dihantar."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Pemilik dan pentadbir membuat reka bentuk e-mel dan menghantar siaran."
 
@@ -1231,6 +1229,10 @@ msgstr "Tunjuk sebagai"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Tunjuk warna gelap"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Tunjuk lagi"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

@@ -47,10 +47,6 @@ msgstr "Návrh může mít nejvýše 200 bloků."
 msgid "A design can hold one message block."
 msgstr "Návrh může mít jen jeden blok zprávy."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "Design určuje, jak vypadají hromadné zprávy, spouštěné e-maily a odpovědi v konverzacích. Naplánovaná hromadná zpráva odejde ve verzi, se kterou byla naplánována; pozdější změna designu ji nezmění."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Pole bez záložní hodnoty může zanechat mezeru, jako „Dobrý den ,“."
@@ -221,6 +217,10 @@ msgstr "Dole"
 msgid "Brand"
 msgstr "Značka"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Drobečková navigace"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Procházet galerii"
@@ -249,10 +249,6 @@ msgstr "Text tlačítka"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Tlačítka"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Kampaně"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Nastavení návrhu"
 msgid "Designer"
 msgstr "Návrhář"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Skryto na telefonech"
 msgid "Hidden on wide screens"
 msgstr "Skryto na širokých obrazovkách"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Jak hromadné zprávy a odpovědi vypadají v e-mailu. Upravují je vlastníci a správci."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Humanistické"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "Obrázky mohou mít nejvýše 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "V konverzacích"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Originál ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "Designy vytvářejí vlastníci a správci. Archivované designy zmizí ze seznamu a zachovají své verze; koncepty, které je používají, se stále odesílají."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Vlastníci a správci vytvářejí e-mailové návrhy a odesílají hromadné zprávy."
 
@@ -1231,6 +1229,10 @@ msgstr "Zobrazit jako"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Zobrazit tmavé barvy"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Zobrazit více"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

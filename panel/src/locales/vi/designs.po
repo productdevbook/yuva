@@ -47,10 +47,6 @@ msgstr "Một thiết kế có tối đa 200 khối."
 msgid "A design can hold one message block."
 msgstr "Một thiết kế chỉ có một khối tin nhắn."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "Thiết kế là cách thư hàng loạt, e-mail kích hoạt và câu trả lời trong cuộc trò chuyện trông như thế nào. Thư hàng loạt đã lên lịch đi kèm phiên bản lúc lên lịch; đổi thiết kế sau đó không làm nó thay đổi."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Một trường không có giá trị dự phòng có thể để lại khoảng trống, như “Chào ,”."
@@ -221,6 +217,10 @@ msgstr "Dưới"
 msgid "Brand"
 msgstr "Thương hiệu"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Đường dẫn điều hướng"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Xem thư viện"
@@ -249,10 +249,6 @@ msgstr "Chữ trên nút"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Nút"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Chiến dịch"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Cài đặt thiết kế"
 msgid "Designer"
 msgstr "Trình thiết kế"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Ẩn trên điện thoại"
 msgid "Hidden on wide screens"
 msgstr "Ẩn trên màn hình rộng"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Giao diện của thư hàng loạt và thư trả lời trong e-mail. Chủ sở hữu và quản trị viên chỉnh sửa chúng."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Nhân văn"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "Hình ảnh tối đa 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "Trong cuộc trò chuyện"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Bản gốc ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "Chủ sở hữu và quản trị viên tạo thiết kế. Thiết kế đã lưu trữ rời khỏi danh sách và giữ các phiên bản; các bản nháp dùng chúng vẫn được gửi."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Chủ sở hữu và quản trị viên tạo thiết kế email và gửi thư hàng loạt."
 
@@ -1231,6 +1229,10 @@ msgstr "Hiện dưới dạng"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Hiện màu tối"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Hiện thêm"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

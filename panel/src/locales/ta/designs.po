@@ -47,10 +47,6 @@ msgstr "ஒரு வடிவமைப்பில் அதிகபட்ச�
 msgid "A design can hold one message block."
 msgstr "ஒரு வடிவமைப்பில் ஒரு செய்தித் தொகுதி இருக்கலாம்."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "வடிவமைப்பு என்பது ஒளிபரப்புகள், தூண்டப்பட்ட மின்னஞ்சல்கள் மற்றும் உரையாடல்களில் உள்ள பதில்கள் எப்படித் தெரிகின்றன என்பது. திட்டமிட்ட ஒளிபரப்பு திட்டமிடப்பட்ட பதிப்புடன் செல்லும்; பின்னர் வடிவமைப்பை மாற்றினால் அது மாறாது."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "மாற்று மதிப்பு இல்லாத புலம் “வணக்கம் ,” போல இடைவெளி விடலாம்."
@@ -221,6 +217,10 @@ msgstr "கீழ்"
 msgid "Brand"
 msgstr "பிராண்டு"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "வழிப்பாதை"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "தொகுப்பைப் பார்"
@@ -249,10 +249,6 @@ msgstr "பொத்தான் உரை"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "பொத்தான்கள்"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "பிரசாரங்கள்"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "வடிவமைப்பு அமைப்புகள்"
 msgid "Designer"
 msgstr "வடிவமைப்பாளர்"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "தொலைபேசிகளில் மறைக்கப்பட�
 msgid "Hidden on wide screens"
 msgstr "அகலத் திரைகளில் மறைக்கப்பட்டது"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "மின்னஞ்சலில் ஒளிபரப்புகளும் பதில்களும் எப்படித் தெரிகின்றன. உரிமையாளர்களும் நிர்வாகிகளும் அவற்றைத் திருத்துகின்றனர்."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "மனிதநேயம்"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "படங்கள் அதிகபட்சம் 10 MB இருக்கலாம்."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "உரையாடல்களில்"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "மூலம் ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "உரிமையாளர்களும் நிர்வாகிகளும் வடிவமைப்புகளை உருவாக்குகிறார்கள். காப்பகப்படுத்தப்பட்ட வடிவமைப்புகள் பட்டியலை விட்டு நீங்கி பதிப்புகளை வைத்திருக்கும்; அவற்றைப் பயன்படுத்தும் வரைவுகள் தொடர்ந்து அனுப்பப்படும்."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "உரிமையாளர்களும் நிர்வாகிகளும் மின்னஞ்சல் வடிவமைப்புகளை உருவாக்கி ஒளிபரப்புகளை அனுப்புவர்."
 
@@ -1231,6 +1229,10 @@ msgstr "இவ்வாறு காட்டு"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "இருண்ட வண்ணங்களைக் காட்டு"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "மேலும் காட்டு"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

@@ -47,10 +47,6 @@ msgstr "Un design poate avea cel mult 200 de blocuri."
 msgid "A design can hold one message block."
 msgstr "Un design poate avea un singur bloc de mesaj."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "Un design este felul în care arată mesajele în masă, e-mailurile declanșate și răspunsurile din conversații. Un mesaj în masă programat pleacă cu versiunea cu care a fost programat; schimbarea designului mai târziu nu îl modifică."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Un câmp fără valoare de rezervă poate lăsa un gol, ca în „Salut ,”."
@@ -221,6 +217,10 @@ msgstr "Jos"
 msgid "Brand"
 msgstr "Brand"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Traseu de navigare"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Răsfoiește galeria"
@@ -249,10 +249,6 @@ msgstr "Textul butonului"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Butoane"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Campanii"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Setările designului"
 msgid "Designer"
 msgstr "Designer"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Ascuns pe telefoane"
 msgid "Hidden on wide screens"
 msgstr "Ascuns pe ecrane late"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Cum arată mesajele în masă și răspunsurile în e-mail. Proprietarii și administratorii le editează."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Umanist"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "Imaginile pot avea cel mult 10 MB."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "În conversații"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Original ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "Proprietarii și administratorii creează designuri. Designurile arhivate ies din listă și își păstrează versiunile; ciornele care le folosesc se trimit în continuare."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Proprietarii și administratorii creează designuri de e-mail și trimit mesaje în masă."
 
@@ -1231,6 +1229,10 @@ msgstr "Arată ca"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Arată culorile închise"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Arată mai mult"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

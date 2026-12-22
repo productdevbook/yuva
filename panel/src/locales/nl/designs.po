@@ -47,10 +47,6 @@ msgstr "Een ontwerp kan maximaal 200 blokken bevatten."
 msgid "A design can hold one message block."
 msgstr "Een ontwerp kan één berichtblok bevatten."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "Een ontwerp bepaalt hoe mailings, getriggerde e-mails en antwoorden in gesprekken eruitzien. Een geplande mailing gaat uit met de versie waarmee hij is gepland; het ontwerp later wijzigen verandert hem niet."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "Een veld zonder terugvalwaarde kan een gat laten, zoals “Hallo ,”."
@@ -221,6 +217,10 @@ msgstr "Onder"
 msgid "Brand"
 msgstr "Merk"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "Kruimelpad"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "Galerie bekijken"
@@ -249,10 +249,6 @@ msgstr "Knoptekst"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "Knoppen"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "Campagnes"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "Ontwerpinstellingen"
 msgid "Designer"
 msgstr "Ontwerper"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "Verborgen op telefoons"
 msgid "Hidden on wide screens"
 msgstr "Verborgen op brede schermen"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "Hoe mailings en antwoorden eruitzien in de e-mail. Eigenaren en beheerders bewerken ze."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "Humanistisch"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "Afbeeldingen mogen maximaal 10 MB zijn."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "In gesprekken"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "Origineel ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "Eigenaren en beheerders maken ontwerpen. Gearchiveerde ontwerpen verdwijnen uit de lijst en behouden hun versies; concepten die ze gebruiken, worden nog steeds verzonden."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "Eigenaren en beheerders maken e-mailontwerpen en verzenden mailings."
 
@@ -1231,6 +1229,10 @@ msgstr "Tonen als"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "Donkere kleuren tonen"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "Meer tonen"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

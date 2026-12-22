@@ -47,10 +47,6 @@ msgstr "يمكن أن يحتوي التصميم على 200 كتلة كحد أق�
 msgid "A design can hold one message block."
 msgstr "يمكن أن يحتوي التصميم على كتلة رسالة واحدة."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "التصميم هو شكل الرسائل الجماعية والبريد المُشغَّل والردود في المحادثات. تُرسل الرسالة الجماعية المجدولة بالإصدار الذي جُدولت به؛ ولا يغيّرها تغيير التصميم لاحقًا."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "الحقل بلا قيمة بديلة قد يترك فراغًا، مثل «مرحبًا ،»."
@@ -221,6 +217,10 @@ msgstr "أسفل"
 msgid "Brand"
 msgstr "العلامة التجارية"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "مسار التنقل"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "تصفّح المعرض"
@@ -249,10 +249,6 @@ msgstr "نص الزر"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "الأزرار"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "الحملات"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "إعدادات التصميم"
 msgid "Designer"
 msgstr "المصمّم"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "مخفي على الهواتف"
 msgid "Hidden on wide screens"
 msgstr "مخفي على الشاشات العريضة"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "شكل الرسائل الجماعية والردود في البريد الإلكتروني. يعدّلها المالكون والمسؤولون."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "إنساني"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "يمكن أن يصل حجم الصور إلى 10 ميجابايت كحد أقصى."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "في المحادثات"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "الأصل ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "ينشئ المالكون والمشرفون التصاميم. تغادر التصاميم المؤرشفة القائمة وتحتفظ بإصداراتها؛ وتُرسل المسودات التي تستخدمها كما هي."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "ينشئ المالكون والمسؤولون تصاميم البريد الإلكتروني ويرسلون الرسائل الجماعية."
 
@@ -1231,6 +1229,10 @@ msgstr "إظهار كـ"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "إظهار الألوان الداكنة"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "عرض المزيد"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"

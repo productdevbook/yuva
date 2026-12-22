@@ -47,10 +47,6 @@ msgstr "디자인 하나에는 블록을 최대 200개까지 넣을 수 있습�
 msgid "A design can hold one message block."
 msgstr "디자인에는 메시지 블록을 하나만 둘 수 있습니다."
 
-#: src/features/designs/DesignsPage.tsx
-msgid "A design is how broadcasts, triggered e-mails and replies in conversations look. A scheduled broadcast goes with the version it was scheduled with; changing the design later does not change it."
-msgstr "디자인은 일괄 발송, 트리거 이메일, 대화 답장의 모양을 정합니다. 예약된 일괄 발송은 예약 당시의 버전으로 나가며, 나중에 디자인을 바꿔도 달라지지 않습니다."
-
 #: src/features/designs/designer/FallbackField.tsx
 msgid "A field without a fallback can leave a gap, like “Hi ,”."
 msgstr "대체값이 없는 필드는 \"안녕하세요 님\"처럼 빈칸이 생길 수 있습니다."
@@ -221,6 +217,10 @@ msgstr "아래"
 msgid "Brand"
 msgstr "브랜드"
 
+#: src/features/designs/designer/DesignerHeader.tsx
+msgid "Breadcrumb"
+msgstr "탐색 경로"
+
 #: src/features/designs/DesignsPage.tsx
 msgid "Browse the gallery"
 msgstr "갤러리 둘러보기"
@@ -249,10 +249,6 @@ msgstr "버튼 텍스트"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Buttons"
 msgstr "버튼"
-
-#: src/features/designs/DesignsPage.tsx
-msgid "Campaigns"
-msgstr "캠페인"
 
 #: src/features/designs/designer/DeleteImage.tsx
 msgid "Cancel"
@@ -441,6 +437,7 @@ msgstr "디자인 설정"
 msgid "Designer"
 msgstr "디자이너"
 
+#: src/features/designs/designer/DesignerHeader.tsx
 #: src/features/designs/designer/DesignerPage.tsx
 #: src/features/designs/DesignGrid.tsx
 #: src/features/designs/DesignsPage.tsx
@@ -635,6 +632,10 @@ msgstr "휴대폰에서 숨김"
 msgid "Hidden on wide screens"
 msgstr "넓은 화면에서 숨김"
 
+#: src/features/designs/DesignsPage.tsx
+msgid "How broadcasts and replies look in e-mail. Owners and admins edit them."
+msgstr "일괄 발송과 답장이 이메일에서 어떻게 보이는지 정합니다. 소유자와 관리자가 편집합니다."
+
 #: src/features/designs/text.ts
 msgid "Humanist"
 msgstr "휴머니스트"
@@ -660,6 +661,7 @@ msgid "Images can be at most 10 MB."
 msgstr "이미지는 최대 10MB입니다."
 
 #: src/features/designs/DesignGrid.tsx
+#: src/features/designs/DesignsPage.tsx
 msgid "In conversations"
 msgstr "대화에서"
 
@@ -975,10 +977,6 @@ msgid "Original ({language})"
 msgstr "원문 ({language})"
 
 #: src/features/designs/DesignsPage.tsx
-msgid "Owners and admins make designs. Archived designs leave the list and keep their versions; drafts that use them still send."
-msgstr "소유자와 관리자가 디자인을 만듭니다. 보관된 디자인은 목록에서 사라지지만 버전은 유지되며, 이를 사용하는 초안은 계속 발송됩니다."
-
-#: src/features/designs/DesignsPage.tsx
 msgid "Owners and admins make e-mail designs and send broadcasts."
 msgstr "소유자와 관리자가 이메일 디자인을 만들고 일괄 발송을 보냅니다."
 
@@ -1231,6 +1229,10 @@ msgstr "표시 형식"
 #: src/features/designs/designer/MailSettings.tsx
 msgid "Show dark colours"
 msgstr "어두운 색상 보기"
+
+#: src/features/designs/DesignsPage.tsx
+msgid "Show more"
+msgstr "더 보기"
 
 #: src/features/designs/designer/BlockSettings.tsx
 msgid "Show on"
