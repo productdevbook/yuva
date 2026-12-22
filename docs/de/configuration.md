@@ -280,6 +280,21 @@ Die Befehle laufen wie unter [Operator-Befehle](operations.md#operator-befehle):
 | `YUVA_VAPID_PRIVATE_KEY` | nicht gesetzt | Privater VAPID-Schlüssel. |
 | `YUVA_VAPID_SUBJECT` | `mailto:` + Adresse aus `YUVA_SMTP_FROM`, sonst `YUVA_PUBLIC_URL`, wenn `https` | Kontakt für Push-Dienste: `mailto:…` oder `https://…`. |
 
+## Push-Relay
+
+Liest nur `yuva push-relay`; von den Variablen oben gelten dort nur `YUVA_LISTEN_ADDR`,
+`YUVA_CLIENT_IP_HEADER` und `YUVA_TRUSTED_PROXIES`. Siehe
+[Ein Relay betreiben](member-apps.md#ein-relay-betreiben).
+
+| Variable | Standard | Bedeutung |
+|---|---|---|
+| `YUVA_RELAY_SECRET` | erforderlich | Mindestens 32 zufällige Zeichen (`openssl rand -base64 32`). Signiert die Schlüssel, die das Relay an Server ausgibt; eine Änderung macht sie unbekannt. |
+| `YUVA_RELAY_BLOCKED` | nicht gesetzt | Server-IDs, durch Komma getrennt, deren Pushes mit `403 server_blocked` abgelehnt werden. |
+| `YUVA_RELAY_APNS_KEY` | nicht gesetzt | Der Text der APNs-Schlüsseldatei (`.p8`). Setzen Sie alle vier APNs-Variablen oder keine; das Relay braucht APNs, FCM oder beides. |
+| `YUVA_RELAY_APNS_KEY_ID`, `YUVA_RELAY_APNS_TEAM_ID` | nicht gesetzt | Die ID des Schlüssels und Ihre Apple-Team-ID, je 10 Zeichen. |
+| `YUVA_RELAY_APNS_BUNDLE_ID` | nicht gesetzt | Die Bundle-ID der iOS-App. Pushes an eine andere iOS-App werden abgelehnt. |
+| `YUVA_RELAY_FCM_SERVICE_ACCOUNT` | nicht gesetzt | Der Text der JSON-Schlüsseldatei eines Dienstkontos aus dem Firebase-Projekt der Android-App. |
+
 ## Tracing
 
 Tracing ist aus, solange kein Endpunkt gesetzt ist. Yuva bringt keine eigenen Variablen mit, sondern liest die

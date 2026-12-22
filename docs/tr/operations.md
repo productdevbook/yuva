@@ -388,6 +388,7 @@ Bir id ya da gizli anahtar yazdıran komutlar stdout'a yalnızca onu yazar.
 | `ingest-email --to <address> [--from <address>]` | stdin'den gelen ham bir mesajı teslim eder ([E-posta](email.md#herhangi-bir-mta-yuva-ingest-email)). |
 | `master-key rotate\|check [--batch <n>]` | Saklanan gizli bilgileri yeni ana anahtarla yeniden mühürler ya da henüz onda olmayanları bildirir ([Ana anahtarı döndürme](#ana-anahtarı-döndürme)). |
 | `vapid-keys` | Yeni bir Web Push anahtar çifti yazdırır. Veritabanı gerektirmez. |
+| `push-relay` | Üye uygulamaları için bir push aktarıcısı çalıştırır ([Aktarıcı çalıştırma](member-apps.md#aktarıcı-çalıştırma)). Veritabanı gerektirmez. |
 
 Geri kalan her şey (sohbet ve uygulama kanalları, üyeler, webhook'lar, kimlik anahtarları) panelden
 ya da `/v1` üzerinden yönetilir.

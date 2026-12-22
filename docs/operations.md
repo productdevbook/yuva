@@ -384,6 +384,7 @@ Commands that print an id or a secret write only that to stdout.
 | `ingest-email --to <address> [--from <address>]` | Delivers a raw message from stdin ([E-mail](email.md#any-mta-yuva-ingest-email)). |
 | `master-key rotate\|check [--batch <n>]` | Re-seals stored secrets under the new master key, or reports what is not under it yet ([Rotating the master key](#rotating-the-master-key)). |
 | `vapid-keys` | Prints a new Web Push key pair. Needs no database. |
+| `push-relay` | Runs a push relay for member apps ([Run a relay](member-apps.md#run-a-relay)). Needs no database. |
 
 Everything else (chat and app channels, members, webhooks, identity secrets) is managed in the
 panel or through `/v1`.

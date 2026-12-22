@@ -28,9 +28,9 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   intercepted code; the consent screen names the device and warns to continue only for a sign-in
   the person just started.
 - **[New]** Push goes server → relay → APNs or FCM. The server encrypts with a per-device
-  AES-256-GCM key; the relay accepts no visible text from a server.
-- **[Change]** The relay is `yuva push-relay`, a subcommand in the server binary and image, not a
-  separate `push-relay/` tree: it reuses `api/internal/apppush` and needs no new CI image.
+  AES-256-GCM key. **[Exists]** The relay accepts no visible text from a server (#367).
+- **[Exists]** The relay is `yuva push-relay`, a subcommand in the server binary and image, not a
+  separate `push-relay/` tree: it reuses `api/internal/apppush` and needs no new CI image (#367).
 - **[New]** Apps live in `apps/ios` and `apps/android` (AGPL-3.0; store builds are published by the
   copyright holder under the CLA's sublicensing right, noted in `LICENSING.md`). Their `/v1` client
   is written by hand for the operations they use, like the SDKs. Nothing from `apps/` moves to `sdk/`.
@@ -203,8 +203,8 @@ Built with #365.
 
 ### Relay
 
-**[New]** `yuva push-relay`: no database, no payload in storage or logs. Errors are the server's
-problem JSON.
+**[Exists]** `yuva push-relay` (#367): no database, no payload or token in storage or logs. Errors are the
+server's problem JSON.
 
 - `POST /v1/servers` (empty) → 201 `{server_id, key}`; the key is `server_id` signed with
   `YUVA_RELAY_SECRET`. 10 per address a day: `429 rate_limited`.
@@ -219,6 +219,11 @@ problem JSON.
   `YUVA_RELAY_BLOCKED` lists server ids.
 - iOS: alert with localization key `push_fallback`, `mutable-content: 1`, fields `y` (payload) and
   `d` (device id). Android: data message with `y`, `d`, high priority when `urgency` is high.
+- As built: `payload` must be base64, `device_id` a UUID (sent on as it came), `ttl` 0 to 2419200 seconds,
+  `collapse_id` at most 64 printable characters. `app_not_served` is another bundle id on iOS, a token of
+  another Firebase project on Android, or a platform without credentials. APNs' `BadDeviceToken` is `410` only
+  once a push has succeeded in that environment since the start, else `502`: it is also the answer to
+  wrong settings.
 - Config: APNs key, key id, team id, bundle id; FCM service account. The relay sees device tokens,
   server addresses, sizes and times; the guide says so. A self-built app needs its own relay.
 
@@ -296,14 +301,14 @@ webhook: devices and grants are private to the person.
 - **[Exists]** `member_app_grants_test.go`: two devices, grace window, revocation, sessions and passkey removal.
 - `member_devices_test.go`: register errors, preferences and quiet hours, no VAPID keys, redaction,
   lost access, a fake relay that decrypts.
-- `api/internal/pushrelay/relay_test.go`: keys, limits, blocking, fake APNs and FCM, no payload in logs.
+- **[Exists]** `api/internal/pushrelay/relay_test.go`: keys, limits, blocking, fake APNs and FCM, no payload in logs.
 - Apps: unit tests for the OAuth flow, refresh, decryption (one shared fixture) and outbox; CI
   builds both (`apps-ios`, `apps-android` jobs, path-filtered).
 
 ## Docs
 
-`docs/member-apps.md` (en, tr, de): connect, workspaces, push and what the relay sees, lost device,
-turning apps or the relay off, running a relay. `configuration.md`, `headless.md` (en, tr, de),
+`docs/member-apps.md` (en, tr, de): what the relay sees and running a relay (**[Exists]**, #367); connect,
+workspaces, push, lost device, turning apps or the relay off. `configuration.md`, `headless.md` (en, tr, de),
 `architecture.md` (OAuth and MCP, Member notifications, the `workspace_id` exceptions),
 `roadmap.md` (M54), `LICENSING.md`, privacy text for the store listings. Each pull request updates
 what it changes.

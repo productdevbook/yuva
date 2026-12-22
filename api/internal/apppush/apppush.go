@@ -48,15 +48,26 @@ type Notification struct {
 	ConversationID string
 }
 
+// Encrypted is a notification only the app can read: Payload is the sending server's ciphertext and
+// DeviceID says which key opens it.
+type Encrypted struct {
+	Payload    string
+	DeviceID   string
+	CollapseID string
+	High       bool
+	TTL        time.Duration
+}
+
 // Result of one attempt. Gone: the device token is no longer valid and should be removed.
 // BadToken: APNs refused the token, which is also its answer for a token of the other
 // environment, so it means Gone only once the key has worked in this environment. Retry: a
-// transient failure.
+// transient failure. WrongSender: FCM says the token belongs to an app of another Firebase project.
 type Result struct {
-	Gone     bool
-	BadToken bool
-	Retry    bool
-	Err      error
+	Gone        bool
+	BadToken    bool
+	Retry       bool
+	WrongSender bool
+	Err         error
 }
 
 func (r Result) OK() bool { return r.Err == nil }
@@ -132,8 +143,9 @@ type Client struct {
 	TokenURL       string
 	Now            func() time.Time
 
-	mu     sync.Mutex
-	tokens map[string]cachedToken
+	signing sync.Mutex
+	mu      sync.Mutex
+	tokens  map[string]cachedToken
 }
 
 type cachedToken struct {
@@ -220,6 +232,9 @@ func (c *Client) apnsToken(a APNs) (string, string, error) {
 		return "", "", err
 	}
 	key := "apns:" + keyFingerprint(a.KeyID, a.TeamID, string(der))
+	// APNs refuses a provider that shows it several new tokens at once.
+	c.signing.Lock()
+	defer c.signing.Unlock()
 	if t, ok := c.cached(key); ok {
 		return t, key, nil
 	}
@@ -262,10 +277,6 @@ type apnsPayload struct {
 
 // SendAPNs makes one attempt to deliver n to an iOS device token.
 func (c *Client) SendAPNs(ctx context.Context, a APNs, deviceToken string, n Notification) Result {
-	bearer, cacheKey, err := c.apnsToken(a)
-	if err != nil {
-		return Result{Err: err}
-	}
 	var badge *int
 	if n.Badge > 0 {
 		badge = &n.Badge
@@ -274,6 +285,41 @@ func (c *Client) SendAPNs(ctx context.Context, a APNs, deviceToken string, n Not
 		APS:            apnsAPS{Alert: apnsAlert{Title: n.Title, Body: n.Body}, Sound: "default", Badge: badge, ThreadID: n.ConversationID},
 		ConversationID: n.ConversationID,
 	})
+	return c.postAPNs(ctx, a, deviceToken, body, "10", c.now().Add(24*time.Hour), n.ConversationID)
+}
+
+// SendAPNsEncrypted makes one attempt to deliver n to an iOS device token. The app's notification
+// extension replaces the fallback text once it has opened the payload.
+func (c *Client) SendAPNsEncrypted(ctx context.Context, a APNs, deviceToken string, n Encrypted) Result {
+	body, _ := json.Marshal(map[string]any{
+		"aps": map[string]any{
+			"alert":           map[string]string{"loc-key": "push_fallback"},
+			"sound":           "default",
+			"mutable-content": 1,
+		},
+		"y": n.Payload,
+		"d": n.DeviceID,
+	})
+	priority := "5"
+	if n.High {
+		priority = "10"
+	}
+	var expires time.Time
+	if n.TTL > 0 {
+		expires = c.now().Add(n.TTL)
+	}
+	return c.postAPNs(ctx, a, deviceToken, body, priority, expires, n.CollapseID)
+}
+
+func (c *Client) postAPNs(ctx context.Context, a APNs, deviceToken string, body []byte, priority string, expires time.Time, collapseID string) Result {
+	bearer, cacheKey, err := c.apnsToken(a)
+	if err != nil {
+		return Result{Err: err}
+	}
+	expiration := "0"
+	if !expires.IsZero() {
+		expiration = strconv.FormatInt(expires.Unix(), 10)
+	}
 	base := or(c.APNsSandbox, APNsSandbox)
 	if a.Production {
 		base = or(c.APNsProduction, APNsProduction)
@@ -285,10 +331,10 @@ func (c *Client) SendAPNs(ctx context.Context, a APNs, deviceToken string, n Not
 	req.Header.Set("authorization", "bearer "+bearer)
 	req.Header.Set("apns-topic", a.BundleID)
 	req.Header.Set("apns-push-type", "alert")
-	req.Header.Set("apns-priority", "10")
-	req.Header.Set("apns-expiration", strconv.FormatInt(c.now().Add(24*time.Hour).Unix(), 10))
-	if n.ConversationID != "" {
-		req.Header.Set("apns-collapse-id", n.ConversationID)
+	req.Header.Set("apns-priority", priority)
+	req.Header.Set("apns-expiration", expiration)
+	if collapseID != "" {
+		req.Header.Set("apns-collapse-id", collapseID)
 	}
 	req.Header.Set("content-type", "application/json")
 	resp, err := c.HTTP.Do(req)
@@ -392,10 +438,6 @@ type fcmMessage struct {
 
 // SendFCM makes one attempt to deliver n to an FCM registration token of projectID.
 func (c *Client) SendFCM(ctx context.Context, sa *ServiceAccount, projectID, deviceToken string, n Notification) Result {
-	bearer, cacheKey, r := c.fcmToken(ctx, sa)
-	if r.Err != nil {
-		return r
-	}
 	var m fcmMessage
 	m.Message.Token = deviceToken
 	m.Message.Notification = apnsAlert{Title: n.Title, Body: n.Body}
@@ -407,6 +449,42 @@ func (c *Client) SendFCM(ctx context.Context, sa *ServiceAccount, projectID, dev
 		m.Message.Android.Notification.Count = &n.Badge
 	}
 	body, _ := json.Marshal(m)
+	return c.postFCM(ctx, sa, projectID, body)
+}
+
+type fcmDataMessage struct {
+	Message struct {
+		Token   string            `json:"token"`
+		Data    map[string]string `json:"data"`
+		Android struct {
+			CollapseKey string `json:"collapse_key,omitempty"`
+			Priority    string `json:"priority"`
+			TTL         string `json:"ttl"`
+		} `json:"android"`
+	} `json:"message"`
+}
+
+// SendFCMEncrypted makes one attempt to deliver n to an FCM registration token of projectID, as a
+// data message that the app opens and shows itself.
+func (c *Client) SendFCMEncrypted(ctx context.Context, sa *ServiceAccount, projectID, deviceToken string, n Encrypted) Result {
+	var m fcmDataMessage
+	m.Message.Token = deviceToken
+	m.Message.Data = map[string]string{"y": n.Payload, "d": n.DeviceID}
+	m.Message.Android.CollapseKey = n.CollapseID
+	m.Message.Android.Priority = "NORMAL"
+	if n.High {
+		m.Message.Android.Priority = "HIGH"
+	}
+	m.Message.Android.TTL = strconv.FormatInt(int64(n.TTL/time.Second), 10) + "s"
+	body, _ := json.Marshal(m)
+	return c.postFCM(ctx, sa, projectID, body)
+}
+
+func (c *Client) postFCM(ctx context.Context, sa *ServiceAccount, projectID string, body []byte) Result {
+	bearer, cacheKey, r := c.fcmToken(ctx, sa)
+	if r.Err != nil {
+		return r
+	}
 	endpoint := or(c.FCM, FCMBase) + "/v1/projects/" + url.PathEscape(projectID) + "/messages:send"
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(body))
 	if err != nil {
@@ -442,6 +520,8 @@ func (c *Client) SendFCM(ctx context.Context, sa *ServiceAccount, projectID, dev
 	switch {
 	case code == "UNREGISTERED":
 		return Result{Gone: true, Err: err}
+	case code == "SENDER_ID_MISMATCH":
+		return Result{WrongSender: true, Err: err}
 	case resp.StatusCode == http.StatusUnauthorized:
 		c.forget(cacheKey)
 		return Result{Retry: true, Err: err}
