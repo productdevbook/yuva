@@ -626,6 +626,25 @@ func (q *Queries) ClearAiHeld(ctx context.Context, arg ClearAiHeldParams) (Conve
 	return i, err
 }
 
+const conversationWasAssigned = `-- name: ConversationWasAssigned :one
+SELECT EXISTS (
+    SELECT 1 FROM messages
+    WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'event' AND event->>'type' IN ('assigned', 'unassigned')
+) AS was
+`
+
+type ConversationWasAssignedParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) ConversationWasAssigned(ctx context.Context, arg ConversationWasAssignedParams) (bool, error) {
+	row := q.db.QueryRow(ctx, conversationWasAssigned, arg.WorkspaceID, arg.ConversationID)
+	var was bool
+	err := row.Scan(&was)
+	return was, err
+}
+
 const countAiAnswersSinceClose = `-- name: CountAiAnswersSinceClose :one
 SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
 WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
@@ -3724,6 +3743,20 @@ func (q *Queries) ShareHelpCenter(ctx context.Context, arg ShareHelpCenterParams
 		&i.ArticleComments,
 	)
 	return i, err
+}
+
+const shareLockAiChannel = `-- name: ShareLockAiChannel :exec
+SELECT 1 FROM ai_channels WHERE workspace_id = $1 AND channel_id = $2 FOR SHARE
+`
+
+type ShareLockAiChannelParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+}
+
+func (q *Queries) ShareLockAiChannel(ctx context.Context, arg ShareLockAiChannelParams) error {
+	_, err := q.db.Exec(ctx, shareLockAiChannel, arg.WorkspaceID, arg.ChannelID)
+	return err
 }
 
 const shareLockAiConnection = `-- name: ShareLockAiConnection :one

@@ -349,6 +349,9 @@ WHERE workspace_id = @workspace_id AND (mode <> 'off' OR closed_mode <> 'off');
 -- name: ShareLockAiConnection :one
 SELECT * FROM ai_connections WHERE workspace_id = $1 FOR SHARE;
 
+-- name: ShareLockAiChannel :exec
+SELECT 1 FROM ai_channels WHERE workspace_id = @workspace_id AND channel_id = @channel_id FOR SHARE;
+
 -- name: ShareLockAiInbox :one
 SELECT * FROM ai_inboxes WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id FOR SHARE;
 
@@ -673,6 +676,12 @@ SELECT EXISTS (
     WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
       AND m.author_type IN ('member', 'bot') AND NOT m.author_ai AND m.rule IS NULL AND (c.closed_at IS NULL OR m.created_at > c.closed_at)
 ) AS replied;
+
+-- name: ConversationWasAssigned :one
+SELECT EXISTS (
+    SELECT 1 FROM messages
+    WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind = 'event' AND event->>'type' IN ('assigned', 'unassigned')
+) AS was;
 
 -- name: CountAiAnswersSinceClose :one
 SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id

@@ -19,24 +19,46 @@ const (
 	aiCardsMost   = 3
 )
 
-// aiReleased says in which languages the agent may answer by itself: those the model passed the release test in, and
-// where the team ticked it those not tested, but never one that failed.
-func (s *Server) aiReleased(conn store.AiConnection, choice ai.Choice, agent store.AiInbox) func(string) bool {
+// aiReleased says whether the agent may answer in the language by itself: one the model passed the release test in, or
+// where the team ticked it one not tested, but never one that failed.
+func (s *Server) aiReleased(conn store.AiConnection, choice ai.Choice, agent store.AiInbox, language string) bool {
 	if p, ok := s.ai.Provider.(interface{ EveryLanguage() bool }); ok && p.EveryLanguage() {
-		return nil
+		return true
 	}
-	return func(language string) bool {
-		model, err := ai.ModelOf(conn.Provider, choice)
-		if err != nil {
-			return false
-		}
-		base, _, _ := strings.Cut(language, "-")
-		is := func(l string) bool { return strings.EqualFold(l, language) || strings.EqualFold(l, base) }
-		if slices.ContainsFunc(model.FailedLanguages, is) {
-			return false
-		}
-		return agent.OtherLanguages || slices.ContainsFunc(model.PassedLanguages, is)
+	model, err := ai.ModelOf(conn.Provider, choice)
+	if err != nil {
+		return false
 	}
+	base, _, _ := strings.Cut(language, "-")
+	is := func(l string) bool { return strings.EqualFold(l, language) || strings.EqualFold(l, base) }
+	if slices.ContainsFunc(model.FailedLanguages, is) {
+		return false
+	}
+	return agent.OtherLanguages || slices.ContainsFunc(model.PassedLanguages, is)
+}
+
+// aiWithheld says why the answer of an automatic run may not go out although the agent still handles the locked
+// conversation: whatever allowed it is read again, wanted being what aiDraftWanted says now. The text is then left to
+// the team. An error means that the run has nothing to end.
+func (s *Server) aiWithheld(ctx context.Context, q *store.Queries, d aiDraft, c store.Conversation, now aiStanding, run aiRun, res aiResult, wanted error) (oas.AiHandoverReason, error) {
+	if wanted != nil {
+		why, ok := aiReasonOf(wanted)
+		if !ok || !d.claims(c) {
+			return "", wanted
+		}
+		return why, nil
+	}
+	if !sameAIConnection(now.conn, run.conn) {
+		return oas.AiHandoverProvider, nil
+	}
+	if !s.aiReleased(now.conn, run.model, now.agent, res.language) {
+		return oas.AiHandoverLanguage, nil
+	}
+	spent, err := s.aiSpent(ctx, q, now.conn, true)
+	if err != nil || !spent {
+		return "", err
+	}
+	return oas.AiHandoverBudget, nil
 }
 
 // sendAIAnswer ends an automatic run whose row is written in the locked conversation: with its text to the customer,

@@ -8663,6 +8663,11 @@ paths:
         behalf of the conversation's contact and is allowed with an API key only. Messages and notes
         posted with an API key have a `bot` author unless they are `in`.
 
+        An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
+        e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
+        automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
+        `reopen: false` with each: the status stays as it is.
+
         Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
         workspace's `bots_may_send` is off, a key's outgoing message must be a draft
         (`403 bot_sending_disabled`).
@@ -35541,6 +35546,11 @@ components:
         draft:
           type: boolean
           description: Stores an outgoing message as a draft instead of delivering it.
+        reopen:
+          type: boolean
+          description: |
+            `in` messages only (`400 validation_failed` otherwise); absent means `true`. `false` keeps the
+            message as history: the conversation's status stays and the AI agent does not answer it.
         saved_file_ids:
           type: array
           maxItems: 10
@@ -35916,6 +35926,9 @@ components:
           maxLength: 200
         draft:
           type: boolean
+        reopen:
+          type: boolean
+          description: "`false` keeps an `in` message as history; see `MessageCreate`."
         signature:
           type: boolean
           description: "`false` sends an e-mailed reply without the author's signature; see `MessageCreate`."

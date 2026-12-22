@@ -1,8 +1,10 @@
 package api
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"slices"
 	"strings"
 	"time"
 	"uuid"
@@ -53,6 +55,23 @@ type aiKeepsOut oas.AiHandoverReason
 func (e aiKeepsOut) Error() string { return "ai: may not answer: " + string(e) }
 
 func (e aiKeepsOut) Is(target error) bool { return target == errAISilent }
+
+// aiReasonOf is the reason the team reads when cause keeps the agent from answering. ok is false for errors that say
+// nothing about that.
+func aiReasonOf(cause error) (why oas.AiHandoverReason, ok bool) {
+	if stop, ok := errors.AsType[aiStop](cause); ok {
+		return oas.AiHandoverReason(stop), true
+	}
+	if out, ok := errors.AsType[aiKeepsOut](cause); ok {
+		return oas.AiHandoverReason(out), true
+	}
+	return oas.AiHandoverTurnedOff, errors.Is(cause, errAIConsentMissing)
+}
+
+// sameAIConnection says whether b is still the connection a was read as, with the same key.
+func sameAIConnection(a, b store.AiConnection) bool {
+	return a.Provider == b.Provider && a.Region == b.Region && equalPtr(a.ProviderWorkspaceID, b.ProviderWorkspaceID) && bytes.Equal(a.SealedKey, b.SealedKey)
+}
 
 // aiStanding is what a run needs besides the conversation.
 type aiStanding struct {
@@ -129,13 +148,49 @@ func (s *Server) aiSpent(ctx context.Context, q *store.Queries, conn store.AiCon
 	return b.SpentMicros >= budget || customer && !b.Day.Before(day) && b.DayCustomerMicros >= budget/aiDayShare, nil
 }
 
-// claimAI makes a customer's message, just stored in the locked conversation c, the one the agent answers next, and
-// returns the conversation as it is now. The job is queued with the batch's events. A message that may start no run
-// leaves the draft before it claimed, but passes a conversation the agent is handling to the team at once.
+// claimAI gives a customer's message, just stored in the locked conversation c, to the agent where it answers, and
+// returns the conversation as it is now. What it does not answer by itself goes to automatic assignment, if nobody had
+// the conversation yet: that waited for a message (awaitCustomerForAI).
 func (s *Server) claimAI(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, msg messageRow, how aiArrival) (store.Conversation, error) {
 	if s.ai.Off || msg.Kind != string(oas.MessageKindMessage) || msg.ImportedAt != nil {
 		return c, nil
 	}
+	c, err := s.takeForAI(ctx, q, ev, c, msg, how)
+	if err != nil || how.mail || c.ChannelID == nil || c.AssigneeID != nil || c.AiState != nil || c.AssignWaitingSince != nil || ev.answersItself(c.ID) {
+		return c, err
+	}
+	if _, err := q.GetAiChannel(ctx, store.GetAiChannelParams{WorkspaceID: c.WorkspaceID, ChannelID: *c.ChannelID}); err != nil {
+		return c, unlessNotFound(err)
+	}
+	was, err := q.ConversationWasAssigned(ctx, store.ConversationWasAssignedParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
+	if err == nil && !was {
+		ev.aiLeft = append(ev.aiLeft, c.ID)
+	}
+	return c, err
+}
+
+// awaitCustomerForAI holds the assignment of c, just created without a message, where the agent answers by itself: who
+// takes it is then decided by the channel's mode when the customer writes, not by which request comes first.
+func (s *Server) awaitCustomerForAI(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation) error {
+	st, err := s.aiMayAnswer(ctx, q, c)
+	if _, silent := errors.AsType[aiKeepsOut](err); silent {
+		return nil
+	}
+	if err == nil && st.mode == oas.AiModeAutomatic {
+		ev.aiAwaits = append(ev.aiAwaits, c.ID)
+	}
+	return err
+}
+
+// answersItself says whether the agent took a message of the conversation in this batch to answer it by itself.
+func (b *eventBatch) answersItself(conversation uuid.UUID) bool {
+	return slices.ContainsFunc(b.aiClaims, func(claim aiClaim) bool { return claim.automatic && claim.conversation == conversation })
+}
+
+// takeForAI makes the message the one the agent answers next. The job is queued with the batch's events. A message that
+// may start no run leaves the draft before it claimed, but passes a conversation the agent is handling to the team at
+// once.
+func (s *Server) takeForAI(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, msg messageRow, how aiArrival) (store.Conversation, error) {
 	if how.agreed {
 		if err := s.agreeToAI(ctx, q, c); err != nil {
 			return c, err

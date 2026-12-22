@@ -119,6 +119,8 @@ type aiResult struct {
 	whole       bool
 	contextHash string
 	steps       []aiStep
+	// stale: what it was given was changed or withdrawn before it was done.
+	stale bool
 }
 
 type aiWork struct {
@@ -131,6 +133,8 @@ type aiWork struct {
 	titles string
 	// quoted are the passages in the prompts from step B on.
 	quoted []uuid.UUID
+	// barred: the last call was not made because what allowed the run has changed.
+	barred bool
 }
 
 func (w *aiWork) reach() aiReach {
@@ -489,7 +493,7 @@ func (w *aiWork) verify(ctx context.Context, text string) error {
 	err := w.call(ctx, oas.AiStepCheck, req, &out)
 	stop, stopped := errors.AsType[aiStop](err)
 	switch {
-	case stopped && stop == aiStop(oas.AiHandoverBudget):
+	case stopped && (w.barred || stop == aiStop(oas.AiHandoverBudget)):
 		return err
 	case stopped, err == nil && !(out.Answers && out.Supported):
 		return aiStop(oas.AiHandoverUnsure)
@@ -568,6 +572,19 @@ func (w *aiWork) mayCall(ctx context.Context) error {
 			return err
 		}
 	}
+	conn, err := w.s.st.GetAiConnection(ctx, w.inbox.WorkspaceID)
+	switch {
+	case store.IsNotFound(err):
+		err = aiStop(oas.AiHandoverTurnedOff)
+	case err == nil && !sameAIConnection(conn, w.conn):
+		err = aiStop(oas.AiHandoverProvider)
+	case err == nil && w.res.refused != "" && !w.speaks():
+		err = aiStop(oas.AiHandoverLanguage)
+	}
+	if err != nil {
+		w.barred = true
+		return err
+	}
 	return aiTurnsStand(ctx, w.s.st.Queries, w.inbox.WorkspaceID, w.conversation, w.turns)
 }
 
@@ -594,6 +611,7 @@ func (w *aiWork) stillKnown(ctx context.Context) error {
 	if w.titles != "" {
 		titles, err := w.s.aiContext(ctx, w.conn, w.reach(), aiContextTitles)
 		if err == nil && titles.Hash != w.titles {
+			w.res.stale = true
 			return aiStop(oas.AiHandoverUnsure)
 		}
 		return err
@@ -605,7 +623,7 @@ func (w *aiWork) stillKnown(ctx context.Context) error {
 		WorkspaceID: w.inbox.WorkspaceID, InboxID: w.inbox.ID, Ids: w.quoted, CustomersOnly: !w.teamToo,
 	})
 	if err == nil && n != int64(len(w.quoted)) {
-		w.res.sources = nil
+		w.res.sources, w.res.stale = nil, true
 		return aiStop(oas.AiHandoverUnsure)
 	}
 	return err

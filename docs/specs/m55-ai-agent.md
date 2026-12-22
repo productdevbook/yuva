@@ -367,6 +367,10 @@ and every conversation that holds a message it may repeat must pass the gate of 
   run with that reason, and the older draft stays.
 - Mail that a migration's sync found in the old mailbox starts nothing, like imported history.
 
+An `in` message of an API key reopens the conversation like one by chat or mail, so its answer or handover finds it open.
+With `reopen: false` it is history: the status stays and `claimAI` is not asked. A server that copies old messages into
+Yuva sends that.
+
 As built (Y-411): `aiMayAnswer` holds the rules of automatic mode as well. In a handled conversation, whatever stops the
 AI is a handover with its reason, written with the message, or before the slot when it shows later: a file only, a limit,
 the budget, a failing provider, the mode. Mail in a handled conversation of a chat channel hands over (`unsure`) until
@@ -417,7 +421,8 @@ Rules, then the AI, then assignment.
    state of an automatic answer (6.5); a draft helps whoever is assigned, so it stays.
 6. **[Exists]** The same transaction checks the knowledge: every passage given to the model still exists with the same content
    hash and an audience this mode may use; in whole mode the stable text with that hash is still the current one.
-   Otherwise the run starts over once, then hands over (`unsure`).
+   Otherwise the run starts over once, then hands over (`unsure`). The same goes for knowledge found changed before the
+   check of an answer; when nothing customers may be told is left, the second try makes no call (`not_in_sources`).
 7. **[Exists]** The run row is written in that transaction, unique for (workspace, message, purpose) on runs a customer's
    message started. River runs a job at least once: when the row exists already, nothing is sent, neither answer,
    draft, notice nor summary. Automation rules are protected the same way (`automation_runs`, migration 00113)
@@ -431,7 +436,11 @@ the same queue. Both tries of a run share its 90 seconds.
 As built (Y-411): `claimAI` (`ai_claim.go`) decides for both modes. A later message of a handled conversation moves the
 claim and its deadline. `sendAIAnswer` (`ai_automatic.go`) takes the contact's lock, the agent, then the conversation, and
 stores text, cards, status and run in one transaction. When it may not send any more and the AI still handles the
-conversation, the same transaction hands over; when somebody else ended the state, they told the team. A redaction of the
+conversation, the same transaction hands over; when somebody else ended the state, they told the team. Before every call,
+and in that transaction with the connection, the agent and the channel locked for share, everything that allowed the
+answer is read again: the connection and its key (`provider`), the mode and the consent (`turned_off`), the languages
+(`language`) and the budget (`budget`). A difference hands over with that reason, and a text already written stays as a
+draft. A redaction of the
 message during the run hands over (`unsure`). A run that starts after the deadline makes no call and hands over
 (`provider`), as the sweep would.
 
@@ -718,6 +727,8 @@ As built (Y-410): `ai_handover.go`, migrations 00222 and 00223.
   the inbox's.
 - The summary counts the customer's messages the model may read. It costs up to 400 output tokens, is an `ai_runs` row
   with the purpose `summary`, one for each last message, and a failed one leaves a run without a note.
+- The notification of a handover stands for everything that waits: when its message was redacted before it went out, push,
+  Slack and e-mail tell of the newest message left, or show "…" when none is.
 - The timeline event carries the reason as `ai_reason`; the client API shows neither the event nor the reason.
 
 ## 7. Effects on what exists
@@ -734,7 +745,9 @@ As built (Y-410): `ai_handover.go`, migrations 00222 and 00223.
    last one (6.5). Reason: notifying on every message the AI answers would make automatic mode louder than none.
    Drafts mode is unchanged.
 4. **[Exists]** Automatic assignment skips `handling`. Reason: it would give a member every conversation the AI
-   answers.
+   answers. A conversation created through the API has no message yet: where the mode is `automatic` its assignment waits
+   for the customer's first message (`awaitCustomerForAI`), so the setting decides and not which job runs first. A message
+   the AI does not take queues assignment when nobody ever had the conversation.
 5. **[Exists]** (D6) A bot's reply stops the SLA first-reply and next-reply clocks; system messages do not.
    Reports go on counting members' replies only; the AI has its own report.
 6. **[Exists]** The mail for replies a visitor did not see (`continuity.go`) covers AI answers too, but no other bot's:
@@ -995,7 +1008,7 @@ As built (Y-412), `ai_client.go`:
   `ai: true` as its messages do.
 - `ai_consent: true` is kept with the time of the first one, before the message is claimed, wherever the channel's mode
   is not `off`, so drafts can be written too. `false` is as if it were not sent and takes nothing back.
-- In multipart a value other than true or false is `400`.
+- In multipart a value other than `true` or `false`, as written here, is `400`.
 
 ### 10.4 Events, webhooks, MCP
 

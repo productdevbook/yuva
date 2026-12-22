@@ -1031,11 +1031,16 @@ On a chat, app or API channel with the mode `automatic` the agent answers by its
 transaction that stores the customer's message claims it: `handling`, a deadline 3 minutes away and
 `conversation.updated`; assignment and notifications skip the message. The answer is stored only if, with the
 conversation locked, everything that allowed it still holds, so a member's reply, assignment, takeover, move, trash or
-redaction during the call stops the text, and the run row makes a job that runs twice send once. The text has the author
+redaction during the call stops the text, and so do a replaced key, another mode, a language no longer allowed, a spent
+budget or a consent now asked for (those leave the text to the team as a draft); the run row makes a job that runs twice send once. The text has the author
 `bot` with `ai: true`, starts with a fixed sentence that says it is an AI, sets the conversation to `pending`, stops the
 SLA reply clocks and triggers no rule; a visitor who left gets it by continuity mail. Only public articles are named, as
 cards. A text whose check failed, or in a language the release test does not cover, becomes a draft and the
 conversation is handed over; every run ends with a text or with the team told.
+A customer's message posted by a key (`direction: in`) reopens a closed, pending or snoozed conversation as one by chat or
+mail does, with the same events, rules, assignment and SLA targets. `reopen: false` keeps it as history: the status
+stays and the agent does not answer; a server that copies old messages into Yuva sends it. A conversation created
+without a message where the agent answers by itself is assigned when the customer writes and the agent does not take it.
 A conversation the agent handles (`conversations.ai_state = 'handling'`) leaves it only through `leaveHandling`, in the
 transaction of whatever ends it. When a customer waits, that sends the notification held back until then, to
 everyone it concerns but the member who acted, and queues automatic assignment if nobody is assigned. If it

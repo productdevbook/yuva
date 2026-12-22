@@ -90,9 +90,11 @@ type messageInput struct {
 	locale    *string
 	askPerson bool
 	aiConsent bool
+	// history: the customer's message is only kept; it opens nothing and the AI agent does not answer it.
+	history bool
 }
 
-var memberFormFields = []string{"kind", "direction", "body", "html", "client_id", "draft", "signature", "mentions", "article_ids", "macro_id", "then", "to", "cc", "bcc", "from_address", "format", "send_at", "design_id", "design_locale", "saved_file_ids"}
+var memberFormFields = []string{"kind", "direction", "body", "html", "client_id", "draft", "signature", "mentions", "article_ids", "macro_id", "then", "to", "cc", "bcc", "from_address", "format", "send_at", "design_id", "design_locale", "saved_file_ids", "reopen"}
 
 func (in *messageInput) close() {
 	for _, f := range in.files {
@@ -147,6 +149,9 @@ func (s *Server) validateMessage(p principal, in *messageInput) error {
 		}
 	default:
 		return errValidation("kind must be message or note")
+	}
+	if in.history && in.direction != string(oas.In) {
+		return errValidation("reopen can only go with an incoming message")
 	}
 	if len(in.mentions) > 0 && in.kind != string(oas.MessageKindNote) {
 		return errValidation("only a note can mention members")
@@ -383,6 +388,15 @@ func (s *Server) readMultipart(r *multipart.Reader, workspaceID uuid.UUID, field
 			default:
 				in.close()
 				return nil, errValidation("draft must be true or false")
+			}
+		case "reopen":
+			switch v {
+			case "true":
+			case "false":
+				in.history = true
+			default:
+				in.close()
+				return nil, errValidation("reopen must be true or false")
 			}
 		case "signature":
 			switch v {
@@ -743,6 +757,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		in.from = (*string)(b.FromAddress)
 		in.sendAt, in.undrafted = b.SendAt, b.Draft != nil && !*b.Draft
 		in.designID, in.locale = b.DesignId, (*string)(b.DesignLocale)
+		in.history = b.Reopen != nil && !*b.Reopen
 	case req.MultipartBody != nil:
 		limits, err := s.channelLimits(ctx, s.st.Queries, p.workspaceID, conv.ChannelID)
 		if err != nil {
@@ -983,6 +998,11 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 				return err
 			}
 		}
+		if in.direction == string(oas.In) && !in.history && c.Status != string(oas.ConversationStatusOpen) {
+			if c, _, err = s.openConversation(ctx, q, events, c, nil, now.Add(time.Microsecond)); err != nil {
+				return err
+			}
+		}
 		if outgoing {
 			if c, err = s.clearSnoozeReturned(ctx, q, events, c, now); err != nil {
 				return err
@@ -1009,8 +1029,10 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			if err := tellOfHeldWith(ctx, q, events, c, msg.ID); err != nil {
 				return err
 			}
-			if c, err = s.claimAI(ctx, q, events, c, msg, aiArrival{}); err != nil {
-				return err
+			if !in.history {
+				if c, err = s.claimAI(ctx, q, events, c, msg, aiArrival{}); err != nil {
+					return err
+				}
 			}
 		}
 		if arg.AuthorMemberID != nil {

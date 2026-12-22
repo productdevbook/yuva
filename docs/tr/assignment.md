@@ -53,6 +53,9 @@ Zaten üyesi olan bir konuşmaya, yeniden açılma dışında (aşağıda) hiç 
 Konuşmalar oluşturulduklarında ve bir kişi onları yeniden açtığında ele alınır. Elle atamadan çıkarılan
 konuşma atanmamış kalır.
 
+Yapay zekâ temsilcisinin kendi başına yanıtladığı bir kanalda, API ile mesajsız oluşturulan konuşma müşterinin
+ilk mesajını bekler: temsilci onu üstlenir, üstlenmezse konuşma o anda atanır.
+
 ## 4. Kimse müsait değilse
 
 Konuşma bekler. `assign_waiting_since` alanını alır (bir zaman; aksi halde yok) ve bir `conversation.updated`

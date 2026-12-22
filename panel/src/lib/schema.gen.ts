@@ -5035,6 +5035,11 @@ export interface paths {
          *     behalf of the conversation's contact and is allowed with an API key only. Messages and notes
          *     posted with an API key have a `bot` author unless they are `in`.
          *
+         *     An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
+         *     e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
+         *     automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
+         *     `reopen: false` with each: the status stays as it is.
+         *
          *     Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
          *     workspace's `bots_may_send` is off, a key's outgoing message must be a draft
          *     (`403 bot_sending_disabled`).
@@ -21933,6 +21938,11 @@ export interface components {
             /** @description Stores an outgoing message as a draft instead of delivering it. */
             draft?: boolean;
             /**
+             * @description `in` messages only (`400 validation_failed` otherwise); absent means `true`. `false` keeps the
+             *     message as history: the conversation's status stays and the AI agent does not answer it.
+             */
+            reopen?: boolean;
+            /**
              * @description Files of canned replies and macros the caller sees (`files`), copied onto the message;
              *     see `createMessage`.
              */
@@ -22155,6 +22165,8 @@ export interface components {
             html?: string;
             client_id?: string;
             draft?: boolean;
+            /** @description `false` keeps an `in` message as history; see `MessageCreate`. */
+            reopen?: boolean;
             /** @description `false` sends an e-mailed reply without the author's signature; see `MessageCreate`. */
             signature?: boolean;
             /** @description Notes only; repeat the field once per member id. */

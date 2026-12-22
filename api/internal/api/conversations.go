@@ -1012,6 +1012,11 @@ func (s *Server) CreateConversation(ctx context.Context, req oas.CreateConversat
 			return err
 		}
 		events.conversation(realtime.ConversationCreated, c, out)
+		if c.AssigneeID == nil {
+			if err := s.awaitCustomerForAI(ctx, q, events, c); err != nil {
+				return err
+			}
+		}
 		before := c
 		before.AssigneeID = nil
 		if err := s.recordChanges(ctx, q, events, p, before, c, labels, nil, now); err != nil {

@@ -26040,6 +26040,10 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
+	// Reopen `in` messages only (`400 validation_failed` otherwise); absent means `true`. `false` keeps the
+	// message as history: the conversation's status stays and the AI agent does not answer it.
+	Reopen *bool `json:"reopen,omitempty"`
+
 	// SavedFileIds Files of canned replies and macros the caller sees (`files`), copied onto the message;
 	// see `createMessage`.
 	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
@@ -26098,6 +26102,9 @@ type MessageCreateMultipart struct {
 
 	// Mentions Notes only; repeat the field once per member id.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
+
+	// Reopen `false` keeps an `in` message as history; see `MessageCreate`.
+	Reopen *bool `json:"reopen,omitempty"`
 
 	// SavedFileIds Repeat the field once per saved file id.
 	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
@@ -51501,6 +51508,11 @@ type ClientInterface interface {
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
 	//
+	// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
+	// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
+	// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
+	// `reopen: false` with each: the status stays as it is.
+	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
 	// (`403 bot_sending_disabled`).
@@ -51686,6 +51698,11 @@ type ClientInterface interface {
 	// Members post replies (`message`, direction `out`) and notes. An `in` message is written on
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
+	//
+	// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
+	// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
+	// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
+	// `reopen: false` with each: the status stays as it is.
 	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -70889,6 +70906,11 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
 //
+// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
+// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
+// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
+// `reopen: false` with each: the status stays as it is.
+//
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft
 // (`403 bot_sending_disabled`).
@@ -71084,6 +71106,11 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // Members post replies (`message`, direction `out`) and notes. An `in` message is written on
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
+//
+// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
+// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
+// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
+// `reopen: false` with each: the status stays as it is.
 //
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -134983,6 +135010,11 @@ type ClientWithResponsesInterface interface {
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
 	//
+	// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
+	// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
+	// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
+	// `reopen: false` with each: the status stays as it is.
+	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
 	// (`403 bot_sending_disabled`).
@@ -135168,6 +135200,11 @@ type ClientWithResponsesInterface interface {
 	// Members post replies (`message`, direction `out`) and notes. An `in` message is written on
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
+	//
+	// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
+	// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
+	// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
+	// `reopen: false` with each: the status stays as it is.
 	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -199453,6 +199490,11 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
 //
+// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
+// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
+// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
+// `reopen: false` with each: the status stays as it is.
+//
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft
 // (`403 bot_sending_disabled`).
@@ -199644,6 +199686,11 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // Members post replies (`message`, direction `out`) and notes. An `in` message is written on
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
+//
+// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
+// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
+// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
+// `reopen: false` with each: the status stays as it is.
 //
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft
