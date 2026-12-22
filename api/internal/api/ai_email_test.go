@@ -507,9 +507,7 @@ func TestAIMailGreetingHoweverItEnds(t *testing.T) {
 		"snoozed":  {change(map[string]any{"status": "snoozed", "snooze_until": et.h.clock.Now().Add(24 * time.Hour)}), 1},
 		"closed":   {change(map[string]any{"status": "closed"}), 1},
 		"trashed": {func(conv, _, _ string) {
-			if r := et.owner.do("POST", "/v1/conversations/"+conv+"/trash", nil); r.status >= 300 {
-				t.Fatalf("trash: %d %s", r.status, r.raw)
-			}
+			et.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+conv, nil)
 		}, 1},
 		"spam": {change(map[string]any{"spam": true}), 0},
 		"answered by a member": {func(conv, _, _ string) {
