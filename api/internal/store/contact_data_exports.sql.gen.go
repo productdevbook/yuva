@@ -851,8 +851,10 @@ const listExportedMessages = `-- name: ListExportedMessages :many
 SELECT m.id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_contact_id, m.body, m.html, m.created_at, m.redacted_at,
        e.subject AS email_subject, coalesce(e.from_address, '')::text AS from_address, e.to_addresses, e.cc_addresses, e.bcc_addresses
 FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 LEFT JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
-WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.kind = 'message' AND NOT m.draft
+WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND NOT i.personal AND m.kind = 'message' AND NOT m.draft
   AND ($3::timestamptz IS NULL OR (m.created_at, m.id) > ($3::timestamptz, $4::uuid))
 ORDER BY m.created_at, m.id
 LIMIT $5
@@ -930,8 +932,10 @@ const listExportedMessagesByID = `-- name: ListExportedMessagesByID :many
 SELECT m.id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_contact_id, m.body, m.html, m.created_at, m.redacted_at,
        e.subject AS email_subject, coalesce(e.from_address, '')::text AS from_address, e.to_addresses, e.cc_addresses, e.bcc_addresses
 FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 LEFT JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
-WHERE m.workspace_id = $1 AND m.id = ANY($2::uuid[])
+WHERE m.workspace_id = $1 AND m.id = ANY($2::uuid[]) AND NOT i.personal
 ORDER BY m.created_at, m.id
 `
 
