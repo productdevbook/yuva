@@ -703,3 +703,27 @@ func TestRedactFirstMessageAfterProactiveMessage(t *testing.T) {
 		t.Fatalf("subject of the redacted first message kept: %s", c.raw)
 	}
 }
+
+func TestSplitLeavesNoProactiveMessageAlone(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	id := ct.owner.expect(http.StatusCreated, "POST", "/v1/channels/"+ct.channel+"/proactive-messages", proactive(nil)).str("id")
+	cs := ct.session(h, map[string]any{})
+	conv := cs.expect(http.StatusCreated, "POST", "/client/v1/conversations", map[string]any{
+		"body": "How much is it", "proactive_message_id": id, "page_url": ct.origin + "/pricing",
+	}).body["conversation"].(map[string]any)["id"].(string)
+	path := "/v1/conversations/" + conv + "/split"
+	ct.owner.expectProblem(http.StatusConflict, "split_nothing_left", "POST", path, splitBody(messageWith(t, ct.owner, conv, "How much is it"), false))
+
+	h.clock.Advance(time.Second)
+	cs.expect(http.StatusCreated, "POST", "/client/v1/conversations/"+conv+"/messages", map[string]any{"body": "And an invoice", "page_url": ct.origin + "/billing"})
+	split := ct.owner.expect(http.StatusCreated, "POST", path, splitBody(messageWith(t, ct.owner, conv, "And an invoice"), false))
+	if split.body["proactive_message_id"] != nil || split.body["latest_page"].(map[string]any)["url"] != ct.origin+"/billing" {
+		t.Errorf("the new conversation: %s", split.raw)
+	}
+	kept := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil)
+	if kept.body["proactive_message_id"] != id || kept.body["latest_page"].(map[string]any)["url"] != ct.origin+"/pricing" {
+		t.Errorf("the original: %s", kept.raw)
+	}
+}

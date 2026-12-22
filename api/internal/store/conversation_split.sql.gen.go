@@ -221,7 +221,7 @@ func (q *Queries) GetSplitSubject(ctx context.Context, arg GetSplitSubjectParams
 }
 
 const listSplitMessages = `-- name: ListSplitMessages :many
-SELECT id, kind, direction, created_at FROM messages
+SELECT id, kind, direction, author_type, created_at FROM messages
 WHERE workspace_id = $1 AND conversation_id = $2 AND kind IN ('message', 'note', 'forward') AND NOT draft
 ORDER BY created_at, id
 `
@@ -232,10 +232,11 @@ type ListSplitMessagesParams struct {
 }
 
 type ListSplitMessagesRow struct {
-	ID        uuid.UUID
-	Kind      string
-	Direction *string
-	CreatedAt time.Time
+	ID         uuid.UUID
+	Kind       string
+	Direction  *string
+	AuthorType string
+	CreatedAt  time.Time
 }
 
 // The messages, notes and forwards of a conversation that a split may move, oldest first.
@@ -252,6 +253,7 @@ func (q *Queries) ListSplitMessages(ctx context.Context, arg ListSplitMessagesPa
 			&i.ID,
 			&i.Kind,
 			&i.Direction,
+			&i.AuthorType,
 			&i.CreatedAt,
 		); err != nil {
 			return nil, err

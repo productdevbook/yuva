@@ -49262,7 +49262,7 @@ type ClientInterface interface {
 	// `400 validation_failed` when `message_id` is not a message of this conversation;
 	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 	//
@@ -49303,7 +49303,7 @@ type ClientInterface interface {
 	// `400 validation_failed` when `message_id` is not a message of this conversation;
 	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 	//
@@ -67509,7 +67509,7 @@ func (c *Client) RestoreConversation(ctx context.Context, conversationId Convers
 // `400 validation_failed` when `message_id` is not a message of this conversation;
 // `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 // forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 // conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 // its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 //
@@ -67560,7 +67560,7 @@ func (c *Client) SplitConversationWithBody(ctx context.Context, conversationId C
 // `400 validation_failed` when `message_id` is not a message of this conversation;
 // `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 // forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 // conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 // its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 //
@@ -127750,7 +127750,7 @@ type ClientWithResponsesInterface interface {
 	// `400 validation_failed` when `message_id` is not a message of this conversation;
 	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 	//
@@ -127791,7 +127791,7 @@ type ClientWithResponsesInterface interface {
 	// `400 validation_failed` when `message_id` is not a message of this conversation;
 	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 	//
@@ -188221,7 +188221,7 @@ func (c *ClientWithResponses) RestoreConversationWithResponse(ctx context.Contex
 // `400 validation_failed` when `message_id` is not a message of this conversation;
 // `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 // forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 // conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 // its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 //
@@ -188268,7 +188268,7 @@ func (c *ClientWithResponses) SplitConversationWithBodyWithResponse(ctx context.
 // `400 validation_failed` when `message_id` is not a message of this conversation;
 // `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
 // forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
-// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// from the contact would stay behind (automatic ones such as a proactive message do not count); `409 not_splittable` for feedback, spam, a
 // conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
 // its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
 //

@@ -204,7 +204,7 @@ so identity tokens and mail for its keys find the target.
   for merge) moves a message the contact wrote, and with `include_later` every later message, note and
   forward, into a new conversation; events and drafts stay. Refused: a message that is not in the
   conversation (`400`), one the contact did not write or a redacted one (`422 split_not_from_contact`),
-  leaving no public message behind (`409 split_nothing_left`), and feedback, spam, trash and a private draft
+  leaving no public message behind but automatic ones such as a proactive message (`409 split_nothing_left`), and feedback, spam, trash and a private draft
   (`409 not_splittable`). One transaction moves the messages with attachments, e-mail records, feed items,
   and their stored events and webhook deliveries; Slack posts stay with the original and are rewritten through
   the message they quote. The new conversation is open, keeps contact,

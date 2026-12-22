@@ -219,7 +219,7 @@ with the new `Conversation`. Scope `conversations:write`, write access to the in
 As built (#278):
 
 - Only messages, not notes, count as left behind for `split_nothing_left`: the contact would see an empty
-  conversation. A reply, note, forward, event or draft as `message_id` is `split_not_from_contact`.
+  conversation. Automatic messages (a proactive message, an auto-reply, a rating request) do not count either. A reply, note, forward, event or draft as `message_id` is `split_not_from_contact`.
 - In a personal mailbox only its owner splits (`403 forbidden`), as for merge.
 - The id in both timeline events is `MessageEvent.conversation_id`.
 - `split_at` is also on `ClientConversationStatus`, so `conversation.updated` tells a connected contact.
