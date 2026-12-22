@@ -163,6 +163,7 @@ func sessionChat(ch store.GetSessionChannelRow) store.ChatChannel {
 		LauncherPosition: ch.LauncherPosition, LauncherColor: ch.LauncherColor, Platforms: ch.Platforms, Discussions: ch.Discussions, AnnounceUpdates: ch.AnnounceUpdates,
 		ReplyPreview: ch.ReplyPreview, ReplySound: ch.ReplySound,
 		PreChatName: ch.PreChatName, PreChatEmail: ch.PreChatEmail, PreChatTiming: ch.PreChatTiming,
+		GreetingTranslations: ch.GreetingTranslations,
 	}
 }
 

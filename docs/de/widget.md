@@ -198,6 +198,7 @@ Das Widget spricht 47 Sprachen: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | Anonymous visitors (`allow_anonymous`) | Besucher ohne Identitäts-Token dürfen chatten. |
 | Ask for e-mail (`ask_email_offline`) | Fragt nach einer Adresse, wenn niemand erreichbar ist. Ungelesene Antworten werden nach `YUVA_CHAT_EMAIL_DELAY` (Standard 5 Minuten) per E-Mail geschickt. Braucht einen E-Mail-Kanal im Posteingang. |
 | Greeting (`greeting`) | Wird vor der ersten Nachricht angezeigt. |
+| Begrüßung je Sprache (`greeting_translations`) | Bis zu 50 Texte je Sprach-Tag, etwa `{"tr": "Merhaba", "pt-BR": "Olá"}`; alle anderen Sprachen sehen `greeting`, das dann Pflicht ist. Die Sprachen des Browsers entscheiden, in ihrer Reihenfolge: Fügen Sie auch einen Text in der Sprache der Standardbegrüßung hinzu, sonst bekommt ein Besucher, der auch `tr` angibt, diesen. Über die API oder [MCP](mcp.md) einstellbar. |
 | Launcher (`launcher`) | `position` und `color` (`#rrggbb`). |
 | Updates ankündigen (`announce_updates`) | Standardmäßig aus. Der Launcher zeigt die Zahl ungelesener [Neuigkeiten](whats-new.md#4-im-widget)-Einträge, solange keine Nachrichten ungelesen sind. |
 | Antwortvorschau (`reply_preview`) | Standardmäßig an. Erlaubt eine Vorschau neuer Antworten über dem geschlossenen Launcher. Das Widget erhält die Einstellung, zeigt aber noch keine Vorschau. |

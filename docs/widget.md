@@ -183,6 +183,7 @@ The widget speaks 47 languages: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | Anonymous visitors (`allow_anonymous`) | Visitors without an identity token may chat. |
 | Ask for e-mail (`ask_email_offline`) | Ask for an address when nobody is available. Unread replies are mailed after `YUVA_CHAT_EMAIL_DELAY` (default 5 minutes). Needs an e-mail channel in the inbox. |
 | Greeting (`greeting`) | Shown before the first message. |
+| Greeting by language (`greeting_translations`) | Up to 50 texts by language tag, such as `{"tr": "Merhaba", "pt-BR": "Olá"}`; every other language sees `greeting`, which is then required. The browser's languages decide, in their order: add a text in the default greeting's language too, or a visitor who also lists `tr` gets that one. Set over the API or [MCP](mcp.md). |
 | Launcher (`launcher`) | `position` and `color` (`#rrggbb`). |
 | Announce updates (`announce_updates`) | Off by default. The launcher shows the number of unread [What's new](whats-new.md#4-in-the-widget) entries while no messages are unread. |
 | Reply preview (`reply_preview`) | On by default. Allows a preview of a new reply above the closed launcher. The widget reads the setting, but does not show previews yet. |

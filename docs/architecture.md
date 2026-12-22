@@ -1149,7 +1149,7 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   returned), `create_chat_channel` (`CreateChannel` with kind `chat`; anonymous on and discussions
   `off` unless given), `update_chat_channel` (`GetChannel`, then `UpdateChannel` with the current
   chat settings and the added and removed origins, anonymous, discussions, greeting,
-  `reply_preview`, `reply_sound` and `pre_chat` changed),
+  `greeting_translations`, `reply_preview`, `reply_sound` and `pre_chat` changed),
   `create_app_channel` (`CreateChannel` with kind `app`; platforms both and anonymous off unless given),
   `update_app_channel` (`GetChannel`, then `UpdateChannel` with name, platforms and anonymous as given) and
   `get_install_snippet` (`GetChannel`; the code for `html`, `react`, `nextjs`, `nuxt`, `vue`,
@@ -2021,7 +2021,12 @@ inline thread inside a product's own panel.
   default, asked before or after the first message; absent on an update keeps it, absent to clients when both are
   off and on `app` channels, migration 00185). `PUT /client/v1/contact` takes the name and address in one transaction;
   `required` is enforced by the widget only, so the server never refuses a message without them and older clients keep
-  working. `/client/v1` answers
+  working. The channel's greeting and the inbox's `branding.greeting` each take `greeting_translations`, up to 50
+  texts by language tag (lower case; the channel's in `chat_channels`, migration 00186, the inbox's in `branding`;
+  absent on an update keeps them). `/client/v1` sends one text and never the map: the request's `Accept-Language`
+  (by q-weight, each tag and then its parents), else the default greeting, whose language is the team's choice, so there
+  is no fallback to `default_locale` or English; the channel's greeting with its texts wins over the inbox's.
+  `/client/v1` answers
   browsers only from origins some chat channel allows (CORS) and then checks the session's own
   channel: a request for a chat channel must carry one of its origins, and one without an `Origin`
   header is refused. The server's own origin (`YUVA_PUBLIC_URL`) counts as allowed for every chat
@@ -2130,7 +2135,7 @@ inline thread inside a product's own panel.
   apps get it as `app_update` in `ClientInbox`, with or without a session. `app_update_settings` (migration
   00175) holds it; a channel without a row has the defaults (the prompt on, nothing blocked), so channels
   older than the table need none. `message` is a map of language tag to text, picked for the request's
-  language as feedback category names are (a WebSocket's frames use its handshake's `Accept-Language`).
+  language as feedback category names are (a WebSocket's frames use its `locale` parameter, else its handshake's `Accept-Language`).
   The iOS version comes from Apple's lookup service, asked about the App Store link's app and country,
   else `push.apns.bundle_id` in `us`: by the save that names another app, before its transaction, and by a
   sweep every minute that takes at most 8 apps not checked for 6 hours, 6 seconds apart and never two

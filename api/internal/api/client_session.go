@@ -99,6 +99,7 @@ func chatChannelOf(ch store.FindChatChannelByKeyRow) store.ChatChannel {
 		LauncherPosition: ch.LauncherPosition, LauncherColor: ch.LauncherColor, Platforms: ch.Platforms, Discussions: ch.Discussions, AnnounceUpdates: ch.AnnounceUpdates,
 		ReplyPreview: ch.ReplyPreview, ReplySound: ch.ReplySound,
 		PreChatName: ch.PreChatName, PreChatEmail: ch.PreChatEmail, PreChatTiming: ch.PreChatTiming,
+		GreetingTranslations: ch.GreetingTranslations,
 	}
 }
 
@@ -517,11 +518,15 @@ func (s *Server) clientContactBody(ctx context.Context, q *store.Queries, c cont
 func (s *Server) clientInbox(ctx context.Context, q *store.Queries, in store.Inbox, chat store.ChatChannel, limits attachLimits) (oas.ClientInbox, error) {
 	b := inboxBody(in)
 	web := len(chat.AllowedOrigins) > 0
+	var accept string
+	if r := requestFrom(ctx); r != nil {
+		accept = r.Header.Get("Accept-Language")
+	}
 	out := oas.ClientInbox{
-		Id: in.ID, Name: in.Name, Branding: b.Branding, DefaultLocale: in.DefaultLocale, Timezone: in.Timezone,
+		Id: in.ID, Name: in.Name, Branding: clientBranding(b.Branding, accept), DefaultLocale: in.DefaultLocale, Timezone: in.Timezone,
 		Mode: b.Mode, BusinessHours: b.BusinessHours, OpenNow: inboxOpen(in, s.now()),
 		Chat: oas.ClientChatSettings{
-			Greeting: chat.Greeting, LauncherPosition: oas.Right, LauncherColor: chat.LauncherColor,
+			Greeting: greetingIn(accept, chat.Greeting, languageTexts(chat.GreetingTranslations)), LauncherPosition: oas.Right, LauncherColor: chat.LauncherColor,
 			AskEmailOffline: chat.AskEmailOffline, AllowAnonymous: chat.AllowAnonymous, Discussions: clientDiscussionMode(chat),
 			AnnounceUpdates: &chat.AnnounceUpdates, ReplyPreview: boolPtr(web && chat.ReplyPreview), ReplySound: boolPtr(web && chat.ReplySound),
 		},
@@ -530,13 +535,9 @@ func (s *Server) clientInbox(ctx context.Context, q *store.Queries, in store.Inb
 	if web && (chat.PreChatName != string(oas.PreChatOff) || chat.PreChatEmail != string(oas.PreChatOff)) {
 		out.Chat.PreChat = new(preChatBody(chat))
 	}
-	var accept string
-	if r := requestFrom(ctx); r != nil {
-		accept = r.Header.Get("Accept-Language")
-	}
 	out.FeedbackCategories, out.FeedbackCategoryItems = clientCategories(inboxCategories(in), accept, in.DefaultLocale)
-	if out.Chat.Greeting == "" && b.Branding.Greeting != nil {
-		out.Chat.Greeting = *b.Branding.Greeting
+	if out.Chat.Greeting == "" && out.Branding.Greeting != nil {
+		out.Chat.Greeting = *out.Branding.Greeting
 	}
 	if out.Chat.LauncherColor == nil {
 		out.Chat.LauncherColor = b.Branding.Color

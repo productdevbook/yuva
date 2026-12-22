@@ -23088,6 +23088,14 @@ paths:
             type: integer
             format: int64
             minimum: 0
+        - name: locale
+          in: query
+          description: |
+            The language of the texts in the frames (the greeting, category names, the update prompt).
+            A browser cannot set `Accept-Language` on a WebSocket, so this takes its place; the
+            handshake's header is used when absent.
+          schema:
+            $ref: "#/components/schemas/LanguageTag"
       responses:
         "101":
           description: |
@@ -27817,6 +27825,40 @@ components:
         greeting:
           type: string
           maxLength: 500
+        greeting_translations:
+          $ref: "#/components/schemas/GreetingTranslations"
+    ClientInboxBranding:
+      type: object
+      properties:
+        color:
+          type: string
+          pattern: "^#[0-9a-fA-F]{6}$"
+          examples: ["#2563eb"]
+        logo_url:
+          type: string
+          format: uri
+          maxLength: 2000
+        greeting:
+          type: string
+          maxLength: 500
+          description: |
+            In the request's language (`Accept-Language`: each tag, then its parents) when the inbox has
+            a text for it, else the inbox's default greeting.
+    GreetingTranslations:
+      type: object
+      description: |
+        The greeting by language tag; a visitor with no text for their language or a parent of it gets
+        `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+        lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+        `InboxBranding` when there are none.
+      maxProperties: 50
+      propertyNames:
+        $ref: "#/components/schemas/LanguageTag"
+      additionalProperties:
+        type: string
+        minLength: 1
+        maxLength: 500
+      examples: [{tr: Merhaba, pt-br: Olá}]
     Inbox:
       type: object
       required: [id, name, slug, description, languages, purpose, product_inbox_id, owner_member_id, branding, default_locale, timezone, mode, business_hours, feedback_categories, assignment_mode, ask_for_rating, sender, signature, created_at, updated_at]
@@ -37724,7 +37766,7 @@ components:
     ChatChannel:
       type: object
       description: Settings of a `chat` (web widget) channel.
-      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher, discussions, announce_updates, reply_preview, reply_sound, pre_chat]
+      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, greeting_translations, launcher, discussions, announce_updates, reply_preview, reply_sound, pre_chat]
       properties:
         public_key:
           type: string
@@ -37745,6 +37787,8 @@ components:
         greeting:
           type: string
           description: Shown before the first message; the inbox branding greeting when empty.
+        greeting_translations:
+          $ref: "#/components/schemas/GreetingTranslations"
         launcher:
           $ref: "#/components/schemas/ChatLauncher"
         discussions:
@@ -37779,6 +37823,8 @@ components:
         greeting:
           type: string
           maxLength: 500
+        greeting_translations:
+          $ref: "#/components/schemas/GreetingTranslations"
         launcher:
           $ref: "#/components/schemas/ChatLauncher"
         discussions:
@@ -42842,7 +42888,10 @@ components:
       properties:
         greeting:
           type: string
-          description: The channel greeting, else the inbox branding greeting, else empty.
+          description: |
+            The channel greeting, else the inbox branding greeting, else empty; in the request's
+            language (`Accept-Language`: each tag, then its parents) when that greeting has a text for
+            it, else its default text.
         launcher_position:
           $ref: "#/components/schemas/ChatLauncherPosition"
         launcher_color:
@@ -42889,7 +42938,7 @@ components:
         name:
           type: string
         branding:
-          $ref: "#/components/schemas/InboxBranding"
+          $ref: "#/components/schemas/ClientInboxBranding"
         default_locale:
           $ref: "#/components/schemas/LanguageTag"
         timezone:

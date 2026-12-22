@@ -312,6 +312,197 @@ func TestPreChatSettings(t *testing.T) {
 	}
 }
 
+func TestGreetingTranslations(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	other := newChatTeam(t, h, "live", true)
+	channel, inbox := "/v1/channels/"+ct.channel, "/v1/inboxes/"+ct.chatInbox
+	chat := func(fields map[string]any) map[string]any {
+		body := map[string]any{"allowed_origins": []string{ct.origin}, "allow_anonymous": true}
+		for k, v := range fields {
+			body[k] = v
+		}
+		return map[string]any{"chat": body}
+	}
+	branding := func(fields map[string]any) map[string]any { return map[string]any{"branding": fields} }
+	texts := func(at any) string {
+		b, _ := json.Marshal(at.(map[string]any)["greeting_translations"])
+		return string(b)
+	}
+	greetings := func(in map[string]any) string {
+		return fmt.Sprint(in["chat"].(map[string]any)["greeting"], " / ", in["branding"].(map[string]any)["greeting"])
+	}
+	visitor := func(language string) *client {
+		c := h.client()
+		c.origin = ct.origin
+		c.language = language
+		return c
+	}
+	check := func(when, language, want string) {
+		t.Helper()
+		c := visitor(language)
+		public := c.expect(http.StatusOK, "GET", "/client/v1/channels/"+ct.key, nil)
+		started := c.expect(http.StatusCreated, "POST", "/client/v1/session", map[string]any{"channel_key": ct.key})
+		c.bearer = started.str("token")
+		current := c.expect(http.StatusOK, "GET", "/client/v1/session", nil)
+		for _, r := range []response{public, started, current} {
+			in, ok := r.body["inbox"].(map[string]any)
+			if !ok {
+				in = r.body
+			}
+			if got := greetings(in); got != want {
+				t.Fatalf("%s, %q: %s, want %s", when, language, got, want)
+			}
+			if strings.Contains(string(r.raw), "greeting_translations") {
+				t.Fatalf("%s: the client API sends the texts of every language: %s", when, r.raw)
+			}
+		}
+	}
+
+	ct.owner.expect(http.StatusOK, "PATCH", inbox, branding(map[string]any{"greeting": "Inbox"}))
+	check("no translations", "tr", "Hi there / Inbox")
+	if got := texts(ct.owner.expect(http.StatusOK, "GET", channel, nil).body["chat"]); got != "{}" {
+		t.Fatalf("a channel without texts answers %s", got)
+	}
+
+	in := ct.owner.expect(http.StatusOK, "PATCH", inbox, branding(map[string]any{"greeting": "Inbox", "greeting_translations": map[string]string{"tr": "Kutu", "de": "Postfach"}}))
+	if got := texts(in.body["branding"]); got != `{"de":"Postfach","tr":"Kutu"}` {
+		t.Fatalf("branding stored %s", got)
+	}
+	check("only the inbox has texts", "tr", "Hi there / Kutu")
+	ch := ct.owner.expect(http.StatusOK, "PATCH", channel, chat(map[string]any{"greeting": "Hello", "greeting_translations": map[string]string{"tr": " Merhaba ", "pt-BR": "Oi", "zh-Hant": "您好"}}))
+	if got := texts(ch.body["chat"]); got != `{"pt-br":"Oi","tr":"Merhaba","zh-hant":"您好"}` {
+		t.Fatalf("channel stored %s", got)
+	}
+	for language, want := range map[string]string{
+		"":                          "Hello / Inbox",
+		"tr":                        "Merhaba / Kutu",
+		"TR-tr":                     "Merhaba / Kutu",
+		"pt-br":                     "Oi / Inbox",
+		"pt":                        "Hello / Inbox",
+		"zh-Hant-HK":                "您好 / Inbox",
+		"de-AT":                     "Hello / Postfach",
+		"fr, en;q=0.9":              "Hello / Inbox",
+		"fr, pt-BR;q=0.4, tr;q=0.8": "Merhaba / Kutu",
+		"*":                         "Hello / Inbox",
+	} {
+		check("both have texts", language, want)
+	}
+
+	ct.owner.expect(http.StatusOK, "PATCH", channel, chat(map[string]any{"greeting": "Hello again"}))
+	ct.owner.expect(http.StatusOK, "PATCH", inbox, branding(map[string]any{"greeting": "Inbox", "color": "#112233"}))
+	ct.owner.expect(http.StatusOK, "PATCH", inbox, map[string]any{"ask_for_rating": true})
+	check("payloads without the field keep the texts", "tr", "Merhaba / Kutu")
+	check("payloads without the field keep the texts", "fr", "Hello again / Inbox")
+
+	many, full := map[string]string{}, map[string]string{}
+	for i := range 51 {
+		tag := "x" + string(rune('a'+i/26)) + string(rune('a'+i%26))
+		many[tag] = "x"
+		if i < 50 {
+			full[tag] = strings.Repeat("ş", 500)
+		}
+	}
+	for want, bad := range map[string]map[string]any{
+		"greeting_translations has at most 50 languages":                       {"greeting": "Hello", "greeting_translations": many},
+		"greeting_translations.pt-BR must be 1 to 500 characters":              {"greeting": "Hello", "greeting_translations": map[string]string{"pt-BR": " "}},
+		"greeting_translations.tr must be 1 to 500 characters":                 {"greeting": "Hello", "greeting_translations": map[string]string{"tr": strings.Repeat("x", 501)}},
+		"greeting_translations.tr must be plain text":                          {"greeting": "Hello", "greeting_translations": map[string]string{"tr": "a\x00b"}},
+		"greeting_translations keys must be language tags such as tr or pt-BR": {"greeting": "Hello", "greeting_translations": map[string]string{"tr_TR": "x"}},
+		"greeting_translations keys must be unique: pt-br":                     {"greeting": "Hello", "greeting_translations": map[string]string{"pt-BR": "x", "pt-br": "y"}},
+		"greeting is required when greeting_translations is set":               {"greeting": " ", "greeting_translations": map[string]string{"tr": "x"}},
+	} {
+		for path, body := range map[string]map[string]any{channel: chat(bad), inbox: branding(bad)} {
+			field := "chat."
+			if path == inbox {
+				field = "branding."
+			}
+			if r := ct.owner.expect(http.StatusBadRequest, "PATCH", path, body); r.str("code") != "validation_failed" || r.str("detail") != field+want {
+				t.Fatalf("%s: %s, want %s", path, r.raw, field+want)
+			}
+		}
+		ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", inbox+"/channels", map[string]any{"kind": "chat", "name": "Docs", "chat": chat(bad)["chat"]})
+		ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/inboxes", map[string]any{"name": "Docs", "slug": "docs", "branding": bad})
+	}
+	for _, body := range []map[string]any{{}, {"greeting": ""}} {
+		if r := ct.owner.expect(http.StatusBadRequest, "PATCH", channel, chat(body)); r.str("detail") != "chat.greeting is required when greeting_translations is set" {
+			t.Fatalf("emptying a translated greeting: %s", r.raw)
+		}
+		if r := ct.owner.expect(http.StatusBadRequest, "PATCH", inbox, branding(body)); r.str("detail") != "branding.greeting is required when greeting_translations is set" {
+			t.Fatalf("emptying a translated greeting: %s", r.raw)
+		}
+	}
+	set := map[string]any{"greeting": "Hello", "greeting_translations": map[string]string{"tr": "Selam"}}
+	ct.agent.expectProblem(http.StatusForbidden, "forbidden", "PATCH", channel, chat(set))
+	ct.agent.expectProblem(http.StatusForbidden, "forbidden", "PATCH", inbox, branding(set))
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "PATCH", channel, chat(set))
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "PATCH", inbox, branding(set))
+	check("refused writes", "tr", "Merhaba / Kutu")
+
+	cs := ct.session(h, map[string]any{})
+	if _, status, err := dialContact(h, cs.token, ct.origin, "?locale=tr_TR"); err == nil || status != http.StatusBadRequest {
+		t.Fatalf("locale=tr_TR: %d %v", status, err)
+	}
+	dial := func(query, language string) *wsClient {
+		t.Helper()
+		ws, _, err := dialContactWith(h, cs.token, http.Header{"Origin": {ct.origin}, "Accept-Language": {language}}, query)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ws.ready()
+		return ws
+	}
+	turkish, german, header := dial("?locale=tr-TR", "de"), dial("?locale=de", "tr"), dial("", "tr")
+	frame := func(ws *wsClient, want string) {
+		t.Helper()
+		m := ws.nextNot("presence")
+		var data map[string]any
+		if err := json.Unmarshal(m.Data, &data); err != nil || m.Type != "inbox.updated" || greetings(data) != want || strings.Contains(string(m.Data), "greeting_translations") {
+			t.Fatalf("frame %s: %s %v, want %s", m.Type, m.Data, err, want)
+		}
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", channel, chat(map[string]any{"greeting": "Hello again", "greeting_translations": map[string]string{"tr": "Selam"}}))
+	frame(turkish, "Selam / Kutu")
+	frame(header, "Selam / Kutu")
+	german.quiet(300*time.Millisecond, "presence")
+	ct.owner.expect(http.StatusOK, "PATCH", channel, chat(map[string]any{"greeting": "", "greeting_translations": map[string]string{}}))
+	frame(turkish, "Kutu / Kutu")
+	frame(header, "Kutu / Kutu")
+	frame(german, "Postfach / Postfach")
+	check("the inbox's greeting stands in", "de", "Postfach / Postfach")
+	ct.owner.expect(http.StatusOK, "PATCH", inbox, branding(map[string]any{"greeting": "Inbox", "greeting_translations": map[string]string{}}))
+	frame(turkish, "Inbox / Inbox")
+	frame(german, "Inbox / Inbox")
+	if got := texts(ct.owner.expect(http.StatusOK, "GET", inbox, nil).body["branding"]); got != "null" {
+		t.Fatalf("cleared branding answers %s", got)
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", channel, chat(map[string]any{"greeting": "Hello", "greeting_translations": full}))
+
+	mcp := h.mcpSession(h.oauthToken(ct.owner, ct.ws, "Claude Code", testOrigin+"/mcp", []string{"inboxes:read", "inboxes:manage"}))
+	for _, step := range []struct {
+		args map[string]any
+		want string
+	}{
+		{map[string]any{"greeting_translations": map[string]string{"pt-BR": "Oi"}}, `{"pt-br":"Oi"}`},
+		{map[string]any{"greeting": "Welcome"}, `{"pt-br":"Oi"}`},
+		{map[string]any{"greeting": "", "greeting_translations": map[string]string{}}, "null"},
+	} {
+		step.args["channel_id"] = ct.channel
+		if up, errText := callTool(t, mcp, "update_chat_channel", step.args); errText != "" || texts(up) != step.want {
+			t.Fatalf("update_chat_channel with %v: %v %s", step.args, up, errText)
+		}
+	}
+	create := map[string]any{"inbox_id": ct.chatInbox, "name": "Docs", "origins": []string{"https://docs.example"}, "greeting_translations": map[string]string{"tr": "Selam"}}
+	if _, errText := callTool(t, mcp, "create_chat_channel", create); !strings.Contains(errText, "chat.greeting is required when greeting_translations is set") {
+		t.Fatalf("create_chat_channel without a greeting: %q", errText)
+	}
+	create["greeting"] = "Hello"
+	if made, errText := callTool(t, mcp, "create_chat_channel", create); errText != "" || texts(made) != `{"tr":"Selam"}` {
+		t.Fatalf("create_chat_channel: %v %s", made, errText)
+	}
+}
+
 func TestClientContactDetails(t *testing.T) {
 	t.Parallel()
 	h := privateHarness(t)

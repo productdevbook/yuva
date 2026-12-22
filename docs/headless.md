@@ -87,6 +87,18 @@ seconds, keep backing off while it repeats, and reconnect only when the page or 
 A connection replays at most 1,000 events and nothing from before its session was created. When more lie
 between `last_event_id` and now it sends `resync_required`: reload over HTTP, as for an expired position.
 
+### The visitor's language
+
+Send the visitor's language as `Accept-Language` on `/client/v1` requests. `inbox.chat.greeting` and
+`inbox.branding.greeting` then carry the greeting in that language (`de-AT` also takes a `de` text), or the default
+greeting when there is none. A browser cannot set headers on a WebSocket, so give `GET /client/v1/realtime` the
+same tag as `?locale=`: its `inbox.updated` frames use it. A value that is no language tag answers `400`.
+
+Set the texts with `greeting_translations` next to `greeting`, in `chat` on a chat channel or in `branding` on an
+inbox: an object of language tag to text, at most 50 of up to 500 characters each. A channel's greeting wins over
+the inbox's. An update without the field keeps the texts and `{}` clears them; `greeting` cannot be empty while
+there are any.
+
 ### The visitor's name and e-mail address
 
 When a chat channel asks for them, `inbox.chat.pre_chat` on the session and channel answers says so: `name` and

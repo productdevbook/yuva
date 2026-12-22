@@ -92,6 +92,19 @@ Eine Verbindung spielt höchstens 1.000 Ereignisse erneut ab und nichts von vor 
 Liegen zwischen `last_event_id` und jetzt mehr, sendet sie `resync_required`: Laden Sie über HTTP neu, wie bei
 einer abgelaufenen Position.
 
+### Sprache des Besuchers
+
+Senden Sie die Sprache des Besuchers als `Accept-Language` mit den Anfragen an `/client/v1`. `inbox.chat.greeting`
+und `inbox.branding.greeting` enthalten dann die Begrüßung in dieser Sprache (`de-AT` nimmt auch einen Text für
+`de`), sonst die Standardbegrüßung. Ein Browser kann bei einem WebSocket keine Header setzen; geben Sie
+`GET /client/v1/realtime` deshalb denselben Tag als `?locale=` mit: Die `inbox.updated`-Ereignisse verwenden ihn.
+Ein Wert, der kein Sprach-Tag ist, ergibt `400`.
+
+Die Texte setzen Sie mit `greeting_translations` neben `greeting`, in `chat` eines Chat-Kanals oder in `branding`
+eines Posteingangs: ein Objekt von Sprach-Tag zu Text, höchstens 50 mit je bis zu 500 Zeichen. Die Begrüßung des
+Kanals geht der des Posteingangs vor. Ein Update ohne das Feld behält die Texte, `{}` löscht sie; `greeting` darf
+nicht leer sein, solange es Texte gibt.
+
 ### Name und E-Mail-Adresse des Besuchers
 
 Fragt ein Chat-Kanal danach, steht das in `inbox.chat.pre_chat` der Sitzungs- und Kanalantworten: `name` und

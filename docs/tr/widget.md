@@ -188,6 +188,7 @@ Pencere 47 dil konuşur: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, `pt-BR`
 | Anonim ziyaretçiler (`allow_anonymous`) | Kimlik token'ı olmayan ziyaretçiler sohbet edebilir. |
 | E-posta adresi isteme (`ask_email_offline`) | Kimse müsait değilken adres ister. Okunmamış yanıtlar `YUVA_CHAT_EMAIL_DELAY` (varsayılan 5 dakika) sonra e-postayla gönderilir. Gelen kutusunda bir e-posta kanalı gerekir. |
 | Karşılama mesajı (`greeting`) | İlk mesajdan önce gösterilir. |
+| Dile göre karşılama (`greeting_translations`) | Dil etiketine göre en çok 50 metin, örneğin `{"tr": "Merhaba", "pt-BR": "Olá"}`; diğer her dil `greeting` metnini görür, bu yüzden o da zorunlu olur. Tarayıcının dilleri sırasıyla belirler: varsayılan karşılamanın dilinde de bir metin ekleyin, yoksa listesinde `tr` de olan bir ziyaretçi onu görür. API ya da [MCP](mcp.md) üzerinden ayarlanır. |
 | Düğme (`launcher`) | `position` ve `color` (`#rrggbb`). |
 | Güncellemeleri duyur (`announce_updates`) | Varsayılan olarak kapalı. Okunmamış mesaj yokken başlatıcı, okunmamış [Yenilikler](whats-new.md#4-widget-içinde) kayıtlarının sayısını gösterir. |
 | Yanıt önizlemesi (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın önizlemesine izin verir. Widget ayarı alır ama henüz önizleme göstermez. |

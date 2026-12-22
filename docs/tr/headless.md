@@ -89,6 +89,18 @@ Bir bağlantı en çok 1.000 olayı tekrar oynatır ve oturumu oluşturulmadan �
 `last_event_id` ile şimdi arasında daha fazlası varsa `resync_required` gönderir: süresi dolmuş bir konum gibi
 HTTP üzerinden yeniden yükleyin.
 
+### Ziyaretçinin dili
+
+`/client/v1` isteklerinde ziyaretçinin dilini `Accept-Language` ile gönderin. `inbox.chat.greeting` ve
+`inbox.branding.greeting` o zaman karşılamayı o dilde taşır (`de-AT` için `de` metni de kullanılır), yoksa varsayılan
+karşılamayı. Tarayıcı bir WebSocket'e başlık ekleyemez; bu yüzden aynı etiketi `GET /client/v1/realtime` isteğine
+`?locale=` olarak verin: `inbox.updated` olayları onu kullanır. Dil etiketi olmayan bir değer `400` yanıtını alır.
+
+Metinleri `greeting` alanının yanındaki `greeting_translations` ile ayarlayın; sohbet kanalında `chat`, gelen
+kutusunda `branding` içinde: dil etiketinden metne bir nesne, her biri en çok 500 karakterlik en çok 50 metin.
+Kanalın karşılaması gelen kutusununkinin önüne geçer. Alanı içermeyen bir güncelleme metinleri korur, `{}` siler;
+metin varken `greeting` boş olamaz.
+
 ### Ziyaretçinin adı ve e-posta adresi
 
 Bir sohbet kanalı bunları istiyorsa oturum ve kanal yanıtlarındaki `inbox.chat.pre_chat` bunu söyler: `name` ve

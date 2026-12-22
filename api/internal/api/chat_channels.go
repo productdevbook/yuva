@@ -59,6 +59,7 @@ func chatChannelBody(c store.ChatChannel) *oas.ChatChannel {
 		Greeting: c.Greeting, AllowedOrigins: make([]oas.Origin, len(c.AllowedOrigins)),
 		Launcher: oas.ChatLauncher{Color: c.LauncherColor}, Discussions: oas.DiscussionMode(c.Discussions), AnnounceUpdates: c.AnnounceUpdates,
 		ReplyPreview: c.ReplyPreview, ReplySound: c.ReplySound, PreChat: preChatBody(c),
+		GreetingTranslations: languageTexts(c.GreetingTranslations),
 	}
 	for i, o := range c.AllowedOrigins {
 		out.AllowedOrigins[i] = oas.Origin(o)
@@ -99,7 +100,7 @@ func appChannelBody(c store.ChatChannel) *oas.AppChannel {
 func appChannelParams(workspaceID, channelID uuid.UUID, in *oas.AppChannelInput, cur *store.ChatChannel) (store.SaveChatChannelParams, error) {
 	out := store.SaveChatChannelParams{
 		WorkspaceID: workspaceID, ChannelID: channelID, AskEmailOffline: true, AllowedOrigins: []string{}, Platforms: allPlatforms,
-		Discussions: string(oas.DiscussionModeOff),
+		Discussions: string(oas.DiscussionModeOff), GreetingTranslations: []byte("{}"),
 		PreChatName: string(oas.PreChatOff), PreChatEmail: string(oas.PreChatOff), PreChatTiming: string(oas.PreChatBeforeFirstMessage),
 	}
 	if cur != nil {
@@ -199,6 +200,17 @@ func chatChannelParams(workspaceID, channelID uuid.UUID, in *oas.ChatChannelInpu
 		}
 		out.Greeting = g
 	}
+	var translations map[string]string
+	if in.GreetingTranslations != nil {
+		translations = *in.GreetingTranslations
+	} else if cur != nil {
+		translations = languageTexts(cur.GreetingTranslations)
+	}
+	texts, err := greetingTranslations("chat", out.Greeting, translations)
+	if err != nil {
+		return out, err
+	}
+	out.GreetingTranslations = mustJSON(texts)
 	if l := in.Launcher; l != nil {
 		if l.Position != nil {
 			if !l.Position.Valid() {

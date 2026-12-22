@@ -22,8 +22,9 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
 5. **[New]** The next opening time is computed by the server (`opens_at`), once, for every client,
    so daylight saving is handled in one place. It skips the closed days of M49 (`BusinessHours.closures`),
    whichever of the two lands second adds that.
-6. **[Change]** The greeting becomes per language. Reason: the widget speaks 47 languages and the
-   greeting is one string. The existing string stays the default.
+6. **[Exists]** (the server side; the widget and the SDKs do not send their own locale yet) The greeting is per
+   language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
+   default.
 7. **[New]** A proactive message is a channel setting evaluated in the browser. Nothing is sent to
    the server when it is shown or dismissed, so there are no view counts; the panel shows only how
    many conversations each one started. No journeys, A/B tests, exit intent or targeting by
@@ -112,7 +113,7 @@ enabled with at least one interval. It is the first interval start after now in 
 that is not on a closed day (M49), searched to 8 days past the end of the current closure; absent
 otherwise (also with hours disabled during a closure). No schema change.
 
-### 2.4 Greeting per language **[Change]**
+### 2.4 Greeting per language **[Exists]**
 
 `InboxBranding.greeting_translations` and `ChatChannel`/`ChatChannelInput.greeting_translations`:
 object of language tag to text, at most 50 entries, each 1 to 500 characters. Absent keeps, `{}`
@@ -130,7 +131,19 @@ On `/client/v1`, `chat.greeting` and `branding.greeting` carry the text for the 
 is the team's choice). The channel's greeting and its translations win over the inbox's; the maps are
 never sent to clients. `GET /client/v1/realtime` takes `locale` (language tag), since a browser cannot
 set headers on a WebSocket; `inbox.updated` frames use it. The widget, headless client and SDKs send
-`Accept-Language` with their own locale on session and channel requests.
+`Accept-Language` with their own locale on session and channel requests **[New]**.
+
+As built: migration 00186 (`chat_channels.greeting_translations`); the inbox's texts are in its `branding` JSON.
+Keys are stored and returned in lower case. Two more messages: `<field>.greeting_translations keys must be unique: <tag>`
+for tags that differ only in case and `<field>.greeting_translations.<tag> must be plain text` for a NUL character.
+Absent keeps also when the same request empties the greeting, so a client that does not know the field gets the
+`greeting is required` error instead of deleting the texts; send `{}` with it. `ChatChannel` always has the map,
+`InboxBranding` only when it is not empty, and `/client/v1` has its own `ClientInboxBranding` without it. A header
+that lists several languages takes the first one that has a text, before the default string: a browser set to
+`en, tr;q=0.5` gets the Turkish text unless `en` has one too. `locale` on the WebSocket stands in for the
+handshake's `Accept-Language` in every localized text of the frames, and a value that is no language tag answers
+`400 validation_failed` (`locale must be a language tag such as en or tr`). A change that leaves a connection's own
+text as it was sends it no `inbox.updated`.
 
 ### 2.5 Latest page **[New]**
 

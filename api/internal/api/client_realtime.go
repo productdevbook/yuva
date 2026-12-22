@@ -63,6 +63,13 @@ func (s *Server) serveClientRealtime(w http.ResponseWriter, r *http.Request) {
 		}
 		resumeFrom = &id
 	}
+	if v := r.URL.Query().Get("locale"); v != "" {
+		if len(v) > 35 || !languagePattern.MatchString(v) {
+			writeProblem(w, errValidation("locale must be a language tag such as en or tr"))
+			return
+		}
+		r.Header.Set("Accept-Language", v)
+	}
 	if r.URL.Query().Has("token") {
 		writeProblem(w, errContactUnauthenticated)
 		return
