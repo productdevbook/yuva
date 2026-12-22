@@ -442,7 +442,7 @@ conversation, the same transaction hands over; when somebody else ended the stat
 and in that transaction with the connection, the agent and the channel locked for share, everything that allowed the
 answer is read again: the connection and its key (`provider`), the mode and the consent (`turned_off`), the languages
 (`language`) and the budget (`budget`). A difference hands over with that reason, and a text already written stays as a
-draft. A redaction of the
+draft, whatever the reason, as long as the passages it rests on are still there: only the team reads it. A redaction of the
 message during the run hands over (`unsure`). A run that starts after the deadline makes no call and hands over
 (`provider`), as the sweep would.
 

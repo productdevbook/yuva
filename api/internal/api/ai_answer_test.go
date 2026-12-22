@@ -1589,7 +1589,7 @@ func TestConversationsByAIState(t *testing.T) {
 			t.Errorf("%s: %v, want %v", query, got, want)
 		}
 	}
-	expectField(t, ct.owner.do("GET", "/v1/conversations?ai_state=busy", nil), http.StatusBadRequest, "validation_failed", "ai_state")
+	ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "GET", "/v1/conversations?ai_state=busy", nil)
 	if got := list(newTeam(t, h).owner, "ai_state=handling,handed_over,stopped"); len(got) != 0 {
 		t.Errorf("another workspace lists %v", got)
 	}
@@ -1600,11 +1600,13 @@ func TestAIMeasuredCost(t *testing.T) {
 	h, ct, _ := newAITeam(t, newStepAI())
 	conv := ct.session(h, map[string]any{}).start("Refund?")
 	runs := func(n int, purpose, outcome, model string, micros int) {
-		h.exec(`INSERT INTO ai_runs (id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, mode, outcome, language,
+		h.exec(`WITH m AS (INSERT INTO messages (id, workspace_id, conversation_id, kind, direction, author_type, author_ai, body, created_at)
+				SELECT gen_random_uuid(), $1, $2, 'message', 'out', 'bot', true, 'An answer', now() FROM generate_series(1, $8::int) RETURNING id)
+			INSERT INTO ai_runs (id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, mode, outcome, language,
 				passage_ids, given_ids, article_ids, document_ids, team_content, model, prompt_version, input_tokens, cache_read_tokens,
 				cache_write_tokens, output_tokens, cost_micros, ms, created_at)
-			SELECT gen_random_uuid(), $1, $2, gen_random_uuid(), $3, $4, false, 'automatic', $5, 'en', '{}', '{}', '{}', '{}', false, $6, 1, 0, 0, 0, 0,
-				$7::bigint + (i % 2) * 2, 0, now() FROM generate_series(1, $8::int) i`, ct.ws, conv, ct.chatInbox, purpose, outcome, model, micros, n)
+			SELECT gen_random_uuid(), $1, $2, m.id, $3, $4, false, 'automatic', $5, 'en', '{}', '{}', '{}', '{}', false, $6, 1, 0, 0, 0, 0,
+				$7::bigint + (m.i % 2) * 2, 0, now() FROM (SELECT id, row_number() OVER () AS i FROM m) m`, ct.ws, conv, ct.chatInbox, purpose, outcome, model, micros, n)
 	}
 	measured := func(c *client) []any {
 		t.Helper()
