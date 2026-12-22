@@ -956,7 +956,7 @@ Accept: every item of the milestone is closed with its acceptance shown on a run
 
 ## M54 — Member apps
 
-Status: planned. Design `docs/specs/m54-member-apps.md`; 18 items in `backlog.md`, GitHub milestone "M54 · Member apps".
+Status: in progress. Design `docs/specs/m54-member-apps.md`; 18 items in `backlog.md`, GitHub milestone "M54 · Member apps".
 
 Members work from native iOS and Android apps with any Yuva server (M10): the server parts first, then the
 apps.
