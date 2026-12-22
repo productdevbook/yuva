@@ -276,6 +276,9 @@ func (s *Server) PurgeWorkspace(ctx context.Context, workspaceID uuid.UUID, budg
 		return out, err
 	}
 	err := s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
+		if live, err := lockWorkspaceRows(ctx, q, workspaceID); err != nil || !live {
+			return err
+		}
 		uploads, err := q.ListImportStorageKeys(ctx, store.ListImportStorageKeysParams{WorkspaceID: workspaceID})
 		if err != nil {
 			return err

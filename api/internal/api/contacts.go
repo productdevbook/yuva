@@ -1143,14 +1143,14 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 		ids := []uuid.UUID{to, from}
 		slices.SortFunc(ids, func(a, b uuid.UUID) int { return a.Compare(b) })
 		for _, id := range ids {
-			r, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: p.workspaceID, ID: id})
+			r, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: p.workspaceID, ID: id})
 			if store.IsNotFound(err) {
 				return errContactGone
 			}
 			if err != nil {
 				return err
 			}
-			locked[id] = r
+			locked[id] = store.LockContactRow(r)
 		}
 		target, source := locked[to], locked[from]
 		attrs := map[string]any{}
