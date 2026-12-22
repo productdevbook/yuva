@@ -3,6 +3,7 @@ import { EyeIcon, PlusIcon } from "lucide-react"
 import { useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
+import { ColorValue, LongValue, type FactRow } from "@/components/FactsCard"
 import { LanguagePicker } from "@/components/LanguagePicker"
 import { PopoverButton } from "@/components/PopoverButton"
 import { ProductMark } from "@/components/ProductMark"
@@ -19,7 +20,7 @@ import { ProductCard, type CardDraft } from "@/features/settings/products/Produc
 import { ProductChoice } from "@/features/settings/products/ProductChoice"
 import type { InboxPurpose } from "@/lib/api"
 import { languageName, useLanguageName } from "@/lib/format"
-import { useSession } from "@/lib/session"
+import { useInboxes } from "@/lib/workspace"
 
 export function GeneralIntro({ draft, open }: { draft: CardDraft; open?: number }) {
   const { i18n } = useLingui()
@@ -58,8 +59,8 @@ export function GeneralIntro({ draft, open }: { draft: CardDraft; open?: number 
 
 export function UsageCard({ draft }: { draft: CardDraft }) {
   const { t } = useLingui()
-  const { canManage } = useSession()
-  const { d, setD, inbox, locked } = draft
+  const products = useInboxes().data ?? []
+  const { d, setD, inbox } = draft
   const name = inbox.name
   if (inbox.mailbox) return null
   return (
@@ -69,12 +70,24 @@ export function UsageCard({ draft }: { draft: CardDraft }) {
       title={<Trans>Use</Trans>}
       text={<Trans>Which tools work for {name}.</Trans>}
       note={<Trans>Team mail turns automatic assignment off.</Trans>}
+      facts={[
+        [t`Use`, d.purpose === "mail" ? t`Team mail` : t`Support`],
+        ...(d.purpose === "mail"
+          ? [
+              [
+                t`Product`,
+                d.product
+                  ? (products.find((p) => p.id === d.product)?.name ?? t`A product you cannot see`)
+                  : t`No product`,
+              ] as FactRow,
+            ]
+          : []),
+      ]}
     >
       <RadioList<InboxPurpose>
         id="purpose"
         label={t`Use`}
         value={d.purpose}
-        disabled={locked}
         onChange={(purpose) => setD((x) => ({ ...x, purpose }))}
         options={[
           {
@@ -90,19 +103,15 @@ export function UsageCard({ draft }: { draft: CardDraft }) {
         ]}
       />
       {d.purpose === "mail" && (
-        <ProductChoice
-          name={d.name}
-          value={d.product}
-          disabled={!canManage}
-          onChange={(product) => setD((x) => ({ ...x, product }))}
-        />
+        <ProductChoice name={d.name} value={d.product} onChange={(product) => setD((x) => ({ ...x, product }))} />
       )}
     </ProductCard>
   )
 }
 
 export function NameCard({ draft }: { draft: CardDraft }) {
-  const { d, setD, inbox, locked } = draft
+  const { t } = useLingui()
+  const { d, setD, inbox } = draft
   const bad = problems(d)
   const set = (p: Partial<typeof d>) => setD((x) => ({ ...x, ...p }))
   return (
@@ -112,6 +121,12 @@ export function NameCard({ draft }: { draft: CardDraft }) {
       title={<Trans>Name and colour</Trans>}
       text={<Trans>Your team sees this name and colour in the panel, your customers in the chat window.</Trans>}
       note={<Trans>The short name shows in addresses and the chat window; at most 64 characters.</Trans>}
+      facts={[
+        [t`Name`, <bdi key="name">{d.name}</bdi>],
+        [t`Short name`, d.slug],
+        [t`Description`, <LongValue key="description">{d.description}</LongValue>],
+        [t`Colour`, <ColorValue key="color" color={d.color} />],
+      ]}
       preview={
         inbox.purpose !== "mail" && (
           <CardPreview icon={<EyeIcon />} label={<Trans>How your team and customers see it</Trans>}>
@@ -136,7 +151,6 @@ export function NameCard({ draft }: { draft: CardDraft }) {
           id="inbox-name"
           label={<Trans>Name</Trans>}
           maxLength={200}
-          disabled={locked}
           error={bad.name && <Trans>Give it a name.</Trans>}
           value={d.name}
           onChange={(name) => set({ name })}
@@ -146,7 +160,6 @@ export function NameCard({ draft }: { draft: CardDraft }) {
           label={<Trans>Short name</Trans>}
           error={bad.slug && <Trans>Use lowercase letters, digits and single dashes.</Trans>}
           maxLength={64}
-          disabled={locked}
           value={d.slug}
           onChange={(slug) => set({ slug })}
         />
@@ -163,25 +176,19 @@ export function NameCard({ draft }: { draft: CardDraft }) {
         }
         rows={2}
         maxLength={1000}
-        disabled={locked}
         value={d.description}
         hint={<Trans>What {inbox.name} is, for your team; customers do not see it.</Trans>}
         onChange={(description) => set({ description })}
       />
-      <ColorField
-        id="inbox-color"
-        label={<Trans>Colour</Trans>}
-        disabled={locked}
-        value={d.color}
-        onChange={(color) => set({ color })}
-      />
+      <ColorField id="inbox-color" label={<Trans>Colour</Trans>} value={d.color} onChange={(color) => set({ color })} />
     </ProductCard>
   )
 }
 
 export function LanguageCard({ draft }: { draft: CardDraft }) {
   const { t } = useLingui()
-  const { d, setD, inbox, locked } = draft
+  const language = useLanguageName()
+  const { d, setD, inbox } = draft
   const name = inbox.name
   return (
     <ProductCard
@@ -190,6 +197,10 @@ export function LanguageCard({ draft }: { draft: CardDraft }) {
       title={<Trans>Language</Trans>}
       text={<Trans>The language of the automatic messages Yuva sends for {name}.</Trans>}
       note={<Trans>Feedback categories need a name in this language.</Trans>}
+      facts={[
+        [t`Language`, language(d.locale)],
+        [t`Languages the team answers in`, d.languages.map(language).join(", ") || "–"],
+      ]}
     >
       <FieldRow id="inbox-language" label={<span className="sr-only">{t`Language`}</span>}>
         <div className="max-w-xs">
@@ -197,24 +208,16 @@ export function LanguageCard({ draft }: { draft: CardDraft }) {
             id="inbox-language"
             label={t`Language`}
             value={d.locale}
-            onChange={(locale) => !locked && setD((x) => ({ ...x, locale }))}
+            onChange={(locale) => setD((x) => ({ ...x, locale }))}
           />
         </div>
       </FieldRow>
-      <Languages value={d.languages} disabled={locked} onChange={(languages) => setD((x) => ({ ...x, languages }))} />
+      <Languages value={d.languages} onChange={(languages) => setD((x) => ({ ...x, languages }))} />
     </ProductCard>
   )
 }
 
-function Languages({
-  value,
-  disabled,
-  onChange,
-}: {
-  value: string[]
-  disabled: boolean
-  onChange: (tags: string[]) => void
-}) {
+function Languages({ value, onChange }: { value: string[]; onChange: (tags: string[]) => void }) {
   const { t } = useLingui()
   const name = useLanguageName()
   return (
@@ -228,12 +231,12 @@ function Languages({
           <RemovableChip
             key={tag}
             label={t`Remove ${name(tag)}`}
-            onRemove={() => !disabled && onChange(value.filter((x) => x !== tag))}
+            onRemove={() => onChange(value.filter((x) => x !== tag))}
           >
             {name(tag)}
           </RemovableChip>
         ))}
-        {!disabled && value.length < 20 && (
+        {value.length < 20 && (
           <PopoverButton
             align="start"
             button={

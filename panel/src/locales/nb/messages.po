@@ -2586,6 +2586,7 @@ msgstr "En personlig postboks åpnes bare for eieren; andre ser den låst."
 msgid "A policy that is off keeps its place in the list."
 msgstr "En policy som er av, beholder plassen sin i listen."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Et produkt du ikke kan se"
@@ -14064,6 +14065,9 @@ msgstr "Velg deretter hvor de skal."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Nei"
@@ -14514,6 +14518,7 @@ msgstr "Ingen policyer ennå. Samtaler har ingen svartidsmål."
 msgid "No proactive messages yet"
 msgstr "Ingen proaktive meldinger ennå"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Ikke noe produkt"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "Ikke sendt"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Ikke satt"
 
@@ -16584,6 +16590,7 @@ msgstr "Eiere og administratorer endrer delte makroer. Du kan bruke den i hvilke
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Eiere og administratorer endrer denne innstillingen."
@@ -17573,6 +17580,7 @@ msgstr "Proaktive meldinger"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "Skrev: {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Ja"

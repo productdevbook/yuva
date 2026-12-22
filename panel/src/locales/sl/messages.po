@@ -2586,6 +2586,7 @@ msgstr "Osebni poštni predal se odpre samo lastniku; drugi ga vidijo zaklenjene
 msgid "A policy that is off keeps its place in the list."
 msgstr "Izklopljeno pravilo ohrani svoje mesto na seznamu."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Izdelek, ki ga ne morete videti"
@@ -14064,6 +14065,9 @@ msgstr "Nato izberite, kam gredo."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Ne"
@@ -14514,6 +14518,7 @@ msgstr "Še ni pravil. Pogovori nimajo ciljev časa odgovora."
 msgid "No proactive messages yet"
 msgstr "Proaktivnih sporočil še ni"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Brez izdelka"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "Ni poslano"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Ni nastavljeno"
 
@@ -16584,6 +16590,7 @@ msgstr "Skupne makre spreminjajo lastniki in skrbniki. Uporabite ga lahko v kate
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "To nastavitev spreminjajo lastniki in skrbniki."
@@ -17573,6 +17580,7 @@ msgstr "Proaktivna sporočila"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "Napisal(a): {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Da"

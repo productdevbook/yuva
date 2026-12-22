@@ -2586,6 +2586,7 @@ msgstr "தனிப்பட்ட அஞ்சல்பெட்டி அத�
 msgid "A policy that is off keeps its place in the list."
 msgstr "முடக்கப்பட்ட கொள்கை பட்டியலில் தன் இடத்தை வைத்திருக்கும்."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "நீங்கள் பார்க்க முடியாத தயாரிப்பு"
@@ -14064,6 +14065,9 @@ msgstr "அடுத்து, அவர்கள் எங்கே செல�
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "இல்லை"
@@ -14514,6 +14518,7 @@ msgstr "இன்னும் கொள்கைகள் இல்லை. உ�
 msgid "No proactive messages yet"
 msgstr "இன்னும் முன்முயற்சி செய்திகள் இல்லை"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "தயாரிப்பு இல்லை"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "அனுப்பப்படவில்லை"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "அமைக்கப்படவில்லை"
 
@@ -16584,6 +16590,7 @@ msgstr "பகிரப்பட்ட மேக்ரோக்களை உர�
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "இந்த அமைப்பை உரிமையாளர்களும் நிர்வாகிகளும் மாற்றுகிறார்கள்."
@@ -17573,6 +17580,7 @@ msgstr "முன்முயற்சி செய்திகள்"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "எழுதினார்: {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ஆம்"

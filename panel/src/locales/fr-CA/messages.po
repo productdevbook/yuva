@@ -2586,6 +2586,7 @@ msgstr "Une boîte personnelle ne s’ouvre que pour son propriétaire ; les aut
 msgid "A policy that is off keeps its place in the list."
 msgstr "Une politique désactivée garde sa place dans la liste."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Un produit que vous ne pouvez pas voir"
@@ -14064,6 +14065,9 @@ msgstr "Ensuite, choisissez où ils vont."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Non"
@@ -14514,6 +14518,7 @@ msgstr "Aucune politique pour l’instant. Les conversations n’ont aucun objec
 msgid "No proactive messages yet"
 msgstr "Aucun message proactif pour l’instant"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Aucun produit"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "Non envoyé"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Non défini"
 
@@ -16584,6 +16590,7 @@ msgstr "Les propriétaires et les admins modifient les macros partagées. Vous p
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Les propriétaires et les admins modifient ce réglage."
@@ -17573,6 +17580,7 @@ msgstr "Messages proactifs"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "A écrit : {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Oui"

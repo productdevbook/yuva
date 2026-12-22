@@ -2586,6 +2586,7 @@ msgstr "O căsuță personală se deschide doar pentru proprietarul ei; ceilalț
 msgid "A policy that is off keeps its place in the list."
 msgstr "O politică dezactivată își păstrează locul în listă."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Un produs pe care nu îl puteți vedea"
@@ -14064,6 +14065,9 @@ msgstr "Apoi alege unde merg."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Nu"
@@ -14514,6 +14518,7 @@ msgstr "Încă nu există politici. Conversațiile nu au ținte de timp de răsp
 msgid "No proactive messages yet"
 msgstr "Încă nu există mesaje proactive"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Niciun produs"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "Netrimise"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Nesetat"
 
@@ -16584,6 +16590,7 @@ msgstr "Proprietarii și administratorii schimbă macrourile comune. Îl poți f
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Proprietarii și administratorii schimbă această setare."
@@ -17573,6 +17580,7 @@ msgstr "Mesaje proactive"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "A scris: {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Da"

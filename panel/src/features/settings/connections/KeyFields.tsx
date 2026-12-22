@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { TextField } from "@/features/settings/inputs"
 import { Optional } from "@/components/SettingsBlocks"
 import { useChange } from "@/features/settings/queries"
+import { useReturnFocus } from "@/hooks/use-return-focus"
 import { api, unwrap, type ApiKey } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -73,6 +74,7 @@ export function BotFields({
 }
 
 export function EditKey({ apiKey, onRevoke, onClose }: { apiKey: ApiKey; onRevoke: () => void; onClose: () => void }) {
+  const form = useReturnFocus()
   const { workspaceId: ws } = useSession()
   const [bot, setBot] = useState<Bot>({
     name: apiKey.name,
@@ -96,6 +98,7 @@ export function EditKey({ apiKey, onRevoke, onClose }: { apiKey: ApiKey; onRevok
   const ready = !!bot.name.trim() && avatarValid(bot.avatar)
   return (
     <form
+      ref={form}
       className="flex flex-col gap-3 border-t bg-band/60 px-4 py-3 sm:px-[18px]"
       onSubmit={(e) => {
         e.preventDefault()

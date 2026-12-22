@@ -2586,6 +2586,7 @@ msgstr "กล่องจดหมายส่วนตัวเปิดได
 msgid "A policy that is off keeps its place in the list."
 msgstr "นโยบายที่ปิดอยู่ยังคงอยู่ในตำแหน่งเดิมในรายการ"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "ผลิตภัณฑ์ที่คุณมองไม่เห็น"
@@ -14064,6 +14065,9 @@ msgstr "ถัดไป เลือกว่าพวกเขาจะไป�
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "ไม่"
@@ -14514,6 +14518,7 @@ msgstr "ยังไม่มีนโยบาย การสนทนาไ�
 msgid "No proactive messages yet"
 msgstr "ยังไม่มีข้อความเชิงรุก"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "ไม่มีผลิตภัณฑ์"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "ไม่ได้ส่ง"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "ยังไม่ได้ตั้งค่า"
 
@@ -16584,6 +16590,7 @@ msgstr "เจ้าของและผู้ดูแลเป็นผู้
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "เจ้าของและผู้ดูแลเป็นผู้เปลี่ยนการตั้งค่านี้"
@@ -17573,6 +17580,7 @@ msgstr "ข้อความเชิงรุก"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "เขียน: {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ใช่"

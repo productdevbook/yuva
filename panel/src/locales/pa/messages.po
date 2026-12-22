@@ -2586,6 +2586,7 @@ msgstr "ਨਿੱਜੀ ਮੇਲਬਾਕਸ ਸਿਰਫ਼ ਆਪਣੇ ਮ�
 msgid "A policy that is off keeps its place in the list."
 msgstr "ਬੰਦ ਕੀਤੀ ਨੀਤੀ ਸੂਚੀ ਵਿੱਚ ਆਪਣੀ ਥਾਂ ਰੱਖਦੀ ਹੈ।"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "ਇੱਕ ਉਤਪਾਦ ਜੋ ਤੁਸੀਂ ਨਹੀਂ ਦੇਖ ਸਕਦੇ"
@@ -14064,6 +14065,9 @@ msgstr "ਅੱਗੇ, ਚੁਣੋ ਕਿ ਉਹ ਕਿੱਥੇ ਜਾਣ।"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "ਨਹੀਂ"
@@ -14514,6 +14518,7 @@ msgstr "ਹਾਲੇ ਕੋਈ ਨੀਤੀ ਨਹੀਂ। ਗੱਲਬਾਤ�
 msgid "No proactive messages yet"
 msgstr "ਅਜੇ ਕੋਈ ਪ੍ਰੋਐਕਟਿਵ ਸੁਨੇਹਾ ਨਹੀਂ"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "ਕੋਈ ਉਤਪਾਦ ਨਹੀਂ"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "ਭੇਜੇ ਨਹੀਂ ਗਏ"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "ਸੈੱਟ ਨਹੀਂ"
 
@@ -16584,6 +16590,7 @@ msgstr "ਮਾਲਕ ਅਤੇ ਐਡਮਿਨ ਸਾਂਝੇ ਮੈਕਰੋ �
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "ਮਾਲਕ ਅਤੇ ਐਡਮਿਨ ਇਹ ਸੈਟਿੰਗ ਬਦਲਦੇ ਹਨ।"
@@ -17573,6 +17580,7 @@ msgstr "ਪ੍ਰੋਐਕਟਿਵ ਸੁਨੇਹੇ"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "ਲਿਖਿਆ: {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ਹਾਂ"

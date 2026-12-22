@@ -12,7 +12,7 @@ export function useReturnFocus() {
       const before = el?.previousElementSibling
       queueMicrotask(() => {
         if (el?.isConnected || document.activeElement !== document.body) return
-        const row = before?.isConnected ? before.nextElementSibling : parent?.firstElementChild
+        const row = before?.isConnected ? (before.nextElementSibling ?? before) : parent?.firstElementChild
         const buttons = [...(row?.querySelectorAll("button") ?? [])]
         const target = opener?.isConnected
           ? opener

@@ -2586,6 +2586,7 @@ msgstr "സ്വകാര്യ മെയിൽബോക്സ് അതിന�
 msgid "A policy that is off keeps its place in the list."
 msgstr "ഓഫ് ചെയ്ത നയം ലിസ്റ്റിൽ അതിന്റെ സ്ഥാനം നിലനിർത്തുന്നു."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "നിങ്ങൾക്ക് കാണാനാകാത്ത ഒരു ഉൽപ്പന്നം"
@@ -14064,6 +14065,9 @@ msgstr "അടുത്തതായി, അവർ എവിടേക്ക് �
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "ഇല്ല"
@@ -14514,6 +14518,7 @@ msgstr "ഇതുവരെ നയങ്ങളില്ല. സംഭാഷണങ
 msgid "No proactive messages yet"
 msgstr "ഇതുവരെ മുൻകൂർ സന്ദേശങ്ങളില്ല"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "ഉൽപ്പന്നമില്ല"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "അയച്ചില്ല"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "സജ്ജമാക്കിയിട്ടില്ല"
 
@@ -16584,6 +16590,7 @@ msgstr "ഉടമകളും അഡ്മിനുകളും പങ്കി�
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "ഉടമകളും അഡ്മിനുകളും ഈ ക്രമീകരണം മാറ്റുന്നു."
@@ -17573,6 +17580,7 @@ msgstr "മുൻകൂർ സന്ദേശങ്ങൾ"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "എഴുതി: {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "അതെ"

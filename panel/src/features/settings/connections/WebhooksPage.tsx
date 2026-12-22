@@ -18,6 +18,7 @@ import { Loaded } from "@/features/settings/Loaded"
 import { useChange, useWebhooks } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { useAddress } from "@/hooks/use-address"
+import { useReturnFocus } from "@/hooks/use-return-focus"
 import { api, unwrap, type WebhookEndpoint } from "@/lib/api"
 import { formatDateTime } from "@/lib/format"
 import { keys } from "@/lib/keys"
@@ -28,6 +29,7 @@ import { useInboxes } from "@/lib/workspace"
 const ALL = "all"
 
 function NewWebhook({ inbox, onClose }: { inbox: string; onClose: () => void }) {
+  useReturnFocus()
   const { t } = useLingui()
   const { navigate } = useRouter()
   const { workspaceId: ws } = useSession()
@@ -50,7 +52,7 @@ function NewWebhook({ inbox, onClose }: { inbox: string; onClose: () => void }) 
       text={<Trans>Yuva sends a signed POST request with a JSON body for every event you choose.</Trans>}
       note={<Trans>The product cannot be changed later. The signing secret is shown once.</Trans>}
       submit={<Trans>Add endpoint</Trans>}
-      changed={!!draft.url.trim()}
+      changed
       ready={webhookReady(draft)}
       saving={create.isPending}
       error={urlProblem(create.error) ? null : create.error}
@@ -65,6 +67,7 @@ function NewWebhook({ inbox, onClose }: { inbox: string; onClose: () => void }) 
       }
     >
       <UrlFields
+        autoFocus
         draft={draft}
         error={create.error}
         onChange={(next) => {

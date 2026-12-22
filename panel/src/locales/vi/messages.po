@@ -2586,6 +2586,7 @@ msgstr "Hộp thư cá nhân chỉ mở cho chủ của nó; người khác th�
 msgid "A policy that is off keeps its place in the list."
 msgstr "Chính sách đang tắt vẫn giữ vị trí trong danh sách."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Một sản phẩm bạn không thể xem"
@@ -14064,6 +14065,9 @@ msgstr "Tiếp theo, chọn nơi họ được đưa vào."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Không"
@@ -14514,6 +14518,7 @@ msgstr "Chưa có chính sách. Các cuộc trò chuyện không có mục tiêu
 msgid "No proactive messages yet"
 msgstr "Chưa có tin nhắn chủ động nào"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Không có sản phẩm"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "Chưa gửi"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Chưa đặt"
 
@@ -16584,6 +16590,7 @@ msgstr "Chủ sở hữu và quản trị viên thay đổi macro dùng chung. B
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Chủ sở hữu và quản trị viên thay đổi cài đặt này."
@@ -17573,6 +17580,7 @@ msgstr "Tin nhắn chủ động"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "Đã viết: {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Có"

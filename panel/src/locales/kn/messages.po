@@ -2586,6 +2586,7 @@ msgstr "ವೈಯಕ್ತಿಕ ಮೇಲ್‌ಬಾಕ್ಸ್ ಅದರ ಮ
 msgid "A policy that is off keeps its place in the list."
 msgstr "ಆಫ್ ಆಗಿರುವ ನೀತಿ ಪಟ್ಟಿಯಲ್ಲಿ ತನ್ನ ಸ್ಥಾನವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "ನೀವು ನೋಡಲಾಗದ ಉತ್ಪನ್ನ"
@@ -14064,6 +14065,9 @@ msgstr "ಮುಂದೆ, ಅವರು ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕ�
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "ಇಲ್ಲ"
@@ -14514,6 +14518,7 @@ msgstr "ಇನ್ನೂ ನೀತಿಗಳಿಲ್ಲ. ಸಂಭಾಷಣೆಗ
 msgid "No proactive messages yet"
 msgstr "ಇನ್ನೂ ಪೂರ್ವಭಾವಿ ಸಂದೇಶಗಳಿಲ್ಲ"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "ಯಾವುದೇ ಉತ್ಪನ್ನವಿಲ್ಲ"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "ಕಳುಹಿಸಲಾಗಿಲ್ಲ"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "ಹೊಂದಿಸಿಲ್ಲ"
 
@@ -16584,6 +16590,7 @@ msgstr "ಹಂಚಿದ ಮ್ಯಾಕ್ರೋಗಳನ್ನು ಮಾಲೀ�
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "ಮಾಲೀಕರು ಮತ್ತು ನಿರ್ವಾಹಕರು ಈ ಸೆಟ್ಟಿಂಗ್ ಬದಲಾಯಿಸುತ್ತಾರೆ."
@@ -17573,6 +17580,7 @@ msgstr "ಪೂರ್ವಭಾವಿ ಸಂದೇಶಗಳು"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "ಬರೆದರು: {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ಹೌದು"

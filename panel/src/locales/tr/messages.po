@@ -2586,6 +2586,7 @@ msgstr "Kişisel posta kutusu yalnızca sahibine açılır; diğerleri onu kilit
 msgid "A policy that is off keeps its place in the list."
 msgstr "Kapalı bir politika listedeki yerini korur."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Göremediğiniz bir ürün"
@@ -14064,6 +14065,9 @@ msgstr "Şimdi nereye gideceklerini seçin."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Hayır"
@@ -14514,6 +14518,7 @@ msgstr "Henüz politika yok. Konuşmaların yanıt süresi hedefi yok."
 msgid "No proactive messages yet"
 msgstr "Henüz proaktif mesaj yok"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Ürün yok"
@@ -15022,6 +15027,7 @@ msgid "Not sent"
 msgstr "Gönderilmedi"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Ayarlanmadı"
 
@@ -16584,6 +16590,7 @@ msgstr "Paylaşılan makroları sahipler ve yöneticiler değiştirir. Bunu herh
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Bu ayarı sahipler ve yöneticiler değiştirir."
@@ -17573,6 +17580,7 @@ msgstr "Proaktif mesajlar"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -28124,6 +28132,9 @@ msgstr "Yazdı: {title}"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Evet"

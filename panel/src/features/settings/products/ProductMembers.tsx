@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
+import type { FactRow } from "@/components/FactsCard"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { Card, CardBody, CardFoot, CardHeading, CardRow } from "@/components/SettingsCard"
 import { RadioList } from "@/components/SettingsBlocks"
@@ -18,7 +19,7 @@ import { memberName, useInboxMembers, useMembers, useTeams } from "@/lib/workspa
 export function AssignmentCard({ draft }: { draft: CardDraft }) {
   const { t } = useLingui()
   const modes = useAssignmentModes()
-  const { d, setD, inbox, locked } = draft
+  const { d, setD, inbox } = draft
   if (d.purpose === "mail") return null
   const name = inbox.name
   const hints: Record<AssignmentMode, React.ReactNode> = {
@@ -32,13 +33,18 @@ export function AssignmentCard({ draft }: { draft: CardDraft }) {
       keys={["assignMode", "assignCap"]}
       title={<Trans>Automatic assignment</Trans>}
       text={<Trans>Gives an unassigned conversation to a member when it arrives or reopens; rules run first.</Trans>}
+      facts={[
+        [t`Automatic assignment`, modes.find(([value]) => value === d.assignMode)?.[1]],
+        ...(d.assignMode === "off"
+          ? []
+          : [[t`Most open conversations per member`, d.assignCap || t`No limit`] as FactRow]),
+      ]}
       note={<Trans>When nobody is eligible the conversation waits and goes to the first member who is.</Trans>}
     >
       <RadioList<AssignmentMode>
         id="assignment-mode"
         label={t`Automatic assignment`}
         value={d.assignMode}
-        disabled={locked}
         onChange={(assignMode) => setD((x) => ({ ...x, assignMode }))}
         options={modes.map(([value, title]) => ({ value, title, hint: hints[value] }))}
       />
@@ -60,7 +66,6 @@ export function AssignmentCard({ draft }: { draft: CardDraft }) {
           max={500}
           className="max-w-28"
           placeholder={t`No limit`}
-          disabled={locked}
           value={d.assignCap}
           onChange={(assignCap) => setD((x) => ({ ...x, assignCap }))}
         />
@@ -125,10 +130,12 @@ export function ProductMembers({ inbox }: { inbox: Inbox }) {
                 )}
               </span>
             </span>
-            {m.role === "agent" ? (
+            {m.role === "agent" && !canManage ? (
+              <span className="text-[13px] text-muted-foreground">{entry ? t`Yes` : t`No`}</span>
+            ) : m.role === "agent" ? (
               <Switch
                 checked={entry?.via === "direct"}
-                disabled={!canManage || toggle.isPending}
+                disabled={toggle.isPending}
                 onCheckedChange={(on) => toggle.mutate({ memberId: m.id, on })}
                 aria-label={t`${name} can reply`}
               />
@@ -147,7 +154,11 @@ export function ProductMembers({ inbox }: { inbox: Inbox }) {
       ) : null}
       <CardFoot
         note={
-          <Trans>The switch gives direct access and saves at once. Team access is changed on the team's page.</Trans>
+          canManage ? (
+            <Trans>The switch gives direct access and saves at once. Team access is changed on the team's page.</Trans>
+          ) : (
+            <Trans>Owners and admins change this setting.</Trans>
+          )
         }
       />
     </Card>
