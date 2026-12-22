@@ -135,6 +135,10 @@ msgid "Dismiss"
 msgstr "Tutup"
 
 #: src/panel/chat.ts
+msgid "Drop files to attach"
+msgstr "Lepaskan fail untuk melampirkan"
+
+#: src/panel/chat.ts
 msgid "E-mail address"
 msgstr "Alamat e-mel"
 
@@ -439,6 +443,10 @@ msgstr "Yang terbaharu"
 #: src/panel/chat.ts
 msgid "Write a message…"
 msgstr "Tulis mesej…"
+
+#: src/panel/chat.ts
+msgid "You can attach up to {maxFiles} files."
+msgstr "Anda boleh melampirkan sehingga {maxFiles} fail."
 
 #: src/panel/chat.ts
 msgid "You seem to be offline."

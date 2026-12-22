@@ -12,7 +12,14 @@ import { YuvaChatComposer } from "@/components/yuva-chat-composer"
 import { YuvaChatConversations } from "@/components/yuva-chat-conversations"
 import { YuvaChatEmail } from "@/components/yuva-chat-email"
 import { YuvaChatThread } from "@/components/yuva-chat-thread"
-import { chatErrorText, defaultYuvaChatLabels, initials, statusLine, type YuvaChatLabels } from "@/lib/yuva-chat-utils"
+import {
+  carriesFiles,
+  chatErrorText,
+  defaultYuvaChatLabels,
+  initials,
+  statusLine,
+  type YuvaChatLabels,
+} from "@/lib/yuva-chat-utils"
 
 export interface YuvaChatProps {
   server?: string
@@ -50,6 +57,12 @@ function Crosses({ at }: { at: "top" | "bottom" }) {
   )
 }
 
+function refuseFiles(event: React.DragEvent) {
+  if (event.isDefaultPrevented() || !carriesFiles(event.dataTransfer)) return
+  event.preventDefault()
+  event.dataTransfer.dropEffect = "none"
+}
+
 export function YuvaChat({
   server,
   channel,
@@ -67,6 +80,7 @@ export function YuvaChat({
   const labels = React.useMemo(() => ({ ...defaultYuvaChatLabels, ...custom }), [custom])
   const chat = useYuvaChat({ server, channel, client, identityToken, helpArticleId })
   const [view, setView] = React.useState<"list" | "thread">("thread")
+  const panel = React.useRef<HTMLElement>(null)
   const decided = React.useRef(false)
   const { loading, conversations, open, removed } = chat
 
@@ -91,6 +105,10 @@ export function YuvaChat({
 
   return (
     <section
+      ref={panel}
+      onDragEnter={refuseFiles}
+      onDragOver={refuseFiles}
+      onDrop={refuseFiles}
       aria-label={labels.title}
       className={cn(
         "relative flex h-[36rem] max-h-[80dvh] w-full max-w-md flex-col overflow-hidden",
@@ -189,6 +207,7 @@ export function YuvaChat({
               locale={locale}
               disabled={chat.threadLoading}
               onCapture={onCapture}
+              dropArea={panel}
             />
           </div>
         </>

@@ -8,6 +8,18 @@ export type ClientConversation = components["schemas"]["ClientConversation"]
 
 export type Layout = "launcher" | "embedded"
 
+export type LauncherMode = "hidden"
+
+export type Theme = "light" | "dark" | "auto"
+
+export interface ComposeOptions {
+  text?: string
+}
+
+export interface ChatConversationDetail {
+  conversationId: string
+}
+
 export interface LauncherStyle {
   position: "right" | "left"
   color?: string
@@ -45,6 +57,7 @@ export interface PanelHost {
   setUpdates(count: number): void
   setLauncher(style: LauncherStyle): void
   refused(): void
+  emit(type: "yuva-conversation-started" | "yuva-message-sent", detail: ChatConversationDetail): void
 }
 
 export interface PanelController {
@@ -55,6 +68,7 @@ export interface PanelController {
   identityChanged(): void
   signOut(): Promise<void>
   openApp(kind: AppKind, params?: AppParams): Promise<void>
+  compose(text?: string): Promise<void>
   rate(conversationId: string, rating: Rating, comment?: string): Promise<ClientConversation>
   destroy(): void
 }
@@ -134,6 +148,7 @@ export interface TabState {
   open: boolean
   view: View
   drafts: Record<string, string>
+  prefill?: string
   suggest_off?: boolean
 }
 
@@ -153,7 +168,10 @@ export function readTab(channel: string): TabState | null {
 export function writeTab(channel: string, tab: TabState): void {
   try {
     const drafts = Object.fromEntries(Object.entries(tab.drafts).map(([id, text]) => [id, text.slice(0, maxDraft)]))
-    sessionStorage.setItem(tabKey(channel), JSON.stringify({ ...tab, drafts }))
+    sessionStorage.setItem(
+      tabKey(channel),
+      JSON.stringify({ ...tab, drafts, prefill: tab.prefill?.slice(0, maxDraft) })
+    )
   } catch {}
 }
 

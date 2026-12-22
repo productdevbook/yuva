@@ -38,6 +38,10 @@ export function MessageCount({ n }: { n: number }) {
   )
 }
 
+export function RowNumber({ n }: { n: number }) {
+  return <span className="shrink-0 tabular-nums">#{n}</span>
+}
+
 export function Dot() {
   return (
     <span aria-hidden className="shrink-0">

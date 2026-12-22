@@ -135,6 +135,10 @@ msgid "Dismiss"
 msgstr "Zamknij"
 
 #: src/panel/chat.ts
+msgid "Drop files to attach"
+msgstr "Upuść pliki, aby je załączyć"
+
+#: src/panel/chat.ts
 msgid "E-mail address"
 msgstr "Adres e-mail"
 
@@ -439,6 +443,10 @@ msgstr "Nowości"
 #: src/panel/chat.ts
 msgid "Write a message…"
 msgstr "Napisz wiadomość…"
+
+#: src/panel/chat.ts
+msgid "You can attach up to {maxFiles} files."
+msgstr "Możesz załączyć maksymalnie {maxFiles} plików."
 
 #: src/panel/chat.ts
 msgid "You seem to be offline."

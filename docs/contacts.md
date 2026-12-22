@@ -30,6 +30,11 @@ keys, each once, and all must match. A key with other characters than letters, d
 and `has_open`. Each count stops after a second; one that did not finish is left out and `count_unavailable` is
 `true`.
 
+In the panel, **Filter** in People offers plan and country, every contact custom field, and the checks for an open
+conversation, blocked and undeliverable. A `select` field offers its options, a checkbox Yes and No (No finds people
+whose value is No, not those without one), and any other field takes the exact value; press Enter to apply it. A value
+the API refuses shows its message under the input. **Save this filter** keeps all of them in a view.
+
 ## 2. Duplicates and merging
 
 `GET /v1/contacts/duplicates` lists pairs that are probably one person, paged (up to 50 a page). A pair has
@@ -151,6 +156,9 @@ cannot read a later page, the connection is cut: check that the download finishe
 Owners, admins and keys not limited to inboxes may export (`contacts:read`); others get `403 forbidden`. Each
 finished export is in the [audit log](operations.md#audit-log) as `contacts.exported`, with the number of contacts and
 the names of the filters used, never their values. Assistants cannot export contacts through [MCP](mcp.md).
+
+In the panel, owners and admins press **Export all matching** in People for everyone the current tab, search and
+filters keep, also beyond the rows shown. To export only some, select up to 100 people and press **Export**.
 
 ## 8. Export one person's data
 
