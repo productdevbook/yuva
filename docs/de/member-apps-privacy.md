@@ -11,7 +11,7 @@ diesem Server.
 | Anmelde-Tokens und der Schlüssel, der Ihre Benachrichtigungen öffnet | Im iOS-Schlüsselbund, nur auf diesem Gerät, oder mit einem Schlüssel des Android Keystore verschlüsselt. Bis Sie sich abmelden. |
 | Ihre Arbeitsbereiche: Serveradresse, Name des Arbeitsbereichs, Ihr Name, Ihre E-Mail-Adresse, Rolle und Zahl der Ungelesenen | Im privaten Speicher der App, bis Sie sich abmelden. |
 | Geöffnete Unterhaltungen mit Namen, Adressen und Nachrichten sowie Namen Ihres Teams, Posteingänge, Labels und Textbausteine | Im privaten Speicher der App, bis zu 30 Tage. |
-| Geöffnete Dateien | Im Cache der App, bis zum nächsten Start der App. |
+| Geöffnete Dateien | Im Cache der App, bis zum nächsten Start der App. **Cache leeren** in den Einstellungen entfernt sie und die Unterhaltungen früher. |
 | Noch nicht gesendete Antworten, Notizen und Entwürfe samt Dateien | Im privaten Speicher der App, bis sie gesendet oder gelöscht sind oder Sie sich abmelden. |
 
 Nichts davon gelangt in das Backup des Telefons. Beim Abmelden wird es gelöscht. Melden Sie sich ab, bevor Sie
@@ -21,7 +21,7 @@ die App löschen: Ein iPhone kann die Anmeldung im Schlüsselbund behalten, bis 
 
 | An | Was |
 |---|---|
-| Ihren Yuva-Server | Alles, was Sie lesen und schreiben, Ihre Anmeldung, den Namen Ihres Geräts und für Benachrichtigungen dessen Push-Token und Schlüssel. Verantwortlich für diese Daten ist, wer den Server betreibt. |
+| Ihren Yuva-Server | Alles, was Sie lesen und schreiben, Ihre Anmeldung, den Namen Ihres Geräts und für Benachrichtigungen dessen Push-Token und Schlüssel sowie Ihre Änderungen in den Einstellungen samt einem gewählten Foto. Verantwortlich für diese Daten ist, wer den Server betreibt. |
 | Ein Push-Relay, dann Apple oder Google | Bei eingeschalteten Benachrichtigungen: Push-Token, ID der App und die Benachrichtigung, so verschlüsselt, dass nur Ihr Telefon sie lesen kann. Das Relay sieht außerdem die Adresse des Servers, Größe und Zeit. |
 | Google (Android) | Firebase Cloud Messaging gibt dem Telefon seine Push-Adresse. Die App kontaktiert es erst, nachdem Sie Benachrichtigungen erlaubt haben. |
 | Die Absender einer E-Mail | Nur wenn Sie **Bilder laden** wählen: Ihr Server erfährt dann, dass die E-Mail geöffnet wurde. |
@@ -40,6 +40,6 @@ Fotos und Dateien wählen Sie mit der Auswahl des Systems; die App sieht nur, wa
 ## Ihre Daten löschen
 
 Beim Abmelden wird entfernt, was die App zu diesem Arbeitsbereich speichert. Ihr Konto und Ihre Nachrichten
-liegen auf dem Server: Löschen Sie das Konto auf seiner Kontoseite oder wenden Sie sich an den Betreiber.
+liegen auf dem Server: **Konto löschen** in den Einstellungen der App öffnet die Kontoseite des Servers, wo Sie es löschen; Sie können sich auch an den Betreiber wenden.
 
 Mehr: [Mitglieds-Apps](member-apps.md).

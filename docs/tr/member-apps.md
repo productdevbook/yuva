@@ -4,7 +4,7 @@ Yuva'nın, üyelerin useyuva.com'daki ya da kendi Yuva sunucularındaki konuşma
 Android uygulamaları vardır; sunucuda hiçbir şey kurmanız gerekmez. Bu sayfa uygulamaları kullananlar ve
 sunucuyu işletenler içindir.
 
-Uygulamalar henüz App Store'da ve Google Play'de değil; o zamana kadar [kendiniz derleyin](#uygulamayı-kendiniz-derleyin).
+Uygulamalar App Store'da ve Google Play'de değil; şimdilik [kendiniz derleyin](#uygulamayı-kendiniz-derleyin).
 
 ## Bağlanma
 
@@ -30,8 +30,12 @@ Uygulama sunucunun kendisini kabul etmediğini söylüyorsa yöneticinin Yuva'y�
 
 Her giriş bir çalışma alanıdır. **Çalışma alanları** ekranında **Çalışma alanı ekle** aynı sunucudan,
 **Sunucu ekle** ise başka bir sunucudan yenisini ekler. Liste her birinin okunmamış sayısını gösterir ve bir
-bildirim kendi çalışma alanında açılır. **Çıkış yap**, çalışma alanının hesap düğmesinin arkasındadır ve
-ötekilerde oturumunuzu açık bırakır.
+bildirim kendi çalışma alanında açılır. **Çıkış yap**, çalışma alanının ayarlarındadır ve ötekilerde
+oturumunuzu açık bırakır.
+
+Aynı çalışma alanının iki üyesi tek telefonda oturum açabilir, ama o telefonda bildirimleri yalnızca biri alır:
+en son kaydolan, Android'de en son giriş yapan. Öteki hesap bunu **Bildirimler** altında söyler ve birincisi
+çıkış yapınca bildirimleri geri alır.
 
 ## Okuma ve yanıtlama
 
@@ -44,7 +48,7 @@ bildirim kendi çalışma alanında açılır. **Çıkış yap**, çalışma ala
 | Kişi | Ayrıntılar, önceki konuşmalar ve notlar; adı ve özellikleri düzenleme. |
 | Etkinlik | Sizi ilgilendirenler ve sizden söz edilenler. |
 
-Profiliniz, bildirim ayarlarınız ve çalışma alanı ayarları gibi diğer her şey panelde kalır.
+Çalışma alanı ayarları panelde kalır.
 
 ### Bağlantı yokken
 
@@ -59,19 +63,53 @@ Profiliniz, bildirim ayarlarınız ve çalışma alanı ayarları gibi diğer he
 **Çıkış yap**, uygulamanın o çalışma alanı için sakladığı her şeyi, **gönderilmemiş yanıtlar, notlar ve
 taslaklar dahil** siler; öncesinde kaç tane olduğunu söyler. Uygulamayı silmeden önce çıkış yapın.
 
+## Ayarlar
+
+Çalışma alanının hesap düğmesi **Ayarlar** ekranını açar. Bir değişiklik bağlantı ister; sunucu reddederse
+uygulama nedenini söyler ve eski değeri gösterir.
+
+| Ayar | Ne yapar |
+|---|---|
+| Profil | Adınız, fotoğrafınız ve **Saat dilimi**. E-posta adresiniz gösterilir, değiştirilemez. |
+| Durumunuz | **Otomatik** ya da **Uzakta**; 1 saat, bugün ya da siz değiştirene kadar. |
+| Bildirimler | [Bildirimler](#bildirimler) bölümüne bakın. |
+| İmza | Gelen kutusu başına: kutunun varsayılanı, kendi imzanız ya da hiçbiri. |
+| Dil | Panelin, bildirimlerin ve e-postaların dili, oturum açtığınız her yerde. Uygulamanın kendisi telefonun dilini kullanır. |
+| Cihazlar ve uygulamalar (iOS'ta **Aygıtlar ve Uygulamalar**) | Bildirim alan telefonlar ve tarayıcılar (deneyin ya da kaldırın) ile oturum açılmış uygulamalarınız. |
+| Önbellek | Boyutu ve **Önbelleği temizle**. Gönderilmemiş yanıtlar, notlar ve taslaklar kalır. |
+| Hesabı sil | Sunucunuzun hesap sayfasını tarayıcıda açar; hesabı orada silersiniz. |
+| Çıkış yap | Bu uygulamanın o çalışma alanındaki oturumunu kapatır. |
+
+Unvanınız panelde, **Ayarlar → Profil** altında değiştirilir. Uygulama yalnızca kendi oturumunu kapatabilir:
+**Diğer uygulamalardan çıkış yap**, panelin o sayfasını açar.
+
 ## Bildirimler
 
-İlk girişten sonra uygulama nedenini açıklar ve izin ister. Hayır derseniz sonradan hesap düğmesini açın:
-**Bildirimleri aç** ya da telefonunuzun ayarları bunu değiştirir. Android'de bildirimler Google Play
-hizmetleri gerektirir.
+İlk girişten sonra uygulama nedenini açıklar ve izin ister. Hayır derseniz **Ayarlar → Bildirimler** sizi
+telefonunuzun ayarlarına götürür. Android'de bildirimler Google Play hizmetleri gerektirir.
 
-Tarayıcının aldıklarını aynı ayarlarla alırsınız: olaylar, gelen kutuları, uzakta olma, duraklatma ve sessiz
-saatler; bunlar panelde **Ayarlar → Bildirimler** altında ayarlanır. Telefonlarınızı da orada, **Deneme** ve
-**Kaldır…** ile görürsünüz. Kaldırılan telefon, uygulaması açılınca geri gelir; kalıcı olarak durdurmak için
-[uygulamanın oturumunu kapatın](#kaybolan-telefon).
+Tarayıcı ve telefon aynı ayarlara uyar; bunları uygulamadan ya da panelden değiştirebilirsiniz:
 
-Bir müşterinin iletisini bildirimden yanıtlayabilirsiniz. Gönderilemeyen yanıt uygulamada saklanır ve bir
-bildirim bunu söyler.
+| Ayar | Seçenekler |
+|---|---|
+| Bildirimleri duraklat | 1 saat, 8 saat, 1 gün ya da 7 gün; **Şimdi sürdür** bitirir. |
+| Sessiz saatler | Saat diliminizde başlangıç, bitiş ve günler. |
+| Ne zaman bildirim alırsınız | Her olay için: anlık bildirim ve e-posta, ikisinden biri ya da hiçbiri. **Gelen kutusuna göre** tek bir kutu için değiştirir. |
+| E-posta gecikmesi | Okunmamış bir konuşmanın e-postadan önce ne kadar bekleyeceği. |
+| Konuşmaları otomatik takip et | Yanıt ya da not yazdığınızda veya bir notta adınız geçtiğinde. |
+
+Uzaktayken yalnızca size ait olanlar ulaşır. Kaldırılan telefon, uygulaması açılınca geri gelir; kalıcı olarak
+durdurmak için [uygulamanın oturumunu kapatın](#kaybolan-telefon).
+
+### Bildirimden yanıtlama
+
+Bir müşterinin iletisi, telefonun kilidi açıldıktan sonra bildiriminden yanıtlanabilir. Hemen gönderilir, geri
+alma süresi yoktur.
+
+| Ne olursa | Sonuç |
+|---|---|
+| 20 saniyede (Android'de 8) gönderilemezse | **Yanıt henüz gönderilmedi** bildirimi metni saklar. Yanıt, her yanıt gibi uygulamada bekler; gönderilince bildirim kaybolur. |
+| Sunucu reddederse | **Yanıt gönderilmedi** bildirimi çıkar; metin, nedeniyle birlikte uygulamadadır. |
 
 ## Aktarıcı neyi görür
 
@@ -94,7 +132,7 @@ nedenini yazar; cihaz token'ını ya da içeriği asla yazmaz.
 
 ## Kaybolan telefon
 
-Uygulamanın oturumunu herhangi bir tarayıcıdan kapatın: **Ayarlar → Profil → Oturum açılmış uygulamalar**
+Uygulamanın oturumunu herhangi bir tarayıcıdan kapatın (başka bir telefondaki uygulama bunu yapamaz): **Ayarlar → Profil → Oturum açılmış uygulamalar**
 altında telefonun yanındaki **Çıkış yap**. Sahip ya da yönetici bunu **Ayarlar → Bağlı uygulamalar** altından
 da yapabilir. **Diğer her yerde oturumu kapat…** ve bir geçiş anahtarını kaldırmak da tüm uygulamalarınızın
 oturumunu kapatır.

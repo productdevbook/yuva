@@ -4,7 +4,7 @@ Yuva hat iOS- und Android-Apps, in denen Mitglieder Unterhaltungen auf useyuva.c
 Yuva-Server lesen und beantworten; am Server ist nichts einzurichten. Diese Seite ist für alle, die die Apps
 nutzen, und für die, die den Server betreiben.
 
-Die Apps sind noch nicht im App Store oder bei Google Play; bis dahin [bauen Sie sie selbst](#die-app-selbst-bauen).
+Die Apps sind nicht im App Store oder bei Google Play; vorerst [bauen Sie sie selbst](#die-app-selbst-bauen).
 
 ## Verbinden
 
@@ -31,7 +31,12 @@ Meldet die App, dass der Server sie nicht akzeptiert, muss der Administrator Yuv
 Jede Anmeldung ist ein Arbeitsbereich. Unter **Arbeitsbereiche** fügt **Arbeitsbereich hinzufügen** einen
 weiteren auf demselben Server hinzu und **Server hinzufügen** einen auf einem anderen. Die Liste zeigt die
 ungelesenen Unterhaltungen jedes Arbeitsbereichs, und eine Benachrichtigung öffnet sich in ihrem eigenen.
-**Abmelden** liegt hinter der Konto-Schaltfläche eines Arbeitsbereichs und lässt die anderen angemeldet.
+**Abmelden** steht in den Einstellungen eines Arbeitsbereichs und lässt die anderen angemeldet.
+
+Zwei Mitglieder eines Arbeitsbereichs können auf einem Telefon angemeldet sein, aber nur eines bekommt dort
+dessen Benachrichtigungen: das zuletzt registrierte, unter Android das zuletzt angemeldete. Das andere Konto
+sagt das unter **Benachrichtigungen** (auf dem iPhone **Mitteilungen**) und bekommt sie zurück, wenn sich das
+erste abmeldet.
 
 ## Lesen und antworten
 
@@ -44,7 +49,7 @@ ungelesenen Unterhaltungen jedes Arbeitsbereichs, und eine Benachrichtigung öff
 | Kontakt | Details, frühere Unterhaltungen und Notizen; Name und Attribute bearbeiten. |
 | Aktivität | Was Sie betrifft, und Ihre Erwähnungen. |
 
-Alles andere, etwa Profil, Benachrichtigungs- und Arbeitsbereichseinstellungen, bleibt im Panel.
+Die Einstellungen des Arbeitsbereichs bleiben im Panel.
 
 ### Ohne Verbindung
 
@@ -59,19 +64,54 @@ Alles andere, etwa Profil, Benachrichtigungs- und Arbeitsbereichseinstellungen, 
 **Abmelden** löscht, was die App zu diesem Arbeitsbereich speichert, **auch nicht gesendete Antworten, Notizen
 und Entwürfe**; vorher nennt sie ihre Zahl. Melden Sie sich ab, bevor Sie die App löschen.
 
+## Einstellungen
+
+Die Konto-Schaltfläche eines Arbeitsbereichs öffnet **Einstellungen**. Eine Änderung braucht eine Verbindung;
+lehnt der Server sie ab, nennt die App den Grund und zeigt den alten Wert.
+
+| Einstellung | Wirkung |
+|---|---|
+| Profil | Name, Foto und **Zeitzone**. Die E-Mail-Adresse wird angezeigt und lässt sich nicht ändern. |
+| Dein Status | **Automatisch** oder **Abwesend**; für 1 Stunde, heute oder bis Sie es ändern. |
+| Benachrichtigungen (iOS: **Mitteilungen**) | Siehe [Benachrichtigungen](#benachrichtigungen). |
+| Signatur | Je Posteingang: dessen Standard, eine eigene oder keine. |
+| Sprache | Für Panel, Benachrichtigungen und E-Mails, überall, wo Sie angemeldet sind. Die App selbst folgt der Sprache des Telefons. |
+| Geräte und Apps | Die Telefone und Browser, die Benachrichtigungen bekommen (testen oder entfernen), und Ihre angemeldeten Apps. |
+| Cache | Seine Größe und **Cache leeren**. Nicht gesendete Antworten, Notizen und Entwürfe bleiben. |
+| Konto löschen | Öffnet die Kontoseite Ihres Servers im Browser; dort löschen Sie das Konto. |
+| Abmelden | Meldet diese App vom Arbeitsbereich ab. |
+
+Ihre Position ändern Sie im Panel unter **Einstellungen → Profil**. Die App kann nur sich selbst abmelden:
+**Andere Apps abmelden** öffnet diese Seite des Panels.
+
 ## Benachrichtigungen
 
-Nach der ersten Anmeldung erklärt die App den Grund und fragt. Lehnen Sie ab, öffnen Sie später die
-Konto-Schaltfläche: **Benachrichtigungen aktivieren** (auf dem iPhone **Mitteilungen aktivieren**) oder die
-Einstellungen des Telefons ändern das. Unter Android brauchen Benachrichtigungen die Google-Play-Dienste.
+Nach der ersten Anmeldung erklärt die App den Grund und fragt. Lehnen Sie ab, führt
+**Einstellungen → Benachrichtigungen** zu den Einstellungen des Telefons. Unter Android brauchen
+Benachrichtigungen die Google-Play-Dienste.
 
-Sie bekommen, was auch der Browser bekommt, mit denselben Einstellungen: Ereignisse, Posteingänge, Abwesenheit,
-Pause und Ruhezeiten, eingestellt im Panel unter **Einstellungen → Benachrichtigungen**. Dort sehen Sie auch
-Ihre Telefone, mit **Test** und **Entfernen…**. Ein entferntes Telefon ist wieder da, sobald seine App geöffnet
-wird; dauerhaft beenden Sie es, indem Sie [die App abmelden](#ein-verlorenes-telefon).
+Browser und Telefon folgen denselben Einstellungen, die Sie in der App oder im Panel ändern:
 
-Die Nachricht eines Kunden können Sie direkt aus der Benachrichtigung beantworten. Lässt sich die Antwort nicht
-senden, bleibt sie in der App, und eine Benachrichtigung sagt es.
+| Einstellung | Auswahl |
+|---|---|
+| Benachrichtigungen pausieren (iOS: Mitteilungen pausieren) | 1 Stunde, 8 Stunden, 1 Tag oder 7 Tage; **Jetzt fortsetzen** beendet es. |
+| Ruhezeiten | Von, bis und die Tage, in Ihrer Zeitzone. |
+| Wann du benachrichtigt wirst | Je Ereignis: Push und E-Mail, eines davon oder nichts. **Nach Posteingang** ändert es für einen. |
+| E-Mail-Verzögerung | Wie lange eine ungelesene Unterhaltung vor der E-Mail wartet. |
+| Unterhaltungen automatisch folgen | Wenn Sie antworten oder eine Notiz schreiben oder darin erwähnt werden. |
+
+Während Sie abwesend sind, erreicht Sie nur, was Ihres ist. Ein entferntes Telefon ist wieder da, sobald seine
+App geöffnet wird; dauerhaft beenden Sie es, indem Sie [die App abmelden](#ein-verlorenes-telefon).
+
+### Aus der Benachrichtigung antworten
+
+Die Nachricht eines Kunden lässt sich nach dem Entsperren direkt in der Benachrichtigung beantworten. Die
+Antwort geht sofort raus, ohne Zeit zum Widerrufen.
+
+| Wenn | Dann |
+|---|---|
+| Sie nicht in 20 Sekunden (Android: 8) gesendet ist | Eine Benachrichtigung **Antwort noch nicht gesendet** behält den Text. Sie wartet in der App wie jede Antwort, und die Benachrichtigung verschwindet, sobald sie gesendet ist. |
+| Der Server sie ablehnt | Eine Benachrichtigung meldet **Antwort nicht gesendet**; der Text liegt mit dem Grund in der App. |
 
 ## Was das Relay sieht
 
@@ -94,7 +134,7 @@ Server-ID und den Grund, nie ein Geräte-Token oder den Inhalt.
 
 ## Ein verlorenes Telefon
 
-Melden Sie die App in einem beliebigen Browser ab: **Einstellungen → Profil → Angemeldete Apps → Abmelden**
+Melden Sie die App in einem beliebigen Browser ab (die App eines anderen Telefons kann das nicht): **Einstellungen → Profil → Angemeldete Apps → Abmelden**
 neben dem Telefon. Inhaber oder Admins können das auch unter **Einstellungen → Verbundene Apps** tun.
 **Überall sonst abmelden …** und das Entfernen eines Passkeys melden ebenfalls alle Ihre Apps ab.
 

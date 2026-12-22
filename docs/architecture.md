@@ -2389,7 +2389,9 @@ They sign in as the built-in clients, one grant for each workspace and device, a
 files sealed by an Android Keystore key. What was opened is cached for 30 days, outside backups, and purged by
 redaction, deletion and lost-access events; replies and notes written offline wait in an outbox and are not sent by
 themselves after 20 hours. Signing out deletes all of it; a sign-in the server ended deletes the cache and keeps what
-was not sent. A push is decrypted on the phone: on iOS by a notification service extension, which shares only the push
+was not sent. Members change their own settings in the apps (profile, status, notifications, signature, language,
+devices, cache); job title and signing out other apps stay in the panel, and account deletion opens the server's
+account page. A push is decrypted on the phone: on iOS by a notification service extension, which shares only the push
 keys and unread counts with the app through a Keychain group; on Android by the app, from an FCM data message. An
 Android build takes its Firebase project from Gradle properties and offers no notifications without them. No
 analytics or crash reporting.

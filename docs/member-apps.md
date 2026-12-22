@@ -4,7 +4,7 @@ Yuva has iOS and Android apps in which members read and answer conversations, on
 server of their own, with nothing to set up on the server. This page is for the people who use them and for
 whoever runs the server.
 
-The apps are not in the App Store or Google Play yet; until then, [build them yourself](#build-the-app-yourself).
+The apps are not in the App Store or Google Play; for now, [build them yourself](#build-the-app-yourself).
 
 ## Connect
 
@@ -28,7 +28,11 @@ If the app says the server does not accept it, the administrator has to update Y
 
 Each sign-in is one workspace. In **Workspaces**, **Add workspace** adds another one on the same server and
 **Add server** one on another server. The list shows the unread count of each, and a notification opens in its
-own workspace. **Sign out** is behind the account button of a workspace and leaves the others signed in.
+own workspace. **Sign out** is in the settings of a workspace and leaves the others signed in.
+
+Two members of one workspace can be signed in on one phone, but only one of them gets its notifications there:
+the last one to register, on Android the last one who signed in. The other account says so under
+**Notifications** and gets them back when the first one signs out.
 
 ## Read and answer
 
@@ -41,7 +45,7 @@ own workspace. **Sign out** is behind the account button of a workspace and leav
 | Contact | Details, earlier conversations and notes; edit the name and attributes. |
 | Activity | What concerns you, and your mentions. |
 
-Everything else, such as your profile, notification settings and workspace settings, stays in the panel.
+Workspace settings stay in the panel.
 
 ### Without a connection
 
@@ -56,18 +60,53 @@ Everything else, such as your profile, notification settings and workspace setti
 **Sign out** deletes what the app keeps of that workspace, **including replies, notes and drafts that were
 not sent**; it says how many before it does. Sign out before you delete the app.
 
+## Settings
+
+The account button of a workspace opens **Settings**. A change needs a connection; if the server refuses it,
+the app says why and shows the old value.
+
+| Setting | What it does |
+|---|---|
+| Profile | Your name, photo and **Time zone**. Your e-mail address is shown and cannot be changed. |
+| Your status | **Automatic** or **Away**; away for 1 hour, today or until you change it. |
+| Notifications | See [Notifications](#notifications). |
+| Signature | Per inbox: the inbox's default, your own or none. |
+| Language | Of the panel, notifications and e-mails, everywhere you are signed in. The app itself follows the phone's language. |
+| Devices and apps | The phones and browsers that get notifications (test or remove one) and your signed-in apps. |
+| Cache | Its size and **Clear cache**. Replies, notes and drafts not yet sent stay. |
+| Delete account | Opens your server's account page in the browser, where you delete the account. |
+| Sign out | Signs this app out of the workspace. |
+
+Your job title is changed in the panel, under **Settings → Profile**. The app can sign out only itself:
+**Sign out other apps** opens that page of the panel.
+
 ## Notifications
 
-After the first sign-in the app explains why and asks. If you say no, open the account button later:
-**Turn on notifications**, or your phone's settings, changes it. On Android, notifications need Google Play
-services.
+After the first sign-in the app explains why and asks. If you say no, **Settings → Notifications** has the way
+to your phone's settings. On Android, notifications need Google Play services.
 
-You get what the browser gets, under the same settings: events, inboxes, away, pause and quiet hours, set in
-the panel under **Settings → Notifications**. There you also see your phones, with **Test** and **Remove…**. A
-removed phone comes back when its app is opened; to stop it for good, [sign the app out](#a-lost-phone).
+The browser and the phone follow the same settings, which you can change in the app or in the panel:
 
-You can answer a customer's message from the notification. A reply that cannot be sent is kept in the app,
-and a notification says so.
+| Setting | Choices |
+|---|---|
+| Pause notifications | 1 hour, 8 hours, 1 day or 7 days; **Resume now** ends it. |
+| Quiet hours | From, to and the days, in your time zone. |
+| When to notify you | For each event: push and e-mail, one of them, or nothing. **By inbox** changes it for one inbox. |
+| Email delay | How long an unread conversation waits before the e-mail. |
+| Follow conversations automatically | When you reply or write a note, or are mentioned in one. |
+
+While you are away, only what is yours reaches you. A removed phone comes back when its app is opened; to stop
+it for good, [sign the app out](#a-lost-phone).
+
+### Reply from the notification
+
+A customer's message can be answered in its notification, after unlocking the phone. It is sent at once, with
+no time to undo.
+
+| If | Then |
+|---|---|
+| It is not sent within 20 seconds (8 on Android) | A notification **Reply not sent yet** keeps the text. It waits in the app like any reply and the notification goes away once it is sent. |
+| The server refuses it | A notification says **Reply not sent**; the text is in the app, with the reason. |
 
 ## What the relay sees
 
@@ -90,7 +129,7 @@ never a device token or a payload.
 
 ## A lost phone
 
-Sign the app out from any browser: **Settings → Profile → Signed-in apps → Sign out** next to the phone. An
+Sign the app out from any browser (another phone's app cannot do it for you): **Settings → Profile → Signed-in apps → Sign out** next to the phone. An
 owner or admin can also end it under **Settings → Connected apps**. **Sign out everywhere else** and removing a
 passkey sign all your apps out too.
 
