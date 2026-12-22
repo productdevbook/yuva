@@ -56,6 +56,13 @@ koleksiyonları gösterir, makaleleri panelin içinde "Bu yararlı oldu mu?" sor
 "Bize yazın" düğmesiyle biter. Bir makaleyi okuduktan sonra başlayan konuşma onu kaydeder; ekibinizin
 yanıtta gönderdiği makale de aynı uygulamada açılır. **Yol haritası**, gelen kutusunun herkese açık bir [yol haritası panosu](roadmap-board.md) olduğunda görünür: aşamaya ve oya göre fikirler, yanıtlarıyla bir fikir ve Fikir öner. Oy vermek ve öneri yazmak giriş ister; ziyaretçinin kimlik token'ı yoksa okuyucu penceresi açılır. **Yenilikler**, gelen kutusunun kaydı olan yayınlanmış bir [Yenilikler](whats-new.md) değişiklik günlüğü olduğunda görünür: okunmamış sayılı bir kutucuk, sonra kayıtlar yeniden eskiye etiketleri, tarihi, görseli ve metniyle.
 
+Ziyaretçi yeni bir konuşmanın ilk mesajını yazarken widget, mesaj alanının üstünde yardım merkezinden en fazla üç
+makale önerir. Arama, en az 12 karakter yazılıp yazmaya 0,6 saniye ara verildiğinde yapılır. Makale panelin içinde
+açılır, Geri gönderilmemiş metne döndürür ve konuşma o makaleyi kaydeder. Ziyaretçi önerileri, o konuşma başlayana
+kadar kapatabilir. Bunun için yazılan metnin ilk 200 karakteri, ziyaretçi mesajı göndermeden önce Yuva sunucunuzun
+yardım aramasına gider. Bu arama oturum ya da kişi oluşturmaz ve yardım merkezinin raporunda sayılmaz. Yayımlanmış
+bir yardım merkezi yoksa hiçbir şey aranmaz.
+
 Bir üyenin kaldırdığı mesaj, konuşmada ve konuşma listesindeki önizlemesinde "Bu mesaj kaldırıldı" olarak görünür;
 panel açıkken canlı güncellenir.
 
@@ -73,14 +80,34 @@ ziyaretçinin `email_confirmation` durumu `limited` olur ([ayrıntılar](headles
 Arka ucunuzun `email_verified` olarak işaretlemediği bir kimlik token'ı `email` değeri aynı şekilde tek bir onay
 bağlantısı alır; `email_verified: true` ise onu hemen ziyaretçinin adresi yapar.
 
+Sohbet aynı tarayıcı sekmesinde sayfadan sayfaya ziyaretçiyle kalır: sonraki sayfa yüklendiğinde açık panel aynı
+ekranda yeniden açılır, yazılıp gönderilmemiş metin de kendi konuşmasında durur. Eklenen dosyalar saklanmaz. Artık
+bulunmayan bir konuşma ya da uygulama yerine ana ekran açılır. Oturum açmış kullanıcılarda bu, sayfa kimlik
+token'ını verene kadar bekler. `embedded` düzeni ekranı ve metni geri getirir.
+
+## Klavye ve ekran okuyucular
+
+- Paneli başlatıcıyla, `open()` ya da `openApp()` ile açmak odağı panele taşır: bir konuşmada mesaj alanına,
+  diğer ekranlarda ekranın başlığına ya da ilk denetimine. Her yeni ekran aynısını yapar; yeni bir mesaj ya da
+  değişen bir ayar odağı yerinde bırakır.
+- `Escape`, odak paneldeyken de başlatıcıdayken de paneli kapatır ve odak başlatıcıya döner. İçinde metin olan
+  bir arama alanında ilk `Escape` alanı temizler.
+- En fazla 480 px genişliğindeki ekranlarda açık panel sayfayı kaplar: kalıcı (modal) bir iletişim kutusudur ve
+  `Tab` panelin içinde kalır.
+- Sayfanız yüklenirken hiçbir şey odağı almaz: ne `embedded` düzeni, ne `open` niteliği, ne de
+  önceki sayfadan geri gelen panel. `open` niteliğini sonradan eklemek de odağı taşımaz; bunun için `open()`
+  çağırın.
+
 ## Widget neleri saklar
 
 Widget oturumunu sayfanızın `localStorage` alanında tutar; böylece ziyaretçinin konuşması sayfa
-yenilenince kaybolmaz. Her şey sayfanızın origin'ine bağlıdır.
+yenilenince kaybolmaz. Açık sohbetin durumunu ise sekmeyle birlikte silinen `sessionStorage` alanında
+tutar. Her şey sayfanızın origin'ine bağlıdır.
 
 | Anahtar | İçerik |
 |---|---|
 | `yuva:<channel>` | Oturum token'ı ve süresi, anonim ziyaretçi kimliği ve düğmenin durumu. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Panelin açık olup olmadığı, ekranı, her konuşmanın gönderilmemiş metni (her biri en fazla 65.536 karakter), makale önerilerinin kapatılıp kapatılmadığı ve kimlik token'ının `sub` değeri. `sessionStorage` yoksa hiçbir şey geri gelmez. |
 | `yuva:reader:<server> <channel>` | Bir okuyucu dokümantasyon sayfasında oturum açtıktan sonra okuyucu token'ı. |
 
 Token'lar rastgele metinlerdir; Yuva onları yalnızca özetlenmiş olarak saklar ve istediği an
@@ -89,7 +116,8 @@ onları okuyabilir ve token'ın süresi dolana ya da sonlandırılana kadar o zi
 Yapabilecekleriniz:
 
 - **Oturumu kapatın.** `signOut()` oturumu sunucuda sonlandırır ve depolamadan siler; ziyaretçi kimliği
-  ile düğme durumu kalır. `readerSignOut()` okuyucu token'ını sonlandırır ve anahtarını temizler.
+  ile düğme durumu kalır. Açık ekranı, gönderilmemiş metni ve eklenen dosyaları da temizler; başka bir
+  kullanıcının kimlik token'ı da aynısını yapar. `readerSignOut()` okuyucu token'ını sonlandırır ve anahtarını temizler.
   Kullanıcınız uygulamanızdan çıkarken ikisini de çağırın.
 - **Oturum açmış kullanıcılar için kimlik token'ı kullanın.** Backend'inizin imzaladığı
   [kısa ömürlü bir token](identity.md) kullanıcının kim olduğunu kanıtlar; saklanan oturum tek güvence
@@ -134,7 +162,7 @@ olarak gösterir ve reddedilen bir origin'i izin verilene çevirmeyi önerir.
 | `locale` | [47 dilden](#diller) biri; örneğin `en`, `tr`, `de`, `pt-BR` ya da `ar`. Varsayılan tarayıcının dili; Yuva'da olmayan bir dil İngilizceye döner. |
 | `dir` | `ltr` ya da `rtl`. Varsayılan, dilin yazım yönü. |
 | `identity-token` | Bir token metni; genellikle `setIdentityToken` daha iyidir. |
-| `open` | Varsa panel açıktır. |
+| `open` | Varsa panel açıktır. Odağı almadan açılır. |
 | `app-version`, `build` | Sitenizin ya da uygulamanızın sürümü; [uygulama ve cihaz bilgileriyle](headless.md) gönderilir. |
 | `client-info` | `off`: uygulama ve cihaz bilgisi gönderilmez. |
 

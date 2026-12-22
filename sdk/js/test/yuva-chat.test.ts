@@ -2,7 +2,9 @@ import { afterEach, beforeAll, describe, expect, test } from "bun:test"
 import { define, YuvaChatElement } from "../src/element"
 import { directionOf, resolveLocale } from "../src/i18n"
 import type {
+  ClientConversation,
   ClientConversationCreated,
+  ClientHelpArticle,
   ClientInbox,
   ClientMessage,
   ClientRealtimeMessage,
@@ -21,6 +23,7 @@ beforeAll(() => {
 
 afterEach(() => {
   document.body.replaceChildren()
+  sessionStorage.clear()
   loads = 0
 })
 
@@ -614,6 +617,924 @@ describe("<yuva-chat> realtime", () => {
       expect(panel(element).querySelector<HTMLElement>(".banner")!.hidden).toBe(true)
     })
   })
+  describe("focus and keyboard", () => {
+    const browser = globalThis as unknown as { happyDOM: { setViewport(size: { width: number }): void } }
+    const conversation = (id: string, subject: string): ClientConversation => ({
+      id,
+      kind: "conversation",
+      subject,
+      status: "open",
+      unread: false,
+      can_rate: false,
+      created_at: at,
+    })
+    const article: ClientHelpArticle = {
+      id: "a1",
+      number: 1,
+      locale: "en",
+      fallback: false,
+      title: "Refunds",
+      body_html: "<p>Within 14 days.</p>",
+      updated_at: at,
+      url: "https://help.example.com/refunds",
+      related: [],
+    }
+    const summary = { id: "a1", number: 1, locale: "en", title: "Refunds", excerpt: "", url: article.url }
+    const withHelp: ClientInbox = {
+      ...inbox,
+      help: { url: "https://help.example.com", locales: ["en"], default_locale: "en" },
+    }
+
+    function serve(conversations: ClientConversation[] = [], first: ClientInbox = withHelp): void {
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        const help = "GET /client/v1/channels/pk_test/help"
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, first)
+        if (route === help) return reply(200, { center: {}, collections: [], suggested: [], popular: [summary] })
+        if (route === `${help}/articles/a1`) return reply(200, article)
+        if (route === "GET /client/v1/session") return reply(200, { ...session, token: undefined, inbox: first })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: conversations })
+        if (route.endsWith("/messages"))
+          return reply(200, {
+            items: [
+              {
+                ...message("m1", "See the file", "member"),
+                attachments: [{ id: "f1", filename: "invoice.pdf", content_type: "application/pdf", size: 1000 }],
+              },
+            ],
+          })
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      if (conversations.length > 0)
+        localStorage.setItem(
+          "yuva:pk_test",
+          JSON.stringify({ visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } })
+        )
+    }
+
+    const chat = (attributes: Record<string, string> = {}) =>
+      mount({ channel: "pk_test", server: "http://yuva.test", locale: "en", ...attributes })
+    const focused = (element: YuvaChatElement) => shadow(element).activeElement as HTMLElement | null
+    const find = (element: YuvaChatElement, selector: string) => panel(element).querySelector<HTMLElement>(selector)
+    const button = (element: YuvaChatElement, label: string) =>
+      [...panel(element).querySelectorAll<HTMLElement>("button")].find(
+        (node) => (node.getAttribute("aria-label") ?? node.textContent) === label
+      )!
+    const press = (node: Element, key: string, shiftKey = false) => {
+      const event = new KeyboardEvent("keydown", { key, shiftKey, bubbles: true, composed: true, cancelable: true })
+      node.dispatchEvent(event)
+      return event
+    }
+    async function opened(conversations?: ClientConversation[]): Promise<YuvaChatElement> {
+      serve(conversations)
+      const element = chat()
+      launcher(element)!.click()
+      await until(() => find(element, ".home") !== null)
+      return element
+    }
+    async function live(element: YuvaChatElement): Promise<FakeSocket> {
+      await until(() => sockets.length > 0)
+      expect(element.isOpen).toBe(true)
+      return sockets.at(-1)!
+    }
+
+    test("the launcher comes before the panel", () => {
+      const element = chat()
+      const order = [...shadow(element).children].filter((node) => node.matches(".launcher, .panel"))
+      expect(order).toEqual([launcher(element)!, panel(element)])
+    })
+
+    test("opening by the launcher or a method moves focus to the heading, or to the composer on a thread", async () => {
+      const element = await opened()
+      expect(focused(element)).toBe(find(element, ".title"))
+      expect(focused(element)?.getAttribute("tabindex")).toBe("-1")
+
+      await compose(element)
+      expect(focused(element)).toBe(find(element, "textarea"))
+      element.close()
+      expect(focused(element)).toBe(launcher(element))
+      await element.open()
+      expect(focused(element)).toBe(find(element, "textarea"))
+    })
+
+    test("every new screen takes focus", async () => {
+      const element = await opened([conversation("c1", "Billing"), conversation("c2", "Delivery")])
+      button(element, "All conversations").click()
+      expect(find(element, ".title")?.textContent).toBe("All conversations")
+      expect(focused(element)).toBe(find(element, ".title"))
+
+      find(element, ".list .item")!.click()
+      expect(focused(element)).toBe(find(element, "textarea"))
+
+      button(element, "Back").click()
+      expect(find(element, ".home")).not.toBeNull()
+      expect(focused(element)).toBe(find(element, ".title"))
+    })
+
+    test("an app and its own screens take focus", async () => {
+      const element = await opened()
+      await element.openApp("help")
+      expect(find(element, ".title")?.textContent).toBe("Help center")
+      expect(focused(element)).toBe(find(element, ".title"))
+
+      await until(() => find(element, ".hrow") !== null)
+      find(element, ".hrow")!.focus()
+      find(element, ".hrow")!.click()
+      expect(focused(element)).toBe(find(element, ".hback button"))
+      await until(() => find(element, ".article-title") !== null)
+      expect(focused(element)).toBe(find(element, ".article-title"))
+
+      find(element, ".hback button")!.click()
+      expect(focused(element)).toBe(find(element, ".app h2"))
+    })
+
+    test("a realtime frame keeps focus and typed text on Home", async () => {
+      const element = await opened([conversation("c1", "Billing")])
+      const socket = await live(element)
+      const search = find(element, ".search input") as HTMLInputElement
+      search.focus()
+      search.value = "refu"
+      socket.receive({ type: "inbox.updated", created_at: at, data: { ...withHelp, name: "Shop" } })
+      const next = find(element, ".search input") as HTMLInputElement
+      expect(next).not.toBe(search)
+      expect(next.value).toBe("refu")
+      expect(focused(element)).toBe(next)
+
+      find(element, ".item")!.focus()
+      socket.receive({
+        id: 1,
+        type: "message.created",
+        conversation_id: "c1",
+        created_at: at,
+        data: message("m2", "Hello", "member"),
+      })
+      expect(find(element, ".item")?.className).toBe("item unread")
+      expect(focused(element)).toBe(find(element, ".item"))
+    })
+
+    test("a realtime frame keeps focus on the same conversation in the list", async () => {
+      const element = await opened([conversation("c1", "Billing"), conversation("c2", "Delivery")])
+      const socket = await live(element)
+      button(element, "All conversations").click()
+      const items = () => [...panel(element).querySelectorAll<HTMLElement>(".list .item")]
+      const last = items()[1]!
+      const id = last.dataset.key!
+      last.focus()
+      socket.receive({
+        id: 1,
+        type: "message.created",
+        conversation_id: id,
+        created_at: "2026-10-14T10:00:00Z",
+        data: { ...message("m2", "Hello", "member"), conversation_id: id, created_at: "2026-10-14T10:00:00Z" },
+      })
+      expect(items()[0]?.dataset.key).toBe(id)
+      expect(focused(element)).toBe(items()[0]!)
+    })
+
+    test("a realtime frame keeps focus on the same control of a thread", async () => {
+      const element = await opened([conversation("c1", "Billing")])
+      const socket = await live(element)
+      find(element, ".item")!.click()
+      await until(() => find(element, ".att") !== null)
+      const file = find(element, ".att")!
+      file.focus()
+      const frame = (id: number) =>
+        socket.receive({
+          id,
+          type: "message.created",
+          conversation_id: "c1",
+          created_at: at,
+          data: message(`n${id}`, "Hello", "member"),
+        })
+      frame(1)
+      expect(find(element, ".att")).not.toBe(file)
+      expect(focused(element)).toBe(find(element, ".att"))
+
+      button(element, "Back").focus()
+      frame(2)
+      expect(focused(element)).toBe(button(element, "Back"))
+    })
+
+    test("a frame never takes focus from the page, and a screen that goes away hands it on", async () => {
+      const element = await opened([conversation("c1", "Billing")])
+      const socket = await live(element)
+      find(element, ".item")!.click()
+      const field = document.createElement("input")
+      document.body.append(field)
+      field.focus()
+      socket.receive({ type: "inbox.updated", created_at: at, data: withHelp })
+      expect(document.activeElement).toBe(field)
+
+      find(element, "textarea")!.focus()
+      socket.receive({
+        id: 5,
+        type: "conversation.removed",
+        conversation_id: "c1",
+        created_at: at,
+        data: { id: "c1" },
+      })
+      expect(find(element, ".home")).not.toBeNull()
+      expect(focused(element)).toBe(find(element, ".title"))
+    })
+
+    test("Escape closes from the panel and the launcher and returns focus there", async () => {
+      const element = await opened()
+      press(focused(element)!, "Escape")
+      expect(element.isOpen).toBe(false)
+      expect(focused(element)).toBe(launcher(element))
+
+      await element.open()
+      launcher(element)!.focus()
+      press(launcher(element)!, "Escape")
+      expect(element.isOpen).toBe(false)
+      expect(focused(element)).toBe(launcher(element))
+    })
+
+    test("Escape in a filled search field clears it first", async () => {
+      const element = await opened()
+      const search = find(element, ".search input") as HTMLInputElement
+      search.focus()
+      search.value = "refund"
+      press(search, "Escape")
+      expect(search.value).toBe("")
+      expect(element.isOpen).toBe(true)
+      press(search, "Escape")
+      expect(element.isOpen).toBe(false)
+    })
+
+    test("at phone width the open panel is modal and Tab stays inside", async () => {
+      const wide = window.innerWidth
+      try {
+        const element = await opened()
+        expect(panel(element).getAttribute("aria-modal")).toBe("false")
+        const close = button(element, "Close")
+        const last = [...panel(element).querySelectorAll<HTMLElement>("button")].at(-1)!
+        last.focus()
+        expect(press(last, "Tab").defaultPrevented).toBe(false)
+
+        browser.happyDOM.setViewport({ width: 400 })
+        await until(() => panel(element).getAttribute("aria-modal") === "true")
+        expect(panel(element).getAttribute("aria-modal")).toBe("true")
+        press(last, "Tab")
+        expect(focused(element)).toBe(close)
+        press(close, "Tab", true)
+        expect(focused(element)).toBe(last)
+        find(element, ".title")!.focus()
+        expect(press(find(element, ".title")!, "Tab").defaultPrevented).toBe(false)
+        press(find(element, ".title")!, "Tab", true)
+        expect(focused(element)).toBe(last)
+
+        element.close()
+        expect(panel(element).getAttribute("aria-modal")).toBe("false")
+        expect(press(launcher(element)!, "Tab").defaultPrevented).toBe(false)
+      } finally {
+        browser.happyDOM.setViewport({ width: wide })
+      }
+    })
+
+    test("nothing takes focus on page load", async () => {
+      serve()
+      const field = document.createElement("input")
+      document.body.append(field)
+      field.focus()
+      const loaded: Record<string, string>[] = [{ layout: "embedded" }, { open: "" }]
+      for (const attributes of loaded) {
+        const element = chat(attributes)
+        await until(() => find(element, ".home") !== null)
+        expect(panel(element).hidden).toBe(false)
+        expect(focused(element)).toBeNull()
+        expect(document.activeElement).toBe(field)
+      }
+    })
+  })
+
+  describe("staying open across pages", () => {
+    const key = "yuva:pk_test:tab"
+    const conversation = (id: string, subject: string): ClientConversation => ({
+      id,
+      kind: "conversation",
+      subject,
+      status: "open",
+      unread: false,
+      can_rate: false,
+      created_at: at,
+    })
+    const billing = conversation("c1", "Billing")
+    const delivery = conversation("c2", "Delivery")
+    const withHelp: ClientInbox = {
+      ...inbox,
+      help: { url: "https://help.example.com", locales: ["en"], default_locale: "en" },
+    }
+    const token = (sub: string) => `h.${btoa(JSON.stringify({ sub }))}.s`
+
+    function serve(conversations: ClientConversation[], current: ClientInbox = withHelp): void {
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        const help = "GET /client/v1/channels/pk_test/help"
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, current)
+        if (route === help) return reply(200, { center: {}, collections: [], suggested: [], popular: [] })
+        if (route === "GET /client/v1/channels/pk_test/lists") return reply(200, { lists: [] })
+        if (route === "POST /client/v1/session") return reply(201, { ...session, inbox: current })
+        if (route === "GET /client/v1/session") return reply(200, { ...session, token: undefined, inbox: current })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: conversations })
+        if (route === "POST /client/v1/conversations/c1/messages") {
+          const { body, client_id } = JSON.parse(String(init?.body)) as { body: string; client_id: string }
+          return reply(201, message("m9", body, "contact", client_id))
+        }
+        if (route.endsWith("/messages")) return reply(200, { items: [message("m1", "See the file", "member")] })
+        if (route.startsWith("GET /client/v1/conversations/"))
+          return reply(404, { error: { code: "not_found", message: "not found" } })
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+    }
+
+    function returning(): void {
+      localStorage.setItem(
+        "yuva:pk_test",
+        JSON.stringify({ visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } })
+      )
+    }
+
+    const chat = (attributes: Record<string, string> = {}) =>
+      mount({ channel: "pk_test", server: "http://yuva.test", locale: "en", ...attributes })
+    const reload = (element: YuvaChatElement, attributes?: Record<string, string>) => {
+      element.remove()
+      return chat(attributes)
+    }
+    const find = (element: YuvaChatElement, selector: string) => panel(element).querySelector<HTMLElement>(selector)
+    const field = (element: YuvaChatElement) => find(element, "textarea") as HTMLTextAreaElement | null
+    const type = (element: YuvaChatElement, text: string) => {
+      field(element)!.value = text
+      field(element)!.dispatchEvent(new Event("input", { bubbles: true }))
+    }
+    const click = (element: YuvaChatElement, label: string) =>
+      [...panel(element).querySelectorAll<HTMLElement>("button")]
+        .find((node) => (node.getAttribute("aria-label") ?? node.textContent)?.includes(label))!
+        .click()
+    const home = async (attributes?: Record<string, string>) => {
+      const element = chat(attributes)
+      await element.open()
+      await until(() => find(element, ".home .primary") !== null)
+      return element
+    }
+    const send = (element: YuvaChatElement) =>
+      field(element)!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+    const attach = (element: YuvaChatElement) => {
+      const event = new Event("paste", { bubbles: true, cancelable: true })
+      const files = [new File(["x"], "passport.pdf", { type: "application/pdf" })]
+      field(element)!.dispatchEvent(Object.assign(event, { clipboardData: { files } }))
+      expect(find(element, ".chip b")?.textContent).toBe("passport.pdf")
+    }
+    const answerPosts = (answer: () => Promise<Response>) => {
+      const rest = globalThis.fetch
+      globalThis.fetch = ((input: RequestInfo | URL, init?: RequestInit) =>
+        init?.method === "POST" && /\/(conversations|messages)$/.test(String(input))
+          ? answer()
+          : rest(input, init)) as typeof fetch
+    }
+    const stored = () => JSON.parse(sessionStorage.getItem(key) ?? "null") as Record<string, unknown> | null
+    const settled = () => new Promise((resolve) => setTimeout(resolve, 40))
+
+    test("a reload restores the open panel, the conversation and its text without taking focus", async () => {
+      serve([billing, delivery])
+      returning()
+      let element = await home()
+      click(element, "All conversations")
+      click(element, "Billing")
+      type(element, "Where is my")
+      expect(stored()).toEqual({
+        sub: null,
+        open: true,
+        view: { kind: "thread", id: "c1" },
+        drafts: { c1: "Where is my" },
+      })
+
+      const outside = document.createElement("input")
+      document.body.append(outside)
+      outside.focus()
+      element = reload(element)
+      await until(() => find(element, ".bubble:not(.greeting)") !== null)
+      expect(element.isOpen).toBe(true)
+      expect(panel(element).hidden).toBe(false)
+      expect(field(element)?.value).toBe("Where is my")
+      expect(find(element, ".send")).toHaveProperty("disabled", false)
+      expect(find(element, ".bubble:not(.greeting)")?.textContent).toBe("See the file")
+      expect(document.activeElement).toBe(outside)
+      expect(shadow(element).activeElement).toBeNull()
+    })
+
+    test("each conversation keeps its own text, and sending clears it", async () => {
+      serve([billing, delivery])
+      returning()
+      const element = await home()
+      click(element, "Start a new conversation")
+      type(element, "Something new")
+      click(element, "Back")
+      click(element, "All conversations")
+      click(element, "Billing")
+      expect(field(element)?.value).toBe("")
+      type(element, "Hello")
+      expect(stored()?.drafts).toEqual({ new: "Something new", c1: "Hello" })
+
+      send(element)
+      expect(field(element)?.value).toBe("")
+      await until(() => !JSON.stringify(stored()?.drafts).includes("Hello"))
+      expect(stored()?.drafts).toEqual({ new: "Something new" })
+      click(element, "Back")
+      click(element, "Start a new conversation")
+      expect(field(element)?.value).toBe("Something new")
+    })
+
+    test("a closed panel stays closed and opens where it was", async () => {
+      serve([billing])
+      returning()
+      let element = await home()
+      click(element, "Continue conversation")
+      type(element, "Later")
+      element.close()
+      await settled()
+      element = reload(element)
+      await settled()
+      expect(element.isOpen).toBe(false)
+      await element.open()
+      await until(() => find(element, ".bubble:not(.greeting)") !== null)
+      expect(field(element)?.value).toBe("Later")
+      expect(shadow(element).activeElement).toBe(field(element))
+    })
+
+    test("a missing conversation or app restores to Home", async () => {
+      const outside = document.createElement("input")
+      document.body.append(outside)
+      outside.focus()
+      const views = [
+        { kind: "thread", id: "gone" },
+        { kind: "app", app: "roadmap" },
+        { kind: "app", app: "subscribe" },
+      ]
+      for (const view of views) {
+        serve([billing])
+        returning()
+        sessionStorage.setItem(key, JSON.stringify({ sub: null, open: true, view, drafts: { gone: "Lost" } }))
+        const element = chat()
+        await until(() => find(element, ".home") !== null)
+        expect(element.isOpen).toBe(true)
+        expect(find(element, ".home")).not.toBeNull()
+        expect(stored()?.view).toEqual({ kind: "home" })
+        expect(document.activeElement).toBe(outside)
+        element.remove()
+      }
+    })
+
+    test("an app the channel offers is restored", async () => {
+      serve([])
+      let element = await home()
+      await element.openApp("help")
+      element = reload(element)
+      await until(() => find(element, ".app") !== null)
+      expect(find(element, ".app")).not.toBeNull()
+      expect(find(element, ".title")?.textContent).toBe("Help center")
+      expect(shadow(element).activeElement).toBeNull()
+    })
+
+    test("signOut clears it", async () => {
+      serve([])
+      let element = await home()
+      click(element, "Send us a message")
+      type(element, "Private")
+      attach(element)
+      await element.signOut()
+      expect(sessionStorage.getItem(key) ?? "").not.toContain("Private")
+      await compose(element)
+      expect(field(element)?.value).toBe("")
+      expect(find(element, ".chip")).toBeNull()
+      expect(find(element, ".send")).toHaveProperty("disabled", true)
+      element.close()
+      await settled()
+      element = reload(element)
+      await element.signOut()
+      expect(sessionStorage.getItem(key)).toBeNull()
+    })
+
+    test("another subject clears it, a renewed token of the same one keeps it", async () => {
+      serve([])
+      let element = await home({ "identity-token": token("ada") })
+      click(element, "Send us a message")
+      type(element, "From Ada")
+      expect(stored()?.sub).toBe("ada")
+
+      element.setIdentityToken(async () => token("ada"))
+      await until(() => find(element, "textarea") === null)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("From Ada")
+
+      element = reload(element, { "identity-token": token("grace") })
+      await settled()
+      expect(element.isOpen).toBe(false)
+      expect(sessionStorage.getItem(key) ?? "").not.toContain("From Ada")
+
+      await compose(await element.open().then(() => element))
+      type(element, "From Grace")
+      attach(element)
+      element.setIdentityToken(async () => token("ada"))
+      await until(() => find(element, ".home") !== null)
+      expect(sessionStorage.getItem(key)).not.toContain("From Grace")
+      await compose(element)
+      expect(field(element)?.value).toBe("")
+      expect(find(element, ".chip")).toBeNull()
+      expect(find(element, ".send")).toHaveProperty("disabled", true)
+    })
+
+    test("a signed-in visitor's tab waits for a token set after the page load", async () => {
+      serve([])
+      let element = await home({ "identity-token": token("ada") })
+      click(element, "Send us a message")
+      type(element, "From Ada")
+
+      element = reload(element)
+      await settled()
+      expect(element.isOpen).toBe(false)
+      expect(field(element)).toBeNull()
+
+      element.setIdentityToken(async () => token("ada"))
+      await until(() => field(element) !== null)
+      expect(element.isOpen).toBe(true)
+      expect(field(element)?.value).toBe("From Ada")
+    })
+
+    test("opening and closing the chat before the token arrives keeps the signed-in visitor's text", async () => {
+      for (const close of [false, true]) {
+        serve([])
+        let element = await home({ "identity-token": token("ada") })
+        click(element, "Send us a message")
+        type(element, "From Ada")
+
+        element = reload(element)
+        await settled()
+        launcher(element)!.click()
+        await until(() => find(element, ".home .primary") !== null)
+        expect(sessionStorage.getItem(key)).toContain("From Ada")
+        if (close) element.close()
+        await settled()
+
+        element.setIdentityToken(async () => token("ada"))
+        await settled()
+        expect(element.isOpen).toBe(!close)
+        if (close) await element.open()
+        await until(() => field(element) !== null)
+        expect(field(element)?.value).toBe("From Ada")
+        expect(stored()).toMatchObject({ sub: "ada", drafts: { new: "From Ada" } })
+        element.remove()
+        sessionStorage.clear()
+      }
+    })
+
+    test("text typed before the token arrives replaces the signed-in visitor's stored text", async () => {
+      serve([])
+      const drafts = { new: "From Ada" }
+      sessionStorage.setItem(key, JSON.stringify({ sub: "ada", open: false, view: { kind: "home" }, drafts }))
+      const element = await home()
+      click(element, "Send us a message")
+      expect(field(element)?.value).toBe("")
+      expect(stored()?.drafts).toEqual(drafts)
+      type(element, "Someone else")
+      expect(stored()).toMatchObject({ sub: null, drafts: { new: "Someone else" } })
+    })
+
+    test("signing in while typing keeps the text, the file and the screen", async () => {
+      serve([])
+      const element = await home()
+      click(element, "Send us a message")
+      type(element, "Before sign-in")
+      attach(element)
+      element.setIdentityToken(async () => token("ada"))
+      await until(() => find(element, "textarea") === null)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("Before sign-in")
+      expect(find(element, ".chip b")?.textContent).toBe("passport.pdf")
+      expect(stored()).toMatchObject({ sub: "ada", drafts: { new: "Before sign-in" } })
+
+      element.setIdentityToken(null)
+      await until(() => find(element, ".home") !== null)
+      expect(sessionStorage.getItem(key)).not.toContain("Before sign-in")
+    })
+
+    test("a message that could not be sent is back in the composer after a reload", async () => {
+      serve([])
+      answerPosts(async () => new Response("{}", { status: 500 }))
+      let element = await home()
+      click(element, "Send us a message")
+      type(element, "Is anyone there?")
+      send(element)
+      await until(() => find(element, ".failed") !== null)
+      expect(field(element)?.value).toBe("")
+      type(element, "Hello?")
+
+      element = reload(element)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("Is anyone there?\n\nHello?")
+    })
+
+    test("a message delivered while the identity token is renewed does not come back as a draft", async () => {
+      serve([billing])
+      returning()
+      const reply = Promise.withResolvers<Response>()
+      answerPosts(() => reply.promise)
+      const element = await home()
+      click(element, "Continue conversation")
+      type(element, "Hello")
+      send(element)
+      expect(stored()?.drafts).toEqual({ c1: "Hello" })
+
+      element.setIdentityToken(null)
+      await until(() => find(element, "textarea") === null)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("Hello")
+      reply.resolve(new Response(JSON.stringify(message("m9", "Hello", "contact")), { status: 201 }))
+      await until(() => field(element)?.value === "")
+      expect(field(element)?.value).toBe("")
+      expect(stored()?.drafts).toEqual({})
+    })
+
+    test("a page restored from the back/forward cache takes the tab's latest text", async () => {
+      serve([])
+      const element = await home()
+      click(element, "Send us a message")
+      type(element, "half")
+      const show = (persisted: boolean) =>
+        window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted }) as PageTransitionEvent)
+
+      sessionStorage.setItem(key, JSON.stringify({ ...stored(), drafts: { new: "half and more" } }))
+      show(false)
+      await settled()
+      expect(field(element)?.value).toBe("half")
+      show(true)
+      await until(() => field(element)?.value === "half and more")
+      expect(field(element)?.value).toBe("half and more")
+
+      sessionStorage.setItem(key, JSON.stringify({ ...stored(), drafts: {} }))
+      show(true)
+      await until(() => field(element) === null)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("")
+      expect(stored()?.drafts).toEqual({})
+    })
+
+    test("the embedded layout restores view and text, takes no focus and opens no launcher elsewhere", async () => {
+      serve([])
+      const embedded = { layout: "embedded" }
+      let element = chat(embedded)
+      await compose(element)
+      type(element, "Half a question")
+      element = reload(element, embedded)
+      await until(() => field(element) !== null)
+      expect(field(element)?.value).toBe("Half a question")
+      expect(shadow(element).activeElement).toBeNull()
+      element = reload(element)
+      await settled()
+      expect(element.isOpen).toBe(false)
+    })
+
+    test("keeps at most 65,536 characters of a text", async () => {
+      serve([])
+      const element = await home()
+      click(element, "Send us a message")
+      type(element, "a".repeat(70_000))
+      expect(stored()?.drafts).toEqual({ new: "a".repeat(65_536) })
+      expect(field(element)?.value).toHaveLength(70_000)
+    })
+
+    test("without storage the chat works and nothing is restored", async () => {
+      const real = Object.getOwnPropertyDescriptor(globalThis, "sessionStorage")!
+      Object.defineProperty(globalThis, "sessionStorage", {
+        configurable: true,
+        get: () => {
+          throw new Error("denied")
+        },
+      })
+      try {
+        serve([])
+        let element = await home()
+        click(element, "Send us a message")
+        type(element, "Hello")
+        click(element, "Back")
+        click(element, "Send us a message")
+        expect(field(element)?.value).toBe("Hello")
+        element = reload(element)
+        await settled()
+        expect(element.isOpen).toBe(false)
+        await element.open()
+        await until(() => find(element, ".home") !== null)
+        expect(find(element, ".home")).not.toBeNull()
+      } finally {
+        Object.defineProperty(globalThis, "sessionStorage", real)
+      }
+    })
+  })
+
+  describe("suggested articles", () => {
+    const withHelp: ClientInbox = {
+      ...inbox,
+      help: { url: "https://help.example.com", locales: ["en"], default_locale: "en" },
+    }
+    const found = ["Refunds", "Returns", "Invoices"].map((title, i) => ({
+      id: `a${i + 1}`,
+      number: i + 1,
+      locale: "en",
+      title,
+      excerpt: "",
+      url: `https://help.example.com/${i + 1}`,
+      highlights: [],
+    }))
+    const opened: ClientHelpArticle = {
+      id: "a2",
+      number: 2,
+      locale: "en",
+      fallback: false,
+      title: "Returns",
+      body_html: "<p>Within 14 days.</p>",
+      updated_at: at,
+      url: "https://help.example.com/2",
+      related: [],
+    }
+    const thread: ClientConversation = {
+      id: "c1",
+      kind: "conversation",
+      subject: "Hello",
+      status: "open",
+      unread: false,
+      can_rate: false,
+      created_at: at,
+    }
+    const question = "How do I return my order?"
+
+    function serve(current: ClientInbox = withHelp, answer: () => [number, unknown] = () => [200, { items: found }]) {
+      const requests: string[] = []
+      const searches: URLSearchParams[] = []
+      const sent: Record<string, unknown>[] = []
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = new URL(String(input))
+        const route = `${init?.method ?? "GET"} ${url.pathname}`
+        requests.push(route)
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        const help = "GET /client/v1/channels/pk_test/help"
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, current)
+        if (route === `${help}/search`) {
+          searches.push(url.searchParams)
+          return reply(...answer())
+        }
+        if (route === `${help}/articles/a2`) return reply(200, opened)
+        if (route === "POST /client/v1/session") return reply(201, { ...session, inbox: current })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: [] })
+        if (route === "POST /client/v1/conversations") {
+          const body = JSON.parse(String(init?.body)) as Record<string, unknown>
+          sent.push(body)
+          return reply(201, {
+            conversation: thread,
+            message: message("m1", String(body.body), "contact", String(body.client_id)),
+          })
+        }
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      return { requests, searches, sent }
+    }
+
+    const chat = async () => {
+      const element = mount({ layout: "embedded", channel: "pk_test", server: "http://yuva.test", locale: "en" })
+      await compose(element)
+      return element
+    }
+    const field = (element: YuvaChatElement) => panel(element).querySelector<HTMLTextAreaElement>("textarea")
+    const type = (element: YuvaChatElement, text: string) => {
+      field(element)!.value = text
+      field(element)!.dispatchEvent(new Event("input", { bubbles: true }))
+    }
+    const send = (element: YuvaChatElement) =>
+      field(element)!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+    const rows = (element: YuvaChatElement) => [...panel(element).querySelectorAll<HTMLElement>(".suggest-row")]
+    const titles = (element: YuvaChatElement) => rows(element).map((row) => row.textContent)
+    const click = (element: YuvaChatElement, label: string) =>
+      [...panel(element).querySelectorAll<HTMLElement>("button")]
+        .find((node) => (node.getAttribute("aria-label") ?? node.textContent) === label)!
+        .click()
+    const pause = () => new Promise((resolve) => setTimeout(resolve, 680))
+
+    test("searches once after a pause, without a session, and shows up to three titles", async () => {
+      const { requests, searches } = serve()
+      const element = await chat()
+      type(element, " elevenchars ")
+      await pause()
+      expect(searches).toHaveLength(0)
+
+      type(element, "How do I ret")
+      await new Promise((resolve) => setTimeout(resolve, 300))
+      type(element, question)
+      await new Promise((resolve) => setTimeout(resolve, 400))
+      expect(searches).toHaveLength(0)
+      await until(() => rows(element).length > 0)
+      expect(searches.map((params) => Object.fromEntries(params))).toEqual([{ q: question, locale: "en", limit: "3" }])
+      expect(titles(element)).toEqual(["Refunds", "Returns", "Invoices"])
+      expect(panel(element).querySelector(".suggest")?.getAttribute("aria-label")).toBe("These might help")
+      expect(requests).not.toContain("POST /client/v1/session")
+
+      type(element, "short")
+      expect(rows(element)).toHaveLength(0)
+
+      type(element, "😀".repeat(250))
+      await pause()
+      expect(searches.at(-1)?.get("q")).toBe("😀".repeat(200))
+    })
+
+    test("opens an article, returns to the text and sends the article's id", async () => {
+      const { sent } = serve()
+      const element = await chat()
+      for (const back of [".header .icon", ".hback .link"]) {
+        type(element, question)
+        await pause()
+        rows(element)[1]!.click()
+        await until(() => panel(element).querySelector(".article-title") !== null)
+        expect(panel(element).querySelector(".article-title")?.textContent).toBe("Returns")
+        panel(element).querySelector<HTMLElement>(back)!.click()
+        expect(field(element)?.value).toBe(question)
+        expect(titles(element)).toEqual(["Refunds", "Returns", "Invoices"])
+      }
+
+      send(element)
+      await until(() => sent.length > 0)
+      expect(sent[0]).toMatchObject({ body: question, help_article_id: "a2" })
+      expect(rows(element)).toHaveLength(0)
+    })
+
+    test("a dismissal holds across a page load until the conversation starts", async () => {
+      const { searches, sent } = serve()
+      let element = await chat()
+      type(element, question)
+      await pause()
+      click(element, "Dismiss")
+      expect(rows(element)).toHaveLength(0)
+
+      element.remove()
+      element = mount({ layout: "embedded", channel: "pk_test", server: "http://yuva.test", locale: "en" })
+      await until(() => field(element) !== null)
+      type(element, `${question} Today`)
+      await pause()
+      expect(searches).toHaveLength(1)
+
+      send(element)
+      await until(() => sent.length > 0)
+      expect(sent[0]).not.toHaveProperty("help_article_id")
+      await until(() => panel(element).querySelector(".meta")?.textContent?.startsWith("Sent") ?? false)
+      type(element, "One more thing about it")
+      await pause()
+      expect(searches).toHaveLength(1)
+
+      click(element, "Back")
+      click(element, "Start a new conversation")
+      type(element, "A different question")
+      await pause()
+      expect(titles(element)).toEqual(["Refunds", "Returns", "Invoices"])
+    })
+
+    test("shows nothing without results or on an error, and works again after it", async () => {
+      const problem = (code: string) => ({ error: { code, message: code } })
+      let answer: [number, unknown] = [200, { items: found }]
+      serve(withHelp, () => answer)
+      const element = await chat()
+      const failures: [number, unknown][] = [
+        [200, { items: [] }],
+        [429, problem("rate_limited")],
+        [404, problem("help_off")],
+        [500, problem("internal")],
+      ]
+      for (const [i, failure] of failures.entries()) {
+        answer = [200, { items: found }]
+        type(element, `${question} ${i}`)
+        await pause()
+        expect(rows(element)).toHaveLength(3)
+        answer = failure
+        type(element, `${question} ${i} again`)
+        await pause()
+        expect(rows(element)).toHaveLength(0)
+        expect(field(element)).not.toBeNull()
+      }
+    }, 10_000)
+
+    test("does not search without a help center", async () => {
+      const { searches } = serve(inbox)
+      const element = await chat()
+      type(element, question)
+      await pause()
+      expect(searches).toHaveLength(0)
+    })
+  })
+
   describe("attachment limits", () => {
     async function composer(limited: ClientInbox): Promise<YuvaChatElement> {
       globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {

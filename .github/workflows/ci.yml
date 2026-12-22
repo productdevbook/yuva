@@ -199,6 +199,9 @@ jobs:
         run: bun run extract && git diff --exit-code -- src/locales
       - working-directory: panel
         run: bunx lingui compile --strict && bun run build && bun run test
+      - name: first load is within its budget
+        working-directory: panel
+        run: bun run budget
 
   edge:
     needs: changes
