@@ -1143,7 +1143,7 @@ Strings in all 47 panel languages; everything at 390 px, by keyboard, light and 
 As built (Y-401): the page is `/settings/ai`. The dialog of Remove names each channel that is not `off`, with its inbox
 (Y-405). No realtime event tells of a change, so the open page asks again every 30 seconds.
 
-### 11.2 The agent of an inbox, Settings › AI agent › {inbox} **[Exists]**, Automatic and measured average **[New]**
+### 11.2 The agent of an inbox, Settings › AI agent › {inbox}, Automatic and measured average **[Exists]**
 
 Cards: Name and model choice (Economy, Stronger, each with "about {a} to {b} for 1,000 conversations" from 5.5 for
 this inbox's knowledge size and language, and after 50 answers its own measured average); Instructions
@@ -1151,6 +1151,11 @@ this inbox's knowledge size and language, and after 50 answers its own measured 
 Handover text per language with a preview; Privacy (link, ask first). Choosing Automatic opens a dialog: what
 customers will see, the languages it answers in for this model and the "Answer in other languages too" tick, the
 result of the saved questions or "You have not tested this agent", and Turn on.
+
+As built (Y-414): Turn on saves that choice of that channel at once, in one call with the tick; other unsaved choices of the
+card stay unsaved. Both the dialog and the card send `seen`; on `409 ai_mode_changed` the modes are read again. Automatic is not offered for e-mail channels until Y-422. While a channel is automatic, the card
+names the languages and opens the same dialog to change them. The measured average is shown as the range is, for 1,000
+conversations of three answers, with the number of answers it rests on; a model without one keeps its range.
 
 As built (Y-402): the page is `/settings/ai/{inboxId}` with the tabs Settings, Knowledge and Try it; `/settings/ai`
 lists the inboxes. An inbox without an agent shows one button that sets it up with the defaults. The range is shown
@@ -1211,7 +1216,7 @@ beside the team's; answers marked wrong; cost by day, inbox and purpose. "Questi
 list filtered by `ai_reason=not_in_sources`, each with "Write the missing answer" (article or text). CSV as
 other reports.
 
-### 11.6 Conversation, "Why this answer" and drafts **[Exists]**, handling and inbox **[New]**
+### 11.6 Conversation, "Why this answer", drafts, handling and inbox **[Exists]**
 
 - AI messages carry the name, "AI" and a "Why this answer" toggle: sources, model, cost, prompt version, and
   Wrong answer **[Exists]**.
@@ -1220,6 +1225,10 @@ other reports.
 - Reply box: "Draft with AI"; a pending AI draft with its sources, the team-only mark, Use, Discard. No draft:
   the reason in one line **[Exists]**.
 - Inbox: view "AI agent" (handling), and a small mark on rows; a handed-over row shows the reason.
+
+As built (Y-414): Take over is the shortcut `M` and assigns the conversation to the member. The bar after a handover goes
+once a person or a key has replied, and the reason leaves the row when the conversation is no longer open. The view is
+listed while a provider is connected, has no count and cannot be saved as a view.
 
 As built (Y-405): "Why this answer" is on the pending draft and on a message that began as one ("From an AI draft"), as
 long as its run is kept. "Wrong answer" is a toggle; taking it back stores `right`. "Draft with AI" is offered once the

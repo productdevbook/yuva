@@ -641,6 +641,10 @@ msgstr "{author} від імені {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, надіслав(ла) {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} за 1000 розмов, виміряно за тутешніми відповідями ({answers})"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# агент не входить до жодної команди й не бачить жодних вхідних.} few {# агенти не входять до жодної команди й не бачать жодних вхідних.} many {# агентів не входять до жодної команди й не бачать жодних вхідних.} other {# агента не входять до жодної команди й не бачать жодних вхідних.}}"
@@ -3619,11 +3623,14 @@ msgstr "Дата згоди"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "ШІ"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4335,6 +4342,12 @@ msgstr "Відповідь (необов'язково)"
 msgid "Answer cleared"
 msgstr "Відповідь скинуто"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Відповідати й іншими мовами"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "Відповідайте читачам там, де вони застрягли"
@@ -4650,6 +4663,10 @@ msgstr "Як користувацький конектор у claude.ai та Cla
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Як користувацький сервер MCP у ChatGPT у вебі"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Як очікувалося: {right} з {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5829,6 +5846,10 @@ msgstr "Змінити"
 msgid "Change address"
 msgstr "Змінити адресу"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Змінити мови"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Змінити швидкість"
@@ -6649,6 +6670,7 @@ msgstr "Підключити асистента"
 msgid "Connect Claude or OpenAI"
 msgstr "Підключити Claude або OpenAI"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -7045,6 +7067,10 @@ msgstr "Вартість"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Вартість оцінено для трьох відповідей на розмову, за обсягом знань цієї скриньки та її мовою."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Вартість указано для трьох відповідей на розмову. Якщо виміряного середнього немає, її оцінюють за обсягом знань цієї скриньки та її мовою."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Не вдалося надіслати"
@@ -7346,6 +7372,10 @@ msgstr "Клієнт"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Клієнти"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Спершу в клієнтів запитують згоду."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10297,7 +10327,9 @@ msgstr "Передати автоматичному призначенню"
 msgid "Handed over"
 msgstr "Передано"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "Передано команді"
@@ -10735,6 +10767,10 @@ msgstr "Я хочу отримувати листи про {listName} від {in
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Відповім я"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Я ШІ-агент, відповідаю від імені {name}. Ви можете будь-коли попросити, щоб вам відповіла людина."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11542,7 +11578,7 @@ msgstr "Це потрібно завершити в браузері учасн�
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Потрібен публічний список, який не в архіві, і канал, що може надсилати."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Потрібен обліковий запис, рішення або дія."
 
@@ -11573,6 +11609,10 @@ msgstr "Він зупиняється назавжди. Імпортоване �
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "Сповіщення не надходитимуть, доки застосунок не відкриють знову. Щоб вимкнути їх назавжди, вийдіть із застосунку в розділі «Профіль»."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Він зупиниться, коли ви візьмете розмову на себе або надішлете відповідь."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11967,8 +12007,14 @@ msgstr "Мовні версії"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Мови"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Мови автоматичних відповідей"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14367,6 +14413,7 @@ msgid "No conversations"
 msgstr "Немає розмов"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Тут немає розмов."
@@ -14553,6 +14600,10 @@ msgstr "Міток поки немає"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "Міток поки немає. Додайте їх у налаштуваннях."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "З {id} наш тест поки не пройшла жодна мова. Якщо не дозволити інші мови, агент пише чернетку й передає кожну розмову команді."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15474,7 +15525,7 @@ msgstr "Поки що нічого не надіслано."
 msgid "Nothing snoozed"
 msgstr "Немає відкладених"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Ніщо з того, що знає агент, не відповідає на це."
 
@@ -15777,6 +15828,10 @@ msgstr "На Mac використовуйте Command замість Ctrl"
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "За рівності призначається тому, хто чекав найдовше."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "В автоматичному режимі він відповідає сам і передає розмову команді, якщо не впевнений або клієнт просить людину."
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16853,6 +16908,10 @@ msgstr "Використані уривки"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Пройдено"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Наш тест з {id} пройшли: {passed}. Іншими мовами агент пише чернетку й передає розмову команді."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19609,6 +19668,7 @@ msgstr "Субота"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19713,6 +19773,7 @@ msgid "Saved"
 msgstr "Збережено"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "Збережені запитання"
@@ -21848,6 +21909,10 @@ msgstr "Деякі частини файлу не дійшли. Виберіть
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Деякі тексти не перекладені, тому показується текст мовою {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Хтось інший змінив цей канал. Перевірте його й спробуйте ще раз."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Хтось уже відписався звідси від цієї розсилки."
@@ -22612,6 +22677,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Прибрати {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Взяти на себе"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22961,7 +23031,7 @@ msgstr "Адреси, які {first} може вибрати в полі «Ві�
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Агент відповідає клієнтам лише з того, що позначено тут як «{told}»."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Агент не відповідає цією мовою самостійно."
 
@@ -22977,7 +23047,11 @@ msgstr "Агент може повторити це будь-кому, хто в
 msgid "The agent stops using it at once."
 msgstr "Агент одразу перестає його використовувати."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Після цього агент відповідає клієнтам сам, і учасник не читає текст заздалегідь."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Агента вимкнено."
 
@@ -23002,6 +23076,11 @@ msgstr "ШІ-агент зупинився. Надайте ключу досту
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "ШІ-агент зупинився. Замініть ключ або перевірте його знову, якщо виправили його в {name}."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "ШІ-агент відповідає"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "ШІ-агент пише чернетку…"
@@ -23018,7 +23097,7 @@ msgstr "ШІ-агент зупиниться в усіх скриньках. П�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "ШІ-агент працює з вашим власним ключем. Провайдер виставляє рахунок безпосередньо вам."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Відповідь не пройшла перевірку або була непридатна."
 
@@ -23118,7 +23197,7 @@ msgstr "Браузери та пристрої, де ви ввійшли; діє
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Браузери та пристрої, на яких ви ввійшли. Якщо якийсь вам незнайомий, вийдіть на решті."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Бюджет закінчився в процесі."
 
@@ -23302,7 +23381,7 @@ msgstr "Розмови залишаються на місці. Видаляєт�
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Поточна адреса перестає працювати одразу. Оновіть усе, що її викликає."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Клієнт попросив людину."
 
@@ -23323,7 +23402,7 @@ msgstr "Клієнт лише подякував."
 msgid "The customer reads"
 msgstr "Клієнт читає"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Клієнт надіслав лише файли."
 
@@ -23557,6 +23636,10 @@ msgstr "Файли завеликі. Експортуйте без вкладе�
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Файли пересланих повідомлень разом більші за 20 МіБ. Пересилайте без вкладень."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "Перша відповідь починається з цього речення. Якщо агент не впевнений або клієнт просить людину, він передає розмову, і команда отримує сповіщення."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24158,7 +24241,7 @@ msgstr "Провайдер попросив сповільнитися"
 msgid "The provider declined to answer"
 msgstr "Провайдер відмовився відповідати"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Провайдер не відповів або повідомляє про проблему з ключем чи рахунком."
 
@@ -24536,8 +24619,8 @@ msgid "The test stopped at a step."
 msgstr "Тест зупинився на одному з кроків."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Текст розмови надходить до підключеного провайдера, і кожна чернетка коштує грошей на вашому рахунку в нього."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Текст розмови надходить до підключеного провайдера, і кожна чернетка чи відповідь коштує грошей на вашому рахунку в нього."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24758,7 +24841,7 @@ msgstr "Такого продукту немає, або він вам недо�
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Поки немає з чого відповідати. Опублікуйте статтю або додайте текст, який можна казати клієнтам."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Було забагато повідомлень або відповідей."
 
@@ -24769,6 +24852,10 @@ msgstr "Застосовуються до всіх продуктів, у яки
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Ці розмови чекають відповіді клієнта."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Ці мови не пройшли тест і завжди передаються команді: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25014,6 +25101,10 @@ msgstr "Цей канал надсилає через Amazon SES в іншому
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "Розсилки цього каналу йдуть через Amazon SES, який підписує вашу пошту вашим доменом через Easy DKIM. DKIM Yuva призначений для інших ретрансляторів; налаштуйте натомість Easy DKIM для вашого домену в SES."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "Цей вибір діє для всіх автоматичних каналів цієї скриньки."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -25949,6 +26040,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Повторіть; якщо це триватиме, повідомте оператора цього сервера Yuva."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26014,6 +26106,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Вимкніть, якщо логотип уже містить назву."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Увімкнути"
@@ -26021,6 +26114,10 @@ msgstr "Увімкнути"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Увімкніть двоетапну перевірку для облікового запису Google, якщо вона ще не ввімкнена."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Увімкнути автоматичні відповіді в {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27229,6 +27326,10 @@ msgstr "було: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Ми надішлемо вам одноразовий код. Пароль пам'ятати не потрібно."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Ми не перевіряли, наскільки добре ця модель відповідає ними."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Ми надіслали 6-значний код на цю адресу. Він діє 10 хвилин."
@@ -27359,6 +27460,10 @@ msgstr "Що клієнти бачать у вікні чату та катег�
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Що клієнти бачать, коли відкривають розмову у вікні чату або застосунку."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Що побачать клієнти"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28021,6 +28126,10 @@ msgstr "Без підтвердження будь-хто може ввести 
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Без власної теми ці версії отримують тему мовою {base}: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Ще без відповіді: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Без анонімних відвідувачів писати можуть лише користувачі, що ввійшли з токеном посвідчення."
@@ -28469,6 +28578,10 @@ msgstr "У вас немає чернеток. Листи, які ви поча�
 msgid "You have not connected any apps."
 msgstr "Ви не підключили жодного застосунку."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Ви ще не перевіряли цього агента."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "Ви поки не писали в жодному обговоренні."
@@ -28645,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Так кажуть ваші інструкції."
 

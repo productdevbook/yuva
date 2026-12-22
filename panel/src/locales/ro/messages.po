@@ -641,6 +641,10 @@ msgstr "{author} în numele lui {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, trimis de {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} la 1.000 de conversații, măsurat pe răspunsurile de aici ({answers})"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# agent nu este în nicio echipă și nu vede nicio căsuță.} few {# agenți nu sunt în nicio echipă și nu văd nicio căsuță.} other {# de agenți nu sunt în nicio echipă și nu văd nicio căsuță.}}"
@@ -3619,11 +3623,14 @@ msgstr "Data consimțământului"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4335,6 +4342,12 @@ msgstr "Răspuns (opțional)"
 msgid "Answer cleared"
 msgstr "Răspuns șters"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Răspunde și în alte limbi"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "Răspunde cititorilor acolo unde se blochează"
@@ -4650,6 +4663,10 @@ msgstr "Ca un conector personalizat în claude.ai și Claude Desktop"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Ca un server MCP personalizat în ChatGPT pe web"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Conform așteptărilor: {right} din {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5829,6 +5846,10 @@ msgstr "Schimbă"
 msgid "Change address"
 msgstr "Schimbă adresa"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Schimbă limbile"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Schimbă ritmul"
@@ -6649,6 +6670,7 @@ msgstr "Conectează un asistent"
 msgid "Connect Claude or OpenAI"
 msgstr "Conectează Claude sau OpenAI"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
@@ -7045,6 +7067,10 @@ msgstr "Cost"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Costurile sunt estimate pentru trei răspunsuri pe conversație, după cantitatea de cunoștințe a acestei căsuțe și limba ei."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Costurile sunt pentru trei răspunsuri pe conversație. Fără o medie măsurată, sunt estimate după cantitatea de cunoștințe a acestei căsuțe și limba ei."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Nu a putut fi trimis"
@@ -7346,6 +7372,10 @@ msgstr "Client"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Clienți"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Clienților li se cere mai întâi acordul."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10297,7 +10327,9 @@ msgstr "Predă atribuirii automate"
 msgid "Handed over"
 msgstr "Predată"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "Predată echipei"
@@ -10735,6 +10767,10 @@ msgstr "Vreau să primesc e-mailuri despre {listName} de la {inboxName}. Mă pot
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Voi răspunde"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Sunt agentul AI pentru {name}. Puteți cere oricând să vorbiți cu o persoană."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11542,7 +11578,7 @@ msgstr "Trebuie să se încheie în browserul membrului care a pornit-o. Porneș
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Are nevoie de o listă publică, nearhivată, și de un canal care poate trimite."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "E nevoie de un cont, o decizie sau o acțiune."
 
@@ -11573,6 +11609,10 @@ msgstr "Se oprește definitiv. Ce a fost importat rămâne, iar tokenul Yuva est
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "Nu va primi notificări până când aplicația nu este deschisă din nou. Pentru a le opri definitiv, deconectați aplicația din Profil."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Se oprește când preiei conversația sau trimiți un răspuns."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11967,8 +12007,14 @@ msgstr "Versiuni pe limbi"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Limbi"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Limbile răspunsurilor automate"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14367,6 +14413,7 @@ msgid "No conversations"
 msgstr "Nicio conversație"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Nicio conversație aici."
@@ -14553,6 +14600,10 @@ msgstr "Încă nu există etichete"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "Încă nu există etichete. Adaugă-le în setări."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "Nicio limbă nu a trecut încă testul nostru cu {id}. Dacă nu permiți alte limbi, agentul scrie o ciornă și predă fiecare conversație echipei."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15474,7 +15525,7 @@ msgstr "Încă nimic trimis."
 msgid "Nothing snoozed"
 msgstr "Nimic amânat"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Nimic din ce știe agentul nu răspunde la asta."
 
@@ -15777,6 +15828,10 @@ msgstr "Pe Mac, folosește Command în loc de Ctrl"
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "La egalitate, o primește membrul care a așteptat cel mai mult."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "Pe automat, răspunde singur și predă conversația echipei când nu e sigur sau clientul cere o persoană."
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16853,6 +16908,10 @@ msgstr "Pasaje folosite"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Trecut"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Au trecut testul nostru cu {id}: {passed}. În alte limbi, agentul scrie o ciornă și predă conversația echipei."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19609,6 +19668,7 @@ msgstr "Sâmbătă"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19713,6 +19773,7 @@ msgid "Saved"
 msgstr "Salvat"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "Întrebări salvate"
@@ -21848,6 +21909,10 @@ msgstr "Unele părți ale fișierului nu au ajuns. Alege din nou același fișie
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Unele texte nu sunt traduse, așa că apare textul în {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Altcineva a modificat acest canal. Verifică-l și încearcă din nou."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Cineva s-a dezabonat deja de aici de la această listă de e-mail."
@@ -22612,6 +22677,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Scoate {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Preia"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22961,7 +23031,7 @@ msgstr "Adresele pe care {first} le poate alege în câmpul De."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agentul le răspunde clienților doar din ce este trecut aici ca „{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agentul nu răspunde singur în această limbă."
 
@@ -22977,7 +23047,11 @@ msgstr "Agentul poate repeta asta oricui îți scrie."
 msgid "The agent stops using it at once."
 msgstr "Agentul încetează imediat să îl folosească."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Apoi agentul le răspunde singur clienților, fără ca un membru să citească textul înainte."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agentul a fost dezactivat."
 
@@ -23002,6 +23076,11 @@ msgstr "Agentul AI s-a oprit. Dă-i cheii acces la {name} și testeaz-o, sau în
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "Agentul AI s-a oprit. Înlocuiește cheia sau testeaz-o din nou dacă ai reparat-o la {name}."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "Agentul AI răspunde"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "Agentul AI scrie o ciornă…"
@@ -23018,7 +23097,7 @@ msgstr "Agentul AI se oprește în toate căsuțele. Poți conecta din nou o che
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Agentul AI lucrează cu propria ta cheie. Furnizorul îți facturează direct."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Răspunsul nu a trecut de verificare sau nu putea fi folosit."
 
@@ -23118,7 +23197,7 @@ msgstr "Browserele și dispozitivele pe care ești conectat, valabile în toate 
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Browserele și dispozitivele pe care sunteți conectat. Deconectați-le pe celelalte dacă nu recunoașteți unul."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Bugetul s-a terminat pe parcurs."
 
@@ -23302,7 +23381,7 @@ msgstr "Conversațiile rămân unde sunt. Se șterge doar vizualizarea salvată.
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Adresa actuală nu mai funcționează imediat. Actualizați tot ce o apelează."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Clientul a cerut o persoană."
 
@@ -23323,7 +23402,7 @@ msgstr "Clientul doar a mulțumit."
 msgid "The customer reads"
 msgstr "Clientul citește"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Clientul a trimis doar fișiere."
 
@@ -23557,6 +23636,10 @@ msgstr "Fișierele sunt prea mari. Exportă fără atașamente."
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Fișierele mesajelor redirecționate depășesc împreună 20 MiB. Redirecționează fără atașamente."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "Primul răspuns începe cu această propoziție. Când agentul nu e sigur sau clientul cere o persoană, predă conversația și echipa este anunțată."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24158,7 +24241,7 @@ msgstr "Furnizorul a cerut să încetinești"
 msgid "The provider declined to answer"
 msgstr "Furnizorul a refuzat să răspundă"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Furnizorul nu a răspuns sau semnalează o problemă cu cheia ori contul."
 
@@ -24536,8 +24619,8 @@ msgid "The test stopped at a step."
 msgstr "Testul s-a oprit la un pas."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Textul conversației ajunge la furnizorul conectat, iar fiecare ciornă costă bani în contul tău de acolo."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Textul conversației ajunge la furnizorul conectat, iar fiecare ciornă sau răspuns costă bani în contul tău de acolo."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24758,7 +24841,7 @@ msgstr "Nu există un astfel de produs sau nu este deschis pentru tine"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Încă nu există nimic din care să răspundă. Publică un articol sau adaugă un text care se poate spune clienților."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Au fost prea multe mesaje sau răspunsuri."
 
@@ -24769,6 +24852,10 @@ msgstr "Acestea se aplică fiecărui produs care nu are țintă proprie pentru c
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Aceste conversații așteaptă răspunsul clientului."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Acestea nu au trecut și ajung mereu la echipă: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25014,6 +25101,10 @@ msgstr "Acest canal trimite prin Amazon SES într-un alt cont sau regiune, deci 
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "Mesajele în masă ale acestui canal merg prin Amazon SES, care îți semnează e-mailul cu domeniul tău prin Easy DKIM. Yuva DKIM este pentru alte relee; configurează în schimb Easy DKIM pentru domeniul tău în SES."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "Această alegere este valabilă pentru toate canalele automate ale acestei căsuțe."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -25949,6 +26040,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Încearcă din nou; dacă se întâmplă în continuare, spune-i operatorului acestui server Yuva."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26014,6 +26106,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Dezactivează când sigla conține deja numele."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Pornește"
@@ -26021,6 +26114,10 @@ msgstr "Pornește"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Activează verificarea în doi pași pentru contul Google, dacă nu este încă activată."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Activezi răspunsurile automate în {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27229,6 +27326,10 @@ msgstr "era: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Îți trimitem un cod de unică folosință pe e-mail. Nicio parolă de ținut minte."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Nu am testat cât de bine răspunde acest model în ele."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Am trimis un cod din 6 cifre la această adresă. Este valabil 10 minute."
@@ -27359,6 +27460,10 @@ msgstr "Ce văd clienții în fereastra de chat și categoriile pe care le aleg 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Ce văd clienții când deschid o conversație în fereastra de chat sau în aplicație."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Ce vor vedea clienții"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28021,6 +28126,10 @@ msgstr "Fără o confirmare, oricine poate tasta adresa altcuiva în formularul 
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Fără subiect propriu, acestea primesc subiectul în {base}: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Încă fără răspuns: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Fără vizitatori anonimi, pot scrie doar utilizatorii conectați cu un token de identitate."
@@ -28469,6 +28578,10 @@ msgstr "Nu ai ciorne. E-mailurile pe care începi să le scrii sunt păstrate ai
 msgid "You have not connected any apps."
 msgstr "Nu ai conectat nicio aplicație."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Nu ai testat acest agent."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "Nu ai scris încă în nicio discuție."
@@ -28645,7 +28758,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Așa spun instrucțiunile tale."
 

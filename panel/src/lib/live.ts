@@ -91,6 +91,7 @@ function matches(
   if (f.contact_id && c.contact_id !== f.contact_id) return false
   if (f.label_id && !c.labels.includes(f.label_id)) return false
   if (f.team_id && c.team_id !== f.team_id) return false
+  if (f.ai_state?.length && !(c.ai && f.ai_state.includes(c.ai.state))) return false
   if (f.sla_state?.length && !(c.sla && f.sla_state.includes(c.sla.state))) return false
   if (f.assignee === "unassigned" && c.assignee_id) return false
   if (f.assignee === "me" && c.assignee_id !== memberId) return false
@@ -164,7 +165,7 @@ function updateLists(qc: QueryClient, ctx: LiveContext, c: Conversation, patch: 
       continue
     }
     if (!base) continue
-    const item: ConversationListItem = { ...base, ...c, ...patch }
+    const item: ConversationListItem = { ...base, ...c, ...patch, ai: c.ai }
     if (!c.sla) delete item.sla
     item.snooze_returned_at = c.snooze_returned_at
     if ((f.sort === "sla_due" || f.sla_state?.length) && slaMark(base) !== slaMark(item)) {
