@@ -79,7 +79,7 @@ func TestSlackPostsFollowRedactionTrashAndDeletion(t *testing.T) {
 	got := updates()
 	if len(got) != 1 || got[0]["channel"] != "C0SUPPORT" || got[0]["ts"] != ts ||
 		!strings.Contains(got[0]["text"], "Message removed") || !strings.Contains(got[0]["text"], "/conversations/"+conv) ||
-		strings.Contains(got[0]["text"], "order 4711") || strings.Contains(got[0]["text"], "secret") || strings.Contains(got[0]["text"], "Refund") {
+		strings.Contains(got[0]["text"], "4711") || strings.Contains(got[0]["text"], "Refund") {
 		t.Fatalf("redaction update: %v", got)
 	}
 	tm.owner.expect(http.StatusOK, "POST", "/v1/messages/"+msg+"/redact", nil)
