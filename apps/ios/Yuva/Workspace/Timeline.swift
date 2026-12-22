@@ -206,9 +206,9 @@ final class Timeline {
 
     func unschedule(_ message: Message) async throws { workspace.tell(.message(try await workspace.send(.unschedule(message.id)))) }
 
-    func deleteDraft(_ message: Message) async throws {
-        try await workspace.data(for: .deleteDraft(message.id))
-        workspace.tell(.draftGone(message))
+    /// Changes the text only: the draft keeps its recipients, sender, design and files.
+    func edit(_ draft: Message, text: String) async throws {
+        workspace.tell(.message(try await workspace.send(.editDraft(draft.id, text))))
     }
 
     func fullEmail(of message: Message) async throws -> FullEmail { try await workspace.send(.fullEmail(message.id)) }

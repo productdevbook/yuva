@@ -43,7 +43,13 @@ struct ComposerView: View {
         .onChange(of: photos) { attachPhotos() }
         .fileImporter(isPresented: $isPickingFiles, allowedContentTypes: [.item], allowsMultipleSelection: true, onCompletion: attachFiles)
         .fullScreenCover(isPresented: $isTakingPhoto) {
-            CameraView { image in attach { [(image.jpegData(compressionQuality: 0.85) ?? Data(), "photo.jpg", .jpeg)] } }.ignoresSafeArea()
+            CameraView { image in
+                attach {
+                    guard let data = await Self.jpeg(image) else { return }
+                    try await composer.attach(data, name: "photo.jpg", type: .jpeg)
+                }
+            }
+            .ignoresSafeArea()
         }
         .sheet(isPresented: $isChoosingCanned) { CannedReplyList(composer: composer) }
         .sheet(isPresented: $isScheduling) {
@@ -85,7 +91,7 @@ struct ComposerView: View {
     private var controls: some View {
         HStack(spacing: 12) {
             insertMenu
-            Picker("Write", selection: $composer.reply.kind) {
+            Picker("Write", selection: $composer.kind) {
                 Text("Reply").tag(Reply.Kind.message)
                 Text("Note").tag(Reply.Kind.note)
             }
@@ -200,33 +206,55 @@ struct ComposerView: View {
         guard !picked.isEmpty else { return }
         photos = []
         attach {
-            var files: [(Data, String, UTType)] = []
             for (index, photo) in picked.enumerated() {
-                guard let data = try await photo.loadTransferable(type: Data.self) else { continue }
-                let type = photo.supportedContentTypes.first { $0.preferredFilenameExtension != nil } ?? .jpeg
-                files.append((data, "\(type.conforms(to: .image) ? "photo" : "video")-\(index + 1).\(type.preferredFilenameExtension ?? "jpg")", type))
+                guard let file = try await photo.loadTransferable(type: PickedFile.self) else { continue }
+                defer { file.delete() }
+                let type = UTType(filenameExtension: file.url.pathExtension) ?? .jpeg
+                let name = "\(type.conforms(to: .image) ? "photo" : "video")-\(index + 1).\(type.preferredFilenameExtension ?? "jpg")"
+                try await composer.attach(contentsOf: file.url, name: name, type: type)
             }
-            return files
         }
     }
 
     private func attachFiles(_ result: Result<[URL], any Error>) {
         attach {
-            try result.get().map { url in
+            for url in try result.get() {
                 let isOpen = url.startAccessingSecurityScopedResource()
                 defer { if isOpen { url.stopAccessingSecurityScopedResource() } }
-                return (try Data(contentsOf: url), url.lastPathComponent, UTType(filenameExtension: url.pathExtension) ?? .data)
+                let type = UTType(filenameExtension: url.pathExtension) ?? .data
+                try await composer.attach(contentsOf: url, name: url.lastPathComponent, type: type)
             }
         }
     }
 
-    private func attach(_ load: @escaping @MainActor () async throws -> [(Data, String, UTType)]) {
+    private func attach(_ work: @escaping @MainActor () async throws -> Void) {
         isAttaching = true
         $refusal.run {
             defer { isAttaching = false }
-            for (data, name, type) in try await load() { try composer.attach(data, name: name, type: type) }
+            try await work()
         }
     }
+
+    @concurrent private static func jpeg(_ image: UIImage) async -> Data? { image.jpegData(compressionQuality: 0.85) }
+}
+
+/// A photo or video from the library, as a file and not in memory. The library removes its own when it was handed over.
+struct PickedFile: Transferable {
+    let url: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(importedContentType: .image) { try PickedFile(copying: $0.file) }
+        FileRepresentation(importedContentType: .movie) { try PickedFile(copying: $0.file) }
+    }
+
+    init(copying file: URL) throws {
+        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        url = folder.appending(path: file.lastPathComponent, directoryHint: .notDirectory)
+        try FileManager.default.copyItem(at: file, to: url)
+    }
+
+    func delete() { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
 }
 
 private struct CannedReplyList: View {

@@ -72,7 +72,7 @@ extension APIRequest {
 
     static func retry(_ message: String) -> APIRequest { once("/v1/messages/\(message)/retry") }
     static func sendDraft(_ message: String) -> APIRequest { once("/v1/messages/\(message)/send") }
-    static func deleteDraft(_ message: String) -> APIRequest { APIRequest(method: "DELETE", path: "/v1/messages/\(message)") }
+    static func editDraft(_ message: String, _ text: String) -> APIRequest { json("PATCH", "/v1/messages/\(message)", ["body": .string(text)]) }
     static func unschedule(_ message: String) -> APIRequest { APIRequest(method: "DELETE", path: "/v1/messages/\(message)/schedule") }
 
     private static func once(_ path: String) -> APIRequest {

@@ -6,11 +6,12 @@ import UniformTypeIdentifiers
 @MainActor @Observable
 final class Composer {
     var reply: Reply {
-        didSet {
-            guard reply != oldValue else { return }
-            outbox.setDraft(reply, for: timeline.id)
-            if reply.text != oldValue.text || reply.kind != oldValue.kind { tellTyping() }
-        }
+        get { outbox.draft(for: timeline.id).current }
+        set { change { $0.current = newValue } }
+    }
+    var kind: Reply.Kind {
+        get { reply.kind }
+        set { change { $0.turn(to: newValue) } }
     }
     private(set) var signature = ""
     private(set) var people: [Reply.Mention] = []
@@ -23,7 +24,15 @@ final class Composer {
 
     init(timeline: Timeline) {
         self.timeline = timeline
-        reply = timeline.workspace.outbox.draft(for: timeline.id)
+    }
+
+    private func change(_ edit: (inout Draft) -> Void) {
+        let before = outbox.draft(for: timeline.id)
+        var draft = before
+        edit(&draft)
+        guard draft != before else { return }
+        outbox.setDraft(draft, for: timeline.id)
+        if draft.current.text != before.current.text || draft.current.kind != before.current.kind { tellTyping() }
     }
 
     private var workspace: Workspace { timeline.workspace }
@@ -105,9 +114,25 @@ final class Composer {
     var fileCount: Int { reply.files.count + reply.savedFiles.count }
     var canAttach: Bool { fileCount < Reply.mostFiles }
 
-    func attach(_ data: Data, name: String, type: UTType) throws {
+    func attach(_ data: Data, name: String, type: UTType) async throws {
+        try await attach(name, data.count) { try await self.outbox.attach(data, name: name, contentType: Self.contentType(type)) }
+    }
+
+    func attach(contentsOf url: URL, name: String, type: UTType) async throws {
+        guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize else { throw CocoaError(.fileReadUnknown) }
+        try await attach(name, size) { try await self.outbox.attach(contentsOf: url, name: name, contentType: Self.contentType(type)) }
+    }
+
+    private static func contentType(_ type: UTType) -> String { type.preferredMIMEType ?? "application/octet-stream" }
+
+    private func attach(_ name: String, _ size: Int, keep: () async throws -> Reply.File) async throws {
         guard canAttach else { return }
-        reply.files.append(try outbox.attach(data, name: name, contentType: type.preferredMIMEType ?? "application/octet-stream"))
+        guard reply.files.reduce(size, { $0 + $1.size }) <= Reply.largestFiles else {
+            throw Failure.refused(String(localized: "“\(name)” is too large to send from this app."))
+        }
+        let kind = reply.kind
+        let file = try await keep()
+        change { $0.add(file, to: kind) }
     }
 
     func remove(_ file: Reply.File) {
@@ -120,20 +145,8 @@ final class Composer {
     func send(closing: Bool = false, at time: Date? = nil) {
         guard !reply.isEmpty else { return }
         let sent = reply
-        reply = Reply(kind: sent.kind)
+        change { $0.finish() }
         outbox.add(sent, to: timeline.id, recipient: timeline.contact.displayName, closes: closing, at: time)
-    }
-
-    /// Goes on writing something that was not sent.
-    func edit(_ item: Outgoing) {
-        guard let back = outbox.takeBack(item.id) else { return }
-        reply = back.joined(with: reply)
-    }
-
-    /// Goes on writing a draft the server keeps.
-    func edit(_ draft: Message) async throws {
-        reply = Reply(text: draft.body).joined(with: reply)
-        try await timeline.deleteDraft(draft)
     }
 
     /// The customer and the team see it for six seconds, so it is told again while the member writes.

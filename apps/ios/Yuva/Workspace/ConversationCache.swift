@@ -83,6 +83,18 @@ final class ConversationCache: @unchecked Sendable {
         )) ?? []
     }
 
+    /// Keeps a downloaded file to show it, unless the sign-in it was asked for with is over.
+    func keep(_ data: Data, for attachment: Attachment) async throws -> URL {
+        try await withCheckedThrowingContinuation { result in
+            queue.async { [self] in
+                result.resume(with: Result {
+                    if isClosed { throw CancellationError() }
+                    return try attachments.save(data, for: attachment)
+                })
+            }
+        }
+    }
+
     // MARK: Removing
 
     /// Removes what an event says must no longer be here.

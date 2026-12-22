@@ -104,6 +104,7 @@ struct Message: Codable, Hashable, Identifiable, Sendable {
     let author: Author
     var body: String
     var html: String?
+    var format: String?
     var clientId: String?
     var event: Event?
     var attachments: [Attachment]
@@ -119,6 +120,9 @@ struct Message: Codable, Hashable, Identifiable, Sendable {
     var rule: Event.Named?
     var signatureHtml: String?
     var createdAt: Date
+
+    /// Whether changing the text changes all of a draft: HTML that was written beside it would stay as it was.
+    var isEditable: Bool { draft && (html == nil || format == "markdown") }
 }
 
 /// An e-mail with the quoted history its message leaves out.

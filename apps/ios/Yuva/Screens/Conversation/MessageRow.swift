@@ -62,6 +62,7 @@ struct MessageRow: View {
     let ends: Bool
     let context: ThreadContext
     @State private var refusal: RefusedChange?
+    @State private var isEditing = false
 
     private var isOurs: Bool { message.kind == .note || message.kind == .forward || message.direction == .out }
 
@@ -77,9 +78,10 @@ struct MessageRow: View {
             }
             AttachmentList(attachments: listed, workspace: context.workspace, alignment: isOurs ? .trailing : .leading)
             if ends || state != nil { footer }
-            if let composer = context.composer { actions(composer) }
+            if context.composer != nil { actions }
         }
         .refusalAlert($refusal)
+        .sheet(isPresented: $isEditing) { DraftEditor(draft: message, timeline: context.timeline) }
         .frame(maxWidth: .infinity, alignment: isOurs ? .trailing : .leading)
         .padding(.leading, isOurs && !message.isLetter ? 48 : 0)
         .padding(.trailing, isOurs || message.isLetter ? 0 : 48)
@@ -104,7 +106,7 @@ struct MessageRow: View {
         .accessibilityElement(children: .combine)
     }
 
-    @ViewBuilder private func actions(_ composer: Composer) -> some View {
+    @ViewBuilder private var actions: some View {
         let isMine = message.author.memberId == context.workspace.account.memberID
         if message.delivery?.state == .failed, message.redactedAt == nil {
             Button("Try Again") { $refusal.run { try await context.timeline.retry(message) } }.buttonStyle(StateButton())
@@ -114,7 +116,7 @@ struct MessageRow: View {
                     Button("Do Not Send") { $refusal.run { try await context.timeline.unschedule(message) } }
                 } else {
                     Button("Send") { $refusal.run { try await context.timeline.sendDraft(message) } }
-                    if message.attachments.isEmpty { Button("Edit") { $refusal.run { try await composer.edit(message) } } }
+                    if message.isEditable { Button("Edit") { isEditing = true } }
                 }
             }
             .buttonStyle(StateButton())

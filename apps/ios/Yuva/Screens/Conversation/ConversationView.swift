@@ -98,7 +98,7 @@ private struct ThreadView: View {
                     .column()
                 }
                 ForEach(waiting) { item in
-                    OutgoingRow(item: item, outbox: workspace.outbox) { composer.edit(item) }.column()
+                    OutgoingRow(item: item, outbox: workspace.outbox) { workspace.outbox.edit(item.id) }.column()
                 }
                 ForEach(workspace.typists(in: timeline.id), id: \.self) { typist in
                     TypingRow(name: typist.type == .contact ? timeline.contact.displayName : typist.name ?? String(localized: "A teammate"))

@@ -17,8 +17,7 @@ struct OutboxView: View {
                 .font(.headline)
                 if !item.reply.text.isEmpty { Text(verbatim: item.reply.text).lineLimit(6).textSelection(.enabled) }
                 OutgoingState(item: item, outbox: outbox, alignment: .leading) {
-                    guard let back = outbox.takeBack(item.id) else { return }
-                    outbox.setDraft(back.joined(with: outbox.draft(for: item.conversationID)), for: item.conversationID)
+                    outbox.edit(item.id)
                     open(item.conversationID)
                 }
                 Button("Open Conversation") { open(item.conversationID) }.buttonStyle(StateButton())

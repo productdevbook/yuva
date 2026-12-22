@@ -269,7 +269,10 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   and files, send and close, schedule, undo. A collision or refused send keeps the text and shows the
   server's `detail`. Delegates who only read get no composer.
   As built: undo works for 6 seconds, in which the reply has not left the device; "Edit" puts one that waits or was
-  refused back into the composer. A mentioned team is sent as its members. The signature is offered where the
+  refused back into the composer; a reply and a note never mix, the one being written waits until the other is sent.
+  A draft the server keeps is changed in place, so it keeps its recipients, sender, design and files; one with HTML of
+  its own is edited in the panel. Files of one message are at most 100 MiB together, whatever the server allows.
+  A mentioned team is sent as its members. The signature is offered where the
   answer goes out by e-mail and can be left out. What is being written is kept for each conversation, also when the
   app is stopped. A scheduled reply stays in the timeline with "Do Not Send", which makes it a draft.
 - **Outbox** (iOS **[Exists]**, #371)**:** offline sends are kept with one `Idempotency-Key` each and sent in order. The server
@@ -278,7 +281,8 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   As built: every item also has a `client_id`, so the server stores it once whatever happens to the key. A lost
   answer is asked for again with the same key; "Send Again" takes a new key and the same `client_id`, because the
   server repeats a refusal for its key. A refused or old item does not hold back the ones after it. What arrived
-  while its answer was lost is recognised by its `client_id` in the timeline. Items, files and drafts are kept for
+  while its answer was lost is recognised by its `client_id` in the timeline; an item that may have arrived is only
+  sent again as it is, never edited. Items, files and drafts are kept for
   each account until they are sent. "Sign Out" says how many would be deleted; an account the server signed out keeps
   them for the next sign-in.
 - **Actions** (iOS **[Exists]**, #371)**:** assign (member, team), status, snooze, priority, labels, spam. No trash, merge,

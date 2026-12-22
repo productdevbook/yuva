@@ -15,22 +15,23 @@ final class Outbox {
     private(set) var sending: Outgoing.ID?
     /// The last attempt found no connection, or a server that could not answer.
     private(set) var isInterrupted = false
+    private var drafts: [Conversation.ID: Draft] = [:]
 
     /// Called with what the server stored.
     @ObservationIgnored var onSent: (Message) -> Void = { _ in }
-    @ObservationIgnored private var drafts: [Conversation.ID: Reply] = [:]
     @ObservationIgnored private let folder: URL
     @ObservationIgnored private let send: @MainActor (APIRequest) async throws -> Data
     @ObservationIgnored private let clock: Session.Clock
     @ObservationIgnored private var work: Task<Void, Never>?
     @ObservationIgnored private var resting: Task<Void, Never>?
     @ObservationIgnored private var isWoken = false
+    @ObservationIgnored private var isCleared = false
     @ObservationIgnored private var saving: Task<Void, Never>?
     @ObservationIgnored private let log = Logger(subsystem: "Yuva", category: "outbox")
 
     private struct Saved: Codable {
         var items: [Outgoing]
-        var drafts: [Conversation.ID: Reply]
+        var drafts: [Conversation.ID: Draft]
     }
 
     init(folder: URL, clock: Session.Clock, send: @escaping @MainActor (APIRequest) async throws -> Data) {
@@ -60,10 +61,10 @@ final class Outbox {
 
     // MARK: Writing
 
-    func draft(for conversation: Conversation.ID) -> Reply { drafts[conversation] ?? Reply() }
+    func draft(for conversation: Conversation.ID) -> Draft { drafts[conversation] ?? Draft() }
 
-    func setDraft(_ reply: Reply, for conversation: Conversation.ID) {
-        drafts[conversation] = reply == Reply() ? nil : reply
+    func setDraft(_ draft: Draft, for conversation: Conversation.ID) {
+        drafts[conversation] = draft == Draft() ? nil : draft
         guard saving == nil else { return }
         saving = Task {
             try? await Task.sleep(for: .milliseconds(500))
@@ -71,12 +72,39 @@ final class Outbox {
         }
     }
 
-    func attach(_ data: Data, name: String, contentType: String) throws -> Reply.File {
-        let file = Reply.File(id: UUID().uuidString, name: AttachmentFiles.safe(name), contentType: contentType, size: data.count)
-        let url = url(of: file)
-        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
-        return file
+    func attach(_ data: Data, name: String, contentType: String) async throws -> Reply.File {
+        try await keep(name, contentType) { try data.write(to: $0) }
+    }
+
+    func attach(contentsOf source: URL, name: String, contentType: String) async throws -> Reply.File {
+        try await keep(name, contentType) { try FileManager.default.copyItem(at: source, to: $0) }
+    }
+
+    private func keep(_ name: String, _ contentType: String, write: @escaping @Sendable (URL) throws -> Void) async throws -> Reply.File {
+        let id = UUID().uuidString, name = AttachmentFiles.safe(name)
+        let place = files.appending(path: id)
+        let size = try await Self.fill(place, name, write)
+        guard !isCleared else {
+            try? FileManager.default.removeItem(at: place)
+            throw CancellationError()
+        }
+        return Reply.File(id: id, name: name, contentType: contentType, size: size)
+    }
+
+    @concurrent private static func fill(_ place: URL, _ name: String, _ write: @Sendable (URL) throws -> Void) async throws -> Int {
+        let file = place.appending(path: name, directoryHint: .notDirectory)
+        do {
+            try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
+            try write(file)
+            try FileManager.default.setAttributes(
+                [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication], ofItemAtPath: file.path(percentEncoded: false)
+            )
+            guard let size = try file.resourceValues(forKeys: [.fileSizeKey]).fileSize else { throw CocoaError(.fileReadUnknown) }
+            return size
+        } catch {
+            try? FileManager.default.removeItem(at: place)
+            throw error
+        }
     }
 
     func url(of file: Reply.File) -> URL { files.appending(path: file.id).appending(path: file.name, directoryHint: .notDirectory) }
@@ -93,14 +121,15 @@ final class Outbox {
             id: UUID().uuidString, conversationID: conversation, recipient: recipient, reply: reply, closes: closes, sendAt: time,
             key: UUID().uuidString, queuedAt: now, notBefore: now.addingTimeInterval(Self.undoTime)
         ))
-        drafts[conversation] = nil
         save()
         start()
     }
 
-    /// Whether taking it back is sure to stop it.
+    /// Whether taking it back is sure to stop it. What the server may have can only be sent again as it is: written
+    /// anew it would be a second message.
     func canTakeBack(_ item: Outgoing) -> Bool {
-        item.id != sending && (item.state != .waiting || !item.mayHaveArrived)
+        if case .refused = item.state { return item.id != sending }
+        return item.id != sending && !item.mayHaveArrived
     }
 
     /// Takes one out of the outbox to go on writing it.
@@ -112,8 +141,19 @@ final class Outbox {
         return reply
     }
 
+    /// Goes on writing something that was not sent.
+    func edit(_ id: Outgoing.ID) {
+        guard let item = items.first(where: { $0.id == id }), let reply = takeBack(id) else { return }
+        var draft = draft(for: item.conversationID)
+        draft.take(back: reply)
+        setDraft(draft, for: item.conversationID)
+    }
+
     func delete(_ id: Outgoing.ID) {
-        if let reply = takeBack(id) { remove(reply.files) }
+        guard id != sending, let index = items.firstIndex(where: { $0.id == id }) else { return }
+        remove(items.remove(at: index).reply.files)
+        wake()
+        save()
     }
 
     /// Sends one again that was refused or got too old. The server still stores it only once.
@@ -151,6 +191,7 @@ final class Outbox {
     }
 
     func clear() {
+        isCleared = true
         work?.cancel()
         saving?.cancel()
         items = []
@@ -257,6 +298,7 @@ final class Outbox {
     func save() {
         saving?.cancel()
         saving = nil
+        guard !isCleared else { return }
         do {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try JSONEncoder().encode(Saved(items: items, drafts: drafts))
@@ -267,7 +309,7 @@ final class Outbox {
     }
 
     private func removeUnusedFiles() {
-        let used = Set((items.map(\.reply) + drafts.values).flatMap(\.files).map(\.id))
+        let used = Set((items.map(\.reply) + drafts.values.flatMap(\.replies)).flatMap(\.files).map(\.id))
         for name in (try? FileManager.default.contentsOfDirectory(atPath: files.path())) ?? [] where !used.contains(name) {
             try? FileManager.default.removeItem(at: files.appending(path: name))
         }

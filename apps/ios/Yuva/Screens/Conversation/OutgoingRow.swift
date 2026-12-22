@@ -82,7 +82,7 @@ struct OutgoingState: View {
 
     @ViewBuilder private var actions: some View {
         Button("Send Again") { outbox.sendAgain(item.id) }.buttonStyle(StateButton())
-        Button("Edit", action: edit).buttonStyle(StateButton())
+        if outbox.canTakeBack(item) { Button("Edit", action: edit).buttonStyle(StateButton()) }
         Button("Delete", role: .destructive) { outbox.delete(item.id) }.buttonStyle(StateButton())
     }
 }

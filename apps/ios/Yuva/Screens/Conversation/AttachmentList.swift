@@ -90,7 +90,7 @@ private struct AttachmentView: View {
         isLoading = true
         $refusal.run {
             defer { isLoading = false }
-            let url = try workspace.files.save(try await workspace.data(for: .attachment(attachment.id)), for: attachment)
+            let url = try await workspace.cache.keep(try await workspace.data(for: .attachment(attachment.id)), for: attachment)
             // A page or a drawing can load or run something when it is shown, so the member decides where it goes.
             if attachment.opensInApp { preview = url } else { shared = SharedFile(url: url) }
         }

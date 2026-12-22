@@ -59,7 +59,7 @@ struct ContactView: View {
             }
             Section("Notes") {
                 HStack(alignment: .bottom) {
-                    TextField("Note about this contact", text: $note, axis: .vertical).lineLimit(1...6)
+                    TextField("Note about this contact", text: $note, axis: .vertical).lineLimit(1...6).disabled(isAdding)
                     Button("Add", action: addNote).disabled(isAdding || note.allSatisfy(\.isWhitespace))
                 }
                 ForEach(card.notes) { note in
@@ -157,6 +157,7 @@ private struct ContactEditor: View {
                     Button("Add Attribute", systemImage: "plus") { fields.append(AttributeField()) }
                 }
             }
+            .disabled(isSaving)
             .navigationTitle("Edit Contact")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(hasChanges)

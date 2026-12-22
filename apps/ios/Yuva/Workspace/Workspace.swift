@@ -18,7 +18,6 @@ final class Workspace {
     @ObservationIgnored var isOnScreen = true
     /// What the lists showed last, so that a conversation opens with its name.
     @ObservationIgnored var known: [Conversation.ID: Conversation] = [:]
-    @ObservationIgnored let files: AttachmentFiles
     @ObservationIgnored let outbox: Outbox
     @ObservationIgnored let cache: ConversationCache
     @ObservationIgnored private let session: Session
@@ -39,7 +38,6 @@ final class Workspace {
         self.pause = pause
         self.outbox = outbox
         self.cache = cache
-        files = AttachmentFiles(account: account.id)
         outbox.onSent = { [weak self] in self?.tell(.message($0)) }
     }
 

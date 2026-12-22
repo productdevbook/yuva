@@ -19,6 +19,8 @@ struct Reply: Codable, Hashable, Sendable {
     }
 
     static let mostFiles = 10
+    /// All files together, since a request holds them in memory. A server that takes less says so itself.
+    static let largestFiles = 100 << 20
 
     var kind = Kind.message
     var text = ""
@@ -45,6 +47,49 @@ struct Reply: Codable, Hashable, Sendable {
         result.files += other.files
         result.savedFiles += other.savedFiles.filter { !savedFiles.contains($0) }
         return result
+    }
+}
+
+/// What is being written in one conversation. A reply and a note never share what they hold.
+struct Draft: Codable, Hashable, Sendable {
+    var current = Reply()
+    /// Of the other kind, set aside until it is written on.
+    private(set) var other: Reply?
+
+    var replies: [Reply] { [current] + (other.map { [$0] } ?? []) }
+    var isEmpty: Bool { replies.allSatisfy(\.isEmpty) }
+
+    /// Goes on with the other kind: with what was set aside, or else with the same text.
+    mutating func turn(to kind: Reply.Kind) {
+        guard kind != current.kind else { return }
+        guard let aside = other else { return current.kind = kind }
+        other = current.isEmpty ? nil : current
+        current = aside
+    }
+
+    mutating func take(back reply: Reply) {
+        if reply.kind != current.kind, !(current.isEmpty && other == nil) {
+            let aside = other
+            other = current.isEmpty ? nil : current
+            current = aside ?? Reply(kind: reply.kind)
+        }
+        current = reply.joined(with: current)
+    }
+
+    /// To the one it was chosen for, whatever is being written by now.
+    mutating func add(_ file: Reply.File, to kind: Reply.Kind) {
+        if current.kind == kind {
+            current.files.append(file)
+        } else {
+            other = other ?? Reply(kind: kind)
+            other?.files.append(file)
+        }
+    }
+
+    /// The current one is on its way.
+    mutating func finish() {
+        current = other ?? Reply(kind: current.kind)
+        other = nil
     }
 }
 

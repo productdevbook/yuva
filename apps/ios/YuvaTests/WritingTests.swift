@@ -1,5 +1,7 @@
 import Foundation
 import Testing
+import UIKit
+import UniformTypeIdentifiers
 @testable import Yuva
 
 private let path = "POST /v1/conversations/a/messages"
@@ -53,7 +55,7 @@ struct OutboxTests {
     @Test func aLostAnswerIsAskedForAgainWithTheSameRequest() async throws {
         let desk = try await desk()
         await desk.yuva.change { $0.lostAnswers = 1 }
-        let file = try desk.outbox.attach(Data("hello".utf8), name: "a \"b\".txt", contentType: "text/plain")
+        let file = try await desk.outbox.attach(Data("hello".utf8), name: "a \"b\".txt", contentType: "text/plain")
         desk.outbox.add(Reply(text: "Hello", files: [file]), to: "a", recipient: "Grace")
         pass(6, in: desk.outbox)
         #expect(await eventually { desk.outbox.isInterrupted })
@@ -89,6 +91,10 @@ struct OutboxTests {
         pass(20 * 3600, in: desk.outbox)
         #expect(await eventually { desk.outbox.items[0].state == .expired })
         #expect(await desk.yuva.sent(path).count == 1)
+        // It may be stored already, and a new text would be a second message.
+        #expect(!desk.outbox.canTakeBack(desk.outbox.items[0]))
+        desk.outbox.edit(desk.outbox.items[0].id)
+        #expect(desk.outbox.items.count == 1 && desk.outbox.draft(for: "a").isEmpty)
         desk.outbox.sendAgain(desk.outbox.items[0].id)
         #expect(await eventually { desk.outbox.items.isEmpty })
         let bodies = await desk.yuva.bodies(path)
@@ -123,13 +129,13 @@ struct OutboxTests {
     @Test func survivesTheEndOfTheApp() async throws {
         let desk = try await desk()
         await desk.yuva.change { $0.offline = true }
-        let file = try desk.outbox.attach(Data("hello".utf8), name: "a.txt", contentType: "text/plain")
+        let file = try await desk.outbox.attach(Data("hello".utf8), name: "a.txt", contentType: "text/plain")
         desk.outbox.add(Reply(text: "Hello", files: [file]), to: "a", recipient: "Grace")
-        desk.outbox.setDraft(Reply(text: "Half a sen"), for: "b")
+        desk.outbox.setDraft(Draft(current: Reply(text: "Half a sen")), for: "b")
         desk.accounts.saveDrafts()
         let id = desk.outbox.items[0].id
         let (accounts, workspace) = desk.restarted()
-        #expect(workspace.outbox.items.map(\.id) == [id] && workspace.outbox.draft(for: "b").text == "Half a sen")
+        #expect(workspace.outbox.items.map(\.id) == [id] && workspace.outbox.draft(for: "b").current.text == "Half a sen")
         #expect(try Data(contentsOf: workspace.outbox.url(of: file)) == Data("hello".utf8))
         #expect(accounts.outbox(workspace.account.id)?.unsent == 2)
     }
@@ -151,6 +157,77 @@ struct OutboxTests {
         #expect(FileManager.default.fileExists(atPath: folder.path()))
         await desk.accounts.signOut(desk.workspace.account.id)
         #expect(desk.outbox.items.isEmpty && !FileManager.default.fileExists(atPath: folder.path()))
+    }
+
+    @Test func whatNeverLeftCanBeEditedAfterTwentyHours() async throws {
+        let desk = try await desk()
+        await desk.yuva.change { $0.offline = true }
+        write("Hello", in: desk)
+        pass(6, in: desk.outbox)
+        #expect(await eventually { desk.outbox.isInterrupted && desk.outbox.sending == nil })
+        pass(20 * 3600, in: desk.outbox)
+        #expect(await eventually { desk.outbox.items[0].state == .expired })
+        desk.outbox.edit(desk.outbox.items[0].id)
+        #expect(desk.outbox.items.isEmpty && desk.outbox.draft(for: "a").current.text == "Hello")
+    }
+
+    @Test func aNoteNeverJoinsTheReplyThatIsTakenBack() async throws {
+        let desk = try await desk()
+        let composer = Composer(timeline: Timeline("a", workspace: desk.workspace))
+        composer.reply.text = "Public"
+        composer.send()
+        composer.kind = .note
+        composer.reply.text = "Secret"
+        desk.outbox.edit(desk.outbox.items[0].id)
+        #expect(composer.reply == Reply(text: "Public"))
+        composer.send()
+        #expect(composer.reply == Reply(kind: .note, text: "Secret"))
+        pass(6, in: desk.outbox)
+        #expect(await eventually { desk.outbox.items.isEmpty })
+        #expect(await desk.yuva.bodies(path).map { $0["body"] } == ["Public"])
+    }
+
+    @Test func aDraftOfTheServerIsChangedInPlace() async throws {
+        let desk = try await desk()
+        await desk.answer("PATCH /v1/messages/d", .init(body: Fixture.message("d", body: "New")))
+        try await Timeline("a", workspace: desk.workspace).edit(try Fixture.decode(Fixture.message("d")), text: "New")
+        #expect(await desk.yuva.bodies("PATCH /v1/messages/d") == [["body": "New"]])
+        #expect(await desk.yuva.sent("DELETE /v1/messages/d").isEmpty)
+        #expect(desk.outbox.draft(for: "a").isEmpty && desk.outbox.items.isEmpty)
+    }
+
+    @Test func filesAreCopiedAndTooLargeOnesRefused() async throws {
+        let desk = try await desk()
+        let composer = Composer(timeline: Timeline("a", workspace: desk.workspace))
+        let source = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).txt")
+        try Data("hello".utf8).write(to: source)
+        try await composer.attach(contentsOf: source, name: "a.txt", type: .plainText)
+        #expect(composer.reply.files.map(\.size) == [5] && FileManager.default.fileExists(atPath: source.path()))
+        #expect(try Data(contentsOf: desk.outbox.url(of: composer.reply.files[0])) == Data("hello".utf8))
+        let handle = try FileHandle(forWritingTo: source)
+        try handle.truncate(atOffset: UInt64(Reply.largestFiles))
+        try handle.close()
+        await #expect(throws: Failure.self) { try await composer.attach(contentsOf: source, name: "b.txt", type: .plainText) }
+        #expect(composer.reply.files.count == 1)
+    }
+
+    @Test func aFileThatArrivesAfterTheSignOutIsNotKept() async throws {
+        let desk = try await desk()
+        await desk.accounts.signOut(desk.workspace.account.id)
+        await #expect(throws: CancellationError.self) { try await desk.outbox.attach(Data("x".utf8), name: "a", contentType: "text/plain") }
+    }
+
+    @Test func aPickedPhotoIsHandedOverAsAFile() async throws {
+        let source = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).png")
+        try UIGraphicsImageRenderer(size: CGSize(width: 2, height: 2)).pngData { $0.fill(CGRect(x: 0, y: 0, width: 2, height: 2)) }.write(to: source)
+        let provider = try #require(NSItemProvider(contentsOf: source))
+        let picked: PickedFile = try await withCheckedThrowingContinuation { result in
+            _ = provider.loadTransferable(type: PickedFile.self) { result.resume(with: $0) }
+        }
+        #expect(try Data(contentsOf: picked.url) == Data(contentsOf: source))
+        #expect(picked.url.pathExtension == "png")
+        picked.delete()
+        #expect(!FileManager.default.fileExists(atPath: picked.url.path()))
     }
 
     @Test func anEventOfTheStoredMessageIsAnAnswerToo() async throws {
@@ -179,6 +256,28 @@ struct ReplyTests {
     @Test func whatIsTakenBackJoinsWhatWasWrittenSince() {
         #expect(Reply(text: "One").joined(with: Reply(text: "Two")).text == "One\n\nTwo")
         #expect(Reply(text: "One").joined(with: Reply()).text == "One")
+    }
+
+    @Test func theOtherKindWaitsUntilItIsWrittenOn() {
+        var draft = Draft(current: Reply(text: "One"))
+        draft.turn(to: .note)
+        #expect(draft.current == Reply(kind: .note, text: "One") && draft.other == nil)
+        draft.take(back: Reply(text: "Two"))
+        draft.turn(to: .note)
+        draft.take(back: Reply(text: "Three"))
+        #expect(draft.current.text == "Three\n\nTwo" && draft.other == Reply(kind: .note, text: "One"))
+        let file = Reply.File(id: "f", name: "a", contentType: "text/plain", size: 1)
+        draft.add(file, to: .note)
+        #expect(draft.current.files.isEmpty && draft.other?.files == [file])
+        draft.finish()
+        #expect(draft.current.kind == .note && draft.other == nil)
+    }
+
+    @Test(arguments: [(nil, nil, true), ("<p>x</p>", nil, false), ("<p>x</p>", "markdown", true)] as [(String?, String?, Bool)])
+    func onlyATextThatIsTheWholeDraftIsEdited(html: String?, format: String?, isEditable: Bool) throws {
+        var draft: Message = try Fixture.decode(Fixture.message("d"))
+        (draft.draft, draft.html, draft.format) = (true, html, format)
+        #expect(draft.isEditable == isEditable)
     }
 
     @Test func cannedRepliesNameTheCustomer() throws {
@@ -258,6 +357,17 @@ struct CacheTests {
         await desk.accounts.refresh(desk.workspace.account.id)
         #expect(desk.accounts.items[0].state == .signedOut)
         #expect(!FileManager.default.fileExists(atPath: desk.file.data(of: desk.workspace.account.id).appending(path: "Cache").path()))
+    }
+
+    @Test func aFileThatArrivesAfterTheSignOutIsNotKept() async throws {
+        let desk = try await desk()
+        let id = UUID().uuidString
+        let file = Attachment(id: id, filename: "a.txt", contentType: "text/plain", size: 1, inline: false)
+        let url = try await desk.workspace.cache.keep(Data("x".utf8), for: file)
+        #expect(FileManager.default.fileExists(atPath: url.path()))
+        await desk.accounts.signOut(desk.workspace.account.id)
+        await #expect(throws: CancellationError.self) { try await desk.workspace.cache.keep(Data("x".utf8), for: file) }
+        #expect(!FileManager.default.fileExists(atPath: url.path()))
     }
 
     @Test func nothingStaysLongerThanThirtyDays() async throws {

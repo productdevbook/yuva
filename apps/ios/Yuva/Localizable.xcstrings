@@ -1347,6 +1347,22 @@
         }
       }
     },
+    "Edit Draft" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entwurf bearbeiten"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taslağı Düzenle"
+          }
+        }
+      }
+    },
     "Email" : {
       "localizations" : {
         "de" : {
@@ -4559,6 +4575,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yanıtınız teslim edilmedi"
+          }
+        }
+      }
+    },
+    "“%@” is too large to send from this app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ ist zu groß, um aus dieser App gesendet zu werden."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” bu uygulamadan gönderilemeyecek kadar büyük."
           }
         }
       }
