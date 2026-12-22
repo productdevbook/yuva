@@ -44,7 +44,7 @@ export const AUDIT_GROUPS: Record<AuditGroup, AuditAction[]> = {
     "issue_integration.disconnected",
     "issue_integration.secret_rotated",
   ],
-  webhooks: ["webhook.created", "webhook.updated", "webhook.deleted", "webhook.disabled", "webhook.secret_rotated"],
+  webhooks: ["webhook.created", "webhook.updated", "webhook.deleted", "webhook.secret_rotated"],
   mail: [
     "channel.credentials_changed",
     "channel.minimum_version_changed",
@@ -67,13 +67,8 @@ export const AUDIT_GROUPS: Record<AuditGroup, AuditAction[]> = {
     "conversation.trashed",
     "conversation.restored",
     "conversation.deleted",
-    "conversation.split",
     "message.redacted",
     "contact.deleted",
-    "contact.data_export_created",
-    "contact.data_downloaded",
-    "contact_tag.created",
-    "contact_tag.deleted",
     "contact.consent_exported",
     "list.consent_exported",
     "analytics_export.created",
@@ -206,10 +201,6 @@ export function useAuditSentence() {
         return t`Changed the webhook to ${host}`
       case "webhook.deleted":
         return t`Deleted the webhook to ${host}`
-      case "webhook.disabled": {
-        const reason = str(d.reason) ?? dash
-        return t`Disabled the webhook to ${host}: ${reason}`
-      }
       case "webhook.secret_rotated":
         return t`Rotated the signing secret of a webhook`
       case "channel.credentials_changed":
@@ -273,20 +264,10 @@ export function useAuditSentence() {
         return t`Restored a conversation from the Trash`
       case "conversation.deleted":
         return t`Deleted a conversation for good`
-      case "conversation.split":
-        return t`Split a conversation`
       case "message.redacted":
         return d.kind === "note" ? t`Removed a note from a conversation` : t`Removed a message from a conversation`
       case "contact.deleted":
         return t`Deleted a contact`
-      case "contact.data_export_created":
-        return t`Created an export of a contact's data`
-      case "contact.data_downloaded":
-        return t`Downloaded an export of a contact's data`
-      case "contact_tag.created":
-        return t`Created the contact tag ${name}`
-      case "contact_tag.deleted":
-        return t`Deleted the contact tag ${name}`
       case "contact.consent_exported":
         return t`Exported the consent records of contacts`
       case "list.consent_exported":

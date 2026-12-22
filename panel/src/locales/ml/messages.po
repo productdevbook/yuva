@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} മറുപടിക്കായി കാത്തിരിക്കുന്നു"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ഒരു സംഭാഷണത്തിന് മോശം റേറ്റിംഗ് നൽകി"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} നിങ്ങൾ പിന്തുടരുന്ന സംഭാഷണത്തിൽ എഴുതി"
 
@@ -699,10 +695,6 @@ msgstr "{contact}-ന്റെ സംഭാഷണം സ്നൂസിൽ ന�
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact}-ന്റെ സംഭാഷണം നിങ്ങൾക്ക് നൽകി"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact}-ന്റെ സംഭാഷണം നിങ്ങളുടെ ടീമിന് നൽകി"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "ഈ ബ്രോഡ്കാസ്റ്റ് അംഗീകരിക�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} {contact}-ന്റെ സംഭാഷണം നിങ്ങൾക്ക് നൽകി"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} {contact}-ന്റെ സംഭാഷണം നിങ്ങളുടെ ടീമിന് നൽകി"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}” അടച്ചു"
@@ -2219,17 +2207,9 @@ msgstr "സംഭാഷണം ഇപ്പോൾ ഏൽപ്പിച്ചി�
 msgid "A conversation is assigned to me"
 msgstr "ഒരു സംഭാഷണം എനിക്ക് നിയോഗിച്ചിരിക്കുന്നു"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "ഒരു സംഭാഷണം എന്റെ ടീമിന് നിയോഗിച്ചിരിക്കുന്നു"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "സംഭാഷണം നിഷ്ക്രിയമാണ്"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "ഒരു സംഭാഷണത്തിന് മോശം റേറ്റിംഗ് ലഭിക്കുന്നു"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "മറ്റൊരു സ്റ്റാറ്റസ് പേജ് ഇ
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "മറ്റൊരു സ്റ്റാറ്റസ് പേജ് ഈ ഡൊമെയ്ൻ ഇതിനകം പരിശോധിച്ചു. ഒരു പേര് ഒരു പേജിന് മാത്രമേ കൈവശം വയ്ക്കാനാകൂ."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "മറ്റൊരു ടീം"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "ടീമിന്റെ മറ്റൊരു വിലാസം"
@@ -4589,10 +4565,6 @@ msgstr "നിങ്ങൾക്ക് നൽകി"
 msgid "Assigned to you automatically"
 msgstr "നിങ്ങൾക്ക് സ്വയമേവ നൽകി"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "നിങ്ങളുടെ ടീമിന് നൽകി"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "മോശം"
 msgid "Bad only"
 msgstr "മോശം മാത്രം"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "മോശം റേറ്റിംഗുകൾ"
@@ -6386,10 +6357,6 @@ msgstr "കോൺടാക്റ്റ്"
 msgid "Contact attribute"
 msgstr "കോൺടാക്റ്റിന്റെ ആട്രിബ്യൂട്ട്"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "കോൺടാക്റ്റിന്റെ ഇമെയിൽ"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "കോൺടാക്റ്റ് ഫീൽഡുകൾ"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "ഒരു അനലിറ്റിക്സ് എക്സ്പോർട്ട് സൃഷ്ടിച്ചു"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ഒരു കോൺടാക്റ്റിന്റെ ഡാറ്റയുടെ എക്സ്പോർട്ട് സൃഷ്ടിച്ചു"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "സൃഷ്ടിച്ചത്"
@@ -6870,10 +6833,6 @@ msgstr "API കീ {name} സൃഷ്ടിച്ചു"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "ഓട്ടോമേഷൻ നിയമം {name} സൃഷ്ടിച്ചു"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "കോൺടാക്റ്റ് ടാഗ് {name} സൃഷ്ടിച്ചു"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "ഓട്ടോമേഷൻ നിയമം {name} ഇല്ലാതാക്കി"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "കോൺടാക്റ്റ് ടാഗ് {name} ഇല്ലാതാക്കി"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "ഇൻബോക്സ് {name} ഇല്ലാതാക്കി"
 
@@ -7629,10 +7584,6 @@ msgstr "നേരിട്ട്"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, ഓപ്ഷണൽ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host}-ലേക്കുള്ള വെബ്‌ഹുക്ക് ഓഫാക്കി: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "യഥാർത്ഥ ഇമെയിൽ ഡൗൺലോഡ് ചെയ
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "ഒഴിവാക്കിയ വരികൾ ഡൗൺലോഡ് ചെയ്യുക"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ഒരു കോൺടാക്റ്റിന്റെ ഡാറ്റയുടെ എക്സ്പോർട്ട് ഡൗൺലോഡ് ചെയ്തു"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "വളരെ വലിയ മെയിൽബോക്സിന്, അ�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "എനിക്ക് നൽകിയ സംഭാഷണങ്ങൾക്ക്, അല്ലെങ്കിൽ ആർക്കും നൽകാത്തപ്പോൾ എന്റെ ടീമിന്."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "എനിക്ക് നൽകിയ സംഭാഷണങ്ങൾക്കും, ഞാൻ അവസാനം മറുപടി നൽകിയതും ആർക്കും നിയോഗിക്കാത്തതുമായ സംഭാഷണങ്ങൾക്കും."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "{spfDomain}-ന് SPF വിജയിക്കുന്നു, അയ�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}-ന് SPF വിജയിക്കുന്നു."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ഒരു സംഭാഷണം വിഭജിച്ചു"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "ഇതനുസരിച്ച് വിഭജിക്കുക"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "മറ്റൊരു സംഭാഷണത്തിൽ നിന്ന് വേർതിരിച്ചു"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "സന്ദേശങ്ങൾ പുതിയ സംഭാഷണത്തിലേക്ക് വേർതിരിച്ചു"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "TCP പരിശോധന"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "ഇത് നിർബന്ധമാകുമ്പോൾ, ഉൾപ്
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "നിലച്ചാൽ"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "ഞാൻ അംഗമായ ടീമിന് അത് നൽകുകയും ആർക്കും നിയോഗിക്കാതിരിക്കുകയും ചെയ്യുമ്പോൾ."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

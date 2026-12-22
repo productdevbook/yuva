@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} பதிலுக்காகக் காத்திருக்கிறார்"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ஓர் உரையாடலை மோசமாக மதிப்பிட்டார்"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} நீங்கள் பின்தொடரும் உரையாடலில் எழுதினார்"
 
@@ -699,10 +695,6 @@ msgstr "{contact} இன் உரையாடல் உறக்கநிலை
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} இன் உரையாடல் உங்களுக்கு ஒதுக்கப்பட்டது"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} இன் உரையாடல் உங்கள் குழுவுக்கு ஒதுக்கப்பட்டது"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "இந்த ஒளிபரப்புக்கு ஒப்புத�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} {contact} இன் உரையாடலை உங்களுக்கு ஒதுக்கினார்"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} {contact} இன் உரையாடலை உங்கள் குழுவுக்கு ஒதுக்கினார்"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}” ஐ மூடினார்"
@@ -2219,17 +2207,9 @@ msgstr "உரையாடல் இப்போது எந்தக் கு
 msgid "A conversation is assigned to me"
 msgstr "ஓர் உரையாடல் எனக்கு ஒதுக்கப்பட்டுள்ளது"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "ஓர் உரையாடல் என் குழுவுக்கு ஒதுக்கப்பட்டுள்ளது"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "உரையாடல் செயலற்றது"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "ஓர் உரையாடல் மோசமாக மதிப்பிடப்பட்டது"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "மற்றொரு நிலைப் பக்கம் ஏற்க
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "வேறொரு நிலைப் பக்கம் இந்த டொமைனை ஏற்கனவே சரிபார்த்துள்ளது. ஒரு பெயரை ஒரு பக்கம் மட்டுமே வைத்திருக்க முடியும்."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "மற்றொரு குழு"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "மற்றொரு குழு முகவரி"
@@ -4589,10 +4565,6 @@ msgstr "உங்களுக்கு ஒதுக்கப்பட்டத�
 msgid "Assigned to you automatically"
 msgstr "உங்களுக்கு தானாக ஒதுக்கப்பட்டது"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "உங்கள் குழுவுக்கு ஒதுக்கப்பட்டது"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "மோசம்"
 msgid "Bad only"
 msgstr "மோசமானவை மட்டும்"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "மோசமான மதிப்பீடுகள்"
@@ -6386,10 +6357,6 @@ msgstr "தொடர்பு"
 msgid "Contact attribute"
 msgstr "தொடர்பின் பண்புக்கூறு"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "தொடர்பின் மின்னஞ்சல்"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "தொடர்புப் புலங்கள்"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "ஒரு பகுப்பாய்வு ஏற்றுமதியை உருவாக்கினார்"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ஒரு தொடர்பின் தரவின் ஏற்றுமதியை உருவாக்கினார்"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "உருவாக்கியவர்"
@@ -6870,10 +6833,6 @@ msgstr "API விசை {name}-ஐ உருவாக்கினார்"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "தானியங்கி விதி {name} ஐ உருவாக்கினார்"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "தொடர்புக் குறிச்சொல் {name}-ஐ உருவாக்கினார்"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "தானியங்கி விதி {name} ஐ நீக்கினார்"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "தொடர்புக் குறிச்சொல் {name}-ஐ நீக்கினார்"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "இன்பாக்ஸ் {name}-ஐ நீக்கினார்"
 
@@ -7629,10 +7584,6 @@ msgstr "நேரடி"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "அடைவு (டெனன்ட்) ID, விருப்பம்"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host}-க்கான வெப்ஹுக்கை அணைத்தது: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "அசல் மின்னஞ்சலைப் பதிவிறக�
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "விடுபட்ட வரிசைகளைப் பதிவிறக்கு"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ஒரு தொடர்பின் தரவின் ஏற்றுமதியைப் பதிவிறக்கினார்"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "மிகப் பெரிய அஞ்சல்பெட்டிக�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "எனக்கு ஒதுக்கப்பட்ட உரையாடல்களுக்கு, அல்லது யாருக்கும் ஒதுக்கப்படாதபோது என் குழுவுக்கு."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "எனக்கு ஒதுக்கப்பட்ட உரையாடல்களுக்கு, அல்லது நான் கடைசியாகப் பதிலளித்து யாருக்கும் ஒதுக்கப்படாதவற்றுக்கு."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "SPF {spfDomain}-க்குத் தேர்ச்சி பெறு
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}-க்கு SPF தேர்ச்சி பெறுகிறது."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ஒரு உரையாடல் பிரிக்கப்பட்டது"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "இதன்படி பிரி"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "மற்றொரு உரையாடலிலிருந்து பிரிக்கப்பட்டது"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "செய்திகள் புதிய உரையாடலாகப் பிரிக்கப்பட்டன"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "TCP சோதனை"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "அது கட்டாயமாகும்போது, உள்ள
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "செயலிழந்தால்"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "நான் உள்ள குழுவுக்கு அது வழங்கப்பட்டு, யாருக்கும் ஒதுக்கப்படாதபோது."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

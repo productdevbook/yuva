@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} ينتظر الرد"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "قيّم {contact} محادثة بأنها سيئة"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "كتب {contact} في محادثة تتابعها"
 
@@ -699,10 +695,6 @@ msgstr "عادت محادثة {contact} من الغفوة"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "أُسندت إليك محادثة {contact}"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "أُسندت محادثة {contact} إلى فريقك"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "يطلب {who} موافقتك على هذه الرسالة الجماع�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "أسند {who} محادثة {contact} إليك"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "أسند {who} محادثة {contact} إلى فريقك"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "أغلق {who} “{title}”"
@@ -2219,17 +2207,9 @@ msgstr "تُحتسب المحادثة للفريق المسندة إليه ال�
 msgid "A conversation is assigned to me"
 msgstr "محادثة مسندة إليّ"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "محادثة مسندة إلى فريقي"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "محادثة غير نشطة"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "محادثة قُيّمت سيئة"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "صفحة حالة أخرى تستخدم هذا العنوان بالفع
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "تحققت صفحة حالة أخرى من هذا النطاق بالفعل. لا يمكن لأكثر من صفحة واحدة الاحتفاظ باسم."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "فريق آخر"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "عنوان فريق آخر"
@@ -4589,10 +4565,6 @@ msgstr "أُسندت إليك"
 msgid "Assigned to you automatically"
 msgstr "أُسندت إليك تلقائياً"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "أُسندت إلى فريقك"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "سيئة"
 msgid "Bad only"
 msgstr "السيئة فقط"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "التقييمات السيئة"
@@ -6386,10 +6357,6 @@ msgstr "جهة الاتصال"
 msgid "Contact attribute"
 msgstr "سمة جهة الاتصال"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "البريد الإلكتروني لجهة الاتصال"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "حقول جهة الاتصال"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "أنشأ تصدير تحليلات"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "أنشأ تصديرًا لبيانات جهة اتصال"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "أنشأه"
@@ -6870,10 +6833,6 @@ msgstr "أنشأ مفتاح API باسم {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "أنشأ قاعدة الأتمتة {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "أنشأ علامة جهات الاتصال {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "حذف قاعدة الأتمتة {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "حذف علامة جهات الاتصال {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "حذف صندوق الوارد {name}"
 
@@ -7629,10 +7584,6 @@ msgstr "مباشر"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "معرّف الدليل (المستأجر)، اختياري"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "عطّل webhook الخاص بـ {host}: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "تنزيل البريد الإلكتروني الأصلي (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "تنزيل الصفوف المستبعدة"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "نزّل تصديرًا لبيانات جهة اتصال"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "لصندوق بريد كبير جدًا، أو صندوق لا تستط�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "للمحادثات المسندة إليّ، أو إلى فريقي عندما لا يكون أحد مسندًا إليه."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "للمحادثات المسندة إليّ، أو التي كنتُ آخر من ردّ فيها ولا يكون أحد مسندًا إليها."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "ينجح SPF لـ {spfDomain}، وليس لنطاق الإرسال {from
 msgid "SPF passes for {spfDomain}."
 msgstr "ينجح SPF لـ {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "تم تقسيم محادثة"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "تقسيم حسب"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "فُصلت من محادثة أخرى"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "نُقلت رسائل إلى محادثة جديدة"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "فحص TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "عندما يصبح مطلوبًا، يسجّل الأعضاء المش�
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "عند التوقف"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "عندما تُسند إلى فريق أنا عضو فيه ولا يكون أحد مسندًا إليها."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

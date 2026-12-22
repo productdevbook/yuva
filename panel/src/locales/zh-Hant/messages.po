@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} 正在等待回覆"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} 給了一次對話差評"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} 在你關注的對話中寫了訊息"
 
@@ -699,10 +695,6 @@ msgstr "{contact} 的對話推遲結束，已返回"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} 的對話已指派給你"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} 的對話已指派給你的團隊"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "{who} 請你核准這次群發。核准後即會排程。"
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} 將 {contact} 的對話指派給了你"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} 將 {contact} 的對話指派給了你的團隊"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who}關閉了“{title}”"
@@ -2219,17 +2207,9 @@ msgstr "對話計入當前所分配到的團隊。一位成員可以屬於多個
 msgid "A conversation is assigned to me"
 msgstr "指派給我的對話"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "指派給我的團隊的對話"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "對話處於閒置狀態"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "對話被評為差評"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "另一個狀態頁已在使用此網址。"
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "另一個狀態頁面已驗證此網域。一個名稱只能由一個頁面佔有。"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "另一個團隊"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "另一個團隊地址"
@@ -4589,10 +4565,6 @@ msgstr "已指派給你"
 msgid "Assigned to you automatically"
 msgstr "已自動指派給你"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "已指派給你的團隊"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "差"
 msgid "Bad only"
 msgstr "僅負評"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "差評"
@@ -6386,10 +6357,6 @@ msgstr "聯絡人"
 msgid "Contact attribute"
 msgstr "聯絡人屬性"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "聯絡人電子郵件"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "聯絡人欄位"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "建立了分析匯出"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "建立了一位聯絡人資料的匯出"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "建立者"
@@ -6870,10 +6833,6 @@ msgstr "建立了 API 金鑰 {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "建立了自動化規則 {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "建立了聯絡人標籤 {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "刪除了自動化規則 {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "刪除了聯絡人標籤 {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "刪除了收件匣 {name}"
 
@@ -7629,10 +7584,6 @@ msgstr "直接"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "目錄(租戶)ID,可選"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "停用了指向 {host} 的 Webhook：{reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "下載原始郵件(.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "下載被排除的行"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "下載了一位聯絡人資料的匯出"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "對於非常大的信箱,或 Yuva 無法登入的信箱:使用 Google Ta
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "適用於指派給我的對話，無人指派時適用於我的團隊。"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "針對指派給我的對話，或由我最後回覆且無人指派的對話。"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "SPF 在 {spfDomain} 上透過,而不是傳送域名 {from},因此 DMARC 
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} 的 SPF 已透過。"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "一則對話已被拆分"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "拆分方式"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "從另一則對話拆分而來"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "已將訊息拆分到新對話"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "TCP 檢查"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "變為必需後，受影響的成員需要重新登入，並重新批准
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "發生故障時"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "對話交給我所在的團隊且無人指派時。"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

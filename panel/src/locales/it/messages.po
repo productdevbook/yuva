@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} aspetta una risposta"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ha valutato negativamente una conversazione"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} ha scritto in una conversazione che segui"
 
@@ -699,10 +695,6 @@ msgstr "La conversazione di {contact} è tornata dal posticipo"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "La conversazione di {contact} ti è stata assegnata"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "La conversazione di {contact} è stata assegnata al tuo team"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "{who} ti chiede di approvare questo invio. Approvandolo, viene programma
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} ti ha assegnato la conversazione di {contact}"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} ha assegnato la conversazione di {contact} al tuo team"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} ha chiuso “{title}”"
@@ -2219,17 +2207,9 @@ msgstr "Una conversazione conta per il team a cui è affidata in questo momento.
 msgid "A conversation is assigned to me"
 msgstr "Una conversazione mi viene assegnata"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Una conversazione viene assegnata al mio team"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Una conversazione è inattiva"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Una conversazione riceve una valutazione negativa"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "Un’altra pagina di stato usa già questo indirizzo."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Un'altra pagina di stato ha già verificato questo dominio. Solo una pagina può detenere un nome."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Un altro team"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Un altro indirizzo del team"
@@ -4589,10 +4565,6 @@ msgstr "Assegnata a te"
 msgid "Assigned to you automatically"
 msgstr "Assegnata a te automaticamente"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Assegnata al tuo team"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "Cattiva"
 msgid "Bad only"
 msgstr "Solo negative"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Valutazioni negative"
@@ -6386,10 +6357,6 @@ msgstr "Contatto"
 msgid "Contact attribute"
 msgstr "Attributo del contatto"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "E-mail del contatto"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Campi del contatto"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Ha creato un'esportazione di analisi"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Ha creato un'esportazione dei dati di un contatto"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Creato da"
@@ -6870,10 +6833,6 @@ msgstr "Ha creato la chiave API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Ha creato la regola di automazione {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Ha creato il tag dei contatti {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Ha eliminato la regola di automazione {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Ha eliminato il tag dei contatti {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Ha eliminato la casella {name}"
 
@@ -7629,10 +7584,6 @@ msgstr "Diretto"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "ID directory (tenant), facoltativo"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Ha disattivato il webhook verso {host}: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "Scarica l’e-mail originale (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Scarica le righe escluse"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Ha scaricato un'esportazione dei dati di un contatto"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "Per una casella molto grande, o una a cui Yuva non può accedere: Google
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Per le conversazioni assegnate a me, o al mio team se non è assegnato nessuno."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Per le conversazioni assegnate a me, o quelle in cui ho risposto per ultimo e non è assegnato nessuno."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "SPF viene superato per {spfDomain}, non per il dominio di invio {from}, 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF viene superato per {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Una conversazione è stata divisa"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Suddividi per"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Separata da un’altra conversazione"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Messaggi separati in una nuova conversazione"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "Controllo TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "Quando diventa obbligatorio, i membri interessati accedono di nuovo e ri
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "Quando cade"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Quando viene affidata a un team di cui faccio parte e non è assegnato nessuno."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} odottaa vastausta"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} antoi keskustelulle huonon arvion"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} kirjoitti keskusteluun, jota seuraat"
 
@@ -699,10 +695,6 @@ msgstr "Yhteystiedon {contact} keskustelu palasi torkusta"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Yhteystiedon {contact} keskustelu osoitettiin sinulle"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Yhteystiedon {contact} keskustelu osoitettiin tiimillesi"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "{who} pyytää sinua hyväksymään tämän joukkolähetyksen. Hyväksym
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} osoitti yhteystiedon {contact} keskustelun sinulle"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} osoitti yhteystiedon {contact} keskustelun tiimillesi"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} sulki ”{title}”"
@@ -2219,17 +2207,9 @@ msgstr "Keskustelu lasketaan tiimille, jolle se on nyt annettu. Jäsen voi olla 
 msgid "A conversation is assigned to me"
 msgstr "Keskustelu osoitetaan minulle"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Keskustelu osoitetaan tiimilleni"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Keskustelu on epäaktiivinen"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Keskustelu saa huonon arvion"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "Toinen tilasivu käyttää jo tätä osoitetta."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Toinen tilasivu on jo vahvistanut tämän verkkotunnuksen. Nimen voi pitää vain yksi sivu."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Toinen tiimi"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Toinen tiimin osoite"
@@ -4589,10 +4565,6 @@ msgstr "Määritetty sinulle"
 msgid "Assigned to you automatically"
 msgstr "Määritetty sinulle automaattisesti"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Määritetty tiimillesi"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "Huono"
 msgid "Bad only"
 msgstr "Vain huonot"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Huonot arviot"
@@ -6386,10 +6357,6 @@ msgstr "Kontakti"
 msgid "Contact attribute"
 msgstr "Yhteystiedon määrite"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kontaktin sähköposti"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Yhteystiedon kentät"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Loi analytiikkaviennin"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Loi viennin yhteystiedon tiedoista"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Luonut"
@@ -6870,10 +6833,6 @@ msgstr "Loi API-avaimen {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Loi automaatiosäännön {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Loi yhteystietojen tagin {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Poisti automaatiosäännön {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Poisti yhteystietojen tagin {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Poisti postilaatikon {name}"
 
@@ -7629,10 +7584,6 @@ msgstr "Suora"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Hakemiston (tenantin) tunnus, valinnainen"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Poisti osoitteen {host} webhookin käytöstä: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "Lataa alkuperäinen sähköposti (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Lataa pois jätetyt rivit"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Latasi viennin yhteystiedon tiedoista"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "Erittäin suurelle postilaatikolle tai sellaiselle, johon Yuva ei voi ki
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Minulle osoitetuille keskusteluille tai tiimilleni, kun ketään ei ole osoitettu."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Minulle osoitetuille keskusteluille tai niille, joihin vastasin viimeksi eikä ketään ole osoitettu."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "SPF läpäisee verkkotunnukselle {spfDomain}, ei lähetysverkkotunnuksel
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF läpäisee verkkotunnukselle {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Keskustelu jaettiin"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Jaa"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Erotettu toisesta keskustelusta"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Viestejä erotettiin uuteen keskusteluun"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "TCP-tarkistus"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "Kun siitä tulee pakollinen, kohdatut jäsenet kirjautuvat uudelleen ja 
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "Kun se kaatuu"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Kun se annetaan tiimille, johon kuulun, eikä ketään ole osoitettu."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

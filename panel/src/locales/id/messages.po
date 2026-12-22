@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} menunggu balasan"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} menilai buruk sebuah percakapan"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} menulis di percakapan yang Anda ikuti"
 
@@ -699,10 +695,6 @@ msgstr "Percakapan {contact} kembali dari tunda"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Percakapan {contact} ditugaskan kepada Anda"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Percakapan {contact} ditugaskan kepada tim Anda"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "{who} meminta persetujuan Anda untuk siaran massal ini. Setelah disetuju
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} menugaskan percakapan {contact} kepada Anda"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} menugaskan percakapan {contact} kepada tim Anda"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} menutup “{title}”"
@@ -2219,17 +2207,9 @@ msgstr "Percakapan dihitung untuk tim yang menanganinya saat ini. Seorang anggot
 msgid "A conversation is assigned to me"
 msgstr "Percakapan ditugaskan kepada saya"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Percakapan ditugaskan kepada tim saya"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Percakapan tidak aktif"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Percakapan dinilai buruk"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "Halaman status lain sudah memakai alamat ini."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Halaman status lain sudah memverifikasi domain ini. Hanya satu halaman yang dapat memegang sebuah nama."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Tim lain"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Alamat tim lain"
@@ -4589,10 +4565,6 @@ msgstr "Ditugaskan kepada Anda"
 msgid "Assigned to you automatically"
 msgstr "Ditugaskan otomatis kepada Anda"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Ditugaskan kepada tim Anda"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "Buruk"
 msgid "Bad only"
 msgstr "Hanya buruk"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Penilaian buruk"
@@ -6386,10 +6357,6 @@ msgstr "Kontak"
 msgid "Contact attribute"
 msgstr "Atribut kontak"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Email kontak"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Kolom kontak"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Membuat ekspor analitik"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Membuat ekspor data sebuah kontak"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Dibuat oleh"
@@ -6870,10 +6833,6 @@ msgstr "Membuat kunci API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Membuat aturan otomatisasi {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Membuat tag kontak {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Menghapus aturan otomatisasi {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Menghapus tag kontak {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Menghapus kotak masuk {name}"
 
@@ -7629,10 +7584,6 @@ msgstr "Langsung"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "ID direktori (tenant), opsional"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Menonaktifkan webhook ke {host}: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "Unduh email asli (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Unduh baris yang dilewati"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Mengunduh ekspor data sebuah kontak"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "Untuk kotak surat yang sangat besar, atau yang tidak bisa dimasuki Yuva:
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Untuk percakapan yang ditugaskan kepada saya, atau tim saya jika tidak ada yang ditugaskan."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Untuk percakapan yang ditugaskan kepada saya, atau yang terakhir saya balas dan tidak ada yang ditugaskan."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "SPF lulus untuk {spfDomain}, bukan untuk domain pengirim {from}, sehingg
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF lulus untuk {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Percakapan dipisah"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Pisahkan menurut"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Dipisahkan dari percakapan lain"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Pesan dipisahkan ke percakapan baru"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "Pemeriksaan TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "Saat menjadi wajib, anggota yang tercakup masuk lagi dan menyetujui ulan
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "Saat mati"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Saat diberikan kepada tim saya dan tidak ada yang ditugaskan."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

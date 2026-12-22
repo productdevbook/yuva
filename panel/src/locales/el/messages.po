@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "Ο/Η {contact} περιμένει απάντηση"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "Ο/Η {contact} αξιολόγησε αρνητικά μια συνομιλία"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "Ο/Η {contact} έγραψε σε μια συνομιλία που παρακολουθείτε"
 
@@ -699,10 +695,6 @@ msgstr "Η συνομιλία του/της {contact} επέστρεψε από 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Η συνομιλία του/της {contact} σάς ανατέθηκε"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Η συνομιλία του/της {contact} ανατέθηκε στην ομάδα σας"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "Ο/Η {who} σας ζητά να εγκρίνετε αυτή τη μαζ
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "Ο/Η {who} σάς ανέθεσε τη συνομιλία του/της {contact}"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "Ο/Η {who} ανέθεσε τη συνομιλία του/της {contact} στην ομάδα σας"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "Ο/Η {who} έκλεισε το «{title}»"
@@ -2219,17 +2207,9 @@ msgstr "Μια συνομιλία μετρά για την ομάδα στην �
 msgid "A conversation is assigned to me"
 msgstr "Μια συνομιλία έχει ανατεθεί σε μένα"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Μια συνομιλία έχει ανατεθεί στην ομάδα μου"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Μια συνομιλία είναι ανενεργή"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Μια συνομιλία αξιολογείται αρνητικά"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "Μια άλλη σελίδα κατάστασης χρησιμοποιε
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Άλλη σελίδα κατάστασης έχει ήδη επαληθεύσει αυτό το domain. Ένα όνομα μπορεί να το κρατά μόνο μία σελίδα."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Άλλη ομάδα"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Άλλη διεύθυνση ομάδας"
@@ -4589,10 +4565,6 @@ msgstr "Ανατέθηκε σε εσάς"
 msgid "Assigned to you automatically"
 msgstr "Ανατέθηκε αυτόματα σε εσάς"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Ανατέθηκε στην ομάδα σας"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "Κακή"
 msgid "Bad only"
 msgstr "Μόνο κακές"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Αρνητικές αξιολογήσεις"
@@ -6386,10 +6357,6 @@ msgstr "Επαφή"
 msgid "Contact attribute"
 msgstr "Χαρακτηριστικό επαφής"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "E-mail επαφής"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Πεδία επαφής"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Δημιούργησε μια εξαγωγή αναλυτικών"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Δημιούργησε μια εξαγωγή των δεδομένων μιας επαφής"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Δημιουργία από"
@@ -6870,10 +6833,6 @@ msgstr "Δημιούργησε το κλειδί API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Δημιούργησε τον κανόνα αυτοματισμού {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Δημιούργησε την ετικέτα επαφών {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Διέγραψε τον κανόνα αυτοματισμού {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Διέγραψε την ετικέτα επαφών {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Διέγραψε τα εισερχόμενα {name}"
 
@@ -7629,10 +7584,6 @@ msgstr "Άμεσα"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Αναγνωριστικό καταλόγου (μισθωτή), προαιρετικό"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Απενεργοποίησε το webhook προς {host}: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "Λήψη του αρχικού e-mail (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Λήψη των γραμμών που παραλείφθηκαν"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Κατέβασε μια εξαγωγή των δεδομένων μιας επαφής"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "Για πολύ μεγάλο γραμματοκιβώτιο ή για κ
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Για συνομιλίες που μου έχουν ανατεθεί ή στην ομάδα μου όταν δεν έχει ανατεθεί σε κανέναν."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Για συνομιλίες που μου έχουν ανατεθεί ή όπου απάντησα τελευταίος/α και δεν έχει ανατεθεί σε κανέναν."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "Το SPF περνά για το {spfDomain}, όχι για τον τομ
 msgid "SPF passes for {spfDomain}."
 msgstr "Το SPF περνά για το {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Μια συνομιλία διαχωρίστηκε"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Διαχωρισμός ανά"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Διαχωρίστηκε από άλλη συνομιλία"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Μηνύματα διαχωρίστηκαν σε νέα συνομιλία"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "Έλεγχος TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "Όταν γίνει υποχρεωτική, τα μέλη που καλ�
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "Όταν πέσει"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Όταν δίνεται σε ομάδα στην οποία ανήκω και δεν έχει ανατεθεί σε κανέναν."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} กำลังรอการตอบกลับ"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ให้คะแนนการสนทนาว่าแย่"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} เขียนในการสนทนาที่คุณติดตาม"
 
@@ -699,10 +695,6 @@ msgstr "การสนทนาของ {contact} กลับมาจาก�
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "การสนทนาของ {contact} ถูกมอบหมายให้คุณ"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "การสนทนาของ {contact} ถูกมอบหมายให้ทีมของคุณ"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "{who} ขอให้คุณอนุมัติบรอดคาส
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} มอบหมายการสนทนาของ {contact} ให้คุณ"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} มอบหมายการสนทนาของ {contact} ให้ทีมของคุณ"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} ปิด “{title}”"
@@ -2219,17 +2207,9 @@ msgstr "การสนทนานับให้ทีมที่ได้ร
 msgid "A conversation is assigned to me"
 msgstr "การสนทนาที่มอบหมายให้ฉัน"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "การสนทนาที่มอบหมายให้ทีมของฉัน"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "การสนทนาไม่มีความเคลื่อนไหว"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "การสนทนาได้รับคะแนนแย่"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "หน้าสถานะอื่นใช้ที่อยู่น
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "หน้าสถานะอื่นยืนยันโดเมนนี้แล้ว หนึ่งชื่อถือครองได้เพียงหนึ่งหน้า"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "ทีมอื่น"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "ที่อยู่อื่นของทีม"
@@ -4589,10 +4565,6 @@ msgstr "มอบหมายให้คุณ"
 msgid "Assigned to you automatically"
 msgstr "มอบหมายให้คุณโดยอัตโนมัติ"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "มอบหมายให้ทีมของคุณ"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "แย่"
 msgid "Bad only"
 msgstr "เฉพาะที่ไม่ดี"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "คะแนนแย่"
@@ -6386,10 +6357,6 @@ msgstr "ผู้ติดต่อ"
 msgid "Contact attribute"
 msgstr "แอตทริบิวต์ของผู้ติดต่อ"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "อีเมลของผู้ติดต่อ"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "ฟิลด์ของผู้ติดต่อ"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "สร้างการส่งออกข้อมูลวิเคราะห์"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "สร้างการส่งออกข้อมูลของรายชื่อติดต่อ"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "สร้างโดย"
@@ -6870,10 +6833,6 @@ msgstr "สร้างคีย์ API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "สร้างกฎระบบอัตโนมัติ {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "สร้างแท็กรายชื่อติดต่อ {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "ลบกฎระบบอัตโนมัติ {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "ลบแท็กรายชื่อติดต่อ {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "ลบกล่องจดหมาย {name}"
 
@@ -7629,10 +7584,6 @@ msgstr "โดยตรง"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID ไม่บังคับ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "ปิดใช้ webhook ไปยัง {host}: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "ดาวน์โหลดอีเมลต้นฉบับ (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "ดาวน์โหลดแถวที่ข้ามไป"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ดาวน์โหลดการส่งออกข้อมูลของรายชื่อติดต่อ"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "สำหรับกล่องจดหมายขนาดใหญ
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "สำหรับการสนทนาที่มอบหมายให้ฉัน หรือทีมของฉันเมื่อไม่มีใครได้รับมอบหมาย"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "สำหรับการสนทนาที่มอบหมายให้ฉัน หรือที่ฉันตอบเป็นคนสุดท้ายและยังไม่มีใครได้รับมอบหมาย"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "SPF ผ่านสำหรับ {spfDomain} ไม่ใช่สำ�
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF ผ่านสำหรับ {spfDomain}"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "การสนทนาถูกแยก"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "แบ่งตาม"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "แยกมาจากการสนทนาอื่น"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "แยกข้อความไปยังการสนทนาใหม่"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "การตรวจสอบ TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "เมื่อกลายเป็นข้อบังคับ ส�
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "เมื่อล่ม"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "เมื่อมอบให้ทีมที่ฉันอยู่และยังไม่มีใครได้รับมอบหมาย"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} جواب کا منتظر ہے"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} نے ایک گفتگو کو خراب ریٹنگ دی"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} نے آپ کی فالو کی گئی گفتگو میں لکھا"
 
@@ -699,10 +695,6 @@ msgstr "{contact} کی گفتگو اسنوز سے واپس آ گئی ہے"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} کی گفتگو آپ کو تفویض کی گئی"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} کی گفتگو آپ کی ٹیم کو تفویض کی گئی"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "{who} آپ سے اس براڈکاسٹ کو منظور کرنے کو کہ
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} نے {contact} کی گفتگو آپ کو تفویض کی"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} نے {contact} کی گفتگو آپ کی ٹیم کو تفویض کی"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} نے “{title}” بند کیا"
@@ -2219,17 +2207,9 @@ msgstr "گفتگو اس ٹیم کے لیے شمار ہوتی ہے جسے وہ ا
 msgid "A conversation is assigned to me"
 msgstr "گفتگو مجھے تفویض ہے"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "گفتگو میری ٹیم کو تفویض ہے"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "گفتگو غیر فعال ہے"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "کسی گفتگو کو خراب ریٹنگ ملتی ہے"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "کوئی اور اسٹیٹس صفحہ یہ پتہ پہلے ہی استع
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "کسی اور اسٹیٹس صفحے نے یہ ڈومین پہلے ہی تصدیق کر لیا ہے۔ ایک نام صرف ایک صفحہ رکھ سکتا ہے۔"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "دوسری ٹیم"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "ٹیم کا دوسرا پتہ"
@@ -4589,10 +4565,6 @@ msgstr "آپ کو تفویض کی گئی"
 msgid "Assigned to you automatically"
 msgstr "آپ کو خودکار طور پر تفویض کی گئی"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "آپ کی ٹیم کو تفویض کی گئی"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "خراب"
 msgid "Bad only"
 msgstr "صرف بُرے"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "خراب ریٹنگز"
@@ -6386,10 +6357,6 @@ msgstr "رابطہ"
 msgid "Contact attribute"
 msgstr "رابطے کا وصف"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "رابطے کی ای میل"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "رابطے کے فیلڈ"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "تجزیاتی برآمد بنائی"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ایک رابطے کے ڈیٹا کی برآمد بنائی"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "بنانے والا"
@@ -6870,10 +6833,6 @@ msgstr "API کلید {name} بنائی"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "آٹومیشن اصول {name} بنایا"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "رابطوں کا ٹیگ {name} بنایا"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "آٹومیشن اصول {name} حذف کیا"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "رابطوں کا ٹیگ {name} حذف کیا"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "ان باکس {name} حذف کیا"
 
@@ -7629,10 +7584,6 @@ msgstr "براہ راست"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "ڈائریکٹری (ٹیننٹ) ID، اختیاری"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} کا ویب ہُک بند کیا: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "اصل ای میل ڈاؤن لوڈ کریں (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "چھوڑی گئی قطاریں ڈاؤن لوڈ کریں"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ایک رابطے کے ڈیٹا کی برآمد ڈاؤن لوڈ کی"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "بہت بڑے میل باکس کے لیے، یا ایسے کے لیے ج
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "مجھے تفویض کردہ گفتگو کے لیے، یا میری ٹیم کے لیے جب کوئی تفویض نہ ہو۔"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "مجھے تفویض کردہ گفتگو کے لیے، یا جہاں آخری جواب میرا تھا اور کسی کو تفویض نہ ہو۔"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "{spfDomain} کے لیے SPF پاس ہوتا ہے، بھیجنے والے
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} کے لیے SPF پاس ہوتا ہے۔"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ایک گفتگو تقسیم کر دی گئی"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "تقسیم بلحاظ"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "دوسری گفتگو سے الگ کی گئی"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "پیغامات نئی گفتگو میں الگ کیے گئے"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "TCP جانچ"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "جب یہ لازمی ہو جائے تو متاثرہ ممبرز دوبا
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "جب بند ہو"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "جب یہ میری کسی ٹیم کو دی جائے اور کسی کو تفویض نہ ہو۔"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

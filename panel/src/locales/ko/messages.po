@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact}님이 답장을 기다리고 있습니다"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact}님이 대화를 나쁨으로 평가했습니다"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact}님이 팔로우 중인 대화에 메시지를 보냈습니다"
 
@@ -699,10 +695,6 @@ msgstr "{contact}님의 대화가 다시 알림에서 돌아왔습니다"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact}님의 대화가 나에게 배정되었습니다"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact}님의 대화가 내 팀에 배정되었습니다"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "{who}님이 이 일괄 발송의 승인을 요청합니다. 승인하면
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who}님이 {contact}님의 대화를 나에게 배정했습니다"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who}님이 {contact}님의 대화를 내 팀에 배정했습니다"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who}님이 “{title}”을(를) 종료했습니다"
@@ -2219,17 +2207,9 @@ msgstr "대화는 현재 배정된 팀의 집계에 포함됩니다. 멤버는 �
 msgid "A conversation is assigned to me"
 msgstr "나에게 배정된 대화"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "내 팀에 배정된 대화"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "대화가 비활성 상태일 때"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "대화가 나쁨으로 평가됨"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "다른 상태 페이지가 이미 이 주소를 사용하고 있습니�
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "다른 상태 페이지가 이미 이 도메인을 확인했습니다. 하나의 이름은 한 페이지만 보유할 수 있습니다."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "다른 팀"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "다른 팀 주소"
@@ -4589,10 +4565,6 @@ msgstr "나에게 배정됨"
 msgid "Assigned to you automatically"
 msgstr "나에게 자동으로 배정됨"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "내 팀에 배정됨"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "나쁨"
 msgid "Bad only"
 msgstr "나쁨만"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "나쁜 평가"
@@ -6386,10 +6357,6 @@ msgstr "연락처"
 msgid "Contact attribute"
 msgstr "연락처 속성"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "연락처 이메일"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "연락처 필드"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "분석 내보내기를 만들었습니다"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "연락처 데이터의 내보내기를 만들었습니다"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "만든 사람"
@@ -6870,10 +6833,6 @@ msgstr "API 키 {name}을(를) 만들었습니다"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "자동화 규칙 {name}을(를) 만들었습니다"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "연락처 태그 {name}을(를) 만들었습니다"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "자동화 규칙 {name}을(를) 삭제했습니다"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "연락처 태그 {name}을(를) 삭제했습니다"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "받은편지함 {name}을(를) 삭제했습니다"
 
@@ -7629,10 +7584,6 @@ msgstr "직접"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "디렉터리(테넌트) ID(선택)"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host}(으)로 가는 웹훅을 비활성화했습니다: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "원본 이메일(.eml) 다운로드"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "제외된 행 다운로드"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "연락처 데이터의 내보내기를 다운로드했습니다"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "매우 큰 메일함이나 Yuva가 로그인할 수 없는 메일함에�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "나에게 배정된 대화, 또는 아무도 배정되지 않은 경우 내 팀의 대화에 해당합니다."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "나에게 배정된 대화 또는 담당자가 없고 내가 마지막으로 답장한 대화가 대상입니다."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "SPF가 발송 도메인 {from}이(가) 아니라 {spfDomain}에서 통�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}의 SPF가 통과합니다."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "대화가 분할되었습니다"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "나누기"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "다른 대화에서 분할했습니다"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "메시지를 새 대화로 분할했습니다"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "TCP 확인"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "필수가 되면 해당 멤버는 다시 로그인하고 연결된 앱�
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "다운될 때"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "내가 속한 팀에 배정되고 담당자가 없을 때 알립니다."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

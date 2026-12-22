@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} venter på et svar"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} bedømte en samtale dårligt"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} skrev i en samtale, du følger"
 
@@ -699,10 +695,6 @@ msgstr "{contact}s samtale er tilbage fra udsættelse"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact}s samtale er tildelt dig"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact}s samtale er tildelt dit team"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "{who} beder dig godkende denne udsendelse. Når du godkender den, planl�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} tildelte dig {contact}s samtale"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} tildelte dit team {contact}s samtale"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} lukkede “{title}”"
@@ -2219,17 +2207,9 @@ msgstr "En samtale tæller for det team, den er givet til nu. Et medlem kan vær
 msgid "A conversation is assigned to me"
 msgstr "En samtale tildeles mig"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "En samtale tildeles mit team"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "En samtale er inaktiv"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "En samtale bedømmes dårligt"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "En anden statusside bruger allerede denne adresse."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "En anden statusside har allerede bekræftet dette domæne. Kun én side kan holde et navn."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Et andet team"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "En anden teamadresse"
@@ -4589,10 +4565,6 @@ msgstr "Tildelt dig"
 msgid "Assigned to you automatically"
 msgstr "Tildelt dig automatisk"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Tildelt dit team"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "Dårlig"
 msgid "Bad only"
 msgstr "Kun dårlige"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Dårlige bedømmelser"
@@ -6386,10 +6357,6 @@ msgstr "Kontakt"
 msgid "Contact attribute"
 msgstr "Kontaktattribut"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kontaktens e-mail"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Kontaktfelter"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Oprettede en analyseeksport"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Oprettede en eksport af en kontakts data"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Oprettet af"
@@ -6870,10 +6833,6 @@ msgstr "Oprettede API-nøglen {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Oprettede automatiseringsreglen {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Oprettede kontakttagget {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Slettede automatiseringsreglen {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Slettede kontakttagget {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Slettede indbakken {name}"
 
@@ -7629,10 +7584,6 @@ msgstr "Direkte"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Mappe-ID (tenant), valgfrit"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Slog webhooken til {host} fra: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "Download den oprindelige e-mail (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Download de udeladte rækker"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Downloadede en eksport af en kontakts data"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "Til en meget stor postkasse eller en, som Yuva ikke kan logge ind på: G
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "For samtaler tildelt mig eller mit team, når ingen er tildelt."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "For samtaler tildelt mig, eller hvor jeg svarede sidst, og ingen er tildelt."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "SPF bestås for {spfDomain}, ikke for afsenderdomænet {from}, så DMARC
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF bestås for {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "En samtale blev opdelt"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Opdel efter"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Udskilt fra en anden samtale"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Beskeder udskilt til en ny samtale"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "TCP-tjek"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "Når det bliver påkrævet, logger berørte medlemmer ind igen og godken
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "Når den fældes"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Når den gives til et team, jeg er med i, og ingen er tildelt."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

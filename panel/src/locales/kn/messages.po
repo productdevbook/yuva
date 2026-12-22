@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದಾರೆ"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ಅವರು ಸಂಭಾಷಣೆಗೆ ಕೆಟ್ಟ ರೇಟಿಂಗ್ ನೀಡಿದ್ದಾರೆ"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} ನೀವು ಅನುಸರಿಸುವ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಬರೆದಿದ್ದಾರೆ"
 
@@ -699,10 +695,6 @@ msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆ ಸ್ನೂಜ್‌ನಿಂ
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "ಈ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ಅನ್ನು ಅನುಮ
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} ಅವರು {contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮಗೆ ನಿಯೋಜಿಸಿದ್ದಾರೆ"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} ಅವರು {contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಿದ್ದಾರೆ"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}” ಅನ್ನು ಮುಚ್ಚಿದರು"
@@ -2219,17 +2207,9 @@ msgstr "ಸಂಭಾಷಣೆ ಈಗ ಯಾವ ತಂಡಕ್ಕೆ ನೀಡ�
 msgid "A conversation is assigned to me"
 msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ನನಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ನನ್ನ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "ಸಂಭಾಷಣೆ ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "ಒಂದು ಸಂಭಾಷಣೆಗೆ ಕೆಟ್ಟ ರೇಟಿಂಗ್ ಬಂದಿದೆ"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "ಇನ್ನೊಂದು ಸ್ಥಿತಿ ಪುಟ ಈಗಾಗಲೇ
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "ಇನ್ನೊಂದು ಸ್ಥಿತಿ ಪುಟ ಈಗಾಗಲೇ ಈ ಡೊಮೇನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿದೆ. ಒಂದು ಹೆಸರನ್ನು ಒಂದೇ ಪುಟ ಹಿಡಿದಿಡಬಹುದು."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "ಇನ್ನೊಂದು ತಂಡ"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "ತಂಡದ ಇನ್ನೊಂದು ವಿಳಾಸ"
@@ -4589,10 +4565,6 @@ msgstr "ನಿಮಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 msgid "Assigned to you automatically"
 msgstr "ನಿಮಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "ಕೆಟ್ಟದು"
 msgid "Bad only"
 msgstr "ಕೆಟ್ಟವು ಮಾತ್ರ"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "ಕೆಟ್ಟ ರೇಟಿಂಗ್‌ಗಳು"
@@ -6386,10 +6357,6 @@ msgstr "ಸಂಪರ್ಕ"
 msgid "Contact attribute"
 msgstr "ಸಂಪರ್ಕದ ಗುಣಲಕ್ಷಣ"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "ಸಂಪರ್ಕದ ಇಮೇಲ್"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "ಸಂಪರ್ಕದ ಕ್ಷೇತ್ರಗಳು"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "ವಿಶ್ಲೇಷಣೆ ರಫ್ತು ರಚಿಸಿದರು"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ಒಂದು ಸಂಪರ್ಕದ ಡೇಟಾದ ರಫ್ತು ರಚಿಸಿದರು"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "ರಚಿಸಿದವರು"
@@ -6870,10 +6833,6 @@ msgstr "API ಕೀ {name} ರಚಿಸಿದರು"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "ಸ್ವಯಂಚಾಲನ ನಿಯಮ {name} ಅನ್ನು ರಚಿಸಿದರು"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "ಸಂಪರ್ಕ ಟ್ಯಾಗ್ {name} ರಚಿಸಿದರು"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "ಸ್ವಯಂಚಾಲನ ನಿಯಮ {name} ಅನ್ನು ಅಳಿಸಿದರು"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "ಸಂಪರ್ಕ ಟ್ಯಾಗ್ {name} ಅಳಿಸಿದರು"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "ಇನ್‌ಬಾಕ್ಸ್ {name} ಅಳಿಸಿದರು"
 
@@ -7629,10 +7584,6 @@ msgstr "ನೇರ"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, ಐಚ್ಛಿಕ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} ನ ವೆಬ್‌ಹುಕ್ ಆಫ್ ಮಾಡಿದೆ: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "ಮೂಲ ಇಮೇಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (.eml
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "ಬಿಟ್ಟ ಸಾಲುಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ಒಂದು ಸಂಪರ್ಕದ ಡೇಟಾದ ರಫ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದರು"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "ಬಹಳ ದೊಡ್ಡ ಮೇಲ್‌ಬಾಕ್ಸ್‌ಗೆ, �
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "ನನಗೆ ನಿಯೋಜಿಸಿದ ಸಂಭಾಷಣೆಗಳಿಗೆ, ಅಥವಾ ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದಾಗ ನನ್ನ ತಂಡಕ್ಕೆ."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "ನನಗೆ ನಿಯೋಜಿಸಲಾದ ಸಂಭಾಷಣೆಗಳಿಗೆ, ಅಥವಾ ನಾನು ಕೊನೆಯದಾಗಿ ಉತ್ತರಿಸಿದ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದ ಸಂಭಾಷಣೆಗಳಿಗೆ."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "{spfDomain} ಗೆ SPF ಪಾಸ್ ಆಗುತ್ತದೆ, ಕಳು�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} ಗೆ SPF ಪಾಸ್ ಆಗುತ್ತದೆ."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ವಿಭಜಿಸಲಾಗಿದೆ"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "ಇದರ ಪ್ರಕಾರ ವಿಭಜಿಸಿ"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "ಬೇರೊಂದು ಸಂಭಾಷಣೆಯಿಂದ ಬೇರ್ಪಡಿಸಲಾಗಿದೆ"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "ಸಂದೇಶಗಳನ್ನು ಹೊಸ ಸಂಭಾಷಣೆಗೆ ಬೇರ್ಪಡಿಸಲಾಗಿದೆ"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "TCP ಪರಿಶೀಲನೆ"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "ಅದು ಕಡ್ಡಾಯವಾದಾಗ, ಒಳಪಟ್ಟ ಸದ�
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "ಸ್ಥಗಿತಗೊಂಡಾಗ"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "ನಾನಿರುವ ತಂಡಕ್ಕೆ ಅದನ್ನು ನೀಡಿದಾಗ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದಾಗ."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."

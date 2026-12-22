@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} đang chờ trả lời"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} đã đánh giá tệ một cuộc trò chuyện"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} đã viết trong một cuộc trò chuyện bạn theo dõi"
 
@@ -699,10 +695,6 @@ msgstr "Cuộc trò chuyện của {contact} đã trở lại từ tạm hoãn"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "Cuộc trò chuyện của {contact} đã được giao cho bạn"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "Cuộc trò chuyện của {contact} đã được giao cho nhóm của bạn"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1881,10 +1873,6 @@ msgstr "{who} nhờ bạn duyệt thư hàng loạt này. Duyệt xong sẽ đư
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} đã giao cuộc trò chuyện của {contact} cho bạn"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} đã giao cuộc trò chuyện của {contact} cho nhóm của bạn"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} đã đóng “{title}”"
@@ -2219,17 +2207,9 @@ msgstr "Cuộc trò chuyện được tính cho nhóm đang được giao. Một
 msgid "A conversation is assigned to me"
 msgstr "Một cuộc trò chuyện được giao cho tôi"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Một cuộc trò chuyện được giao cho nhóm của tôi"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Một cuộc trò chuyện không hoạt động"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Một cuộc trò chuyện bị đánh giá tệ"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -4049,10 +4029,6 @@ msgstr "Một trang trạng thái khác đã dùng địa chỉ này."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Một trang trạng thái khác đã xác minh tên miền này. Mỗi tên chỉ một trang giữ được."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Nhóm khác"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Địa chỉ khác của nhóm"
@@ -4589,10 +4565,6 @@ msgstr "Đã giao cho bạn"
 msgid "Assigned to you automatically"
 msgstr "Đã tự động giao cho bạn"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Đã giao cho nhóm của bạn"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4891,7 +4863,6 @@ msgstr "Kém"
 msgid "Bad only"
 msgstr "Chỉ xấu"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Đánh giá tệ"
@@ -6386,10 +6357,6 @@ msgstr "Liên hệ"
 msgid "Contact attribute"
 msgstr "Thuộc tính liên hệ"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Email của liên hệ"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Trường liên hệ"
@@ -6851,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Đã tạo một bản xuất số liệu phân tích"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Đã tạo một bản xuất dữ liệu của một liên hệ"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Tạo bởi"
@@ -6870,10 +6833,6 @@ msgstr "Đã tạo khóa API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Đã tạo quy tắc tự động hóa {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Đã tạo thẻ liên hệ {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7490,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Đã xóa quy tắc tự động hóa {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Đã xóa thẻ liên hệ {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Đã xóa hộp thư đến {name}"
 
@@ -7629,10 +7584,6 @@ msgstr "Trực tiếp"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, không bắt buộc"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Đã tắt webhook tới {host}: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7870,10 +7821,6 @@ msgstr "Tải xuống email gốc (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Tải xuống các dòng bị bỏ qua"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Đã tải xuống một bản xuất dữ liệu của một liên hệ"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -9155,10 +9102,6 @@ msgstr "Với hộp thư rất lớn, hoặc hộp thư Yuva không đăng nhậ
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Cho các cuộc trò chuyện được giao cho tôi, hoặc nhóm của tôi khi chưa giao cho ai."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Cho các cuộc trò chuyện được giao cho tôi, hoặc tôi trả lời sau cùng và chưa giao cho ai."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -20684,21 +20627,9 @@ msgstr "SPF đạt cho {spfDomain}, không phải cho tên miền gửi {from}, 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF đạt cho {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Một cuộc trò chuyện đã được tách"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Chia theo"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Đã tách từ cuộc trò chuyện khác"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Đã tách tin nhắn sang cuộc trò chuyện mới"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21373,7 +21304,6 @@ msgstr "Kiểm tra TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -25823,10 +25753,6 @@ msgstr "Khi trở thành bắt buộc, các thành viên liên quan đăng nhậ
 #: src/features/status/MonitorPage.tsx
 msgid "When it goes down"
 msgstr "Khi ngừng hoạt động"
-
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Khi được giao cho nhóm có tôi và chưa giao cho ai."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
