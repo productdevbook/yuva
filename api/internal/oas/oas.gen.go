@@ -26047,8 +26047,9 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
-	// Reopen `in` messages only (`400 validation_failed` otherwise); absent means `true`. `false` keeps the
-	// message as history: the conversation's status stays and the AI agent does not answer it.
+	// Reopen `in` messages only (`400 validation_failed` otherwise). `true` reopens the conversation; `false`
+	// keeps the message as history: the status stays and the AI agent does not answer it. Absent, the
+	// message reopens only in a channel where the AI agent answers by itself (AI mode `automatic`).
 	Reopen *bool `json:"reopen,omitempty"`
 
 	// SavedFileIds Files of canned replies and macros the caller sees (`files`), copied onto the message;
@@ -26110,7 +26111,7 @@ type MessageCreateMultipart struct {
 	// Mentions Notes only; repeat the field once per member id.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
-	// Reopen `false` keeps an `in` message as history; see `MessageCreate`.
+	// Reopen `true` reopens the conversation with an `in` message, `false` keeps it as history; see `MessageCreate`.
 	Reopen *bool `json:"reopen,omitempty"`
 
 	// SavedFileIds Repeat the field once per saved file id.

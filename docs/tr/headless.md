@@ -269,6 +269,19 @@ Tarayıcı dışında bir `app` kanalının anahtarını kullanın; `chat` kanal
 origin'leri kabul eder. React hook'ları `useyuva/react` içinde; tüm seçenekler
 [SDK README](../../sdk/js/README.md)'sinde.
 
+## Müşterinin mesajını göndermek
+
+Bir anahtar, müşterinin yazdığını `POST /v1/conversations/{id}/messages` ile `direction: "in"` olarak gönderir.
+Kapalı, beklemede ya da ertelenmiş bir konuşmaya ne olacağını `reopen` belirler:
+
+| `reopen` | Etkisi |
+| --- | --- |
+| `true` | Konuşma, sohbetten ya da e-postayla gelen bir mesajdaki gibi yeniden açılır: kurallar, atama ve SLA hedefleri işler. |
+| `false` | Mesaj geçmiş olarak saklanır. Durum değişmez ve yapay zekâ temsilcisi onu asla yanıtlamaz. |
+| gönderilmezse | Durum değişmez. Yalnızca yapay zekâ temsilcisinin kendi başına yanıtladığı bir kanalda (mod `automatic`) konuşma yeniden açılır. |
+
+Eski mesajları Yuva'ya kopyalarken `false` gönderin.
+
 ## Taslakla yanıtlayan bot
 
 1. Botunuzu gösteren, `message.created` için bir [webhook](webhooks.md) ekleyin.

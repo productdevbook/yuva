@@ -279,6 +279,20 @@ Außerhalb eines Browsers verwenden Sie den Schlüssel eines `app`-Kanals; `chat
 nur ihre erlaubten Origins. React-Hooks liegen in `useyuva/react`; alle Optionen stehen in der
 [SDK-README](../../sdk/js/README.md).
 
+## Die Nachricht eines Kunden senden
+
+Ein Schlüssel sendet, was ein Kunde geschrieben hat, mit `direction: "in"` an
+`POST /v1/conversations/{id}/messages`. Was mit einer geschlossenen, ausstehenden oder zurückgestellten
+Unterhaltung geschieht, bestimmt `reopen`:
+
+| `reopen` | Wirkung |
+| --- | --- |
+| `true` | Die Unterhaltung wird wieder geöffnet, wie bei einer Nachricht per Chat oder E-Mail: Regeln, Zuweisung und SLA-Ziele folgen. |
+| `false` | Die Nachricht bleibt als Verlauf erhalten. Der Status bleibt, und der KI-Agent beantwortet sie nie. |
+| nicht gesendet | Der Status bleibt. Nur in einem Kanal, in dem der KI-Agent selbst antwortet (Modus `automatic`), wird sie wieder geöffnet. |
+
+Senden Sie `false`, wenn Sie alte Nachrichten nach Yuva kopieren.
+
 ## Ein Bot, der Antworten entwirft
 
 1. Legen Sie einen [Webhook](webhooks.md) für `message.created` an, der auf Ihren Bot zeigt.

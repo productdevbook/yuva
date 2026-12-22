@@ -90,8 +90,8 @@ type messageInput struct {
 	locale    *string
 	askPerson bool
 	aiConsent bool
-	// history: the customer's message is only kept; it opens nothing and the AI agent does not answer it.
-	history bool
+	// reopen says whether the customer's message opens the conversation; nil leaves it to the channel (reopens).
+	reopen *bool
 }
 
 var memberFormFields = []string{"kind", "direction", "body", "html", "client_id", "draft", "signature", "mentions", "article_ids", "macro_id", "then", "to", "cc", "bcc", "from_address", "format", "send_at", "design_id", "design_locale", "saved_file_ids", "reopen"}
@@ -150,7 +150,7 @@ func (s *Server) validateMessage(p principal, in *messageInput) error {
 	default:
 		return errValidation("kind must be message or note")
 	}
-	if in.history && in.direction != string(oas.In) {
+	if in.reopen != nil && in.direction != string(oas.In) {
 		return errValidation("reopen can only go with an incoming message")
 	}
 	if len(in.mentions) > 0 && in.kind != string(oas.MessageKindNote) {
@@ -391,9 +391,8 @@ func (s *Server) readMultipart(r *multipart.Reader, workspaceID uuid.UUID, field
 			}
 		case "reopen":
 			switch v {
-			case "true":
-			case "false":
-				in.history = true
+			case "true", "false":
+				in.reopen = new(v == "true")
 			default:
 				in.close()
 				return nil, errValidation("reopen must be true or false")
@@ -725,6 +724,26 @@ func repeatedMessage(ctx context.Context, q *store.Queries, p principal, convers
 	return &messageRepeat{msg: messageRow(prev), atts: atts[prev.ID], summary: emails[prev.ID]}, nil
 }
 
+// history says that the customer's message is only kept: it opens nothing and the AI agent does not answer it.
+func (in *messageInput) history() bool { return in.reopen != nil && !*in.reopen }
+
+// reopens says whether a customer's message that a key posts opens the conversation. Unless the request says so, only
+// where the AI agent answers by itself: servers that post old messages rely on the status staying as it is.
+func (s *Server) reopens(ctx context.Context, q *store.Queries, in *messageInput, c store.Conversation) (bool, error) {
+	if in.reopen != nil {
+		return *in.reopen, nil
+	}
+	if s.ai.Off || c.ChannelID == nil {
+		return false, nil
+	}
+	ch, err := q.GetAiChannel(ctx, store.GetAiChannelParams{WorkspaceID: c.WorkspaceID, ChannelID: *c.ChannelID})
+	if err != nil {
+		return false, unlessNotFound(err)
+	}
+	automatic := string(oas.AiModeAutomatic)
+	return ch.Mode == automatic || ch.ClosedMode != nil && *ch.ClosedMode == automatic, nil
+}
+
 func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequestObject) (oas.CreateMessageResponseObject, error) {
 	p := principalFrom(ctx)
 	conv, err := visibleConversation(ctx, s.st.Queries, p, req.ConversationId, false)
@@ -757,7 +776,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		in.from = (*string)(b.FromAddress)
 		in.sendAt, in.undrafted = b.SendAt, b.Draft != nil && !*b.Draft
 		in.designID, in.locale = b.DesignId, (*string)(b.DesignLocale)
-		in.history = b.Reopen != nil && !*b.Reopen
+		in.reopen = b.Reopen
 	case req.MultipartBody != nil:
 		limits, err := s.channelLimits(ctx, s.st.Queries, p.workspaceID, conv.ChannelID)
 		if err != nil {
@@ -916,6 +935,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			ID: newID(), WorkspaceID: p.workspaceID, ConversationID: c.ID, Kind: in.kind, Body: in.body,
 			Html: in.html, ClientID: in.clientID, CreatedAt: now, Draft: in.draft, Via: p.viaClient(), Mentions: in.mentions,
 			EmailDesignID: in.designID, EmailDesignLocale: in.locale, Format: &in.format, DraftTo: keptTo,
+			History: in.history(),
 		}
 		if len(in.articles) > 0 {
 			_, cards, err = s.helpCards(ctx, q, c, in.articles)
@@ -998,9 +1018,15 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 				return err
 			}
 		}
-		if in.direction == string(oas.In) && !in.history && c.Status != string(oas.ConversationStatusOpen) {
-			if c, _, err = s.openConversation(ctx, q, events, c, nil, now.Add(time.Microsecond)); err != nil {
+		if in.direction == string(oas.In) && c.Status != string(oas.ConversationStatusOpen) {
+			opens, err := s.reopens(ctx, q, in, c)
+			if err != nil {
 				return err
+			}
+			if opens {
+				if c, _, err = s.openConversation(ctx, q, events, c, nil, now.Add(time.Microsecond)); err != nil {
+					return err
+				}
 			}
 		}
 		if outgoing {
@@ -1029,7 +1055,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			if err := tellOfHeldWith(ctx, q, events, c, msg.ID); err != nil {
 				return err
 			}
-			if !in.history {
+			if !in.history() {
 				if c, err = s.claimAI(ctx, q, events, c, msg, aiArrival{}); err != nil {
 					return err
 				}

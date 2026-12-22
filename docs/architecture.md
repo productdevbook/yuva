@@ -1037,9 +1037,10 @@ budget or a consent now asked for (those leave the text to the team as a draft);
 SLA reply clocks and triggers no rule; a visitor who left gets it by continuity mail. Only public articles are named, as
 cards. A text whose check failed, or in a language the release test does not cover, becomes a draft and the
 conversation is handed over; every run ends with a text or with the team told.
-A customer's message posted by a key (`direction: in`) reopens a closed, pending or snoozed conversation as one by chat or
-mail does, with the same events, rules, assignment and SLA targets. `reopen: false` keeps it as history: the status
-stays and the agent does not answer; a server that copies old messages into Yuva sends it. A conversation created
+A customer's message posted by a key (`direction: in`) leaves the status of a closed, pending or snoozed conversation, except
+in a channel with the mode `automatic`: there it reopens as one by chat or mail does, with the same events, rules,
+assignment and SLA targets. `reopen: true` or `false` in the request decides over that. `false` marks the message as history
+(`messages.history`): the agent never takes it for the question; a server that copies old messages into Yuva sends it. A conversation created
 without a message where the agent answers by itself is assigned when the customer writes and the agent does not take it.
 A conversation the agent handles (`conversations.ai_state = 'handling'`) leaves it only through `leaveHandling`, in the
 transaction of whatever ends it. When a customer waits, that sends the notification held back until then, to

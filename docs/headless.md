@@ -264,6 +264,19 @@ enabled message of the session's channel is dropped and the conversation starts 
 Outside a browser, use an `app` channel's key; `chat` channels accept only their allowed origins.
 React hooks are in `useyuva/react`; every option is in the [SDK README](../sdk/js/README.md).
 
+## Posting a customer's message
+
+A key posts what a customer wrote with `direction: "in"` on `POST /v1/conversations/{id}/messages`. `reopen`
+decides what happens to a conversation that is closed, pending or snoozed:
+
+| `reopen` | Effect |
+| --- | --- |
+| `true` | The conversation reopens, as with a message by chat or e-mail: rules, assignment and SLA targets follow. |
+| `false` | The message is kept as history. The status stays, and the AI agent never answers it. |
+| not sent | The status stays. Only in a channel where the AI agent answers by itself (mode `automatic`) does it reopen. |
+
+Send `false` when you copy old messages into Yuva.
+
 ## A bot that answers with drafts
 
 1. Add a [webhook](webhooks.md) for `message.created` that points at your bot.

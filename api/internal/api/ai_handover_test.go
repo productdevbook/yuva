@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 	"uuid"
@@ -507,6 +508,7 @@ func TestAIHandoverTellsWhateverIsRedacted(t *testing.T) {
 		nt.write(h, conv, "Second question")
 		nt.aiHandles(conv)
 		h.emailChecks(nt.ws)
+		h.clock.Advance(time.Second)
 		h.handOver(nt.ws, conv, "unsure", "en")
 		for _, text := range tc.redact {
 			nt.owner.expect(http.StatusOK, "POST", "/v1/messages/"+messageID(nt.owner, conv, text)+"/redact", nil)
@@ -527,6 +529,81 @@ func TestAIHandoverTellsWhateverIsRedacted(t *testing.T) {
 		if mails := h.mail.to(email)[before:]; len(mails) != 1 || !strings.Contains(mails[0].Text, "> "+tc.tells) || strings.Contains(mails[0].Text, "Second") {
 			t.Errorf("%s redacted: mails %+v", tc.name, mails)
 		}
+	}
+}
+
+func TestPlaceholderPushKeepsItsChecks(t *testing.T) {
+	t.Parallel()
+	h, f := pushHarness(t)
+	nt := newNotifyTeam(t, h)
+	agent := f.subscribe(nt.agent)
+	for name, tc := range map[string]struct {
+		act    func(conv string)
+		events []string
+	}{
+		"shown": {func(string) {}, []string{"new_live_conversation"}},
+		"trash": {func(conv string) {
+			h.exec("UPDATE conversations SET trashed_at = $2 WHERE id = $1", conv, h.clock.Now())
+		}, nil},
+		"no access": {func(string) {
+			nt.owner.expect(http.StatusNoContent, "DELETE", "/v1/inboxes/"+nt.live+"/members/"+nt.agentID, nil)
+		}, nil},
+	} {
+		nt.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+nt.live+"/members/"+nt.agentID, nil)
+		conv := nt.open(h, nt.live, "First question")
+		nt.aiHandles(conv)
+		h.handOver(nt.ws, conv, "unsure", "en")
+		nt.owner.expect(http.StatusOK, "POST", "/v1/messages/"+messageID(nt.owner, conv, "First question")+"/redact", nil)
+		for _, j := range h.jobs("notify", nt.ws) {
+			var a api.NotifyArgs
+			if err := json.Unmarshal(j.args, &a); err != nil {
+				t.Fatal(err)
+			}
+			if err := h.srv.Notify(context.Background(), a); err != nil {
+				t.Fatal(err)
+			}
+			h.dropJob(j.id)
+		}
+		tc.act(conv)
+		h.runPushes(nt.ws)
+		t.Log(name)
+		expectPushes(t, f.take(), agent, tc.events...)
+		h.dropJobs(nt.ws, "notify")
+	}
+}
+
+func TestOneMailForAHandover(t *testing.T) {
+	t.Parallel()
+	h, _ := pushHarness(t)
+	nt := newNotifyTeam(t, h)
+	email := nt.agent.expect(http.StatusOK, "GET", "/v1/me", nil).body["person"].(map[string]any)["email"].(string)
+	nt.agent.expect(http.StatusOK, "PATCH", "/v1/me/notifications", map[string]any{"events": map[string]any{
+		"new_live_conversation": map[string]any{"push": false, "email": true}, "message_in_unassigned_conversation": map[string]any{"push": false, "email": true},
+	}})
+	conv := nt.open(h, nt.live, "First question")
+	h.runNotifications(nt.ws)
+	nt.aiHandles(conv)
+	h.clock.Advance(time.Second)
+	h.handOver(nt.ws, conv, "unsure", "en")
+	h.runNotifications(nt.ws)
+	checks := h.emailChecks(nt.ws)
+	mine := slices.DeleteFunc(checks, func(a api.NotificationEmailArgs) bool { return a.MemberID.String() != nt.agentID })
+	if len(mine) != 1 {
+		t.Fatalf("%d mails to check, want one for both", len(mine))
+	}
+	h.clock.Advance(2 * time.Hour)
+	before := len(h.mail.to(email))
+	var both sync.WaitGroup
+	for range 2 {
+		both.Go(func() {
+			if _, err := h.srv.SendNotificationEmail(context.Background(), mine[0]); err != nil {
+				t.Error(err)
+			}
+		})
+	}
+	both.Wait()
+	if n := len(h.mail.to(email)) - before; n != 1 {
+		t.Errorf("%d mails, want 1", n)
 	}
 }
 

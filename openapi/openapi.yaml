@@ -8771,10 +8771,12 @@ paths:
         behalf of the conversation's contact and is allowed with an API key only. Messages and notes
         posted with an API key have a `bot` author unless they are `in`.
 
-        An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-        e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-        automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-        `reopen: false` with each: the status stays as it is.
+        `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+        it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+        event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+        keeps the message as history: the status stays and the AI agent never takes it for the question.
+        Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+        `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 
         Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
         workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -35740,8 +35742,9 @@ components:
         reopen:
           type: boolean
           description: |
-            `in` messages only (`400 validation_failed` otherwise); absent means `true`. `false` keeps the
-            message as history: the conversation's status stays and the AI agent does not answer it.
+            `in` messages only (`400 validation_failed` otherwise). `true` reopens the conversation; `false`
+            keeps the message as history: the status stays and the AI agent does not answer it. Absent, the
+            message reopens only in a channel where the AI agent answers by itself (AI mode `automatic`).
         saved_file_ids:
           type: array
           maxItems: 10
@@ -36119,7 +36122,7 @@ components:
           type: boolean
         reopen:
           type: boolean
-          description: "`false` keeps an `in` message as history; see `MessageCreate`."
+          description: "`true` reopens the conversation with an `in` message, `false` keeps it as history; see `MessageCreate`."
         signature:
           type: boolean
           description: "`false` sends an e-mailed reply without the author's signature; see `MessageCreate`."

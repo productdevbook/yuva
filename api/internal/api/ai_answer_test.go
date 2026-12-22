@@ -1236,6 +1236,98 @@ func TestAPIMessageReopens(t *testing.T) {
 	}
 }
 
+func TestAPIMessageKeepsTheStatus(t *testing.T) {
+	t.Parallel()
+	h, ct, _ := newAITeam(t, newStepAI())
+	channel := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{"kind": "api", "name": "Server"}).str("id")
+	key := ct.apiKey(h)
+	write := func(conv string, reopen any) {
+		body := map[string]any{"kind": "message", "direction": "in", "body": "Refund?"}
+		if reopen != nil {
+			body["reopen"] = reopen
+		}
+		post(key, conv, body)
+	}
+	for _, mode := range []string{"", "off", "drafts"} {
+		if mode != "" {
+			ct.aiMode(channel, mode)
+		}
+		for name, set := range map[string]map[string]any{
+			"closed": {"status": "closed"}, "pending": {"status": "pending"}, "snoozed": {"status": "snoozed", "snooze_until": h.clock.Now().Add(24 * time.Hour)},
+		} {
+			conv := ct.apiConversation(key, channel)
+			ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, set)
+			changes := len(timeline(ct.owner, conv, "status_changed"))
+			for _, tc := range []struct {
+				reopen any
+				status string
+			}{{nil, name}, {false, name}, {true, "open"}} {
+				write(conv, tc.reopen)
+				if got := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil).str("status"); got != tc.status {
+					t.Errorf("mode %q, reopen %v in a %s conversation: %s", mode, tc.reopen, name, got)
+				}
+			}
+			if n := len(timeline(ct.owner, conv, "status_changed")); n != changes+1 {
+				t.Errorf("mode %q: %d changes of a %s conversation, want 1", mode, n-changes, name)
+			}
+		}
+	}
+	conv := ct.apiConversation(key, channel)
+	if r := key.do("POST", "/v1/conversations/"+conv+"/messages", map[string]any{"kind": "note", "body": "x", "reopen": true}); r.status != http.StatusBadRequest {
+		t.Errorf("a note with reopen: %d %s", r.status, r.raw)
+	}
+}
+
+func TestAIDoesNotAnswerHistory(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h, ct, _ := newAnsweringTeam(t, fake)
+	channel := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{"kind": "api", "name": "Server"}).str("id")
+	key := ct.apiKey(h)
+	write := func(conv, text string, history bool) {
+		body := map[string]any{"kind": "message", "direction": "in", "body": text}
+		if history {
+			body["reopen"] = false
+		}
+		post(key, conv, body)
+		h.clock.Advance(time.Second)
+	}
+	fake.script(func(step string, _ ai.Request) (any, error) {
+		if step == "check" {
+			return checkPasses, nil
+		}
+		return answers("It takes five days.", "1"), nil
+	})
+	for _, mode := range []string{"automatic", "drafts"} {
+		ct.aiMode(channel, mode)
+		conv := ct.apiConversation(key, channel)
+		write(conv, "When is my refund coming?", false)
+		write(conv, "Do you sell helmets?", true)
+		h.clock.Advance(4 * time.Second)
+		before := len(fake.requests())
+		h.runAIDrafts(ct.ws)
+		if n := len(fake.requests()); n == before {
+			t.Errorf("%s: the question was not answered", mode)
+		}
+		if said := prompts(fake); !strings.Contains(said, "When is my refund coming?") || strings.Contains(said, "helmets") {
+			t.Errorf("%s: the model was asked %s", mode, said)
+		}
+		if n := len(aiSaid(ct.owner, conv)) + len(aiDrafts(ct.owner, conv)); n != 1 {
+			t.Errorf("%s: %d texts", mode, n)
+		}
+	}
+
+	ct.aiMode(channel, "automatic")
+	conv := ct.apiConversation(key, channel)
+	write(conv, "When is my refund coming?", false)
+	write(conv, "Do you sell helmets?", true)
+	h.dropJobs(ct.ws, "notify", "ai_answer")
+	h.handOver(ct.ws, conv, "unsure", "en")
+	if held := h.heldNotice(ct.ws); held == nil || held.MessageID.String() != messageID(ct.owner, conv, "When is my refund coming?") {
+		t.Errorf("the handover tells of %v", held)
+	}
+}
+
 func TestAIComesBeforeAssignment(t *testing.T) {
 	t.Parallel()
 	h, ct, _ := newAnsweringTeam(t, newStepAI())

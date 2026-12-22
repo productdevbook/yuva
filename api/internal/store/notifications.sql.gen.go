@@ -677,10 +677,11 @@ func (q *Queries) PushSucceeded(ctx context.Context, arg PushSucceededParams) er
 	return err
 }
 
-const recordNotificationEmail = `-- name: RecordNotificationEmail :exec
+const recordNotificationEmail = `-- name: RecordNotificationEmail :execrows
 INSERT INTO notification_emails (workspace_id, member_id, conversation_id, sent_at, through, failed_through)
 VALUES ($1, $2, $3, $4, $5, $6)
 ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = excluded.sent_at, through = excluded.through, failed_through = excluded.failed_through
+WHERE notification_emails.sent_at = $7
 `
 
 type RecordNotificationEmailParams struct {
@@ -690,18 +691,24 @@ type RecordNotificationEmailParams struct {
 	Now            time.Time
 	Through        time.Time
 	FailedThrough  time.Time
+	Seen           time.Time
 }
 
-func (q *Queries) RecordNotificationEmail(ctx context.Context, arg RecordNotificationEmailParams) error {
-	_, err := q.db.Exec(ctx, recordNotificationEmail,
+// No row when another check has sent one since the caller read sent_at as @seen.
+func (q *Queries) RecordNotificationEmail(ctx context.Context, arg RecordNotificationEmailParams) (int64, error) {
+	result, err := q.db.Exec(ctx, recordNotificationEmail,
 		arg.WorkspaceID,
 		arg.MemberID,
 		arg.ConversationID,
 		arg.Now,
 		arg.Through,
 		arg.FailedThrough,
+		arg.Seen,
 	)
-	return err
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const setConnectionViewing = `-- name: SetConnectionViewing :exec
