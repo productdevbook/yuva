@@ -13354,6 +13354,11 @@ msgstr "کوئی شرط نہیں: ٹرگر جس گفتگو پر لاگو ہو ا
 msgid "No confirmation"
 msgstr "تصدیق نہیں"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} نمبر کی کوئی گفتگو نہیں"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "اس مدت میں کوئی گفتگو ہدف سے آگے نہیں گئی۔"
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT پلگ ان کھولیں"
 msgid "Open Claude connectors"
 msgstr "Claude کنیکٹرز کھولیں"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "تلاش کیا، کوئی مضمون نہیں"
 msgid "searches"
 msgstr "تلاشیں"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "تلاش ہو رہی ہے…"

@@ -13354,6 +13354,11 @@ msgstr "ಷರತ್ತುಗಳಿಲ್ಲ: ಟ್ರಿಗರ್ ಹೊಂದ
 msgid "No confirmation"
 msgstr "ದೃಢೀಕರಣವಿಲ್ಲ"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} ಸಂಖ್ಯೆಯ ಸಂಭಾಷಣೆ ಇಲ್ಲ"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ಯಾವ ಸಂಭಾಷಣೆಯೂ ಗುರಿಯನ್ನು ಮೀರಲಿಲ್ಲ."
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT plugins ತೆರೆಯಿರಿ"
 msgid "Open Claude connectors"
 msgstr "Claude connectors ತೆರೆಯಿರಿ"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "ಹುಡುಕಲಾಗಿದೆ, ಲೇಖನವಿಲ್ಲ"
 msgid "searches"
 msgstr "ಹುಡುಕಾಟಗಳು"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "ಹುಡುಕಲಾಗುತ್ತಿದೆ…"

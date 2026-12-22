@@ -13354,6 +13354,11 @@ msgstr "କୌଣସି ସର୍ତ୍ତ ନାହିଁ: ଟ୍ରିଗର�
 msgid "No confirmation"
 msgstr "ନିଶ୍ଚିତକରଣ ନାହିଁ"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} ନମ୍ବରର କୌଣସି କଥାବାର୍ତ୍ତା ନାହିଁ"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "ଏହି ଅବଧିରେ କୌଣସି ବାର୍ତ୍ତାଳାପ ଲକ୍ଷ୍ୟ ପାର୍ କରିନାହିଁ।"
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT ପ୍ଲଗଇନ୍ ଖୋଲନ୍ତୁ"
 msgid "Open Claude connectors"
 msgstr "Claude କନେକ୍ଟର୍ ଖୋଲନ୍ତୁ"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "ଖୋଜାଗଲା, ଲେଖା ନାହିଁ"
 msgid "searches"
 msgstr "ସନ୍ଧାନ"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "ଖୋଜୁଛି…"

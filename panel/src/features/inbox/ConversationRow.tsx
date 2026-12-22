@@ -12,7 +12,7 @@ import { useDraftText } from "@/features/conversation/drafts"
 import { firstName } from "@/features/conversation/firstName"
 import { useWatchers } from "@/features/conversation/header/useWatchers"
 import { useTrashFacts } from "@/features/conversation/trashFacts"
-import { Dot, MessageCount, Row, RowProduct, RowTime, type RowPick } from "@/features/inbox/Row"
+import { Dot, MessageCount, Row, RowNumber, RowProduct, RowTime, type RowPick } from "@/features/inbox/Row"
 import type { ConversationListItem } from "@/lib/api"
 import { useFeedbackCategories } from "@/lib/categories"
 import { useDensity } from "@/lib/density"
@@ -179,6 +179,8 @@ export function ConversationRow({
       }
       sub={
         <>
+          <RowNumber n={c.number} />
+          <Dot />
           <span className="shrink-0 truncate">{name}</span>
           <RowProduct inboxId={c.inbox_id} />
           {channel && (
@@ -222,6 +224,7 @@ export function ConversationRow({
       phoneSub={
         <>
           {c.sla && !c.trashed_at && <SlaBadge sla={c.sla} />}
+          <RowNumber n={c.number} />
           <span className="min-w-0 flex-1 truncate">{snippet}</span>
           <Assignee c={c} />
         </>

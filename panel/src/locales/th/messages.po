@@ -13354,6 +13354,11 @@ msgstr "ไม่มีเงื่อนไข: กฎทำงานกับ�
 msgid "No confirmation"
 msgstr "ไม่มีการยืนยัน"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "ไม่มีการสนทนา #{number}"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "ไม่มีการสนทนาที่เกินเป้าหมายในช่วงนี้"
@@ -15136,6 +15141,7 @@ msgstr "เปิด ChatGPT plugins"
 msgid "Open Claude connectors"
 msgstr "เปิด Claude connectors"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "ค้นหาแล้ว ไม่มีบทความ"
 msgid "searches"
 msgstr "การค้นหา"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "กำลังค้นหา…"

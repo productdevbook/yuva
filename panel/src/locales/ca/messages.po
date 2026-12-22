@@ -13354,6 +13354,11 @@ msgstr "Sense condicions: la regla s'executa per a cada conversa que el disparad
 msgid "No confirmation"
 msgstr "Sense confirmació"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "No hi ha cap conversa #{number}"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "Cap conversa no ha superat un objectiu en aquest període."
@@ -15136,6 +15141,7 @@ msgstr "Obre els plugins de ChatGPT"
 msgid "Open Claude connectors"
 msgstr "Obre els connectors de Claude"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "Cercat, sense article"
 msgid "searches"
 msgstr "cerques"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Cercant…"

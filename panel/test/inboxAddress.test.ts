@@ -21,11 +21,17 @@ const { EmptyList } = await import("@/features/inbox/EmptyList")
 const { fromViewFilters, toViewFilters } = await import("@/features/inbox/views/filters")
 const { keys } = await import("@/lib/keys")
 
-async function open(route: string, viewFilters: Record<string, string> = {}) {
+async function open(
+  route: string,
+  viewFilters: Record<string, string> = {},
+  found: Record<string, { id: string; number: number }[]> = {}
+) {
   const membership = { member_id: "mb_1", role: "owner", workspace: { id: ws, name: "Test" } }
   const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
   qc.setQueryData(["ws", ws, "inboxes"], [])
   qc.setQueryData(keys.view(ws, viewId), { id: viewId, name: "Pressing", filters: viewFilters })
+  for (const [q, items] of Object.entries(found))
+    qc.setQueryData(keys.conversations(ws, { q }), { pages: [{ items }], pageParams: [undefined] })
   const seen: InboxAddress[] = []
   const Page = () => {
     const address = useInboxAddress()
@@ -78,4 +84,21 @@ test("a saved view keeps the priorities and the order, and the address overrides
   assert.deepEqual(saved.address.filters, address.filters)
   const changed = await open(`/inbox?view=${viewId}&priority=low&order=recent`, stored)
   assert.deepEqual(changed.address.filters, { priority: ["low"], sort: "last_activity" })
+})
+
+test("a searched number that nobody has says so", async () => {
+  const { html } = await open("/inbox?q=%231234", {}, { "#1234": [] })
+  assert.match(html.replace(/<!-- -->/g, ""), /No conversation #1234/)
+})
+
+test("a searched number outside the list's filters is offered to open, also after a merge", async () => {
+  const { html } = await open("/inbox?view=todo&q=%231234", {}, { "#1234": [{ id: "cv_9", number: 1300 }] })
+  assert.doesNotMatch(html, /No conversation/)
+  assert.match(html, /href="\/inbox\/cv_9\?[^"]*q=%231234/)
+})
+
+test("only # and digits are a number", async () => {
+  const { searchedNumber } = await import("@/features/inbox/number")
+  assert.equal(searchedNumber(" #1234 "), "1234")
+  for (const q of ["1234", "#", "#12a", "order #1234"]) assert.equal(searchedNumber(q), undefined)
 })

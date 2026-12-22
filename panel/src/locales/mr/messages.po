@@ -13354,6 +13354,11 @@ msgstr "अट नाही: ट्रिगर ज्या संभाषण�
 msgid "No confirmation"
 msgstr "पुष्टी नाही"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} क्रमांकाचे संभाषण नाही"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "या कालावधीत कोणतेही संभाषण लक्ष्यापेक्षा पुढे गेले नाही."
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT प्लगइन उघडा"
 msgid "Open Claude connectors"
 msgstr "Claude कनेक्टर उघडा"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "शोधले, लेख नाही"
 msgid "searches"
 msgstr "शोध"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "शोधत आहे…"

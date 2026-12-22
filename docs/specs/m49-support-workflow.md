@@ -334,8 +334,11 @@ dialog has loading, empty and error states and works at 390 px, by keyboard, in 
 - [Exists] List: Priority in the filter menu (multi-select) and in sort; both in the address and saved views.
   Empty result shows the existing filtered-empty state. As built: the address carries `priority=urgent,high` and
   `order=priority`; the active filters show one chip for all the chosen priorities.
-- List: rows and header show `#1234`; the command
-  menu and search open `#1234`, with "No conversation #1234" when none.
+- [Exists] List: rows and header show `#1234`; the command
+  menu and search open `#1234`, with "No conversation #1234" when none. As built: the print view shows it too, and
+  so do the command menu's results. Enter in the inbox search opens the conversation even when the list's view or
+  filters leave it out; without Enter the empty list offers "Open conversation". A conversation in spam is found
+  only from the Spam view and one in the trash only from the Trash view, as the API lists them.
 - [Exists] Bulk bar: Priority and Team (with "No team"); failures use the existing list with "This team has
   no access to the inbox". As built: Team is a menu of the bar, no longer under More, and lists every team of the
   workspace, not only those with access to all the chosen inboxes. When part of a selection fails, the refused

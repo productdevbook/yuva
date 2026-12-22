@@ -13354,6 +13354,11 @@ msgstr "Geen voorwaarden: de regel draait voor elk gesprek waar de trigger bij p
 msgid "No confirmation"
 msgstr "Geen bevestiging"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "Geen gesprek #{number}"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "In deze periode ging geen gesprek over een doel."
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT-plugins openen"
 msgid "Open Claude connectors"
 msgstr "Claude-connectors openen"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "Gezocht, geen artikel"
 msgid "searches"
 msgstr "zoekopdrachten"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Zoeken…"

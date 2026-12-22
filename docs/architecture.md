@@ -457,6 +457,8 @@ not the product alias of #210.
   `search_conversations` find the conversation or, through `conversation_redirects.from_number`, the one it was
   merged into. An unknown number, one the caller cannot see and one of another workspace are the same empty
   list; the other filters still apply. Conversations merged before the migration have no number.
+- The panel (#282) shows `#1234` on list rows, in the conversation's header and in print. Enter on `#1234` in the
+  inbox search or the command menu opens the conversation, whatever view and filters the list has.
 
 **Priority in lists (M49, #263).** `priority` (repeated or comma separated) filters `GET /v1/conversations` and
 every number of `GET /v1/conversations/counts` but `trash`, which stays the number emptying the trash confirms.

@@ -13354,6 +13354,11 @@ msgstr "لا شروط: تعمل القاعدة على كل محادثة يناس
 msgid "No confirmation"
 msgstr "بلا تأكيد"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "لا توجد محادثة #{number}"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "لم تتجاوز أي محادثة هدفًا في هذه الفترة."
@@ -15136,6 +15141,7 @@ msgstr "فتح إضافات ChatGPT"
 msgid "Open Claude connectors"
 msgstr "فتح موصّلات Claude"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "بُحث عنه، بلا مقال"
 msgid "searches"
 msgstr "عمليات البحث"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "جارٍ البحث…"

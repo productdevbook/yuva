@@ -13354,6 +13354,11 @@ msgstr "조건 없음: 트리거에 해당하는 모든 대화에서 규칙이 �
 msgid "No confirmation"
 msgstr "확인 없음"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} 대화가 없습니다"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "이 기간에 목표를 넘긴 대화가 없습니다."
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT 플러그인 열기"
 msgid "Open Claude connectors"
 msgstr "Claude 커넥터 열기"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "검색했지만 문서 없음"
 msgid "searches"
 msgstr "검색"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "검색 중…"

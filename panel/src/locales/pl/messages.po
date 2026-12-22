@@ -13354,6 +13354,11 @@ msgstr "Brak warunków: reguła uruchamia się dla każdej rozmowy, do której p
 msgid "No confirmation"
 msgstr "Bez potwierdzenia"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "Brak rozmowy #{number}"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "W tym okresie żadna rozmowa nie przekroczyła celu."
@@ -15136,6 +15141,7 @@ msgstr "Otwórz wtyczki ChatGPT"
 msgid "Open Claude connectors"
 msgstr "Otwórz konektory Claude"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "Szukano, brak artykułu"
 msgid "searches"
 msgstr "wyszukiwania"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Szukanie…"

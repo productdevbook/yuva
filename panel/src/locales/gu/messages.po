@@ -13354,6 +13354,11 @@ msgstr "કોઈ શરત નથી: ટ્રિગર જે વાતચી
 msgid "No confirmation"
 msgstr "પુષ્ટિ નથી"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} નંબરની કોઈ વાતચીત નથી"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "આ સમયગાળામાં કોઈ વાતચીત લક્ષ્યથી આગળ ગઈ નથી."
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT પ્લગઇન ખોલો"
 msgid "Open Claude connectors"
 msgstr "Claude કનેક્ટર ખોલો"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "શોધ્યું, લેખ નથી"
 msgid "searches"
 msgstr "શોધ"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "શોધી રહ્યા છીએ…"

@@ -13354,6 +13354,11 @@ msgstr "Aucune condition : la règle s'exécute pour chaque conversation couvert
 msgid "No confirmation"
 msgstr "Aucune confirmation"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "Aucune conversation #{number}"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "Aucune conversation n’a dépassé un objectif sur cette période."
@@ -15136,6 +15141,7 @@ msgstr "Ouvrir les plugins ChatGPT"
 msgid "Open Claude connectors"
 msgstr "Ouvrir les connecteurs Claude"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "Recherché, sans article"
 msgid "searches"
 msgstr "recherches"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Recherche en cours…"

@@ -13354,6 +13354,11 @@ msgstr "Koşul yok: kural, tetikleyicinin uyduğu her konuşmada çalışır."
 msgid "No confirmation"
 msgstr "Onay istenmiyor"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} numaralı konuşma yok"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "Bu dönemde hiçbir konuşma hedefi aşmadı."
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT eklentilerini aç"
 msgid "Open Claude connectors"
 msgstr "Claude bağlayıcılarını aç"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "Arandı, makale yok"
 msgid "searches"
 msgstr "arama"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Aranıyor…"

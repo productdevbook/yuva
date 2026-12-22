@@ -13354,6 +13354,11 @@ msgstr "Žádné podmínky: pravidlo se spustí pro každou konverzaci, na ktero
 msgid "No confirmation"
 msgstr "Bez potvrzení"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "Konverzace #{number} neexistuje"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "V tomto období žádná konverzace nepřekročila cíl."
@@ -15136,6 +15141,7 @@ msgstr "Otevřít pluginy ChatGPT"
 msgid "Open Claude connectors"
 msgstr "Otevřít konektory Claude"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "Hledáno, bez článku"
 msgid "searches"
 msgstr "hledání"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Hledání…"

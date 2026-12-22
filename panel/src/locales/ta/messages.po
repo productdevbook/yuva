@@ -13354,6 +13354,11 @@ msgstr "நிபந்தனைகள் இல்லை: தூண்டி �
 msgid "No confirmation"
 msgstr "உறுதிப்படுத்தல் இல்லை"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} என்ற எண்ணில் உரையாடல் இல்லை"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "இந்தக் காலத்தில் எந்த உரையாடலும் இலக்கைத் தாண்டவில்லை."
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT செருகுநிரல்களைத் திற"
 msgid "Open Claude connectors"
 msgstr "Claude இணைப்பிகளைத் திற"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "தேடப்பட்டது, கட்டுரை இல்லை
 msgid "searches"
 msgstr "தேடல்கள்"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "தேடுகிறது…"

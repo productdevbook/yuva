@@ -13348,6 +13348,11 @@ msgstr "No conditions: the rule runs for every conversation the trigger fits."
 msgid "No confirmation"
 msgstr "No confirmation"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "No conversation #{number}"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "No conversation went over a target in this period."
@@ -15130,6 +15135,7 @@ msgstr "Open ChatGPT plugins"
 msgid "Open Claude connectors"
 msgstr "Open Claude connectors"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18743,6 +18749,7 @@ msgstr "Searched, no article"
 msgid "searches"
 msgstr "searches"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Searching…"

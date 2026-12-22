@@ -13354,6 +13354,11 @@ msgstr "条件なし: トリガーに合うすべての会話でルールが実�
 msgid "No confirmation"
 msgstr "確認なし"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} の会話はありません"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "この期間に目標を超えた会話はありません。"
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT プラグインを開く"
 msgid "Open Claude connectors"
 msgstr "Claude コネクタを開く"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "検索したが記事なし"
 msgid "searches"
 msgstr "検索"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "検索中…"

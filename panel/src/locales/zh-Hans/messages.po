@@ -13354,6 +13354,11 @@ msgstr "没有条件:规则会对触发器适用的每个对话运行。"
 msgid "No confirmation"
 msgstr "无需确认"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "没有对话 #{number}"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "此时段内没有对话超出目标。"
@@ -15136,6 +15141,7 @@ msgstr "打开 ChatGPT 插件"
 msgid "Open Claude connectors"
 msgstr "打开 Claude 连接器"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "被搜索，没有文章"
 msgid "searches"
 msgstr "搜索次数"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "搜索中…"

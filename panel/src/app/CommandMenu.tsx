@@ -11,11 +11,13 @@ import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandItem, Comman
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { useContactSearch } from "@/features/contact/queries"
 import { useInboxLink } from "@/features/inbox/address"
+import { searchedNumber, useNumberLookup } from "@/features/inbox/number"
 import { useConversations } from "@/features/inbox/queries"
 import { useSettingsAreas } from "@/features/settings/pages"
 import { useDebounced } from "@/hooks/use-debounced"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { api, isGone, unwrap, type ConversationListItem } from "@/lib/api"
+import { useErrorText } from "@/lib/errors"
 import { formatRelative } from "@/lib/format"
 import { foldText } from "@/lib/highlight"
 import { lazy } from "@/lib/lazy"
@@ -88,7 +90,8 @@ function useGroups(q: string, onKeys: () => void): Group[] {
   const product = useProduct().id
   const [actions] = useState(currentActions)
   const conversations = useConversations(q ? { q } : { status: ["open"] })
-  const people = useContactSearch(q, q.length >= 2)
+  const findsPeople = q.length >= 2 && !searchedNumber(q)
+  const people = useContactSearch(q, findsPeople)
   const inboxLink = useInboxLink()
   const recent = useRecent()
   const go = (to: string) => () => void navigate(to)
@@ -116,7 +119,7 @@ function useGroups(q: string, onKeys: () => void): Group[] {
       entries: (conversations.data?.pages[0]?.items ?? []).slice(0, 6).map((c) => ({
         id: `c:${c.id}`,
         label: c.subject || c.last_message?.text || c.contact.name || t`Unnamed contact`,
-        hint: c.contact.name || c.contact.email || t`Unnamed contact`,
+        hint: `#${c.number} · ${c.contact.name || c.contact.email || t`Unnamed contact`}`,
         found: true,
         conversation: c,
         run: go(`/inbox/${c.id}`),
@@ -125,7 +128,7 @@ function useGroups(q: string, onKeys: () => void): Group[] {
     {
       title: t`People`,
       scope: "people",
-      entries: (q.length >= 2 ? (people.data ?? []) : []).slice(0, 6).map((p) => ({
+      entries: (findsPeople ? (people.data ?? []) : []).slice(0, 6).map((p) => ({
         id: `p:${p.id}`,
         label: p.name || p.emails[0] || t`Unnamed contact`,
         hint: p.name ? p.emails[0] : undefined,
@@ -173,6 +176,14 @@ function useGroups(q: string, onKeys: () => void): Group[] {
       ],
     },
   ]
+}
+
+function NoNumber({ text, q }: { text: string; q: string }) {
+  const errorText = useErrorText()
+  const { number, lookup } = useNumberLookup(q)
+  if (text !== q || lookup.isFetching) return <Trans>Searching…</Trans>
+  if (lookup.error) return errorText(lookup.error)
+  return <Trans>No conversation #{number}</Trans>
 }
 
 export function CommandMenu({ onClose, onKeys }: { onClose: () => void; onKeys: () => void }) {
@@ -256,7 +267,11 @@ export function CommandMenu({ onClose, onKeys }: { onClose: () => void; onKeys: 
         <div className="grid md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <CommandList className="max-h-[min(60vh,32rem)] p-1">
             <CommandEmpty>
-              <Trans>Nothing found</Trans>
+              {searchedNumber(text) && (scope === "all" || scope === "conversations") ? (
+                <NoNumber text={text.trim()} q={q} />
+              ) : (
+                <Trans>Nothing found</Trans>
+              )}
             </CommandEmpty>
             {shown.map(({ title, entries }) => (
               <CommandGroup key={title} heading={title}>

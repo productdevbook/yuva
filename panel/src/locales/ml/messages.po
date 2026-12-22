@@ -13354,6 +13354,11 @@ msgstr "വ്യവസ്ഥകളില്ല: ട്രിഗർ യോജി
 msgid "No confirmation"
 msgstr "സ്ഥിരീകരണമില്ല"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} എന്ന നമ്പറിൽ സംഭാഷണമില്ല"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "ഈ കാലയളവിൽ ഒരു സംഭാഷണവും ലക്ഷ്യം കടന്നില്ല."
@@ -15136,6 +15141,7 @@ msgstr "ChatGPT plugins തുറക്കുക"
 msgid "Open Claude connectors"
 msgstr "Claude connectors തുറക്കുക"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "തിരഞ്ഞു, ലേഖനമില്ല"
 msgid "searches"
 msgstr "തിരയലുകൾ"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "തിരയുന്നു…"

@@ -13354,6 +13354,11 @@ msgstr "Ei ehtoja: sääntö suoritetaan jokaiselle keskustelulle, johon laukais
 msgid "No confirmation"
 msgstr "Ei vahvistusta"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "Keskustelua #{number} ei ole"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "Yksikään keskustelu ei ylittänyt tavoitetta tällä jaksolla."
@@ -15136,6 +15141,7 @@ msgstr "Avaa ChatGPT-lisäosat"
 msgid "Open Claude connectors"
 msgstr "Avaa Claude-liittimet"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "Haettu, ei artikkelia"
 msgid "searches"
 msgstr "haut"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Haetaan…"

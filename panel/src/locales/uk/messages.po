@@ -13354,6 +13354,11 @@ msgstr "Умов немає: правило виконується для кож
 msgid "No confirmation"
 msgstr "Без підтвердження"
 
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "Розмови #{number} немає"
+
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
 msgstr "За цей період жодна розмова не перевищила ціль."
@@ -15136,6 +15141,7 @@ msgstr "Відкрити плагіни ChatGPT"
 msgid "Open Claude connectors"
 msgstr "Відкрити конектори Claude"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -18749,6 +18755,7 @@ msgstr "Шукали, статті немає"
 msgid "searches"
 msgstr "пошуки"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Пошук…"
