@@ -542,10 +542,11 @@ msgstr "{0} obesvarade · {1} väntar"
 msgid "{0} waiting"
 msgstr "{0} väntar"
 
+#. placeholder {0}: b.title
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
-#. placeholder {0}: name(at)
 #: src/components/ChartBlock.tsx
+#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
 msgid "{0}, so far"
@@ -20908,10 +20909,12 @@ msgid "Show all products, not only {name}"
 msgstr "Visa alla produkter, inte bara {name}"
 
 #: src/components/ChartBlock.tsx
+#: src/components/FigureCard.tsx
 msgid "Show as a chart"
 msgstr "Visa som diagram"
 
 #: src/components/ChartBlock.tsx
+#: src/components/FigureCard.tsx
 msgid "Show as a table"
 msgstr "Visa som tabell"
 

@@ -542,10 +542,11 @@ msgstr "답변 없음 {0} · 대기 중 {1}"
 msgid "{0} waiting"
 msgstr "{0}개 대기 중"
 
+#. placeholder {0}: b.title
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
-#. placeholder {0}: name(at)
 #: src/components/ChartBlock.tsx
+#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
 msgid "{0}, so far"
@@ -20908,10 +20909,12 @@ msgid "Show all products, not only {name}"
 msgstr "{name}뿐 아니라 모든 제품 표시"
 
 #: src/components/ChartBlock.tsx
+#: src/components/FigureCard.tsx
 msgid "Show as a chart"
 msgstr "차트로 보기"
 
 #: src/components/ChartBlock.tsx
+#: src/components/FigureCard.tsx
 msgid "Show as a table"
 msgstr "표로 보기"
 

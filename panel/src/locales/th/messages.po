@@ -542,10 +542,11 @@ msgstr "ยังไม่ตอบ {0} · รอ {1}"
 msgid "{0} waiting"
 msgstr "{0} กำลังรอ"
 
+#. placeholder {0}: b.title
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
-#. placeholder {0}: name(at)
 #: src/components/ChartBlock.tsx
+#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
 msgid "{0}, so far"
@@ -20908,10 +20909,12 @@ msgid "Show all products, not only {name}"
 msgstr "แสดงทุกผลิตภัณฑ์ ไม่เฉพาะ {name}"
 
 #: src/components/ChartBlock.tsx
+#: src/components/FigureCard.tsx
 msgid "Show as a chart"
 msgstr "แสดงเป็นแผนภูมิ"
 
 #: src/components/ChartBlock.tsx
+#: src/components/FigureCard.tsx
 msgid "Show as a table"
 msgstr "แสดงเป็นตาราง"
 

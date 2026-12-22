@@ -542,10 +542,11 @@ msgstr "{0} മറുപടിയില്ല · {1} കാത്തിരിക
 msgid "{0} waiting"
 msgstr "{0} കാത്തിരിക്കുന്നു"
 
+#. placeholder {0}: b.title
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
-#. placeholder {0}: name(at)
 #: src/components/ChartBlock.tsx
+#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
 msgid "{0}, so far"
@@ -20908,10 +20909,12 @@ msgid "Show all products, not only {name}"
 msgstr "{name} മാത്രമല്ല, എല്ലാ ഉൽപ്പന്നങ്ങളും കാണിക്കുക"
 
 #: src/components/ChartBlock.tsx
+#: src/components/FigureCard.tsx
 msgid "Show as a chart"
 msgstr "ചാർട്ടായി കാണിക്കുക"
 
 #: src/components/ChartBlock.tsx
+#: src/components/FigureCard.tsx
 msgid "Show as a table"
 msgstr "പട്ടികയായി കാണിക്കുക"
 

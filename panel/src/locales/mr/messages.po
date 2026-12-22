@@ -542,10 +542,11 @@ msgstr "{0} अनुत्तरित · {1} प्रतीक्षेत"
 msgid "{0} waiting"
 msgstr "{0} प्रतीक्षेत"
 
+#. placeholder {0}: b.title
 #. placeholder {0}: chart.name(r.at)
 #. placeholder {0}: dayName(day)
-#. placeholder {0}: name(at)
 #: src/components/ChartBlock.tsx
+#: src/components/FigureBars.tsx
 #: src/components/SeriesChart.tsx
 #: src/features/overview/ActivityChart.tsx
 msgid "{0}, so far"
@@ -20908,10 +20909,12 @@ msgid "Show all products, not only {name}"
 msgstr "फक्त {name} नव्हे, सर्व प्रॉडक्ट दाखवा"
 
 #: src/components/ChartBlock.tsx
+#: src/components/FigureCard.tsx
 msgid "Show as a chart"
 msgstr "चार्ट म्हणून दाखवा"
 
 #: src/components/ChartBlock.tsx
+#: src/components/FigureCard.tsx
 msgid "Show as a table"
 msgstr "तक्ता म्हणून दाखवा"
 
