@@ -37,6 +37,12 @@ export function sentBody({ body, format, files, draft, suggestion }: SendRequest
   return format === "markdown" ? body : withoutPictures(body, files.length + kept)
 }
 
+export function draftToSend({ files, savedFiles, articles, macro, sendAt, suggestion, signature, draft }: SendRequest) {
+  if (files.length > 0 || savedFiles?.length || articles?.length || (macro && sendAt)) return undefined
+  if (suggestion && signature !== false) return suggestion.id
+  return draft?.fresh ? draft.id : undefined
+}
+
 type SendFailure = { error: unknown; designed: boolean }
 
 const failures = new Map<string, SendFailure>()
@@ -83,7 +89,7 @@ export function restoreDraftOf(id: string, req: SendRequest) {
   if (req.draft)
     adoptDraft(id, {
       id: req.draft.id,
-      body: sentBody(req).trim(),
+      body: req.draft.fresh ? sentBody(req).trim() : "",
       markdown: req.format === "markdown",
       unsigned: req.signature === false,
       design: pickKey(req.design),
@@ -106,6 +112,7 @@ export type PendingReply = {
   close: boolean
   clientId: string
   messageId?: string
+  draftId?: string
   sendAt?: Date
 }
 

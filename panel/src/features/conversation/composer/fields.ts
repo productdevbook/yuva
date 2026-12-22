@@ -76,7 +76,13 @@ export type SetFields = (patch: Patch) => void
 export function useKeptFields(
   id: string,
   fields: Fields,
-  { paused, reloads, gone, savedId }: { paused: boolean; reloads: boolean; gone: Taken[]; savedId?: string }
+  {
+    paused,
+    reloads,
+    gone,
+    savedId,
+    stored,
+  }: { paused: boolean; reloads: boolean; gone: Taken[]; savedId?: string; stored: boolean }
 ) {
   useEffect(() => {
     if (paused) return
@@ -107,10 +113,11 @@ export function useKeptFields(
             design,
             from: from ?? undefined,
             savedId,
+            stored,
           }
         : undefined
     )
-  }, [id, fields, paused, reloads, gone, savedId])
+  }, [id, fields, paused, reloads, gone, savedId, stored])
   const empty = !fields.body.trim()
   useEffect(() => {
     if (empty) clearSendFailure(id)

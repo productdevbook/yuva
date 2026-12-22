@@ -20,6 +20,7 @@ type ReplyDraft = {
   from?: string
   taken?: Taken[]
   savedId?: string
+  stored?: boolean
 }
 
 type KeptDraft = Omit<ReplyDraft, "files" | "savedFiles" | "articles" | "macro">

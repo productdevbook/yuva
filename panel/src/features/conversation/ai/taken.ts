@@ -12,6 +12,12 @@ export const takenAt = (id: string, text: string, start: number): Taken => ({
   ranges: text ? [[start, start + text.length]] : [],
 })
 
+export function foundDraft(body: string, { id, body: written }: { id: string; body: string }): Taken[] {
+  const text = written.replaceAll("\r\n", "\n").trim()
+  const start = text ? body.lastIndexOf(text) : -1
+  return start < 0 ? [] : [takenAt(id, text, start)]
+}
+
 export function goneDrafts(taken: Taken[], items: Message[] | undefined) {
   const gone = items ? taken.filter((x) => x.ranges.length > 0 && !items.some((m) => m.id === x.id && m.draft)) : NONE
   return gone.length > 0 ? gone : NONE

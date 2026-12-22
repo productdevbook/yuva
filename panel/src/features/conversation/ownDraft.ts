@@ -99,6 +99,7 @@ export function useReplyAutosave(
 ) {
   const [state, setState] = useState<SaveState>("idle")
   const [error, setError] = useState<unknown>(null)
+  const [saves, setSaves] = useState(0)
   const designId = pickKey(design)
   const latest = useLatest({ body, markdown, unsigned, conversationId, design, from, to })
   const allowed = useLatest(enabled)
@@ -161,6 +162,7 @@ export function useReplyAutosave(
         .then(
           () => {
             setError(null)
+            setSaves((n) => n + 1)
             setState(saved.has(latest.current.conversationId) ? "saved" : "idle")
           },
           (e: unknown) => {
@@ -191,7 +193,7 @@ export function useReplyAutosave(
     const timer = setTimeout(fire, AUTOSAVE_MS)
     waiting.set(conversationId, { timer, fire })
     return () => clearTimeout(timer)
-  }, [conversationId, enabled, body, markdown, unsigned, designId, from, to, save, allowed])
+  }, [conversationId, enabled, body, markdown, unsigned, designId, from, to, save, allowed, saves])
 
   useEffect(
     () => () => {

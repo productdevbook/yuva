@@ -7,6 +7,7 @@ import { useErrorText } from "@/lib/errors"
 import {
   addPending,
   cancel,
+  draftToSend,
   dropPending,
   hold,
   inLine,
@@ -100,7 +101,7 @@ export function useConversationActions(
     const body = sentBody(req)
     const recipient = to ? [to] : undefined
     const send_at = sendAt?.toISOString()
-    const plain = files.length === 0 && savedFiles.length === 0 && articles.length === 0 && !(macro && send_at)
+    const outgoing = draftToSend(req)
     const then = macro || change ? { ...(macro ? macroThen(c, macro, close) : {}), ...change } : undefined
     const sending = {
       to: recipient,
@@ -112,7 +113,7 @@ export function useConversationActions(
     }
     let sent: Message
     let carried = !send_at
-    if (suggestion && plain) {
+    if (suggestion && outgoing === suggestion.id) {
       const path = { params: { path: { messageId: suggestion.id } } }
       if (body.trim() !== suggestion.body.trim() || design)
         await unwrap(
@@ -126,9 +127,9 @@ export function useConversationActions(
           })
         )
       sent = await unwrap(api.POST("/v1/messages/{messageId}/send", { ...path, body: sending }))
-    } else if (draft?.fresh && plain) {
+    } else if (outgoing) {
       sent = await unwrap(
-        api.POST("/v1/messages/{messageId}/send", { params: { path: { messageId: draft.id } }, body: sending })
+        api.POST("/v1/messages/{messageId}/send", { params: { path: { messageId: outgoing } }, body: sending })
       )
     } else {
       sent = await postMessage(c.id, {
@@ -250,7 +251,6 @@ export function useConversationActions(
       const scheduled = !!req.sendAt
       const status: ConversationUpdate["status"] = close ? "closed" : "pending"
       const clientId = newId()
-      const plain = req.files.length === 0 && !req.savedFiles?.length && !req.articles?.length && !req.macro
       const entry: PendingReply = {
         key,
         body: sentBody(req),
@@ -260,7 +260,8 @@ export function useConversationActions(
         kept: req.suggestion?.attachments ?? req.draft?.kept ?? [],
         close,
         clientId,
-        messageId: plain ? (req.suggestion?.id ?? (req.draft?.fresh ? req.draft.id : undefined)) : undefined,
+        messageId: draftToSend(req),
+        draftId: req.draft?.id,
         sendAt: req.sendAt,
       }
       const drop = () => dropPending(c.id, key)
