@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">Yapay zekâ temsilcisine sor</string>
+    <string name="yuva_ai_label">Yapay zekâ</string>
+    <string name="yuva_ai_line">Önce yapay zekâ temsilcisi yanıtlar.</string>
+    <string name="yuva_ai_person">Bir kişiyle görüş</string>
+    <string name="yuva_ai_person_message">Bir kişiyle görüşmek istiyorum.</string>
+    <string name="yuva_ai_privacy">Gizlilik politikası</string>
     <string name="yuva_connection_connecting">Bağlanıyor…</string>
     <string name="yuva_conversations_empty">Henüz konuşma yok</string>
     <string name="yuva_conversations_empty_hint">Bize bir mesaj gönderin, size dönüş yapalım.</string>

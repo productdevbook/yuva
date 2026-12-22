@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">לשאול את סוכן ה-AI</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">סוכן AI עונה ראשון.</string>
+    <string name="yuva_ai_person">לדבר עם אדם</string>
+    <string name="yuva_ai_person_message">אשמח לדבר עם אדם.</string>
+    <string name="yuva_ai_privacy">מדיניות פרטיות</string>
     <string name="yuva_connection_connecting">מתחבר…</string>
     <string name="yuva_conversations_empty">עדיין אין שיחות</string>
     <string name="yuva_conversations_empty_hint">שלחו לנו הודעה ונחזור אליכם.</string>

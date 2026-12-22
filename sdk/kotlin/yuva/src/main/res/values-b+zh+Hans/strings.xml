@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">询问 AI 智能体</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">AI 智能体会先回答。</string>
+    <string name="yuva_ai_person">与真人沟通</string>
+    <string name="yuva_ai_person_message">我想与真人沟通。</string>
+    <string name="yuva_ai_privacy">隐私政策</string>
     <string name="yuva_connection_connecting">正在连接…</string>
     <string name="yuva_conversations_empty">暂无对话</string>
     <string name="yuva_conversations_empty_hint">给我们发条消息，我们会回复您。</string>

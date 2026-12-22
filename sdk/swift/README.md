@@ -30,6 +30,26 @@ JavaScript and links open in the browser. For your own screens use `publicInbox(
 `helpCollection`, `helpArticle`, `rateHelpArticle` and `helpSearchClicked` on the client, and pass
 `helpArticleId` to `startConversation` when the user writes from an article.
 
+## AI agent
+
+When an AI agent answers in the inbox, the ready screens label its messages "AI", say so before the first message of a
+conversation with a link to your privacy page, and show "Talk to a person" while it is answering. If the inbox asks
+for consent, they ask first who should answer. Nothing needs to be turned on in the app.
+
+With your own UI, read `inbox.ai` before the first message, `ai` on a message's author and `aiHandling` on a
+conversation, and send the user's choice:
+
+```swift
+if let ai = try await client.publicInbox().ai, ai.now, ai.askConsent {
+    // ask "AI agent or a person?"
+}
+try await client.startConversation(body: text, aiConsent: true)
+try await client.askPerson(conversationId: conversation.id)
+```
+
+`client.outbox.send` takes the same `askPerson` and `aiConsent`. Without `aiConsent`, an inbox that asks for consent
+leaves the conversation to the team.
+
 ## What's new and roadmap
 
 When the inbox has them published, `YuvaConversationsView` shows a What's new row with the number of unseen entries and a

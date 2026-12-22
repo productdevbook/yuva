@@ -5,6 +5,7 @@ import YuvaKit
 
 enum Screen: Identifiable {
     case conversations(YuvaConversationsSection?)
+    case newMessage
     case feedback(YuvaUpload?)
     case help(article: String?, query: String?)
     case whatsNew(entry: String?)
@@ -15,6 +16,7 @@ enum Screen: Identifiable {
         case .conversations(.none): "all"
         case .conversations(.messages): "messages"
         case .conversations(.feedback): "feedbackList"
+        case .newMessage: "newMessage"
         case .feedback: "feedback"
         case .help: "help"
         case .whatsNew: "whatsNew"
@@ -27,6 +29,7 @@ enum Screen: Identifiable {
         case "all", "messages": self = .conversations(nil)
         case "onlyMessages": self = .conversations(.messages)
         case "onlyFeedback": self = .conversations(.feedback)
+        case "newMessage": self = .newMessage
         case "feedback": self = .feedback(nil)
         case "help":
             let defaults = UserDefaults.standard
@@ -93,6 +96,10 @@ struct ContentView: View {
                         screen = .conversations(.feedback)
                     }
                     .accessibilityIdentifier("example.feedbackList")
+                    ScreenRow("New message", systemImage: "square.and.pencil", tint: .cyan) {
+                        screen = .newMessage
+                    }
+                    .accessibilityIdentifier("example.newMessage")
                     ScreenRow("Send feedback", systemImage: "paperplane.fill", tint: .pink) {
                         screen = .feedback(captureScreen())
                     }
@@ -128,6 +135,15 @@ struct ContentView: View {
                 switch screen {
                 case .conversations(let section):
                     YuvaConversationsView(client: client, openConversationId: $openConversationId, section: section)
+                case .newMessage:
+                    NavigationStack {
+                        YuvaThreadView(client: client, conversationId: nil)
+                            .toolbar {
+                                ToolbarItem(placement: .cancellationAction) {
+                                    Button("Close", systemImage: "xmark") { self.screen = nil }
+                                }
+                            }
+                    }
                 case .feedback(let screenshot):
                     YuvaFeedbackView(client: client, screenshot: screenshot, screen: "example.home") { self.screen = nil }
                 case .help(let article, let query):
