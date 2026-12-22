@@ -3,14 +3,14 @@ import { FileUpIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { LanguagePicker } from "@/components/LanguagePicker"
-import { KeyValues } from "@/components/SettingsBlocks"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { LinkForm } from "@/features/linking/LinkForm"
 import { AudienceField } from "@/features/settings/ai/AudienceField"
-import { readingCost, titleOf } from "@/features/settings/ai/changes"
+import { readingCost, titleOf, type ReadingCost } from "@/features/settings/ai/changes"
+import { CostForm } from "@/features/settings/ai/CostForm"
 import { useAi, useAiDocumentMutations } from "@/features/settings/ai/queries"
-import { PROVIDERS, useAiError, useMoney } from "@/features/settings/ai/text"
+import { PROVIDERS, useAiError } from "@/features/settings/ai/text"
 import { FieldRow, TextField } from "@/features/settings/inputs"
 import type { AiAudience, AiDocument } from "@/lib/api"
 import { formatBytes } from "@/lib/format"
@@ -87,8 +87,7 @@ export function FileDialog({
   replaces?: AiDocument
   onClose: () => void
 }) {
-  const { t, i18n } = useLingui()
-  const money = useMoney()
+  const { t } = useLingui()
   const errorText = useAiError()
   const { upload } = useAiDocumentMutations(inboxId, replaces?.id ?? "")
   const inbox = useInboxes().data?.find((i) => i.id === inboxId)
@@ -98,7 +97,7 @@ export function FileDialog({
   const [typed, setTyped] = useState<string>()
   const [picked, setPicked] = useState("")
   const [audience, setAudience] = useState<AiAudience | "">("")
-  const [cost, setCost] = useState<ReturnType<typeof readingCost>>()
+  const [cost, setCost] = useState<ReadingCost>()
   const [sent, setSent] = useState(0)
   const running = useRef<AbortController>(null)
   useEffect(() => () => running.current?.abort(), [])
@@ -144,17 +143,13 @@ export function FileDialog({
   const progress = upload.isPending && <Progress value={Math.floor(sent * 100)} aria-label={t`Upload of ${name}`} />
   const sentTo = provider && <Trans>The pages of a PDF are sent to {provider}, which writes out their text.</Trans>
 
-  if (cost) {
-    const most = money.most(cost.usd)
+  if (cost)
     return (
-      <LinkForm
+      <CostForm
         key="cost"
-        title={<Trans>Read this PDF?</Trans>}
-        description={sentTo}
-        submit={<Trans>Read it for up to {most}</Trans>}
-        ready
+        filename={name}
+        cost={cost}
         busy={upload.isPending}
-        error={undefined}
         onClose={() => {
           running.current?.abort()
           upload.reset()
@@ -162,22 +157,9 @@ export function FileDialog({
         }}
         onSubmit={() => send(cost.usd)}
       >
-        <KeyValues
-          rows={[
-            [
-              t`File`,
-              <span key="file" dir="auto">
-                {name}
-              </span>,
-            ],
-            [t`Pages`, new Intl.NumberFormat(i18n.locale).format(cost.pages)],
-            [t`Cost`, t`up to ${most}`],
-          ]}
-        />
         {progress}
-      </LinkForm>
+      </CostForm>
     )
-  }
   return (
     <LinkForm
       key="file"

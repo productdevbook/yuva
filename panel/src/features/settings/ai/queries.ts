@@ -162,7 +162,13 @@ export function useAiDocumentMutations(inboxId: string, documentId: string) {
       onSuccess: put,
     }),
     retry: useMutation({
-      mutationFn: () => unwrap(api.POST("/v1/ai/documents/{documentId}/retry", { params: { path } })),
+      mutationFn: (confirm_cost_usd?: number) =>
+        unwrap(
+          api.POST("/v1/ai/documents/{documentId}/retry", {
+            params: { path },
+            body: confirm_cost_usd === undefined ? undefined : { confirm_cost_usd },
+          })
+        ),
       onSuccess: put,
     }),
     confirm: useMutation({

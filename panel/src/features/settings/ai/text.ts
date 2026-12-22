@@ -33,8 +33,6 @@ export const checkLink = (inboxId: string, documentId: string) => `${textLink(in
 
 export const knowledgeLink = (inboxId: string) => `/settings/ai/${inboxId}?tab=knowledge`
 
-export const roundedUp = (usd: number) => (usd < 0.1 ? usd : Math.ceil(Number((usd * 100).toFixed(4))) / 100)
-
 export function useMoney() {
   const { i18n } = useLingui()
   const format = (n: number, options: Intl.NumberFormatOptions) =>
@@ -45,7 +43,7 @@ export function useMoney() {
       : format(n, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
   return {
     exact,
-    most: (n: number) => exact(roundedUp(n)),
+    whole: (n: number) => format(n, { minimumFractionDigits: 2, maximumFractionDigits: 6 }),
     range: ({ low, high }: { low: number; high: number }) =>
       low >= 2
         ? ([

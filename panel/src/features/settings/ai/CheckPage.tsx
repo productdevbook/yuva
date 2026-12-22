@@ -14,6 +14,7 @@ import { knowledgeLink, textLink, useAiError } from "@/features/settings/ai/text
 import { TheirVersion, useTextEdit } from "@/features/settings/ai/textEdit"
 import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { useMediaQuery } from "@/hooks/use-media-query"
 import type { AiDocument } from "@/lib/api"
 import { lazy } from "@/lib/lazy"
 import { useSession } from "@/lib/session"
@@ -33,6 +34,8 @@ function Check({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
   const edit = useTextEdit(inboxId, saved)
   const { confirm } = useAiDocumentMutations(inboxId, saved.id)
   const [pane, setPane] = useState<Pane>("text")
+  const [opened, setOpened] = useState(false)
+  const beside = useMediaQuery("(min-width: 1024px)")
   const { values, theirs, update } = edit
   const written = !!values.body.trim()
   const busy = update.isPending || confirm.isPending
@@ -85,7 +88,10 @@ function Check({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
                 ["text", t`Text`],
                 ["original", t`Original`],
               ]}
-              onChange={setPane}
+              onChange={(next) => {
+                setPane(next)
+                if (next === "original") setOpened(true)
+              }}
             />
           </div>
           <div className="grid border-t lg:grid-cols-2">
@@ -107,9 +113,11 @@ function Check({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
               tabIndex={0}
               className={cn(PANE, "bg-muted lg:border-s", pane !== "original" && "max-lg:hidden")}
             >
-              <Suspense fallback={<Spinner className="mx-auto my-8" />}>
-                <Original document={saved} />
-              </Suspense>
+              {(beside || opened) && (
+                <Suspense fallback={<Spinner className="mx-auto my-8" />}>
+                  <Original document={saved} />
+                </Suspense>
+              )}
             </div>
           </div>
         </>

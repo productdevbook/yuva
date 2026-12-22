@@ -1087,10 +1087,11 @@ page to read, change and delete it.
 As built (Y-418): "Add file" is a dialog. The first request carries no confirmed cost, so the server answers with the pages
 and the estimate and stores nothing; the dialog then asks "Read this PDF?" with "up to" that cost, and only that step
 starts the reading. A failed file shows its reason and "Try again" in the table and on its page; its page also has the
-size, pages, cost, who checked it, Download and "Replace file". The check page has the text and the original side by side,
+size, pages, cost with the confirmed ceiling, who checked it, Download and "Replace file". The check page has the text and the original side by side,
 one at a time below 1024 px. The panel's content policy allows neither a PDF in a frame nor WebAssembly, and files are only
-served as attachments, so the panel draws the original itself with pdf.js and its decoders in JavaScript, loaded with that
-page alone. "The text is right" saves a changed text first, then confirms that version. Marks are found by rules in the
+served as attachments, so the panel draws the original itself with pdf.js and its decoders in JavaScript, loaded only
+when the original is shown. "Try again" on a reading that stopped at the confirmed cost asks for the server's figure for
+the pages left; a text that is too long offers only "Replace file". "The text is right" saves a changed text first, then confirms that version. Marks are found by rules in the
 panel, per line, and are a help for the eye, not a check. The article editor asks before "Tell customers", and shows the
 choice only where the inbox has an agent. The table lists team-only articles too, and says "Not used" for an article
 kept from the agent.

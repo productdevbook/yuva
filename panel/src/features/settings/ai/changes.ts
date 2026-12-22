@@ -96,7 +96,13 @@ export const toldOf = (d: AiDocument): Told => (unchecked(d) ? "checked" : d.aud
 export const toldOfArticle = ({ visibility, ai_use }: Pick<HelpArticleSummary, "visibility" | "ai_use">): Told =>
   ai_use === "never" ? "never" : ai_use === "answers" || visibility === "public" ? "customers" : "team"
 
-export function readingCost(err: unknown) {
+export type ReadingCost = { pages: number; usd: number }
+
+export const canRetry = ({ state, error }: AiDocument) => state === "failed" && error !== "too_long"
+
+export const keepsPages = ({ kind, error }: AiDocument) => kind === "pdf" && error !== "too_long" && error !== "no_text"
+
+export function readingCost(err: unknown): ReadingCost | undefined {
   if (!(err instanceof ApiError) || err.code !== "confirm_cost_mismatch") return undefined
   const { pages, estimated_cost_usd: usd } = err.body as { pages?: number; estimated_cost_usd?: number }
   return pages !== undefined && usd !== undefined ? { pages, usd } : undefined

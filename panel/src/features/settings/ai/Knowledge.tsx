@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { articleLink, useHelpCenters } from "@/features/help/centerQueries"
 import { articleTitle } from "@/features/help/text"
-import { beingRead, toldOf, toldOfArticle, type Told } from "@/features/settings/ai/changes"
+import { beingRead, canRetry, toldOf, toldOfArticle, type Told } from "@/features/settings/ai/changes"
 import { fitsWhole } from "@/features/settings/ai/cost"
 import { ReadState, ToldText, useDocumentReason } from "@/features/settings/ai/DocumentState"
 import { FileButton } from "@/features/settings/ai/FileButton"
@@ -116,9 +116,9 @@ function Items({ inboxId, items }: { inboxId: string; items: Item[] }) {
                         <Trans>Published</Trans>
                       </Dot>
                     )}
-                    {canManage && document?.state === "failed" && (
+                    {canManage && document && canRetry(document) && (
                       <span className="relative z-1">
-                        <RetryButton inboxId={inboxId} documentId={document.id} />
+                        <RetryButton inboxId={inboxId} document={document} />
                       </span>
                     )}
                   </span>

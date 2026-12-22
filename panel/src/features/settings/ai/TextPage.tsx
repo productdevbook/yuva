@@ -8,7 +8,7 @@ import { ConfirmButton, KeyValues } from "@/components/SettingsBlocks"
 import { Card, CardStack, DangerCard, SaveCard } from "@/components/SettingsCard"
 import { buttonVariants } from "@/components/ui/button"
 import { AudienceField } from "@/features/settings/ai/AudienceField"
-import { hasText, NO_EDIT, unchecked } from "@/features/settings/ai/changes"
+import { canRetry, hasText, keepsPages, NO_EDIT, unchecked } from "@/features/settings/ai/changes"
 import { ReadState, useDocumentReason } from "@/features/settings/ai/DocumentState"
 import { FileButton } from "@/features/settings/ai/FileButton"
 import { useAiDocument, useAiDocumentMutations } from "@/features/settings/ai/queries"
@@ -120,12 +120,11 @@ function StateCard({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
         title={<Trans>The file could not be read</Trans>}
         text={reason(saved.error)}
         foot={
-          canManage && (
+          canManage &&
+          canRetry(saved) && (
             <>
-              <p>
-                <Trans>Pages that were read are kept and not paid for again.</Trans>
-              </p>
-              <RetryButton inboxId={inboxId} documentId={saved.id} />
+              <p>{keepsPages(saved) && <Trans>Pages that were read are kept and not paid for again.</Trans>}</p>
+              <RetryButton inboxId={inboxId} document={saved} />
             </>
           )
         }
@@ -157,7 +156,7 @@ function FileCard({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
   const { canManage, workspaceId: ws } = useSession()
   const money = useMoney()
   const members = useMemberMap()
-  const { filename = "", size_bytes, pages, cost_usd, reviewed_at, reviewed_by_member_id } = saved
+  const { filename = "", size_bytes, pages, cost_usd, cost_limit_usd, reviewed_at, reviewed_by_member_id } = saved
   const checker = reviewed_by_member_id && members.get(reviewed_by_member_id)
   const rows: [string, React.ReactNode][] = [
     [
@@ -169,7 +168,9 @@ function FileCard({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
     [t`Size`, formatBytes(size_bytes ?? 0, i18n.locale)],
   ]
   if (pages) rows.push([t`Pages`, new Intl.NumberFormat(i18n.locale).format(pages)])
-  if (cost_usd !== undefined) rows.push([t`Cost`, money.exact(cost_usd)])
+  const most = cost_limit_usd !== undefined && money.whole(cost_limit_usd)
+  if (cost_usd !== undefined)
+    rows.push([t`Cost`, [money.exact(cost_usd), most && t`up to ${most}`].filter(Boolean).join(" · ")])
   if (reviewed_at)
     rows.push([
       t`Checked`,

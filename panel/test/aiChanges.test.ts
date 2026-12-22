@@ -6,10 +6,12 @@ import "./browser.ts"
 const {
   afterSave,
   agentChanges,
+  canRetry,
   changedDocument,
   changedFields,
   changedSince,
   keepMine,
+  keepsPages,
   NO_EDIT,
   openText,
   readingCost,
@@ -18,7 +20,6 @@ const {
   toldOf,
   toldOfArticle,
 } = await import("@/features/settings/ai/changes")
-const { roundedUp } = await import("@/features/settings/ai/text")
 const { ApiError } = await import("@/lib/api")
 
 const text = { title: "Refunds", locale: "en", audience: "customers", body: "Five days." }
@@ -113,11 +114,13 @@ test("a PDF asks for its cost, and only then", () => {
   assert.equal(readingCost(undefined), undefined)
 })
 
-test("a cost shown as the most it can be is never rounded down", () => {
-  assert.equal(roundedUp(0.026), 0.026)
-  assert.equal(roundedUp(0.102), 0.11)
-  assert.equal(roundedUp(0.14), 0.14)
-  assert.equal(roundedUp(0.2), 0.2)
+test("a stopped reading can go on, one with too much text cannot", () => {
+  const failed = (error: string) => ({ kind: "pdf", state: "failed", error }) as never
+  assert.equal(canRetry(failed("cost_limit")), true)
+  assert.equal(canRetry(failed("too_long")), false)
+  assert.equal(canRetry({ kind: "pdf", state: "reading" } as never), false)
+  assert.equal(keepsPages(failed("cost_limit")), true)
+  assert.equal(keepsPages(failed("no_text")), false)
 })
 
 test("a file's name becomes its title", () => {

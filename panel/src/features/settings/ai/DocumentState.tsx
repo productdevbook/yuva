@@ -51,6 +51,7 @@ export function useDocumentReason() {
   return (reason: AiDocumentError | undefined) => {
     const reasons: Record<AiDocumentError, string> = {
       budget: t`This month’s budget is spent. Raise it to go on.`,
+      cost_limit: t`Going on could cost more than was confirmed.`,
       not_connected: t`Connect Claude or OpenAI first.`,
       provider: t`The provider did not answer, or reports a problem with the key or the account.`,
       page_too_long: t`One page holds more text than can be read at once.`,
