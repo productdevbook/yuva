@@ -18,6 +18,7 @@ import {
   type Draft,
 } from "@/features/settings/rules/draft"
 import { isPersonal } from "@/features/settings/rules/mail"
+import type { ConditionIssue } from "@/features/settings/rules/ruleError"
 import {
   MAX_ACTIONS,
   MAX_CONDITIONS,
@@ -93,7 +94,7 @@ export function WhenFields({ draft, set, inbox, onInbox }: PartProps & { onInbox
   )
 }
 
-export function ConditionFields({ draft, set }: PartProps) {
+export function ConditionFields({ draft, set, issue }: PartProps & { issue?: ConditionIssue }) {
   return (
     <>
       {draft.conditions.length === 0 ? (
@@ -102,11 +103,12 @@ export function ConditionFields({ draft, set }: PartProps) {
         </p>
       ) : (
         <ul className="flex flex-col gap-3">
-          {draft.conditions.map((c) => (
+          {draft.conditions.map((c, n) => (
             <ConditionRow
               key={c.id}
               c={c}
               fields={conditionFields(draft.trigger)}
+              error={issue?.at === n ? issue.text : undefined}
               onChange={(next) => set({ conditions: draft.conditions.map((x) => (x.id === c.id ? next : x)) })}
               onRemove={() => set({ conditions: draft.conditions.filter((x) => x.id !== c.id) })}
             />

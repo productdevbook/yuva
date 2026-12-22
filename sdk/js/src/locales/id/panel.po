@@ -54,6 +54,7 @@ msgstr "Lampirkan file"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Lampiran"
 
@@ -118,6 +119,10 @@ msgstr "Percakapan ditutup"
 msgid "Could not load this. Try again."
 msgstr "Tidak dapat dimuat. Coba lagi."
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "Data Anda tidak dapat disimpan. Coba lagi."
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "Alamat e-mail Anda tidak dapat disimpan. Coba lagi."
@@ -131,6 +136,7 @@ msgid "Degraded performance"
 msgstr "Kinerja menurun"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Tutup"
 
@@ -139,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "Lepaskan file untuk melampirkan"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "Alamat e-mail"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "Alamat e-mail (opsional)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "Masukkan alamat e-mail yang valid."
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "Masukkan nama Anda."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -223,8 +239,16 @@ msgid "More from the team"
 msgstr "Lainnya dari tim"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Bisukan suara balasan"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Percakapan baru"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Balasan baru"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -280,6 +304,7 @@ msgid "Roadmap"
 msgstr "Peta jalan"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "Simpan"
 
@@ -328,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "Masuk untuk mengobrol dengan kami."
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "Lewati"
 
@@ -389,6 +415,7 @@ msgid "to send"
 msgstr "untuk mengirim"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi."
 
@@ -460,6 +487,14 @@ msgstr "Anda:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "Nama Anda"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "Nama Anda (opsional)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

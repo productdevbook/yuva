@@ -8,6 +8,7 @@ import { CheckLine, Lead } from "@/components/SettingsBlocks"
 import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { EVENTS } from "@/features/settings/you/events"
+import { FollowCard } from "@/features/settings/you/FollowCard"
 import { When } from "@/features/settings/you/NotificationEvents"
 import { useNotificationSettings } from "@/features/settings/you/notificationQueries"
 import { ReportMailCard } from "@/features/settings/you/ReportMail"
@@ -109,7 +110,14 @@ export function NotificationsPage() {
       <PauseCard />
       <ReportMailCard />
       <TabAlerts />
-      <Loaded query={settings}>{(data) => <When settings={data} />}</Loaded>
+      <Loaded query={settings}>
+        {(data) => (
+          <>
+            <When settings={data} />
+            <FollowCard settings={data} />
+          </>
+        )}
+      </Loaded>
     </SettingsPage>
   )
 }

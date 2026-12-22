@@ -5,6 +5,7 @@ import { Contents } from "@/features/conversation/details/Contents"
 import { Device } from "@/features/conversation/details/Device"
 import { Earlier } from "@/features/conversation/details/Earlier"
 import { Fields } from "@/features/conversation/details/Fields"
+import { Followers } from "@/features/conversation/details/Followers"
 import { Labels } from "@/features/conversation/details/Labels"
 import { Links } from "@/features/conversation/details/Links"
 import { Media } from "@/features/conversation/details/Media"
@@ -61,6 +62,7 @@ export function Details({ messages, onOpen }: { messages: Message[]; onOpen: (op
       <Links />
       {letters && <Contents messages={messages} />}
       <Media messages={messages} />
+      <Followers />
       <Notifications />
       <Origin />
     </>

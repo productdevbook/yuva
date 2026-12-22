@@ -11,6 +11,7 @@ import {
   type ClientSubscriptionPut,
   type ClientSubscriptionStatus,
   type ClientContact,
+  type ClientContactUpdate,
   type ClientConversation,
   type ClientConversationCreated,
   type ClientConversationPage,
@@ -67,6 +68,7 @@ export interface YuvaClientOptions {
   WebSocket?: typeof WebSocket
   idempotencyKeys?: boolean
   clientInfo?: ClientInfo | false
+  locale?: string | null
 }
 
 export interface StoredState {
@@ -92,12 +94,12 @@ export interface MessageInput {
   body?: string
   files?: Blob[]
   client_id?: string
+  page_url?: string | null
+  page_title?: string
 }
 
 export interface ConversationInput extends MessageInput {
   subject?: string
-  page_url?: string | null
-  page_title?: string
   help_article_id?: string
 }
 
@@ -158,6 +160,12 @@ export function readerStorageKey(server: string, channel: string): string {
 export function randomId(): string {
   if (typeof crypto.randomUUID === "function") return crypto.randomUUID()
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("")
+}
+
+// Another character would make browsers preflight the header, which the server's CORS answer does not list.
+function languageTag(locale: string | null | undefined): string | null {
+  const tag = locale?.trim().replace(/_/g, "-").toLowerCase() ?? ""
+  return tag.length <= 35 && /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/.test(tag) ? tag : null
 }
 
 function currentPage(): { page_url?: string; page_title?: string } {
@@ -248,6 +256,7 @@ export class YuvaClient {
   #identity: IdentityTokenSource | null
   #idempotencyKeys: boolean
   #clientInfo: ClientInfo | false
+  #locale: string | null
   #token: string | null = null
   #session: ClientSessionInfo | null = null
   #starting: Promise<ClientSessionInfo> | null = null
@@ -274,6 +283,7 @@ export class YuvaClient {
     this.#storage = options.storage ?? defaultStorage()
     this.#identity = options.identityToken ?? null
     this.#clientInfo = options.clientInfo ?? {}
+    this.#locale = languageTag(options.locale)
     // Servers up to 0.0.3 do not list Idempotency-Key in their /client/v1 CORS headers, so browsers would fail the preflight.
     this.#idempotencyKeys =
       options.idempotencyKeys ?? typeof (globalThis as { document?: unknown }).document === "undefined"
@@ -293,6 +303,21 @@ export class YuvaClient {
 
   get connected(): boolean {
     return this.#realtime?.connected ?? false
+  }
+
+  get locale(): string | null {
+    return this.#locale
+  }
+
+  setLocale(locale: string | null): void {
+    const tag = languageTag(locale)
+    if (tag === this.#locale) return
+    this.#locale = tag
+    this.#realtime?.restart()
+  }
+
+  setClientInfo(clientInfo: ClientInfo | false): void {
+    this.#clientInfo = clientInfo
   }
 
   on<K extends keyof YuvaClientEvents>(type: K, handler: (value: YuvaClientEvents[K]) => void): () => void {
@@ -321,8 +346,10 @@ export class YuvaClient {
     } catch {}
   }
 
-  channelSettings(): Promise<ClientInbox> {
-    return this.#call<ClientInbox>(`/client/v1/channels/${encodeURIComponent(this.channel)}`)
+  async channelSettings(): Promise<ClientInbox> {
+    const locale = this.#locale
+    const inbox = await this.#call<ClientInbox>(`/client/v1/channels/${encodeURIComponent(this.channel)}`)
+    return locale === this.#locale ? inbox : this.channelSettings()
   }
 
   ratePage(input: PageRatingCreate): Promise<void> {
@@ -371,7 +398,9 @@ export class YuvaClient {
   }
 
   async refresh(): Promise<ClientSessionInfo> {
+    const locale = this.#locale
     const info = await this.#authed<ClientSessionInfo>("/client/v1/session")
+    if (locale !== this.#locale) return this.refresh()
     this.#session = { ...this.#session, ...info }
     this.#emit("session", { session: this.#session, renewed: false })
     return this.#session
@@ -400,6 +429,7 @@ export class YuvaClient {
     await this.start()
     this.#realtime ??= new Realtime(this.server, this.#socketClass, {
       token: () => this.#token,
+      locale: () => this.#locale,
       event: (message) => {
         if (message.type === "ready") this.#emit("connection", { state: "open", attempt: 0 })
         if (message.type === "inbox.updated" && this.#session) this.#session = { ...this.#session, inbox: message.data }
@@ -443,9 +473,10 @@ export class YuvaClient {
   }
 
   sendMessage(conversationId: string, input: MessageInput): Promise<ClientMessage> {
+    const page = this.#clientInfo === false || input.page_url !== undefined ? {} : currentPage()
     return this.#authed(
       `/client/v1/conversations/${encodeURIComponent(conversationId)}/messages`,
-      this.#messageRequest(input)
+      this.#messageRequest({ ...input, ...page })
     )
   }
 
@@ -473,6 +504,10 @@ export class YuvaClient {
 
   setEmail(email: string): Promise<ClientContact> {
     return this.#authed("/client/v1/contact/email", { method: "PUT", json: { email } })
+  }
+
+  updateContact(input: ClientContactUpdate): Promise<ClientContact> {
+    return this.#authed("/client/v1/contact", { method: "PUT", json: input })
   }
 
   attachment(id: string): Promise<Blob> {
@@ -668,7 +703,8 @@ export class YuvaClient {
   }
 
   #call<T>(path: string, request?: Request): Promise<T> {
-    return call<T>(this.#fetch, this.server, path, request)
+    const headers = this.#locale ? { "Accept-Language": this.#locale, ...request?.headers } : request?.headers
+    return call<T>(this.#fetch, this.server, path, { ...request, headers })
   }
 
   async #authed<T>(path: string, request: Request = {}, retry = true): Promise<T> {

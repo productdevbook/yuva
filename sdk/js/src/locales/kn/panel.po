@@ -54,6 +54,7 @@ msgstr "ಫೈಲ್‌ಗಳನ್ನು ಲಗತ್ತಿಸಿ"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "ಲಗತ್ತು"
 
@@ -118,6 +119,10 @@ msgstr "ಸಂಭಾಷಣೆ ಮುಚ್ಚಲಾಗಿದೆ"
 msgid "Could not load this. Try again."
 msgstr "ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
@@ -131,6 +136,7 @@ msgid "Degraded performance"
 msgstr "ಕಾರ್ಯಕ್ಷಮತೆ ಕುಸಿದಿದೆ"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "ವಜಾಗೊಳಿಸಿ"
 
@@ -139,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "ಲಗತ್ತಿಸಲು ಫೈಲ್‌ಗಳನ್ನು ಇಲ್ಲಿ ಬಿಡಿ"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "ಇಮೇಲ್ ವಿಳಾಸ"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "ಇಮೇಲ್ ವಿಳಾಸ (ಐಚ್ಛಿಕ)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ."
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -223,8 +239,16 @@ msgid "More from the team"
 msgstr "ತಂಡದಿಂದ ಇನ್ನಷ್ಟು"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "ಉತ್ತರದ ಧ್ವನಿಯನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "ಹೊಸ ಸಂಭಾಷಣೆ"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "ಹೊಸ ಉತ್ತರ"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -280,6 +304,7 @@ msgid "Roadmap"
 msgstr "ರೋಡ್‌ಮ್ಯಾಪ್"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "ಉಳಿಸಿ"
 
@@ -328,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "ನಮ್ಮೊಂದಿಗೆ ಚಾಟ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ."
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "ಬಿಟ್ಟುಬಿಡಿ"
 
@@ -389,6 +415,7 @@ msgid "to send"
 msgstr "ಕಳುಹಿಸಲು"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "ತುಂಬಾ ಪ್ರಯತ್ನಗಳು. ಸ್ವಲ್ಪ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
@@ -460,6 +487,14 @@ msgstr "ನೀವು:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "ನಿಮ್ಮ ಹೆಸರು"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "ನಿಮ್ಮ ಹೆಸರು (ಐಚ್ಛಿಕ)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

@@ -184,6 +184,7 @@ export class YuvaChatElement extends HTMLElement {
   #launcher: HTMLButtonElement | null = null
   #badge: HTMLElement | null = null
   #panel: HTMLElement
+  #aside = document.createElement("div")
   #mounted: Promise<PanelController> | null = null
   #controller: Promise<PanelController> | null = null
   #messages: Messages = {}
@@ -283,7 +284,10 @@ export class YuvaChatElement extends HTMLElement {
   }
 
   #styleLauncher(channel: string): void {
-    fetch(`${this.server}/client/v1/channels/${encodeURIComponent(channel)}`, { credentials: "omit" })
+    fetch(`${this.server}/client/v1/channels/${encodeURIComponent(channel)}`, {
+      credentials: "omit",
+      headers: { "Accept-Language": this.locale },
+    })
       .then((response) => {
         if (response.status === 403 || response.status === 404) this.#refuse()
         return response.ok ? (response.json() as Promise<components["schemas"]["ClientInbox"]>) : null
@@ -416,7 +420,9 @@ export class YuvaChatElement extends HTMLElement {
       if (app_version) clientInfo.app_version = app_version
       if (build) clientInfo.build = build
     }
-    return { channel: this.channel, server: this.server, layout: this.layout, locale: this.locale, clientInfo }
+    const { channel, server, layout, locale } = this
+    const launcher = layout === "launcher" && this.getAttribute("launcher") !== "hidden"
+    return { channel, server, layout, launcher, locale, clientInfo }
   }
 
   #ensureController(): Promise<PanelController> {
@@ -424,10 +430,12 @@ export class YuvaChatElement extends HTMLElement {
     this.#mounted = YuvaChatElement.loadPanel().then(({ mount }) =>
       mount({
         panel: this.#panel,
+        aside: this.#aside,
         config: () => this.#config(),
         identityToken: async () =>
           this.#identity ? ((await this.#identity()) ?? null) : this.getAttribute("identity-token"),
         isOpen: () => this.#open,
+        open: () => this.open(),
         reopen: () => void this.#show(false),
         close: () => this.close(),
         setUnread: (count) => {
@@ -478,7 +486,7 @@ export class YuvaChatElement extends HTMLElement {
     this.setAttribute("lang", locale)
     const fallbackStyle = addStyles(this.#root, styles)
     const head = fallbackStyle ? [fallbackStyle] : []
-    this.#panel.dir = this.getAttribute("dir") ?? directionOf(locale)
+    this.#panel.dir = this.#aside.dir = this.getAttribute("dir") ?? directionOf(locale)
     if (this.#refused) {
       this.#launcher = null
       this.#badge = null
@@ -495,7 +503,7 @@ export class YuvaChatElement extends HTMLElement {
       return
     }
 
-    this.#root.replaceChildren(...head, this.#panel)
+    this.#root.replaceChildren(...head, this.#aside, this.#panel)
     this.#placeLauncher()
     if (this.#open) {
       if (!this.#controller) void this.#reveal(false)
