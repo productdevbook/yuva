@@ -636,6 +636,10 @@ msgstr "{author} bagi pihak {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, dihantar oleh {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} untuk 1,000 perbualan, diukur daripada {answers} jawapan di sini"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, other {# ejen tiada dalam mana-mana pasukan dan tidak melihat peti masuk.}}"
@@ -3593,11 +3597,14 @@ msgstr "Tarikh bersetuju"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4297,6 +4304,12 @@ msgstr "Jawapan (pilihan)"
 msgid "Answer cleared"
 msgstr "Jawapan dikosongkan"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Jawab juga dalam bahasa lain"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "Jawab pembaca di tempat mereka tersekat"
@@ -4612,6 +4625,10 @@ msgstr "Sebagai penyambung tersuai dalam claude.ai dan Claude Desktop"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Sebagai pelayan MCP tersuai dalam ChatGPT di web"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Seperti dijangka: {right} daripada {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5786,6 +5803,10 @@ msgstr "Tukar"
 #: src/features/auth/SignInPage.tsx
 msgid "Change address"
 msgstr "Tukar alamat"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Tukar bahasa"
 
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
@@ -7002,6 +7023,10 @@ msgstr "Kos"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Kos dianggarkan untuk tiga jawapan setiap perbualan, berdasarkan saiz pengetahuan peti masuk ini dan bahasanya."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Kos adalah untuk tiga jawapan setiap perbualan. Tanpa purata yang diukur, kos dianggarkan berdasarkan saiz pengetahuan peti masuk ini dan bahasanya."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Tidak dapat dihantar"
@@ -7303,6 +7328,10 @@ msgstr "Pelanggan"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Pelanggan"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Pelanggan diminta bersetuju dahulu."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10232,7 +10261,9 @@ msgstr "Serahkan kepada tugasan automatik"
 msgid "Handed over"
 msgstr "Diserahkan"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Handed over to the team"
 msgstr "Diserahkan kepada pasukan"
@@ -10670,6 +10701,10 @@ msgstr "Saya mahu menerima e-mel tentang {listName} daripada {inboxName}. Saya b
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Saya akan balas"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Saya ejen AI bagi {name}. Anda boleh meminta untuk bercakap dengan seseorang pada bila-bila masa."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11501,6 +11536,10 @@ msgstr "Ia berhenti selama-lamanya. Apa yang diimport kekal, dan bukti kelayakan
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Ia berhenti selama-lamanya. Apa yang diimport kekal, dan token Yuva dipadam. Tiada apa-apa berubah dalam {provider}."
 
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Ejen berhenti apabila anda mengambil alih atau menghantar balasan."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Ia berhenti dalam sekejap. Pelanggan yang sudah ditambahnya kekal dalam senarai."
@@ -11894,8 +11933,14 @@ msgstr "Versi bahasa"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Bahasa"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Bahasa jawapan automatik"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14289,6 +14334,7 @@ msgid "No conversations"
 msgstr "Tiada perbualan"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Tiada perbualan di sini."
@@ -14471,6 +14517,10 @@ msgstr "Belum ada label"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "Belum ada label. Tambah dalam tetapan."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "Belum ada bahasa yang lulus ujian kami dengan {id}. Jika anda tidak membenarkan bahasa lain, ejen menulis draf dan menyerahkan setiap perbualan kepada pasukan."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15671,6 +15721,10 @@ msgstr "Pada Mac, gunakan Command dan bukannya Ctrl"
 msgid "On a tie, the member who waited longest gets it."
 msgstr "Jika seri, ahli yang menunggu paling lama mendapatnya."
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "Pada mod automatik, ejen menjawab sendiri dan menyerahkan kepada pasukan apabila tidak pasti atau pelanggan meminta seseorang."
+
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
 msgstr "Hidup secara lalai. Pautan ke tapak anda mendapat utm_source=newsletter, utm_medium=email dan nama kempen, supaya Analitik menunjukkan lawatan yang dibawa siaran ini. Pautan dengan parameter utm_ sendiri mengekalkannya."
@@ -16746,6 +16800,10 @@ msgstr "Petikan yang digunakan"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Lulus"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Lulus ujian kami dengan {id}: {passed}. Dalam bahasa lain, ejen menulis draf dan menyerahkan kepada pasukan."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19488,6 +19546,7 @@ msgstr "Sabtu"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19574,6 +19633,10 @@ msgstr "Simpan penapis ini"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "Disimpan"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Saved questions"
+msgstr "Soalan tersimpan"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -22466,6 +22529,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Keluarkan {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Ambil alih"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22831,6 +22899,10 @@ msgstr "Ejen boleh mengulanginya kepada sesiapa yang menulis kepada anda."
 msgid "The agent stops using it at once."
 msgstr "Ejen berhenti menggunakannya serta-merta."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Ejen kemudian menjawab pelanggan sendiri, tanpa ahli membaca teksnya dahulu."
+
 #: src/features/settings/ai/text.ts
 msgid "The agent was turned off."
 msgstr "Ejen telah dimatikan."
@@ -22855,6 +22927,11 @@ msgstr "Ejen AI berhenti. Beri kunci akses di {name} dan ujinya, atau gantikan k
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "Ejen AI berhenti. Gantikan kunci, atau uji sekali lagi jika anda telah membaikinya di {name}."
+
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "Ejen AI sedang menjawab"
 
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
@@ -23399,6 +23476,10 @@ msgstr "Fail terlalu besar. Eksport tanpa lampiran."
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Fail mesej yang dimajukan melebihi 20 MiB jika digabungkan. Majukan tanpa lampiran."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "Jawapan pertama bermula dengan ayat ini. Apabila ejen tidak pasti atau pelanggan meminta seseorang, ejen menyerahkan perbualan dan pasukan dimaklumkan."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24378,8 +24459,8 @@ msgid "The test stopped at a step."
 msgstr "Ujian berhenti pada satu langkah."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Teks perbualan dihantar kepada penyedia yang anda sambungkan, dan setiap draf dikenakan kos pada akaun anda di sana."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Teks perbualan dihantar kepada penyedia yang anda sambungkan, dan setiap draf atau jawapan dikenakan kos pada akaun anda di sana."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24607,6 +24688,10 @@ msgstr "Ini digunakan untuk setiap produk yang tiada sasaran sendiri bagi angka 
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Perbualan ini menunggu balasan pelanggan."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Ini tidak lulus dan sentiasa diserahkan kepada pasukan: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25769,6 +25854,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Cuba lagi; jika ini terus berlaku, beritahu pengendali pelayan Yuva ini."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -25834,6 +25920,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Matikan apabila logo sudah mengandungi nama."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Hidupkan"
@@ -25841,6 +25928,10 @@ msgstr "Hidupkan"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Hidupkan 2-Step Verification untuk akaun Google, jika belum dihidupkan."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Hidupkan jawapan automatik di {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27047,6 +27138,10 @@ msgstr "sebelum ini: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Kami e-melkan kod sekali guna. Tiada kata laluan untuk diingat."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Kami belum menguji sebaik mana model ini menjawab dalam bahasa tersebut."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Kami menghantar kod 6 digit ke alamat ini. Ia sah selama 10 minit."
@@ -27177,6 +27272,10 @@ msgstr "Apa yang dilihat pelanggan dalam tetingkap sembang dan kategori yang mer
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Apa yang dilihat pelanggan apabila membuka perbualan dalam tetingkap sembang atau apl."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Perkara yang pelanggan akan lihat"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -27839,6 +27938,10 @@ msgstr "Tanpa pengesahan sesiapa boleh menaip alamat orang lain ke dalam borang 
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Tanpa subjek sendiri, bahasa ini mendapat subjek dalam {base}: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Belum ada jawapan: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Tanpa pelawat tanpa nama, hanya pengguna yang log masuk dengan token identiti boleh menulis."
@@ -28281,6 +28384,10 @@ msgstr "Anda tiada draf. E-mel yang anda mula tulis disimpan di sini."
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "Anda belum menyambungkan sebarang apl."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Anda belum menguji ejen ini."
 
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."

@@ -1,12 +1,15 @@
 import { cleanGreetings } from "@/features/settings/products/greetings"
 import {
   ApiError,
+  type Ai,
   type AiAudience,
   type AiChannel,
   type AiDocument,
   type AiDocumentUpdate,
   type AiInbox,
   type AiInboxUpdate,
+  type AiModelChoice,
+  type AiQuestion,
 } from "@/lib/api"
 
 export function changedFields<T extends object>(base: T, next: T): Partial<T> {
@@ -39,6 +42,22 @@ export const channelModes = (channels: AiChannel[], channelId: string) => {
   const set = channels.find((c) => c.channel_id === channelId)
   const mode = set?.mode ?? "off"
   return { mode, closed_mode: set?.closed_mode ?? mode }
+}
+
+export type ChannelModes = ReturnType<typeof channelModes>
+
+export const answersItself = (channels: AiChannel[], channelId: string) =>
+  Object.values(channelModes(channels, channelId)).includes("automatic")
+
+export function answerModel({ connection, providers }: Pick<Ai, "connection" | "providers">, choice: AiModelChoice) {
+  const usable = connection?.models.includes(choice) ? choice : "economy"
+  return providers.find((p) => p.provider === connection?.provider)?.models.find((m) => m.choice === usable)
+}
+
+export function questionResults(questions: Pick<AiQuestion, "last">[]) {
+  const results = questions.flatMap(({ last }) => last ?? [])
+  const good = results.filter((r) => r.as_expected && r.source_as_expected !== false && r.verdict !== "wrong")
+  return { ran: results.length, good: good.length, waiting: questions.length - results.length }
 }
 
 export const drafts = (channels: AiChannel[], channelId: string) =>

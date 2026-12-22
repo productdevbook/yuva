@@ -11,6 +11,7 @@ import {
   type AiDocumentCreate,
   type AiDocumentUpdate,
   type AiInboxUpdate,
+  type AiQuestion,
   type AiTryRequest,
 } from "@/lib/api"
 import { keys } from "@/lib/keys"
@@ -182,5 +183,26 @@ export function useTryAi(inboxId: string) {
   return useMutation({
     mutationFn: (body: AiTryRequest) =>
       unwrap(api.POST("/v1/inboxes/{inboxId}/ai/try", { params: { path: { inboxId } }, body })),
+  })
+}
+
+export function useAiQuestions(inboxId: string) {
+  const { workspaceId: ws } = useSession()
+  return useQuery({
+    queryKey: keys.aiQuestions(ws, inboxId),
+    queryFn: async () => {
+      const items: AiQuestion[] = []
+      let cursor: string | undefined
+      do {
+        const page = await unwrap(
+          api.GET("/v1/inboxes/{inboxId}/ai/questions", {
+            params: { path: { inboxId }, query: { cursor, limit: 100 } },
+          })
+        )
+        items.push(...page.items)
+        cursor = page.next_cursor
+      } while (cursor)
+      return items
+    },
   })
 }

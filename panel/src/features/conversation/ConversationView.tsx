@@ -8,6 +8,7 @@ import { LinkButton } from "@/components/LinkButton"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useContact } from "@/features/contact/queries"
 import { useConversationActions } from "@/features/conversation/actions"
+import { AiBar } from "@/features/conversation/ai/AiBar"
 import { useAiDrafts } from "@/features/conversation/ai/useAiDrafts"
 import { Collision } from "@/features/conversation/Collision"
 import { useComposer, type Composer } from "@/features/conversation/composer/handle"
@@ -221,6 +222,7 @@ function Loaded({
             />
             {editable && (
               <footer className="mt-6 flex flex-col gap-2 border-t pt-6 max-sm:sticky max-sm:bottom-(--tab-inset) max-sm:z-10 max-sm:-mx-4 max-sm:mt-4 max-sm:max-h-[65svh] max-sm:overflow-y-auto max-sm:bg-background max-sm:px-4 max-sm:pt-3 max-sm:pb-[max(0px,calc(env(safe-area-inset-bottom)-var(--tab-inset)))]">
+                <AiBar items={thread.items} />
                 <Collision colleagues={colleagues} />
                 <ReplyBar composer={composer} thread={thread} ctx={ctx} fallback={fallback} />
               </footer>

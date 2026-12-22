@@ -636,6 +636,10 @@ msgstr "{author} henkilön {ownerName} puolesta"
 msgid "{author}, sent by {by}"
 msgstr "{author}, lähettäjä {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} 1 000 keskustelulta, mitattu täällä annetuista vastauksista ({answers})"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# agentti ei ole missään tiimissä eikä näe yhtään postilaatikkoa.} other {# agenttia ei ole missään tiimissä eivätkä näe yhtään postilaatikkoa.}}"
@@ -3593,11 +3597,14 @@ msgstr "Suostumuspäivä"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "Tekoäly"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4297,6 +4304,12 @@ msgstr "Vastaus (valinnainen)"
 msgid "Answer cleared"
 msgstr "Vastaus tyhjennetty"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Vastaa myös muilla kielillä"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "Vastaa lukijoille siellä, missä he jumittuvat"
@@ -4612,6 +4625,10 @@ msgstr "Mukautettuna liittimenä claude.ai:ssa ja Claude Desktopissa"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Mukautettuna MCP-palvelimena ChatGPT:ssä verkossa"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Odotetusti: {right}/{all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5786,6 +5803,10 @@ msgstr "Muuta"
 #: src/features/auth/SignInPage.tsx
 msgid "Change address"
 msgstr "Vaihda osoite"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Vaihda kieliä"
 
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
@@ -7002,6 +7023,10 @@ msgstr "Hinta"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Hinta on arvioitu kolmelle vastaukselle keskustelua kohden tämän postilaatikon tietomäärän ja kielen perusteella."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Hinta on kolmelle vastaukselle keskustelua kohden. Jos mitattua keskiarvoa ei ole, se on arvioitu tämän postilaatikon tietomäärän ja kielen perusteella."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Lähettäminen ei onnistunut"
@@ -7303,6 +7328,10 @@ msgstr "Asiakas"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Asiakkaat"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Asiakkailta pyydetään ensin suostumus."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10232,7 +10261,9 @@ msgstr "Anna automaattiselle määritykselle"
 msgid "Handed over"
 msgstr "Luovutettu"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Handed over to the team"
 msgstr "Luovutettu tiimille"
@@ -10670,6 +10701,10 @@ msgstr "Haluan saada sähköposteja aiheesta {listName} lähettäjältä {inboxN
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Vastaan"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Olen tekoälyagentti, joka vastaa täällä: {name}. Voit milloin tahansa pyytää ihmistä vastaamaan."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11501,6 +11536,10 @@ msgstr "Se pysähtyy lopullisesti. Tuotu säilyy ja postilaatikon tunnukset pois
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Se pysähtyy lopullisesti. Tuotu säilyy ja Yuvan token poistetaan. Palvelussa {provider} ei muutu mikään."
 
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Se lopettaa, kun otat keskustelun hoitaaksesi tai lähetät vastauksen."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Se pysähtyy hetkessä. Jo lisätyt tilaajat pysyvät listalla."
@@ -11894,8 +11933,14 @@ msgstr "Kieliversiot"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Kielet"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Automaattisten vastausten kielet"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14289,6 +14334,7 @@ msgid "No conversations"
 msgstr "Ei keskusteluja"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Ei keskusteluja täällä."
@@ -14471,6 +14517,10 @@ msgstr "Ei vielä tunnisteita"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "Ei vielä tunnisteita. Lisää niitä asetuksissa."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "Mikään kieli ei ole vielä läpäissyt testiämme mallilla {id}. Jos et salli muita kieliä, agentti kirjoittaa luonnoksen ja luovuttaa jokaisen keskustelun tiimille."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15671,6 +15721,10 @@ msgstr "Macilla käytä Ctrlin sijaan Command-näppäintä"
 msgid "On a tie, the member who waited longest gets it."
 msgstr "Tasatilanteessa sen saa jäsen, joka on odottanut pisimpään."
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "Automaattisena se vastaa itse ja luovuttaa keskustelun tiimille, kun se on epävarma tai asiakas pyytää ihmistä."
+
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
 msgstr "Oletuksena päällä. Sivustoillesi vievät linkit saavat utm_source=newsletter, utm_medium=email ja kampanjan nimen, jotta Analytiikka näyttää tämän joukkolähetyksen tuomat käynnit. Linkit, joilla on omat utm_-parametrit, säilyttävät ne."
@@ -16746,6 +16800,10 @@ msgstr "Käytetyt tekstikohdat"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Läpäisi"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Testimme läpäisseet kielet mallilla {id}: {passed}. Muilla kielillä agentti kirjoittaa luonnoksen ja luovuttaa keskustelun tiimille."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19488,6 +19546,7 @@ msgstr "Lauantai"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19574,6 +19633,10 @@ msgstr "Tallenna tämä suodatin"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "Tallennettu"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Saved questions"
+msgstr "Tallennetut kysymykset"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -22466,6 +22529,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Poista {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Ota hoitaaksesi"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22831,6 +22899,10 @@ msgstr "Agentti saa toistaa sen kenelle tahansa, joka kirjoittaa sinulle."
 msgid "The agent stops using it at once."
 msgstr "Agentti lakkaa käyttämästä sitä heti."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Sen jälkeen agentti vastaa asiakkaille itse, eikä kukaan jäsen lue tekstiä ensin."
+
 #: src/features/settings/ai/text.ts
 msgid "The agent was turned off."
 msgstr "Agentti poistettiin käytöstä."
@@ -22855,6 +22927,11 @@ msgstr "Tekoälyagentti on pysähtynyt. Anna avaimelle käyttöoikeus palvelussa
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "Tekoälyagentti on pysähtynyt. Vaihda avain tai testaa se uudelleen, jos korjasit sen palvelussa {name}."
+
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "Tekoälyagentti vastaa"
 
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
@@ -23399,6 +23476,10 @@ msgstr "Tiedostot ovat liian suuria. Vie ilman liitteitä."
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Välitettävien viestien tiedostot ovat yhteensä yli 20 MiB. Välitä ilman liitteitä."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "Ensimmäinen vastaus alkaa tällä lauseella. Kun agentti on epävarma tai asiakas pyytää ihmistä, se luovuttaa keskustelun ja tiimi saa ilmoituksen."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24378,8 +24459,8 @@ msgid "The test stopped at a step."
 msgstr "Testi pysähtyi vaiheeseen."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Keskustelun teksti menee yhdistämällesi palveluntarjoajalle, ja jokainen luonnos maksaa rahaa tililläsi siellä."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Keskustelun teksti menee yhdistämällesi palveluntarjoajalle, ja jokainen luonnos tai vastaus maksaa rahaa tililläsi siellä."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24607,6 +24688,10 @@ msgstr "Nämä koskevat jokaista tuotetta, jolla ei ole omaa tavoitetta kyseisel
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Nämä keskustelut odottavat asiakkaan vastausta."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Nämä eivät läpäisseet testiä ja menevät aina tiimille: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25769,6 +25854,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Yritä uudelleen; jos tämä jatkuu, kerro tämän Yuva-palvelimen ylläpitäjälle."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -25834,6 +25920,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Poista käytöstä, kun logo sisältää jo nimen."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Ota käyttöön"
@@ -25841,6 +25928,10 @@ msgstr "Ota käyttöön"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Ota Google-tilille kaksivaiheinen vahvistus käyttöön, jos se ei ole vielä päällä."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Otetaanko automaattiset vastaukset käyttöön kanavassa {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27047,6 +27138,10 @@ msgstr "oli: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Lähetämme sinulle kertakäyttökoodin sähköpostitse. Ei salasanaa muistettavana."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Emme ole testanneet, kuinka hyvin tämä malli vastaa niillä."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Lähetimme tähän osoitteeseen 6-numeroisen koodin. Se on voimassa 10 minuuttia."
@@ -27177,6 +27272,10 @@ msgstr "Mitä asiakkaat näkevät chat-ikkunassa ja luokat, joista he valitsevat
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Mitä asiakkaat näkevät avatessaan keskustelun chat-ikkunassa tai sovelluksessa."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Mitä asiakkaat näkevät"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -27839,6 +27938,10 @@ msgstr "Ilman vahvistusta kuka tahansa voi kirjoittaa lomakkeeseesi jonkun toise
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Ilman omaa aihetta nämä saavat aiheen kielellä {base}: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Vielä ilman vastausta: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Ilman nimettömiä kävijöitä vain identiteettitunnuksella kirjautuneet käyttäjät voivat kirjoittaa."
@@ -28281,6 +28384,10 @@ msgstr "Sinulla ei ole luonnoksia. Kirjoittamasi viestit säilyvät täällä."
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "Et ole yhdistänyt yhtään sovellusta."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Et ole testannut tätä agenttia."
 
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."

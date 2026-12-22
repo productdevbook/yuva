@@ -1,7 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 
-import { expectsRun, isOlder, RUN_MS, runOf, runWithoutDraft, waitingMessage } from "@/features/conversation/ai/runs"
+import {
+  expectsRun,
+  isAnswering,
+  isOlder,
+  RUN_MS,
+  runOf,
+  runWithoutDraft,
+  waitingMessage,
+} from "@/features/conversation/ai/runs"
 import { drafts } from "@/features/settings/ai/changes"
 import { inboxAi, useAi } from "@/features/settings/ai/queries"
 import { api, unwrap, type AiRun, type Conversation, type Inbox, type Message } from "@/lib/api"
@@ -57,12 +65,13 @@ export function useAiDrafts({
     refetchInterval: (q) => {
       const known = q.state.data ?? NONE
       const asked = !!requested && !late && !known.some((r) => r.id === requested.id)
-      const own = drafting && (!suggestion || older) && expectsRun(known, waiting)
+      const own = drafting && (!suggestion || older) && expectsRun(known.filter(isAnswering), waiting)
       return asked ? 2_000 : own && 5_000
     },
   }).data
   const runs = stored ?? NONE
-  const newest = stored && (stored[0]?.id ?? null)
+  const answering = runs.filter(isAnswering)
+  const newest = stored && (answering[0]?.id ?? null)
 
   const done = !!requested && runs.some((r) => r.id === requested.id)
   const overtaken =
@@ -106,7 +115,13 @@ export function useAiDrafts({
     writing,
     error: request.variables?.scene === scene ? request.error : null,
     late: late && !ended && requested?.scene === scene,
-    undrafted: runWithoutDraft({ runs, shown, waiting, draft: suggestion, requested: requested?.id }),
+    undrafted: runWithoutDraft({
+      runs: runs.filter((r) => r.purpose === "draft"),
+      shown,
+      waiting,
+      draft: suggestion,
+      requested: requested?.id,
+    }),
     stopped: stopped && !!waiting && (!suggestion || older),
     spent: ai?.spending?.state === "spent",
     isOlder: (m: Message) => isOlder(m, waiting),

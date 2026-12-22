@@ -53,6 +53,7 @@ export const keys = {
   aiRuns: (ws: string, conversation: string) => ["ws", ws, "ai-runs", conversation] as const,
   aiDocuments: (ws: string, inbox: string) => ["ws", ws, "ai-documents", inbox] as const,
   aiDocument: (ws: string, id: string) => ["ws", ws, "ai-document", id] as const,
+  aiQuestions: (ws: string, inbox: string) => ["ws", ws, "ai-questions", inbox] as const,
   aiArticles: (ws: string, center: string) => ["ws", ws, "help", "articles", center, "ai"] as const,
   sso: (ws: string) => ["ws", ws, "sso"] as const,
   issueIntegrations: (ws: string) => ["ws", ws, "issue-integrations"] as const,

@@ -636,6 +636,10 @@ msgstr "{author}代表{ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author},发送者 {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "每 1,000 个对话 {average}，按此处 {answers} 条回答实测"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, other {# 位客服不在任何团队中，看不到任何收件箱。}}"
@@ -3593,11 +3597,14 @@ msgstr "同意时间"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4297,6 +4304,12 @@ msgstr "回答(可选)"
 msgid "Answer cleared"
 msgstr "已清除回答"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "也用其他语言回答"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "在读者遇到困难的地方解答"
@@ -4612,6 +4625,10 @@ msgstr "作为 claude.ai 和 Claude Desktop 中的自定义连接器"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "作为 ChatGPT 网页版中的自定义 MCP 服务器"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "符合预期：{right}/{all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5786,6 +5803,10 @@ msgstr "更改"
 #: src/features/auth/SignInPage.tsx
 msgid "Change address"
 msgstr "更改地址"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "更改语言"
 
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
@@ -7002,6 +7023,10 @@ msgstr "费用"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "费用按每个对话三次回答估算，依据此收件箱的知识量及其语言。"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "费用按每个对话三次回答计算。没有实测平均值时，依据此收件箱的知识量及其语言估算。"
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "无法发送"
@@ -7303,6 +7328,10 @@ msgstr "客户"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "客户"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "会先征求客户同意。"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10232,7 +10261,9 @@ msgstr "交给自动分配"
 msgid "Handed over"
 msgstr "已移交"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Handed over to the team"
 msgstr "已移交给团队"
@@ -10670,6 +10701,10 @@ msgstr "我想接收 {inboxName} 发来的关于 {listName} 的邮件。我可�
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "我来回复"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "我是 {name} 的 AI 智能体。您可以随时要求与真人沟通。"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11501,6 +11536,10 @@ msgstr "它会永久停止。已导入的内容保留,邮箱的凭据会被删�
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "它会永久停止。已导入的内容保留,Yuva 的令牌会被删除。{provider} 不会有任何更改。"
 
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "您接手或发送回复后，它就会停止。"
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "它会很快停止。已经添加的订阅者仍留在列表中。"
@@ -11894,8 +11933,14 @@ msgstr "语言版本"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "语言"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "自动回答的语言"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14289,6 +14334,7 @@ msgid "No conversations"
 msgstr "没有对话"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "这里没有对话。"
@@ -14471,6 +14517,10 @@ msgstr "还没有标签"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "还没有标签。请在设置中添加。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "还没有语言通过我们对 {id} 的测试。除非您允许其他语言，否则智能体会写一份草稿，并将每个对话移交给团队。"
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15671,6 +15721,10 @@ msgstr "在 Mac 上使用 Command 代替 Ctrl"
 msgid "On a tie, the member who waited longest gets it."
 msgstr "并列时，等待最久的成员获得。"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "设为自动后，它会自行回答；当它不确定或客户要求真人时，会移交给团队。"
+
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
 msgstr "默认开启。指向你网站的链接会带上 utm_source=newsletter、utm_medium=email 和活动名称,这样分析中就能看到此群发带来的访问。自带 utm_ 参数的链接会保持不变。"
@@ -16746,6 +16800,10 @@ msgstr "使用的段落"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "通过"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "通过我们对 {id} 的测试：{passed}。使用其他语言时，智能体会写一份草稿并移交给团队。"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19488,6 +19546,7 @@ msgstr "星期六"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19574,6 +19633,10 @@ msgstr "保存此筛选器"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "已保存"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Saved questions"
+msgstr "已保存的问题"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -22466,6 +22529,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "移除 {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "接手"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22831,6 +22899,10 @@ msgstr "智能体可能会向任何联系你的人复述它。"
 msgid "The agent stops using it at once."
 msgstr "智能体会立即停止使用它。"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "此后智能体会自行回答客户，不会先由成员阅读内容。"
+
 #: src/features/settings/ai/text.ts
 msgid "The agent was turned off."
 msgstr "智能体已关闭。"
@@ -22855,6 +22927,11 @@ msgstr "AI 智能体已停止。请在 {name} 为密钥授予权限并测试，�
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "AI 智能体已停止。请更换密钥；如果你已在 {name} 修复，请重新测试。"
+
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "AI 智能体正在回答"
 
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
@@ -23399,6 +23476,10 @@ msgstr "文件太大。请不带附件导出。"
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "转发消息的文件合计超过 20 MiB。请不带附件转发。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "第一条回答以这句话开头。当智能体不确定或客户要求真人时，它会移交对话并通知团队。"
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24378,8 +24459,8 @@ msgid "The test stopped at a step."
 msgstr "测试在某一步停止了。"
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "对话内容会发送给您连接的提供商，每份草稿都会在您的提供商账户中产生费用。"
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "对话内容会发送给您连接的提供商，每份草稿或回答都会在您的提供商账户中产生费用。"
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24607,6 +24688,10 @@ msgstr "这些适用于所有没有为该数值设置自有目标的产品。"
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "这些对话在等待客户回复。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "以下语言未通过，始终移交给团队：{failed}。"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25769,6 +25854,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "请重试;如果持续出现,请告知此 Yuva 服务器的运维人员。"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -25834,6 +25920,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Logo 已包含名称时请关闭。"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "开启"
@@ -25841,6 +25928,10 @@ msgstr "开启"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "如果尚未开启,请为 Google 账号开启两步验证。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "要在 {channel} 中开启自动回答吗？"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27047,6 +27138,10 @@ msgstr "原为：{0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "我们会通过邮件发送一次性验证码。无需记住密码。"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "我们尚未测试此模型用这些语言回答的效果。"
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "我们已向此地址发送 6 位验证码，有效期 10 分钟。"
@@ -27177,6 +27272,10 @@ msgstr "客户在聊天窗口中看到的内容，以及发送反馈时选择的
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "客户在聊天窗口或应用中打开对话时看到的内容。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "客户将看到的内容"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -27839,6 +27938,10 @@ msgstr "没有确认,任何人都可以在你的表单中输入别人的地址,�
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "没有自己的主题，将使用{base}主题的语言：{languages}。"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "尚无回答：{rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "没有匿名访客时，只有使用身份令牌登录的用户才能写信。"
@@ -28281,6 +28384,10 @@ msgstr "你没有草稿。你开始撰写的邮件会保存在这里。"
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "你还没有连接任何应用。"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "您还没有测试过这个智能体。"
 
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."

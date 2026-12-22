@@ -636,6 +636,10 @@ msgstr "{ownerName} 대신 {author}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, 보낸 사람 {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "대화 1,000건당 {average}, 이곳의 답변 {answers}건으로 측정"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, other {상담원 #명이 어떤 팀에도 속해 있지 않아 받은 편지함이 보이지 않습니다.}}"
@@ -3593,11 +3597,14 @@ msgstr "동의한 날짜"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4297,6 +4304,12 @@ msgstr "답변(선택)"
 msgid "Answer cleared"
 msgstr "답변을 해제했습니다"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "다른 언어로도 답변"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "독자가 막히는 곳에서 바로 답하세요"
@@ -4612,6 +4625,10 @@ msgstr "claude.ai와 Claude Desktop의 커스텀 커넥터로"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "웹 ChatGPT의 커스텀 MCP 서버로"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "예상대로: {all}개 중 {right}개"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5786,6 +5803,10 @@ msgstr "변경"
 #: src/features/auth/SignInPage.tsx
 msgid "Change address"
 msgstr "주소 변경"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "언어 변경"
 
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
@@ -7002,6 +7023,10 @@ msgstr "비용"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "비용은 대화당 답변 3회를 기준으로 이 받은 편지함의 지식 분량과 언어에 따라 추정한 값입니다."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "비용은 대화당 답변 3회 기준입니다. 측정된 평균이 없으면 이 받은 편지함의 지식 분량과 언어에 따라 추정합니다."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "보내지 못했습니다"
@@ -7303,6 +7328,10 @@ msgstr "고객"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "고객"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "고객에게 먼저 동의를 구합니다."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10232,7 +10261,9 @@ msgstr "자동 배정에 넘기기"
 msgid "Handed over"
 msgstr "넘김"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Handed over to the team"
 msgstr "팀에 넘김"
@@ -10670,6 +10701,10 @@ msgstr "{inboxName}에서 보내는 {listName} 관련 이메일을 받고 싶습
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "제가 답하겠습니다"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "저는 {name}의 AI 에이전트입니다. 언제든지 담당자 연결을 요청하실 수 있습니다."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11501,6 +11536,10 @@ msgstr "완전히 중지됩니다. 가져온 항목은 유지되고 메일함의
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "완전히 중지됩니다. 가져온 항목은 유지되고 Yuva의 토큰은 삭제됩니다. {provider}에는 변경이 없습니다."
 
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "대화를 넘겨받거나 답장을 보내면 멈춥니다."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "곧 중지됩니다. 이미 추가된 구독자는 리스트에 남습니다."
@@ -11894,8 +11933,14 @@ msgstr "언어 버전"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "언어"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "자동 답변 언어"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14289,6 +14334,7 @@ msgid "No conversations"
 msgstr "대화 없음"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "여기에는 대화가 없습니다."
@@ -14471,6 +14517,10 @@ msgstr "아직 레이블이 없습니다"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "아직 레이블이 없습니다. 설정에서 추가하세요."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "{id}(으)로 테스트를 통과한 언어가 아직 없습니다. 다른 언어를 허용하지 않으면 에이전트가 초안을 작성하고 모든 대화를 팀에 넘깁니다."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15671,6 +15721,10 @@ msgstr "Mac에서는 Ctrl 대신 Command를 사용하세요"
 msgid "On a tie, the member who waited longest gets it."
 msgstr "동점이면 가장 오래 기다린 멤버에게 배정됩니다."
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "자동으로 설정하면 에이전트가 직접 답변하고, 확실하지 않거나 고객이 담당자를 요청하면 팀에 넘깁니다."
+
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
 msgstr "기본값은 켜짐입니다. 내 사이트로 가는 링크에 utm_source=newsletter, utm_medium=email과 캠페인 이름이 붙어, 이 일괄 발송이 가져온 방문이 분석에 표시됩니다. 자체 utm_ 매개변수가 있는 링크는 그대로 유지됩니다."
@@ -16746,6 +16800,10 @@ msgstr "사용한 구절"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "통과"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "{id} 테스트를 통과한 언어: {passed}. 다른 언어에서는 에이전트가 초안을 작성하고 팀에 넘깁니다."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19488,6 +19546,7 @@ msgstr "토요일"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19574,6 +19633,10 @@ msgstr "이 필터 저장"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "저장됨"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Saved questions"
+msgstr "저장된 질문"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -22466,6 +22529,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "{0} 빼기"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "넘겨받기"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22831,6 +22899,10 @@ msgstr "에이전트가 문의하는 누구에게나 이 내용을 말할 수 �
 msgid "The agent stops using it at once."
 msgstr "에이전트가 즉시 이 텍스트를 사용하지 않습니다."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "이후 에이전트가 고객에게 직접 답변하며, 멤버가 내용을 먼저 읽지 않습니다."
+
 #: src/features/settings/ai/text.ts
 msgid "The agent was turned off."
 msgstr "에이전트가 꺼졌습니다."
@@ -22855,6 +22927,11 @@ msgstr "AI 에이전트가 멈췄습니다. {name}에서 키에 접근 권한을
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "AI 에이전트가 멈췄습니다. 키를 교체하거나, {name}에서 문제를 해결했다면 다시 테스트하세요."
+
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "AI 에이전트가 답변하고 있습니다"
 
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
@@ -23399,6 +23476,10 @@ msgstr "파일이 너무 큽니다. 첨부 파일 없이 내보내세요."
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "전달할 메시지의 파일이 합쳐서 20 MiB를 넘습니다. 첨부 파일 없이 전달하세요."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "첫 답변은 이 문장으로 시작합니다. 에이전트가 확실하지 않거나 고객이 담당자를 요청하면 대화를 넘기고 팀에 알립니다."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24378,8 +24459,8 @@ msgid "The test stopped at a step."
 msgstr "테스트가 한 단계에서 멈췄습니다."
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "대화 내용은 연결한 제공업체로 전송되며, 초안마다 해당 계정에 비용이 발생합니다."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "대화 내용은 연결한 제공업체로 전송되며, 초안이나 답변마다 해당 계정에 비용이 발생합니다."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24607,6 +24688,10 @@ msgstr "해당 수치에 자체 목표가 없는 모든 제품에 적용됩니�
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "이 대화는 고객의 답장을 기다립니다."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "통과하지 못해 항상 팀으로 넘어가는 언어: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25769,6 +25854,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "다시 시도하세요. 계속되면 이 Yuva 서버의 운영자에게 알리세요."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -25834,6 +25920,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "로고에 이미 이름이 들어 있으면 끄세요."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "켜기"
@@ -25841,6 +25928,10 @@ msgstr "켜기"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "아직 켜지 않았다면 Google 계정의 2단계 인증을 켜세요."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "{channel}에서 자동 답변을 켤까요?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27047,6 +27138,10 @@ msgstr "이전: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "일회용 코드를 이메일로 보내 드립니다. 기억할 비밀번호가 없습니다."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "이 모델이 해당 언어로 얼마나 잘 답변하는지는 테스트하지 않았습니다."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "이 주소로 6자리 코드를 보냈습니다. 10분간 유효합니다."
@@ -27177,6 +27272,10 @@ msgstr "채팅 창에서 고객에게 보이는 내용과 피드백을 보낼 �
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "고객이 채팅 창이나 앱에서 대화를 열 때 보이는 내용입니다."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "고객에게 표시되는 내용"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -27839,6 +27938,10 @@ msgstr "확인 없이는 누구나 다른 사람의 주소를 양식에 입력�
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "자체 제목이 없어 {base} 제목을 받는 언어: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "아직 답변 없음: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "익명 방문자가 없으면 ID 토큰으로 로그인한 사용자만 작성할 수 있습니다."
@@ -28281,6 +28384,10 @@ msgstr "임시 보관 메일이 없습니다. 작성을 시작한 메일이 여�
 #: src/features/account/AppsBox.tsx
 msgid "You have not connected any apps."
 msgstr "연결한 앱이 없습니다."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "이 에이전트를 아직 테스트하지 않았습니다."
 
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."

@@ -11,6 +11,7 @@ import {
   DropdownMenuShortcut,
 } from "@/components/ui/dropdown-menu"
 import { STATUS_VIEWS, toAutomatic, type InboxAddress, type InboxView } from "@/features/inbox/address"
+import { useAiView } from "@/features/inbox/InboxNav"
 import { useCounts, useDrafts, useMentions } from "@/features/inbox/queries"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
 import { useViewNames } from "@/features/inbox/viewNames"
@@ -37,6 +38,7 @@ export function ViewMenuItems({
     spam: counts?.spam,
     trash: counts?.trash,
   }
+  const ai = useAiView(address)
   const mail = useInboxes().data?.some((i) => i.purpose === "mail")
   const items = (list: readonly InboxView[]) =>
     list.map((v) => (
@@ -53,7 +55,7 @@ export function ViewMenuItems({
       >
         {items(STATUS_VIEWS)}
         <DropdownMenuSeparator />
-        {items(["all", ...(mail ? (["automatic"] as const) : []), ...OTHERS])}
+        {items(["all", ...(ai ? (["ai"] as const) : []), ...(mail ? (["automatic"] as const) : []), ...OTHERS])}
         {views.list.length > 0 && (
           <DropdownMenuGroup>
             <DropdownMenuSeparator />
