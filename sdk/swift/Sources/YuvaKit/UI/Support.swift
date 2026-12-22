@@ -36,6 +36,7 @@ enum L {
         case "attachment_too_large": return t("error.attachmentTooLarge")
         case "attachment_type_not_allowed": return t("error.attachmentType")
         case "attachment_type_mismatch": return t("error.attachmentMismatch")
+        case "outbox_full": return t("error.outboxFull")
         default: break
         }
         switch error.status {

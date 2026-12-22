@@ -22,6 +22,14 @@ struct Recorded: Sendable {
     let body: [String: String]
     var language: String?
     var raw = ""
+
+    func field(_ name: String) -> String {
+        if let value = body[name] { return value }
+        guard let start = raw.range(of: "name=\"\(name)\"\r\n\r\n"),
+              let end = raw.range(of: "\r\n", range: start.upperBound..<raw.endIndex)
+        else { return "" }
+        return String(raw[start.upperBound..<end.lowerBound])
+    }
 }
 
 final class FakeServer: @unchecked Sendable {
@@ -34,15 +42,76 @@ final class FakeServer: @unchecked Sendable {
     var contactExtra = ""
     var failPush = false
     var emailReply = (404, "")
+    var acceptsMessages = false
+    var failMessages = false
+    var refusals: [(status: Int, code: String, retryAfter: String?)] = []
+    private var stored: [(conversationId: String, clientId: String, body: String, bearer: String)] = []
+
+    var accepted: [(conversationId: String, clientId: String, body: String, bearer: String)] { lock.withLock { stored } }
+
+    func refuse(_ status: Int, _ code: String, retryAfter: String? = nil) {
+        lock.withLock { refusals.append((status, code, retryAfter)) }
+    }
+
+    func stopRefusing() { lock.withLock { refusals = [] } }
 
     var requests: [Recorded] { lock.withLock { log } }
 
     func setOffline(_ value: Bool) { lock.withLock { offline = value } }
 
+    func headers(_ request: Recorded) -> [String: String]? {
+        lock.withLock {
+            guard request.method == "POST", request.path.hasPrefix("/client/v1/conversations") else { return nil }
+            return refusals.first?.retryAfter.map { ["Retry-After": $0] }
+        }
+    }
+
+    private func receive(_ request: Recorded) -> (Int, Data) {
+        if failMessages { return (500, Data()) }
+        if !refusals.isEmpty {
+            let refusal = refusals.removeFirst()
+            return (refusal.status, Data(#"{"status":\#(refusal.status),"code":"\#(refusal.code)","detail":"refused"}"#.utf8))
+        }
+        guard acceptsMessages else { return (404, Data()) }
+        let clientId = request.field("client_id")
+        let parts = request.path.split(separator: "/")
+        let found = stored.first { $0.clientId == clientId }
+        let id = found?.conversationId ?? (parts.count > 3 ? String(parts[3]) : "new\(stored.count + 1)")
+        if found == nil { stored.append((id, clientId, request.field("body"), request.bearer ?? "")) }
+        let message = message(id, clientId, request.field("body"))
+        return (201, Data((parts.count > 3 ? message : #"{"conversation":\#(conversation(id)),"message":\#(message)}"#).utf8))
+    }
+
+    private func message(_ conversationId: String, _ clientId: String, _ body: String) -> String {
+        #"{"id":"m-\#(clientId)","conversation_id":"\#(conversationId)","direction":"in","author":{"type":"contact"},"#
+            + #""body":"\#(body)","client_id":"\#(clientId)","attachments":[],"created_at":"2099-01-01T00:00:00Z"}"#
+    }
+
+    private func conversation(_ id: String) -> String {
+        #"{"id":"\#(id)","kind":"conversation","subject":"","status":"open","unread":false,"#
+            + #""created_at":"2026-01-01T00:00:00Z"}"#
+    }
+
+    private func read(_ path: String) -> (Int, Data) {
+        let parts = path.split(separator: "/")
+        if parts.count == 3 {
+            let ids = Set(stored.map(\.conversationId)).sorted()
+            return (200, Data(#"{"items":[\#(ids.map(conversation).joined(separator: ","))]}"#.utf8))
+        }
+        let id = String(parts[3])
+        if parts.count == 4 { return (200, Data(conversation(id).utf8)) }
+        let messages = stored.filter { $0.conversationId == id }.reversed().map { message(id, $0.clientId, $0.body) }
+        return (200, Data(#"{"items":[\#(messages.joined(separator: ","))]}"#.utf8))
+    }
+
     func respond(_ request: Recorded) throws -> (Int, Data) {
         try lock.withLock {
             log.append(request)
             if offline { throw URLError(.notConnectedToInternet) }
+            if request.path.hasPrefix("/client/v1/conversations") {
+                if request.method == "POST" { return receive(request) }
+                if request.method == "GET", acceptsMessages { return read(request.path) }
+            }
             switch (request.method, request.path) {
             case ("DELETE", "/client/v1/session"):
                 return (204, Data())
@@ -136,8 +205,9 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
             body: Self.fields(body), language: request.value(forHTTPHeaderField: "Accept-Language"),
             raw: String(decoding: body, as: UTF8.self))
         do {
+            let headers = server.headers(recorded)
             let (status, data) = try server.respond(recorded)
-            let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!
+            let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: headers)!
             client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
             client?.urlProtocol(self, didLoad: data)
             client?.urlProtocolDidFinishLoading(self)
@@ -176,12 +246,15 @@ let identityToken: String = {
 
 func makeClient(
     _ server: FakeServer, store: MemoryStore, identity: (@Sendable () async throws -> String?)? = nil,
-    maxAttachmentSize: Int = YuvaConfiguration.defaultMaxAttachmentSize
+    maxAttachmentSize: Int = YuvaConfiguration.defaultMaxAttachmentSize,
+    root: URL = .temporaryDirectory.appending(path: "yuva-tests-" + UUID().uuidString)
 ) -> YuvaClient {
     let configuration = YuvaConfiguration(
         serverURL: URL(string: "https://yuva.test")!, channelKey: "pk", identityToken: identity,
         maxAttachmentSize: maxAttachmentSize)
-    return YuvaClient(configuration: configuration, urlSession: StubProtocol.session(for: server), store: store, appId: "dev.test")
+    return YuvaClient(
+        configuration: configuration, urlSession: StubProtocol.session(for: server), store: store, appId: "dev.test",
+        outbox: OutboxStore(channelKey: "pk", root: root))
 }
 
 private func savedSession(_ token: String) -> StoredSession {

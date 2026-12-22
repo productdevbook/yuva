@@ -190,6 +190,13 @@ yüklenmeden önce reddedilir. Ekibinizin gönderdiği dosyalar Quick Look'ta (i
 kendi görüntüleyicisinde (Android) açılır. Açılan dosyalar ve görseller, cihaz yedeklerinin dışında, uygulamanın
 geçici alanında kalır; `signOut()` ve başka bir kullanıcı için oturum başlatan `identify()` bunları siler.
 
+iOS'ta kullanıcının bağlantı yokken gönderdiği mesaj cihazda tutulur ve uygulama yeniden açık ve çevrimiçi
+olduğunda gönderilir; konuşmadan çıkılmış ya da uygulama yeniden başlatılmış olsa da. Mesaj konuşmada ve listede
+"Gönderilmeyi bekliyor" olarak görünür; sunucunun reddettiği mesaj "Gönderilemedi" yazısı, nedeni, Tekrar dene ve
+Sil ile görünür. Uygulama çalışmıyorken hiçbir şey gönderilmez. Gönderilmemiş mesajlar ve yazma alanında kalan
+metin, cihaz yedeklerinin dışında, uygulamanın özel alanında tutulur; `signOut()` ve başka bir kullanıcının
+`identify()` çağrısı bunları siler.
+
 Müsait kimse yoksa konuşma ekranı, anonim kullanıcıdan ilk mesajından sonra bir e-posta adresi ister. Yuva bu
 adrese bir onay bağlantısı gönderir; adres onaylanınca kullanıcının okumadığı yanıtlar ona e-postayla da ulaşır.
 Kart daha sonra bağlantının gönderildiğini, teslim edilemediğini ya da onaylandığını gösterir; kullanıcı adresi
@@ -257,6 +264,7 @@ Kimlik token'ınız `name` taşıyorsa uygulamanızın kendi manifestosuna ve ya
 | `start()`, `identify()`, `signOut()` | Oturum. |
 | `conversations()`, `messages(...)` | Sayfalı okuma. |
 | `startConversation(...)`, `sendMessage(...)` | İsteğe bağlı eklerle yazma. |
+| `outbox` (iOS) | Çevrimdışıyken kaybolmayan mesajlar; kendi ekranlarınız içindir, `startConversation` ve `sendMessage` ise hata fırlatır. `send(conversationId:body:attachments:)` saklar ve gönderir, `pending(conversationId:)` henüz gönderilmeyenleri `state` (`sending`, `queued`, `failed`) ve `error` değerleriyle listeler, `retry(clientId:)` ve `discard(clientId:)` tek bir mesaj içindir, `draft(conversationId:)` ve `setDraft(conversationId:text:)` gönderilmemiş metni 30 gün tutar. `conversationId` verilmezse ilk mesajın başlatacağı konuşma kastedilir. `YuvaEvent.outboxChanged(conversationId)` ne zaman yeniden okuyacağınızı bildirir. 50 mesajın ya da 100 MiB'ın üzerinde `send` `outbox_full` fırlatır. |
 | `upload(contentsOf: url)` (Android `upload(uri)`) | Kullanıcının seçtiği bir dosyadan ek (`YuvaUpload`) oluşturur. Önce türüne ve boyutuna bakar; uygun değilse dosyayı yüklemeden sunucunun `413 attachment_too_large` ya da `415 attachment_type_not_allowed` hatasını fırlatır. |
 | `sendFeedback(YuvaFeedback(...))` | Geri bildirim. |
 | `rate(conversationId, rating, comment)` | `canRate` true olduğunda. |

@@ -379,6 +379,7 @@ public enum YuvaEvent: Sendable {
     case presence(YuvaPresence)
     case inboxUpdated(YuvaInbox)
     case contactUpdated(YuvaContact)
+    case outboxChanged(conversationId: String?)
     case resyncRequired
     case connectionChanged(connected: Bool)
 }

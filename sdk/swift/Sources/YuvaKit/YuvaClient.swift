@@ -26,6 +26,7 @@ public struct YuvaError: Error, Sendable, LocalizedError {
     public let code: String
     public let detail: String?
     var refusal: YuvaAttachmentRefusal?
+    var retryAfter: TimeInterval?
 
     public var errorDescription: String? { detail ?? code }
 }
@@ -38,9 +39,13 @@ public actor YuvaClient {
     public nonisolated let configuration: YuvaConfiguration
     public nonisolated let updates: YuvaUpdates
     nonisolated let files: AttachmentStore
+    nonisolated let outboxStore: OutboxStore
+    private nonisolated let foreground = ForegroundObserver()
+    var outboxRuntime = OutboxRuntime()
     private let urlSession: URLSession
     private let store: any SessionStorage
     private var token: String?
+    private var tokenSubject: String?
     private var identityEnabled = true
     private var cachedClientInfo: YuvaClientInfo?
     private var sessionBusy = false
@@ -62,14 +67,19 @@ public actor YuvaClient {
 
     init(
         configuration: YuvaConfiguration, urlSession: URLSession, store: any SessionStorage,
-        appId: String? = Bundle.main.bundleIdentifier, files: AttachmentStore? = nil
+        appId: String? = Bundle.main.bundleIdentifier, files: AttachmentStore? = nil,
+        outbox: OutboxStore? = nil
     ) {
         self.appId = appId
         self.files = files ?? AttachmentStore(channelKey: configuration.channelKey)
+        outboxStore = outbox ?? OutboxStore(channelKey: configuration.channelKey)
         self.configuration = configuration
         self.urlSession = urlSession
         self.store = store
         updates = YuvaUpdates(fetch: { try await YuvaClient.appUpdate(configuration, urlSession) })
+        foreground.observe { [weak self] in
+            Task { await self?.flushOutbox() }
+        }
         if let pending = PushRegistry.shared.add(self) {
             Task { await self.setPushToken(pending) }
         }
@@ -77,6 +87,7 @@ public actor YuvaClient {
 
     @discardableResult
     public func start() async throws -> YuvaSession {
+        flushOutbox()
         _ = try await sessionToken()
         if let session { return session }
         return try await refreshSession()
@@ -115,10 +126,13 @@ public actor YuvaClient {
             pending.append(candidate)
         }
         token = nil
+        tokenSubject = nil
         session = nil
         sessionLanguage = nil
         lastEventId = 0
         files.clear()
+        clearOutbox()
+        outboxRuntime.subject = .some(nil)
         store.save(StoredSession(pendingRevoke: pending))
         await revoke(pending)
         unlockSession()
@@ -272,11 +286,52 @@ public actor YuvaClient {
         if subscribers.isEmpty { stopRealtime() }
     }
 
-    private func broadcast(_ event: YuvaEvent) {
+    func broadcast(_ event: YuvaEvent) {
         for continuation in subscribers.values { continuation.yield(event) }
     }
 
     // MARK: Session
+
+    var outboxSubject: String? { outboxRuntime.subject ?? store.load().subject }
+
+    private func outboxToken(_ entry: OutboxEntry) async throws -> String {
+        let owner = outboxStore.read().owner
+        if token != nil, tokenSubject != owner {
+            await lockSession()
+            unlockSession()
+        }
+        let current = try await sessionToken(fresh: token != nil && tokenSubject != owner)
+        let index = outboxStore.read()
+        guard current == token, tokenSubject == index.owner,
+              index.messages.contains(where: { $0.clientId == entry.clientId })
+        else { throw URLError(.cancelled) }
+        return current
+    }
+
+    func deliver(_ entry: OutboxEntry) async throws -> OutboxDelivery {
+        guard let uploads = try? outboxStore.uploads(of: entry) else { throw OutboxAttachmentMissing() }
+        var fields = ["body": entry.body, "client_id": entry.clientId]
+        var path = "client/v1/conversations"
+        if let id = entry.conversationId {
+            path += "/\(id)/messages"
+        } else {
+            fields["help_article_id"] = entry.helpArticleId
+        }
+        let body = Body(fields: fields, files: uploads, clientInfo: await clientInfoData())
+        let token = try await outboxToken(entry)
+        let response: (Data, Int)
+        do {
+            response = try await raw("POST", path, query: [], body: body, token: token)
+        } catch let error as YuvaError where error.status == 401 {
+            if self.token == token { dropSession() }
+            let renewed = try await outboxToken(entry)
+            restartRealtime()
+            response = try await raw("POST", path, query: [], body: body, token: renewed)
+        }
+        if entry.conversationId != nil { return OutboxDelivery(message: try decode(response), conversation: nil) }
+        let started: YuvaConversationStarted = try decode(response)
+        return OutboxDelivery(message: started.message, conversation: started.conversation)
+    }
 
     private func clientInfo() async -> YuvaClientInfo? {
         guard configuration.sendsClientInfo else { return nil }
@@ -344,6 +399,7 @@ public actor YuvaClient {
         var stored = store.load()
         let identity = identityEnabled ? try await configuration.identityToken?() : nil
         let subject = identity.flatMap(IdentityToken.subject(of:))
+        if let subject { adoptOutbox(subject) }
         if !fresh, let saved = stored.token, stored.subject == subject,
            let expires = stored.expiresAt, expires > Date().addingTimeInterval(60) {
             do {
@@ -364,7 +420,9 @@ public actor YuvaClient {
     private func apply(_ info: YuvaSession, token: String, subject: String?, stored: inout StoredSession) {
         if self.token != token { lastEventId = 0 }
         if stored.isAnotherUser(subject) { files.clear() }
+        adoptOutbox(subject)
         self.token = token
+        tokenSubject = subject
         session = info
         sessionLanguage = Locale.preferredLanguages.first
         publish(info.inbox)
@@ -559,9 +617,18 @@ public actor YuvaClient {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else {
             let problem = try? YuvaJSON.decoder.decode(Problem.self, from: data)
-            throw YuvaError(status: status, code: problem?.code ?? "http_\(status)", detail: problem?.detail ?? problem?.title)
+            throw YuvaError(
+                status: status, code: problem?.code ?? "http_\(status)", detail: problem?.detail ?? problem?.title,
+                retryAfter: retryAfter(response))
         }
         return (data, status)
+    }
+
+    private static func retryAfter(_ response: URLResponse) -> TimeInterval? {
+        guard let value = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Retry-After"), let seconds = Int(value),
+              seconds >= 0
+        else { return nil }
+        return TimeInterval(min(max(seconds, 1), 24 * 3600))
     }
 
     private func decode<T: Decodable>(_ response: (Data, Int)) throws -> T {
@@ -708,6 +775,7 @@ public actor YuvaClient {
         case "ready":
             lastEventId = max(lastEventId, envelope.lastEventId ?? 0)
             broadcast(.connectionChanged(connected: true))
+            flushOutbox()
             return true
         case "resync_required":
             broadcast(.resyncRequired)
@@ -715,6 +783,7 @@ public actor YuvaClient {
             if let conversation = payload(YuvaConversation.self) { broadcast(.conversationCreated(conversation)) }
         case "conversation.removed":
             if let id = payload(RemovedData.self)?.id ?? envelope.conversationId {
+                removeFromOutbox(id)
                 broadcast(.conversationRemoved(id: id))
             }
         case "conversation.updated":

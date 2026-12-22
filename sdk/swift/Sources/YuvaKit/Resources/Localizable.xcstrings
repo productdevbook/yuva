@@ -3733,6 +3733,293 @@
         }
       }
     },
+    "error.outboxFull": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many messages are waiting to be sent."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilmeyi bekleyen çok fazla mesaj var."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هناك عدد كبير جدًا من الرسائل في انتظار الإرسال."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অনেক বেশি বার্তা পাঠানোর অপেক্ষায় আছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi ha massa missatges pendents d’enviar."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na odeslání čeká příliš mnoho zpráv."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der er for mange beskeder, som venter på at blive sendt."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu viele Nachrichten warten auf den Versand."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Υπερβολικά πολλά μηνύματα περιμένουν να σταλούν."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay demasiados mensajes pendientes de envío."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay demasiados mensajes pendientes de envío."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liian monta viestiä odottaa lähetystä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trop de messages sont en attente d’envoi."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trop de messages sont en attente d’envoi."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઘણા બધા સંદેશા મોકલવાની રાહમાં છે."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יותר מדי הודעות ממתינות לשליחה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बहुत सारे संदेश भेजे जाने की प्रतीक्षा में हैं।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previše poruka čeka na slanje."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Túl sok üzenet vár küldésre."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terlalu banyak pesan yang menunggu dikirim."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Troppi messaggi sono in attesa di invio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送信待ちのメッセージが多すぎます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ತುಂಬಾ ಸಂದೇಶಗಳು ಕಳುಹಿಸಲು ಕಾಯುತ್ತಿವೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전송 대기 중인 메시지가 너무 많습니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വളരെയധികം സന്ദേശങ്ങൾ അയയ്ക്കാൻ കാത്തിരിക്കുന്നു."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "खूप जास्त संदेश पाठवण्याच्या प्रतीक्षेत आहेत."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terlalu banyak mesej menunggu untuk dihantar."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For mange meldinger venter på å bli sendt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er wachten te veel berichten op verzending."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ବହୁତ ଅଧିକ ମେସେଜ୍ ପଠାଇବାକୁ ଅପେକ୍ଷାରତ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬਹੁਤ ਸਾਰੇ ਸੁਨੇਹੇ ਭੇਜਣ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹਨ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbyt wiele wiadomości oczekuje na wysłanie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Há mensagens demais aguardando envio."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Há demasiadas mensagens a aguardar envio."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prea multe mesaje așteaptă să fie trimise."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Слишком много сообщений ожидает отправки."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na odoslanie čaká príliš veľa správ."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preveč sporočil čaka na pošiljanje."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "För många meddelanden väntar på att skickas."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மிக அதிகமான செய்திகள் அனுப்பக் காத்திருக்கின்றன."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చాలా ఎక్కువ సందేశాలు పంపడానికి వేచి ఉన్నాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีข้อความรอส่งมากเกินไป"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Забагато повідомлень очікує надсилання."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بہت زیادہ پیغامات بھیجے جانے کے منتظر ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có quá nhiều tin nhắn đang chờ gửi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待发送的消息过多。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待傳送的訊息過多。"
+          }
+        }
+      }
+    },
     "feedback.allowEmail": {
       "extractionState": "manual",
       "localizations": {
@@ -18944,289 +19231,863 @@
         }
       }
     },
-    "thread.failed": {
+    "thread.waiting": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not sent. Tap to retry."
+            "value": "Waiting to send"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gönderilemedi. Yeniden denemek için dokunun."
+            "value": "Gönderilmeyi bekliyor"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لم يتم الإرسال. اضغط لإعادة المحاولة."
+            "value": "في انتظار الإرسال"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "পাঠানো যায়নি। আবার চেষ্টা করতে ট্যাপ করুন।"
+            "value": "পাঠানোর অপেক্ষায়"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "No enviat. Toca per tornar-ho a provar."
+            "value": "Pendent d’enviar"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neodesláno. Klepnutím to zkusíte znovu."
+            "value": "Čeká na odeslání"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikke sendt. Tryk for at prøve igen."
+            "value": "Venter på at blive sendt"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nicht gesendet. Zum Wiederholen tippen."
+            "value": "Wartet auf Versand"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Δεν στάλθηκε. Πατήστε για να δοκιμάσετε ξανά."
+            "value": "Σε αναμονή αποστολής"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No enviado. Toca para reintentar."
+            "value": "Pendiente de envío"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "No enviado. Toca para reintentar."
+            "value": "Pendiente de envío"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ei lähetetty. Yritä uudelleen napauttamalla."
+            "value": "Odottaa lähetystä"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non envoyé. Touchez pour réessayer."
+            "value": "En attente d’envoi"
           }
         },
         "fr-CA": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non envoyé. Touchez pour réessayer."
+            "value": "En attente d’envoi"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "મોકલાયો નથી. ફરી પ્રયાસ કરવા ટૅપ કરો."
+            "value": "મોકલવાની રાહમાં"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "לא נשלחה. הקישו כדי לנסות שוב."
+            "value": "ממתינה לשליחה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "भेजा नहीं गया। दोबारा कोशिश के लिए टैप करें।"
+            "value": "भेजे जाने की प्रतीक्षा में"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nije poslano. Dodirnite za ponovni pokušaj."
+            "value": "Čeka na slanje"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nem lett elküldve. Koppintson az újrapróbáláshoz."
+            "value": "Küldésre vár"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak terkirim. Ketuk untuk mencoba lagi."
+            "value": "Menunggu dikirim"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non inviato. Tocca per riprovare."
+            "value": "In attesa di invio"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "送信できませんでした。タップして再試行してください。"
+            "value": "送信待ち"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಕಳುಹಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ."
+            "value": "ಕಳುಹಿಸಲು ಕಾಯುತ್ತಿದೆ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "전송하지 못했습니다. 탭하여 다시 시도하세요."
+            "value": "전송 대기 중"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "അയച്ചില്ല. വീണ്ടും ശ്രമിക്കാൻ ടാപ്പ് ചെയ്യൂ."
+            "value": "അയയ്ക്കാൻ കാത്തിരിക്കുന്നു"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "पाठवले नाही. पुन्हा प्रयत्न करण्यासाठी टॅप करा."
+            "value": "पाठवण्याच्या प्रतीक्षेत"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dihantar. Ketik untuk cuba lagi."
+            "value": "Menunggu untuk dihantar"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ikke sendt. Trykk for å prøve igjen."
+            "value": "Venter på å bli sendt"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niet verzonden. Tik om opnieuw te proberen."
+            "value": "Wacht op verzending"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ପଠାଯାଇନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରିବାକୁ ଟାପ୍ କରନ୍ତୁ।"
+            "value": "ପଠାଇବାକୁ ଅପେକ୍ଷାରତ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਲਈ ਟੈਪ ਕਰੋ।"
+            "value": "ਭੇਜਣ ਦੀ ਉਡੀਕ ਵਿੱਚ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie wysłano. Dotknij, aby spróbować ponownie."
+            "value": "Oczekuje na wysłanie"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não enviada. Toque para tentar de novo."
+            "value": "Aguardando envio"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não enviada. Toque para tentar novamente."
+            "value": "A aguardar envio"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Netrimis. Atinge pentru a reîncerca."
+            "value": "În așteptarea trimiterii"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не отправлено. Нажмите, чтобы повторить."
+            "value": "Ожидает отправки"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neodoslané. Klepnutím to skúsite znova."
+            "value": "Čaká na odoslanie"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ni poslano. Dotaknite se za ponoven poskus."
+            "value": "Čaka na pošiljanje"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inte skickat. Tryck för att försöka igen."
+            "value": "Väntar på att skickas"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "அனுப்பப்படவில்லை. மீண்டும் முயல தட்டுங்கள்."
+            "value": "அனுப்பக் காத்திருக்கிறது"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "పంపబడలేదు. మళ్లీ ప్రయత్నించడానికి నొక్కండి."
+            "value": "పంపడానికి వేచి ఉంది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ส่งไม่สำเร็จ แตะเพื่อลองอีกครั้ง"
+            "value": "รอส่ง"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не надіслано. Торкніться, щоб повторити."
+            "value": "Очікує надсилання"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "بھیجا نہیں گیا۔ دوبارہ کوشش کے لیے ٹیپ کریں۔"
+            "value": "بھیجے جانے کا منتظر"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chưa gửi được. Chạm để thử lại."
+            "value": "Đang chờ gửi"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "未发送。点按重试。"
+            "value": "等待发送"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "未傳送。點一下以重試。"
+            "value": "等待傳送"
+          }
+        }
+      }
+    },
+    "thread.notSent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilemedi"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم الإرسال"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পাঠানো যায়নি"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No enviat"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neodesláno"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke sendt"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht gesendet"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν στάλθηκε"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No enviado"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No enviado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ei lähetetty"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non envoyé"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non envoyé"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મોકલાયો નથી"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא נשלחה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भेजा नहीं गया"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nije poslano"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem lett elküldve"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak terkirim"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non inviato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送信できませんでした"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಕಳುಹಿಸಲಾಗಿಲ್ಲ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전송하지 못했습니다"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "അയച്ചില്ല"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पाठवले नाही"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dihantar"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikke sendt"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet verzonden"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ପଠାଯାଇନାହିଁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie wysłano"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não enviada"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não enviada"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Netrimis"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не отправлено"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neodoslané"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ni poslano"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inte skickat"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அனுப்பப்படவில்லை"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పంపబడలేదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่งไม่สำเร็จ"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не надіслано"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بھیجا نہیں گیا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa gửi được"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未发送"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未傳送"
+          }
+        }
+      }
+    },
+    "thread.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মুছুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suprimeix"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smazat"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διαγραφή"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poista"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ડિલીટ કરો"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מחיקה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हटाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izbriši"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Törlés"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hapus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಅಳಿಸಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഇല്ലാതാക്കുക"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हटवा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padam"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slett"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderen"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଡିଲିଟ୍ କରନ୍ତୁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਿਟਾਓ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluir"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odstrániť"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izbriši"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radera"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நீக்கு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "తొలగించు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลบ"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалити"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除"
           }
         }
       }

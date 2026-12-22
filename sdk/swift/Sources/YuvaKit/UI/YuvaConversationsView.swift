@@ -18,6 +18,8 @@ final class ConversationsModel {
     var loading = false
     var failed = false
     var removal: Removal?
+    var waiting: [String?: OutboxPreview] = [:]
+    private var unloaded = true
     private var messagesCursor: String?
     private var feedbackCursor: String?
 
@@ -36,9 +38,33 @@ final class ConversationsModel {
         tab == .messages ? messages : feedback
     }
 
+    func rows(_ tab: ConversationsTab) -> [YuvaConversation] {
+        guard tab == .messages else { return feedback }
+        let known = Set((messages + feedback).map(\.id))
+        let unsent = waiting.values
+            .filter { preview in preview.conversationId.map { unloaded && !known.contains($0) } ?? true }
+            .sorted { $0.createdAt > $1.createdAt }
+        return unsent.map(Self.unsent) + messages
+    }
+
+    func waiting(_ conversation: YuvaConversation) -> OutboxPreview? {
+        waiting[conversation.id.isEmpty ? nil : conversation.id]
+    }
+
+    private static func unsent(_ preview: OutboxPreview) -> YuvaConversation {
+        YuvaConversation(
+            id: preview.conversationId ?? "", subject: "", status: .open, lastMessage: nil,
+            lastMessageAt: preview.createdAt, unread: false, lastReadByMemberAt: nil, createdAt: preview.createdAt)
+    }
+
+    func syncOutbox() async {
+        waiting = Dictionary(uniqueKeysWithValues: await client.waitingPreviews().map { ($0.conversationId, $0) })
+    }
+
     func load() async {
         loading = messages.isEmpty && feedback.isEmpty
         defer { loading = false }
+        await syncOutbox()
         do {
             session = try await client.start()
             async let sent = client.conversations(kind: [.feedback])
@@ -49,8 +75,10 @@ final class ConversationsModel {
             feedback = sentPage.items
             feedbackCursor = sentPage.nextCursor
             failed = false
+            unloaded = false
         } catch {
             failed = messages.isEmpty && feedback.isEmpty
+            unloaded = failed
         }
     }
 
@@ -93,6 +121,13 @@ final class ConversationsModel {
                 session = await client.session
             case .resyncRequired:
                 await load()
+            case .connectionChanged(let connected):
+                if connected, unloaded, !loading { await load() }
+            case .outboxChanged(let id):
+                await syncOutbox()
+                if let id, !unloaded, waiting[id] == nil, !(messages + feedback).contains(where: { $0.id == id }) {
+                    await refresh(id)
+                }
             default:
                 break
             }
@@ -125,6 +160,10 @@ enum ThreadRoute: Hashable {
     var id: String? {
         if case .conversation(let id) = self { return id }
         return nil
+    }
+
+    static func to(_ conversation: YuvaConversation) -> ThreadRoute {
+        conversation.id.isEmpty ? .new : .conversation(conversation.id)
     }
 }
 
@@ -252,7 +291,7 @@ public struct YuvaConversationsView: View {
     private var content: some View {
         if model.loading {
             ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else if model.failed {
+        } else if model.failed && model.rows(tab).isEmpty {
             ContentUnavailableView {
                 Label(L.t("error.generic"), systemImage: "wifi.exclamationmark")
             } actions: {
@@ -265,8 +304,8 @@ public struct YuvaConversationsView: View {
                 Button(L.t("feedback.title")) { sendingFeedback = true }
                     .buttonStyle(.borderedProminent)
             }
-        } else if section == .messages && model.messages.isEmpty
-            || section == nil && model.messages.isEmpty && !model.hasFeedback {
+        } else if section == .messages && model.rows(.messages).isEmpty
+            || section == nil && model.rows(.messages).isEmpty && !model.hasFeedback {
             ContentUnavailableView {
                 Label(L.t("conversations.empty"), systemImage: "bubble.left.and.bubble.right.fill")
             } description: {
@@ -276,7 +315,7 @@ public struct YuvaConversationsView: View {
                     .buttonStyle(.borderedProminent)
             }
         } else {
-            let items = model.items(tab)
+            let items = model.rows(tab)
             VStack(spacing: 0) {
                 if section == nil && model.hasFeedback {
                     Picker("", selection: $tab) {
@@ -290,12 +329,13 @@ public struct YuvaConversationsView: View {
                 }
                 List(items) { conversation in
                     Button {
-                        path.append(.conversation(conversation.id))
+                        path.append(.to(conversation))
                     } label: {
                         if conversation.isFeedback {
-                            FeedbackRow(conversation: conversation)
+                            FeedbackRow(conversation: conversation, waiting: model.waiting(conversation))
                         } else {
-                            ConversationRow(conversation: conversation, inbox: model.session?.inbox)
+                            ConversationRow(
+                                conversation: conversation, inbox: model.session?.inbox, waiting: model.waiting(conversation))
                         }
                     }
                     .buttonStyle(.plain)
@@ -390,10 +430,12 @@ struct RowLayout<Leading: View, Extra: View>: View {
 struct ConversationRow: View {
     let conversation: YuvaConversation
     var inbox: YuvaInbox?
+    var waiting: OutboxPreview?
 
     var body: some View {
         RowLayout(
-            title: title, preview: preview, date: conversation.lastMessageAt ?? conversation.createdAt,
+            title: title, preview: waiting?.label ?? preview,
+            date: waiting?.createdAt ?? conversation.lastMessageAt ?? conversation.createdAt,
             unread: conversation.unread
         ) {
             AvatarView(
@@ -418,13 +460,19 @@ struct ConversationRow: View {
     }
 }
 
+extension OutboxPreview {
+    var label: String { L.t(failed ? "thread.notSent" : "thread.waiting") + (text.isEmpty ? "" : ": " + text) }
+}
+
 struct FeedbackRow: View {
     let conversation: YuvaConversation
+    var waiting: OutboxPreview?
 
     var body: some View {
         RowLayout(
             title: conversation.feedback?.displayName ?? L.t("feedback.kind"),
-            preview: firstLine, date: conversation.lastMessageAt ?? conversation.createdAt,
+            preview: waiting?.label ?? firstLine,
+            date: waiting?.createdAt ?? conversation.lastMessageAt ?? conversation.createdAt,
             unread: conversation.unread, previewLines: 1
         ) {
             CategoryIcon(key: conversation.feedback?.categoryKey, size: ConversationRowMetrics.avatar)
