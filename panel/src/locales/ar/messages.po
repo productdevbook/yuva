@@ -6357,10 +6357,6 @@ msgstr "جهة الاتصال"
 msgid "Contact attribute"
 msgstr "سمة جهة الاتصال"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "البريد الإلكتروني لجهة الاتصال"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "حقول جهة الاتصال"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "أنشأ تصدير تحليلات"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "أنشأ تصديرًا لبيانات جهة اتصال"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "أنشأه"
@@ -6841,10 +6833,6 @@ msgstr "أنشأ مفتاح API باسم {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "أنشأ قاعدة الأتمتة {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "أنشأ علامة جهات الاتصال {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "حذف قاعدة الأتمتة {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "حذف علامة جهات الاتصال {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "حذف صندوق الوارد {name}"
 
@@ -7837,10 +7821,6 @@ msgstr "تنزيل البريد الإلكتروني الأصلي (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "تنزيل الصفوف المستبعدة"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "نزّل تصديرًا لبيانات جهة اتصال"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "ينجح SPF لـ {spfDomain}، وليس لنطاق الإرسال {from
 msgid "SPF passes for {spfDomain}."
 msgstr "ينجح SPF لـ {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "تم تقسيم محادثة"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "تقسيم حسب"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "فُصلت من محادثة أخرى"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "نُقلت رسائل إلى محادثة جديدة"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

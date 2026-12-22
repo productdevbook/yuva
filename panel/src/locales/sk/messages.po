@@ -6357,10 +6357,6 @@ msgstr "Kontakt"
 msgid "Contact attribute"
 msgstr "Atribút kontaktu"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "E-mail kontaktu"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Polia kontaktu"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Vytvoril(a) export analytiky"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Vytvoril(a) export údajov kontaktu"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Vytvoril(a)"
@@ -6841,10 +6833,6 @@ msgstr "Vytvoril(a) kľúč API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Vytvoril(a) pravidlo automatizácie {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Vytvoril(a) tag kontaktov {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Odstránil(a) pravidlo automatizácie {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Zmazal(a) tag kontaktov {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Zmazal(a) schránku {name}"
 
@@ -7837,10 +7821,6 @@ msgstr "Stiahnuť pôvodný e-mail (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Stiahnuť vynechané riadky"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Stiahol/Stiahla export údajov kontaktu"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF prechádza pre {spfDomain}, nie pre odosielaciu doménu {from}, tak�
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF prechádza pre {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Konverzácia bola rozdelená"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Rozdeliť podľa"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Oddelené z inej konverzácie"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Správy oddelené do novej konverzácie"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

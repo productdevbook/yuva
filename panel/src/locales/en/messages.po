@@ -6351,10 +6351,6 @@ msgstr "Contact"
 msgid "Contact attribute"
 msgstr "Contact attribute"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Contact e-mail"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Contact fields"
@@ -6816,10 +6812,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Created an analytics export"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Created an export of a contact's data"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Created by"
@@ -6835,10 +6827,6 @@ msgstr "Created the API key {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Created the automation rule {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Created the contact tag {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7455,10 +7443,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Deleted the automation rule {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Deleted the contact tag {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Deleted the inbox {name}"
 
@@ -7831,10 +7815,6 @@ msgstr "Download the original e-mail (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Download the rows left out"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Downloaded an export of a contact's data"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20641,21 +20621,9 @@ msgstr "SPF passes for {spfDomain}, not for the sending domain {from}, so DMARC 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF passes for {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Split a conversation"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Split by"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Split from another conversation"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Split messages into a new conversation"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

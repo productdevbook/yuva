@@ -6357,10 +6357,6 @@ msgstr "연락처"
 msgid "Contact attribute"
 msgstr "연락처 속성"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "연락처 이메일"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "연락처 필드"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "분석 내보내기를 만들었습니다"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "연락처 데이터의 내보내기를 만들었습니다"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "만든 사람"
@@ -6841,10 +6833,6 @@ msgstr "API 키 {name}을(를) 만들었습니다"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "자동화 규칙 {name}을(를) 만들었습니다"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "연락처 태그 {name}을(를) 만들었습니다"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "자동화 규칙 {name}을(를) 삭제했습니다"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "연락처 태그 {name}을(를) 삭제했습니다"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "받은편지함 {name}을(를) 삭제했습니다"
 
@@ -7837,10 +7821,6 @@ msgstr "원본 이메일(.eml) 다운로드"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "제외된 행 다운로드"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "연락처 데이터의 내보내기를 다운로드했습니다"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF가 발송 도메인 {from}이(가) 아니라 {spfDomain}에서 통�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}의 SPF가 통과합니다."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "대화가 분할되었습니다"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "나누기"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "다른 대화에서 분할했습니다"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "메시지를 새 대화로 분할했습니다"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

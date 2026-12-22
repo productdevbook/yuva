@@ -6357,10 +6357,6 @@ msgstr "Επαφή"
 msgid "Contact attribute"
 msgstr "Χαρακτηριστικό επαφής"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "E-mail επαφής"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Πεδία επαφής"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Δημιούργησε μια εξαγωγή αναλυτικών"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Δημιούργησε μια εξαγωγή των δεδομένων μιας επαφής"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Δημιουργία από"
@@ -6841,10 +6833,6 @@ msgstr "Δημιούργησε το κλειδί API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Δημιούργησε τον κανόνα αυτοματισμού {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Δημιούργησε την ετικέτα επαφών {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Διέγραψε τον κανόνα αυτοματισμού {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Διέγραψε την ετικέτα επαφών {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Διέγραψε τα εισερχόμενα {name}"
 
@@ -7837,10 +7821,6 @@ msgstr "Λήψη του αρχικού e-mail (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Λήψη των γραμμών που παραλείφθηκαν"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Κατέβασε μια εξαγωγή των δεδομένων μιας επαφής"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "Το SPF περνά για το {spfDomain}, όχι για τον τομ
 msgid "SPF passes for {spfDomain}."
 msgstr "Το SPF περνά για το {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Μια συνομιλία διαχωρίστηκε"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Διαχωρισμός ανά"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Διαχωρίστηκε από άλλη συνομιλία"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Μηνύματα διαχωρίστηκαν σε νέα συνομιλία"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

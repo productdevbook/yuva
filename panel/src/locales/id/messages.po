@@ -6357,10 +6357,6 @@ msgstr "Kontak"
 msgid "Contact attribute"
 msgstr "Atribut kontak"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Email kontak"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Kolom kontak"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Membuat ekspor analitik"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Membuat ekspor data sebuah kontak"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Dibuat oleh"
@@ -6841,10 +6833,6 @@ msgstr "Membuat kunci API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Membuat aturan otomatisasi {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Membuat tag kontak {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Menghapus aturan otomatisasi {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Menghapus tag kontak {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Menghapus kotak masuk {name}"
 
@@ -7837,10 +7821,6 @@ msgstr "Unduh email asli (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Unduh baris yang dilewati"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Mengunduh ekspor data sebuah kontak"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF lulus untuk {spfDomain}, bukan untuk domain pengirim {from}, sehingg
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF lulus untuk {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Percakapan dipisah"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Pisahkan menurut"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Dipisahkan dari percakapan lain"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Pesan dipisahkan ke percakapan baru"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

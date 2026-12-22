@@ -6357,10 +6357,6 @@ msgstr "ਸੰਪਰਕ"
 msgid "Contact attribute"
 msgstr "ਸੰਪਰਕ ਦਾ ਗੁਣ"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "ਸੰਪਰਕ ਦੀ ਈ-ਮੇਲ"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "ਸੰਪਰਕ ਫੀਲਡ"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "ਵਿਸ਼ਲੇਸ਼ਣ ਨਿਰਯਾਤ ਬਣਾਇਆ"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ਇੱਕ ਸੰਪਰਕ ਦੇ ਡਾਟੇ ਦਾ ਨਿਰਯਾਤ ਬਣਾਇਆ"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "ਬਣਾਉਣ ਵਾਲੇ"
@@ -6841,10 +6833,6 @@ msgstr "API ਕੁੰਜੀ {name} ਬਣਾਈ"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "ਆਟੋਮੇਸ਼ਨ ਨਿਯਮ {name} ਬਣਾਇਆ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "ਸੰਪਰਕ ਟੈਗ {name} ਬਣਾਇਆ"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "ਆਟੋਮੇਸ਼ਨ ਨਿਯਮ {name} ਮਿਟਾਇਆ"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "ਸੰਪਰਕ ਟੈਗ {name} ਮਿਟਾਇਆ"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "ਇਨਬਾਕਸ {name} ਮਿਟਾਇਆ"
 
@@ -7837,10 +7821,6 @@ msgstr "ਅਸਲ ਈ-ਮੇਲ ਡਾਊਨਲੋਡ ਕਰੋ (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "ਛੱਡੀਆਂ ਕਤਾਰਾਂ ਡਾਊਨਲੋਡ ਕਰੋ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ਇੱਕ ਸੰਪਰਕ ਦੇ ਡਾਟੇ ਦਾ ਨਿਰਯਾਤ ਡਾਊਨਲੋਡ ਕੀਤਾ"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF {spfDomain} ਲਈ ਪਾਸ ਹੁੰਦਾ ਹੈ, ਭੇਜਣ �
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF {spfDomain} ਲਈ ਪਾਸ ਹੁੰਦਾ ਹੈ।"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ਇੱਕ ਗੱਲਬਾਤ ਵੰਡੀ ਗਈ"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "ਇਸ ਅਨੁਸਾਰ ਵੰਡੋ"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "ਕਿਸੇ ਹੋਰ ਗੱਲਬਾਤ ਤੋਂ ਵੱਖ ਕੀਤੀ ਗਈ"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "ਸੁਨੇਹੇ ਨਵੀਂ ਗੱਲਬਾਤ ਵਿੱਚ ਵੱਖ ਕੀਤੇ ਗਏ"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

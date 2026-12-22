@@ -6357,10 +6357,6 @@ msgstr "Kontakt"
 msgid "Contact attribute"
 msgstr "Kontaktattribut"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kontaktens e-post"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Kontaktfält"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Skapade en analysexport"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Skapade en export av en kontakts uppgifter"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Skapad av"
@@ -6841,10 +6833,6 @@ msgstr "Skapade API-nyckeln {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Skapade automatiseringsregeln {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Skapade kontakttaggen {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Tog bort automatiseringsregeln {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Raderade kontakttaggen {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Raderade inkorgen {name}"
 
@@ -7837,10 +7821,6 @@ msgstr "Ladda ner originalmejlet (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Ladda ner de utelämnade raderna"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Laddade ner en export av en kontakts uppgifter"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF godkänns för {spfDomain}, inte för avsändardomänen {from}, så 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF godkänns för {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "En konversation delades upp"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Dela upp efter"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Utbruten från en annan konversation"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Meddelanden utbrutna till en ny konversation"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

@@ -6357,10 +6357,6 @@ msgstr "Контакт"
 msgid "Contact attribute"
 msgstr "Атрибут контакту"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Електронна пошта контакту"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Поля контакту"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Створив(ла) експорт аналітики"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Створив(ла) експорт даних контакту"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Створив(-ла)"
@@ -6841,10 +6833,6 @@ msgstr "Створив(ла) API-ключ {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Створив(ла) правило автоматизації {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Створив(ла) тег контактів {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Видалив(ла) правило автоматизації {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Видалив(ла) тег контактів {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Видалив(ла) скриньку {name}"
 
@@ -7837,10 +7821,6 @@ msgstr "Завантажити початковий лист (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Завантажити пропущені рядки"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Завантажив(ла) експорт даних контакту"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF проходить для {spfDomain}, а не для домену �
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF проходить для {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Розмову розділено"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Розбити за"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Виокремлено з іншої розмови"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Повідомлення виокремлено в нову розмову"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

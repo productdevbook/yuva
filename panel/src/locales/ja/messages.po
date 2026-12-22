@@ -6357,10 +6357,6 @@ msgstr "連絡先"
 msgid "Contact attribute"
 msgstr "連絡先の属性"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "連絡先のメールアドレス"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "連絡先フィールド"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "分析のエクスポートを作成しました"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "連絡先のデータのエクスポートを作成しました"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "作成者"
@@ -6841,10 +6833,6 @@ msgstr "API キー {name} を作成しました"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "オートメーションルール {name} を作成しました"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "連絡先のタグ「{name}」を作成しました"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "オートメーションルール {name} を削除しました"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "連絡先のタグ「{name}」を削除しました"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "受信トレイ {name} を削除しました"
 
@@ -7837,10 +7821,6 @@ msgstr "元のメール(.eml)をダウンロード"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "除外した行をダウンロード"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "連絡先のデータのエクスポートをダウンロードしました"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF は送信ドメイン {from} ではなく {spfDomain} で合格し�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} の SPF は合格しています。"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "会話が分割されました"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "分割"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "別の会話から分割しました"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "メッセージを新しい会話に分割しました"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

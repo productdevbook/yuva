@@ -5,7 +5,6 @@ import {
   CircleDotIcon,
   FlagIcon,
   MergeIcon,
-  SplitIcon,
   MailMinusIcon,
   ShieldAlertIcon,
   SparklesIcon,
@@ -127,10 +126,6 @@ function EventText({ m, ctx }: Props) {
       const n = e.source_count ?? 1
       return <Plural value={n} one="Merged # conversation into this one" other="Merged # conversations into this one" />
     }
-    case "split_from":
-      return <Trans>Split from another conversation</Trans>
-    case "split_to":
-      return <Trans>Split messages into a new conversation</Trans>
     case "spam_flagged":
       switch (e.spam_reason) {
         case "dmarc":
@@ -174,8 +169,6 @@ const ICONS: Record<string, React.ReactNode> = {
   macro_applied: <WandSparklesIcon />,
   moved: <ArrowRightLeftIcon />,
   merged: <MergeIcon />,
-  split_from: <SplitIcon />,
-  split_to: <SplitIcon />,
   spam_flagged: <ShieldAlertIcon />,
   unsubscribed: <MailMinusIcon />,
 }

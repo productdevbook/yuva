@@ -6357,10 +6357,6 @@ msgstr "കോൺടാക്റ്റ്"
 msgid "Contact attribute"
 msgstr "കോൺടാക്റ്റിന്റെ ആട്രിബ്യൂട്ട്"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "കോൺടാക്റ്റിന്റെ ഇമെയിൽ"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "കോൺടാക്റ്റ് ഫീൽഡുകൾ"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "ഒരു അനലിറ്റിക്സ് എക്സ്പോർട്ട് സൃഷ്ടിച്ചു"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ഒരു കോൺടാക്റ്റിന്റെ ഡാറ്റയുടെ എക്സ്പോർട്ട് സൃഷ്ടിച്ചു"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "സൃഷ്ടിച്ചത്"
@@ -6841,10 +6833,6 @@ msgstr "API കീ {name} സൃഷ്ടിച്ചു"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "ഓട്ടോമേഷൻ നിയമം {name} സൃഷ്ടിച്ചു"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "കോൺടാക്റ്റ് ടാഗ് {name} സൃഷ്ടിച്ചു"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "ഓട്ടോമേഷൻ നിയമം {name} ഇല്ലാതാക്കി"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "കോൺടാക്റ്റ് ടാഗ് {name} ഇല്ലാതാക്കി"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "ഇൻബോക്സ് {name} ഇല്ലാതാക്കി"
 
@@ -7837,10 +7821,6 @@ msgstr "യഥാർത്ഥ ഇമെയിൽ ഡൗൺലോഡ് ചെയ
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "ഒഴിവാക്കിയ വരികൾ ഡൗൺലോഡ് ചെയ്യുക"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ഒരു കോൺടാക്റ്റിന്റെ ഡാറ്റയുടെ എക്സ്പോർട്ട് ഡൗൺലോഡ് ചെയ്തു"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "{spfDomain}-ന് SPF വിജയിക്കുന്നു, അയ�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}-ന് SPF വിജയിക്കുന്നു."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ഒരു സംഭാഷണം വിഭജിച്ചു"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "ഇതനുസരിച്ച് വിഭജിക്കുക"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "മറ്റൊരു സംഭാഷണത്തിൽ നിന്ന് വേർതിരിച്ചു"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "സന്ദേശങ്ങൾ പുതിയ സംഭാഷണത്തിലേക്ക് വേർതിരിച്ചു"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

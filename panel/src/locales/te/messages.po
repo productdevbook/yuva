@@ -6357,10 +6357,6 @@ msgstr "కాంటాక్ట్"
 msgid "Contact attribute"
 msgstr "సంప్రదింపు అట్రిబ్యూట్"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "కాంటాక్ట్ ఇమెయిల్"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "కాంటాక్ట్ ఫీల్డ్‌లు"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "విశ్లేషణ ఎగుమతిని సృష్టించారు"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ఒక కాంటాక్ట్ డేటా ఎగుమతిని సృష్టించారు"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "సృష్టించినవారు"
@@ -6841,10 +6833,6 @@ msgstr "API కీ {name}ను సృష్టించారు"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "ఆటోమేషన్ నియమం {name} ను సృష్టించారు"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "కాంటాక్ట్ ట్యాగ్ {name}ను సృష్టించారు"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "ఆటోమేషన్ నియమం {name} ను తొలగించారు"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "కాంటాక్ట్ ట్యాగ్ {name}ను తొలగించారు"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "ఇన్‌బాక్స్ {name}ను తొలగించారు"
 
@@ -7837,10 +7821,6 @@ msgstr "అసలు ఇమెయిల్‌ను డౌన్‌లోడ్ 
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "మినహాయించిన అడ్డు వరుసలను డౌన్‌లోడ్ చేయండి"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ఒక కాంటాక్ట్ డేటా ఎగుమతిని డౌన్‌లోడ్ చేశారు"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF {spfDomain} కు పాస్ అవుతుంది, పంప�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} కు SPF పాస్ అవుతుంది."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ఒక సంభాషణ విభజించబడింది"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "దీని ప్రకారం విభజించండి"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "మరో సంభాషణ నుండి వేరు చేయబడింది"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "సందేశాలు కొత్త సంభాషణగా వేరు చేయబడ్డాయి"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

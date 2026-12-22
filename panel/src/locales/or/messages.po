@@ -6357,10 +6357,6 @@ msgstr "ଯୋଗାଯୋଗ"
 msgid "Contact attribute"
 msgstr "ଯୋଗାଯୋଗର ଆଟ୍ରିବ୍ୟୁଟ୍"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "ଯୋଗାଯୋଗର ଇମେଲ୍"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "ଯୋଗାଯୋଗ ଫିଲ୍ଡ"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "ଏକ ବିଶ୍ଳେଷଣ ଏକ୍ସପୋର୍ଟ ତିଆରି କଲେ"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ଜଣେ ସମ୍ପର୍କଙ୍କ ଡାଟାର ଏକ୍ସପୋର୍ଟ ତିଆରି କଲେ"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "ତିଆରି କରିଛନ୍ତି"
@@ -6841,10 +6833,6 @@ msgstr "API କୀ {name} ତିଆରି କଲେ"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "ଅଟୋମେସନ୍ ନିୟମ {name} ତିଆରି କଲେ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "ସମ୍ପର୍କ ଟ୍ୟାଗ୍ {name} ତିଆରି କଲେ"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "ଅଟୋମେସନ୍ ନିୟମ {name} ବିଲୋପ କଲେ"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "ସମ୍ପର୍କ ଟ୍ୟାଗ୍ {name} ଡିଲିଟ୍ କଲେ"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "ଇନ୍‌ବକ୍ସ {name} ଡିଲିଟ୍ କଲେ"
 
@@ -7837,10 +7821,6 @@ msgstr "ମୂଳ ଇମେଲ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ (.
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "ବାଦ୍ ପଡ଼ିଥିବା ଧାଡ଼ି ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ଜଣେ ସମ୍ପର୍କଙ୍କ ଡାଟାର ଏକ୍ସପୋର୍ଟ ଡାଉନଲୋଡ୍ କଲେ"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF {spfDomain} ପାଇଁ ପାସ୍ ହୁଏ, ପଠାଉଥି�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} ପାଇଁ SPF ପାସ୍ ହୁଏ।"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ଏକ ବାର୍ତ୍ତାଳାପ ବିଭାଜିତ ହେଲା"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "ଏହା ଅନୁସାରେ ଭାଗ କରନ୍ତୁ"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "ଅନ୍ୟ ଏକ ବାର୍ତ୍ତାଳାପରୁ ଅଲଗା କରାଗଲା"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "ବାର୍ତ୍ତାଗୁଡ଼ିକୁ ଏକ ନୂଆ ବାର୍ତ୍ତାଳାପକୁ ଅଲଗା କରାଗଲା"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

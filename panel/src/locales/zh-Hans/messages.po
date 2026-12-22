@@ -6357,10 +6357,6 @@ msgstr "联系人"
 msgid "Contact attribute"
 msgstr "联系人属性"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "联系人电子邮件"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "联系人字段"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "创建了分析导出"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "创建了一位联系人数据的导出"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "创建者"
@@ -6841,10 +6833,6 @@ msgstr "创建了 API 密钥 {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "创建了自动化规则 {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "创建了联系人标签 {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "删除了自动化规则 {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "删除了联系人标签 {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "删除了收件箱 {name}"
 
@@ -7837,10 +7821,6 @@ msgstr "下载原始邮件(.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "下载被排除的行"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "下载了一位联系人数据的导出"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF 在 {spfDomain} 上通过,而不是发送域名 {from},因此 DMARC 
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} 的 SPF 已通过。"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "一个对话已被拆分"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "拆分方式"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "从另一个对话拆分而来"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "已将消息拆分到新对话"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

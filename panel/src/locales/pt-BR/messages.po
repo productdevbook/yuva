@@ -6357,10 +6357,6 @@ msgstr "Contato"
 msgid "Contact attribute"
 msgstr "Atributo do contato"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "E-mail do contato"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Campos de contato"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Criou uma exportação de análises"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Criou uma exportação dos dados de um contato"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Criado por"
@@ -6841,10 +6833,6 @@ msgstr "Criou a chave de API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Criou a regra de automação {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Criou a tag de contatos {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Excluiu a regra de automação {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Excluiu a tag de contatos {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Excluiu a caixa de entrada {name}"
 
@@ -7837,10 +7821,6 @@ msgstr "Baixar o e-mail original (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Baixar as linhas excluídas"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Baixou uma exportação dos dados de um contato"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "O SPF passa para {spfDomain}, não para o domínio de envio {from}, ent�
 msgid "SPF passes for {spfDomain}."
 msgstr "O SPF passa para {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Uma conversa foi dividida"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Dividir por"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Separada de outra conversa"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Mensagens separadas em uma nova conversa"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

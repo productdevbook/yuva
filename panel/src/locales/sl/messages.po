@@ -6357,10 +6357,6 @@ msgstr "Stik"
 msgid "Contact attribute"
 msgstr "Atribut stika"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "E-pošta stika"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Polja stika"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Ustvaril(a) izvoz analitike"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Ustvaril(a) izvoz podatkov stika"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Ustvaril(a)"
@@ -6841,10 +6833,6 @@ msgstr "Ustvaril(a) ključ API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Ustvaril(a) pravilo avtomatizacije {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Ustvaril(a) oznako stikov {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Izbrisal(a) pravilo avtomatizacije {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Izbrisal(a) oznako stikov {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Izbrisal(a) nabiralnik {name}"
 
@@ -7837,10 +7821,6 @@ msgstr "Prenesi izvirno e-pošto (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Prenesi izpuščene vrstice"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Prenesel/Prenesla izvoz podatkov stika"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF uspe za {spfDomain}, ne za domeno pošiljanja {from}, zato se DMARC 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF uspe za {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Pogovor je bil razdeljen"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Razdeli po"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Ločeno iz drugega pogovora"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Sporočila ločena v nov pogovor"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"

@@ -6357,10 +6357,6 @@ msgstr "தொடர்பு"
 msgid "Contact attribute"
 msgstr "தொடர்பின் பண்புக்கூறு"
 
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "தொடர்பின் மின்னஞ்சல்"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "தொடர்புப் புலங்கள்"
@@ -6822,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "ஒரு பகுப்பாய்வு ஏற்றுமதியை உருவாக்கினார்"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ஒரு தொடர்பின் தரவின் ஏற்றுமதியை உருவாக்கினார்"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "உருவாக்கியவர்"
@@ -6841,10 +6833,6 @@ msgstr "API விசை {name}-ஐ உருவாக்கினார்"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "தானியங்கி விதி {name} ஐ உருவாக்கினார்"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "தொடர்புக் குறிச்சொல் {name}-ஐ உருவாக்கினார்"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7461,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "தானியங்கி விதி {name} ஐ நீக்கினார்"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "தொடர்புக் குறிச்சொல் {name}-ஐ நீக்கினார்"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "இன்பாக்ஸ் {name}-ஐ நீக்கினார்"
 
@@ -7837,10 +7821,6 @@ msgstr "அசல் மின்னஞ்சலைப் பதிவிறக�
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "விடுபட்ட வரிசைகளைப் பதிவிறக்கு"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ஒரு தொடர்பின் தரவின் ஏற்றுமதியைப் பதிவிறக்கினார்"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -20647,21 +20627,9 @@ msgstr "SPF {spfDomain}-க்குத் தேர்ச்சி பெறு
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}-க்கு SPF தேர்ச்சி பெறுகிறது."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ஒரு உரையாடல் பிரிக்கப்பட்டது"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "இதன்படி பிரி"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "மற்றொரு உரையாடலிலிருந்து பிரிக்கப்பட்டது"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "செய்திகள் புதிய உரையாடலாகப் பிரிக்கப்பட்டன"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
