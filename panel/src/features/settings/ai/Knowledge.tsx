@@ -123,7 +123,7 @@ function Items({ items }: { items: Item[] }) {
   )
 }
 
-function useStillMoving(left: number) {
+export function useStillMoving(left: number) {
   const [stuck, setStuck] = useState<number>()
   useEffect(() => {
     if (left === 0) return

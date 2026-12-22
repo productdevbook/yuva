@@ -377,6 +377,46 @@ func TestAIQuestionsFromConversations(t *testing.T) {
 	}
 }
 
+// The text a member saw is stored only against the message it came from, never against another one of the conversation.
+func TestAIQuestionOfTheMessageShown(t *testing.T) {
+	t.Parallel()
+	h, ct, _ := newAITeam(t, newStepAI())
+	path := ct.aiPath("/questions")
+	secret := "zq" + unique("secret")[7:]
+	cs := ct.session(h, map[string]any{})
+	conv := cs.start("When is my refund coming?")
+	h.clock.Advance(time.Second)
+	cs.say(conv, "My number is "+secret)
+	h.runAIDrafts(ct.ws)
+	h.clock.Advance(time.Second)
+	reply(ct.owner, conv, nil)
+	first, shown := messageID(ct.owner, conv, "When is my refund coming?"), messageID(ct.owner, conv, "My number is "+secret)
+	run := aiRuns(ct.owner, conv)[0]["id"].(string)
+	ct.owner.expect(http.StatusOK, "PUT", "/v1/ai/runs/"+run+"/verdict", map[string]any{"verdict": "wrong"})
+
+	if q := ct.question(map[string]any{"conversation_id": conv, "message_id": first, "expect": "answer"}); q.str("message_id") != first || q.str("question") != "When is my refund coming?" {
+		t.Errorf("from an earlier message %s", q.raw)
+	}
+	for _, bad := range []map[string]any{
+		{"message_id": first, "question": "Refund?", "expect": "answer"},
+		{"message_id": first, "run_id": run, "expect": "answer"},
+		{"message_id": messageID(ct.owner, conv, "On it."), "conversation_id": conv, "expect": "answer"},
+	} {
+		ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", path, bad)
+	}
+	other := cs.start("Another conversation")
+	ct.owner.expectProblem(http.StatusConflict, "ai_question_source_gone", "POST", path, map[string]any{"conversation_id": other, "message_id": first, "expect": "answer"})
+
+	edited := map[string]any{"conversation_id": conv, "message_id": shown, "question": "Is " + secret + " my number?", "expect": "answer"}
+	ct.question(edited)
+	ct.owner.expect(http.StatusOK, "POST", "/v1/messages/"+shown+"/redact", nil)
+	ct.owner.expectProblem(http.StatusConflict, "ai_question_source_gone", "POST", path, edited)
+	ct.owner.expectProblem(http.StatusConflict, "ai_question_source_gone", "POST", path, map[string]any{"run_id": run, "question": "Is " + secret + " my number?", "expect": "answer"})
+	if n := h.count("SELECT count(*) FROM ai_questions WHERE workspace_id = $1 AND question LIKE '%' || $2 || '%'", ct.ws, secret); n != 0 {
+		t.Errorf("%d questions hold the redacted text", n)
+	}
+}
+
 // A question that repeats a message which a split took to another conversation is asked only while both may be read.
 func TestAIQuestionOfTwoConversations(t *testing.T) {
 	t.Parallel()
