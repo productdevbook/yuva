@@ -10157,8 +10157,6 @@ msgstr "Handed over"
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
-#: src/features/settings/connections/apiText.ts
-#: src/features/settings/rules/text.ts
 msgid "Handed over to the team"
 msgstr "Handed over to the team"
 
