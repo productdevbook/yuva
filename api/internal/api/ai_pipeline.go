@@ -747,9 +747,9 @@ func aiConversation(ctx context.Context, q *store.Queries, p principal, inboxID 
 }
 
 // aiTurnsOf reads what a prompt may hold of a conversation that passed the gate, up to the customer's last message.
-func (s *Server) aiTurnsOf(ctx context.Context, provider string, in store.Inbox, c store.Conversation) ([]aiTurn, aiSituation, error) {
+func (s *Server) aiTurnsOf(ctx context.Context, provider string, in store.Inbox, c store.Conversation, mail *uuid.UUID) ([]aiTurn, aiSituation, error) {
 	at := aiSituation{channel: string(oas.ChannelKindApi), open: inboxOpen(in, s.now())}
-	rows, err := s.st.ListAiTurns(ctx, store.ListAiTurnsParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Chars: aiTurnRead, Lim: aiTurnsMax})
+	rows, err := s.st.ListAiTurns(ctx, store.ListAiTurnsParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Chars: aiTurnRead, Lim: aiTurnsMax + 1, Mail: mail})
 	if err != nil {
 		return nil, at, err
 	}
@@ -773,7 +773,13 @@ func (s *Server) aiTurnsOf(ctx context.Context, provider string, in store.Inbox,
 	}
 	var turns []aiTurn
 	left := int64(aiTurnTokens)
-	for _, r := range rows {
+	waits := true
+	for i, r := range rows {
+		waits = waits && !r.Team
+		if i == aiTurnsMax {
+			at.cut = at.cut || waits
+			break
+		}
 		text := aiTurnText(r.Body)
 		if text == "" {
 			// Postgres counts some spaces as text.
@@ -782,6 +788,9 @@ func (s *Server) aiTurnsOf(ctx context.Context, provider string, in store.Inbox,
 			}
 			continue
 		}
+		whole := utf8.RuneCountInString(r.Body) < aiTurnRead && utf8.RuneCountInString(maskPersonal(strings.TrimSpace(r.Body))) <= aiTurnRunes &&
+			ai.EstimateTokens(provider, text) <= left
+		at.cut = at.cut || waits && !whole
 		if text = cutToTokens(provider, text, left); text == "" {
 			break
 		}

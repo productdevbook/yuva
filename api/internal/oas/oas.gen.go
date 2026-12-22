@@ -14538,7 +14538,8 @@ type AutomationRun struct {
 	// would answer it (`field_required`, `team_access`, `validation_failed`,
 	// `email_undeliverable`, …), or `auto_reply` when a reply was refused to protect the
 	// customer (an automatic reply or bounce, e-mail that did not pass DMARC, a blocked
-	// contact, spam, a rule reply in the last hour or three in the last day),
+	// contact, spam, a rule reply in the last hour or three in the last day, or an
+	// automatic answer that already went out where the AI agent takes part),
 	// `bot_sending_disabled` (see
 	// `AutomationRuleAuthor`), `label_gone`, `tag_gone`, `limit_reached` (the contact would
 	// pass 20 tags), `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the

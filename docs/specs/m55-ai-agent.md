@@ -450,14 +450,16 @@ the state: a customer who comes back later is met by the AI again, unless a memb
   two. Rule replies and AI answers count together: one an hour, and three a day by rules or three a conversation by
   the AI, whichever comes first. In chat a rule's reply does not hold the AI back: it is usually a greeting.
 - Each mail answers every question or the whole mail is handed over. A mail that is only a greeting or thanks gets
-  no automatic text: it takes the normal path and the team is notified.
+  no text of the AI: it takes the normal path and the team is notified.
 - Sent with `Auto-Submitted: auto-replied` through the same path as rule replies **[Exists]**. When the AI takes a
-  mail, the channel's greeting auto-reply waits: it goes out only if the AI hands over without having answered.
+  mail, the channel's greeting auto-reply waits: when the AI leaves the mail without having answered, whatever ended it,
+  the greeting goes out as it would have without an AI, unless a reply of a member or a rule already answered that mail.
+  Exactly once.
   The claim (5.1 step 1) comes before `autoReply` in `ingress.go`. The out-of-office reply is unchanged.
 
 As built (Y-422):
 
-- **Proven** (`ingestToChannel`, `Message.OnlyBetween`): DMARC `pass`, not automatic, no `List-*` header, To or Cc names the
+- **Proven** (`ingestToChannel`, `Message.OnlyBetween`): DMARC `pass`, not automatic, no header whose name starts with `List-`, To or Cc names the
   channel, and To, Cc and Bcc name nobody but the channel and the sender; no `Reply-To` to somewhere else; the sender is
   the conversation's contact, and nobody else is its participant. Another address of ours counts as another person, and
   so does a header that comes twice or cannot be read.
@@ -467,16 +469,29 @@ As built (Y-422):
 - **Limits**: no rule reply and no AI answer to the contact in the last hour, in any of their e-mail conversations, so a
   bot that opens a new thread each time gets one answer an hour; 3 AI answers in a conversation, also after a close.
   Rules keep their own count, and in an e-mail conversation an AI answer in the last hour holds a rule's reply back.
+  In a workspace where the AI may answer mail by itself (`AiMailsItself`: a connection and an e-mail channel with
+  `automatic` in either value) the hour is one for both: a rule's reply by mail also needs an hour without a reply of a
+  rule or the AI to the contact in any e-mail conversation. Elsewhere rules count as before.
 - The stored facts, the limits and whether the server or a rule wrote after the mail are read again before each call and,
   with the conversation locked, before the mail is stored (`aiMailStands`). What fails then becomes a handover and a draft.
-  A lock for the contact (`yuva_ai_mail`) lets only one of two conversations send.
+  A lock for the contact (`yuva_ai_mail`), which rules take too, lets only one of two conversations send.
+- The prompt ends with the mail that was taken: a later mail in the thread that took no turn, such as an automatic one,
+  and earlier mail that is automatic or without DMARC `pass` are left out.
+- What the customer wrote since the last answer must fit into what the model reads (5.2: 2,000 characters a message, 1,500
+  tokens, 12 messages). If it does not, no call is made and the conversation is handed over (`unsure`). The same holds
+  in chat.
 - The answer goes to the address the mail came from, alone, with `In-Reply-To` and `References` of that mail. A mail
   that cannot be planned, or an answer that asks back, stays a draft (`unsure`).
 - The step B prompt and the check are told that one mail answers everything; the check reads all the customer's last
   messages and not only the question in one sentence.
-- The greeting that waited goes out in `handOver`, when the agent took the first mail and nobody wrote yet, under the
-  greeting's own rules (once per contact and interval). A rule does not answer that mail as well.
-- A mail that only greets or thanks ends the agent's turn (`stopped`): no text, no greeting, the team is told.
+- The greeting that waited (`greetAfterAI`) is queued in the transaction in which the agent leaves the conversation: a
+  handover, an assignment, a snooze, a close, a move, a merge, a split, the trash or a mail that only greets. It waits for the
+  first mail of a conversation the agent took. The job `ai_greeting` sends it, under the contact's lock, to that mail's
+  sender, under the greeting's own rules (once per contact and interval, not to a blocked contact), and sends nothing when a
+  member, key, rule or the AI answered by then or the conversation is spam. Its message id is in the job, so a second run sends
+  nothing. A rule does not answer that mail as well, whatever its trigger, until somebody else has.
+- A mail that only greets or thanks ends the agent's turn (`stopped`): no text of the AI, the team is told, and a greeting
+  that waited goes out.
 
 ## 5. The answer pipeline
 

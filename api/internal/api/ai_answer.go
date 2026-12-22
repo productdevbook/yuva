@@ -326,8 +326,15 @@ func (s *Server) writeAIDraft(ctx context.Context, d aiDraft) error {
 		if d.sends {
 			run.released = func(language string) bool { return s.aiReleased(st.conn, run.model, agent, language) }
 		}
-		if run.turns, run.situation, err = s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c); err != nil {
+		var mail *uuid.UUID
+		if run.mail {
+			mail = &d.message
+		}
+		if run.turns, run.situation, err = s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c, mail); err != nil {
 			return err
+		}
+		if d.sends && run.situation.cut {
+			return aiStop(oas.AiHandoverUnsure)
 		}
 		if i := lastTeamTurn(run.turns); i >= 0 {
 			if run.asked, err = s.st.AiAsked(ctx, store.AiAskedParams{WorkspaceID: c.WorkspaceID, MessageID: run.turns[i].id}); err != nil {
@@ -746,7 +753,7 @@ func (s *Server) RequestAiDraft(ctx context.Context, req oas.RequestAiDraftReque
 	} else if spent {
 		return nil, errAIPaused
 	}
-	turns, _, err := s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c)
+	turns, _, err := s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c, nil)
 	if err != nil {
 		return nil, err
 	}

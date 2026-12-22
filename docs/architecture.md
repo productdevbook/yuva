@@ -1049,11 +1049,13 @@ cards. A text whose check failed, or in a language the release test does not cov
 conversation is handed over; every run ends with a text or with the team told.
 By e-mail the agent answers by itself only a proven mail: DMARC `pass`, not automatic, not from a list, written by the
 conversation's contact to the channel alone, answered at the same address. Everything else gets a draft. At most one
-automatic reply of a rule or the agent goes to a contact in an hour, and 3 of the agent in a conversation; a mail that a rule,
+automatic reply of a rule or the agent goes to a contact in an hour where the agent may answer mail by itself, and 3 of the agent in a conversation; a mail that a rule,
 the greeting or the out-of-office message answered gets none. This is read again with the conversation locked, after the
-advisory lock `yuva_ai_mail` of the contact, which is taken right after the contact's own lock and before the connection,
+advisory lock `yuva_ai_mail` of the contact, which a rule that replies takes too, right after the contact's own lock and before the connection,
 the inbox and the conversation. The mail carries `Auto-Submitted: auto-replied` and a footer. The channel's
-greeting waits while the agent has the mail and goes out only at a handover before anybody wrote.
+greeting waits while the agent has the mail; when it leaves the mail unanswered, whatever ended that, the job `ai_greeting`
+sends it once, unless a member, key or rule replied. A message longer than what the model reads is handed over, by mail
+and in chat.
 A customer's message posted by a key (`direction: in`) leaves the status of a closed, pending or snoozed conversation, except
 in a channel with the mode `automatic`: there it reopens as one by chat or mail does, with the same events, rules,
 assignment and SLA targets. `reopen: true` or `false` in the request decides over that. `false` marks the message as history

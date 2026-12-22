@@ -208,6 +208,8 @@ type aiSituation struct {
 	channel, platform, article string
 	open                       bool
 	files                      int64
+	// cut: the turns leave out some of what the customer wrote since the last answer.
+	cut bool
 }
 
 func (c aiSituation) line() string {

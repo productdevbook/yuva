@@ -1,6 +1,8 @@
 package api_test
 
 import (
+	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"slices"
@@ -10,6 +12,7 @@ import (
 	"time"
 
 	"github.com/productdevbook/yuva/api/internal/ai"
+	"github.com/productdevbook/yuva/api/internal/api"
 )
 
 const (
@@ -97,10 +100,33 @@ func (et aiMailTeam) work() {
 	et.h.clock.Advance(4 * time.Second)
 	for range 5 {
 		if et.h.runAIDrafts(et.ws) == 0 {
+			et.greet()
 			return
 		}
 	}
 	et.h.t.Fatal("the agent does not come to an end")
+}
+
+// greet sends the greetings that waited, twice, as a job whose end was not recorded runs again.
+func (et aiMailTeam) greet() {
+	et.h.t.Helper()
+	for _, j := range et.h.jobs("ai_greeting", et.ws) {
+		var a api.AIGreetingArgs
+		if err := json.Unmarshal(j.args, &a); err != nil {
+			et.h.t.Fatal(err)
+		}
+		for range 2 {
+			if err := et.h.srv.GreetForAI(context.Background(), a); err != nil {
+				et.h.t.Fatal(err)
+			}
+		}
+		et.h.dropJob(j.id)
+	}
+}
+
+func (et aiMailTeam) greeted(conv string) int {
+	et.h.t.Helper()
+	return et.h.count("SELECT count(*) FROM messages WHERE conversation_id = $1 AND author_type = 'system' AND rule IS NULL AND body = $2", conv, aiMailGreeting)
 }
 
 func (et aiMailTeam) want(what, conv, state, reason string, said, drafts, greetings int) {
@@ -186,6 +212,7 @@ func TestAIMailUnclearIsADraft(t *testing.T) {
 		"the channel only in Bcc":    {aiMail{to: other}, 1, 1},
 		"answers wanted elsewhere":   {aiMail{headers: map[string]string{"Reply-To": other}}, 1, 1},
 		"a mailing list":             {aiMail{headers: map[string]string{"List-Help": "<https://lists.example.net/help>"}}, 1, 1},
+		"one-click unsubscribe only": {aiMail{headers: map[string]string{"List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}}, 1, 1},
 		"a list by its id":           {aiMail{headers: map[string]string{"List-Id": "<news.example.net>"}}, 0, 0},
 		"an automatic mail":          {aiMail{headers: map[string]string{"Auto-Submitted": "auto-replied"}}, 0, 0},
 		"bulk mail":                  {aiMail{headers: map[string]string{"Precedence": "bulk"}}, 0, 0},
@@ -362,7 +389,7 @@ func TestAIMailGreetingWaits(t *testing.T) {
 		"a person":          {"A person please", "handed_over", "asked", 0, 1},
 		"not known":         {"Do you sell bicycles?", "handed_over", "not_in_sources", 0, 1},
 		"the check refuses": {"refund stub:unsure", "handed_over", "unsure", 1, 1},
-		"a greeting":        {"hello", "stopped", "", 0, 0},
+		"a greeting":        {"hello", "stopped", "", 0, 1},
 	} {
 		conv, _ := et.write(aiMail{from: aiCustomer(), body: tc.body})
 		et.want(name+", at once", conv, "handling", "", 0, 0, 0)
@@ -372,6 +399,7 @@ func TestAIMailGreetingWaits(t *testing.T) {
 			t.Errorf("%s: the team was told %d times", name, over)
 		}
 		et.h.letGo(et.ws)
+		et.greet()
 		et.want(name+", later", conv, tc.state, tc.reason, 0, tc.drafts, tc.greetings)
 	}
 
@@ -391,6 +419,7 @@ func TestAIMailGreetingWaits(t *testing.T) {
 	et.h.dropJob(job.id)
 	et.h.clock.Advance(4 * time.Minute)
 	et.h.letGo(et.ws)
+	et.greet()
 	et.want("past the deadline", late, "handed_over", "provider", 0, 0, 1)
 	et.h.answerCustomer(job.args)
 	et.want("a job that comes later", late, "handed_over", "provider", 0, 1, 1)
@@ -459,5 +488,234 @@ func TestAIMailIsSentOnce(t *testing.T) {
 	}
 	if n := len(aiDrafts(et.owner, one)) + len(aiDrafts(et.owner, two)); n != 1 {
 		t.Errorf("%d drafts in two conversations of one customer", n)
+	}
+}
+
+func TestAIMailGreetingHoweverItEnds(t *testing.T) {
+	t.Parallel()
+	et := newAIMailTeam(t)
+	change := func(body map[string]any) func(conv, from, id string) {
+		return func(conv, _, _ string) {
+			et.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, body)
+		}
+	}
+	for name, tc := range map[string]struct {
+		ends      func(conv, from, id string)
+		greetings int
+	}{
+		"assigned": {change(map[string]any{"assignee_id": et.agentID}), 1},
+		"snoozed":  {change(map[string]any{"status": "snoozed", "snooze_until": et.h.clock.Now().Add(24 * time.Hour)}), 1},
+		"closed":   {change(map[string]any{"status": "closed"}), 1},
+		"trashed": {func(conv, _, _ string) {
+			if r := et.owner.do("POST", "/v1/conversations/"+conv+"/trash", nil); r.status >= 300 {
+				t.Fatalf("trash: %d %s", r.status, r.raw)
+			}
+		}, 1},
+		"spam": {change(map[string]any{"spam": true}), 0},
+		"answered by a member": {func(conv, _, _ string) {
+			post(et.owner, conv, map[string]any{"kind": "message", "body": "Five days."})
+		}, 0},
+		"assigned, then answered": {func(conv, from, id string) {
+			change(map[string]any{"assignee_id": et.agentID})(conv, from, id)
+			post(et.owner, conv, map[string]any{"kind": "message", "body": "Five days."})
+		}, 0},
+		"a second mail without DMARC": {func(_, from, id string) {
+			et.write(aiMail{from: from, follows: id, body: "And in June?", dmarc: "none"})
+		}, 1},
+		"an automatic mail, then the deadline": {func(_, from, id string) {
+			et.write(aiMail{from: from, follows: id, body: "I am away.", headers: map[string]string{"Auto-Submitted": "auto-replied"}})
+			et.h.dropJobs(et.ws, "ai_answer")
+			et.h.clock.Advance(4 * time.Minute)
+			et.h.letGo(et.ws)
+		}, 1},
+	} {
+		from := aiCustomer()
+		conv, id := et.write(aiMail{from: from, body: "When does the refund arrive?"})
+		tc.ends(conv, from, id)
+		et.h.dropJobs(et.ws, "ai_answer")
+		et.greet()
+		if n := et.greeted(conv); n != tc.greetings {
+			t.Errorf("%s: %d greetings, want %d", name, n, tc.greetings)
+		}
+	}
+
+	from := aiCustomer()
+	conv, id := et.write(aiMail{from: from, body: "When does the refund arrive?"})
+	et.write(aiMail{from: from, follows: id, body: "And in June?"})
+	all := inOrder(et.owner, conv)
+	split := et.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", map[string]any{"message_id": all[slices.IndexFunc(all, func(m map[string]any) bool { return m["direction"] == "in" })]["id"]}).str("id")
+	et.greet()
+	if first, rest := et.greeted(split), et.greeted(conv); first != 1 || rest != 0 {
+		t.Errorf("split: %d greetings with the first mail, %d with the second", first, rest)
+	}
+
+	from = aiCustomer()
+	source, _ := et.write(aiMail{from: from, body: "When does the refund arrive?"})
+	target, _ := et.write(aiMail{from: from, body: "And in June?"})
+	et.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+target+"/merge", map[string]any{"source_ids": []string{source}})
+	et.greet()
+	if n := et.greeted(target); n != 1 {
+		t.Errorf("merged: %d greetings", n)
+	}
+	et.h.dropJobs(et.ws, "ai_answer")
+
+	et.rule(et.owner, map[string]any{"name": "Route", "trigger": "conversation_created", "actions": []map[string]any{{"type": "assign_member", "member_id": et.agentID}}})
+	conv, _ = et.write(aiMail{from: aiCustomer(), body: "When does the refund arrive?"})
+	et.h.runAutomations(et.ws)
+	et.work()
+	et.want("a rule assigned it", conv, "stopped", "", 0, 0, 1)
+}
+
+// The usage row comes before the greeting's row, as when mail comes in.
+func TestAIMailGreetingLockOrder(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	et := newAIMailTeam(t)
+	conv, _ := et.write(aiMail{from: aiCustomer(), body: "When does the refund arrive?"})
+	et.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"assignee_id": et.agentID})
+	var a api.AIGreetingArgs
+	if err := json.Unmarshal(et.h.jobs("ai_greeting", et.ws)[0].args, &a); err != nil {
+		t.Fatal(err)
+	}
+
+	tx, err := et.h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback(ctx)
+	if _, err := tx.Exec(ctx, "UPDATE usage_counters SET messages = messages WHERE workspace_id = $1", et.ws); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan error, 1)
+	go func() { done <- et.h.srv.GreetForAI(ctx, a) }()
+	for waiting, end := false, time.Now().Add(5*time.Second); !waiting; time.Sleep(10 * time.Millisecond) {
+		if err := et.h.st.Pool.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid)))", int32(tx.Conn().PgConn().PID())).Scan(&waiting); err != nil {
+			t.Fatal(err)
+		}
+		if time.Now().After(end) {
+			t.Fatal("the greeting did not wait for the usage row")
+		}
+	}
+	if _, err := tx.Exec(ctx, "SET LOCAL lock_timeout = '2s'"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := tx.Exec(ctx, `INSERT INTO email_auto_replies (workspace_id, channel_id, contact_id, sent_at)
+		SELECT workspace_id, channel_id, contact_id, $2::timestamptz FROM conversations WHERE id = $1`, conv, et.h.clock.Now()); err != nil {
+		t.Fatalf("the greeting took its row first: %v", err)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if n := et.greeted(conv); n != 0 {
+		t.Errorf("%d greetings of a contact who had one", n)
+	}
+}
+
+func TestAIMailAnswersTheClaimedMail(t *testing.T) {
+	t.Parallel()
+	et := newAIMailTeam(t)
+	from := aiCustomer()
+	conv, id := et.write(aiMail{from: from, body: "When does the refund arrive?"})
+	et.write(aiMail{from: from, follows: id, body: "Do you sell bicycles?", headers: map[string]string{"Auto-Submitted": "auto-replied"}})
+	et.work()
+	et.want("an automatic mail after the question", conv, "handling", "", 1, 0, 0)
+	if strings.Contains(prompts(et.fake), "bicycles") {
+		t.Error("the automatic mail is in a prompt")
+	}
+}
+
+func TestAIReadsAllOrHandsOver(t *testing.T) {
+	t.Parallel()
+	long := "When does the refund arrive?\n" + strings.Repeat("I waited for it a long time.\n", 80) + "And do you sell bicycles?"
+	et := newAIMailTeam(t)
+	conv, _ := et.write(aiMail{from: aiCustomer(), body: long})
+	et.work()
+	et.want("a long mail", conv, "handed_over", "unsure", 0, 0, 1)
+
+	h, ct, _ := newAnsweringTeam(t, newStepAI())
+	chat := ct.session(h, map[string]any{}).start(long)
+	h.clock.Advance(4 * time.Second)
+	h.runAIDrafts(ct.ws)
+	if state, reason := aiStateOf(ct.owner, chat); state != "handed_over" || reason != "unsure" || len(aiSaid(ct.owner, chat)) != 0 {
+		t.Errorf("a long chat message: %q for %q, said %q", state, reason, aiSaid(ct.owner, chat))
+	}
+}
+
+func TestAIMailContactLimitWithRules(t *testing.T) {
+	t.Parallel()
+	et := newAIMailTeam(t)
+	canned := et.owner.expect(http.StatusCreated, "POST", "/v1/canned-replies", map[string]any{"shortcut": "ack", "title": "Ack", "body": "We got it."}).str("id")
+	ack := et.rule(et.owner, map[string]any{"name": "Ack", "trigger": "message_received", "enabled": false, "actions": []map[string]any{{"type": "send_reply", "canned_reply_id": canned}}})
+	enable := func(on bool) {
+		et.owner.expect(http.StatusOK, "PATCH", "/v1/automation-rules/"+ack, map[string]any{"enabled": on})
+	}
+	replies := func(what, conv string, want int, detail string) {
+		t.Helper()
+		et.h.runAutomations(et.ws)
+		if n := len(byRule(messages(et.owner, conv), "message")); n != want {
+			t.Errorf("%s: %d replies of the rule, want %d", what, n, want)
+		}
+		r := ruleRuns(et.owner, ack)[0]
+		if got, _ := r["detail"].(string); r["conversation_id"] != conv || !strings.Contains(got, detail) {
+			t.Errorf("%s: %v", what, r)
+		}
+	}
+
+	from := aiCustomer()
+	greeted, _ := et.write(aiMail{from: from, body: "A person please"})
+	et.work()
+	et.want("the greeting is spent", greeted, "handed_over", "asked", 0, 0, 1)
+	answered, _ := et.write(aiMail{from: from, body: "When does the refund arrive?"})
+	et.work()
+	et.want("the answer", answered, "handling", "", 1, 0, 0)
+	et.h.dropJobs(et.ws, "automation_run")
+	enable(true)
+	other, _ := et.write(aiMail{from: from, body: "Another refund question"})
+	replies("an answer in another conversation", other, 0, "to this contact")
+	et.h.clock.Advance(61 * time.Minute)
+	later, _ := et.write(aiMail{from: from, body: "One more refund question"})
+	replies("an hour later", later, 1, "")
+	last, _ := et.write(aiMail{from: from, body: "And another refund question"})
+	replies("a rule's reply in another conversation", last, 0, "to this contact")
+	et.h.dropJobs(et.ws, "ai_answer")
+
+	et.aiMode(et.channel, "drafts")
+	from = aiCustomer()
+	for _, what := range []string{"the first where the agent only drafts", "the second"} {
+		conv, _ := et.write(aiMail{from: from, body: "When does the refund arrive?"})
+		replies(what, conv, 1, "")
+	}
+}
+
+func TestAIMailGreetingAndStatusRule(t *testing.T) {
+	t.Parallel()
+	et := newAIMailTeam(t)
+	canned := et.owner.expect(http.StatusCreated, "POST", "/v1/canned-replies", map[string]any{"shortcut": "ack", "title": "Ack", "body": "We got it."}).str("id")
+	rule := et.rule(et.owner, map[string]any{"name": "Status", "trigger": "status_changed", "actions": []map[string]any{{"type": "send_reply", "canned_reply_id": canned}}})
+	for status, answered := range map[string]bool{"pending": false, "closed": false, "snoozed": true} {
+		conv, _ := et.write(aiMail{from: aiCustomer(), body: "A person please"})
+		et.work()
+		et.want(status, conv, "handed_over", "asked", 0, 0, 1)
+		want := 0
+		if answered {
+			post(et.owner, conv, map[string]any{"kind": "message", "body": "Five days."})
+			want = 1
+		}
+		et.h.dropJobs(et.ws, "automation_run")
+		body := map[string]any{"status": status}
+		if status == "snoozed" {
+			body["snooze_until"] = et.h.clock.Now().Add(24 * time.Hour)
+		}
+		et.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, body)
+		et.h.runAutomations(et.ws)
+		if r := ruleRuns(et.owner, rule); len(r) == 0 || r[0]["conversation_id"] != conv {
+			t.Errorf("%s: the rule did not run: %v", status, r)
+		}
+		if n := len(byRule(messages(et.owner, conv), "message")); n != want {
+			t.Errorf("%s: %d replies of the rule, want %d", status, n, want)
+		}
 	}
 }

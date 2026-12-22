@@ -334,18 +334,21 @@ WHERE d.workspace_id = @workspace_id AND c.inbox_id = @inbox_id AND d.day >= @si
 GROUP BY d.article_id;
 
 -- ListAiTurns is what a prompt holds of a conversation, newest first: the public messages up to the customer's
--- last one with a text.
+-- last one with a text, or up to mail, then without the customer's messages that are no proven mail.
 -- name: ListAiTurns :many
 WITH asked AS (
     SELECT q.created_at, q.id FROM messages q
     WHERE q.workspace_id = @workspace_id AND q.conversation_id = @conversation_id AND q.kind = 'message' AND q.direction = 'in'
       AND NOT q.draft AND NOT q.history AND q.redacted_at IS NULL AND q.body ~ '\S'
+      AND (sqlc.narg(mail)::uuid IS NULL OR q.id = sqlc.narg(mail)::uuid)
     ORDER BY q.created_at DESC, q.id DESC LIMIT 1
 )
 SELECT m.id, (m.direction = 'out')::boolean AS team, left(m.body, @chars::integer)::text AS body
 FROM messages m, asked
 WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.author_type <> 'system'
   AND NOT m.draft AND m.redacted_at IS NULL AND m.body ~ '\S' AND (m.created_at, m.id) <= (asked.created_at, asked.id)
+  AND (sqlc.narg(mail)::uuid IS NULL OR m.direction = 'out' OR EXISTS (
+      SELECT 1 FROM message_emails e WHERE e.workspace_id = m.workspace_id AND e.message_id = m.id AND NOT e.auto AND e.dmarc = 'pass'))
 ORDER BY m.created_at DESC, m.id DESC
 LIMIT @lim;
 
@@ -778,7 +781,7 @@ SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.works
 WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
   AND m.author_ai AND (c.closed_at IS NULL OR m.created_at > c.closed_at);
 
--- One automatic answer of the agent by mail at a time for a contact, in all of their conversations.
+-- One automatic answer of the agent or of a rule by mail at a time for a contact, in all of their conversations.
 -- name: LockAiMail :exec
 SELECT pg_advisory_xact_lock(hashtextextended('yuva_ai_mail:' || sqlc.arg(workspace_id)::uuid::text || ':' || sqlc.arg(contact_id)::uuid::text, 0));
 
@@ -795,6 +798,15 @@ SELECT (
       AND m.author_ai
 )::int AS answers;
 
+-- AiMailsItself says whether the agent may answer mail by itself anywhere in the workspace.
+-- name: AiMailsItself :one
+SELECT EXISTS (
+    SELECT 1 FROM ai_channels a
+    JOIN channels c ON c.workspace_id = a.workspace_id AND c.id = a.channel_id AND c.kind = 'email'
+    JOIN ai_connections n ON n.workspace_id = a.workspace_id
+    WHERE a.workspace_id = @workspace_id AND (a.mode = 'automatic' OR a.closed_mode = 'automatic')
+) AS itself;
+
 -- name: AiAnsweredSince :one
 SELECT EXISTS (
     SELECT 1 FROM messages WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind = 'message' AND direction = 'out'
@@ -809,11 +821,27 @@ SELECT EXISTS (
       AND (r.author_type = 'system' OR r.rule IS NOT NULL) AND r.created_at >= q.created_at
 ) AS replied;
 
--- AiHeldGreeting says whether the channel's greeting waited for the agent: it took the conversation with the first message
--- of the customer, and nobody wrote to them yet.
+-- AiHeldGreeting is the mail whose greeting waits for the agent: the customer's first one, which it took at since, while
+-- no person, key, rule or agent wrote to them.
 -- name: AiHeldGreeting :one
-SELECT (count(*) FILTER (WHERE direction = 'out') = 0 AND count(*) FILTER (WHERE direction = 'in' AND created_at <= @since::timestamptz) = 1)::boolean AS held
-FROM messages WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind = 'message' AND NOT draft;
+SELECT m.id FROM messages m
+JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id AND NOT e.auto AND e.dmarc = 'pass'
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'in' AND NOT m.draft
+  AND m.created_at <= @since::timestamptz AND NOT EXISTS (
+    SELECT 1 FROM messages o
+    WHERE o.workspace_id = m.workspace_id AND o.conversation_id = m.conversation_id AND o.id <> m.id AND NOT o.draft
+      AND (o.direction = 'in' AND o.kind IN ('message', 'forward') AND o.created_at <= @since::timestamptz
+        OR o.direction = 'out' AND o.kind = 'message' AND (o.author_type <> 'system' OR o.rule IS NOT NULL)));
+
+-- AiGreetedMail is such a mail when its greeting is about to be sent, wherever a merge or split put it.
+-- name: AiGreetedMail :one
+SELECT m.conversation_id, m.author_contact_id, e.channel_id, EXISTS (
+    SELECT 1 FROM messages o
+    WHERE o.workspace_id = m.workspace_id AND o.conversation_id = m.conversation_id AND o.kind = 'message' AND o.direction = 'out' AND NOT o.draft
+      AND (o.author_type <> 'system' OR o.rule IS NOT NULL) AND o.created_at >= m.created_at
+) AS answered
+FROM messages m JOIN message_emails e ON e.workspace_id = m.workspace_id AND e.message_id = m.id
+WHERE m.workspace_id = @workspace_id AND m.id = @message_id AND m.redacted_at IS NULL;
 
 -- Whether the customer read an answer of the agent in the conversation before.
 -- name: AiSpokeBefore :one

@@ -72,7 +72,7 @@ func (s *Server) TryAi(ctx context.Context, req oas.TryAiRequestObject) (oas.Try
 		return nil, errAIKeyRefused("this key has no access to " + m.ID)
 	}
 	if b.ConversationId != nil {
-		if run.turns, run.situation, err = s.aiTurnsOf(ctx, run.conn.Provider, in, c); err != nil {
+		if run.turns, run.situation, err = s.aiTurnsOf(ctx, run.conn.Provider, in, c, nil); err != nil {
 			return nil, err
 		}
 	} else {
@@ -90,7 +90,7 @@ func (s *Server) TryAi(ctx context.Context, req oas.TryAiRequestObject) (oas.Try
 	res, err := s.answerAI(ctx, run)
 	for errors.Is(err, errAISilent) {
 		// A message was redacted since: once more with what is left.
-		if run.turns, run.situation, err = s.aiTurnsOf(ctx, run.conn.Provider, in, c); err != nil {
+		if run.turns, run.situation, err = s.aiTurnsOf(ctx, run.conn.Provider, in, c, nil); err != nil {
 			return nil, err
 		}
 		res, err = s.answerAI(ctx, run)

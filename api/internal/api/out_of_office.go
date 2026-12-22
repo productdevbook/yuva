@@ -172,5 +172,5 @@ func (s *Server) awayReply(ctx context.Context, q *store.Queries, events *eventB
 	}
 	plan.inReplyTo = &inbound.HeaderMessageID
 	plan.references = email.TrimReferences(append(slices.Clone(inbound.ReferencesIds), inbound.HeaderMessageID))
-	return s.sendAutomatic(ctx, q, events, plan, c, o.Body, now)
+	return s.sendAutomatic(ctx, q, events, plan, c, newID(), o.Body, now)
 }

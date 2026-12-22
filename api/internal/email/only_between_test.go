@@ -26,6 +26,8 @@ func TestOnlyBetween(t *testing.T) {
 		"answered elsewhere": {"To: support@example.com\r\nReply-To: bounce@simulator.amazonses.com", false},
 		"answered at us":     {"To: support@example.com\r\nReply-To: support@example.com", false},
 		"a list":             {"To: support@example.com\r\nList-Post: <mailto:list@example.net>", false},
+		"a List header":      {"To: support@example.com\r\nLIST-Unsubscribe-Post: List-Unsubscribe=One-Click", false},
+		"an unknown List":    {"To: support@example.com\r\nList-Whatever: x", false},
 	} {
 		m, err := email.Parse([]byte("From: " + from + "\r\n" + tc.headers + "\r\nMessage-ID: <1@example.net>\r\n\r\nHi"))
 		if err != nil {

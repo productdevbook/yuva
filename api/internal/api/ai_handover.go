@@ -10,7 +10,6 @@ import (
 	"github.com/riverqueue/river"
 
 	"github.com/productdevbook/yuva/api/internal/ai"
-	"github.com/productdevbook/yuva/api/internal/email"
 	"github.com/productdevbook/yuva/api/internal/jobs"
 	"github.com/productdevbook/yuva/api/internal/oas"
 	"github.com/productdevbook/yuva/api/internal/realtime"
@@ -36,6 +35,8 @@ type aiLeaving struct {
 	gone bool
 	// status: the same change set the status, which stays as it is.
 	status bool
+	// greeted: the caller ran greetAfterAI before it moved messages.
+	greeted bool
 }
 
 func aiHandles(c store.Conversation) bool {
@@ -48,6 +49,11 @@ func aiHandles(c store.Conversation) bool {
 func (s *Server) leaveHandling(ctx context.Context, q *store.Queries, ev *eventBatch, p principal, c store.Conversation, how aiLeaving) (left store.Conversation, waits *uuid.UUID, err error) {
 	if !aiHandles(c) {
 		return c, nil, nil
+	}
+	if !how.greeted {
+		if err := s.greetAfterAI(ctx, q, ev, c); err != nil {
+			return c, nil, err
+		}
 	}
 	now := s.now()
 	arg := store.LeaveAiHandlingParams{WorkspaceID: c.WorkspaceID, ID: c.ID, Now: now, State: new(string(oas.AiStateStopped)), Since: &now,
@@ -194,7 +200,7 @@ func (s *Server) mergeAI(ctx context.Context, q *store.Queries, ev *eventBatch, 
 			return c, err
 		}
 	}
-	left, _, err := s.leaveHandling(ctx, q, ev, p, c, aiLeaving{keep: keep})
+	left, _, err := s.leaveHandling(ctx, q, ev, p, c, aiLeaving{keep: keep, greeted: true})
 	return left, err
 }
 
@@ -207,38 +213,103 @@ func (s *Server) handOver(ctx context.Context, q *store.Queries, ev *eventBatch,
 	if err != nil || waits == nil {
 		return nil, err
 	}
-	if aiByMail(c) {
-		err = s.greetAfterAI(ctx, q, ev, left, *waits, *c.AiSince)
-	} else {
-		err = s.noticeOfHandover(ctx, q, ev, left, language)
-	}
-	if err != nil {
-		return nil, err
+	if !aiByMail(c) {
+		if err := s.noticeOfHandover(ctx, q, ev, left, language); err != nil {
+			return nil, err
+		}
 	}
 	ev.job(AISummaryArgs{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, MessageID: *waits}, nil)
 	return waits, nil
 }
 
-// greetAfterAI sends the channel's greeting that waited while the agent had the mail, taken at since, when it goes to the
-// team without anybody having written to the customer. waits is the mail it answers.
-func (s *Server) greetAfterAI(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, waits uuid.UUID, since time.Time) error {
-	held, err := q.AiHeldGreeting(ctx, store.AiHeldGreetingParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Since: since})
-	if err != nil || !held || c.ChannelID == nil {
+// greetAfterAI queues the channel's greeting that waited while the agent had c, which it is about to leave.
+func (s *Server) greetAfterAI(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation) error {
+	if !aiHandles(c) {
+		return nil
+	}
+	mail, err := q.AiHeldGreeting(ctx, store.AiHeldGreetingParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Since: *c.AiSince})
+	if err != nil {
+		return unlessNotFound(err)
+	}
+	ev.job(AIGreetingArgs{WorkspaceID: c.WorkspaceID, MessageID: mail, ReplyID: newID()}, nil)
+	return nil
+}
+
+// AIGreetingArgs sends the greeting for a mail the AI agent left unanswered, as the message ReplyID. It is a job because
+// what ends the agent's turn does not always hold the contact's lock, which comes before the conversation's.
+type AIGreetingArgs struct {
+	WorkspaceID uuid.UUID `json:"workspace_id"`
+	MessageID   uuid.UUID `json:"message_id"`
+	ReplyID     uuid.UUID `json:"reply_id"`
+}
+
+func (AIGreetingArgs) Kind() string { return "ai_greeting" }
+
+type aiGreetingWorker struct {
+	river.WorkerDefaults[AIGreetingArgs]
+	s *Server
+}
+
+func (w *aiGreetingWorker) Work(ctx context.Context, job *river.Job[AIGreetingArgs]) error {
+	return w.s.GreetForAI(ctx, job.Args)
+}
+
+var errAIGreetingMoved = errors.New("ai: the mail to greet moved to another conversation meanwhile")
+
+// GreetForAI sends the greeting once, unless a member, a key, a rule or the agent answered the mail by now.
+func (s *Server) GreetForAI(ctx context.Context, a AIGreetingArgs) error {
+	if live, err := s.workspaceLive(ctx, a.WorkspaceID); err != nil || !live {
 		return err
 	}
-	ch, err := q.GetIngestChannel(ctx, store.GetIngestChannelParams{WorkspaceID: c.WorkspaceID, ChannelID: *c.ChannelID})
-	if err != nil || !ch.AutoReplyEnabled {
-		return unlessNotFound(err)
-	}
-	m, err := q.GetMessageEmail(ctx, store.GetMessageEmailParams{WorkspaceID: c.WorkspaceID, MessageID: waits})
-	if err != nil || m.Auto || m.Dmarc != email.DMARCPass {
-		return unlessNotFound(err)
-	}
-	ct, err := q.GetContact(ctx, store.GetContactParams{WorkspaceID: c.WorkspaceID, ID: c.ContactID})
-	if err != nil || ct.Blocked {
-		return unlessNotFound(err)
-	}
-	return s.autoReply(ctx, q, ev, store.FindEmailChannelByAddressRow(ch), c, c.ContactID, s.now())
+	return s.inTx(ctx, a.WorkspaceID, func(q *store.Queries, ev *eventBatch) error {
+		arg := store.AiGreetedMailParams{WorkspaceID: a.WorkspaceID, MessageID: a.MessageID}
+		mail, err := q.AiGreetedMail(ctx, arg)
+		if err != nil {
+			return unlessNotFound(err)
+		}
+		if err := shareLockConversationContact(ctx, q, a.WorkspaceID, mail.ConversationID); err != nil {
+			return err
+		}
+		c, gone := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: a.WorkspaceID, ID: mail.ConversationID})
+		if gone != nil && !store.IsNotFound(gone) {
+			return gone
+		}
+		if mail, err = q.AiGreetedMail(ctx, arg); err != nil {
+			return unlessNotFound(err)
+		}
+		if gone != nil || mail.ConversationID != c.ID {
+			return errAIGreetingMoved
+		}
+		if mail.Answered || mail.ChannelID == nil || c.Spam {
+			return nil
+		}
+		if _, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: a.WorkspaceID, ID: a.ReplyID}); err == nil || !store.IsNotFound(err) {
+			return err
+		}
+		ch, err := q.GetIngestChannel(ctx, store.GetIngestChannelParams{WorkspaceID: a.WorkspaceID, ChannelID: *mail.ChannelID})
+		if err != nil || !ch.AutoReplyEnabled {
+			return unlessNotFound(err)
+		}
+		contact := c.ContactID
+		if mail.AuthorContactID != nil {
+			contact = *mail.AuthorContactID
+		}
+		ct, err := q.GetContact(ctx, store.GetContactParams{WorkspaceID: a.WorkspaceID, ID: contact})
+		if err != nil || ct.Blocked {
+			return unlessNotFound(err)
+		}
+		from := c
+		from.ChannelID = mail.ChannelID
+		plan, err := s.planAIMail(ctx, q, from, a.MessageID)
+		if err != nil || plan == nil {
+			return err
+		}
+		// Mail that comes in counts its usage before it claims a greeting.
+		if err := s.addUsage(ctx, q, a.WorkspaceID, 0, 0, 0); err != nil {
+			return err
+		}
+		return s.sendGreeting(ctx, q, ev, plan, store.FindEmailChannelByAddressRow(ch), c, contact, a.ReplyID, s.now())
+	})
 }
 
 // noticeOfHandover is written by the system, so the customer still waits for an answer. Nothing goes out by e-mail,
@@ -436,7 +507,7 @@ func (s *Server) writeAISummary(ctx context.Context, a AISummaryArgs) error {
 	if err != nil {
 		return err
 	}
-	turns, situation, err := s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c)
+	turns, situation, err := s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c, nil)
 	if err != nil {
 		return err
 	}
