@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { useRef } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
 import { useDuplicateBroadcast } from "@/features/broadcasts/broadcastQueries"
@@ -16,7 +17,7 @@ export function useMayCreate() {
   return canManage && membership.workspace.broadcasts?.mode !== "off"
 }
 
-export function useDuplication(b: Pick<Broadcast, "id"> | undefined, before?: () => void): PageAction[] {
+export function useDuplication(b: Pick<Broadcast, "id"> | undefined, before?: () => Promise<unknown>): PageAction[] {
   const { t } = useLingui()
   const { navigate } = useRouter()
   const at = useScoped()
@@ -24,10 +25,18 @@ export function useDuplication(b: Pick<Broadcast, "id"> | undefined, before?: ()
   const mayCreate = useMayCreate()
   const refreshDesigns = useRefreshDesigns()
   const copy = useDuplicateBroadcast(b?.id ?? "")
+  const saving = useRef(false)
   if (!b || !mayCreate) return []
-  const run = () => {
-    if (copy.isPending) return
-    before?.()
+  const run = async () => {
+    if (saving.current || copy.isPending) return
+    saving.current = true
+    try {
+      await before?.()
+    } catch (e) {
+      return toast(errorText(e))
+    } finally {
+      saving.current = false
+    }
     copy.mutate(undefined, {
       onSuccess: (made) => {
         refreshDesigns()
@@ -36,5 +45,5 @@ export function useDuplication(b: Pick<Broadcast, "id"> | undefined, before?: ()
       onError: (e) => toast(errorText(e)),
     })
   }
-  return [{ id: "broadcast-duplicate", label: t`Duplicate`, keys: "D", run }]
+  return [{ id: "broadcast-duplicate", label: t`Duplicate`, keys: "D", run: () => void run() }]
 }

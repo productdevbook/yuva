@@ -78,7 +78,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const [askDelete, deletion] = useDeletion(b)
   const duplicate = useDuplication(b, auto.flush)
   const start = (what: "test" | "review") => {
-    auto.flush()
+    void auto.flush()
     setOpen(what)
   }
   const fix = (spot: Spot) => (spot === "test" ? start("test") : show(spot))
@@ -143,7 +143,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
           {onDone && (
             <Button
               onClick={() => {
-                auto.flush()
+                void auto.flush()
                 onDone()
               }}
             >

@@ -3,16 +3,20 @@ import { test } from "node:test"
 
 import { renderComponent } from "hamur/test"
 
-import "./browser.ts"
+import { answerWith } from "./browser.ts"
 
 import type { Broadcast } from "@/lib/api"
 
 const ws = "ws_1"
 const requests: URL[] = []
-globalThis.fetch = (async (request: Request) => {
+const sent: string[] = []
+let patched = 200
+answerWith(async (request) => {
   requests.push(new URL(request.url))
-  return new Response("", { status: 403 })
-}) as unknown as typeof fetch
+  sent.push(request.method)
+  if (request.method === "PATCH" && patched === 200) return Response.json(b)
+  return new Response("", { status: request.method === "PATCH" ? patched : 403 })
+})
 
 const { createElement: h } = await import("react")
 const { setupI18n } = await import("@lingui/core")
@@ -21,21 +25,22 @@ const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query
 const { SessionProvider } = await import("@/lib/session")
 const { downloadRecipients } = await import("@/features/broadcasts/broadcastQueries")
 const { useDuplication } = await import("@/features/broadcasts/useDuplication")
+const { useDraftSave } = await import("@/features/broadcasts/draft")
 
 const b = { id: "bc_1" } as Broadcast
 
-async function actionsFor(role: string, mode: string) {
+type Kept = { auto: ReturnType<typeof useDraftSave>; duplicate: () => void }
+
+async function actionsFor(role: string, mode: string, keep?: (kept: Kept) => void) {
   const membership = { member_id: "mb_1", role, workspace: { id: ws, name: "Test", broadcasts: { mode } } }
   const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
   qc.setQueryData(["ws", ws, "inboxes"], [])
-  const Actions = () =>
-    h(
-      "p",
-      null,
-      useDuplication(b)
-        .map((a) => a.label)
-        .join()
-    )
+  const Actions = () => {
+    const auto = useDraftSave(b.id)
+    const actions = useDuplication(b, auto.flush)
+    keep?.({ auto, duplicate: () => actions[0].run() })
+    return h("p", null, actions.map((a) => a.label).join())
+  }
   const view = () =>
     h(
       I18nProvider,
@@ -65,4 +70,25 @@ test("whoever may create a broadcast may duplicate one", async () => {
   assert.match(await actionsFor("admin", "on"), /Duplicate/)
   assert.doesNotMatch(await actionsFor("agent", "on"), /Duplicate/)
   assert.doesNotMatch(await actionsFor("owner", "off"), /Duplicate/)
+})
+
+test("a duplicate waits for the draft's changes and is not made when saving them fails", async () => {
+  let kept!: Kept
+  await actionsFor("admin", "on", (k) => (kept = k))
+  const { auto, duplicate } = kept
+  const press = async () => {
+    sent.length = 0
+    duplicate()
+    duplicate()
+    await new Promise((done) => setTimeout(done, 50))
+    return sent.join()
+  }
+  patched = 500
+  auto.save({ subject: "New" })
+  assert.equal(await press(), "PATCH")
+  assert.equal(await press(), "")
+  patched = 200
+  auto.save({ subject: "Newer" })
+  assert.equal(await press(), "PATCH,POST")
+  assert.equal(await press(), "POST")
 })
