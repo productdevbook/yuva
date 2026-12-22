@@ -126,6 +126,10 @@ msgstr "Thêm các từ người đọc dùng vào từ khóa tìm kiếm của 
 msgid "Address"
 msgstr "Địa chỉ"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "Trợ lý AI"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Tạo trung tâm trợ giúp"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Sau khi xuất bản, khách hàng tìm thấy bài trên trang công khai, trong widget và trong ứng dụng của bạn."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Khách hàng được biết nội dung bài viết, nhưng không kèm liên kết."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Khách hàng được biết nội dung bài viết."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Khách hàng sẽ không còn thấy bài viết này."
@@ -379,6 +391,10 @@ msgstr "Mô tả"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Khác biệt"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Không dùng"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Mọi bản dịch, bản sửa đổi và bộ đếm của chúng bị
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Mọi người"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Bất kỳ ai viết cho bạn đều có thể được cho biết nội dung bài viết này."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Chỉ {0} người đọc thấy nó hữu ích. Người đọc đã vi
 msgid "Only for your team?"
 msgstr "Chỉ dành cho nhóm của bạn?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Chỉ thành viên được phép xuất bản mới thay đổi được mục này."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Chỉ đồng đội xem được hộp thư này mới đọc được. Không thể gửi bài này cho khách hàng."
@@ -1003,6 +1027,14 @@ msgstr "Nhóm"
 msgid "Team only"
 msgstr "Chỉ nhóm"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Nói với khách hàng"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Trợ lý không biết bài viết này."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Bản nháp giống bản đã xuất bản."
@@ -1088,6 +1120,14 @@ msgstr "Chưa đặt tên"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Đã cập nhật"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Dùng"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Chỉ dùng trong bản nháp mà một thành viên đọc trước."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

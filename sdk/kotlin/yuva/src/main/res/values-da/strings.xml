@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">Spørg AI-agenten</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">En AI-agent svarer først.</string>
+    <string name="yuva_ai_person">Tal med en person</string>
+    <string name="yuva_ai_person_message">Jeg vil gerne tale med en person.</string>
+    <string name="yuva_ai_privacy">Privatlivspolitik</string>
     <string name="yuva_connection_connecting">Forbinder…</string>
     <string name="yuva_conversations_empty">Ingen samtaler endnu</string>
     <string name="yuva_conversations_empty_hint">Send os en besked, så vender vi tilbage til dig.</string>

@@ -10,6 +10,7 @@ import { Card, CardStack } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { AgentCards, AgentFacts } from "@/features/settings/ai/AgentCards"
+import { FileButton } from "@/features/settings/ai/FileButton"
 import { Knowledge } from "@/features/settings/ai/Knowledge"
 import { useInboxAi, useSaveInboxAi } from "@/features/settings/ai/queries"
 import { QuestionDialog } from "@/features/settings/ai/QuestionDialog"
@@ -96,10 +97,15 @@ export function AgentPage() {
         ready &&
         canManage &&
         (tab === "knowledge" ? (
-          <LinkButton size="sm" to={textLink(inboxId, "new")}>
-            <PlusIcon data-icon="inline-start" />
-            <Trans>Add text</Trans>
-          </LinkButton>
+          <>
+            <FileButton inboxId={inboxId}>
+              <Trans>Add file</Trans>
+            </FileButton>
+            <LinkButton size="sm" to={textLink(inboxId, "new")}>
+              <PlusIcon data-icon="inline-start" />
+              <Trans>Add text</Trans>
+            </LinkButton>
+          </>
         ) : (
           tab === "questions" && (
             <Button size="sm" onClick={() => setAdding(true)}>

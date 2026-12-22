@@ -126,6 +126,10 @@ msgstr "Βοηθά επίσης η προσθήκη των λέξεων που �
 msgid "Address"
 msgstr "Διεύθυνση"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "Πράκτορας ΤΝ"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Δημιουργία κέντρου βοήθειας"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Μόλις δημοσιευτεί, οι πελάτες το βρίσκουν στη δημόσια σελίδα, στο widget και στην εφαρμογή σας."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Το περιεχόμενό του μπορεί να ειπωθεί σε πελάτες, χωρίς σύνδεσμο."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Το περιεχόμενό του μπορεί να ειπωθεί σε πελάτες."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Οι πελάτες δεν θα βλέπουν πλέον αυτό το άρθρο."
@@ -379,6 +391,10 @@ msgstr "Περιγραφή"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Διαφορές"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Να μη χρησιμοποιείται"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Όλες οι μεταφράσεις, οι αναθεωρήσεις κα
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Όλοι"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Σε όποιον σας γράφει μπορεί να ειπωθεί τι λέει αυτό το άρθρο."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Μόνο το {0} των αναγνωστών το βρήκε χρήσι
 msgid "Only for your team?"
 msgstr "Μόνο για την ομάδα σας;"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Μόνο μέλη που μπορούν να δημοσιεύουν μπορούν να το αλλάξουν."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Το διαβάζουν μόνο συνεργάτες που βλέπουν αυτά τα εισερχόμενα. Δεν μπορεί να σταλεί σε πελάτη."
@@ -1003,6 +1027,14 @@ msgstr "Ομάδα"
 msgid "Team only"
 msgstr "Μόνο η ομάδα"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Να λέγεται σε πελάτες"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Ο πράκτορας δεν γνωρίζει αυτό το άρθρο."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Το πρόχειρο είναι ίδιο με το δημοσιευμένο αντίγραφο."
@@ -1088,6 +1120,14 @@ msgstr "Χωρίς τίτλο"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Ενημερώθηκε"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Να χρησιμοποιείται"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Χρησιμοποιείται μόνο σε πρόχειρα που διαβάζει πρώτα ένα μέλος."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

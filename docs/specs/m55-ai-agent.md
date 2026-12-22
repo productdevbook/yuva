@@ -686,7 +686,7 @@ answers); longer cache lifetimes (dearer writes, no measured traffic yet); batch
 
 ## 6. What the customer sees
 
-### 6.1 It is an AI, first sentence, author, fixed texts and the widget's label **[Exists]**, mobile label and e-mail footer **[New]** (D4)
+### 6.1 It is an AI, first sentence, author, fixed texts and the label in the widget and the SDKs **[Exists]**, e-mail footer **[New]** (D4)
 
 - The first AI text of a conversation, a greeting included, starts with a sentence the server adds, in the answer's
   language: "I'm the AI agent of {inbox}. You can ask for a person at any time." It cannot be edited or turned off.
@@ -710,7 +710,7 @@ Up to 3 public articles named by the answer go as cards **[Exists]**, in the con
 with the text fallback for older clients. Documents and team-only articles are never named to the customer.
 The run keeps every source for the team.
 
-### 6.3 Asking for a person: API and the widget's button **[Exists]**, mobile buttons **[New]**
+### 6.3 Asking for a person: API and the buttons in the widget and the SDKs **[Exists]**
 
 - "Talk to a person" stands under the composer while the AI is handling, in the widget and mobile SDKs. It sends
   an ordinary customer message ("I'd like to talk to a person.", in their language) with `ask_person: true`.
@@ -1169,7 +1169,7 @@ As built (Y-405): the Channels card offers Off and Drafts for each channel and s
 cannot be changed. It says that the text goes to the connected provider and that each draft costs money there. An inbox without business hours and closed days is told that it counts as always open. Agents read
 the modes.
 
-### 11.3 Knowledge **[Exists]** for articles and typed text, the rest **[New]**
+### 11.3 Knowledge **[Exists]**, last read, filters and where a text was used **[New]**
 
 A list of articles and documents in one table: title, language, who may be told, state, last read, cost for
 files; filters; add text, add file (with the audience question and the PDF estimate). A line on top: "Everything
@@ -1184,6 +1184,18 @@ Published and a line counts them. The page asks again every few seconds while so
 nothing moved for five minutes. A save sends only what was changed, and a text someone else saved meanwhile is not
 overwritten before the member chose. The switch "Use the help center" stands above the table. A text has its own
 page to read, change and delete it.
+
+As built (Y-418): "Add file" is a dialog. The first request carries no confirmed cost, so the server answers with the pages
+and the estimate and stores nothing; the dialog then asks "Read this PDF?" with "up to" that cost, and only that step
+starts the reading. A failed file shows its reason and "Try again" in the table and on its page; its page also has the
+size, pages, cost with the confirmed ceiling, who checked it, Download and "Replace file". The check page has the text and the original side by side,
+one at a time below 1024 px. The panel's content policy allows neither a PDF in a frame nor WebAssembly, and files are only
+served as attachments, so the panel draws the original itself with pdf.js and its decoders in JavaScript, loaded only
+when the original is shown. "Try again" on a reading that stopped at the confirmed cost asks for the server's figure for
+the pages left; a text that is too long offers only "Replace file". "The text is right" saves a changed text first, then confirms that version. Marks are found by rules in the
+panel, per line, and are a help for the eye, not a check. The article editor asks before "Tell customers", and shows the
+choice only where the inbox has an agent. The table lists team-only articles too, and says "Not used" for an article
+kept from the agent.
 
 ### 11.4 Try it and saved questions
 
@@ -1338,9 +1350,14 @@ As built (Y-406): `api/cmd/ai-release-test`, its work in `api/internal/ai/eval`,
   consent card, typing by the AI. Strings in all 47 catalogs. `yuva.js` grows by at most 1 KB gzip and the panel
   chunk by 2 KB. Headless client: `askPerson()`, and `ask_person` and `ai_consent` on send, named as on the wire like
   every other field there. shadcn item `yuva-chat-ai`: label, button, consent card.
-- **Swift and Kotlin** **[New]**: `ai` on the author, `aiHandling`, the same label, line, button and consent
+- **Swift and Kotlin** **[Exists]**: `ai` on the author, `aiHandling`, the same label, line, button and consent
   card, `askPerson()`. Older app versions keep working: they treat `bot` as the team and show its typing
   **[Exists]**, and the first sentence says it is an AI.
+  As built (Y-415): the outbox keeps `askPerson` and `aiConsent` with a message, so a retry asks for the same. The
+  consent choice belongs to the composer it was made in, until its first message is delivered or the user signs out; a
+  later message that waits with the first one keeps its choice, also after a restart, and a merge drops the consent of the
+  messages it moves. A message without a choice carries neither field. The line and the card stand in the conversation above the composer, so the largest text sizes
+  can scroll them.
 - No text streaming: step C needs the whole answer, and answers are short.
 
 ## 14. Docs

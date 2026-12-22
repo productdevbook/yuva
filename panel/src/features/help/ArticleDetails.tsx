@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { ArticleAi } from "@/features/help/ArticleAi"
 import { ArticleReaders } from "@/features/help/ArticleReaders"
 import type { useArticleMutations } from "@/features/help/articleQueries"
 import { useHelpRevisions } from "@/features/help/articleQueries"
@@ -135,6 +136,7 @@ export function ArticleDetails({
     <>
       {publish}
       <ArticleReaders center={center} article={article} update={update} />
+      <ArticleAi center={center} article={article} update={update} />
       <Side title={<Trans>Address</Trans>}>
         <SlugField w={w} />
         {url && (

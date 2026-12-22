@@ -2559,6 +2559,10 @@ msgstr "メッセージが追加されたとき"
 msgid "A message was removed from a thread"
 msgstr "スレッドからメッセージが削除されました"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "モデルは価格、日付、電話番号を読み間違えることがあります。誰かがテキストを確認するまでは、下書きでのみ使われます。"
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "モニターが顧客より先に問題を検知し、ページを自動で更新します。"
@@ -2630,6 +2634,10 @@ msgstr "顧客が頼りにしている製品の一部です。"
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "パスキー"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "PDF は 100 ページまでです。"
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3242,6 +3250,12 @@ msgstr "ドメインを追加"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "エンドポイントを追加"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "ファイルを追加"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4104,8 +4118,8 @@ msgid "An inbox can have at most {most} saved questions. Delete one first."
 msgstr "1 つの受信トレイに保存できる質問は {most} 件までです。先に 1 件削除してください。"
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "1 つの受信トレイに追加できるテキストは {most} 件までです。"
+msgid "An inbox can have at most {most} texts and files."
+msgstr "1 つの受信トレイに追加できるテキストとファイルは {most} 件までです。"
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5265,7 +5279,7 @@ msgstr "接続する前に"
 msgid "Before you send"
 msgstr "送信前に"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "読み込み中"
 
@@ -6099,6 +6113,11 @@ msgstr "インストールを確認"
 msgid "Check the records"
 msgstr "レコードを確認"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "テキストを確認"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "この会話で書き込み・変更される内容を確認してください。送信するまで何も送られません。"
@@ -6120,6 +6139,7 @@ msgid "Checkboxes always show."
 msgstr "チェックボックスを常に表示します。"
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "確認済み"
 
@@ -6341,7 +6361,7 @@ msgstr "{date}に時計が切り替わります。送信時間は現地時間で
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6673,6 +6693,8 @@ msgstr "Claude または OpenAI を接続"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -7059,7 +7081,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "再接続されると、中断した位置からコピーを再開します。"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "費用"
@@ -7370,6 +7395,7 @@ msgstr "顧客"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "顧客"
@@ -7386,7 +7412,7 @@ msgstr "顧客にはまだ表示されません。"
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "お客様には、事前に誰もレビューすることなく、書かれた内容がそのまま届きます。"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "顧客に伝えてよい"
 
@@ -7422,6 +7448,10 @@ msgstr "一覧にない言語の顧客には、上のテキストが表示され
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "顧客はチャット、アプリ、メールで連絡します。評価、割り当て、SLA がここで使えます。"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "顧客 (確認後)"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8355,6 +8385,7 @@ msgid "Down since {since}"
 msgstr "{since} から停止中"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "ダウンロード"
@@ -8945,6 +8976,7 @@ msgstr "名前を入力してください。"
 msgid "Enter a size in MB, such as 10."
 msgstr "MB 単位でサイズを入力してください（例: 10）。"
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "3 文字以上のタイトルを入力してください。"
@@ -9347,6 +9379,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9466,6 +9499,10 @@ msgstr "リスト別の数値"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "ファイル"
 
@@ -10201,6 +10238,10 @@ msgstr "{people} 人に送信されます。"
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
 msgstr "お客様に届きます"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "続けると、確認した金額を超える可能性があります。"
 
 #: src/features/reports/ratings/Comments.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
@@ -11792,7 +11833,7 @@ msgid "Keep everything"
 msgstr "すべて保持"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "自分の変更を残す"
 
@@ -11981,7 +12022,9 @@ msgstr "ラベルは会話をトピック別に整理します。ルール、返
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12666,7 +12709,7 @@ msgstr "最長:"
 msgid "Look"
 msgstr "外観"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "相手のバージョンを見る"
 
@@ -15314,6 +15357,10 @@ msgstr "1 分経っても届きませんか?迷惑メールフォルダーを確
 msgid "Not tracked"
 msgstr "追跡しない"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "使わない"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15695,6 +15742,10 @@ msgstr "ルールの一覧の {place} 番目 · {when} に変更"
 msgid "Numbered list"
 msgstr "番号付きリスト"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "数字、日付、住所に印が付いています。元のファイルと見比べてください。"
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15940,6 +15991,10 @@ msgstr "{every} ごとに 1 通"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "どちらかがゴミ箱または迷惑メールにある、未送信の新規メールである、または種類が異なります。フィードバックはフィードバックとしか統合できません。"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "1 ページのテキストが、一度に読み取れる量を超えています。"
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16671,6 +16726,7 @@ msgid "Origin"
 msgstr "発生元"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "元のメール"
@@ -16861,6 +16917,14 @@ msgstr "React、Next.js、Nuxt 用パッケージ：<0>npm install useyuva</0>"
 msgid "Page"
 msgstr "ページ"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "{number} ページ"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "{number} ページを表示できませんでした。"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "同意したページ(任意)"
@@ -16870,13 +16934,23 @@ msgstr "同意したページ(任意)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "ページ"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "残りのページ"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "古いキーを埋め込んでいるページは、スニペットを更新するまで新しいチャットを開始できません。すでにチャット中の訪問者のセッションは維持されます。"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "読み取ったページは保存され、再度の支払いはありません。"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -17068,6 +17142,10 @@ msgstr "{when} まで一時停止中。フィードには引き続き表示さ�
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "一時停止中。再開するまで {from} から何も読み取りません。"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF、Word (.docx)、Markdown、テキスト、HTML。{max} まで。"
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17467,6 +17545,7 @@ msgid "Pick the file to import."
 msgstr "インポートするファイルを選択してください。"
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "ファイルを選択、またはここにドロップ"
 
@@ -18248,6 +18327,10 @@ msgstr "会話、メッセージ、ラベル、定型返信を読み取り"
 msgid "Read help centers, collections and articles"
 msgstr "ヘルプセンター、コレクション、記事を閲覧"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "最大 {most} で読み取る"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "メーリングリスト、登録者、同意記録を読み取り"
@@ -18297,6 +18380,10 @@ msgstr "ガイドを読む"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "ワークスペース、メンバー、受信トレイ、チャネルを読み取り"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "この PDF を読み取りますか?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18353,7 +18440,7 @@ msgstr "閲覧数（30 日間）"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "準備完了"
 
@@ -18911,6 +18998,11 @@ msgstr "再オープン"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "置き換え"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "ファイルを置き換える"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21688,6 +21780,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "過去 90 日間にチャットウィンドウを読み込んだサイト（新しい順）。リアルタイムで更新されます。"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "サイズ"
@@ -21904,6 +21997,10 @@ msgstr "https ではなく http: を使っているリンクがあります。"
 msgid "Some of the values are not valid."
 msgstr "無効な値があります。"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "一部のページを読み取れませんでした。"
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "ファイルの一部が届きませんでした。同じファイルをもう一度選んで送信してください。"
@@ -21923,6 +22020,11 @@ msgstr "このメーリングリストは、すでにここから配信停止さ
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "転送に返信があった"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "誰かがこのテキストを変更しました。もう一度確認してください。"
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21949,6 +22051,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "その間に誰かがこのテキストを保存しました。"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "編集中に誰かがこのテキストを保存しました。"
@@ -22843,8 +22946,8 @@ msgstr "{sender} のチームメンバー"
 msgid "Team note"
 msgstr "チームメモ"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "チームのみ"
 
@@ -22927,6 +23030,7 @@ msgstr "テストはワークスペースのメンバーにのみ、一度に最
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -23042,13 +23146,21 @@ msgstr "エージェントはこの言語では自動で回答しません。"
 msgid "The agent is working on it. This can take a minute."
 msgstr "エージェントが処理しています。1 分ほどかかることがあります。"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "エージェントは、問い合わせてきた誰にでもこの内容を伝えることがあります。"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "エージェントはファイルのテキストを使えます。ファイル自体が顧客に送られることはありません。"
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "エージェントはすぐにこのテキストを使わなくなります。"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "エージェントはすぐに古いテキストを使わなくなります。"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "The agent then answers customers by itself, without a member reading the text first."
@@ -23572,6 +23684,20 @@ msgstr "このフィールドは、これらの受信トレイの会話でのみ
 msgid "The file"
 msgstr "ファイル"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "ファイルを読み取れませんでした"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "ファイルのテキストが 400,000 文字を超えています。"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "ファイルにテキストがありません。"
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "ファイルにメッセージがありません。"
@@ -23587,6 +23713,15 @@ msgstr "ファイルは {size} です。このサーバーが受け付けるエ�
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "ファイルは古い mboxo 形式です"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "ファイルを読み取っています。"
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "ファイルが破損しているか、読み取れません。"
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23605,7 +23740,13 @@ msgstr "ファイルが 20 MB を超えています。小さなファイルに�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "ファイルが、このサーバーが受け付けるエクスポートファイル 1 つのサイズを超えています。エクスポートを分割するか、サーバーの運用担当者に相談してください。"
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "ファイルが保護されています。保護を解除してから、もう一度追加してください。"
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "ファイルが大きすぎます。"
@@ -24085,6 +24226,10 @@ msgstr "最も古いものは {0} から待機中です：「{1}」。"
 msgid "The original changed after this translation was written."
 msgstr "この翻訳の作成後に原文が変更されました。"
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "元のファイルを表示できませんでした。代わりにダウンロードしてください。"
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "もう一方の受信トレイにはメールチャネルがないため、このメール会話は移動できません。先にメールチャネルを追加してください。"
@@ -24128,6 +24273,11 @@ msgstr "ページまたはインシデントが非公開です"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "このドメインではページが応答しなくなります。このサーバー上のアドレスは引き続き使えます。"
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "PDF のページは {provider} に送信され、そこでテキストに書き起こされます。"
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -24244,6 +24394,7 @@ msgstr "プロバイダーから速度を落とすよう求められました"
 msgid "The provider declined to answer"
 msgstr "プロバイダーが回答を拒否しました"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "プロバイダーが応答しなかったか、キーまたはアカウントの問題を報告しています。"
@@ -24620,6 +24771,10 @@ msgstr "テストは選択したメンバーにのみ送信され、連絡先に
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "テストは途中の手順で停止しました。"
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "テキストは正しい"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
@@ -25235,6 +25390,7 @@ msgstr "このメールアドレスはバウンスまたは苦情が発生した
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "このエントリは予約済みです。公開権限のあるメンバーが公開します。"
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "このファイルの種類は許可されていません。"
@@ -25498,6 +25654,7 @@ msgid "This month’s budget is spent"
 msgstr "今月の予算を使い切りました"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "今月の予算を使い切りました。続けるには予算を上げてください。"
@@ -25837,6 +25994,7 @@ msgstr "タイムアウト"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25871,6 +26029,10 @@ msgstr "未解決の会話が <0>{cap} 件未満</0>のメンバーに。"
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "誰も購読させずに顧客リストを取り込む場合に使います。"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "要確認"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -26030,6 +26192,7 @@ msgstr "このサーバーの証明書を信頼します。自分のサーバー
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "もう一度試す"
@@ -26573,6 +26736,11 @@ msgstr "アップ"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "最大 {max}、100,000 行、ヘッダー行あり。トルコ語や西欧の文字コードの Excel ファイル、カンマ・セミコロン・タブ区切りの列は、そのまま読み取られます。"
 
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "最大 {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "最大 100 文字。"
@@ -26664,6 +26832,7 @@ msgid "Upload logo"
 msgstr "ロゴをアップロード"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "{name} のアップロード"
@@ -26860,7 +27029,7 @@ msgid "Use the usual choice"
 msgstr "いつもの選択を使う"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "相手のバージョンを使用"
 
@@ -26880,7 +27049,7 @@ msgstr "メンバーなしでこのチームに割り当てられた会話に使
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "割り当てとフィルターで使われます。説明はチーム一覧の名前の下に表示されます。"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "メンバーが先に読む下書きでのみ使われます。"
 
@@ -27951,8 +28120,10 @@ msgstr "会話に担当者もチームもない間、目標の期限が近いこ
 msgid "Who is it for?"
 msgstr "誰向けですか?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "伝えてよい相手"
 

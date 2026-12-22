@@ -2559,6 +2559,10 @@ msgstr "มีข้อความถูกเพิ่ม"
 msgid "A message was removed from a thread"
 msgstr "ข้อความถูกลบออกจากการสนทนาแล้ว"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "โมเดลอาจอ่านราคา วันที่ หรือหมายเลขโทรศัพท์ผิด จนกว่าจะมีคนตรวจข้อความ ข้อความนี้จะใช้เฉพาะในฉบับร่าง"
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "มอนิเตอร์จะตรวจพบปัญหาก่อนลูกค้าของคุณและเปลี่ยนหน้าให้คุณ"
@@ -2630,6 +2634,10 @@ msgstr "ส่วนของผลิตภัณฑ์ที่ลูกค้
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "พาสคีย์"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "PDF มีได้ไม่เกิน 100 หน้า"
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3242,6 +3250,12 @@ msgstr "เพิ่มโดเมน"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "เพิ่มเอนด์พอยต์"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "เพิ่มไฟล์"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4104,8 +4118,8 @@ msgid "An inbox can have at most {most} saved questions. Delete one first."
 msgstr "กล่องข้อความหนึ่งมีคำถามที่บันทึกไว้ได้ไม่เกิน {most} ข้อ ลบออกหนึ่งข้อก่อน"
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "กล่องข้อความหนึ่งมีข้อความได้ไม่เกิน {most} รายการ"
+msgid "An inbox can have at most {most} texts and files."
+msgstr "กล่องข้อความหนึ่งมีข้อความและไฟล์ได้ไม่เกิน {most} รายการ"
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5265,7 +5279,7 @@ msgstr "ก่อนที่คุณจะเชื่อมต่อ"
 msgid "Before you send"
 msgstr "ก่อนส่ง"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "กำลังอ่าน"
 
@@ -6099,6 +6113,11 @@ msgstr "ตรวจสอบการติดตั้ง"
 msgid "Check the records"
 msgstr "ตรวจสอบระเบียน"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "ตรวจข้อความ"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "ตรวจสอบสิ่งที่จะเขียนและเปลี่ยนในการสนทนานี้ จะไม่ส่งอะไรจนกว่าคุณจะกดส่ง"
@@ -6120,6 +6139,7 @@ msgid "Checkboxes always show."
 msgstr "ช่องทำเครื่องหมายแสดงเสมอ"
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "ตรวจสอบแล้ว"
 
@@ -6341,7 +6361,7 @@ msgstr "นาฬิกาเปลี่ยนในวันที่ {date} �
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6673,6 +6693,8 @@ msgstr "เชื่อมต่อ Claude หรือ OpenAI"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -7059,7 +7081,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "การคัดลอกจะทำต่อจากจุดที่หยุดเมื่อเชื่อมต่อใหม่"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "ค่าใช้จ่าย"
@@ -7370,6 +7395,7 @@ msgstr "ลูกค้า"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "ลูกค้า"
@@ -7386,7 +7412,7 @@ msgstr "ลูกค้ายังมองไม่เห็นสิ่งน
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "ลูกค้าได้รับสิ่งที่เขียนโดยไม่มีใครตรวจสอบก่อน"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "บอกลูกค้าได้"
 
@@ -7422,6 +7448,10 @@ msgstr "ลูกค้าที่ภาษาไม่อยู่ในรา
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "ลูกค้าเขียนผ่านแชท แอป หรืออีเมล การให้คะแนน การมอบหมาย และ SLA ทำงานที่นี่"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "ลูกค้า เมื่อตรวจแล้ว"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8355,6 +8385,7 @@ msgid "Down since {since}"
 msgstr "ล่มตั้งแต่ {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "ดาวน์โหลด"
@@ -8945,6 +8976,7 @@ msgstr "ใส่ชื่อ"
 msgid "Enter a size in MB, such as 10."
 msgstr "ใส่ขนาดเป็น MB เช่น 10"
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "ใส่ชื่อเรื่องอย่างน้อย 3 ตัวอักษร"
@@ -9347,6 +9379,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9466,6 +9499,10 @@ msgstr "ตัวเลขตามรายชื่อ"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "ไฟล์"
 
@@ -10201,6 +10238,10 @@ msgstr "จะส่งถึง {people} คน"
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
 msgstr "ส่งถึงลูกค้า"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "หากอ่านต่ออาจมีค่าใช้จ่ายเกินกว่าที่ยืนยันไว้"
 
 #: src/features/reports/ratings/Comments.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
@@ -11792,7 +11833,7 @@ msgid "Keep everything"
 msgstr "เก็บทุกอย่าง"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "ใช้ของฉัน"
 
@@ -11981,7 +12022,9 @@ msgstr "ป้ายกำกับจัดการสนทนาตามห
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12666,7 +12709,7 @@ msgstr "นานที่สุด:"
 msgid "Look"
 msgstr "รูปลักษณ์"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "ดูเวอร์ชันของพวกเขา"
 
@@ -15314,6 +15357,10 @@ msgstr "ผ่านไปหนึ่งนาทียังไม่เห็
 msgid "Not tracked"
 msgstr "ไม่ติดตาม"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "ไม่ได้ใช้"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15695,6 +15742,10 @@ msgstr "หมายเลข {place} ในรายการกฎ · เป�
 msgid "Numbered list"
 msgstr "รายการแบบมีหมายเลข"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "ตัวเลข วันที่ และที่อยู่ถูกทำเครื่องหมายไว้ เปรียบเทียบกับต้นฉบับ"
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15940,6 +15991,10 @@ msgstr "หนึ่งอีเมลทุก {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "หนึ่งในนั้นอยู่ในถังขยะหรือสแปม เป็นอีเมลใหม่ที่ยังไม่ได้ส่ง หรือเป็นประเภทอื่น ความคิดเห็นรวมได้เฉพาะกับความคิดเห็น"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "หน้าหนึ่งมีข้อความมากกว่าที่จะอ่านได้ในครั้งเดียว"
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16671,6 +16726,7 @@ msgid "Origin"
 msgstr "ที่มา"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "ต้นฉบับ"
@@ -16861,6 +16917,14 @@ msgstr "แพ็กเกจสำหรับ React, Next.js และ Nuxt: <
 msgid "Page"
 msgstr "หน้า"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "หน้า {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "แสดงหน้า {number} ไม่ได้"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "หน้าที่พวกเขายินยอม (ไม่บังคับ)"
@@ -16870,13 +16934,23 @@ msgstr "หน้าที่พวกเขายินยอม (ไม่บ�
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "หน้า"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "หน้าที่ยังไม่ได้อ่าน"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "หน้าที่ฝังคีย์เก่าจะเริ่มแชตไม่ได้จนกว่าคุณจะอัปเดตโค้ด ผู้เข้าชมที่แชตอยู่แล้วยังคงมีเซสชันของตน"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "หน้าที่อ่านแล้วจะถูกเก็บไว้และไม่ต้องจ่ายซ้ำ"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -17068,6 +17142,10 @@ msgstr "หยุดชั่วคราวจนถึง {when} ฟีดข�
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "หยุดชั่วคราว จะไม่อ่านอะไรจาก {from} จนกว่าคุณจะทำต่อ"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, ข้อความ หรือ HTML ไม่เกิน {max}"
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17467,6 +17545,7 @@ msgid "Pick the file to import."
 msgstr "เลือกไฟล์ที่จะนำเข้า"
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "เลือกไฟล์ หรือวางที่นี่"
 
@@ -18248,6 +18327,10 @@ msgstr "อ่านการสนทนา ข้อความ ป้าย�
 msgid "Read help centers, collections and articles"
 msgstr "อ่านศูนย์ช่วยเหลือ คอลเลกชัน และบทความ"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "อ่านโดยจ่ายไม่เกิน {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "อ่านรายชื่อผู้รับจดหมาย ผู้สมัครรับ และบันทึกความยินยอม"
@@ -18297,6 +18380,10 @@ msgstr "อ่านคู่มือ"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "อ่านพื้นที่ทำงาน สมาชิก กล่องข้อความ และช่องทาง"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "อ่าน PDF นี้หรือไม่"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18353,7 +18440,7 @@ msgstr "การอ่าน 30 วัน"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "พร้อม"
 
@@ -18911,6 +18998,11 @@ msgstr "เปิดใหม่"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "แทนที่"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "เปลี่ยนไฟล์"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21688,6 +21780,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "ไซต์ที่โหลดหน้าต่างแชทใน 90 วันที่ผ่านมา ใหม่สุดก่อน อัปเดตแบบสด"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "ขนาด"
@@ -21904,6 +21997,10 @@ msgstr "บางลิงก์ใช้ http: แทน https:"
 msgid "Some of the values are not valid."
 msgstr "บางค่าไม่ถูกต้อง"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "อ่านบางหน้าไม่ได้"
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "บางส่วนของไฟล์ไม่ถึง เลือกไฟล์เดิมอีกครั้งเพื่อส่งส่วนเหล่านั้น"
@@ -21923,6 +22020,11 @@ msgstr "มีคนยกเลิกการสมัครรับราย
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "มีคนตอบกลับการส่งต่อ"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "มีคนเปลี่ยนข้อความนี้ โปรดตรวจอีกครั้ง"
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21949,6 +22051,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "มีคนบันทึกข้อความนี้ไว้ระหว่างนั้น"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "มีคนบันทึกข้อความนี้ระหว่างที่คุณแก้ไข"
@@ -22843,8 +22946,8 @@ msgstr "สมาชิกทีมสำหรับ {sender}"
 msgid "Team note"
 msgstr "บันทึกของทีม"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "เฉพาะทีม"
 
@@ -22927,6 +23030,7 @@ msgstr "การทดสอบส่งถึงสมาชิกของพ
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -23042,13 +23146,21 @@ msgstr "เอเจนต์ไม่ตอบเป็นภาษานี้
 msgid "The agent is working on it. This can take a minute."
 msgstr "เอเจนต์กำลังทำงาน อาจใช้เวลาหนึ่งนาที"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "เอเจนต์อาจบอกสิ่งนี้กับทุกคนที่เขียนถึงคุณ"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "เอเจนต์ใช้ข้อความในไฟล์ได้ แต่ตัวไฟล์จะไม่ถูกส่งให้ลูกค้า"
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "เอเจนต์หยุดใช้ข้อความนี้ทันที"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "เอเจนต์หยุดใช้ข้อความเดิมทันที"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "The agent then answers customers by itself, without a member reading the text first."
@@ -23572,6 +23684,20 @@ msgstr "ฟิลด์แสดงและกันการปิดเฉพ
 msgid "The file"
 msgstr "ไฟล์"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "อ่านไฟล์ไม่ได้"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "ไฟล์มีข้อความเกิน 400,000 อักขระ"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "ไฟล์ไม่มีข้อความ"
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "ไฟล์ไม่มีข้อความ"
@@ -23587,6 +23713,15 @@ msgstr "ไฟล์ขนาด {size} เซิร์ฟเวอร์นี�
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "ไฟล์เป็น mboxo รุ่นเก่า"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "กำลังอ่านไฟล์"
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "ไฟล์เสียหายหรืออ่านไม่ได้"
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23605,7 +23740,13 @@ msgstr "ไฟล์ใหญ่กว่า 20 MB แบ่งเป็นไ�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "ไฟล์ใหญ่กว่าที่เซิร์ฟเวอร์นี้รับสำหรับหนึ่งไฟล์ส่งออก แบ่งไฟล์ส่งออก หรือสอบถามผู้ดูแลเซิร์ฟเวอร์"
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "ไฟล์ถูกป้องกันไว้ นำการป้องกันออกแล้วเพิ่มใหม่"
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "ไฟล์ใหญ่เกินไป"
@@ -24085,6 +24226,10 @@ msgstr "รายการเก่าสุดรอมาตั้งแต่
 msgid "The original changed after this translation was written."
 msgstr "ต้นฉบับเปลี่ยนไปหลังจากเขียนคำแปลนี้"
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "แสดงต้นฉบับไม่ได้ โปรดดาวน์โหลดแทน"
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "กล่องข้อความอีกกล่องไม่มีช่องทางอีเมล การสนทนาทางอีเมลนี้จึงย้ายไปที่นั่นไม่ได้ เพิ่มช่องทางอีเมลให้กล่องนั้นก่อน"
@@ -24128,6 +24273,11 @@ msgstr "หน้านี้หรือเหตุการณ์นี้ไ
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "หน้านี้จะไม่ตอบบนโดเมนนี้อีก ที่อยู่บนเซิร์ฟเวอร์นี้ยังใช้งานได้"
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "หน้าของ PDF จะถูกส่งไปยัง {provider} เพื่อถอดเป็นข้อความ"
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -24244,6 +24394,7 @@ msgstr "ผู้ให้บริการขอให้ช้าลง"
 msgid "The provider declined to answer"
 msgstr "ผู้ให้บริการปฏิเสธที่จะตอบ"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "ผู้ให้บริการไม่ตอบ หรือแจ้งว่ามีปัญหากับคีย์หรือบัญชี"
@@ -24620,6 +24771,10 @@ msgstr "การทดสอบยังคงส่งถึงเฉพาะ
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "การทดสอบหยุดที่ขั้นตอนหนึ่ง"
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "ข้อความถูกต้อง"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
@@ -25235,6 +25390,7 @@ msgstr "ที่อยู่อีเมลนี้ตีกลับหรื
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "รายการนี้ตั้งเวลาไว้ สมาชิกที่เผยแพร่ได้จะดำเนินการ"
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "ไม่อนุญาตไฟล์ประเภทนี้"
@@ -25498,6 +25654,7 @@ msgid "This month’s budget is spent"
 msgstr "งบของเดือนนี้หมดแล้ว"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "งบของเดือนนี้หมดแล้ว เพิ่มงบเพื่อทำงานต่อ"
@@ -25837,6 +25994,7 @@ msgstr "หมดเวลา"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25871,6 +26029,10 @@ msgstr "ให้สมาชิกที่มีการสนทนาที
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "เพื่อนำรายชื่อลูกค้าเข้ามาโดยไม่ให้ใครสมัครรับ"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "รอตรวจ"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -26030,6 +26192,7 @@ msgstr "เชื่อถือใบรับรองนี้สำหรั
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
@@ -26573,6 +26736,11 @@ msgstr "ทำงานอยู่"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "สูงสุด {max} และ 100,000 แถว พร้อมแถวหัวตาราง ไฟล์ Excel ในการเข้ารหัสแบบตุรกีหรือตะวันตก และคอลัมน์ที่คั่นด้วยจุลภาค อัฒภาค หรือแท็บ จะถูกอ่านตามที่เป็น"
 
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "ไม่เกิน {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "ไม่เกิน 100 ตัวอักษร"
@@ -26664,6 +26832,7 @@ msgid "Upload logo"
 msgstr "อัปโหลดโลโก้"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "อัปโหลด {name}"
@@ -26860,7 +27029,7 @@ msgid "Use the usual choice"
 msgstr "ใช้ตัวเลือกปกติ"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "ใช้เวอร์ชันของพวกเขา"
 
@@ -26880,7 +27049,7 @@ msgstr "ใช้กับการสนทนาที่มอบให้ท
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "ใช้ในการมอบหมายและตัวกรอง คำอธิบายแสดงใต้ชื่อในรายการทีม"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "ใช้เฉพาะในฉบับร่างที่สมาชิกอ่านก่อน"
 
@@ -27951,8 +28120,10 @@ msgstr "ใครจะได้รับแจ้งว่าเป้าหม
 msgid "Who is it for?"
 msgstr "สำหรับใคร"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "บอกใครได้บ้าง"
 

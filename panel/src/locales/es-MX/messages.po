@@ -2559,6 +2559,10 @@ msgstr "Se añadió un mensaje"
 msgid "A message was removed from a thread"
 msgstr "Se quitó un mensaje de una conversación"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "Un modelo puede leer mal un precio, una fecha o un número de teléfono. Hasta que alguien revise el texto, se usa solo en borradores."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "Un monitor detecta un problema antes que tus clientes y cambia la página por ti."
@@ -2630,6 +2634,10 @@ msgstr "Una parte de tu producto de la que dependen los clientes."
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "una clave de acceso"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "Un PDF puede tener como máximo 100 páginas."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3242,6 +3250,12 @@ msgstr "Añadir dominio"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "Añadir endpoint"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "Agregar archivo"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4104,8 +4118,8 @@ msgid "An inbox can have at most {most} saved questions. Delete one first."
 msgstr "Un buzón puede tener como máximo {most} preguntas guardadas. Elimina una primero."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "Un buzón puede tener como máximo {most} textos."
+msgid "An inbox can have at most {most} texts and files."
+msgstr "Un buzón puede tener como máximo {most} textos y archivos."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5265,7 +5279,7 @@ msgstr "Antes de conectar"
 msgid "Before you send"
 msgstr "Antes de enviar"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "Leyendo"
 
@@ -6099,6 +6113,11 @@ msgstr "Comprobar la instalación"
 msgid "Check the records"
 msgstr "Comprobar los registros"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "Revisar el texto"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "Revisa lo que escribe y cambia en esta conversación. No se envía nada hasta que lo envíes."
@@ -6120,6 +6139,7 @@ msgid "Checkboxes always show."
 msgstr "Las casillas se muestran siempre."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "Comprobado"
 
@@ -6341,7 +6361,7 @@ msgstr "Los relojes cambian el {date}; el horario sigue siendo {start}–{end} h
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6673,6 +6693,8 @@ msgstr "Conectar Claude u OpenAI"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -7059,7 +7081,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "La copia continúa donde se detuvo cuando se vuelva a conectar."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Costo"
@@ -7370,6 +7395,7 @@ msgstr "Cliente"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Clientes"
@@ -7386,7 +7412,7 @@ msgstr "Los clientes aún no pueden verlo."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Los clientes reciben lo que se escribe, sin que nadie lo revise antes."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "Se puede decir a los clientes"
 
@@ -7422,6 +7448,10 @@ msgstr "Los clientes cuyo idioma no está en la lista leen el texto de arriba."
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Los clientes escriben por chat, app o correo; valoraciones, asignación y SLA funcionan aquí."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "Clientes, una vez revisado"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8355,6 +8385,7 @@ msgid "Down since {since}"
 msgstr "Caído desde las {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Descargar"
@@ -8945,6 +8976,7 @@ msgstr "Ingresa un nombre."
 msgid "Enter a size in MB, such as 10."
 msgstr "Introduce un tamaño en MB, por ejemplo 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "Ingresa un título de al menos 3 caracteres."
@@ -9347,6 +9379,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9466,6 +9499,10 @@ msgstr "Cifras por lista"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "Archivo"
 
@@ -10201,6 +10238,10 @@ msgstr "Llega a {people} personas."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
 msgstr "Va al cliente"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "Continuar podría costar más de lo confirmado."
 
 #: src/features/reports/ratings/Comments.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
@@ -11792,7 +11833,7 @@ msgid "Keep everything"
 msgstr "Conservar todo"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "Conservar el mío"
 
@@ -11981,7 +12022,9 @@ msgstr "Las etiquetas ordenan las conversaciones por tema; las reglas, los tiemp
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12666,7 +12709,7 @@ msgstr "Más larga:"
 msgid "Look"
 msgstr "Aspecto"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "Ver su versión"
 
@@ -15314,6 +15357,10 @@ msgstr "¿No llega tras un minuto? Mira en spam o correo no deseado, o envía un
 msgid "Not tracked"
 msgstr "Sin seguimiento"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "Sin usar"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15695,6 +15742,10 @@ msgstr "Posición {place} en la lista de reglas · cambiado {when}"
 msgid "Numbered list"
 msgstr "Lista numerada"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "Los números, las fechas y las direcciones están marcados. Compáralos con el original."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15940,6 +15991,10 @@ msgstr "Un correo cada {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Una de ellas está en la papelera o en spam, es un correo nuevo sin enviar, o es de otro tipo. Los comentarios solo se combinan con comentarios."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "Una página tiene más texto del que se puede leer de una vez."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16671,6 +16726,7 @@ msgid "Origin"
 msgstr "Origen"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "Original"
@@ -16861,6 +16917,14 @@ msgstr "Paquete para React, Next.js y Nuxt: <0>npm install useyuva</0>"
 msgid "Page"
 msgstr "Página"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "Página {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "No se pudo mostrar la página {number}."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Página donde aceptaron (opcional)"
@@ -16870,13 +16934,23 @@ msgstr "Página donde aceptaron (opcional)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Páginas"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "Páginas por leer"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "Las páginas que insertan la clave antigua ya no pueden iniciar chats hasta que actualices el fragmento. Los visitantes que ya están chateando mantienen su sesión."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "Las páginas leídas se conservan y no se vuelven a pagar."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -17068,6 +17142,10 @@ msgstr "En pausa hasta {when}. Tu feed se sigue llenando; no se envía ninguna n
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "En pausa. No se lee nada de {from} hasta que reanudes."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, texto o HTML, hasta {max}."
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17467,6 +17545,7 @@ msgid "Pick the file to import."
 msgstr "Elige el archivo que importar."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "Elige el archivo o suéltalo aquí"
 
@@ -18248,6 +18327,10 @@ msgstr "Leer conversaciones, mensajes, etiquetas y respuestas predefinidas"
 msgid "Read help centers, collections and articles"
 msgstr "Leer centros de ayuda, colecciones y artículos"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "Leerlo por hasta {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "Leer listas de correo, suscriptores y registros de consentimiento"
@@ -18297,6 +18380,10 @@ msgstr "Leer la guía"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "Leer el espacio de trabajo, los miembros, los buzones y los canales"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "¿Leer este PDF?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18353,7 +18440,7 @@ msgstr "Lecturas, 30 días"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "Listo"
 
@@ -18911,6 +18998,11 @@ msgstr "Reabierta"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Reemplazar"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "Reemplazar archivo"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21688,6 +21780,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "Sitios que cargaron la ventana de chat en los últimos 90 días, los más recientes primero. Se actualiza en vivo."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "Tamaño"
@@ -21904,6 +21997,10 @@ msgstr "Algunos enlaces usan http: en lugar de https:."
 msgid "Some of the values are not valid."
 msgstr "Algunos de los valores no son válidos."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "Algunas páginas no se pudieron leer."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "Algunas partes del archivo no llegaron. Vuelve a elegir el mismo archivo para enviarlas."
@@ -21923,6 +22020,11 @@ msgstr "Alguien ya se dio de baja de esta lista de correo desde aquí."
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Alguien responde a un reenvío"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "Alguien cambió este texto. Revísalo de nuevo."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21949,6 +22051,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Alguien guardó este texto entretanto."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Alguien guardó este texto mientras lo editabas."
@@ -22843,8 +22946,8 @@ msgstr "Miembro del equipo para {sender}"
 msgid "Team note"
 msgstr "Nota del equipo"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "Solo el equipo"
 
@@ -22927,6 +23030,7 @@ msgstr "Las pruebas solo van a miembros del espacio de trabajo, como máximo cin
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -23042,13 +23146,21 @@ msgstr "El agente no responde por sí solo en este idioma."
 msgid "The agent is working on it. This can take a minute."
 msgstr "El agente está en ello. Puede tardar un minuto."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "El agente puede repetirlo a cualquiera que te escriba."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "El agente puede usar su texto. El archivo en sí nunca se envía a los clientes."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "El agente deja de usarlo al momento."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "El agente deja de usar el texto anterior al momento."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "The agent then answers customers by itself, without a member reading the text first."
@@ -23572,6 +23684,20 @@ msgstr "El campo se muestra, y bloquea el cierre, solo en las conversaciones de 
 msgid "The file"
 msgstr "El archivo"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "No se pudo leer el archivo"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "El archivo tiene más de 400,000 caracteres de texto."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "El archivo no tiene texto."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "El archivo no contiene mensajes."
@@ -23587,6 +23713,15 @@ msgstr "El archivo pesa {size}; este servidor acepta archivos de exportación de
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "El archivo es un mboxo antiguo"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "Se está leyendo el archivo."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "El archivo está dañado o no se puede leer."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23605,7 +23740,13 @@ msgstr "El archivo es más grande que 20 MB. Divídelo en archivos más pequeño
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "El archivo es más grande de lo que este servidor acepta para un archivo de exportación. Divide la exportación o consulta al operador del servidor."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "El archivo está protegido. Quita la protección y agrégalo de nuevo."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "El archivo es demasiado grande."
@@ -24085,6 +24226,10 @@ msgstr "La más antigua espera desde {0}: «{1}»."
 msgid "The original changed after this translation was written."
 msgstr "El original cambió después de escribirse esta traducción."
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "No se pudo mostrar el original. Descárgalo."
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "El otro buzón no tiene canal de correo, así que esta conversación de correo no puede moverse allí. Añádele primero un canal de correo."
@@ -24128,6 +24273,11 @@ msgstr "La página o el incidente no es público"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "La página deja de responder en este dominio. Su dirección en este servidor sigue funcionando."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "Las páginas de un PDF se envían a {provider}, que transcribe su texto."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -24244,6 +24394,7 @@ msgstr "El proveedor pidió reducir el ritmo"
 msgid "The provider declined to answer"
 msgstr "El proveedor se negó a responder"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "El proveedor no respondió o reporta un problema con la clave o la cuenta."
@@ -24620,6 +24771,10 @@ msgstr "La prueba sigue yendo solo a los miembros que elegiste, nunca al contact
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "La prueba se detuvo en un paso."
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "El texto es correcto"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
@@ -25235,6 +25390,7 @@ msgstr "Esta dirección de correo rebotó o se quejó, así que no se envió la 
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "Esta entrada está programada. La publica un miembro con permiso para hacerlo."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "No se permite este tipo de archivo."
@@ -25498,6 +25654,7 @@ msgid "This month’s budget is spent"
 msgstr "El presupuesto de este mes está gastado"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "El presupuesto de este mes está gastado. Auméntalo para continuar."
@@ -25837,6 +25994,7 @@ msgstr "Tiempo de espera"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25871,6 +26029,10 @@ msgstr "a un miembro con <0>menos de {cap}</0> conversaciones abiertas."
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "Para traer una lista de clientes sin suscribir a nadie."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "Por revisar"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -26030,6 +26192,7 @@ msgstr "Confiar en este certificado para este servidor. Hazlo solo si es tu prop
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "Reintentar"
@@ -26573,6 +26736,11 @@ msgstr "Activo"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "Hasta {max} y 100 000 filas, con fila de encabezado. Los archivos de Excel en codificación turca u occidental y las columnas separadas por comas, punto y coma o tabuladores se leen tal cual."
 
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "hasta {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "Hasta 100 caracteres."
@@ -26664,6 +26832,7 @@ msgid "Upload logo"
 msgstr "Subir logotipo"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Subida de {name}"
@@ -26860,7 +27029,7 @@ msgid "Use the usual choice"
 msgstr "Usar la elección habitual"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "Usar su versión"
 
@@ -26880,7 +27049,7 @@ msgstr "Se usa para las conversaciones dadas a este equipo sin un miembro. Solo 
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Se usa en la asignación y en los filtros; la descripción aparece bajo el nombre en la lista de equipos."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "Se usa solo en borradores que un miembro lee primero."
 
@@ -27951,8 +28120,10 @@ msgstr "Quién se entera de que un objetivo está por vencer o no se cumplió mi
 msgid "Who is it for?"
 msgstr "¿Para quién es?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "A quién se puede decir"
 

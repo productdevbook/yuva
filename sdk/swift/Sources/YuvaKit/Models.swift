@@ -134,6 +134,23 @@ public struct YuvaInboxStatus: Codable, Sendable, Hashable {
     enum CodingKeys: String, CodingKey { case url, open }
 }
 
+public struct YuvaInboxAi: Codable, Sendable, Hashable {
+    public let name: String
+    public let now: Bool
+    public let askConsent: Bool
+    public let privacyUrl: String?
+
+    public init(from decoder: any Decoder) throws {
+        let container = try? decoder.container(keyedBy: CodingKeys.self)
+        name = (try? container?.decode(String.self, forKey: .name)) ?? ""
+        now = (try? container?.decode(Bool.self, forKey: .now)) ?? false
+        askConsent = (try? container?.decode(Bool.self, forKey: .askConsent)) ?? false
+        privacyUrl = try? container?.decode(String.self, forKey: .privacyUrl)
+    }
+
+    enum CodingKeys: String, CodingKey { case name, now, askConsent, privacyUrl }
+}
+
 public struct YuvaInbox: Codable, Sendable {
     public let id: String
     public let name: String
@@ -150,6 +167,7 @@ public struct YuvaInbox: Codable, Sendable {
     public let help: YuvaInboxHelp?
     public let whatsNew: YuvaInboxWhatsNew?
     public let roadmap: YuvaInboxRoadmap?
+    public let ai: YuvaInboxAi?
     private let feedbackCategoryNames: [String]?
     private let feedbackCategoryItemList: [YuvaFeedbackCategoryItem]?
     private let askForRatingValue: Bool?
@@ -171,7 +189,7 @@ public struct YuvaInbox: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case id, name, branding, defaultLocale, timezone, mode, openNow, expectedReplyMinutes, presence, status, attachments
-        case appUpdate, help, whatsNew, roadmap, chat
+        case appUpdate, help, whatsNew, roadmap, ai, chat
         case feedbackCategoryNames = "feedbackCategories"
         case feedbackCategoryItemList = "feedbackCategoryItems"
         case askForRatingValue = "askForRating"
@@ -243,12 +261,13 @@ public struct YuvaConversation: Codable, Sendable, Identifiable, Hashable {
     public let lastReadByMemberAt: Date?
     public let canRate: Bool
     public let rating: YuvaRating?
+    public internal(set) var aiHandling: Bool
     public let createdAt: Date
 
     public init(
         id: String, kind: YuvaConversationKind? = .conversation, feedback: YuvaFeedbackInfo? = nil, subject: String,
         status: YuvaConversationStatus, lastMessage: YuvaMessagePreview?, lastMessageAt: Date?, unread: Bool,
-        lastReadByMemberAt: Date?, canRate: Bool = false, rating: YuvaRating? = nil, createdAt: Date
+        lastReadByMemberAt: Date?, canRate: Bool = false, rating: YuvaRating? = nil, aiHandling: Bool = false, createdAt: Date
     ) {
         self.id = id
         self.kind = kind
@@ -261,6 +280,7 @@ public struct YuvaConversation: Codable, Sendable, Identifiable, Hashable {
         self.lastReadByMemberAt = lastReadByMemberAt
         self.canRate = canRate
         self.rating = rating
+        self.aiHandling = aiHandling
         self.createdAt = createdAt
     }
 
@@ -277,6 +297,7 @@ public struct YuvaConversation: Codable, Sendable, Identifiable, Hashable {
         lastReadByMemberAt = try container.decodeIfPresent(Date.self, forKey: .lastReadByMemberAt)
         canRate = try container.decodeIfPresent(Bool.self, forKey: .canRate) ?? false
         rating = try? container.decodeIfPresent(YuvaRating.self, forKey: .rating)
+        aiHandling = try container.decodeIfPresent(Bool.self, forKey: .aiHandling) ?? false
         createdAt = try container.decode(Date.self, forKey: .createdAt)
     }
 }
@@ -285,6 +306,14 @@ public struct YuvaMessageAuthor: Codable, Sendable, Hashable {
     public let type: YuvaAuthorType
     public let name: String?
     public let initials: String?
+    private let aiValue: Bool?
+
+    public var ai: Bool { aiValue ?? false }
+
+    enum CodingKeys: String, CodingKey {
+        case type, name, initials
+        case aiValue = "ai"
+    }
 }
 
 public struct YuvaAttachment: Codable, Sendable, Identifiable, Hashable {
@@ -376,7 +405,7 @@ public enum YuvaEvent: Sendable {
     case conversationRemoved(id: String)
     case conversationUpdated(
         conversationId: String, status: YuvaConversationStatus, canRate: Bool, rating: YuvaRating?,
-        feedbackProgress: YuvaFeedbackProgress?)
+        feedbackProgress: YuvaFeedbackProgress?, aiHandling: Bool?)
     case messageCreated(YuvaMessage)
     case messageUpdated(YuvaMessage)
     case messageRedacted(YuvaMessage)

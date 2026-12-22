@@ -2559,6 +2559,10 @@ msgstr "En melding ble lagt til"
 msgid "A message was removed from a thread"
 msgstr "En melding ble fjernet fra en samtale"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "En modell kan lese en pris, en dato eller et telefonnummer feil. Til noen har kontrollert teksten, brukes den bare i utkast."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "En overvåker oppdager et problem før kundene dine gjør det, og endrer siden for deg."
@@ -2630,6 +2634,10 @@ msgstr "En del av produktet ditt som kundene er avhengige av."
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "en passnøkkel"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "En PDF kan ha høyst 100 sider."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3242,6 +3250,12 @@ msgstr "Legg til domene"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "Legg til endepunkt"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "Legg til fil"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4104,8 +4118,8 @@ msgid "An inbox can have at most {most} saved questions. Delete one first."
 msgstr "En postboks kan ha høyst {most} lagrede spørsmål. Slett ett først."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "En postboks kan ha høyst {most} tekster."
+msgid "An inbox can have at most {most} texts and files."
+msgstr "En postboks kan ha høyst {most} tekster og filer."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5265,7 +5279,7 @@ msgstr "Før du kobler til"
 msgid "Before you send"
 msgstr "Før du sender"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "Leses"
 
@@ -6099,6 +6113,11 @@ msgstr "Sjekk installasjonen"
 msgid "Check the records"
 msgstr "Sjekk postene"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "Kontroller teksten"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "Sjekk hva den skriver og endrer i denne samtalen. Ingenting sendes før du sender."
@@ -6120,6 +6139,7 @@ msgid "Checkboxes always show."
 msgstr "Avmerkingsbokser vises alltid."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "Sjekket"
 
@@ -6341,7 +6361,7 @@ msgstr "Klokkene stilles den {date}; tidene forblir {start}–{end} lokal tid."
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6673,6 +6693,8 @@ msgstr "Koble til Claude eller OpenAI"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -7059,7 +7081,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Kopieringen fortsetter der den stoppet når tilkoblingen er tilbake."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Kostnad"
@@ -7370,6 +7395,7 @@ msgstr "Kunde"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Kunder"
@@ -7386,7 +7412,7 @@ msgstr "Kundene kan ikke se dette ennå."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Kundene får det som skrives, uten at noen gjennomgår det først."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "Kan fortelles til kunder"
 
@@ -7422,6 +7448,10 @@ msgstr "Kunder med et språk som ikke står på listen, leser teksten over."
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Kunder skriver via chat, app eller e-post; vurderinger, tildeling og SLA virker her."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "Kunder, når den er kontrollert"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8355,6 +8385,7 @@ msgid "Down since {since}"
 msgstr "Nede siden {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Last ned"
@@ -8945,6 +8976,7 @@ msgstr "Skriv inn et navn."
 msgid "Enter a size in MB, such as 10."
 msgstr "Oppgi en størrelse i MB, for eksempel 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "Skriv inn en tittel på minst 3 tegn."
@@ -9347,6 +9379,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9466,6 +9499,10 @@ msgstr "Tall per liste"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "Fil"
 
@@ -10201,6 +10238,10 @@ msgstr "Sendes til {people} personer."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
 msgstr "Går til kunden"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "Å fortsette kan koste mer enn det som ble bekreftet."
 
 #: src/features/reports/ratings/Comments.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
@@ -11792,7 +11833,7 @@ msgid "Keep everything"
 msgstr "Behold alt"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "Behold min"
 
@@ -11981,7 +12022,9 @@ msgstr "Etiketter sorterer samtaler etter emne; regler, svartider og rapporter f
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12666,7 +12709,7 @@ msgstr "Lengst:"
 msgid "Look"
 msgstr "Utseende"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "Se deres versjon"
 
@@ -15314,6 +15357,10 @@ msgstr "Ikke kommet etter et minutt? Se i søppelpost-mappen, eller send en ny k
 msgid "Not tracked"
 msgstr "Følges ikke"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "Ikke brukt"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15695,6 +15742,10 @@ msgstr "Nummer {place} i regellisten · endret {when}"
 msgid "Numbered list"
 msgstr "Nummerert liste"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "Tall, datoer og adresser er merket. Sammenlign dem med originalen."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15940,6 +15991,10 @@ msgstr "Én e-post hver {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "En av dem er i papirkurven eller søppelpost, er en ikke-sendt ny e-post, eller er av en annen type. Tilbakemeldinger kan bare slås sammen med tilbakemeldinger."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "Én side har mer tekst enn det som kan leses på én gang."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16671,6 +16726,7 @@ msgid "Origin"
 msgstr "Opprinnelse"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "Original"
@@ -16861,6 +16917,14 @@ msgstr "Pakke for React, Next.js og Nuxt: <0>npm install useyuva</0>"
 msgid "Page"
 msgstr "Side"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "Side {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Side {number} kunne ikke vises."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Side der de sa ja (valgfritt)"
@@ -16870,13 +16934,23 @@ msgstr "Side der de sa ja (valgfritt)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Sider"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "Sider som gjenstår å lese"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "Sider som bygger inn den gamle nøkkelen kan ikke lenger starte chatter før du oppdaterer kodebiten. Besøkende som allerede chatter, beholder økten."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "Leste sider beholdes og betales ikke på nytt."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -17068,6 +17142,10 @@ msgstr "På pause til {when}. Feeden din fylles fortsatt; ingenting pushes eller
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "Satt på pause. Ingenting leses fra {from} før du fortsetter."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, tekst eller HTML, opptil {max}."
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17467,6 +17545,7 @@ msgid "Pick the file to import."
 msgstr "Velg filen som skal importeres."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "Velg filen, eller slipp den her"
 
@@ -18248,6 +18327,10 @@ msgstr "Les samtaler, meldinger, etiketter og ferdige svar"
 msgid "Read help centers, collections and articles"
 msgstr "Les hjelpesentre, samlinger og artikler"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "Les den for høyst {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "Les e-postlister, abonnenter og samtykkebevis"
@@ -18297,6 +18380,10 @@ msgstr "Les veiledningen"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "Les arbeidsområdet, medlemmene, postboksene og kanalene"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "Lese denne PDF-en?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18353,7 +18440,7 @@ msgstr "Visninger, 30 dager"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "Klar"
 
@@ -18911,6 +18998,11 @@ msgstr "Åpnet igjen"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Erstatt"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "Erstatt fil"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21688,6 +21780,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "Nettsteder som lastet chatvinduet de siste 90 dagene, de nyeste først. Oppdateres live."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "Størrelse"
@@ -21904,6 +21997,10 @@ msgstr "Noen lenker bruker http: i stedet for https:."
 msgid "Some of the values are not valid."
 msgstr "Noen av verdiene er ugyldige."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "Noen sider kunne ikke leses."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "Noen deler av filen kom ikke fram. Velg samme fil igjen for å sende dem."
@@ -21923,6 +22020,11 @@ msgstr "Noen har allerede meldt seg av denne e-postlisten herfra."
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Noen svarer på en videresending"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "Noen har endret denne teksten. Kontroller den på nytt."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21949,6 +22051,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Noen lagret denne teksten i mellomtiden."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Noen lagret denne teksten mens du redigerte."
@@ -22843,8 +22946,8 @@ msgstr "Teammedlem for {sender}"
 msgid "Team note"
 msgstr "Teamnotat"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "Bare teamet"
 
@@ -22927,6 +23030,7 @@ msgstr "Tester går bare til medlemmer av arbeidsområdet, maks fem om gangen, m
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -23042,13 +23146,21 @@ msgstr "Agenten svarer ikke av seg selv på dette språket."
 msgid "The agent is working on it. This can take a minute."
 msgstr "Agenten jobber med det. Det kan ta et minutt."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "Agenten kan gjenta det for alle som skriver til deg."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "Agenten kan bruke teksten i den. Selve filen sendes aldri til kunder."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "Agenten slutter å bruke den med en gang."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "Agenten slutter å bruke den gamle teksten med en gang."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "The agent then answers customers by itself, without a member reading the text first."
@@ -23572,6 +23684,20 @@ msgstr "Feltet vises, og hindrer lukking, bare i samtalene til disse postboksene
 msgid "The file"
 msgstr "Filen"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "Filen kunne ikke leses"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "Filen har mer enn 400 000 tegn tekst."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "Filen har ingen tekst."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "Filen inneholder ingen meldinger."
@@ -23587,6 +23713,15 @@ msgstr "Filen er {size}; denne serveren tar imot eksportfiler på opptil {max}. 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "Filen er en eldre mboxo-fil"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "Filen leses."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "Filen er skadet eller kan ikke leses."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23605,7 +23740,13 @@ msgstr "Filen er større enn 20 MB. Del den i mindre filer."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Filen er større enn denne serveren tar imot for én eksportfil. Del eksporten, eller spør serverens operatør."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "Filen er beskyttet. Fjern beskyttelsen, og legg den til på nytt."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Filen er for stor."
@@ -24085,6 +24226,10 @@ msgstr "Den eldste har ventet siden {0}: «{1}»."
 msgid "The original changed after this translation was written."
 msgstr "Originalen ble endret etter at denne oversettelsen ble skrevet."
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "Originalen kunne ikke vises. Last den ned i stedet."
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "Den andre postboksen har ingen e-postkanal, så denne e-postsamtalen kan ikke flyttes dit. Legg først til en e-postkanal i den."
@@ -24128,6 +24273,11 @@ msgstr "Siden eller hendelsen er ikke offentlig"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "Siden svarer ikke lenger på dette domenet. Adressen på denne serveren fungerer fortsatt."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "Sidene i en PDF sendes til {provider}, som skriver ut teksten."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -24244,6 +24394,7 @@ msgstr "Leverandøren ba om å senke farten"
 msgid "The provider declined to answer"
 msgstr "Leverandøren avslo å svare"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Leverandøren svarte ikke eller melder om et problem med nøkkelen eller kontoen."
@@ -24620,6 +24771,10 @@ msgstr "Testen går fortsatt bare til medlemmene du valgte, aldri til kontakten.
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Testen stoppet ved et trinn."
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "Teksten er riktig"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
@@ -25235,6 +25390,7 @@ msgstr "Denne e-postadressen ble returnert eller klaget, så svaret ble ikke sen
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "Denne oppføringen er planlagt. Et medlem som kan publisere, gjør det."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "Denne filtypen er ikke tillatt."
@@ -25498,6 +25654,7 @@ msgid "This month’s budget is spent"
 msgstr "Budsjettet for denne måneden er brukt opp"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "Budsjettet for denne måneden er brukt opp. Øk det for å fortsette."
@@ -25837,6 +25994,7 @@ msgstr "Tidsavbrudd"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25871,6 +26029,10 @@ msgstr "til et medlem med <0>færre enn {cap}</0> åpne samtaler."
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "For å hente inn en kundeliste uten å abonnere noen."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "Må kontrolleres"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -26030,6 +26192,7 @@ msgstr "Stol på dette sertifikatet for denne serveren. Gjør dette bare hvis de
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "Prøv igjen"
@@ -26573,6 +26736,11 @@ msgstr "Oppe"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "Opptil {max} og 100 000 rader, med en overskriftsrad. Excel-filer med tyrkiske eller vestlige tegnsett og kolonner skilt med komma, semikolon eller tabulator leses som de er."
 
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "opptil {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "Opptil 100 tegn."
@@ -26664,6 +26832,7 @@ msgid "Upload logo"
 msgstr "Last opp logo"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Opplasting av {name}"
@@ -26860,7 +27029,7 @@ msgid "Use the usual choice"
 msgstr "Bruk det vanlige valget"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "Bruk deres versjon"
 
@@ -26880,7 +27049,7 @@ msgstr "Brukes for samtaler gitt til dette teamet uten medlem. Bare teamets medl
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Brukes ved tildeling og i filtre; beskrivelsen vises under navnet i teamlisten."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "Brukes bare i utkast som et medlem leser først."
 
@@ -27951,8 +28120,10 @@ msgstr "Hvem som får vite at et mål snart forfaller eller er brutt mens samtal
 msgid "Who is it for?"
 msgstr "Hvem er det for?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "Hvem det kan fortelles til"
 

@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">Zapytaj agenta AI</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">Najpierw odpowiada agent AI.</string>
+    <string name="yuva_ai_person">Porozmawiaj z człowiekiem</string>
+    <string name="yuva_ai_person_message">Chcę porozmawiać z człowiekiem.</string>
+    <string name="yuva_ai_privacy">Polityka prywatności</string>
     <string name="yuva_connection_connecting">Łączenie…</string>
     <string name="yuva_conversations_empty">Brak rozmów</string>
     <string name="yuva_conversations_empty_hint">Napisz do nas, a odpowiemy.</string>

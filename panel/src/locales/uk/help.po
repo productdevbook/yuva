@@ -126,6 +126,10 @@ msgstr "Допомагає й додавання слів, які викорис
 msgid "Address"
 msgstr "Адреса"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "ШІ-агент"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Створити центр довідки"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Після публікації клієнти знаходять її на публічній сторінці, у віджеті та у вашому застосунку."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Клієнтам можна казати, що в ній написано, але без посилання на неї."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Клієнтам можна казати, що в ній написано."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Клієнти більше не бачитимуть цю статтю."
@@ -379,6 +391,10 @@ msgstr "Опис"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Відмінності"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Не використовувати"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Усі переклади, їхні ревізії та лічильни
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Усі"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Кожному, хто вам напише, можна сказати, що написано в цій статті."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Лише {0} читачів вважають її корисною. Чи
 msgid "Only for your team?"
 msgstr "Лише для вашої команди?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Змінити це можуть лише учасники з правом публікації."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Її читають лише колеги, які бачать цю скриньку. Клієнтові її надіслати не можна."
@@ -1003,6 +1027,14 @@ msgstr "Команда"
 msgid "Team only"
 msgstr "Лише команда"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Казати клієнтам"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Агент не знає про цю статтю."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Чернетка збігається з опублікованою копією."
@@ -1088,6 +1120,14 @@ msgstr "Без назви"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Оновлено"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Використовувати"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Використовується лише в чернетках, які спершу читає учасник."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

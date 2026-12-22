@@ -126,6 +126,10 @@ msgstr "Pomaga tudi dodajanje besed, ki jih uporabljajo bralci, med iskalne bese
 msgid "Address"
 msgstr "Naslov"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "Agent UI"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Ustvari center za pomoč"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Po objavi ga stranke najdejo na javni strani, v pripomočku in v vaši aplikaciji."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Strankam se sme povedati, kaj v njem piše, brez povezave do njega."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Strankam se sme povedati, kaj v njem piše."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Stranke tega članka ne bodo več videle."
@@ -379,6 +391,10 @@ msgstr "Opis"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Razlike"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Ne uporabljaj"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Vsi prevodi, njihove revizije in števci se izbrišejo."
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Vsi"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Vsakomur, ki vam piše, se sme povedati, kaj piše v tem članku."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Le {0} bralcev se je zdelo to uporabno. Bralci so vam napisali takoj po 
 msgid "Only for your team?"
 msgstr "Samo za vašo ekipo?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "To lahko spremenijo samo člani, ki smejo objavljati."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Berejo ga samo sodelavci, ki vidijo ta nabiralnik. Stranki ga ni mogoče poslati."
@@ -1003,6 +1027,14 @@ msgstr "Ekipa"
 msgid "Team only"
 msgstr "Samo ekipa"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Povej strankam"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Agent ne pozna tega članka."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Osnutek je enak objavljeni kopiji."
@@ -1088,6 +1120,14 @@ msgstr "Brez naslova"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Posodobljeno"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Uporabljaj"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Uporablja se samo v osnutkih, ki jih najprej prebere član."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"
