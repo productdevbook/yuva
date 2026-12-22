@@ -686,7 +686,8 @@ Ayarlar `workspace.renamed`, `workspace.join_role_changed`, `workspace.broadcast
 
 İndirilen kişi listesi `contacts.exported`, bir bültenin alıcıları `broadcast.recipients_exported` olarak, dosya
 tamamlandığında kaydedilir; ikisinde de `count` (dosyadaki satır sayısı) ve `filters` (kullanılan filtrelerin adları,
-değerleri asla) bulunur.
+değerleri asla) bulunur. Bir kişinin verilerinin arşivi istendiğinde `contact.data_export_created`
+(`include_internal_notes`), her indirmede `contact.data_downloaded` olarak kaydedilir.
 
 Ekip değişiklikleri `team.created`, `team.deleted`, `team.member_added`, `team.member_removed`,
 `team.inbox_access_granted` ve `team.inbox_access_revoked` olarak kaydedilir.

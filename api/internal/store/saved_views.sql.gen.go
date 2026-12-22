@@ -332,6 +332,22 @@ func (q *Queries) StripLabelFromSavedViews(ctx context.Context, arg StripLabelFr
 	return err
 }
 
+const stripTagFromContactViews = `-- name: StripTagFromContactViews :exec
+UPDATE saved_views SET filters = CASE WHEN filters->>'tag_id' = $1::text THEN filters - 'tag_id'
+    ELSE jsonb_set(filters, '{tag_id}', to_jsonb(array_to_string(array_remove(string_to_array(filters->>'tag_id', ','), $1::text), ','))) END
+WHERE workspace_id = $2 AND object = 'contact' AND $1::text = ANY(string_to_array(filters->>'tag_id', ','))
+`
+
+type StripTagFromContactViewsParams struct {
+	TagID       string
+	WorkspaceID uuid.UUID
+}
+
+func (q *Queries) StripTagFromContactViews(ctx context.Context, arg StripTagFromContactViewsParams) error {
+	_, err := q.db.Exec(ctx, stripTagFromContactViews, arg.TagID, arg.WorkspaceID)
+	return err
+}
+
 const stripTeamFromSavedViews = `-- name: StripTeamFromSavedViews :exec
 UPDATE saved_views SET filters = filters - 'team_id'
 WHERE workspace_id = $1 AND filters->>'team_id' = $2::text

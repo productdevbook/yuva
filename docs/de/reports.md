@@ -77,6 +77,22 @@ Eine Unterhaltung zählt mit der Herkunft, die sie hatte, als ihr Zeitraum zulet
 die gezählt wurden, bevor Herkünfte gespeichert wurden, und seitdem nicht neu aufgebaut wurden (beim Upgrade
 älter als 31 Tage), zählen jede Unterhaltung als `support`.
 
+### Stoßzeiten
+
+`GET /v1/reports/hours` zeigt, wann Kundinnen und Kunden schreiben, damit Sie planen können, wer wann arbeitet: 168
+Zellen, je eine pro Wochentag und lokaler Stunde, mit den geöffneten Unterhaltungen und der Zeit, die alle, die in
+dieser Stunde geschrieben haben, auf die erste Antwort gewartet haben. Der Aufruf nimmt `from`, `to`, `timezone` und
+die Filter oben, auch `product_inbox_id` und `origin`, aber weder `granularity`, `metrics`, `group_by` noch
+`week_start`.
+
+- `opened` ergibt über alle Zellen `opened` im Bericht desselben Zeitraums. Bei der Umstellung auf Winterzeit zählt
+  die doppelte Stunde in einer Zelle; die bei der Umstellung auf Sommerzeit übersprungene bleibt an dem Tag leer.
+- `first_replies` und `first_reply_median_seconds` zählen in der Stunde, in der die Kundschaft zuerst geschrieben hat.
+  Der Bericht zählt eine erste Antwort, wenn sie gesendet wurde, deshalb weichen beide ab: Eine Nachricht vom
+  Sonntagabend, die am Montagmorgen beantwortet wird, steht hier in der Zelle vom Sonntag und dort in den Zahlen vom
+  Montag.
+- Eine Antwort an einem späteren Tag ergänzt die nächtliche Zählung, bis 31 Tage nach der Nachricht.
+
 ### Ziele
 
 Ein Ziel ist ein Vorsatz für eine Zahl, der neben der gemessenen Zahl angezeigt wird. Legen Sie die Ziele des
@@ -110,7 +126,10 @@ Yuva speichert Zählungen pro Viertelstunde, damit ein lokaler Tag in jeder Zeit
 alle paar Minuten neu gezählt, die letzten 31 Tage jede Nacht; dabei werden Label- und Teamänderungen
 übernommen. Alles, was neuer ist als die letzte Zählung, wird live ergänzt, die Summen von heute sind also
 aktuell. Auf einem frisch aktualisierten Server wird der Verlauf im Hintergrund gezählt: `built_until` in
-der Antwort sagt, wie weit die Zählungen reichen, spätere Zeiträume sind leer, bis sie aufgeholt haben.
+der Antwort sagt, wie weit die Zählungen reichen, spätere Zeiträume sind leer, bis sie aufgeholt haben. Nach
+dem Upgrade von einer Version ohne [Stoßzeiten](#stoßzeiten) werden deren erste Antworten im Hintergrund aus den noch
+vorhandenen Unterhaltungen ergänzt, die neuesten Tage zuerst; Zeiträume, deren Unterhaltungen gelöscht sind, behalten
+`opened`, zeigen aber keine ersten Antworten.
 
 Die Zählungen enthalten nur Zahlen und IDs: keinen Nachrichtentext, keine Namen oder Adressen von Kunden.
 Sie werden mit dem Workspace gelöscht. Die [Aufbewahrung](operations.md#aufbewahrung) löscht sie nicht:
@@ -142,6 +161,11 @@ Zeitraums), mit `group_by` außerdem `group_id` und `group_name` (mit einem zwei
 `ratings_good` und `ratings_bad`, beschränkt auf die gewählten Metriken. Eine Zeit ohne Messwert ist eine
 leere Zelle. Zellen, die mit `=`, `+`, `-`, `@`, Tab oder Wagenrücklauf beginnen, erhalten ein führendes
 `'`, damit eine Tabellenkalkulation sie nicht ausführt.
+
+`GET /v1/reports/hours` antwortet mit `opened` und `cells`, je mit `weekday` (1 ist Montag, 7 ist Sonntag), `hour`
+(0 bis 23), `opened`, `first_replies` und `first_reply_median_seconds`, das fehlt, wenn niemand eine Antwort bekam.
+`GET /v1/reports/hours/export` liefert dieselben Zellen als CSV: 168 Zeilen mit `weekday` (`monday` bis `sunday`),
+`hour`, `opened`, `first_replies` und `first_reply_median_seconds`.
 
 | Parameter | |
 |---|---|
@@ -186,3 +210,6 @@ Mit dem Scope `reports:read` kann ein [Assistent](mcp.md) `get_report` aufrufen;
 dieselben Parameter (`from` und `to` als `YYYY-MM-DD`) und antwortet mit denselben Zahlen. `group_by` nimmt einen Schlüssel oder zwei, durch Komma getrennt, auch `week_start` gibt es; die Antwort enthält `key2`, `week_start` und `targets`. Fragen Sie zum
 Beispiel: „Wie schnell haben wir letzten Monat je Posteingang geantwortet, und wer hat am meisten
 geschlossen?“
+
+`get_busiest_hours` antwortet mit den Zellen von `GET /v1/reports/hours` und nimmt dieselben Filter wie `get_report`:
+„Welche Stunden der Woche sind die vollsten, und wann warten die Leute am längsten?“

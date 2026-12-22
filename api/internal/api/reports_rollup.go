@@ -26,7 +26,11 @@ const (
 	reportMaxBin        = 400
 )
 
-var reportDurationMetrics = []string{"first_reply", "resolution"}
+// reportArrivalMetric is first_reply counted when the contact wrote, not when the reply was sent. Only
+// the busiest hours read it.
+const reportArrivalMetric = "first_reply_asked"
+
+var reportDurationMetrics = []string{"first_reply", "resolution", reportArrivalMetric}
 
 // reportBin is the histogram bin of a duration: 0 below a second, then bin b holds
 // [1.05^(b-1), 1.05^b) seconds, so a bin's middle is within 2.5% of anything in it.
@@ -92,11 +96,36 @@ func reportCells(facts []store.ReportFactsRow, labels map[uuid.UUID][]uuid.UUID,
 	return out
 }
 
-func (s *Server) reportFacts(ctx context.Context, q *store.Queries, ws uuid.UUID, since, until time.Time) (map[reportKey]int32, error) {
+func reportArrivals(ctx context.Context, q *store.Queries, ws uuid.UUID, since, until time.Time) ([]store.ReportFactsRow, error) {
+	rows, err := q.ReportArrivalFacts(ctx, store.ReportArrivalFactsParams{WorkspaceID: ws, Since: since, Until: until})
+	if err != nil {
+		return nil, err
+	}
+	out := make([]store.ReportFactsRow, len(rows))
+	for i, r := range rows {
+		out[i] = store.ReportFactsRow(r)
+	}
+	return out, nil
+}
+
+// reportFacts counts what happened in [since, until), with arrivals also the first replies by when
+// the contact wrote.
+func (s *Server) reportFacts(ctx context.Context, q *store.Queries, ws uuid.UUID, since, until time.Time, arrivals bool) (map[reportKey]int32, error) {
 	facts, err := q.ReportFacts(ctx, store.ReportFactsParams{WorkspaceID: ws, Since: since, Until: until})
 	if err != nil {
 		return nil, err
 	}
+	if arrivals {
+		asked, err := reportArrivals(ctx, q, ws, since, until)
+		if err != nil {
+			return nil, err
+		}
+		facts = append(facts, asked...)
+	}
+	return countReportFacts(ctx, q, ws, facts)
+}
+
+func countReportFacts(ctx context.Context, q *store.Queries, ws uuid.UUID, facts []store.ReportFactsRow) (map[reportKey]int32, error) {
 	seen := map[uuid.UUID]bool{}
 	var ids []uuid.UUID
 	for _, f := range facts {
@@ -141,18 +170,22 @@ func nilText(v string) *string {
 
 // rebuildReports replaces the rollups of the buckets in [since, until); since is on a bucket.
 func (s *Server) rebuildReports(ctx context.Context, tx pgx.Tx, q *store.Queries, ws uuid.UUID, since, until time.Time) error {
-	cells, err := s.reportFacts(ctx, q, ws, since, until)
+	cells, err := s.reportFacts(ctx, q, ws, since, until, true)
 	if err != nil {
 		return err
 	}
 	if err := q.DeleteReportRollups(ctx, store.DeleteReportRollupsParams{WorkspaceID: ws, Since: since, Until: until}); err != nil {
 		return err
 	}
+	return copyReportCells(ctx, tx, ws, cells)
+}
+
+func copyReportCells(ctx context.Context, tx pgx.Tx, ws uuid.UUID, cells map[reportKey]int32) error {
 	rows := make([][]any, 0, len(cells))
 	for k, n := range cells {
 		rows = append(rows, []any{ws, k.bucket, k.inbox, nilText(k.channel), nilID(k.team), nilID(k.member), nilID(k.label), nilID(k.policy), k.outbound, k.metric, k.bin, n})
 	}
-	_, err = tx.CopyFrom(ctx, pgx.Identifier{"report_rollups"},
+	_, err := tx.CopyFrom(ctx, pgx.Identifier{"report_rollups"},
 		[]string{"workspace_id", "bucket", "inbox_id", "channel_kind", "team_id", "member_id", "label_id", "policy_id", "outbound", "metric", "bin", "n"}, pgx.CopyFromRows(rows))
 	return err
 }
@@ -274,6 +307,111 @@ func (w *reportRollupWorker) Timeout(*river.Job[ReportRollupArgs]) time.Duration
 
 func (w *reportRollupWorker) Work(ctx context.Context, j *river.Job[ReportRollupArgs]) error {
 	more, err := w.s.RollupReports(ctx, j.Args.WorkspaceID)
+	if err != nil {
+		return err
+	}
+	if more {
+		return river.JobSnooze(0)
+	}
+	st, err := w.s.st.GetReportRollupState(ctx, j.Args.WorkspaceID)
+	if store.IsNotFound(err) || (err == nil && st.ArrivalFrom == nil) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	_, err = w.s.jobs.Insert(ctx, ReportArrivalBackfillArgs{WorkspaceID: j.Args.WorkspaceID}, nil)
+	return err
+}
+
+// BackfillReportArrivals adds first_reply_asked to the days rolled up before the metric existed, the
+// newest first and a UTC day per transaction, from the conversations still held; the other metrics
+// stay as they are. It says whether work is left after its time budget.
+func (s *Server) BackfillReportArrivals(ctx context.Context, ws uuid.UUID) (bool, error) {
+	started := time.Now()
+	w, err := s.st.GetWorkspace(ctx, ws)
+	if store.IsNotFound(err) || (err == nil && w.DeletedAt != nil) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	now := s.now().UTC().Truncate(time.Microsecond)
+	first, err := s.st.ReportEarliestActivity(ctx, store.ReportEarliestActivityParams{WorkspaceID: ws, Now: now})
+	if err != nil {
+		return false, err
+	}
+	for {
+		done, err := s.reportArrivalStep(ctx, ws, first, now)
+		if err != nil || done {
+			return false, err
+		}
+		if time.Since(started) > reportRunBudget {
+			return true, nil
+		}
+	}
+}
+
+func (s *Server) reportArrivalStep(ctx context.Context, ws uuid.UUID, first, now time.Time) (bool, error) {
+	done := false
+	err := s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
+		st, err := q.LockReportRollupState(ctx, ws)
+		if store.IsNotFound(err) || (err == nil && st.ArrivalFrom == nil) {
+			done = true
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		if !st.ArrivalFrom.After(first) {
+			done = true
+			return q.SetReportArrivalFrom(ctx, store.SetReportArrivalFromParams{WorkspaceID: ws, Now: now})
+		}
+		since, until := st.ArrivalFrom.Add(-reportDay).UTC(), *st.ArrivalFrom
+		if until.After(st.BuiltUntil) {
+			until = st.BuiltUntil
+		}
+		facts, err := reportArrivals(ctx, q, ws, since, until)
+		if err != nil {
+			return err
+		}
+		cells, err := countReportFacts(ctx, q, ws, facts)
+		if err != nil {
+			return err
+		}
+		if err := q.DeleteReportArrivals(ctx, store.DeleteReportArrivalsParams{WorkspaceID: ws, Since: since, Until: until}); err != nil {
+			return err
+		}
+		if err := copyReportCells(ctx, tx, ws, cells); err != nil {
+			return err
+		}
+		return q.SetReportArrivalFrom(ctx, store.SetReportArrivalFromParams{WorkspaceID: ws, ArrivalFrom: &since, Now: now})
+	})
+	return done, err
+}
+
+// ReportArrivalBackfillArgs adds the first replies by arrival to one workspace's older rollups.
+type ReportArrivalBackfillArgs struct {
+	WorkspaceID uuid.UUID `json:"workspace_id"`
+}
+
+func (ReportArrivalBackfillArgs) Kind() string { return "report_arrival_backfill" }
+
+func (ReportArrivalBackfillArgs) InsertOpts() river.InsertOpts {
+	return ReportRollupArgs{}.InsertOpts()
+}
+
+type reportArrivalBackfillWorker struct {
+	river.WorkerDefaults[ReportArrivalBackfillArgs]
+	s *Server
+}
+
+func (w *reportArrivalBackfillWorker) Timeout(*river.Job[ReportArrivalBackfillArgs]) time.Duration {
+	return reportRollupTimeout
+}
+
+func (w *reportArrivalBackfillWorker) Work(ctx context.Context, j *river.Job[ReportArrivalBackfillArgs]) error {
+	more, err := w.s.BackfillReportArrivals(ctx, j.Args.WorkspaceID)
 	if err != nil {
 		return err
 	}

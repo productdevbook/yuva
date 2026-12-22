@@ -47,6 +47,7 @@ type searchContactsIn struct {
 	InboxID       *uuid.UUID        `json:"inbox_id,omitempty" jsonschema:"only contacts with a conversation or an external id in this inbox"`
 	Blocked       *bool             `json:"blocked,omitempty" jsonschema:"true lists only blocked contacts, false only the others"`
 	Undeliverable *bool             `json:"undeliverable,omitempty" jsonschema:"true lists only contacts with an address that bounced or complained or was suppressed by hand, false only those without"`
+	TagIDs        []uuid.UUID       `json:"tag_ids,omitempty" jsonschema:"only contacts carrying all of these tags, at most 10, from list_contact_tags"`
 	Sort          string            `json:"sort,omitempty" jsonschema:"created or last_seen"`
 	Attributes    map[string]string `json:"attributes,omitempty" jsonschema:"attribute key (such as plan or country) to the exact value it must hold; at most 10, all must match"`
 	Cursor        string            `json:"cursor,omitempty"`
@@ -58,6 +59,7 @@ type createContactIn struct {
 	Emails      []string        `json:"emails,omitempty"`
 	ExternalIDs []mcpExternalID `json:"external_ids,omitempty" jsonschema:"the contact's ids in the host apps, per inbox"`
 	Attributes  map[string]any  `json:"attributes,omitempty" jsonschema:"plan, app version or anything else worth showing; at most 16 KiB"`
+	TagIDs      []uuid.UUID     `json:"tag_ids,omitempty" jsonschema:"tags from list_contact_tags, at most 20"`
 }
 
 type updateContactIn struct {
@@ -65,6 +67,30 @@ type updateContactIn struct {
 	Name          *string        `json:"name,omitempty"`
 	SetAttributes map[string]any `json:"set_attributes,omitempty" jsonschema:"attributes to set by key, at most 50; null removes one and the others stay"`
 	Attributes    map[string]any `json:"attributes,omitempty" jsonschema:"replaces all the contact's attributes, so send the whole object; an empty object clears them; not together with set_attributes"`
+	TagIDs        *[]uuid.UUID   `json:"tag_ids,omitempty" jsonschema:"replaces all the contact's tags, at most 20; [] clears them; tag_contacts adds and removes single ones"`
+}
+
+type mcpContactTag struct {
+	ID    uuid.UUID `json:"id"`
+	Name  string    `json:"name"`
+	Color string    `json:"color"`
+}
+
+type tagContactsIn struct {
+	ContactIDs []uuid.UUID `json:"contact_ids" jsonschema:"1 to 100 contacts"`
+	Add        []uuid.UUID `json:"add,omitempty" jsonschema:"tags to add, from list_contact_tags, at most 20"`
+	Remove     []uuid.UUID `json:"remove,omitempty" jsonschema:"tags to take off; none that add names"`
+}
+
+type mcpTaggingFailure struct {
+	ContactID uuid.UUID `json:"contact_id"`
+	Code      string    `json:"code"`
+	Detail    string    `json:"detail"`
+}
+
+type tagContactsOut struct {
+	Changed int32               `json:"changed" jsonschema:"how many contacts had their tags changed"`
+	Failed  []mcpTaggingFailure `json:"failed" jsonschema:"contacts left as they were, with why"`
 }
 
 type contactNotesIn struct {
@@ -340,7 +366,7 @@ var mcpContactTools = []mcpTool{
 			ctx = withAttributeFilter(ctx, in.Attributes)
 			res, err := c.s.ListContacts(ctx, oas.ListContactsRequestObject{Params: oas.ListContactsParams{
 				Q: optString[string](in.Query), Kind: optString[oas.ListContactsParamsKind](in.Kind), HasOpen: in.HasOpen, InboxId: in.InboxID,
-				Blocked: in.Blocked, Undeliverable: in.Undeliverable,
+				Blocked: in.Blocked, Undeliverable: in.Undeliverable, TagId: &in.TagIDs,
 				Sort: optString[oas.ListContactsParamsSort](in.Sort), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
 			}})
 			if err != nil {
@@ -357,7 +383,7 @@ var mcpContactTools = []mcpTool{
 			return out, nil
 		}),
 	defineTool("create_contact", "Create a contact",
-		"Creates a contact with a name, addresses, host-app ids and attributes, for start_conversation or add_note. An address or external id that already belongs to a contact is refused; find that one with search_contacts. Maps to POST /v1/contacts.",
+		"Creates a contact with a name, addresses, host-app ids, attributes and tags, for start_conversation or add_note. An address or external id that already belongs to a contact is refused; find that one with search_contacts. Maps to POST /v1/contacts.",
 		additive, nil, mcpTool{ops: []string{"CreateContact"}},
 		func(ctx context.Context, c *mcpCall, in createContactIn) (mcpContact, error) {
 			body := oas.ContactCreate{Name: optString[string](in.Name)}
@@ -379,6 +405,9 @@ var mcpContactTools = []mcpTool{
 				attrs := oas.Attributes(in.Attributes)
 				body.Attributes = &attrs
 			}
+			if in.TagIDs != nil {
+				body.TagIds = &in.TagIDs
+			}
 			res, err := c.s.CreateContact(ctx, oas.CreateContactRequestObject{Body: &body})
 			if err != nil {
 				return mcpContact{}, err
@@ -386,10 +415,10 @@ var mcpContactTools = []mcpTool{
 			return contactOut(oas.Contact(res.(oas.CreateContact201JSONResponse))), nil
 		}),
 	defineTool("update_contact", "Update a contact",
-		"Changes a contact's name and attributes. Prefer set_attributes: it changes only the keys it names, while attributes replaces them all and drops what the host app wrote meanwhile. Addresses, locale and blocking stay as they are. Maps to PATCH /v1/contacts/{id}.",
+		"Changes a contact's name, attributes and tags. Prefer set_attributes: it changes only the keys it names, while attributes replaces them all and drops what the host app wrote meanwhile. Addresses, locale and blocking stay as they are. Maps to PATCH /v1/contacts/{id}.",
 		idempotent, nil, mcpTool{ops: []string{"UpdateContact"}},
 		func(ctx context.Context, c *mcpCall, in updateContactIn) (mcpContact, error) {
-			body := oas.ContactUpdate{Name: in.Name}
+			body := oas.ContactUpdate{Name: in.Name, TagIds: in.TagIDs}
 			if in.Attributes != nil {
 				attrs := oas.Attributes(in.Attributes)
 				body.Attributes = &attrs
@@ -405,6 +434,35 @@ var mcpContactTools = []mcpTool{
 				return mcpContact{}, err
 			}
 			return contactOut(oas.Contact(res.(oas.UpdateContact200JSONResponse))), nil
+		}),
+	defineTool("list_contact_tags", "List contact tags",
+		"Lists the workspace's tags for people, which are separate from conversation labels. Maps to GET /v1/contact-tags.",
+		readOnly, nil, mcpTool{ops: []string{"ListContactTags"}},
+		func(ctx context.Context, c *mcpCall, _ noInput) (mcpPage[mcpContactTag], error) {
+			res, err := c.s.ListContactTags(ctx, oas.ListContactTagsRequestObject{})
+			if err != nil {
+				return mcpPage[mcpContactTag]{}, err
+			}
+			out := mcpPage[mcpContactTag]{Items: []mcpContactTag{}}
+			for _, t := range res.(oas.ListContactTags200JSONResponse).Items {
+				out.Items = append(out.Items, mcpContactTag{ID: t.Id, Name: t.Name, Color: t.Color})
+			}
+			return out, nil
+		}),
+	defineTool("tag_contacts", "Tag contacts",
+		"Adds tags to and takes tags off up to 100 contacts; the others they carry stay. A contact you cannot see, or that would pass 20 tags, is listed in failed and left as it was. Maps to POST /v1/contacts/tags.",
+		idempotent, nil, mcpTool{ops: []string{"TagContacts"}},
+		func(ctx context.Context, c *mcpCall, in tagContactsIn) (tagContactsOut, error) {
+			res, err := c.s.TagContacts(ctx, oas.TagContactsRequestObject{Body: &oas.ContactTagging{ContactIds: in.ContactIDs, Add: &in.Add, Remove: &in.Remove}})
+			if err != nil {
+				return tagContactsOut{}, err
+			}
+			r := oas.ContactTaggingResult(res.(oas.TagContacts200JSONResponse))
+			out := tagContactsOut{Changed: r.Changed, Failed: []mcpTaggingFailure{}}
+			for _, f := range r.Failed {
+				out.Failed = append(out.Failed, mcpTaggingFailure{ContactID: f.ContactId, Code: f.Code, Detail: f.Detail})
+			}
+			return out, nil
 		}),
 	defineTool("list_contact_notes", "List a contact's notes",
 		"Lists the internal notes members wrote on a contact, newest first. Maps to GET /v1/contacts/{id}/notes.",

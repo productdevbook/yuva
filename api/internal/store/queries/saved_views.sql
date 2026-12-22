@@ -73,5 +73,10 @@ WHERE workspace_id = @workspace_id AND object = 'conversation' AND filters ? ('f
 UPDATE saved_views SET filters = filters - ('attribute.' || @key::text)
 WHERE workspace_id = @workspace_id AND object = 'contact' AND filters ? ('attribute.' || @key::text);
 
+-- name: StripTagFromContactViews :exec
+UPDATE saved_views SET filters = CASE WHEN filters->>'tag_id' = @tag_id::text THEN filters - 'tag_id'
+    ELSE jsonb_set(filters, '{tag_id}', to_jsonb(array_to_string(array_remove(string_to_array(filters->>'tag_id', ','), @tag_id::text), ','))) END
+WHERE workspace_id = @workspace_id AND object = 'contact' AND @tag_id::text = ANY(string_to_array(filters->>'tag_id', ','));
+
 -- name: ShareLockTeams :many
 SELECT id FROM teams WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]) FOR SHARE;

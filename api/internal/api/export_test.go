@@ -5,6 +5,8 @@ import (
 	"time"
 	"uuid"
 
+	"github.com/riverqueue/river"
+
 	"github.com/productdevbook/yuva/api/internal/analytics"
 	"github.com/productdevbook/yuva/api/internal/store"
 )
@@ -41,10 +43,25 @@ func (s *Server) AcquireQuerySlot(ctx context.Context, ws uuid.UUID) (func(), er
 	return s.analytics.slots.acquire(ctx, ws)
 }
 
+// WorkReportRollup works a report_rollup job.
+func (s *Server) WorkReportRollup(ctx context.Context, ws uuid.UUID) error {
+	return (&reportRollupWorker{s: s}).Work(ctx, &river.Job[ReportRollupArgs]{Args: ReportRollupArgs{WorkspaceID: ws}})
+}
+
 func SetMaxIncidentLinks(n int) (restore func()) {
 	old := maxIncidentLinks
 	maxIncidentLinks = n
 	return func() { maxIncidentLinks = old }
+}
+
+func SetMaxContactDataExportBytes(n int64) (restore func()) {
+	old := maxContactDataExportBytes
+	maxContactDataExportBytes = n
+	return func() { maxContactDataExportBytes = old }
+}
+
+func ExportedFilePath(used map[string]bool, messageID uuid.UUID, name string) string {
+	return exportedFilePath(used, messageID, name)
 }
 
 func SetStatusReplyBatchSize(n int) (restore func()) {

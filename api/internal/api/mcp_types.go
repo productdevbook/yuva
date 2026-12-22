@@ -264,6 +264,7 @@ type mcpContactContent struct {
 type mcpContact struct {
 	ID                   uuid.UUID         `json:"id"`
 	Blocked              bool              `json:"blocked"`
+	TagIDs               []uuid.UUID       `json:"tag_ids" jsonschema:"the contact's tags; names come from list_contact_tags"`
 	Locale               string            `json:"locale,omitempty" jsonschema:"the contact's language, a BCP 47 tag"`
 	UndeliverableAddress int               `json:"undeliverable_addresses" jsonschema:"how many of the contact's addresses bounced or complained"`
 	CreatedAt            time.Time         `json:"created_at"`
@@ -274,7 +275,7 @@ type mcpContact struct {
 
 func contactOut(c oas.Contact) mcpContact {
 	out := mcpContact{
-		ID: c.Id, Blocked: c.Blocked, UndeliverableAddress: len(c.Undeliverable), CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt,
+		ID: c.Id, Blocked: c.Blocked, TagIDs: c.TagIds, UndeliverableAddress: len(c.Undeliverable), CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt,
 		CustomerContent: mcpContactContent{Name: c.Name, Emails: []string{}, ExternalIDs: []mcpExternalID{}, Attributes: map[string]any{}, ClientInfo: c.ClientInfo},
 		ClientInfoAt:    c.ClientInfoAt,
 	}

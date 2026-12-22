@@ -3,7 +3,8 @@
 Ein Kontakt ist eine Person, die Ihnen geschrieben, gechattet hat oder von Ihrer App oder einer Datei hinzugefügt
 wurde. Der Bereich Kontakte im Panel listet sie, und alles, was er tut, steht der API unter `/v1/contacts` offen.
 Diese Anleitung behandelt das Finden von Kontakten, Duplikate und Zusammenführen, die Zeitleiste eines Kontakts,
-gespeicherte Kontaktansichten sowie den Import von Kontakten aus einer CSV-Datei und den Export als CSV. Kundennachrichten und Notizen
+gespeicherte Kontaktansichten, den Import von Kontakten aus einer CSV-Datei, den Export als CSV, den Export aller
+Daten einer Person und Tags. Kundennachrichten und Notizen
 stehen in [Headless](headless.md), Listen und Einwilligung in [Mailinglisten](lists.md).
 
 ## 1. Kontakte finden
@@ -13,7 +14,8 @@ Namen, E-Mail-Adressen und externe IDs; `kind` ist `known` (eine E-Mail-Adresse 
 (keines von beiden); `has_open` behält Kontakte mit oder ohne offene Unterhaltung, die Sie sehen können;
 `inbox_id` und `product_inbox_id` behalten die Kontakte eines Posteingangs oder Produkts; `blocked` behält blockierte
 Kontakte (`true`) oder die übrigen (`false`); `undeliverable` behält Kontakte mit oder ohne eine Adresse, an die nichts
-gesendet werden darf, weil sie zurückkam, eine Beschwerde auslöste oder von Hand unterdrückt wurde. Es braucht
+gesendet werden darf, weil sie zurückkam, eine Beschwerde auslöste oder von Hand unterdrückt wurde; `tag_id` behält Kontakte mit einem [Tag](#9-tags), bis zu
+10-mal wiederholt solche, die alle tragen. Es braucht
 `contacts:read`. Mit `lists:read` trägt jeder Kontakt außerdem `list_ids`, die Listen, auf denen er steht. Jeder Kontakt hat `online`: wahr, wenn eine Verbindung des Kontakts zum Live-Chat in
 den letzten 75 Sekunden gesehen wurde, dieselbe Regel wie bei `GET /v1/contacts/{contactId}/presence`.
 
@@ -49,7 +51,7 @@ zusammengeführt wird.
 
 `POST /v1/contacts/{contactId}/merge` führt einen anderen Kontakt in diesen zusammen (`contacts:write`). Der Kontakt
 im Pfad behält seine ID und übernimmt E-Mail-Adressen, externe IDs, Attribute (bei einem Schlüssel, den beide haben,
-gilt sein eigener Wert), Namen und Sprache, wenn er keine hat, und jede Unterhaltung des anderen. Standardmäßig
+gilt sein eigener Wert), Tags, Namen und Sprache, wenn er keine hat, und jede Unterhaltung des anderen. Standardmäßig
 gewinnt der Kontakt, den Sie behalten; `prefer` nennt, was stattdessen den Wert des anderen übernimmt: `name`,
 `locale` oder `attributes.<key>`, jeweils nur wenn der andere einen Wert hat. Der andere Kontakt wird gelöscht;
 Identitäts-Token und eingehende Mails für seine Adressen finden den behaltenen. Ein Listenabo gehört zu einer Adresse;
@@ -83,7 +85,7 @@ Sie zugreifen können. `kinds` (kommagetrennt) behält nur die genannten.
 
 [Gespeicherte Ansichten](headless.md#gespeicherte-ansichten) halten entweder Unterhaltungs- oder Kontaktfilter. Geben Sie beim
 Anlegen `object: "contact"` an: Seine `filters` sind die von `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`,
-`product_inbox_id`, `blocked`, `undeliverable`, `sort` und `attribute.<key>`) und werden ebenso geprüft. `object` wird beim Anlegen gesetzt und
+`product_inbox_id`, `blocked`, `undeliverable`, `tag_id` (mehrere durch Kommas getrennt), `sort` und `attribute.<key>`) und werden ebenso geprüft. `object` wird beim Anlegen gesetzt und
 ändert sich nie; `GET /v1/views` listet jeweils die Ansichten einer `object`-Art. Ein Mitglied hält bis zu 50
 persönliche Ansichten je Art, der Workspace 50 und jedes Team 50. Eine Kontaktansicht zu schreiben braucht
 `contacts:read`.
@@ -132,7 +134,7 @@ geschrieben. Ein Ereignis `contact.updated` wird gesendet, und ein Attribut, das
 
 `GET /v1/contacts/export` lädt jeden passenden Kontakt als eine CSV-Datei, `contacts-YYYY-MM-DD.csv`, herunter,
 neueste zuerst. Es nimmt die Filter von `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`,
-`product_inbox_id`, `blocked`, `undeliverable` und `attribute.<key>`) und `id`, bis zu 100-mal wiederholt, für nur
+`product_inbox_id`, `blocked`, `undeliverable`, `tag_id` und `attribute.<key>`) und `id`, bis zu 100-mal wiederholt, für nur
 die genannten Kontakte. `sort`, `cursor` und `limit` gibt es nicht.
 
 ```bash
@@ -149,6 +151,7 @@ curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
 | `created_at`, `last_seen_at` | RFC 3339 in UTC; `last_seen_at` ist leer, wenn der Kontakt nie aktiv war. |
 | `conversations`, `open_conversations` | Anzahlen, ohne Spam. |
 | `lists` | Die Namen der Listen, auf denen der Kontakt steht. Nur mit `lists:read`. |
+| `tags` | Die Namen der Tags des Kontakts, durch `; ` getrennt. |
 | `field_<key>` | Eine Spalte je [Kontakt-Eigenfeld](custom-fields.md#3-kontakte), in Feldreihenfolge. |
 | `attr_<key>` | Eine Spalte je weiterem Attribut der exportierten Kontakte, sortiert, bis zu 200. |
 | `other_attributes` | Attribute ohne eigene Spalte, als JSON-Objekt. |
@@ -166,3 +169,83 @@ der Zahl der Kontakte und den Namen der benutzten Filter, nie mit deren Werten. 
 Im Panel exportieren Owner und Admins unter Personen mit **Alle Treffer exportieren** alle, die der aktuelle Tab, die
 Suche und die Filter behalten, auch über die gezeigten Zeilen hinaus. Um nur einige zu exportieren, wählen Sie bis zu
 100 Personen aus und klicken auf **Exportieren**.
+
+## 8. Die Daten einer Person exportieren
+
+Verlangt jemand eine Kopie dessen, was Sie über ihn speichern, erstellen Sie ein Archiv davon. Der Server schreibt im
+Hintergrund ein ZIP:
+
+```bash
+curl -X POST -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"include_internal_notes": false, "include_attachments": true}' \
+  "https://yuva.example.com/v1/contacts/$CONTACT_ID/data-exports"
+```
+
+Die Antwort ist `202` mit `id` und `status` des Exports: `queued`, `running`, `done` oder `failed`. Lesen Sie
+`GET /v1/contacts/{contactId}/data-exports/{exportId}`, bis er `done` ist, und laden Sie ihn dann von `download_url`.
+Hören Sie auch bei `failed` auf: Daran ändert sich nichts mehr, `error` nennt den Grund (`too_large` oder `internal`), und
+Sie erstellen einen neuen.
+`GET /v1/contacts/{contactId}/data-exports` listet die letzten 20; `DELETE` auf einen löscht ihn mit seiner Datei.
+
+| Datei | Inhalt |
+|---|---|
+| `manifest.json` | Wann es erstellt wurde, die Optionen, wie viel von allem, und was warum fehlt. |
+| `contact.json` | Name, Adressen, externe IDs, Attribute, Tags, Sprache, Gerät, ob blockiert. |
+| `conversations/<id>.json` | Eine Datei je Unterhaltung, Spam und Papierkorb eingeschlossen: Betreff, Posteingang, Status, Zeiten, Bewertung, Feedback, eigene Felder und Nachrichten. |
+| `attachments/<Nachrichten-ID>/<Name>` | Die Dateien dieser Nachrichten, außer bei `include_attachments` `false`. |
+| `participations.json` | Nachrichten, die diese Person in Unterhaltungen anderer geschrieben hat. |
+| `subscriptions.json`, `consent.json`, `suppressions.json` | Mailinglisten, der Einwilligungsnachweis und Adressen, die keine E-Mails bekommen. |
+| `mailings.json` | Broadcasts und ausgelöste E-Mails: gesendet, geklickt, beantwortet, abgemeldet. |
+| `discussions.json`, `visits.json`, `devices.json` | Beiträge und Stimmen, zugeordnete Analytics-Besuche, Apps und Chat-Sitzungen mit ihren Daten. |
+| `notes.json` | Kontaktnotizen und Unterhaltungsnotizen. Nur mit `include_internal_notes`. |
+
+Nicht im Archiv: die Adressfelder anderer Personen und der Mitglieder, Weiterleitungen an andere, rohe E-Mails, Entwürfe,
+Push- und Sitzungstoken sowie Unterhaltungen im persönlichen Postfach eines Mitglieds; das Manifest zählt diese
+Unterhaltungen und Weiterleitungen. Nachrichtentext wird so kopiert, wie er geschrieben wurde; eine darin zitierte Adresse
+oder ein Name bleibt also stehen: Lesen Sie das Archiv, bevor Sie es herausgeben.
+
+Ein Export bleibt 7 Tage und wird dann mit seiner Datei gelöscht. Er verschwindet früher, wenn der Kontakt gelöscht oder
+in einen anderen zusammengeführt wird, wenn der Inhalt einer seiner Nachrichten entfernt, eine andere Person, die in
+einer seiner Unterhaltungen geschrieben hat, gelöscht oder eine seiner Unterhaltungen endgültig gelöscht wird; erstellen Sie dann einen neuen. Ein Workspace führt drei zugleich aus: Der vierte erhält
+`429 rate_limited` mit `Retry-After`. Ein Download vor dem Ende ergibt `409 export_not_ready`. Ein Archiv über 2 GiB
+schlägt mit `error` `too_large` fehl; exportieren Sie dann ohne Anhänge.
+
+Owner, Admins und Schlüssel ohne Posteingangsbeschränkung dürfen das, mit `contacts:read` und `conversations:read`;
+Agenten erhalten `403 forbidden`. Das [Audit-Log](operations.md#audit-log) erfasst `contact.data_export_created` und für
+jeden Download `contact.data_downloaded`. Assistenten können es nicht über [MCP](mcp.md).
+
+## 9. Tags
+
+Tags beschreiben Personen, zum Beispiel `vip` oder `partner`. Sie gehören dem ganzen Workspace und sind von den Labels
+getrennt, die eine einzelne Unterhaltung beschreiben. Kontakte sehen sie nie.
+
+| Aufruf | Wirkung |
+|---|---|
+| `GET /v1/contact-tags` | Alle Tags nach Namen: `id`, `name`, `color`, `created_at` (`contacts:read`). |
+| `POST /v1/contact-tags` | Legt eines aus `name` (bis 64 Zeichen) und optional `color` (`#rrggbb`) an. |
+| `PATCH /v1/contact-tags/{tagId}` | Ändert Namen oder Farbe. Kontakte und Ansichten behalten es. |
+| `DELETE /v1/contact-tags/{tagId}` | Löscht es und nimmt es von jedem Kontakt und aus jeder gespeicherten Ansicht. |
+
+Tags anlegen, ändern und löschen dürfen Owner, Admins und Schlüssel mit `contacts:write`; Agenten erhalten
+`403 forbidden`. Namen sind ohne Rücksicht auf Groß- und Kleinschreibung eindeutig (`409 tag_taken`), und ein Workspace
+hat höchstens 200 (`409 limit_reached`). Das [Audit-Log](operations.md#audit-log) erfasst `contact_tag.created` und
+`contact_tag.deleted` mit dem Namen.
+
+Jeder Kontakt trägt `tag_ids`, auch in [Webhooks](webhooks.md). Wer einen Kontakt ändern darf, auch ein Agent, darf ihm
+Tags geben. `tag_ids` bei `POST /v1/contacts` und `PATCH /v1/contacts/{contactId}` ersetzt die Tags des Kontakts,
+höchstens 20. Um bei 1 bis 100 Kontakten Tags hinzuzufügen oder zu entfernen und ihre übrigen zu behalten:
+
+```bash
+curl -X POST -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"contact_ids": ["'$CONTACT_ID'"], "add": ["'$TAG_ID'"], "remove": []}' \
+  "https://yuva.example.com/v1/contacts/tags"
+```
+
+Die Antwort hat `changed`, die Zahl der geänderten Kontakte, und `failed`, eine Liste aus `contact_id`, `code` und
+`detail`: `not_found` für einen Kontakt, den Sie nicht sehen, `limit_reached` für einen, der über 20 Tags käme. Die übrigen
+werden geschrieben. Ein Tag, das es nicht gibt, oder dasselbe Tag in `add` und `remove` ergibt `400 validation_failed` und
+ändert nichts.
+
+Jeder Kontakt, dessen Tags sich ändern, sendet `contact.updated`; das Löschen eines Tags nicht. Beim Zusammenführen
+bleiben die Tags beider Kontakte, auch über 20. Assistenten nutzen `list_contact_tags` und `tag_contacts` über
+[MCP](mcp.md).

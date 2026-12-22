@@ -242,7 +242,9 @@ func TestStatusSubscribePage(t *testing.T) {
 		t.Fatal("the honeypot subscribed")
 	}
 	send(token, fake, st.web)
-	for range 4 {
+	tagged := unique("tagged") + "@example.org"
+	send(token, tagged, st.web)
+	for range 3 {
 		if status, _ := send(token, unique("more")+"@example.org", st.web); status != http.StatusOK {
 			t.Fatalf("request within the limit: %d", status)
 		}
@@ -271,6 +273,12 @@ func TestStatusSubscribePage(t *testing.T) {
 	if contactOf(fake) != 1 {
 		t.Fatal("the request made no contact")
 	}
+	var taggedID string
+	if err := h.st.Pool.QueryRow(ctx, "SELECT id::text FROM contacts WHERE workspace_id = $1 AND typed_email = $2", st.ws, tagged).Scan(&taggedID); err != nil {
+		t.Fatal(err)
+	}
+	key, tag := st.apiKey(h), st.newTag("VIP")
+	st.owner.expect(http.StatusOK, "POST", "/v1/contacts/tags", map[string]any{"contact_ids": []string{taggedID}, "add": []string{tag}})
 	h.clock.Advance(31 * 24 * time.Hour)
 	if err := h.srv.ExpireSubscriptions(ctx); err != nil {
 		t.Fatal(err)
@@ -282,4 +290,5 @@ func TestStatusSubscribePage(t *testing.T) {
 	if contactOf(fake) != 0 || kept != 1 {
 		t.Fatalf("after the sweep: %d contacts of the fake address, %d confirmed subscriptions", contactOf(fake), kept)
 	}
+	expectTags(t, tagsOf(key, taggedID), tag)
 }

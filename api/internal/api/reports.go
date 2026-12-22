@@ -67,6 +67,7 @@ type reportQuery struct {
 	totalsLabel  bool
 	totalsStored []string
 	targetInbox  *uuid.UUID
+	arrivals     bool
 }
 
 func reportGroupKeys(in *oas.ReportGroupByList) ([]oas.ReportGroupBy, error) {
@@ -237,7 +238,7 @@ func (s *Server) reportTail(ctx context.Context, rq *reportQuery) error {
 	if s.now().Sub(built) > reportTailMax || !rq.until.After(from) {
 		return nil
 	}
-	cells, err := s.reportFacts(ctx, s.st.Queries, rq.arg.WorkspaceID, from, rq.until)
+	cells, err := s.reportFacts(ctx, s.st.Queries, rq.arg.WorkspaceID, from, rq.until, rq.arrivals)
 	if err != nil {
 		return err
 	}

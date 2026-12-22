@@ -8,8 +8,8 @@ import (
 )
 
 var (
-	teamReadTools     = []string{"list_members", "search_contacts", "list_contact_notes", "list_drafts", "list_discussions", "get_discussion"}
-	teamWriteTools    = []string{"create_contact", "update_contact", "add_contact_note", "start_conversation"}
+	teamReadTools     = []string{"list_members", "search_contacts", "list_contact_tags", "list_contact_notes", "list_drafts", "list_discussions", "get_discussion"}
+	teamWriteTools    = []string{"create_contact", "update_contact", "tag_contacts", "add_contact_note", "start_conversation"}
 	teamManageTools   = []string{"create_label", "create_canned_reply", "update_canned_reply"}
 	setupProductTools = []string{
 		"create_status_page", "create_status_component", "create_status_monitor", "update_incident", "create_help_center",

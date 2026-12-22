@@ -497,6 +497,46 @@ func (q *Queries) GetContactIDByExternalID(ctx context.Context, arg GetContactID
 	return contact_id, err
 }
 
+const holdContact = `-- name: HoldContact :one
+SELECT id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
+FROM contacts WHERE workspace_id = $1 AND id = $2 FOR NO KEY UPDATE
+`
+
+type HoldContactParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+type HoldContactRow struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	Name        string
+	Attributes  []byte
+	Blocked     bool
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+	Locale      *string
+	TypedEmail  *string
+}
+
+// Keeps other writers of the contact out, but lets through a message, whose foreign key locks its author.
+func (q *Queries) HoldContact(ctx context.Context, arg HoldContactParams) (HoldContactRow, error) {
+	row := q.db.QueryRow(ctx, holdContact, arg.WorkspaceID, arg.ID)
+	var i HoldContactRow
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.Name,
+		&i.Attributes,
+		&i.Blocked,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Locale,
+		&i.TypedEmail,
+	)
+	return i, err
+}
+
 const listContactActivity = `-- name: ListContactActivity :many
 SELECT c.id, c.last_active_at, count(cv.id) AS conversations,
        count(cv.id) FILTER (WHERE cv.status = 'open') AS open_conversations,
@@ -1118,11 +1158,14 @@ WHERE c.workspace_id = $1
   AND ($13::bool IS NULL OR $13::bool = EXISTS (
       SELECT 1 FROM contact_emails e JOIN email_suppressions s ON s.workspace_id = e.workspace_id AND s.email = e.email
       WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id AND s.scope <> 'confirmations'))
-  AND ($14::uuid[] IS NULL OR c.id = ANY($14::uuid[]))
-  AND ($15::timestamptz IS NULL
-       OR (c.created_at, c.id) < ($15::timestamptz, $16::uuid))
+  AND ($14::uuid[] IS NULL OR cardinality($14::uuid[]) = (
+      SELECT count(*) FROM contact_tag_assignments ta
+      WHERE ta.workspace_id = c.workspace_id AND ta.contact_id = c.id AND ta.tag_id = ANY($14::uuid[])))
+  AND ($15::uuid[] IS NULL OR c.id = ANY($15::uuid[]))
+  AND ($16::timestamptz IS NULL
+       OR (c.created_at, c.id) < ($16::timestamptz, $17::uuid))
 ORDER BY c.created_at DESC, c.id DESC
-LIMIT $17
+LIMIT $18
 `
 
 type ListContactsParams struct {
@@ -1139,6 +1182,7 @@ type ListContactsParams struct {
 	Attributes       []byte
 	Blocked          *bool
 	Undeliverable    *bool
+	TagIds           []uuid.UUID
 	Ids              []uuid.UUID
 	CursorAt         *time.Time
 	CursorID         *uuid.UUID
@@ -1172,6 +1216,7 @@ func (q *Queries) ListContacts(ctx context.Context, arg ListContactsParams) ([]L
 		arg.Attributes,
 		arg.Blocked,
 		arg.Undeliverable,
+		arg.TagIds,
 		arg.Ids,
 		arg.CursorAt,
 		arg.CursorID,
@@ -1251,11 +1296,14 @@ WHERE c.workspace_id = $1
   AND ($13::bool IS NULL OR $13::bool = EXISTS (
       SELECT 1 FROM contact_emails e JOIN email_suppressions s ON s.workspace_id = e.workspace_id AND s.email = e.email
       WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id AND s.scope <> 'confirmations'))
-  AND ($14::uuid[] IS NULL OR c.id = ANY($14::uuid[]))
-  AND ($15::timestamptz IS NULL
-       OR (coalesce(c.last_active_at, c.created_at), c.id) < ($15::timestamptz, $16::uuid))
+  AND ($14::uuid[] IS NULL OR cardinality($14::uuid[]) = (
+      SELECT count(*) FROM contact_tag_assignments ta
+      WHERE ta.workspace_id = c.workspace_id AND ta.contact_id = c.id AND ta.tag_id = ANY($14::uuid[])))
+  AND ($15::uuid[] IS NULL OR c.id = ANY($15::uuid[]))
+  AND ($16::timestamptz IS NULL
+       OR (coalesce(c.last_active_at, c.created_at), c.id) < ($16::timestamptz, $17::uuid))
 ORDER BY coalesce(c.last_active_at, c.created_at) DESC, c.id DESC
-LIMIT $17
+LIMIT $18
 `
 
 type ListContactsByActivityParams struct {
@@ -1272,6 +1320,7 @@ type ListContactsByActivityParams struct {
 	Attributes       []byte
 	Blocked          *bool
 	Undeliverable    *bool
+	TagIds           []uuid.UUID
 	Ids              []uuid.UUID
 	CursorAt         *time.Time
 	CursorID         *uuid.UUID
@@ -1306,6 +1355,7 @@ func (q *Queries) ListContactsByActivity(ctx context.Context, arg ListContactsBy
 		arg.Attributes,
 		arg.Blocked,
 		arg.Undeliverable,
+		arg.TagIds,
 		arg.Ids,
 		arg.CursorAt,
 		arg.CursorID,

@@ -36,7 +36,7 @@ func (s *Server) ExportContacts(ctx context.Context, req oas.ExportContactsReque
 	attrs := attributeFilterPairs(ctx)
 	arg, err := s.contactFilter(ctx, s.st.Queries, p, oas.ListContactsParams{
 		Q: rp.Q, Kind: (*oas.ListContactsParamsKind)(rp.Kind), HasOpen: rp.HasOpen, InboxId: rp.InboxId, ProductInboxId: rp.ProductInboxId,
-		Blocked: rp.Blocked, Undeliverable: rp.Undeliverable,
+		Blocked: rp.Blocked, Undeliverable: rp.Undeliverable, TagId: rp.TagId,
 	}, attrs)
 	if err != nil {
 		return nil, plainParamError(err)
@@ -74,6 +74,7 @@ func contactExportFilters(rp oas.ExportContactsParams, attrs map[string][]string
 	for name, used := range map[string]bool{
 		"q": rp.Q != nil, "kind": rp.Kind != nil, "has_open": rp.HasOpen != nil, "inbox_id": rp.InboxId != nil,
 		"product_inbox_id": rp.ProductInboxId != nil, "blocked": rp.Blocked != nil, "undeliverable": rp.Undeliverable != nil, "id": rp.Id != nil,
+		contactTagParam: rp.TagId != nil,
 	} {
 		if used {
 			out = append(out, name)
@@ -104,6 +105,7 @@ type contactExportRows struct {
 	contacts  []oas.Contact
 	stored    [][]byte
 	listNames map[uuid.UUID][]string
+	tagNames  map[uuid.UUID][]string
 }
 
 func (c contactStream) page(arg store.ListContactsParams) (contactExportRows, error) {
@@ -120,6 +122,14 @@ func (c contactStream) page(arg store.ListContactsParams) (contactExportRows, er
 	}
 	if out.contacts, err = c.s.contactBodies(c.ctx, c.s.st.Queries, c.p.workspaceID, scopeOf(c.p), rows); err != nil {
 		return out, err
+	}
+	tags, err := c.s.st.ListTagsOfContacts(c.ctx, store.ListTagsOfContactsParams{WorkspaceID: c.p.workspaceID, ContactIds: ids})
+	if err != nil {
+		return out, err
+	}
+	out.tagNames = map[uuid.UUID][]string{}
+	for _, t := range tags {
+		out.tagNames[t.ContactID] = append(out.tagNames[t.ContactID], t.Name)
 	}
 	if err := c.s.withActivity(c.ctx, c.p, out.contacts); err != nil || !c.lists {
 		return out, err
@@ -139,6 +149,7 @@ func (c contactStream) header() string {
 	if c.lists {
 		cols = append(cols, "lists")
 	}
+	cols = append(cols, "tags")
 	for _, k := range c.fields {
 		cols = append(cols, "field_"+k)
 	}
@@ -198,6 +209,7 @@ func (c contactStream) row(page contactExportRows, i int) (string, error) {
 		slices.Sort(names)
 		cells = append(cells, strings.Join(names, "; "))
 	}
+	cells = append(cells, strings.Join(page.tagNames[ct.Id], "; "))
 	rest := map[string]json.RawMessage{}
 	if err := json.Unmarshal(page.stored[i], &rest); err != nil {
 		return "", err

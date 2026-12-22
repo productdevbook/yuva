@@ -806,6 +806,7 @@ WHERE c.workspace_id = $1 AND c.id = $2 AND c.created_at >= $3
   AND NOT EXISTS (SELECT 1 FROM messages x WHERE x.workspace_id = c.workspace_id AND x.author_contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM contact_notes x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
+  AND NOT EXISTS (SELECT 1 FROM contact_tag_assignments x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM list_subscriptions x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM chat_visitors x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM contact_sessions x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
@@ -2014,6 +2015,37 @@ func (q *Queries) ListMisfiledAutomatic(ctx context.Context, arg ListMisfiledAut
 	return items, nil
 }
 
+const listOthersConversationIDsWithMessagesOf = `-- name: ListOthersConversationIDsWithMessagesOf :many
+SELECT DISTINCT m.conversation_id FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = $1 AND m.author_contact_id = $2::uuid AND c.contact_id <> $2::uuid
+`
+
+type ListOthersConversationIDsWithMessagesOfParams struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+}
+
+func (q *Queries) ListOthersConversationIDsWithMessagesOf(ctx context.Context, arg ListOthersConversationIDsWithMessagesOfParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listOthersConversationIDsWithMessagesOf, arg.WorkspaceID, arg.ContactID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var conversation_id uuid.UUID
+		if err := rows.Scan(&conversation_id); err != nil {
+			return nil, err
+		}
+		items = append(items, conversation_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listToMatchConversations = `-- name: ListToMatchConversations :many
 SELECT DISTINCT m.conversation_id FROM message_emails me
 JOIN messages m ON m.workspace_id = me.workspace_id AND m.id = me.message_id
@@ -2237,6 +2269,15 @@ func (q *Queries) LockConversationIDs(ctx context.Context, arg LockConversationI
 		return nil, err
 	}
 	return items, nil
+}
+
+const lockInboxAPIChannel = `-- name: LockInboxAPIChannel :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_api_channel:' || $1::uuid::text, 0))
+`
+
+func (q *Queries) LockInboxAPIChannel(ctx context.Context, inboxID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, lockInboxAPIChannel, inboxID)
+	return err
 }
 
 const lockSpamSender = `-- name: LockSpamSender :exec

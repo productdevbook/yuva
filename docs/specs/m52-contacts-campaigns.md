@@ -58,7 +58,7 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 - [Exists] `GET /v1/contacts/export` (`exportContacts`), `text/csv`, streamed, newest first. Parameters: those of
   `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `attribute.<key>`, `blocked`,
-  `undeliverable`, `tag_id` once tags land) and `id` (repeatable, at most 100: the selected people).
+  `undeliverable`, `tag_id`) and `id` (repeatable, at most 100: the selected people).
   No `sort`, `cursor` or `limit`. File `contacts-YYYY-MM-DD.csv`.
   - As built: the day is UTC. An `id` of another workspace or of no contact is left out, not an error. More than
     100 is `400 validation_failed`, "at most 100 id".
@@ -67,7 +67,7 @@ Tags: [New], [Change] (with the reason), [Exists].
   "of all matching" wrong.
 - [Exists] Columns: `id`, `name`, `emails` (space separated), `external_ids` (`<inbox name>:<id>`, `; ` separated),
   `inboxes`, `locale`, `blocked`, `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists`
-  (names; column absent without `lists:read`), `tags` (names, `; `, once tags land), `field_<key>` per contact
+  (names; column absent without `lists:read`), `tags` (names, `; `), `field_<key>` per contact
   custom field in field order, `attr_<key>` per other attribute key in the set (sorted, at most 200), and
   `other_attributes` (JSON of the keys past 200). Times RFC 3339 UTC. Headers are stable English.
   `inboxes`, counts and `external_ids` cover only what the caller sees.
@@ -93,19 +93,19 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 ## 4. Data export for one person
 
-- [New] `POST /v1/contacts/{id}/data-exports` `{include_internal_notes?: false, include_attachments?: true}` →
+- [Exists] `POST /v1/contacts/{id}/data-exports` `{include_internal_notes?: false, include_attachments?: true}` →
   `202 ContactDataExport`; `GET` the same path (newest first, not paged, at most 20);
   `GET .../{exportId}`; `GET .../{exportId}/download` (`application/zip`, workspace query parameter allowed, as
   analytics downloads); `DELETE .../{exportId}` → `204`.
-- [New] `ContactDataExport`: `id`, `contact_id`, `status` (`queued`, `running`, `done`, `failed`),
+- [Exists] `ContactDataExport`: `id`, `contact_id`, `status` (`queued`, `running`, `done`, `failed`),
   `include_internal_notes`, `include_attachments`, `size_bytes?`, `error?` (`too_large`, `internal`),
   `created_by?`, `created_at`, `finished_at?`, `expires_at`, `download_url?` (only `done`).
-- [New] Errors: `404 not_found` "no such contact" / "no such export"; `409 export_not_ready` "the export has not
+- [Exists] Errors: `404 not_found` "no such contact" / "no such export"; `409 export_not_ready` "the export has not
   finished"; `429 rate_limited` "this workspace already runs three exports; wait for one to finish" with
   `Retry-After: 30`. An expired or deleted export is `404`.
-- [New] Who: owners, admins and unlimited keys or grants, scopes `contacts:read` and `conversations:read`; agents
+- [Exists] Who: owners, admins and unlimited keys or grants, scopes `contacts:read` and `conversations:read`; agents
   `403 forbidden`. Not in MCP.
-- [New] ZIP: `manifest.json` (format version 1, created_at, what was left out and why, counts), `contact.json`
+- [Exists] ZIP: `manifest.json` (format version 1, created_at, what was left out and why, counts), `contact.json`
   (profile, addresses, external ids, attributes, tags, language, device info, blocked), `conversations/<id>.json`
   (subject, inbox, status, times, rating, feedback category and details, custom fields, messages with time,
   direction, author kind, text, HTML, attachment names, redaction mark), `attachments/<message id>/<name>`,
@@ -114,48 +114,66 @@ Tags: [New], [Change] (with the reason), [Exists].
   unsubscribed; triggered enrollments), `discussions.json` (their posts and votes), `visits.json` (identified
   Analytics visits), `devices.json` (platform and dates, never tokens or sessions' secrets), and with
   `include_internal_notes` `notes.json` (contact notes and conversation notes).
-- [New] Left out: other people's addresses and recipient lists (only this person's address is kept), members'
+- [Exists] Left out: other people's addresses and recipient lists (only this person's address is kept), members'
   e-mail addresses, raw e-mail sources, conversations in personal mailboxes (counted in the manifest; see
   decisions), redacted content (already gone). Spam and trashed conversations are included: they are held.
-- [New] Table `contact_data_exports` (`workspace_id`, `id`, `contact_id` FK cascade, flags, status, size,
+- [Exists] Table `contact_data_exports` (`workspace_id`, `id`, `contact_id` FK set null, flags, status, size,
   storage key, error, created_by, times, `expires_at`). Job `contact_data_export` (unique by args, 3 attempts,
   1 h timeout), file written to a temp file, capped at 2 GiB (`too_large`), stored under
   `contact-exports/<workspace>/<id>.zip`. Kept 7 days; the retention job deletes row and file. Deleting the
-  contact, redacting one of their messages, deleting one of their conversations for good, merging it
-  away (source) or deleting the workspace deletes its exports and files.
-- [New] Audit: `contact.data_export_created` (details `include_internal_notes`), `contact.data_downloaded` on each
+  contact, or someone else who wrote in one of their conversations, redacting one of their messages,
+  deleting one of their conversations for good, merging it away (source) or deleting the workspace
+  deletes its exports and files.
+- [Exists] Audit: `contact.data_export_created` (details `include_internal_notes`), `contact.data_downloaded` on each
   download. No realtime event or webhook; the panel polls every 3 s while queued or running.
 - [New] Panel, person page action "Export data" (hidden from agents): dialog with the two checkboxes; states:
   none, preparing (spinner, "You can close this; the file stays for 7 days"), ready (Download, size, expiry
   date, Delete), failed (`too_large`: "The files are too large. Export without attachments.", with that button),
   `429` shown in the dialog.
-- [Change] architecture, "Contact deletion and export through the API": adds this archive. Reason: the text
-  promises export for access requests; only participations exist today.
+- [Exists] architecture, "Contact deletion and export through the API": adds this archive. Reason: the text
+  promises export for access requests.
+- As built (#339):
+  - `contact_id` is set to null instead of cascading: a cascade from a path that does not know of exports would
+    lose the storage key and leave the file. The retention job deletes rows without a contact.
+  - Redaction and deleting a conversation for good also delete the exports of everyone else who wrote in it, since
+    `participations.json` holds their messages. Moving to the trash deletes nothing.
+  - Forwards to other people and drafts are left out too; the manifest counts the forwards. Message text is copied as
+    written, so an address quoted inside it stays.
+  - The job runs on the import queue, not the default one, so a long export does not hold up mail.
 
 ## 5. Tags on people
 
-- [New] Workspace-wide contact tags, separate from conversation labels (labels describe one conversation and
+- [Exists] Workspace-wide contact tags, separate from conversation labels (labels describe one conversation and
   drive SLA and routing; merging the two would change both).
-- [New] `ContactTag` `{id, name (1-64, unique ignoring case), color (#rrggbb, default #6b7280), created_at}`.
+- [Exists] `ContactTag` `{id, name (1-64, unique ignoring case), color (#rrggbb, default #6b7280), created_at}`.
   `GET /v1/contact-tags` (`contacts:read`, all members), `POST`, `PATCH /v1/contact-tags/{id}`, `DELETE`
   (owners, admins and keys with `contacts:write`; agents `403 forbidden`). At most 200 per workspace.
-- [New] Errors: `409 tag_taken` "another tag has this name"; `409 limit_reached` "a workspace has at most 200
+- [Exists] Errors: `409 tag_taken` "another tag has this name"; `409 limit_reached` "a workspace has at most 200
   tags"; `404 not_found` "no such tag".
-- [New] `Contact.tag_ids` (always present, webhooks and events included). `ContactCreate`/`ContactUpdate.tag_ids`
+- [Exists] `Contact.tag_ids` (always present, webhooks and events included). `ContactCreate`/`ContactUpdate.tag_ids`
   replaces them; an unknown id is `400 validation_failed` "tag_ids names a tag that does not exist"; over 20 is
   `400 validation_failed` "a contact has at most 20 tags".
-- [New] `POST /v1/contacts/tags` `{contact_ids (1-100), add?: [], remove?: []}` → `{changed, failed: [{contact_id,
+- [Exists] `POST /v1/contacts/tags` `{contact_ids (1-100), add?: [], remove?: []}` → `{changed, failed: [{contact_id,
   code, detail}]}`; per contact its own transaction; a hidden or foreign contact is `not_found`, one that would
   pass 20 is `limit_reached`. Both lists empty or sharing an id: `400 validation_failed`. Scope `contacts:write`;
   agents for visible contacts. Idempotency-Key as usual.
-- [New] `tag_id` (repeatable, at most 10, all must match) on the contacts list, counts, export, contact views and
+  - As built: `add` takes at most 20 tags and `remove` 200. The details are "add or remove must name a tag", "add and
+    remove name the same tag" and "add names a tag that does not exist" (or "remove names …"). A contact over 20 after
+    a merge can still lose tags. A tag deleted while the request runs puts the contacts left in `failed` with
+    `validation_failed`.
+- [Exists] `tag_id` (repeatable, at most 10, all must match) on the contacts list, counts, export, contact views and
   MCP `search_contacts`. MCP: `list_contact_tags`, `tag_contacts`; `create_contact`/`update_contact` take `tag_ids`.
-- [New] Events: `contact.updated` for each contact whose tags changed (realtime and webhook). Deleting a tag
+  - As built: more than 10 is `400 validation_failed`, "at most 10 tag_id"; a tag that does not exist matches nobody. A
+    view keeps several separated by commas and refuses an unknown one with "no such tag". The MCP argument is `tag_ids`.
+- [Exists] Events: `contact.updated` for each contact whose tags changed (realtime and webhook). Deleting a tag
   removes assignments without events, drops it from saved views (as labels) and leaves audience rules and
   automation actions naming it to report it (below). Creating and deleting a tag is audited
   (`contact_tag.created`, `contact_tag.deleted`, detail `name`; target type `contact_tag`).
-- [New] Merge keeps the union of both sets (the 20 limit applies to writes only). Contact deletion cascades.
-- [New] Tables `contact_tags`, `contact_tag_assignments` (PK `workspace_id, contact_id, tag_id`, index by tag),
+  - As built: a view of several tags loses only the deleted one. Webhooks have their own contact schema
+    (`WebhookContact`), which got `tag_ids` too. The audience and automation parts come with Y-345 and Y-348.
+- [Exists] Merge keeps the union of both sets (the 20 limit applies to writes only). Contact deletion cascades.
+  - As built: a visitor's tags also move when an identity token merges them into a known contact.
+- [Exists] Tables `contact_tags`, `contact_tag_assignments` (PK `workspace_id, contact_id, tag_id`, index by tag),
   both FK cascade.
 - [New] Automation actions `add_contact_tags`, `remove_contact_tags` (`tag_ids`, 1-20) on the conversation's
   contact, for workspace and inbox rules and shared mail filters, not personal mailbox filters
@@ -263,19 +281,27 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 - [Exists] Rollups are per UTC quarter hour with inbox, channel, team, member, label and origin, so any zone's
   local hour is exact. `first_reply` is bucketed at the time of the reply.
-- [New] `GET /v1/reports/hours` (`getReportHours`): `from`, `to`, `timezone`, `inbox_id`, `product_inbox_id`,
+- [Exists] `GET /v1/reports/hours` (`getReportHours`): `from`, `to`, `timezone`, `inbox_id`, `product_inbox_id`,
   `channel_kind`, `label_id`, `team_id`, `member_id`, `origin`, validated and permitted exactly as
   `GET /v1/reports` (scope `reports:read`; agents only their inboxes; same errors). Response
   `{from, to, timezone, built_until?, opened, cells: [{weekday (1=Monday..7), hour (0-23), opened,
   first_replies, first_reply_median_seconds?}]}`, always 168 cells. `opened` is the sum of the cells and equals
   `totals.opened` of the same report. A repeated local hour (DST) adds into one cell; a skipped one gets none.
-- [New] First reply by arrival: a second stored metric `first_reply_asked`, bucketed at the first contact
+  - As built: `member_id` keeps `opened` by the assignee and `first_replies` by who sent the reply, as in
+    `GET /v1/reports`.
+- [Exists] First reply by arrival: a second stored metric `first_reply_asked`, bucketed at the first contact
   message (not at the reply). Reason: staffing needs "how long did those who wrote at this hour wait". It
   appears nowhere in `/v1/reports`. A reply lands in the cell with the nightly rebuild (31 days back). A job
   `report_arrival_backfill` adds only this metric, day by day, for conversations still held; other rollups are
   not rebuilt. Periods retention already removed have counts but no median.
-- [New] `GET /v1/reports/hours/export`: CSV `weekday` (monday…), `hour`, `opened`, `first_replies`,
+  - As built: replies on the same UTC day land with the next run, a few minutes later; only replies on a later day wait
+    for the nightly rebuild, and one sent more than 31 days after the message is never counted. The job goes from the
+    newest day back, driven by `report_rollup_state.arrival_from` (null when done), and `report_rollup` queues it
+    while that is set, so no query lists workspaces.
+- [Exists] `GET /v1/reports/hours/export`: CSV `weekday` (monday…), `hour`, `opened`, `first_replies`,
   `first_reply_median_seconds`; 168 rows. MCP `get_busiest_hours`. Not audited (as report exports).
+  - As built: the file is `report-hours-<from>-<to>.csv`. The MCP tool takes the filters `get_report` takes, so no
+    `product_inbox_id`.
 - [New] Panel, Reports › Support: card "When conversations arrive" under the charts, the page's period and
   filters: 7 rows (starting at the report week start) by 24 hour columns, switch Conversations / First reply,
   one colour ramp with a legend, each cell's value as tooltip and accessible label, horizontal scroll on phones,

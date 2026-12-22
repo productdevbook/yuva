@@ -882,6 +882,22 @@ type Contact struct {
 	ClientInfoAt         *time.Time
 }
 
+type ContactDataExport struct {
+	ID                   uuid.UUID
+	WorkspaceID          uuid.UUID
+	ContactID            *uuid.UUID
+	IncludeInternalNotes bool
+	IncludeAttachments   bool
+	Status               string
+	SizeBytes            int64
+	StorageKey           string
+	Error                *string
+	CreatedBy            *uuid.UUID
+	CreatedAt            time.Time
+	FinishedAt           *time.Time
+	ExpiresAt            time.Time
+}
+
 type ContactDuplicateDismissal struct {
 	WorkspaceID uuid.UUID
 	ContactA    uuid.UUID
@@ -937,6 +953,20 @@ type ContactSession struct {
 	LastSeenAt   time.Time
 	FirstEventID int64
 	ClientInfo   []byte
+}
+
+type ContactTag struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	Name        string
+	Color       string
+	CreatedAt   time.Time
+}
+
+type ContactTagAssignment struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+	TagID       uuid.UUID
 }
 
 type Conversation struct {
@@ -2440,6 +2470,7 @@ type ReportRollupState struct {
 	RecomputedOn *time.Time
 	RecomputeAt  *time.Time
 	UpdatedAt    time.Time
+	ArrivalFrom  *time.Time
 }
 
 type ReportSubscription struct {

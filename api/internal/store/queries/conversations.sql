@@ -444,6 +444,9 @@ WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'message' AND NOT dr
 ORDER BY created_at, id
 LIMIT 1;
 
+-- name: LockInboxAPIChannel :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_api_channel:' || sqlc.arg(inbox_id)::uuid::text, 0));
+
 -- name: InboxAPIChannel :one
 SELECT * FROM channels WHERE workspace_id = $1 AND inbox_id = $2 AND kind = 'api' ORDER BY created_at, id LIMIT 1;
 
@@ -471,6 +474,7 @@ WHERE c.workspace_id = @workspace_id AND c.id = @id AND c.created_at >= @since
   AND NOT EXISTS (SELECT 1 FROM messages x WHERE x.workspace_id = c.workspace_id AND x.author_contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM contact_notes x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
+  AND NOT EXISTS (SELECT 1 FROM contact_tag_assignments x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM list_subscriptions x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM chat_visitors x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM contact_sessions x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
@@ -536,6 +540,11 @@ RETURNING *;
 
 -- name: ListContactConversationIDsAll :many
 SELECT id FROM conversations WHERE workspace_id = @workspace_id AND contact_id = @contact_id;
+
+-- name: ListOthersConversationIDsWithMessagesOf :many
+SELECT DISTINCT m.conversation_id FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = @workspace_id AND m.author_contact_id = sqlc.arg(contact_id)::uuid AND c.contact_id <> sqlc.arg(contact_id)::uuid;
 
 -- name: ListInboxConversationIDs :many
 SELECT id FROM conversations WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;

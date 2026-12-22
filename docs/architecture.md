@@ -450,7 +450,11 @@ not the product alias of #210.
   The counter row stays locked until the transaction ends, which serialises creation in a workspace. The
   trigger therefore locks the contact and the inbox first, and a creating transaction makes or locks any other
   contact it writes to (the recipients of a new mail, the author of an imported message) before the insert:
-  a row lock taken after it can deadlock with another creation.
+  a row lock taken after it can deadlock with another creation. The order is contact, then inbox: a creation
+  that shares or locks the inbox itself, as feedback does for its category, locks the contact before it, and a
+  contact is locked before an external id is added to it. The first server feedback makes the inbox's API channel
+  under an advisory lock per inbox and only shares the inbox row, which its external id already shares. Signing in
+  holds its contacts `FOR NO KEY UPDATE`: a message being sent locks its conversation, then its author by foreign key.
 - The migration plans the numbers of existing conversations in `(created_at, id)` order under a short lock on
   `conversations` that also creates the trigger, then writes them in batches of 1,000.
 - `GET /v1/conversations?number=1234`, a `q` that is exactly `#1234` and `number` of MCP
@@ -565,6 +569,20 @@ range, and agree with `/v1/stats` for today.
 - **API.** `GET /v1/reports` and `GET /v1/reports/export` (CSV, the same parameters, formula-safe
   cells as the consent export), scope `reports:read` (every member's token may have it; implied for
   keys made without named scopes from now on, never added to older keys). MCP `get_report`.
+- **Busiest hours (M52).** `GET /v1/reports/hours` (CSV at `/v1/reports/hours/export`, MCP
+  `get_busiest_hours`) answers 168 cells, weekday (1 is Monday) by local hour, with `opened`,
+  `first_replies` and `first_reply_median_seconds`. It takes the parameters, checks and tail of
+  `GET /v1/reports` and reads the same query grouped by local weekday and hour, so the cells add up to
+  `totals.opened`; a local hour that comes twice adds into one cell. Its first replies are a metric of
+  their own, `first_reply_asked` (`ReportArrivalFacts`): the `first_reply` fact in the bucket of the
+  contact's first message, because staffing asks how long those who wrote at an hour waited.
+  `/v1/reports` never reads it. A reply on a later day reaches the earlier bucket with the nightly
+  rebuild, so one sent more than 31 days after the message is never counted there. Migration 00183 adds
+  `report_rollup_state.arrival_from`, the UTC day from which the metric is complete: while it is set, each
+  `report_rollup` queues `report_arrival_backfill {workspace_id}` (unique while pending), which goes back
+  a day per transaction under the state row's lock, adds only this metric from the conversations still
+  held, and clears the column at the first activity. Periods retention removed before keep `opened`
+  without first replies.
 - **Privacy.** Rollups hold counts and ids, no content. They go with the workspace (foreign key on
   `workspace_id`, `ON DELETE CASCADE`). Retention days do not apply to them; the nightly rebuild stops
   at the retention cutoff, so periods whose conversations retention deleted keep their counts.
@@ -808,7 +826,7 @@ scoped API keys, and every key-authored message names its bot.
 | `drafts:send` | send a draft (`POST /v1/messages/{id}/send`), together with `messages:write` |
 | `notes:write` | notes |
 | `contacts:read` | list, look up and get contacts, presence |
-| `contacts:write` | create, update, delete and merge contacts |
+| `contacts:write` | create, update, tag, delete and merge contacts |
 | `inboxes:read` | workspace, members, inboxes, inbox members, channels |
 | `inboxes:manage` | create, update and delete inboxes and channels, inbox access, secret and key rotation |
 | `labels:write` | create, update and delete labels |
@@ -886,7 +904,7 @@ event); a member's own unsent new mail (`draft_of` set) also takes `to`, `cc`, `
 `409 not_a_private_draft`). A new first To becomes the conversation's contact, the subject the
 conversation's, which emits `conversation.updated`; the contact it replaces is deleted in the same
 transaction when it was created after the draft and has nothing else (name, attributes, other
-addresses, conversations, messages, notes, subscriptions, sessions, deliveries). A draft's
+addresses, conversations, messages, notes, tags, subscriptions, sessions, deliveries). A draft's
 recipients are contacts like any others and are seen workspace-wide, as contacts are (Team mail);
 the draft itself, its subject, body and that it exists stay its author's. Its stored lists
 come back as `recipients` on the message in `/v1` answers only, never in events, with `bcc` empty
@@ -1262,7 +1280,8 @@ writes that only owners and admins may make through `/v1` are listed only to the
   the owner's address.
 - **Team, contacts, conversations.** `list_members` (`ListMembers`: id, name, role; addresses only to
   owners and admins), so `assign` has ids. `search_contacts` (`ListContacts`), `create_contact`,
-  `update_contact` (names and attributes, by key with `set_attributes`; `contacts:write`), `list_contact_notes`,
+  `update_contact` (names, tags and attributes, by key with `set_attributes`; `contacts:write`), `list_contact_tags`
+  and `tag_contacts` (tag definitions have no tool), `list_contact_notes`,
   `add_contact_note`, `list_contact_subscriptions`. `start_conversation` (`CreateConversation`): the
   first outgoing message is a draft unless the caller may deliver and `send: true` is given.
   `list_drafts` (`ListDrafts`) lists drafts waiting for review. `create_label`, `create_canned_reply`,
@@ -3478,6 +3497,17 @@ have an open conversation, with search over names, addresses and external ids.
   Validation, `contact.updated` and `attribute_changed` triggers are those of `attributes`.
   The panel edits contact custom fields in place on the person page and in the conversation's Person section,
   one key per save; attributes without a definition stay read-only.
+- Contact tags (`contact_tags`, `contact_tag_assignments`) are the workspace's own and separate from
+  conversation labels, which drive SLA policies and routing. `/v1/contact-tags` lists them for every member with
+  `contacts:read`; owners, admins and keys with `contacts:write` define them (at most 200, names unique ignoring
+  case), and whoever may change a contact may tag it, agents included. `Contact.tag_ids` is on every contact in the
+  API, events and webhooks, never on `/client/v1`. `tag_ids` on create and update replaces the set (at most 20);
+  `POST /v1/contacts/tags` adds and removes on 1 to 100 contacts, one transaction each under the contact's row lock,
+  and lists the refused ones. Each contact whose set changes sends `contact.updated`. A merge, also of a visitor
+  into an identified contact, keeps the union, even over 20; removing still works there. Deleting a tag cascades
+  to the assignments without events and takes the tag out of contact views: writers hold the tag's row, so the
+  deletion comes before or after them, never between. Locks go contacts in ascending id, then tags, then views; a
+  visitor's merge locks both contacts before it writes or copies anything.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only
@@ -3491,7 +3521,9 @@ have an open conversation, with search over names, addresses and external ids.
   `search_contacts` by `attributes @>`; plan and country are host attributes, Yuva stores no country of its
   own, and there is still no company object: the panel groups by `attributes.company`.
   `blocked` and `undeliverable` (an address on the suppression list, confirmation bounces left out, as in
-  `Contact.undeliverable`) filter the same four. The panel's People filters are all parameters of the API, so
+  `Contact.undeliverable`) filter the same four, and so does `tag_id` (repeatable, at most 10, all must match;
+  comma-separated in a view).
+  The panel's People filters are all parameters of the API, so
   list, counts, saved views and export agree; every contact custom field has one.
 - **Counts and lists.** `GET /v1/contacts/counts` returns `total`, `known`, `visitor` and `has_open` under the
   list's filters and visibility rule, each stopped after one second (`count_unavailable`).
@@ -4143,7 +4175,7 @@ incident before a customer writes, and the conversations an outage brings are an
     `YUVA_STATUS_MAX_SUBSCRIBERS` caps subscribed addresses per page (unset: 10,000 with
     `YUVA_SIGNUP=open`, else no cap; at the cap the form says the page takes no more subscribers).
     Pending ones go after 30 days like any list's, and the sweep also deletes the unconfirmed contacts
-    those requests created when nothing else refers to them (no address, identity, conversation or other
+    those requests created when nothing else refers to them (no address, identity, conversation, tag or other
     subscription), so a flood of fake addresses leaves nothing in the contacts directory.
     `YUVA_STATUS_NOTICES=off` hides the form (404) and sends nothing; owners may switch a page's e-mail
     off in its settings. The confirmation puts only the page name (at most 100 characters, plain text) in
@@ -5416,7 +5448,7 @@ Feedback did in M18. Planned after 0.1.0; issues in `backlog.md`. Decisions:
   (`ListProductInboxIDs`); none is `404`, as for an unknown id, and the queries' own inbox check still
   applies. A mail inbox's id stands for that inbox alone. `inbox_id` means one inbox, as before.
   `GET /v1/contacts` takes it too (contacts with a conversation or an external id in any of those
-  inboxes), and so do `GET /v1/reports`, `GET /v1/reports/export` and `GET /v1/home`: with it, the
+  inboxes), and so do `GET /v1/reports`, `GET /v1/reports/hours`, their exports and `GET /v1/home`: with it, the
   mail inboxes of the product count like its support inbox. Reports otherwise leave mail inboxes out
   (changing that would alter team reports of workspaces with linked mailboxes). Home counts a mail
   inbox that belongs to a product with its support inbox, filtered or not: the `products` entry of a
@@ -5752,7 +5784,8 @@ they belong to no channel. (#136, migration 00095)
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
   `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,
-  `started: true`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `analytics_export.created`, `workspace.retention_changed`,
+  `started: true`), `contact_tag.created` and `contact_tag.deleted` (`name`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `contact.data_export_created` (`include_internal_notes`) and
+  `contact.data_downloaded` (each download; both target type `contact`), `analytics_export.created`, `workspace.retention_changed`,
   `workspace.bots_may_send_changed` and `workspace.broadcasts_by_keys_changed` (`from`, `to`,
   written only when the value changes), `channel.address_verified` (`address`, `method`),
   `channel.address_proven` (actor `operator`) and `channel.address_lost` (actor `system`, `via`
@@ -5815,6 +5848,23 @@ they belong to no channel. (#136, migration 00095)
   `GET /v1/contacts/{id}/participations` lists the other contacts' conversations that hold one of
   the contact's addresses as a participant or in a stored recipient list; someone only copied gets
   a contact with their address first.
+- One person's data as an archive (#339): `POST /v1/contacts/{id}/data-exports` queues the job
+  `contact_data_export` (import queue, three unfinished per workspace), which writes a ZIP of JSON files
+  and attachments to `contact-exports/<workspace>/<id>.zip`, at most 2 GiB. Owners, admins and full keys
+  only, with `contacts:read` and `conversations:read`; not in MCP. Left out: other people's and members'
+  address fields, forwards, raw sources, drafts, tokens and conversations in personal mailboxes (counted in
+  `manifest.json`, since the mailbox belongs to its member); internal notes only when asked for. Text is
+  copied as written, and tags are in `contact.json` by name. Table `contact_data_exports`, kept 7 days, then the retention job deletes row and
+  file. Contact deletion, a merge (the source's), redacting a message and deleting a conversation for good
+  delete the exports of the conversation's contact and of everyone who wrote in it, in the same
+  transaction; a contact's deletion counts for other people's conversations they wrote in too, since their
+  messages there go with them; workspace deletion deletes all. The row is the export's right to exist: a job that
+  finishes after its row went deletes the file it wrote, each run queues `contact_data_export_sweep` for after its
+  timeout, which deletes a file without a row when the run stopped or failed, messages are read only while their
+  conversation is outside personal mailboxes, and a job starts reading only after the
+  redactions and deletions in progress commit (advisory lock per workspace, shared by those, exclusive
+  for the job's start). `contact_id` is set to null, not cascaded, when some other path deletes the
+  contact, so the retention job still finds the file.
 - Deleting contacts in bulk (#199): `POST /v1/contacts/delete` takes up to 100 `ids` and
   `confirm_count`, the number of different ids the person confirmed; another number answers `409
   count_changed` with `count`. Each contact is deleted as `DELETE /v1/contacts/{id}` does, in its

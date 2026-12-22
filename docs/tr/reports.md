@@ -73,6 +73,20 @@ Bir konuşma, dönemi en son sayıldığında sahip olduğu kökenle sayılır. 
 sonra yeniden kurulmamış dönemlerde (yükseltme sırasında 31 günden eski olanlar) her konuşma `support`
 sayılır.
 
+### En yoğun saatler
+
+`GET /v1/reports/hours`, kimin ne zaman çalışacağını planlamak için müşterilerin ne zaman yazdığını gösterir: haftanın
+her günü ve yerel saati için bir tane olmak üzere 168 hücre; her birinde açılan konuşmalar ve o saatte yazanların ilk
+yanıtı ne kadar beklediği. `from`, `to`, `timezone` ile `product_inbox_id` ve `origin` dahil yukarıdaki süzgeçleri
+alır; `granularity`, `metrics`, `group_by` ve `week_start` almaz.
+
+- Hücrelerdeki `opened`, aynı dönemin raporundaki `opened` değerine toplanır. Saatler geri alındığında iki kez gelen
+  saat tek hücrede sayılır; ileri alındığında atlanan saat o gün boş kalır.
+- `first_replies` ve `first_reply_median_seconds`, müşterinin ilk yazdığı saate sayılır. Rapor ise ilk yanıtı
+  gönderildiği anda sayar, bu yüzden ikisi farklıdır: Pazar gecesi gelip Pazartesi sabahı yanıtlanan bir ileti burada
+  Pazar hücresinde, orada Pazartesi rakamlarındadır.
+- Daha sonraki bir gün gönderilen yanıtı gecelik sayım ekler; müşterinin yazmasından sonraki 31 güne kadar.
+
 ### Hedefler
 
 Hedef, bir rakam için konan ve ölçtüğü rakamın yanında gösterilen amaçtır. Çalışma alanının hedeflerini koyun, bir
@@ -105,7 +119,9 @@ Yuva sayıları çeyrek saat başına tutar; böylece yerel bir gün her saat di
 dakikada bir yeniden sayılır, son 31 gün her gece yeniden sayılır ve bu, etiket ve ekip değişikliklerini
 yakalar. Son sayımdan yeni olan her şey canlı eklenir, yani bugünün toplamları günceldir. Yeni
 yükseltilmiş bir sunucuda geçmiş arka planda sayılır: yanıttaki `built_until` sayımların nereye kadar
-ulaştığını söyler ve sonraki dönemler yetişene kadar boştur.
+ulaştığını söyler ve sonraki dönemler yetişene kadar boştur. [En yoğun saatler](#en-yoğun-saatler) bulunmayan bir
+sürümden yükseltince, bunların ilk yanıtları hâlâ duran konuşmalardan arka planda, en yeni günlerden başlayarak
+doldurulur; konuşmaları silinmiş dönemler `opened` değerini korur ama ilk yanıt göstermez.
 
 Sayımlar yalnızca sayı ve kimlik tutar: ileti metni, müşteri adı veya adresi yok. Çalışma alanıyla birlikte
 silinirler. [Veri saklama](operations.md#veri-saklama) onları silmez: konuşmaları saklama süresiyle silinen
@@ -136,6 +152,11 @@ günü), `group_by` ile ayrıca `group_id` ve `group_name` (ikinci anahtarla ayr
 `ratings_good` ve `ratings_bad`; seçtiğiniz metriklerle sınırlıdır. Ölçülecek bir şey olmayan süre boş
 hücredir. `=`, `+`, `-`, `@`, sekme veya satır başı ile başlayan hücrelerin başına `'` eklenir; böylece
 bir hesap tablosu onları çalıştırmaz.
+
+`GET /v1/reports/hours`, `opened` ve `cells` ile yanıt verir; her hücrede `weekday` (1 Pazartesi, 7 Pazar), `hour`
+(0–23), `opened`, `first_replies` ve `first_reply_median_seconds` vardır; sonuncusu kimse yanıt almadıysa yer almaz.
+`GET /v1/reports/hours/export` aynı hücreleri CSV olarak verir: `weekday` (`monday`–`sunday`), `hour`, `opened`,
+`first_replies` ve `first_reply_median_seconds` sütunlarıyla 168 satır.
 
 | Parametre | |
 |---|---|
@@ -178,3 +199,6 @@ daraltır. O kapsamın `targets` değerlerini de taşır.
 `reports:read` yetkisiyle bir [asistan](mcp.md) `get_report` aracını çağırabilir; araç aynı parametreleri
 alır (`from` ve `to` `YYYY-MM-DD` olarak) ve aynı rakamlarla yanıt verir. `group_by` bir veya virgülle ayrılmış iki anahtar alır, `week_start` de vardır; yanıtta `key2`, `week_start` ve `targets` bulunur. Örneğin sorun: "Geçen ay gelen
 kutusu bazında ne kadar hızlı yanıtladık ve en çok kim kapattı?"
+
+`get_busiest_hours`, `GET /v1/reports/hours` hücreleriyle yanıt verir ve `get_report` ile aynı süzgeçleri alır:
+"Haftanın en yoğun saatleri hangileri ve insanlar en uzun ne zaman bekliyor?"

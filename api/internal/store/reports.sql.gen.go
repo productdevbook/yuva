@@ -68,6 +68,22 @@ func (q *Queries) CreateReportTarget(ctx context.Context, arg CreateReportTarget
 	return err
 }
 
+const deleteReportArrivals = `-- name: DeleteReportArrivals :exec
+DELETE FROM report_rollups WHERE workspace_id = $1 AND bucket >= $2::timestamptz AND bucket < $3::timestamptz
+  AND metric = 'first_reply_asked'
+`
+
+type DeleteReportArrivalsParams struct {
+	WorkspaceID uuid.UUID
+	Since       time.Time
+	Until       time.Time
+}
+
+func (q *Queries) DeleteReportArrivals(ctx context.Context, arg DeleteReportArrivalsParams) error {
+	_, err := q.db.Exec(ctx, deleteReportArrivals, arg.WorkspaceID, arg.Since, arg.Until)
+	return err
+}
+
 const deleteReportRollups = `-- name: DeleteReportRollups :exec
 DELETE FROM report_rollups WHERE workspace_id = $1 AND bucket >= $2::timestamptz AND bucket < $3::timestamptz
 `
@@ -112,7 +128,7 @@ func (q *Queries) DeleteReportTargets(ctx context.Context, arg DeleteReportTarge
 }
 
 const getReportRollupState = `-- name: GetReportRollupState :one
-SELECT workspace_id, built_until, recomputed_on, recompute_at, updated_at FROM report_rollup_state WHERE workspace_id = $1
+SELECT workspace_id, built_until, recomputed_on, recompute_at, updated_at, arrival_from FROM report_rollup_state WHERE workspace_id = $1
 `
 
 func (q *Queries) GetReportRollupState(ctx context.Context, workspaceID uuid.UUID) (ReportRollupState, error) {
@@ -124,6 +140,7 @@ func (q *Queries) GetReportRollupState(ctx context.Context, workspaceID uuid.UUI
 		&i.RecomputedOn,
 		&i.RecomputeAt,
 		&i.UpdatedAt,
+		&i.ArrivalFrom,
 	)
 	return i, err
 }
@@ -355,7 +372,7 @@ func (q *Queries) ListReportTargets(ctx context.Context, workspaceID uuid.UUID) 
 }
 
 const lockReportRollupState = `-- name: LockReportRollupState :one
-SELECT workspace_id, built_until, recomputed_on, recompute_at, updated_at FROM report_rollup_state WHERE workspace_id = $1 FOR UPDATE
+SELECT workspace_id, built_until, recomputed_on, recompute_at, updated_at, arrival_from FROM report_rollup_state WHERE workspace_id = $1 FOR UPDATE
 `
 
 func (q *Queries) LockReportRollupState(ctx context.Context, workspaceID uuid.UUID) (ReportRollupState, error) {
@@ -367,6 +384,7 @@ func (q *Queries) LockReportRollupState(ctx context.Context, workspaceID uuid.UU
 		&i.RecomputedOn,
 		&i.RecomputeAt,
 		&i.UpdatedAt,
+		&i.ArrivalFrom,
 	)
 	return i, err
 }
@@ -403,6 +421,83 @@ func (q *Queries) ReleaseReportMail(ctx context.Context, arg ReleaseReportMailPa
 		arg.Period,
 	)
 	return err
+}
+
+const reportArrivalFacts = `-- name: ReportArrivalFacts :many
+SELECT a.asked_at::timestamptz AS at, c.id AS conversation_id, c.inbox_id, c.channel_kind, c.team_id, o.member_id,
+    'first_reply_asked'::text AS metric, floor(extract(epoch FROM o.replied_at - a.asked_at))::bigint AS secs, NULL::uuid AS policy_id
+FROM (
+    SELECT i.conversation_id, min(i.created_at) AS asked_at
+    FROM messages i
+    WHERE i.workspace_id = $1 AND i.created_at >= $2::timestamptz AND i.created_at < $3::timestamptz
+      AND i.kind = 'message' AND i.direction = 'in' AND i.imported_at IS NULL
+      AND NOT EXISTS (
+          SELECT 1 FROM messages p
+          WHERE p.workspace_id = $1 AND p.conversation_id = i.conversation_id AND p.created_at < $2::timestamptz
+            AND p.kind = 'message' AND p.direction = 'in' AND p.imported_at IS NULL)
+    GROUP BY i.conversation_id
+) a
+JOIN conversations c ON c.workspace_id = $1 AND c.id = a.conversation_id
+JOIN LATERAL (
+    SELECT m.created_at AS replied_at, coalesce(m.sent_by_member_id, m.author_member_id) AS member_id
+    FROM messages m
+    WHERE m.workspace_id = $1 AND m.conversation_id = a.conversation_id
+      AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft AND m.imported_at IS NULL
+      AND (m.author_type = 'member' OR m.sent_by_member_id IS NOT NULL) AND m.created_at > a.asked_at
+    ORDER BY m.created_at, m.id
+    LIMIT 1
+) o ON true
+WHERE c.trashed_at IS NULL
+`
+
+type ReportArrivalFactsParams struct {
+	WorkspaceID uuid.UUID
+	Since       time.Time
+	Until       time.Time
+}
+
+type ReportArrivalFactsRow struct {
+	At             time.Time
+	ConversationID uuid.UUID
+	InboxID        uuid.UUID
+	ChannelKind    *string
+	TeamID         *uuid.UUID
+	MemberID       *uuid.UUID
+	Metric         string
+	Secs           int64
+	PolicyID       *uuid.UUID
+}
+
+// The first replies of the conversations whose first contact message came in [since, until), at that
+// message instead of at the reply, whenever the reply came; who replied and secs as first_reply has them.
+func (q *Queries) ReportArrivalFacts(ctx context.Context, arg ReportArrivalFactsParams) ([]ReportArrivalFactsRow, error) {
+	rows, err := q.db.Query(ctx, reportArrivalFacts, arg.WorkspaceID, arg.Since, arg.Until)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ReportArrivalFactsRow
+	for rows.Next() {
+		var i ReportArrivalFactsRow
+		if err := rows.Scan(
+			&i.At,
+			&i.ConversationID,
+			&i.InboxID,
+			&i.ChannelKind,
+			&i.TeamID,
+			&i.MemberID,
+			&i.Metric,
+			&i.Secs,
+			&i.PolicyID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const reportEarliestActivity = `-- name: ReportEarliestActivity :one
@@ -628,6 +723,7 @@ SELECT (date_trunc($1::text, (r.bucket AT TIME ZONE $2::text) + make_interval(da
         WHEN 'team' THEN coalesce(t.id::text, '')
         WHEN 'member' THEN coalesce(mb.id::text, '')
         WHEN 'sla_policy' THEN coalesce(sp.id::text, '')
+        WHEN 'weekday' THEN extract(isodow FROM r.bucket AT TIME ZONE $2::text)::text
         ELSE '' END)::text AS grp,
     (CASE $5::text
         WHEN 'inbox' THEN r.inbox_id::text
@@ -636,6 +732,7 @@ SELECT (date_trunc($1::text, (r.bucket AT TIME ZONE $2::text) + make_interval(da
         WHEN 'team' THEN coalesce(t.id::text, '')
         WHEN 'member' THEN coalesce(mb.id::text, '')
         WHEN 'sla_policy' THEN coalesce(sp.id::text, '')
+        WHEN 'hour' THEN extract(hour FROM r.bucket AT TIME ZONE $2::text)::text
         ELSE '' END)::text AS grp2,
     r.metric::text AS metric, r.bin::smallint AS bin, sum(r.n)::bigint AS n
 FROM r
@@ -703,7 +800,8 @@ type ReportRowsRow struct {
 }
 
 // The rollups before built (and before until) plus the tail rows counted live, summed per local
-// period, group (one or two keys), metric and bin over the inboxes the viewer sees. Label rows
+// period, group (one or two keys; weekday, 1 for Monday, and hour are the busiest hours'), metric and
+// bin over the inboxes the viewer sees. Label rows
 // answer only when by_label is set; deleted inboxes and labels drop out, deleted teams, members and
 // SLA policies become none. week_shift moves weeks to start that many days before Monday.
 func (q *Queries) ReportRows(ctx context.Context, arg ReportRowsParams) ([]ReportRowsRow, error) {
@@ -763,6 +861,21 @@ func (q *Queries) ReportRows(ctx context.Context, arg ReportRowsParams) ([]Repor
 		return nil, err
 	}
 	return items, nil
+}
+
+const setReportArrivalFrom = `-- name: SetReportArrivalFrom :exec
+UPDATE report_rollup_state SET arrival_from = $1, updated_at = $2 WHERE workspace_id = $3
+`
+
+type SetReportArrivalFromParams struct {
+	ArrivalFrom *time.Time
+	Now         time.Time
+	WorkspaceID uuid.UUID
+}
+
+func (q *Queries) SetReportArrivalFrom(ctx context.Context, arg SetReportArrivalFromParams) error {
+	_, err := q.db.Exec(ctx, setReportArrivalFrom, arg.ArrivalFrom, arg.Now, arg.WorkspaceID)
+	return err
 }
 
 const setReportBuiltUntil = `-- name: SetReportBuiltUntil :exec

@@ -5111,7 +5111,7 @@ paths:
         with `lists:read`, `list_ids`, and `online`.
         `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
         belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
-        with or without that mark.
+        with or without that mark, `tag_id` those that carry every tag named.
 
         `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
         `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -5151,6 +5151,7 @@ paths:
         - $ref: "#/components/parameters/ProductInboxScope"
         - $ref: "#/components/parameters/ContactBlocked"
         - $ref: "#/components/parameters/ContactUndeliverable"
+        - $ref: "#/components/parameters/ContactTagFilter"
         - name: sort
           in: query
           schema:
@@ -5323,13 +5324,164 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+  /v1/contacts/tags:
+    post:
+      operationId: tagContacts
+      summary: Add and remove tags on several contacts
+      description: |
+        Adds the tags in `add` to and takes those in `remove` from 1 to 100 contacts, each in its own
+        transaction. Repeated ids count once. A contact that already has the tags it should have is
+        neither changed nor failed. A contact the caller does not see, or that does not exist, is in
+        `failed` with `not_found`, and one the added tags would take over 20 with `limit_reached`;
+        neither is changed. `400 validation_failed` when `add` and `remove` are both empty, share a
+        tag or name one that does not exist. Emits `contact.updated` for each changed contact.
+
+        Scope: `contacts:write`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactTagging"
+      responses:
+        "200":
+          description: How many contacts changed and which were refused.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactTaggingResult"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/contact-tags:
+    get:
+      operationId: listContactTags
+      summary: List contact tags
+      description: |
+        The tags people can carry, by name. They are the workspace's own and separate from
+        conversation labels; contacts never see them.
+
+        Scope: `contacts:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The workspace's contact tags.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactTagList"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+    post:
+      operationId: createContactTag
+      summary: Create a contact tag
+      description: |
+        Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 tags
+        (`409 limit_reached`). Recorded in the audit log as `contact_tag.created`.
+
+        Owners, admins and API keys. Scope: `contacts:write`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactTagCreate"
+      responses:
+        "201":
+          description: The tag.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactTag"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/contact-tags/{tagId}:
+    patch:
+      operationId: updateContactTag
+      summary: Update a contact tag
+      description: |
+        Renames or recolours it; contacts and saved views keep it. A name another tag has answers
+        `409 tag_taken`.
+
+        Owners, admins and API keys. Scope: `contacts:write`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactTagId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactTagUpdate"
+      responses:
+        "200":
+          description: The updated tag.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactTag"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteContactTag
+      summary: Delete a contact tag
+      description: |
+        Takes it off every contact, without a `contact.updated` for each, and out of every saved
+        view's filters. Recorded in the audit log as `contact_tag.deleted`.
+
+        Owners, admins and API keys. Scope: `contacts:write`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactTagId"
+      responses:
+        "204":
+          description: Deleted.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
   /v1/contacts/counts:
     get:
       operationId: getContactCounts
       summary: Count contacts by kind
       description: |
         The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-        `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+        `product_inbox_id`, `blocked`, `undeliverable`, `tag_id` and `attribute.<key>=<value>`, as on
         `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
         external id), `visitor` (neither) and `has_open` (an open conversation the caller can
         see). Each count stops after one second; a count that did not finish is absent and
@@ -5349,6 +5501,7 @@ paths:
         - $ref: "#/components/parameters/ProductInboxScope"
         - $ref: "#/components/parameters/ContactBlocked"
         - $ref: "#/components/parameters/ContactUndeliverable"
+        - $ref: "#/components/parameters/ContactTagFilter"
       responses:
         "200":
           description: The counts.
@@ -5378,7 +5531,7 @@ paths:
         (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
         `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
         the lists the contact is `subscribed` or `pending` on; the column is there only for callers
-        with `lists:read`), `field_<key>` for each contact custom field in field order,
+        with `lists:read`), `tags` (the names of its tags), `field_<key>` for each contact custom field in field order,
         `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
         and `other_attributes` (a JSON object of the attributes that have no column, empty when there
         are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
@@ -5417,6 +5570,7 @@ paths:
         - $ref: "#/components/parameters/ProductInboxScope"
         - $ref: "#/components/parameters/ContactBlocked"
         - $ref: "#/components/parameters/ContactUndeliverable"
+        - $ref: "#/components/parameters/ContactTagFilter"
         - name: id
           in: query
           description: |
@@ -5879,7 +6033,8 @@ paths:
       description: |
         Owners, admins and API keys not limited to inboxes. The contact in the path keeps its id and gains the source's
         e-mail addresses, external ids, attributes (its own value wins on a key both have), its
-        name and locale when it has none, and every conversation of the source. `prefer` names
+        name and locale when it has none, its tags beside its own (over 20 when both had many), and
+        every conversation of the source. `prefer` names
         what takes the source's value instead: `name`, `locale` or `attributes.<key>`, each only
         when the source has a value. The source is
         deleted with its sessions and visitor ids; identity tokens and inbound mail for its
@@ -6119,6 +6274,187 @@ paths:
         "403":
           $ref: "#/components/responses/Problem"
         "404":
+          $ref: "#/components/responses/Problem"
+  /v1/contacts/{contactId}/data-exports:
+    get:
+      operationId: listContactDataExports
+      summary: List a contact's data exports
+      description: |
+        The exports of everything held about the contact that were asked for, newest first, at most
+        20, until each expires.
+
+        Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+        `conversations:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+      responses:
+        "200":
+          description: The exports.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactDataExportList"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    post:
+      operationId: createContactDataExport
+      summary: Export everything held about a contact
+      description: |
+        For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+        poll `getContactDataExport` until `status` is `done`, then download it with
+        `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+
+        The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+        why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+        the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+        `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+        `include_internal_notes`, `notes.json`; and the files of messages under
+        `attachments/<message id>/`. Conversations in spam and in the trash are included.
+
+        Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+        raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+        personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+
+        The export and its file are deleted at once when the contact is deleted or merged into
+        another, when a message in one of the conversations it covers is redacted, when someone else
+        who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+        `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+        (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+        through MCP.
+
+        Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+        `conversations:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactDataExportCreate"
+      responses:
+        "202":
+          description: The export, queued.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactDataExport"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+  /v1/contacts/{contactId}/data-exports/{exportId}:
+    get:
+      operationId: getContactDataExport
+      summary: A contact's data export and its status
+      description: |
+        Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+        `conversations:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+        - $ref: "#/components/parameters/ContactDataExportId"
+      responses:
+        "200":
+          description: The export.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactDataExport"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteContactDataExport
+      summary: Delete a contact's data export
+      description: |
+        Deletes the export and its file before it expires; one still running leaves no file.
+
+        Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+        `conversations:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+        - $ref: "#/components/parameters/ContactDataExportId"
+      responses:
+        "204":
+          description: Deleted.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/contacts/{contactId}/data-exports/{exportId}/download:
+    get:
+      operationId: downloadContactDataExport
+      summary: Download a contact's data export
+      description: |
+        The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+        `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+        headers, so the workspace can also be named with the `workspace_id` query parameter instead
+        of `Yuva-Workspace`. Each download is recorded in the audit log as
+        `contact.data_downloaded`.
+
+        Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+        `conversations:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+        - $ref: "#/components/parameters/ContactDataExportId"
+        - name: workspace_id
+          in: query
+          description: The workspace to act on, for links that cannot send `Yuva-Workspace`.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The ZIP file.
+          headers:
+            Content-Disposition:
+              description: An attachment named `contact-<contact id>-YYYY-MM-DD.zip`, the day in UTC.
+              schema:
+                type: string
+            Cache-Control:
+              description: "`no-store`."
+              schema:
+                type: string
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
           $ref: "#/components/responses/Problem"
   /v1/contacts/{contactId}/presence:
     get:
@@ -7140,6 +7476,103 @@ paths:
         - $ref: "#/components/parameters/ReportMetrics"
         - $ref: "#/components/parameters/ReportGroupBy"
         - $ref: "#/components/parameters/ReportWeekStart"
+        - $ref: "#/components/parameters/ReportInboxId"
+        - $ref: "#/components/parameters/ProductInboxScope"
+        - $ref: "#/components/parameters/ReportChannelKind"
+        - $ref: "#/components/parameters/ReportLabelId"
+        - $ref: "#/components/parameters/ReportTeamId"
+        - $ref: "#/components/parameters/ReportMemberId"
+        - $ref: "#/components/parameters/ReportOrigin"
+      responses:
+        "200":
+          description: The report as CSV.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+          content:
+            text/csv:
+              schema:
+                type: string
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/reports/hours:
+    get:
+      operationId: getReportHours
+      summary: New conversations and first-reply time by weekday and hour
+      description: |
+        When conversations arrive: for each weekday and local hour of the days from `from` to
+        `to` in `timezone`, the conversations opened and how long those who wrote in that hour
+        waited for their first reply. Always 168 cells, Monday 00:00 first. Parameters, errors and
+        the inboxes covered are those of `GET /v1/reports`, and `opened`, the sum of the cells,
+        equals its `totals.opened`.
+
+        `first_replies` and their median belong to the hour of the contact's first message, not
+        to the hour of the reply as in `GET /v1/reports`, so the two are not the same figures of
+        a period. A conversation without a reply from a member is not among them. A reply sent on
+        a later day is added by the nightly count, when the contact wrote in the last 31 days.
+        `member_id` keeps the conversations assigned to the member in `opened` and their own
+        first replies in `first_replies`.
+
+        A local hour that comes twice when clocks go back adds into one cell; an hour that is
+        skipped when they go forward adds nothing. After an upgrade from a version without this
+        report, first replies of earlier periods are counted in the background from the
+        conversations still held; periods whose conversations retention removed have `opened`
+        but no first replies.
+
+        Scope: `reports:read`.
+      tags: [reports]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ReportFrom"
+        - $ref: "#/components/parameters/ReportTo"
+        - $ref: "#/components/parameters/ReportTimezone"
+        - $ref: "#/components/parameters/ReportInboxId"
+        - $ref: "#/components/parameters/ProductInboxScope"
+        - $ref: "#/components/parameters/ReportChannelKind"
+        - $ref: "#/components/parameters/ReportLabelId"
+        - $ref: "#/components/parameters/ReportTeamId"
+        - $ref: "#/components/parameters/ReportMemberId"
+        - $ref: "#/components/parameters/ReportOrigin"
+      responses:
+        "200":
+          description: The report.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportHours"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/reports/hours/export:
+    get:
+      operationId: exportReportHours
+      summary: Download the weekday and hour report as CSV
+      description: |
+        The report `GET /v1/reports/hours` answers for the same parameters, as a CSV download
+        (`Content-Disposition: attachment`): a header row, then the 168 cells in the same order.
+        Columns: `weekday` (`monday` to `sunday`), `hour` (0 to 23), `opened`, `first_replies`,
+        `first_reply_median_seconds` (empty when there is nothing to measure). Every cell is
+        quoted.
+
+        Scope: `reports:read`.
+      tags: [reports]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ReportFrom"
+        - $ref: "#/components/parameters/ReportTo"
+        - $ref: "#/components/parameters/ReportTimezone"
         - $ref: "#/components/parameters/ReportInboxId"
         - $ref: "#/components/parameters/ProductInboxScope"
         - $ref: "#/components/parameters/ReportChannelKind"
@@ -9690,8 +10123,8 @@ paths:
 
         `object` is set here and never changes: a `conversation` view (the default) holds the
         filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-        (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
-        and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+        (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `tag_id`,
+        `sort` and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
         the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
         `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
         personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -24866,6 +25299,13 @@ components:
       schema:
         type: string
         format: uuid
+    ContactDataExportId:
+      name: exportId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     AnalyticsExportId:
       name: exportId
       in: path
@@ -25057,6 +25497,28 @@ components:
         must not be mailed.
       schema:
         type: boolean
+    ContactTagFilter:
+      name: tag_id
+      in: query
+      description: |
+        Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+        carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+        several separated by commas.
+      style: form
+      explode: true
+      schema:
+        type: array
+        maxItems: 10
+        items:
+          type: string
+          format: uuid
+    ContactTagId:
+      name: tagId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     ProductInboxScope:
       name: product_inbox_id
       in: query
@@ -25734,9 +26196,12 @@ components:
         - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
           (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
           `started` (the entry is written when the export starts streaming).
+        - `contact.data_export_created` (`POST /v1/contacts/{contactId}/data-exports`):
+          `include_internal_notes`. `contact.data_downloaded`: none; one entry for each download.
         - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
           contacts the file holds, and `filters`, the names of the parameters used, never their
           values. The target is the workspace.
+        - `contact_tag.created`, `contact_tag.deleted`: `name`.
         - `list.consent_exported`: `name`, `format`, `started`.
         - `analytics_export.created`: `property_id`, `kind`, `format`.
         - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -25855,7 +26320,11 @@ components:
         - contact.deleted
         - contact.merged
         - contact.consent_exported
+        - contact.data_export_created
+        - contact.data_downloaded
         - contacts.exported
+        - contact_tag.created
+        - contact_tag.deleted
         - list.consent_exported
         - analytics_export.created
         - workspace.retention_changed
@@ -25909,12 +26378,12 @@ components:
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
         - broadcast.recipients_exported
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactsExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
-      enum: [workspace, member, invite, inbox, channel, api_key, oauth_grant, webhook, contact, contacts, list, analytics_export, conversation, conversations, trash, message, team, sso, sso_domain, issue_integration, automation_rule, mailbox, email_design, broadcast, audit_log]
-      x-enum-varnames: [AuditTargetWorkspace, AuditTargetMember, AuditTargetInvite, AuditTargetInbox, AuditTargetChannel, AuditTargetApiKey, AuditTargetOAuthGrant, AuditTargetWebhook, AuditTargetContact, AuditTargetContacts, AuditTargetList, AuditTargetAnalyticsExport, AuditTargetConversation, AuditTargetConversations, AuditTargetTrash, AuditTargetMessage, AuditTargetTeam, AuditTargetSso, AuditTargetSsoDomain, AuditTargetIssueIntegration, AuditTargetAutomationRule, AuditTargetMailbox, AuditTargetEmailDesign, AuditTargetBroadcast, AuditTargetAuditLog]
+      enum: [workspace, member, invite, inbox, channel, api_key, oauth_grant, webhook, contact, contacts, contact_tag, list, analytics_export, conversation, conversations, trash, message, team, sso, sso_domain, issue_integration, automation_rule, mailbox, email_design, broadcast, audit_log]
+      x-enum-varnames: [AuditTargetWorkspace, AuditTargetMember, AuditTargetInvite, AuditTargetInbox, AuditTargetChannel, AuditTargetApiKey, AuditTargetOAuthGrant, AuditTargetWebhook, AuditTargetContact, AuditTargetContacts, AuditTargetContactTag, AuditTargetList, AuditTargetAnalyticsExport, AuditTargetConversation, AuditTargetConversations, AuditTargetTrash, AuditTargetMessage, AuditTargetTeam, AuditTargetSso, AuditTargetSsoDomain, AuditTargetIssueIntegration, AuditTargetAutomationRule, AuditTargetMailbox, AuditTargetEmailDesign, AuditTargetBroadcast, AuditTargetAuditLog]
     AuditTarget:
       type: object
       required: [type, id]
@@ -26605,7 +27074,7 @@ components:
           members their own. Never implied: a key made without naming its scopes does not hold it.
         - `notes:write`: notes.
         - `contacts:read`: list, look up and get contacts, presence.
-        - `contacts:write`: create, update, delete and merge contacts.
+        - `contacts:write`: create, update, tag, delete and merge contacts.
         - `inboxes:read`: workspace, members, inboxes, inbox members, channels, teams.
         - `inboxes:manage`: create, update and delete inboxes and channels, inbox access, teams,
           their members and inboxes, secret and key rotation.
@@ -28617,7 +29086,7 @@ components:
           format: date-time
     Contact:
       type: object
-      required: [id, name, emails, external_ids, inboxes, attributes, blocked, undeliverable, created_at, updated_at]
+      required: [id, name, emails, external_ids, inboxes, attributes, blocked, undeliverable, tag_ids, created_at, updated_at]
       properties:
         id:
           type: string
@@ -28665,6 +29134,12 @@ components:
           description: The contact's addresses that must not be mailed.
           items:
             $ref: "#/components/schemas/UndeliverableEmail"
+        tag_ids:
+          type: array
+          description: The contact's tags (`GET /v1/contact-tags`), sorted by name.
+          items:
+            type: string
+            format: uuid
         activity:
           $ref: "#/components/schemas/ContactActivity"
         list_ids:
@@ -29188,7 +29663,7 @@ components:
     WebhookContact:
       type: object
       description: The contact as a host backend needs it.
-      required: [id, name, emails, external_ids, attributes, online]
+      required: [id, name, emails, external_ids, attributes, tag_ids, online]
       properties:
         id:
           type: string
@@ -29206,6 +29681,12 @@ components:
             $ref: "#/components/schemas/ExternalId"
         attributes:
           $ref: "#/components/schemas/Attributes"
+        tag_ids:
+          type: array
+          description: The contact's tags (`GET /v1/contact-tags`).
+          items:
+            type: string
+            format: uuid
         locale:
           type: string
         online:
@@ -29366,6 +29847,101 @@ components:
           properties:
             data:
               $ref: "#/components/schemas/WebhookConversationDeletedData"
+    ContactTag:
+      type: object
+      required: [id, name, color, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        color:
+          type: string
+          pattern: "^#[0-9a-fA-F]{6}$"
+        created_at:
+          type: string
+          format: date-time
+    ContactTagCreate:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 64
+        color:
+          type: string
+          pattern: "^#[0-9a-fA-F]{6}$"
+          description: Defaults to `#6b7280`.
+    ContactTagUpdate:
+      type: object
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 64
+        color:
+          type: string
+          pattern: "^#[0-9a-fA-F]{6}$"
+    ContactTagList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContactTag"
+    ContactTagging:
+      type: object
+      required: [contact_ids]
+      properties:
+        contact_ids:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            type: string
+            format: uuid
+        add:
+          type: array
+          maxItems: 20
+          description: Tags to add.
+          items:
+            type: string
+            format: uuid
+        remove:
+          type: array
+          maxItems: 200
+          description: Tags to take off.
+          items:
+            type: string
+            format: uuid
+    ContactTaggingResult:
+      type: object
+      required: [changed, failed]
+      properties:
+        changed:
+          type: integer
+          format: int32
+          description: How many contacts had their tags changed.
+        failed:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContactTaggingFailure"
+    ContactTaggingFailure:
+      type: object
+      required: [contact_id, code, detail]
+      properties:
+        contact_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          description: "`not_found` or `limit_reached`; `validation_failed` when a tag to add was deleted meanwhile."
+        detail:
+          type: string
     ContactCreate:
       type: object
       properties:
@@ -29384,6 +29960,15 @@ components:
             $ref: "#/components/schemas/ExternalId"
         attributes:
           $ref: "#/components/schemas/Attributes"
+        tag_ids:
+          type: array
+          maxItems: 20
+          description: |
+            The contact's tags. An id that is not a tag, or more than 20, answers
+            `400 validation_failed`.
+          items:
+            type: string
+            format: uuid
         blocked:
           type: boolean
         skip_triggers:
@@ -29422,6 +30007,15 @@ components:
             64. A key that is a contact custom field must hold a value of its type (`400 field_invalid`
             naming the key in `field`), and the result is at most 16 KiB. Not together with
             `attributes` (`400 validation_failed`).
+        tag_ids:
+          type: array
+          maxItems: 20
+          description: |
+            Replaces the contact's tags. An id that is not a tag, or more than 20, answers
+            `400 validation_failed`. `POST /v1/contacts/tags` adds and removes single ones.
+          items:
+            type: string
+            format: uuid
         blocked:
           type: boolean
         skip_triggers:
@@ -30871,6 +31465,60 @@ components:
             named by id; their names come from their own endpoints.
           items:
             $ref: "#/components/schemas/ReportGroup"
+    ReportHours:
+      type: object
+      required: [from, to, timezone, opened, cells]
+      properties:
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        timezone:
+          type: string
+        built_until:
+          type: string
+          format: date-time
+          description: As in `Report`.
+        opened:
+          type: integer
+          format: int64
+          description: The sum of the cells, equal to `totals.opened` of the same report.
+        cells:
+          type: array
+          description: Every weekday and hour, Monday 00:00 first.
+          minItems: 168
+          maxItems: 168
+          items:
+            $ref: "#/components/schemas/ReportHourCell"
+    ReportHourCell:
+      type: object
+      required: [weekday, hour, opened, first_replies]
+      properties:
+        weekday:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 7
+          description: 1 is Monday, 7 is Sunday.
+        hour:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 23
+          description: The local hour that begins then.
+        opened:
+          type: integer
+          format: int64
+        first_replies:
+          type: integer
+          format: int64
+          description: Conversations whose contact first wrote in this hour and that a member answered.
+        first_reply_median_seconds:
+          type: integer
+          format: int64
+          description: The median time to those replies, within 2.5%. Absent without any.
     ReportGroup:
       type: object
       required: [totals, series]
@@ -33451,7 +34099,7 @@ components:
         comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
         or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
         are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
-        deleted label, team or conversation field drops out of every view's filters.
+        deleted label, team, contact tag or conversation field drops out of every view's filters.
       additionalProperties:
         type: string
         maxLength: 2000
@@ -47167,6 +47815,69 @@ components:
             $ref: "#/components/schemas/AnalyticsGoal"
         geoip:
           $ref: "#/components/schemas/AnalyticsGeoIP"
+    ContactDataExportCreate:
+      type: object
+      properties:
+        include_internal_notes:
+          type: boolean
+          default: false
+          description: Add `notes.json`, the team's notes on the contact and in their conversations.
+        include_attachments:
+          type: boolean
+          default: true
+          description: Add the files of the messages; without them the messages still name their files.
+    ContactDataExport:
+      type: object
+      required: [id, contact_id, status, include_internal_notes, include_attachments, created_at, expires_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        contact_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [queued, running, done, failed]
+          x-enum-varnames: [ContactDataExportQueued, ContactDataExportRunning, ContactDataExportDone, ContactDataExportFailed]
+        include_internal_notes:
+          type: boolean
+        include_attachments:
+          type: boolean
+        size_bytes:
+          type: integer
+          format: int64
+          description: The ZIP's size, when it is `done`.
+        error:
+          type: string
+          enum: [too_large, internal]
+          x-enum-varnames: [ContactDataExportTooLarge, ContactDataExportInternal]
+          description: Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+        created_by:
+          type: string
+          format: uuid
+          description: The member who asked for it; absent for API keys and removed members.
+        created_at:
+          type: string
+          format: date-time
+        finished_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+          description: When the export and its file are deleted, seven days after it was asked for or finished.
+        download_url:
+          type: string
+          description: Where the ZIP is downloaded, on this server, when it is `done`.
+    ContactDataExportList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContactDataExport"
     AnalyticsExportKind:
       type: string
       enum: [view, daily, raw]

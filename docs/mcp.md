@@ -211,7 +211,7 @@ with the role and scope each tool names in the [table below](#tools). Tools you 
   the assistant's.
 - **People and conversations.** `list_members` gives `assign` its ids; contacts, their notes and subscriptions can be
   searched, created and updated (`update_contact` with `set_attributes` changes only the attributes it names, `null`
-  removes one; `attributes` replaces them all); `start_conversation` writes the first message as a draft unless the workspace lets
+  removes one; `attributes` replaces them all) and tagged (`list_contact_tags`, `tag_contacts` for up to 100 people at once); `start_conversation` writes the first message as a draft unless the workspace lets
   assistants deliver; `list_drafts` shows drafts waiting for review, `update_draft` rewrites one and `discard_draft` deletes one; labels and canned replies can be created.
   `list_discussions` and `get_discussion` read discussions; `reply_to_discussion` and `mark_discussion_answer` reply and
   mark the answer as you, through OAuth only and only while the workspace lets assistants deliver, since a reply is public
@@ -238,7 +238,7 @@ answers `insufficient_scope` with the scope to grant.
 |---|---|
 | `get_setup_state`, `report_yuva_issue` | none; every connection |
 | `search_conversations`, `get_conversation`, `list_labels`, `list_canned_replies`, `get_counts` | `conversations:read` |
-| `get_report` ([Reports](reports.md)) | `reports:read` |
+| `get_report`, `get_busiest_hours` ([Reports](reports.md)) | `reports:read` |
 | `list_feedback` (with `feedback_score`, 1 to 5, when the contact gave one; `without_idea` keeps feedback not linked to an idea) | `conversations:read` |
 | `list_inboxes` | `inboxes:read` |
 | `get_contact`, `lookup_contact` | `contacts:read` |
@@ -277,9 +277,9 @@ answers `insufficient_scope` with the scope to grant.
 | `list_macros` | `conversations:read` |
 | `list_custom_fields` | `conversations:read` or `contacts:read` |
 | `set_conversation_fields` | `conversations:write` |
-| `search_contacts`, `list_contact_notes` | `contacts:read` |
+| `search_contacts`, `list_contact_tags`, `list_contact_notes` | `contacts:read` |
 | `list_contact_subscriptions` | `contacts:read` and `lists:read` |
-| `create_contact`, `update_contact`, `add_contact_note` | `contacts:write` |
+| `create_contact`, `update_contact`, `tag_contacts`, `add_contact_note` | `contacts:write` |
 | `start_conversation` (the first message is a draft unless the caller may deliver and passes `send: true`) | `conversations:write` and `messages:write` |
 | `list_drafts`, `list_discussions`, `get_discussion` | `conversations:read` |
 | `reply_to_discussion`, `mark_discussion_answer` (OAuth only; only when bots may send) | `messages:write` |

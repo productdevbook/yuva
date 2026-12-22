@@ -152,6 +152,11 @@ func (s *Server) RedactMessage(ctx context.Context, req oas.RedactMessageRequest
 			return err
 		}
 		events.deleteStored(p.workspaceID, keys)
+		exports, err := dropConversationDataExports(ctx, q, p.workspaceID, []uuid.UUID{c.ID})
+		if err != nil {
+			return err
+		}
+		events.deleteStored(p.workspaceID, exports)
 		if err := s.scrubSlackMessage(ctx, q, events, p.workspaceID, c.ID, m.ID); err != nil {
 			return err
 		}

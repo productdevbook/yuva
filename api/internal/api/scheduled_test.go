@@ -740,6 +740,11 @@ func TestComposedDraftToEditsLeaveNoContacts(t *testing.T) {
 		uuid.MustParse(et.ws), []string{"success+one@simulator.amazonses.com", "success+two@simulator.amazonses.com"}).Scan(&n); err != nil || n != 0 {
 		t.Fatalf("%d contacts of replaced To addresses are left: %v", n, err)
 	}
+
+	tag := et.newTag("VIP")
+	et.owner.expect(http.StatusOK, "POST", "/v1/contacts/tags", map[string]any{"contact_ids": []string{contact}, "add": []string{tag}})
+	et.agent.expect(http.StatusOK, "PATCH", "/v1/messages/"+id, map[string]any{"to": []string{known}})
+	expectTags(t, tagsOf(et.owner, contact), tag)
 }
 
 func TestKeyComposedDraftRecipients(t *testing.T) {
