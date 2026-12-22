@@ -40,6 +40,7 @@ import {
   useMessageScrollerVisibility,
 } from "@/components/ui/message-scroller"
 import { Spinner } from "@/components/ui/spinner"
+import { YuvaChatAiLabel } from "@/components/yuva-chat-ai"
 import type { YuvaChatMessage, YuvaChatState } from "@/hooks/use-yuva-chat"
 import { cn } from "@/lib/utils"
 import {
@@ -65,7 +66,7 @@ type Entry =
   | { key: string; kind: "closed" }
 
 function sameSide(a: Author, b: Author): boolean {
-  return a.type === b.type && (a.name ?? "") === (b.name ?? "")
+  return a.type === b.type && !a.ai === !b.ai && (a.name ?? "") === (b.name ?? "")
 }
 
 function buildEntries(messages: YuvaChatMessage[], closed: boolean): Entry[] {
@@ -273,7 +274,12 @@ function Group({
         </MessageAvatar>
       )}
       <MessageContent>
-        {!group.mine && <MessageHeader>{name}</MessageHeader>}
+        {!group.mine && (
+          <MessageHeader className="gap-1.5">
+            {name}
+            {group.author.ai && <YuvaChatAiLabel labels={labels} />}
+          </MessageHeader>
+        )}
         <BubbleGroup>
           {group.messages.map((message) => (
             <React.Fragment key={message.id}>
@@ -292,8 +298,9 @@ function Typing({ chat, labels }: { chat: YuvaChatState; labels: YuvaChatLabels 
   const author = chat.typing
   if (!author) return null
   const name = author.name || (author.type === "bot" ? labels.bot : labels.team)
+  const spoken = author.ai ? `${name} (${labels.ai})` : name
   return (
-    <Message role="status" aria-label={author.name ? labels.typing(name) : labels.typingSomeone}>
+    <Message role="status" aria-label={author.name || author.ai ? labels.typing(spoken) : labels.typingSomeone}>
       <MessageAvatar>
         <Avatar size="sm">
           {author.avatar_url && <AvatarImage src={author.avatar_url} alt="" />}
@@ -303,6 +310,12 @@ function Typing({ chat, labels }: { chat: YuvaChatState; labels: YuvaChatLabels 
         </Avatar>
       </MessageAvatar>
       <MessageContent>
+        {author.ai && (
+          <MessageHeader aria-hidden className="gap-1.5">
+            {name}
+            <YuvaChatAiLabel labels={labels} />
+          </MessageHeader>
+        )}
         <Bubble variant="muted">
           <BubbleContent className="flex items-center gap-1 border-border px-3.5 py-3">
             {[0, 150, 300].map((delay) => (

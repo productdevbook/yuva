@@ -35,6 +35,10 @@ msgstr "{name} sa pripojil(a) ku konverzácii"
 msgid "A bug, an idea, a thank-you"
 msgstr "Chyba, nápad, poďakovanie"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "Všetky konverzácie"
 msgid "All systems operational"
 msgstr "Všetky systémy fungujú"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "Najprv odpovedá AI agent."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "Chcete ešte niečo doplniť? (nepovinné)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "Opýtať sa AI agenta"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "Ako sme obstáli?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "Chcem hovoriť s človekom."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "Príčina zistená"
 
@@ -303,6 +319,10 @@ msgstr "Čiastočný výpadok"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "Poskytuje {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "Zásady ochrany osobných údajov"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "Stav"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "Urobiť snímku obrazovky"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "Hovoriť s človekom"
 
 #: src/panel/home.ts
 msgid "Talk to us"

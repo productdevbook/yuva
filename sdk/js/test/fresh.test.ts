@@ -123,6 +123,18 @@ describe("an answer on its way does not undo what realtime brought", () => {
     expect(older.items.map(({ id, body }) => [id, body])).toEqual([["m1", ""]])
   })
 
+  test("the AI agent's state follows the frame, and one without it changes nothing", async () => {
+    const updated = (more: object) => ({
+      type: "conversation.updated",
+      conversation_id: "c1",
+      data: { id: "c1", status: "open", can_rate: false, updated_at: later, ...more },
+    })
+    const get = (client: YuvaClient) => client.getConversation("c1")
+    expect((await during(`${list}/c1`, get, [updated({ ai_handling: true })])).ai_handling).toBe(true)
+    expect((await during(`${list}/c1`, get, [updated({ ai_handling: true }), updated({})])).ai_handling).toBe(true)
+    expect((await during(`${list}/c1`, get, [updated({})])).ai_handling).toBeUndefined()
+  })
+
   test("an older frame that is replayed after a redaction does not bring the text back", async () => {
     const created = { type: "message.created", conversation_id: "c1", data: secret }
     const { items } = await during(messages, (client) => client.listMessages("c1"), [created, redact, created])

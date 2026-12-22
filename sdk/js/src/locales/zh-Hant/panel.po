@@ -35,6 +35,10 @@ msgstr "{name} 加入了對話"
 msgid "A bug, an idea, a thank-you"
 msgstr "一個錯誤、一個想法、一聲感謝"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "所有對話"
 msgid "All systems operational"
 msgstr "所有系統運作正常"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "AI 代理會先回答。"
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "還有什麼想補充的嗎?(選填)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "詢問 AI 代理"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "我們表現得如何?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "我想與真人對話。"
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "已確定原因"
 
@@ -303,6 +319,10 @@ msgstr "部分故障"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "由 {brand} 提供技術支援"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "隱私權政策"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "狀態"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "擷取螢幕畫面"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "與真人對話"
 
 #: src/panel/home.ts
 msgid "Talk to us"

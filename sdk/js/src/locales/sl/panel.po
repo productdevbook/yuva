@@ -35,6 +35,10 @@ msgstr "{name} se je pridružil(a) pogovoru"
 msgid "A bug, an idea, a thank-you"
 msgstr "Napaka, ideja, zahvala"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "UI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "Vsi pogovori"
 msgid "All systems operational"
 msgstr "Vsi sistemi delujejo"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "Najprej odgovori agent UI."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "Želite kaj dodati? (neobvezno)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "Vprašaj agenta UI"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "Kako smo se odrezali?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "Želim se pogovoriti s človekom."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "Vzrok ugotovljen"
 
@@ -303,6 +319,10 @@ msgstr "Delen izpad"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "Omogoča {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "Pravilnik o zasebnosti"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "Stanje"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "Zajemi posnetek zaslona"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "Pogovor s človekom"
 
 #: src/panel/home.ts
 msgid "Talk to us"

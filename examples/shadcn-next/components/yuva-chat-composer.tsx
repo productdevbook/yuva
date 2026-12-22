@@ -20,6 +20,7 @@ import {
   InputGroupTextarea,
 } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
+import { YuvaChatAiConsent, YuvaChatAskPerson } from "@/components/yuva-chat-ai"
 import { useYuvaChatDetails, YuvaChatDetails } from "@/components/yuva-chat-details"
 import type { YuvaChatState } from "@/hooks/use-yuva-chat"
 import {
@@ -67,6 +68,7 @@ export function YuvaChatComposer({
   const [capturing, setCapturing] = React.useState(false)
   const [fileNote, setFileNote] = React.useState("")
   const details = useYuvaChatDetails(chat)
+  const aiLine = React.useId()
   const latest = React.useRef<YuvaChatState | null>(null)
   React.useEffect(() => {
     latest.current = chat
@@ -169,6 +171,13 @@ export function YuvaChatComposer({
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>
+      <YuvaChatAiConsent
+        chat={chat}
+        labels={labels}
+        lineId={aiLine}
+        disabled={details.busy}
+        onChoose={() => field.current?.focus()}
+      />
       <YuvaChatDetails
         chat={chat}
         details={details}
@@ -193,6 +202,7 @@ export function YuvaChatComposer({
             readOnly={details.busy}
             placeholder={labels.placeholder}
             aria-label={labels.placeholder}
+            aria-describedby={chat.aiFirst ? aiLine : undefined}
             className="max-h-40 min-h-14 [field-sizing:content]"
             onChange={(event) => {
               setDraft({ body: event.target.value })
@@ -296,6 +306,7 @@ export function YuvaChatComposer({
           </p>
         )}
       </form>
+      <YuvaChatAskPerson chat={chat} labels={labels} onAsk={() => field.current?.focus()} />
     </div>
   )
 }

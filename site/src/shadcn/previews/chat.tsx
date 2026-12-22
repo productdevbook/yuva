@@ -2,11 +2,12 @@ import * as React from "react"
 import { Badge } from "#app/shadcn/ui/badge"
 import { Button } from "#app/shadcn/ui/button"
 import { YuvaChat } from "#app/shadcn/registry/components/yuva-chat"
+import { YuvaChatAiConsent, YuvaChatAiLabel, YuvaChatAskPerson } from "#app/shadcn/registry/components/yuva-chat-ai"
 import { YuvaChatComposer } from "#app/shadcn/registry/components/yuva-chat-composer"
 import { YuvaChatEmail } from "#app/shadcn/registry/components/yuva-chat-email"
 import { YuvaChatConversations } from "#app/shadcn/registry/components/yuva-chat-conversations"
 import { YuvaChatThread } from "#app/shadcn/registry/components/yuva-chat-thread"
-import { useYuvaChat, type YuvaChatState } from "#app/shadcn/registry/hooks/use-yuva-chat"
+import { useYuvaChat, type YuvaChatAiChoice, type YuvaChatState } from "#app/shadcn/registry/hooks/use-yuva-chat"
 import { createChatFixture } from "../fixtures"
 
 function useFixtureChat(openFirst = false): YuvaChatState {
@@ -84,6 +85,26 @@ export function YuvaChatEmailPreview() {
           <YuvaChatEmail chat={chat} />
         </div>
       ))}
+    </div>
+  )
+}
+
+export function YuvaChatAiPreview() {
+  const [aiChoice, chooseAi] = React.useState<YuvaChatAiChoice | null>(null)
+  const chat = {
+    aiFirst: { now: true, ask_consent: true, privacy_url: "https://example.com/privacy" },
+    aiChoice,
+    chooseAi,
+    canAskPerson: true,
+    askPerson: async () => undefined,
+  } as unknown as YuvaChatState
+  return (
+    <div className="flex w-full max-w-md flex-col gap-3 rounded-xl border bg-card p-3 text-sm">
+      <YuvaChatAiConsent chat={chat} />
+      <p className="flex items-center gap-1.5">
+        Luna <YuvaChatAiLabel />
+      </p>
+      <YuvaChatAskPerson chat={chat} />
     </div>
   )
 }

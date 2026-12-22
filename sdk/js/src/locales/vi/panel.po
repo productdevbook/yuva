@@ -35,6 +35,10 @@ msgstr "{name} đã tham gia cuộc trò chuyện"
 msgid "A bug, an idea, a thank-you"
 msgstr "Một lỗi, một ý tưởng, một lời cảm ơn"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "Tất cả cuộc trò chuyện"
 msgid "All systems operational"
 msgstr "Mọi hệ thống đang hoạt động"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "Trợ lý AI trả lời trước."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "Bạn muốn bổ sung gì không? (không bắt buộc)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "Hỏi trợ lý AI"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "Chúng tôi phục vụ thế nào?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "Tôi muốn nói chuyện với một người."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "Đã xác định nguyên nhân"
 
@@ -303,6 +319,10 @@ msgstr "Sự cố một phần"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "Cung cấp bởi {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "Chính sách quyền riêng tư"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "Trạng thái"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "Chụp ảnh màn hình"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "Nói chuyện với một người"
 
 #: src/panel/home.ts
 msgid "Talk to us"
