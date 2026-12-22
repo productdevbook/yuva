@@ -15,6 +15,7 @@ import (
 	"time"
 	"uuid"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/riverqueue/river"
 
 	"github.com/productdevbook/yuva/api/internal/api"
@@ -1309,40 +1310,89 @@ func TestAutomationContactTags(t *testing.T) {
 	expectTags(t, tagsOf(tm.owner, gone))
 }
 
-func TestAutomationContactTagsLockTheContactFirst(t *testing.T) {
+// A message being sent holds its conversation and then updates the contact who writes it; merging
+// contacts holds the contact and then moves its conversations.
+func TestAutomationContactTagsNeverHoldWhatTheyWaitFor(t *testing.T) {
 	h := privateHarness(t)
 	tm := newTeam(t, h)
 	vip := tm.newTag("vip")
-	rule := tm.rule(tm.owner, map[string]any{"name": "Tag", "trigger": "conversation_created", "actions": []map[string]any{tagAction("add_contact_tags", vip)}})
-	conv, other := tm.conversation(tm.owner), tm.newContact(map[string]any{"name": "Kept"})
+	tm.rule(tm.owner, map[string]any{
+		"name": "Elsewhere", "trigger": "conversation_created", "actions": []map[string]any{tagAction("add_contact_tags", vip)},
+		"conditions": []map[string]any{{"field": "status", "operator": "in", "values": []string{"closed"}}},
+	})
+	conv := tm.conversation(tm.owner)
 	ctx := t.Context()
-	tx, err := h.st.Pool.Begin(ctx)
-	if err != nil {
+	begin := func(lock string, args ...any) pgx.Tx {
+		t.Helper()
+		tx, err := h.st.Pool.Begin(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = tx.Rollback(context.Background()) })
+		if _, err := tx.Exec(ctx, "SET LOCAL lock_timeout = '1s'"); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := tx.Exec(ctx, lock, args...); err != nil {
+			t.Fatal(err)
+		}
+		return tx
+	}
+	commit := func(tx pgx.Tx, done chan error) {
+		t.Helper()
+		if err := tx.Commit(ctx); err != nil {
+			t.Fatal(err)
+		}
+		if err := <-done; err != nil {
+			t.Fatal(err)
+		}
+	}
+	start := func() chan error {
+		done := make(chan error, 1)
+		job := h.automationJobs(tm.ws)[0]
+		go func() { done <- h.srv.RunAutomations(ctx, job) }()
+		return done
+	}
+
+	tx := begin("SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE", tm.contact)
+	select {
+	case err := <-start():
+		if err != nil {
+			t.Fatal(err)
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("a rule that does not match waits for the contact")
+	}
+	if err := tx.Rollback(ctx); err != nil {
 		t.Fatal(err)
 	}
-	defer func() { _ = tx.Rollback(context.Background()) }()
-	if _, err := tx.Exec(ctx, "SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE", tm.contact); err != nil {
-		t.Fatal(err)
-	}
-	done := make(chan error, 1)
-	job := h.automationJobs(tm.ws)[0]
-	go func() { done <- h.srv.RunAutomations(ctx, job) }()
-	waitBlocked(t, h, "%name: LockContact :one%")
-	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE NOWAIT", conv); err != nil {
-		t.Fatalf("the rule holds the conversation while it waits for the contact: %v", err)
+
+	first := tm.rule(tm.owner, map[string]any{"name": "First", "trigger": "conversation_created", "actions": []map[string]any{tagAction("add_contact_tags", vip)}})
+	other := tm.newContact(map[string]any{"name": "Kept"})
+	tx = begin("SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE", conv)
+	done := start()
+	waitBlocked(t, h, "%name: LockConversation :one%")
+	if _, err := tx.Exec(ctx, "UPDATE contacts SET last_active_at = now() WHERE id = $1", tm.contact); err != nil {
+		t.Fatalf("the rule holds the contact while it waits for the conversation: %v", err)
 	}
 	if _, err := tx.Exec(ctx, "UPDATE conversations SET contact_id = $2 WHERE id = $1", conv, other); err != nil {
 		t.Fatal(err)
 	}
-	if err := tx.Commit(ctx); err != nil {
-		t.Fatal(err)
-	}
-	if err := <-done; err != nil {
-		t.Fatal(err)
-	}
+	commit(tx, done)
 	expectTags(t, tagsOf(tm.owner, tm.contact))
 	expectTags(t, tagsOf(tm.owner, other), vip)
-	if runs := ruleRuns(tm.owner, rule); len(runs) != 1 || runs[0]["outcome"] != "applied" {
-		t.Fatalf("runs %v", runs)
+
+	second := tm.rule(tm.owner, map[string]any{"name": "Second", "trigger": "conversation_created", "actions": []map[string]any{tagAction("remove_contact_tags", vip)}})
+	tx = begin("SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE", other)
+	done = start()
+	waitBlocked(t, h, "%name: LockContact :one%")
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE NOWAIT", conv); err != nil {
+		t.Fatalf("the rule holds the conversation while it waits for the contact: %v", err)
+	}
+	commit(tx, done)
+	expectTags(t, tagsOf(tm.owner, other))
+	for _, r := range []string{first, second} {
+		if runs := ruleRuns(tm.owner, r); len(runs) != 1 || runs[0]["outcome"] != "applied" {
+			t.Fatalf("runs %v", runs)
+		}
 	}
 }

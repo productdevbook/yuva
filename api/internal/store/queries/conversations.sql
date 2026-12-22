@@ -25,6 +25,10 @@ LIMIT 1;
 -- name: LockConversation :one
 SELECT * FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
 
+-- No row when another transaction holds the conversation.
+-- name: LockFreeConversation :one
+SELECT * FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE SKIP LOCKED;
+
 -- name: UpdateConversation :one
 UPDATE conversations SET subject = @subject, status = @status, snooze_until = @snooze_until,
     priority = @priority, assignee_id = @assignee_id, spam = @spam, feedback_progress = @feedback_progress, updated_at = @now,

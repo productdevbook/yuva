@@ -391,8 +391,10 @@ while it is on; a reopened conversation gets no new resolution target.
   snooze, and its wake triggers no rule. The idle sweep runs every 5 minutes over open and pending
   conversations quiet for the rule's minutes (a window of 15 minutes, 2000 per value per sweep).
   Inside one rule: note, reply, the contact's tags, one conversation change, then the webhook. A rule with
-  `add_contact_tags` or `remove_contact_tags` (#345; not in a personal mailbox's filter) locks the conversation's
-  contact before the conversation, and starts over when the conversation has moved to another contact by then. The rate limit is taken
+  `add_contact_tags` or `remove_contact_tags` (#345; not in a personal mailbox's filter) that matches locks the
+  conversation's contact and then the conversation, in the order of a contact merge. A message being sent takes them the
+  other way round, so the rule never waits for the conversation while it holds the contact: when the conversation is
+  taken, or has moved to another contact by then, it lets go, waits for the conversation alone and starts over. The rate limit is taken
   per rule before its transaction, all or nothing, only for rules that will apply; a refused job
   snoozes until the window ends and resumes from that rule. Deleted references are not stripped:
   an action needing one fails the run; deleting an inbox deletes its rules. Conditions include

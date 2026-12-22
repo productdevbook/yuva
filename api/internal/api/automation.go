@@ -29,6 +29,7 @@ const (
 	automationIdleWindow = 15 * time.Minute
 	automationIdleBatch  = 2000
 	ruleReplyEvery       = time.Hour
+	ruleBusyTries        = 10
 	eventAutomation      = "automation.triggered"
 )
 
@@ -37,7 +38,7 @@ var limitAutomationActions = limit{600, time.Minute}
 var (
 	errRuleSkip         = errors.New("automation rule does not apply")
 	errRuleUncharged    = errors.New("automation rule matched before the rate limit counted it")
-	errRuleContactMoved = errors.New("the conversation moved to another contact while an automation rule ran")
+	errRuleBusy         = errors.New("the conversation is locked or moved to another contact while an automation rule ran")
 	errRuleLabelGone    = problem(http.StatusConflict, "label_gone", "a label the rule adds or removes was deleted")
 	errRuleTagGone      = problem(http.StatusConflict, "tag_gone", "a tag the rule adds or removes was deleted")
 	errRuleCannedGone   = problem(http.StatusConflict, "canned_reply_gone", "the rule's canned reply was deleted")
@@ -378,7 +379,14 @@ func (s *Server) runAutomationRules(ctx context.Context, a AutomationRunArgs) er
 			match = true
 			err = s.runRule(ctx, w, a, r.ID, match, job)
 		}
-		if errors.Is(err, errRuleContactMoved) {
+		for tries := 0; errors.Is(err, errRuleBusy); tries++ {
+			if tries == ruleBusyTries {
+				return river.JobSnooze(time.Second)
+			}
+			// Waits for the transaction that has the conversation while holding nothing it may want.
+			if _, err := s.st.LockConversation(ctx, store.LockConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID}); err != nil && !store.IsNotFound(err) {
+				return err
+			}
 			err = s.runRule(ctx, w, a, r.ID, match, job)
 		}
 		if err != nil {
@@ -433,20 +441,14 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 			}
 		}
 		var contact *store.LockContactRow
-		if add, remove := ruleContactTags(planned); len(add)+len(remove) > 0 {
+		if add, remove := ruleContactTags(planned); charged && len(add)+len(remove) > 0 {
 			if contact, err = lockRuleContact(ctx, q, a); err != nil {
 				return err
 			}
 		}
-		c, err := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID})
-		if store.IsNotFound(err) {
-			return errRuleSkip
-		}
+		c, err := lockRuleConversation(ctx, q, a, contact)
 		if err != nil {
 			return err
-		}
-		if contact != nil && c.ContactID != contact.ID {
-			return errRuleContactMoved
 		}
 		if c.TrashedAt != nil || c.InboxID != job.in.ID || (r.InboxID != nil && *r.InboxID != c.InboxID) || (r.InboxID == nil && isPersonal(job.in)) {
 			return errRuleSkip
@@ -494,7 +496,7 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 	if err == nil || errors.Is(err, errRuleSkip) {
 		return nil
 	}
-	if errors.Is(err, errRuleUncharged) || errors.Is(err, errRuleContactMoved) {
+	if errors.Is(err, errRuleUncharged) || errors.Is(err, errRuleBusy) {
 		return err
 	}
 	var ae *apiError
@@ -504,8 +506,7 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 	return s.recordFailedRun(ctx, a, rule, planned, ae)
 }
 
-// lockRuleContact locks the conversation's contact before the conversation, as every transaction
-// that locks both does.
+// lockRuleContact locks the conversation's contact before the conversation, as merging contacts does.
 func lockRuleContact(ctx context.Context, q *store.Queries, a AutomationRunArgs) (*store.LockContactRow, error) {
 	c, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID})
 	if store.IsNotFound(err) {
@@ -516,9 +517,26 @@ func lockRuleContact(ctx context.Context, q *store.Queries, a AutomationRunArgs)
 	}
 	contact, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: a.WorkspaceID, ID: c.ContactID})
 	if store.IsNotFound(err) {
-		return nil, errRuleContactMoved
+		return nil, errRuleBusy
 	}
 	return &contact, err
+}
+
+// lockRuleConversation locks the conversation. With the contact locked it does not wait: a message
+// being sent holds its conversation and then waits for the contact who writes it.
+func lockRuleConversation(ctx context.Context, q *store.Queries, a AutomationRunArgs, contact *store.LockContactRow) (store.Conversation, error) {
+	if contact == nil {
+		c, err := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID})
+		if store.IsNotFound(err) {
+			return c, errRuleSkip
+		}
+		return c, err
+	}
+	c, err := q.LockFreeConversation(ctx, store.LockFreeConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID})
+	if store.IsNotFound(err) || (err == nil && c.ContactID != contact.ID) {
+		return c, errRuleBusy
+	}
+	return c, err
 }
 
 // recordFailedRun takes the conversation's lock first, as the rule's transaction does, so it never
