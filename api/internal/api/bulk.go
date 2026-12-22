@@ -328,6 +328,11 @@ func (s *Server) BulkChangeDiscussions(ctx context.Context, req oas.BulkChangeDi
 		if err != nil {
 			return nil, err
 		}
+		if b.Action == oas.DiscussionBulkChangeActionSpam {
+			if err := lockPostAuthor(ctx, q, p.workspaceID, t.d.OpeningPostID); err != nil {
+				return nil, err
+			}
+		}
 		t, post, err := teamPost(ctx, q, p, t.d.OpeningPostID)
 		if err != nil {
 			return nil, err

@@ -1041,17 +1041,41 @@ func (s *Server) DeleteContact(ctx context.Context, req oas.DeleteContactRequest
 	return oas.DeleteContact204Response{}, nil
 }
 
+// lockContactToDelete locks the contact after everything others lock before they need it: its
+// sender spam lock, its discussions and its conversations.
+func lockContactToDelete(ctx context.Context, q *store.Queries, ws, id uuid.UUID) error {
+	if err := q.LockSpamSender(ctx, store.LockSpamSenderParams{WorkspaceID: ws, ContactID: id}); err != nil {
+		return err
+	}
+	if _, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: id}); err != nil {
+		return err
+	}
+	if _, err := q.LockContactDiscussions(ctx, store.LockContactDiscussionsParams{WorkspaceID: ws, ContactID: id}); err != nil {
+		return err
+	}
+	convs, err := q.ListContactConversationIDsAll(ctx, store.ListContactConversationIDsAllParams{WorkspaceID: ws, ContactID: id})
+	if err != nil {
+		return err
+	}
+	if _, err := q.LockConversationIDs(ctx, store.LockConversationIDsParams{WorkspaceID: ws, Ids: convs}); err != nil {
+		return err
+	}
+	_, err = q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: id})
+	return err
+}
+
 // deleteContact deletes the contact with everything that cascades from it, and keeps their
 // external ids for the contact.deleted webhook.
 func (s *Server) deleteContact(ctx context.Context, p principal, id uuid.UUID) error {
 	var keys []string
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: p.workspaceID, ID: id}); store.IsNotFound(err) {
+		err := lockContactToDelete(ctx, q, p.workspaceID, id)
+		if store.IsNotFound(err) {
 			return errContactGone
-		} else if err != nil {
+		}
+		if err != nil {
 			return err
 		}
-		var err error
 		if keys, err = q.ListContactStorageKeys(ctx, store.ListContactStorageKeysParams{WorkspaceID: p.workspaceID, ContactID: id}); err != nil {
 			return err
 		}

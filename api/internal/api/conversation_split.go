@@ -125,6 +125,9 @@ func splitSelection(ctx context.Context, q *store.Queries, c store.Conversation,
 
 func (s *Server) splitConversation(ctx context.Context, q *store.Queries, events *eventBatch, p principal, id, messageID uuid.UUID, includeLater bool, subject string) (oas.Conversation, error) {
 	var out oas.Conversation
+	if err := shareLockConversationContact(ctx, q, p.workspaceID, id); err != nil {
+		return out, err
+	}
 	src, keepTeam, err := lockSplittable(ctx, q, p, id)
 	if err != nil {
 		return out, err

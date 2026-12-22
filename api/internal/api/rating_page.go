@@ -277,18 +277,8 @@ func (s *Server) ratingTarget(ctx context.Context, q *store.Queries, token strin
 	}
 	get := q.GetConversation
 	if lock {
-		// A merge that ended while the first lock was waited for leaves the conversation with another contact.
-		for range 2 {
-			c, err := get(ctx, store.GetConversationParams{WorkspaceID: ref.workspaceID, ID: ref.conversationID})
-			if store.IsNotFound(err) {
-				return c, store.Inbox{}, false, nil
-			}
-			if err != nil {
-				return c, store.Inbox{}, false, err
-			}
-			if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: ref.workspaceID, ContactID: c.ContactID}); err != nil {
-				return c, store.Inbox{}, false, err
-			}
+		if err := shareLockConversationContact(ctx, q, ref.workspaceID, ref.conversationID); err != nil {
+			return store.Conversation{}, store.Inbox{}, false, err
 		}
 		get = func(ctx context.Context, arg store.GetConversationParams) (store.Conversation, error) {
 			return q.LockConversation(ctx, store.LockConversationParams(arg))

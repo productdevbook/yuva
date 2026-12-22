@@ -484,6 +484,9 @@ func (s *Server) OperatorDeletePerson(ctx context.Context, email string) (store.
 func (s *Server) deletePerson(ctx context.Context, person store.Person, byOperator bool) error {
 	var workspaces []uuid.UUID
 	err := s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
+		if err := lockReaderContacts(ctx, q, person.ID); err != nil {
+			return err
+		}
 		joined, err := q.ListPersonWorkspaceIDs(ctx, person.ID)
 		if err != nil {
 			return err

@@ -496,13 +496,16 @@ not the product alias of #210.
   contact is locked before an external id is added to it. The first server feedback makes the inbox's API channel
   under an advisory lock per inbox and only shares the inbox row, which its external id already shares. Signing in
   and merging contacts hold them `FOR NO KEY UPDATE`, so a foreign key to them still passes.
-- Merging contacts (by a member or at sign-in) against what is written meanwhile: whatever a contact writes into a
-  conversation (a message, mail, a rating) locks the conversation and then updates its author, so it first takes the
-  contact's advisory lock shared, which a merge takes exclusively before any row (`LockSpamSender`). The merge moves the
-  contact's rows, then locks the contact `FOR UPDATE`, which waits for every insert whose foreign key names it and
-  refuses new ones, moves what came meanwhile in a second pass, and deletes the contact. A new table with a foreign key
-  to `contacts` whose rows a merge keeps is added to `moveContactChildren`. Marking a session as seen locks its
-  contact before the session.
+- Merging contacts (by a member or at sign-in) against what is written meanwhile: whatever locks a conversation, a
+  discussion or a board and then needs the contact (a message or mail from them, also one posted with an API key, a
+  rating, new recipients of a composed draft, a split, a reader's posts, votes and follows) first takes the contact's advisory
+  lock shared, which a merge, a deletion of the contact or of the reader's account and a post marked as spam take
+  exclusively before any row (`LockSpamSender`). The merge locks the contact's discussions, then its conversations (the
+  order linking feedback to an idea uses), moves the contact's rows, then locks the contact `FOR UPDATE`, which waits
+  for every insert whose foreign key names it and refuses new ones, moves what came meanwhile in a second pass,
+  conversations included, and deletes the contact. A deletion locks in the same order. A new table with a foreign key
+  to `contacts` whose rows a merge keeps is added to `moveContactChildren`; an inbox's mail opt-out of either contact
+  stays. Marking a session as seen and following a confirmation link lock the contact before the session or the link.
 - The migration plans the numbers of existing conversations in `(created_at, id)` order under a short lock on
   `conversations` that also creates the trigger, then writes them in batches of 1,000.
 - `GET /v1/conversations?number=1234`, a `q` that is exactly `#1234` and `number` of MCP
