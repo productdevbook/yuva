@@ -225,11 +225,12 @@ As built (#358), `help_articles.go`, `help_cards.go`, `help_search.go`:
   internal article itself can be previewed.
 - A refused draft keeps its cards, which cannot be edited: it is discarded and written again.
 
-### Import [Change]
+### Import [Exists]
 
 Zendesk articles with a user segment and Help Scout articles of private collections are created
-`internal` (today they become ordinary drafts that a bulk publish would expose). A rerun keeps the value a
-member chose. `HelpImportCounts.internal`.
+`internal` (before #360 they became ordinary drafts that a bulk publish would expose). A rerun keeps the value a
+member chose, also when the source's restriction changes. `HelpImportCounts.internal` counts the articles the
+run created as internal.
 
 ### Panel and MCP
 

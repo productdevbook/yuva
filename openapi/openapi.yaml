@@ -54268,6 +54268,7 @@ components:
         - links_rewritten
         - truncated
         - failed
+        - internal
       properties:
         collections:
           type: integer
@@ -54309,6 +54310,12 @@ components:
           type: integer
           format: int32
           description: Articles or collections that could not be written (a body the center refuses, or the 200 collections a center holds).
+        internal:
+          type: integer
+          format: int32
+          description: >-
+            Articles this run created with visibility internal, because a Zendesk user segment or a private Help Scout
+            collection restricts who reads them at the source. An article imported before keeps the visibility it has.
     HelpImport:
       type: object
       required: [id, center_id, source, state, phase, counts, skipped_locales, redirects, created_at, updated_at]

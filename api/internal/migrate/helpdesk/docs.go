@@ -42,6 +42,7 @@ type docsCollection struct {
 	Description string `json:"description"`
 	PublicURL   string `json:"publicUrl"`
 	Order       int    `json:"order"`
+	Visibility  string `json:"visibility"`
 }
 
 func NewHelpScoutDocs(cfg Config, key string, site string, budget *Budget) *HelpScoutDocs {
@@ -181,7 +182,7 @@ func (h *HelpScoutDocs) HelpArticles(ctx context.Context, _ string, c ArticleCur
 		}
 		out.Articles = append(out.Articles, HelpArticle{
 			ID: a.ID, LinkKey: strconv.Itoa(a.Number), CollectionID: parent, Title: a.Name, HTML: a.Text, Keywords: a.Keywords, URL: a.PublicURL,
-			Position: (n-1)*docsPageSize + i, Draft: a.Status != "published", UpdatedAt: a.UpdatedAt.UTC(),
+			Position: (n-1)*docsPageSize + i, Draft: a.Status != "published", Restricted: col.Visibility == "private", UpdatedAt: a.UpdatedAt.UTC(),
 		})
 	}
 	out.Next = ArticleCursor{Collection: c.Collection, Page: n + 1}
