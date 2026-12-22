@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} kopyalandı"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} kapalı günleri dışında açık sayılır; o günlerde sohbet penceresi uzakta olduğunuzu söyler ve otomatik atama bekler."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} yalnızca aşağıdaki saatlerde ({zone}) açık sayılır; bu saatlerin dışında sohbet penceresi uzakta olduğunuzu söyler ve otomatik atama bekler."
 
@@ -2899,6 +2903,7 @@ msgstr "Takip ettiğim bir konuşmada hareket"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Ekle"
@@ -3061,6 +3066,10 @@ msgstr "Kanal ekle"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Sitenize sohbet ekleyin"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Kapalı gün ekle"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "En fazla 10 adres; şu an {count} adresiniz var."
 msgid "At most 100 characters."
 msgstr "En fazla 100 karakter."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "En fazla 100 kapalı gün veya aralık. Resmî tatiller sizin yerinize eklenmez."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "En fazla 20 kategori; kaldırılan bir kategorideki geri bildirimler, kaydettiğinizde Diğer'e taşınır."
@@ -4684,9 +4697,17 @@ msgstr "En fazla 20 koşul."
 msgid "At most 200 characters."
 msgstr "En fazla 200 karakter."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Her yıl tekrarlanıyorsa en fazla 31 gün."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "En fazla 320 karakter; başka bir kanalın e-posta aldığı bir adres seçilemez."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Tek seferde en fazla 366 gün."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "Bot görseli"
 msgid "Both"
 msgstr "İkisi de"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "İki gün de tam sayılır; saat dilimi {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "Pencereyi kapat"
 msgid "Closed"
 msgstr "Kapalı"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "Resmî tatiller gibi, çalışma saatleri ne olursa olsun tüm gün kapalı günler; yanıt süresi hedefleri bekler."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Yanıttan önce kapatıldı"
@@ -6033,6 +6059,10 @@ msgstr "Kapatılan konuşmalar <0>{0} gün</0> saklanır."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Kapatılan konuşmalar biri silene kadar saklanır."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Kapalı günler"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Vekiller"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "{0} silinsin mi?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "{name} çalışma alanındaki kişisel posta kutularınız silinsin mi?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Önceki yazışma"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "Düzenle: {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Düzenle: {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "Tüm adımlar geçti."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Tüm türler"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "Her yıl"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "Tetiklenen uyarılar monitörü düşürür, çözülenler düzeltir."
 msgid "First {shown} shown"
 msgstr "İlk {shown} gösteriliyor"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "İlk gün"
@@ -11303,6 +11343,7 @@ msgstr "Son kontrol: {checked}; yeni bir kaydın görünmesi biraz zaman alabili
 msgid "Last checked {last}."
 msgstr "Son kontrol: {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Son gün"
@@ -12874,6 +12915,7 @@ msgstr "Bilet e-postam gelmedi; ne zaman gelecek?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Kontrol yok"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "Bu aralıkta henüz kontrol yok."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "Kapalı gün yok"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Bunu yalnızca ekibiniz görür; siz yayınlayana kadar hiçbir bileşeni değiştirmez."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Yalnızca ekibiniz görür."
 
@@ -16354,6 +16401,7 @@ msgstr "İçe aktarılacak dosyayı seçin."
 msgid "Pick the file, or drop it here"
 msgstr "Dosyayı seçin ya da buraya bırakın"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "İlk ve son günü seçin."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Ara"
 
@@ -22298,6 +22347,7 @@ msgstr "Son denetimin deneme e-postası 10 dakika içinde geri gelmedi. Yeniden 
 msgid "The last day has already passed."
 msgstr "Son gün geçmiş."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Son gün, ilk günden önce."
@@ -23427,6 +23477,7 @@ msgstr "Bu işlem geri alınamaz; onaylamak için “{name}” yazmanız gerekir
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Bu işlem geri alınamaz."
 

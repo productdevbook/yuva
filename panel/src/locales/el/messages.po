@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "Αντιγράφηκε: {name}"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "Το {name} θεωρείται ανοιχτό εκτός από τις κλειστές ημέρες· τότε το παράθυρο συνομιλίας δείχνει ότι είστε μακριά και η αυτόματη ανάθεση περιμένει."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "Το {name} θεωρείται ανοιχτό μόνο στις ώρες παρακάτω ({zone})· εκτός αυτών το παράθυρο συνομιλίας δείχνει ότι είστε μακριά και η αυτόματη ανάθεση περιμένει."
 
@@ -2899,6 +2903,7 @@ msgstr "Δραστηριότητα σε συνομιλία που παρακολ
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Προσθήκη"
@@ -3061,6 +3066,10 @@ msgstr "Προσθήκη καναλιού"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Προσθέστε συνομιλία στον ιστότοπό σας"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Προσθήκη κλειστών ημερών"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "Έως 10 διευθύνσεις· τώρα έχετε {count}."
 msgid "At most 100 characters."
 msgstr "Έως 100 χαρακτήρες."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "Έως 100 κλειστές ημέρες ή διαστήματα. Οι αργίες δεν συμπληρώνονται αυτόματα."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Έως 20 κατηγορίες· τα σχόλια σε μια κατηγορία που αφαιρέθηκε μεταφέρονται στο Άλλο όταν αποθηκεύσετε."
@@ -4684,9 +4697,17 @@ msgstr "Έως 20 συνθήκες."
 msgid "At most 200 characters."
 msgstr "Έως 200 χαρακτήρες."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Έως 31 ημέρες όταν επαναλαμβάνονται κάθε χρόνο."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Έως 320 χαρακτήρες· δεν μπορεί να επιλεγεί διεύθυνση που λαμβάνει άλλο κανάλι."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Έως 366 ημέρες τη φορά."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "Εικόνα bot"
 msgid "Both"
 msgstr "Και τα δύο"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Και οι δύο ημέρες μετρούν ολόκληρες, στη ζώνη ώρας {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "Κλείσιμο παραθύρου"
 msgid "Closed"
 msgstr "Κλειστές"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "Κλειστά όλη την ημέρα ανεξάρτητα από τις ώρες γραφείου, για παράδειγμα στις αργίες· οι στόχοι χρόνου απάντησης περιμένουν."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Έκλεισε πριν από απάντηση"
@@ -6033,6 +6059,10 @@ msgstr "Οι κλειστές συνομιλίες διατηρούνται γι
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Οι κλειστές συνομιλίες διατηρούνται μέχρι να τις διαγράψει κάποιος."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Κλειστές ημέρες"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Εντεταλμένοι"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "Διαγραφή του {0};"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "Διαγραφή των προσωπικών σας γραμματοκι
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Προηγούμενο νήμα"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "Επεξεργασία του {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Επεξεργασία του {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "Κάθε βήμα πέρασε."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Κάθε τύπος"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "Κάθε χρόνο"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "Οι ενεργοποιημένες ειδοποιήσεις ρίχνο�
 msgid "First {shown} shown"
 msgstr "Εμφανίζονται τα πρώτα {shown}"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Πρώτη ημέρα"
@@ -11303,6 +11343,7 @@ msgstr "Τελευταίος έλεγχος {checked}· μια νέα εγγρα
 msgid "Last checked {last}."
 msgstr "Τελευταίος έλεγχος {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Τελευταία ημέρα"
@@ -12874,6 +12915,7 @@ msgstr "Το e-mail με το εισιτήριό μου δεν έφτασε· π
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Καμία επαλήθευση"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "Κανένας έλεγχος σε αυτό το εύρος ακόμη."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "Καμία κλειστή ημέρα"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Το βλέπει μόνο η ομάδα σας και δεν αλλάζει κανένα στοιχείο μέχρι να το δημοσιεύσετε."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Το βλέπει μόνο η ομάδα σας."
 
@@ -16354,6 +16401,7 @@ msgstr "Επιλέξτε το αρχείο προς εισαγωγή."
 msgid "Pick the file, or drop it here"
 msgstr "Επιλέξτε το αρχείο ή αφήστε το εδώ"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Επιλέξτε την πρώτη και την τελευταία ημέρα."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Αναζήτηση"
 
@@ -22298,6 +22347,7 @@ msgstr "Το δοκιμαστικό e-mail του τελευταίου ελέγ�
 msgid "The last day has already passed."
 msgstr "Η τελευταία ημέρα έχει ήδη περάσει."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Η τελευταία ημέρα είναι πριν από την πρώτη."
@@ -23427,6 +23477,7 @@ msgstr "Αυτό δεν μπορεί να αναιρεθεί· για επιβε
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Αυτό δεν μπορεί να αναιρεθεί."
 

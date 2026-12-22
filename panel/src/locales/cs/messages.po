@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} zkopírováno"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} se počítá jako otevřeno kromě zavřených dnů; tehdy chatovací okno uvádí, že jste pryč, a automatické přiřazování čeká."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} se počítá jako otevřeno jen v níže uvedených hodinách ({zone}); mimo ně chatovací okno uvádí, že jste pryč, a automatické přiřazování čeká."
 
@@ -2899,6 +2903,7 @@ msgstr "Aktivita v konverzaci, kterou sleduji"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Přidat"
@@ -3061,6 +3066,10 @@ msgstr "Přidat kanál"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Přidejte chat na svůj web"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Přidat zavřené dny"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "Nejvýše 10 adres; nyní jich máte {count}."
 msgid "At most 100 characters."
 msgstr "Nejvýše 100 znaků."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "Nejvýše 100 zavřených dnů nebo období. Státní svátky se nedoplňují automaticky."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Nejvýše 20 kategorií; zpětná vazba v odebrané kategorii se po uložení přesune do Jiné."
@@ -4684,9 +4697,17 @@ msgstr "Nejvýše 20 podmínek."
 msgid "At most 200 characters."
 msgstr "Nejvýše 200 znaků."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Nejvýše 31 dnů, pokud se opakují každý rok."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Nejvýše 320 znaků; adresu, kterou přijímá jiný kanál, nelze vybrat."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Nejvýše 366 dnů najednou."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "Obrázek bota"
 msgid "Both"
 msgstr "Obojí"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Oba dny se počítají celé, v časovém pásmu {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "Zavřít okno"
 msgid "Closed"
 msgstr "Uzavřeno"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "Zavřeno celý den bez ohledu na úřední hodiny, například o státních svátcích; cíle doby odpovědi čekají."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Uzavřeno před odpovědí"
@@ -6033,6 +6059,10 @@ msgstr "Uzavřené konverzace se uchovávají <0>{0} dní</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Uzavřené konverzace se uchovávají, dokud je někdo nesmaže."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Zavřené dny"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Zástupci"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "Smazat {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "Smazat vaše osobní schránky v {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Starší vlákno"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "Upravit {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Upravit {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "Každý krok prošel."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Každý typ"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "Každý rok"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "Spuštěné výstrahy monitor vyřadí, vyřešené ho obnoví."
 msgid "First {shown} shown"
 msgstr "Zobrazeno prvních {shown}"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "První den"
@@ -11303,6 +11343,7 @@ msgstr "Naposledy zkontrolováno {checked}; zobrazení nového záznamu může c
 msgid "Last checked {last}."
 msgstr "Naposledy zkontrolováno {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Poslední den"
@@ -12874,6 +12915,7 @@ msgstr "Můj e-mail s lístkem nedorazil; kdy dorazí?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Žádné kontroly"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "V tomto rozsahu zatím nejsou žádné kontroly."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "Žádné zavřené dny"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Vidí ho jen váš tým a žádnou komponentu nemění, dokud ho nezveřejníte."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Vidí to jen váš tým."
 
@@ -16354,6 +16401,7 @@ msgstr "Vyberte soubor k importu."
 msgid "Pick the file, or drop it here"
 msgstr "Vyberte soubor, nebo ho sem přetáhněte"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Vyberte první a poslední den."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Hledat"
 
@@ -22298,6 +22347,7 @@ msgstr "Testovací zpráva poslední kontroly se nevrátila do 10 minut. Zkontro
 msgid "The last day has already passed."
 msgstr "Poslední den už uplynul."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Poslední den je před prvním."
@@ -23427,6 +23477,7 @@ msgstr "Tuto akci nelze vrátit zpět; potvrdíte zadáním „{name}“."
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Tuto akci nelze vrátit zpět."
 

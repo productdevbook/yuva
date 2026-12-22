@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} הועתק"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} נחשב כפתוח חוץ מאשר בימי הסגירה; אז חלון הצ׳אט אומר שאינך זמין וההקצאה האוטומטית ממתינה."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} נחשב כפתוח רק בשעות שלהלן ({zone}); מחוץ להן חלון הצ׳אט אומר שאינך זמין וההקצאה האוטומטית ממתינה."
 
@@ -2899,6 +2903,7 @@ msgstr "פעילות בשיחה שאני עוקב אחריה"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "הוספה"
@@ -3061,6 +3066,10 @@ msgstr "הוספת ערוץ"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "הוספת צ׳אט לאתר שלך"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "הוספת ימי סגירה"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "עד 10 כתובות; כרגע יש לכם {count}."
 msgid "At most 100 characters."
 msgstr "עד 100 תווים."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "עד 100 ימי סגירה או טווחים. חגים אינם מתווספים אוטומטית."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "עד 20 קטגוריות; משוב בקטגוריה שהוסרה עובר ל״אחר״ בעת השמירה."
@@ -4684,9 +4697,17 @@ msgstr "עד 20 תנאים."
 msgid "At most 200 characters."
 msgstr "עד 200 תווים."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "עד 31 ימים כשהם חוזרים בכל שנה."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "עד 320 תווים; אי אפשר לבחור כתובת שערוץ אחר מקבל."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "עד 366 ימים בכל פעם."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "תמונת הבוט"
 msgid "Both"
 msgstr "שניהם"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "שני הימים נספרים במלואם, באזור הזמן {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "סגירת החלון"
 msgid "Closed"
 msgstr "סגורות"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "סגור כל היום בלי קשר לשעות העבודה, למשל בחגים; יעדי זמן המענה ממתינים."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "נסגרה לפני תגובה"
@@ -6033,6 +6059,10 @@ msgstr "שיחות סגורות נשמרות <0>{0} ימים</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "שיחות סגורות נשמרות עד שמישהו מוחק אותן."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "ימי סגירה"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "נציגים"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "למחוק את {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "למחוק את תיבות הדואר האישיות שלכם ב-{name}?
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "שרשור קודם"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "עריכת {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "עריכת {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "כל השלבים עברו."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "כל סוג"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "בכל שנה"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "התראות שהופעלו מפילות את המוניטור, ואלה
 msgid "First {shown} shown"
 msgstr "מוצגים {shown} הראשונים"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "היום הראשון"
@@ -11303,6 +11343,7 @@ msgstr "נבדק לאחרונה {checked}; ייתכן שייקח זמן עד ש�
 msgid "Last checked {last}."
 msgstr "נבדק לאחרונה {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "היום האחרון"
@@ -12874,6 +12915,7 @@ msgstr "הדוא״ל עם הכרטיס שלי לא הגיע; מתי הוא יג�
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "אין בדיקות"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "עדיין אין בדיקות בטווח הזה."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "אין ימי סגירה"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "רק הצוות שלכם רואה אותו, והוא לא משנה אף רכיב עד שתפרסמו אותו."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "רק הצוות שלך רואה את זה."
 
@@ -16354,6 +16401,7 @@ msgstr "בחר את הקובץ לייבוא."
 msgid "Pick the file, or drop it here"
 msgstr "בחר את הקובץ, או שחרר אותו כאן"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "יש לבחור את היום הראשון ואת היום האחרון."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "חיפוש"
 
@@ -22298,6 +22347,7 @@ msgstr "אימייל הבדיקה של הבדיקה האחרונה לא חזר �
 msgid "The last day has already passed."
 msgstr "היום האחרון כבר עבר."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "היום האחרון קודם ליום הראשון."
@@ -23427,6 +23477,7 @@ msgstr "לא ניתן לבטל פעולה זו; הקלידו “{name}” לאי
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "לא ניתן לבטל פעולה זו."
 

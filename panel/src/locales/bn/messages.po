@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} কপি হয়েছে"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} বন্ধের দিন ছাড়া খোলা ধরা হয়; তখন চ্যাট উইন্ডো বলে যে আপনি অনুপস্থিত এবং স্বয়ংক্রিয় অ্যাসাইনমেন্ট অপেক্ষা করে।"
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} শুধু নিচের সময়ে ({zone}) খোলা ধরা হয়; এর বাইরে চ্যাট উইন্ডো বলে যে আপনি অনুপস্থিত এবং স্বয়ংক্রিয় অ্যাসাইনমেন্ট অপেক্ষা করে।"
 
@@ -2899,6 +2903,7 @@ msgstr "আমার অনুসরণ করা কথোপকথনে ক�
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "যোগ করুন"
@@ -3061,6 +3066,10 @@ msgstr "চ্যানেল যোগ করুন"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "আপনার ওয়েবসাইটে চ্যাট যোগ করুন"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "বন্ধের দিন যোগ করুন"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "সর্বোচ্চ 10টি ঠিকানা; এখন আপ�
 msgid "At most 100 characters."
 msgstr "সর্বোচ্চ 100 অক্ষর।"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "সর্বোচ্চ ১০০টি বন্ধের দিন বা সময়কাল। সরকারি ছুটি নিজে থেকে যোগ হয় না।"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "সর্বোচ্চ 20টি বিভাগ; সরানো বিভাগের ফিডব্যাক সংরক্ষণ করলে “অন্যান্য”-তে চলে যায়।"
@@ -4684,9 +4697,17 @@ msgstr "সর্বোচ্চ 20টি শর্ত।"
 msgid "At most 200 characters."
 msgstr "সর্বোচ্চ 200 অক্ষর।"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "প্রতি বছর পুনরাবৃত্তি হলে সর্বোচ্চ ৩১ দিন।"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "সর্বোচ্চ 320 অক্ষর; অন্য চ্যানেল যে ঠিকানা পায় তা বাছা যায় না।"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "একবারে সর্বোচ্চ ৩৬৬ দিন।"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "বটের ছবি"
 msgid "Both"
 msgstr "দুটোই"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "দুটি দিনই পুরো ধরা হয়, {zoneName} টাইম জোনে।"
@@ -6012,6 +6034,10 @@ msgstr "উইন্ডো বন্ধ করুন"
 msgid "Closed"
 msgstr "বন্ধ"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "অফিস সময় যা-ই হোক, সারা দিন বন্ধ, যেমন সরকারি ছুটি; উত্তরের সময়ের লক্ষ্যগুলো অপেক্ষা করে।"
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "উত্তরের আগে বন্ধ হয়েছে"
@@ -6033,6 +6059,10 @@ msgstr "বন্ধ কথোপকথন <0>{0} দিন</0> রাখা হ
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "কেউ না মুছলে বন্ধ কথোপকথন রাখা হয়।"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "বন্ধের দিন"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "প্রতিনিধি"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "{0} মুছবেন?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "{name}-এ আপনার ব্যক্তিগত মেইলব�
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "আগের থ্রেড"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "{0} সম্পাদনা করুন"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} সম্পাদনা করুন"
 
@@ -8575,6 +8610,10 @@ msgstr "প্রতিটি ধাপ পাস করেছে।"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "প্রতিটি ধরন"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "প্রতি বছর"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "সক্রিয় সতর্কতা মনিটরকে ব্
 msgid "First {shown} shown"
 msgstr "প্রথম {shown} টি দেখানো হচ্ছে"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "প্রথম দিন"
@@ -11303,6 +11343,7 @@ msgstr "শেষ যাচাই {checked}; নতুন রেকর্ড দ
 msgid "Last checked {last}."
 msgstr "সর্বশেষ পরীক্ষা {last}।"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "শেষ দিন"
@@ -12874,6 +12915,7 @@ msgstr "আমার টিকিট ইমেইল আসেনি; কখন 
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "কোনো পরীক্ষা নেই"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "এই সময়সীমায় এখনও কোনো পরীক্ষা নেই।"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "কোনো বন্ধের দিন নেই"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "শুধু আপনার টিম এটি দেখে, এবং প্রকাশ না করা পর্যন্ত এটি কোনো কম্পোনেন্ট বদলায় না।"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "শুধু আপনার টিম এটি দেখে।"
 
@@ -16354,6 +16401,7 @@ msgstr "ইমপোর্ট করার ফাইল বেছে নিন�
 msgid "Pick the file, or drop it here"
 msgstr "ফাইল বেছে নিন, বা এখানে ছাড়ুন"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "প্রথম ও শেষ দিন বেছে নিন।"
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "অনুসন্ধান"
 
@@ -22298,6 +22347,7 @@ msgstr "শেষ পরীক্ষার টেস্ট মেইল 10 ম�
 msgid "The last day has already passed."
 msgstr "শেষ দিন ইতিমধ্যে পেরিয়ে গেছে।"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "শেষ দিনটি প্রথম দিনের আগে।"
@@ -23427,6 +23477,7 @@ msgstr "এটি পূর্বাবস্থায় ফেরানো য
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "এটি পূর্বাবস্থায় ফেরানো যায় না।"
 

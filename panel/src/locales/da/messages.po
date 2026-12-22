@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} kopieret"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} tæller som åben undtagen på lukkedage; der siger chatvinduet, at du er væk, og automatisk tildeling venter."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} tæller kun som åben i tidsrummet nedenfor ({zone}); uden for det siger chatvinduet, at du er væk, og automatisk tildeling venter."
 
@@ -2899,6 +2903,7 @@ msgstr "Aktivitet i en samtale, jeg følger"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Tilføj"
@@ -3061,6 +3066,10 @@ msgstr "Tilføj kanal"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Tilføj chat til dit websted"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Tilføj lukkedage"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "Højst 10 adresser; du har nu {count}."
 msgid "At most 100 characters."
 msgstr "Højst 100 tegn."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "Højst 100 lukkedage eller perioder. Helligdage udfyldes ikke automatisk."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Højst 20 kategorier; feedback i en fjernet kategori flyttes til Andet, når du gemmer."
@@ -4684,9 +4697,17 @@ msgstr "Højst 20 betingelser."
 msgid "At most 200 characters."
 msgstr "Højst 200 tegn."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Højst 31 dage, når de gentages hvert år."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Højst 320 tegn; en adresse, som en anden kanal modtager, kan ikke vælges."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Højst 366 dage ad gangen."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "Botbillede"
 msgid "Both"
 msgstr "Begge"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Begge dage tæller helt med, i tidszonen {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "Luk vinduet"
 msgid "Closed"
 msgstr "Lukket"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "Lukket hele dagen uanset kontortiderne, for eksempel på helligdage; målene for svartid venter."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Lukket før et svar"
@@ -6033,6 +6059,10 @@ msgstr "Lukkede samtaler gemmes i <0>{0} dage</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Lukkede samtaler gemmes, indtil nogen sletter dem."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Lukkedage"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Stedfortrædere"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "Slet {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "Slet dine personlige postkasser i {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Tidligere tråd"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "Rediger {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Rediger {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "Alle trin bestået."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Alle typer"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "Hvert år"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "Udløste alarmer fælder monitoren, løste genopretter den."
 msgid "First {shown} shown"
 msgstr "De første {shown} vises"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Første dag"
@@ -11303,6 +11343,7 @@ msgstr "Sidst tjekket {checked}; en ny post kan tage et stykke tid om at dukke o
 msgid "Last checked {last}."
 msgstr "Sidst tjekket {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Sidste dag"
@@ -12874,6 +12915,7 @@ msgstr "Min billetmail er ikke kommet frem; hvornår kommer den?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Ingen tjek"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "Ingen kontroller i dette interval endnu."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "Ingen lukkedage"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Kun dit team ser den, og den ændrer ingen komponent, før du udgiver den."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Kun dit team ser den."
 
@@ -16354,6 +16401,7 @@ msgstr "Vælg filen, der skal importeres."
 msgid "Pick the file, or drop it here"
 msgstr "Vælg filen, eller slip den her"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Vælg den første og den sidste dag."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Søg"
 
@@ -22298,6 +22347,7 @@ msgstr "Testmailen fra det seneste tjek kom ikke tilbage inden for 10 minutter. 
 msgid "The last day has already passed."
 msgstr "Den sidste dag er allerede passeret."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Den sidste dag ligger før den første."
@@ -23427,6 +23477,7 @@ msgstr "Det kan ikke fortrydes; du skriver “{name}” for at bekræfte."
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Det kan ikke fortrydes."
 

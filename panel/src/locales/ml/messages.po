@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} പകർത്തി"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} അടച്ച ദിവസങ്ങളിലൊഴികെ തുറന്നതായി കണക്കാക്കുന്നു; അപ്പോൾ ചാറ്റ് വിൻഡോ നിങ്ങൾ ലഭ്യമല്ലെന്ന് പറയുകയും ഓട്ടോമാറ്റിക് ഏൽപ്പിക്കൽ കാത്തിരിക്കുകയും ചെയ്യും."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} താഴെയുള്ള സമയങ്ങളിൽ മാത്രം ({zone}) തുറന്നതായി കണക്കാക്കുന്നു; അതിന് പുറത്ത് ചാറ്റ് വിൻഡോ നിങ്ങൾ ലഭ്യമല്ലെന്ന് പറയുകയും ഓട്ടോമാറ്റിക് ഏൽപ്പിക്കൽ കാത്തിരിക്കുകയും ചെയ്യും."
 
@@ -2899,6 +2903,7 @@ msgstr "ഞാൻ പിന്തുടരുന്ന സംഭാഷണത്�
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "ചേർക്കുക"
@@ -3061,6 +3066,10 @@ msgstr "ചാനൽ ചേർക്കുക"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "നിങ്ങളുടെ വെബ്സൈറ്റിൽ ചാറ്റ് ചേർക്കുക"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "അടച്ച ദിവസങ്ങൾ ചേർക്കുക"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "പരമാവധി 10 വിലാസങ്ങൾ; നിങ്ങൾ
 msgid "At most 100 characters."
 msgstr "പരമാവധി 100 അക്ഷരങ്ങൾ."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "പരമാവധി 100 അടച്ച ദിവസങ്ങളോ കാലയളവുകളോ. പൊതു അവധികൾ തനിയെ ചേർക്കപ്പെടില്ല."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "പരമാവധി 20 വിഭാഗങ്ങൾ; നീക്കം ചെയ്ത വിഭാഗത്തിലെ ഫീഡ്ബാക്ക് സേവ് ചെയ്യുമ്പോൾ മറ്റുള്ളവ എന്നതിലേക്ക് മാറും."
@@ -4684,9 +4697,17 @@ msgstr "പരമാവധി 20 നിബന്ധനകൾ."
 msgid "At most 200 characters."
 msgstr "പരമാവധി 200 അക്ഷരങ്ങൾ."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "എല്ലാ വർഷവും ആവർത്തിക്കുമ്പോൾ പരമാവധി 31 ദിവസം."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "പരമാവധി 320 അക്ഷരങ്ങൾ; മറ്റൊരു ചാനൽ സ്വീകരിക്കുന്ന വിലാസം തിരഞ്ഞെടുക്കാനാകില്ല."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "ഒരു തവണ പരമാവധി 366 ദിവസം."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "ബോട്ടിന്റെ ചിത്രം"
 msgid "Both"
 msgstr "രണ്ടും"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "രണ്ട് ദിവസവും മുഴുവനായി കണക്കാക്കും, {zoneName} സമയമേഖലയിൽ."
@@ -6012,6 +6034,10 @@ msgstr "വിൻഡോ അടയ്ക്കുക"
 msgid "Closed"
 msgstr "അടച്ചു"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "ഓഫീസ് സമയം എന്തായാലും ദിവസം മുഴുവൻ അടച്ചിരിക്കും, ഉദാഹരണത്തിന് പൊതു അവധികൾ; മറുപടി സമയ ലക്ഷ്യങ്ങൾ കാത്തിരിക്കും."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "മറുപടിക്ക് മുമ്പ് അടച്ചു"
@@ -6033,6 +6059,10 @@ msgstr "അടച്ച സംഭാഷണങ്ങൾ <0>{0} ദിവസം</0
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "അടച്ച സംഭാഷണങ്ങൾ ആരെങ്കിലും ഇല്ലാതാക്കുന്നതുവരെ സൂക്ഷിക്കുന്നു."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "അടച്ച ദിവസങ്ങൾ"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "പ്രതിനിധികൾ"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "{0} ഇല്ലാതാക്കണോ?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "{name}-ലെ നിങ്ങളുടെ സ്വകാര്യ മ�
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "മുമ്പത്തെ ത്രെഡ്"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "{0} എഡിറ്റ് ചെയ്യുക"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} എഡിറ്റ് ചെയ്യുക"
 
@@ -8575,6 +8610,10 @@ msgstr "എല്ലാ ഘട്ടവും വിജയിച്ചു."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "എല്ലാ തരവും"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "എല്ലാ വർഷവും"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "സജീവമായ അലേർട്ടുകൾ മോണിറ്�
 msgid "First {shown} shown"
 msgstr "ആദ്യത്തെ {shown} കാണിക്കുന്നു"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "ആദ്യ ദിവസം"
@@ -11303,6 +11343,7 @@ msgstr "അവസാനം പരിശോധിച്ചത് {checked}; പ�
 msgid "Last checked {last}."
 msgstr "അവസാന പരിശോധന {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "അവസാന ദിവസം"
@@ -12874,6 +12915,7 @@ msgstr "എന്റെ ടിക്കറ്റ് ഇ-മെയിൽ എത�
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "പരിശോധനകളില്ല"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "ഈ ശ്രേണിയിൽ ഇതുവരെ പരിശോധനകളില്ല."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "അടച്ച ദിവസങ്ങളില്ല"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "നിങ്ങളുടെ ടീം മാത്രം കാണുന്നു, പ്രസിദ്ധീകരിക്കുന്നതുവരെ ഒരു ഘടകത്തെയും മാറ്റില്ല."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "നിങ്ങളുടെ ടീമിന് മാത്രം കാണാം."
 
@@ -16354,6 +16401,7 @@ msgstr "ഇറക്കുമതി ചെയ്യേണ്ട ഫയൽ തി
 msgid "Pick the file, or drop it here"
 msgstr "ഫയൽ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ഇവിടെ ഇടുക"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "ആദ്യ ദിവസവും അവസാന ദിവസവും തിരഞ്ഞെടുക്കുക."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "തിരയുക"
 
@@ -22298,6 +22347,7 @@ msgstr "അവസാന പരിശോധനയുടെ ടെസ്റ്റ�
 msgid "The last day has already passed."
 msgstr "അവസാന ദിവസം കഴിഞ്ഞുപോയി."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "അവസാന ദിവസം ആദ്യ ദിവസത്തിന് മുമ്പാണ്."
@@ -23427,6 +23477,7 @@ msgstr "ഇത് പഴയപടിയാക്കാനാകില്ല; സ
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "ഇത് പഴയപടിയാക്കാനാകില്ല."
 

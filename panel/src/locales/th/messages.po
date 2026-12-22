@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "คัดลอก {name} แล้ว"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} นับว่าเปิดอยู่ยกเว้นในวันหยุดทำการ ในวันนั้นหน้าต่างแชทจะแจ้งว่าคุณไม่อยู่ และการมอบหมายอัตโนมัติจะรอไว้"
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} นับว่าเปิดเฉพาะในช่วงเวลาด้านล่าง ({zone}) นอกช่วงนั้นหน้าต่างแชทจะแจ้งว่าคุณไม่อยู่ และการมอบหมายอัตโนมัติจะรอไว้"
 
@@ -2899,6 +2903,7 @@ msgstr "ความเคลื่อนไหวในการสนทนา
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "เพิ่ม"
@@ -3061,6 +3066,10 @@ msgstr "เพิ่มช่องทาง"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "เพิ่มแชตในเว็บไซต์ของคุณ"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "เพิ่มวันหยุดทำการ"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "สูงสุด 10 ที่อยู่ ตอนนี้คุณ�
 msgid "At most 100 characters."
 msgstr "สูงสุด 100 ตัวอักษร"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "วันหยุดทำการหรือช่วงวันไม่เกิน 100 รายการ ระบบไม่เพิ่มวันหยุดนักขัตฤกษ์ให้"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "สูงสุด 20 หมวดหมู่ ความคิดเห็นในหมวดที่ถูกลบจะย้ายไปที่ อื่น ๆ เมื่อบันทึก"
@@ -4684,9 +4697,17 @@ msgstr "สูงสุด 20 เงื่อนไข"
 msgid "At most 200 characters."
 msgstr "สูงสุด 200 ตัวอักษร"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "ไม่เกิน 31 วันเมื่อซ้ำทุกปี"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "สูงสุด 320 ตัวอักษร เลือกที่อยู่ที่ช่องทางอื่นรับอยู่ไม่ได้"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "ไม่เกิน 366 วันต่อครั้ง"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "รูปบอต"
 msgid "Both"
 msgstr "ทั้งสองอย่าง"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "นับเต็มวันทั้งสองวัน ตามเขตเวลา {zoneName}"
@@ -6012,6 +6034,10 @@ msgstr "ปิดหน้าต่าง"
 msgid "Closed"
 msgstr "ปิดแล้ว"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "ปิดทั้งวันไม่ว่าเวลาทำการจะเป็นอย่างไร เช่น วันหยุดนักขัตฤกษ์ เป้าหมายเวลาตอบกลับจะรอไว้"
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "ปิดก่อนมีการตอบกลับ"
@@ -6033,6 +6059,10 @@ msgstr "เก็บการสนทนาที่ปิดไว้ <0>{0} �
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "เก็บการสนทนาที่ปิดไว้จนกว่าจะมีคนลบ"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "วันหยุดทำการ"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "ผู้รับมอบสิทธิ์"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "ลบ {0} ไหม"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "ลบกล่องจดหมายส่วนตัวของค
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "เธรดก่อนหน้า"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "แก้ไข {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "แก้ไข {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "ผ่านทุกขั้นตอน"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "ทุกประเภท"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "ทุกปี"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "การแจ้งเตือนที่ถูกกระตุ้
 msgid "First {shown} shown"
 msgstr "แสดง {shown} รายการแรก"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "วันแรก"
@@ -11303,6 +11343,7 @@ msgstr "ตรวจสอบล่าสุด {checked} ระเบียน�
 msgid "Last checked {last}."
 msgstr "ตรวจสอบล่าสุด {last}"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "วันสุดท้าย"
@@ -12874,6 +12915,7 @@ msgstr "อีเมลตั๋วของฉันยังไม่มา �
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "ไม่มีการตรวจสอบ"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "ยังไม่มีการตรวจสอบในช่วงนี้"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "ไม่มีวันหยุดทำการ"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "เห็นเฉพาะทีมของคุณ และจะไม่เปลี่ยนส่วนประกอบใดจนกว่าคุณจะเผยแพร่"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "เฉพาะทีมของคุณที่เห็น"
 
@@ -16354,6 +16401,7 @@ msgstr "เลือกไฟล์ที่จะนำเข้า"
 msgid "Pick the file, or drop it here"
 msgstr "เลือกไฟล์ หรือวางที่นี่"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "เลือกวันแรกและวันสุดท้าย"
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "ค้นหา"
 
@@ -22298,6 +22347,7 @@ msgstr "อีเมลทดสอบของการตรวจสอบล
 msgid "The last day has already passed."
 msgstr "วันสุดท้ายผ่านไปแล้ว"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "วันสุดท้ายอยู่ก่อนวันแรก"
@@ -23427,6 +23477,7 @@ msgstr "ย้อนกลับไม่ได้ พิมพ์ “{name}” 
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "ย้อนกลับไม่ได้"
 

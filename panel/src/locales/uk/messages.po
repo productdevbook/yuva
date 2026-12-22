@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} скопійовано"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} вважається відкритим, крім неробочих днів; у ці дні вікно чату повідомляє, що вас немає на місці, а автоматичне призначення чекає."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} вважається відкритим лише в години нижче ({zone}); поза ними вікно чату повідомляє, що вас немає на місці, а автоматичне призначення чекає."
 
@@ -2899,6 +2903,7 @@ msgstr "Активність у розмові, за якою я стежу"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Додати"
@@ -3061,6 +3066,10 @@ msgstr "Додати канал"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Додайте чат на свій сайт"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Додати неробочі дні"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "Не більше 10 адрес; зараз у вас {count}."
 msgid "At most 100 characters."
 msgstr "Не більше 100 символів."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "Не більше 100 неробочих днів або періодів. Свята не додаються автоматично."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Не більше 20 категорій; відгуки з видаленої категорії переходять до «Інше» під час збереження."
@@ -4684,9 +4697,17 @@ msgstr "Не більше 20 умов."
 msgid "At most 200 characters."
 msgstr "Не більше 200 символів."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Не більше 31 дня, якщо вони повторюються щороку."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Не більше 320 символів; не можна вибрати адресу, яку приймає інший канал."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Не більше 366 днів за раз."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "Зображення бота"
 msgid "Both"
 msgstr "Обидва"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Обидва дні враховуються повністю, часовий пояс: {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "Закрити вікно"
 msgid "Closed"
 msgstr "Закрито"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "Зачинено весь день незалежно від робочого часу, наприклад у свята; цілі щодо часу відповіді чекають."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Закрито до відповіді"
@@ -6033,6 +6059,10 @@ msgstr "Закриті розмови зберігаються <0>{0} дн.</0>"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Закриті розмови зберігаються, доки хтось їх не видалить."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Неробочі дні"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Делеговані"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "Видалити {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "Видалити ваші особисті поштові скриньк
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Попередня гілка"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "Змінити {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Змінити {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "Усі кроки пройдено."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Усі типи"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "Щороку"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "Спрацьовані сповіщення переводять мон�
 msgid "First {shown} shown"
 msgstr "Показано перші {shown}"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Перший день"
@@ -11303,6 +11343,7 @@ msgstr "Остання перевірка {checked}; новий запис мо�
 msgid "Last checked {last}."
 msgstr "Остання перевірка: {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Останній день"
@@ -12874,6 +12915,7 @@ msgstr "Мій лист із квитком не надійшов; коли ві
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Немає перевірок"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "У цьому діапазоні ще немає перевірок."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "Немає неробочих днів"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Бачить лише ваша команда; доки ви не опублікуєте, він не змінює жоден компонент."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Це бачить лише ваша команда."
 
@@ -16354,6 +16401,7 @@ msgstr "Виберіть файл для імпорту."
 msgid "Pick the file, or drop it here"
 msgstr "Виберіть файл або перетягніть його сюди"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Виберіть перший і останній день."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Пошук"
 
@@ -22298,6 +22347,7 @@ msgstr "Тестовий лист останньої перевірки не п�
 msgid "The last day has already passed."
 msgstr "Останній день уже минув."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Останній день раніше за перший."
@@ -23427,6 +23477,7 @@ msgstr "Цю дію не можна скасувати; для підтверд�
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Цю дію не можна скасувати."
 

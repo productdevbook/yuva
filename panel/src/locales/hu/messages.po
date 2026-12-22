@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} másolva"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "A(z) {name} nyitottnak számít, kivéve a zárva tartó napokon; ilyenkor a csevegőablak jelzi, hogy nem vagy elérhető, az automatikus hozzárendelés pedig vár."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "A(z) {name} csak az alábbi órákban számít nyitottnak ({zone}); azon kívül a csevegőablak jelzi, hogy nem vagy elérhető, az automatikus hozzárendelés pedig vár."
 
@@ -2899,6 +2903,7 @@ msgstr "Tevékenység egy beszélgetésben, amelyet követek"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Hozzáadás"
@@ -3061,6 +3066,10 @@ msgstr "Csatorna hozzáadása"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Csevegés hozzáadása a weboldaladhoz"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Zárva tartó napok hozzáadása"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "Legfeljebb 10 cím; jelenleg {count} van."
 msgid "At most 100 characters."
 msgstr "Legfeljebb 100 karakter."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "Legfeljebb 100 zárva tartó nap vagy időszak. Az ünnepnapok nem kerülnek be automatikusan."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Legfeljebb 20 kategória; az eltávolított kategóriában lévő visszajelzések mentéskor az Egyéb kategóriába kerülnek."
@@ -4684,9 +4697,17 @@ msgstr "Legfeljebb 20 feltétel."
 msgid "At most 200 characters."
 msgstr "Legfeljebb 200 karakter."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Legfeljebb 31 nap, ha minden évben ismétlődik."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Legfeljebb 320 karakter; olyan cím nem választható, amelyet egy másik csatorna fogad."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Egyszerre legfeljebb 366 nap."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "A bot képe"
 msgid "Both"
 msgstr "Mindkettő"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Mindkét nap teljes egészében számít, a(z) {zoneName} időzónában."
@@ -6012,6 +6034,10 @@ msgstr "Ablak bezárása"
 msgid "Closed"
 msgstr "Lezárva"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "A munkaidőtől függetlenül egész nap zárva, például ünnepnapokon; a válaszidőcélok várnak."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Válasz előtt lezárva"
@@ -6033,6 +6059,10 @@ msgstr "A lezárt beszélgetéseket <0>{0} napig</0> őrizzük."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "A lezárt beszélgetéseket addig őrizzük, amíg valaki nem törli őket."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Zárva tartó napok"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Meghatalmazottak"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "Törlöd ezt: {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "Törlöd a személyes postafiókjaidat itt: {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Korábbi szál"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "{0} szerkesztése"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} szerkesztése"
 
@@ -8575,6 +8610,10 @@ msgstr "Minden lépés átment."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Minden típus"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "Minden évben"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "A kiváltott riasztások leállítják a figyelőt, a megoldottak helyre
 msgid "First {shown} shown"
 msgstr "Az első {shown} látható"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Első nap"
@@ -11303,6 +11343,7 @@ msgstr "Utoljára ellenőrizve: {checked}; az új rekord megjelenése eltarthat 
 msgid "Last checked {last}."
 msgstr "Utolsó ellenőrzés: {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Utolsó nap"
@@ -12874,6 +12915,7 @@ msgstr "Nem érkezett meg a jegyemet tartalmazó e-mail; mikor fog?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Nincs ellenőrzés"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "Ebben a tartományban még nincs ellenőrzés."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "Nincsenek zárva tartó napok"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Csak a csapatod látja, és addig nem módosít egy összetevőt sem, amíg közzé nem teszed."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Csak a csapatod látja."
 
@@ -16354,6 +16401,7 @@ msgstr "Válaszd ki az importálandó fájlt."
 msgid "Pick the file, or drop it here"
 msgstr "Válaszd ki a fájlt, vagy ejtsd ide"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Válaszd ki az első és az utolsó napot."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Keresés"
 
@@ -22298,6 +22347,7 @@ msgstr "Az utolsó ellenőrzés tesztlevele nem jött vissza 10 percen belül. E
 msgid "The last day has already passed."
 msgstr "Az utolsó nap már elmúlt."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Az utolsó nap az első előtt van."
@@ -23427,6 +23477,7 @@ msgstr "Ez nem vonható vissza; megerősítéshez írd be: „{name}”."
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Ez nem vonható vissza."
 

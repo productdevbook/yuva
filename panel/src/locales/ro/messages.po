@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} copiat"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} contează ca deschis, cu excepția zilelor închise; atunci fereastra de chat spune că ești plecat, iar atribuirea automată așteaptă."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} contează ca deschis doar în orele de mai jos ({zone}); în afara lor, fereastra de chat spune că ești plecat, iar atribuirea automată așteaptă."
 
@@ -2899,6 +2903,7 @@ msgstr "Activitate într-o conversație pe care o urmăresc"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Adaugă"
@@ -3061,6 +3066,10 @@ msgstr "Adaugă canal"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Adaugă chat pe site-ul tău"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Adaugă zile închise"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "Cel mult 10 adrese; acum ai {count}."
 msgid "At most 100 characters."
 msgstr "Cel mult 100 de caractere."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "Cel mult 100 de zile sau perioade închise. Sărbătorile legale nu se completează automat."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Cel mult 20 de categorii; feedbackul dintr-o categorie eliminată trece la Altele când salvezi."
@@ -4684,9 +4697,17 @@ msgstr "Cel mult 20 de condiții."
 msgid "At most 200 characters."
 msgstr "Cel mult 200 de caractere."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Cel mult 31 de zile când se repetă în fiecare an."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Cel mult 320 de caractere; nu se poate alege o adresă pe care o primește alt canal."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Cel mult 366 de zile odată."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "Imaginea botului"
 msgid "Both"
 msgstr "Ambele"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Ambele zile se numără integral, în fusul orar {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "Închide fereastra"
 msgid "Closed"
 msgstr "Închis"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "Închis toată ziua, indiferent de programul de lucru, de exemplu de sărbătorile legale; obiectivele pentru timpul de răspuns așteaptă."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Închisă înainte de un răspuns"
@@ -6033,6 +6059,10 @@ msgstr "Conversațiile închise se păstrează <0>{0} de zile</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Conversațiile închise se păstrează până când cineva le șterge."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Zile închise"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Delegați"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "Ștergi {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "Ștergi căsuțele tale personale din {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Conversație anterioară"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "Editează {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Editează {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "Fiecare pas a trecut."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Toate tipurile"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "În fiecare an"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "Alertele active opresc monitorul, cele rezolvate îl refac."
 msgid "First {shown} shown"
 msgstr "Primele {shown} afișate"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Prima zi"
@@ -11303,6 +11343,7 @@ msgstr "Ultima verificare {checked}; o înregistrare nouă poate dura să apară
 msgid "Last checked {last}."
 msgstr "Ultima verificare {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Ultima zi"
@@ -12874,6 +12915,7 @@ msgstr "E-mailul cu biletul meu nu a ajuns; când ajunge?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Fără verificări"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "Încă nicio verificare în acest interval."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "Nicio zi închisă"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Doar echipa ta o vede și nu schimbă nicio componentă până o publici."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Doar echipa ta o vede."
 
@@ -16354,6 +16401,7 @@ msgstr "Alege fișierul de importat."
 msgid "Pick the file, or drop it here"
 msgstr "Alege fișierul sau trage-l aici"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Alege prima și ultima zi."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Caută"
 
@@ -22298,6 +22347,7 @@ msgstr "Mesajul de test al ultimei verificări nu s-a întors în 10 minute. Ver
 msgid "The last day has already passed."
 msgstr "Ultima zi a trecut deja."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Ultima zi este înaintea primei."
@@ -23427,6 +23477,7 @@ msgstr "Acțiunea nu poate fi anulată; tastezi „{name}” ca să confirmi."
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Acțiunea nu poate fi anulată."
 

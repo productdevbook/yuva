@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} をコピーしました"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} は休業日を除いて営業中として扱われます。休業日はチャットウィンドウに不在と表示され、自動割り当ては待機します。"
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} は下記の時間帯（{zone}）のみ営業中として扱われます。それ以外はチャットウィンドウに不在と表示され、自動割り当ては待機します。"
 
@@ -2899,6 +2903,7 @@ msgstr "フォロー中の会話に動きがあったとき"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "追加"
@@ -3061,6 +3066,10 @@ msgstr "チャネルを追加"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "サイトにチャットを追加"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "休業日を追加"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "最大 10 件のアドレス。現在 {count} 件です。"
 msgid "At most 100 characters."
 msgstr "最大 100 文字。"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "休業日または期間は最大 100 件。祝日は自動では追加されません。"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "カテゴリは最大 20 件。削除したカテゴリのフィードバックは、保存時に「その他」へ移動します。"
@@ -4684,9 +4697,17 @@ msgstr "条件は最大 20 件。"
 msgid "At most 200 characters."
 msgstr "最大 200 文字。"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "毎年繰り返す場合は最大 31 日。"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "最大 320 文字。ほかのチャンネルが受信しているアドレスは選べません。"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "1 件につき最大 366 日。"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "ボットの画像"
 msgid "Both"
 msgstr "両方"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "両日とも終日が対象です(タイムゾーン: {zoneName})。"
@@ -6012,6 +6034,10 @@ msgstr "ウィンドウを閉じる"
 msgid "Closed"
 msgstr "完了"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "祝日など、営業時間の設定にかかわらず終日休業する日。返信時間の目標は待機します。"
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "返信前にクローズ"
@@ -6033,6 +6059,10 @@ msgstr "クローズした会話は <0>{0} 日間</0>保持されます。"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "クローズした会話は、誰かが削除するまで保持されます。"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "休業日"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "代理人"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "{0} を削除しますか?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "{name} の個人用メールボックスを削除しますか？"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "以前のスレッド"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "{0} を編集"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} を編集"
 
@@ -8575,6 +8610,10 @@ msgstr "すべての手順に合格しました。"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "すべての種類"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "毎年"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "発生したアラートはモニターをダウンさせ、解決した
 msgid "First {shown} shown"
 msgstr "最初の {shown} 件を表示"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "最初の日"
@@ -11303,6 +11343,7 @@ msgstr "最終確認 {checked}。新しいレコードが反映されるまで�
 msgid "Last checked {last}."
 msgstr "最終確認: {last}。"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "最後の日"
@@ -12874,6 +12915,7 @@ msgstr "チケットのメールが届きません。いつ届きますか？"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "チェックなし"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "この期間のチェックはまだありません。"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "休業日はありません"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "チームのみに表示され、公開するまでどのコンポーネントも変更されません。"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "チームのみ閲覧できます。"
 
@@ -16354,6 +16401,7 @@ msgstr "インポートするファイルを選択してください。"
 msgid "Pick the file, or drop it here"
 msgstr "ファイルを選択、またはここにドロップ"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "最初の日と最後の日を選んでください。"
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "検索"
 
@@ -22298,6 +22347,7 @@ msgstr "前回のチェックのテストメールが 10 分以内に戻って�
 msgid "The last day has already passed."
 msgstr "最後の日はすでに過ぎています。"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "最後の日が最初の日より前になっています。"
@@ -23427,6 +23477,7 @@ msgstr "この操作は元に戻せません。確認のため「{name}」と入
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "この操作は元に戻せません。"
 

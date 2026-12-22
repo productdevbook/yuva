@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "Đã sao chép {name}"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} được tính là đang mở trừ những ngày đóng cửa; khi đó cửa sổ chat báo bạn vắng mặt và việc tự động giao bị tạm dừng."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} chỉ được tính là đang mở trong các giờ bên dưới ({zone}); ngoài giờ đó, cửa sổ chat báo bạn vắng mặt và việc tự động giao bị tạm dừng."
 
@@ -2899,6 +2903,7 @@ msgstr "Hoạt động trong cuộc trò chuyện tôi theo dõi"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Thêm"
@@ -3061,6 +3066,10 @@ msgstr "Thêm kênh"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Thêm chat vào website của bạn"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Thêm ngày đóng cửa"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "Tối đa 10 địa chỉ; hiện bạn có {count}."
 msgid "At most 100 characters."
 msgstr "Tối đa 100 ký tự."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "Tối đa 100 ngày hoặc khoảng ngày đóng cửa. Ngày lễ không được điền tự động."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Tối đa 20 danh mục; phản hồi trong danh mục bị xóa sẽ chuyển sang Khác khi bạn lưu."
@@ -4684,9 +4697,17 @@ msgstr "Tối đa 20 điều kiện."
 msgid "At most 200 characters."
 msgstr "Tối đa 200 ký tự."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Tối đa 31 ngày khi lặp lại hằng năm."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Tối đa 320 ký tự; không thể chọn địa chỉ mà kênh khác đang nhận."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Tối đa 366 ngày mỗi lần."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "Ảnh bot"
 msgid "Both"
 msgstr "Cả hai"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Cả hai ngày đều tính trọn ngày, theo múi giờ {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "Đóng cửa sổ"
 msgid "Closed"
 msgstr "Đã đóng"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "Đóng cửa cả ngày bất kể giờ làm việc, chẳng hạn ngày lễ; các mục tiêu thời gian trả lời tạm dừng."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Đã đóng trước khi có phản hồi"
@@ -6033,6 +6059,10 @@ msgstr "Các cuộc trò chuyện đã đóng được giữ <0>{0} ngày</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Các cuộc trò chuyện đã đóng được giữ cho đến khi có người xóa."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Ngày đóng cửa"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Người được ủy quyền"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "Xóa {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "Xóa các hộp thư cá nhân của bạn trong {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Chuỗi trước đó"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "Sửa {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Sửa {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "Mọi bước đều đạt."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Mọi loại"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "Hằng năm"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "Cảnh báo đang kích hoạt làm trình giám sát ngừng, cảnh b�
 msgid "First {shown} shown"
 msgstr "Hiển thị {shown} mục đầu"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Ngày đầu"
@@ -11303,6 +11343,7 @@ msgstr "Kiểm tra gần nhất {checked}; bản ghi mới có thể mất một
 msgid "Last checked {last}."
 msgstr "Kiểm tra lần cuối {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Ngày cuối"
@@ -12874,6 +12915,7 @@ msgstr "E-mail vé của tôi chưa đến; khi nào sẽ đến?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Chưa có lần kiểm tra"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "Chưa có kiểm tra nào trong khoảng này."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "Không có ngày đóng cửa"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Chỉ nhóm của bạn thấy, và nó không đổi thành phần nào cho đến khi bạn xuất bản."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Chỉ nhóm của bạn thấy."
 
@@ -16354,6 +16401,7 @@ msgstr "Chọn tệp cần nhập."
 msgid "Pick the file, or drop it here"
 msgstr "Chọn tệp, hoặc thả vào đây"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Chọn ngày đầu và ngày cuối."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Tìm kiếm"
 
@@ -22298,6 +22347,7 @@ msgstr "Thư thử của lần kiểm tra cuối không quay lại trong 10 phú
 msgid "The last day has already passed."
 msgstr "Ngày cuối đã qua."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Ngày cuối đứng trước ngày đầu."
@@ -23427,6 +23477,7 @@ msgstr "Không thể hoàn tác; bạn nhập “{name}” để xác nhận."
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Không thể hoàn tác."
 

@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name}을(를) 복사했습니다"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name}은(는) 휴무일을 제외하고 운영 중으로 집계됩니다. 휴무일에는 채팅 창에 부재 중이라고 표시되고 자동 배정이 대기합니다."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name}은(는) 아래 시간대({zone})에만 운영 중으로 집계됩니다. 그 외 시간에는 채팅 창에 부재 중이라고 표시되고 자동 배정이 대기합니다."
 
@@ -2899,6 +2903,7 @@ msgstr "팔로우 중인 대화에 활동이 있을 때"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "추가"
@@ -3061,6 +3066,10 @@ msgstr "채널 추가"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "웹사이트에 채팅 추가"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "휴무일 추가"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "주소는 최대 10개이며 현재 {count}개입니다."
 msgid "At most 100 characters."
 msgstr "최대 100자입니다."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "휴무일 또는 기간은 최대 100개입니다. 공휴일은 자동으로 채워지지 않습니다."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "카테고리는 최대 20개이며, 삭제한 카테고리의 피드백은 저장할 때 기타로 이동합니다."
@@ -4684,9 +4697,17 @@ msgstr "조건은 최대 20개입니다."
 msgid "At most 200 characters."
 msgstr "최대 200자입니다."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "매년 반복하는 경우 최대 31일입니다."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "최대 320자이며, 다른 채널이 받는 주소는 선택할 수 없습니다."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "한 번에 최대 366일입니다."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "봇 사진"
 msgid "Both"
 msgstr "둘 다"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "두 날 모두 하루 전체가 포함됩니다(시간대: {zoneName})."
@@ -6012,6 +6034,10 @@ msgstr "창 닫기"
 msgid "Closed"
 msgstr "종료됨"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "공휴일처럼 근무 시간과 관계없이 종일 쉬는 날입니다. 응답 시간 목표는 대기합니다."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "답변 전에 종료됨"
@@ -6033,6 +6059,10 @@ msgstr "종료된 대화는 <0>{0}일</0>간 보관됩니다."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "종료된 대화는 누군가 삭제할 때까지 보관됩니다."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "휴무일"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "대리인"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "{0}을(를) 삭제할까요?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "{name}의 개인 메일함을 삭제할까요?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "이전 스레드"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "{0} 편집"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} 편집"
 
@@ -8575,6 +8610,10 @@ msgstr "모든 단계를 통과했습니다."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "모든 유형"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "매년"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "발생한 알림은 모니터를 다운시키고 해결된 알림은 복
 msgid "First {shown} shown"
 msgstr "처음 {shown}개 표시"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "첫 번째 날"
@@ -11303,6 +11343,7 @@ msgstr "마지막 확인 {checked}. 새 레코드가 나타나기까지 시간�
 msgid "Last checked {last}."
 msgstr "마지막 확인: {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "마지막 날"
@@ -12874,6 +12915,7 @@ msgstr "티켓 이메일이 오지 않았습니다. 언제 오나요?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "점검 없음"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "이 기간에는 아직 검사 기록이 없습니다."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "휴무일 없음"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "팀만 볼 수 있으며, 게시하기 전에는 어떤 구성 요소도 변경하지 않습니다."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "팀만 볼 수 있습니다."
 
@@ -16354,6 +16401,7 @@ msgstr "가져올 파일을 선택하세요."
 msgid "Pick the file, or drop it here"
 msgstr "파일을 선택하거나 여기에 놓으세요"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "첫 번째 날과 마지막 날을 선택하세요."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "검색"
 
@@ -22298,6 +22347,7 @@ msgstr "마지막 확인의 테스트 메일이 10분 안에 돌아오지 않았
 msgid "The last day has already passed."
 msgstr "마지막 날이 이미 지났습니다."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "마지막 날이 첫 번째 날보다 빠릅니다."
@@ -23427,6 +23477,7 @@ msgstr "이 작업은 되돌릴 수 없으며, 확인하려면 “{name}”을(�
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "이 작업은 되돌릴 수 없습니다."
 

@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} நகலெடுக்கப்பட்டது"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} மூடிய நாட்களைத் தவிர திறந்ததாகக் கணக்கிடப்படும்; அப்போது அரட்டை சாளரம் நீங்கள் வெளியே இருப்பதாகக் கூறும், தானியங்கு ஒதுக்கீடு காத்திருக்கும்."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} கீழே உள்ள நேரங்களில் ({zone}) மட்டுமே திறந்ததாகக் கணக்கிடப்படும்; அவற்றுக்கு வெளியே அரட்டை சாளரம் நீங்கள் வெளியே இருப்பதாகக் கூறும், தானியங்கு ஒதுக்கீடு காத்திருக்கும்."
 
@@ -2899,6 +2903,7 @@ msgstr "நான் பின்தொடரும் உரையாடலி�
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "சேர்"
@@ -3061,6 +3066,10 @@ msgstr "சேனலைச் சேர்"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "உங்கள் இணையதளத்தில் அரட்டையைச் சேர்"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "மூடிய நாட்களைச் சேர்"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "அதிகபட்சம் 10 முகவரிகள்; இப்
 msgid "At most 100 characters."
 msgstr "அதிகபட்சம் 100 எழுத்துகள்."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "அதிகபட்சம் 100 மூடிய நாட்கள் அல்லது காலங்கள். பொது விடுமுறைகள் தானாகச் சேர்க்கப்படாது."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "அதிகபட்சம் 20 வகைகள்; நீக்கப்பட்ட வகையில் உள்ள கருத்து சேமிக்கும்போது மற்றவை க்கு நகரும்."
@@ -4684,9 +4697,17 @@ msgstr "அதிகபட்சம் 20 நிபந்தனைகள்."
 msgid "At most 200 characters."
 msgstr "அதிகபட்சம் 200 எழுத்துகள்."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "ஒவ்வொரு ஆண்டும் மீண்டும் வந்தால் அதிகபட்சம் 31 நாட்கள்."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "அதிகபட்சம் 320 எழுத்துகள்; மற்றொரு சேனல் பெறும் முகவரியைத் தேர்ந்தெடுக்க முடியாது."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "ஒரே முறையில் அதிகபட்சம் 366 நாட்கள்."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "போட் படம்"
 msgid "Both"
 msgstr "இரண்டும்"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "இரண்டு நாட்களும் முழுமையாகக் கணக்கிடப்படும், நேர மண்டலம் {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "சாளரத்தை மூடு"
 msgid "Closed"
 msgstr "மூடப்பட்டது"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "அலுவலக நேரம் எதுவாக இருந்தாலும் நாள் முழுவதும் மூடியிருக்கும், எ.கா. பொது விடுமுறைகள்; பதில் நேர இலக்குகள் காத்திருக்கும்."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "பதிலுக்கு முன் மூடப்பட்டது"
@@ -6033,6 +6059,10 @@ msgstr "மூடப்பட்ட உரையாடல்கள் <0>{0} ந
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "மூடப்பட்ட உரையாடல்கள் யாராவது நீக்கும் வரை வைக்கப்படும்."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "மூடிய நாட்கள்"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "பிரதிநிதிகள்"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "{0}-ஐ நீக்கவா?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "{name} இல் உங்கள் தனிப்பட்ட அஞ�
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "முந்தைய உரையாடல்"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "{0} ஐத் திருத்து"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} ஐத் திருத்து"
 
@@ -8575,6 +8610,10 @@ msgstr "ஒவ்வொரு படியும் தேர்ச்சி ப
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "ஒவ்வொரு வகையும்"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "ஒவ்வொரு ஆண்டும்"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "செயல்படும் எச்சரிக்கைகள் �
 msgid "First {shown} shown"
 msgstr "முதல் {shown} காட்டப்படுகின்றன"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "முதல் நாள்"
@@ -11303,6 +11343,7 @@ msgstr "கடைசியாகச் சரிபார்க்கப்ப�
 msgid "Last checked {last}."
 msgstr "கடைசியாகச் சரிபார்த்தது {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "கடைசி நாள்"
@@ -12874,6 +12915,7 @@ msgstr "என் டிக்கெட் மின்னஞ்சல் வர
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "சரிபார்ப்புகள் இல்லை"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "இந்த வரம்பில் இன்னும் சரிபார்ப்புகள் இல்லை."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "மூடிய நாட்கள் இல்லை"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "உங்கள் குழு மட்டுமே காணும்; நீங்கள் வெளியிடும் வரை இது எந்தக் கூறையும் மாற்றாது."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "உங்கள் குழு மட்டுமே பார்க்கும்."
 
@@ -16354,6 +16401,7 @@ msgstr "இறக்குமதி செய்ய கோப்பைத் த
 msgid "Pick the file, or drop it here"
 msgstr "கோப்பைத் தேர்ந்தெடுங்கள், அல்லது இங்கே விடுங்கள்"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "முதல் நாளையும் கடைசி நாளையும் தேர்ந்தெடுக்கவும்."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "தேடு"
 
@@ -22298,6 +22347,7 @@ msgstr "கடைசிச் சோதனையின் சோதனை அஞ
 msgid "The last day has already passed."
 msgstr "கடைசி நாள் ஏற்கனவே கடந்துவிட்டது."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "கடைசி நாள் முதல் நாளுக்கு முன் உள்ளது."
@@ -23427,6 +23477,7 @@ msgstr "இதைத் திரும்பப் பெற முடியா
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "இதைத் திரும்பப் பெற முடியாது."
 

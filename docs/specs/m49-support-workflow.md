@@ -433,8 +433,13 @@ dialog has loading, empty and error states and works at 390 px, by keyboard, in 
   try, with an inbox chosen; "idle" and "status changed" have no preview. The recipients are a card of their
   own on the policy and a field of a new one; every member can be picked, also one without access to the
   inbox, who is passed over.
-- Settings: "Closed days"
-  beside business hours (list, add, edit, delete, empty state "No closed days"); files on saved reply and
+- [Exists] Settings: "Closed days" beside business hours (list, add, edit, delete, empty state "No closed
+  days"). As built (#285): a card of its own on the office hours page, between the hours and the time zone,
+  whose rows are edited in place and saved one by one. "Every year" is a checkbox, as `settings-forms.md` asks
+  inside a form with a Save button. The limits of 2.7 show under the dates before saving, a server's refusal
+  in the open row. A yearly entry shows its days without a year. With weekly hours off and closed days set,
+  the page no longer says the inbox is always open.
+- Settings: files on saved reply and
   macro editors with upload progress and errors; composer shows inserted files as removable chips.
 - Channel list and page: "Sending fails since …" with the last error. Webhook list shows disabled and
   why [Exists].

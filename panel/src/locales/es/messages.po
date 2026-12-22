@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} copiado"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} cuenta como abierto salvo en sus días de cierre; entonces la ventana de chat indica que estás ausente y la asignación automática espera."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} cuenta como abierto solo en el horario indicado ({zone}); fuera de él, la ventana de chat indica que estás ausente y la asignación automática espera."
 
@@ -2899,6 +2903,7 @@ msgstr "Actividad en una conversación que sigo"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Añadir"
@@ -3061,6 +3066,10 @@ msgstr "Añadir canal"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Añade el chat a tu sitio web"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Añadir días de cierre"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "Como máximo 10 direcciones; ahora tienes {count}."
 msgid "At most 100 characters."
 msgstr "Como máximo 100 caracteres."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "Como máximo 100 días o periodos de cierre. Los festivos no se añaden automáticamente."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Como máximo 20 categorías; los comentarios de una categoría eliminada pasan a Otros al guardar."
@@ -4684,9 +4697,17 @@ msgstr "Como máximo 20 condiciones."
 msgid "At most 200 characters."
 msgstr "Como máximo 200 caracteres."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Como máximo 31 días si se repiten cada año."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Como máximo 320 caracteres; no se puede elegir una dirección que ya recibe otro canal."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Como máximo 366 días seguidos."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "Imagen del bot"
 msgid "Both"
 msgstr "Ambos"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Ambos días cuentan completos, en la zona horaria {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "Cerrar la ventana"
 msgid "Closed"
 msgstr "Cerrada"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "Cerrado todo el día sea cual sea el horario de oficina, por ejemplo los festivos; los objetivos de tiempo de respuesta esperan."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Cerrada antes de una respuesta"
@@ -6033,6 +6059,10 @@ msgstr "Las conversaciones cerradas se conservan <0>{0} días</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Las conversaciones cerradas se conservan hasta que alguien las elimine."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Días de cierre"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Delegados"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "¿Eliminar {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "¿Eliminar tus buzones personales en {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Hilo anterior"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "Editar {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Editar {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "Todos los pasos superados."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Todos los tipos"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "Cada año"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "Las alertas activas hacen caer el monitor y las resueltas lo recuperan."
 msgid "First {shown} shown"
 msgstr "Se muestran los primeros {shown}"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Primer día"
@@ -11303,6 +11343,7 @@ msgstr "Última comprobación {checked}; un registro nuevo puede tardar en apare
 msgid "Last checked {last}."
 msgstr "Última comprobación {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Último día"
@@ -12874,6 +12915,7 @@ msgstr "No me ha llegado el correo del ticket; ¿cuándo llegará?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Sin comprobaciones"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "Aún no hay comprobaciones en este intervalo."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "No hay días de cierre"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Solo tu equipo lo ve, y no cambia ningún componente hasta que lo publiques."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Solo la ve tu equipo."
 
@@ -16354,6 +16401,7 @@ msgstr "Elige el archivo que importar."
 msgid "Pick the file, or drop it here"
 msgstr "Elige el archivo o suéltalo aquí"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Elige el primer y el último día."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Buscar"
 
@@ -22298,6 +22347,7 @@ msgstr "El correo de prueba de la última comprobación no volvió en 10 minutos
 msgid "The last day has already passed."
 msgstr "El último día ya ha pasado."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "El último día es anterior al primero."
@@ -23427,6 +23477,7 @@ msgstr "Esta acción no se puede deshacer; escribe «{name}» para confirmar."
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Esta acción no se puede deshacer."
 

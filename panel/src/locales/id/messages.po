@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} disalin"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} dihitung buka kecuali pada hari tutup; saat itu jendela chat menyatakan Anda sedang pergi dan penugasan otomatis menunggu."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} dihitung buka hanya pada jam di bawah ({zone}); di luar jam itu jendela chat menyatakan Anda sedang pergi dan penugasan otomatis menunggu."
 
@@ -2899,6 +2903,7 @@ msgstr "Aktivitas di percakapan yang saya ikuti"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Tambah"
@@ -3061,6 +3066,10 @@ msgstr "Tambah saluran"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Tambahkan obrolan ke situs web Anda"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Tambah hari tutup"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "Paling banyak 10 alamat; sekarang Anda punya {count}."
 msgid "At most 100 characters."
 msgstr "Paling banyak 100 karakter."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "Paling banyak 100 hari atau rentang tutup. Hari libur nasional tidak diisi otomatis."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Paling banyak 20 kategori; masukan di kategori yang dihapus pindah ke Lainnya saat Anda menyimpan."
@@ -4684,9 +4697,17 @@ msgstr "Paling banyak 20 kondisi."
 msgid "At most 200 characters."
 msgstr "Paling banyak 200 karakter."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Paling banyak 31 hari jika berulang setiap tahun."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Paling banyak 320 karakter; alamat yang diterima kanal lain tidak dapat dipilih."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Paling banyak 366 hari sekaligus."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "Gambar bot"
 msgid "Both"
 msgstr "Keduanya"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Kedua hari dihitung penuh, dalam zona waktu {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "Tutup jendela"
 msgid "Closed"
 msgstr "Ditutup"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "Tutup sepanjang hari apa pun jam kerjanya, misalnya hari libur nasional; target waktu balasan menunggu."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Ditutup sebelum ada balasan"
@@ -6033,6 +6059,10 @@ msgstr "Percakapan yang ditutup disimpan selama <0>{0} hari</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Percakapan yang ditutup disimpan sampai seseorang menghapusnya."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Hari tutup"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Delegasi"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "Hapus {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "Hapus kotak surat pribadi Anda di {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Utas sebelumnya"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "Ubah {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Ubah {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "Setiap langkah lulus."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Semua jenis"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "Setiap tahun"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "Peringatan yang aktif menjatuhkan monitor, yang sudah selesai memulihkan
 msgid "First {shown} shown"
 msgstr "{shown} pertama ditampilkan"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Hari pertama"
@@ -11303,6 +11343,7 @@ msgstr "Terakhir diperiksa {checked}; rekaman baru mungkin perlu waktu untuk mun
 msgid "Last checked {last}."
 msgstr "Terakhir diperiksa {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Hari terakhir"
@@ -12874,6 +12915,7 @@ msgstr "E-mail tiket saya belum sampai; kapan akan sampai?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Tidak ada pemeriksaan"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "Belum ada pemeriksaan dalam rentang ini."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "Tidak ada hari tutup"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Hanya tim Anda yang melihatnya, dan tidak mengubah komponen apa pun sampai Anda menerbitkannya."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Hanya tim Anda yang melihatnya."
 
@@ -16354,6 +16401,7 @@ msgstr "Pilih file yang akan diimpor."
 msgid "Pick the file, or drop it here"
 msgstr "Pilih file, atau letakkan di sini"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Pilih hari pertama dan hari terakhir."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Cari"
 
@@ -22298,6 +22347,7 @@ msgstr "Email uji pemeriksaan terakhir tidak kembali dalam 10 menit. Periksa lag
 msgid "The last day has already passed."
 msgstr "Hari terakhir sudah lewat."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Hari terakhir lebih awal dari hari pertama."
@@ -23427,6 +23477,7 @@ msgstr "Tindakan ini tidak dapat dibatalkan; ketik “{name}” untuk mengonfirm
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Tindakan ini tidak dapat dibatalkan."
 

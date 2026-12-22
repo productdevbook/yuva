@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} kopirano"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} se smatra otvorenim osim na zatvorene dane; tada prozor chata kaže da ste odsutni, a automatska dodjela čeka."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} se smatra otvorenim samo u satima ispod ({zone}); izvan njih prozor chata kaže da ste odsutni, a automatska dodjela čeka."
 
@@ -2899,6 +2903,7 @@ msgstr "Aktivnost u razgovoru koji pratim"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Dodaj"
@@ -3061,6 +3066,10 @@ msgstr "Dodaj kanal"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Dodajte chat na svoje web-mjesto"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "Dodaj zatvorene dane"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "Najviše 10 adresa; trenutno imate {count}."
 msgid "At most 100 characters."
 msgstr "Najviše 100 znakova."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "Najviše 100 zatvorenih dana ili razdoblja. Blagdani se ne unose automatski."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Najviše 20 kategorija; povratne informacije iz uklonjene kategorije prelaze u Ostalo pri spremanju."
@@ -4684,9 +4697,17 @@ msgstr "Najviše 20 uvjeta."
 msgid "At most 200 characters."
 msgstr "Najviše 200 znakova."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "Najviše 31 dan ako se ponavljaju svake godine."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Najviše 320 znakova; ne može se odabrati adresa koju prima drugi kanal."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "Najviše 366 dana odjednom."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "Slika bota"
 msgid "Both"
 msgstr "Oba"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Oba dana računaju se u cijelosti, u vremenskoj zoni {zoneName}."
@@ -6012,6 +6034,10 @@ msgstr "Zatvori prozor"
 msgid "Closed"
 msgstr "Zatvoreno"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "Zatvoreno cijeli dan bez obzira na radno vrijeme, na primjer na blagdane; ciljevi vremena odgovora čekaju."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Zatvoreno prije odgovora"
@@ -6033,6 +6059,10 @@ msgstr "Zatvoreni razgovori čuvaju se <0>{0} dana</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Zatvoreni razgovori čuvaju se dok ih netko ne izbriše."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "Zatvoreni dani"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "Opunomoćenici"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "Izbrisati {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "Izbrisati vaše osobne poštanske sandučiće u {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "Raniji razgovor"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "Uredi {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Uredi {name}"
 
@@ -8575,6 +8610,10 @@ msgstr "Svaki je korak prošao."
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "Sve vrste"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "Svake godine"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "Aktivirana upozorenja zaustavljaju monitor, riješena ga vraćaju."
 msgid "First {shown} shown"
 msgstr "Prikazano prvih {shown}"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Prvi dan"
@@ -11303,6 +11343,7 @@ msgstr "Zadnja provjera {checked}; novom zapisu može trebati neko vrijeme da se
 msgid "Last checked {last}."
 msgstr "Zadnja provjera {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Posljednji dan"
@@ -12874,6 +12915,7 @@ msgstr "Moja e-poruka s kartom nije stigla; kada će stići?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "Nema provjera"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "U ovom razdoblju još nema provjera."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "Nema zatvorenih dana"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Vidi ga samo vaš tim i ne mijenja nijednu komponentu dok ga ne objavite."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Vidi ga samo vaš tim."
 
@@ -16354,6 +16401,7 @@ msgstr "Odaberite datoteku za uvoz."
 msgid "Pick the file, or drop it here"
 msgstr "Odaberite datoteku ili je ispustite ovdje"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Odaberite prvi i posljednji dan."
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Traži"
 
@@ -22298,6 +22347,7 @@ msgstr "Probna poruka zadnje provjere nije se vratila unutar 10 minuta. Provjeri
 msgid "The last day has already passed."
 msgstr "Posljednji dan već je prošao."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Posljednji dan je prije prvog."
@@ -23427,6 +23477,7 @@ msgstr "Ovo se ne može poništiti; za potvrdu upišite „{name}“."
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Ovo se ne može poništiti."
 

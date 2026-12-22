@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "已复制 {name}"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "除休息日外，{name}始终视为在线；休息日聊天窗口会显示你不在，自动分配也会暂停。"
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name}仅在以下时段（{zone}）视为在线；其余时间聊天窗口会显示你不在，自动分配也会暂停。"
 
@@ -2899,6 +2903,7 @@ msgstr "我关注的对话有动态时"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "添加"
@@ -3061,6 +3066,10 @@ msgstr "添加渠道"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "为网站添加聊天"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "添加休息日"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -4672,6 +4681,10 @@ msgstr "最多 10 个地址；你现在有 {count} 个。"
 msgid "At most 100 characters."
 msgstr "最多 100 个字符。"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "最多 100 个休息日或时段。公共假期不会自动填入。"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "最多 20 个类别；已移除类别中的反馈会在你保存时移至“其他”。"
@@ -4684,9 +4697,17 @@ msgstr "最多 20 个条件。"
 msgid "At most 200 characters."
 msgstr "最多 200 个字符。"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "每年重复时最多 31 天。"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "最多 320 个字符；不能选择其他渠道接收的地址。"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "一次最多 366 天。"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -5050,6 +5071,7 @@ msgstr "机器人头像"
 msgid "Both"
 msgstr "两者"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "两天都按全天计算，时区为 {zoneName}。"
@@ -6012,6 +6034,10 @@ msgstr "关闭窗口"
 msgid "Closed"
 msgstr "已关闭"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "无论办公时间如何设置都全天休息的日子，例如公共假期；回复时间目标会暂停计时。"
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "在回复前已关闭"
@@ -6033,6 +6059,10 @@ msgstr "已关闭的对话保留 <0>{0} 天</0>。"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "已关闭的对话会一直保留，直到有人删除。"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "休息日"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7120,6 +7150,7 @@ msgstr "代理人"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7141,6 +7172,7 @@ msgstr "删除 {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7418,6 +7450,7 @@ msgstr "删除你在{name}中的个人邮箱？"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -8210,6 +8243,7 @@ msgstr "更早的会话线程"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8226,6 +8260,7 @@ msgstr "编辑 {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "编辑{name}"
 
@@ -8575,6 +8610,10 @@ msgstr "每一步都已通过。"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Every type"
 msgstr "所有类型"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "每年"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -8982,6 +9021,7 @@ msgstr "触发的告警会让监控失败，已解决的告警会让它恢复。
 msgid "First {shown} shown"
 msgstr "显示前 {shown} 个"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "第一天"
@@ -11303,6 +11343,7 @@ msgstr "最近检查于{checked}；新记录可能需要一段时间才会出现
 msgid "Last checked {last}."
 msgstr "上次检查：{last}。"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "最后一天"
@@ -12874,6 +12915,7 @@ msgstr "我的门票邮件没收到，什么时候能收到？"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13477,6 +13519,10 @@ msgstr "没有检查记录"
 #: src/features/status/Responses.tsx
 msgid "No checks in this range yet."
 msgstr "此时间范围内还没有检查记录。"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "没有休息日"
 
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
@@ -15197,6 +15243,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "只有你的团队可见，在你发布之前它不会更改任何组件。"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "仅团队可见。"
 
@@ -16354,6 +16401,7 @@ msgstr "请选择要导入的文件。"
 msgid "Pick the file, or drop it here"
 msgstr "选择文件,或拖到这里"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "请选择第一天和最后一天。"
@@ -18698,6 +18746,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "搜索"
 
@@ -22298,6 +22347,7 @@ msgstr "上次检查的测试邮件没有在 10 分钟内返回。请再次检�
 msgid "The last day has already passed."
 msgstr "最后一天已经过去。"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "最后一天早于第一天。"
@@ -23427,6 +23477,7 @@ msgstr "此操作无法撤销；请输入“{name}”确认。"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "此操作无法撤销。"
 
