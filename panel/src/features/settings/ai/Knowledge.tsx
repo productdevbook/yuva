@@ -1,5 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { FileTextIcon, NotebookPenIcon } from "lucide-react"
+import { FileTextIcon, NotebookPenIcon, PaperclipIcon, type LucideIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Link } from "@hamur/adapter-react"
 
@@ -15,11 +15,15 @@ import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { articleLink, useHelpCenters } from "@/features/help/centerQueries"
 import { articleTitle } from "@/features/help/text"
+import { beingRead, canRetry, toldOf, toldOfArticle, type Told } from "@/features/settings/ai/changes"
 import { fitsWhole } from "@/features/settings/ai/cost"
-import { useAiDocuments, useInboxAi, usePublicArticles, useSaveInboxAi } from "@/features/settings/ai/queries"
-import { textLink, useAiError } from "@/features/settings/ai/text"
+import { ReadState, ToldText, useDocumentReason } from "@/features/settings/ai/DocumentState"
+import { FileButton } from "@/features/settings/ai/FileButton"
+import { useAiDocuments, useCenterArticles, useInboxAi, useSaveInboxAi } from "@/features/settings/ai/queries"
+import { RetryButton } from "@/features/settings/ai/RetryButton"
+import { textLink, useAiError, useMoney } from "@/features/settings/ai/text"
 import { SwitchField } from "@/features/settings/inputs"
-import type { AiAudience, AiInbox } from "@/lib/api"
+import type { AiDocument, AiInbox } from "@/lib/api"
 import { useLanguageName } from "@/lib/format"
 import { useSession } from "@/lib/session"
 
@@ -29,30 +33,19 @@ type Item = {
   id: string
   to: string
   title: string
-  article: boolean
+  icon: LucideIcon
+  kind: string
   locales: string[]
-  audience: AiAudience
-  waiting: boolean
+  told: Told
+  document?: AiDocument
 }
 
-export function AudienceText({ audience }: { audience: AiAudience }) {
-  return audience === "customers" ? <Trans>Customers</Trans> : <Trans>Team only</Trans>
-}
-
-export function ReadState({ waiting }: { waiting: boolean }) {
-  return waiting ? (
-    <Dot tone="warn">
-      <Trans>Being read</Trans>
-    </Dot>
-  ) : (
-    <Dot tone="good">
-      <Trans>Ready</Trans>
-    </Dot>
-  )
-}
-
-function Items({ items }: { items: Item[] }) {
+function Items({ inboxId, items }: { inboxId: string; items: Item[] }) {
   const { t } = useLingui()
+  const { canManage } = useSession()
+  const money = useMoney()
+  const reason = useDocumentReason()
+  const paid = items.some((i) => i.document?.cost_usd)
   const language = useLanguageName()
   const languages = ({ locales: [first, ...more] }: Item) =>
     first && (more.length > 0 ? `${language(first)} +${more.length}` : language(first))
@@ -70,6 +63,11 @@ function Items({ items }: { items: Item[] }) {
             <TableHead className="max-sm:hidden">
               <Trans>Who may be told</Trans>
             </TableHead>
+            {paid && (
+              <TableHead className="text-end max-sm:hidden">
+                <Trans>Cost</Trans>
+              </TableHead>
+            )}
             <TableHead>
               <Trans>State</Trans>
             </TableHead>
@@ -77,16 +75,13 @@ function Items({ items }: { items: Item[] }) {
         </TableHeader>
         <TableBody>
           {items.map((i) => {
-            const Icon = i.article ? FileTextIcon : NotebookPenIcon
+            const { icon: Icon, document } = i
+            const cost = document?.cost_usd ? money.exact(document.cost_usd) : ""
             return (
               <TableRow key={i.id} className="relative">
                 <TableCell className="w-full max-w-0">
                   <span className="flex items-start gap-2">
-                    <Icon
-                      role="img"
-                      aria-label={i.article ? t`Article` : t`Text`}
-                      className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-                    />
+                    <Icon role="img" aria-label={i.kind} className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                     <span className="flex min-w-0 flex-col">
                       <Link
                         to={i.to}
@@ -96,23 +91,37 @@ function Items({ items }: { items: Item[] }) {
                         {i.title}
                       </Link>
                       <span className="truncate text-xs text-muted-foreground sm:hidden">
-                        {languages(i)} · <AudienceText audience={i.audience} />
+                        {languages(i)} · <ToldText told={i.told} />
+                        {cost && ` · ${cost}`}
                       </span>
+                      {document?.state === "failed" && (
+                        <span className="text-xs whitespace-normal text-muted-foreground">
+                          {reason(document.error)}
+                        </span>
+                      )}
                     </span>
                   </span>
                 </TableCell>
                 <TableCell className="max-sm:hidden">{languages(i)}</TableCell>
                 <TableCell className="max-sm:hidden">
-                  <AudienceText audience={i.audience} />
+                  <ToldText told={i.told} />
                 </TableCell>
+                {paid && <TableCell className="text-end tabular-nums max-sm:hidden">{cost}</TableCell>}
                 <TableCell>
-                  {i.article ? (
-                    <Dot tone="good">
-                      <Trans>Published</Trans>
-                    </Dot>
-                  ) : (
-                    <ReadState waiting={i.waiting} />
-                  )}
+                  <span className="flex items-center gap-2 max-sm:flex-col max-sm:items-end">
+                    {document ? (
+                      <ReadState state={document.state} />
+                    ) : (
+                      <Dot tone="good">
+                        <Trans>Published</Trans>
+                      </Dot>
+                    )}
+                    {canManage && document && canRetry(document) && (
+                      <span className="relative z-1">
+                        <RetryButton inboxId={inboxId} document={document} />
+                      </span>
+                    )}
+                  </span>
                 </TableCell>
               </TableRow>
             )
@@ -143,7 +152,7 @@ export function Knowledge({ agent }: { agent: AiInbox }) {
   const centers = useHelpCenters()
   const center = centers.data?.find((c) => c.inbox_id === inboxId)
   const documents = useAiDocuments(inboxId)
-  const articles = usePublicArticles(center?.id ?? "", agent.use_help_center)
+  const articles = useCenterArticles(center?.id ?? "", agent.use_help_center)
   const save = useSaveInboxAi(inboxId)
   const errorText = useAiError()
 
@@ -157,20 +166,21 @@ export function Knowledge({ agent }: { agent: AiInbox }) {
         id: a.id,
         to: articleLink(center.id, a.id),
         title: articleTitle(a, first) || t`Untitled`,
-        article: true,
+        icon: FileTextIcon,
+        kind: t`Article`,
         locales: [first, ...locales.filter((l) => l !== first)],
-        audience: "customers",
-        waiting: false,
+        told: toldOfArticle(a),
       })
     }
   const texts = (documents.data ?? []).map((d): Item => ({
     id: d.id,
     to: textLink(inboxId, d.id),
     title: d.title,
-    article: false,
+    icon: d.kind === "text" ? NotebookPenIcon : PaperclipIcon,
+    kind: d.kind === "text" ? t`Text` : t`File`,
     locales: [d.locale],
-    audience: d.audience,
-    waiting: d.state === "waiting",
+    told: toldOf(d),
+    document: d,
   }))
   const items = [...texts, ...published]
   const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = articles
@@ -181,7 +191,7 @@ export function Knowledge({ agent }: { agent: AiInbox }) {
   }, [hunting, isFetchingNextPage, fetchNextPage])
 
   const unread = agent.knowledge.articles_waiting
-  const left = unread + texts.filter((d) => d.waiting).length
+  const left = unread + (documents.data ?? []).filter(beingRead).length
   const reading = left > 0
   const { refetch } = useInboxAi(inboxId, useStillMoving(left))
   useEffect(() => {
@@ -225,7 +235,7 @@ export function Knowledge({ agent }: { agent: AiInbox }) {
       rows={
         <div className="border-t">
           {items.length > 0 ? (
-            <Items items={items} />
+            <Items inboxId={inboxId} items={items} />
           ) : (
             <EmptyPage
               title={<Trans>Nothing to answer from yet</Trans>}
@@ -233,9 +243,14 @@ export function Knowledge({ agent }: { agent: AiInbox }) {
               action={
                 <div className="flex flex-wrap justify-center gap-2">
                   {canManage && (
-                    <LinkButton size="sm" to={textLink(inboxId, "new")}>
-                      <Trans>Add text</Trans>
-                    </LinkButton>
+                    <>
+                      <LinkButton size="sm" to={textLink(inboxId, "new")}>
+                        <Trans>Add text</Trans>
+                      </LinkButton>
+                      <FileButton inboxId={inboxId}>
+                        <Trans>Add file</Trans>
+                      </FileButton>
+                    </>
                   )}
                   {toHelp}
                 </div>

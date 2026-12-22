@@ -2480,6 +2480,10 @@ msgstr "Повідомлення додано"
 msgid "A message was removed from a thread"
 msgstr "Повідомлення видалено з розмови"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "Модель може неправильно прочитати ціну, дату чи номер телефону. Доки хтось не перевірить текст, він використовується лише в чернетках."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "Монітор помічає проблему раніше за ваших клієнтів і змінює сторінку за вас."
@@ -2551,6 +2555,10 @@ msgstr "Частина вашого продукту, від якої залеж
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "passkey"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "PDF може мати не більше ніж 100 сторінок."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3155,6 +3163,12 @@ msgstr "Додати домен"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "Додати ендпоїнт"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "Додати файл"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4012,8 +4026,8 @@ msgid "An inbox can have at most {most} saved questions. Delete one first."
 msgstr "У скриньці може бути не більше ніж {most} збережених запитань. Спершу видаліть одне."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "У скриньці може бути не більше ніж {most} текстів."
+msgid "An inbox can have at most {most} texts and files."
+msgstr "У скриньці може бути не більше ніж {most} текстів і файлів."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5133,7 +5147,7 @@ msgstr "Перед підключенням"
 msgid "Before you send"
 msgstr "Перед надсиланням"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "Читається"
 
@@ -5944,6 +5958,11 @@ msgstr "Перевірити встановлення"
 msgid "Check the records"
 msgstr "Перевірити записи"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "Перевірити текст"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "Перевірте, що воно пише та змінює в цій розмові. Нічого не надсилається, доки ви не натиснете «Надіслати»."
@@ -5965,6 +5984,7 @@ msgid "Checkboxes always show."
 msgstr "Прапорці відображаються завжди."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "Перевірено"
 
@@ -6186,7 +6206,7 @@ msgstr "Годинники переводять {date}; години лишаю�
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6518,6 +6538,8 @@ msgstr "Підключити Claude або OpenAI"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -6892,7 +6914,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Копіювання продовжиться з місця зупинки, щойно з’єднання відновиться."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Вартість"
@@ -7199,6 +7224,7 @@ msgstr "Клієнт"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Клієнти"
@@ -7215,7 +7241,7 @@ msgstr "Клієнти поки що цього не бачать."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Клієнти отримують те, що вони пишуть, без попередньої перевірки."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "Можна казати клієнтам"
 
@@ -7251,6 +7277,10 @@ msgstr "Клієнти, чиєї мови немає в списку, читаю
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Клієнти пишуть у чат, застосунок або на пошту; оцінки, призначення та SLA працюють тут."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "Клієнтам, після перевірки"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8179,6 +8209,7 @@ msgid "Down since {since}"
 msgstr "Недоступний з {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Завантажити"
@@ -8764,6 +8795,7 @@ msgstr "Введіть ім’я."
 msgid "Enter a size in MB, such as 10."
 msgstr "Введіть розмір у МБ, наприклад 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "Введіть заголовок щонайменше з 3 символів."
@@ -9166,6 +9198,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9285,6 +9318,10 @@ msgstr "Показники за списками"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "Файл"
 
@@ -10010,6 +10047,10 @@ msgstr "Піде {people} особам."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
 msgstr "Іде клієнту"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "Продовження може коштувати більше, ніж було підтверджено."
 
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
@@ -11555,7 +11596,7 @@ msgid "Keep everything"
 msgstr "Зберігати все"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "Залишити мою"
 
@@ -11743,7 +11784,9 @@ msgstr "Мітки сортують розмови за темами; прави
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12424,7 +12467,7 @@ msgstr "Найдовше:"
 msgid "Look"
 msgstr "Вигляд"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "Переглянути їхню версію"
 
@@ -15002,6 +15045,10 @@ msgstr "Не прийшло за хвилину? Зазирніть у папк�
 msgid "Not tracked"
 msgstr "Не відстежується"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "Не використовується"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15376,6 +15423,10 @@ msgstr "Номер {place} у списку правил · змінено {when}
 msgid "Numbered list"
 msgstr "Нумерований список"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "Числа, дати й адреси позначено. Порівняйте їх з оригіналом."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15616,6 +15667,10 @@ msgstr "Один лист кожні {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Одна з них у кошику або спамі, це ненадісланий новий лист або іншого виду. Відгуки об’єднуються лише з відгуками."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "На одній сторінці більше тексту, ніж можна прочитати за раз."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16341,6 +16396,7 @@ msgid "Origin"
 msgstr "Джерело"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "Оригінал"
@@ -16531,6 +16587,14 @@ msgstr "Пакет для React, Next.js і Nuxt: <0>npm install useyuva</0>"
 msgid "Page"
 msgstr "Сторінка"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "Сторінка {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Не вдалося показати сторінку {number}."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Сторінка, де вони погодилися (необов'язково)"
@@ -16540,13 +16604,23 @@ msgstr "Сторінка, де вони погодилися (необов'яз�
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Сторінки"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "Залишилося прочитати сторінок"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "Сторінки зі старим ключем більше не зможуть починати чати, доки ви не оновите фрагмент. Відвідувачі, що вже ведуть чат, зберігають сесію."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "Прочитані сторінки зберігаються, платити за них знову не потрібно."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -16738,6 +16812,10 @@ msgstr "Призупинено до {when}. Стрічка й далі запо�
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "Призупинено. З {from} нічого не читається, доки ви не відновите."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, текст або HTML, до {max}."
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17133,6 +17211,7 @@ msgid "Pick the file to import."
 msgstr "Виберіть файл для імпорту."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "Виберіть файл або перетягніть його сюди"
 
@@ -17885,6 +17964,10 @@ msgstr "Читати розмови, повідомлення, мітки та �
 msgid "Read help centers, collections and articles"
 msgstr "Читання довідкових центрів, колекцій і статей"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "Прочитати щонайбільше за {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "Читати списки розсилки, підписників і записи про згоду"
@@ -17934,6 +18017,10 @@ msgstr "Читати посібник"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "Читати робочий простір, учасників, скриньки й канали"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "Прочитати цей PDF?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -17990,7 +18077,7 @@ msgstr "Прочитання, 30 днів"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "Готово"
 
@@ -18548,6 +18635,11 @@ msgstr "Відкрито знову"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Замінити"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "Замінити файл"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21279,6 +21371,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "Сайти, що завантажили вікно чату за останні 90 днів, спочатку нові. Оновлюється в реальному часі."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "Розмір"
@@ -21487,6 +21580,10 @@ msgstr "Деякі посилання використовують http: зам�
 msgid "Some of the values are not valid."
 msgstr "Деякі значення недійсні."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "Деякі сторінки не вдалося прочитати."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "Деякі частини файлу не дійшли. Виберіть той самий файл ще раз, щоб надіслати їх."
@@ -21506,6 +21603,11 @@ msgstr "Хтось уже відписався звідси від цієї ро
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Хтось відповідає на пересилання"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "Хтось змінив цей текст. Перевірте його ще раз."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21532,6 +21634,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Хтось тим часом зберіг цей текст."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Хтось зберіг цей текст, поки ви редагували."
@@ -22400,8 +22503,8 @@ msgstr "Учасник команди для {sender}"
 msgid "Team note"
 msgstr "Нотатка команди"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "Лише команда"
 
@@ -22482,6 +22585,7 @@ msgstr "Тести йдуть лише учасникам робочого пр�
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -22597,13 +22701,21 @@ msgstr "Агент не відповідає цією мовою самості�
 msgid "The agent is working on it. This can take a minute."
 msgstr "Агент працює над цим. Це може тривати хвилину."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "Агент може повторити це будь-кому, хто вам напише."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "Агент може використовувати його текст. Сам файл ніколи не надсилається клієнтам."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "Агент одразу перестає його використовувати."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "Агент одразу перестає використовувати старий текст."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "The agent then answers customers by itself, without a member reading the text first."
@@ -23133,6 +23245,20 @@ msgstr "Поле показується й блокує закриття лиш�
 msgid "The file"
 msgstr "Файл"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "Не вдалося прочитати файл"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "У файлі понад 400 000 символів тексту."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "У файлі немає тексту."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "У файлі немає повідомлень."
@@ -23148,6 +23274,15 @@ msgstr "Розмір файлу {size}; цей сервер приймає фа�
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "Файл — старий формат mboxo"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "Файл читається."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "Файл пошкоджений або не читається."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23166,7 +23301,13 @@ msgstr "Файл більший за 20 МБ. Розділіть його на �
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Файл більший, ніж цей сервер приймає для одного файлу експорту. Розділіть експорт або запитайте оператора сервера."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "Файл захищено. Зніміть захист і додайте його ще раз."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Файл завеликий."
@@ -23629,6 +23770,10 @@ msgstr "Найстаріший чекає з {0}: «{1}»."
 msgid "The original changed after this translation was written."
 msgstr "Оригінал змінився після того, як цей переклад було написано."
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "Не вдалося показати оригінал. Завантажте його."
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "У іншої скриньки немає поштового каналу, тож цю розмову за e-mail не можна туди перемістити. Спершу додайте їй поштовий канал."
@@ -23672,6 +23817,11 @@ msgstr "Сторінка або інцидент не є публічними"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "Сторінка перестане відповідати на цьому домені. Її адреса на цьому сервері й надалі працює."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "Сторінки PDF надсилаються до {provider}, де їхній текст записується."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -23788,6 +23938,7 @@ msgstr "Провайдер попросив сповільнитися"
 msgid "The provider declined to answer"
 msgstr "Провайдер відмовився відповідати"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Провайдер не відповів або повідомляє про проблему з ключем чи рахунком."
@@ -24160,6 +24311,10 @@ msgstr "Тест усе одно йде лише вибраним вами уч�
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Тест зупинився на одному з кроків."
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "Текст правильний"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
@@ -24775,6 +24930,7 @@ msgstr "Ця адреса електронної пошти повернула �
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "Цей запис заплановано. Його публікує учасник із правом публікувати."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "Цей тип файлу не дозволено."
@@ -25038,6 +25194,7 @@ msgid "This month’s budget is spent"
 msgstr "Бюджет на цей місяць витрачено"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "Бюджет на цей місяць витрачено. Збільште його, щоб продовжити."
@@ -25373,6 +25530,7 @@ msgstr "Тайм-аут"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25407,6 +25565,10 @@ msgstr "учаснику, у якого <0>менше ніж {cap}</0> відк�
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "Щоб завантажити список клієнтів, нікого не підписуючи."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "На перевірку"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -25566,6 +25728,7 @@ msgstr "Довіритися цьому сертифікату для цього
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "Повторити"
@@ -26109,6 +26272,11 @@ msgstr "Працює"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "До {max} і 100 000 рядків, із рядком заголовка. Файли Excel у турецькому чи західному кодуванні та стовпці, розділені комами, крапками з комою чи табуляцією, читаються як є."
 
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "до {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "До 100 символів."
@@ -26200,6 +26368,7 @@ msgid "Upload logo"
 msgstr "Завантажити логотип"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Завантаження {name}"
@@ -26396,7 +26565,7 @@ msgid "Use the usual choice"
 msgstr "Використати звичайний вибір"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "Взяти їхню версію"
 
@@ -26416,7 +26585,7 @@ msgstr "Використовується для розмов, переданих
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Використовується під час призначення та у фільтрах; опис показується під назвою в списку команд."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "Використовується лише в чернетках, які спершу читає учасник."
 
@@ -27473,8 +27642,10 @@ msgstr "Хто дізнається, що термін цілі наближає
 msgid "Who is it for?"
 msgstr "Для кого це?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "Кому можна казати"
 

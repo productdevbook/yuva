@@ -2480,6 +2480,10 @@ msgstr "ਇੱਕ ਸੁਨੇਹਾ ਜੋੜਿਆ ਗਿਆ"
 msgid "A message was removed from a thread"
 msgstr "ਗੱਲਬਾਤ ਵਿੱਚੋਂ ਇੱਕ ਸੁਨੇਹਾ ਹਟਾ ਦਿੱਤਾ ਗਿਆ"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "ਮਾਡਲ ਕਿਸੇ ਕੀਮਤ, ਤਾਰੀਖ ਜਾਂ ਫ਼ੋਨ ਨੰਬਰ ਨੂੰ ਗਲਤ ਪੜ੍ਹ ਸਕਦਾ ਹੈ। ਜਦੋਂ ਤੱਕ ਕੋਈ ਟੈਕਸਟ ਦੀ ਜਾਂਚ ਨਹੀਂ ਕਰਦਾ, ਇਹ ਸਿਰਫ਼ ਡਰਾਫਟਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।"
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "ਮਾਨੀਟਰ ਤੁਹਾਡੇ ਗਾਹਕਾਂ ਤੋਂ ਪਹਿਲਾਂ ਸਮੱਸਿਆ ਫੜਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਲਈ ਪੰਨਾ ਬਦਲ ਦਿੰਦਾ ਹੈ।"
@@ -2551,6 +2555,10 @@ msgstr "ਤੁਹਾਡੇ ਪ੍ਰੋਡਕਟ ਦਾ ਉਹ ਹਿੱਸਾ �
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "ਇੱਕ ਪਾਸਕੀ"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "ਇੱਕ PDF ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ 100 ਪੰਨੇ ਹੋ ਸਕਦੇ ਹਨ।"
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3155,6 +3163,12 @@ msgstr "ਡੋਮੇਨ ਜੋੜੋ"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "ਐਂਡਪੁਆਇੰਟ ਜੋੜੋ"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "ਫਾਈਲ ਜੋੜੋ"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4012,8 +4026,8 @@ msgid "An inbox can have at most {most} saved questions. Delete one first."
 msgstr "ਇੱਕ ਇਨਬਾਕਸ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ {most} ਸੰਭਾਲੇ ਸਵਾਲ ਹੋ ਸਕਦੇ ਹਨ। ਪਹਿਲਾਂ ਇੱਕ ਮਿਟਾਓ।"
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "ਇੱਕ ਇਨਬਾਕਸ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ {most} ਟੈਕਸਟ ਹੋ ਸਕਦੇ ਹਨ।"
+msgid "An inbox can have at most {most} texts and files."
+msgstr "ਇੱਕ ਇਨਬਾਕਸ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ {most} ਟੈਕਸਟ ਅਤੇ ਫਾਈਲਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ।"
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5133,7 +5147,7 @@ msgstr "ਕਨੈਕਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ"
 msgid "Before you send"
 msgstr "ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ"
 
@@ -5944,6 +5958,11 @@ msgstr "ਇੰਸਟਾਲੇਸ਼ਨ ਜਾਂਚੋ"
 msgid "Check the records"
 msgstr "ਰਿਕਾਰਡ ਜਾਂਚੋ"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "ਟੈਕਸਟ ਦੀ ਜਾਂਚ ਕਰੋ"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "ਜਾਂਚੋ ਕਿ ਇਹ ਇਸ ਗੱਲਬਾਤ ਵਿੱਚ ਕੀ ਲਿਖਦਾ ਅਤੇ ਬਦਲਦਾ ਹੈ। ਜਦ ਤੱਕ ਤੁਸੀਂ ਭੇਜਦੇ ਨਹੀਂ, ਕੁਝ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।"
@@ -5965,6 +5984,7 @@ msgid "Checkboxes always show."
 msgstr "ਚੈੱਕਬਾਕਸ ਹਮੇਸ਼ਾ ਦਿਖਦੇ ਹਨ।"
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "ਜਾਂਚਿਆ ਗਿਆ"
 
@@ -6186,7 +6206,7 @@ msgstr "ਘੜੀਆਂ {date} ਨੂੰ ਬਦਲਦੀਆਂ ਹਨ; ਘੰਟ
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6518,6 +6538,8 @@ msgstr "Claude ਜਾਂ OpenAI ਕਨੈਕਟ ਕਰੋ"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -6892,7 +6914,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "ਦੁਬਾਰਾ ਜੁੜਨ ’ਤੇ ਕਾਪੀ ਉੱਥੋਂ ਹੀ ਜਾਰੀ ਰਹਿੰਦੀ ਹੈ ਜਿੱਥੇ ਰੁਕੀ ਸੀ।"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "ਲਾਗਤ"
@@ -7199,6 +7224,7 @@ msgstr "ਗਾਹਕ"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "ਗਾਹਕ"
@@ -7215,7 +7241,7 @@ msgstr "ਗਾਹਕ ਇਹ ਹਾਲੇ ਨਹੀਂ ਵੇਖ ਸਕਦੇ।"
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "ਗਾਹਕਾਂ ਨੂੰ ਉਹੀ ਮਿਲਦਾ ਹੈ ਜੋ ਉਹ ਲਿਖਦੇ ਹਨ, ਪਹਿਲਾਂ ਕੋਈ ਸਮੀਖਿਆ ਕੀਤੇ ਬਿਨਾਂ।"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "ਗਾਹਕਾਂ ਨੂੰ ਦੱਸਿਆ ਜਾ ਸਕਦਾ ਹੈ"
 
@@ -7251,6 +7277,10 @@ msgstr "ਜਿਨ੍ਹਾਂ ਗਾਹਕਾਂ ਦੀ ਭਾਸ਼ਾ ਸੂ�
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "ਗਾਹਕ ਚੈਟ, ਐਪ ਜਾਂ ਈ-ਮੇਲ ਰਾਹੀਂ ਲਿਖਦੇ ਹਨ; ਰੇਟਿੰਗ, ਸੌਂਪਣਾ ਅਤੇ SLA ਇੱਥੇ ਕੰਮ ਕਰਦੇ ਹਨ।"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "ਗਾਹਕ, ਜਾਂਚ ਤੋਂ ਬਾਅਦ"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8179,6 +8209,7 @@ msgid "Down since {since}"
 msgstr "{since} ਤੋਂ ਬੰਦ"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "ਡਾਊਨਲੋਡ"
@@ -8764,6 +8795,7 @@ msgstr "ਨਾਮ ਦਰਜ ਕਰੋ।"
 msgid "Enter a size in MB, such as 10."
 msgstr "MB ਵਿੱਚ ਆਕਾਰ ਲਿਖੋ, ਜਿਵੇਂ 10।"
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "ਘੱਟੋ-ਘੱਟ 3 ਅੱਖਰਾਂ ਦਾ ਸਿਰਲੇਖ ਦਰਜ ਕਰੋ।"
@@ -9166,6 +9198,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9285,6 +9318,10 @@ msgstr "ਸੂਚੀ ਮੁਤਾਬਕ ਅੰਕੜੇ"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "ਫ਼ਾਈਲ"
 
@@ -10010,6 +10047,10 @@ msgstr "{people} ਲੋਕਾਂ ਨੂੰ ਜਾਵੇਗਾ।"
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
 msgstr "ਗਾਹਕ ਨੂੰ ਜਾਂਦਾ ਹੈ"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "ਅੱਗੇ ਵਧਣ ਨਾਲ ਪੁਸ਼ਟੀ ਕੀਤੀ ਲਾਗਤ ਤੋਂ ਵੱਧ ਖਰਚ ਹੋ ਸਕਦਾ ਹੈ।"
 
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
@@ -11555,7 +11596,7 @@ msgid "Keep everything"
 msgstr "ਸਭ ਕੁਝ ਰੱਖੋ"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "ਮੇਰਾ ਰੱਖੋ"
 
@@ -11743,7 +11784,9 @@ msgstr "ਲੇਬਲ ਗੱਲਬਾਤਾਂ ਨੂੰ ਵਿਸ਼ੇ ਅਨ�
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12424,7 +12467,7 @@ msgstr "ਸਭ ਤੋਂ ਲੰਮਾ:"
 msgid "Look"
 msgstr "ਦਿੱਖ"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "ਉਨ੍ਹਾਂ ਦਾ ਸੰਸਕਰਨ ਵੇਖੋ"
 
@@ -15002,6 +15045,10 @@ msgstr "ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਵੀ ਨਹੀਂ ਆਇਆ? ਆ�
 msgid "Not tracked"
 msgstr "ਟਰੈਕ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "ਵਰਤਿਆ ਨਹੀਂ ਜਾਂਦਾ"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15376,6 +15423,10 @@ msgstr "ਨਿਯਮਾਂ ਦੀ ਸੂਚੀ ਵਿੱਚ ਨੰਬਰ {place}
 msgid "Numbered list"
 msgstr "ਨੰਬਰਦਾਰ ਸੂਚੀ"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "ਨੰਬਰ, ਤਾਰੀਖਾਂ ਅਤੇ ਪਤੇ ਨਿਸ਼ਾਨਬੱਧ ਹਨ। ਉਹਨਾਂ ਨੂੰ ਅਸਲ ਨਾਲ ਮਿਲਾਓ।"
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15616,6 +15667,10 @@ msgstr "ਹਰ {every} ਵਿੱਚ ਇੱਕ ਮੇਲ"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "ਉਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਰੱਦੀ ਜਾਂ ਸਪੈਮ ਵਿੱਚ ਹੈ, ਨਾ ਭੇਜੀ ਨਵੀਂ ਈ-ਮੇਲ ਹੈ, ਜਾਂ ਕਿਸੇ ਹੋਰ ਕਿਸਮ ਦੀ ਹੈ। ਫੀਡਬੈਕ ਸਿਰਫ਼ ਫੀਡਬੈਕ ਨਾਲ ਮਿਲਦਾ ਹੈ।"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "ਇੱਕ ਪੰਨੇ ’ਤੇ ਇੱਕ ਵਾਰ ਵਿੱਚ ਪੜ੍ਹੇ ਜਾ ਸਕਣ ਤੋਂ ਵੱਧ ਟੈਕਸਟ ਹੈ।"
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16341,6 +16396,7 @@ msgid "Origin"
 msgstr "ਸਰੋਤ"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "ਅਸਲ"
@@ -16531,6 +16587,14 @@ msgstr "React, Next.js ਅਤੇ Nuxt ਲਈ ਪੈਕੇਜ: <0>npm install use
 msgid "Page"
 msgstr "ਪੰਨਾ"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "ਪੰਨਾ {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "ਪੰਨਾ {number} ਦਿਖਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "ਜਿਸ ਪੰਨੇ ਉੱਤੇ ਉਹ ਸਹਿਮਤ ਹੋਏ (ਵਿਕਲਪਿਕ)"
@@ -16540,13 +16604,23 @@ msgstr "ਜਿਸ ਪੰਨੇ ਉੱਤੇ ਉਹ ਸਹਿਮਤ ਹੋਏ (�
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "ਪੰਨੇ"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "ਪੜ੍ਹਨ ਲਈ ਬਾਕੀ ਪੰਨੇ"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "ਜੋ ਪੰਨੇ ਪੁਰਾਣੀ ਕੁੰਜੀ ਐਂਬੈੱਡ ਕਰਦੇ ਹਨ ਉਹ ਸਨਿੱਪਟ ਅੱਪਡੇਟ ਹੋਣ ਤੱਕ ਨਵੀਆਂ ਚੈਟਾਂ ਸ਼ੁਰੂ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਪਹਿਲਾਂ ਤੋਂ ਚੈਟ ਕਰ ਰਹੇ ਵਿਜ਼ਿਟਰਾਂ ਦਾ ਸੈਸ਼ਨ ਬਣਿਆ ਰਹਿੰਦਾ ਹੈ।"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "ਪੜ੍ਹੇ ਗਏ ਪੰਨੇ ਰੱਖੇ ਜਾਂਦੇ ਹਨ ਅਤੇ ਉਹਨਾਂ ਲਈ ਦੁਬਾਰਾ ਭੁਗਤਾਨ ਨਹੀਂ ਹੁੰਦਾ।"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -16738,6 +16812,10 @@ msgstr "{when} ਤੱਕ ਰੋਕਿਆ। ਤੁਹਾਡੀ ਫੀਡ ਫਿ�
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "ਰੋਕਿਆ ਗਿਆ। ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਤੱਕ {from} ਤੋਂ ਕੁਝ ਨਹੀਂ ਪੜ੍ਹਿਆ ਜਾਂਦਾ।"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, ਟੈਕਸਟ ਜਾਂ HTML, {max} ਤੱਕ।"
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17133,6 +17211,7 @@ msgid "Pick the file to import."
 msgstr "ਇੰਪੋਰਟ ਕਰਨ ਵਾਲੀ ਫ਼ਾਈਲ ਚੁਣੋ।"
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "ਫ਼ਾਈਲ ਚੁਣੋ, ਜਾਂ ਇੱਥੇ ਸੁੱਟੋ"
 
@@ -17885,6 +17964,10 @@ msgstr "ਗੱਲਬਾਤਾਂ, ਸੁਨੇਹੇ, ਲੇਬਲ ਅਤੇ ਕ
 msgid "Read help centers, collections and articles"
 msgstr "ਮਦਦ ਕੇਂਦਰ, ਸੰਗ੍ਰਹਿ ਅਤੇ ਲੇਖ ਪੜ੍ਹੋ"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "ਵੱਧ ਤੋਂ ਵੱਧ {most} ਵਿੱਚ ਪੜ੍ਹੋ"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "ਮੇਲਿੰਗ ਲਿਸਟਾਂ, ਗਾਹਕ ਅਤੇ ਸਹਿਮਤੀ ਰਿਕਾਰਡ ਪੜ੍ਹੋ"
@@ -17934,6 +18017,10 @@ msgstr "ਗਾਈਡ ਪੜ੍ਹੋ"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "ਵਰਕਸਪੇਸ, ਮੈਂਬਰ, ਇਨਬਾਕਸ ਅਤੇ ਚੈਨਲ ਪੜ੍ਹੋ"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "ਕੀ ਇਹ PDF ਪੜ੍ਹਨੀ ਹੈ?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -17990,7 +18077,7 @@ msgstr "ਪੜ੍ਹਨ, 30 ਦਿਨ"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "ਤਿਆਰ"
 
@@ -18548,6 +18635,11 @@ msgstr "ਮੁੜ ਖੋਲ੍ਹੀ ਗਈ"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "ਬਦਲੋ"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "ਫਾਈਲ ਬਦਲੋ"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21279,6 +21371,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "ਉਹ ਸਾਈਟਾਂ ਜਿਨ੍ਹਾਂ ਨੇ ਪਿਛਲੇ 90 ਦਿਨਾਂ ਵਿੱਚ ਚੈਟ ਵਿੰਡੋ ਲੋਡ ਕੀਤੀ, ਸਭ ਤੋਂ ਨਵੀਂ ਪਹਿਲਾਂ। ਲਾਈਵ ਅੱਪਡੇਟ ਹੁੰਦਾ ਹੈ।"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "ਆਕਾਰ"
@@ -21487,6 +21580,10 @@ msgstr "ਕੁਝ ਲਿੰਕ https: ਦੀ ਥਾਂ http: ਵਰਤਦੇ ਹ
 msgid "Some of the values are not valid."
 msgstr "ਕੁਝ ਮੁੱਲ ਵੈਧ ਨਹੀਂ ਹਨ।"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "ਕੁਝ ਪੰਨੇ ਪੜ੍ਹੇ ਨਹੀਂ ਜਾ ਸਕੇ।"
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "ਫ਼ਾਈਲ ਦੇ ਕੁਝ ਹਿੱਸੇ ਨਹੀਂ ਪਹੁੰਚੇ। ਉਹਨਾਂ ਨੂੰ ਭੇਜਣ ਲਈ ਉਹੀ ਫ਼ਾਈਲ ਦੁਬਾਰਾ ਚੁਣੋ।"
@@ -21506,6 +21603,11 @@ msgstr "ਕੋਈ ਇੱਥੋਂ ਇਸ ਮੇਲਿੰਗ ਲਿਸਟ ਨੂ�
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "ਕੋਈ ਫਾਰਵਰਡ ਦਾ ਜਵਾਬ ਦਿੰਦਾ ਹੈ"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "ਕਿਸੇ ਨੇ ਇਹ ਟੈਕਸਟ ਬਦਲ ਦਿੱਤਾ ਹੈ। ਇਸਦੀ ਦੁਬਾਰਾ ਜਾਂਚ ਕਰੋ।"
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21532,6 +21634,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "ਇਸ ਦੌਰਾਨ ਕਿਸੇ ਨੇ ਇਹ ਪਾਠ ਸੰਭਾਲ ਲਿਆ।"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "ਤੁਹਾਡੇ ਸੰਪਾਦਨ ਦੌਰਾਨ ਕਿਸੇ ਨੇ ਇਹ ਪਾਠ ਸੰਭਾਲ ਲਿਆ।"
@@ -22400,8 +22503,8 @@ msgstr "{sender} ਲਈ ਟੀਮ ਮੈਂਬਰ"
 msgid "Team note"
 msgstr "ਟੀਮ ਨੋਟ"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "ਸਿਰਫ਼ ਟੀਮ"
 
@@ -22482,6 +22585,7 @@ msgstr "ਟੈਸਟ ਸਿਰਫ਼ ਵਰਕਸਪੇਸ ਦੇ ਮੈਂਬ�
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -22597,13 +22701,21 @@ msgstr "ਏਜੰਟ ਇਸ ਭਾਸ਼ਾ ਵਿੱਚ ਆਪਣੇ ਆਪ ਜ
 msgid "The agent is working on it. This can take a minute."
 msgstr "ਏਜੰਟ ਕੰਮ ਕਰ ਰਿਹਾ ਹੈ। ਇਸ ਵਿੱਚ ਇੱਕ ਮਿੰਟ ਲੱਗ ਸਕਦਾ ਹੈ।"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "ਏਜੰਟ ਇਹ ਤੁਹਾਨੂੰ ਲਿਖਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਵਿਅਕਤੀ ਨੂੰ ਦੱਸ ਸਕਦਾ ਹੈ।"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "ਏਜੰਟ ਇਸਦਾ ਟੈਕਸਟ ਵਰਤ ਸਕਦਾ ਹੈ। ਫਾਈਲ ਆਪ ਗਾਹਕਾਂ ਨੂੰ ਕਦੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ।"
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "ਏਜੰਟ ਤੁਰੰਤ ਇਸਦੀ ਵਰਤੋਂ ਬੰਦ ਕਰ ਦਿੰਦਾ ਹੈ।"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "ਏਜੰਟ ਤੁਰੰਤ ਪੁਰਾਣੇ ਟੈਕਸਟ ਦੀ ਵਰਤੋਂ ਬੰਦ ਕਰ ਦਿੰਦਾ ਹੈ।"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "The agent then answers customers by itself, without a member reading the text first."
@@ -23133,6 +23245,20 @@ msgstr "ਖੇਤਰ ਸਿਰਫ਼ ਇਹਨਾਂ ਇਨਬਾਕਸਾਂ �
 msgid "The file"
 msgstr "ਫ਼ਾਈਲ"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "ਫਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "ਫਾਈਲ ਵਿੱਚ 400,000 ਤੋਂ ਵੱਧ ਅੱਖਰਾਂ ਦਾ ਟੈਕਸਟ ਹੈ।"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "ਫਾਈਲ ਵਿੱਚ ਕੋਈ ਟੈਕਸਟ ਨਹੀਂ ਹੈ।"
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "ਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ ਹੈ।"
@@ -23148,6 +23274,15 @@ msgstr "ਫ਼ਾਈਲ {size} ਹੈ; ਇਹ ਸਰਵਰ {max} ਤੱਕ ਦ�
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "ਫ਼ਾਈਲ ਇੱਕ ਪੁਰਾਣੀ mboxo ਫ਼ਾਈਲ ਹੈ"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "ਫਾਈਲ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ।"
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "ਫਾਈਲ ਖਰਾਬ ਹੈ ਜਾਂ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।"
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23166,7 +23301,13 @@ msgstr "ਫ਼ਾਈਲ 20 MB ਤੋਂ ਵੱਡੀ ਹੈ। ਇਸਨੂੰ �
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "ਫ਼ਾਈਲ ਇੱਕ ਐਕਸਪੋਰਟ ਫ਼ਾਈਲ ਲਈ ਇਸ ਸਰਵਰ ਦੀ ਸੀਮਾ ਤੋਂ ਵੱਡੀ ਹੈ। ਐਕਸਪੋਰਟ ਨੂੰ ਵੰਡੋ, ਜਾਂ ਸਰਵਰ ਦੇ ਆਪਰੇਟਰ ਤੋਂ ਪੁੱਛੋ।"
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "ਫਾਈਲ ਸੁਰੱਖਿਅਤ ਹੈ। ਸੁਰੱਖਿਆ ਹਟਾਓ, ਫਿਰ ਇਸਨੂੰ ਦੁਬਾਰਾ ਜੋੜੋ।"
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ।"
@@ -23629,6 +23770,10 @@ msgstr "ਸਭ ਤੋਂ ਪੁਰਾਣੀ {0} ਤੋਂ ਉਡੀਕ ਵਿੱ
 msgid "The original changed after this translation was written."
 msgstr "ਇਹ ਅਨੁਵਾਦ ਲਿਖੇ ਜਾਣ ਤੋਂ ਬਾਅਦ ਮੂਲ ਬਦਲ ਗਿਆ।"
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "ਅਸਲ ਫਾਈਲ ਦਿਖਾਈ ਨਹੀਂ ਜਾ ਸਕੀ। ਇਸਦੀ ਬਜਾਏ ਡਾਊਨਲੋਡ ਕਰੋ।"
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "ਦੂਜੇ ਇਨਬਾਕਸ ਕੋਲ ਕੋਈ ਈ-ਮੇਲ ਚੈਨਲ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਈ-ਮੇਲ ਗੱਲਬਾਤ ਉੱਥੇ ਨਹੀਂ ਜਾ ਸਕਦੀ। ਪਹਿਲਾਂ ਉਸ ਵਿੱਚ ਇੱਕ ਈ-ਮੇਲ ਚੈਨਲ ਜੋੜੋ।"
@@ -23672,6 +23817,11 @@ msgstr "ਪੰਨਾ ਜਾਂ ਘਟਨਾ ਜਨਤਕ ਨਹੀਂ ਹੈ"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "ਪੰਨਾ ਹੁਣ ਇਸ ਡੋਮੇਨ ਉੱਤੇ ਜਵਾਬ ਨਹੀਂ ਦੇਵੇਗਾ। ਇਸ ਸਰਵਰ ਉੱਤੇ ਉਸਦਾ ਪਤਾ ਕੰਮ ਕਰਦਾ ਰਹੇਗਾ।"
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "PDF ਦੇ ਪੰਨੇ {provider} ਨੂੰ ਭੇਜੇ ਜਾਂਦੇ ਹਨ, ਜੋ ਉਹਨਾਂ ਦਾ ਟੈਕਸਟ ਲਿਖਦਾ ਹੈ।"
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -23788,6 +23938,7 @@ msgstr "ਪ੍ਰਦਾਤਾ ਨੇ ਹੌਲੀ ਹੋਣ ਲਈ ਕਿਹਾ"
 msgid "The provider declined to answer"
 msgstr "ਪ੍ਰਦਾਤਾ ਨੇ ਜਵਾਬ ਦੇਣ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "ਪ੍ਰਦਾਤਾ ਨੇ ਜਵਾਬ ਨਹੀਂ ਦਿੱਤਾ, ਜਾਂ ਉਹ ਕੁੰਜੀ ਜਾਂ ਖਾਤੇ ਵਿੱਚ ਸਮੱਸਿਆ ਦੱਸ ਰਿਹਾ ਹੈ।"
@@ -24160,6 +24311,10 @@ msgstr "ਟੈਸਟ ਅਜੇ ਵੀ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਚੁ�
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "ਟੈਸਟ ਇੱਕ ਕਦਮ ਉੱਤੇ ਰੁਕ ਗਿਆ।"
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "ਟੈਕਸਟ ਸਹੀ ਹੈ"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
@@ -24775,6 +24930,7 @@ msgstr "ਇਹ ਈ-ਮੇਲ ਪਤਾ ਬਾਊਂਸ ਹੋਇਆ ਜਾਂ �
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "ਇਹ ਐਂਟਰੀ ਨਿਰਧਾਰਤ ਹੈ। ਪ੍ਰਕਾਸ਼ਿਤ ਕਰ ਸਕਣ ਵਾਲਾ ਮੈਂਬਰ ਇਸਨੂੰ ਕਰਦਾ ਹੈ।"
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "ਇਸ ਫ਼ਾਈਲ ਕਿਸਮ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।"
@@ -25038,6 +25194,7 @@ msgid "This month’s budget is spent"
 msgstr "ਇਸ ਮਹੀਨੇ ਦਾ ਬਜਟ ਖਤਮ ਹੋ ਗਿਆ"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "ਇਸ ਮਹੀਨੇ ਦਾ ਬਜਟ ਖਤਮ ਹੋ ਗਿਆ। ਜਾਰੀ ਰੱਖਣ ਲਈ ਇਸਨੂੰ ਵਧਾਓ।"
@@ -25373,6 +25530,7 @@ msgstr "ਟਾਈਮਆਊਟ"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25407,6 +25565,10 @@ msgstr "ਉਸ ਮੈਂਬਰ ਨੂੰ ਜਿਸ ਕੋਲ <0>{cap} ਤੋਂ 
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "ਕਿਸੇ ਨੂੰ ਸਬਸਕ੍ਰਾਈਬ ਕੀਤੇ ਬਿਨਾਂ ਗਾਹਕ ਸੂਚੀ ਲਿਆਉਣ ਲਈ।"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "ਜਾਂਚ ਬਾਕੀ"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -25566,6 +25728,7 @@ msgstr "ਇਸ ਸਰਵਰ ਲਈ ਇਸ ਸਰਟੀਫਿਕੇਟ ਉੱਤ�
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
@@ -26109,6 +26272,11 @@ msgstr "ਚੱਲ ਰਿਹਾ"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "{max} ਅਤੇ 100,000 ਕਤਾਰਾਂ ਤੱਕ, ਹੈਡਰ ਕਤਾਰ ਸਮੇਤ। ਤੁਰਕੀ ਜਾਂ ਪੱਛਮੀ ਏਨਕੋਡਿੰਗ ਵਿੱਚ Excel ਫ਼ਾਈਲਾਂ ਅਤੇ ਕਾਮਾ, ਸੈਮੀਕੋਲਨ ਜਾਂ ਟੈਬ ਨਾਲ ਵੱਖ ਕੀਤੇ ਕਾਲਮ ਜਿਵੇਂ ਹਨ ਉਵੇਂ ਪੜ੍ਹੇ ਜਾਂਦੇ ਹਨ।"
 
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "{most} ਤੱਕ"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "100 ਅੱਖਰਾਂ ਤੱਕ।"
@@ -26200,6 +26368,7 @@ msgid "Upload logo"
 msgstr "ਲੋਗੋ ਅੱਪਲੋਡ ਕਰੋ"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "{name} ਦਾ ਅੱਪਲੋਡ"
@@ -26396,7 +26565,7 @@ msgid "Use the usual choice"
 msgstr "ਆਮ ਚੋਣ ਵਰਤੋ"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "ਉਨ੍ਹਾਂ ਦਾ ਸੰਸਕਰਨ ਵਰਤੋ"
 
@@ -26416,7 +26585,7 @@ msgstr "ਮੈਂਬਰ ਤੋਂ ਬਿਨਾਂ ਇਸ ਟੀਮ ਨੂੰ ਦ
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "ਸੌਂਪਣ ਅਤੇ ਫਿਲਟਰਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ; ਵੇਰਵਾ ਟੀਮ ਸੂਚੀ ਵਿੱਚ ਨਾਮ ਹੇਠ ਦਿਖਦਾ ਹੈ।"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "ਸਿਰਫ਼ ਉਹਨਾਂ ਡਰਾਫਟਾਂ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ ਜੋ ਪਹਿਲਾਂ ਕੋਈ ਮੈਂਬਰ ਪੜ੍ਹਦਾ ਹੈ।"
 
@@ -27473,8 +27642,10 @@ msgstr "ਜਦੋਂ ਗੱਲਬਾਤ ਦਾ ਨਾ ਕੋਈ ਜ਼ਿੰਮ�
 msgid "Who is it for?"
 msgstr "ਇਹ ਕਿਸ ਲਈ ਹੈ?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "ਕਿਸਨੂੰ ਦੱਸਿਆ ਜਾ ਸਕਦਾ ਹੈ"
 

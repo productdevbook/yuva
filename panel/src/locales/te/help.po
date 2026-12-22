@@ -126,6 +126,10 @@ msgstr "పాఠకులు ఉపయోగించే పదాలను క
 msgid "Address"
 msgstr "చిరునామా"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "AI ఏజెంట్"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "సహాయ కేంద్రాన్ని సృష్టించ�
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "ప్రచురించిన తర్వాత కస్టమర్లు దీన్ని పబ్లిక్ పేజీలో, విడ్జెట్‌లో, మీ యాప్‌లో కనుగొంటారు."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "అందులో ఏముందో కస్టమర్‌లకు చెప్పవచ్చు, లింక్ లేకుండా."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "అందులో ఏముందో కస్టమర్‌లకు చెప్పవచ్చు."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "కస్టమర్లు ఇకపై ఈ కథనాన్ని చూడలేరు."
@@ -379,6 +391,10 @@ msgstr "వివరణ"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "తేడాలు"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "వాడవద్దు"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "అన్ని అనువాదాలు, వాటి సవరణ�
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "అందరూ"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "మీకు రాసే ఎవరికైనా ఈ కథనంలో ఏముందో చెప్పవచ్చు."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "పాఠకులలో {0} మందికి మాత్రమే �
 msgid "Only for your team?"
 msgstr "మీ బృందానికి మాత్రమేనా?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "ప్రచురించగల సభ్యులు మాత్రమే దీన్ని మార్చగలరు."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "ఈ ఇన్‌బాక్స్ చూసే బృంద సభ్యులు మాత్రమే దీన్ని చదువుతారు. దీన్ని కస్టమర్‌కు పంపలేరు."
@@ -1003,6 +1027,14 @@ msgstr "టీమ్"
 msgid "Team only"
 msgstr "బృందం మాత్రమే"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "కస్టమర్‌లకు చెప్పండి"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "ఏజెంట్‌కు ఈ కథనం తెలియదు."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "డ్రాఫ్ట్ ప్రచురించిన కాపీతో సమానం."
@@ -1088,6 +1120,14 @@ msgstr "శీర్షిక లేదు"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "అప్‌డేట్ చేయబడింది"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "వాడండి"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "ముందుగా ఒక సభ్యుడు చదివే డ్రాఫ్ట్‌లలో మాత్రమే వాడబడుతుంది."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

@@ -126,6 +126,10 @@ msgstr "把讀者使用的詞新增到文章的搜尋詞中也有說明。"
 msgid "Address"
 msgstr "地址"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "AI 代理"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "建立說明中心"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "發佈後，客戶可以在公開頁面、小工具和您的應用程式中找到它。"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "可以告訴客戶其中的內容，但不附連結。"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "可以告訴客戶其中的內容。"
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "客戶將不再看到這篇文章。"
@@ -379,6 +391,10 @@ msgstr "說明"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "差異"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "不使用"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "所有翻譯及其修訂和計數器都會刪除。"
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "所有人"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "任何寫信給你的人都可能被告知這篇文章的內容。"
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "只有 {0} 的讀者認為有說明。讀者在閱讀後立即給你寫�
 msgid "Only for your team?"
 msgstr "僅限您的團隊？"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "只有可以發布的成員才能變更此項。"
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "只有能看到此收件匣的團隊成員可以閱讀。無法傳送給客戶。"
@@ -1003,6 +1027,14 @@ msgstr "團隊"
 msgid "Team only"
 msgstr "僅團隊"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "告訴客戶"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "代理不知道這篇文章。"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "草稿與已發布版本相同。"
@@ -1088,6 +1120,14 @@ msgstr "無標題"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "已更新"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "使用"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "僅用於成員先行閱讀的草稿。"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

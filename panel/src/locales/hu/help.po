@@ -126,6 +126,10 @@ msgstr "Az is segít, ha az olvasók által használt szavakat hozzáadod a cikk
 msgid "Address"
 msgstr "Cím"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "MI-ügynök"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Súgóközpont létrehozása"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Közzététel után az ügyfelek a nyilvános oldalon, a widgetben és az alkalmazásában találják meg."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Az ügyfeleknek elmondható, mi áll benne, hivatkozás nélkül."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Az ügyfeleknek elmondható, mi áll benne."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Az ügyfelek többé nem látják ezt a cikket."
@@ -379,6 +391,10 @@ msgstr "Leírás"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Eltérések"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Ne használja"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Minden fordítás, a változataik és a számlálóik törlődnek."
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Mindenki"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Bárkinek, aki ír nektek, elmondható, mi áll ebben a cikkben."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Az olvasók csak {0} része találta hasznosnak. Az olvasók közvetlen�
 msgid "Only for your team?"
 msgstr "Csak a csapatának?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Ezt csak azok a tagok módosíthatják, akik közzétehetnek."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Csak azok a csapattagok olvassák, akik látják ezt a postafiókot. Ügyfélnek nem küldhető el."
@@ -1003,6 +1027,14 @@ msgstr "Csapat"
 msgid "Team only"
 msgstr "Csak a csapat"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Mondja el az ügyfeleknek"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Az ügynök nem ismeri ezt a cikket."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "A piszkozat megegyezik a közzétett példánnyal."
@@ -1088,6 +1120,14 @@ msgstr "Névtelen"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Frissítve"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Használja"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Csak olyan piszkozatokban használja, amelyeket előbb egy tag elolvas."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

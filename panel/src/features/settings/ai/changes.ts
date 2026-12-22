@@ -12,6 +12,7 @@ import {
   type AiInboxUpdate,
   type AiModelChoice,
   type AiQuestion,
+  type HelpArticleSummary,
 } from "@/lib/api"
 
 export function changedFields<T extends object>(base: T, next: T): Partial<T> {
@@ -106,6 +107,53 @@ export const textUpdate = (from: AiDocument, values: TextFields): AiDocumentUpda
   const { audience, ...changes } = changedFields(textFields(from), values)
   return { ...changes, ...(audience && { audience }), base_version: from.version }
 }
+
+export const beingRead = ({ state }: AiDocument) => state === "waiting" || state === "reading"
+
+export const hasText = ({ state }: AiDocument) => state !== "reading" && state !== "failed"
+
+export const unchecked = (d: AiDocument) => d.kind === "pdf" && d.audience === "customers" && !d.reviewed_at
+
+export const mayConfirm = (d: AiDocument, seen: string | undefined) =>
+  unchecked(d) && hasText(d) && !!d.version && d.version === seen
+
+export type Told = AiAudience | "checked" | "never"
+
+export const toldOf = (d: AiDocument): Told => (unchecked(d) ? "checked" : d.audience)
+
+export const toldOfArticle = ({ visibility, ai_use }: Pick<HelpArticleSummary, "visibility" | "ai_use">): Told =>
+  ai_use === "never" ? "never" : ai_use === "answers" || visibility === "public" ? "customers" : "team"
+
+export type ReadingCost = { pages: number; usd: number }
+
+export const canRetry = ({ state, error }: AiDocument) => state === "failed" && error !== "too_long"
+
+export const keepsPages = ({ kind, error }: AiDocument) => kind === "pdf" && error !== "too_long" && error !== "no_text"
+
+export function readingCost(err: unknown): ReadingCost | undefined {
+  if (!(err instanceof ApiError) || err.code !== "confirm_cost_mismatch") return undefined
+  const { pages, estimated_cost_usd: usd } = err.body as { pages?: number; estimated_cost_usd?: number }
+  return pages !== undefined && usd !== undefined ? { pages, usd } : undefined
+}
+
+export const uploadFields = (
+  replaced: AiDocument | undefined,
+  { locale, ...added }: Omit<TextFields, "body">,
+  confirmed?: number
+): Record<string, string> => ({
+  ...(replaced ? { base_version: replaced.version ?? "" } : { ...added, ...(locale && { locale }) }),
+  ...(confirmed !== undefined && { confirm_cost_usd: String(confirmed) }),
+})
+
+export const titleOf = (filename: string) =>
+  [
+    ...filename
+      .replace(/\.[^.]*$/, "")
+      .replace(/[_\s]+/g, " ")
+      .trim(),
+  ]
+    .slice(0, 200)
+    .join("")
 
 export function changedDocument(err: unknown) {
   if (!(err instanceof ApiError) || err.code !== "version_conflict") return undefined
