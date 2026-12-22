@@ -488,7 +488,7 @@ not the product alias of #210.
   and merging contacts hold them `FOR NO KEY UPDATE`, so a foreign key to them still passes.
 - Merging contacts (by a member or at sign-in) against what is written meanwhile: whatever locks a conversation, a
   discussion or a board and then needs the contact (a message or mail from them, also one posted with an API key, a
-  rating, new recipients of a composed draft, a reader's posts, votes and follows) first takes the contact's advisory
+  rating, new recipients of a composed draft, a split, a reader's posts, votes and follows) first takes the contact's advisory
   lock shared, which a merge, a deletion of the contact or of the reader's account and a post marked as spam take
   exclusively before any row (`LockSpamSender`). The merge locks the contact's discussions, then its conversations (the
   order linking feedback to an idea uses), moves the contact's rows, then locks the contact `FOR UPDATE`, which waits

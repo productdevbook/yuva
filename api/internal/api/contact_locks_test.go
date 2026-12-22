@@ -496,3 +496,22 @@ func TestConfirmationLinkWaitsForItsContactFirst(t *testing.T) {
 		t.Fatalf("a link of a contact that is gone: %d", r.status)
 	}
 }
+
+func TestSplitWaitsForAMergeWithNothingLocked(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	source := ct.session(h, map[string]any{})
+	conv := source.start("first")
+	second := source.expect(http.StatusCreated, "POST", "/client/v1/conversations/"+conv+"/messages", map[string]any{"body": "second", "client_id": unique("c")}).str("id")
+	tx := h.begin()
+	execTx(t, tx, "hold the merge lock", mergeLock, ct.ws, source.contactID)
+	done := behind(h, tx, func() response {
+		return ct.owner.do("POST", "/v1/conversations/"+conv+"/split", map[string]any{"message_id": second})
+	})
+	execTx(t, tx, "the split holds its conversation while it waits", lockConversation, conv)
+	commitTx(t, tx)
+	if r := <-done; r.status != http.StatusCreated {
+		t.Fatalf("split: %d %s", r.status, r.raw)
+	}
+}
