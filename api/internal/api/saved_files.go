@@ -102,7 +102,8 @@ func (o savedFileOwner) id() uuid.UUID {
 	return *o.macro
 }
 
-func (o savedFileOwner) lock(ctx context.Context, q *store.Queries, p principal) error {
+// lockSavedFileOwner checks again what the caller may edit: the upload took its time.
+func (s *Server) lockSavedFileOwner(ctx context.Context, q *store.Queries, p principal, o savedFileOwner) error {
 	if _, err := q.LockWorkspaceKey(ctx, p.workspaceID); err != nil {
 		return err
 	}
@@ -111,12 +112,20 @@ func (o savedFileOwner) lock(ctx context.Context, q *store.Queries, p principal)
 		if store.IsNotFound(err) {
 			return errCannedReplyGone
 		}
+		if err != nil {
+			return err
+		}
+		_, err = s.cannedFilesOwner(ctx, q, p, *o.canned)
 		return err
 	}
 	_, err := q.LockMacro(ctx, store.LockMacroParams{WorkspaceID: p.workspaceID, ID: *o.macro})
 	if store.IsNotFound(err) {
 		return errMacroGone
 	}
+	if err != nil {
+		return err
+	}
+	_, err = s.macroFilesOwner(ctx, q, p, *o.macro)
 	return err
 }
 
@@ -143,7 +152,7 @@ func (s *Server) addSavedFile(ctx context.Context, p principal, o savedFileOwner
 	}
 	var f store.SavedFile
 	err = s.st.InTx(ctx, func(q *store.Queries) error {
-		if err := o.lock(ctx, q, p); err != nil {
+		if err := s.lockSavedFileOwner(ctx, q, p, o); err != nil {
 			return err
 		}
 		held, err := q.ListSavedFiles(ctx, store.ListSavedFilesParams{WorkspaceID: p.workspaceID, OwnerIds: []uuid.UUID{o.id()}})
@@ -170,7 +179,7 @@ func (s *Server) addSavedFile(ctx context.Context, p principal, o savedFileOwner
 
 func (s *Server) removeSavedFile(ctx context.Context, p principal, o savedFileOwner, id uuid.UUID) error {
 	return s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		if err := o.lock(ctx, q, p); err != nil {
+		if err := s.lockSavedFileOwner(ctx, q, p, o); err != nil {
 			return err
 		}
 		key, err := q.DeleteSavedFile(ctx, store.DeleteSavedFileParams{WorkspaceID: p.workspaceID, ID: id, OwnerID: o.id()})
@@ -209,17 +218,17 @@ func attachmentDisposition(filename string) *string {
 }
 
 // cannedFilesOwner is a canned reply the caller may edit.
-func (s *Server) cannedFilesOwner(ctx context.Context, p principal, id uuid.UUID) (savedFileOwner, error) {
+func (s *Server) cannedFilesOwner(ctx context.Context, q *store.Queries, p principal, id uuid.UUID) (savedFileOwner, error) {
 	if err := requireManagerOrKey(p); err != nil {
 		return savedFileOwner{}, err
 	}
-	_, _, err := s.cannedFor(ctx, s.st.Queries, p, id)
+	_, _, err := s.cannedFor(ctx, q, p, id)
 	return savedFileOwner{canned: &id}, err
 }
 
 // macroFilesOwner is a macro the caller may edit.
-func (s *Server) macroFilesOwner(ctx context.Context, p principal, id uuid.UUID) (savedFileOwner, error) {
-	m, _, err := macroFor(ctx, s.st.Queries, p, id)
+func (s *Server) macroFilesOwner(ctx context.Context, q *store.Queries, p principal, id uuid.UUID) (savedFileOwner, error) {
+	m, _, err := macroFor(ctx, q, p, id)
 	if err != nil {
 		return savedFileOwner{}, err
 	}
@@ -235,7 +244,7 @@ func mayChangeSavedFiles(p principal) error {
 
 func (s *Server) CreateCannedReplyFile(ctx context.Context, req oas.CreateCannedReplyFileRequestObject) (oas.CreateCannedReplyFileResponseObject, error) {
 	p := principalFrom(ctx)
-	o, err := s.cannedFilesOwner(ctx, p, req.CannedReplyId)
+	o, err := s.cannedFilesOwner(ctx, s.st.Queries, p, req.CannedReplyId)
 	if err != nil {
 		return nil, err
 	}
@@ -251,7 +260,7 @@ func (s *Server) CreateCannedReplyFile(ctx context.Context, req oas.CreateCanned
 
 func (s *Server) DownloadCannedReplyFile(ctx context.Context, req oas.DownloadCannedReplyFileRequestObject) (oas.DownloadCannedReplyFileResponseObject, error) {
 	p := principalFrom(ctx)
-	o, err := s.cannedFilesOwner(ctx, p, req.CannedReplyId)
+	o, err := s.cannedFilesOwner(ctx, s.st.Queries, p, req.CannedReplyId)
 	if err != nil {
 		return nil, err
 	}
@@ -267,7 +276,7 @@ func (s *Server) DownloadCannedReplyFile(ctx context.Context, req oas.DownloadCa
 
 func (s *Server) DeleteCannedReplyFile(ctx context.Context, req oas.DeleteCannedReplyFileRequestObject) (oas.DeleteCannedReplyFileResponseObject, error) {
 	p := principalFrom(ctx)
-	o, err := s.cannedFilesOwner(ctx, p, req.CannedReplyId)
+	o, err := s.cannedFilesOwner(ctx, s.st.Queries, p, req.CannedReplyId)
 	if err != nil {
 		return nil, err
 	}
@@ -282,7 +291,7 @@ func (s *Server) DeleteCannedReplyFile(ctx context.Context, req oas.DeleteCanned
 
 func (s *Server) CreateMacroFile(ctx context.Context, req oas.CreateMacroFileRequestObject) (oas.CreateMacroFileResponseObject, error) {
 	p := principalFrom(ctx)
-	o, err := s.macroFilesOwner(ctx, p, req.MacroId)
+	o, err := s.macroFilesOwner(ctx, s.st.Queries, p, req.MacroId)
 	if err != nil {
 		return nil, err
 	}
@@ -298,7 +307,7 @@ func (s *Server) CreateMacroFile(ctx context.Context, req oas.CreateMacroFileReq
 
 func (s *Server) DownloadMacroFile(ctx context.Context, req oas.DownloadMacroFileRequestObject) (oas.DownloadMacroFileResponseObject, error) {
 	p := principalFrom(ctx)
-	o, err := s.macroFilesOwner(ctx, p, req.MacroId)
+	o, err := s.macroFilesOwner(ctx, s.st.Queries, p, req.MacroId)
 	if err != nil {
 		return nil, err
 	}
@@ -314,7 +323,7 @@ func (s *Server) DownloadMacroFile(ctx context.Context, req oas.DownloadMacroFil
 
 func (s *Server) DeleteMacroFile(ctx context.Context, req oas.DeleteMacroFileRequestObject) (oas.DeleteMacroFileResponseObject, error) {
 	p := principalFrom(ctx)
-	o, err := s.macroFilesOwner(ctx, p, req.MacroId)
+	o, err := s.macroFilesOwner(ctx, s.st.Queries, p, req.MacroId)
 	if err != nil {
 		return nil, err
 	}

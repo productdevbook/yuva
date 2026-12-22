@@ -402,6 +402,35 @@ func TestTranscriptsOfTwoConversationsWaitForOneAddress(t *testing.T) {
 	}
 }
 
+func TestConfirmedTranscriptRunTwiceSendsOne(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ct.mailChannel()
+	cs := ct.session(h, map[string]any{})
+	conv := cs.start("a question")
+	typed := unique("visitor") + "@example.com"
+	cs.expect(http.StatusAccepted, "POST", "/client/v1/conversations/"+conv+"/transcript", map[string]any{"email": typed})
+	confirmTypedEmail(t, h, confirmLink(t, h.mail.wait(t, typed, 1)[0].Text))
+	queued := h.jobs("confirmed_transcript", ct.ws)
+	if len(queued) != 1 {
+		t.Fatalf("%d jobs", len(queued))
+	}
+	var a api.ConfirmedTranscriptArgs
+	if err := json.Unmarshal(queued[0].args, &a); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.srv.QueueConfirmedTranscript(t.Context(), a); err != nil {
+		t.Fatal(err)
+	}
+	if n := h.runTranscripts(ct.ws); n != 1 {
+		t.Fatalf("%d mails after a second run", n)
+	}
+	if n := h.count("SELECT count(*) FROM messages WHERE conversation_id = $1 AND event ->> 'type' = 'transcript_sent'", conv); n != 1 {
+		t.Fatalf("%d events", n)
+	}
+}
+
 // A message locks its conversation and then the contact who wrote it.
 func TestTranscriptsDoNotHoldTheContactWhileTheyWaitForTheConversation(t *testing.T) {
 	t.Parallel()

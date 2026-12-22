@@ -375,6 +375,34 @@ func TestAIGreetingsAndThanks(t *testing.T) {
 }
 
 // The answers are written by hand: this shows what the check reads and what a refusal does, not that a model refuses.
+func TestAISendsNoWithdrawnKnowledgeAgain(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h := stepHarness(t, fake)
+	tm := newTeam(t, h)
+	tm.connectAI()
+	for name, withdraw := range map[string]func(id string){
+		"deleted": func(id string) { tm.owner.expect(http.StatusNoContent, "DELETE", "/v1/ai/documents/"+id, nil) },
+		"team only": func(id string) {
+			tm.owner.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"audience": "team"})
+		},
+	} {
+		id := tm.aiDocument(tm.owner, "Refunds "+name, "customers", "A refund takes five days.")
+		h.runAIIndex(tm.ws)
+		fake.script(func(step string, _ ai.Request) (any, error) {
+			if step == "answer" {
+				withdraw(id)
+				return answers("Five days.", "1"), nil
+			}
+			return checkPasses, nil
+		})
+		r := tm.try(map[string]any{"question": "When is my refund coming?"})
+		if r.body["outcome"] != "hand_over" || r.body["reason"] != "unsure" || r.body["text"] != nil || len(fake.requests()) != 1 {
+			t.Errorf("%s: %d calls, %s", name, len(fake.requests()), r.raw)
+		}
+	}
+}
+
 func TestAIHandsOverWhatTheCheckRefuses(t *testing.T) {
 	t.Parallel()
 	raw, err := os.ReadFile("testdata/ai/another_platform.json")

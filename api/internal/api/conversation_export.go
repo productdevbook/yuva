@@ -578,7 +578,7 @@ func (a *conversationArchive) each(ctx context.Context, add func(c store.ListCon
 }
 
 func (a *conversationArchive) eachMessage(ctx context.Context, conversation uuid.UUID, add func(m exportedThreadMessage) error) error {
-	arg := store.ListMessagesToExportParams{WorkspaceID: a.ex.WorkspaceID, ConversationID: conversation, Kinds: a.kinds, Lim: conversationExportPage}
+	arg := store.ListMessagesToExportParams{WorkspaceID: a.ex.WorkspaceID, InboxIds: a.ex.InboxIds, ConversationID: conversation, Kinds: a.kinds, Lim: conversationExportPage}
 	for {
 		rows, err := a.s.st.ListMessagesToExport(ctx, arg)
 		if err != nil {

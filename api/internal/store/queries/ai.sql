@@ -213,6 +213,10 @@ DELETE FROM ai_passages WHERE workspace_id = @workspace_id AND inbox_id = @inbox
 UPDATE ai_passages SET audience = @audience
 WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND document_id = @document_id::uuid;
 
+-- name: CountAiPassages :one
+SELECT count(*) FROM ai_passages
+WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND id = ANY(@ids::uuid[]) AND (NOT @customers_only::boolean OR audience = 'customers');
+
 -- name: AddAiPassages :exec
 INSERT INTO ai_passages (id, workspace_id, inbox_id, article_id, document_id, locale, position, audience, title, heading, keywords, body, hash, tokens, search_config)
 SELECT unnest(@ids::uuid[]), @workspace_id, @inbox_id, sqlc.narg(article_id)::uuid, sqlc.narg(document_id)::uuid, unnest(@locales::text[]),

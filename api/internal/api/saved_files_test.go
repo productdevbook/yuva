@@ -234,6 +234,37 @@ func TestRenamingACannedReplyKeepsTheBodySavedMeanwhile(t *testing.T) {
 	}
 }
 
+func TestSavedFileWhoseOwnerMovedDuringTheUpload(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	second := tm.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Second", "slug": unique("second")}).body["inbox"].(map[string]any)["id"].(string)
+	key := h.client()
+	key.bearer = tm.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "limited", "inbox_ids": []string{tm.inbox}, "scopes": []string{"conversations:read", "canned_replies:write"}}).str("secret")
+	canned, macro := cannedPath(tm.owner, map[string]any{"inbox_ids": []string{tm.inbox}}), macroPath(tm.owner, "shared")
+	tm.owner.expect(http.StatusOK, "PATCH", macro, map[string]any{"inbox_ids": []string{tm.inbox}})
+	for table, path := range map[string]string{"canned_replies": canned, "macros": macro} {
+		id := path[strings.LastIndex(path, "/")+1:]
+		kept := key.savedFile(path, "before.txt")
+		for name, do := range map[string]func() response{
+			"upload": func() response { return key.saveFile(path, file{"late.txt", "text/plain", []byte("late")}) },
+			"delete": func() response { return key.do("DELETE", path+"/files/"+kept, nil) },
+		} {
+			tx := h.begin()
+			execTx(t, tx, "move", "UPDATE "+table+" SET inbox_ids = ARRAY[$3::uuid] WHERE workspace_id = $1 AND id = $2", tm.ws, id, second)
+			done := behind(h, tx, do)
+			commitTx(t, tx)
+			if r := <-done; r.status != http.StatusNotFound {
+				t.Errorf("%s in %s: %d %s", name, table, r.status, r.raw)
+			}
+			tm.owner.expect(http.StatusOK, "PATCH", path, map[string]any{"inbox_ids": []string{tm.inbox}})
+		}
+	}
+	if n := h.count("SELECT count(*) FROM saved_files WHERE workspace_id = $1 AND filename = 'before.txt'", tm.ws); n != 2 || len(h.savedKeys(tm.ws)) != 2 {
+		t.Errorf("%d of %d files are the ones from before", n, len(h.savedKeys(tm.ws)))
+	}
+}
+
 func TestSavedFilesOfMacro(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)

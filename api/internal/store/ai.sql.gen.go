@@ -265,6 +265,30 @@ func (q *Queries) CountAiDocuments(ctx context.Context, arg CountAiDocumentsPara
 	return count, err
 }
 
+const countAiPassages = `-- name: CountAiPassages :one
+SELECT count(*) FROM ai_passages
+WHERE workspace_id = $1 AND inbox_id = $2 AND id = ANY($3::uuid[]) AND (NOT $4::boolean OR audience = 'customers')
+`
+
+type CountAiPassagesParams struct {
+	WorkspaceID   uuid.UUID
+	InboxID       uuid.UUID
+	Ids           []uuid.UUID
+	CustomersOnly bool
+}
+
+func (q *Queries) CountAiPassages(ctx context.Context, arg CountAiPassagesParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countAiPassages,
+		arg.WorkspaceID,
+		arg.InboxID,
+		arg.Ids,
+		arg.CustomersOnly,
+	)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const createAiDocument = `-- name: CreateAiDocument :one
 INSERT INTO ai_documents (id, workspace_id, inbox_id, title, locale, kind, audience, body, created_by_member_id, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::timestamptz, $10::timestamptz)

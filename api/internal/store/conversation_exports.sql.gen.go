@@ -500,15 +500,17 @@ LEFT JOIN people p ON p.id = mb.person_id
 LEFT JOIN contacts ct ON ct.workspace_id = m.workspace_id AND ct.id = m.author_contact_id
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
 WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND NOT i.personal AND m.kind = ANY($3::text[]) AND NOT m.draft
-  AND ($4::timestamptz IS NULL OR (m.created_at, m.id) > ($4::timestamptz, $5::uuid))
+  AND NOT c.spam AND c.trashed_at IS NULL AND ($4::uuid[] IS NULL OR c.inbox_id = ANY($4::uuid[]))
+  AND ($5::timestamptz IS NULL OR (m.created_at, m.id) > ($5::timestamptz, $6::uuid))
 ORDER BY m.created_at, m.id
-LIMIT $6
+LIMIT $7
 `
 
 type ListMessagesToExportParams struct {
 	WorkspaceID    uuid.UUID
 	ConversationID uuid.UUID
 	Kinds          []string
+	InboxIds       []uuid.UUID
 	AfterAt        *time.Time
 	AfterID        *uuid.UUID
 	Lim            int32
@@ -537,6 +539,7 @@ func (q *Queries) ListMessagesToExport(ctx context.Context, arg ListMessagesToEx
 		arg.WorkspaceID,
 		arg.ConversationID,
 		arg.Kinds,
+		arg.InboxIds,
 		arg.AfterAt,
 		arg.AfterID,
 		arg.Lim,
