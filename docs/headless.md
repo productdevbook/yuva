@@ -87,9 +87,27 @@ seconds, keep backing off while it repeats, and reconnect only when the page or 
 A connection replays at most 1,000 events and nothing from before its session was created. When more lie
 between `last_event_id` and now it sends `resync_required`: reload over HTTP, as for an expired position.
 
-### The visitor's e-mail address
+### The visitor's name and e-mail address
 
-An address a visitor types (`PUT /client/v1/contact/email`, the feedback form, or an unconfirmed `email` in an
+When a chat channel asks for them, `inbox.chat.pre_chat` on the session and channel answers says so: `name` and
+`email` are each `off`, `optional` or `required`, and `timing` is `before_first_message` or
+`after_first_message`. It is absent when both are `off`. Your client asks for them and enforces `required`; the server
+never refuses a message without them. Send one or both with `PUT /client/v1/contact`:
+
+```bash
+curl -X PUT https://support.example.com/client/v1/contact \
+  -H "Authorization: Bearer $SESSION_TOKEN" -H "Origin: https://www.example.com" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
+```
+
+- It answers the contact. The name is used only while the contact has none or still has the one the visitor typed
+  before: a name your team gave stays, and the answer shows it.
+- `403 forbidden`: the channel does not ask for that field, or a signed-in contact sent a name (the
+  [identity token](identity.md) names them). Nothing is stored; drop the form and go on.
+- `email` is also allowed when `ask_email_offline` is on, and is treated like any typed address:
+
+An address a visitor types (`PUT /client/v1/contact` or `PUT /client/v1/contact/email`, the feedback form, or an unconfirmed `email` in an
 [identity token](identity.md)) is kept apart. Nothing but one confirmation link is mailed to it, and replies
 are e-mailed only after it is confirmed. `email_confirmation` on the contact says where it stands:
 

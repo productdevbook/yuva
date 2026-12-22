@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"strings"
 	"time"
+	"unicode"
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/oas"
@@ -97,6 +98,7 @@ func chatChannelOf(ch store.FindChatChannelByKeyRow) store.ChatChannel {
 		AllowAnonymous: ch.AllowAnonymous, AskEmailOffline: ch.AskEmailOffline, Greeting: ch.Greeting,
 		LauncherPosition: ch.LauncherPosition, LauncherColor: ch.LauncherColor, Platforms: ch.Platforms, Discussions: ch.Discussions, AnnounceUpdates: ch.AnnounceUpdates,
 		ReplyPreview: ch.ReplyPreview, ReplySound: ch.ReplySound,
+		PreChatName: ch.PreChatName, PreChatEmail: ch.PreChatEmail, PreChatTiming: ch.PreChatTiming,
 	}
 }
 
@@ -525,6 +527,9 @@ func (s *Server) clientInbox(ctx context.Context, q *store.Queries, in store.Inb
 		},
 		AskForRating: in.AskForRating,
 	}
+	if web && (chat.PreChatName != string(oas.PreChatOff) || chat.PreChatEmail != string(oas.PreChatOff)) {
+		out.Chat.PreChat = new(preChatBody(chat))
+	}
 	var accept string
 	if r := requestFrom(ctx); r != nil {
 		accept = r.Header.Get("Accept-Language")
@@ -597,10 +602,20 @@ func (s *Server) DeleteClientSession(ctx context.Context, _ oas.DeleteClientSess
 	return oas.DeleteClientSession204Response{}, nil
 }
 
+var (
+	errNameNotAsked  = problem(http.StatusForbidden, "forbidden", "this channel does not ask for a name")
+	errEmailNotAsked = problem(http.StatusForbidden, "forbidden", "this channel does not ask for an e-mail address")
+	errNamedByToken  = problem(http.StatusForbidden, "forbidden", "a signed-in contact is named by the identity token")
+)
+
+func asksEmail(chat store.ChatChannel) bool {
+	return chat.AskEmailOffline || chat.PreChatEmail != string(oas.PreChatOff)
+}
+
 func (s *Server) SetClientContactEmail(ctx context.Context, req oas.SetClientContactEmailRequestObject) (oas.SetClientContactEmailResponseObject, error) {
 	cp := contactFrom(ctx)
-	if !cp.chat.AskEmailOffline {
-		return nil, problem(http.StatusForbidden, "forbidden", "this channel does not ask for an e-mail address")
+	if !asksEmail(cp.chat) {
+		return nil, errEmailNotAsked
 	}
 	if err := s.rateLimit(ctx, s.writeChecks(ctx, cp)...); err != nil {
 		return nil, err
@@ -609,22 +624,94 @@ func (s *Server) SetClientContactEmail(ctx context.Context, req oas.SetClientCon
 	if err != nil {
 		return nil, err
 	}
+	out, err := s.saveTypedDetails(ctx, cp, nil, &addr)
+	if err != nil {
+		return nil, err
+	}
+	return oas.SetClientContactEmail200JSONResponse(out), nil
+}
+
+func (s *Server) UpdateClientContact(ctx context.Context, req oas.UpdateClientContactRequestObject) (oas.UpdateClientContactResponseObject, error) {
+	cp := contactFrom(ctx)
+	b := req.Body
+	if b.Name != nil {
+		if cp.chat.PreChatName == string(oas.PreChatOff) {
+			return nil, errNameNotAsked
+		}
+		if cp.identified {
+			return nil, errNamedByToken
+		}
+	}
+	if b.Email != nil && !asksEmail(cp.chat) {
+		return nil, errEmailNotAsked
+	}
+	if err := s.rateLimit(ctx, s.writeChecks(ctx, cp)...); err != nil {
+		return nil, err
+	}
+	if b.Name == nil && b.Email == nil {
+		return nil, errValidation("give name or email")
+	}
+	var name, addr *string
+	if b.Name != nil {
+		n, err := trimmed(strings.Join(strings.FieldsFunc(*b.Name, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) }), " "), 1, 200, "name")
+		if err != nil {
+			return nil, err
+		}
+		name = &n
+	}
+	if b.Email != nil {
+		a, err := normalizeEmail(oas.Email(*b.Email))
+		if err != nil {
+			return nil, err
+		}
+		addr = &a
+	}
+	out, err := s.saveTypedDetails(ctx, cp, name, addr)
+	if err != nil {
+		return nil, err
+	}
+	return oas.UpdateClientContact200JSONResponse(out), nil
+}
+
+// saveTypedDetails stores what a visitor typed about themselves: the name only over an empty one or
+// their own earlier one, the address as an unconfirmed one that gets a confirmation link.
+func (s *Server) saveTypedDetails(ctx context.Context, cp contactPrincipal, name, addr *string) (oas.ClientContact, error) {
 	var (
 		out     oas.ClientContact
 		confirm *typedConfirmation
 	)
-	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		r, err := q.SetContactTypedEmail(ctx, store.SetContactTypedEmailParams{WorkspaceID: cp.workspaceID, ID: cp.contactID, TypedEmail: &addr, Now: s.now()})
+	err := s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		locked, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID})
 		if err != nil {
 			return err
 		}
-		if confirm, err = s.confirmTypedEmail(ctx, q, cp, addr); err != nil {
+		c, changed := contactRow(locked), false
+		if name != nil {
+			r, err := q.SetContactTypedName(ctx, store.SetContactTypedNameParams{WorkspaceID: cp.workspaceID, ID: cp.contactID, Name: *name, Now: s.now()})
+			if err != nil && !store.IsNotFound(err) {
+				return err
+			}
+			if err == nil {
+				if err := q.RefreshContactSearch(ctx, store.RefreshContactSearchParams{WorkspaceID: cp.workspaceID, ID: cp.contactID}); err != nil {
+					return err
+				}
+				c, changed = contactRow(r), true
+			}
+		}
+		if addr != nil {
+			r, err := q.SetContactTypedEmail(ctx, store.SetContactTypedEmailParams{WorkspaceID: cp.workspaceID, ID: cp.contactID, TypedEmail: addr, Now: s.now()})
+			if err != nil {
+				return err
+			}
+			if confirm, err = s.confirmTypedEmail(ctx, q, cp, *addr); err != nil {
+				return err
+			}
+			c, changed = contactRow(r), true
+		}
+		if out, err = s.clientContactBody(ctx, q, c, cp.identified); err != nil || !changed {
 			return err
 		}
-		if out, err = s.clientContactBody(ctx, q, contactRow(r), cp.identified); err != nil {
-			return err
-		}
-		body, err := s.contactBody(ctx, q, cp.workspaceID, allInboxScope, contactRow(r))
+		body, err := s.contactBody(ctx, q, cp.workspaceID, allInboxScope, c)
 		if err != nil {
 			return err
 		}
@@ -632,22 +719,17 @@ func (s *Server) SetClientContactEmail(ctx context.Context, req oas.SetClientCon
 		return nil
 	})
 	if err != nil {
-		return nil, err
+		return out, err
 	}
 	held, err := s.sendTypedConfirmation(ctx, confirm)
+	if err != nil || !held {
+		return out, err
+	}
+	c, err := s.st.GetContact(ctx, store.GetContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID})
 	if err != nil {
-		return nil, err
+		return out, err
 	}
-	if held {
-		c, err := s.st.GetContact(ctx, store.GetContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID})
-		if err != nil {
-			return nil, err
-		}
-		if out, err = s.clientContactBody(ctx, s.st.Queries, c, cp.identified); err != nil {
-			return nil, err
-		}
-	}
-	return oas.SetClientContactEmail200JSONResponse(out), nil
+	return s.clientContactBody(ctx, s.st.Queries, c, cp.identified)
 }
 
 func (s *Server) confirmTypedEmail(ctx context.Context, q *store.Queries, cp contactPrincipal, addr string) (*typedConfirmation, error) {

@@ -82,7 +82,7 @@ jede Adresse eingeben, also geht vorher nichts außer dem Bestätigungslink an s
 begrenzt: 3 pro Tag und Adresse aus einem Netz, 10 pro Tag und Adresse serverweit, 6 pro Tag und Besucher, 30
 pro Tag und Netz und Workspace und 2.000 pro Tag und Workspace. Hält ein Limit einen Link zurück, geht keiner
 raus, und `email_confirmation` des Besuchers hat den Zustand `limited`
-([Details](headless.md#e-mail-adresse-des-besuchers)). Ein `email` in einem Identity-Token, das Ihr Backend
+([Details](headless.md#name-und-e-mail-adresse-des-besuchers)). Ein `email` in einem Identity-Token, das Ihr Backend
 nicht als `email_verified` markiert hat, bekommt auf dieselbe Weise einen Bestätigungslink, während
 `email_verified: true` es sofort zur Adresse des Besuchers macht.
 
@@ -202,6 +202,7 @@ Das Widget spricht 47 Sprachen: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | Updates ankündigen (`announce_updates`) | Standardmäßig aus. Der Launcher zeigt die Zahl ungelesener [Neuigkeiten](whats-new.md#4-im-widget)-Einträge, solange keine Nachrichten ungelesen sind. |
 | Antwortvorschau (`reply_preview`) | Standardmäßig an. Erlaubt eine Vorschau neuer Antworten über dem geschlossenen Launcher. Das Widget erhält die Einstellung, zeigt aber noch keine Vorschau. |
 | Antwortton (`reply_sound`) | Standardmäßig aus. Erlaubt einen kurzen Ton bei einer neuen Antwort. Das Widget erhält die Einstellung, spielt aber noch keinen Ton ab. |
+| Formular vor dem Chat (`pre_chat`) | Standardmäßig aus. `name` und `email` sind jeweils `off`, `optional` oder `required`; `timing` ist `before_first_message` oder `after_first_message`. Fragt nur anonyme Besucher. Der Server lehnt eine Nachricht ohne diese Angaben nie ab. Das Widget erhält die Einstellung, zeigt das Formular aber noch nicht. |
 
 Über die API: `POST /v1/inboxes/{inboxId}/channels` mit `kind: "chat"` und einem `chat`-Objekt, als
 Inhaber oder Admin.

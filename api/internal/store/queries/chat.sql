@@ -1,16 +1,17 @@
 -- name: SaveChatChannel :one
 INSERT INTO chat_channels (workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline,
                            greeting, launcher_position, launcher_color, platforms, discussions, announce_updates,
-                           reply_preview, reply_sound)
+                           reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing)
 VALUES (@workspace_id, @channel_id, @public_key, @allowed_origins, @allow_anonymous, @ask_email_offline,
         @greeting, sqlc.narg(launcher_position), sqlc.narg(launcher_color), @platforms, @discussions, @announce_updates,
-        @reply_preview, @reply_sound)
+        @reply_preview, @reply_sound, @pre_chat_name, @pre_chat_email, @pre_chat_timing)
 ON CONFLICT (workspace_id, channel_id) DO UPDATE SET
     allowed_origins = excluded.allowed_origins, allow_anonymous = excluded.allow_anonymous,
     ask_email_offline = excluded.ask_email_offline, greeting = excluded.greeting,
     launcher_position = excluded.launcher_position, launcher_color = excluded.launcher_color,
     platforms = excluded.platforms, discussions = excluded.discussions, announce_updates = excluded.announce_updates,
-    reply_preview = excluded.reply_preview, reply_sound = excluded.reply_sound
+    reply_preview = excluded.reply_preview, reply_sound = excluded.reply_sound,
+    pre_chat_name = excluded.pre_chat_name, pre_chat_email = excluded.pre_chat_email, pre_chat_timing = excluded.pre_chat_timing
 RETURNING *;
 
 -- name: GetChatChannel :one
@@ -120,13 +121,19 @@ UPDATE contact_emails e SET contact_id = @to_contact::uuid,
 WHERE e.workspace_id = @workspace_id::uuid AND e.contact_id = @from_contact::uuid;
 
 -- name: SetContactIdentity :one
-UPDATE contacts SET name = @name, locale = sqlc.narg(locale), attributes = @attributes, updated_at = @now
+UPDATE contacts SET name = @name, typed_name = CASE WHEN name = @name THEN typed_name END,
+    locale = sqlc.narg(locale), attributes = @attributes, updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email;
 
 -- name: SetContactTypedEmail :one
 UPDATE contacts SET typed_email = sqlc.narg(typed_email), updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
+RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email;
+
+-- name: SetContactTypedName :one
+UPDATE contacts SET name = @name::text, typed_name = @name::text, updated_at = @now
+WHERE workspace_id = @workspace_id AND id = @id AND (name = '' OR name = typed_name) AND name <> @name::text
 RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email;
 
 -- name: CountContactEmails :one

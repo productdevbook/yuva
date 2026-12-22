@@ -76,7 +76,7 @@ Yanıtlar, yazılan bir adrese yalnızca ziyaretçi onayladıktan sonra e-postay
 yazabilir, bu yüzden onaydan önce ona onay bağlantısından başka bir şey gitmez. Onay bağlantıları sınırlıdır:
 aynı ağdan adres başına günde 3, sunucuda adres başına günde 10, ziyaretçi başına günde 6, ağ ve çalışma alanı
 başına günde 30 ve çalışma alanı başına günde 2.000. Bir sınır bağlantıyı tuttuğunda hiçbiri gitmez ve
-ziyaretçinin `email_confirmation` durumu `limited` olur ([ayrıntılar](headless.md#ziyaretçinin-e-posta-adresi)).
+ziyaretçinin `email_confirmation` durumu `limited` olur ([ayrıntılar](headless.md#ziyaretçinin-adı-ve-e-posta-adresi)).
 Arka ucunuzun `email_verified` olarak işaretlemediği bir kimlik token'ı `email` değeri aynı şekilde tek bir onay
 bağlantısı alır; `email_verified: true` ise onu hemen ziyaretçinin adresi yapar.
 
@@ -192,6 +192,7 @@ Pencere 47 dil konuşur: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, `pt-BR`
 | Güncellemeleri duyur (`announce_updates`) | Varsayılan olarak kapalı. Okunmamış mesaj yokken başlatıcı, okunmamış [Yenilikler](whats-new.md#4-widget-içinde) kayıtlarının sayısını gösterir. |
 | Yanıt önizlemesi (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın önizlemesine izin verir. Widget ayarı alır ama henüz önizleme göstermez. |
 | Yanıt sesi (`reply_sound`) | Varsayılan olarak kapalı. Yeni yanıtta kısa bir sese izin verir. Widget ayarı alır ama henüz ses çalmaz. |
+| Sohbet öncesi form (`pre_chat`) | Varsayılan olarak kapalı. `name` ve `email` ayrı ayrı `off`, `optional` ya da `required` olur; `timing` ise `before_first_message` ya da `after_first_message`. Yalnızca anonim ziyaretçilere sorulur. Sunucu bu bilgiler olmadan gelen mesajı asla reddetmez. Widget ayarı alır ama formu henüz göstermez. |
 
 API üzerinden: sahip ya da yönetici olarak, `kind: "chat"` ve bir `chat` nesnesiyle
 `POST /v1/inboxes/{inboxId}/channels`.

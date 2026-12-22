@@ -89,9 +89,28 @@ Bir bağlantı en çok 1.000 olayı tekrar oynatır ve oturumu oluşturulmadan �
 `last_event_id` ile şimdi arasında daha fazlası varsa `resync_required` gönderir: süresi dolmuş bir konum gibi
 HTTP üzerinden yeniden yükleyin.
 
-### Ziyaretçinin e-posta adresi
+### Ziyaretçinin adı ve e-posta adresi
 
-Bir ziyaretçinin yazdığı adres (`PUT /client/v1/contact/email`, geri bildirim formu ya da bir
+Bir sohbet kanalı bunları istiyorsa oturum ve kanal yanıtlarındaki `inbox.chat.pre_chat` bunu söyler: `name` ve
+`email` ayrı ayrı `off`, `optional` ya da `required`, `timing` ise `before_first_message` ya da
+`after_first_message` olur. İkisi de `off` ise alan gelmez. Bilgileri istemciniz sorar ve `required` kuralını o
+uygular; sunucu bunlar olmadan gelen mesajı asla reddetmez. Birini ya da ikisini `PUT /client/v1/contact` ile
+gönderin:
+
+```bash
+curl -X PUT https://support.example.com/client/v1/contact \
+  -H "Authorization: Bearer $SESSION_TOKEN" -H "Origin: https://www.example.com" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
+```
+
+- Yanıt kişidir. Ad yalnızca kişinin adı yokken ya da hâlâ ziyaretçinin daha önce yazdığı adken kullanılır:
+  ekibinizin verdiği ad kalır ve yanıtta o görünür.
+- `403 forbidden`: kanal o alanı istemiyordur ya da oturum açmış bir kişi ad göndermiştir (onu
+  [kimlik token'ı](identity.md) adlandırır). Hiçbir şey kaydedilmez; formu kaldırıp devam edin.
+- `email`, `ask_email_offline` açıkken de kabul edilir ve yazılan her adres gibi işlenir:
+
+Bir ziyaretçinin yazdığı adres (`PUT /client/v1/contact` ya da `PUT /client/v1/contact/email`, geri bildirim formu ya da bir
 [kimlik token'ındaki](identity.md) onaylanmamış `email`) ayrı tutulur. Ona yalnızca tek bir onay bağlantısı
 gönderilir ve yanıtlar ancak onaylandıktan sonra e-postayla gider. Kişideki `email_confirmation` durumu söyler:
 

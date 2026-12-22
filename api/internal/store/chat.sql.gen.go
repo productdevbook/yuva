@@ -413,7 +413,7 @@ func (q *Queries) DeleteStaleConnections(ctx context.Context, arg DeleteStaleCon
 }
 
 const findChatChannelByKey = `-- name: FindChatChannelByKey :one
-SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, c.inbox_id, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
+SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, cc.pre_chat_name, cc.pre_chat_email, cc.pre_chat_timing, c.inbox_id, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
 JOIN channels c ON c.workspace_id = cc.workspace_id AND c.id = cc.channel_id
 JOIN workspaces w ON w.id = cc.workspace_id
 WHERE cc.public_key = $1 AND w.deleted_at IS NULL
@@ -434,6 +434,9 @@ type FindChatChannelByKeyRow struct {
 	AnnounceUpdates    bool
 	ReplyPreview       bool
 	ReplySound         bool
+	PreChatName        string
+	PreChatEmail       string
+	PreChatTiming      string
 	InboxID            uuid.UUID
 	Kind               string
 	AttachmentMaxBytes *int64
@@ -460,6 +463,9 @@ func (q *Queries) FindChatChannelByKey(ctx context.Context, publicKey string) (F
 		&i.AnnounceUpdates,
 		&i.ReplyPreview,
 		&i.ReplySound,
+		&i.PreChatName,
+		&i.PreChatEmail,
+		&i.PreChatTiming,
 		&i.InboxID,
 		&i.Kind,
 		&i.AttachmentMaxBytes,
@@ -528,7 +534,7 @@ func (q *Queries) FindEmailConfirmationByHeaderAnyWorkspace(ctx context.Context,
 }
 
 const getChatChannel = `-- name: GetChatChannel :one
-SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound FROM chat_channels WHERE workspace_id = $1 AND channel_id = $2
+SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing FROM chat_channels WHERE workspace_id = $1 AND channel_id = $2
 `
 
 type GetChatChannelParams struct {
@@ -554,6 +560,9 @@ func (q *Queries) GetChatChannel(ctx context.Context, arg GetChatChannelParams) 
 		&i.AnnounceUpdates,
 		&i.ReplyPreview,
 		&i.ReplySound,
+		&i.PreChatName,
+		&i.PreChatEmail,
+		&i.PreChatTiming,
 	)
 	return i, err
 }
@@ -751,7 +760,7 @@ func (q *Queries) GetLatestPublicMessagePosition(ctx context.Context, arg GetLat
 }
 
 const getSessionChannel = `-- name: GetSessionChannel :one
-SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
+SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, cc.pre_chat_name, cc.pre_chat_email, cc.pre_chat_timing, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
 JOIN channels c ON c.workspace_id = cc.workspace_id AND c.id = cc.channel_id
 WHERE cc.workspace_id = $1 AND cc.channel_id = $2
 `
@@ -776,6 +785,9 @@ type GetSessionChannelRow struct {
 	AnnounceUpdates    bool
 	ReplyPreview       bool
 	ReplySound         bool
+	PreChatName        string
+	PreChatEmail       string
+	PreChatTiming      string
 	Kind               string
 	AttachmentMaxBytes *int64
 	AttachmentTypes    []string
@@ -799,6 +811,9 @@ func (q *Queries) GetSessionChannel(ctx context.Context, arg GetSessionChannelPa
 		&i.AnnounceUpdates,
 		&i.ReplyPreview,
 		&i.ReplySound,
+		&i.PreChatName,
+		&i.PreChatEmail,
+		&i.PreChatTiming,
 		&i.Kind,
 		&i.AttachmentMaxBytes,
 		&i.AttachmentTypes,
@@ -1025,7 +1040,7 @@ func (q *Queries) ListAvailableMembers(ctx context.Context, arg ListAvailableMem
 }
 
 const listChatChannels = `-- name: ListChatChannels :many
-SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound FROM chat_channels WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
+SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing FROM chat_channels WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
 `
 
 type ListChatChannelsParams struct {
@@ -1057,6 +1072,9 @@ func (q *Queries) ListChatChannels(ctx context.Context, arg ListChatChannelsPara
 			&i.AnnounceUpdates,
 			&i.ReplyPreview,
 			&i.ReplySound,
+			&i.PreChatName,
+			&i.PreChatEmail,
+			&i.PreChatTiming,
 		); err != nil {
 			return nil, err
 		}
@@ -2170,17 +2188,18 @@ func (q *Queries) OpenConnection(ctx context.Context, arg OpenConnectionParams) 
 const saveChatChannel = `-- name: SaveChatChannel :one
 INSERT INTO chat_channels (workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline,
                            greeting, launcher_position, launcher_color, platforms, discussions, announce_updates,
-                           reply_preview, reply_sound)
+                           reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing)
 VALUES ($1, $2, $3, $4, $5, $6,
         $7, $8, $9, $10, $11, $12,
-        $13, $14)
+        $13, $14, $15, $16, $17)
 ON CONFLICT (workspace_id, channel_id) DO UPDATE SET
     allowed_origins = excluded.allowed_origins, allow_anonymous = excluded.allow_anonymous,
     ask_email_offline = excluded.ask_email_offline, greeting = excluded.greeting,
     launcher_position = excluded.launcher_position, launcher_color = excluded.launcher_color,
     platforms = excluded.platforms, discussions = excluded.discussions, announce_updates = excluded.announce_updates,
-    reply_preview = excluded.reply_preview, reply_sound = excluded.reply_sound
-RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound
+    reply_preview = excluded.reply_preview, reply_sound = excluded.reply_sound,
+    pre_chat_name = excluded.pre_chat_name, pre_chat_email = excluded.pre_chat_email, pre_chat_timing = excluded.pre_chat_timing
+RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing
 `
 
 type SaveChatChannelParams struct {
@@ -2198,6 +2217,9 @@ type SaveChatChannelParams struct {
 	AnnounceUpdates  bool
 	ReplyPreview     bool
 	ReplySound       bool
+	PreChatName      string
+	PreChatEmail     string
+	PreChatTiming    string
 }
 
 func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams) (ChatChannel, error) {
@@ -2216,6 +2238,9 @@ func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams
 		arg.AnnounceUpdates,
 		arg.ReplyPreview,
 		arg.ReplySound,
+		arg.PreChatName,
+		arg.PreChatEmail,
+		arg.PreChatTiming,
 	)
 	var i ChatChannel
 	err := row.Scan(
@@ -2233,6 +2258,9 @@ func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams
 		&i.AnnounceUpdates,
 		&i.ReplyPreview,
 		&i.ReplySound,
+		&i.PreChatName,
+		&i.PreChatEmail,
+		&i.PreChatTiming,
 	)
 	return i, err
 }
@@ -2275,7 +2303,7 @@ func (q *Queries) SeeContactSession(ctx context.Context, arg SeeContactSessionPa
 const setChatChannelKey = `-- name: SetChatChannelKey :one
 UPDATE chat_channels SET public_key = $1
 WHERE workspace_id = $2 AND channel_id = $3
-RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound
+RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing
 `
 
 type SetChatChannelKeyParams struct {
@@ -2302,12 +2330,16 @@ func (q *Queries) SetChatChannelKey(ctx context.Context, arg SetChatChannelKeyPa
 		&i.AnnounceUpdates,
 		&i.ReplyPreview,
 		&i.ReplySound,
+		&i.PreChatName,
+		&i.PreChatEmail,
+		&i.PreChatTiming,
 	)
 	return i, err
 }
 
 const setContactIdentity = `-- name: SetContactIdentity :one
-UPDATE contacts SET name = $1, locale = $2, attributes = $3, updated_at = $4
+UPDATE contacts SET name = $1, typed_name = CASE WHEN name = $1 THEN typed_name END,
+    locale = $2, attributes = $3, updated_at = $4
 WHERE workspace_id = $5 AND id = $6
 RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
 `
@@ -2406,6 +2438,53 @@ func (q *Queries) SetContactTypedEmail(ctx context.Context, arg SetContactTypedE
 		arg.ID,
 	)
 	var i SetContactTypedEmailRow
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.Name,
+		&i.Attributes,
+		&i.Blocked,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Locale,
+		&i.TypedEmail,
+	)
+	return i, err
+}
+
+const setContactTypedName = `-- name: SetContactTypedName :one
+UPDATE contacts SET name = $1::text, typed_name = $1::text, updated_at = $2
+WHERE workspace_id = $3 AND id = $4 AND (name = '' OR name = typed_name) AND name <> $1::text
+RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
+`
+
+type SetContactTypedNameParams struct {
+	Name        string
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+type SetContactTypedNameRow struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	Name        string
+	Attributes  []byte
+	Blocked     bool
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+	Locale      *string
+	TypedEmail  *string
+}
+
+func (q *Queries) SetContactTypedName(ctx context.Context, arg SetContactTypedNameParams) (SetContactTypedNameRow, error) {
+	row := q.db.QueryRow(ctx, setContactTypedName,
+		arg.Name,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ID,
+	)
+	var i SetContactTypedNameRow
 	err := row.Scan(
 		&i.ID,
 		&i.WorkspaceID,

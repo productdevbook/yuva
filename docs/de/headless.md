@@ -92,9 +92,28 @@ Eine Verbindung spielt höchstens 1.000 Ereignisse erneut ab und nichts von vor 
 Liegen zwischen `last_event_id` und jetzt mehr, sendet sie `resync_required`: Laden Sie über HTTP neu, wie bei
 einer abgelaufenen Position.
 
-### E-Mail-Adresse des Besuchers
+### Name und E-Mail-Adresse des Besuchers
 
-Eine Adresse, die ein Besucher eingibt (`PUT /client/v1/contact/email`, das Feedback-Formular oder ein
+Fragt ein Chat-Kanal danach, steht das in `inbox.chat.pre_chat` der Sitzungs- und Kanalantworten: `name` und
+`email` sind jeweils `off`, `optional` oder `required`, `timing` ist `before_first_message` oder
+`after_first_message`. Sind beide `off`, fehlt das Feld. Ihr Client fragt danach und setzt `required` durch; der
+Server lehnt eine Nachricht ohne die Angaben nie ab. Senden Sie eine oder beide mit `PUT /client/v1/contact`:
+
+```bash
+curl -X PUT https://support.example.com/client/v1/contact \
+  -H "Authorization: Bearer $SESSION_TOKEN" -H "Origin: https://www.example.com" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
+```
+
+- Die Antwort ist der Kontakt. Der Name gilt nur, solange der Kontakt keinen hat oder noch den, den der Besucher
+  zuvor eingegeben hat: Ein von Ihrem Team vergebener Name bleibt und steht in der Antwort.
+- `403 forbidden`: Der Kanal fragt nicht nach diesem Feld, oder ein angemeldeter Kontakt hat einen Namen gesendet
+  (ihn benennt das [Identity-Token](identity.md)). Nichts wird gespeichert; blenden Sie das Formular aus und machen
+  Sie weiter.
+- `email` ist auch bei aktivem `ask_email_offline` erlaubt und wird wie jede eingegebene Adresse behandelt:
+
+Eine Adresse, die ein Besucher eingibt (`PUT /client/v1/contact` oder `PUT /client/v1/contact/email`, das Feedback-Formular oder ein
 unbestätigtes `email` in einem [Identity-Token](identity.md)), wird getrennt gehalten. Nur ein
 Bestätigungslink geht an sie, und Antworten werden erst nach der Bestätigung per E-Mail gesendet.
 `email_confirmation` am Kontakt zeigt den Stand:

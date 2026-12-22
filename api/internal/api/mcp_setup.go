@@ -65,6 +65,7 @@ type mcpChannel struct {
 	Greeting          string          `json:"greeting,omitempty" jsonschema:"shown before the first message; the inbox's greeting when empty"`
 	ReplyPreview      *bool           `json:"reply_preview,omitempty" jsonschema:"the closed chat widget may preview a new reply"`
 	ReplySound        *bool           `json:"reply_sound,omitempty" jsonschema:"the chat widget may play a sound for a new reply"`
+	PreChat           *mcpPreChat     `json:"pre_chat,omitempty" jsonschema:"what the chat widget asks anonymous visitors for, and when"`
 	Platforms         []string        `json:"platforms,omitempty" jsonschema:"ios and android, for an app channel"`
 	Updates           *oas.AppUpdates `json:"updates,omitempty" jsonschema:"an app channel's update prompt, the versions in the stores and the minimum versions"`
 	EmailAddress      string          `json:"email_address,omitempty" jsonschema:"the address an e-mail channel receives mail at"`
@@ -73,11 +74,25 @@ type mcpChannel struct {
 	CreatedAt         time.Time       `json:"created_at"`
 }
 
+type mcpPreChat struct {
+	Name   string `json:"name" jsonschema:"ask for a name: off, optional or required"`
+	Email  string `json:"email" jsonschema:"ask for an e-mail address: off, optional or required"`
+	Timing string `json:"timing" jsonschema:"ask before the first message or under it"`
+}
+
+func (in *mcpPreChat) input() *oas.ChatPreChat {
+	if in == nil {
+		return nil
+	}
+	return &oas.ChatPreChat{Name: oas.ChatPreChatField(in.Name), Email: oas.ChatPreChatField(in.Email), Timing: oas.ChatPreChatTiming(in.Timing)}
+}
+
 func channelOut(ch oas.Channel) mcpChannel {
 	out := mcpChannel{ID: ch.Id, InboxID: ch.InboxId, Kind: string(ch.Kind), Name: ch.Name, CreatedAt: ch.CreatedAt}
 	if c := ch.Chat; c != nil {
 		out.PublicKey, out.Discussions, out.Greeting = c.PublicKey, string(c.Discussions), c.Greeting
 		out.AllowAnonymous, out.ReplyPreview, out.ReplySound = &c.AllowAnonymous, &c.ReplyPreview, &c.ReplySound
+		out.PreChat = &mcpPreChat{Name: string(c.PreChat.Name), Email: string(c.PreChat.Email), Timing: string(c.PreChat.Timing)}
 		out.AllowedOrigins = make([]string, len(c.AllowedOrigins))
 		for i, o := range c.AllowedOrigins {
 			out.AllowedOrigins[i] = string(o)
@@ -116,25 +131,27 @@ type createInboxIn struct {
 }
 
 type createChatChannelIn struct {
-	InboxID        uuid.UUID `json:"inbox_id"`
-	Name           string    `json:"name" jsonschema:"shown to members, such as the site's host"`
-	Origins        []string  `json:"origins" jsonschema:"1 to 20 origins of the site, such as https://www.example.com, without a path; add the dev server too, such as http://localhost:3000"`
-	AllowAnonymous *bool     `json:"allow_anonymous,omitempty" jsonschema:"visitors without an identity token may chat; true when absent"`
-	Discussions    string    `json:"discussions,omitempty" jsonschema:"discussions on documentation pages; off when absent, moderated for a docs site"`
-	Greeting       string    `json:"greeting,omitempty" jsonschema:"shown before the first message; the inbox's greeting when empty"`
-	ReplyPreview   *bool     `json:"reply_preview,omitempty" jsonschema:"the closed widget may preview a new reply; true when absent"`
-	ReplySound     *bool     `json:"reply_sound,omitempty" jsonschema:"the widget may play a sound for a new reply; false when absent"`
+	InboxID        uuid.UUID   `json:"inbox_id"`
+	Name           string      `json:"name" jsonschema:"shown to members, such as the site's host"`
+	Origins        []string    `json:"origins" jsonschema:"1 to 20 origins of the site, such as https://www.example.com, without a path; add the dev server too, such as http://localhost:3000"`
+	AllowAnonymous *bool       `json:"allow_anonymous,omitempty" jsonschema:"visitors without an identity token may chat; true when absent"`
+	Discussions    string      `json:"discussions,omitempty" jsonschema:"discussions on documentation pages; off when absent, moderated for a docs site"`
+	Greeting       string      `json:"greeting,omitempty" jsonschema:"shown before the first message; the inbox's greeting when empty"`
+	ReplyPreview   *bool       `json:"reply_preview,omitempty" jsonschema:"the closed widget may preview a new reply; true when absent"`
+	ReplySound     *bool       `json:"reply_sound,omitempty" jsonschema:"the widget may play a sound for a new reply; false when absent"`
+	PreChat        *mcpPreChat `json:"pre_chat,omitempty" jsonschema:"ask anonymous visitors for a name and an e-mail address; nothing is asked when absent"`
 }
 
 type updateChatChannelIn struct {
-	ChannelID      uuid.UUID `json:"channel_id"`
-	AddOrigins     []string  `json:"add_origins,omitempty" jsonschema:"origins to allow, such as https://www.example.com, without a path"`
-	RemoveOrigins  []string  `json:"remove_origins,omitempty" jsonschema:"origins to stop allowing; at least one origin must stay"`
-	AllowAnonymous *bool     `json:"allow_anonymous,omitempty" jsonschema:"visitors without an identity token may chat"`
-	Discussions    string    `json:"discussions,omitempty" jsonschema:"discussions on documentation pages"`
-	Greeting       *string   `json:"greeting,omitempty" jsonschema:"the new greeting; an empty string uses the inbox's greeting"`
-	ReplyPreview   *bool     `json:"reply_preview,omitempty" jsonschema:"the closed widget may preview a new reply"`
-	ReplySound     *bool     `json:"reply_sound,omitempty" jsonschema:"the widget may play a sound for a new reply"`
+	ChannelID      uuid.UUID   `json:"channel_id"`
+	AddOrigins     []string    `json:"add_origins,omitempty" jsonschema:"origins to allow, such as https://www.example.com, without a path"`
+	RemoveOrigins  []string    `json:"remove_origins,omitempty" jsonschema:"origins to stop allowing; at least one origin must stay"`
+	AllowAnonymous *bool       `json:"allow_anonymous,omitempty" jsonschema:"visitors without an identity token may chat"`
+	Discussions    string      `json:"discussions,omitempty" jsonschema:"discussions on documentation pages"`
+	Greeting       *string     `json:"greeting,omitempty" jsonschema:"the new greeting; an empty string uses the inbox's greeting"`
+	ReplyPreview   *bool       `json:"reply_preview,omitempty" jsonschema:"the closed widget may preview a new reply"`
+	ReplySound     *bool       `json:"reply_sound,omitempty" jsonschema:"the widget may play a sound for a new reply"`
+	PreChat        *mcpPreChat `json:"pre_chat,omitempty" jsonschema:"ask anonymous visitors for a name and an e-mail address; both off asks nothing"`
 }
 
 type createAppChannelIn struct {
@@ -567,7 +584,7 @@ func (c *mcpCall) updateChatChannel(ctx context.Context, in updateChatChannelIn)
 	chat := oas.ChatChannelInput{
 		AllowedOrigins: origins, AllowAnonymous: &cur.Chat.AllowAnonymous, AskEmailOffline: &cur.Chat.AskEmailOffline,
 		Discussions: &cur.Chat.Discussions, Greeting: &cur.Chat.Greeting, Launcher: &cur.Chat.Launcher, AnnounceUpdates: &cur.Chat.AnnounceUpdates,
-		ReplyPreview: in.ReplyPreview, ReplySound: in.ReplySound,
+		ReplyPreview: in.ReplyPreview, ReplySound: in.ReplySound, PreChat: in.PreChat.input(),
 	}
 	if in.AllowAnonymous != nil {
 		chat.AllowAnonymous = in.AllowAnonymous
@@ -601,7 +618,14 @@ func (c *mcpCall) updateAppChannel(ctx context.Context, in updateAppChannelIn) (
 	return channelOut(oas.Channel(res.(oas.UpdateChannel200JSONResponse))), nil
 }
 
-var discussionModes = []any{"off", "moderated", "open"}
+var (
+	discussionModes = []any{"off", "moderated", "open"}
+	preChatFields   = []any{"off", "optional", "required"}
+	preChatTimings  = []any{"before_first_message", "after_first_message"}
+	chatEnums       = map[string][]any{
+		"discussions": discussionModes, "pre_chat.name": preChatFields, "pre_chat.email": preChatFields, "pre_chat.timing": preChatTimings,
+	}
+)
 
 var mcpSetupTools = []mcpTool{
 	defineTool("list_channels", "List an inbox's channels",
@@ -627,7 +651,7 @@ var mcpSetupTools = []mcpTool{
 		}),
 	defineTool("create_chat_channel", "Create a chat channel",
 		"Creates a chat channel for a website: the live chat widget, and page feedback and discussions on documentation pages. Returns its public key; get the code for the site with get_install_snippet. Owners and admins only. Maps to POST /v1/inboxes/{id}/channels with kind chat.",
-		additive, map[string][]any{"discussions": discussionModes},
+		additive, chatEnums,
 		mcpTool{ops: []string{"CreateChannel"}, allow: mayManage, denied: errNotManager},
 		func(ctx context.Context, c *mcpCall, in createChatChannelIn) (mcpChannel, error) {
 			origins := make([]oas.Origin, len(in.Origins))
@@ -635,7 +659,7 @@ var mcpSetupTools = []mcpTool{
 				origins[i] = oas.Origin(o)
 			}
 			chat := oas.ChatChannelInput{AllowedOrigins: origins, AllowAnonymous: boolPtr(true), Discussions: new(oas.DiscussionModeOff),
-				ReplyPreview: in.ReplyPreview, ReplySound: in.ReplySound}
+				ReplyPreview: in.ReplyPreview, ReplySound: in.ReplySound, PreChat: in.PreChat.input()}
 			if in.AllowAnonymous != nil {
 				chat.AllowAnonymous = in.AllowAnonymous
 			}
@@ -654,8 +678,8 @@ var mcpSetupTools = []mcpTool{
 			return channelOut(oas.Channel(res.(oas.CreateChannel201JSONResponse))), nil
 		}),
 	defineTool("update_chat_channel", "Change a chat channel",
-		"Adds or removes allowed origins, turns anonymous visitors on or off, and sets the discussions mode, the greeting, the reply preview or the reply sound of a chat channel; what is not given stays as it is. Owners and admins only. Maps to PATCH /v1/channels/{id}.",
-		idempotent, map[string][]any{"discussions": discussionModes},
+		"Adds or removes allowed origins, turns anonymous visitors on or off, and sets the discussions mode, the greeting, the reply preview, the reply sound or the name and e-mail form (pre_chat) of a chat channel; what is not given stays as it is. Owners and admins only. Maps to PATCH /v1/channels/{id}.",
+		idempotent, chatEnums,
 		mcpTool{ops: []string{"GetChannel", "UpdateChannel"}, allow: mayManage, denied: errNotManager},
 		func(ctx context.Context, c *mcpCall, in updateChatChannelIn) (mcpChannel, error) {
 			return c.updateChatChannel(ctx, in)

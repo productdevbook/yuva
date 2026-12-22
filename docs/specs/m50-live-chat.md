@@ -14,10 +14,10 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
 2. **[Exists]** (the settings; the widget side is 4.3) Reply preview is on by default, reply sound off by default, both per chat channel. A
    sound that starts on existing sites after an upgrade would surprise the site's owner. The visitor
    can mute. No browser Notification permission is requested.
-3. **[New]** Pre-chat fields are asked and enforced by the widget. The server does not refuse a
+3. **[Exists]** (the server side; the widget side is 4.4) Pre-chat fields are asked and enforced by the widget. The server does not refuse a
    message without them: older widgets, headless clients and the mobile SDKs keep working, as a
    page URL never refuses a conversation today.
-4. **[New]** A name typed by a visitor fills the contact's name only while it is empty or still the
+4. **[Exists]** A name typed by a visitor fills the contact's name only while it is empty or still the
    visitor's own earlier text. A name a member or an identity token gave is never overwritten.
 5. **[New]** The next opening time is computed by the server (`opens_at`), once, for every client,
    so daylight saving is handled in one place. It skips the closed days of M49 (`BusinessHours.closures`),
@@ -55,7 +55,7 @@ As built: migration 00184 (`chat_channels.reply_preview`, `reply_sound`). `Clien
 and answers `false` for both on an `app` channel, whose SDKs have neither, as it answers `discussions` `off`.
 Turning a setting on or off is sent to open widgets as `inbox.updated`. The MCP channel tools return both fields.
 
-### 2.2 Pre-chat **[New]**
+### 2.2 Pre-chat **[Exists]**
 
 `ChatChannel.pre_chat`, `ChatChannelInput.pre_chat`:
 
@@ -94,6 +94,16 @@ when `pre_chat.email` is not `off` or `ask_email_offline` is on. **[Change]**
 Column `contacts.typed_name` (migration: contact typed name). `name` is set only when it is empty
 or equals `typed_name`. Realtime `contact.updated` and the `contact.updated` webhook as for a typed
 address. The confirmation mail never quotes the typed name. Deleted with the contact.
+
+As built: migration 00185 (`contacts.typed_name`, `chat_channels.pre_chat_name`, `pre_chat_email`,
+`pre_chat_timing`). Any other change of the name (a member, a key, an identity token, a merge) empties
+`typed_name`, so a member who renames a contact and later puts the visitor's text back keeps it. A name that is not
+stored is no error: the answer is `200` with the name that holds, and no event is sent when nothing changed. White
+space and control characters collapse to one space. A disallowed field answers `403` before the limits and the
+other checks. A contact named by a token keeps that name also against the browser's earlier anonymous session, unless
+the token's name is the very text the visitor typed. An `app` channel has no `pre_chat`: it is absent in
+`ClientChatSettings` and a name answers `403`, while `email` follows `ask_email_offline`. The MCP channel tools
+return `pre_chat` and take it whole.
 
 ### 2.3 Next opening **[New]**
 

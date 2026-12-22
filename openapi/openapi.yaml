@@ -22577,6 +22577,48 @@ paths:
           $ref: "#/components/responses/Problem"
         "429":
           $ref: "#/components/responses/Problem"
+  /client/v1/contact:
+    put:
+      operationId: updateClientContact
+      summary: Leave a name and an e-mail address
+      description: |
+        Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+        least one.
+
+        `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+        identity token: the token names that contact. Line breaks and control characters become
+        spaces. It becomes the contact's name only while the contact has none or still has the one the
+        visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+
+        `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+        kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+
+        A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+        by the client only: a message without these details is never refused.
+      tags: [client]
+      security:
+        - contactSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientContactUpdate"
+      responses:
+        "200":
+          description: The contact.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientContact"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
   /client/v1/contact/email:
     put:
       operationId: setClientContactEmail
@@ -22596,7 +22638,8 @@ paths:
         `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
         address that bounced before is stored but not mailed and shows `undeliverable`: ask for
         another one.
-        Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+        Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+        is not `off`), else `403 forbidden`.
       tags: [client]
       security:
         - contactSession: []
@@ -37657,10 +37700,31 @@ components:
         color:
           type: string
           pattern: "^#[0-9a-fA-F]{6}$"
+    ChatPreChatField:
+      type: string
+      enum: [off, optional, required]
+      x-enum-varnames: [PreChatOff, PreChatOptional, PreChatRequired]
+    ChatPreChatTiming:
+      type: string
+      enum: [before_first_message, after_first_message]
+      x-enum-varnames: [PreChatBeforeFirstMessage, PreChatAfterFirstMessage]
+    ChatPreChat:
+      type: object
+      description: |
+        What the widget asks a visitor without an identity token for, and when. `required` is
+        enforced by the widget only: the server never refuses a message without these details.
+      required: [name, email, timing]
+      properties:
+        name:
+          $ref: "#/components/schemas/ChatPreChatField"
+        email:
+          $ref: "#/components/schemas/ChatPreChatField"
+        timing:
+          $ref: "#/components/schemas/ChatPreChatTiming"
     ChatChannel:
       type: object
       description: Settings of a `chat` (web widget) channel.
-      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher, discussions, announce_updates, reply_preview, reply_sound]
+      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher, discussions, announce_updates, reply_preview, reply_sound, pre_chat]
       properties:
         public_key:
           type: string
@@ -37694,6 +37758,8 @@ components:
         reply_sound:
           type: boolean
           description: The widget may play a short sound for a new reply; the visitor can mute it.
+        pre_chat:
+          $ref: "#/components/schemas/ChatPreChat"
     ChatChannelInput:
       type: object
       required: [allowed_origins]
@@ -37727,6 +37793,11 @@ components:
         reply_sound:
           type: boolean
           description: Defaults to false; on an update, absent keeps the current setting.
+        pre_chat:
+          $ref: "#/components/schemas/ChatPreChat"
+          description: |
+            Defaults to both fields `off` and `before_first_message`; on an update, absent keeps the
+            current setting.
     AppPlatform:
       type: string
       enum: [ios, android]
@@ -42800,6 +42871,11 @@ components:
           description: |
             Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
             channels; absent (an older server) means `false`.
+        pre_chat:
+          $ref: "#/components/schemas/ChatPreChat"
+          description: |
+            Ask an anonymous visitor for these details and send them with `PUT /client/v1/contact`.
+            Absent when both fields are `off` and always on `app` channels.
     ClientInbox:
       type: object
       description: |
@@ -43299,6 +43375,19 @@ components:
           format: uuid
         unread:
           type: boolean
+    ClientContactUpdate:
+      type: object
+      description: At least one field.
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        email:
+          type: string
+          format: email
+          maxLength: 320
+          x-go-type: string
     ClientEmailUpdate:
       type: object
       required: [email]

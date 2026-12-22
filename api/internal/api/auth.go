@@ -182,6 +182,7 @@ var operationAccess = map[string]access{
 	"MarkClientConversationRead":  accessContact,
 	"SetClientTyping":             accessContact,
 	"RateClientConversation":      accessContact,
+	"UpdateClientContact":         accessContact,
 	"SetClientContactEmail":       accessContact,
 	"RegisterClientPushDevice":    accessContact,
 	"DeleteClientPushDevice":      accessContact,

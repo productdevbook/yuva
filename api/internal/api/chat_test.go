@@ -216,6 +216,244 @@ func TestChatReplyNotifications(t *testing.T) {
 	}
 }
 
+func TestPreChatSettings(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	other := newChatTeam(t, h, "live", true)
+	path := "/v1/channels/" + ct.channel
+	form := func(chat any) string {
+		f, ok := chat.(map[string]any)["pre_chat"].(map[string]any)
+		if !ok {
+			return "absent"
+		}
+		return fmt.Sprint(f["name"], " ", f["email"], " ", f["timing"])
+	}
+	pre := func(name, email, timing string) map[string]any {
+		return map[string]any{"name": name, "email": email, "timing": timing}
+	}
+	input := func(fields map[string]any) map[string]any {
+		chat := map[string]any{"allowed_origins": []string{ct.origin}, "allow_anonymous": true}
+		for k, v := range fields {
+			chat[k] = v
+		}
+		return map[string]any{"chat": chat}
+	}
+	check := func(when, member, client string) {
+		t.Helper()
+		c := h.client()
+		c.origin = ct.origin
+		gotMember := form(ct.owner.expect(http.StatusOK, "GET", path, nil).body["chat"])
+		gotClient := form(c.expect(http.StatusOK, "GET", "/client/v1/channels/"+ct.key, nil).body["chat"])
+		if gotMember != member || gotClient != client {
+			t.Fatalf("%s: member %s, client %s, want %s and %s", when, gotMember, gotClient, member, client)
+		}
+	}
+	const off = "off off before_first_message"
+	check("default", off, "absent")
+
+	cs := ct.session(h, map[string]any{})
+	ws, _, err := dialContact(h, cs.token, ct.origin, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ws.ready()
+	const after = "required optional after_first_message"
+	ct.owner.expect(http.StatusOK, "PATCH", path, input(map[string]any{"pre_chat": pre("required", "optional", "after_first_message")}))
+	m := ws.nextNot("presence")
+	var data map[string]any
+	if err := json.Unmarshal(m.Data, &data); err != nil || m.Type != "inbox.updated" || form(data["chat"]) != after {
+		t.Fatalf("frame %s: %s %v", m.Type, m.Data, err)
+	}
+	check("changed", after, after)
+	ct.owner.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hello"}))
+	check("absent keeps", after, after)
+
+	for want, bad := range map[string]map[string]any{
+		"chat.pre_chat.name must be off, optional or required":                     pre("always", "off", "before_first_message"),
+		"chat.pre_chat.email must be off, optional or required":                    pre("off", "", "before_first_message"),
+		"chat.pre_chat.timing must be before_first_message or after_first_message": pre("off", "off", "never"),
+	} {
+		r := ct.owner.expect(http.StatusBadRequest, "PATCH", path, input(map[string]any{"pre_chat": bad}))
+		if r.str("code") != "validation_failed" || r.str("detail") != want {
+			t.Fatalf("%v: %s", bad, r.raw)
+		}
+		ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/inboxes/"+ct.chatInbox+"/channels",
+			map[string]any{"kind": "chat", "name": "Docs", "chat": input(map[string]any{"pre_chat": bad})["chat"]})
+	}
+	ct.agent.expectProblem(http.StatusForbidden, "forbidden", "PATCH", path, input(map[string]any{"pre_chat": pre("off", "off", "before_first_message")}))
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "PATCH", path, input(map[string]any{"pre_chat": pre("off", "off", "before_first_message")}))
+	check("refused writes", after, after)
+
+	key := h.client()
+	key.bearer = ct.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "setup", "scopes": []string{"inboxes:read", "inboxes:manage"}}).str("secret")
+	key.expect(http.StatusOK, "PATCH", path, input(map[string]any{"pre_chat": pre("off", "off", "after_first_message")}))
+	check("both off", "off off after_first_message", "absent")
+
+	mcp := h.mcpSession(h.oauthToken(ct.owner, ct.ws, "Claude Code", testOrigin+"/mcp", []string{"inboxes:read", "inboxes:manage"}))
+	for _, args := range []map[string]any{{"pre_chat": pre("off", "required", "before_first_message")}, {"greeting": "Welcome"}} {
+		args["channel_id"] = ct.channel
+		if up, errText := callTool(t, mcp, "update_chat_channel", args); errText != "" || form(up) != "off required before_first_message" {
+			t.Fatalf("update_chat_channel with %v: %v %s", args, up, errText)
+		}
+	}
+	check("MCP", "off required before_first_message", "off required before_first_message")
+	if _, errText := callTool(t, mcp, "update_chat_channel", map[string]any{"channel_id": ct.channel, "pre_chat": pre("always", "off", "before_first_message")}); errText == "" {
+		t.Fatal("update_chat_channel took an unknown value")
+	}
+	for want, fields := range map[string]map[string]any{off: {}, after: {"pre_chat": pre("required", "optional", "after_first_message")}} {
+		args := map[string]any{"inbox_id": ct.chatInbox, "name": "Docs", "origins": []string{"https://docs.example"}}
+		for k, v := range fields {
+			args[k] = v
+		}
+		if ch, errText := callTool(t, mcp, "create_chat_channel", args); errText != "" || form(ch) != want {
+			t.Fatalf("create_chat_channel with %v: %v %s", fields, ch, errText)
+		}
+	}
+}
+
+func TestClientContactDetails(t *testing.T) {
+	t.Parallel()
+	h := privateHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	const put = "/client/v1/contact"
+	ask := func(name, email string, offline bool) {
+		t.Helper()
+		ct.owner.expect(http.StatusOK, "PATCH", "/v1/channels/"+ct.channel, map[string]any{"chat": map[string]any{
+			"allowed_origins": []string{ct.origin}, "allow_anonymous": true, "ask_email_offline": offline,
+			"pre_chat": map[string]any{"name": name, "email": email, "timing": "before_first_message"},
+		}})
+	}
+	refused := func(cs contactSession, status int, code, detail string, body map[string]any) {
+		t.Helper()
+		if r := cs.expect(status, "PUT", put, body); r.str("code") != code || r.str("detail") != detail {
+			t.Fatalf("%v: %s", body, r.raw)
+		}
+	}
+	stored := func(contact string) response {
+		t.Helper()
+		return ct.owner.expect(http.StatusOK, "GET", "/v1/contacts/"+contact, nil)
+	}
+	const noName, noEmail = "this channel does not ask for a name", "this channel does not ask for an e-mail address"
+	addr := func() string { return unique("visitor") + "@example.com" }
+
+	cs := ct.session(h, map[string]any{})
+	ask("off", "off", false)
+	refused(cs, http.StatusForbidden, "forbidden", noName, map[string]any{"name": "Ada"})
+	refused(cs, http.StatusForbidden, "forbidden", noEmail, map[string]any{"email": addr()})
+	cs.expectProblem(http.StatusForbidden, "forbidden", "PUT", put+"/email", map[string]any{"email": addr()})
+	refused(cs, http.StatusBadRequest, "validation_failed", "give name or email", map[string]any{})
+
+	ask("required", "off", false)
+	refused(cs, http.StatusForbidden, "forbidden", noEmail, map[string]any{"name": "Ada", "email": addr()})
+	ask("off", "off", true)
+	refused(cs, http.StatusForbidden, "forbidden", noName, map[string]any{"name": "Ada", "email": addr()})
+	cs.expect(http.StatusOK, "PUT", put, map[string]any{"email": addr()})
+
+	ask("required", "optional", false)
+	cs = ct.session(h, map[string]any{})
+	cs.expect(http.StatusOK, "PUT", put+"/email", map[string]any{"email": addr()})
+	cs = ct.session(h, map[string]any{})
+	for _, name := range []string{"", " \r\n\t ", strings.Repeat("x", 201)} {
+		refused(cs, http.StatusBadRequest, "validation_failed", "name must be 1 to 200 characters", map[string]any{"name": name})
+	}
+	refused(cs, http.StatusBadRequest, "validation_failed", "email is not a valid address", map[string]any{"name": "Ada", "email": "nope"})
+	if c := stored(cs.contactID); c.str("name") != "" {
+		t.Fatalf("a refused request stored the name: %s", c.raw)
+	}
+
+	rcv := newReceiver(t)
+	ct.owner.expect(http.StatusCreated, "POST", "/v1/webhooks", map[string]any{"url": rcv.srv.URL, "events": []string{"contact.updated"}})
+	members := ct.owner.dial("")
+	members.ready()
+	typed := addr()
+	r := cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": " Ada\r\nLove\u0085lace\u2028\u0007 ", "email": typed})
+	if r.str("name") != "Ada Love lace" || r.str("typed_email") != typed || r.str("id") != cs.contactID || r.body["identified"] != false || r.body["email"] != nil {
+		t.Fatalf("both fields: %s", r.raw)
+	}
+	var frame map[string]any
+	if err := json.Unmarshal(members.nextOf("contact.updated").Data, &frame); err != nil || frame["name"] != "Ada Love lace" {
+		t.Fatalf("contact.updated: %v %v", frame, err)
+	}
+	h.runWebhooks(ct.ws)
+	if hooks := rcv.take(); len(hooks) != 1 || !strings.Contains(string(hooks[0].body), "Ada Love lace") {
+		t.Fatalf("%d contact.updated webhooks", len(hooks))
+	}
+	msg := h.mail.wait(t, typed, 1)[0]
+	if strings.Contains(msg.Subject+msg.Text+msg.HTML+msg.To, "Ada") {
+		t.Fatalf("the confirmation mail quotes the name: %q %q", msg.Subject, msg.Text)
+	}
+	if found := ct.owner.expect(http.StatusOK, "GET", "/v1/contacts?q=lace", nil).body["items"].([]any); len(found) != 1 {
+		t.Fatalf("search by the typed name found %d contacts", len(found))
+	}
+
+	if r = cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Grace"}); r.str("name") != "Grace" || r.str("typed_email") != typed {
+		t.Fatalf("the visitor's own correction: %s", r.raw)
+	}
+	keeps := func(when, want string) {
+		t.Helper()
+		if r := cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Visitor"}); r.str("name") != want || stored(cs.contactID).str("name") != want {
+			t.Fatalf("%s: %s, want %s", when, r.raw, want)
+		}
+	}
+	for _, name := range []string{"Grace Hopper", "Grace"} {
+		ct.owner.expect(http.StatusOK, "PATCH", "/v1/contacts/"+cs.contactID, map[string]any{"name": name})
+		keeps("a member's name", name)
+	}
+	h.runWebhooks(ct.ws)
+	rcv.take()
+	keeps("a member's name", "Grace")
+	h.runWebhooks(ct.ws)
+	if n := len(rcv.take()); n != 0 {
+		t.Fatalf("%d webhooks for a name that was not stored", n)
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/contacts/"+cs.contactID, map[string]any{"name": ""})
+	keeps("an emptied name", "Visitor")
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/contacts/"+cs.contactID, map[string]any{"attributes": map[string]any{"plan": "pro"}})
+	if r = cs.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Ada"}); r.str("name") != "Ada" {
+		t.Fatalf("a member's change of another field locked the name: %s", r.raw)
+	}
+
+	ada := ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1", "name": "Ada Token"}), "visitor_id": cs.visitor})
+	refused(ada, http.StatusForbidden, "forbidden", "a signed-in contact is named by the identity token", map[string]any{"name": "Mallory", "email": addr()})
+	if ada.contactID != cs.contactID || stored(ada.contactID).str("name") != "Ada Token" {
+		t.Fatal("the token's name was not kept")
+	}
+	keeps("the token's name, from the browser's earlier session", "Ada Token")
+	next := addr()
+	if r = ada.expect(http.StatusOK, "PUT", put, map[string]any{"email": next}); r.str("typed_email") != next || r.body["identified"] != true {
+		t.Fatalf("an identified contact's address: %s", r.raw)
+	}
+
+	app := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{"kind": "app", "name": "App", "app": map[string]any{"allow_anonymous": true}})
+	mobile := h.client()
+	mobile.bearer = mobile.expect(http.StatusCreated, "POST", "/client/v1/session", map[string]any{"channel_key": app.body["app"].(map[string]any)["public_key"]}).str("token")
+	mobile.expectProblem(http.StatusForbidden, "forbidden", "PUT", put, map[string]any{"name": "Ada"})
+	mobile.expect(http.StatusOK, "PUT", put, map[string]any{"email": addr()})
+
+	member := h.client()
+	member.origin = ct.origin
+	member.expectProblem(http.StatusUnauthorized, "unauthenticated", "PUT", put, map[string]any{"name": "Ada"})
+	member.bearer = ct.apiKey(h).bearer
+	member.expectProblem(http.StatusUnauthorized, "unauthenticated", "PUT", put, map[string]any{"name": "Ada"})
+	other := newChatTeam(t, h, "live", true)
+	cs.origin = other.origin
+	cs.expectProblem(http.StatusForbidden, "origin_not_allowed", "PUT", put, map[string]any{"name": "Ada"})
+	cs.origin = ct.origin
+
+	for i := 0; ; i++ {
+		r := cs.do("PUT", put, map[string]any{})
+		if r.status == http.StatusTooManyRequests && r.str("code") == "rate_limited" {
+			break
+		}
+		if r.status != http.StatusBadRequest || i == 1000 {
+			t.Fatalf("request %d: %d %s", i, r.status, r.raw)
+		}
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/contacts/"+cs.contactID, map[string]any{"blocked": true})
+	cs.expectProblem(http.StatusForbidden, "contact_blocked", "PUT", put, map[string]any{"name": "Ada"})
+}
+
 func TestIdentityTokenValidation(t *testing.T) {
 	h := newHarness(t)
 	ct := newChatTeam(t, h, "live", false)
@@ -374,6 +612,7 @@ func TestClientOriginsAndAnonymous(t *testing.T) {
 			{"POST", "/client/v1/conversations/" + conv + "/messages", map[string]any{"body": "x", "client_id": unique("c")}},
 			{"POST", "/client/v1/conversations/" + conv + "/read", map[string]any{}},
 			{"PUT", "/client/v1/contact/email", map[string]any{"email": "success@simulator.amazonses.com"}},
+			{"PUT", "/client/v1/contact", map[string]any{"name": "Ada"}},
 			{"DELETE", "/client/v1/session", nil},
 		} {
 			r := cs.do(call.method, call.path, call.body)

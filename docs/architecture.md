@@ -1149,7 +1149,7 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   returned), `create_chat_channel` (`CreateChannel` with kind `chat`; anonymous on and discussions
   `off` unless given), `update_chat_channel` (`GetChannel`, then `UpdateChannel` with the current
   chat settings and the added and removed origins, anonymous, discussions, greeting,
-  `reply_preview` and `reply_sound` changed),
+  `reply_preview`, `reply_sound` and `pre_chat` changed),
   `create_app_channel` (`CreateChannel` with kind `app`; platforms both and anonymous off unless given),
   `update_app_channel` (`GetChannel`, then `UpdateChannel` with name, platforms and anonymous as given) and
   `get_install_snippet` (`GetChannel`; the code for `html`, `react`, `nextjs`, `nuxt`, `vue`,
@@ -1326,6 +1326,10 @@ when they arrive by e-mail or inside a valid identity token: an address a visito
 widget or the feedback form is kept apart (`typed_email`), and nothing but its confirmation link is
 mailed to it: replies (continuity mail) go only to the contact's own addresses. It becomes one of
 their addresses only when someone opens the confirmation link Yuva mails to it and confirms there.
+A name an anonymous visitor types (`PUT /client/v1/contact`, only when the channel's `pre_chat.name` is not `off`) is
+kept in `contacts.typed_name` (migration 00185) and becomes the contact's `name` only while that is empty or still
+equals it; any other change of the name empties `typed_name`, so a name a member or an identity token gave is not
+overwritten. Sessions with an identity token are refused (`403`). The confirmation mail never quotes it.
 The link (`/email/confirm?token=…`, valid 24 hours, not sent for an address a contact already has)
 is limited (#185) to 3 rows per contact and hour and, taken all or nothing after the transaction
 commits when a mail is due, 3 a day per normalized address and caller network (IPv4 /24, IPv6 /48),
@@ -2012,7 +2016,12 @@ inline thread inside a product's own panel.
   exact origins whose pages may use it, whether anonymous visitors may chat, whether to ask for an
   e-mail address when nobody is available, a greeting, launcher overrides, and whether the widget may
   preview a new reply (`reply_preview`, on by default) and play a sound for it (`reply_sound`, off by
-  default; both `false` to `app` channels; absent on an update keeps them, migration 00184). `/client/v1` answers
+  default; both `false` to `app` channels; absent on an update keeps them, migration 00184), and what to ask
+  anonymous visitors for (`pre_chat` `{name, email, timing}`, each field `off`, `optional` or `required`, off by
+  default, asked before or after the first message; absent on an update keeps it, absent to clients when both are
+  off and on `app` channels, migration 00185). `PUT /client/v1/contact` takes the name and address in one transaction;
+  `required` is enforced by the widget only, so the server never refuses a message without them and older clients keep
+  working. `/client/v1` answers
   browsers only from origins some chat channel allows (CORS) and then checks the session's own
   channel: a request for a chat channel must carry one of its origins, and one without an `Origin`
   header is refused. The server's own origin (`YUVA_PUBLIC_URL`) counts as allowed for every chat
