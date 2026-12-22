@@ -34,7 +34,7 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
     no undo other than merge [Exists].
 14. [New] A transcript is mail about a conversation, not a message in it. A visitor gets it only at a
     verified address. The mobile SDKs get none: the app keeps the history.
-15. [New] Owners and admins are told of a disabled webhook endpoint and of a failing e-mail channel.
+15. [Exists] Owners and admins are told of a disabled webhook endpoint and of a failing e-mail channel.
 16. [New] Conversations export as a ZIP of JSON or CSV, kept 7 days. Personal mailboxes are never in
     it. Attachments are references, not files. No MCP tool. The archive of one person's data with files
     is M52's contact data export; this one is for periods and inboxes, and the two share the ZIP job
@@ -261,16 +261,20 @@ As built (#278):
 
 ### 2.11 Failing channel and disabled webhook
 
-- [New] `Channel.sending` on e-mail channels: `{state: ok|failing, failing_since?, last_error?,
+- [Exists] `Channel.sending` on e-mail channels: `{state: ok|failing, failing_since?, last_error?,
   last_error_at?}`, for those who read channels; a personal mailbox's only for its owner.
 - Failing: at least 3 consecutive send attempts through the channel's support SMTP failed for the
   account (connect, TLS, sign-in, sender refused), over 15 minutes or more. A refused recipient does
   not count. A successful send or a change of the SMTP settings clears it. [Exists] broadcast SMTP
-  has its own pause. `inbox.updated` is sent on each change of state.
-- [New] One mail per incident to owners and admins (personal mailbox: its owner), by the server's own
+  has its own pause. `inbox.updated` is sent on each change of state. As built (#262): replies, forwards and
+  list mail count; a refused recipient or message neither counts nor clears; the three fields are there
+  only while `failing`; `inbox.updated` carries the inbox, so clients read the channel again.
+- [Exists] One mail per incident to owners and admins (personal mailbox: its owner), by the server's own
   mailer, in their language, with the error and a link. The same for a webhook endpoint Yuva disables
   [Exists disabling]; audit `webhook.disabled` by `system` with `host` and `reason`. No server mailer:
-  the state shows in the panel only.
+  the state shows in the panel only. As built (#262): a mail is claimed before it is sent, so at most one
+  goes out, and none when the channel recovered or the endpoint was enabled first; the stored `reason`
+  leaves the URL out, since its path can hold a secret.
 
 ### 2.12 Export
 
@@ -329,8 +333,9 @@ Every new table has `workspace_id` and every query filters by it.
 - [Exists] **split**: `conversations.split_from_id` (`SET NULL`), `split_at` (set on both sides), migrations 00189
   and 00190.
 - **transcripts**: `email_confirmations.transcript_conversation_id`; channel setting `transcript`.
-- **channel sending state**: `channels.send_failures`, `failing_since`, `last_send_error`,
-  `last_send_error_at`, `failing_notified_at`; `webhook_endpoints.disabled_notified_at`.
+- **channel sending state** [Exists] (migration 00192): `email_channels.send_failures`, `failing_since`,
+  `last_send_error`, `last_send_error_at`, `failing_notified_at` (beside the SMTP account, not on `channels`);
+  `webhook_endpoints.disabled_notified_at`.
 - **conversation exports**: `conversation_exports` modelled on `analytics_exports` [Exists].
 
 ## 4. Jobs, events, deletion
@@ -380,7 +385,8 @@ Every new table has `workspace_id` and every query filters by it.
   lose its pauses and breach late replies again; only a running reply target that a moved message started
   moves to the oldest unanswered message that stayed, or ends without an outcome. A match in a conversation
   of the sender's contact still comes before the `In-Reply-To` one.
-- Transcript and failing mails run as River jobs; audit `conversation.transcript_sent` for member
+- [Exists] Failing mails run as River jobs, `channel_failing` and `webhook_disabled` (#262).
+- Transcript mails run as River jobs; audit `conversation.transcript_sent` for member
   sends (no address, no content).
 - Export: job `conversation_export` streams to object storage; the daily clean-up deletes files after
   7 days; workspace deletion deletes them. Deleting or redacting data (a contact, a conversation for

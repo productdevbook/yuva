@@ -52,6 +52,31 @@ func IsPermanent(err error) bool {
 	return errors.As(err, &p)
 }
 
+// AccountError is a failure of the SMTP account or its server rather than of one message: no
+// connection, TLS, sign-in, or a sender address it may not use.
+type AccountError struct{ Err error }
+
+func (e *AccountError) Error() string { return e.Err.Error() }
+func (e *AccountError) Unwrap() error { return e.Err }
+
+func IsAccountError(err error) bool {
+	var a *AccountError
+	return errors.As(err, &a)
+}
+
+// senderRefused reports a refusal of the sender given after MAIL FROM: Postfix answers it at RCPT
+// TO, Amazon SES after the message.
+func senderRefused(err error, from string) bool {
+	code, enhanced, ok := Reply(err)
+	if !ok {
+		return false
+	}
+	text := strings.ToLower(err.Error())
+	return code == 530 || code == 535 || enhanced == "5.1.7" || enhanced == "5.1.8" ||
+		strings.Contains(text, "sender address rejected") ||
+		(strings.Contains(text, "not verified") && strings.Contains(text, strings.ToLower(from)))
+}
+
 func classify(err error) error {
 	var tp *textproto.Error
 	if errors.As(err, &tp) && tp.Code >= 500 {
@@ -93,7 +118,7 @@ func (s SMTPSender) Send(ctx context.Context, cfg SMTPConfig, from string, to []
 func (s SMTPSender) SendRelayed(ctx context.Context, cfg SMTPConfig, from string, to []string, msg []byte) (string, error) {
 	conn, err := s.dial(ctx, cfg)
 	if err != nil {
-		return "", err
+		return "", &AccountError{Err: err}
 	}
 	reply, err := send(ctx, conn, cfg, from, to, msg)
 	if err != nil {
@@ -148,17 +173,17 @@ func send(ctx context.Context, conn net.Conn, cfg SMTPConfig, from string, to []
 	c, err := smtp.NewClient(conn, cfg.Host)
 	if err != nil {
 		conn.Close()
-		return "", err
+		return "", &AccountError{Err: err}
 	}
 	defer c.Close()
 	if cfg.TLS == "starttls" {
 		if err := c.StartTLS(tlsConfig); err != nil {
-			return "", err
+			return "", &AccountError{Err: err}
 		}
 	}
 	if cfg.Username != "" {
 		if err := c.Auth(smtp.PlainAuth("", cfg.Username, cfg.Password, cfg.Host)); err != nil {
-			return "", err
+			return "", &AccountError{Err: err}
 		}
 	}
 	reply, err := transaction(c, from, to, msg)
@@ -170,14 +195,25 @@ func send(ctx context.Context, conn net.Conn, cfg SMTPConfig, from string, to []
 
 func transaction(c *smtp.Client, from string, to []string, msg []byte) (string, error) {
 	if err := c.Mail(from); err != nil {
-		return "", err
+		return "", &AccountError{Err: err}
 	}
 	for _, rcpt := range to {
 		if err := c.Rcpt(rcpt); err != nil {
-			return "", err
+			return "", afterSender(err, from)
 		}
 	}
-	return data(c, msg)
+	reply, err := data(c, msg)
+	if err != nil {
+		return "", afterSender(err, from)
+	}
+	return reply, nil
+}
+
+func afterSender(err error, from string) error {
+	if senderRefused(err, from) {
+		return &AccountError{Err: err}
+	}
+	return err
 }
 
 func Data(c *smtp.Client, msg []byte) (string, error) { return data(c, msg) }

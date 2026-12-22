@@ -1,0 +1,5 @@
+{{template "heading" "A webhook was disabled"}}
+<p style="margin:0 0 16px 0;">Yuva disabled the webhook endpoint of <strong>{{.Workspace}}</strong> at <strong>{{.Host}}</strong>. It gets no more events until someone enables it again.</p>
+<p style="margin:0 0 16px 0;">Reason: {{.Reason}}</p>
+<p style="margin:0 0 16px 0;">Once the endpoint answers again, enable it in its settings; deliveries of the last 7 days can be sent again from there.</p>
+{{template "button" (button .URL "Open the webhook")}}

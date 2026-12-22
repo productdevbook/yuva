@@ -102,7 +102,7 @@ Team-Ereignisse haben kein `inbox_id`. Ein auf einen Posteingang beschränkter E
 | Regel | Detail |
 |---|---|
 | Wiederholungen | Nach 5 s, 1 min, 5 min, 30 min, 1 h, 2 h, 4 h, 8 h, 9 h, plus bis zu 10 %. Weiterleitungen zählen als Fehlschlag. |
-| Deaktiviert | Nach 24 Stunden mit Fehlschlägen oder einem `410 Gone`. Im Panel wieder aktivieren. |
+| Deaktiviert | Nach 24 Stunden mit Fehlschlägen oder einem `410 Gone`. Inhaber und Admins erhalten eine E-Mail mit Grund und Link, sofern der Server E-Mails sendet, und das Audit-Protokoll verzeichnet `webhook.disabled`. Im Panel wieder aktivieren. |
 | Secret rotieren | `POST /v1/webhooks/{webhookId}/secret`; das alte signiert noch 24 Stunden lang mit. |
 | Protokoll | Die letzten 100 Versuche: `GET /v1/webhooks/{webhookId}/deliveries`, `GET /v1/webhooks/{webhookId}/attempts`. |
 | Erneut zustellen | `POST /v1/webhooks/{webhookId}/deliveries/{deliveryId}/redeliver`. |

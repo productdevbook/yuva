@@ -79,6 +79,10 @@ func samples(inbox, text string) map[string]map[string]any {
 			"Failed": "2", "Syncing": true, "URL": "https://yuva.example.com/migrations/1", "SettingsURL": "https://yuva.example.com/migrations/1"},
 		"migration_attention": {"Mailbox": "support@example.com", "Inbox": inbox, "Imported": "4,210", "Duplicate": "12", "Skipped": "88",
 			"Failed": "0", "Reason": "reconnect", "URL": "https://yuva.example.com/migrations/1", "SettingsURL": "https://yuva.example.com/migrations/1"},
+		"channel_failing": {"Inbox": inbox, "Channel": text, "Address": "help@example.com", "Since": "2026-10-23 15:00 CEST",
+			"Error": "535 5.7.8 Authentication credentials invalid", "URL": "https://yuva.example.com/settings/inboxes/1/channels/2"},
+		"webhook_disabled": {"Workspace": inbox, "Host": "hooks.example.com", "Reason": "The endpoint answered 410 Gone.",
+			"URL": "https://yuva.example.com/settings/webhooks/1"},
 		"invite": {"Workspace": inbox, "Inviter": "Ayşe Yılmaz", "Role": "admin",
 			"URL": "https://yuva.example.com", "Days": 7},
 		"confirm_email": {"Inbox": inbox, "URL": "https://yuva.example.com/email/confirm?token=abc", "Hours": 24},
@@ -134,7 +138,7 @@ func samples(inbox, text string) map[string]map[string]any {
 	}
 }
 
-var htmlMails = []string{"sign_in_code", "address_code", "member_address_code", "address_lost", "sign_in_locked", "sso_first_sign_in", "passkey_added", "passkey_removed", "sso_domain_lapsed", "invite", "confirm_email", "notification", "discussion_digest", "rating_request", "list_confirm", "status_confirm", "status_notice", "list_welcome", "analytics_limit", "analytics_report", "report_summary", "analytics_alert", "status_monitor", "sla_breached", "scheduled_failed", "mail_forwarded", "migration_copied", "migration_attention"}
+var htmlMails = []string{"sign_in_code", "address_code", "member_address_code", "address_lost", "sign_in_locked", "sso_first_sign_in", "passkey_added", "passkey_removed", "sso_domain_lapsed", "invite", "confirm_email", "notification", "discussion_digest", "rating_request", "list_confirm", "status_confirm", "status_notice", "list_welcome", "analytics_limit", "analytics_report", "report_summary", "analytics_alert", "status_monitor", "sla_breached", "scheduled_failed", "mail_forwarded", "migration_copied", "migration_attention", "channel_failing", "webhook_disabled"}
 
 // englishMails go only to the server's operator.
 var englishMails = []string{"operator_digest"}

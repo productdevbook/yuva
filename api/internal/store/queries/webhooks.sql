@@ -26,6 +26,7 @@ UPDATE webhook_endpoints SET url = @url, description = @description, events = @e
     disabled_at = CASE WHEN @enabled::bool THEN NULL ELSE disabled_at END,
     disabled_reason = CASE WHEN @enabled::bool THEN NULL ELSE disabled_reason END,
     failing_since = CASE WHEN @enabled::bool AND NOT enabled THEN NULL ELSE failing_since END,
+    disabled_notified_at = CASE WHEN @enabled::bool THEN NULL ELSE disabled_notified_at END,
     updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
@@ -49,6 +50,10 @@ RETURNING failing_since::timestamptz AS failing_since, enabled;
 -- name: DisableWebhookEndpoint :execrows
 UPDATE webhook_endpoints SET enabled = false, disabled_at = @now::timestamptz, disabled_reason = @reason, updated_at = @now::timestamptz
 WHERE workspace_id = @workspace_id AND id = @id AND enabled;
+
+-- name: ClaimWebhookDisabledNotice :execrows
+UPDATE webhook_endpoints SET disabled_notified_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id AND NOT enabled AND disabled_at IS NOT NULL AND disabled_notified_at IS NULL;
 
 -- name: CreateWebhookDelivery :one
 INSERT INTO webhook_deliveries (id, workspace_id, endpoint_id, message_id, event_type, payload, conversation_id, contact_id,

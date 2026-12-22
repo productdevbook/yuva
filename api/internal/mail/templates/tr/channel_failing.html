@@ -1,0 +1,5 @@
+{{template "heading" "Bir kanal e-posta gönderemiyor"}}
+<p style="margin:0 0 16px 0;"><strong>{{.Inbox}}</strong> gelen kutusunun “{{.Channel}}” kanalından ({{.Address}}) gönderilen e-postalar {{.Since}} tarihinden beri başarısız oluyor. Müşteriler bu kanaldan yanıt alamıyor.</p>
+<p style="margin:0 0 16px 0;">E-posta sunucusunun son yanıtı: {{.Error}}</p>
+<p style="margin:0 0 16px 0;">Kanalın ayarlarından SMTP hesabını denetleyin. Gönderilebilen ilk e-postayla durum kendiliğinden düzelir; başarısız olan yanıtları konuşmalarından yeniden gönderebilirsiniz.</p>
+{{template "button" (button .URL "Kanalı açın")}}

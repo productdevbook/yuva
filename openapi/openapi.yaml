@@ -26308,6 +26308,7 @@ components:
         - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
         - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
           `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
+          `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
           `webhook.secret_rotated`: none.
         - `channel.credentials_changed`: `fields` among `smtp` and `broadcast_smtp` (the account
           or its password), `apns` and `fcm` (an app channel's push credentials); never the values.
@@ -26441,6 +26442,7 @@ components:
         - webhook.created
         - webhook.updated
         - webhook.deleted
+        - webhook.disabled
         - webhook.secret_rotated
         - channel.credentials_changed
         - channel.minimum_version_changed
@@ -26529,7 +26531,7 @@ components:
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
         - broadcast.recipients_exported
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
@@ -29124,6 +29126,8 @@ components:
             `email` channels, when the server has a forwarding domain: another address the channel
             receives mail at, for a mailbox to forward to (its own address would loop).
             `POST …/forwarding-address/rotate` changes it.
+        sending:
+          $ref: "#/components/schemas/ChannelSending"
         origins_seen:
           type: array
           description: |
@@ -29143,6 +29147,34 @@ components:
         updated_at:
           type: string
           format: date-time
+    ChannelSending:
+      type: object
+      description: |
+        `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
+        `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
+        connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
+        does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
+        of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+        owners and admins (for a personal mailbox its owner) get one e-mail from the server.
+      required: [state]
+      properties:
+        state:
+          $ref: "#/components/schemas/ChannelSendingState"
+        failing_since:
+          type: string
+          format: date-time
+          description: The first failure of the row. Only while `failing`.
+        last_error:
+          type: string
+          description: The latest failure, in the mail server's words, at most 500 characters. Only while `failing`.
+        last_error_at:
+          type: string
+          format: date-time
+          description: Only while `failing`.
+    ChannelSendingState:
+      type: string
+      enum: [ok, failing]
+      x-enum-varnames: [ChannelSendingOk, ChannelSendingFailing]
     ChannelOrigin:
       type: object
       required: [origin, allowed, first_seen_at, last_seen_at]
@@ -29714,7 +29746,8 @@ components:
           type: string
           description: |
             Why Yuva turned the endpoint off: every attempt failed for 24 hours, or it answered
-            `410 Gone`. Absent while enabled or when a member turned it off.
+            `410 Gone`. Owners and admins get one e-mail about it. Absent while enabled or when a
+            member turned it off.
         failing_since:
           type: string
           format: date-time
@@ -36376,7 +36409,9 @@ components:
           $ref: "#/components/schemas/ContactRef"
     InboxUpdatedEvent:
       type: object
-      description: An inbox's settings changed, or an import into it (`import`) started, changed state or ended.
+      description: |
+        An inbox's settings changed, an import into it (`import`) started, changed state or ended, or
+        `sending` of one of its e-mail channels changed state: read its channels again.
       required: [id, type, workspace_id, inbox_id, created_at, data]
       properties:
         id:

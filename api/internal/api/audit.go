@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/url"
 	"reflect"
@@ -86,6 +87,14 @@ func (s *Server) audit(ctx context.Context, q *store.Queries, p principal, actio
 
 func equalPtr[T comparable](a, b *T) bool {
 	return (a == nil && b == nil) || (a != nil && b != nil && *a == *b)
+}
+
+// withoutURL is err's text without the address an HTTP client puts in front of it.
+func withoutURL(err error) string {
+	if u, ok := errors.AsType[*url.Error](err); ok {
+		return u.Err.Error()
+	}
+	return err.Error()
 }
 
 func urlHost(raw string) string {

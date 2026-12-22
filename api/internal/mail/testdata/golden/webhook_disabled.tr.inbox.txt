@@ -1,0 +1,9 @@
+hooks.example.com webhook'u devre dışı bırakıldı
+
+Yuva, Acme Support çalışma alanının hooks.example.com adresindeki webhook uç noktasını devre dışı bıraktı. Yeniden etkinleştirilene kadar bu uç noktaya olay gönderilmez.
+
+Neden: The endpoint answered 410 Gone.
+
+Uç nokta yeniden yanıt verdiğinde ayarlarından etkinleştirin; son 7 günün teslimatlarını oradan yeniden gönderebilirsiniz.
+
+Webhook'u açın: https://yuva.example.com/settings/webhooks/1

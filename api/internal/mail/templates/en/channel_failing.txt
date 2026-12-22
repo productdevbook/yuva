@@ -1,0 +1,9 @@
+{{.Address}} cannot send mail
+
+Mail through the channel "{{.Channel}}" of {{.Inbox}} ({{.Address}}) has failed since {{.Since}}. Customers do not get replies from it.
+
+The mail server's last answer: {{.Error}}
+
+Check the SMTP account in the channel's settings. Yuva goes back to normal by itself with the next mail that goes out; replies that failed can be sent again from their conversations.
+
+Open the channel: {{.URL}}

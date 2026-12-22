@@ -435,6 +435,7 @@ func (s *Server) sendForward(ctx context.Context, workspaceID uuid.UUID, msg mes
 	}
 	cfg, err := s.channelSMTP(workspaceID, ch)
 	if err != nil {
+		s.noteSend(ctx, ch, err)
 		return "", err
 	}
 	conv, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: workspaceID, ID: msg.ConversationID})
@@ -519,6 +520,7 @@ func (s *Server) sendForward(ctx context.Context, workspaceID uuid.UUID, msg mes
 		attribute.Int("yuva.recipients", len(rcpts)), attribute.Int("yuva.message_bytes", len(raw)))
 	relayID, err := email.SendRelayed(sendCtx, s.sender, cfg, me.FromAddress, rcpts, raw)
 	telemetry.End(span, err)
+	s.noteSend(ctx, ch, err)
 	return relayID, err
 }
 

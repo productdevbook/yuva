@@ -1876,6 +1876,19 @@ notices are no messages and have their own retries. Notes are never sent. The me
 errors are retried, 5xx replies fail at once. An e-mail channel can greet new conversations once
 per contact within a set interval; the greeting is a `system` message with
 `Auto-Submitted: auto-replied`.
+Failing channels (#262): `Channel.sending` of an e-mail channel turns `failing` after 3 consecutive attempts
+through its support SMTP account failed for the account (`email.AccountError`: no connection, TLS, sign-in,
+a password the master key cannot open, a refused sender) over at least 15 minutes. Replies, forwards and
+list mail count; broadcasts, status notices and probes do not, broadcasts have their own pause. A refusal
+of a recipient or a message neither counts nor clears: it says nothing about the account. Postfix refuses
+a sender at `RCPT TO` and Amazon SES after the message, so those replies are recognised by their text. A
+delivered mail or a change of the SMTP account clears it; an attempt that began with the earlier account is
+ignored. The counters are columns of `email_channels` (migration 00192), written under the row's lock after
+the attempt, and an error writing them never repeats a send. Each change of state emits `inbox.updated`;
+everyone who reads the channel sees `sending`, a personal mailbox's only its owner. Turning `failing`
+queues one `channel_failing` job, which mails the inbox's owners and admins (a personal mailbox: its owner)
+through the server mailer; `failing_notified_at` is claimed before the mail goes, so an incident is mailed at
+most once, and one that ended first not at all.
 Signatures (Y-168): each member has an own signature per inbox (`/v1/me/signatures`, Markdown; an
 empty body means none) and an inbox has a default (`Inbox.signature`, set by owners and admins) with
 `{{member.name}}` and `{{member.title}}`, whose values are flattened to one line and have every ASCII
@@ -2246,7 +2259,9 @@ same on every retry; `webhook-timestamp`; `webhook-signature: v1,<base64 HMAC-SH
 id.timestamp.body>`, space-separated during a rotation). A 2xx answer succeeds; anything else is
 retried after 5 s, 1 min, 5 min, 30 min, 1 h, 2 h, 4 h, 8 h and 9 h (up to 10% jitter), about 24
 hours in all. An endpoint whose every attempt has failed for 24 hours, or that answers `410 Gone`,
-is disabled with the reason shown to members; enabling it again clears the reason, and any
+is disabled with the reason shown to members, which never holds the URL; the same transaction writes the
+audit entry `webhook.disabled` (actor `system`, `host`, `reason`) and queues one mail to owners and admins
+through the server mailer (`disabled_notified_at`, as for failing channels). Enabling it again clears the reason, and any
 delivery can be sent again by hand with the same `webhook-id`. The delivery log keeps the newest
 100 attempts per endpoint (status code, latency, the first 1 KiB of the answer, the error);
 finished deliveries are kept 7 days.
@@ -5856,7 +5871,7 @@ they belong to no channel. (#136, migration 00095)
   `member.joined`, `member.role_changed`, `member.removed`, `member.inbox_access_granted`,
   `member.inbox_access_revoked`, `invite.created`, `invite.deleted`, `api_key.created`,
   `api_key.revoked`, `oauth_grant.created`, `oauth_grant.revoked`, `webhook.created`,
-  `webhook.updated`, `webhook.deleted`, `webhook.secret_rotated`, `channel.credentials_changed`, `channel.minimum_version_changed`,
+  `webhook.updated`, `webhook.deleted`, `webhook.disabled` (actor `system`), `webhook.secret_rotated`, `channel.credentials_changed`, `channel.minimum_version_changed`,
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
   `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,

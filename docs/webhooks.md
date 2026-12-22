@@ -99,7 +99,7 @@ Team events have no `inbox_id`. An endpoint limited to an inbox receives the eve
 | Rule | Detail |
 |---|---|
 | Retries | After 5 s, 1 min, 5 min, 30 min, 1 h, 2 h, 4 h, 8 h, 9 h, plus up to 10%. Redirects count as failures. |
-| Disabled | After 24 hours of failures, or a `410 Gone`. Enable it again in the panel. |
+| Disabled | After 24 hours of failures, or a `410 Gone`. Owners and admins get one e-mail with the reason and a link, if the server sends mail, and the audit log records `webhook.disabled`. Enable it again in the panel. |
 | Rotate secret | `POST /v1/webhooks/{webhookId}/secret`; the old one keeps signing for 24 hours. |
 | Log | Last 100 attempts: `GET /v1/webhooks/{webhookId}/deliveries`, `GET /v1/webhooks/{webhookId}/attempts`. |
 | Redeliver | `POST /v1/webhooks/{webhookId}/deliveries/{deliveryId}/redeliver`. |

@@ -269,6 +269,20 @@ SELECT pg_advisory_xact_lock(hashtextextended('yuva_email_address:' || @address:
 -- name: LockEmailChannel :one
 SELECT * FROM email_channels WHERE workspace_id = $1 AND channel_id = $2 FOR UPDATE;
 
+-- name: SetEmailChannelSendFailure :exec
+UPDATE email_channels SET send_failures = @send_failures, failing_since = @failing_since::timestamptz,
+    last_send_error = @last_send_error::text, last_send_error_at = @last_send_error_at::timestamptz
+WHERE workspace_id = @workspace_id AND channel_id = @channel_id;
+
+-- name: ClearEmailChannelSendFailures :exec
+UPDATE email_channels SET send_failures = 0, failing_since = NULL, last_send_error = NULL, last_send_error_at = NULL,
+    failing_notified_at = NULL
+WHERE workspace_id = @workspace_id AND channel_id = @channel_id;
+
+-- name: ClaimChannelFailingNotice :execrows
+UPDATE email_channels SET failing_notified_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND channel_id = @channel_id AND send_failures > 0 AND failing_notified_at IS NULL;
+
 -- name: StartEmailVerificationCode :one
 UPDATE email_channels SET verify_code_hash = @code_hash, verify_code_expires_at = @expires_at, verify_attempts = 0,
     verify_message_id = @message_id, verify_relay_message_id = NULL, verify_sent_at = @now

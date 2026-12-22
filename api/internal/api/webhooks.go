@@ -1022,7 +1022,7 @@ func (s *Server) DeliverWebhook(ctx context.Context, workspaceID, deliveryID uui
 		errText = &v
 	}
 	retry := false
-	err = s.st.InTx(ctx, func(q *store.Queries) error {
+	err = s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
 		var status *int32
 		if res.StatusCode != 0 {
 			v := int32(res.StatusCode)
@@ -1048,13 +1048,23 @@ func (s *Server) DeliverWebhook(ctx context.Context, workspaceID, deliveryID uui
 			if res.StatusCode == http.StatusGone {
 				reason = "The endpoint answered 410 Gone."
 			} else if !f.FailingSince.After(now.Add(-webhookDisableAfter)) {
-				reason = fmt.Sprintf("Every attempt since %s failed; the last one: %s", f.FailingSince.UTC().Format(time.RFC3339), *errText)
+				reason = fmt.Sprintf("Every attempt since %s failed; the last one: %s", f.FailingSince.UTC().Format(time.RFC3339), withoutURL(res.Err))
 			}
 			if reason != "" {
-				if _, err := q.DisableWebhookEndpoint(ctx, store.DisableWebhookEndpointParams{
+				n, err := q.DisableWebhookEndpoint(ctx, store.DisableWebhookEndpointParams{
 					WorkspaceID: workspaceID, ID: e.ID, Now: now, Reason: new(truncateRunes(reason, maxWebhookErrorRunes)),
-				}); err != nil {
+				})
+				if err != nil {
 					return err
+				}
+				if n > 0 {
+					if err := writeSystemAudit(ctx, q, workspaceID, now, oas.AuditWebhookDisabled, oas.AuditTargetWebhook, e.ID,
+						auditDetails{"host": urlHost(e.Url), "reason": truncateRunes(reason, 300)}); err != nil {
+						return err
+					}
+					if _, err := s.jobs.InsertManyTx(ctx, tx, []river.InsertManyParams{{Args: WebhookDisabledArgs{WorkspaceID: workspaceID, EndpointID: e.ID}}}); err != nil {
+						return err
+					}
 				}
 				disabled = true
 			}

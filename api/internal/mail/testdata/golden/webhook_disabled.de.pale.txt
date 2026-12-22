@@ -1,0 +1,9 @@
+Der Webhook an hooks.example.com wurde deaktiviert
+
+Yuva hat den Webhook-Endpunkt von Acme Support bei hooks.example.com deaktiviert. Er erhält keine Ereignisse mehr, bis ihn jemand wieder aktiviert.
+
+Grund: The endpoint answered 410 Gone.
+
+Sobald der Endpunkt wieder antwortet, aktivieren Sie ihn in seinen Einstellungen; Zustellungen der letzten 7 Tage lassen sich dort erneut senden.
+
+Webhook öffnen: https://yuva.example.com/settings/webhooks/1

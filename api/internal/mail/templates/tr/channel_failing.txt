@@ -1,0 +1,9 @@
+{{.Address}} e-posta gönderemiyor
+
+{{.Inbox}} gelen kutusunun "{{.Channel}}" kanalından ({{.Address}}) gönderilen e-postalar {{.Since}} tarihinden beri başarısız oluyor. Müşteriler bu kanaldan yanıt alamıyor.
+
+E-posta sunucusunun son yanıtı: {{.Error}}
+
+Kanalın ayarlarından SMTP hesabını denetleyin. Gönderilebilen ilk e-postayla durum kendiliğinden düzelir; başarısız olan yanıtları konuşmalarından yeniden gönderebilirsiniz.
+
+Kanalı açın: {{.URL}}
