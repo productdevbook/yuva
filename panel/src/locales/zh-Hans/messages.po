@@ -4076,7 +4076,7 @@ msgstr "在其收件箱中回答对话。"
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "所有者外出期间，回复发给 {name} 的邮件。"
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "任意"
 
@@ -6402,7 +6402,6 @@ msgstr "用来试验的对话"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7909,7 +7908,6 @@ msgstr "重复项"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8597,6 +8595,10 @@ msgstr "导出"
 msgid "Export all matches (CSV)"
 msgstr "导出所有匹配项（CSV）"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "导出所有匹配项"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8945,7 +8947,6 @@ msgstr "首次回复(中位数)"
 msgid "First rows of the file"
 msgstr "文件的前几行"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "首次出现"
@@ -11200,7 +11201,6 @@ msgstr "上次运行于{when}：<0>{outcome}</0>。"
 msgid "Last run {when}."
 msgstr "上次运行于{when}。"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "最后出现"
@@ -12720,7 +12720,6 @@ msgstr "我的门票邮件没收到，什么时候能收到？"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13250,6 +13249,7 @@ msgstr "接下来选择它们去哪里。"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13873,10 +13873,6 @@ msgstr "其他人看不到它。"
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "没有找到任何人"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "目前还没有找到任何人"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15085,7 +15081,6 @@ msgstr "未处理"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -16291,7 +16286,6 @@ msgstr "纯文本。支持链接。"
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "套餐"
@@ -16564,7 +16558,6 @@ msgstr "生产环境后端"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -18417,8 +18410,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "按当前状态保存列表:标签页、筛选、搜索和排序。"
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "按当前状态保存联系人列表：其标签页、搜索、排序和属性筛选。已屏蔽和无法送达的不会保存。"
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "按当前状态保存联系人列表：其标签页、搜索、排序和筛选。"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18878,6 +18871,10 @@ msgstr "全选 {total} 个"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "选择显示的全部"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "最多选择 {max} 个联系人进行导出"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -24934,7 +24931,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "用于分配和筛选；描述显示在团队列表中名称的下方。"
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26261,6 +26257,7 @@ msgstr "写道：{title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

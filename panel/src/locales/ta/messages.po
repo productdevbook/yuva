@@ -4076,7 +4076,7 @@ msgstr "தங்கள் இன்பாக்ஸ்களில் உள்�
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "உரிமையாளர் இல்லாதபோது {name}-க்கு வரும் அஞ்சல்களுக்குப் பதிலளிக்கும்."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "ஏதேனும்"
 
@@ -6402,7 +6402,6 @@ msgstr "சோதிக்க வேண்டிய உரையாடல்"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7909,7 +7908,6 @@ msgstr "நகல்கள்"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8597,6 +8595,10 @@ msgstr "ஏற்றுமதி"
 msgid "Export all matches (CSV)"
 msgstr "பொருந்தும் அனைத்தையும் ஏற்றுமதி செய் (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "பொருந்தும் அனைத்தையும் ஏற்றுமதி செய்"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8945,7 +8947,6 @@ msgstr "முதல் பதில், இடைநிலை"
 msgid "First rows of the file"
 msgstr "கோப்பின் முதல் வரிசைகள்"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "முதலில் பார்த்தது"
@@ -11200,7 +11201,6 @@ msgstr "கடைசி இயக்கம் {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "கடைசி இயக்கம் {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "கடைசியாகப் பார்த்தது"
@@ -12720,7 +12720,6 @@ msgstr "என் டிக்கெட் மின்னஞ்சல் வர
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13250,6 +13249,7 @@ msgstr "அடுத்து, அவர்கள் எங்கே செல�
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13873,10 +13873,6 @@ msgstr "வேறு யாரும் இதைக் காண மாட்�
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "யாரும் கிடைக்கவில்லை"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "இதுவரை யாரும் கிடைக்கவில்லை"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15085,7 +15081,6 @@ msgstr "திறந்தவை"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -16291,7 +16286,6 @@ msgstr "எளிய உரை. இணைப்புகள் வேலை ச�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "திட்டம்"
@@ -16564,7 +16558,6 @@ msgstr "உற்பத்திப் பின்தளம்"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -18417,8 +18410,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "பட்டியலை இப்போது உள்ளபடியே சேமிக்கும்: தாவல், வடிப்பான்கள், தேடல், வரிசை."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "நபர்கள் பட்டியலை இப்போது உள்ளபடி சேமிக்கிறது: அதன் தாவல், தேடல், வரிசை மற்றும் பண்பு வடிகட்டிகள். தடுக்கப்பட்டவை மற்றும் வழங்க முடியாதவை சேமிக்கப்படாது."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "நபர்கள் பட்டியலை இப்போது உள்ளபடி சேமிக்கிறது: அதன் தாவல், தேடல், வரிசை மற்றும் வடிப்பான்கள்."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18878,6 +18871,10 @@ msgstr "அனைத்து {total} ஐயும் தேர்ந்தெ�
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "காட்டப்பட்ட அனைத்தையும் தேர்ந்தெடு"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "ஏற்றுமதி செய்ய அதிகபட்சம் {max} நபர்களைத் தேர்ந்தெடுக்கவும்"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -24934,7 +24931,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "ஒதுக்கீடு மற்றும் வடிகட்டிகளில் பயன்படுத்தப்படும்; விளக்கம் குழுப் பட்டியலில் பெயரின் கீழ் தெரியும்."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26261,6 +26257,7 @@ msgstr "எழுதினார்: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

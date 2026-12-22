@@ -4076,7 +4076,7 @@ msgstr "Odgovara na razgovore u svojim pretincima."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Odgovara na poštu za {name} dok je vlasnik odsutan."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Bilo koji"
 
@@ -6402,7 +6402,6 @@ msgstr "Razgovor za isprobavanje"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7909,7 +7908,6 @@ msgstr "Duplikati"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8597,6 +8595,10 @@ msgstr "Izvoz"
 msgid "Export all matches (CSV)"
 msgstr "Izvezi sva podudaranja (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "Izvezi sva podudaranja"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8945,7 +8947,6 @@ msgstr "Prvi odgovor, medijan"
 msgid "First rows of the file"
 msgstr "Prvi reci datoteke"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Prvi put viđen"
@@ -11200,7 +11201,6 @@ msgstr "Zadnje pokretanje {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "Zadnje pokretanje {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "Zadnji put viđen"
@@ -12720,7 +12720,6 @@ msgstr "Moja e-poruka s kartom nije stigla; kada će stići?"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13250,6 +13249,7 @@ msgstr "Zatim odaberite kamo idu."
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13873,10 +13873,6 @@ msgstr "Nitko drugi ga ne vidi."
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "Nitko nije pronađen"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "Do sada nitko nije pronađen"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15085,7 +15081,6 @@ msgstr "otvoreno"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -16291,7 +16286,6 @@ msgstr "Običan tekst. Poveznice rade."
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "Paket"
@@ -16564,7 +16558,6 @@ msgstr "Produkcijska pozadina"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -18417,8 +18410,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "Sprema popis kakav je sada: karticu, filtre, pretraživanje i redoslijed."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "Sprema popis osoba kakav je sada: karticu, pretragu, redoslijed i filtre atributa. Blokirane i one kojima se ne može isporučiti ne sprema."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "Sprema popis osoba kakav je sada: karticu, pretragu, redoslijed i filtre."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18878,6 +18871,10 @@ msgstr "Odaberi sve ({total})"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "Odaberi sve prikazano"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "Odaberite najviše {max} osoba da ih izvezete"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -24934,7 +24931,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "Koristi se u dodjeli i filtrima; opis se prikazuje ispod naziva na popisu timova."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26261,6 +26257,7 @@ msgstr "Napisao/napisala: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

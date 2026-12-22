@@ -4070,7 +4070,7 @@ msgstr "Answers conversations in their inboxes."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Answers mail that people send to {name} while its owner is away."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Any"
 
@@ -6396,7 +6396,6 @@ msgstr "Conversation to try it on"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7903,7 +7902,6 @@ msgstr "Duplicates"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8591,6 +8589,10 @@ msgstr "Export"
 msgid "Export all matches (CSV)"
 msgstr "Export all matches (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "Export all matching"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8939,7 +8941,6 @@ msgstr "First reply, median"
 msgid "First rows of the file"
 msgstr "First rows of the file"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "First seen"
@@ -11194,7 +11195,6 @@ msgstr "Last run {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "Last run {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "Last seen"
@@ -12714,7 +12714,6 @@ msgstr "My ticket e-mail did not arrive; when will it?"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13244,6 +13243,7 @@ msgstr "Next, choose where they go."
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13867,10 +13867,6 @@ msgstr "Nobody else sees it."
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "Nobody found"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "Nobody found so far"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15079,7 +15075,6 @@ msgstr "open"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -16285,7 +16280,6 @@ msgstr "Plain text. Links work."
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "Plan"
@@ -16558,7 +16552,6 @@ msgstr "Production backend"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -18411,8 +18404,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "Saves the list as it is now: its tab, filters, search and order."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "Saves the people list as it is now: its tab, search, order and filters."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18872,6 +18865,10 @@ msgstr "Select all {total}"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "Select all shown"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "Select at most {max} people to export them"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -24928,7 +24925,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "Used in assignment and filters; the description shows under the name in the team list."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26255,6 +26251,7 @@ msgstr "Wrote: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

@@ -4076,7 +4076,7 @@ msgstr "अपने इनबॉक्स की बातचीतों क�
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "मालिक के दूर रहने पर {name} को भेजी गई मेल का जवाब देता है।"
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "कोई भी"
 
@@ -6402,7 +6402,6 @@ msgstr "आज़माने के लिए बातचीत"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7909,7 +7908,6 @@ msgstr "डुप्लिकेट"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8597,6 +8595,10 @@ msgstr "एक्सपोर्ट"
 msgid "Export all matches (CSV)"
 msgstr "सभी मेल खाते नतीजे एक्सपोर्ट करें (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "सभी मेल खाते नतीजे एक्सपोर्ट करें"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8945,7 +8947,6 @@ msgstr "पहले जवाब का मध्यमान"
 msgid "First rows of the file"
 msgstr "फ़ाइल की पहली पंक्तियाँ"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "पहली बार देखा गया"
@@ -11200,7 +11201,6 @@ msgstr "आख़िरी रन {when}: <0>{outcome}</0>।"
 msgid "Last run {when}."
 msgstr "आख़िरी रन {when}।"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "आखिरी बार देखा गया"
@@ -12720,7 +12720,6 @@ msgstr "मेरा टिकट ईमेल नहीं आया; कब �
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13250,6 +13249,7 @@ msgstr "आगे, चुनें कि वे कहाँ जाएँ।"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13873,10 +13873,6 @@ msgstr "इसे और कोई नहीं देखता।"
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "कोई नहीं मिला"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "अब तक कोई नहीं मिला"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15085,7 +15081,6 @@ msgstr "खुली"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -16291,7 +16286,6 @@ msgstr "सादा पाठ। लिंक काम करते हैं�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "प्लान"
@@ -16564,7 +16558,6 @@ msgstr "प्रोडक्शन बैकएंड"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -18417,8 +18410,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "सूची को उसी रूप में सहेजता है जैसी वह अभी है: टैब, फ़िल्टर, खोज और क्रम।"
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "लोगों की सूची को अभी जैसी है वैसी सहेजता है: उसका टैब, खोज, क्रम और एट्रिब्यूट फ़िल्टर। ब्लॉक और डिलीवर न होने वाले नहीं सहेजे जाते।"
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "लोगों की सूची को अभी जैसी है वैसी सहेजता है: उसका टैब, खोज, क्रम और फ़िल्टर।"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18878,6 +18871,10 @@ msgstr "सभी {total} चुनें"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "दिख रहे सभी चुनें"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "एक्सपोर्ट करने के लिए ज़्यादा से ज़्यादा {max} लोग चुनें"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -24934,7 +24931,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "असाइनमेंट और फ़िल्टर में इस्तेमाल होता है; विवरण टीम सूची में नाम के नीचे दिखता है।"
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26261,6 +26257,7 @@ msgstr "लिखा: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

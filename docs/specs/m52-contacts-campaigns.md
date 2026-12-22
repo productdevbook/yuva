@@ -63,8 +63,8 @@ Tags: [New], [Change] (with the reason), [Exists].
   - As built: the day is UTC. An `id` of another workspace or of no contact is left out, not an error. More than
     100 is `400 validation_failed`, "at most 100 id".
 - [Exists] `blocked` and `undeliverable` (booleans) also on `GET /v1/contacts`, `/counts`, contact views and MCP
-  `search_contacts`. Reason: the panel filters these two over the loaded rows only, so counts and an export
-  "of all matching" would be wrong.
+  `search_contacts`. Reason: filtering these two over the loaded rows only would make counts and an export
+  "of all matching" wrong.
 - [Exists] Columns: `id`, `name`, `emails` (space separated), `external_ids` (`<inbox name>:<id>`, `; ` separated),
   `inboxes`, `locale`, `blocked`, `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists`
   (names; column absent without `lists:read`), `tags` (names, `; `, once tags land), `field_<key>` per contact
@@ -79,12 +79,17 @@ Tags: [New], [Change] (with the reason), [Exists].
   `field`, `404` for an inbox). Personal-mailbox-only contacts follow the list's visibility rule.
 - [Exists] Audit: `contacts.exported`, target type `contacts` (id = workspace), details `count`, `filters` (names of
   the parameters used, never their values), written when the last row is out.
-- [New] Panel: People page bar "Export all matching" (hidden from agents), disabled while the request runs,
+- [Exists] Panel: People page bar "Export all matching" (hidden from agents), disabled while the request runs,
   toast on error; the selection bar's Export calls the same endpoint with `id`. `exportPeople.ts` is removed.
   The blocked and undeliverable checks use the API parameters and save into views.
-- [New] Panel, People filters: every contact custom field can be filtered (select: its options; checkbox:
-  Yes/No; others: an exact value), beside plan and country. Reason: the API and views filter any attribute, the
-  panel offers only two. An invalid value shows the API's message under the input.
+  - As built: on narrow screens the action is in the page's "More actions" menu, and it is in the command menu. Duplicates
+    and Companies do not offer it. With more than 100 people selected, Export is disabled and says why, as `id`
+    takes at most 100.
+- [Exists] Panel, People filters: every contact custom field can be filtered (select: its options; checkbox:
+  Yes/No; others: an exact value), beside plan and country. Reason: the API and views filter any attribute. An
+  invalid value shows the API's message under the input.
+  - As built: a typed value applies on Enter or on leaving the input, a date at once. A custom field with the key
+    `plan` or `country` takes the place of that filter. The API's message, in English, also replaces the list.
 
 ## 4. Data export for one person
 

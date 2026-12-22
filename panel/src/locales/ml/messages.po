@@ -4076,7 +4076,7 @@ msgstr "അവയുടെ ഇൻബോക്സുകളിലെ സംഭാ�
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "ഉടമ സ്ഥലത്തില്ലാത്തപ്പോൾ {name}-ലേക്ക് വരുന്ന മെയിലിന് മറുപടി നൽകുന്നു."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "ഏതും"
 
@@ -6402,7 +6402,6 @@ msgstr "പരീക്ഷിക്കാനുള്ള സംഭാഷണം"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7909,7 +7908,6 @@ msgstr "ഡ്യൂപ്ലിക്കേറ്റുകൾ"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8597,6 +8595,10 @@ msgstr "കയറ്റുമതി"
 msgid "Export all matches (CSV)"
 msgstr "എല്ലാ പൊരുത്തങ്ങളും കയറ്റുമതി ചെയ്യുക (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "എല്ലാ പൊരുത്തങ്ങളും കയറ്റുമതി ചെയ്യുക"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8945,7 +8947,6 @@ msgstr "ആദ്യ മറുപടി, മീഡിയൻ"
 msgid "First rows of the file"
 msgstr "ഫയലിന്റെ ആദ്യ വരികൾ"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "ആദ്യം കണ്ടത്"
@@ -11200,7 +11201,6 @@ msgstr "അവസാന റൺ {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "അവസാന റൺ {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "അവസാനം കണ്ടത്"
@@ -12720,7 +12720,6 @@ msgstr "എന്റെ ടിക്കറ്റ് ഇ-മെയിൽ എത�
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13250,6 +13249,7 @@ msgstr "അടുത്തതായി, അവർ എവിടേക്ക് �
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13873,10 +13873,6 @@ msgstr "മറ്റാരും ഇത് കാണുന്നില്ല."
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "ആരെയും കണ്ടെത്തിയില്ല"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "ഇതുവരെ ആരെയും കണ്ടെത്തിയില്ല"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15085,7 +15081,6 @@ msgstr "തുറന്നത്"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -16291,7 +16286,6 @@ msgstr "പ്ലെയിൻ ടെക്സ്റ്റ്. ലിങ്കു
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "പ്ലാൻ"
@@ -16564,7 +16558,6 @@ msgstr "പ്രൊഡക്ഷൻ ബാക്കെൻഡ്"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -18417,8 +18410,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "പട്ടിക ഇപ്പോഴുള്ളതുപോലെ സേവ് ചെയ്യുന്നു: ടാബ്, ഫിൽട്ടറുകൾ, തിരയൽ, ക്രമം."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "ആളുകളുടെ ലിസ്റ്റ് ഇപ്പോഴത്തെ രീതിയിൽ സേവ് ചെയ്യുന്നു: അതിന്റെ ടാബ്, തിരയൽ, ക്രമം, ആട്രിബ്യൂട്ട് ഫിൽട്ടറുകൾ. തടഞ്ഞവയും ഡെലിവർ ചെയ്യാനാകാത്തവയും സേവ് ചെയ്യില്ല."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "ആളുകളുടെ ലിസ്റ്റ് ഇപ്പോഴത്തെ രീതിയിൽ സേവ് ചെയ്യുന്നു: അതിന്റെ ടാബ്, തിരയൽ, ക്രമം, ഫിൽട്ടറുകൾ."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18878,6 +18871,10 @@ msgstr "എല്ലാ {total}-ഉം തിരഞ്ഞെടുക്കു�
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "കാണിച്ചിരിക്കുന്നതെല്ലാം തിരഞ്ഞെടുക്കുക"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "കയറ്റുമതി ചെയ്യാൻ പരമാവധി {max} പേരെ തിരഞ്ഞെടുക്കുക"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -24934,7 +24931,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "ഏൽപ്പിക്കലിലും ഫിൽട്ടറുകളിലും ഉപയോഗിക്കുന്നു; വിവരണം ടീം ലിസ്റ്റിൽ പേരിന് താഴെ കാണിക്കുന്നു."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26261,6 +26257,7 @@ msgstr "എഴുതി: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

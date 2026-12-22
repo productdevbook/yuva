@@ -4076,7 +4076,7 @@ msgstr "Απαντά σε συνομιλίες στα εισερχόμενά τ�
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Απαντά στα e-mail που στέλνονται στο {name} όσο ο ιδιοκτήτης του απουσιάζει."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Οποιοδήποτε"
 
@@ -6402,7 +6402,6 @@ msgstr "Συνομιλία για δοκιμή"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7909,7 +7908,6 @@ msgstr "Διπλότυπα"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8597,6 +8595,10 @@ msgstr "Εξαγωγή"
 msgid "Export all matches (CSV)"
 msgstr "Εξαγωγή όλων των αποτελεσμάτων (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "Εξαγωγή όλων των αποτελεσμάτων"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8945,7 +8947,6 @@ msgstr "Πρώτη απάντηση, διάμεσος"
 msgid "First rows of the file"
 msgstr "Πρώτες γραμμές του αρχείου"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Πρώτη εμφάνιση"
@@ -11200,7 +11201,6 @@ msgstr "Τελευταία εκτέλεση {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "Τελευταία εκτέλεση {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "Τελευταία εμφάνιση"
@@ -12720,7 +12720,6 @@ msgstr "Το e-mail με το εισιτήριό μου δεν έφτασε· π
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13250,6 +13249,7 @@ msgstr "Στη συνέχεια, επιλέξτε πού θα πάνε."
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13873,10 +13873,6 @@ msgstr "Κανείς άλλος δεν τη βλέπει."
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "Δεν βρέθηκε κανείς"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "Δεν βρέθηκε κανείς μέχρι στιγμής"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15085,7 +15081,6 @@ msgstr "ανοιχτό"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -16291,7 +16286,6 @@ msgstr "Απλό κείμενο. Οι σύνδεσμοι λειτουργούν.
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "Πρόγραμμα"
@@ -16564,7 +16558,6 @@ msgstr "Backend παραγωγής"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -18417,8 +18410,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "Αποθηκεύει τη λίστα όπως είναι τώρα: καρτέλα, φίλτρα, αναζήτηση και σειρά."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "Αποθηκεύει τη λίστα ατόμων όπως είναι τώρα: την καρτέλα, την αναζήτηση, τη σειρά και τα φίλτρα χαρακτηριστικών της. Οι αποκλεισμένοι και όσοι δεν μπορούν να παραλάβουν δεν αποθηκεύονται."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "Αποθηκεύει τη λίστα ατόμων όπως είναι τώρα: την καρτέλα, την αναζήτηση, τη σειρά και τα φίλτρα της."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18878,6 +18871,10 @@ msgstr "Επιλογή και των {total}"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "Επιλογή όλων των εμφανιζόμενων"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "Επιλέξτε έως {max} άτομα για να τα εξαγάγετε"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -24934,7 +24931,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "Χρησιμοποιείται στην ανάθεση και στα φίλτρα· η περιγραφή εμφανίζεται κάτω από το όνομα στη λίστα ομάδων."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26261,6 +26257,7 @@ msgstr "Γράφτηκε: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

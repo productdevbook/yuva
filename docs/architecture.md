@@ -3419,7 +3419,8 @@ have an open conversation, with search over names, addresses and external ids.
   `search_contacts` by `attributes @>`; plan and country are host attributes, Yuva stores no country of its
   own, and there is still no company object: the panel groups by `attributes.company`.
   `blocked` and `undeliverable` (an address on the suppression list, confirmation bounces left out, as in
-  `Contact.undeliverable`) filter the same four.
+  `Contact.undeliverable`) filter the same four. The panel's People filters are all parameters of the API, so
+  list, counts, saved views and export agree; every contact custom field has one.
 - **Counts and lists.** `GET /v1/contacts/counts` returns `total`, `known`, `visitor` and `has_open` under the
   list's filters and visibility rule, each stopped after one second (`count_unavailable`).
   `Contact.list_ids` (subscribed and pending lists) appears only with `lists:read` and only for lists of
@@ -3431,7 +3432,8 @@ have an open conversation, with search over names, addresses and external ids.
   most 200) come from one query over the same filtered set before the first row; `other_attributes` holds the
   keys past them and any key written while the file streams. `lists` needs `lists:read`. A failed page cuts the
   connection; the last row writes the audit entry `contacts.exported` (target type `contacts`, the workspace's
-  id; `count` and `filters`, the parameter names without values).
+  id; `count` and `filters`, the parameter names without values). The panel exports the current filters, or up to
+  100 selected people by `id`.
 - **Duplicates.** `GET /v1/contacts/duplicates` pages pairs of visible contacts with the same normalised
   name (lower case, unaccented, at least 3 characters; a one-word name also needs the same e-mail domain) or
   the same external id value, minus dismissed pairs; `PUT` and `DELETE .../dismissals` keep the dismissals.

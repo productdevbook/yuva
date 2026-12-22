@@ -4076,7 +4076,7 @@ msgstr "ตอบการสนทนาในกล่องข้อควา
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "ตอบอีเมลที่ส่งถึง {name} ขณะที่เจ้าของไม่อยู่"
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "ใดก็ได้"
 
@@ -6402,7 +6402,6 @@ msgstr "การสนทนาที่จะลองใช้"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7909,7 +7908,6 @@ msgstr "รายการซ้ำ"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8597,6 +8595,10 @@ msgstr "ส่งออก"
 msgid "Export all matches (CSV)"
 msgstr "ส่งออกรายการที่ตรงทั้งหมด (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "ส่งออกรายการที่ตรงทั้งหมด"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8945,7 +8947,6 @@ msgstr "การตอบกลับครั้งแรก ค่ามั�
 msgid "First rows of the file"
 msgstr "แถวแรกของไฟล์"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "พบครั้งแรก"
@@ -11200,7 +11201,6 @@ msgstr "รันล่าสุด {when}: <0>{outcome}</0>"
 msgid "Last run {when}."
 msgstr "รันล่าสุด {when}"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "พบล่าสุด"
@@ -12720,7 +12720,6 @@ msgstr "อีเมลตั๋วของฉันยังไม่มา �
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13250,6 +13249,7 @@ msgstr "ถัดไป เลือกว่าพวกเขาจะไป�
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13873,10 +13873,6 @@ msgstr "ไม่มีใครอื่นเห็น"
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "ไม่พบใคร"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "ยังไม่พบใคร"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15085,7 +15081,6 @@ msgstr "เปิดอยู่"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -16291,7 +16286,6 @@ msgstr "ข้อความธรรมดา ลิงก์ใช้งา�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "แพ็กเกจ"
@@ -16564,7 +16558,6 @@ msgstr "แบ็กเอนด์โปรดักชัน"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -18417,8 +18410,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "บันทึกรายการตามที่เป็นอยู่ตอนนี้ ได้แก่ แท็บ ตัวกรอง การค้นหา และลำดับ"
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "บันทึกรายชื่อผู้คนตามที่เป็นอยู่ตอนนี้: แท็บ การค้นหา ลำดับ และตัวกรองแอตทริบิวต์ รายการที่ถูกบล็อกและส่งไม่ถึงจะไม่ถูกบันทึก"
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "บันทึกรายชื่อผู้คนตามที่เป็นอยู่ตอนนี้: แท็บ การค้นหา ลำดับ และตัวกรอง"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18878,6 +18871,10 @@ msgstr "เลือกทั้งหมด {total}"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "เลือกทั้งหมดที่แสดง"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "เลือกได้สูงสุด {max} คนเพื่อส่งออก"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -24934,7 +24931,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "ใช้ในการมอบหมายและตัวกรอง คำอธิบายแสดงใต้ชื่อในรายการทีม"
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26261,6 +26257,7 @@ msgstr "เขียน: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

@@ -4076,7 +4076,7 @@ msgstr "ತಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್‌ಗಳಲ್ಲಿನ ಸ�
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "ಮಾಲೀಕರು ದೂರವಿರುವಾಗ {name} ಗೆ ಬರುವ ಮೇಲ್‌ಗೆ ಉತ್ತರಿಸುತ್ತದೆ."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "ಯಾವುದಾದರೂ"
 
@@ -6402,7 +6402,6 @@ msgstr "ಪ್ರಯತ್ನಿಸಲು ಸಂಭಾಷಣೆ"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7909,7 +7908,6 @@ msgstr "ನಕಲುಗಳು"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8597,6 +8595,10 @@ msgstr "ರಫ್ತು"
 msgid "Export all matches (CSV)"
 msgstr "ಎಲ್ಲಾ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ರಫ್ತು ಮಾಡಿ (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "ಎಲ್ಲಾ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ರಫ್ತು ಮಾಡಿ"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8945,7 +8947,6 @@ msgstr "ಮೊದಲ ಉತ್ತರ, ಮಧ್ಯಮ"
 msgid "First rows of the file"
 msgstr "ಫೈಲ್‌ನ ಮೊದಲ ಸಾಲುಗಳು"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "ಮೊದಲು ಕಂಡಿದ್ದು"
@@ -11200,7 +11201,6 @@ msgstr "ಕೊನೆಯ ರನ್ {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "ಕೊನೆಯ ರನ್ {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "ಕೊನೆಯದಾಗಿ ಕಂಡದ್ದು"
@@ -12720,7 +12720,6 @@ msgstr "ನನ್ನ ಟಿಕೆಟ್ ಇ-ಮೇಲ್ ಬರಲಿಲ್ಲ; 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13250,6 +13249,7 @@ msgstr "ಮುಂದೆ, ಅವರು ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕ�
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13873,10 +13873,6 @@ msgstr "ಬೇರೆ ಯಾರೂ ಇದನ್ನು ನೋಡುವುದಿಲ
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "ಯಾರೂ ಸಿಗಲಿಲ್ಲ"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "ಇಲ್ಲಿಯವರೆಗೆ ಯಾರೂ ಸಿಕ್ಕಿಲ್ಲ"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15085,7 +15081,6 @@ msgstr "ತೆರೆದಿದೆ"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -16291,7 +16286,6 @@ msgstr "ಸರಳ ಪಠ್ಯ. ಲಿಂಕ್‌ಗಳು ಕೆಲಸ ಮಾ�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "ಪ್ಲಾನ್"
@@ -16564,7 +16558,6 @@ msgstr "ಪ್ರೊಡಕ್ಷನ್ ಬ್ಯಾಕೆಂಡ್"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -18417,8 +18410,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "ಪಟ್ಟಿಯನ್ನು ಈಗಿರುವಂತೆ ಉಳಿಸುತ್ತದೆ: ಟ್ಯಾಬ್, ಫಿಲ್ಟರ್‌ಗಳು, ಹುಡುಕಾಟ ಮತ್ತು ಕ್ರಮ."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "ಜನರ ಪಟ್ಟಿಯನ್ನು ಈಗಿರುವಂತೆ ಉಳಿಸುತ್ತದೆ: ಅದರ ಟ್ಯಾಬ್, ಹುಡುಕಾಟ, ಕ್ರಮ ಮತ್ತು ಗುಣಲಕ್ಷಣ ಫಿಲ್ಟರ್‌ಗಳು. ನಿರ್ಬಂಧಿಸಿದ ಮತ್ತು ತಲುಪಿಸಲಾಗದವುಗಳನ್ನು ಉಳಿಸಲಾಗುವುದಿಲ್ಲ."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "ಜನರ ಪಟ್ಟಿಯನ್ನು ಈಗಿರುವಂತೆ ಉಳಿಸುತ್ತದೆ: ಅದರ ಟ್ಯಾಬ್, ಹುಡುಕಾಟ, ಕ್ರಮ ಮತ್ತು ಫಿಲ್ಟರ್‌ಗಳು."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18878,6 +18871,10 @@ msgstr "ಎಲ್ಲಾ {total} ಆಯ್ಕೆಮಾಡಿ"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "ತೋರಿಸಿರುವ ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "ರಫ್ತು ಮಾಡಲು ಗರಿಷ್ಠ {max} ಜನರನ್ನು ಆಯ್ಕೆಮಾಡಿ"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -24934,7 +24931,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "ನಿಯೋಜನೆ ಮತ್ತು ಫಿಲ್ಟರ್‌ಗಳಲ್ಲಿ ಬಳಸಲಾಗುತ್ತದೆ; ವಿವರಣೆ ತಂಡದ ಪಟ್ಟಿಯಲ್ಲಿ ಹೆಸರಿನ ಕೆಳಗೆ ತೋರುತ್ತದೆ."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26261,6 +26257,7 @@ msgstr "ಬರೆದರು: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

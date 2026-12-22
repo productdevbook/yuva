@@ -5,8 +5,8 @@ import { useRouter } from "@hamur/adapter-react"
 
 import { SelectionBar } from "@/components/SelectionBar"
 import { Button } from "@/components/ui/button"
-import { peopleCsv, saveCsv } from "@/features/contact/exportPeople"
 import { mergeLink } from "@/features/contact/pairs"
+import { MAX_EXPORT_IDS as max, useExportPeople } from "@/features/contact/peopleQueries"
 import { useBlockContacts } from "@/features/contact/queries"
 import type { Selection } from "@/hooks/use-selection"
 import type { Contact } from "@/lib/api"
@@ -21,6 +21,7 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
   const { navigate } = useRouter()
   const errorText = useErrorText()
   const block = useBlockContacts()
+  const exporting = useExportPeople()
   const chosen = people.filter((c) => selection.has(c.id))
   const blocking = chosen.some((c) => !c.blocked)
   const toggleBlock = () =>
@@ -35,21 +36,6 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
         },
         onError: (e) => toast(errorText(e)),
       }
-    )
-  const exportChosen = () =>
-    saveCsv(
-      peopleCsv(chosen, [
-        t`Name`,
-        t`E-mail`,
-        t`User id`,
-        t`Products`,
-        t`Plan`,
-        t`Conversations`,
-        t`Open`,
-        t`Last seen`,
-        t`First seen`,
-      ]),
-      "people.csv"
     )
   return (
     <SelectionBar selection={selection}>
@@ -67,7 +53,13 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
         <BanIcon data-icon="inline-start" />
         {blocking ? <Trans>Block</Trans> : <Trans>Unblock</Trans>}
       </Button>
-      <Button variant="outline" size="sm" disabled={chosen.length === 0} onClick={exportChosen}>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={chosen.length === 0 || chosen.length > max || exporting.isPending}
+        title={chosen.length > max ? t`Select at most ${max} people to export them` : undefined}
+        onClick={() => exporting.mutate({ id: chosen.map((c) => c.id) })}
+      >
         <DownloadIcon data-icon="inline-start" />
         <Trans>Export</Trans>
       </Button>
