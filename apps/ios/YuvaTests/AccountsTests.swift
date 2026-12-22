@@ -88,24 +88,28 @@ struct AccountsTests {
         #expect(try revocations.keys().isEmpty)
     }
 
-    /// Starts a refresh whose answer takes a while; what is sent after it is answered at once.
-    private func slowRefresh(_ accounts: Accounts) async -> Task<Void, Never> {
+    /// Starts a refresh that is answered when the gate is opened; what is sent after it is answered at once.
+    private func heldRefresh(_ accounts: Accounts) async -> (refresh: Task<Void, Never>, gate: Gate) {
         await yuva.expireAccess()
-        await yuva.change { $0.refreshDelay = .milliseconds(300) }
+        let gate = await yuva.hold("/oauth/token")
         let sent = await yuva.count("/oauth/token")
         let refresh = Task { await accounts.refresh(id("m1")) }
         while await yuva.count("/oauth/token") == sent { await Task.yield() }
-        await yuva.change { $0.refreshDelay = .zero }
-        return refresh
+        await yuva.holdNoMore("/oauth/token")
+        return (refresh, gate)
     }
 
     @Test func signingInAgainDuringASignOutKeepsTheNewSignIn() async throws {
         let accounts = accounts()
         try await signIn(accounts)
-        let refresh = await slowRefresh(accounts)
+        let (refresh, gate) = await heldRefresh(accounts)
         let signOut = Task { await accounts.signOut(id("m1")) }
         while !accounts.items.isEmpty { await Task.yield() }
-        try await signIn(accounts)
+        let asked = await yuva.count("/v1/me")
+        let signIn = Task { try await self.signIn(accounts) }
+        while await yuva.count("/v1/me") == asked { await Task.yield() }
+        await gate.open()
+        try await signIn.value
         await refresh.value
         await signOut.value
         #expect(try tokens.value(Tokens.self, for: id("m1"))?.refresh == "rt2")
@@ -118,12 +122,13 @@ struct AccountsTests {
     @Test func aSignOutCutShortByTheEndOfTheAppReachesTheServerLater() async throws {
         let first = accounts()
         try await signIn(first)
-        let refresh = await slowRefresh(first)
+        let (refresh, gate) = await heldRefresh(first)
         let signOut = Task { await first.signOut(id("m1")) }
         while !first.items.isEmpty { await Task.yield() }
         #expect(try revocations.keys().count == 1)
         await accounts().refreshAll()
         #expect(await yuva.liveGrants == 0)
+        await gate.open()
         await refresh.value
         await signOut.value
     }
@@ -143,14 +148,15 @@ struct AccountsTests {
     @Test func aLateAnswerDoesNotUndoASignOut() async throws {
         let accounts = accounts()
         try await signIn(accounts)
-        await yuva.change { $0.meDelay = .milliseconds(300) }
+        let gate = await yuva.hold("/v1/me")
         let sent = await yuva.count("/v1/me")
         let late = Task { await accounts.refresh(id("m1")) }
         while await yuva.count("/v1/me") == sent { await Task.yield() }
-        await yuva.change { $0.meDelay = .zero }
+        await yuva.holdNoMore("/v1/me")
         await yuva.endGrants(of: "m1")
         await accounts.refresh(id("m1"))
         #expect(accounts.items.map(\.state) == [.signedOut])
+        await gate.open()
         await late.value
         #expect(accounts.items.map(\.state) == [.signedOut])
     }
@@ -248,13 +254,14 @@ struct AccountsTests {
 
     @Test func aSignInCutShortByTheEndOfTheAppIsRevoked() async throws {
         let first = accounts()
-        await yuva.change { $0.meDelay = .milliseconds(300) }
+        let gate = await yuva.hold("/v1/me")
         let signIn = Task { try await self.signIn(first) }
         while await yuva.count("/v1/me") == 0 { await Task.yield() }
         await first.refreshAll()
         #expect(await yuva.liveGrants == 1)
         await accounts().refreshAll()
         #expect(await yuva.liveGrants == 0)
+        await gate.open()
         _ = await signIn.result
     }
 

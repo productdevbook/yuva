@@ -136,14 +136,14 @@ struct PushesTests {
     private let first = "https://support.example.com#m1"
     private let second = "https://support.example.com#m2"
 
-    private func pushes(_ accounts: Accounts) -> Pushes {
+    private func pushes(_ accounts: Accounts, patience: Duration = .seconds(60)) -> Pushes {
         Pushes(accounts: accounts, .init(
-            center: system.center, devices: devices, defaults: defaults, environment: .sandbox, patience: .milliseconds(400)
+            center: system.center, devices: devices, defaults: defaults, environment: .sandbox, patience: patience
         ))
     }
 
-    private func registered(_ desk: Desk) async -> Pushes {
-        let pushes = pushes(desk.accounts)
+    private func registered(_ desk: Desk, patience: Duration = .seconds(60)) async -> Pushes {
+        let pushes = pushes(desk.accounts, patience: patience)
         await pushes.update()
         pushes.received(token)
         #expect(await eventually { desk.accounts.items.allSatisfy { pushes.registrations[$0.id] == .registered } })
@@ -254,10 +254,13 @@ struct PushesTests {
         let desk = try await Desk(members: ["m1", "m2"])
         let pushes = pushes(desk.accounts)
         await desk.yuva.expireAccess()
-        await desk.yuva.change { $0.refreshDelay = .milliseconds(100) }
+        let gate = await desk.yuva.hold("/oauth/token")
         pushes.received(token)
         while await desk.yuva.count("/oauth/token") < 3 { await Task.yield() }
-        await desk.accounts.signOut(first)
+        let signOut = Task { await desk.accounts.signOut(first) }
+        while desk.accounts.account(first) != nil { await Task.yield() }
+        await gate.open()
+        await signOut.value
         #expect(await eventually { pushes.registrations[second] == .registered })
         #expect(devices.all().map(\.id) == ["device-m2"])
     }
@@ -330,7 +333,7 @@ struct PushesTests {
 
     @Test func aQuickReplyThatCannotLeaveKeepsItsText() async throws {
         let desk = try await Desk(clock: TestClock().still)
-        let pushes = await registered(desk)
+        let pushes = await registered(desk, patience: .milliseconds(400))
         await desk.answer(messages, .init(status: 201, body: Fixture.message("r", in: "c")))
         await desk.yuva.change { $0.offline = true }
         await pushes.reply("On its way", to: try push())

@@ -70,9 +70,11 @@ struct Desk {
 /// Waits for something another task does.
 @MainActor
 func eventually(_ condition: () async -> Bool) async -> Bool {
-    for _ in 0..<400 {
+    // Only a test that fails waits this long, also on a slow machine.
+    let end = ContinuousClock.now + .seconds(60)
+    while .now < end {
         if await condition() { return true }
         try? await Task.sleep(for: .milliseconds(10))
     }
-    return false
+    return await condition()
 }

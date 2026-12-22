@@ -33,11 +33,12 @@ struct SessionTests {
     @Test func requestsAtOnceShareOneRefresh() async throws {
         let session = try await signedIn()
         await yuva.expireAccess()
-        await yuva.change { $0.refreshDelay = .milliseconds(50) }
-        try await withThrowingTaskGroup { group in
-            for _ in 0..<8 { group.addTask { _ = try await session.send(Me.request, as: Me.self) } }
-            try await group.waitForAll()
-        }
+        let gate = await yuva.hold("/oauth/token")
+        let requests = (0..<8).map { _ in Task { try await session.send(Me.request, as: Me.self) } }
+        while await yuva.count("/v1/me") < 8 { await Task.yield() }
+        while await refreshes().isEmpty { await Task.yield() }
+        await gate.open()
+        for request in requests { _ = try await request.value }
         #expect(await refreshes() == ["rt1"])
         #expect(try saved()?.refresh == "rt2")
     }
@@ -103,10 +104,11 @@ struct SessionTests {
     @Test func aScreenThatGoesAwayDoesNotStopTheRefresh() async throws {
         let session = try await signedIn()
         await yuva.expireAccess()
-        await yuva.change { $0.refreshDelay = .milliseconds(100) }
+        let gate = await yuva.hold("/oauth/token")
         let screen = Task { try await session.send(Me.request, as: Me.self) }
         while await refreshes().isEmpty { await Task.yield() }
         screen.cancel()
+        await gate.open()
         _ = await screen.result
         _ = try await session.send(Me.request, as: Me.self)
         #expect(await refreshes() == ["rt1"])
@@ -173,10 +175,13 @@ struct SessionTests {
     @Test func closingWaitsForTheRefreshAndReturnsItsToken() async throws {
         let session = try await signedIn()
         await yuva.expireAccess()
-        await yuva.change { $0.refreshDelay = .milliseconds(100) }
+        let gate = await yuva.hold("/oauth/token")
         let request = Task { try await session.send(Me.request, as: Me.self) }
         while await refreshes().isEmpty { await Task.yield() }
-        #expect(await session.close()?.revocation.refresh == "rt2")
+        let closing = Task { await session.close() }
+        while await session.isSignedIn { await Task.yield() }
+        await gate.open()
+        #expect(await closing.value?.revocation.refresh == "rt2")
         _ = await request.result
         #expect(try saved() == nil)
     }

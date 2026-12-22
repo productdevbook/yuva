@@ -42,12 +42,21 @@ actor FakeYuva: Transport {
     var refreshStatus = 200
     var appsOff = false
     var meProblem: (status: Int, code: String)?
-    var refreshDelay = Duration.zero
-    var meDelay = Duration.zero
+    private var gates: [String: Gate] = [:]
 
     init(issuer: String = "https://support.example.com") { self.issuer = issuer }
 
     func change(_ edit: @Sendable (isolated FakeYuva) -> Void) { edit(self) }
+
+    /// Keeps back the answers of one path until the gate is opened.
+    func hold(_ path: String) -> Gate {
+        let gate = Gate()
+        gates[path] = gate
+        return gate
+    }
+
+    /// Answers what is asked from now on at once; what is held already stays held.
+    func holdNoMore(_ path: String) { gates[path] = nil }
 
     func count(_ path: String) -> Int { requests.count { $0.url?.path() == path } }
 
@@ -79,7 +88,7 @@ actor FakeYuva: Transport {
         case "/.well-known/oauth-authorization-server":
             return answer(request, 200, #"{"issuer":"\#(metadataIssuer ?? issuer)"}"#)
         case "/oauth/token":
-            if refreshDelay > .zero { try? await Task.sleep(for: refreshDelay) }
+            await gates["/oauth/token"]?.pass()
             return try token(request)
         case "/oauth/revoke":
             let token = Self.form(request)["token"]!
@@ -87,7 +96,7 @@ actor FakeYuva: Transport {
             return answer(request, 200, "")
         case "/v1/me":
             let answer = me(request)
-            if meDelay > .zero { try? await Task.sleep(for: meDelay) }
+            await gates["/v1/me"]?.pass()
             return answer
         case "/v1/me/devices" where answers["POST /v1/me/devices"] == nil:
             guard let grant = grants.first(where: { $0.access == access(of: request) }) else { return expired(request) }
@@ -99,6 +108,7 @@ actor FakeYuva: Transport {
                 lostAnswers -= 1
                 throw URLError(.networkConnectionLost)
             }
+            await gates[path]?.pass()
             return answer(request, known.status, known.body)
         }
     }
@@ -190,6 +200,22 @@ actor FakeYuva: Transport {
     static func items(_ encoded: String) -> [String: String] {
         let pairs = encoded.split(separator: "&").map { $0.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false) }
         return Dictionary(uniqueKeysWithValues: pairs.map { (String($0[0]), String($0[1]).removingPercentEncoding!) })
+    }
+}
+
+/// Holds back whoever comes to it until the test opens it.
+actor Gate {
+    private var isOpen = false
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    func pass() async {
+        if !isOpen { await withCheckedContinuation { waiting.append($0) } }
+    }
+
+    func open() {
+        isOpen = true
+        waiting.forEach { $0.resume() }
+        waiting = []
     }
 }
 
