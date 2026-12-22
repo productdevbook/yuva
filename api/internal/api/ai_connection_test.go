@@ -435,6 +435,45 @@ func TestAICheckOfAReplacedKeyIsDropped(t *testing.T) {
 	}
 }
 
+func TestAIKeyTestsAreLimited(t *testing.T) {
+	t.Parallel()
+	fake := newFakeAI()
+	h := aiHarness(t, fake, nil)
+	tm := newTeam(t, h)
+	admin := newAdmin(tm)
+	second := h.bootstrap(personEmail(tm.owner), unique("ws")).WorkspaceID.String()
+	tm.owner.workspace = tm.ws
+	tm.owner.expect(http.StatusOK, "PUT", "/v1/ai/connection", claudeKey(testAIKey))
+	fake.fail(&ai.Error{Kind: ai.ErrKey, Status: 401})
+	for i := range 28 {
+		tm.owner.expectProblem(http.StatusBadRequest, "ai_key_refused", "PUT", "/v1/ai/connection", claudeKey(fmt.Sprintf("sk-ant-api03-%d", i)))
+	}
+	fake.fail(nil)
+	tm.owner.expect(http.StatusOK, "POST", "/v1/ai/connection/test", nil)
+
+	calls := len(fake.calls())
+	refused := func(who string, c *client) {
+		t.Helper()
+		for _, r := range []response{c.do("PUT", "/v1/ai/connection", claudeKey(testAIKey2)), c.do("POST", "/v1/ai/connection/test", nil)} {
+			if r.status != http.StatusTooManyRequests || r.str("code") != "rate_limited" || r.header.Get("Retry-After") == "" {
+				t.Errorf("%s: %d %s", who, r.status, r.raw)
+			}
+		}
+	}
+	refused("the person", tm.owner)
+	refused("another admin of the workspace", admin)
+	tm.owner.workspace = second
+	refused("the person in another workspace", tm.owner)
+	tm.owner.workspace = tm.ws
+	if n := len(fake.calls()); n != calls {
+		t.Errorf("%d refused tests reached the provider", n-calls)
+	}
+
+	newTeam(t, h).owner.expect(http.StatusOK, "PUT", "/v1/ai/connection", claudeKey(testAIKey))
+	h.clock.Advance(time.Hour)
+	tm.owner.expect(http.StatusOK, "PUT", "/v1/ai/connection", claudeKey(testAIKey2))
+}
+
 func TestAIOff(t *testing.T) {
 	t.Parallel()
 	fake := newFakeAI()

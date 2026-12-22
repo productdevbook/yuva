@@ -43812,8 +43812,9 @@ type ClientInterface interface {
 	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
 	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
 	// present connection is spent, so the key cannot be tested; raise it first. `502
-	// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
-	// `ai.key_replaced`.
+	// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+	// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+	// a member session; recorded as `ai.connected` or `ai.key_replaced`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -43833,8 +43834,9 @@ type ClientInterface interface {
 	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
 	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
 	// present connection is spent, so the key cannot be tested; raise it first. `502
-	// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
-	// `ai.key_replaced`.
+	// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+	// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+	// a member session; recorded as `ai.connected` or `ai.key_replaced`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -43847,7 +43849,8 @@ type ClientInterface interface {
 	// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
 	// `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
 	// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
-	// Owners and admins with a member session.
+	// It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+	// a member session.
 	//
 	// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
 	TestAiConnection(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -59058,8 +59061,9 @@ func (c *Client) DeleteAiConnection(ctx context.Context, params *DeleteAiConnect
 // `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
 // account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
 // present connection is spent, so the key cannot be tested; raise it first. `502
-// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
-// `ai.key_replaced`.
+// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+// a member session; recorded as `ai.connected` or `ai.key_replaced`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -59089,8 +59093,9 @@ func (c *Client) SetAiConnectionWithBody(ctx context.Context, params *SetAiConne
 // `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
 // account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
 // present connection is spent, so the key cannot be tested; raise it first. `502
-// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
-// `ai.key_replaced`.
+// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+// a member session; recorded as `ai.connected` or `ai.key_replaced`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -59113,7 +59118,8 @@ func (c *Client) SetAiConnection(ctx context.Context, params *SetAiConnectionPar
 // `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
 // `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
 // `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
-// Owners and admins with a member session.
+// It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+// a member session.
 //
 // Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
 func (c *Client) TestAiConnection(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -121439,8 +121445,9 @@ type ClientWithResponsesInterface interface {
 	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
 	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
 	// present connection is spent, so the key cannot be tested; raise it first. `502
-	// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
-	// `ai.key_replaced`.
+	// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+	// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+	// a member session; recorded as `ai.connected` or `ai.key_replaced`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -121460,8 +121467,9 @@ type ClientWithResponsesInterface interface {
 	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
 	// account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
 	// present connection is spent, so the key cannot be tested; raise it first. `502
-	// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
-	// `ai.key_replaced`.
+	// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+	// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+	// a member session; recorded as `ai.connected` or `ai.key_replaced`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -121474,7 +121482,8 @@ type ClientWithResponsesInterface interface {
 	// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
 	// `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
 	// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
-	// Owners and admins with a member session.
+	// It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+	// a member session.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -139466,6 +139475,8 @@ type SetAiConnectionResponse struct {
 	ApplicationproblemJSON404 *Problem
 	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
 	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
 	ApplicationproblemJSON502 *Problem
 }
@@ -139498,6 +139509,11 @@ func (r SetAiConnectionResponse) GetApplicationproblemJSON404() *Problem {
 // GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
 func (r SetAiConnectionResponse) GetApplicationproblemJSON409() *Problem {
 	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
 }
 
 // GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
@@ -139547,6 +139563,8 @@ type TestAiConnectionResponse struct {
 	ApplicationproblemJSON404 *Problem
 	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
 	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
 	ApplicationproblemJSON502 *Problem
 }
@@ -139574,6 +139592,11 @@ func (r TestAiConnectionResponse) GetApplicationproblemJSON404() *Problem {
 // GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
 func (r TestAiConnectionResponse) GetApplicationproblemJSON409() *Problem {
 	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
 }
 
 // GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
@@ -179702,8 +179725,9 @@ func (c *ClientWithResponses) DeleteAiConnectionWithResponse(ctx context.Context
 // `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
 // account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
 // present connection is spent, so the key cannot be tested; raise it first. `502
-// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
-// `ai.key_replaced`.
+// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+// a member session; recorded as `ai.connected` or `ai.key_replaced`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -179729,8 +179753,9 @@ func (c *ClientWithResponses) SetAiConnectionWithBodyWithResponse(ctx context.Co
 // `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
 // account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
 // present connection is spent, so the key cannot be tested; raise it first. `502
-// ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
-// `ai.key_replaced`.
+// ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+// per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+// a member session; recorded as `ai.connected` or `ai.key_replaced`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -179749,7 +179774,8 @@ func (c *ClientWithResponses) SetAiConnectionWithResponse(ctx context.Context, p
 // `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
 // `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
 // `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
-// Owners and admins with a member session.
+// It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+// a member session.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -201351,6 +201377,13 @@ func ParseSetAiConnectionResponse(rsp *http.Response) (*SetAiConnectionResponse,
 		}
 		response.ApplicationproblemJSON409 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
 		var dest Problem
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -201411,6 +201444,13 @@ func ParseTestAiConnectionResponse(rsp *http.Response) (*TestAiConnectionRespons
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
 		var dest Problem

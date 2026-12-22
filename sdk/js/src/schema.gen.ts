@@ -14109,8 +14109,9 @@ export interface paths {
          *     `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
          *     account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
          *     present connection is spent, so the key cannot be tested; raise it first. `502
-         *     ai_provider_error`: the provider did not answer. Owners and admins with a member session; recorded as `ai.connected` or
-         *     `ai.key_replaced`.
+         *     ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+         *     per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+         *     a member session; recorded as `ai.connected` or `ai.key_replaced`.
          */
         put: operations["setAiConnection"];
         post?: never;
@@ -14140,7 +14141,8 @@ export interface paths {
          *     `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
          *     `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
          *     `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
-         *     Owners and admins with a member session.
+         *     It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+         *     a member session.
          */
         post: operations["testAiConnection"];
         delete?: never;
@@ -53668,6 +53670,7 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
             502: components["responses"]["Problem"];
         };
     };
@@ -53721,6 +53724,7 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
             502: components["responses"]["Problem"];
         };
     };

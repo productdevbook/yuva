@@ -30,6 +30,8 @@ const (
 	aiTestTimeout  = 2 * time.Minute
 )
 
+var limitAIKeyTests = limit{30, time.Hour}
+
 // AISettings: Off removes the AI agent (YUVA_AI=off); a nil Provider calls Claude and OpenAI.
 type AISettings struct {
 	Off      bool
@@ -232,6 +234,17 @@ func aiPriceFactor(m ai.Models) *int16 {
 	return new(int16(m.Probe.PriceFactor))
 }
 
+// meterAIKeyTest counts a test that p asks for against the workspace and the person, who may own several
+// workspaces: a test says whether a key works, so without a limit it would sort stolen ones.
+func (s *Server) meterAIKeyTest(ctx context.Context, p principal) error {
+	if ok, wait := s.limits.takeEvery(ctx,
+		rateTake{"ai_key_test:workspace:" + p.workspaceID.String(), limitAIKeyTests, 1},
+		rateTake{"ai_key_test:person:" + p.personID.String(), limitAIKeyTests, 1}); !ok {
+		return rateLimited(wait)
+	}
+	return nil
+}
+
 func (s *Server) SetAiConnection(ctx context.Context, req oas.SetAiConnectionRequestObject) (oas.SetAiConnectionResponseObject, error) {
 	p := principalFrom(ctx)
 	if err := requireManager(p); err != nil {
@@ -239,6 +252,9 @@ func (s *Server) SetAiConnection(ctx context.Context, req oas.SetAiConnectionReq
 	}
 	cred, err := aiCredInput(req.Body)
 	if err != nil {
+		return nil, err
+	}
+	if err := s.meterAIKeyTest(ctx, p); err != nil {
 		return nil, err
 	}
 	_, err = s.st.GetAiConnection(ctx, p.workspaceID)
@@ -313,6 +329,9 @@ func (s *Server) DeleteAiConnection(ctx context.Context, _ oas.DeleteAiConnectio
 func (s *Server) TestAiConnection(ctx context.Context, _ oas.TestAiConnectionRequestObject) (oas.TestAiConnectionResponseObject, error) {
 	p := principalFrom(ctx)
 	if err := requireManager(p); err != nil {
+		return nil, err
+	}
+	if err := s.meterAIKeyTest(ctx, p); err != nil {
 		return nil, err
 	}
 	if err := s.TestAIKey(ctx, p.workspaceID); err != nil {

@@ -6035,7 +6035,9 @@ they belong to no channel. (#136, migration 00095)
   id) and re-sealed by `master-key rotate`. No answer, log line, error, job argument or audit entry holds
   it; owners and admins signed in to the panel see its last 4 characters. Only they connect, test,
   replace or remove it: API keys, OAuth tokens and MCP get `403 member_session_required`. Removing it
-  deletes the row. `YUVA_AI=off` makes every AI endpoint answer `404` and stops the tests.
+  deletes the row. A person may have 30 keys tested an hour, a workspace too (`takeEvery`), so the server
+  cannot be used to sort stolen keys; the tests of a failing connection by the job do not count.
+  `YUVA_AI=off` makes every AI endpoint answer `404` and stops the tests.
 - No AI call passes the workspace's monthly budget (10 USD by default, calendar month in UTC) by Yuva's
   own count. Before each call, retries and key tests included, one statement adds the most it can cost to
   `ai_budgets` and fails above the budget or, for runs a customer's message starts, above a fifth of it a

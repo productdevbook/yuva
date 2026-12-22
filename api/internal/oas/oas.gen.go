@@ -90089,6 +90089,20 @@ func (response SetAiConnection409ApplicationProblemPlusJSONResponse) VisitSetAiC
 	return err
 }
 
+type SetAiConnection429ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection429ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type SetAiConnection502ApplicationProblemPlusJSONResponse Problem
 
 func (response SetAiConnection502ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
@@ -90179,6 +90193,20 @@ func (response TestAiConnection409ApplicationProblemPlusJSONResponse) VisitTestA
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection429ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection429ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
 	_, err := buf.WriteTo(w)
 	return err
 }
