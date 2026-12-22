@@ -60,6 +60,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -73,6 +74,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -194,6 +196,14 @@ internal fun CloseButton(onClose: () -> Unit) {
         Icon(Icons.Default.Close, contentDescription = stringResource(R.string.yuva_thread_close))
     }
 }
+
+@Composable
+internal fun actionExpanded(list: LazyListState): Boolean {
+    val atTop by remember(list) { derivedStateOf { !list.canScrollBackward } }
+    return atTop && LocalDensity.current.fontScale < LARGE_TEXT
+}
+
+private const val LARGE_TEXT = 1.3f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

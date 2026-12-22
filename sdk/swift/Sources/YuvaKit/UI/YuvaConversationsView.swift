@@ -438,14 +438,20 @@ struct RowLayout<Leading: View, Extra: View>: View {
     var previewLines = 2
     @ViewBuilder let leading: Leading
     @ViewBuilder let extra: Extra
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        let large = typeSize.isAccessibilitySize
+        let heading = large
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
         HStack(alignment: .top, spacing: ConversationRowMetrics.spacing) {
             leading
             VStack(alignment: .leading, spacing: 2) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(title).font(.headline.weight(unread ? .bold : .semibold)).lineLimit(1)
-                    Spacer(minLength: 0)
+                heading {
+                    Text(title).font(.headline.weight(unread ? .bold : .semibold)).lineLimit(large ? 3 : 1)
+                        .multilineTextAlignment(.leading)
+                    if !large { Spacer(minLength: 0) }
                     Text(ShortTime.string(date)).font(.subheadline)
                         .foregroundStyle(unread ? Color.accentColor : .secondary)
                 }

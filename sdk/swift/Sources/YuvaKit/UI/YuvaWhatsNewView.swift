@@ -35,7 +35,6 @@ struct WhatsNewHomeView: View {
             ForEach(model.items) { entry in
                 Section {
                     WhatsNewRow(entry: entry, unread: model.isUnread(entry)) {
-                        model.open(entry)
                         open(entry)
                     }
                     .listRowInsets(EdgeInsets())
@@ -126,6 +125,10 @@ struct WhatsNewMeta: View {
             }
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) { labels }
+                date
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                labels
                 date
             }
         }

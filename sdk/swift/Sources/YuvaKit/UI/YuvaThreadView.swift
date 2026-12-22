@@ -390,6 +390,7 @@ public struct YuvaThreadView: View {
     @State private var viewing: YuvaAttachment?
     @State private var reading: YuvaMessageCard?
     @Environment(\.openURL) private var openURL
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var bottomY: CGFloat = 0
     @State private var viewport: CGFloat = 0
     @State private var unseen = false
@@ -668,14 +669,14 @@ public struct YuvaThreadView: View {
             HStack(alignment: .bottom, spacing: 8) {
                 if !sources.isEmpty {
                     AttachButton(client: model.client, limits: limits, uploads: $uploads, notice: $attachNotice) {
-                        Image(systemName: "plus").font(.title3.weight(.medium)).frame(width: 44, height: 44)
+                        Image(systemName: "plus").font(.system(size: 20, weight: .medium)).frame(width: 44, height: 44)
                     }
                     .glassCircle()
                     .accessibilityLabel(L.t(sources.contains(.files) ? "thread.attachFiles" : "thread.attach"))
                     .accessibilityIdentifier("yuva.thread.attach")
                 }
                 HStack(alignment: .bottom, spacing: 4) {
-                    TextField(L.t("thread.placeholder"), text: $model.text, axis: .vertical)
+                    TextField(L.t(typeSize.isAccessibilitySize ? "feedback.message" : "thread.placeholder"), text: $model.text, axis: .vertical)
                         .lineLimit(1...5)
                         .textFieldStyle(.plain)
                         .padding(.leading, 16).padding(.vertical, 11)
@@ -852,14 +853,17 @@ struct MessageRow: View {
     var openImage: (YuvaAttachment) -> Void = { _ in }
     var openCard: (YuvaMessageCard) -> Void = { _ in }
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     private let avatarSize: CGFloat = 28
     private static let radius: CGFloat = 18
     private static let joined: CGFloat = 5
 
+    private var margin: CGFloat { typeSize.isAccessibilitySize ? 0 : 56 }
+
     var body: some View {
         HStack(alignment: .bottom, spacing: 8) {
             if item.mine {
-                Spacer(minLength: 56)
+                Spacer(minLength: margin)
             } else if let author = item.message?.author {
                 if first {
                     AvatarView(initials: authorInitials(author), size: avatarSize)
@@ -900,7 +904,7 @@ struct MessageRow: View {
                 if last || item.state != .sent { footer }
             }
             .opacity(item.state == .sending || item.state == .queued ? 0.6 : 1)
-            if !item.mine { Spacer(minLength: 56) }
+            if !item.mine { Spacer(minLength: margin) }
         }
         .padding(.horizontal, 12)
     }

@@ -201,17 +201,21 @@ struct PostBody: View {
 struct VoteButton: View {
     let idea: YuvaIdea
     let model: RoadmapModel
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button {
             Task { await model.vote(idea) }
         } label: {
-            VStack(spacing: 2) {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(HStackLayout(spacing: 8)) : AnyLayout(VStackLayout(spacing: 2))
+            layout {
                 Image(systemName: idea.voted ? "arrowtriangle.up.fill" : "arrowtriangle.up").font(.footnote.weight(.bold))
                 Text(idea.votes, format: .number).font(.subheadline.weight(.semibold).monospacedDigit())
                     .contentTransition(.numericText())
             }
             .foregroundStyle(idea.voted ? Color.white : idea.canVote ? Color.accentColor : .secondary)
+            .padding(.horizontal, typeSize.isAccessibilitySize ? 16 : 0)
             .frame(minWidth: 48, minHeight: 52)
             .background(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -231,9 +235,13 @@ struct IdeaRow: View {
     let idea: YuvaIdea
     let model: RoadmapModel
     let open: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+        layout {
             VoteButton(idea: idea, model: model)
             Button(action: open) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -263,6 +271,7 @@ struct RoadmapIdeaView: View {
     @Bindable var model: RoadmapModel
     let id: String
     @State private var text = ""
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ScrollView {
@@ -302,13 +311,16 @@ struct RoadmapIdeaView: View {
 
     private func content(_ detail: YuvaIdeaDetail) -> some View {
         let idea = detail.idea
+        let heading = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 16))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
         return VStack(alignment: .leading, spacing: 24) {
             VStack(alignment: .leading, spacing: 16) {
-                HStack(alignment: .top, spacing: 16) {
+                heading {
                     VStack(alignment: .leading, spacing: 8) {
-                        HStack(spacing: 8) {
-                            FeedbackTag(text: idea.stage.label, tint: idea.stage.tint)
-                            if idea.state == .pending { FeedbackTag(text: L.t("roadmap.waiting"), tint: .orange) }
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 8) { tags(idea) }
+                            VStack(alignment: .leading, spacing: 8) { tags(idea) }
                         }
                         Text(idea.title)
                             .font(.title2.bold())
@@ -331,13 +343,19 @@ struct RoadmapIdeaView: View {
         }
     }
 
+    @ViewBuilder
+    private func tags(_ idea: YuvaIdea) -> some View {
+        FeedbackTag(text: idea.stage.label, tint: idea.stage.tint)
+        if idea.state == .pending { FeedbackTag(text: L.t("roadmap.waiting"), tint: .orange) }
+    }
+
     private var sending: Bool { model.replying.contains(id) }
 
     private var canSend: Bool { !sending && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     private var composer: some View {
         HStack(alignment: .bottom, spacing: 4) {
-            TextField(L.t("roadmap.writeReply"), text: $text, axis: .vertical)
+            TextField(L.t(typeSize.isAccessibilitySize ? "roadmap.reply" : "roadmap.writeReply"), text: $text, axis: .vertical)
                 .lineLimit(1...5)
                 .textFieldStyle(.plain)
                 .disabled(sending)
