@@ -16,6 +16,7 @@ function Reason({ failure }: { failure: ConversationBulkFailure }) {
   if (failure.code === "field_invalid") return <Trans>“{name}” holds a value that does not fit</Trans>
   if (failure.code === "no_email_channel") return <Trans>That inbox has no e-mail channel</Trans>
   if (failure.code === "purpose_mismatch") return <Trans>Only e-mail can go to a mail inbox</Trans>
+  if (failure.code === "team_access") return <Trans>This team has no access to the inbox</Trans>
   if (failure.code === "forbidden") return <Trans>It is in another member’s personal mailbox</Trans>
   if (failure.code === "not_found") return <Trans>You cannot see it any more</Trans>
   return failure.detail ?? failure.code

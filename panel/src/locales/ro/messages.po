@@ -9743,6 +9743,10 @@ msgstr "Mare"
 msgid "highest priority first"
 msgstr "prioritatea cea mai mare prima"
 
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "Prioritatea cea mai mare prima"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"
@@ -13767,6 +13771,7 @@ msgstr "Nicio țintă nu a fost măsurată în această perioadă."
 msgid "no team"
 msgstr "fără echipă"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Fără echipă"
@@ -16457,6 +16462,8 @@ msgstr "Tipărește…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16469,6 +16476,7 @@ msgid "Priority customers"
 msgstr "Clienți prioritari"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "Prioritate setată la {level}"
 
@@ -17430,10 +17438,6 @@ msgstr "Elimină furnizorul…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "Elimină steaua"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "Elimină echipa"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -21241,7 +21245,7 @@ msgstr "Verificare TCP"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23750,6 +23754,10 @@ msgstr "Această echipă nu acoperă căsuța conversației."
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "Această echipă nu mai există."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "Această echipă nu are acces la căsuță"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."

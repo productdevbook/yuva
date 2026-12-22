@@ -331,11 +331,15 @@ Strings through Lingui in every panel language (`panel/src/localeList.ts`, 47): 
 panel's types require exhaustively adds its label, in all of them, in the same PR. Every new screen and
 dialog has loading, empty and error states and works at 390 px, by keyboard, in light and dark.
 
-- List: Priority in the filter menu (multi-select) and in sort; both in the address and saved views.
-  Empty result shows the existing filtered-empty state. Rows and header show `#1234`; the command
+- [Exists] List: Priority in the filter menu (multi-select) and in sort; both in the address and saved views.
+  Empty result shows the existing filtered-empty state. As built: the address carries `priority=urgent,high` and
+  `order=priority`; the active filters show one chip for all the chosen priorities.
+- List: rows and header show `#1234`; the command
   menu and search open `#1234`, with "No conversation #1234" when none.
-- Bulk bar: Priority and Team (with "No team"); failures use the existing list with "This team has
-  no access to the inbox".
+- [Exists] Bulk bar: Priority and Team (with "No team"); failures use the existing list with "This team has
+  no access to the inbox". As built: Team is a menu of the bar, no longer under More, and lists every team of the
+  workspace, not only those with access to all the chosen inboxes. When part of a selection fails, the refused
+  conversations stay selected; before, the bar and its failure list closed with the rest.
 - Conversation: Follow / Following in the action menu, followers in the details panel; "Back from
   snooze" mark on row and header; "Split from here" on customer messages (dialog: this message or
   this and later ones, subject; errors inline); "E-mail transcript" (dialog with the contact's

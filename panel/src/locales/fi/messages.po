@@ -9743,6 +9743,10 @@ msgstr "Korkea"
 msgid "highest priority first"
 msgstr "korkein prioriteetti ensin"
 
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "Korkein prioriteetti ensin"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"
@@ -13767,6 +13771,7 @@ msgstr "Tavoitetta ei mitattu tällä jaksolla."
 msgid "no team"
 msgstr "ei tiimiä"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Ei tiimiä"
@@ -16457,6 +16462,8 @@ msgstr "Tulosta…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16469,6 +16476,7 @@ msgid "Priority customers"
 msgstr "Etuasiakkaat"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "Prioriteetiksi asetettu {level}"
 
@@ -17430,10 +17438,6 @@ msgstr "Poista palveluntarjoaja…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "Poista tähti"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "Poista tiimi"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -21241,7 +21245,7 @@ msgstr "TCP-tarkistus"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23750,6 +23754,10 @@ msgstr "Tämä tiimi ei kata keskustelun postilaatikkoa."
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "Tätä tiimiä ei ole enää olemassa."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "Tällä tiimillä ei ole pääsyä postilaatikkoon"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."

@@ -9743,6 +9743,10 @@ msgstr "ಹೆಚ್ಚು"
 msgid "highest priority first"
 msgstr "ಅತ್ಯಧಿಕ ಆದ್ಯತೆ ಮೊದಲು"
 
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "ಅತ್ಯಧಿಕ ಆದ್ಯತೆ ಮೊದಲು"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"
@@ -13767,6 +13771,7 @@ msgstr "ಈ ಅವಧಿಯಲ್ಲಿ ಯಾವ ಗುರಿಯನ್ನೂ �
 msgid "no team"
 msgstr "ತಂಡವಿಲ್ಲ"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "ತಂಡವಿಲ್ಲ"
@@ -16457,6 +16462,8 @@ msgstr "ಮುದ್ರಿಸಿ…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16469,6 +16476,7 @@ msgid "Priority customers"
 msgstr "ಆದ್ಯತೆಯ ಗ್ರಾಹಕರು"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "ಆದ್ಯತೆಯನ್ನು {level} ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ"
 
@@ -17430,10 +17438,6 @@ msgstr "ಪೂರೈಕೆದಾರರನ್ನು ತೆಗೆಯಿರಿ…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "ನಕ್ಷತ್ರ ತೆಗೆಯಿರಿ"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "ತಂಡವನ್ನು ತೆಗೆದುಹಾಕಿ"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -21241,7 +21245,7 @@ msgstr "TCP ಪರಿಶೀಲನೆ"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23750,6 +23754,10 @@ msgstr "ಈ ತಂಡವು ಸಂಭಾಷಣೆಯ ಇನ್‌ಬಾಕ್ಸ
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "ಈ ತಂಡ ಇನ್ನು ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "ಈ ತಂಡಕ್ಕೆ ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಪ್ರವೇಶವಿಲ್ಲ"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."

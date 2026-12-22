@@ -20,6 +20,11 @@ export function useSelection(ids: string[], scope: unknown = "") {
       setPicked(new Set())
       anchor.current = null
     },
+    keep: (ids: string[]) => {
+      setStarted(true)
+      setPicked(new Set(ids))
+      anchor.current = null
+    },
     toggle: (id: string, range = false) => {
       const from = anchor.current ? ids.indexOf(anchor.current) : -1
       const to = ids.indexOf(id)

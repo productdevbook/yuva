@@ -6,15 +6,16 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useSnoozeTimes } from "@/features/conversation/snooze"
 import type { Bulk } from "@/features/inbox/bulk/useBulk"
 import { ProductMark } from "@/components/ProductMark"
+import type { Priority } from "@/lib/api"
+import { PRIORITIES, useEnumText } from "@/lib/enums"
 import { useSession } from "@/lib/session"
 import { keyLabel, SHORTCUTS } from "@/lib/shortcuts"
 import { memberName, useLabels, useTeams } from "@/lib/workspace"
@@ -131,6 +132,49 @@ export function StatusItems({ bulk }: { bulk: Bulk }) {
   )
 }
 
+function shared<T>(bulk: Bulk, of: (c: Bulk["chosen"][number]) => T) {
+  const [first, ...rest] = bulk.chosen.map(of)
+  return rest.every((x) => x === first) ? first : undefined
+}
+
+export function PriorityItems({ bulk }: { bulk: Bulk }) {
+  const text = useEnumText()
+  return (
+    <DropdownMenuRadioGroup
+      value={shared(bulk, (c) => c.priority) ?? ""}
+      onValueChange={(p: Priority) => void bulk.priority(p)}
+    >
+      {PRIORITIES.map((p) => (
+        <DropdownMenuRadioItem closeOnClick key={p} value={p}>
+          {text.priority[p]}
+        </DropdownMenuRadioItem>
+      ))}
+    </DropdownMenuRadioGroup>
+  )
+}
+
+const NO_TEAM = "none"
+
+export function TeamItems({ bulk }: { bulk: Bulk }) {
+  const teams = useTeams().data ?? []
+  return (
+    <DropdownMenuRadioGroup
+      value={shared(bulk, (c) => c.team_id ?? NO_TEAM) ?? ""}
+      onValueChange={(id: string) => void bulk.team(id === NO_TEAM ? null : id)}
+    >
+      {teams.map((x) => (
+        <DropdownMenuRadioItem closeOnClick key={x.id} value={x.id}>
+          <span className="truncate">{x.name}</span>
+        </DropdownMenuRadioItem>
+      ))}
+      {teams.length > 0 && <DropdownMenuSeparator />}
+      <DropdownMenuRadioItem closeOnClick value={NO_TEAM}>
+        <Trans>No team</Trans>
+      </DropdownMenuRadioItem>
+    </DropdownMenuRadioGroup>
+  )
+}
+
 export function SnoozeItems({ bulk }: { bulk: Bulk }) {
   const times = useSnoozeTimes()
   return times.map((o) => (
@@ -152,26 +196,8 @@ export function MoveItems({ bulk }: { bulk: Bulk }) {
 }
 
 export function MoreItems({ bulk, onIncident }: { bulk: Bulk; onIncident: () => void }) {
-  const teams = (useTeams().data ?? []).filter((x) => bulk.chosen.every((c) => x.inbox_ids.includes(c.inbox_id)))
   return (
     <>
-      {teams.length > 0 && (
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger>
-            <Trans>Team</Trans>
-          </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent className="max-h-80 w-52 overflow-y-auto">
-            {teams.map((x) => (
-              <DropdownMenuItem key={x.id} onClick={() => bulk.team(x.id)}>
-                <span className="truncate">{x.name}</span>
-              </DropdownMenuItem>
-            ))}
-            <DropdownMenuItem onClick={() => bulk.team(null)}>
-              <Trans>Remove the team</Trans>
-            </DropdownMenuItem>
-          </DropdownMenuSubContent>
-        </DropdownMenuSub>
-      )}
       <DropdownMenuItem onClick={bulk.read}>
         {bulk.anyUnread ? <Trans>Mark as read</Trans> : <Trans>Mark as unread</Trans>}
         <DropdownMenuShortcut>{SHORTCUTS.unread}</DropdownMenuShortcut>

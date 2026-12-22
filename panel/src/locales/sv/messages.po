@@ -9743,6 +9743,10 @@ msgstr "Hög"
 msgid "highest priority first"
 msgstr "högsta prioritet först"
 
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "Högsta prioritet först"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"
@@ -13767,6 +13771,7 @@ msgstr "Inget mål mättes under den här perioden."
 msgid "no team"
 msgstr "inget team"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Inget team"
@@ -16457,6 +16462,8 @@ msgstr "Skriv ut…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16469,6 +16476,7 @@ msgid "Priority customers"
 msgstr "Prioriterade kunder"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "Prioritet satt till {level}"
 
@@ -17430,10 +17438,6 @@ msgstr "Ta bort leverantören…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "Ta bort stjärnan"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "Ta bort teamet"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -21241,7 +21245,7 @@ msgstr "TCP-kontroll"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23750,6 +23754,10 @@ msgstr "Det här teamet täcker inte konversationens brevlåda."
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "Det här teamet finns inte längre."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "Det här teamet har inte åtkomst till inkorgen"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."

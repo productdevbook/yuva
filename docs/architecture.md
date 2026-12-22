@@ -473,6 +473,8 @@ views and their counts take both through the list's parser, and MCP `search_conv
 team), and each id goes through the single change, so events, SLA policies and rules follow as for `PATCH`. An
 unknown priority or a team of another workspace is `400 validation_failed` for the whole request; a team without
 the conversation's inbox lists that id in `failed` with `422 team_access`. Neither combines with `inbox_id` or `trashed`.
+The panel's bulk bar (#281) therefore offers every team, lists the refused conversations with the reason and keeps them
+selected for another try.
 
 **Settings objects (M45 API, package K).** `Label.description`, `Inbox.description`, `Inbox.languages` and
 `Inbox.channel_counts` (email, chat, app, api; one grouped read). Canned replies, macros and custom

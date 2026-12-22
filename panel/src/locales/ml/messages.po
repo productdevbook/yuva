@@ -9743,6 +9743,10 @@ msgstr "ഉയർന്നത്"
 msgid "highest priority first"
 msgstr "ഏറ്റവും ഉയർന്ന മുൻഗണന ആദ്യം"
 
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "ഏറ്റവും ഉയർന്ന മുൻഗണന ആദ്യം"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"
@@ -13767,6 +13771,7 @@ msgstr "ഈ കാലയളവിൽ ഒരു ലക്ഷ്യവും അ�
 msgid "no team"
 msgstr "ടീമില്ല"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "ടീമില്ല"
@@ -16457,6 +16462,8 @@ msgstr "പ്രിന്റ് ചെയ്യുക…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16469,6 +16476,7 @@ msgid "Priority customers"
 msgstr "മുൻഗണനാ ഉപഭോക്താക്കൾ"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "മുൻഗണന {level} ആയി സജ്ജമാക്കി"
 
@@ -17430,10 +17438,6 @@ msgstr "ദാതാവിനെ നീക്കം ചെയ്യുക…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "നക്ഷത്രം നീക്കുക"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "ടീമിനെ നീക്കുക"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -21241,7 +21245,7 @@ msgstr "TCP പരിശോധന"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23750,6 +23754,10 @@ msgstr "ഈ ടീം സംഭാഷണത്തിന്റെ ഇൻബോക
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "ഈ ടീം ഇപ്പോൾ നിലവിലില്ല."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "ഈ ടീമിന് ഇൻബോക്സിലേക്ക് പ്രവേശനമില്ല"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."

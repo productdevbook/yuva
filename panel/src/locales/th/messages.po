@@ -9743,6 +9743,10 @@ msgstr "สูง"
 msgid "highest priority first"
 msgstr "ลำดับความสำคัญสูงสุดก่อน"
 
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "ลำดับความสำคัญสูงสุดก่อน"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"
@@ -13767,6 +13771,7 @@ msgstr "ไม่มีการวัดเป้าหมายในช่ว
 msgid "no team"
 msgstr "ไม่มีทีม"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "ไม่มีทีม"
@@ -16457,6 +16462,8 @@ msgstr "พิมพ์…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16469,6 +16476,7 @@ msgid "Priority customers"
 msgstr "ลูกค้าสำคัญ"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "ตั้งลำดับความสำคัญเป็น {level} แล้ว"
 
@@ -17430,10 +17438,6 @@ msgstr "นำผู้ให้บริการออก…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "เอาดาวออก"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "เอาทีมออก"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -21241,7 +21245,7 @@ msgstr "การตรวจสอบ TCP"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23750,6 +23754,10 @@ msgstr "ทีมนี้ไม่ได้ดูแลกล่องข้อ
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "ไม่มีทีมนี้อีกต่อไป"
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "ทีมนี้ไม่มีสิทธิ์เข้าถึงกล่องข้อความ"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."

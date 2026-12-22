@@ -9743,6 +9743,10 @@ msgstr "ઊંચું"
 msgid "highest priority first"
 msgstr "સૌથી વધુ અગ્રતા પહેલા"
 
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "સૌથી વધુ અગ્રતા પહેલા"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"
@@ -13767,6 +13771,7 @@ msgstr "આ સમયગાળામાં કોઈ લક્ષ્ય મપ�
 msgid "no team"
 msgstr "ટીમ નથી"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "ટીમ નથી"
@@ -16457,6 +16462,8 @@ msgstr "પ્રિન્ટ કરો…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16469,6 +16476,7 @@ msgid "Priority customers"
 msgstr "પ્રાથમિકતા ગ્રાહકો"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "અગ્રતા {level} પર સેટ કરી"
 
@@ -17430,10 +17438,6 @@ msgstr "પ્રદાતા દૂર કરો…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "સ્ટાર હટાવો"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "ટીમ દૂર કરો"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -21241,7 +21245,7 @@ msgstr "TCP તપાસ"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23750,6 +23754,10 @@ msgstr "આ ટીમ વાતચીતનું ઇનબૉક્સ સં�
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "આ ટીમ હવે અસ્તિત્વમાં નથી."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "આ ટીમને ઇનબૉક્સની ઍક્સેસ નથી"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."
