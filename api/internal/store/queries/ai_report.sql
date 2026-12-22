@@ -4,7 +4,8 @@ SELECT i.id FROM inboxes i
 WHERE i.workspace_id = @workspace_id AND i.purpose = 'support' AND ((@all_inboxes::bool AND NOT i.personal) OR EXISTS (
       SELECT 1 FROM inbox_viewers iv WHERE iv.workspace_id = i.workspace_id AND iv.inbox_id = i.id AND iv.viewer_id = @viewer_id::uuid));
 
--- A draft that was sent is the reply of its run and marked as one of the agent's.
+-- A draft that was sent is the reply of its run and marked as one of the agent's. A run counts where its conversation
+-- is now, as every fact of ReportFacts does: what happened after a move is only for those who see the new inbox.
 -- name: AiReportRuns :one
 SELECT count(DISTINCT r.conversation_id) FILTER (WHERE r.purpose = 'answer' AND r.outcome = 'answer') AS answered,
     count(*) FILTER (WHERE r.verdict = 'wrong' AND r.purpose IN ('answer', 'draft')) AS marked_wrong,
@@ -14,7 +15,7 @@ SELECT count(DISTINCT r.conversation_id) FILTER (WHERE r.purpose = 'answer' AND 
 FROM ai_runs r
 JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.conversation_id AND c.trashed_at IS NULL
 LEFT JOIN messages m ON m.workspace_id = r.workspace_id AND m.id = r.reply_message_id
-WHERE r.workspace_id = @workspace_id AND r.inbox_id = ANY(@inbox_ids::uuid[])
+WHERE r.workspace_id = @workspace_id AND c.inbox_id = ANY(@inbox_ids::uuid[])
   AND r.created_at >= @since::timestamptz AND r.created_at < @until::timestamptz;
 
 -- AiReportClosedAlone counts the conversations closed after their last answer of the period, before settled, with no
@@ -23,7 +24,7 @@ WHERE r.workspace_id = @workspace_id AND r.inbox_id = ANY(@inbox_ids::uuid[])
 SELECT count(*) FROM (
     SELECT DISTINCT ON (r.conversation_id) r.conversation_id, r.created_at AS answered_at FROM ai_runs r
     JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.conversation_id AND c.trashed_at IS NULL
-    WHERE r.workspace_id = @workspace_id AND r.inbox_id = ANY(@inbox_ids::uuid[]) AND r.purpose = 'answer' AND r.outcome = 'answer'
+    WHERE r.workspace_id = @workspace_id AND c.inbox_id = ANY(@inbox_ids::uuid[]) AND r.purpose = 'answer' AND r.outcome = 'answer'
       AND r.created_at >= @since::timestamptz AND r.created_at < @until::timestamptz
     ORDER BY r.conversation_id, r.created_at DESC) a
 JOIN LATERAL (

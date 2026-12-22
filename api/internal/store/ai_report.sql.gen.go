@@ -16,7 +16,7 @@ const aiReportClosedAlone = `-- name: AiReportClosedAlone :one
 SELECT count(*) FROM (
     SELECT DISTINCT ON (r.conversation_id) r.conversation_id, r.created_at AS answered_at FROM ai_runs r
     JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.conversation_id AND c.trashed_at IS NULL
-    WHERE r.workspace_id = $1 AND r.inbox_id = ANY($2::uuid[]) AND r.purpose = 'answer' AND r.outcome = 'answer'
+    WHERE r.workspace_id = $1 AND c.inbox_id = ANY($2::uuid[]) AND r.purpose = 'answer' AND r.outcome = 'answer'
       AND r.created_at >= $3::timestamptz AND r.created_at < $4::timestamptz
     ORDER BY r.conversation_id, r.created_at DESC) a
 JOIN LATERAL (
@@ -219,7 +219,7 @@ SELECT count(DISTINCT r.conversation_id) FILTER (WHERE r.purpose = 'answer' AND 
 FROM ai_runs r
 JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.conversation_id AND c.trashed_at IS NULL
 LEFT JOIN messages m ON m.workspace_id = r.workspace_id AND m.id = r.reply_message_id
-WHERE r.workspace_id = $1 AND r.inbox_id = ANY($2::uuid[])
+WHERE r.workspace_id = $1 AND c.inbox_id = ANY($2::uuid[])
   AND r.created_at >= $3::timestamptz AND r.created_at < $4::timestamptz
 `
 
@@ -238,7 +238,8 @@ type AiReportRunsRow struct {
 	Discarded     int64
 }
 
-// A draft that was sent is the reply of its run and marked as one of the agent's.
+// A draft that was sent is the reply of its run and marked as one of the agent's. A run counts where its conversation
+// is now, as every fact of ReportFacts does: what happened after a move is only for those who see the new inbox.
 func (q *Queries) AiReportRuns(ctx context.Context, arg AiReportRunsParams) (AiReportRunsRow, error) {
 	row := q.db.QueryRow(ctx, aiReportRuns,
 		arg.WorkspaceID,

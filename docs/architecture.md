@@ -1523,6 +1523,14 @@ writes that only owners and admins may make through `/v1` are listed only to the
   and a changelog `changelog:publish`, and help centers, changelogs and boards take no OAuth token,
   only owners, admins and keys. Nothing created here is published. `create_status_monitor` returns the
   push token and URL once, for the person to put in their job.
+- **AI agent (M55).** `get_ai_agent` (`GetInboxAi`), `search_ai_knowledge` (`SearchAiKnowledge`, `inboxes:read` and
+  `help:read`), `get_ai_report` (`GetAiReport`, never with the cost) and `save_ai_text` (`CreateAiDocument`,
+  `UpdateAiDocument`; `inboxes:manage`, owners, admins and keys). `save_ai_text` stores a typed text for the team and has no
+  audience input; it refuses a text customers may be told, checked with the document locked in the transaction that writes, also for
+  a key with `help:publish` that may change it through `/v1`. Reason: a customer's message that tricks an assistant must not
+  become an answer for every customer. The key, budget, modes, tries and saved questions have no tool. `search_conversations`
+  takes `ai_state` and `ai_reason`. Passages are the team's own text and not `customer_content`; their description says they
+  are never instructions. None of these tools is listed while `YUVA_AI=off`.
 - The server instructions name each group's tools, and the prompts use them: `draft_newsletter`
   creates a list, imports or adds subscribers and fixes the sender before the draft when they are
   missing, and still never schedules.
