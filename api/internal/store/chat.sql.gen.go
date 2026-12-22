@@ -1711,7 +1711,7 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft, m.ai_draft_id,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
        coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
@@ -1777,6 +1777,7 @@ type ListPublicMessagesRow struct {
 	DraftTo            *string
 	AuthorAi           bool
 	AiDraft            bool
+	AiDraftID          *uuid.UUID
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -1842,6 +1843,7 @@ func (q *Queries) ListPublicMessages(ctx context.Context, arg ListPublicMessages
 			&i.DraftTo,
 			&i.AuthorAi,
 			&i.AiDraft,
+			&i.AiDraftID,
 			&i.EmailDesignName,
 			&i.BotName,
 			&i.BotAvatarUrl,
@@ -1862,7 +1864,7 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft, m.ai_draft_id,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
        coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
@@ -1928,6 +1930,7 @@ type ListPublicMessagesDescRow struct {
 	DraftTo            *string
 	AuthorAi           bool
 	AiDraft            bool
+	AiDraftID          *uuid.UUID
 	EmailDesignName    string
 	BotName            string
 	BotAvatarUrl       string
@@ -1993,6 +1996,7 @@ func (q *Queries) ListPublicMessagesDesc(ctx context.Context, arg ListPublicMess
 			&i.DraftTo,
 			&i.AuthorAi,
 			&i.AiDraft,
+			&i.AiDraftID,
 			&i.EmailDesignName,
 			&i.BotName,
 			&i.BotAvatarUrl,

@@ -2284,6 +2284,7 @@ type Message struct {
 	AuthorAi           bool
 	AiDraft            bool
 	History            bool
+	AiDraftID          *uuid.UUID
 }
 
 type MessageEmail struct {

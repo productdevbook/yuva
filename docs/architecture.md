@@ -1027,6 +1027,15 @@ key's. Whoever sends it becomes its author, a member or, where bots may send, a 
 for it; the message keeps `ai_draft: true` on `/v1` only. A key's draft keeps its author. One draft of the agent waits
 in a conversation: a newer run discards it unless somebody edited it, and what the server discards is announced as
 `draft.deleted` with an empty body.
+A member who writes from the agent's draft names it in their own message or draft: `ai_draft_id` (`messages.ai_draft_id`,
+migration 00234, without a foreign key), which every save keeps, only `null` clears and only that member sees. The
+send, stored or direct, reads the agent's draft with the conversation locked and, in the same transaction, delivers
+the member's own text, files and signature with `ai_draft: true`, gives the agent's run the reply and discards the
+agent's draft. The first of two members wins; the other gets `409 ai_draft_sent`, and a draft that was
+discarded or replaced `409 ai_draft_gone`, until they clear the field and send the text as their own. A scheduled
+message sends as their own when the agent's draft is gone, since nobody is there to decide, and stays a draft with
+`send_error` when another reply was sent from it. Redacting the reply also empties the stored copies of the agent's
+draft and of the drafts members wrote from it and deleted; a member's waiting draft stays.
 On a chat, app or API channel with the mode `automatic` the agent answers by itself (`ai_claim.go`, `ai_automatic.go`). The
 transaction that stores the customer's message claims it: `handling`, a deadline 3 minutes away and
 `conversation.updated`; assignment and notifications skip the message. The answer is stored only if, with the

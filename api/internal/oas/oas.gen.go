@@ -25850,7 +25850,12 @@ type MentionsSeen struct {
 type Message struct {
 	// AiDraft `true` for a message that began as a draft of the AI agent. Whoever sent it is its `author`.
 	// Absent otherwise, and never shown to customers.
-	AiDraft     *bool         `json:"ai_draft,omitempty"`
+	AiDraft *bool `json:"ai_draft,omitempty"`
+
+	// AiDraftId On a member's own draft: the draft of the AI agent it was written from, as set on
+	// `createMessage` or `updateMessage`. It stays when that draft is gone. Absent when unset
+	// and on sent messages (`ai_draft`).
+	AiDraftId   *uuid.UUID    `json:"ai_draft_id,omitempty"`
 	Attachments []Attachment  `json:"attachments"`
 	Author      MessageAuthor `json:"author"`
 
@@ -26012,6 +26017,10 @@ type MessageCardKind string
 
 // MessageCreate defines model for MessageCreate.
 type MessageCreate struct {
+	// AiDraftId A member's outgoing messages only: the waiting draft of the AI agent in this conversation
+	// the text was written from. See `createMessage`.
+	AiDraftId *uuid.UUID `json:"ai_draft_id,omitempty"`
+
 	// ArticleIds Outgoing messages only: help articles of the inbox's center to send as cards. Each must
 	// have a published translation and be public (`400 validation_failed` otherwise, for an
 	// internal one `article_ids: {id} is internal and cannot be sent to a customer`); the card
@@ -26101,6 +26110,8 @@ type MessageCreateKind string
 
 // MessageCreateMultipart defines model for MessageCreateMultipart.
 type MessageCreateMultipart struct {
+	AiDraftId *uuid.UUID `json:"ai_draft_id,omitempty"`
+
 	// ArticleIds Outgoing messages only, published public articles; repeat the field once per article id.
 	ArticleIds *[]uuid.UUID `json:"article_ids,omitempty"`
 
@@ -26510,6 +26521,11 @@ type MessageUnsubscribe struct {
 
 // MessageUpdate Only the fields sent change.
 type MessageUpdate struct {
+	// AiDraftId A member's own reply draft only: the waiting draft of the AI agent the text was written
+	// from, checked as on `createMessage` when it changes; `null` makes the draft the
+	// member's own again. Absent keeps it.
+	AiDraftId nullable.Nullable[uuid.UUID] `json:"ai_draft_id,omitempty"`
+
 	// Bcc New mail drafts only; replaces the stored Bcc.
 	Bcc  *[]Email `json:"bcc,omitempty"`
 	Body *string  `json:"body,omitempty"`
