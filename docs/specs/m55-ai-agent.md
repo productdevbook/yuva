@@ -464,7 +464,7 @@ As built (Y-422):
   the conversation's contact, and nobody else is its participant. Another address of ours counts as another person, and
   so does a header that comes twice or cannot be read.
 - Whatever is not proven gets a **draft** in automatic mode too, and so does a mail in a conversation that is assigned,
-  was answered by the team or was handed over before, and a message that a key or client wrote in an e-mail
+  was answered by the team or was handed over before, one that a member or rule assigned before its run began (chat gets none then), and a message that a key or client wrote in an e-mail
   conversation. In a handled conversation it is a handover first (`unsure`, or `limit`).
 - **Limits**: no rule reply and no AI answer to the contact in the last hour, in any of their e-mail conversations, so a
   bot that opens a new thread each time gets one answer an hour; 3 AI answers in a conversation, also after a close.
