@@ -92,7 +92,7 @@ them fell back to the peer address and shared one limit.
 
 ## 6. Versions (#256, #257, supported versions, site SDK)
 
-[Exists] `release.yml` checks the contract, SDKs, manifests and chart. Stale today:
+Before this section `release.yml` checked only the contract, SDKs, manifests and chart. Stale then:
 
 | Place | Says |
 |---|---|
@@ -110,14 +110,15 @@ them fell back to the peer address and shared one limit.
   `sdk/js` before the site; a local site install needs that build too.
 - [Exists] Every install snippet in `README.md`, the chart README and
   `docs/{,tr,de}/{install,email,mobile,analytics-apps}.md` names `info.version` (they said 0.5.0 and 0.0.1).
-- [Change] `SECURITY.md`: "only the latest release gets security fixes", with no number.
-- [New] `.github/scripts/version-check.sh [version]` (default `info.version`) checks the files
+- [Exists] `SECURITY.md`: "only the latest release gets security fixes", with no number.
+- [Exists] `.github/scripts/version-check.sh [version]` (default `info.version`) checks the files
   `release.yml` lists, plus every `ghcr.io/productdevbook/yuva:X`, `charts/yuva --version X`,
   `VERSION=X`, `productdevbook:yuva:vX`, `productdevbook:yuva-analytics:vX` and Swift `exact: "X"` in `README.md`, `docs/` (not `docs/specs`) and
   `deploy/helm/yuva/README.md`. Failure: `<file>:<line>: version is <found>, expected <version>`, exit 1.
   Blog posts, `CHANGELOG.md` and the `sdk_version` example in `headless.md` are history or examples and
   are not checked. A CI job `versions` runs it on every pull request; `release.yml` calls it in place of
-  its inline list.
+  its inline list. As built: in `server.json` every `version` and the download URL's tag are checked, not only the
+  top-level one.
 
 ## 7. Operations on Kubernetes (#257)
 
