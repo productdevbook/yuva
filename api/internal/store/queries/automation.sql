@@ -185,9 +185,11 @@ WHERE m.workspace_id = @workspace_id AND c.inbox_id = @inbox_id AND c.trashed_at
 ORDER BY m.created_at DESC, m.id DESC
 LIMIT @lim;
 
+-- Without those a split created, which trigger nothing; split_at tells them once the original is deleted.
 -- name: ListRulePreviewConversations :many
 SELECT id, created_at FROM conversations
 WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND trashed_at IS NULL AND imported_at IS NULL AND created_at >= @since
+  AND split_from_id IS NULL AND split_at IS DISTINCT FROM created_at
 ORDER BY created_at DESC, id DESC
 LIMIT @lim;
 

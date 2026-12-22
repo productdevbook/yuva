@@ -1855,7 +1855,11 @@ const listLaterOutboundEmailIDs = `-- name: ListLaterOutboundEmailIDs :many
 SELECT e.header_message_id, e.relay_message_id FROM message_emails e
 JOIN conversations c ON c.workspace_id = e.workspace_id AND c.id = e.conversation_id
 WHERE e.workspace_id = $1 AND e.direction = 'out'
-  AND (c.id = $2 OR (c.contact_id = $3 AND (e.in_reply_to = ANY($4::text[]) OR e.references_ids && $4::text[])))
+  AND (c.id = $2 OR (c.contact_id = $3 AND (e.in_reply_to = ANY($4::text[]) OR e.references_ids && $4::text[]
+      OR EXISTS (
+          SELECT 1 FROM messages s JOIN conversations sc ON sc.workspace_id = s.workspace_id AND sc.id = s.conversation_id
+          WHERE s.workspace_id = e.workspace_id AND sc.contact_id = $3 AND s.kind = 'event'
+            AND s.event->>'type' IN ('split_from', 'split_to') AND s.created_at >= e.created_at))))
   AND e.message_id <> $5 AND e.created_at >= $6::timestamptz
 `
 
@@ -1873,7 +1877,8 @@ type ListLaterOutboundEmailIDsRow struct {
 	RelayMessageID  *string
 }
 
-// Mail we sent in the contact's other conversations counts only when it names one of header_ids.
+// Mail we sent in the contact's other conversations counts when it names one of header_ids, or when
+// one of their conversations was split after it: it may have quoted the message while both were in one.
 func (q *Queries) ListLaterOutboundEmailIDs(ctx context.Context, arg ListLaterOutboundEmailIDsParams) ([]ListLaterOutboundEmailIDsRow, error) {
 	rows, err := q.db.Query(ctx, listLaterOutboundEmailIDs,
 		arg.WorkspaceID,

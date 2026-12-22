@@ -14,6 +14,9 @@ func (s *Server) MarkConversationRead(ctx context.Context, req oas.MarkConversat
 	p := principalFrom(ctx)
 	var out oas.ConversationRead
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if _, err := q.LockConversationForRead(ctx, store.LockConversationForReadParams{WorkspaceID: p.workspaceID, ID: req.ConversationId}); err != nil && !store.IsNotFound(err) {
+			return err
+		}
 		c, err := visibleConversation(ctx, q, p, req.ConversationId, false)
 		if err != nil {
 			return err

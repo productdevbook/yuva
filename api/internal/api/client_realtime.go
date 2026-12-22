@@ -542,7 +542,8 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 				Id: c.Id, Kind: c.Kind, Feedback: clientFeedback(ctx, f.inbox, c.Feedback), Subject: c.Subject, Status: c.Status, LastMessageAt: c.LastMessageAt, SplitAt: c.SplitAt, CreatedAt: c.CreatedAt,
 			}), nil
 		}
-		if prev != statusUnsent && prev == state {
+		split := c.SplitAt != nil && c.SplitAt.Equal(c.UpdatedAt)
+		if !split && prev != statusUnsent && prev == state {
 			return nil, nil
 		}
 		st := oas.ClientConversationStatus{Id: c.Id, Status: c.Status, FeedbackProgress: progress, SplitAt: c.SplitAt, UpdatedAt: c.UpdatedAt}
@@ -552,7 +553,11 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 			ratedAt, rating = &c.Rating.RatedAt, (*string)(&c.Rating.Rating)
 		}
 		st.CanRate, st.Rating = ratingState(ratingSince(f.inbox), string(c.Kind), string(c.Status), c.ClosedAt, ratedAt, rating, f.s.now())
-		return frame(st), nil
+		frames := frame(st)
+		if split {
+			frames = append(frames, realtimeResync{Type: "resync_required"})
+		}
+		return frames, nil
 	case realtime.MessageCreated, realtime.MessageUpdated, realtime.MessageRedacted:
 		if !ownConv {
 			return nil, nil

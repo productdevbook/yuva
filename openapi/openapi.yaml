@@ -43692,7 +43692,9 @@ components:
           $ref: "#/components/schemas/ClientConversation"
     ClientConversationUpdatedEvent:
       type: object
-      description: The conversation's status, a feedback's progress or `split_at` changed.
+      description: |
+        The conversation's status, a feedback's progress or `split_at` changed. When a split moved
+        messages out of it, a `resync_required` frame follows.
       required: [id, type, conversation_id, created_at, data]
       properties:
         id:

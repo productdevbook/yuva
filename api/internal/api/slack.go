@@ -1139,15 +1139,13 @@ func (s *Server) sendSlackPost(ctx context.Context, inst store.SlackInstallation
 		return 0, err
 	}
 	if ts != "" {
-		n, err := s.st.AddSlackPost(ctx, store.AddSlackPostParams{WorkspaceID: ws, ChannelID: msg.Channel, Ts: ts, ConversationID: conversationID, MessageID: messageID, WithContent: withContent, Now: s.now()})
+		err := s.st.AddSlackPost(ctx, store.AddSlackPostParams{WorkspaceID: ws, ChannelID: msg.Channel, Ts: ts, ConversationID: conversationID, MessageID: messageID, WithContent: withContent, Now: s.now()})
 		if err != nil && !store.IsForeignKeyViolation(err) {
 			return 0, err
 		}
-		if err != nil || n == 0 {
-			gone, err := s.scrubLatePost(ctx, ws, msg.Channel, ts, conversationID, messageID)
-			if err != nil || gone {
-				return 0, err
-			}
+		gone, err := s.scrubLatePost(ctx, ws, msg.Channel, ts, conversationID, messageID)
+		if err != nil || gone {
+			return 0, err
 		}
 	}
 	if msg.ThreadTS == "" && ts != "" {

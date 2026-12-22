@@ -8,6 +8,7 @@ import (
 	"time"
 	"uuid"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/riverqueue/river"
 
 	"github.com/productdevbook/yuva/api/internal/jobs"
@@ -183,32 +184,56 @@ func (s *Server) ScrubSlackPost(ctx context.Context, a SlackScrubArgs) (time.Dur
 	return 0, err
 }
 
-// scrubLatePost queues the rewrite of a post whose conversation was deleted or trashed, or whose
-// message was redacted, while it was being posted. It reports whether it did.
-func (s *Server) scrubLatePost(ctx context.Context, ws uuid.UUID, channel, ts string, conversationID uuid.UUID, messageID *uuid.UUID) (bool, error) {
-	reason := ""
-	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: conversationID})
+// scrubLatePost queues the rewrite of a post whose conversation, or the one its message is in now,
+// was deleted or trashed, or whose message was redacted, while it was being posted. It runs once the
+// post is recorded: a change that starts later finds the post, one in progress is waited for here.
+// It reports whether it did.
+func (s *Server) scrubLatePost(ctx context.Context, ws uuid.UUID, channel, ts string, conversationID uuid.UUID, messageID *uuid.UUID) (gone bool, err error) {
+	err = s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
+		if err := q.ShareSlackPostConversations(ctx, store.ShareSlackPostConversationsParams{WorkspaceID: ws, ConversationID: conversationID, MessageID: messageID}); err != nil {
+			return err
+		}
+		reason, about, err := latePostReason(ctx, q, ws, conversationID, messageID)
+		if err != nil || reason == "" {
+			return err
+		}
+		gone = true
+		if err := q.DeleteSlackPost(ctx, store.DeleteSlackPostParams{WorkspaceID: ws, ChannelID: channel, Ts: ts}); err != nil {
+			return err
+		}
+		_, err = s.jobs.InsertTx(ctx, tx, SlackScrubArgs{WorkspaceID: ws, ChannelID: channel, TS: ts, Reason: reason, ConversationID: about}, &river.InsertOpts{MaxAttempts: slackPostAttempts})
+		return err
+	})
+	return gone, err
+}
+
+// latePostReason is why a post must go, if it must, and the conversation the rewritten one names.
+func latePostReason(ctx context.Context, q *store.Queries, ws, conversationID uuid.UUID, messageID *uuid.UUID) (string, uuid.UUID, error) {
+	left := func(id uuid.UUID) (string, error) {
+		c, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: id})
+		switch {
+		case store.IsNotFound(err):
+			return slackScrubDeleted, nil
+		case err == nil && c.TrashedAt != nil:
+			return slackScrubTrashed, nil
+		}
+		return "", err
+	}
+	reason, err := left(conversationID)
+	if err != nil || reason != "" || messageID == nil {
+		return reason, conversationID, err
+	}
+	m, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: ws, ID: *messageID})
 	switch {
 	case store.IsNotFound(err):
-		reason = slackScrubDeleted
+		return slackScrubDeleted, conversationID, nil
 	case err != nil:
-		return false, err
-	case c.TrashedAt != nil:
-		reason = slackScrubTrashed
-	case messageID != nil:
-		m, err := s.st.GetMessage(ctx, store.GetMessageParams{WorkspaceID: ws, ID: *messageID})
-		if err != nil && !store.IsNotFound(err) {
-			return false, err
-		}
-		if err == nil && m.RedactedAt != nil {
-			reason = slackScrubRedacted
-		}
+		return "", conversationID, err
+	case m.RedactedAt != nil:
+		return slackScrubRedacted, conversationID, nil
 	}
-	if reason == "" {
-		return false, nil
-	}
-	_, err = s.jobs.Insert(ctx, SlackScrubArgs{WorkspaceID: ws, ChannelID: channel, TS: ts, Reason: reason, ConversationID: conversationID}, &river.InsertOpts{MaxAttempts: slackPostAttempts})
-	return true, err
+	reason, err = left(m.ConversationID)
+	return reason, m.ConversationID, err
 }
 
 // scrubWorkspaceSlack rewrites every recorded post of a workspace being purged before its
