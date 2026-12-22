@@ -450,7 +450,8 @@ not the product alias of #210.
   The counter row stays locked until the transaction ends, which serialises creation in a workspace. The
   trigger therefore locks the contact and the inbox first, and a creating transaction makes or locks any other
   contact it writes to (the recipients of a new mail, the author of an imported message) before the insert:
-  a row lock taken after it can deadlock with another creation.
+  a row lock taken after it can deadlock with another creation. The order is contact, then inbox: a creation
+  that shares or locks the inbox itself, as feedback does for its category, locks the contact before it.
 - The migration plans the numbers of existing conversations in `(created_at, id)` order under a short lock on
   `conversations` that also creates the trigger, then writes them in batches of 1,000.
 - `GET /v1/conversations?number=1234`, a `q` that is exactly `#1234` and `number` of MCP

@@ -503,6 +503,49 @@ func TestConversationNumbersUnderConcurrentCreation(t *testing.T) {
 	}
 }
 
+// The first feedback from a server locks its contact and then the inbox, to create the inbox's API channel.
+func TestClientFeedbackWaitsForTheContactFirst(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ctx := context.Background()
+	ct := newChatTeam(t, h, "live", true)
+	cs := ct.session(h, map[string]any{})
+	tx, err := h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM contacts WHERE workspace_id = $1 AND id = $2 FOR UPDATE", ct.ws, cs.contactID); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan response, 1)
+	go func() {
+		done <- cs.do("POST", "/client/v1/feedback", map[string]any{"category": "bug", "body": "It breaks"})
+	}()
+	waiting := false
+	for range 200 {
+		if err := h.st.Pool.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid)))", int32(tx.Conn().PgConn().PID())).Scan(&waiting); err != nil {
+			t.Fatal(err)
+		}
+		if waiting {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if !waiting {
+		t.Fatal("the feedback does not wait for the contact")
+	}
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM inboxes WHERE workspace_id = $1 AND id = $2 FOR UPDATE NOWAIT", ct.ws, ct.chatInbox); err != nil {
+		t.Fatalf("the feedback holds the inbox while it waits for the contact: %v", err)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if r := <-done; r.status != http.StatusCreated {
+		t.Fatalf("feedback: %d %s", r.status, r.raw)
+	}
+}
+
 func TestConversationNumberBackfill(t *testing.T) {
 	t.Parallel()
 	dsn := os.Getenv("YUVA_TEST_DATABASE_URL")
