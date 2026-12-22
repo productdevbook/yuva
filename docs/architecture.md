@@ -313,7 +313,7 @@ while it is on; a reopened conversation gets no new resolution target.
   - When a due time is set, the same transaction queues `sla_check {conversation_id, target, due_at}` with `ScheduledAt = due_at`, and a warning check at `due_at − warn_minutes`.
   - The job acts only when the stored `t_due_at` still equals its `due_at`: `UPDATE … SET t_breached_at = now() WHERE … AND t_breached_at IS NULL AND t_met_at IS NULL AND t_due_at = $due RETURNING`. Stale jobs do nothing, and each breach fires once.
   - A per-minute sweep catches lost jobs via the `sla_due_at` index.
-- **Breach output.** A breach emits `conversation.sla_breached` and a warning emits `conversation.sla_warning` (realtime and webhooks). Both notify the assignee, or the team's members when there is no assignee, through two new member notification kinds (`sla_warning` push; `sla_breached` push and e-mail).
+- **Breach output.** A breach emits `conversation.sla_breached` and a warning emits `conversation.sla_warning` (realtime and webhooks). Both notify the assignee, or the team's members when there is no assignee, or, without either, the policy's `notify_member_ids`, else everyone with a grant on the inbox (#270, below), through two new member notification kinds (`sla_warning` push; `sla_breached` push and e-mail).
 - **API, stats, reports.** `Conversation.sla` = `{policy_id, due_at, state: on_track | due_soon | breached | met | paused, targets[]}`. `/v1/stats` gains `sla.met` and `sla.breached`, in total, per inbox and per member (`assignee_id_at_outcome`). Y-147 rolls up the met and breached instants of `conversation_sla`.
 - **Endpoints.** `/v1/sla-policies` (CRUD plus `PUT /order`): `inboxes:read` and `inboxes:manage`, owners and admins.
 
@@ -334,6 +334,16 @@ while it is on; a reopened conversation gets no new resolution target.
   policies; agents and limited keys see policies with no inbox list or one naming their inboxes.
   `conversation.updated` is also sent when only `sla` changes. Notification recipients still need
   inbox access; `away` skips team members, not the assignee.
+- **Recipients without an assignee or team (#270, migration 00191).** They used to be nobody, so the target
+  most likely to be missed, on a conversation nobody has taken, told no one. Now, in this order: the team's
+  members, `sla_policies.notify_member_ids` (at most 50), the members with a grant on the inbox (their own or a
+  team's, `member_inbox_access`), the owners and admins. Only members who see the inbox count, and a step
+  without any passes to the next; one whose members are all `away` does not. Owners and admins come last
+  because they see every inbox without having asked for this one. The notification carries the policy that
+  warned or breached and reads its list when it is sent; a policy deleted by then counts as an empty list.
+  An assignee who lost access still hands over to nobody. Removing a member, or their account, strips them from
+  the lists in the same transaction, under the SLA policies' advisory lock that policy writes take, so no write
+  keeps a member who is gone.
 
 **Automation rules (#141).**
 - **Rules.** `automation_rules (workspace_id, id, name, enabled, position, inbox_id nullable, trigger, idle_minutes, conditions jsonb, actions jsonb, created_by, …)`.
@@ -2743,7 +2753,7 @@ member), `conversation.read`, `conversation.moved` and `inbox_access.changed`.
 
 The notification feed (`GET /v1/me/feed`, table `member_feed`) keeps what happened to a member:
 assigned to them or to their team, mentioned, an answer to their forward, an SLA target missed in a conversation
-assigned to them, their scheduled message not sent, mail a filter forwarded to them, a conversation
+assigned to them (or one without an assignee they are notified of), their scheduled message not sent, mail a filter forwarded to them, a conversation
 back from its snooze, activity in a conversation they follow, a reply that was not delivered, and a bad
 rating of a conversation they handled. An item is
 written when the event happens, for each member it concerns except the one who caused it, whatever

@@ -4,4 +4,4 @@ The conversation with Jane Doe about "Invoice question" missed its SLA target fo
 
 Open the conversation: https://yuva.example.com/c/1
 
-You get this e-mail because the conversation is yours or your team's. Choose which e-mails you get: https://yuva.example.com/settings/notifications
+You get this e-mail because the conversation is yours or your team's, or nobody has it yet. Choose which e-mails you get: https://yuva.example.com/settings/notifications

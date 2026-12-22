@@ -4,4 +4,4 @@
 
 Konuşmayı açın: {{.URL}}
 
-Bu e-postayı, konuşma size veya ekibinize ait olduğu için alıyorsunuz. Hangi e-postaları alacağınızı seçin: {{.SettingsURL}}
+Bu e-postayı, konuşma size veya ekibinize ait olduğu ya da henüz kimseye atanmadığı için alıyorsunuz. Hangi e-postaları alacağınızı seçin: {{.SettingsURL}}

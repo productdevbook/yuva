@@ -25,7 +25,9 @@ SELECT * FROM inbox_notifications WHERE workspace_id = $1 AND inbox_id = $2;
 
 -- name: ListNotificationCandidates :many
 SELECT m.id, m.role, m.person_id, m.notification_events, m.notification_email_delay,
-       p.email, p.locale, p.availability
+       p.email, p.locale, p.availability, EXISTS (
+           SELECT 1 FROM member_inbox_access im
+           WHERE im.workspace_id = m.workspace_id AND im.inbox_id = @inbox_id AND im.member_id = m.id)::bool AS granted
 FROM members m JOIN people p ON p.id = m.person_id
 WHERE m.workspace_id = @workspace_id
   AND ((m.role IN ('owner', 'admin') AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = m.workspace_id AND pmb.id = @inbox_id AND pmb.personal)) OR EXISTS (

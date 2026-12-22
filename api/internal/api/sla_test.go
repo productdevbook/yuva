@@ -695,8 +695,7 @@ func TestSLANotifications(t *testing.T) {
 	ct.owner.expect(http.StatusNoContent, "PUT", "/v1/teams/"+support+"/inboxes/"+ct.chatInbox, nil)
 	teamed := ct.session(h, map[string]any{}).start("Team")
 	ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+teamed, map[string]any{"team_id": support})
-	nobody := ct.session(h, map[string]any{}).start("Nobody")
-	_ = nobody
+	ct.session(h, map[string]any{}).start("Nobody")
 
 	h.clock.Advance(26 * time.Minute)
 	h.runSLAChecks(ct.ws)
@@ -719,8 +718,8 @@ func TestSLANotifications(t *testing.T) {
 		}
 		return out
 	}
-	if got := slaMails(agentEmail); len(got) != 2 {
-		t.Fatalf("agent got %v, want one per breached conversation of theirs or their team's", got)
+	if got := slaMails(agentEmail); len(got) != 3 {
+		t.Fatalf("agent got %v, want one per breached conversation: theirs, their team's and nobody's in their inbox", got)
 	}
 	if got := slaMails(ownerEmail); len(got) != 0 {
 		t.Fatalf("owner got %v though nothing is theirs", got)
@@ -732,7 +731,7 @@ func TestSLANotifications(t *testing.T) {
 	h.clock.Advance(31 * time.Minute)
 	h.runSLAChecks(ct.ws)
 	h.runSLANotifications(ct.ws)
-	if got := slaMails(agentEmail); len(got) != 2 {
+	if got := slaMails(agentEmail); len(got) != 3 {
 		t.Fatalf("e-mail turned off, still %v", got)
 	}
 	settings := ct.agent.expect(http.StatusOK, "GET", "/v1/me/notifications", nil)

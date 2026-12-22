@@ -26,6 +26,22 @@ func (q *Queries) ClearMemberRemoval(ctx context.Context, arg ClearMemberRemoval
 	return err
 }
 
+const countMembersAmong = `-- name: CountMembersAmong :one
+SELECT count(*) FROM members WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+`
+
+type CountMembersAmongParams struct {
+	WorkspaceID uuid.UUID
+	Ids         []uuid.UUID
+}
+
+func (q *Queries) CountMembersAmong(ctx context.Context, arg CountMembersAmongParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countMembersAmong, arg.WorkspaceID, arg.Ids)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const countOwners = `-- name: CountOwners :one
 SELECT count(*) FROM members WHERE workspace_id = $1 AND role = 'owner'
 `

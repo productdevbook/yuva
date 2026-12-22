@@ -23,8 +23,8 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
 7. [Exists] A conversation given to a team with no member assigned notifies the team, and its later
    messages reach the team instead of everyone with access. Reason: team assignment notified nobody.
 8. [Exists] A `bad` rating notifies the assignee, else the last member who replied.
-9. [Change] An SLA warning or breach with no assignee and no team goes to members chosen on the
-   policy, else everyone with a grant on the inbox. Reason: `slaRecipients` returns nobody.
+9. [Exists] An SLA warning or breach with no assignee and no team goes to members chosen on the
+   policy, else everyone with a grant on the inbox, else owners and admins. Reason: it notified nobody.
 10. [Exists] Business hours have closed days. Reason: holiday calendars were left out of M28 for scope.
     They are dates the team types, not a public-holiday database.
 11. [Exists] Changing business hours, time zone or closures recomputes running SLA targets. Reason:
@@ -153,8 +153,10 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
   (#269): the value has no spaces or commas, as for `from`; the detail starts with the condition's place
   (`conditions[0]: `); a typed address counts once confirmed. The panel's rule editor already lists the
   field, because it drops conditions it does not list when it saves a rule; the rest of its form is #284.
-- [New] `SlaPolicy.notify_member_ids` (array, at most 50; create and update). `400 validation_failed`
-  "notify_member_ids must be members of the workspace". A removed member is stripped.
+- [Exists] `SlaPolicy.notify_member_ids` (array, at most 50; create and update). `400 validation_failed`
+  "notify_member_ids must be members of the workspace". A removed member is stripped. As built (#270): 51 or
+  more is `400 validation_failed` "notify_member_ids holds at most 50 members"; repeats are dropped; a member
+  without access to the inbox may be listed and is passed over when notifying.
 
 ### 2.7 Closed days
 
@@ -320,7 +322,7 @@ Every new table has `workspace_id` and every query filters by it.
   `snooze_returned_at`; `member_feed_event_check` gains all five events of 2.5 at once.
 - [Exists] **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
   PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
-- **sla recipients**: `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
+- [Exists] **sla recipients** (migration 00191): `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
 - [Exists] **closures**: no table or migration; they live in `inboxes.business_hours` jsonb.
 - **saved files**: `saved_files (id, workspace_id, canned_reply_id, macro_id, storage_key unique,
   filename, content_type, size_bytes, created_at)`, exactly one owner.
@@ -362,8 +364,10 @@ Every new table has `workspace_id` and every query filters by it.
   later close replaces the member's unread item. As built (#277): an assignee without access is passed over
   for the last member who replied; the member who sent a key's draft counts as its author, automatic
   replies count for nobody; a rating that a newer one overtook before the job ran notifies nobody.
-- SLA: `NotifySLA` uses the order of decision 9; away members are skipped, paused ones not pushed
-  [Exists]; each target still notifies once.
+- [Exists] SLA: `NotifySLA` uses the order of decision 9; away members are skipped, paused ones not pushed;
+  each target still notifies once. As built (#270): a team none of whose members sees the inbox counts as no team;
+  a step whose members are all away does not pass to the next; a breach leaves a feed item for everyone in
+  the step, away ones included; the breach e-mail's footer also names conversations nobody has.
 - [Exists] Reclock: in the inbox update's transaction, as the move to `mail` does: remaining time with
   the old calendar, new due time with the new one, new `sla_check` jobs; breached and met untouched. As built
   (#271): paused targets keep their remaining time, a due time already passed stays, a target warned once

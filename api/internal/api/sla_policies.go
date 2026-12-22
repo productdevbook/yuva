@@ -12,6 +12,7 @@ import (
 
 const (
 	maxSLAPolicies     = 100
+	maxSLANotified     = 50
 	maxSLATargetMins   = 525600
 	maxSLAWarnMins     = 1440
 	defaultSLAWarnMins = 15
@@ -27,13 +28,16 @@ func slaPolicyBody(p store.SlaPolicy, seen map[uuid.UUID]bool) oas.SlaPolicy {
 		Id: p.ID, Name: p.Name, Position: p.Position, Enabled: p.Enabled, InboxIds: onlySeen(p.InboxIds, seen),
 		ChannelKinds: make([]oas.ChannelKind, 0, len(p.ChannelKinds)), LabelIds: p.LabelIds, Priorities: make([]oas.Priority, 0, len(p.Priorities)),
 		FirstReplyMinutes: p.FirstReplyMinutes, NextReplyMinutes: p.NextReplyMinutes, ResolutionMinutes: p.ResolutionMinutes,
-		WarnMinutes: p.WarnMinutes, CreatedAt: p.CreatedAt, UpdatedAt: p.UpdatedAt,
+		WarnMinutes: p.WarnMinutes, NotifyMemberIds: p.NotifyMemberIds, CreatedAt: p.CreatedAt, UpdatedAt: p.UpdatedAt,
 	}
 	if out.InboxIds == nil {
 		out.InboxIds = []uuid.UUID{}
 	}
 	if out.LabelIds == nil {
 		out.LabelIds = []uuid.UUID{}
+	}
+	if out.NotifyMemberIds == nil {
+		out.NotifyMemberIds = []uuid.UUID{}
 	}
 	for _, k := range p.ChannelKinds {
 		out.ChannelKinds = append(out.ChannelKinds, oas.ChannelKind(k))
@@ -47,7 +51,7 @@ func slaPolicyBody(p store.SlaPolicy, seen map[uuid.UUID]bool) oas.SlaPolicy {
 type slaPolicyFields struct {
 	name                         string
 	enabled                      bool
-	inboxes, labels              []uuid.UUID
+	inboxes, labels, notify      []uuid.UUID
 	kinds, priorities            []string
 	firstReply, nextReply, solve *int32
 	warn                         int32
@@ -86,7 +90,8 @@ func enumSet[T interface {
 }
 
 // check validates the fields and locks the inboxes and labels they name, so a delete running at
-// the same time either strips them afterwards or makes this write fail.
+// the same time either strips them afterwards or makes this write fail. Removing a member takes
+// LockSLAPolicies, which every caller holds.
 func (f *slaPolicyFields) check(ctx context.Context, q *store.Queries, ws uuid.UUID) error {
 	var err error
 	if f.name, err = trimmed(f.name, 1, 100, "name"); err != nil {
@@ -103,12 +108,15 @@ func (f *slaPolicyFields) check(ctx context.Context, q *store.Queries, ws uuid.U
 	if f.warn < 0 || f.warn > maxSLAWarnMins {
 		return errValidation("warn_minutes must be 0 to 1440")
 	}
-	f.inboxes, f.labels = sortedIDs(f.inboxes), sortedIDs(f.labels)
+	f.inboxes, f.labels, f.notify = sortedIDs(f.inboxes), sortedIDs(f.labels), sortedIDs(f.notify)
 	if len(f.inboxes) > 100 {
 		return errValidation("inbox_ids holds at most 100 inboxes")
 	}
 	if len(f.labels) > maxLabels {
 		return errValidation("label_ids holds at most 50 labels")
+	}
+	if len(f.notify) > maxSLANotified {
+		return errValidation("notify_member_ids holds at most 50 members")
 	}
 	if len(f.inboxes) > 0 {
 		found, err := q.LockInboxesShared(ctx, store.LockInboxesSharedParams{WorkspaceID: ws, Ids: f.inboxes})
@@ -131,6 +139,15 @@ func (f *slaPolicyFields) check(ctx context.Context, q *store.Queries, ws uuid.U
 		}
 		if len(found) != len(f.labels) {
 			return errValidation("label_ids names a label that does not exist")
+		}
+	}
+	if len(f.notify) > 0 {
+		n, err := q.CountMembersAmong(ctx, store.CountMembersAmongParams{WorkspaceID: ws, Ids: f.notify})
+		if err != nil {
+			return err
+		}
+		if n != int64(len(f.notify)) {
+			return errValidation("notify_member_ids must be members of the workspace")
 		}
 	}
 	return nil
@@ -203,6 +220,7 @@ func (s *Server) CreateSlaPolicy(ctx context.Context, req oas.CreateSlaPolicyReq
 	if b.LabelIds != nil {
 		f.labels = *b.LabelIds
 	}
+	f.notify = listOf(b.NotifyMemberIds)
 	var err error
 	if f.kinds, err = enumSet(listOf(b.ChannelKinds), 4, "channel_kinds must be chat, email, app or api"); err != nil {
 		return nil, err
@@ -228,7 +246,7 @@ func (s *Server) CreateSlaPolicy(ctx context.Context, req oas.CreateSlaPolicyReq
 		out, err = q.CreateSLAPolicy(ctx, store.CreateSLAPolicyParams{
 			ID: newID(), WorkspaceID: p.workspaceID, Name: f.name, Enabled: f.enabled, InboxIds: f.inboxes, ChannelKinds: f.kinds,
 			LabelIds: f.labels, Priorities: f.priorities, FirstReplyMinutes: f.firstReply, NextReplyMinutes: f.nextReply,
-			ResolutionMinutes: f.solve, WarnMinutes: f.warn, Now: s.now(),
+			ResolutionMinutes: f.solve, WarnMinutes: f.warn, NotifyMemberIds: f.notify, Now: s.now(),
 		})
 		return err
 	})
@@ -270,6 +288,7 @@ func (s *Server) UpdateSlaPolicy(ctx context.Context, req oas.UpdateSlaPolicyReq
 		f := slaPolicyFields{
 			name: cur.Name, enabled: cur.Enabled, inboxes: cur.InboxIds, labels: cur.LabelIds, kinds: cur.ChannelKinds, priorities: cur.Priorities,
 			firstReply: cur.FirstReplyMinutes, nextReply: cur.NextReplyMinutes, solve: cur.ResolutionMinutes, warn: cur.WarnMinutes,
+			notify: cur.NotifyMemberIds,
 		}
 		if b.Name != nil {
 			f.name = *b.Name
@@ -282,6 +301,9 @@ func (s *Server) UpdateSlaPolicy(ctx context.Context, req oas.UpdateSlaPolicyReq
 		}
 		if b.LabelIds != nil {
 			f.labels = *b.LabelIds
+		}
+		if b.NotifyMemberIds != nil {
+			f.notify = *b.NotifyMemberIds
 		}
 		if b.ChannelKinds != nil {
 			if f.kinds, err = enumSet(*b.ChannelKinds, 4, "channel_kinds must be chat, email, app or api"); err != nil {
@@ -312,7 +334,7 @@ func (s *Server) UpdateSlaPolicy(ctx context.Context, req oas.UpdateSlaPolicyReq
 		out, err = q.UpdateSLAPolicy(ctx, store.UpdateSLAPolicyParams{
 			WorkspaceID: p.workspaceID, ID: cur.ID, Name: f.name, Enabled: f.enabled, InboxIds: f.inboxes, ChannelKinds: f.kinds,
 			LabelIds: f.labels, Priorities: f.priorities, FirstReplyMinutes: f.firstReply, NextReplyMinutes: f.nextReply,
-			ResolutionMinutes: f.solve, WarnMinutes: f.warn, Now: s.now(),
+			ResolutionMinutes: f.solve, WarnMinutes: f.warn, NotifyMemberIds: f.notify, Now: s.now(),
 		})
 		if err != nil {
 			return err

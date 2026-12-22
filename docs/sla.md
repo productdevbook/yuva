@@ -26,6 +26,7 @@ tracked. Minutes are 1 to 525600. `warn_minutes` is 0 to 1440 (15 by default; `0
 | `inbox_ids`, `channel_kinds`, `label_ids`, `priorities` | Conditions. All must hold; inside a list any entry matches; an empty list matches anything. `channel_kinds` are `email`, `chat`, `app` and `api`. |
 | `first_reply_minutes`, `next_reply_minutes`, `resolution_minutes` | The targets, in business minutes. |
 | `warn_minutes` | How long before a due time the warning is sent. |
+| `notify_member_ids` | Up to 50 members who are [notified](#member-notifications) while a conversation has neither an assignee nor a team. Empty by default: everyone with a grant on the inbox. A member who leaves the workspace is taken off the list. |
 
 `PATCH /v1/sla-policies/{slaPolicyId}` changes what you send; `null` stops tracking a target, and one must
 remain. A workspace holds at most 100 policies (`403 sla_policy_limit`).
@@ -135,10 +136,17 @@ Members are notified too, through two kinds in their [notification settings](#me
 | `sla_warning` | Push | A target is due soon. |
 | `sla_breached` | Push, and e-mail at once | A target was breached. |
 
-The assignee is notified; without one, the members of the conversation's team; without either, nobody.
-The member must still have access to the inbox. A member who is `away` is still notified of their own
-conversations, not of their team's. Members change the kinds with `PATCH /v1/me/notifications` (member
-sessions only).
+The first of these that has a member with access to the inbox is notified:
+
+1. The assignee. While somebody is assigned, nobody else is notified.
+2. The members of the conversation's team.
+3. The members in the policy's `notify_member_ids`.
+4. The members with a grant on the inbox, their own or through a team.
+5. The owners and admins.
+
+A member who is `away` is still notified of their own conversations, not of the others; when everyone in the
+step is `away`, the next step is not tried. Members change the kinds with `PATCH /v1/me/notifications`
+(member sessions only).
 
 ## 8. Read the state
 

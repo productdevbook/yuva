@@ -4,4 +4,4 @@ Jane Doe ile "Invoice question" konulu konuşma, son tarihi 2026-10-23 15:00 Eur
 
 Konuşmayı açın: https://yuva.example.com/c/1
 
-Bu e-postayı, konuşma size veya ekibinize ait olduğu için alıyorsunuz. Hangi e-postaları alacağınızı seçin: https://yuva.example.com/settings/notifications
+Bu e-postayı, konuşma size veya ekibinize ait olduğu ya da henüz kimseye atanmadığı için alıyorsunuz. Hangi e-postaları alacağınızı seçin: https://yuva.example.com/settings/notifications

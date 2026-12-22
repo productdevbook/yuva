@@ -34,6 +34,9 @@ ORDER BY m.created_at, m.id;
 -- name: CountOwners :one
 SELECT count(*) FROM members WHERE workspace_id = $1 AND role = 'owner';
 
+-- name: CountMembersAmong :one
+SELECT count(*) FROM members WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]);
+
 -- name: UpdateMemberRole :exec
 UPDATE members SET role = $3 WHERE workspace_id = $1 AND id = $2;
 

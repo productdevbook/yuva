@@ -114,7 +114,8 @@ tags:
       - `warn_minutes` before a due time `conversation.sla_warning` is sent (not when that moment
         has already passed when the target starts or resumes), and at the due time
         `conversation.sla_breached`, each once per target; both notify the assignee, or the
-        members of the conversation's team when it has no assignee.
+        members of the conversation's team when it has no assignee, or, without either, the policy's
+        `notify_member_ids`, else everyone with a grant on the inbox (see the `notifications` tag).
   - name: automation
     description: |
       Rules that act on a conversation after a change: when it is created, when the contact writes,
@@ -599,8 +600,10 @@ tags:
       - `mentioned`: someone else mentioned the member in a note (`mentions` on the note).
       - `sla_warning`, `sla_breached`: an SLA target of a conversation is due soon or was
         breached (see the `sla` tag). The assignee is the candidate, or, without one, the members
-        of the conversation's team; without either, nobody. The e-mail for `sla_breached` is sent
-        at once, not after `email_delay_minutes`.
+        of the conversation's team; without either, the policy's `notify_member_ids`, else the
+        members with a grant on the inbox (their own or a team's), else the owners and admins.
+        Members who cannot see the inbox do not count, and a step left without anyone passes to the
+        next. The e-mail for `sla_breached` is sent at once, not after `email_delay_minutes`.
       - `forward_answer`: someone answered a forward of the conversation (a `forward` message with
         direction `in`, see `forwardConversation`). Only the member who sent that forward and the
         conversation's assignee are candidates, while they can see the inbox; never the inbox's
@@ -1945,7 +1948,8 @@ paths:
         can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
         nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
         that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-        SLA target breached on a conversation of theirs (`sla_breached`), a scheduled message of
+        SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+        notified of (`sla_breached`), a scheduled message of
         theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
         (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
         conversation they follow (`followed_activity`, at most one unread item per conversation, about
@@ -36736,7 +36740,7 @@ components:
       description: |
         Conditions are all-of; an empty list matches anything, and within a list any entry
         matches. A target without minutes is not tracked.
-      required: [id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, warn_minutes, created_at, updated_at]
+      required: [id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, warn_minutes, notify_member_ids, created_at, updated_at]
       properties:
         id:
           type: string
@@ -36785,6 +36789,14 @@ components:
           type: integer
           format: int32
           description: How long before a due time `conversation.sla_warning` is sent; `0` sends none.
+        notify_member_ids:
+          type: array
+          description: |
+            Members notified of a warning or breach while the conversation has neither an assignee nor
+            a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+          items:
+            type: string
+            format: uuid
         created_at:
           type: string
           format: date-time
@@ -36848,6 +36860,16 @@ components:
           minimum: 0
           maximum: 1440
           default: 15
+        notify_member_ids:
+          type: array
+          maxItems: 50
+          description: |
+            Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
+            breach while the conversation has neither an assignee nor a team; empty, the default, means
+            everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+          items:
+            type: string
+            format: uuid
     SlaPolicyUpdate:
       type: object
       description: Only what is sent changes; `null` stops tracking a target. At least one target must remain.
@@ -36901,6 +36923,13 @@ components:
           format: int32
           minimum: 0
           maximum: 1440
+        notify_member_ids:
+          type: array
+          maxItems: 50
+          description: Replaces the list; empty means everyone with a grant on the inbox.
+          items:
+            type: string
+            format: uuid
     SlaPolicyList:
       type: object
       required: [items]

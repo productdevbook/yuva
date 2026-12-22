@@ -438,19 +438,21 @@ func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiable
 
 const listNotificationCandidates = `-- name: ListNotificationCandidates :many
 SELECT m.id, m.role, m.person_id, m.notification_events, m.notification_email_delay,
-       p.email, p.locale, p.availability
+       p.email, p.locale, p.availability, EXISTS (
+           SELECT 1 FROM member_inbox_access im
+           WHERE im.workspace_id = m.workspace_id AND im.inbox_id = $1 AND im.member_id = m.id)::bool AS granted
 FROM members m JOIN people p ON p.id = m.person_id
-WHERE m.workspace_id = $1
-  AND ((m.role IN ('owner', 'admin') AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = m.workspace_id AND pmb.id = $2 AND pmb.personal)) OR EXISTS (
+WHERE m.workspace_id = $2
+  AND ((m.role IN ('owner', 'admin') AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = m.workspace_id AND pmb.id = $1 AND pmb.personal)) OR EXISTS (
       SELECT 1 FROM member_inbox_access im
-      WHERE im.workspace_id = m.workspace_id AND im.inbox_id = $2 AND im.member_id = m.id))
+      WHERE im.workspace_id = m.workspace_id AND im.inbox_id = $1 AND im.member_id = m.id))
 
 ORDER BY m.id
 `
 
 type ListNotificationCandidatesParams struct {
-	WorkspaceID uuid.UUID
 	InboxID     uuid.UUID
+	WorkspaceID uuid.UUID
 }
 
 type ListNotificationCandidatesRow struct {
@@ -462,10 +464,11 @@ type ListNotificationCandidatesRow struct {
 	Email                  string
 	Locale                 string
 	Availability           string
+	Granted                bool
 }
 
 func (q *Queries) ListNotificationCandidates(ctx context.Context, arg ListNotificationCandidatesParams) ([]ListNotificationCandidatesRow, error) {
-	rows, err := q.db.Query(ctx, listNotificationCandidates, arg.WorkspaceID, arg.InboxID)
+	rows, err := q.db.Query(ctx, listNotificationCandidates, arg.InboxID, arg.WorkspaceID)
 	if err != nil {
 		return nil, err
 	}
@@ -482,6 +485,7 @@ func (q *Queries) ListNotificationCandidates(ctx context.Context, arg ListNotifi
 			&i.Email,
 			&i.Locale,
 			&i.Availability,
+			&i.Granted,
 		); err != nil {
 			return nil, err
 		}

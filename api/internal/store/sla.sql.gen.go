@@ -65,12 +65,12 @@ func (q *Queries) CountSLAPolicies(ctx context.Context, workspaceID uuid.UUID) (
 
 const createSLAPolicy = `-- name: CreateSLAPolicy :one
 INSERT INTO sla_policies (id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities,
-    first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at)
+    first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, notify_member_ids, created_at, updated_at)
 VALUES ($1, $2, $3,
     (SELECT coalesce(max(position) + 1, 0) FROM sla_policies WHERE workspace_id = $2),
     $4, $5::uuid[], $6::text[], $7::uuid[], $8::text[],
-    $9, $10, $11, $12, $13, $13)
-RETURNING id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at
+    $9, $10, $11, $12, $13::uuid[], $14, $14)
+RETURNING id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at, notify_member_ids
 `
 
 type CreateSLAPolicyParams struct {
@@ -86,6 +86,7 @@ type CreateSLAPolicyParams struct {
 	NextReplyMinutes  *int32
 	ResolutionMinutes *int32
 	WarnMinutes       int32
+	NotifyMemberIds   []uuid.UUID
 	Now               time.Time
 }
 
@@ -103,6 +104,7 @@ func (q *Queries) CreateSLAPolicy(ctx context.Context, arg CreateSLAPolicyParams
 		arg.NextReplyMinutes,
 		arg.ResolutionMinutes,
 		arg.WarnMinutes,
+		arg.NotifyMemberIds,
 		arg.Now,
 	)
 	var i SlaPolicy
@@ -122,6 +124,7 @@ func (q *Queries) CreateSLAPolicy(ctx context.Context, arg CreateSLAPolicyParams
 		&i.WarnMinutes,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.NotifyMemberIds,
 	)
 	return i, err
 }
@@ -144,7 +147,7 @@ func (q *Queries) DeleteSLAPolicy(ctx context.Context, arg DeleteSLAPolicyParams
 }
 
 const getSLAPolicy = `-- name: GetSLAPolicy :one
-SELECT id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at FROM sla_policies WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at, notify_member_ids FROM sla_policies WHERE workspace_id = $1 AND id = $2
 `
 
 type GetSLAPolicyParams struct {
@@ -171,6 +174,7 @@ func (q *Queries) GetSLAPolicy(ctx context.Context, arg GetSLAPolicyParams) (Sla
 		&i.WarnMinutes,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.NotifyMemberIds,
 	)
 	return i, err
 }
@@ -416,7 +420,7 @@ func (q *Queries) ListSLAMessages(ctx context.Context, arg ListSLAMessagesParams
 }
 
 const listSLAPolicies = `-- name: ListSLAPolicies :many
-SELECT id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at FROM sla_policies WHERE workspace_id = $1 ORDER BY position, created_at, id
+SELECT id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at, notify_member_ids FROM sla_policies WHERE workspace_id = $1 ORDER BY position, created_at, id
 `
 
 func (q *Queries) ListSLAPolicies(ctx context.Context, workspaceID uuid.UUID) ([]SlaPolicy, error) {
@@ -444,6 +448,7 @@ func (q *Queries) ListSLAPolicies(ctx context.Context, workspaceID uuid.UUID) ([
 			&i.WarnMinutes,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.NotifyMemberIds,
 		); err != nil {
 			return nil, err
 		}
@@ -548,7 +553,7 @@ func (q *Queries) LockSLAPolicies(ctx context.Context, workspaceID uuid.UUID) er
 }
 
 const lockSLAPolicy = `-- name: LockSLAPolicy :one
-SELECT id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at FROM sla_policies WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at, notify_member_ids FROM sla_policies WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockSLAPolicyParams struct {
@@ -575,6 +580,7 @@ func (q *Queries) LockSLAPolicy(ctx context.Context, arg LockSLAPolicyParams) (S
 		&i.WarnMinutes,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.NotifyMemberIds,
 	)
 	return i, err
 }
@@ -949,13 +955,29 @@ func (q *Queries) StripLabelFromSLAPolicies(ctx context.Context, arg StripLabelF
 	return err
 }
 
+const stripMemberFromSLAPolicies = `-- name: StripMemberFromSLAPolicies :exec
+UPDATE sla_policies SET notify_member_ids = array_remove(notify_member_ids, $1::uuid), updated_at = $2
+WHERE workspace_id = $3 AND $1::uuid = ANY (notify_member_ids)
+`
+
+type StripMemberFromSLAPoliciesParams struct {
+	MemberID    uuid.UUID
+	Now         time.Time
+	WorkspaceID uuid.UUID
+}
+
+func (q *Queries) StripMemberFromSLAPolicies(ctx context.Context, arg StripMemberFromSLAPoliciesParams) error {
+	_, err := q.db.Exec(ctx, stripMemberFromSLAPolicies, arg.MemberID, arg.Now, arg.WorkspaceID)
+	return err
+}
+
 const updateSLAPolicy = `-- name: UpdateSLAPolicy :one
 UPDATE sla_policies SET name = $1, enabled = $2, inbox_ids = $3::uuid[], channel_kinds = $4::text[],
     label_ids = $5::uuid[], priorities = $6::text[], first_reply_minutes = $7,
     next_reply_minutes = $8, resolution_minutes = $9,
-    warn_minutes = $10, updated_at = $11
-WHERE workspace_id = $12 AND id = $13
-RETURNING id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at
+    warn_minutes = $10, notify_member_ids = $11::uuid[], updated_at = $12
+WHERE workspace_id = $13 AND id = $14
+RETURNING id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities, first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at, notify_member_ids
 `
 
 type UpdateSLAPolicyParams struct {
@@ -969,6 +991,7 @@ type UpdateSLAPolicyParams struct {
 	NextReplyMinutes  *int32
 	ResolutionMinutes *int32
 	WarnMinutes       int32
+	NotifyMemberIds   []uuid.UUID
 	Now               time.Time
 	WorkspaceID       uuid.UUID
 	ID                uuid.UUID
@@ -986,6 +1009,7 @@ func (q *Queries) UpdateSLAPolicy(ctx context.Context, arg UpdateSLAPolicyParams
 		arg.NextReplyMinutes,
 		arg.ResolutionMinutes,
 		arg.WarnMinutes,
+		arg.NotifyMemberIds,
 		arg.Now,
 		arg.WorkspaceID,
 		arg.ID,
@@ -1007,6 +1031,7 @@ func (q *Queries) UpdateSLAPolicy(ctx context.Context, arg UpdateSLAPolicyParams
 		&i.WarnMinutes,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.NotifyMemberIds,
 	)
 	return i, err
 }

@@ -15,18 +15,18 @@ SELECT count(*) FROM sla_policies WHERE workspace_id = @workspace_id;
 
 -- name: CreateSLAPolicy :one
 INSERT INTO sla_policies (id, workspace_id, name, position, enabled, inbox_ids, channel_kinds, label_ids, priorities,
-    first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, created_at, updated_at)
+    first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes, notify_member_ids, created_at, updated_at)
 VALUES (@id, @workspace_id, @name,
     (SELECT coalesce(max(position) + 1, 0) FROM sla_policies WHERE workspace_id = @workspace_id),
     @enabled, @inbox_ids::uuid[], @channel_kinds::text[], @label_ids::uuid[], @priorities::text[],
-    sqlc.narg(first_reply_minutes), sqlc.narg(next_reply_minutes), sqlc.narg(resolution_minutes), @warn_minutes, @now, @now)
+    sqlc.narg(first_reply_minutes), sqlc.narg(next_reply_minutes), sqlc.narg(resolution_minutes), @warn_minutes, @notify_member_ids::uuid[], @now, @now)
 RETURNING *;
 
 -- name: UpdateSLAPolicy :one
 UPDATE sla_policies SET name = @name, enabled = @enabled, inbox_ids = @inbox_ids::uuid[], channel_kinds = @channel_kinds::text[],
     label_ids = @label_ids::uuid[], priorities = @priorities::text[], first_reply_minutes = sqlc.narg(first_reply_minutes),
     next_reply_minutes = sqlc.narg(next_reply_minutes), resolution_minutes = sqlc.narg(resolution_minutes),
-    warn_minutes = @warn_minutes, updated_at = @now
+    warn_minutes = @warn_minutes, notify_member_ids = @notify_member_ids::uuid[], updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 
@@ -55,6 +55,10 @@ WHERE workspace_id = @workspace_id AND @inbox_id::uuid = ANY (inbox_ids);
 UPDATE sla_policies SET label_ids = array_remove(label_ids, @label_id::uuid),
     enabled = enabled AND cardinality(array_remove(label_ids, @label_id::uuid)) > 0, updated_at = @now
 WHERE workspace_id = @workspace_id AND @label_id::uuid = ANY (label_ids);
+
+-- name: StripMemberFromSLAPolicies :exec
+UPDATE sla_policies SET notify_member_ids = array_remove(notify_member_ids, @member_id::uuid), updated_at = @now
+WHERE workspace_id = @workspace_id AND @member_id::uuid = ANY (notify_member_ids);
 
 -- name: LockConversationSLA :one
 SELECT * FROM conversation_sla WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id FOR UPDATE;
