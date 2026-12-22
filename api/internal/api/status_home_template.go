@@ -141,7 +141,7 @@ var homeTemplate = template.Must(template.New("home").Parse(`<!doctype html>
 <div class="ctas"><a class="hbtn" href="{{.CreateURL}}">{{.W.CtaCreate}}</a>{{with .Card}}<a class="hbtn out" href="{{.URL}}">{{$.W.CtaLive}} <span class="fl">→</span></a>{{end}}</div>
 <span class="sm soft">{{.W.Note}}</span></div>
 {{with .Card}}<div class="h-aside"><div class="hcard">
-<div class="hc-top mono"><a href="{{.URL}}">{{.Host}}</a><span class="hc-live"><i class="q q-operational"></i>{{$.W.CardLive}}</span></div>
+<div class="hc-top mono"><a dir="ltr" href="{{.URL}}">{{.Host}}</a><span class="hc-live"><i class="q q-operational"></i>{{$.W.CardLive}}</span></div>
 <div class="hc-state"><span class="kick k-{{.Class}}"><span><i class="q q-{{.Class}}"></i>{{.Kicker}}</span></span><strong>{{.Title}}</strong></div>
 {{range .Rows}}<div class="hc-row{{if not .Bars}} nobars{{end}}"><b>{{.Name}}</b>{{if .Bars}}{{.Bars}}<span class="mono">{{.Uptime}}</span>{{else}}<span class="st k-{{.Class}}"><i class="q q-{{.Class}}"></i>{{.State}}</span>{{end}}</div>{{end}}
 {{if .HasBars}}<div class="hc-foot mono"><span>{{.Oldest}}</span><span>{{$.W.CardToday}}</span></div>{{end}}
