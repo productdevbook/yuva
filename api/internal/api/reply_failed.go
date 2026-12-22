@@ -160,7 +160,7 @@ func (s *Server) notifyReplyFailed(ctx context.Context, a ReplyFailedArgs) error
 		}
 		events := applyNotificationEvents(roleNotificationDefaults(r.Role), parseNotificationUpdate(r.NotificationEvents))
 		ch := notificationChannelsFor(applyNotificationEvents(events, perMember[r.ID]), oas.ReplyFailed)
-		if ch.Push && s.push != nil {
+		if ch.Push && s.pushOn() {
 			if pushes[r.ID], err = s.replyFailedPushes(ctx, r, m, c, in, contact, reason, sameID(author, &r.ID), now); err != nil {
 				return err
 			}
@@ -224,8 +224,8 @@ func (s *Server) notifyReplyFailed(ctx context.Context, a ReplyFailedArgs) error
 
 func (s *Server) replyFailedPushes(ctx context.Context, r store.ListNotificationCandidatesRow, m store.GetMessageRow, c store.Conversation, in store.Inbox, contact, reason string, own bool, now time.Time) ([]river.InsertManyParams, error) {
 	ws := m.WorkspaceID
-	subs, err := s.pushSubscriptionsFor(ctx, r.PersonID, ws, now)
-	if err != nil || len(subs) == 0 {
+	targets, err := s.pushTargetsFor(ctx, r.ID, r.PersonID, ws, now)
+	if err != nil || len(targets) == 0 {
 		return nil, err
 	}
 	msg, err := mail.Render("push_reply_failed", r.Locale, map[string]any{"Inbox": in.Name, "Contact": contact, "Own": own, "Reason": reason})
@@ -237,11 +237,7 @@ func (s *Server) replyFailedPushes(ctx context.Context, r store.ListNotification
 		Url: conversationPath(ws, c.ID) + "&message_id=" + m.ID.String(),
 		Tag: "reply-failed-" + m.ID.String(), ConversationId: &c.ID, WorkspaceId: &ws, InboxId: &in.ID,
 	}
-	jobs := make([]river.InsertManyParams, len(subs))
-	for i, id := range subs {
-		args := s.pushArgs(&ws, id, payload, in, c)
-		args.MessageID, args.Topic = &m.ID, strings.ReplaceAll(m.ID.String(), "-", "")
-		jobs[i] = river.InsertManyParams{Args: args, InsertOpts: pushOpts()}
-	}
-	return jobs, nil
+	args := s.pushArgs(&ws, payload, in, c)
+	args.MessageID, args.Topic = &m.ID, strings.ReplaceAll(m.ID.String(), "-", "")
+	return pushJobs(targets, args), nil
 }

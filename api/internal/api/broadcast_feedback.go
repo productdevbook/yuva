@@ -573,7 +573,7 @@ func replyNotifyArgs(ws, broadcast, member uuid.UUID, now time.Time) river.Inser
 // opened conversations in the period ending at a.Until.
 func (s *Server) NotifyBroadcastReplies(ctx context.Context, a BroadcastRepliesArgs) error {
 	ws := a.WorkspaceID
-	if live, err := s.workspaceLive(ctx, ws); err != nil || !live || s.push == nil {
+	if live, err := s.workspaceLive(ctx, ws); err != nil || !live || !s.pushOn() {
 		return err
 	}
 	b, err := s.st.GetBroadcast(ctx, store.GetBroadcastParams{WorkspaceID: ws, ID: a.BroadcastID})
@@ -611,8 +611,8 @@ func (s *Server) NotifyBroadcastReplies(ctx context.Context, a BroadcastRepliesA
 	if err != nil {
 		return err
 	}
-	subs, err := s.pushSubscriptionsFor(ctx, m.PersonID, ws, s.now())
-	if err != nil || len(subs) == 0 {
+	targets, err := s.pushTargetsFor(ctx, m.ID, m.PersonID, ws, s.now())
+	if err != nil || len(targets) == 0 {
 		return err
 	}
 	inbox := in.ID
@@ -621,14 +621,10 @@ func (s *Server) NotifyBroadcastReplies(ctx context.Context, a BroadcastRepliesA
 		Url: "/conversations?broadcast_id=" + b.ID.String() + "&workspace_id=" + ws.String(), Tag: "broadcast-" + b.ID.String(),
 		WorkspaceId: &ws, InboxId: &inbox,
 	}
-	var batch []river.InsertManyParams
-	for _, id := range subs {
-		batch = append(batch, river.InsertManyParams{Args: PushArgs{
-			WorkspaceID: &ws, SubscriptionID: id, Payload: mustJSON(payload), TTL: int(asyncNotificationTTL / time.Second), Urgency: "normal",
-			Topic: strings.ReplaceAll(b.ID.String(), "-", ""),
-		}, InsertOpts: pushOpts()})
-	}
-	_, err = s.jobs.InsertMany(ctx, batch)
+	_, err = s.jobs.InsertMany(ctx, pushJobs(targets, PushArgs{
+		WorkspaceID: &ws, Payload: mustJSON(payload), TTL: int(asyncNotificationTTL / time.Second), Urgency: "normal",
+		Topic: strings.ReplaceAll(b.ID.String(), "-", ""),
+	}))
 	return err
 }
 

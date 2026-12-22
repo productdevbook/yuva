@@ -91,7 +91,7 @@ yoktur.
 |---|---|---|
 | `default` | 10 | Atama, otomasyon, SLA denetimleri, bildirimler, erteleme uyandırmaları, webhook dağıtımı, saklama ve yalnızca veritabanını okuyup yazan diğer işler. |
 | `webhooks` | 10 | Webhook teslimatları. |
-| `outbound` | 10 | Web Push, uygulama push'u (APNs ve FCM), Slack gönderileri ve sorun izleyici eşitlemesi. |
+| `outbound` | 10 | Web Push, üye uygulaması push'u (aktarıcı üzerinden), uygulama push'u (APNs ve FCM), Slack gönderileri ve sorun izleyici eşitlemesi. |
 | `email` | 10 | Bir çalışma alanının SMTP hesabıyla giden e-posta: yanıtlar, liste e-postaları ve teslim edilebilirlik denetimleri. |
 | `imports` | 2 | Yardım merkezi içe aktarmaları. |
 
@@ -388,6 +388,7 @@ Bir id ya da gizli anahtar yazdıran komutlar stdout'a yalnızca onu yazar.
 | `ingest-email --to <address> [--from <address>]` | stdin'den gelen ham bir mesajı teslim eder ([E-posta](email.md#herhangi-bir-mta-yuva-ingest-email)). |
 | `master-key rotate\|check [--batch <n>]` | Saklanan gizli bilgileri yeni ana anahtarla yeniden mühürler ya da henüz onda olmayanları bildirir ([Ana anahtarı döndürme](#ana-anahtarı-döndürme)). |
 | `vapid-keys` | Yeni bir Web Push anahtar çifti yazdırır. Veritabanı gerektirmez. |
+| `push-relay` | Üye uygulamaları için bir push aktarıcısı çalıştırır ([Aktarıcı çalıştırma](member-apps.md#aktarıcı-çalıştırma)). Veritabanı gerektirmez. |
 
 Geri kalan her şey (sohbet ve uygulama kanalları, üyeler, webhook'lar, kimlik anahtarları) panelden
 ya da `/v1` üzerinden yönetilir.

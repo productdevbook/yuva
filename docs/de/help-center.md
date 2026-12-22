@@ -288,9 +288,13 @@ wird nur gelesen.
 - **Was unterwegs geschieht.** Artikel-HTML wird Markdown. Bilder werden geladen, als Bilder des
   Centers gespeichert und umgeschrieben; ein nicht ladbares bleibt ein Link. Links zwischen
   importierten Artikeln zeigen auf die neuen Seiten.
+- **Eingeschränkte Artikel.** Ein Zendesk-Artikel, den nur ein Benutzersegment lesen darf, und ein
+  Artikel einer privaten Help-Scout-Docs-Sammlung werden als [interne Artikel](#interne-artikel)
+  angelegt, sodass das Veröffentlichen aller Entwürfe sie nicht ins Web stellt. Der Import zählt sie.
 - **Erneut ausführen.** Ein früher importierter Artikel aktualisiert seinen Entwurf und wird nie
   verdoppelt. Ein Entwurf, den Sie seitdem in Yuva bearbeitet haben, bleibt erhalten, außer Sie
-  wählen Überschreiben.
+  wählen Überschreiben. Wer einen Artikel lesen kann, bleibt so, wie Sie es eingestellt haben, auch wenn
+  sich die Quelle später ändert.
 - **Weiterleitungen.** Der Import listet jede alte URL mit der neuen (als CSV herunterladbar). Die
   Weiterleitung unter der alten Adresse einzurichten ist Ihre Sache; die neue URL antwortet `404`,
   bis Sie den Artikel veröffentlichen. Interne Artikel fehlen in der Liste.

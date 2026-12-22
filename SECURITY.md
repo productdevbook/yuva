@@ -4,14 +4,8 @@ Yuva is in beta. It has not had an independent security audit.
 
 ## Supported versions
 
-Until 1.0, only the latest 0.1.x release gets security fixes. Upgrade to it before reporting, and
-expect fixes to ship as a new 0.1.x release rather than as patches to older ones.
-
-| Version | Supported |
-|---|---|
-| latest 0.1.x | yes |
-| older 0.1.x, and 0.0.x | no |
-| unreleased `main` | best effort |
+Only the latest release gets security fixes. Upgrade to it before reporting, and expect fixes to ship
+in a new release rather than as patches to older ones. Reports against unreleased `main` are welcome.
 
 ## Reporting a vulnerability
 

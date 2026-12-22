@@ -273,8 +273,12 @@ is only read.
 - **What changes on the way.** Article HTML becomes Markdown. Images are downloaded, stored as the
   center's images and rewritten; one that cannot be fetched stays a link. Links between imported
   articles point to their new pages.
+- **Restricted articles.** A Zendesk article only a user segment may read, and an article of a private
+  Help Scout Docs collection, are created as [internal articles](#internal-articles), so publishing the
+  drafts in bulk does not put them on the web. The import counts them.
 - **Run it again.** An article imported before updates its draft and is never duplicated. A draft you
-  edited in Yuva since is kept unless you ask to overwrite it.
+  edited in Yuva since is kept unless you ask to overwrite it. Who can read an article stays as you set
+  it, also when the source changes later.
 - **Redirects.** The import lists each old URL with its new URL (download it as CSV). Setting up
   the redirects at the old address is up to you, and a new URL answers `404` until you publish the
   article. Internal articles are left out of the list.

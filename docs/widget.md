@@ -329,7 +329,7 @@ The widget speaks 47 languages: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | `unread`, `yuva-unread` event | Replies not yet seen; the event has `detail.count`. |
 | `setIdentityToken(fn)`, `signOut()` | Signed-in users, as above. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Rates a closed conversation; `409 already_rated` or `rating_unavailable` when it cannot. |
-| `openApp(kind, params?)` | Opens the panel on an app: `"help"` (`{ article }` or `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` opens that idea) or `"whats-new"` (`{ entry }` opens that entry). |
+| `openApp(kind, params?)` | Opens the panel on an app: `"help"` (`{ article }` or `{ query }`), `"feedback"`, `"status"`, `"subscribe"`, `"roadmap"` (`{ idea }` opens that idea) or `"whats-new"` (`{ entry }` opens that entry). |
 
 Events never carry message text. All of them bubble, so you can listen on `document`, except `yuva-unread`: listen
 for that one on the element.
@@ -347,7 +347,7 @@ for that one on the element.
 | Announce updates (`announce_updates`) | Off by default. The launcher shows the number of unread [What's new](whats-new.md#4-in-the-widget) entries while no messages are unread. |
 | Show a preview of new replies (`reply_preview`) | On by default. Shows a [preview](#replies-while-the-chat-is-closed) of a new reply above the closed launcher. |
 | Play a sound for new replies (`reply_sound`) | Off by default. Plays a short [sound](#replies-while-the-chat-is-closed) for a new reply, which the visitor can mute. |
-| Transcripts by e-mail (`transcript`) | On by default. Visitors may have a copy of a conversation [mailed to them](#transcripts), only to an address they confirmed. Needs an e-mail channel in the inbox. Set over the API or [MCP](mcp.md). |
+| Transcripts by e-mail (`transcript`) | On by default. Visitors may have a copy of a conversation [mailed to them](#transcripts), only to an address they confirmed. Needs an e-mail channel in the inbox. In the panel: **Visitors can e-mail themselves the conversation**, or over the API or [MCP](mcp.md). |
 | Ask for name, Ask for e-mail, When to ask (`pre_chat`) | The pre-chat form, off by default. `name` and `email` are each `off`, `optional` or `required`; `timing` is `before_first_message` or `after_first_message`. Asks anonymous visitors only. Replies reach a typed address only when the inbox has an e-mail channel. The server never refuses a message without these details. See [what visitors see](#what-visitors-see). |
 
 In the panel, owners and admins change these settings on the channel's page, under Channels in the product's

@@ -776,7 +776,7 @@ panel (embedded SPA) ─────────► /v1 + WS ──────�
   "Moving to Yuva"). Calls to the outside that can hang or retry for long run on their own queues,
   so a customer's broken endpoint never holds up assignment, automation, SLA checks or
   notifications on the default queue: `webhooks` (10 workers, webhook deliveries only), `outbound`
-  (10: member Web Push, app push, Slack posts and events, issue-tracker sync), `email` (10: sending
+  (10: member Web Push, member app push, app push, Slack posts and events, issue-tracker sync), `email` (10: sending
   through a channel's SMTP: replies, list mail, deliverability and migration probes) and `imports`
   (2: help-center imports). `ai_index` (2) cuts articles and documents into passages for the AI agent, so a
   large import never delays replies. Each job kind sets its queue in its own insert options.
@@ -1266,7 +1266,7 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   part of them and the server grants no more than was allowed. The page approves a listed client with the scopes it asks for that the role allows. A `<YUVA_PUBLIC_URL>`
   token of either acts as the member like a session (`principal.memberApp`): it also calls
   `memberAppOperations` (the person, read state, pin, star, typing, unscheduling, mentions, the feed, notification settings,
-  signatures, the list of own addresses, the person's member apps), those that show conversations with `conversations:read`, signature changes with `messages:write`, and its
+  signatures, the list of own addresses, the person's member apps, their push devices), those that show conversations with `conversations:read`, signature changes with `messages:write`, and its
   `Idempotency-Key`s are claimed as the member. Credentials, members, invites, SSO, sessions, consent and
   deleting the account or workspace stay with sessions. It carries the grant's single sign-on settings, so a
   grant approved from such a session is held to its workspace as the session is. Approving a member app with
@@ -3028,6 +3028,38 @@ errors are retried (5 attempts), other answers are recorded on the subscription.
 pass the webhook address checks: `https` only, never a private or link-local address, resolved
 and checked on every attempt.
 
+Member apps get the same notifications (#366, migration 00228). `member_devices` holds one device for each
+app grant: its APNs or FCM token and a 32-byte key the app made, sealed under the master key. Only a member
+app's token registers one (`POST /v1/me/devices`); a token registered again in the workspace moves to the
+caller, because the phone changed hands. `pushTargetsFor` answers the browsers and devices a notification goes
+to, so every source (messages, SLA, scheduled and failed sends, forwarded mail, broadcast replies, status
+monitors) follows the same settings, viewing, away, pause and quiet hours for both, and either works without the
+other: a server without VAPID keys still pushes to apps. One `push_device_send` job sends each, with the same
+TTL, urgency and collapse id. On every attempt, after it has the relay's key and again after a `401`, it asks what the app's own request
+would be asked: a grant that is not revoked, with an unexpired refresh token, for the whole API and with
+`conversations:read` (a monitor's push to a listed client also needs `status:read`), single sign-on and
+`YUVA_MEMBER_APPS`. Last before the text is sent, to browsers and devices alike (`pushStillShown`), it reads the
+message and the conversation again, without a lock, and drops the push when the message is redacted, deleted or in
+another conversation, the conversation is trashed, deleted or merged away, or the member cannot read the inbox it
+is in now. Redaction deletes the jobs that quote the message. Whatever revokes a
+grant deletes its device in the same transaction; a registration locks the member's grants first, so neither
+misses the other. Settings, Notifications in the panel lists the member's devices beside their browsers, to test
+or remove; a removed one is back when its app next registers.
+
+The push goes to a relay, because APNs and FCM accept only the publisher of the store app: `YUVA_PUSH_RELAY`
+(`https://push.useyuva.com`, or `off`), checked like a webhook address and always `https`. The relay sees the
+device token, app id, device id and timing, never the text: the `PushNotification` and `badge` (the unread feed
+count when it is sent) are encrypted with the device's key as base64 of nonce, AES-256-GCM ciphertext and tag,
+with the text of the device id as additional data, from at most 2,500 bytes (the body is cut first, then the
+title), since APNs takes 4 KB. The first send asks the relay for this server's key (`POST /v1/servers`), kept
+sealed in `push_relay_keys`, one for each relay URL. That column is not re-sealed on a master key rotation: a
+key that no longer opens, or that the relay answers `401`, is dropped and asked for once more. `410` deletes the
+device, `429`, 5xx and network errors are retried (5 attempts), other answers are recorded on the device. A
+`Retry-After` postpones the job without costing an attempt, and a push whose TTL ends before then is given up.
+What a relay writes in an answer is never stored or logged, only our own words for its status and known code. The
+server waits 30 seconds for an answer, longer than the relay waits for APNs and FCM.
+Registration never waits for the relay.
+
 While the panel is open, each browser can also alert in the tab itself (Settings ›
 Notifications, off by default, kept on the device): while the tab is hidden, a contact's new
 message in a conversation assigned to the member or to nobody (only the assigned ones while away)
@@ -3064,6 +3096,24 @@ UTC), through the server mailer in the member's language. It holds counts, media
 the targets against the actuals for the inboxes the member still sees at send time; never a subject, a
 name, an address or text of any conversation. Member sessions only; nobody reads another member's
 subscription; no audit row and no MCP tool.
+
+### Push relay (M54)
+
+APNs and FCM take a push only from the holder of an app's credentials, so a server reaches the store apps
+through a relay (#367). It is `yuva push-relay`, a command of the server binary
+(`api/internal/pushrelay`, `api/internal/apppush`), without a database: a server's key is
+`yuva_rk_<server id>.<HMAC-SHA256 of the id under YUVA_RELAY_SECRET>`, given to anyone who asks
+(`POST /v1/servers`, 10 a day per address, IPv6 per /64, ports ignored, unreadable forwarded addresses as one), and blocking is a list of ids in
+`YUVA_RELAY_BLOCKED`. `POST /v1/push` takes ciphertext in base64 and no text to show: iOS gets the
+app's own `push_fallback` string with `mutable-content`, Android a data message, both with `y` (the
+payload) and `d` (the device id). The collapse id they get is a hash of the server id and the one given, so
+servers do not replace each other's notifications. Limits (600 a minute and 100,000 a day per server, 60 a minute per server
+and device token, 240 a minute per device token from all servers, so one server cannot silence the others on a phone) are counted in the process, at most 100,000 windows of each kind; a flood beyond that drops
+windows instead of refusing everyone. An iOS push is refused unless `app_id` is the relay's bundle id; for
+Android, Firebase says whether the token is of its project. APNs' `BadDeviceToken` and
+`DeviceTokenNotForTopic` count as `410 token_gone` only once a push has succeeded in that environment since the
+start, as before that the relay's own settings may be wrong. The log has the server id and APNs' or FCM's
+reason, never a token, payload or key. Contract and errors: `docs/member-apps.md`.
 
 ### Slack (M32)
 
@@ -6390,6 +6440,8 @@ they belong to no channel. (#136, migration 00095)
 - `workspace_id` on every row; every store query is scoped by it.
   Exceptions:
   - `workspaces` itself, whose `id` is the workspace.
+  - `push_relay_keys` (#366): this server's key at the push relay, one for each relay URL, which every
+    workspace's member app pushes use. It says nothing about a workspace.
   - River's `river_*` queue tables, which the library owns; job arguments carry the
     `workspace_id` instead.
   - Inbound e-mail arrives before any workspace is known: `/ingress/email` finds its channel by

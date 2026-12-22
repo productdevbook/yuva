@@ -81,6 +81,7 @@ export const SHORTCUTS = {
   draftWithAi: "1",
   whyAnswer: "2",
   wrongAnswer: "3",
+  saveQuestion: "4",
   split: "%",
   transcript: "&",
   tags: "$",

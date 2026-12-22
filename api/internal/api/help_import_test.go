@@ -274,6 +274,92 @@ func TestHelpScoutDocsImport(t *testing.T) {
 	}
 }
 
+func (r importRun) visibility(t *testing.T, title string) string {
+	t.Helper()
+	var v string
+	err := r.h.st.Pool.QueryRow(context.Background(), `SELECT a.visibility FROM help_articles a
+		JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id
+		WHERE a.workspace_id = $1 AND t.locale = 'en' AND t.title = $2`, r.tm.ws, title).Scan(&v)
+	if err != nil {
+		t.Fatalf("%s: %v", title, err)
+	}
+	return v
+}
+
+func (r importRun) chooseVisibility(t *testing.T, title, visibility string) {
+	t.Helper()
+	var id string
+	err := r.h.st.Pool.QueryRow(context.Background(), "SELECT article_id::text FROM help_article_translations WHERE workspace_id = $1 AND locale = 'en' AND title = $2", r.tm.ws, title).Scan(&id)
+	if err != nil {
+		t.Fatalf("%s: %v", title, err)
+	}
+	r.tm.owner.expect(http.StatusOK, "PATCH", r.path("/articles/"+id), map[string]any{"visibility": visibility})
+}
+
+func TestZendeskRestrictedArticlesImportInternal(t *testing.T) {
+	r := newImportRun(t)
+	mig := r.zendeskMigration(t)
+	raw, err := os.ReadFile("../migrate/helpdesk/helpdesktest/testdata/zendesk/help_articles_en-us_2.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	restricted := strings.Replace(string(raw), `"id": 5003,`, `"id": 5003, "user_segment_id": 77,`, 1)
+	restricted = strings.Replace(restricted, `"id": 5004,`, `"id": 5004, "user_segment_id": null,`, 1)
+	r.desk.Override("zendesk/help_articles_en-us_2.json", []byte(restricted))
+	body := map[string]any{"source": "zendesk", "migration_id": mig}
+	if c := importCounts(r.run(t, r.start(t, body))); c["internal"] != 1 {
+		t.Fatalf("counts: %v", c)
+	}
+	if got := r.visibility(t, "Invoices"); got != "internal" {
+		t.Errorf("a restricted article is %s", got)
+	}
+	if got := r.visibility(t, "Hi article"); got != "public" {
+		t.Errorf("an open article is %s", got)
+	}
+
+	r.chooseVisibility(t, "Invoices", "public")
+	r.chooseVisibility(t, "Hi article", "internal")
+	r.h.clock.Advance(61 * time.Minute)
+	changed := strings.Replace(restricted, "first of the month", "second of the month", 1)
+	r.desk.Override("zendesk/help_articles_en-us_2.json", []byte(strings.Replace(changed, "A very short title.", "A short title.", 1)))
+	if c := importCounts(r.run(t, r.start(t, body))); c["internal"] != 0 || c["translations_updated"] != 2 {
+		t.Fatalf("counts of a rerun: %v", c)
+	}
+	if r.visibility(t, "Invoices") != "public" || r.visibility(t, "Hi article") != "internal" {
+		t.Error("a rerun changed the visibility a member chose")
+	}
+}
+
+func TestHelpScoutPrivateCollectionImportsInternal(t *testing.T) {
+	r := newImportRun(t)
+	body := map[string]any{"source": "helpscout", "docs_api_key": helpdesktest.DocsKey}
+	if c := importCounts(r.run(t, r.start(t, body))); c["internal"] != 1 {
+		t.Fatalf("counts: %v", c)
+	}
+	if got := r.visibility(t, "Refunds"); got != "internal" {
+		t.Errorf("an article of a private collection is %s", got)
+	}
+	if got := r.visibility(t, "Invite a teammate"); got != "public" {
+		t.Errorf("an article of a public collection is %s", got)
+	}
+
+	r.chooseVisibility(t, "Refunds", "public")
+	r.chooseVisibility(t, "Invite a teammate", "internal")
+	raw, err := os.ReadFile("../migrate/helpdesk/helpdesktest/testdata/helpscout_docs/article_art-4.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	r.desk.Override("helpscout_docs/article_art-4.json", []byte(strings.Replace(string(raw), "five days", "six days", 1)))
+	r.h.clock.Advance(61 * time.Minute)
+	c := importCounts(r.run(t, r.start(t, body)))
+	if c["internal"] != 0 || c["translations_updated"] != 1 {
+		t.Fatalf("counts of a rerun: %v", c)
+	}
+	if r.visibility(t, "Refunds") != "public" || r.visibility(t, "Invite a teammate") != "internal" {
+		t.Error("a rerun changed the visibility a member chose")
+	}
+}
+
 func TestHelpImportScopes(t *testing.T) {
 	r := newImportRun(t)
 	reader := r.tm.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "r", "scopes": []string{"help:read"}})
