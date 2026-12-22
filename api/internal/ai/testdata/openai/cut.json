@@ -1,0 +1,40 @@
+{
+  "id": "resp_67ccd2bed1ec8190b14f964abc0542670bb6a6b452d3795b",
+  "object": "response",
+  "created_at": 1766361600,
+  "status": "incomplete",
+  "error": null,
+  "incomplete_details": {
+    "reason": "max_output_tokens"
+  },
+  "model": "gpt-6-luna",
+  "output": [
+    {
+      "type": "message",
+      "id": "msg_1",
+      "status": "incomplete",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "{\"action\":\"ans",
+          "annotations": []
+        }
+      ]
+    }
+  ],
+  "service_tier": "default",
+  "store": false,
+  "usage": {
+    "input_tokens": 4220,
+    "input_tokens_details": {
+      "cached_tokens": 3600,
+      "cache_write_tokens": 0
+    },
+    "output_tokens": 41,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4261
+  }
+}

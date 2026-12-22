@@ -255,6 +255,12 @@ Komutlar, [Operatör komutları](operations.md#operatör-komutları) bölümünd
 |---|---|---|
 | `YUVA_WEBHOOK_ALLOW_PRIVATE` | `false` | Webhook'ların, OAuth istemci metadata'sının ve tek oturum açma kimlik sağlayıcılarının loopback ve özel ağ adreslerine ulaşmasına izin verir. Yalnızca geliştirme için. |
 
+## Yapay zekâ temsilcisi
+
+| Değişken | Varsayılan | Anlamı |
+|---|---|---|
+| `YUVA_AI_STUB` | `false` | Claude ve OpenAI yerine yerleşik sabit yanıtları koyar; yapay zekâ temsilcisi anahtarsız ve ücretsiz denenebilir. Yalnızca geliştirme ve CI için; `YUVA_SIGNUP=open` ile birlikte açıksa sunucu başlamaz. |
+
 ## Slack
 
 | Değişken | Varsayılan | Anlamı |

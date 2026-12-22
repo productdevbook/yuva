@@ -153,3 +153,27 @@ func TestInvitationsAreKeptByDefault(t *testing.T) {
 		t.Fatal("text/calendar is not among the default attachment types")
 	}
 }
+
+func TestAIStubNeedsClosedSignup(t *testing.T) {
+	t.Setenv("YUVA_PUBLIC_URL", "http://localhost:8809")
+	t.Setenv("YUVA_MASTER_KEY", devSecrets["YUVA_MASTER_KEY"])
+	for _, tc := range []struct {
+		stub, signup string
+		want, fails  bool
+	}{
+		{"", "", false, false},
+		{"", "open", false, false},
+		{"false", "open", false, false},
+		{"true", "", true, false},
+		{"true", "invite", true, false},
+		{"true", "open", true, true},
+		{"maybe", "", false, true},
+	} {
+		t.Setenv("YUVA_AI_STUB", tc.stub)
+		t.Setenv("YUVA_SIGNUP", tc.signup)
+		c, err := Load("test")
+		if (err != nil) != tc.fails || c.AIStub != tc.want {
+			t.Errorf("stub %q, sign-up %q: %v, %v", tc.stub, tc.signup, c.AIStub, err)
+		}
+	}
+}

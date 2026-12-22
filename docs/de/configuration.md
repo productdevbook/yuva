@@ -256,6 +256,12 @@ Die Befehle laufen wie unter [Operator-Befehle](operations.md#operator-befehle):
 |---|---|---|
 | `YUVA_WEBHOOK_ALLOW_PRIVATE` | `false` | Erlaubt Webhooks, OAuth-Client-Metadaten und Single-Sign-on-Identitätsanbietern, Loopback- und private Adressen zu erreichen. Nur für die Entwicklung. |
 
+## KI-Agent
+
+| Variable | Standard | Bedeutung |
+|---|---|---|
+| `YUVA_AI_STUB` | `false` | Ersetzt Claude und OpenAI durch eingebaute feste Antworten, um den KI-Agenten ohne Schlüssel und Kosten auszuprobieren. Nur für Entwicklung und CI; zusammen mit `YUVA_SIGNUP=open` startet der Server nicht. |
+
 ## Slack
 
 | Variable | Standard | Bedeutung |

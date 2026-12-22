@@ -57,7 +57,7 @@ and prices were read on 2026-12-22; section 17 says what was measured and what w
 
 ## 2. Providers and keys
 
-### 2.1 Models **[New]**
+### 2.1 Models **[Exists]**
 
 Compiled list `api/internal/ai/models.go`: id, prices, limits, date read. A release changes it; nothing is
 fetched.
@@ -68,8 +68,12 @@ fetched.
 | OpenAI | `gpt-6-luna`, reasoning `none`. $0.10, $0.50, $0.01, $0.125 | `gpt-6.1-terra`, reasoning `none`. $1, $5, $0.05, $1.25 |
 
 Prices per million tokens. Haiku costs five times as much above 100,000 prompt tokens: no request of the
-pipeline may be estimated above 60,000. Finding, checking, summarizing and reading files always use Economy;
+pipeline may be estimated above 60,000. OpenAI charges double for input and cache and 1.5 times for output
+above 272,000 prompt tokens. Finding, checking, summarizing and reading files always use Economy;
 only the answer itself uses the inbox's choice.
+
+As built: `Model.Cost` prices a call in millionths of a dollar, rounded up, with the long-prompt prices of both
+providers and the regional factor in percent (100 or 110).
 
 ### 2.2 Connection **[New]**
 
@@ -100,19 +104,23 @@ only the answer itself uses the inbox's choice.
 compatible servers differ in structured output, caching and prices, so neither the quality nor the budget could
 be promised; and a free address is the only way a workspace could aim the server at an internal host.
 
-- **[New]** The hosts are constants: `api.anthropic.com`, `api.openai.com`, `us.api.openai.com`,
+- **[Exists]** The hosts are constants: `api.anthropic.com`, `api.openai.com`, `us.api.openai.com`,
   `eu.api.openai.com`. `https` only, no redirects, 1 MiB answer limit, dialed through `webhook.Dial` without
   private addresses **[Exists]**, with its own timeouts (the webhook client's 10 seconds are too short).
-- **[New]** Nothing of the server's environment reaches a request. Both SDKs read keys, organization, project,
+  As built: 10 s to connect, 30 s a call, 120 s with a PDF. The 1 MiB is counted after decompression.
+- **[Exists]** Nothing of the server's environment reaches a request. Both SDKs read keys, organization, project,
   profile files, base URL and custom headers from it by default. Claude: always
-  `option.WithoutEnvironmentDefaults()`. OpenAI (checked in v4.14.0) has no public option for this, so
+  `option.WithoutEnvironmentDefaults()`, and `option.WithoutOpenTelemetry()` with
+  `option.WithOpenTelemetryPropagation(false)`: the SDK reads `ANTHROPIC_OPEN_TELEMETRY_*` even without the
+  defaults, writes spans to the server's tracer, with the prompt in them if the environment asks for it, and
+  sends the trace id to the provider. OpenAI (checked in v4.15.0) has no public option for this, so
   `openai.NewClient` is not used: `responses.NewResponseService` and `openai.NewModelService` are built with
   explicit base URL, key and HTTP client. Our HTTP client has `Proxy: nil`; SDK debug logging is never on.
 - If reverted: owners only, the checks of a GitHub Enterprise `api_url` **[Exists]** (`https`, resolved once,
   private and link-local addresses refused, no redirects), prices typed by the team, and the test must pass a
   structured answer.
 
-### 2.4 Interface **[New]**
+### 2.4 Interface **[Exists]**
 
 `api/internal/ai`, no database access:
 
@@ -130,6 +138,21 @@ be promised; and a free address is the only way a workspace could aim the server
   no such passage hands over; "person", "hello" and "thanks" give those intents; the words `stub:down`,
   `stub:busy`, `stub:slow`, `stub:unsure` and `stub:cut` in a message cause those results. It reports usage, so cost
   and budget can be seen working.
+
+As built:
+
+- `Request` also has `CacheKey` (OpenAI's cache key, 9.1); `Result` also has `PriceFactor`. `Check` returns the
+  usage of its small answer, so it can be metered. A `refused`, `cut` or `schema` answer is billed: its usage comes
+  back beside the error.
+- An error carries the kind, HTTP status and wait, never the provider's text. `NeedsWorkspace` marks a `key` error
+  that asks for the Claude workspace id; `Uncertain` marks a call that may be billed although no answer came.
+- Claude reports a spend limit set by the customer and a missing workspace id as a plain 400 that only its text
+  tells apart. That text is matched; if its wording changes, the kind becomes `refused`.
+- An answer is checked against the schema here as well. OpenAI calls ask for the `default` service tier, because
+  a project's own default may be priced differently.
+- The stub reads passages and messages from the lines `PassageLine` and `TurnLine` write, so prompts are built
+  with these two. Only words of four letters or more count as shared. `stub:slow` waits 8 seconds.
+- `YUVA_AI_STUB` is read and checked at start; nothing calls a provider until the connection (2.2) exists.
 
 ### 2.5 When the provider fails **[New]**
 

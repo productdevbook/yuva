@@ -1,0 +1,23 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "gpt-6-luna",
+      "object": "model",
+      "created": 1766361600,
+      "owned_by": "system"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "object": "model",
+      "created": 1766361600,
+      "owned_by": "system"
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "object": "model",
+      "created": 1766361600,
+      "owned_by": "system"
+    }
+  ]
+}
