@@ -48,12 +48,13 @@ func (r aiReach) audience() string {
 }
 
 // aiSearch looks for concepts, each given as forms of which one is enough: a word as written, its base form,
-// an inflection, a synonym. locale is their language. Without concepts every passage is read.
+// an inflection, a synonym. locale is their language. Without concepts every passage is read, or those of ids.
 type aiSearch struct {
 	concepts [][]string
 	locale   string
 	limit    int32
 	bodies   bool
+	ids      []uuid.UUID
 }
 
 // aiPassages is the only way to passages. An article is read in one language: that of the search, else the
@@ -62,7 +63,7 @@ func aiPassages(ctx context.Context, q *store.Queries, reach aiReach, find aiSea
 	arg := store.ReadAiPassagesParams{
 		WorkspaceID: reach.workspaceID, InboxID: reach.inboxID, CustomersOnly: !reach.teamToo, WithBodies: find.bodies,
 		Config: helpSearchConfig(find.locale), FallbackConfig: helpSearchConfig(find.locale),
-		Locales: []string{}, Concepts: []int32{}, Forms: []string{}, Prefixes: []string{},
+		Locales: []string{}, Concepts: []int32{}, Forms: []string{}, Prefixes: []string{}, Ids: append([]uuid.UUID{}, find.ids...),
 	}
 	if find.limit > 0 {
 		arg.Lim = &find.limit
@@ -168,29 +169,39 @@ func (s *Server) SearchAiKnowledge(ctx context.Context, req oas.SearchAiKnowledg
 			find.locale = c.DefaultLocale
 		}
 	}
+	rows, err := s.searchAIPassages(ctx, aiReach{workspaceID: p.workspaceID, inboxID: in.ID, teamToo: true}, find)
+	if err != nil {
+		return nil, err
+	}
+	return oas.SearchAiKnowledge200JSONResponse{Items: aiPassagesOut(rows)}, nil
+}
+
+// searchAIPassages is aiPassages for words somebody typed, which gives up after two seconds.
+func (s *Server) searchAIPassages(ctx context.Context, reach aiReach, find aiSearch) ([]store.ReadAiPassagesRow, error) {
 	var rows []store.ReadAiPassagesRow
-	err = s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
+	err := s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
 		if _, err := tx.Exec(ctx, "SET LOCAL statement_timeout = '2s'"); err != nil {
 			return err
 		}
 		var err error
-		rows, err = aiPassages(ctx, q, aiReach{workspaceID: p.workspaceID, inboxID: in.ID, teamToo: true}, find)
+		rows, err = aiPassages(ctx, q, reach, find)
 		return err
 	})
 	if store.IsQueryCanceled(err) {
 		return nil, errHelpSearchTimeout
 	}
-	if err != nil {
-		return nil, err
-	}
-	out := oas.AiPassages{Items: make([]oas.AiPassage, len(rows))}
+	return rows, err
+}
+
+func aiPassagesOut(rows []store.ReadAiPassagesRow) []oas.AiPassage {
+	out := make([]oas.AiPassage, len(rows))
 	for i, r := range rows {
-		out.Items[i] = oas.AiPassage{
+		out[i] = oas.AiPassage{
 			ArticleId: r.ArticleID, DocumentId: r.DocumentID, Title: r.Title, Headings: aiHeadings(r.Heading), Text: r.Body,
 			Locale: r.Locale, Audience: oas.AiAudience(r.Audience),
 		}
 	}
-	return oas.SearchAiKnowledge200JSONResponse(out), nil
+	return out
 }
 
 var errAINotSetUp = errors.New("ai: the inbox has no agent")
@@ -223,13 +234,7 @@ func (s *Server) aiContext(ctx context.Context, conn store.AiConnection, reach a
 		if err != nil {
 			return err
 		}
-		body := "Inbox: " + in.Name + "\n"
-		if in.Description != "" {
-			body += "About it: " + in.Description + "\n"
-		}
-		if a.Instructions != "" {
-			body += "Instructions of the team:\n" + a.Instructions + "\n"
-		}
+		body := aiAbout(in, a)
 		knowledge, refs, err := "", []uuid.UUID{}, error(nil)
 		if kind == aiContextWhole {
 			knowledge, refs, err = aiWhole(ctx, q, reach)
@@ -279,13 +284,17 @@ func aiWhole(ctx context.Context, q *store.Queries, reach aiReach) (string, []uu
 	refs := make([]uuid.UUID, len(rows))
 	for i, r := range rows {
 		refs[i] = r.ID
-		title := r.Title
-		if h := aiHeadings(r.Heading); len(h) == 1 {
-			title += aiHeadingSep + h[0]
-		}
-		b.WriteString(ai.PassageLine(strconv.Itoa(i+1), title, r.Body))
+		b.WriteString(aiPassageLine(i+1, r))
 	}
 	return b.String(), refs, nil
+}
+
+func aiPassageLine(number int, r store.ReadAiPassagesRow) string {
+	title := r.Title
+	if h := aiHeadings(r.Heading); len(h) == 1 {
+		title += aiHeadingSep + h[0]
+	}
+	return ai.PassageLine(strconv.Itoa(number), title, r.Body)
 }
 
 type aiListed struct {
@@ -303,35 +312,36 @@ func aiSources(ctx context.Context, q *store.Queries, reach aiReach) ([]aiListed
 		return nil, err
 	}
 	var out []aiListed
-	var second []string
-	finish := func() {
-		if len(out) > 0 && len(out[len(out)-1].headings) == 1 && len(second) > 0 {
-			out[len(out)-1].headings = second
+	for len(rows) > 0 {
+		id := aiSourceID(rows[0])
+		n := slices.IndexFunc(rows, func(r store.ReadAiPassagesRow) bool { return aiSourceID(r) != id })
+		if n < 0 {
+			n = len(rows)
 		}
-		second = nil
+		out = append(out, aiListed{id: id, document: rows[0].DocumentID != nil, title: rows[0].Title, headings: aiSectionNames(rows[:n])})
+		rows = rows[n:]
 	}
+	return out, nil
+}
+
+// aiSectionNames names the sections of one source in their order.
+func aiSectionNames(rows []store.ReadAiPassagesRow) []string {
+	var first, second []string
 	for _, r := range rows {
-		id := r.DocumentID
-		if r.ArticleID != nil {
-			id = r.ArticleID
-		}
-		if len(out) == 0 || out[len(out)-1].id != *id {
-			finish()
-			out = append(out, aiListed{id: *id, document: r.DocumentID != nil, title: r.Title})
-		}
-		cur := &out[len(out)-1]
 		for _, h := range aiHeadings(r.Heading) {
 			path := strings.Split(h, aiHeadingSep)
-			if !slices.Contains(cur.headings, path[0]) {
-				cur.headings = append(cur.headings, path[0])
+			if !slices.Contains(first, path[0]) {
+				first = append(first, path[0])
 			}
 			if len(path) > 1 && !slices.Contains(second, path[1]) {
 				second = append(second, path[1])
 			}
 		}
 	}
-	finish()
-	return out, nil
+	if len(first) == 1 && len(second) > 0 {
+		return second
+	}
+	return first
 }
 
 // aiTitles writes the titles in reach under their numbers, at most aiTitlesMax, with their section names

@@ -6111,6 +6111,16 @@ they belong to no channel. (#136, migration 00095)
   key with `inboxes:manage` and `help:publish`, never by an OAuth token. All of it goes with the inbox.
   Whoever writes passages or built texts holds the inbox's `ai_inboxes` row, locked after the help center and
   the article and before a document.
+- A prompt of the AI agent holds the inbox's name, description and instructions, the passages, the last 12
+  public messages up to the customer's last one with e-mail addresses, card numbers and IBANs masked, the
+  channel kind, the platform, the title of the help article the customer came from, whether the team is open and
+  how many files the customer sent. It never holds a name, address, attribute, note, page address, file or
+  other conversation that Yuva stores beside them (`ai_leak_test.go`); what customers write about themselves in
+  their messages is sent as they wrote it. `aiConversation` stands before every model call that uses a
+  conversation: the caller sees it, it is in the support inbox whose knowledge is used, not trashed or spam,
+  and the customer agreed where the inbox asks for that. Links in an answer that are not in the passages given
+  or a source article's own address, images and HTML are removed. `POST /v1/inboxes/{inboxId}/ai/try` stores
+  no question and no answer, not even for an `Idempotency-Key`; only its cost is counted.
 
 ## Hosting for others later
 

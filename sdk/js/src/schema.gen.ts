@@ -14332,6 +14332,37 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/inboxes/{inboxId}/ai/try": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Try an inbox's AI agent
+         * @description Answers a question as the agent would answer a customer, from the texts customers may be told,
+         *     or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+         *     conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+         *     `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+         *     minute when the provider is slow.
+         *
+         *     The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+         *     the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+         *     `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+         *     refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+         *     purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+         *     (`429 rate_limited`). Owners and admins with a member session.
+         */
+        post: operations["tryAi"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ai/documents/{documentId}": {
         parameters: {
             query?: never;
@@ -34133,6 +34164,115 @@ export interface components {
         AiPassages: {
             items: components["schemas"]["AiPassage"][];
         };
+        /** @description Either `question` or `conversation_id`. */
+        AiTryRequest: {
+            question?: string;
+            /** Format: uuid */
+            conversation_id?: string;
+            /** @description The inbox's choice when absent. */
+            model?: components["schemas"]["AiModelChoice"];
+        };
+        AiTry: {
+            outcome: components["schemas"]["AiOutcome"];
+            /** @description Only for `hand_over`. */
+            reason?: components["schemas"]["AiHandoverReason"];
+            /** @description What the customer would read, as plain text. Absent for `hand_over`. */
+            text?: string;
+            /**
+             * @description An answer the check refused, so the customer would not get it. Only for `hand_over` with the
+             *     reason `unsure`.
+             */
+            refused_text?: string;
+            /** @description The language of the customer. */
+            language: components["schemas"]["LanguageTag"];
+            /**
+             * @description The question as the agent understood it, complete without the messages before it. E-mail
+             *     addresses, card numbers and IBANs are replaced.
+             */
+            question: string;
+            /** @description The passages the answer names, a refused one included. */
+            sources: components["schemas"]["AiPassage"][];
+            knowledge: components["schemas"]["AiKnowledgeUse"];
+            /**
+             * Format: int32
+             * @description The version of the agent's built-in rules.
+             */
+            prompt_version: number;
+            /** @description Each call to the model in order, repeated ones included. */
+            steps: components["schemas"]["AiStep"][];
+            /**
+             * Format: double
+             * @description The cost of all steps by Yuva's own count.
+             */
+            cost_usd: number;
+        };
+        /**
+         * @description - `answer`: an answer with its sources.
+         *     - `ask`: a question back to the customer.
+         *     - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+         *     - `hand_over`: the team has to answer.
+         * @enum {string}
+         */
+        AiOutcome: "answer" | "ask" | "greeting" | "thanks" | "hand_over";
+        /**
+         * @description - `asked`: the customer asked for a person.
+         *     - `not_in_sources`: nothing the agent knows answers it.
+         *     - `needs_person`: it needs an account, a decision or an action.
+         *     - `instructions`: the team's instructions say so.
+         *     - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+         *       not usable.
+         *     - `provider`: the provider did not answer or refused the key.
+         *     - `budget`: the budget ran out on the way.
+         *
+         *     More reasons are added over time.
+         * @enum {string}
+         */
+        AiHandoverReason: "asked" | "not_in_sources" | "needs_person" | "instructions" | "unsure" | "provider" | "budget";
+        /**
+         * @description - `whole`: everything the agent knows fits in one request, so nothing is searched.
+         *     - `search`: the agent searched for passages.
+         * @enum {string}
+         */
+        AiKnowledgeUse: "whole" | "search";
+        AiStep: {
+            /**
+             * @description `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+             *     with its sources.
+             * @enum {string}
+             */
+            step: "understand" | "answer" | "check";
+            /** @description The provider's name of the model. */
+            model: string;
+            /**
+             * Format: int64
+             * @description Without the tokens read from or written to the provider's cache.
+             */
+            input_tokens: number;
+            /** Format: int64 */
+            cache_read_tokens: number;
+            /** Format: int64 */
+            cache_write_tokens: number;
+            /** Format: int64 */
+            output_tokens: number;
+            /** Format: double */
+            cost_usd: number;
+            /**
+             * Format: int64
+             * @description How long the call took.
+             */
+            ms: number;
+            /** @description Only for a call that gave no usable answer. */
+            error?: components["schemas"]["AiStepError"];
+        };
+        /**
+         * @description - `busy`, `down`: the provider was overloaded or did not answer; the call is repeated.
+         *     - `refused`: the provider declined the request.
+         *     - `cut`: the answer was longer than allowed.
+         *     - `schema`: the answer did not have the agreed form; the call is repeated once.
+         *     - `key`, `credit`, `model`: as in `AiConnection.last_error`.
+         * @enum {string}
+         */
+        AiStepError: "busy" | "down" | "refused" | "cut" | "schema" | "key" | "credit" | "model";
         SlackConnection: {
             /** @description `false` when the server has no Slack app configured; every other Slack endpoint then answers `409 slack_not_configured`. */
             available: boolean;
@@ -54600,6 +54740,42 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+            503: components["responses"]["Problem"];
+        };
+    };
+    tryAi: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                inboxId: components["parameters"]["InboxId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiTryRequest"];
+            };
+        };
+        responses: {
+            /** @description What the agent would do. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiTry"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
             503: components["responses"]["Problem"];
         };
     };

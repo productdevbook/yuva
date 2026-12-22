@@ -185,6 +185,57 @@ func (e AiDocumentState) Valid() bool {
 	}
 }
 
+// Defines values for AiHandoverReason.
+const (
+	AiHandoverAsked        AiHandoverReason = "asked"
+	AiHandoverBudget       AiHandoverReason = "budget"
+	AiHandoverInstructions AiHandoverReason = "instructions"
+	AiHandoverNeedsPerson  AiHandoverReason = "needs_person"
+	AiHandoverNotInSources AiHandoverReason = "not_in_sources"
+	AiHandoverProvider     AiHandoverReason = "provider"
+	AiHandoverUnsure       AiHandoverReason = "unsure"
+)
+
+// Valid indicates whether the value is a known member of the AiHandoverReason enum.
+func (e AiHandoverReason) Valid() bool {
+	switch e {
+	case AiHandoverAsked:
+		return true
+	case AiHandoverBudget:
+		return true
+	case AiHandoverInstructions:
+		return true
+	case AiHandoverNeedsPerson:
+		return true
+	case AiHandoverNotInSources:
+		return true
+	case AiHandoverProvider:
+		return true
+	case AiHandoverUnsure:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiKnowledgeUse.
+const (
+	AiKnowledgeSearch AiKnowledgeUse = "search"
+	AiKnowledgeWhole  AiKnowledgeUse = "whole"
+)
+
+// Valid indicates whether the value is a known member of the AiKnowledgeUse enum.
+func (e AiKnowledgeUse) Valid() bool {
+	switch e {
+	case AiKnowledgeSearch:
+		return true
+	case AiKnowledgeWhole:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiModelChoice.
 const (
 	AiModelEconomy  AiModelChoice = "economy"
@@ -197,6 +248,33 @@ func (e AiModelChoice) Valid() bool {
 	case AiModelEconomy:
 		return true
 	case AiModelStronger:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiOutcome.
+const (
+	AiOutcomeAnswer   AiOutcome = "answer"
+	AiOutcomeAsk      AiOutcome = "ask"
+	AiOutcomeGreeting AiOutcome = "greeting"
+	AiOutcomeHandOver AiOutcome = "hand_over"
+	AiOutcomeThanks   AiOutcome = "thanks"
+)
+
+// Valid indicates whether the value is a known member of the AiOutcome enum.
+func (e AiOutcome) Valid() bool {
+	switch e {
+	case AiOutcomeAnswer:
+		return true
+	case AiOutcomeAsk:
+		return true
+	case AiOutcomeGreeting:
+		return true
+	case AiOutcomeHandOver:
+		return true
+	case AiOutcomeThanks:
 		return true
 	default:
 		return false
@@ -236,6 +314,63 @@ func (e AiRegion) Valid() bool {
 	case AiRegionGlobal:
 		return true
 	case AiRegionUs:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiStepStep.
+const (
+	AiStepAnswer     AiStepStep = "answer"
+	AiStepCheck      AiStepStep = "check"
+	AiStepUnderstand AiStepStep = "understand"
+)
+
+// Valid indicates whether the value is a known member of the AiStepStep enum.
+func (e AiStepStep) Valid() bool {
+	switch e {
+	case AiStepAnswer:
+		return true
+	case AiStepCheck:
+		return true
+	case AiStepUnderstand:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiStepError.
+const (
+	AiStepErrorBusy    AiStepError = "busy"
+	AiStepErrorCredit  AiStepError = "credit"
+	AiStepErrorCut     AiStepError = "cut"
+	AiStepErrorDown    AiStepError = "down"
+	AiStepErrorKey     AiStepError = "key"
+	AiStepErrorModel   AiStepError = "model"
+	AiStepErrorRefused AiStepError = "refused"
+	AiStepErrorSchema  AiStepError = "schema"
+)
+
+// Valid indicates whether the value is a known member of the AiStepError enum.
+func (e AiStepError) Valid() bool {
+	switch e {
+	case AiStepErrorBusy:
+		return true
+	case AiStepErrorCredit:
+		return true
+	case AiStepErrorCut:
+		return true
+	case AiStepErrorDown:
+		return true
+	case AiStepErrorKey:
+		return true
+	case AiStepErrorModel:
+		return true
+	case AiStepErrorRefused:
+		return true
+	case AiStepErrorSchema:
 		return true
 	default:
 		return false
@@ -10009,6 +10144,18 @@ type AiDocumentUpdate struct {
 	Title  *string      `json:"title,omitempty"`
 }
 
+// AiHandoverReason - `asked`: the customer asked for a person.
+//   - `not_in_sources`: nothing the agent knows answers it.
+//   - `needs_person`: it needs an account, a decision or an action.
+//   - `instructions`: the team's instructions say so.
+//   - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+//     not usable.
+//   - `provider`: the provider did not answer or refused the key.
+//   - `budget`: the budget ran out on the way.
+//
+// More reasons are added over time.
+type AiHandoverReason string
+
 // AiInbox defines model for AiInbox.
 type AiInbox struct {
 	// AskConsent Whether a customer has to agree before the agent answers.
@@ -10083,6 +10230,10 @@ type AiKnowledge struct {
 	Passages  int32 `json:"passages"`
 }
 
+// AiKnowledgeUse - `whole`: everything the agent knows fits in one request, so nothing is searched.
+// - `search`: the agent searched for passages.
+type AiKnowledgeUse string
+
 // AiModel defines model for AiModel.
 type AiModel struct {
 	Choice AiModelChoice `json:"choice"`
@@ -10106,6 +10257,12 @@ type AiModelPrices struct {
 	Input      float64 `json:"input"`
 	Output     float64 `json:"output"`
 }
+
+// AiOutcome - `answer`: an answer with its sources.
+// - `ask`: a question back to the customer.
+// - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+// - `hand_over`: the team has to answer.
+type AiOutcome string
 
 // AiPassage A part of a help article or a document; it has either `article_id` or `document_id`.
 type AiPassage struct {
@@ -10173,6 +10330,94 @@ type AiSpending struct {
 	// - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
 	//   ends or the budget is raised.
 	State AiBudgetState `json:"state"`
+}
+
+// AiStep defines model for AiStep.
+type AiStep struct {
+	CacheReadTokens  int64   `json:"cache_read_tokens"`
+	CacheWriteTokens int64   `json:"cache_write_tokens"`
+	CostUsd          float64 `json:"cost_usd"`
+
+	// Error Only for a call that gave no usable answer.
+	Error *AiStepError `json:"error,omitempty"`
+
+	// InputTokens Without the tokens read from or written to the provider's cache.
+	InputTokens int64 `json:"input_tokens"`
+
+	// Model The provider's name of the model.
+	Model string `json:"model"`
+
+	// Ms How long the call took.
+	Ms           int64 `json:"ms"`
+	OutputTokens int64 `json:"output_tokens"`
+
+	// Step `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+	// with its sources.
+	Step AiStepStep `json:"step"`
+}
+
+// AiStepStep `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+// with its sources.
+type AiStepStep string
+
+// AiStepError - `busy`, `down`: the provider was overloaded or did not answer; the call is repeated.
+// - `refused`: the provider declined the request.
+// - `cut`: the answer was longer than allowed.
+// - `schema`: the answer did not have the agreed form; the call is repeated once.
+// - `key`, `credit`, `model`: as in `AiConnection.last_error`.
+type AiStepError string
+
+// AiTry defines model for AiTry.
+type AiTry struct {
+	// CostUsd The cost of all steps by Yuva's own count.
+	CostUsd float64 `json:"cost_usd"`
+
+	// Knowledge - `whole`: everything the agent knows fits in one request, so nothing is searched.
+	// - `search`: the agent searched for passages.
+	Knowledge AiKnowledgeUse `json:"knowledge"`
+
+	// Language The language of the customer.
+	//
+	// Examples: en, tr
+	Language LanguageTag `json:"language"`
+
+	// Outcome - `answer`: an answer with its sources.
+	// - `ask`: a question back to the customer.
+	// - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+	// - `hand_over`: the team has to answer.
+	Outcome AiOutcome `json:"outcome"`
+
+	// PromptVersion The version of the agent's built-in rules.
+	PromptVersion int32 `json:"prompt_version"`
+
+	// Question The question as the agent understood it, complete without the messages before it. E-mail
+	// addresses, card numbers and IBANs are replaced.
+	Question string `json:"question"`
+
+	// Reason Only for `hand_over`.
+	Reason *AiHandoverReason `json:"reason,omitempty"`
+
+	// RefusedText An answer the check refused, so the customer would not get it. Only for `hand_over` with the
+	// reason `unsure`.
+	RefusedText *string `json:"refused_text,omitempty"`
+
+	// Sources The passages the answer names, a refused one included.
+	Sources []AiPassage `json:"sources"`
+
+	// Steps Each call to the model in order, repeated ones included.
+	Steps []AiStep `json:"steps"`
+
+	// Text What the customer would read, as plain text. Absent for `hand_over`.
+	Text *string `json:"text,omitempty"`
+}
+
+// AiTryRequest Either `question` or `conversation_id`.
+type AiTryRequest struct {
+	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
+
+	// Model The inbox's choice when absent.
+	Model    *AiModelChoice `json:"model,omitempty"`
+	Question *string        `json:"question,omitempty"`
 }
 
 // AiUpdate defines model for AiUpdate.
@@ -34737,6 +34982,12 @@ type SearchAiKnowledgeParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// TryAiParams defines parameters for TryAi.
+type TryAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListChannelsParams defines parameters for ListChannels.
 type ListChannelsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -37754,6 +38005,9 @@ type UpdateInboxAiJSONRequestBody = AiInboxUpdate
 
 // CreateAiDocumentJSONRequestBody defines body for CreateAiDocument for application/json ContentType.
 type CreateAiDocumentJSONRequestBody = AiDocumentCreate
+
+// TryAiJSONRequestBody defines body for TryAi for application/json ContentType.
+type TryAiJSONRequestBody = AiTryRequest
 
 // CreateChannelJSONRequestBody defines body for CreateChannel for application/json ContentType.
 type CreateChannelJSONRequestBody = ChannelCreate
@@ -43556,6 +43810,9 @@ type ServerInterface interface {
 	// SearchAiKnowledge Search what an inbox's AI agent knows
 	// (GET /v1/inboxes/{inboxId}/ai/search)
 	SearchAiKnowledge(w http.ResponseWriter, r *http.Request, inboxId InboxId, params SearchAiKnowledgeParams)
+	// TryAi Try an inbox's AI agent
+	// (POST /v1/inboxes/{inboxId}/ai/try)
+	TryAi(w http.ResponseWriter, r *http.Request, inboxId InboxId, params TryAiParams)
 	// ListChannels List an inbox's channels
 	// (GET /v1/inboxes/{inboxId}/channels)
 	ListChannels(w http.ResponseWriter, r *http.Request, inboxId InboxId, params ListChannelsParams)
@@ -67004,6 +67261,56 @@ func (siw *ServerInterfaceWrapper) SearchAiKnowledge(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// TryAi operation middleware
+func (siw *ServerInterfaceWrapper) TryAi(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "inboxId" -------------
+	var inboxId InboxId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "inboxId", r.PathValue("inboxId"), &inboxId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inboxId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params TryAiParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.TryAi(w, r, inboxId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListChannels operation middleware
 func (siw *ServerInterfaceWrapper) ListChannels(w http.ResponseWriter, r *http.Request) {
 
@@ -82214,6 +82521,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai/documents", wrapper.ListAiDocuments)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai/documents", wrapper.CreateAiDocument)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai/search", wrapper.SearchAiKnowledge)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai/try", wrapper.TryAi)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.DeleteAiDocument)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.GetAiDocument)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.UpdateAiDocument)
@@ -117370,6 +117678,130 @@ func (response SearchAiKnowledge503ApplicationProblemPlusJSONResponse) VisitSear
 	return err
 }
 
+type TryAiRequestObject struct {
+	InboxId InboxId `json:"inboxId"`
+	Params  TryAiParams
+	Body    *TryAiJSONRequestBody
+}
+
+type TryAiResponseObject interface {
+	VisitTryAiResponse(w http.ResponseWriter) error
+}
+
+type TryAi200JSONResponse AiTry
+
+func (response TryAi200JSONResponse) VisitTryAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TryAi400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response TryAi400ApplicationProblemPlusJSONResponse) VisitTryAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TryAi401ApplicationProblemPlusJSONResponse Problem
+
+func (response TryAi401ApplicationProblemPlusJSONResponse) VisitTryAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TryAi403ApplicationProblemPlusJSONResponse Problem
+
+func (response TryAi403ApplicationProblemPlusJSONResponse) VisitTryAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TryAi404ApplicationProblemPlusJSONResponse Problem
+
+func (response TryAi404ApplicationProblemPlusJSONResponse) VisitTryAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TryAi409ApplicationProblemPlusJSONResponse Problem
+
+func (response TryAi409ApplicationProblemPlusJSONResponse) VisitTryAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TryAi429ApplicationProblemPlusJSONResponse Problem
+
+func (response TryAi429ApplicationProblemPlusJSONResponse) VisitTryAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TryAi503ApplicationProblemPlusJSONResponse Problem
+
+func (response TryAi503ApplicationProblemPlusJSONResponse) VisitTryAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(503)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListChannelsRequestObject struct {
 	InboxId InboxId `json:"inboxId"`
 	Params  ListChannelsParams
@@ -138502,6 +138934,9 @@ type StrictServerInterface interface {
 	// SearchAiKnowledge Search what an inbox's AI agent knows
 	// (GET /v1/inboxes/{inboxId}/ai/search)
 	SearchAiKnowledge(ctx context.Context, request SearchAiKnowledgeRequestObject) (SearchAiKnowledgeResponseObject, error)
+	// TryAi Try an inbox's AI agent
+	// (POST /v1/inboxes/{inboxId}/ai/try)
+	TryAi(ctx context.Context, request TryAiRequestObject) (TryAiResponseObject, error)
 	// ListChannels List an inbox's channels
 	// (GET /v1/inboxes/{inboxId}/channels)
 	ListChannels(ctx context.Context, request ListChannelsRequestObject) (ListChannelsResponseObject, error)
@@ -150654,6 +151089,40 @@ func (sh *strictHandler) SearchAiKnowledge(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(SearchAiKnowledgeResponseObject); ok {
 		if err := validResponse.VisitSearchAiKnowledgeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// TryAi operation middleware
+func (sh *strictHandler) TryAi(w http.ResponseWriter, r *http.Request, inboxId InboxId, params TryAiParams) {
+	var request TryAiRequestObject
+
+	request.InboxId = inboxId
+	request.Params = params
+
+	var body TryAiJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.TryAi(ctx, request.(TryAiRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "TryAi")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(TryAiResponseObject); ok {
+		if err := validResponse.VisitTryAiResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

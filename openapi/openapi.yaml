@@ -23746,6 +23746,54 @@ paths:
           $ref: "#/components/responses/Problem"
         "503":
           $ref: "#/components/responses/Problem"
+  /v1/inboxes/{inboxId}/ai/try:
+    post:
+      operationId: tryAi
+      summary: Try an inbox's AI agent
+      description: |
+        Answers a question as the agent would answer a customer, from the texts customers may be told,
+        or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+        conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+        `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+        minute when the provider is slow.
+
+        The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+        the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+        `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+        refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+        purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+        (`429 rate_limited`). Owners and admins with a member session.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/InboxId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiTryRequest"
+      responses:
+        "200":
+          description: What the agent would do.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiTry"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+        "503":
+          $ref: "#/components/responses/Problem"
   /v1/ai/documents/{documentId}:
     get:
       operationId: getAiDocument
@@ -53840,6 +53888,143 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/AiPassage"
+    AiTryRequest:
+      type: object
+      description: Either `question` or `conversation_id`.
+      properties:
+        question:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        conversation_id:
+          type: string
+          format: uuid
+        model:
+          $ref: "#/components/schemas/AiModelChoice"
+          description: The inbox's choice when absent.
+    AiTry:
+      type: object
+      required: [outcome, language, question, sources, knowledge, prompt_version, steps, cost_usd]
+      properties:
+        outcome:
+          $ref: "#/components/schemas/AiOutcome"
+        reason:
+          $ref: "#/components/schemas/AiHandoverReason"
+          description: Only for `hand_over`.
+        text:
+          type: string
+          description: What the customer would read, as plain text. Absent for `hand_over`.
+        refused_text:
+          type: string
+          description: |
+            An answer the check refused, so the customer would not get it. Only for `hand_over` with the
+            reason `unsure`.
+        language:
+          $ref: "#/components/schemas/LanguageTag"
+          description: The language of the customer.
+        question:
+          type: string
+          description: |
+            The question as the agent understood it, complete without the messages before it. E-mail
+            addresses, card numbers and IBANs are replaced.
+        sources:
+          type: array
+          description: The passages the answer names, a refused one included.
+          items:
+            $ref: "#/components/schemas/AiPassage"
+        knowledge:
+          $ref: "#/components/schemas/AiKnowledgeUse"
+        prompt_version:
+          type: integer
+          format: int32
+          description: The version of the agent's built-in rules.
+        steps:
+          type: array
+          description: Each call to the model in order, repeated ones included.
+          items:
+            $ref: "#/components/schemas/AiStep"
+        cost_usd:
+          type: number
+          format: double
+          description: The cost of all steps by Yuva's own count.
+    AiOutcome:
+      type: string
+      description: |
+        - `answer`: an answer with its sources.
+        - `ask`: a question back to the customer.
+        - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+        - `hand_over`: the team has to answer.
+      enum: [answer, ask, greeting, thanks, hand_over]
+      x-enum-varnames: [AiOutcomeAnswer, AiOutcomeAsk, AiOutcomeGreeting, AiOutcomeThanks, AiOutcomeHandOver]
+    AiHandoverReason:
+      type: string
+      description: |
+        - `asked`: the customer asked for a person.
+        - `not_in_sources`: nothing the agent knows answers it.
+        - `needs_person`: it needs an account, a decision or an action.
+        - `instructions`: the team's instructions say so.
+        - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+          not usable.
+        - `provider`: the provider did not answer or refused the key.
+        - `budget`: the budget ran out on the way.
+
+        More reasons are added over time.
+      enum: [asked, not_in_sources, needs_person, instructions, unsure, provider, budget]
+      x-enum-varnames: [AiHandoverAsked, AiHandoverNotInSources, AiHandoverNeedsPerson, AiHandoverInstructions, AiHandoverUnsure, AiHandoverProvider, AiHandoverBudget]
+    AiKnowledgeUse:
+      type: string
+      description: |
+        - `whole`: everything the agent knows fits in one request, so nothing is searched.
+        - `search`: the agent searched for passages.
+      enum: [whole, search]
+      x-enum-varnames: [AiKnowledgeWhole, AiKnowledgeSearch]
+    AiStep:
+      type: object
+      required: [step, model, input_tokens, cache_read_tokens, cache_write_tokens, output_tokens, cost_usd, ms]
+      properties:
+        step:
+          type: string
+          description: |
+            `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+            with its sources.
+          enum: [understand, answer, check]
+          x-enum-varnames: [AiStepUnderstand, AiStepAnswer, AiStepCheck]
+        model:
+          type: string
+          description: The provider's name of the model.
+        input_tokens:
+          type: integer
+          format: int64
+          description: Without the tokens read from or written to the provider's cache.
+        cache_read_tokens:
+          type: integer
+          format: int64
+        cache_write_tokens:
+          type: integer
+          format: int64
+        output_tokens:
+          type: integer
+          format: int64
+        cost_usd:
+          type: number
+          format: double
+        ms:
+          type: integer
+          format: int64
+          description: How long the call took.
+        error:
+          $ref: "#/components/schemas/AiStepError"
+          description: Only for a call that gave no usable answer.
+    AiStepError:
+      type: string
+      description: |
+        - `busy`, `down`: the provider was overloaded or did not answer; the call is repeated.
+        - `refused`: the provider declined the request.
+        - `cut`: the answer was longer than allowed.
+        - `schema`: the answer did not have the agreed form; the call is repeated once.
+        - `key`, `credit`, `model`: as in `AiConnection.last_error`.
+      enum: [busy, down, refused, cut, schema, key, credit, model]
+      x-enum-varnames: [AiStepErrorBusy, AiStepErrorDown, AiStepErrorRefused, AiStepErrorCut, AiStepErrorSchema, AiStepErrorKey, AiStepErrorCredit, AiStepErrorModel]
     SlackConnection:
       type: object
       required: [available, connected, reply_command, redirect_url, events_url]

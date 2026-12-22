@@ -393,7 +393,7 @@ The queue comes with its first job.
 renewed every 5 seconds. A sweep every minute hands over what is past its deadline, so a crash never strands a
 customer.
 
-### 5.2 What the model is given
+### 5.2 What the model is given **[Exists]**
 
 - **Stable part** (cached): our rules, the inbox's name and description, the team's instructions (at most 4,000
   characters), and in whole mode the knowledge; for step A the numbered list of titles. It is built once, stored
@@ -423,11 +423,22 @@ again when the provider changes. Building and withdrawing take the lock on `ai_i
 Changing the inbox's name or description or the center's languages deletes the built texts too. With more than 500
 titles, documents come first, then articles by views of 30 days; the choice is kept in `ai_inboxes.title_ids`.
 
-### 5.3 Steps
+As built (Y-400):
+
+- The rules, schemas and `aiPromptVersion` are in `ai_prompts.go`; the pipeline is `answerAI` (`ai_pipeline.go`),
+  the same for tries, drafts and automatic answers. Until runs are stored (Y-403) the version is in the answer of
+  Try it.
+- The conversation ends with the customer's last text; a reply after it is not sent. The oldest message is cut to fit
+  the 1,500 tokens. Texts are masked before they are cut (`ai_text.go`), so no half of a number stays.
+- The context line also has the number of the customer's files. The platform is what the client reported; the article
+  title is there only while the article is public in this inbox's center.
+- A prompt over 60,000 tokens is not sent; the outcome is `unsure`.
+
+### 5.3 Steps **[Exists]**, D and drafts mode **[New]**
 
 | Step | Call | Input / output limit | When |
 |---|---|---|---|
-| A. Understand | Economy | titles ≤ 10,000 cached, rules 500, conversation ≤ 1,500 / 400 | search mode only |
+| A. Understand | Economy | titles ≤ 10,000 cached, rules 500, conversation ≤ 1,500 / 800 | search mode only |
 | B. Answer | inbox's choice | stable ≤ 2,500 (whole mode: + ≤ 30,000), passages ≤ 3,000, conversation ≤ 1,500 / 700 (Sonnet 2,500, thinking counts) | question only |
 | C. Check | Economy | the passages named, ≤ 4,000, question, context line, instructions, text / 150 | automatic, for `answer` and `ask` |
 | D. Summary | Economy | conversation ≤ 1,500 / 200 | at handover, from the second customer message on |
@@ -461,7 +472,20 @@ titles, documents come first, then articles by views of 30 days; the choice is k
 - In `drafts` mode `greeting`, `thanks` and `hand_over` make no draft; the reason shows in the conversation. One pending
   AI draft per conversation; a new message replaces it unless a member edited it.
 
-### 5.4 Finding the passages, words **[Exists]**, whole mode and titles **[New]**
+As built (Y-400):
+
+- Step A may write 800 tokens: 8 concepts of 6 forms in two languages do not fit in 400 in Turkish or German.
+- After thanks that are not believed, whole mode asks step B once more with `answer`, `ask` and `hand_over` as the only
+  actions, which are also all that search mode offers. Greeting and thanks cost a step B in whole mode, where there
+  is no step A.
+- The run is told whether the agent's last text was a question or a greeting (`asked`); then another `ask` or
+  `greeting` is a handover (`unsure`). Y-403 and Y-411 set it; a try has no earlier agent text.
+- The fixed lines exist in English, Turkish and German; other languages get English until Y-411.
+- A bare address without `https://` counts as a link too, and an e-mail address must stand in the passages given.
+- `busy` and `down` are tried two more times after 2 and 10 seconds or the time the provider names, an answer that
+  breaks the schema once. A run ends after 90 seconds.
+
+### 5.4 Finding the passages **[Exists]**
 
 - **Whole mode**: when the passages this mode may use (3.4) are at most 30,000 tokens for Economy or 3,000 for
   Stronger, all of them go into the stable part and step A is skipped. Nothing can be missed in search. About 30
@@ -489,7 +513,13 @@ titles, documents come first, then articles by views of 30 days; the choice is k
 
 As built (Y-399): the word ranking is `aiPassages` with the query `ReadAiPassages`. In a search too, an article is there
 in one language only: the one asked for, else the center's default, else the first it is published in. Otherwise
-its translations would take several places and make its words look common. The two rankings are joined in Y-400.
+its translations would take several places and make its words look common.
+
+As built (Y-400): the best passage and two that the picks brought are taken first, so long passages cannot use up the
+3,000 tokens before them; then the next best up to 6. Each pick brings one passage before any pick brings a second. A short
+article or document goes in whole after that, as far as the tokens last, so there can be more than 6 passages.
+Without a concept from step A the words of the question are searched. The titles list has headings in the center's
+language; in a translation with as many sections a picked heading stands for the section of the same place.
 
 ### 5.5 Cost of one answer
 
@@ -680,12 +710,14 @@ As built (Y-398):
   was not marked for answers; a draft may hold team-only text, so a member reads it first. Its output is a fixed
   schema; links are limited to known ones; step C rejects what the passages do not say. The team's
   instructions are repeated to customers if the model is tricked: the field says "Do not write secrets here."
-- **[New]** One gate stands before every model call that uses a conversation's text: answers, drafts, "Draft with
+- **[Exists]** One gate stands before every model call that uses a conversation's text: answers, drafts, "Draft with
   AI", Try it, questions saved from a conversation and the summary. The caller may see it (`visibleConversation`,
   `access.go` **[Exists]**), it belongs to the inbox whose knowledge is used, the inbox is a support inbox and not a
   personal mailbox, it is not trashed or spam, and consent is given where `ask_consent` is on. A mismatch is
-  `404 not_found`, missing consent `409 ai_consent_missing`.
-- **[New]** Every query for passages filters by `workspace_id`, `inbox_id` and audience, in one function used by
+  `404 not_found`, missing consent `409 ai_consent_missing`. As built (Y-400): `aiConversation`, asked again before
+  every call of a run, so a conversation trashed meanwhile is not sent on. Until clients can send a consent (D5),
+  `ask_consent` on means that it is missing. Try it is its only caller so far.
+- **[Exists]** Every query for passages filters by `workspace_id`, `inbox_id` and audience, in one function used by
   answers, drafts, tries and MCP. OpenAI cache keys are a hash of workspace and inbox; Claude caches belong to
   the key's workspace.
 - **[New]** Documents are treated as data too, also while reading a PDF. HTML is never rendered from model
@@ -773,7 +805,7 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | `GET`, `PATCH`, `DELETE /v1/ai/documents/{id}` **[Exists]**; `GET .../file`; `POST .../retry` **[New]** | read, manage; for `customers` see 3.2 | |
 | `POST /v1/ai/documents/{id}/confirm` | panel | `to_review` becomes `ready` |
 | `GET /v1/inboxes/{inboxId}/ai/search?q=&locale=&limit=` **[Exists]** | read | the passages the words find, each with its `audience`; no model |
-| `POST /v1/inboxes/{inboxId}/ai/try` `{question or conversation_id, model?}` | panel | text, outcome, sources, steps, cost; nothing stored or sent; the conversation passes the gate of 9.1 |
+| `POST /v1/inboxes/{inboxId}/ai/try` **[Exists]** `{question or conversation_id, model?}` | panel | text, outcome, sources, steps, cost; nothing stored or sent; the conversation passes the gate of 9.1 |
 | `POST /v1/conversations/{id}/ai-draft` | members who may reply | `202`; the draft arrives as `draft.created` |
 | `GET /v1/conversations/{id}/ai-runs` | `conversations:read` | runs, newest first |
 | `PUT /v1/ai/runs/{id}/verdict` `{verdict: right or wrong}` | members | `200` |
@@ -790,8 +822,8 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | 400 `ai_key_refused` | `the provider refused this key`; `this is an admin key; create a normal API key`; `this key needs the Claude workspace id`; `this key has no access to {model}` |
 | 400 `ai_no_credit` | `the key works but the account has no credit or reached its spend limit` |
 | 409 `ai_not_connected` | `connect Claude or OpenAI first` |
-| 409 `ai_no_knowledge` | `publish an article or add a document before the AI can answer` |
-| 409 `ai_consent_missing` | `the customer has not agreed to the AI agent yet` |
+| 409 `ai_no_knowledge` **[Exists]** | `publish an article or add a document before the AI can answer` |
+| 409 `ai_consent_missing` **[Exists]** | `the customer has not agreed to the AI agent yet` |
 | 409 `ai_paused` | `the monthly budget is spent`; `the provider refuses the key` |
 | 409 `purpose_mismatch` **[Exists]** | `the AI agent works in support inboxes only` |
 | 422 `document_unreadable` | `the file is encrypted`; `the file has no text`; `a PDF can have at most 100 pages` |
@@ -803,6 +835,12 @@ Rows without a tag are **[New]**. As built (Y-399): `GET /v1/inboxes/{inboxId}/a
 the agent. An inbox with documents cannot become a mail inbox. Changes are audited as `ai.settings_changed` (field
 names only), `ai.document_added`, `ai.document_deleted` and `ai.document_audience_changed`. `hosted_limit` names
 `YUVA_AI_MAX_DOCUMENTS`.
+
+As built (Y-400): Try it works as an automatic answer would, with what customers may be told and with step C; the text
+C refused comes as `refused_text`. Its answer names the `reason`, `knowledge` (`whole` or `search`) and
+`prompt_version` too. One try runs at a time in a workspace, a second gets `429`. An `Idempotency-Key` is ignored,
+since keeping the answer for it would store it. The budget spent before the first call is `409 ai_paused`, later in the run
+the reason `budget`; a provider that fails is the reason `provider`, not `502`.
 
 `YUVA_AI=off` removes the feature: its routes answer `404`, no model is called and the panel hides it; the sweep
 still lets conversations in `handling` go (6.5). Default `on`; it does nothing without a key. **[Exists]** for the

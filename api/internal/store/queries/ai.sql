@@ -221,7 +221,7 @@ SELECT unnest(@ids::uuid[]), @workspace_id, @inbox_id, sqlc.narg(article_id)::uu
 
 -- ReadAiPassages is the only query that hands out passages, for Server.aiPassages: the workspace, inbox and
 -- audience filter is here and nowhere else. An article is there in one language. Without concepts it is every
--- passage by source and position. With them, form i belongs to concept concepts[i]; a passage ranks by the
+-- passage by source and position, or those of ids. With them, form i belongs to concept concepts[i]; a passage ranks by the
 -- rarity of the concepts it has, as ts_rank knows no rare words.
 -- name: ReadAiPassages :many
 WITH reach AS (
@@ -250,7 +250,7 @@ WITH reach AS (
 SELECT k.id, k.article_id, k.document_id, k.locale, k.position, k.audience, k.title, k.heading,
        (CASE WHEN @with_bodies::boolean THEN k.body ELSE '' END)::text AS body, k.tokens
 FROM known k LEFT JOIN ranked r ON r.id = k.id
-WHERE cardinality(@concepts::integer[]) = 0 OR r.id IS NOT NULL
+WHERE (cardinality(@concepts::integer[]) = 0 OR r.id IS NOT NULL) AND (cardinality(@ids::uuid[]) = 0 OR k.id = ANY(@ids::uuid[]))
 ORDER BY r.score DESC NULLS LAST, r.rank DESC NULLS LAST, coalesce(k.article_id, k.document_id), k.position
 LIMIT sqlc.narg(lim)::integer;
 
@@ -259,6 +259,41 @@ SELECT d.article_id, sum(d.views)::bigint AS views FROM help_article_daily d
 JOIN help_centers c ON c.workspace_id = d.workspace_id AND c.id = d.center_id
 WHERE d.workspace_id = @workspace_id AND c.inbox_id = @inbox_id AND d.day >= @since::date
 GROUP BY d.article_id;
+
+-- ListAiTurns is what a prompt holds of a conversation, newest first: the public messages up to the customer's
+-- last one with a text.
+-- name: ListAiTurns :many
+WITH asked AS (
+    SELECT q.created_at, q.id FROM messages q
+    WHERE q.workspace_id = @workspace_id AND q.conversation_id = @conversation_id AND q.kind = 'message' AND q.direction = 'in'
+      AND NOT q.draft AND q.redacted_at IS NULL AND q.body ~ '\S'
+    ORDER BY q.created_at DESC, q.id DESC LIMIT 1
+)
+SELECT m.id, (m.direction = 'out')::boolean AS team, left(m.body, @chars::integer)::text AS body
+FROM messages m, asked
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.author_type <> 'system'
+  AND NOT m.draft AND m.redacted_at IS NULL AND m.body ~ '\S' AND (m.created_at, m.id) <= (asked.created_at, asked.id)
+ORDER BY m.created_at DESC, m.id DESC
+LIMIT @lim;
+
+-- name: CountAiCustomerFiles :one
+SELECT count(*) FROM attachments f JOIN messages m ON m.workspace_id = f.workspace_id AND m.id = f.message_id
+WHERE f.workspace_id = @workspace_id AND f.conversation_id = @conversation_id AND NOT f.inline
+  AND m.kind = 'message' AND m.direction = 'in' AND NOT m.draft;
+
+-- GetAiArticleTitle names the article a conversation came from, while it is published in this inbox's center.
+-- name: GetAiArticleTitle :one
+SELECT t.published_title::text AS title FROM help_articles a
+JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = @inbox_id AND c.published
+JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
+WHERE a.workspace_id = @workspace_id AND a.id = @article_id
+ORDER BY (t.locale = c.default_locale) DESC, t.locale
+LIMIT 1;
+
+-- name: ListAiArticleAddresses :many
+SELECT a.id, a.number, t.locale, t.published_slug::text AS slug FROM help_articles a
+JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_slug IS NOT NULL
+WHERE a.workspace_id = @workspace_id AND a.center_id = @center_id AND a.id = ANY (@article_ids::uuid[]);
 
 -- name: GetAiContext :one
 SELECT * FROM ai_contexts WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND audience = @audience AND kind = @kind;

@@ -231,6 +231,24 @@ func (q *Queries) ClaimAiWarning(ctx context.Context, arg ClaimAiWarningParams) 
 	return i, err
 }
 
+const countAiCustomerFiles = `-- name: CountAiCustomerFiles :one
+SELECT count(*) FROM attachments f JOIN messages m ON m.workspace_id = f.workspace_id AND m.id = f.message_id
+WHERE f.workspace_id = $1 AND f.conversation_id = $2 AND NOT f.inline
+  AND m.kind = 'message' AND m.direction = 'in' AND NOT m.draft
+`
+
+type CountAiCustomerFilesParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) CountAiCustomerFiles(ctx context.Context, arg CountAiCustomerFilesParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countAiCustomerFiles, arg.WorkspaceID, arg.ConversationID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const countAiDocuments = `-- name: CountAiDocuments :one
 SELECT count(*) FROM ai_documents WHERE workspace_id = $1 AND inbox_id = $2
 `
@@ -397,6 +415,29 @@ func (q *Queries) DeleteAiSourcePassages(ctx context.Context, arg DeleteAiSource
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const getAiArticleTitle = `-- name: GetAiArticleTitle :one
+SELECT t.published_title::text AS title FROM help_articles a
+JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.id = a.center_id AND c.inbox_id = $1 AND c.published
+JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL
+WHERE a.workspace_id = $2 AND a.id = $3
+ORDER BY (t.locale = c.default_locale) DESC, t.locale
+LIMIT 1
+`
+
+type GetAiArticleTitleParams struct {
+	InboxID     uuid.UUID
+	WorkspaceID uuid.UUID
+	ArticleID   uuid.UUID
+}
+
+// GetAiArticleTitle names the article a conversation came from, while it is published in this inbox's center.
+func (q *Queries) GetAiArticleTitle(ctx context.Context, arg GetAiArticleTitleParams) (string, error) {
+	row := q.db.QueryRow(ctx, getAiArticleTitle, arg.InboxID, arg.WorkspaceID, arg.ArticleID)
+	var title string
+	err := row.Scan(&title)
+	return title, err
 }
 
 const getAiBudget = `-- name: GetAiBudget :one
@@ -566,6 +607,50 @@ func (q *Queries) GetHelpArticleCenter(ctx context.Context, arg GetHelpArticleCe
 	return center_id, err
 }
 
+const listAiArticleAddresses = `-- name: ListAiArticleAddresses :many
+SELECT a.id, a.number, t.locale, t.published_slug::text AS slug FROM help_articles a
+JOIN help_article_translations t ON t.workspace_id = a.workspace_id AND t.article_id = a.id AND t.published_at IS NOT NULL AND t.published_slug IS NOT NULL
+WHERE a.workspace_id = $1 AND a.center_id = $2 AND a.id = ANY ($3::uuid[])
+`
+
+type ListAiArticleAddressesParams struct {
+	WorkspaceID uuid.UUID
+	CenterID    uuid.UUID
+	ArticleIds  []uuid.UUID
+}
+
+type ListAiArticleAddressesRow struct {
+	ID     uuid.UUID
+	Number int32
+	Locale string
+	Slug   string
+}
+
+func (q *Queries) ListAiArticleAddresses(ctx context.Context, arg ListAiArticleAddressesParams) ([]ListAiArticleAddressesRow, error) {
+	rows, err := q.db.Query(ctx, listAiArticleAddresses, arg.WorkspaceID, arg.CenterID, arg.ArticleIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiArticleAddressesRow
+	for rows.Next() {
+		var i ListAiArticleAddressesRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Number,
+			&i.Locale,
+			&i.Slug,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listAiConnectionsToTest = `-- name: ListAiConnectionsToTest :many
 SELECT a.workspace_id FROM ai_connections a JOIN workspaces w ON w.id = a.workspace_id
 WHERE a.state = 'failing' AND a.checked_at <= $1::timestamptz AND a.failing_since > $2::timestamptz AND w.deleted_at IS NULL
@@ -660,6 +745,61 @@ func (q *Queries) ListAiDocuments(ctx context.Context, arg ListAiDocumentsParams
 			&i.CreatedAt,
 			&i.UpdatedAt,
 		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listAiTurns = `-- name: ListAiTurns :many
+WITH asked AS (
+    SELECT q.created_at, q.id FROM messages q
+    WHERE q.workspace_id = $2 AND q.conversation_id = $3 AND q.kind = 'message' AND q.direction = 'in'
+      AND NOT q.draft AND q.redacted_at IS NULL AND q.body ~ '\S'
+    ORDER BY q.created_at DESC, q.id DESC LIMIT 1
+)
+SELECT m.id, (m.direction = 'out')::boolean AS team, left(m.body, $1::integer)::text AS body
+FROM messages m, asked
+WHERE m.workspace_id = $2 AND m.conversation_id = $3 AND m.kind = 'message' AND m.author_type <> 'system'
+  AND NOT m.draft AND m.redacted_at IS NULL AND m.body ~ '\S' AND (m.created_at, m.id) <= (asked.created_at, asked.id)
+ORDER BY m.created_at DESC, m.id DESC
+LIMIT $4
+`
+
+type ListAiTurnsParams struct {
+	Chars          int32
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	Lim            int32
+}
+
+type ListAiTurnsRow struct {
+	ID   uuid.UUID
+	Team bool
+	Body string
+}
+
+// ListAiTurns is what a prompt holds of a conversation, newest first: the public messages up to the customer's
+// last one with a text.
+func (q *Queries) ListAiTurns(ctx context.Context, arg ListAiTurnsParams) ([]ListAiTurnsRow, error) {
+	rows, err := q.db.Query(ctx, listAiTurns,
+		arg.Chars,
+		arg.WorkspaceID,
+		arg.ConversationID,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAiTurnsRow
+	for rows.Next() {
+		var i ListAiTurnsRow
+		if err := rows.Scan(&i.ID, &i.Team, &i.Body); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -877,19 +1017,19 @@ func (q *Queries) OpenAiBudget(ctx context.Context, arg OpenAiBudgetParams) (AiB
 const readAiPassages = `-- name: ReadAiPassages :many
 WITH reach AS (
     SELECT p.id, p.workspace_id, p.inbox_id, p.article_id, p.document_id, p.locale, p.position, p.audience, p.title, p.heading, p.keywords, p.body, p.hash, p.tokens, p.search_config, p.search FROM ai_passages p
-    WHERE p.workspace_id = $4 AND p.inbox_id = $5 AND (NOT $6::boolean OR p.audience = 'customers')
+    WHERE p.workspace_id = $5 AND p.inbox_id = $6 AND (NOT $7::boolean OR p.audience = 'customers')
 ), languages AS (
     SELECT DISTINCT ON (l.article_id) l.article_id, l.locale
     FROM (SELECT DISTINCT r.article_id, r.locale FROM reach r WHERE r.article_id IS NOT NULL) l
-    ORDER BY l.article_id, array_position($7::text[], l.locale) NULLS LAST, l.locale
+    ORDER BY l.article_id, array_position($8::text[], l.locale) NULLS LAST, l.locale
 ), known AS (
     SELECT r.id, r.workspace_id, r.inbox_id, r.article_id, r.document_id, r.locale, r.position, r.audience, r.title, r.heading, r.keywords, r.body, r.hash, r.tokens, r.search_config, r.search FROM reach r LEFT JOIN languages l ON l.article_id = r.article_id
     WHERE r.article_id IS NULL OR r.locale = l.locale
 ), forms AS (
-    SELECT f.concept, plainto_tsquery(CAST($8::text AS regconfig), translate(f.form, 'İı', 'ii'))
-        || plainto_tsquery(CAST($9::text AS regconfig), translate(f.form, 'İı', 'ii'))
+    SELECT f.concept, plainto_tsquery(CAST($9::text AS regconfig), translate(f.form, 'İı', 'ii'))
+        || plainto_tsquery(CAST($10::text AS regconfig), translate(f.form, 'İı', 'ii'))
         || plainto_tsquery('simple', ai_fold(f.form)) || to_tsquery('simple', ai_fold(f.prefix)) AS query
-    FROM (SELECT unnest($2::integer[]) AS concept, unnest($10::text[]) AS form, unnest($11::text[]) AS prefix) f
+    FROM (SELECT unnest($2::integer[]) AS concept, unnest($11::text[]) AS form, unnest($12::text[]) AS prefix) f
 ), wanted AS (
     SELECT f.concept, string_agg(f.query::text, ' | ')::tsquery AS query FROM forms f WHERE numnode(f.query) > 0 GROUP BY f.concept
 ), matches AS (
@@ -901,14 +1041,15 @@ WITH reach AS (
 SELECT k.id, k.article_id, k.document_id, k.locale, k.position, k.audience, k.title, k.heading,
        (CASE WHEN $1::boolean THEN k.body ELSE '' END)::text AS body, k.tokens
 FROM known k LEFT JOIN ranked r ON r.id = k.id
-WHERE cardinality($2::integer[]) = 0 OR r.id IS NOT NULL
+WHERE (cardinality($2::integer[]) = 0 OR r.id IS NOT NULL) AND (cardinality($3::uuid[]) = 0 OR k.id = ANY($3::uuid[]))
 ORDER BY r.score DESC NULLS LAST, r.rank DESC NULLS LAST, coalesce(k.article_id, k.document_id), k.position
-LIMIT $3::integer
+LIMIT $4::integer
 `
 
 type ReadAiPassagesParams struct {
 	WithBodies     bool
 	Concepts       []int32
+	Ids            []uuid.UUID
 	Lim            *int32
 	WorkspaceID    uuid.UUID
 	InboxID        uuid.UUID
@@ -935,12 +1076,13 @@ type ReadAiPassagesRow struct {
 
 // ReadAiPassages is the only query that hands out passages, for Server.aiPassages: the workspace, inbox and
 // audience filter is here and nowhere else. An article is there in one language. Without concepts it is every
-// passage by source and position. With them, form i belongs to concept concepts[i]; a passage ranks by the
+// passage by source and position, or those of ids. With them, form i belongs to concept concepts[i]; a passage ranks by the
 // rarity of the concepts it has, as ts_rank knows no rare words.
 func (q *Queries) ReadAiPassages(ctx context.Context, arg ReadAiPassagesParams) ([]ReadAiPassagesRow, error) {
 	rows, err := q.db.Query(ctx, readAiPassages,
 		arg.WithBodies,
 		arg.Concepts,
+		arg.Ids,
 		arg.Lim,
 		arg.WorkspaceID,
 		arg.InboxID,

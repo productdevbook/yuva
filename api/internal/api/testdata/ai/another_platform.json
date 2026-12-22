@@ -1,0 +1,18 @@
+{
+  "note": "Written by hand: the answers of the steps to one question, where step B tells something true about another platform.",
+  "understand": null,
+  "answer": {
+    "action": "answer",
+    "language": "en",
+    "question": "How do I turn off the sound on my iPhone?",
+    "text": "Open Settings, tap Sounds and turn off Reply sound.",
+    "sources": [
+      "1"
+    ],
+    "reason": "none"
+  },
+  "check": {
+    "answers": false,
+    "supported": true
+  }
+}

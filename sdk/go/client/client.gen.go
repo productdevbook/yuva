@@ -183,6 +183,57 @@ func (e AiDocumentState) Valid() bool {
 	}
 }
 
+// Defines values for AiHandoverReason.
+const (
+	AiHandoverAsked        AiHandoverReason = "asked"
+	AiHandoverBudget       AiHandoverReason = "budget"
+	AiHandoverInstructions AiHandoverReason = "instructions"
+	AiHandoverNeedsPerson  AiHandoverReason = "needs_person"
+	AiHandoverNotInSources AiHandoverReason = "not_in_sources"
+	AiHandoverProvider     AiHandoverReason = "provider"
+	AiHandoverUnsure       AiHandoverReason = "unsure"
+)
+
+// Valid indicates whether the value is a known member of the AiHandoverReason enum.
+func (e AiHandoverReason) Valid() bool {
+	switch e {
+	case AiHandoverAsked:
+		return true
+	case AiHandoverBudget:
+		return true
+	case AiHandoverInstructions:
+		return true
+	case AiHandoverNeedsPerson:
+		return true
+	case AiHandoverNotInSources:
+		return true
+	case AiHandoverProvider:
+		return true
+	case AiHandoverUnsure:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiKnowledgeUse.
+const (
+	AiKnowledgeSearch AiKnowledgeUse = "search"
+	AiKnowledgeWhole  AiKnowledgeUse = "whole"
+)
+
+// Valid indicates whether the value is a known member of the AiKnowledgeUse enum.
+func (e AiKnowledgeUse) Valid() bool {
+	switch e {
+	case AiKnowledgeSearch:
+		return true
+	case AiKnowledgeWhole:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiModelChoice.
 const (
 	AiModelEconomy  AiModelChoice = "economy"
@@ -195,6 +246,33 @@ func (e AiModelChoice) Valid() bool {
 	case AiModelEconomy:
 		return true
 	case AiModelStronger:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiOutcome.
+const (
+	AiOutcomeAnswer   AiOutcome = "answer"
+	AiOutcomeAsk      AiOutcome = "ask"
+	AiOutcomeGreeting AiOutcome = "greeting"
+	AiOutcomeHandOver AiOutcome = "hand_over"
+	AiOutcomeThanks   AiOutcome = "thanks"
+)
+
+// Valid indicates whether the value is a known member of the AiOutcome enum.
+func (e AiOutcome) Valid() bool {
+	switch e {
+	case AiOutcomeAnswer:
+		return true
+	case AiOutcomeAsk:
+		return true
+	case AiOutcomeGreeting:
+		return true
+	case AiOutcomeHandOver:
+		return true
+	case AiOutcomeThanks:
 		return true
 	default:
 		return false
@@ -234,6 +312,63 @@ func (e AiRegion) Valid() bool {
 	case AiRegionGlobal:
 		return true
 	case AiRegionUs:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiStepStep.
+const (
+	AiStepAnswer     AiStepStep = "answer"
+	AiStepCheck      AiStepStep = "check"
+	AiStepUnderstand AiStepStep = "understand"
+)
+
+// Valid indicates whether the value is a known member of the AiStepStep enum.
+func (e AiStepStep) Valid() bool {
+	switch e {
+	case AiStepAnswer:
+		return true
+	case AiStepCheck:
+		return true
+	case AiStepUnderstand:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiStepError.
+const (
+	AiStepErrorBusy    AiStepError = "busy"
+	AiStepErrorCredit  AiStepError = "credit"
+	AiStepErrorCut     AiStepError = "cut"
+	AiStepErrorDown    AiStepError = "down"
+	AiStepErrorKey     AiStepError = "key"
+	AiStepErrorModel   AiStepError = "model"
+	AiStepErrorRefused AiStepError = "refused"
+	AiStepErrorSchema  AiStepError = "schema"
+)
+
+// Valid indicates whether the value is a known member of the AiStepError enum.
+func (e AiStepError) Valid() bool {
+	switch e {
+	case AiStepErrorBusy:
+		return true
+	case AiStepErrorCredit:
+		return true
+	case AiStepErrorCut:
+		return true
+	case AiStepErrorDown:
+		return true
+	case AiStepErrorKey:
+		return true
+	case AiStepErrorModel:
+		return true
+	case AiStepErrorRefused:
+		return true
+	case AiStepErrorSchema:
 		return true
 	default:
 		return false
@@ -10055,6 +10190,18 @@ type AiDocumentUpdate struct {
 	Title  *string      `json:"title,omitempty"`
 }
 
+// AiHandoverReason - `asked`: the customer asked for a person.
+//   - `not_in_sources`: nothing the agent knows answers it.
+//   - `needs_person`: it needs an account, a decision or an action.
+//   - `instructions`: the team's instructions say so.
+//   - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+//     not usable.
+//   - `provider`: the provider did not answer or refused the key.
+//   - `budget`: the budget ran out on the way.
+//
+// More reasons are added over time.
+type AiHandoverReason string
+
 // AiInbox defines model for AiInbox.
 type AiInbox struct {
 	// AskConsent Whether a customer has to agree before the agent answers.
@@ -10129,6 +10276,10 @@ type AiKnowledge struct {
 	Passages  int32 `json:"passages"`
 }
 
+// AiKnowledgeUse - `whole`: everything the agent knows fits in one request, so nothing is searched.
+// - `search`: the agent searched for passages.
+type AiKnowledgeUse string
+
 // AiModel defines model for AiModel.
 type AiModel struct {
 	Choice AiModelChoice `json:"choice"`
@@ -10152,6 +10303,12 @@ type AiModelPrices struct {
 	Input      float64 `json:"input"`
 	Output     float64 `json:"output"`
 }
+
+// AiOutcome - `answer`: an answer with its sources.
+// - `ask`: a question back to the customer.
+// - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+// - `hand_over`: the team has to answer.
+type AiOutcome string
 
 // AiPassage A part of a help article or a document; it has either `article_id` or `document_id`.
 type AiPassage struct {
@@ -10219,6 +10376,94 @@ type AiSpending struct {
 	// - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
 	//   ends or the budget is raised.
 	State AiBudgetState `json:"state"`
+}
+
+// AiStep defines model for AiStep.
+type AiStep struct {
+	CacheReadTokens  int64   `json:"cache_read_tokens"`
+	CacheWriteTokens int64   `json:"cache_write_tokens"`
+	CostUsd          float64 `json:"cost_usd"`
+
+	// Error Only for a call that gave no usable answer.
+	Error *AiStepError `json:"error,omitempty"`
+
+	// InputTokens Without the tokens read from or written to the provider's cache.
+	InputTokens int64 `json:"input_tokens"`
+
+	// Model The provider's name of the model.
+	Model string `json:"model"`
+
+	// Ms How long the call took.
+	Ms           int64 `json:"ms"`
+	OutputTokens int64 `json:"output_tokens"`
+
+	// Step `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+	// with its sources.
+	Step AiStepStep `json:"step"`
+}
+
+// AiStepStep `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+// with its sources.
+type AiStepStep string
+
+// AiStepError - `busy`, `down`: the provider was overloaded or did not answer; the call is repeated.
+// - `refused`: the provider declined the request.
+// - `cut`: the answer was longer than allowed.
+// - `schema`: the answer did not have the agreed form; the call is repeated once.
+// - `key`, `credit`, `model`: as in `AiConnection.last_error`.
+type AiStepError string
+
+// AiTry defines model for AiTry.
+type AiTry struct {
+	// CostUsd The cost of all steps by Yuva's own count.
+	CostUsd float64 `json:"cost_usd"`
+
+	// Knowledge - `whole`: everything the agent knows fits in one request, so nothing is searched.
+	// - `search`: the agent searched for passages.
+	Knowledge AiKnowledgeUse `json:"knowledge"`
+
+	// Language The language of the customer.
+	//
+	// Examples: en, tr
+	Language LanguageTag `json:"language"`
+
+	// Outcome - `answer`: an answer with its sources.
+	// - `ask`: a question back to the customer.
+	// - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+	// - `hand_over`: the team has to answer.
+	Outcome AiOutcome `json:"outcome"`
+
+	// PromptVersion The version of the agent's built-in rules.
+	PromptVersion int32 `json:"prompt_version"`
+
+	// Question The question as the agent understood it, complete without the messages before it. E-mail
+	// addresses, card numbers and IBANs are replaced.
+	Question string `json:"question"`
+
+	// Reason Only for `hand_over`.
+	Reason *AiHandoverReason `json:"reason,omitempty"`
+
+	// RefusedText An answer the check refused, so the customer would not get it. Only for `hand_over` with the
+	// reason `unsure`.
+	RefusedText *string `json:"refused_text,omitempty"`
+
+	// Sources The passages the answer names, a refused one included.
+	Sources []AiPassage `json:"sources"`
+
+	// Steps Each call to the model in order, repeated ones included.
+	Steps []AiStep `json:"steps"`
+
+	// Text What the customer would read, as plain text. Absent for `hand_over`.
+	Text *string `json:"text,omitempty"`
+}
+
+// AiTryRequest Either `question` or `conversation_id`.
+type AiTryRequest struct {
+	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
+
+	// Model The inbox's choice when absent.
+	Model    *AiModelChoice `json:"model,omitempty"`
+	Question *string        `json:"question,omitempty"`
 }
 
 // AiUpdate defines model for AiUpdate.
@@ -34837,6 +35082,12 @@ type SearchAiKnowledgeParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// TryAiParams defines parameters for TryAi.
+type TryAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListChannelsParams defines parameters for ListChannels.
 type ListChannelsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -37869,6 +38120,9 @@ type UpdateInboxAiJSONRequestBody = AiInboxUpdate
 
 // CreateAiDocumentJSONRequestBody defines body for CreateAiDocument for application/json ContentType.
 type CreateAiDocumentJSONRequestBody = AiDocumentCreate
+
+// TryAiJSONRequestBody defines body for TryAi for application/json ContentType.
+type TryAiJSONRequestBody = AiTryRequest
 
 // CreateChannelJSONRequestBody defines body for CreateChannel for application/json ContentType.
 type CreateChannelJSONRequestBody = ChannelCreate
@@ -51900,6 +52154,46 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
 	SearchAiKnowledge(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TryAiWithBody Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAiWithBody(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TryAi Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAi(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListChannels List an inbox's channels
 	//
@@ -71746,6 +72040,66 @@ func (c *Client) CreateAiDocument(ctx context.Context, inboxId InboxId, params *
 // Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
 func (c *Client) SearchAiKnowledge(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSearchAiKnowledgeRequest(c.Server, inboxId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TryAiWithBody Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *Client) TryAiWithBody(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTryAiRequestWithBody(c.Server, inboxId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TryAi Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *Client) TryAi(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTryAiRequest(c.Server, inboxId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -106012,6 +106366,68 @@ func NewSearchAiKnowledgeRequest(server string, inboxId InboxId, params *SearchA
 	return req, nil
 }
 
+// NewTryAiRequest calls the generic TryAi builder with application/json body
+func NewTryAiRequest(server string, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTryAiRequestWithBody(server, inboxId, params, "application/json", bodyReader)
+}
+
+// NewTryAiRequestWithBody constructs an http.Request for the TryAi method, with any body, and a specified content type
+func NewTryAiRequestWithBody(server string, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai/try", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListChannelsRequest constructs an http.Request for the ListChannels method
 func NewListChannelsRequest(server string, inboxId InboxId, params *ListChannelsParams) (*http.Request, error) {
 	var err error
@@ -131432,6 +131848,46 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
 	SearchAiKnowledgeWithResponse(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*SearchAiKnowledgeResponse, error)
+
+	// TryAiWithBodyWithResponse Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAiWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TryAiResponse, error)
+
+	// TryAiWithResponse Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAiWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*TryAiResponse, error)
 
 	// ListChannelsWithResponse List an inbox's channels
 	//
@@ -163405,6 +163861,96 @@ func (r SearchAiKnowledgeResponse) ContentType() string {
 	return ""
 }
 
+type TryAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiTry
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+	// ApplicationproblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationproblemJSON503 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TryAiResponse) GetJSON200() *AiTry {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON503 returns the response for an HTTP 503 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON503() *Problem {
+	return r.ApplicationproblemJSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r TryAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TryAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TryAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TryAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListChannelsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -193507,6 +194053,58 @@ func (c *ClientWithResponses) SearchAiKnowledgeWithResponse(ctx context.Context,
 	return ParseSearchAiKnowledgeResponse(rsp)
 }
 
+// TryAiWithBodyWithResponse Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *ClientWithResponses) TryAiWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TryAiResponse, error) {
+	rsp, err := c.TryAiWithBody(ctx, inboxId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTryAiResponse(rsp)
+}
+
+// TryAiWithResponse Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *ClientWithResponses) TryAiWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*TryAiResponse, error) {
+	rsp, err := c.TryAi(ctx, inboxId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTryAiResponse(rsp)
+}
+
 // ListChannelsWithResponse List an inbox's channels
 //
 // Scope: `inboxes:read`.
@@ -222084,6 +222682,81 @@ func ParseSearchAiKnowledgeResponse(rsp *http.Response) (*SearchAiKnowledgeRespo
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTryAiResponse parses an HTTP response from a TryAiWithResponse call
+func ParseTryAiResponse(rsp *http.Response) (*TryAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TryAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiTry
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
 		var dest Problem
