@@ -520,7 +520,7 @@ func (s *Server) sendForward(ctx context.Context, workspaceID uuid.UUID, msg mes
 		attribute.Int("yuva.recipients", len(rcpts)), attribute.Int("yuva.message_bytes", len(raw)))
 	relayID, err := email.SendRelayed(sendCtx, s.sender, cfg, me.FromAddress, rcpts, raw)
 	telemetry.End(span, err)
-	s.noteSend(ctx, ch, err)
+	s.noteSend(ctx, ch, err, me.FromAddress)
 	return relayID, err
 }
 

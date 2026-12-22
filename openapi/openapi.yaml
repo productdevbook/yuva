@@ -645,7 +645,8 @@ tags:
       messages, and the SLA events and `reply_failed` of conversations assigned to them.
 
       Defaults by role (`defaults` in `NotificationSettings`): push for everything except, for
-      agents, `new_async_conversation` and `message_in_unassigned_conversation`; e-mail only for
+      agents, `new_async_conversation` and `message_in_unassigned_conversation` (for the members of the
+      conversation's team its push is on by default, whatever their role); e-mail only for
       `message_in_my_conversation`, `assigned_to_me`, `mentioned`, `sla_breached`,
       `forward_answer`, `scheduled_send_failed`, `mail_forwarded`, `reply_failed` and `rated_bad`, for every role.
 
@@ -29170,7 +29171,7 @@ components:
           description: The first failure of the row. Only while `failing`.
         last_error:
           type: string
-          description: The latest failure, in the mail server's words, at most 500 characters. Only while `failing`.
+          description: The latest failure, in the mail server's words, at most 500 characters. Of the addresses in it only the sender's are whole; any other keeps its domain (`*@example.com`). Only while `failing`.
         last_error_at:
           type: string
           format: date-time

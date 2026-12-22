@@ -30,6 +30,14 @@ func TestRedactAddresses(t *testing.T) {
 	}
 }
 
+func TestRedactAddressesExcept(t *testing.T) {
+	in := "failed: Help@example.com, ayse@example.com, xhelp@example.com, help@example.com.tr"
+	want := "failed: Help@example.com, *@example.com, *@example.com, *@example.com.tr"
+	if got := mail.RedactAddressesExcept(in, "", "help@example.com"); got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
 type syncBuffer struct {
 	mu  sync.Mutex
 	buf bytes.Buffer
