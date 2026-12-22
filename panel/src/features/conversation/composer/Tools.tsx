@@ -1,8 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { LayoutTemplateIcon, PaperclipIcon, SmileIcon, SparklesIcon, ZapIcon } from "lucide-react"
+import { LayoutTemplateIcon, MessagesSquareIcon, PaperclipIcon, SmileIcon, SparklesIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 
 import { PopoverButton } from "@/components/PopoverButton"
+import { Button } from "@/components/ui/button"
 import { InputGroupButton } from "@/components/ui/input-group"
 import type { ReplyChoice } from "@/features/conversation/composer/choices"
 import type { Reply } from "@/features/conversation/composer/useReply"
@@ -62,13 +63,11 @@ export function ToolPopover({
   )
 }
 
-export function Tools({
+export function InsertTool({
   inboxId,
   reply,
   tool,
   onTool,
-  onFiles,
-  onEmoji,
   onPick,
   onText,
   onDone,
@@ -77,16 +76,91 @@ export function Tools({
   reply: Reply
   tool: Tool
   onTool: (tool: Tool) => void
-  onFiles: () => void
-  onEmoji: (emoji: string) => void
   onPick: (r: ReplyChoice) => void
   onText: (text: string) => void
   onDone: () => void
 }) {
   const { t } = useLingui()
-  const { ai } = useCurrent()
   const { fields, set, note } = reply
   const [reading, setReading] = useState<HelpOption | null>(null)
+  const label = t`Canned reply, macro or help article`
+  return (
+    <>
+      <PopoverButton
+        open={tool === "insert" || tool === "article"}
+        onOpenChange={(o) => onTool(o ? "insert" : null)}
+        side="top"
+        align="end"
+        className="w-80 p-0"
+        button={
+          <Button
+            variant="outline"
+            size="sm"
+            className="shrink-0 max-sm:size-10 max-sm:px-0"
+            title={`${label} (${SHORTCUTS.insert})`}
+          >
+            <MessagesSquareIcon data-icon="inline-start" />
+            <span className="max-sm:sr-only">
+              <Trans>Saved replies</Trans>
+            </span>
+          </Button>
+        }
+      >
+        <InsertMenu
+          inboxId={inboxId}
+          articlesOnly={tool === "article"}
+          articles={note || reply.kept.length > 0 ? undefined : fields.articles}
+          onArticle={(a) => {
+            set((f) => ({ articles: [...f.articles, a] }))
+            onDone()
+          }}
+          onRead={(a) => {
+            onTool(null)
+            setReading(a)
+          }}
+          onPick={onPick}
+        />
+      </PopoverButton>
+      {reading && (
+        <Suspense fallback={null}>
+          <InternalArticle
+            inboxId={inboxId}
+            option={reading}
+            onInsert={(text) => {
+              setReading(null)
+              onText(text)
+            }}
+            onClose={() => {
+              setReading(null)
+              onDone()
+            }}
+          />
+        </Suspense>
+      )}
+    </>
+  )
+}
+
+export function Tools({
+  inboxId,
+  reply,
+  tool,
+  onTool,
+  onFiles,
+  onEmoji,
+  onDone,
+}: {
+  inboxId: string
+  reply: Reply
+  tool: Tool
+  onTool: (tool: Tool) => void
+  onFiles: () => void
+  onEmoji: (emoji: string) => void
+  onDone: () => void
+}) {
+  const { t } = useLingui()
+  const { ai } = useCurrent()
+  const { set, note } = reply
   return (
     <>
       <InputGroupButton
@@ -107,29 +181,6 @@ export function Tools({
       >
         <EmojiPanel onPick={onEmoji} />
       </ToolPopover>
-      <ToolPopover
-        label={t`Canned reply, macro or help article`}
-        keys={SHORTCUTS.insert}
-        icon={<ZapIcon />}
-        open={tool === "insert" || tool === "article"}
-        onOpenChange={(o) => onTool(o ? "insert" : null)}
-        flush
-      >
-        <InsertMenu
-          inboxId={inboxId}
-          articlesOnly={tool === "article"}
-          articles={note || reply.kept.length > 0 ? undefined : fields.articles}
-          onArticle={(a) => {
-            set((f) => ({ articles: [...f.articles, a] }))
-            onDone()
-          }}
-          onRead={(a) => {
-            onTool(null)
-            setReading(a)
-          }}
-          onPick={onPick}
-        />
-      </ToolPopover>
       {ai.offered && !note && (
         <InputGroupButton
           size="sm"
@@ -143,22 +194,6 @@ export function Tools({
             <Trans>Draft with AI</Trans>
           </span>
         </InputGroupButton>
-      )}
-      {reading && (
-        <Suspense fallback={null}>
-          <InternalArticle
-            inboxId={inboxId}
-            option={reading}
-            onInsert={(text) => {
-              setReading(null)
-              onText(text)
-            }}
-            onClose={() => {
-              setReading(null)
-              onDone()
-            }}
-          />
-        </Suspense>
       )}
       {reply.designable && (
         <ToolPopover

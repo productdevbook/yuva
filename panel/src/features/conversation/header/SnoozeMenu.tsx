@@ -28,12 +28,13 @@ export function SnoozeMenu({ open, onOpenChange }: { open: boolean; onOpenChange
         button={
           <Button
             variant="outline"
-            className="max-md:size-10 max-md:border-0 max-md:bg-transparent max-md:px-0"
+            size="sm"
+            className="max-sm:size-11 max-sm:px-0"
             aria-label={t`Snooze`}
             title={`${t`Snooze`} (${SHORTCUTS.snooze.toUpperCase()})`}
           >
             <ClockIcon data-icon="inline-start" />
-            <span className="max-md:hidden">
+            <span className="max-sm:hidden">
               <Trans>Snooze</Trans>
             </span>
           </Button>

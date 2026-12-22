@@ -709,7 +709,6 @@ msgstr "{count, plural, one {# జవాబు సమయ లక్ష్యా�
 msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# మెయిల్‌బాక్స్} other {# మెయిల్‌బాక్స్‌లు}}"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# సందేశం} other {# సందేశాలు}}"
@@ -1882,7 +1881,6 @@ msgstr "{who} “{title}”ను మూసివేశారు"
 msgid "{who} is here too"
 msgstr "{who} కూడా ఇక్కడ ఉన్నారు"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} చూస్తున్నారు"
@@ -1891,10 +1889,6 @@ msgstr "{who} చూస్తున్నారు"
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} జవాబిస్తున్నారు"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "{who} is typing…"
-msgstr "{who} టైప్ చేస్తున్నారు…"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} mentioned you"
@@ -4728,7 +4722,6 @@ msgid "Assign to a team"
 msgstr "బృందానికి కేటాయించండి"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Assign to me"
@@ -5350,7 +5343,6 @@ msgstr "ఉల్లంఘనలు"
 #: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
-#: src/features/conversation/header/TopBar.tsx
 msgid "Breadcrumb"
 msgstr "బ్రెడ్‌క్రంబ్"
 
@@ -5556,7 +5548,7 @@ msgstr "పంపగలదు"
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/conversation/ForwardDialog.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
@@ -5842,6 +5834,7 @@ msgstr "పంపే డొమైన్‌ను మార్చడం వల్
 
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/ChannelPage.tsx
@@ -6218,6 +6211,7 @@ msgstr "{date} న గడియారాలు మారతాయి; సమయ�
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/conversation/composer/InternalArticle.tsx
+#: src/features/conversation/details/Panel.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
@@ -6227,10 +6221,6 @@ msgstr "{date} న గడియారాలు మారతాయి; సమయ�
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "మూసివేయండి"
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Close as done"
-msgstr "పూర్తయినట్లు మూసివేయండి"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
@@ -6731,6 +6721,7 @@ msgstr "కొత్త మెయిల్‌తో కొనసాగించ�
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
@@ -7233,10 +7224,6 @@ msgstr "అనుకూల ఫీల్డ్"
 #: src/features/reports/ReportFilters.tsx
 msgid "Custom range…"
 msgstr "కస్టమ్ పరిధి…"
-
-#: src/features/conversation/messages/Said.tsx
-msgid "Customer"
-msgstr "కస్టమర్"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -7967,6 +7954,7 @@ msgstr "బ్రౌజర్ సెట్టింగ్‌లలో ఈ సై
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/status/Checks.tsx
 msgid "Details"
@@ -8365,6 +8353,7 @@ msgid "Drop the request"
 msgstr "అభ్యర్థనను ఉపసంహరించండి"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Due {at}"
 msgstr "గడువు {at}"
 
@@ -8608,7 +8597,7 @@ msgstr "పొదుపు"
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
@@ -11052,7 +11041,6 @@ msgstr "Zoho Mail లో Settings › Mail accounts › IMAP access తెరి
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -11781,7 +11769,7 @@ msgid "labelled {0}"
 msgstr "{0} లేబుల్ చేయబడింది"
 
 #: src/app/CommandPreview.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/migrations/DoneStep.tsx
@@ -12308,6 +12296,7 @@ msgstr "ఘటనకు లింక్ చేయండి"
 msgid "Link to your privacy page"
 msgstr "మీ గోప్యతా పేజీకి లింక్"
 
+#: src/features/conversation/details/Links.tsx
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "లింక్ చేయబడింది"
@@ -12343,7 +12332,6 @@ msgstr "లింక్ చేయడం వెంటనే అమలవుతు
 
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/reviewText.ts
-#: src/features/conversation/details/Links.tsx
 msgid "Links"
 msgstr "లింక్‌లు"
 
@@ -13462,7 +13450,7 @@ msgstr "లిస్ట్‌లో కదలండి"
 msgid "Move to a conversation to see it here."
 msgstr "ఇక్కడ చూడటానికి ఒక సంభాషణకు వెళ్లండి."
 
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 msgid "Move to inbox"
@@ -14741,10 +14729,6 @@ msgstr "స్వాగత లేదా నిర్ధారణ మెయిల
 msgid "Nobody"
 msgstr "ఎవరూ లేరు"
 
-#: src/features/conversation/details/Settings.tsx
-msgid "Nobody assigned"
-msgstr "ఎవరికీ కేటాయించలేదు"
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Nobody can insert it any more."
 msgstr "ఇకపై ఎవరూ దీన్ని చేర్చలేరు."
@@ -14875,7 +14859,7 @@ msgid "None waiting"
 msgstr "ఏదీ వేచి లేదు"
 
 #: src/features/contact/PersonTags.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "ఇంకా ఏదీ లేదు"
 
@@ -15124,6 +15108,7 @@ msgid "Not written"
 msgstr "రాయలేదు"
 
 #: src/features/conversation/composer/ModeSwitch.tsx
+#: src/features/conversation/messages/Note.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Note"
 msgstr "గమనిక"
@@ -16090,7 +16075,6 @@ msgstr "తెరిచినవి"
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/contact/PersonConversations.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -17053,7 +17037,6 @@ msgstr "అనుమతులు"
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Person.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "వ్యక్తి"
@@ -17425,6 +17408,14 @@ msgstr "PNG, JPEG లేదా WebP, గరిష్టంగా 2 MB; అది
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "ఇమెయిల్ గైడ్ వివరించినట్లు MX రికార్డ్‌లను Yuva వైపు చూపండి. ఈలోగా పాత సర్వర్‌కు ఇంకా చేరే మెయిల్‌ను సింక్ పట్టుకుంటుంది."
 
+#: src/features/conversation/details/Sla.tsx
+msgid "Policy"
+msgstr "విధానం"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Policy: {name}"
+msgstr "విధానం: {name}"
+
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17594,7 +17585,7 @@ msgstr "ప్రోయాక్టివ్ సందేశాలు"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
@@ -18703,7 +18694,6 @@ msgstr "మెయిల్‌బాక్స్ పేరు మార్చం�
 msgid "Renew it before then, or the checks fail and the page shows the component as down."
 msgstr "అప్పటికి ముందే దీన్ని పునరుద్ధరించండి, లేకపోతే తనిఖీలు విఫలమవుతాయి మరియు పేజీ భాగాన్ని డౌన్‌గా చూపుతుంది."
 
-#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -18876,6 +18866,7 @@ msgstr "జవాబు పురోగతి"
 msgid "Reply text"
 msgstr "జవాబు టెక్స్ట్"
 
+#: src/features/conversation/details/Sla.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Reply time"
 msgstr "జవాబు సమయం"
@@ -18883,6 +18874,14 @@ msgstr "జవాబు సమయం"
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Reply time breaches"
 msgstr "జవాబు సమయ ఉల్లంఘనలు"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is almost up."
+msgstr "సమాధాన సమయం దాదాపు ముగిసింది."
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is up."
+msgstr "సమాధాన సమయం ముగిసింది."
 
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/pages.ts
@@ -19467,7 +19466,7 @@ msgstr "శనివారం"
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/conversation/composer/EditButtons.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/ai/AutomaticDialog.tsx
@@ -19580,6 +19579,7 @@ msgstr "సేవ్ అయింది"
 msgid "Saved questions"
 msgstr "సేవ్ చేసిన ప్రశ్నలు"
 
+#: src/features/conversation/composer/Tools.tsx
 #: src/features/settings/pages.ts
 msgid "Saved replies"
 msgstr "సేవ్ చేసిన సమాధానాలు"
@@ -21509,7 +21509,6 @@ msgstr "SLA"
 msgid "SLA met"
 msgstr "SLA నెరవేరింది"
 
-#: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
 msgid "SLA targets"
 msgstr "SLA లక్ష్యాలు"
@@ -21609,7 +21608,6 @@ msgstr "ఇంత వరకు స్నూజ్ చేయండి"
 msgid "Snoozed"
 msgstr "స్నూజ్‌లో ఉంది"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -22198,7 +22196,7 @@ msgstr "సబ్‌డొమైన్ కనుగొనబడలేదు"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
@@ -22531,7 +22529,6 @@ msgstr "TCP తనిఖీ"
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
 #: src/features/conversation/messages/Events.tsx
-#: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
@@ -26007,6 +26004,8 @@ msgstr "కేటాయింపు తీసివేయండి"
 msgid "unassigned"
 msgstr "కేటాయించనివి"
 
+#: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -26965,7 +26964,6 @@ msgstr "వేచి ఉన్నాయి"
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsTop.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/inbox/viewNames.ts
@@ -27123,6 +27121,7 @@ msgid "Warn before it is due"
 msgstr "గడువుకు ముందు హెచ్చరించండి"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Was due {at}"
 msgstr "గడువు {at} ఉండింది"
 
@@ -27818,10 +27817,6 @@ msgstr "Windows-1254 (టర్కిష్ Excel)"
 msgid "With “Send now” it goes out as soon as someone approves it."
 msgstr "“ఇప్పుడే పంపండి”తో, ఎవరైనా ఆమోదించిన వెంటనే అది వెళ్తుంది."
 
-#: src/features/conversation/header/Facts.tsx
-msgid "With {assigned}"
-msgstr "{assigned} తో"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "with {via}"
 msgstr "{via}తో"
@@ -28135,21 +28130,9 @@ msgstr "తప్పు"
 msgid "Wrong answer"
 msgstr "తప్పు సమాధానం"
 
-#: src/features/conversation/messages/Said.tsx
-msgid "wrote"
-msgstr "రాశారు"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "wrote {ago}"
 msgstr "{ago} రాశారు"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote from {from} on {day}"
-msgstr "{day}న {from} నుండి రాశారు"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote on {day}"
-msgstr "{day}న రాశారు"
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Wrote: {title}"
@@ -28184,6 +28167,7 @@ msgstr "నిన్న"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
 #: src/features/inbox/drafts/DraftCard.tsx

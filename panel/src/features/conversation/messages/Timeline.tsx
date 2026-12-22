@@ -52,8 +52,9 @@ function scrollToMessage(id: string, behavior: ScrollBehavior = "auto") {
 }
 
 function scrollToEnd() {
+  const thread = document.querySelector<HTMLElement>("[data-thread-scroll]")
   const page = document.scrollingElement ?? document.documentElement
-  page.scrollTo({ top: page.scrollHeight })
+  for (const box of [thread, page]) box?.scrollTo({ top: box.scrollHeight })
 }
 
 function useScrolling(thread: ThreadData, queued: number, current?: string) {

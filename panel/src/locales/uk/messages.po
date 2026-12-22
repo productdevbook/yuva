@@ -709,7 +709,6 @@ msgstr "{count, plural, one {# перевищує цільовий час від
 msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# поштова скринька} few {# поштові скриньки} many {# поштових скриньок} other {# поштової скриньки}}"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# повідомлення} few {# повідомлення} many {# повідомлень} other {# повідомлення}}"
@@ -1882,7 +1881,6 @@ msgstr "{who} закрив(-ла) «{title}»"
 msgid "{who} is here too"
 msgstr "{who} теж тут"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} дивиться"
@@ -1891,10 +1889,6 @@ msgstr "{who} дивиться"
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} пише відповідь"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "{who} is typing…"
-msgstr "{who} друкує…"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} mentioned you"
@@ -4728,7 +4722,6 @@ msgid "Assign to a team"
 msgstr "Призначити команді"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Assign to me"
@@ -5350,7 +5343,6 @@ msgstr "Порушення"
 #: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
-#: src/features/conversation/header/TopBar.tsx
 msgid "Breadcrumb"
 msgstr "Навігаційний ланцюжок"
 
@@ -5556,7 +5548,7 @@ msgstr "Може надсилати"
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/conversation/ForwardDialog.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
@@ -5842,6 +5834,7 @@ msgstr "Зміна домену надсилання вимикає підпис
 
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/ChannelPage.tsx
@@ -6218,6 +6211,7 @@ msgstr "Годинники переводять {date}; години лишаю�
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/conversation/composer/InternalArticle.tsx
+#: src/features/conversation/details/Panel.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
@@ -6227,10 +6221,6 @@ msgstr "Годинники переводять {date}; години лишаю�
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "Закрити"
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Close as done"
-msgstr "Закрити як виконане"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
@@ -6731,6 +6721,7 @@ msgstr "Продовжити з новішою поштою"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
@@ -7233,10 +7224,6 @@ msgstr "Користувацьке поле"
 #: src/features/reports/ReportFilters.tsx
 msgid "Custom range…"
 msgstr "Власний діапазон…"
-
-#: src/features/conversation/messages/Said.tsx
-msgid "Customer"
-msgstr "Клієнт"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -7967,6 +7954,7 @@ msgstr "Сповіщення на робочому столі заблокова
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/status/Checks.tsx
 msgid "Details"
@@ -8365,6 +8353,7 @@ msgid "Drop the request"
 msgstr "Відкликати запит"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Due {at}"
 msgstr "Термін {at}"
 
@@ -8608,7 +8597,7 @@ msgstr "Економний"
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
@@ -11052,7 +11041,6 @@ msgstr "У Zoho Mail відкрийте «Налаштування › Пошт�
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -11781,7 +11769,7 @@ msgid "labelled {0}"
 msgstr "з міткою: {0}"
 
 #: src/app/CommandPreview.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/migrations/DoneStep.tsx
@@ -12308,6 +12296,7 @@ msgstr "Прив’язати до інциденту"
 msgid "Link to your privacy page"
 msgstr "Посилання на вашу сторінку про конфіденційність"
 
+#: src/features/conversation/details/Links.tsx
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "Пов’язано"
@@ -12343,7 +12332,6 @@ msgstr "Прив’язка діє одразу. Щоб відв’язати, �
 
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/reviewText.ts
-#: src/features/conversation/details/Links.tsx
 msgid "Links"
 msgstr "Посилання"
 
@@ -13462,7 +13450,7 @@ msgstr "Переміщуватися по списку"
 msgid "Move to a conversation to see it here."
 msgstr "Перейдіть до розмови, щоб побачити її тут."
 
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 msgid "Move to inbox"
@@ -14741,10 +14729,6 @@ msgstr "Ні вітальний лист, ні лист із підтвердж�
 msgid "Nobody"
 msgstr "Ніхто"
 
-#: src/features/conversation/details/Settings.tsx
-msgid "Nobody assigned"
-msgstr "Ніхто не призначений"
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Nobody can insert it any more."
 msgstr "Більше ніхто не зможе її вставити."
@@ -14875,7 +14859,7 @@ msgid "None waiting"
 msgstr "Ніхто не чекає"
 
 #: src/features/contact/PersonTags.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "Поки що немає"
 
@@ -15124,6 +15108,7 @@ msgid "Not written"
 msgstr "Не написано"
 
 #: src/features/conversation/composer/ModeSwitch.tsx
+#: src/features/conversation/messages/Note.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Note"
 msgstr "Нотатка"
@@ -16090,7 +16075,6 @@ msgstr "відкрито"
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/contact/PersonConversations.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -17053,7 +17037,6 @@ msgstr "Дозволи"
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Person.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "Людина"
@@ -17425,6 +17408,14 @@ msgstr "PNG, JPEG або WebP, не більше 2 МБ; обрізається 
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Спрямуйте записи MX на Yuva, як описано в посібнику з пошти. Синхронізація підхоплює пошту, яка тим часом ще надходить на старий сервер."
 
+#: src/features/conversation/details/Sla.tsx
+msgid "Policy"
+msgstr "Правило"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Policy: {name}"
+msgstr "Правило: {name}"
+
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17594,7 +17585,7 @@ msgstr "Проактивні повідомлення"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
@@ -18703,7 +18694,6 @@ msgstr "Перейменувати скриньку"
 msgid "Renew it before then, or the checks fail and the page shows the component as down."
 msgstr "Продовжте його до цього терміну, інакше перевірки завершуватимуться помилкою, а сторінка покаже компонент як неробочий."
 
-#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -18876,6 +18866,7 @@ msgstr "Хід надсилання відповіді"
 msgid "Reply text"
 msgstr "Текст відповіді"
 
+#: src/features/conversation/details/Sla.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Reply time"
 msgstr "Час відповіді"
@@ -18883,6 +18874,14 @@ msgstr "Час відповіді"
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Reply time breaches"
 msgstr "Порушення часу відповіді"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is almost up."
+msgstr "Час на відповідь майже минув."
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is up."
+msgstr "Час на відповідь минув."
 
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/pages.ts
@@ -19467,7 +19466,7 @@ msgstr "Субота"
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/conversation/composer/EditButtons.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/ai/AutomaticDialog.tsx
@@ -19580,6 +19579,7 @@ msgstr "Збережено"
 msgid "Saved questions"
 msgstr "Збережені запитання"
 
+#: src/features/conversation/composer/Tools.tsx
 #: src/features/settings/pages.ts
 msgid "Saved replies"
 msgstr "Збережені відповіді"
@@ -21509,7 +21509,6 @@ msgstr "SLA"
 msgid "SLA met"
 msgstr "SLA виконано"
 
-#: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
 msgid "SLA targets"
 msgstr "Цілі SLA"
@@ -21609,7 +21608,6 @@ msgstr "Відкласти до"
 msgid "Snoozed"
 msgstr "Відкладено"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -22198,7 +22196,7 @@ msgstr "Піддомен не знайдено"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
@@ -22531,7 +22529,6 @@ msgstr "TCP-перевірка"
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
 #: src/features/conversation/messages/Events.tsx
-#: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
@@ -26007,6 +26004,8 @@ msgstr "Зняти призначення"
 msgid "unassigned"
 msgstr "не призначено"
 
+#: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -26965,7 +26964,6 @@ msgstr "очікує"
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsTop.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/inbox/viewNames.ts
@@ -27123,6 +27121,7 @@ msgid "Warn before it is due"
 msgstr "Попереджати до терміну"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Was due {at}"
 msgstr "Термін минув {at}"
 
@@ -27818,10 +27817,6 @@ msgstr "Windows-1254 (турецький Excel)"
 msgid "With “Send now” it goes out as soon as someone approves it."
 msgstr "За «Надіслати зараз» розсилка йде, щойно хтось її схвалить."
 
-#: src/features/conversation/header/Facts.tsx
-msgid "With {assigned}"
-msgstr "З {assigned}"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "with {via}"
 msgstr "через {via}"
@@ -28135,21 +28130,9 @@ msgstr "Неправильно"
 msgid "Wrong answer"
 msgstr "Неправильна відповідь"
 
-#: src/features/conversation/messages/Said.tsx
-msgid "wrote"
-msgstr "написав(ла)"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "wrote {ago}"
 msgstr "написав(-ла) {ago}"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote from {from} on {day}"
-msgstr "написав(ла) з {from}, {day}"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote on {day}"
-msgstr "написав(ла) {day}"
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Wrote: {title}"
@@ -28184,6 +28167,7 @@ msgstr "Учора"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
 #: src/features/inbox/drafts/DraftCard.tsx

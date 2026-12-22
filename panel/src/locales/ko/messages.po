@@ -709,7 +709,6 @@ msgstr "{count, plural, other {#개가 답장 시간 목표를 넘겼습니다}}
 msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, other {메일함 #개}}"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, other {메시지 #개}}"
@@ -1882,7 +1881,6 @@ msgstr "{who}님이 “{title}”을(를) 종료했습니다"
 msgid "{who} is here too"
 msgstr "{who}님도 여기에 있습니다"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who}님이 보는 중입니다"
@@ -1891,10 +1889,6 @@ msgstr "{who}님이 보는 중입니다"
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who}님이 답장 중입니다"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "{who} is typing…"
-msgstr "{who}님이 입력 중…"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} mentioned you"
@@ -4728,7 +4722,6 @@ msgid "Assign to a team"
 msgstr "팀에 배정"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Assign to me"
@@ -5350,7 +5343,6 @@ msgstr "초과"
 #: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
-#: src/features/conversation/header/TopBar.tsx
 msgid "Breadcrumb"
 msgstr "탐색 경로"
 
@@ -5556,7 +5548,7 @@ msgstr "발송 가능"
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/conversation/ForwardDialog.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
@@ -5842,6 +5834,7 @@ msgstr "발송 도메인을 바꾸면 새 도메인에서 다시 켤 때까지 D
 
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/ChannelPage.tsx
@@ -6218,6 +6211,7 @@ msgstr "{date}에 시계가 바뀝니다. 발송 시간은 현지 시간으로 {
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/conversation/composer/InternalArticle.tsx
+#: src/features/conversation/details/Panel.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
@@ -6227,10 +6221,6 @@ msgstr "{date}에 시계가 바뀝니다. 발송 시간은 현지 시간으로 {
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "닫기"
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Close as done"
-msgstr "완료로 닫기"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
@@ -6731,6 +6721,7 @@ msgstr "최신 메일부터 계속"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
@@ -7233,10 +7224,6 @@ msgstr "사용자 지정 필드"
 #: src/features/reports/ReportFilters.tsx
 msgid "Custom range…"
 msgstr "직접 지정…"
-
-#: src/features/conversation/messages/Said.tsx
-msgid "Customer"
-msgstr "고객"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -7967,6 +7954,7 @@ msgstr "브라우저 설정에서 이 사이트의 데스크톱 알림이 차단
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/status/Checks.tsx
 msgid "Details"
@@ -8365,6 +8353,7 @@ msgid "Drop the request"
 msgstr "요청 취소"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Due {at}"
 msgstr "기한 {at}"
 
@@ -8608,7 +8597,7 @@ msgstr "경제형"
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
@@ -11052,7 +11041,6 @@ msgstr "Zoho Mail에서 설정 › 메일 계정 › IMAP 접근을 열고 IMAP�
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -11781,7 +11769,7 @@ msgid "labelled {0}"
 msgstr "레이블 {0}"
 
 #: src/app/CommandPreview.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/migrations/DoneStep.tsx
@@ -12308,6 +12296,7 @@ msgstr "인시던트에 연결"
 msgid "Link to your privacy page"
 msgstr "개인정보 처리방침 페이지 링크"
 
+#: src/features/conversation/details/Links.tsx
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "연결됨"
@@ -12343,7 +12332,6 @@ msgstr "연결은 즉시 적용됩니다. 연결을 해제하려면 메일함의
 
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/reviewText.ts
-#: src/features/conversation/details/Links.tsx
 msgid "Links"
 msgstr "링크"
 
@@ -13462,7 +13450,7 @@ msgstr "리스트에서 이동"
 msgid "Move to a conversation to see it here."
 msgstr "여기에 표시하려면 대화로 이동하세요."
 
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 msgid "Move to inbox"
@@ -14741,10 +14729,6 @@ msgstr "환영 메일과 확인 메일은 보내지 않습니다. 모든 구독�
 msgid "Nobody"
 msgstr "없음"
 
-#: src/features/conversation/details/Settings.tsx
-msgid "Nobody assigned"
-msgstr "담당자 없음"
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Nobody can insert it any more."
 msgstr "더 이상 아무도 삽입할 수 없습니다."
@@ -14875,7 +14859,7 @@ msgid "None waiting"
 msgstr "대기 중 없음"
 
 #: src/features/contact/PersonTags.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "아직 없음"
 
@@ -15124,6 +15108,7 @@ msgid "Not written"
 msgstr "작성되지 않음"
 
 #: src/features/conversation/composer/ModeSwitch.tsx
+#: src/features/conversation/messages/Note.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Note"
 msgstr "메모"
@@ -16090,7 +16075,6 @@ msgstr "열림"
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/contact/PersonConversations.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -17053,7 +17037,6 @@ msgstr "권한"
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Person.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "사람"
@@ -17425,6 +17408,14 @@ msgstr "PNG, JPEG, WebP, 최대 2MB이며 정사각형으로 잘립니다. 없�
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "메일 가이드의 설명대로 MX 레코드를 Yuva로 향하게 하세요. 그동안 예전 서버에 도착하는 메일은 동기화가 놓치지 않고 가져옵니다."
 
+#: src/features/conversation/details/Sla.tsx
+msgid "Policy"
+msgstr "정책"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Policy: {name}"
+msgstr "정책: {name}"
+
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17594,7 +17585,7 @@ msgstr "선제 메시지"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
@@ -18703,7 +18694,6 @@ msgstr "메일함 이름 바꾸기"
 msgid "Renew it before then, or the checks fail and the page shows the component as down."
 msgstr "그 전에 갱신하지 않으면 점검이 실패하고 페이지에 구성 요소가 중단으로 표시됩니다."
 
-#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -18876,6 +18866,7 @@ msgstr "답장 진행 상황"
 msgid "Reply text"
 msgstr "답장 텍스트"
 
+#: src/features/conversation/details/Sla.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Reply time"
 msgstr "답장 시간"
@@ -18883,6 +18874,14 @@ msgstr "답장 시간"
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Reply time breaches"
 msgstr "답장 시간 초과"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is almost up."
+msgstr "답장 시간이 거의 끝났습니다."
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is up."
+msgstr "답장 시간이 지났습니다."
 
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/pages.ts
@@ -19467,7 +19466,7 @@ msgstr "토요일"
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/conversation/composer/EditButtons.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/ai/AutomaticDialog.tsx
@@ -19580,6 +19579,7 @@ msgstr "저장됨"
 msgid "Saved questions"
 msgstr "저장된 질문"
 
+#: src/features/conversation/composer/Tools.tsx
 #: src/features/settings/pages.ts
 msgid "Saved replies"
 msgstr "저장된 답장"
@@ -21509,7 +21509,6 @@ msgstr "SLA"
 msgid "SLA met"
 msgstr "SLA 충족"
 
-#: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
 msgid "SLA targets"
 msgstr "SLA 목표"
@@ -21609,7 +21608,6 @@ msgstr "다시 알림 시각"
 msgid "Snoozed"
 msgstr "다시 알림 설정됨"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -22198,7 +22196,7 @@ msgstr "서브도메인을 찾을 수 없음"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
@@ -22531,7 +22529,6 @@ msgstr "TCP 확인"
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
 #: src/features/conversation/messages/Events.tsx
-#: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
@@ -26007,6 +26004,8 @@ msgstr "배정 해제"
 msgid "unassigned"
 msgstr "배정되지 않음"
 
+#: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -26965,7 +26964,6 @@ msgstr "대기 중"
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsTop.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/inbox/viewNames.ts
@@ -27123,6 +27121,7 @@ msgid "Warn before it is due"
 msgstr "기한 전에 경고"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Was due {at}"
 msgstr "기한은 {at}였습니다"
 
@@ -27818,10 +27817,6 @@ msgstr "Windows-1254(터키어 Excel)"
 msgid "With “Send now” it goes out as soon as someone approves it."
 msgstr "‘지금 발송’을 선택하면 누군가 승인하는 즉시 발송됩니다."
 
-#: src/features/conversation/header/Facts.tsx
-msgid "With {assigned}"
-msgstr "{assigned}님과"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "with {via}"
 msgstr "{via}(으)로"
@@ -28135,21 +28130,9 @@ msgstr "틀림"
 msgid "Wrong answer"
 msgstr "잘못된 답변"
 
-#: src/features/conversation/messages/Said.tsx
-msgid "wrote"
-msgstr "작성함"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "wrote {ago}"
 msgstr "{ago} 작성"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote from {from} on {day}"
-msgstr "{day}에 {from}에서 작성함"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote on {day}"
-msgstr "{day}에 작성함"
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Wrote: {title}"
@@ -28184,6 +28167,7 @@ msgstr "어제"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
 #: src/features/inbox/drafts/DraftCard.tsx

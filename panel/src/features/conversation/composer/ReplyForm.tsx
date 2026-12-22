@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CheckIcon, RotateCcwIcon, SendIcon, TypeIcon } from "lucide-react"
+import { CheckIcon, SendIcon, TypeIcon } from "lucide-react"
 import { Suspense, useEffect, useImperativeHandle, useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -26,7 +26,7 @@ import { EditButtons } from "@/features/conversation/composer/EditButtons"
 import { SendButtons } from "@/features/conversation/composer/SendButtons"
 import { SignatureRow } from "@/features/conversation/composer/SignatureRow"
 import { Suggestion } from "@/features/conversation/composer/Suggestion"
-import { Tools, type Tool } from "@/features/conversation/composer/Tools"
+import { InsertTool, Tools, type Tool } from "@/features/conversation/composer/Tools"
 import { useInsertion } from "@/features/conversation/composer/useInsertion"
 import { useMacroPreview } from "@/features/conversation/composer/useMacroPreview"
 import { useReply } from "@/features/conversation/composer/useReply"
@@ -36,50 +36,17 @@ import { useCurrent } from "@/features/conversation/current"
 import type { ThreadContext } from "@/features/conversation/messages/context"
 import { format, type Format } from "@/features/public/writing/markdown"
 import { ApiError, type Message, type SavedFile } from "@/lib/api"
-import { initials } from "@/lib/format"
 import { lazy } from "@/lib/lazy"
 import { withoutPictures } from "@/lib/mailBody"
-import { useSession } from "@/lib/session"
 import { mod } from "@/lib/shortcuts"
 import { toast } from "@/lib/toast"
 import { cn } from "@/lib/utils"
-import { memberName, useMemberMap } from "@/lib/workspace"
 
 const RecipientFields = lazy(() =>
   import("@/features/conversation/composer/Recipients").then((m) => ({ default: m.RecipientFields }))
 )
 
 const still = () => undefined
-
-function MyAvatar() {
-  const me = useSession().membership.member_id
-  const member = useMemberMap().get(me)
-  return (
-    <span
-      aria-hidden
-      className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-medium text-primary max-sm:hidden"
-    >
-      {member ? initials(memberName(member)) : null}
-    </span>
-  )
-}
-
-function CloseButton({ body, onSendAndClose }: { body: boolean; onSendAndClose: () => void }) {
-  const { c, actions } = useCurrent()
-  if (c.status === "closed")
-    return (
-      <Button variant="outline" onClick={actions.reopen}>
-        <RotateCcwIcon data-icon="inline-start" />
-        <Trans>Reopen</Trans>
-      </Button>
-    )
-  return (
-    <Button variant="outline" onClick={body ? onSendAndClose : actions.close}>
-      <CheckIcon data-icon="inline-start" />
-      {body ? <Trans>Send and close</Trans> : <Trans>Close as done</Trans>}
-    </Button>
-  )
-}
 
 export function ReplyForm({
   ref,
@@ -316,184 +283,186 @@ export function ReplyForm({
           <RecipientFields reply={reply} />
         </Suspense>
       )}
-      <div className="flex gap-3">
-        <MyAvatar />
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <div className="relative overflow-hidden rounded-lg border">
-            <TriggerMenu menu={trigger} />
-            <div className="flex items-end border-b bg-band px-2 pt-2">
-              <ModeSwitch
-                mode={fields.mode}
-                preview={preview}
-                onPreview={() => setPreview(true)}
-                onMode={(mode) => {
-                  setPreview(false)
-                  set({ mode })
-                  requestAnimationFrame(focus)
-                }}
-              />
-            </div>
-            <InputGroup className="rounded-none border-0 shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0">
-              {(status.hint || (addressed && !addressOpen)) && (
-                <InputGroupAddon align="block-start" onClick={still} className="flex-wrap gap-y-1 pb-0">
-                  {addressed && !addressOpen && (
-                    <>
-                      <RecipientLine reply={reply} onOpen={() => openAddress(TO_ID)} />
-                      <AskedAddress reply={reply} />
-                      <NoEarlierMail reply={reply} />
-                    </>
-                  )}
-                  {status.hint && (editing || !addressed || addressOpen) && (
-                    <span className="min-w-0 truncate text-xs">{status.hint}</span>
-                  )}
-                </InputGroupAddon>
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
+        <ModeSwitch
+          mode={fields.mode}
+          preview={preview}
+          onPreview={() => setPreview(true)}
+          onMode={(mode) => {
+            setPreview(false)
+            set({ mode })
+            requestAnimationFrame(focus)
+          }}
+        />
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-ink-quiet">
+          {addressed && !addressOpen && (
+            <>
+              <RecipientLine reply={reply} onOpen={() => openAddress(TO_ID)} />
+              <AskedAddress reply={reply} />
+              <NoEarlierMail reply={reply} />
+            </>
+          )}
+          {status.hint && (editing || !addressed || addressOpen) && (
+            <span className="min-w-0 truncate">{status.hint}</span>
+          )}
+        </div>
+        <InsertTool
+          inboxId={c.inbox_id}
+          reply={reply}
+          tool={tool}
+          onTool={openTool}
+          onPick={insert}
+          onText={(text) => putHere(text, true)}
+          onDone={() => {
+            setTool(null)
+            focus()
+          }}
+        />
+      </div>
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-lg border bg-surface focus-within:border-brand",
+          note && !preview && "bg-note"
+        )}
+      >
+        <TriggerMenu menu={trigger} />
+        <InputGroup className="rounded-none border-0 bg-transparent shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0 dark:bg-transparent">
+          {reply.formats && !preview && (
+            <InputGroupAddon
+              align="block-start"
+              onClick={still}
+              className={cn("py-0 pt-1", !formatting && "max-sm:hidden")}
+            >
+              <FormatRow onFormat={onFormat} />
+            </InputGroupAddon>
+          )}
+          {preview ? (
+            <div dir="auto" className="min-h-[88px] w-full px-3 py-2 leading-5">
+              {!body.trim() ? (
+                <span className="text-ink-quiet">{t`Nothing to preview`}</span>
+              ) : reply.markdown ? (
+                <MailPreview body={body} files={files} kept={reply.kept} />
+              ) : (
+                <div className="whitespace-pre-wrap">
+                  {withoutPictures(body, reply.kept.length + files.length).trim()}
+                </div>
               )}
-              {reply.formats && !preview && (
-                <InputGroupAddon
-                  align="block-start"
-                  onClick={still}
-                  className={cn("py-0 pt-1", !formatting && "max-sm:hidden")}
-                >
-                  <FormatRow onFormat={onFormat} />
-                </InputGroupAddon>
-              )}
-              {preview ? (
-                <div dir="auto" className="min-h-28 w-full px-3 py-2.5 text-[15px] leading-relaxed">
-                  {!body.trim() ? (
-                    <span className="text-muted-foreground">{t`Nothing to preview`}</span>
-                  ) : reply.markdown ? (
-                    <MailPreview body={body} files={files} kept={reply.kept} />
+              {reply.mailed && latest && !reply.toFixed && (
+                <div className="pt-3 text-xs text-ink-quiet">
+                  {reply.newcomer ? (
+                    <NoEarlierMail reply={reply} />
                   ) : (
-                    <div className="whitespace-pre-wrap">
-                      {withoutPictures(body, reply.kept.length + files.length).trim()}
-                    </div>
-                  )}
-                  {reply.mailed && latest && !reply.toFixed && (
-                    <div className="pt-3 text-xs text-muted-foreground">
-                      {reply.newcomer ? (
-                        <NoEarlierMail reply={reply} />
-                      ) : (
-                        <Trans>Earlier mail that everyone here already received is added below your text.</Trans>
-                      )}
-                    </div>
+                    <Trans>Earlier mail that everyone here already received is added below your text.</Trans>
                   )}
                 </div>
-              ) : (
-                <InputGroupTextarea
-                  {...trigger.input}
-                  ref={textarea}
-                  name="reply-body"
-                  value={body}
-                  rows={4}
-                  dir="auto"
-                  readOnly={blocked}
-                  aria-label={note ? t`Team note` : t`Reply`}
-                  placeholder={placeholder}
-                  className={cn(
-                    "max-h-[40svh] min-h-28 text-[15px] md:text-[15px]",
-                    formatting && "max-sm:min-h-18",
-                    note && "bg-note"
-                  )}
-                  onChange={(e) => {
-                    set({ body: e.target.value })
-                    trigger.input.onSelect(e)
-                    if (note) return
-                    if (e.target.value.trim()) typing.typed()
-                    else typing.stop()
-                  }}
-                  onBlur={() => {
-                    typing.stop()
-                    trigger.close()
-                  }}
-                  onPaste={(e) => {
-                    const pasted = Array.from(e.clipboardData.files)
-                    if (pasted.length === 0) return
-                    e.preventDefault()
-                    addToText(pasted)
-                  }}
-                  onDrop={(e) => {
-                    const dropped = Array.from(e.dataTransfer.files)
-                    if (dropped.length === 0 || blocked) return
-                    e.preventDefault()
-                    addToText(dropped)
-                  }}
-                  onKeyDown={onKeyDown}
-                />
               )}
-              {(files.length + savedFiles.length > 0 || chips || (!note && reply.kept.length > 0)) && (
-                <Additions reply={reply} />
+            </div>
+          ) : (
+            <InputGroupTextarea
+              {...trigger.input}
+              ref={textarea}
+              name="reply-body"
+              value={body}
+              rows={4}
+              dir="auto"
+              readOnly={blocked}
+              aria-label={note ? t`Team note` : t`Reply`}
+              placeholder={placeholder}
+              className={cn(
+                "max-h-[40svh] min-h-[88px] bg-transparent text-sm leading-5 md:text-sm",
+                formatting && "max-sm:min-h-18"
               )}
-              {signature && (
-                <SignatureRow
-                  html={signature}
-                  off={fields.unsigned}
-                  onToggle={() => set({ unsigned: !fields.unsigned })}
-                />
-              )}
-              <InputGroupAddon align="block-end" onClick={still} className="flex-wrap gap-1 border-t">
-                {reply.formats && !preview && (
-                  <InputGroupButton
-                    size="icon-sm"
-                    className="sm:hidden"
-                    aria-label={t`Formatting`}
-                    aria-expanded={formatting}
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => setFormatting(!formatting)}
-                  >
-                    <TypeIcon />
-                  </InputGroupButton>
-                )}
-                <Tools
-                  inboxId={c.inbox_id}
-                  reply={reply}
-                  tool={tool}
-                  onTool={openTool}
-                  onFiles={() => picker.current?.click()}
-                  onEmoji={(emoji) => {
-                    setTool(null)
-                    putHere(emoji)
-                  }}
-                  onPick={insert}
-                  onText={(text) => putHere(text, true)}
-                  onDone={() => {
-                    setTool(null)
-                    focus()
-                  }}
-                />
-                <span className="truncate text-xs text-muted-foreground max-sm:hidden">
-                  <Trans>
-                    Drop files here. <Kbd>/</Kbd> saved replies and macros. <Kbd>{sendKeys}</Kbd> sends.
-                  </Trans>
-                </span>
-                <span className="ml-auto truncate px-1 text-xs max-sm:hidden" aria-live="polite">
-                  {status.saved}
-                </span>
-              </InputGroupAddon>
-            </InputGroup>
-          </div>
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            {addressed && !editing && <ReplySummary reply={reply} />}
-            {editing ? (
-              <EditButtons reply={reply} />
-            ) : note ? (
-              <Button onClick={() => submit(false)}>
-                <Trans>Save note</Trans>
-                <SendIcon data-icon="inline-end" />
-              </Button>
-            ) : (
-              <>
-                <CloseButton body={!!body.trim()} onSendAndClose={() => submit(true)} />
-                <SendButtons
-                  reply={reply}
-                  fallback={fallback}
-                  onSend={submit}
-                  open={sendMenu}
-                  onOpenChange={setSendMenu}
-                />
-              </>
+              onChange={(e) => {
+                set({ body: e.target.value })
+                trigger.input.onSelect(e)
+                if (note) return
+                if (e.target.value.trim()) typing.typed()
+                else typing.stop()
+              }}
+              onBlur={() => {
+                typing.stop()
+                trigger.close()
+              }}
+              onPaste={(e) => {
+                const pasted = Array.from(e.clipboardData.files)
+                if (pasted.length === 0) return
+                e.preventDefault()
+                addToText(pasted)
+              }}
+              onDrop={(e) => {
+                const dropped = Array.from(e.dataTransfer.files)
+                if (dropped.length === 0 || blocked) return
+                e.preventDefault()
+                addToText(dropped)
+              }}
+              onKeyDown={onKeyDown}
+            />
+          )}
+          {(files.length + savedFiles.length > 0 || chips || (!note && reply.kept.length > 0)) && (
+            <Additions reply={reply} />
+          )}
+          {signature && (
+            <SignatureRow html={signature} off={fields.unsigned} onToggle={() => set({ unsigned: !fields.unsigned })} />
+          )}
+          <InputGroupAddon align="block-end" onClick={still} className="flex-wrap gap-1 border-t">
+            {reply.formats && !preview && (
+              <InputGroupButton
+                size="icon-sm"
+                className="sm:hidden"
+                aria-label={t`Formatting`}
+                aria-expanded={formatting}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => setFormatting(!formatting)}
+              >
+                <TypeIcon />
+              </InputGroupButton>
             )}
-          </div>
-        </div>
+            <Tools
+              inboxId={c.inbox_id}
+              reply={reply}
+              tool={tool}
+              onTool={openTool}
+              onFiles={() => picker.current?.click()}
+              onEmoji={(emoji) => {
+                setTool(null)
+                putHere(emoji)
+              }}
+              onDone={() => {
+                setTool(null)
+                focus()
+              }}
+            />
+            <span className="truncate text-xs text-ink-quiet max-sm:hidden">
+              <Trans>
+                Drop files here. <Kbd>/</Kbd> saved replies and macros. <Kbd>{sendKeys}</Kbd> sends.
+              </Trans>
+            </span>
+            <span className="ml-auto truncate px-1 text-xs max-sm:hidden" aria-live="polite">
+              {status.saved}
+            </span>
+          </InputGroupAddon>
+        </InputGroup>
+      </div>
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        {addressed && !editing && <ReplySummary reply={reply} />}
+        {editing ? (
+          <EditButtons reply={reply} />
+        ) : note ? (
+          <Button onClick={() => submit(false)}>
+            <SendIcon data-icon="inline-start" />
+            <Trans>Save note</Trans>
+          </Button>
+        ) : (
+          <>
+            {c.status !== "closed" && !!body.trim() && (
+              <Button variant="outline" onClick={() => submit(true)}>
+                <CheckIcon data-icon="inline-start" />
+                <Trans>Send and close</Trans>
+              </Button>
+            )}
+            <SendButtons reply={reply} fallback={fallback} onSend={submit} open={sendMenu} onOpenChange={setSendMenu} />
+          </>
+        )}
       </div>
       {macroDialog}
       <input

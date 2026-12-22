@@ -6,7 +6,6 @@ import { Device } from "@/features/conversation/details/Device"
 import { Earlier } from "@/features/conversation/details/Earlier"
 import { Fields } from "@/features/conversation/details/Fields"
 import { Followers } from "@/features/conversation/details/Followers"
-import { Labels } from "@/features/conversation/details/Labels"
 import { Links } from "@/features/conversation/details/Links"
 import { Media } from "@/features/conversation/details/Media"
 import { Notes } from "@/features/conversation/details/Notes"
@@ -15,8 +14,7 @@ import { People } from "@/features/conversation/details/People"
 import { Person } from "@/features/conversation/details/Person"
 import { ReadArticle } from "@/features/conversation/details/ReadArticle"
 import { Notifications } from "@/features/conversation/details/Notifications"
-import { Product } from "@/features/conversation/details/Product"
-import { Assignee, Priority } from "@/features/conversation/details/Settings"
+import { ConversationFacts } from "@/features/conversation/details/Settings"
 import { Sla } from "@/features/conversation/details/Sla"
 import type { Open } from "@/features/conversation/open"
 import { currentRating, RatingMark } from "@/features/conversation/rating"
@@ -38,7 +36,7 @@ function Origin() {
     c.imported && t`Imported`,
   ]
   return (
-    <p className="text-xs text-muted-foreground">
+    <p className="border-t p-4 text-xs text-ink-quiet">
       {parts.filter(Boolean).join(" · ")} {rating && <RatingMark rating={rating.rating} comment={rating.comment} />}
     </p>
   )
@@ -49,19 +47,16 @@ export function Details({ messages, onOpen }: { messages: Message[]; onOpen: (op
   const movable = useInboxes().data?.some((i) => i.id !== c.inbox_id && i.purpose === c.inbox_purpose)
   return (
     <>
-      <Assignee onOpen={onOpen} />
-      <Labels onOpen={onOpen} />
-      <Product onMove={editable && movable ? () => onOpen("move") : undefined} />
-      <Priority onOpen={onOpen} />
       <Person onOpen={onOpen} />
+      <Sla />
+      <ConversationFacts onOpen={onOpen} onMove={editable && movable ? () => onOpen("move") : undefined} />
+      <Links />
       <ReadArticle />
       <Device />
       <Earlier />
       <Notes />
       {c.channel_kind === "email" && editable ? <Participants /> : <People messages={messages} />}
       {editable && <Fields />}
-      <Sla />
-      <Links />
       {letters && <Contents messages={messages} />}
       <Media messages={messages} />
       <Followers />

@@ -709,7 +709,6 @@ msgstr "{count, plural, one {# supera l’objectiu de temps de resposta} other {
 msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# bústia} other {# bústies}}"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# missatge} other {# missatges}}"
@@ -1882,7 +1881,6 @@ msgstr "{who} ha tancat «{title}»"
 msgid "{who} is here too"
 msgstr "{who} també és aquí"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} està mirant"
@@ -1891,10 +1889,6 @@ msgstr "{who} està mirant"
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} està responent"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "{who} is typing…"
-msgstr "{who} està escrivint…"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} mentioned you"
@@ -4728,7 +4722,6 @@ msgid "Assign to a team"
 msgstr "Assigna a un equip"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Assign to me"
@@ -5350,7 +5343,6 @@ msgstr "Incompliments"
 #: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
-#: src/features/conversation/header/TopBar.tsx
 msgid "Breadcrumb"
 msgstr "Ruta de navegació"
 
@@ -5556,7 +5548,7 @@ msgstr "Pot enviar"
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/conversation/ForwardDialog.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
@@ -5842,6 +5834,7 @@ msgstr "Canviar el domini d'enviament desactiva la signatura DKIM fins que la to
 
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/ChannelPage.tsx
@@ -6218,6 +6211,7 @@ msgstr "Els rellotges canvien el {date}; l’horari continua sent {start}–{end
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/conversation/composer/InternalArticle.tsx
+#: src/features/conversation/details/Panel.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
@@ -6227,10 +6221,6 @@ msgstr "Els rellotges canvien el {date}; l’horari continua sent {start}–{end
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "Tanca"
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Close as done"
-msgstr "Tanca com a feta"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
@@ -6731,6 +6721,7 @@ msgstr "Continua amb el correu més recent"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
@@ -7233,10 +7224,6 @@ msgstr "Camp personalitzat"
 #: src/features/reports/ReportFilters.tsx
 msgid "Custom range…"
 msgstr "Interval personalitzat…"
-
-#: src/features/conversation/messages/Said.tsx
-msgid "Customer"
-msgstr "Client"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -7967,6 +7954,7 @@ msgstr "Les notificacions d'escriptori estan bloquejades per a aquest lloc a la 
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/status/Checks.tsx
 msgid "Details"
@@ -8365,6 +8353,7 @@ msgid "Drop the request"
 msgstr "Retira la sol·licitud"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Due {at}"
 msgstr "Venç {at}"
 
@@ -8608,7 +8597,7 @@ msgstr "Econòmic"
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
@@ -11052,7 +11041,6 @@ msgstr "A Zoho Mail, obre Settings › Mail accounts › IMAP access i activa IM
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -11781,7 +11769,7 @@ msgid "labelled {0}"
 msgstr "etiquetada amb {0}"
 
 #: src/app/CommandPreview.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/migrations/DoneStep.tsx
@@ -12308,6 +12296,7 @@ msgstr "Vincula a un incident"
 msgid "Link to your privacy page"
 msgstr "Enllaç a la teva pàgina de privadesa"
 
+#: src/features/conversation/details/Links.tsx
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "Vinculat"
@@ -12343,7 +12332,6 @@ msgstr "La vinculació té efecte a l’instant. Per desvincular, canvia el prod
 
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/reviewText.ts
-#: src/features/conversation/details/Links.tsx
 msgid "Links"
 msgstr "Enllaços"
 
@@ -13462,7 +13450,7 @@ msgstr "Desplaça't per la llista"
 msgid "Move to a conversation to see it here."
 msgstr "Mou-te a una conversa per veure-la aquí."
 
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 msgid "Move to inbox"
@@ -14741,10 +14729,6 @@ msgstr "No s'envia cap correu de benvinguda ni de confirmació. Cada subscripci�
 msgid "Nobody"
 msgstr "Ningú"
 
-#: src/features/conversation/details/Settings.tsx
-msgid "Nobody assigned"
-msgstr "Ningú assignat"
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Nobody can insert it any more."
 msgstr "Ningú no la pot inserir ja."
@@ -14875,7 +14859,7 @@ msgid "None waiting"
 msgstr "Cap en espera"
 
 #: src/features/contact/PersonTags.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "Encara cap"
 
@@ -15124,6 +15108,7 @@ msgid "Not written"
 msgstr "No escrit"
 
 #: src/features/conversation/composer/ModeSwitch.tsx
+#: src/features/conversation/messages/Note.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Note"
 msgstr "Nota"
@@ -16090,7 +16075,6 @@ msgstr "obert"
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/contact/PersonConversations.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -17053,7 +17037,6 @@ msgstr "Permisos"
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Person.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "Persona"
@@ -17425,6 +17408,14 @@ msgstr "PNG, JPEG o WebP, màxim 2 MB; es retalla a un quadrat. Sense ella, es m
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Apunta els registres MX a Yuva tal com descriu la guia de correu. La sincronització recull el correu que mentrestant encara arriba al servidor antic."
 
+#: src/features/conversation/details/Sla.tsx
+msgid "Policy"
+msgstr "Política"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Policy: {name}"
+msgstr "Política: {name}"
+
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17594,7 +17585,7 @@ msgstr "Missatges proactius"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
@@ -18703,7 +18694,6 @@ msgstr "Canvia el nom de la bústia"
 msgid "Renew it before then, or the checks fail and the page shows the component as down."
 msgstr "Renova’l abans, o les comprovacions fallen i la pàgina mostra el component com a caigut."
 
-#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -18876,6 +18866,7 @@ msgstr "Progrés de la resposta"
 msgid "Reply text"
 msgstr "Text de la resposta"
 
+#: src/features/conversation/details/Sla.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Reply time"
 msgstr "Temps de resposta"
@@ -18883,6 +18874,14 @@ msgstr "Temps de resposta"
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Reply time breaches"
 msgstr "Incompliments del temps de resposta"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is almost up."
+msgstr "El temps de resposta gairebé s'ha acabat."
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is up."
+msgstr "El temps de resposta s'ha acabat."
 
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/pages.ts
@@ -19467,7 +19466,7 @@ msgstr "Dissabte"
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/conversation/composer/EditButtons.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/ai/AutomaticDialog.tsx
@@ -19580,6 +19579,7 @@ msgstr "Desat"
 msgid "Saved questions"
 msgstr "Preguntes desades"
 
+#: src/features/conversation/composer/Tools.tsx
 #: src/features/settings/pages.ts
 msgid "Saved replies"
 msgstr "Respostes desades"
@@ -21509,7 +21509,6 @@ msgstr "SLA"
 msgid "SLA met"
 msgstr "SLA complert"
 
-#: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
 msgid "SLA targets"
 msgstr "Objectius d’SLA"
@@ -21609,7 +21608,6 @@ msgstr "Ajorna fins a"
 msgid "Snoozed"
 msgstr "Ajornada"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -22198,7 +22196,7 @@ msgstr "Subdomini no trobat"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
@@ -22531,7 +22529,6 @@ msgstr "Comprovació TCP"
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
 #: src/features/conversation/messages/Events.tsx
-#: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
@@ -26007,6 +26004,8 @@ msgstr "Treu l'assignació"
 msgid "unassigned"
 msgstr "sense assignar"
 
+#: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -26965,7 +26964,6 @@ msgstr "en espera"
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsTop.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/inbox/viewNames.ts
@@ -27123,6 +27121,7 @@ msgid "Warn before it is due"
 msgstr "Avisa abans del venciment"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Was due {at}"
 msgstr "Havia de vèncer {at}"
 
@@ -27818,10 +27817,6 @@ msgstr "Windows-1254 (Excel turc)"
 msgid "With “Send now” it goes out as soon as someone approves it."
 msgstr "Amb «Envia ara», surt tan bon punt algú l'aprova."
 
-#: src/features/conversation/header/Facts.tsx
-msgid "With {assigned}"
-msgstr "Amb {assigned}"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "with {via}"
 msgstr "amb {via}"
@@ -28135,21 +28130,9 @@ msgstr "Incorrecta"
 msgid "Wrong answer"
 msgstr "Resposta incorrecta"
 
-#: src/features/conversation/messages/Said.tsx
-msgid "wrote"
-msgstr "ha escrit"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "wrote {ago}"
 msgstr "ha escrit {ago}"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote from {from} on {day}"
-msgstr "ha escrit des de {from} el {day}"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote on {day}"
-msgstr "ha escrit el {day}"
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Wrote: {title}"
@@ -28184,6 +28167,7 @@ msgstr "Ahir"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
 #: src/features/inbox/drafts/DraftCard.tsx

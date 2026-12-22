@@ -1,13 +1,13 @@
-import { useLingui } from "@lingui/react/macro"
-import { UserPlusIcon } from "lucide-react"
+import { Trans, useLingui } from "@lingui/react/macro"
+import { UserIcon } from "lucide-react"
 
-import { PersonAvatar } from "@/components/PersonAvatar"
 import { PopoverButton } from "@/components/PopoverButton"
 import { Button } from "@/components/ui/button"
 import { useCurrent } from "@/features/conversation/current"
 import { lazy } from "@/lib/lazy"
+import { useSession } from "@/lib/session"
 import { SHORTCUTS } from "@/lib/shortcuts"
-import { memberName, useMemberMap } from "@/lib/workspace"
+import { memberName, useMemberMap, useTeams } from "@/lib/workspace"
 
 const AssignList = lazy(() =>
   import("@/features/conversation/header/AssignList").then((m) => ({ default: m.AssignList }))
@@ -16,7 +16,10 @@ const AssignList = lazy(() =>
 export function AssignMenu({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { t } = useLingui()
   const { c } = useCurrent()
+  const me = useSession().membership.member_id
   const assignee = useMemberMap().get(c.assignee_id ?? "")
+  const team = useTeams().data?.find((x) => x.id === c.team_id)?.name
+  const who = assignee ? (assignee.id === me ? t`You` : memberName(assignee)) : team
   return (
     <PopoverButton
       open={open}
@@ -25,13 +28,13 @@ export function AssignMenu({ open, onOpenChange }: { open: boolean; onOpenChange
       className="w-72 gap-0 p-0"
       button={
         <Button
-          variant="ghost"
-          size="icon"
-          className="max-sm:sr-only"
-          aria-label={t`Assign`}
+          variant="outline"
+          size="sm"
+          className="max-w-48 max-sm:size-11 max-sm:px-0"
           title={`${t`Assign`} (${SHORTCUTS.hand.toUpperCase()})`}
         >
-          {assignee ? <PersonAvatar name={memberName(assignee)} size="sm" /> : <UserPlusIcon />}
+          <UserIcon data-icon="inline-start" />
+          <span className="truncate max-sm:sr-only">{who ?? <Trans>Unassigned</Trans>}</span>
         </Button>
       }
     >

@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { PlusIcon } from "lucide-react"
+import { ChevronRightIcon, PlusIcon } from "lucide-react"
 import { Link } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
@@ -21,14 +21,14 @@ import type { Contact } from "@/lib/api"
 import { formatRelative, useLanguageName } from "@/lib/format"
 import { useMinute } from "@/lib/sla"
 
-function Addresses({ contact, name }: { contact: Contact; name: string }) {
+function Addresses({ contact, name, shown }: { contact: Contact; name: string; shown?: string }) {
   const { t } = useLingui()
   const clear = useClearUndeliverable(contact.id)
   const bad = (email: string) => contact.undeliverable.some((u) => u.email === email)
   return (
     <>
       {contact.emails
-        .filter((e) => e !== name || bad(e))
+        .filter((e) => (e !== name && e !== shown) || bad(e))
         .map((email) => (
           <div key={email} className="flex min-w-0 items-center gap-2">
             <span className="truncate text-muted-foreground" title={email}>
@@ -115,17 +115,26 @@ function Loaded({ contact, onOpen }: { contact: Contact; onOpen: (open: Open) =>
   const { t } = useLingui()
   const { name } = useCurrent()
   const rows = useRows(contact, onOpen)
+  const mail = contact.emails.find((e) => e !== name && !contact.undeliverable.some((u) => u.email === e))
   return (
-    <Section title={<Trans>Person</Trans>} edit={{ label: t`Open in People`, to: `/contacts/${contact.id}` }}>
-      <div className="flex items-start gap-2.5">
-        <PersonAvatar name={name} size="sm" />
-        <div className="flex min-w-0 flex-1 flex-col">
+    <Section>
+      <Link
+        to={`/contacts/${contact.id}`}
+        title={t`Open in People`}
+        className="-mx-4 -mt-4 flex min-h-[52px] items-center gap-3 px-4 py-2 outline-none hover:bg-neutral-tint focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+      >
+        <PersonAvatar name={name} size="lg" />
+        <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate font-medium" dir="auto">
             {name}
           </span>
-          <Addresses contact={contact} name={name} />
-          <Seen id={contact.id} />
-        </div>
+          {mail && <span className="truncate text-[13px] leading-[18px] text-ink-quiet">{mail}</span>}
+        </span>
+        <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-ink-quiet rtl:rotate-180" />
+      </Link>
+      <div className="flex min-w-0 flex-col">
+        <Addresses contact={contact} name={name} shown={mail} />
+        <Seen id={contact.id} />
       </div>
       {contact.blocked && (
         <Badge variant="destructive">
@@ -147,5 +156,9 @@ export function Person({ onOpen }: { onOpen: (open: Open) => void }) {
   const { c } = useCurrent()
   const contact = useContact(c.contact_id)
   if (contact.data) return <Loaded contact={contact.data} onOpen={onOpen} />
-  return contact.isPending ? <Skeleton className="h-24 w-full" /> : <ErrorAlert error={contact.error} />
+  return (
+    <div className="p-4">
+      {contact.isPending ? <Skeleton className="h-24 w-full" /> : <ErrorAlert error={contact.error} />}
+    </div>
+  )
 }

@@ -709,7 +709,6 @@ msgstr "{count, plural, one {# ଉତ୍ତର ସମୟ ଲକ୍ଷ୍ୟଠ�
 msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# ମେଲବକ୍ସ} other {# ମେଲବକ୍ସ}}"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# ମେସେଜ୍} other {# ମେସେଜ୍}}"
@@ -1882,7 +1881,6 @@ msgstr "{who} “{title}” ବନ୍ଦ କଲେ"
 msgid "{who} is here too"
 msgstr "{who} ମଧ୍ୟ ଏଠାରେ ଅଛନ୍ତି"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} ଦେଖୁଛନ୍ତି"
@@ -1891,10 +1889,6 @@ msgstr "{who} ଦେଖୁଛନ୍ତି"
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} ଉତ୍ତର ଲେଖୁଛନ୍ତି"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "{who} is typing…"
-msgstr "{who} ଟାଇପ୍ କରୁଛନ୍ତି…"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} mentioned you"
@@ -4728,7 +4722,6 @@ msgid "Assign to a team"
 msgstr "ଦଳକୁ ଦିଅନ୍ତୁ"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Assign to me"
@@ -5350,7 +5343,6 @@ msgstr "ଉଲ୍ଲଙ୍ଘନ"
 #: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
-#: src/features/conversation/header/TopBar.tsx
 msgid "Breadcrumb"
 msgstr "ବ୍ରେଡକ୍ରମ୍ବ"
 
@@ -5556,7 +5548,7 @@ msgstr "ପଠାଇପାରିବ"
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/conversation/ForwardDialog.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
@@ -5842,6 +5834,7 @@ msgstr "ପଠାଇବା ଡୋମେନ୍ ବଦଳାଇଲେ ନୂଆ �
 
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/ChannelPage.tsx
@@ -6218,6 +6211,7 @@ msgstr "{date} ରେ ଘଣ୍ଟା ବଦଳେ; ସମୟ ସ୍ଥାନୀ
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/conversation/composer/InternalArticle.tsx
+#: src/features/conversation/details/Panel.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
@@ -6227,10 +6221,6 @@ msgstr "{date} ରେ ଘଣ୍ଟା ବଦଳେ; ସମୟ ସ୍ଥାନୀ
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "ବନ୍ଦ କରନ୍ତୁ"
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Close as done"
-msgstr "ସମ୍ପୂର୍ଣ୍ଣ ଭାବେ ବନ୍ଦ କରନ୍ତୁ"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
@@ -6731,6 +6721,7 @@ msgstr "ନୂଆ ମେଲ୍ ସହ ଜାରି ରଖନ୍ତୁ"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
@@ -7233,10 +7224,6 @@ msgstr "କଷ୍ଟମ୍ ଫିଲ୍ଡ"
 #: src/features/reports/ReportFilters.tsx
 msgid "Custom range…"
 msgstr "ନିଜ ପସନ୍ଦର ପରିସର…"
-
-#: src/features/conversation/messages/Said.tsx
-msgid "Customer"
-msgstr "ଗ୍ରାହକ"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -7967,6 +7954,7 @@ msgstr "ବ୍ରାଉଜର ସେଟିଂସରେ ଏହି ସାଇଟ୍
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/status/Checks.tsx
 msgid "Details"
@@ -8365,6 +8353,7 @@ msgid "Drop the request"
 msgstr "ଅନୁରୋଧ ଫେରାନ୍ତୁ"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Due {at}"
 msgstr "ସମୟସୀମା {at}"
 
@@ -8608,7 +8597,7 @@ msgstr "ସୁଲଭ"
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
@@ -11052,7 +11041,6 @@ msgstr "Zoho Mail ରେ Settings › Mail accounts › IMAP access ଖୋଲି
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -11781,7 +11769,7 @@ msgid "labelled {0}"
 msgstr "{0} ଲେବଲ୍ ହୋଇଛି"
 
 #: src/app/CommandPreview.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/migrations/DoneStep.tsx
@@ -12308,6 +12296,7 @@ msgstr "ଘଟଣା ସହ ଲିଙ୍କ କରନ୍ତୁ"
 msgid "Link to your privacy page"
 msgstr "ଆପଣଙ୍କ ଗୋପନୀୟତା ପୃଷ୍ଠାର ଲିଙ୍କ୍"
 
+#: src/features/conversation/details/Links.tsx
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "ଲିଙ୍କ୍ ହୋଇଛି"
@@ -12343,7 +12332,6 @@ msgstr "ଲିଙ୍କ୍ କରିବା ତୁରନ୍ତ ଲାଗୁ ହ�
 
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/reviewText.ts
-#: src/features/conversation/details/Links.tsx
 msgid "Links"
 msgstr "ଲିଙ୍କ୍"
 
@@ -13462,7 +13450,7 @@ msgstr "ତାଲିକା ମଧ୍ୟରେ ଘୁଞ୍ଚନ୍ତୁ"
 msgid "Move to a conversation to see it here."
 msgstr "ଏଠାରେ ଦେଖିବାକୁ ଏକ ବାର୍ତ୍ତାଳାପକୁ ଯାଆନ୍ତୁ।"
 
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 msgid "Move to inbox"
@@ -14741,10 +14729,6 @@ msgstr "କୌଣସି ସ୍ୱାଗତ କିମ୍ବା ନିଶ୍ଚି
 msgid "Nobody"
 msgstr "କେହି ନୁହେଁ"
 
-#: src/features/conversation/details/Settings.tsx
-msgid "Nobody assigned"
-msgstr "କାହାକୁ ଆସାଇନ୍ ହୋଇନାହିଁ"
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Nobody can insert it any more."
 msgstr "କେହି ଆଉ ଏହାକୁ ଭର୍ତ୍ତି କରିପାରିବେ ନାହିଁ।"
@@ -14875,7 +14859,7 @@ msgid "None waiting"
 msgstr "କେହି ଅପେକ୍ଷାରେ ନାହାଁନ୍ତି"
 
 #: src/features/contact/PersonTags.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "ଏପର୍ଯ୍ୟନ୍ତ କିଛି ନାହିଁ"
 
@@ -15124,6 +15108,7 @@ msgid "Not written"
 msgstr "ଲେଖାଯାଇନାହିଁ"
 
 #: src/features/conversation/composer/ModeSwitch.tsx
+#: src/features/conversation/messages/Note.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Note"
 msgstr "ନୋଟ୍"
@@ -16090,7 +16075,6 @@ msgstr "ଖୋଲା"
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/contact/PersonConversations.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -17053,7 +17037,6 @@ msgstr "ଅନୁମତି"
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Person.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "ବ୍ୟକ୍ତି"
@@ -17425,6 +17408,14 @@ msgstr "PNG, JPEG କିମ୍ବା WebP, ସର୍ବାଧିକ 2 MB; ଏହ
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "ଇମେଲ୍ ଗାଇଡ୍ ବର୍ଣ୍ଣନା କରିଥିବା ପରି MX ରେକର୍ଡକୁ Yuva ଆଡ଼କୁ ସୂଚାନ୍ତୁ। ସିଙ୍କ୍ ଏହି ସମୟରେ ପୁରୁଣା ସର୍ଭରକୁ ଏବେ ବି ପହଞ୍ଚୁଥିବା ମେଲ୍ ଧରେ।"
 
+#: src/features/conversation/details/Sla.tsx
+msgid "Policy"
+msgstr "ନୀତି"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Policy: {name}"
+msgstr "ନୀତି: {name}"
+
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17594,7 +17585,7 @@ msgstr "ପ୍ରୋଆକ୍ଟିଭ୍ ସଂଦେଶ"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
@@ -18703,7 +18694,6 @@ msgstr "ମେଲବକ୍ସର ନାମ ବଦଳାନ୍ତୁ"
 msgid "Renew it before then, or the checks fail and the page shows the component as down."
 msgstr "ସେଥିପୂର୍ବରୁ ଏହାକୁ ନବୀକରଣ କରନ୍ତୁ, ନହେଲେ ଯାଞ୍ଚ ବିଫଳ ହୁଏ ଏବଂ ପୃଷ୍ଠା ଉପାଦାନକୁ ବନ୍ଦ ଦେଖାଏ।"
 
-#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -18876,6 +18866,7 @@ msgstr "ଉତ୍ତରର ଅଗ୍ରଗତି"
 msgid "Reply text"
 msgstr "ଉତ୍ତର ଲେଖା"
 
+#: src/features/conversation/details/Sla.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Reply time"
 msgstr "ଉତ୍ତର ସମୟ"
@@ -18883,6 +18874,14 @@ msgstr "ଉତ୍ତର ସମୟ"
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Reply time breaches"
 msgstr "ଉତ୍ତର ସମୟ ଉଲ୍ଲଙ୍ଘନ"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is almost up."
+msgstr "ଉତ୍ତର ସମୟ ପ୍ରାୟ ସରିଗଲାଣି।"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is up."
+msgstr "ଉତ୍ତର ସମୟ ସରିଗଲା।"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/pages.ts
@@ -19467,7 +19466,7 @@ msgstr "ଶନିବାର"
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/conversation/composer/EditButtons.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/ai/AutomaticDialog.tsx
@@ -19580,6 +19579,7 @@ msgstr "ସେଭ୍ ହେଲା"
 msgid "Saved questions"
 msgstr "ସଞ୍ଚିତ ପ୍ରଶ୍ନ"
 
+#: src/features/conversation/composer/Tools.tsx
 #: src/features/settings/pages.ts
 msgid "Saved replies"
 msgstr "ସଞ୍ଚିତ ଉତ୍ତର"
@@ -21509,7 +21509,6 @@ msgstr "SLA"
 msgid "SLA met"
 msgstr "SLA ପୂରଣ ହେଲା"
 
-#: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
 msgid "SLA targets"
 msgstr "SLA ଲକ୍ଷ୍ୟ"
@@ -21609,7 +21608,6 @@ msgstr "ଯାଏ ସ୍ନୁଜ୍ କରନ୍ତୁ"
 msgid "Snoozed"
 msgstr "ସ୍ନୁଜ୍ ହୋଇଛି"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -22198,7 +22196,7 @@ msgstr "ସବଡୋମେନ୍ ମିଳିଲା ନାହିଁ"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
@@ -22531,7 +22529,6 @@ msgstr "TCP ଯାଞ୍ଚ"
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
 #: src/features/conversation/messages/Events.tsx
-#: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
@@ -26007,6 +26004,8 @@ msgstr "ଦିଆ ବାତିଲ୍ କରନ୍ତୁ"
 msgid "unassigned"
 msgstr "ଆସାଇନ୍ ହୋଇନାହିଁ"
 
+#: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -26965,7 +26964,6 @@ msgstr "ଅପେକ୍ଷାରେ"
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsTop.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/inbox/viewNames.ts
@@ -27123,6 +27121,7 @@ msgid "Warn before it is due"
 msgstr "ସମୟସୀମା ପୂର୍ବରୁ ଚେତାବନୀ ଦିଅନ୍ତୁ"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Was due {at}"
 msgstr "ସମୟସୀମା {at} ଥିଲା"
 
@@ -27818,10 +27817,6 @@ msgstr "Windows-1254 (ତୁର୍କୀ Excel)"
 msgid "With “Send now” it goes out as soon as someone approves it."
 msgstr "“ବର୍ତ୍ତମାନ ପଠାନ୍ତୁ” ସହ, କେହି ଅନୁମୋଦନ କଲେ ହିଁ ଏହା ଚାଲିଯାଏ।"
 
-#: src/features/conversation/header/Facts.tsx
-msgid "With {assigned}"
-msgstr "{assigned} ସହ"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "with {via}"
 msgstr "{via} ସହ"
@@ -28135,21 +28130,9 @@ msgstr "ଭୁଲ"
 msgid "Wrong answer"
 msgstr "ଭୁଲ ଉତ୍ତର"
 
-#: src/features/conversation/messages/Said.tsx
-msgid "wrote"
-msgstr "ଲେଖିଲେ"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "wrote {ago}"
 msgstr "{ago} ଲେଖିଲେ"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote from {from} on {day}"
-msgstr "{day}ରେ {from}ରୁ ଲେଖିଲେ"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote on {day}"
-msgstr "{day}ରେ ଲେଖିଲେ"
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Wrote: {title}"
@@ -28184,6 +28167,7 @@ msgstr "ଗତକାଲି"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
 #: src/features/inbox/drafts/DraftCard.tsx

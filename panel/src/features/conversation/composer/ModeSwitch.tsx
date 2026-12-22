@@ -22,7 +22,11 @@ export function ModeSwitch({
     ["preview", t`Preview`, preview, onPreview],
   ]
   return (
-    <div role="tablist" aria-label={t`Message type`} className="-mb-px flex items-end gap-1">
+    <div
+      role="tablist"
+      aria-label={t`Message type`}
+      className="inline-flex shrink-0 gap-0.5 rounded-lg border bg-neutral-tint p-0.5"
+    >
       {tabs.map(([key, label, on, pick]) => (
         <button
           key={key}
@@ -31,10 +35,8 @@ export function ModeSwitch({
           aria-selected={on}
           onClick={pick}
           className={cn(
-            "h-9 rounded-t-md border border-transparent px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            on
-              ? "border-border border-b-background bg-background font-medium"
-              : "text-muted-foreground hover:text-foreground"
+            "h-[30px] rounded-md px-3 text-[13px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring max-sm:h-10",
+            on ? "bg-surface text-ink shadow-[0_0_0_1px_var(--line)]" : "text-ink-quiet hover:text-ink"
           )}
         >
           {label}

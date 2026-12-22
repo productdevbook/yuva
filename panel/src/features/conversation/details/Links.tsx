@@ -16,7 +16,7 @@ export function Links() {
   const unlink = useUnlink()
   if (rows.length === 0) return null
   return (
-    <Section title={<Trans>Links</Trans>}>
+    <Section title={<Trans>Linked</Trans>}>
       <ItemGroup className="gap-0!">
         {rows.map((r) => {
           const { label } = r

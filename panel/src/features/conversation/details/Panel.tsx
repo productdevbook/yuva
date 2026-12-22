@@ -1,6 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { XIcon } from "lucide-react"
 import { Suspense } from "react"
 
+import { IconButton } from "@/components/IconButton"
 import type { usePanel } from "@/features/conversation/details/usePanel"
 import type { Open } from "@/features/conversation/open"
 import type { Message } from "@/lib/api"
@@ -14,7 +16,7 @@ export function Panel({
   messages,
   onOpen,
 }: {
-  panel: ReturnType<typeof usePanel>[0]
+  panel: ReturnType<typeof usePanel>
   messages: Message[]
   onOpen: (open: Open) => void
 }) {
@@ -35,12 +37,23 @@ export function Panel({
     return (
       <Suspense fallback={null}>
         <SheetPage title={<Trans>Details</Trans>} onClose={panel.close}>
-          {body}
+          <div className="-mx-6 -mb-6 flex flex-col">{body}</div>
         </SheetPage>
       </Suspense>
     )
   return (
-    <aside aria-label={t`Details`} className="flex min-w-0 flex-col gap-4">
+    <aside
+      aria-label={t`Details`}
+      className="flex w-[316px] min-w-0 shrink-0 flex-col overflow-y-auto border-s bg-surface max-xl:w-[280px]"
+    >
+      <div className="flex min-h-11 shrink-0 items-center gap-2 border-b ps-4 pe-2">
+        <h2 className="flex-1 text-base leading-[22px] font-semibold">
+          <Trans>Details</Trans>
+        </h2>
+        <IconButton label={t`Close`} onClick={panel.close}>
+          <XIcon />
+        </IconButton>
+      </div>
       {body}
     </aside>
   )

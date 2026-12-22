@@ -5,9 +5,6 @@ import { useMediaQuery } from "@/hooks/use-media-query"
 export type Part = "earlier" | "fields" | "sla"
 
 const KEY = "conversation-details"
-const PANEL = 288
-const LETTER = 600
-const LETTER_MARGINS = 74
 
 function remembered() {
   try {
@@ -35,26 +32,8 @@ function show(part: Part, tries = 60) {
   } else if (tries > 0) requestAnimationFrame(() => show(part, tries - 1))
 }
 
-function useFits(width: number) {
-  const [fits, setFits] = useState(false)
-  const box = useCallback(
-    (el: HTMLElement | null) => {
-      if (!el) return
-      const measure = () => setFits(el.clientWidth >= width)
-      measure()
-      const observer = new ResizeObserver(measure)
-      observer.observe(el)
-      return () => observer.disconnect()
-    },
-    [width]
-  )
-  return [box, fits] as const
-}
-
-export function usePanel(letters: boolean) {
-  const wide = useMediaQuery("(min-width: 1024px)")
-  const [box, fits] = useFits(PANEL + LETTER + LETTER_MARGINS)
-  const inline = wide && (!letters || fits)
+export function usePanel() {
+  const inline = useMediaQuery("(min-width: 1280px)")
   const [beside, setBeside] = useState(remembered)
   const [over, setOver] = useState(false)
   const open = inline ? beside : over
@@ -66,7 +45,7 @@ export function usePanel(letters: boolean) {
     },
     [inline]
   )
-  const panel = {
+  return {
     inline,
     open,
     close: () => set(false),
@@ -75,5 +54,4 @@ export function usePanel(letters: boolean) {
       if (part) show(part)
     },
   }
-  return [panel, box] as const
 }

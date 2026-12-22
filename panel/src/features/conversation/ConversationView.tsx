@@ -19,12 +19,12 @@ import { Panel } from "@/features/conversation/details/Panel"
 import { usePanel } from "@/features/conversation/details/usePanel"
 import { FindBar } from "@/features/conversation/FindBar"
 import { inboxHref } from "@/features/inbox/address"
-import { conversationTitle, Header, PhoneFacts } from "@/features/conversation/header/Header"
-import { TopBar, type ListPlace } from "@/features/conversation/header/TopBar"
+import { conversationTitle, TopBar, type ListPlace } from "@/features/conversation/header/TopBar"
 import { mergedHere } from "@/features/conversation/merge/mergedHere"
 import { useChatFallback } from "@/features/conversation/messages/fallback"
 import { Timeline } from "@/features/conversation/messages/Timeline"
 import { Notices } from "@/features/conversation/Notices"
+import { SlaNotice } from "@/features/conversation/SlaNotice"
 import { isLink, isPick, type Open } from "@/features/conversation/open"
 import { useConversation } from "@/features/conversation/queries"
 import { canSplit } from "@/features/conversation/split"
@@ -45,7 +45,6 @@ import { usePageActions } from "@/lib/pageActions"
 import { useSession } from "@/lib/session"
 import { useContactName } from "@/lib/source"
 import { toast } from "@/lib/toast"
-import { cn } from "@/lib/utils"
 import { useChannel, useChannelMap, useInboxes } from "@/lib/workspace"
 
 const ForwardDialog = lazy(() =>
@@ -113,7 +112,6 @@ function Loaded({
   channel,
   active,
   back,
-  place,
   list,
   onNext,
   onReturn,
@@ -141,7 +139,7 @@ function Loaded({
   )
   const settleRead = useReadMark(c.id, thread.shown.at(-1)?.id, trashed)
   const fallback = useChatFallback(c, contact, actions.chat, thread.inbound)
-  const [panel, box] = usePanel(letters)
+  const panel = usePanel()
   const [open, setOpen] = useState<Open>(null)
   const [timing, setTiming] = useState<string | null>(null)
   const [expandQuoted, setExpandQuoted] = useState(false)
@@ -186,31 +184,28 @@ function Loaded({
       : undefined
   const splitting =
     open && typeof open === "object" && "split" in open ? thread.items.find((m) => m.id === open.split) : undefined
-  const count = messages.hasNextPage ? undefined : thread.shown.filter((m) => m.kind === "message" && !m.draft).length
   return (
     <CurrentContext value={current}>
-      <TopBar
-        title={title}
-        back={back}
-        place={place}
-        list={list}
-        open={open}
-        onOpen={setOpen}
-        groups={groups}
-        keys={active}
-      />
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 lg:px-6" data-conversation-id={c.id}>
-        <Header title={title} waiting={waiting} count={count} />
-        <PhoneFacts waiting={waiting} count={count} />
-        <div
-          ref={box}
-          className={cn(
-            "grid items-start gap-8",
-            panel.inline && panel.open && "grid-cols-[minmax(0,1fr)_16rem] 2xl:grid-cols-[minmax(0,1fr)_18rem]"
-          )}
-        >
-          <section aria-label={name} className="relative flex min-w-0 flex-col" {...drop.props}>
-            <Notices />
+      <div className="flex min-h-0 min-w-0 flex-1" data-conversation-id={c.id}>
+        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col" {...drop.props}>
+          <TopBar
+            title={title}
+            back={back}
+            list={list}
+            waiting={waiting}
+            panel={panel}
+            open={open}
+            onOpen={setOpen}
+            groups={groups}
+            keys={active}
+          />
+          <Notices />
+          <SlaNotice />
+          <section
+            aria-label={name}
+            data-thread-scroll
+            className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pt-2 pb-6 max-sm:px-4 max-sm:pb-4"
+          >
             {find.open && <FindBar find={find} />}
             <Timeline
               thread={thread}
@@ -224,21 +219,21 @@ function Loaded({
               onEdit={edit}
               onCancel={cancelSchedule}
             />
-            {editable && (
-              <footer className="mt-6 flex flex-col gap-2 border-t pt-6 max-sm:sticky max-sm:bottom-(--tab-inset) max-sm:z-10 max-sm:-mx-4 max-sm:mt-4 max-sm:max-h-[65svh] max-sm:overflow-y-auto max-sm:bg-background max-sm:px-4 max-sm:pt-3 max-sm:pb-[max(0px,calc(env(safe-area-inset-bottom)-var(--tab-inset)))]">
-                <AiBar items={thread.items} />
-                <Collision colleagues={colleagues} />
-                <ReplyBar composer={composer} thread={thread} ctx={ctx} fallback={fallback} />
-              </footer>
-            )}
-            {drop.dragging && (
-              <div className="pointer-events-none absolute inset-0 flex bg-background/90">
-                <EmptyPage icon={<FileUpIcon />} title={<Trans>Drop files to attach them to your reply</Trans>} />
-              </div>
-            )}
           </section>
-          <Panel panel={panel} messages={thread.shown} onOpen={setOpen} />
+          {editable && (
+            <footer className="flex shrink-0 flex-col gap-2 border-t bg-surface px-6 pt-3 pb-4 max-sm:sticky max-sm:bottom-(--tab-inset) max-sm:z-10 max-sm:max-h-[65svh] max-sm:overflow-y-auto max-sm:px-4 max-sm:pb-[max(1rem,calc(env(safe-area-inset-bottom)-var(--tab-inset)))]">
+              <AiBar items={thread.items} />
+              <Collision colleagues={colleagues} />
+              <ReplyBar composer={composer} thread={thread} ctx={ctx} fallback={fallback} />
+            </footer>
+          )}
+          {drop.dragging && (
+            <div className="pointer-events-none absolute inset-0 z-20 flex bg-ground/90">
+              <EmptyPage icon={<FileUpIcon />} title={<Trans>Drop files to attach them to your reply</Trans>} />
+            </div>
+          )}
         </div>
+        <Panel panel={panel} messages={thread.shown} onOpen={setOpen} />
       </div>
       {changes.dialog}
       <Suspense fallback={null}>

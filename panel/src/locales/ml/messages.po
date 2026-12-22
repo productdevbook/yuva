@@ -709,7 +709,6 @@ msgstr "{count, plural, one {# എണ്ണം മറുപടി സമയ ല�
 msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# മെയിൽബോക്സ്} other {# മെയിൽബോക്സുകൾ}}"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# സന്ദേശം} other {# സന്ദേശങ്ങൾ}}"
@@ -1882,7 +1881,6 @@ msgstr "{who} “{title}” അടച്ചു"
 msgid "{who} is here too"
 msgstr "{who} കൂടി ഇവിടെയുണ്ട്"
 
-#: src/features/conversation/header/Facts.tsx
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is looking"
 msgstr "{who} നോക്കുന്നു"
@@ -1891,10 +1889,6 @@ msgstr "{who} നോക്കുന്നു"
 #: src/features/inbox/ConversationRow.tsx
 msgid "{who} is replying"
 msgstr "{who} മറുപടി എഴുതുന്നു"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "{who} is typing…"
-msgstr "{who} ടൈപ്പ് ചെയ്യുന്നു…"
 
 #: src/features/notifications/feedText.ts
 msgid "{who} mentioned you"
@@ -4728,7 +4722,6 @@ msgid "Assign to a team"
 msgstr "ടീമിന് നൽകുക"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/conversation/header/Header.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Assign to me"
@@ -5350,7 +5343,6 @@ msgstr "ലംഘനങ്ങൾ"
 #: src/components/Page.tsx
 #: src/components/PageBar.tsx
 #: src/features/compose/MailForm.tsx
-#: src/features/conversation/header/TopBar.tsx
 msgid "Breadcrumb"
 msgstr "ബ്രെഡ്ക്രംബ്"
 
@@ -5556,7 +5548,7 @@ msgstr "അയയ്ക്കാം"
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/conversation/ForwardDialog.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
@@ -5842,6 +5834,7 @@ msgstr "അയയ്ക്കുന്ന ഡൊമെയ്ൻ മാറ്റ�
 
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/products/ChannelPage.tsx
@@ -6218,6 +6211,7 @@ msgstr "{date}-ന് ക്ലോക്കുകൾ മാറുന്നു; �
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/conversation/composer/InternalArticle.tsx
+#: src/features/conversation/details/Panel.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
@@ -6227,10 +6221,6 @@ msgstr "{date}-ന് ക്ലോക്കുകൾ മാറുന്നു; �
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "അടയ്ക്കുക"
-
-#: src/features/conversation/composer/ReplyForm.tsx
-msgid "Close as done"
-msgstr "പൂർത്തിയായതായി അടയ്ക്കുക"
 
 #: src/features/migrations/MapStep.tsx
 msgid "Close conversations older than {days} days"
@@ -6731,6 +6721,7 @@ msgstr "പുതിയ മെയിലുമായി തുടരുക"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/conversation/details/Settings.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
@@ -7233,10 +7224,6 @@ msgstr "ഇഷ്ടാനുസൃത ഫീൽഡ്"
 #: src/features/reports/ReportFilters.tsx
 msgid "Custom range…"
 msgstr "ഇഷ്ടാനുസൃത ശ്രേണി…"
-
-#: src/features/conversation/messages/Said.tsx
-msgid "Customer"
-msgstr "ഉപഭോക്താവ്"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -7967,6 +7954,7 @@ msgstr "ബ്രൗസറിന്റെ ക്രമീകരണങ്ങള�
 #: src/features/broadcasts/lists/ConsentRecord.tsx
 #: src/features/broadcasts/sending/SendingSummary.tsx
 #: src/features/conversation/details/Panel.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/status/Checks.tsx
 msgid "Details"
@@ -8365,6 +8353,7 @@ msgid "Drop the request"
 msgstr "അഭ്യർത്ഥന പിൻവലിക്കുക"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Due {at}"
 msgstr "അവസാന തീയതി {at}"
 
@@ -8608,7 +8597,7 @@ msgstr "ലാഭകരം"
 
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
@@ -11052,7 +11041,6 @@ msgstr "Zoho Mail-ൽ Settings › Mail accounts › IMAP access തുറന്
 #: src/features/broadcasts/NewBroadcastDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -11781,7 +11769,7 @@ msgid "labelled {0}"
 msgstr "{0} എന്ന് ലേബൽ ചെയ്തു"
 
 #: src/app/CommandPreview.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/migrations/DoneStep.tsx
@@ -12308,6 +12296,7 @@ msgstr "സംഭവത്തിലേക്ക് ലിങ്ക് ചെയ�
 msgid "Link to your privacy page"
 msgstr "നിങ്ങളുടെ സ്വകാര്യതാ പേജിലേക്കുള്ള ലിങ്ക്"
 
+#: src/features/conversation/details/Links.tsx
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "ലിങ്ക് ചെയ്തു"
@@ -12343,7 +12332,6 @@ msgstr "ലിങ്ക് ചെയ്യുന്നത് ഉടൻ പ്ര
 
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/broadcasts/reviewText.ts
-#: src/features/conversation/details/Links.tsx
 msgid "Links"
 msgstr "ലിങ്കുകൾ"
 
@@ -13462,7 +13450,7 @@ msgstr "ലിസ്റ്റിലൂടെ നീങ്ങുക"
 msgid "Move to a conversation to see it here."
 msgstr "ഇവിടെ കാണാൻ ഒരു സംഭാഷണത്തിലേക്ക് നീങ്ങുക."
 
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
 msgid "Move to inbox"
@@ -14741,10 +14729,6 @@ msgstr "സ്വാഗത അല്ലെങ്കിൽ സ്ഥിരീക�
 msgid "Nobody"
 msgstr "ആരുമില്ല"
 
-#: src/features/conversation/details/Settings.tsx
-msgid "Nobody assigned"
-msgstr "ആരെയും ഏൽപ്പിച്ചിട്ടില്ല"
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Nobody can insert it any more."
 msgstr "ഇനി ആർക്കും ഇത് ചേർക്കാനാകില്ല."
@@ -14875,7 +14859,7 @@ msgid "None waiting"
 msgstr "കാത്തിരിക്കുന്നത് ഒന്നുമില്ല"
 
 #: src/features/contact/PersonTags.tsx
-#: src/features/conversation/details/Labels.tsx
+#: src/features/conversation/details/Settings.tsx
 msgid "None yet"
 msgstr "ഇതുവരെ ഒന്നുമില്ല"
 
@@ -15124,6 +15108,7 @@ msgid "Not written"
 msgstr "എഴുതിയിട്ടില്ല"
 
 #: src/features/conversation/composer/ModeSwitch.tsx
+#: src/features/conversation/messages/Note.tsx
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Note"
 msgstr "കുറിപ്പ്"
@@ -16090,7 +16075,6 @@ msgstr "തുറന്നത്"
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/contact/PersonConversations.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
@@ -17053,7 +17037,6 @@ msgstr "അനുമതികൾ"
 #: src/features/broadcasts/Recipients.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Person.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "വ്യക്തി"
@@ -17425,6 +17408,14 @@ msgstr "PNG, JPEG അല്ലെങ്കിൽ WebP, പരമാവധി 2 M
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "ഇമെയിൽ ഗൈഡ് വിവരിക്കുന്നതുപോലെ MX റെക്കോർഡുകൾ Yuva-യിലേക്ക് ചൂണ്ടുക. ഇതിനിടയിൽ ഇപ്പോഴും പഴയ സെർവറിൽ എത്തുന്ന മെയിൽ സമന്വയം പിടിക്കുന്നു."
 
+#: src/features/conversation/details/Sla.tsx
+msgid "Policy"
+msgstr "നയം"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Policy: {name}"
+msgstr "നയം: {name}"
+
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17594,7 +17585,7 @@ msgstr "മുൻകൂർ സന്ദേശങ്ങൾ"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
-#: src/features/conversation/details/Product.tsx
+#: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/inbox/BandFilters.tsx
@@ -18703,7 +18694,6 @@ msgstr "മെയിൽബോക്സിന്റെ പേര് മാറ്�
 msgid "Renew it before then, or the checks fail and the page shows the component as down."
 msgstr "അതിന് മുമ്പ് പുതുക്കുക, അല്ലെങ്കിൽ പരിശോധനകൾ പരാജയപ്പെടുകയും പേജ് ഘടകം പ്രവർത്തനരഹിതമായി കാണിക്കുകയും ചെയ്യും."
 
-#: src/features/conversation/composer/ReplyForm.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
 #: src/features/inbox/bulk/BulkBar.tsx
@@ -18876,6 +18866,7 @@ msgstr "മറുപടിയുടെ പുരോഗതി"
 msgid "Reply text"
 msgstr "മറുപടി ടെക്സ്റ്റ്"
 
+#: src/features/conversation/details/Sla.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Reply time"
 msgstr "മറുപടി സമയം"
@@ -18883,6 +18874,14 @@ msgstr "മറുപടി സമയം"
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "Reply time breaches"
 msgstr "മറുപടി സമയ ലംഘനങ്ങൾ"
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is almost up."
+msgstr "മറുപടി സമയം ഏകദേശം കഴിഞ്ഞു."
+
+#: src/features/conversation/SlaNotice.tsx
+msgid "Reply time is up."
+msgstr "മറുപടി സമയം കഴിഞ്ഞു."
 
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/pages.ts
@@ -19467,7 +19466,7 @@ msgstr "ശനിയാഴ്ച"
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/conversation/composer/EditButtons.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/ai/AutomaticDialog.tsx
@@ -19580,6 +19579,7 @@ msgstr "സേവ് ചെയ്തു"
 msgid "Saved questions"
 msgstr "സംരക്ഷിച്ച ചോദ്യങ്ങൾ"
 
+#: src/features/conversation/composer/Tools.tsx
 #: src/features/settings/pages.ts
 msgid "Saved replies"
 msgstr "സംരക്ഷിച്ച മറുപടികൾ"
@@ -21509,7 +21509,6 @@ msgstr "SLA"
 msgid "SLA met"
 msgstr "SLA നിറവേറ്റി"
 
-#: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
 msgid "SLA targets"
 msgstr "SLA ലക്ഷ്യങ്ങൾ"
@@ -21609,7 +21608,6 @@ msgstr "ഇതുവരെ സ്നൂസ് ചെയ്യുക"
 msgid "Snoozed"
 msgstr "സ്നൂസ് ചെയ്തു"
 
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/inbox/viewNames.ts
 msgctxt "mail folder"
 msgid "Snoozed"
@@ -22198,7 +22196,7 @@ msgstr "സബ്ഡൊമെയ്ൻ കണ്ടെത്തിയില്�
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/conversation/header/Header.tsx
+#: src/features/conversation/header/TopBar.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/you/AddressesPage.tsx
@@ -22531,7 +22529,6 @@ msgstr "TCP പരിശോധന"
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
 #: src/features/conversation/messages/Events.tsx
-#: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
@@ -26007,6 +26004,8 @@ msgstr "നൽകിയത് നീക്കുക"
 msgid "unassigned"
 msgstr "ആരെയും ഏൽപ്പിച്ചിട്ടില്ല"
 
+#: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -26965,7 +26964,6 @@ msgstr "കാത്തിരിക്കുന്നു"
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/Waiting.tsx
-#: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsTop.tsx
 #: src/features/inbox/TodoDone.tsx
 #: src/features/inbox/viewNames.ts
@@ -27123,6 +27121,7 @@ msgid "Warn before it is due"
 msgstr "അവസാന തീയതിക്ക് മുമ്പ് മുന്നറിയിപ്പ് നൽകുക"
 
 #: src/features/conversation/details/Sla.tsx
+#: src/features/conversation/SlaNotice.tsx
 msgid "Was due {at}"
 msgstr "അവസാന തീയതി {at} ആയിരുന്നു"
 
@@ -27818,10 +27817,6 @@ msgstr "Windows-1254 (ടർക്കിഷ് Excel)"
 msgid "With “Send now” it goes out as soon as someone approves it."
 msgstr "“ഇപ്പോൾ അയയ്ക്കുക” ആണെങ്കിൽ, ആരെങ്കിലും അംഗീകരിച്ചാലുടൻ ഇത് പോകും."
 
-#: src/features/conversation/header/Facts.tsx
-msgid "With {assigned}"
-msgstr "{assigned}-നൊപ്പം"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "with {via}"
 msgstr "{via} ഉപയോഗിച്ച്"
@@ -28135,21 +28130,9 @@ msgstr "തെറ്റ്"
 msgid "Wrong answer"
 msgstr "തെറ്റായ ഉത്തരം"
 
-#: src/features/conversation/messages/Said.tsx
-msgid "wrote"
-msgstr "എഴുതി"
-
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "wrote {ago}"
 msgstr "{ago} എഴുതി"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote from {from} on {day}"
-msgstr "{day}-ന് {from}-ൽ നിന്ന് എഴുതി"
-
-#: src/features/conversation/header/Facts.tsx
-msgid "wrote on {day}"
-msgstr "{day}-ന് എഴുതി"
 
 #: src/features/contact/PersonActivity.tsx
 msgid "Wrote: {title}"
@@ -28184,6 +28167,7 @@ msgstr "ഇന്നലെ"
 
 #: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
+#: src/features/conversation/header/AssignMenu.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
 #: src/features/inbox/drafts/DraftCard.tsx

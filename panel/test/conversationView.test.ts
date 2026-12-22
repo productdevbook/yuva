@@ -70,6 +70,6 @@ test("a loaded conversation renders its title on a direct load", async () => {
   assert.equal(error, undefined)
   assert.match(html, /Order went missing/)
   const text = html.replace(/<!-- -->/g, "")
-  assert.equal(text.match(/#1234/g)?.length, 2)
-  assert.equal(text.match(/Back from snooze/g)?.length, 2)
+  assert.equal(text.match(/#1234/g)?.length, 1)
+  assert.equal(text.match(/Back from snooze/g)?.length, 1)
 })

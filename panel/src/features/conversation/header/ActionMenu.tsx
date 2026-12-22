@@ -26,8 +26,8 @@ export function ActionMenu({ groups, keys }: { groups: PageAction[][]; keys: boo
       button={
         <Button
           variant="ghost"
-          size="icon"
-          className="max-md:size-10"
+          size="icon-sm"
+          className="max-sm:size-11"
           aria-label={t`More actions`}
           title={`${t`More actions`} (${SHORTCUTS.more})`}
         >

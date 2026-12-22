@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
-import { Facts } from "@/components/Facts"
+import { Facts, type FactRow } from "@/components/Facts"
 import { useCurrent } from "@/features/conversation/current"
 import { Section } from "@/features/conversation/details/Section"
 import type { ConversationSla, ConversationSlaTarget, SlaTargetName } from "@/lib/api"
@@ -47,17 +47,33 @@ function Targets({ sla }: { sla: ConversationSla }) {
     resolution: t`Resolution`,
   }
   return (
-    <Section title={<Trans>SLA targets</Trans>} part="sla">
+    <Section title={<Trans>Reply time</Trans>} part="sla">
       {sla.targets.length === 0 && (
         <p className="text-muted-foreground">
           <Trans>No target has started yet.</Trans>
         </p>
       )}
       <Facts
-        rows={sla.targets.map((target) => {
-          const state = targetState(target, policy?.warn_minutes, now)
-          return [names[target.target], detail(target, state) || text[state]]
-        })}
+        end
+        rows={[
+          ...(policy ? ([[t`Policy`, policy.name, "policy"]] satisfies FactRow[]) : []),
+          ...sla.targets.map((target): FactRow => {
+            const state = targetState(target, policy?.warn_minutes, now)
+            const value = detail(target, state) || text[state]
+            const tone = state === "breached" ? "text-bad" : state === "due_soon" ? "text-warn" : undefined
+            return [
+              names[target.target],
+              tone ? (
+                <span key={target.target} className={tone}>
+                  {value}
+                </span>
+              ) : (
+                value
+              ),
+              target.target,
+            ]
+          }),
+        ]}
       />
     </Section>
   )

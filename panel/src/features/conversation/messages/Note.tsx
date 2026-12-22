@@ -1,5 +1,4 @@
 import { Trans } from "@lingui/react/macro"
-import { LockIcon } from "lucide-react"
 
 import type { ThreadContext } from "@/features/conversation/messages/context"
 import { Files } from "@/features/conversation/messages/Files"
@@ -45,9 +44,8 @@ export function Note({ m, ctx, name }: { m: Message; ctx: ThreadContext; name: s
       who={who}
       mark={<AiMark m={m} />}
       label={
-        <span className="flex items-center gap-1 text-warn">
-          <LockIcon aria-hidden className="size-3" />
-          <Trans>only your team sees this</Trans>
+        <span className="text-warn">
+          <Trans>Note</Trans> · <Trans>only your team sees this</Trans>
         </span>
       }
       time={<Time iso={m.created_at} />}
