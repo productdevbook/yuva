@@ -2550,6 +2550,10 @@ msgstr "חלק במוצר שלך שהלקוחות תלויים בו."
 msgid "a passkey"
 msgstr "מפתח גישה"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "תגית אנשים נמחקה"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "אחוז לצד כל רכיב."
@@ -2646,13 +2650,13 @@ msgstr "רעיון במפת הדרכים עבר לשלב אחר"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "שורה שהכתובת שלה שייכת לאדם מוכר נוספת לאותו אדם; שמו ושפתו מתמלאים אם הם ריקים. כתובת שאיש עדיין לא מחזיק בה הופכת לאדם חדש ומופיעה תחת אנשים."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "כלל על לחיצות משתמש בשליחה המונית קודמת שנמחקה או הסתיימה לפני יותר מ-400 ימים, ולכן כבר לא ידוע מי לחץ בה."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "כלל שולח אותה, אבל מפתח API או סוכן שמרו את הטקסט שלה אחרון; היא מוחזקת עד שבעלים או מנהל ישמרו אותה."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "כלל משתמש בשליחה המונית קודמת שנמחקה או הסתיימה לפני יותר מ-400 ימים, או בתגית אנשים שנמחקה."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "הושהה מעצמו: 5% או יותר מהדואר שנשלח הוחזר. בדוק ברשימה כתובות ישנות או שגויות לפני שתמשיך."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "הושהה מעצמו. כלל על לחיצות משתמש בשליחה המונית קודמת שנמחקה או הסתיימה לפני יותר מ-400 ימים, ולכן כבר לא ידוע מי לחץ בה."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "הושהה מעצמו. כלל משתמש בשליחה המונית קודמת שנמחקה או הסתיימה לפני יותר מ-400 ימים, או בתגית אנשים שנמחקה."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "הסיסמה נשמרת מוצפנת ולא מוצגת שוב לעולם
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "הסיסמה ארוכה מדי."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "לאדם כבר יש 20 תגיות"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

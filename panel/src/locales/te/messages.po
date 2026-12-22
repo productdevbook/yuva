@@ -2550,6 +2550,10 @@ msgstr "కస్టమర్లు ఆధారపడే మీ ఉత్పత
 msgid "a passkey"
 msgstr "ఒక పాస్‌కీ"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "వ్యక్తి ట్యాగ్ ఒకటి తొలగించబడింది"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "ప్రతి భాగం పక్కన శాతం."
@@ -2646,13 +2650,13 @@ msgstr "రోడ్‌మ్యాప్‌లోని ఒక ఆలోచన 
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "తెలిసిన వ్యక్తికి చెందిన చిరునామా ఉన్న అడ్డు వరుస ఆ వ్యక్తికి జోడించబడుతుంది; వారి పేరు మరియు భాష ఖాళీగా ఉంటే నింపబడతాయి. ఇంకా ఎవరికీ లేని చిరునామా కొత్త వ్యక్తి అవుతుంది మరియు వ్యక్తులు కింద కనిపిస్తుంది."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "క్లిక్‌ల గురించిన ఒక నియమం, తొలగించబడిన లేదా 400 రోజుల కంటే ముందే ముగిసిన మునుపటి బ్రాడ్‌కాస్ట్‌ను ఉపయోగిస్తోంది, కాబట్టి అందులో ఎవరు క్లిక్ చేశారో ఇక తెలియదు."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ఒక నియమం పంపుతుంది, కానీ API కీ లేదా ఏజెంట్ దాని టెక్స్ట్‌ను చివరగా సేవ్ చేశారు; యజమాని లేదా అడ్మిన్ సేవ్ చేసే వరకు అది నిలిపివేయబడుతుంది."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "ఒక నియమం, తొలగించబడిన లేదా 400 రోజుల కంటే ముందే ముగిసిన మునుపటి బ్రాడ్‌కాస్ట్‌ను, లేదా తొలగించబడిన వ్యక్తి ట్యాగ్‌ను ఉపయోగిస్తోంది."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "తనంతట తానే పాజ్ అయింది: పంపిన మెయిల్‌లలో 5% లేదా అంతకంటే ఎక్కువ బౌన్స్ అయ్యాయి. కొనసాగించే ముందు, లిస్ట్‌లో పాత లేదా తప్పుగా టైప్ చేసిన చిరునామాలను తనిఖీ చేయండి."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "తనంతట తానే పాజ్ అయింది. క్లిక్‌ల గురించిన ఒక నియమం, తొలగించబడిన లేదా 400 రోజుల కంటే ముందే ముగిసిన మునుపటి బ్రాడ్‌కాస్ట్‌ను ఉపయోగిస్తోంది, కాబట్టి అందులో ఎవరు క్లిక్ చేశారో ఇక తెలియదు."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "తనంతట తానే పాజ్ అయింది. ఒక నియమం, తొలగించబడిన లేదా 400 రోజుల కంటే ముందే ముగిసిన మునుపటి బ్రాడ్‌కాస్ట్‌ను, లేదా తొలగించబడిన వ్యక్తి ట్యాగ్‌ను ఉపయోగిస్తోంది."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "పాస్‌వర్డ్ ఎన్‌క్రిప్ట్ చ�
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "పాస్‌వర్డ్ చాలా పొడవుగా ఉంది."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "వ్యక్తికి ఇప్పటికే 20 ట్యాగ్‌లు ఉన్నాయి"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

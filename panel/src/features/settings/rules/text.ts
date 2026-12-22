@@ -212,6 +212,8 @@ export function useAutomationText() {
     email_undeliverable: t`The address bounced`,
     email_not_configured: t`The channel has no SMTP account`,
     label_gone: t`A label was deleted`,
+    tag_gone: t`A people tag was deleted`,
+    limit_reached: t`The person already has 20 tags`,
     canned_reply_gone: t`The canned reply was deleted`,
     webhook_unavailable: t`The webhook endpoint is off or not available here`,
   }

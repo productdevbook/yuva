@@ -141,7 +141,7 @@ export function useEnumText() {
       workspace_suspended: t`Paused because the workspace may not send broadcasts for now.`,
       operator: t`Paused by the server's operator.`,
       ses_tenant: t`Paused because Amazon SES paused this inbox's tenant, or the channel lost its tenant isolation. Resume it once the server's operator has fixed that.`,
-      audience_rules: t`Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it.`,
+      audience_rules: t`Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted.`,
     } satisfies Record<BroadcastPauseReason, string>,
     deliveryState: {
       queued: t`Queued`,

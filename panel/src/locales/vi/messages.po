@@ -2550,6 +2550,10 @@ msgstr "Một phần sản phẩm của bạn mà khách hàng phụ thuộc và
 msgid "a passkey"
 msgstr "một khóa truy cập"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Một thẻ người đã bị xóa"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Tỷ lệ phần trăm cạnh mỗi thành phần."
@@ -2646,13 +2650,13 @@ msgstr "Một ý tưởng trong lộ trình đã chuyển sang giai đoạn khá
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Dòng có địa chỉ thuộc người đã biết sẽ được thêm vào người đó; tên và ngôn ngữ của họ được điền nếu còn trống. Địa chỉ chưa ai có sẽ thành người mới và hiện trong Mọi người."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Một quy tắc về lượt nhấp dùng một thư hàng loạt trước đó đã bị xóa hoặc đã xong hơn 400 ngày trước, nên không còn biết ai đã nhấp trong đó."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Một quy tắc gửi nó, nhưng khóa API hoặc nhân viên hỗ trợ đã lưu nội dung gần nhất; nó bị giữ lại cho đến khi chủ sở hữu hoặc quản trị viên lưu."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Một quy tắc dùng một thư hàng loạt trước đó đã bị xóa hoặc đã xong hơn 400 ngày trước, hoặc một thẻ người đã bị xóa."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Tự tạm dừng: từ 5% thư đã gửi trở lên bị trả lại. Hãy kiểm tra danh sách xem có địa chỉ cũ hoặc gõ sai không trước khi tiếp tục."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Tự tạm dừng. Một quy tắc về lượt nhấp dùng một thư hàng loạt trước đó đã bị xóa hoặc đã xong hơn 400 ngày trước, nên không còn biết ai đã nhấp trong đó."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Tự tạm dừng. Một quy tắc dùng một thư hàng loạt trước đó đã bị xóa hoặc đã xong hơn 400 ngày trước, hoặc một thẻ người đã bị xóa."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "Mật khẩu được lưu mã hóa và không bao giờ hiện lại."
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Mật khẩu quá dài."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Người này đã có 20 thẻ"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

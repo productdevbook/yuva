@@ -2550,6 +2550,10 @@ msgstr "Bagian dari produk Anda yang diandalkan pelanggan."
 msgid "a passkey"
 msgstr "passkey"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Tag orang dihapus"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Persentase di samping setiap komponen."
@@ -2646,13 +2650,13 @@ msgstr "Sebuah ide peta jalan berpindah ke tahap lain"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Baris yang alamatnya milik orang yang sudah dikenal ditambahkan ke orang itu; nama dan bahasanya diisi bila kosong. Alamat yang belum dimiliki siapa pun menjadi orang baru dan muncul di Orang."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Sebuah aturan tentang klik memakai siaran massal sebelumnya yang sudah dihapus atau selesai lebih dari 400 hari lalu, jadi tidak diketahui lagi siapa yang mengeklik di dalamnya."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Aturan mengirimnya, tetapi kunci API atau agen yang terakhir menyimpan teksnya; teks ditahan sampai pemilik atau admin menyimpannya."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Sebuah aturan memakai siaran massal sebelumnya yang sudah dihapus atau selesai lebih dari 400 hari lalu, atau tag orang yang sudah dihapus."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Dijeda otomatis: 5% atau lebih email yang dikirim terpental. Periksa milis untuk alamat lama atau salah ketik sebelum Anda melanjutkan."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Dijeda otomatis. Sebuah aturan tentang klik memakai siaran massal sebelumnya yang sudah dihapus atau selesai lebih dari 400 hari lalu, jadi tidak diketahui lagi siapa yang mengeklik di dalamnya."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Dijeda otomatis. Sebuah aturan memakai siaran massal sebelumnya yang sudah dihapus atau selesai lebih dari 400 hari lalu, atau tag orang yang sudah dihapus."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "Kata sandi disimpan terenkripsi dan tidak pernah ditampilkan lagi."
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Kata sandi terlalu panjang."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Orang ini sudah memiliki 20 tag"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

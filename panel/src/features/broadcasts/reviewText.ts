@@ -175,7 +175,7 @@ export function useItemText(b: Broadcast, review: BroadcastReview) {
           ? t`Service mail is only about using the product: onboarding, the person’s account, a request for feedback. Advertising, newsletters and offers need the marketing basis.`
           : t`Pick the lists whose subscribers get this mail.`
       case "audience_rules":
-        return t`A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it.`
+        return t`A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted.`
       case "message_block":
         return t`This design has a message block, which holds the text of a conversation message. A broadcast would show it empty. Pick another design or take the block out.`
     }

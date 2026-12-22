@@ -2550,6 +2550,10 @@ msgstr "ଆପଣଙ୍କ ଉତ୍ପାଦର ଏକ ଅଂଶ ଯାହା �
 msgid "a passkey"
 msgstr "ଏକ ପାସ୍‌କି"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "ବ୍ୟକ୍ତିଙ୍କ ଏକ ଟ୍ୟାଗ୍ ବିଲୋପ ହୋଇଛି"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "ପ୍ରତ୍ୟେକ ଉପାଦାନ ପାଖରେ ଏକ ଶତକଡ଼ା।"
@@ -2646,13 +2650,13 @@ msgstr "ରୋଡମ୍ୟାପର ଏକ ଧାରଣା ଅନ୍ୟ ପର�
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "ଯେଉଁ ଧାଡ଼ିର ଠିକଣା ପୂର୍ବରୁ ଜଣା ବ୍ୟକ୍ତିଙ୍କର, ତାହା ସେହି ବ୍ୟକ୍ତିଙ୍କଠାରେ ଯୋଡ଼ାଯାଏ; ଖାଲି ଥିଲେ ତାଙ୍କ ନାମ ଓ ଭାଷା ଭରାଯାଏ। କାହାର ନଥିବା ଠିକଣା ନୂଆ ବ୍ୟକ୍ତି ହୁଏ ଏବଂ ଲୋକମାନେ ଅଧୀନରେ ଦେଖାଯାଏ।"
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "କ୍ଲିକ୍ ବିଷୟରେ ଏକ ନିୟମ ପୂର୍ବର ଏପରି ଏକ ବ୍ରଡକାଷ୍ଟ ବ୍ୟବହାର କରେ ଯାହା ବିଲୋପ ହୋଇଛି କିମ୍ବା 400 ଦିନରୁ ଅଧିକ ପୂର୍ବେ ଶେଷ ହୋଇଛି, ତେଣୁ ସେଥିରେ କିଏ କ୍ଲିକ୍ କରିଥିଲା ତାହା ଆଉ ଜଣା ନାହିଁ।"
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ଏକ ନିୟମ ଏହାକୁ ପଠାଏ, କିନ୍ତୁ ଏକ API କୀ କିମ୍ବା ଏଜେଣ୍ଟ ଶେଷରେ ଏହାର ଲେଖା ସେଭ୍ କରିଛି; ମାଲିକ କିମ୍ବା ଆଡମିନ୍ ସେଭ୍ ନକରିବା ଯାଏ ଏହା ଧରି ରଖାଯାଏ।"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "ଏକ ନିୟମ ପୂର୍ବର ଏପରି ଏକ ବ୍ରଡକାଷ୍ଟ ବ୍ୟବହାର କରେ ଯାହା ବିଲୋପ ହୋଇଛି କିମ୍ବା 400 ଦିନରୁ ଅଧିକ ପୂର୍ବେ ଶେଷ ହୋଇଛି, କିମ୍ବା ବ୍ୟକ୍ତିଙ୍କ ଏପରି ଏକ ଟ୍ୟାଗ୍ ଯାହା ବିଲୋପ ହୋଇଛି।"
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "ନିଜେ ଅଟକିଲା: ପଠାଯାଇଥିବା ମେଲ୍ର 5% କିମ୍ବା ଅଧିକ ବାଉନ୍ସ ହେଲା। ଜାରି ରଖିବା ପୂର୍ବରୁ ତାଲିକାରେ ପୁରୁଣା କିମ୍ବା ଭୁଲ୍ ଟାଇପ୍ କରାଯାଇଥିବା ଠିକଣା ଯାଞ୍ଚ କରନ୍ତୁ।"
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "ନିଜେ ଅଟକିଲା। କ୍ଲିକ୍ ବିଷୟରେ ଏକ ନିୟମ ପୂର୍ବର ଏପରି ଏକ ବ୍ରଡକାଷ୍ଟ ବ୍ୟବହାର କରେ ଯାହା ବିଲୋପ ହୋଇଛି କିମ୍ବା 400 ଦିନରୁ ଅଧିକ ପୂର୍ବେ ଶେଷ ହୋଇଛି, ତେଣୁ ସେଥିରେ କିଏ କ୍ଲିକ୍ କରିଥିଲା ତାହା ଆଉ ଜଣା ନାହିଁ।"
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "ନିଜେ ଅଟକିଲା। ଏକ ନିୟମ ପୂର୍ବର ଏପରି ଏକ ବ୍ରଡକାଷ୍ଟ ବ୍ୟବହାର କରେ ଯାହା ବିଲୋପ ହୋଇଛି କିମ୍ବା 400 ଦିନରୁ ଅଧିକ ପୂର୍ବେ ଶେଷ ହୋଇଛି, କିମ୍ବା ବ୍ୟକ୍ତିଙ୍କ ଏପରି ଏକ ଟ୍ୟାଗ୍ ଯାହା ବିଲୋପ ହୋଇଛି।"
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "ପାସୱାର୍ଡ ଏନକ୍ରିପ୍ଟ କରି ସଂର
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "ପାସୱାର୍ଡ ବହୁତ ଲମ୍ବା।"
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "ବ୍ୟକ୍ତିଙ୍କର ପୂର୍ବରୁ 20ଟି ଟ୍ୟାଗ୍ ଅଛି"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

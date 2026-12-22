@@ -2550,6 +2550,10 @@ msgstr "Una part del teu producte de la qual depenen els clients."
 msgid "a passkey"
 msgstr "una clau d’accés"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "S'ha suprimit una etiqueta de persones"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Un percentatge al costat de cada component."
@@ -2646,13 +2650,13 @@ msgstr "Una idea de la full de ruta ha passat a una altra etapa"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Una fila amb una adreça que pertany a una persona ja coneguda s’afegeix a aquesta persona; el seu nom i idioma s’omplen si són buits. Una adreça que ningú té encara esdevé una persona nova i apareix a People."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Una regla sobre clics fa servir un enviament anterior que s'ha suprimit o que va acabar fa més de 400 dies, i ja no se sap qui hi va fer clic."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Una regla l’envia, però una clau d’API o un agent en va desar el text per última vegada; queda retingut fins que un propietari o administrador el desi."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Una regla fa servir un enviament anterior que s'ha suprimit o que va acabar fa més de 400 dies, o una etiqueta de persones que s'ha suprimit."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "S'ha posat en pausa sol: el 5% o més dels correus enviats han rebotat. Comprova a la llista si hi ha adreces antigues o mal escrites abans de reprendre."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "S'ha posat en pausa sol. Una regla sobre clics fa servir un enviament anterior que s'ha suprimit o que va acabar fa més de 400 dies, i ja no se sap qui hi va fer clic."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "S'ha posat en pausa sol. Una regla fa servir un enviament anterior que s'ha suprimit o que va acabar fa més de 400 dies, o una etiqueta de persones que s'ha suprimit."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "La contrasenya es desa xifrada i no es torna a mostrar mai."
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "La contrasenya és massa llarga."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "La persona ja té 20 etiquetes"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

@@ -2550,6 +2550,10 @@ msgstr "Часть вашего продукта, от которой завис
 msgid "a passkey"
 msgstr "passkey"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Тег людей удалён"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Процент рядом с каждым компонентом."
@@ -2646,13 +2650,13 @@ msgstr "Идея из дорожной карты перешла на друго
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Строка с адресом уже известного человека добавляется к нему; его имя и язык заполняются, если пусты. Адрес, которого пока ни у кого нет, становится новым человеком и появляется в разделе «Люди»."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Правило о переходах использует прошлую рассылку, которая удалена или завершилась более 400 дней назад, поэтому уже неизвестно, кто в ней переходил по ссылкам."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Правило отправляет его, но текст последним сохранил ключ API или агент; он удерживается, пока владелец или администратор не сохранит его."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Правило использует прошлую рассылку, которая удалена или завершилась более 400 дней назад, либо тег людей, который удалён."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Приостановлено автоматически: 5% и более отправленных писем вернулись. Прежде чем возобновить, проверьте список на старые или неверно набранные адреса."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Приостановлено автоматически. Правило о переходах использует прошлую рассылку, которая удалена или завершилась более 400 дней назад, поэтому уже неизвестно, кто в ней переходил по ссылкам."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Приостановлено автоматически. Правило использует прошлую рассылку, которая удалена или завершилась более 400 дней назад, либо тег людей, который удалён."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "Пароль хранится в зашифрованном виде и 
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Пароль слишком длинный."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "У человека уже 20 тегов"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

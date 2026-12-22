@@ -2550,6 +2550,10 @@ msgstr "客户所依赖的产品组成部分。"
 msgid "a passkey"
 msgstr "通行密钥"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "人员标记已被删除"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "每个组件旁的百分比。"
@@ -2646,13 +2650,13 @@ msgstr "一个路线图想法进入了另一个阶段"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "如果某一行的地址属于已知的联系人，会添加到该联系人，姓名和语言为空时会补全。无人使用的地址会成为新的联系人，并显示在联系人下。"
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "一条关于点击的规则使用了之前的一次群发,该群发已被删除或在 400 多天前完成,因此已无法得知谁点击过。"
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "由规则发送，但 API 密钥或助手最后保存了其文本；在所有者或管理员保存之前会被暂扣。"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "一条规则使用了已被删除或在 400 多天前完成的群发,或已被删除的人员标记。"
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "已自动暂停:已发邮件中有 5% 或以上被退回。继续之前,请检查列表中是否有过时或拼错的地址。"
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "已自动暂停。一条关于点击的规则使用了之前的一次群发,该群发已被删除或在 400 多天前完成,因此已无法得知谁点击过。"
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "已自动暂停。一条规则使用了已被删除或在 400 多天前完成的群发,或已被删除的人员标记。"
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "密码已加密存储,且不会再次显示。"
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "密码太长。"
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "此人已有 20 个标记"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

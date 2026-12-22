@@ -2550,6 +2550,10 @@ msgstr "നിങ്ങളുടെ ഉപഭോക്താക്കൾ ആശ�
 msgid "a passkey"
 msgstr "ഒരു പാസ്കീ"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "വ്യക്തിയുടെ ഒരു ടാഗ് ഇല്ലാതാക്കി"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "ഓരോ ഘടകത്തിനും അരികിൽ ഒരു ശതമാനം."
@@ -2646,13 +2650,13 @@ msgstr "റോഡ്മാപ്പിലെ ഒരു ആശയം മറ്റ
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "വിലാസം ഇതിനകം അറിയാവുന്ന വ്യക്തിയുടേതാണെങ്കിൽ ആ വരി ആ വ്യക്തിയിലേക്ക് ചേർക്കപ്പെടും; പേരും ഭാഷയും ശൂന്യമാണെങ്കിൽ പൂരിപ്പിക്കും. ആർക്കുമില്ലാത്ത വിലാസം പുതിയ വ്യക്തിയാകുകയും ആളുകൾ എന്നതിന് കീഴിൽ ദൃശ്യമാകുകയും ചെയ്യും."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "ക്ലിക്കുകളെക്കുറിച്ചുള്ള ഒരു നിയമം, ഇല്ലാതാക്കിയതോ 400 ദിവസത്തിലേറെ മുമ്പ് പൂർത്തിയായതോ ആയ മുമ്പത്തെ ബ്രോഡ്കാസ്റ്റ് ഉപയോഗിക്കുന്നു, അതിനാൽ അതിൽ ആരാണ് ക്ലിക്ക് ചെയ്തതെന്ന് ഇനി അറിയില്ല."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ഒരു നിയമം അത് അയയ്ക്കുന്നു, പക്ഷേ ഒരു API കീയോ ഏജന്റോ ആണ് അതിന്റെ ടെക്സ്റ്റ് അവസാനമായി സേവ് ചെയ്തത്; ഉടമയോ അഡ്മിനോ സേവ് ചെയ്യുന്നതുവരെ അത് തടഞ്ഞുവയ്ക്കുന്നു."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "ഒരു നിയമം, ഇല്ലാതാക്കിയതോ 400 ദിവസത്തിലേറെ മുമ്പ് പൂർത്തിയായതോ ആയ മുമ്പത്തെ ബ്രോഡ്കാസ്റ്റ്, അല്ലെങ്കിൽ ഇല്ലാതാക്കിയ ഒരു വ്യക്തി ടാഗ് ഉപയോഗിക്കുന്നു."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "സ്വയം താൽക്കാലികമായി നിർത്തി: അയച്ച മെയിലുകളിൽ 5% അല്ലെങ്കിൽ അതിൽ കൂടുതൽ ബൗൺസ് ആയി. തുടരുന്നതിന് മുമ്പ് ലിസ്റ്റിൽ പഴയതോ തെറ്റായി ടൈപ്പ് ചെയ്തതോ ആയ വിലാസങ്ങളുണ്ടോ എന്ന് പരിശോധിക്കുക."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "സ്വയം താൽക്കാലികമായി നിർത്തി. ക്ലിക്കുകളെക്കുറിച്ചുള്ള ഒരു നിയമം, ഇല്ലാതാക്കിയതോ 400 ദിവസത്തിലേറെ മുമ്പ് പൂർത്തിയായതോ ആയ മുമ്പത്തെ ബ്രോഡ്കാസ്റ്റ് ഉപയോഗിക്കുന്നു, അതിനാൽ അതിൽ ആരാണ് ക്ലിക്ക് ചെയ്തതെന്ന് ഇനി അറിയില്ല."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "സ്വയം താൽക്കാലികമായി നിർത്തി. ഒരു നിയമം, ഇല്ലാതാക്കിയതോ 400 ദിവസത്തിലേറെ മുമ്പ് പൂർത്തിയായതോ ആയ മുമ്പത്തെ ബ്രോഡ്കാസ്റ്റ്, അല്ലെങ്കിൽ ഇല്ലാതാക്കിയ ഒരു വ്യക്തി ടാഗ് ഉപയോഗിക്കുന്നു."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "പാസ്‌വേഡ് എൻക്രിപ്റ്റ് ചെ�
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "പാസ്‌വേഡ് വളരെ നീളമുള്ളതാണ്."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "വ്യക്തിക്ക് ഇതിനകം 20 ടാഗുകൾ ഉണ്ട്"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

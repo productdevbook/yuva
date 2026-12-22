@@ -2550,6 +2550,10 @@ msgstr "En del af dit produkt, som kunderne er afhængige af."
 msgid "a passkey"
 msgstr "en adgangsnøgle"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Et persontag blev slettet"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "En procentdel ved siden af hver komponent."
@@ -2646,13 +2650,13 @@ msgstr "En idé på køreplanen er flyttet til et andet trin"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "En række, hvis adresse tilhører en allerede kendt person, føjes til den person; navn og sprog udfyldes, når de er tomme. En adresse, ingen har endnu, bliver en ny person og vises under Personer."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "En regel om klik bruger en tidligere udsendelse, der er slettet eller blev færdig for mere end 400 dage siden, så det vides ikke længere, hvem der klikkede i den."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "En regel sender den, men en API-nøgle eller en agent gemte sidst dens tekst; den holdes tilbage, indtil en ejer eller administrator gemmer den."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "En regel bruger en tidligere udsendelse, der er slettet eller blev færdig for mere end 400 dage siden, eller et persontag, der er slettet."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Satte sig selv på pause: 5 % eller flere af de sendte mails bouncede. Tjek listen for gamle eller fejlskrevne adresser, før du genoptager."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Satte sig selv på pause. En regel om klik bruger en tidligere udsendelse, der er slettet eller blev færdig for mere end 400 dage siden, så det vides ikke længere, hvem der klikkede i den."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Satte sig selv på pause. En regel bruger en tidligere udsendelse, der er slettet eller blev færdig for mere end 400 dage siden, eller et persontag, der er slettet."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "Adgangskoden gemmes krypteret og vises aldrig igen."
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Adgangskoden er for lang."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Personen har allerede 20 tags"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

@@ -2550,6 +2550,10 @@ msgstr "Dio vašeg proizvoda o kojem ovise korisnici."
 msgid "a passkey"
 msgstr "passkey"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Oznaka osoba je izbrisana"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Postotak pored svake komponente."
@@ -2646,13 +2650,13 @@ msgstr "Ideja s plana razvoja prešla je u drugu fazu"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Redak čija adresa pripada već poznatoj osobi dodaje se toj osobi; njeno ime i jezik popunjavaju se ako su prazni. Adresa koju još nitko nema postaje nova osoba i pojavljuje se pod Osobe."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Pravilo o klikovima koristi raniju masovnu poruku koja je izbrisana ili je završila prije više od 400 dana, pa se više ne zna tko je u njoj kliknuo."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Pravilo ga šalje, ali tekst je zadnji spremio API ključ ili agent; zadržan je dok ga vlasnik ili administrator ne spremi."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Pravilo koristi raniju masovnu poruku koja je izbrisana ili je završila prije više od 400 dana, ili oznaku osoba koja je izbrisana."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Samo se pauziralo: 5 % ili više poslanih poruka je vraćeno. Prije nastavka provjerite ima li na popisu starih ili pogrešno upisanih adresa."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Samo se pauziralo. Pravilo o klikovima koristi raniju masovnu poruku koja je izbrisana ili je završila prije više od 400 dana, pa se više ne zna tko je u njoj kliknuo."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Samo se pauziralo. Pravilo koristi raniju masovnu poruku koja je izbrisana ili je završila prije više od 400 dana, ili oznaku osoba koja je izbrisana."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "Lozinka se pohranjuje šifrirana i nikad se više ne prikazuje."
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Lozinka je predugačka."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Osoba već ima 20 oznaka"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

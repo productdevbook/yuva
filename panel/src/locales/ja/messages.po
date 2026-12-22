@@ -2550,6 +2550,10 @@ msgstr "顧客が頼りにしている製品の一部です。"
 msgid "a passkey"
 msgstr "パスキー"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "人のタグが削除されました"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "各コンポーネントの横に表示される割合。"
@@ -2646,13 +2650,13 @@ msgstr "ロードマップのアイデアが別のステージに移りました
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "すでに登録済みの人のアドレスの行は、その人に追加され、名前と言語は空の場合に補完されます。誰も登録していないアドレスは新しい人として「連絡先」に表示されます。"
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "クリックに関するルールが使っている以前の一斉配信は、削除されたか、400 日より前に完了しています。そのため、誰がクリックしたかはもうわかりません。"
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ルールによって送信されますが、最後にテキストを保存したのは API キーまたはエージェントのため、オーナーまたは管理者が保存するまで保留されます。"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "ルールが、削除されたか 400 日より前に完了した以前の一斉配信、または削除された人のタグを使っています。"
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "自動で一時停止しました。送信したメールの 5% 以上がバウンスしました。再開する前に、リストに古いアドレスや入力ミスのアドレスがないか確認してください。"
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "自動で一時停止しました。クリックに関するルールが使っている以前の一斉配信は、削除されたか、400 日より前に完了しています。そのため、誰がクリックしたかはもうわかりません。"
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "自動で一時停止しました。ルールが、削除されたか 400 日より前に完了した以前の一斉配信、または削除された人のタグを使っています。"
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "パスワードは暗号化して保存され、二度と表示されま
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "パスワードが長すぎます。"
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "この人にはすでに 20 個のタグがあります"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

@@ -2550,6 +2550,10 @@ msgstr "Ein Teil Ihres Produkts, von dem Kunden abhängen."
 msgid "a passkey"
 msgstr "ein Passkey"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Ein Personen-Tag wurde gelöscht"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Ein Prozentwert neben jeder Komponente."
@@ -2646,13 +2650,13 @@ msgstr "Eine Roadmap-Idee wechselte in eine andere Phase"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Eine Zeile, deren Adresse zu einer bereits bekannten Person gehört, wird dieser Person hinzugefügt; Name und Sprache werden ergänzt, wenn sie leer sind. Eine Adresse, die noch niemand hat, wird zu einer neuen Person und erscheint unter Personen."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Eine Regel über Klicks nutzt einen früheren Broadcast, der gelöscht wurde oder vor mehr als 400 Tagen fertig war. Wer darin geklickt hat, ist nicht mehr bekannt."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Eine Regel sendet sie, aber ein API-Schlüssel oder ein Agent hat ihren Text zuletzt gespeichert; sie wird zurückgehalten, bis ein Inhaber oder Admin sie speichert."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Eine Regel nutzt einen früheren Broadcast, der gelöscht wurde oder vor mehr als 400 Tagen fertig war, oder ein Personen-Tag, das gelöscht wurde."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Von selbst pausiert: 5 % oder mehr der gesendeten Mails wurden zurückgewiesen. Prüfen Sie die Liste auf alte oder falsch getippte Adressen, bevor Sie fortsetzen."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Von selbst pausiert. Eine Regel über Klicks nutzt einen früheren Broadcast, der gelöscht wurde oder vor mehr als 400 Tagen fertig war. Wer darin geklickt hat, ist nicht mehr bekannt."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Von selbst pausiert. Eine Regel nutzt einen früheren Broadcast, der gelöscht wurde oder vor mehr als 400 Tagen fertig war, oder ein Personen-Tag, das gelöscht wurde."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "Das Passwort wird verschlüsselt gespeichert und nie wieder angezeigt."
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Das Passwort ist zu lang."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Die Person hat bereits 20 Tags"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

@@ -2550,6 +2550,10 @@ msgstr "आपके प्रोडक्ट का वह हिस्सा �
 msgid "a passkey"
 msgstr "एक पासकी"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "व्यक्ति का एक टैग हटा दिया गया"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "हर घटक के बगल में एक प्रतिशत।"
@@ -2646,13 +2650,13 @@ msgstr "रोडमैप का एक आइडिया दूसरे च�
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "जिस पंक्ति का पता किसी जाने-पहचाने व्यक्ति का है, वह उसी व्यक्ति में जुड़ जाती है; उनका नाम और भाषा खाली होने पर भर दी जाती है। जिस पते का अभी कोई नहीं है, वह नया व्यक्ति बनता है और लोग में दिखता है।"
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "क्लिक का एक नियम पहले के ऐसे ब्रॉडकास्ट का इस्तेमाल करता है जो हटा दिया गया है या 400 दिन से ज़्यादा पहले पूरा हुआ था, इसलिए अब पता नहीं कि उसमें किसने क्लिक किया था।"
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "कोई नियम इसे भेजता है, लेकिन इसका टेक्स्ट आख़िरी बार किसी API कुंजी या एजेंट ने सहेजा था; जब तक कोई ओनर या एडमिन इसे सहेज नहीं देता, यह रोका गया है।"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "एक नियम पहले के ऐसे ब्रॉडकास्ट का इस्तेमाल करता है जो हटा दिया गया है या 400 दिन से ज़्यादा पहले पूरा हुआ था, या व्यक्ति के ऐसे टैग का जो हटा दिया गया है।"
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "अपने आप रुका: भेजे गए 5% या ज़्यादा मेल बाउंस हुए। फिर शुरू करने से पहले लिस्ट में पुराने या गलत टाइप किए पते जाँचें।"
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "अपने आप रुका। क्लिक का एक नियम पहले के ऐसे ब्रॉडकास्ट का इस्तेमाल करता है जो हटा दिया गया है या 400 दिन से ज़्यादा पहले पूरा हुआ था, इसलिए अब पता नहीं कि उसमें किसने क्लिक किया था।"
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "अपने आप रुका। एक नियम पहले के ऐसे ब्रॉडकास्ट का इस्तेमाल करता है जो हटा दिया गया है या 400 दिन से ज़्यादा पहले पूरा हुआ था, या व्यक्ति के ऐसे टैग का जो हटा दिया गया है।"
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "पासवर्ड एन्क्रिप्टेड रखा ज
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "पासवर्ड बहुत लंबा है।"
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "व्यक्ति के पास पहले से 20 टैग हैं"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"

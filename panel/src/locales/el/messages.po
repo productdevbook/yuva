@@ -2550,6 +2550,10 @@ msgstr "Ένα μέρος του προϊόντος σας από το οποί�
 msgid "a passkey"
 msgstr "κλειδί πρόσβασης"
 
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Μια ετικέτα ατόμων διαγράφηκε"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Ένα ποσοστό δίπλα σε κάθε στοιχείο."
@@ -2646,13 +2650,13 @@ msgstr "Μια ιδέα του οδικού χάρτη μετακινήθηκε 
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Μια γραμμή της οποίας η διεύθυνση ανήκει σε ήδη γνωστό άτομο προστίθεται σε αυτό το άτομο· το όνομα και η γλώσσα του συμπληρώνονται όταν είναι κενά. Μια διεύθυνση που δεν την έχει κανείς ακόμη γίνεται νέο άτομο και εμφανίζεται στα Άτομα."
 
-#: src/features/broadcasts/reviewText.ts
-msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Ένας κανόνας για κλικ χρησιμοποιεί μια προηγούμενη μαζική αποστολή που διαγράφηκε ή ολοκληρώθηκε πριν από περισσότερες από 400 ημέρες, οπότε δεν είναι πια γνωστό ποιος έκανε κλικ."
-
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Το στέλνει ένας κανόνας, αλλά το κείμενό του αποθηκεύτηκε τελευταία από κλειδί API ή πράκτορα· κρατιέται μέχρι να το αποθηκεύσει ιδιοκτήτης ή διαχειριστής."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Ένας κανόνας χρησιμοποιεί μια προηγούμενη μαζική αποστολή που διαγράφηκε ή ολοκληρώθηκε πριν από περισσότερες από 400 ημέρες, ή μια ετικέτα ατόμων που διαγράφηκε."
 
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
@@ -16105,8 +16109,8 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Σε παύση αυτόματα: το 5% ή περισσότερα από τα e-mail που στάλθηκαν επέστρεψαν. Ελέγξτε τη λίστα για παλιές ή λανθασμένες διευθύνσεις πριν συνεχίσετε."
 
 #: src/lib/enums.ts
-msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
-msgstr "Σε παύση αυτόματα. Ένας κανόνας για κλικ χρησιμοποιεί μια προηγούμενη μαζική αποστολή που διαγράφηκε ή ολοκληρώθηκε πριν από περισσότερες από 400 ημέρες, οπότε δεν είναι πια γνωστό ποιος έκανε κλικ."
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Σε παύση αυτόματα. Ένας κανόνας χρησιμοποιεί μια προηγούμενη μαζική αποστολή που διαγράφηκε ή ολοκληρώθηκε πριν από περισσότερες από 400 ημέρες, ή μια ετικέτα ατόμων που διαγράφηκε."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
@@ -22757,6 +22761,10 @@ msgstr "Ο κωδικός αποθηκεύεται κρυπτογραφημέν�
 #: src/features/settings/products/emailForm.ts
 msgid "The password is too long."
 msgstr "Ο κωδικός είναι πολύ μεγάλος."
+
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Το άτομο έχει ήδη 20 ετικέτες"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
