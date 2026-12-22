@@ -7,9 +7,21 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hr\n"
 
-#: src/shell/Footer.tsx
-msgid "“Yuva” is Turkish for nest, or home."
-msgstr "„Yuva” je na turskom gnijezdo ili dom."
+#: src/copy/landing.ts
+msgid "--header for an API key."
+msgstr "--header za API ključ."
+
+#: src/copy/landing-more.ts
+msgid "“change billing address”, 23 times in the last 30 days. That is the next article."
+msgstr "„promjena adrese za naplatu”, 23 puta u zadnjih 30 dana. To je sljedeći članak."
+
+#: src/copy/ai.ts
+msgid "“List my inboxes in Yuva and draft a reply in Turkish to the open conversation in the Turkish inbox.” In your project's folder the {n} prompt plans how to add Yuva to the project; your code does not go to Yuva."
+msgstr "„Navedi moje sandučiće u Yuvi i napiši skicu odgovora na turskom na otvoreni razgovor u turskom sandučiću.” U mapi vašeg projekta prompt {n} planira kako dodati Yuvu u projekt; vaš kod ne ide u Yuvu."
+
+#: src/copy/landing-more.ts
+msgid "“Was this helpful?” beside the articles"
+msgstr "„Je li ovo bilo korisno?” pokraj članaka"
 
 #: src/copy/pages.ts
 msgid "{count} changes"
@@ -28,6 +40,50 @@ msgstr "{count} izdanja, posljednje {version}"
 msgid "{count} sections"
 msgstr "{count} odjeljaka"
 
+#: src/copy/pricing.ts
+msgid "{n} a month"
+msgstr "{n} mjesečno"
+
+#: src/copy/landing-more.ts
+msgid "{n} articles"
+msgstr "{n} članaka"
+
+#: src/copy/landing.ts
+msgid "{n} conversations from Zendesk"
+msgstr "{n} razgovora iz Zendeska"
+
+#: src/copy/landing-more.ts
+msgid "{n} feedback linked"
+msgstr "{n} povratnih informacija povezano"
+
+#: src/copy/landing.ts
+msgid "{n} mails a second"
+msgstr "{n} e-poruka u sekundi"
+
+#: src/copy/ai.ts
+msgid "{n} requests a minute"
+msgstr "{n} zahtjeva u minuti"
+
+#: src/copy/landing.ts
+msgid "{n} subscribers"
+msgstr "{n} pretplatnika"
+
+#: src/copy/pricing.ts
+msgid "{n} templates; English, Turkish, German"
+msgstr "{n} predložaka; engleski, turski, njemački"
+
+#: src/copy/landing.ts
+msgid "{n} visitors"
+msgstr "{n} posjetitelja"
+
+#: src/copy/landing.ts
+msgid "{n} visitors yesterday"
+msgstr "{n} posjetitelja jučer"
+
+#: src/copy/landing.ts
+msgid "{n} waiting"
+msgstr "{n} čeka"
+
 #: src/copy/templates.ts
 msgid "{name} e-mail preview"
 msgstr "Pregled e-pošte {name}"
@@ -36,13 +92,61 @@ msgstr "Pregled e-pošte {name}"
 msgid "{name} endpoints of the Yuva API."
 msgstr "Endpointi {name} Yuva API-ja."
 
+#: src/copy/landing.ts
+msgid "{name} guide"
+msgstr "Vodič: {name}"
+
+#: src/copy/landing.ts
+msgid "{name}, answered"
+msgstr "{name}, odgovoreno"
+
+#: src/copy/landing.ts
+msgid "{name}, waiting {n}"
+msgstr "{name}, čeka {n}"
+
 #: src/copy/templates.ts
 msgid "{name}: {description} A free Yuva e-mail template."
 msgstr "{name}: {description} Besplatan Yuva predložak e-pošte."
 
+#: src/copy/landing.ts
+msgid "{range} · daily visitors"
+msgstr "{range} · posjetitelji po danu"
+
+#: src/copy/landing.ts
+msgid "/checkout"
+msgstr "/naplata"
+
+#: src/copy/landing.ts
+msgid "/docs/api"
+msgstr "/docs/api"
+
+#: src/copy/landing.ts
+msgid "/pricing"
+msgstr "/cijene"
+
+#: src/copy/landing-more.ts
+msgid "$0"
+msgstr "0 $"
+
+#: src/copy/pricing.ts
+msgid "11 mailboxes, 7 help desks, 4 file types"
+msgstr "11 sandučića, 7 helpdeskova, 4 vrste datoteka"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map"
+msgstr "Na karti nedostaju 3 od 12 vozila"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map. Screenshot attached. Version 4.2, iPhone 15."
+msgstr "Na karti nedostaju 3 od 12 vozila. Snimka zaslona u privitku. Verzija 4.2, iPhone 15."
+
 #: src/copy/status.ts
 msgid "90 days"
 msgstr "90 dana"
+
+#: src/copy/landing.ts
+msgid "A bundler. Give the <yuva-chat> element the server attribute."
+msgstr "Bundler. Elementu <yuva-chat> dajte atribut server."
 
 #: src/copy/status.ts
 msgid "A check sets a component's state without anyone's hand, and Yuva tells your team when it goes down or up."
@@ -52,33 +156,85 @@ msgstr "Provjera postavlja stanje komponente bez ičije intervencije, a Yuva oba
 msgid "a contact and their data"
 msgstr "kontakt i njegovi podaci"
 
+#: src/copy/landing-more.ts
+msgid "A conversation does not close while a required field is empty."
+msgstr "Razgovor se ne zatvara dok je obavezno polje prazno."
+
+#: src/copy/landing-more.ts
+msgid "A conversation opened; the customer installed nothing and wrote as usual."
+msgstr "Otvorio se razgovor; kupac ništa nije instalirao i pisao je kao i obično."
+
 #: src/copy/status.ts
 msgid "A customer can dismiss it. It returns when the incident gets a new update."
 msgstr "Klijent je može zatvoriti. Vraća se kada incident dobije novo ažuriranje."
+
+#: src/copy/ai.ts
+msgid "A customer in the Sefer inbox could not delete their card. Find them and draft a reply in Turkish."
+msgstr "Kupac u Seferovu sandučiću nije mogao izbrisati karticu. Pronađi ga i napiši skicu odgovora na turskom."
 
 #: src/copy/cloudflare-email.ts
 msgid "A customer writes to one of your support addresses, for example support@example.com."
 msgstr "Klijent piše na jednu od vaših adresa za podršku, na primjer support@example.com."
 
+#: src/copy/landing-more.ts
+msgid "A day in a conversation's life."
+msgstr "Dan u životu razgovora."
+
 #: src/copy/home.ts
 msgid "A finished import in the panel: 6 conversations and 12 messages copied from an mbox file, with a note that Yuva has no access to your mailbox."
 msgstr "Dovršen uvoz u panelu: 6 razgovora i 12 poruka kopirano iz mbox datoteke, uz napomenu da Yuva nema pristup vašem poštanskom sandučiću."
+
+#: src/copy/landing.ts
+msgid "A floating button and the chat window: files, pasted images, a screenshot of the page, typing indicator, “Seen”."
+msgstr "Plutajući gumb i prozor chata: datoteke, zalijepljene slike, snimka stranice, pokazatelj tipkanja, „Viđeno”."
 
 #: src/copy/status.ts
 msgid "A footer band: a coloured square and the state in words, a strip of 90 days with the uptime, and Status by Yuva."
 msgstr "Traka u podnožju: obojeni kvadrat i stanje riječima, traka od 90 dana s dostupnošću i Status by Yuva."
 
+#: src/copy/landing-more.ts
+msgid "A GitHub or Linear issue"
+msgstr "Issue u GitHubu ili Linearu"
+
+#: src/copy/ai.ts
+msgid "A help article draft from a conversation or a topic."
+msgstr "Skica članka pomoći iz razgovora ili teme."
+
 #: src/copy/contact.ts
 msgid "A hosted service and commercial licenses"
 msgstr "Hostirana usluga i komercijalne licence"
+
+#: src/copy/landing.ts
+msgid "A live chat channel and your allowed addresses. The key (yuva_pk_…) is not a secret."
+msgstr "Kanal chata uživo i vaše dopuštene adrese. Ključ (yuva_pk_…) nije tajan."
 
 #: src/copy/cloudflare-email.ts
 msgid "A message can be up to 25 MiB including attachments, which is the Cloudflare Email Routing limit. Yuva keeps up to 50 attachments per message, each within the server's attachment size limit (25 MiB by default) and allowed types; it leaves out the rest."
 msgstr "Poruka može imati do 25 MiB uključujući privitke, što je ograničenje Cloudflare Email Routinga. Yuva zadržava do 50 privitaka po poruci, svaki unutar ograničenja veličine privitaka na poslužitelju (zadano 25 MiB) i dopuštenih vrsta; ostalo izostavlja."
 
+#: src/copy/landing-more.ts
+msgid "a message starting with !reply → reply to the customer"
+msgstr "poruka koja počinje s !reply → odgovor kupcu"
+
+#: src/copy/ai.ts
+msgid "A newsletter draft from a summary; it never schedules."
+msgstr "Skica newslettera iz sažetka; nikad ne zakazuje."
+
+#: src/copy/landing-more.ts
+msgid "A newsletter draft to subscribers, if you like"
+msgstr "Skica newslettera za pretplatnike, ako želite"
+
+#: src/copy/landing.ts
+msgid "A newsletter, product news or an announcement to subscribers who opted in. Start from a ready template; the designer turns it into HTML that works in mail programs, plain text and dark mode."
+msgstr "Newsletter, novosti o proizvodu ili obavijest pretplatnicima koji su dali privolu. Krenite od gotovog predloška; uređivač ga pretvara u HTML koji radi u programima za e-poštu, kao čisti tekst i u tamnom načinu."
+
 #: src/copy/status.ts
 msgid "A notice waits 60 seconds so you can undo it, and notices about one incident keep their distance, so a long outage does not flood inboxes."
 msgstr "Obavijest čeka 60 sekundi kako biste je mogli poništiti, a obavijesti o istom incidentu drže razmak, pa dugi ispad ne preplavi sandučiće."
+
+#: src/copy/landing.ts
+msgid "A notification goes to his phone; tapping it opens this conversation."
+msgstr "Na njegov telefon stiže obavijest; dodir otvara ovaj razgovor."
 
 #: src/copy/status.ts
 msgid "A page stays private until you publish it, and your team previews it in the panel before that."
@@ -100,13 +256,45 @@ msgstr "Javna stranica sa stanjem vaših proizvoda, u istom sandučiću kao vaš
 msgid "A public status page with components, incidents, maintenance and history, kept current by checks and by your team. E-mail subscribers, a line in the chat widget and the apps, and one reply to everyone who wrote."
 msgstr "Javna stranica statusa s komponentama, incidentima, održavanjem i poviješću, ažurna zahvaljujući provjerama i vašem timu. Pretplatnici e-poštom, redak u widgetu za chat i aplikacijama te jedan odgovor svima koji su pisali."
 
+#: src/copy/landing.ts
+msgid "A React project with shadcn/ui."
+msgstr "React projekt sa shadcn/ui."
+
+#: src/copy/ai.ts
+msgid "A reply draft for a conversation."
+msgstr "Skica odgovora na razgovor."
+
+#: src/copy/landing.ts
+msgid "A reply to a newsletter becomes a conversation in the inbox."
+msgstr "Odgovor na newsletter postaje razgovor u sandučiću."
+
+#: src/copy/landing-more.ts
+msgid "A rule runs by itself when something happens: it checks conditions, labels, assigns, replies or calls a webhook."
+msgstr "Pravilo se pokreće samo kad se nešto dogodi: provjerava uvjete, dodaje oznake, dodjeljuje, odgovara ili poziva webhook."
+
 #: src/copy/status.ts
 msgid "A sample status page: the overall state, an open incident and four components with their last 90 days as coloured bars."
 msgstr "Primjer stranice statusa: ukupno stanje, otvoreni incident i četiri komponente sa zadnjih 90 dana kao obojenim stupcima."
 
+#: src/copy/landing-more.ts
+msgid "A separate API key per project"
+msgstr "Zaseban API ključ za svaki projekt"
+
+#: src/copy/landing-more.ts
+msgid "A signed request goes to your backend: send a push, match contacts."
+msgstr "Potpisani zahtjev ide na vaš backend: pošaljite push, uparite kontakte."
+
 #: src/copy/cloudflare-email.ts
 msgid "A small open-source Worker"
 msgstr "Mali open-source Worker"
+
+#: src/copy/landing-more.ts
+msgid "A subscription's payment method"
+msgstr "Način plaćanja pretplate"
+
+#: src/copy/ai.ts
+msgid "A summary of a long conversation."
+msgstr "Sažetak dugog razgovora."
 
 #: src/copy/shadcn.ts
 msgid "A Yuva chat channel and its public key (yuva_pk_…)."
@@ -120,9 +308,21 @@ msgstr "Yuvina stranica statusa pokazuje radi li vaš proizvod. Živi u vašem s
 msgid "Accepted answer"
 msgstr "Prihvaćen odgovor"
 
+#: src/copy/landing.ts
+msgid "Access token"
+msgstr "Pristupni token"
+
+#: src/copy/landing-more.ts
+msgid "Account and sign-in"
+msgstr "Račun i prijava"
+
 #: src/copy/shadcn.ts
 msgid "Add every origin that will show the components as an allowed origin: your site and your development server."
 msgstr "Dodajte svaki origin koji će prikazivati komponente kao dopušteni: svoje web-mjesto i razvojni poslužitelj."
+
+#: src/copy/landing.ts
+msgid "Add headers for an API key."
+msgstr "Dodajte headers za API ključ."
 
 #: src/copy/status.ts
 msgid "Add it for a second row with each component's state."
@@ -137,37 +337,44 @@ msgid "Add shadows or outlines"
 msgstr "Dodavati sjene ili obrise"
 
 #: src/copy/ai.ts
-msgid "Add this to .cursor/mcp.json in your project:"
-msgstr "Dodajte ovo u .cursor/mcp.json u svom projektu:"
-
-#: src/copy/ai.ts
-msgid "Add this to .vscode/mcp.json in your project:"
-msgstr "Dodajte ovo u .vscode/mcp.json u svom projektu:"
+msgid "Add the server to your assistant"
+msgstr "Dodajte poslužitelj svom asistentu"
 
 #: src/copy/shadcn.ts
 msgid "Add your first item"
 msgstr "Dodajte svoj prvi element"
 
-#: src/copy/ai.ts
-msgid "Add Yuva in your terminal:"
-msgstr "Dodajte Yuvu u terminalu:"
-
-#: src/copy/ai.ts
-msgid "Add Yuva live chat to this site."
-msgstr "Dodajte Yuva chat uživo na ovo web-mjesto."
-
 #: src/copy/pages.ts
 msgid "Added"
 msgstr "Dodano"
 
-#: src/shell/Footer.tsx
+#: src/copy/ai.ts
+msgid "Adds the site or app and puts the code in the project."
+msgstr "Dodaje web-mjesto ili aplikaciju i umeće kod u projekt."
+
+#: src/copy/landing.ts
+msgid "After sending · newsletter of {n}"
+msgstr "Nakon slanja · newsletter za {n}"
+
+#: src/copy/site.ts
 msgid "AI assistants"
 msgstr "AI asistenti"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "AI assistants · MCP"
+msgstr "AI asistenti · MCP"
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "AI assistants and MCP"
 msgstr "AI asistenti i MCP"
+
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/pricing.ts
+msgid "All"
+msgstr "Sve"
 
 #: src/copy/pages.ts
 msgid "All posts"
@@ -177,6 +384,10 @@ msgstr "Svi članci"
 msgid "All releases on GitHub"
 msgstr "Sva izdanja na GitHubu"
 
+#: src/copy/landing-more.ts
+msgid "All systems operational"
+msgstr "Svi sustavi rade"
+
 #: src/copy/templates.ts
 msgid "All templates"
 msgstr "Svi predlošci"
@@ -185,9 +396,25 @@ msgstr "Svi predlošci"
 msgid "Already have an account?"
 msgstr "Već imate račun?"
 
+#: src/copy/pricing.ts
+msgid "Always the SMTP account of your e-mail channel, or a separate account for newsletters if you like. On a server someone else runs, a new workspace may need approval before it sends newsletters."
+msgstr "Uvijek SMTP račun vašeg kanala e-pošte ili, ako želite, zaseban račun za newslettere. Na poslužitelju koji vodi netko drugi novi radni prostor možda će trebati odobrenje prije slanja newslettera."
+
+#: src/copy/ai.ts
+msgid "An access token lives one hour and renews for up to {n} days. Revoke it in Settings → Connected apps."
+msgstr "Pristupni token traje sat vremena i obnavlja se do {n} dana. Opozovite ga u Postavke → Povezane aplikacije."
+
+#: src/copy/landing.ts
+msgid "An admin's access token and the account number"
+msgstr "Pristupni token administratora i broj računa"
+
 #: src/copy/status.ts
 msgid "An Atom feed that needs no subscription, a badge for your README, and the same page as JSON for your own site or app."
 msgstr "Atom feed bez potrebe za pretplatom, značka za vaš README i ista stranica kao JSON za vaše web-mjesto ili aplikaciju."
+
+#: src/copy/pricing.ts
+msgid "an issue from feedback"
+msgstr "issue iz povratne informacije"
 
 #: src/copy/status.ts
 msgid "An outage brings the same question by e-mail, chat and in the apps. Link those conversations to the incident, write one answer, and send it to all of them."
@@ -196,8 +423,23 @@ msgstr "Ispad donosi isto pitanje e-poštom, chatom i u aplikacijama. Povežite 
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Analytics"
 msgstr "Analitika"
+
+#: src/copy/pricing.ts
+msgid "Analytics events"
+msgstr "Događaji analitike"
+
+#: src/copy/landing.ts
+msgid "Analytics guide"
+msgstr "Vodič za analitiku"
+
+#: src/copy/pricing.ts
+msgid "Analytics sites"
+msgstr "Web-mjesta u analitici"
 
 #: src/copy/home.ts
 msgid "and funnels"
@@ -211,17 +453,30 @@ msgstr "i planirano održavanje"
 msgid "and Postgres"
 msgstr "i Postgres"
 
+#: src/copy/landing.ts
+msgid "and the {init} prompt"
+msgstr "i prompt {init}"
+
 #: src/copy/home.ts
 msgid "and the inboxes they can see"
 msgstr "i sandučići koje vide"
+
+#: src/copy/landing.ts
+msgid "Android: the Jetpack Compose screens."
+msgstr "Android: zasloni u Jetpack Composeu."
 
 #: src/copy/status.ts
 msgid "Announce planned work with a window. Yuva starts and completes it on time."
 msgstr "Najavite planirane radove s vremenskim prozorom. Yuva ih pokreće i dovršava na vrijeme."
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Announcement"
 msgstr "Obavijest"
+
+#: src/copy/site.ts
+msgid "ANSWERED"
+msgstr "ODGOVORENO"
 
 #: src/copy/cloudflare-email.ts
 msgid "Any domain you manage in Cloudflare and whose mail no other server handles, because Email Routing becomes its MX. Each e-mail channel has an address, or the catch-all *@example.com for every address of the domain that no channel has exactly. A subaddress such as support+billing@example.com reaches the channel of support@example.com."
@@ -231,30 +486,120 @@ msgstr "Bilo koja domena kojom upravljate u Cloudflareu i čiju poštu ne obrađ
 msgid "API"
 msgstr "API"
 
-#: src/shell/Footer.tsx
-msgid "API contract"
-msgstr "API ugovor"
+#: src/copy/site.ts
+msgid "API and OpenAPI"
+msgstr "API i OpenAPI"
+
+#: src/copy/landing-more.ts
+msgid "API and OpenAPI 3.1"
+msgstr "API i OpenAPI 3.1"
+
+#: src/copy/landing.ts
+msgid "API incident resolved"
+msgstr "Incident API-ja riješen"
 
 #: src/copy/docs.ts
 msgid "API key"
 msgstr "API ključ"
+
+#: src/copy/landing.ts
+msgid "API key and your subdomain"
+msgstr "API ključ i vaša poddomena"
+
+#: src/copy/ai.ts
+msgid "API key:"
+msgstr "API ključ:"
+
+#: src/copy/landing-more.ts
+msgid "API keys"
+msgstr "API ključevi"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
 msgid "API reference"
 msgstr "API referenca"
 
+#: src/copy/landing.ts
+msgid "API token"
+msgstr "API token"
+
+#: src/copy/landing.ts
+msgid "api-2 ran out of memory. I moved it to 8 GB, no errors since 13:30. @Elif can you write to him?"
+msgstr "api-2 je ostao bez memorije. Postavio sam 8 GB, od 13:30 nema grešaka. @Elif, hoćeš mu ti pisati?"
+
+#: src/copy/pricing.ts
+msgid "API, webhooks, identity token"
+msgstr "API, webhookovi, token identiteta"
+
+#: src/copy/pricing.ts
+msgid "APNs and FCM"
+msgstr "APNs i FCM"
+
 #: src/copy/brand.ts
 msgid "App icon"
 msgstr "Ikona aplikacije"
+
+#: src/copy/landing.ts
+msgid "App password, over IMAP"
+msgstr "Lozinka aplikacije, putem IMAP-a"
+
+#: src/copy/landing.ts
+msgid "App-specific password, over IMAP"
+msgstr "Lozinka za aplikaciju, putem IMAP-a"
+
+#: src/copy/landing.ts
+msgid "Approve the trial scan"
+msgstr "Odobri probno skeniranje"
 
 #: src/copy/contact.ts
 msgid "Apps"
 msgstr "Aplikacije"
 
+#: src/copy/ai.ts
+msgid "Ask"
+msgstr "Pitaj"
+
+#: src/copy/ai.ts
+msgid "Ask your assistant."
+msgstr "Pitajte svog asistenta."
+
+#: src/copy/landing-more.ts
+msgid "Asked before installing."
+msgstr "Pitanja prije instalacije."
+
+#: src/copy/pricing.ts
+msgid "Asked before paying."
+msgstr "Pitanja prije plaćanja."
+
 #: src/copy/home.ts
 msgid "Assign"
 msgstr "Dodijeli"
+
+#: src/copy/pricing.ts
+msgid "Assignment, automation, SLA"
+msgstr "Dodjela, automatizacija, SLA"
+
+#: src/copy/landing.ts
+msgid "Assignment, SLA, Slack"
+msgstr "Dodjela, SLA, Slack"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Assistant"
+msgstr "Asistent"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Assistants"
+msgstr "Asistenti"
+
+#: src/copy/landing.ts
+msgid "Assistants · MCP"
+msgstr "Asistenti · MCP"
+
+#: src/copy/landing.ts
+msgid "Assistants page"
+msgstr "Stranica asistenata"
 
 #: src/copy/home.ts
 msgid "at a glance"
@@ -264,6 +609,18 @@ msgstr "ukratko"
 msgid "At a glance"
 msgstr "Ukratko"
 
+#: src/copy/landing.ts
+msgid "AT THE SOURCE"
+msgstr "NA IZVORU"
+
+#: src/copy/landing-more.ts
+msgid "Atom feed"
+msgstr "Atom feed"
+
+#: src/copy/pricing.ts
+msgid "Atom feed, votes"
+msgstr "Atom feed, glasovi"
+
 #: src/copy/home.ts
 msgid "Attributes"
 msgstr "Atributi"
@@ -272,9 +629,13 @@ msgstr "Atributi"
 msgid "Authentication"
 msgstr "Autentifikacija"
 
-#: src/copy/ai.ts
-msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
-msgstr "Natrag u asistentu, Yuva je povezana. Postavke → Povezane aplikacije prikazuju je i omogućuju opoziv."
+#: src/copy/landing-more.ts
+msgid "Automatic assignment"
+msgstr "Automatska dodjela"
+
+#: src/copy/landing-more.ts
+msgid "Automation rule"
+msgstr "Pravilo automatizacije"
 
 #: src/pages/_not-found.tsx
 msgid "Back to the home page"
@@ -293,24 +654,28 @@ msgstr "prije nego što se išta pošalje"
 msgid "Beta"
 msgstr "Beta"
 
+#: src/copy/landing-more.ts
+msgid "Beta: the API may change before 1.0. Read the release notes and take a backup before you update."
+msgstr "Beta: API se može promijeniti prije 1.0. Prije ažuriranja pročitajte bilješke o izdanju i napravite sigurnosnu kopiju."
+
 #: src/copy/shadcn.ts
 msgid "Blocks"
 msgstr "Blokovi"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Blog"
 msgstr "Blog"
 
 #: src/copy/brand.ts
+#: src/copy/site.ts
 msgid "Brand"
 msgstr "Brend"
 
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "Materijali brenda"
 
@@ -349,13 +714,49 @@ msgstr "Posao"
 msgid "By"
 msgstr "Autor"
 
+#: src/copy/landing-more.ts
+msgid "By default a reader's first post goes live once approved"
+msgstr "Prema zadanim postavkama prva objava čitatelja pojavljuje se nakon odobrenja"
+
+#: src/copy/landing.ts
+msgid "BY E-MAIL"
+msgstr "E-POŠTOM"
+
 #: src/copy/home.ts
 msgid "by e-mail, with double opt-in"
 msgstr "e-poštom, s dvostrukom potvrdom"
 
+#: src/copy/landing-more.ts
+msgid "By inbox or team; round robin or to whoever has the fewest open conversations, with a cap per person."
+msgstr "Po sandučiću ili timu; redom ili onome s najmanje otvorenih razgovora, s gornjom granicom po osobi."
+
+#: src/copy/landing.ts
+msgid "BY PUSH"
+msgstr "PUSHOM"
+
+#: src/copy/ai.ts
+msgid "Called by name in your assistant; each works only with the scopes you allow."
+msgstr "Pozivaju se imenom u vašem asistentu; svaki radi samo s dopuštenjima koja date."
+
+#: src/copy/ai.ts
+msgid "Can be turned off."
+msgstr "Može se isključiti."
+
+#: src/copy/landing-more.ts
+msgid "Can I tie a key to a single project?"
+msgstr "Mogu li ključ vezati za jedan projekt?"
+
+#: src/copy/pricing.ts
+msgid "Can I use the SDKs in my closed-source app?"
+msgstr "Mogu li koristiti SDK-ove u svojoj aplikaciji zatvorenog koda?"
+
 #: src/copy/cloudflare-email.ts
 msgid "Can someone forge mail to my Yuva server?"
 msgstr "Može li netko krivotvoriti poštu prema mom Yuva poslužitelju?"
+
+#: src/copy/landing-more.ts
+msgid "Can the assistant write to my customer on its own?"
+msgstr "Može li asistent sam pisati mom kupcu?"
 
 #: src/copy/status.ts
 msgid "Certificates"
@@ -364,6 +765,10 @@ msgstr "Certifikati"
 #: src/copy/brand.ts
 msgid "Change its colours"
 msgstr "Promijenite mu boje"
+
+#: src/copy/landing-more.ts
+msgid "Change or delete a saved card"
+msgstr "Promjena ili brisanje spremljene kartice"
 
 #: src/copy/pages.ts
 msgid "Changed"
@@ -377,10 +782,19 @@ msgstr "Popis promjena"
 msgid "CHANGELOG.md"
 msgstr "CHANGELOG.md"
 
+#: src/copy/landing.ts
+msgid "CHANGES"
+msgstr "PROMJENE"
+
+#: src/copy/landing-more.ts
+msgid "channel: e-mail · destek@kuzeyyazilim.com"
+msgstr "kanal: e-pošta · destek@kuzeyyazilim.com"
+
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Channels"
 msgstr "Kanali"
 
@@ -392,6 +806,10 @@ msgstr "Chat i e-pošta rade normalno."
 msgid "Chat messages arrive late"
 msgstr "Chat poruke stižu kasno"
 
+#: src/copy/landing.ts
+msgid "Chat window guide"
+msgstr "Vodič za prozor chata"
+
 #: src/copy/home.ts
 msgid "checks before you send"
 msgstr "provjere prije slanja"
@@ -401,19 +819,38 @@ msgid "Checks keep it current"
 msgstr "Provjere je održavaju ažurnom"
 
 #: src/copy/ai.ts
-msgid "Choose the workspace and what the assistant may do, then approve."
-msgstr "Odaberite radni prostor i što asistent smije raditi, a zatim odobrite."
+msgid "Choose how it signs in"
+msgstr "Odaberite kako se prijavljuje"
+
+#: src/copy/ai.ts
+msgid "Claude · connected to Yuva"
+msgstr "Claude · povezan s Yuvom"
 
 #: src/copy/header.ts
 msgid "Claude drafts, you send."
 msgstr "Claude sastavlja, vi šaljete."
 
+#: src/copy/landing.ts
+msgid "Claude writes drafts"
+msgstr "Claude piše skice"
+
+#: src/copy/ai.ts
+msgid "Claude, ChatGPT, Cursor, VS Code or Gemini CLI connect to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "Claude, ChatGPT, Cursor, VS Code ili Gemini CLI povezuje se s MCP poslužiteljem u Yuvi. Asistent čita i piše skice s pristupom koji mu date; šalje i dalje vaš tim."
+
 #: src/copy/brand.ts
 msgid "Click a colour to copy its hex code."
 msgstr "Kliknite boju da biste kopirali njezin heks kod."
 
+#: src/copy/landing.ts
+msgid "clicked"
+msgstr "kliknulo"
+
+#: src/copy/landing-more.ts
+msgid "Closed"
+msgstr "Zatvoreno"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "E-pošta preko Cloudflarea"
 
@@ -437,17 +874,46 @@ msgstr "Cloudflare® Email Routing prima poštu za vaše adrese podrške, a open
 msgid "Code"
 msgstr "Kôd"
 
+#: src/copy/landing-more.ts
+msgid "Collections and articles in several languages. Searched from the page, from the chat window's home screen and from the team's reply box."
+msgstr "Zbirke i članci na više jezika. Pretražuju se sa stranice, s početnog zaslona prozora chata i iz polja za odgovor tima."
+
+#: src/copy/pricing.ts
+msgid "collections, several languages"
+msgstr "zbirke, više jezika"
+
 #: src/copy/brand.ts
 msgid "Colours"
 msgstr "Boje"
 
 #: src/copy/contact.ts
+#: src/copy/landing-more.ts
 msgid "Commercial license"
 msgstr "Komercijalna licenca"
+
+#: src/copy/pricing.ts
+msgid "Commercial license; SDKs MIT"
+msgstr "Komercijalna licenca; SDK-ovi MIT"
+
+#: src/copy/landing-more.ts
+msgid "Company name on invoices"
+msgstr "Naziv tvrtke na računima"
 
 #: src/copy/pages.ts
 msgid "Compare changes"
 msgstr "Usporedi promjene"
+
+#: src/copy/landing-more.ts
+msgid "Compare every part by plan"
+msgstr "Usporedi svaki dio po paketu"
+
+#: src/copy/ai.ts
+msgid "Compares a site's period with the one before."
+msgstr "Uspoređuje razdoblje web-mjesta s prethodnim."
+
+#: src/copy/pricing.ts
+msgid "Comparison of the plans"
+msgstr "Usporedba paketa"
 
 #: src/copy/home.ts
 #: src/copy/shadcn.ts
@@ -459,6 +925,26 @@ msgstr "Komponente"
 msgid "Components from shadcn/ui"
 msgstr "Komponente iz shadcn/ui"
 
+#: src/copy/pricing.ts
+msgid "components, incidents, maintenance"
+msgstr "komponente, incidenti, održavanja"
+
+#: src/copy/landing-more.ts
+msgid "Components, incidents, planned maintenance and history. While an incident is open, the chat window and the apps show it before the customer writes."
+msgstr "Komponente, incidenti, planirana održavanja i povijest. Dok je incident otvoren, prozor chata i aplikacije prikazuju ga prije nego kupac piše."
+
+#: src/copy/landing.ts
+msgid "Connect"
+msgstr "Poveži"
+
+#: src/copy/landing-more.ts
+msgid "Connect a product; when the first message arrives, your team answers and your assistant writes the draft."
+msgstr "Povežite proizvod; kad stigne prva poruka, vaš tim odgovara, a vaš asistent piše skicu."
+
+#: src/copy/pages.ts
+msgid "Connect a product; when the first message arrives, your team answers."
+msgstr "Povežite proizvod; kad stigne prva poruka, vaš tim odgovara."
+
 #: src/copy/home.ts
 msgid "Connect a support address, a chat widget for your website or the SDKs for your apps."
 msgstr "Povežite adresu podrške, chat widget za svoje web-mjesto ili SDK-ove za svoje aplikacije."
@@ -468,16 +954,23 @@ msgid "Connect Claude, ChatGPT or Cursor. A teammate reviews and sends what they
 msgstr "Povežite Claude, ChatGPT ili Cursor. Kolega pregledava i šalje ono što oni sastave."
 
 #: src/copy/ai.ts
-msgid "Connect Yuva"
-msgstr "Poveži Yuvu"
+msgid "Connect Claude, ChatGPT, Cursor, VS Code or Gemini CLI to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "Povežite Claude, ChatGPT, Cursor, VS Code ili Gemini CLI s MCP poslužiteljem u Yuvi. Asistent čita i piše skice s pristupom koji mu date; šalje i dalje vaš tim."
 
 #: src/copy/ai.ts
-msgid "Connect Yuva to Claude, ChatGPT, Cursor, VS Code or Gemini CLI, then let the assistant look at your project and set Yuva up with you."
-msgstr "Povežite Yuvu s Claudeom, ChatGPT-jem, Cursorom, VS Codeom ili Gemini CLI-jem, pa neka asistent pogleda vaš projekt i postavi Yuvu s vama."
+msgid "Connect in three steps."
+msgstr "Povezivanje u tri koraka."
+
+#: src/copy/ai.ts
+msgid "Connect your assistant today."
+msgstr "Povežite svog asistenta danas."
+
+#: src/copy/pricing.ts
+msgid "Connect your first product today."
+msgstr "Povežite svoj prvi proizvod danas."
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "Kontakt"
 
@@ -493,23 +986,35 @@ msgstr "Kontaktirajte Yuvu"
 msgid "Contacts"
 msgstr "Kontakti"
 
-#: src/shell/Footer.tsx
-msgid "Contributing"
-msgstr "Doprinos"
+#: src/copy/landing.ts
+msgid "Conversation list"
+msgstr "Popis razgovora"
 
-#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Conversation with attachments"
+msgstr "Razgovor s privicima"
+
+#: src/copy/landing.ts
+msgid "conversations"
+msgstr "razgovora"
+
+#: src/copy/landing.ts
+msgid "Conversations"
+msgstr "Razgovori"
+
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Copied"
 msgstr "Kopirano"
 
-#: src/copy/ai.ts
 #: src/copy/docs.ts
 #: src/copy/home.ts
+#: src/copy/site.ts
 msgid "Copy"
 msgstr "Kopiraj"
 
@@ -537,8 +1042,33 @@ msgstr "Kopiraj SVG"
 msgid "Copy the channel's public key. It is not a secret."
 msgstr "Kopirajte javni ključ kanala. Nije tajna."
 
+#: src/copy/landing.ts
+msgid "Copy the history of the inbox you answer today into Yuva, then forward its mail. Yuva only reads the old one; your team keeps working meanwhile. Pick your source."
+msgstr "Kopirajte u Yuvu povijest sandučića iz kojeg danas odgovarate, pa preusmjerite njegovu poštu. Yuva stari sandučić samo čita; vaš tim u međuvremenu radi dalje. Odaberite izvor."
+
+#: src/copy/landing.ts
+msgid "Copying starts; the team keeps working"
+msgstr "Kopiranje počinje; tim radi dalje"
+
+#: src/copy/landing.ts
+msgid "Counts a visitor once a day"
+msgstr "Broji posjetitelja jednom dnevno"
+
+#: src/copy/landing.ts
+msgid "Counts page views, sources, devices, goals and funnels"
+msgstr "Broji preglede stranica, izvore, uređaje, ciljeve i lijevke"
+
+#: src/copy/landing.ts
+msgid "Counts screens, events and revenue on iOS and Android"
+msgstr "Broji zaslone, događaje i prihode na iOS-u i Androidu"
+
+#: src/copy/site.ts
+msgid "Create a free account"
+msgstr "Otvori besplatan račun"
+
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Create an account"
 msgstr "Izradi račun"
@@ -551,13 +1081,53 @@ msgstr "Izradite račun na našoj usluzi i krenite bez pokretanja poslužitelja.
 msgid "Create an account on our service, or run it on your own server."
 msgstr "Izradite račun na našoj usluzi ili je pokrenite na vlastitom poslužitelju."
 
+#: src/copy/pricing.ts
+msgid "Create an account or install on your own server; the code is the same."
+msgstr "Otvorite račun ili instalirajte na vlastiti poslužitelj; kod je isti."
+
+#: src/copy/ai.ts
+msgid "Create an account, add the /mcp address to your assistant, read the first draft."
+msgstr "Otvorite račun, dodajte adresu /mcp svom asistentu i pročitajte prvu skicu."
+
+#: src/copy/landing-more.ts
+msgid "Custom field “Product area: API” filled in"
+msgstr "Prilagođeno polje „Područje proizvoda: API” popunjeno"
+
+#: src/copy/landing-more.ts
+msgid "Custom fields"
+msgstr "Prilagođena polja"
+
+#: src/copy/pricing.ts
+msgid "custom fields, saved replies"
+msgstr "prilagođena polja, spremljeni odgovori"
+
+#: src/copy/ai.ts
+msgid "Customer text arrives as data."
+msgstr "Tekst kupca stiže kao podaci."
+
+#: src/copy/landing.ts
+msgid "Daily visitors and conversations, {range}"
+msgstr "Posjetitelji i razgovori po danu, {range}"
+
 #: src/copy/templates.ts
 msgid "Dark"
 msgstr "Tamna"
 
+#: src/copy/landing.ts
+msgid "Dark mode and fast search are here"
+msgstr "Stigli su tamni način i brza pretraga"
+
+#: src/copy/landing-more.ts
+msgid "Dark mode on every screen of the panel."
+msgstr "Tamni način na svakom zaslonu ploče."
+
 #: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "Tamna tema"
+
+#: src/copy/landing.ts
+msgid "December from Kuzey"
+msgstr "Prosinac u Kuzeyju"
 
 #: src/copy/shadcn.ts
 msgid "Default"
@@ -571,9 +1141,29 @@ msgstr "Smanjene performanse"
 msgid "Delete"
 msgstr "Izbriši"
 
+#: src/copy/landing-more.ts
+msgid "delete card"
+msgstr "izbriši karticu"
+
 #: src/copy/home.ts
 msgid "Deliverability"
 msgstr "Isporučivost"
+
+#: src/copy/landing.ts
+msgid "Delivery check."
+msgstr "Provjera isporuke."
+
+#: src/copy/landing-more.ts
+msgid "Deniz Aksoy · Kuzey Yazılım · accepted answer"
+msgstr "Deniz Aksoy · Kuzey Yazılım · prihvaćeni odgovor"
+
+#: src/copy/landing.ts
+msgid "Deniz Aksoy · to Claude"
+msgstr "Deniz Aksoy · Claudeu"
+
+#: src/copy/landing-more.ts
+msgid "Deniz: “@Elif can you write to him?”"
+msgstr "Deniz: „@Elif, hoćeš mu ti pisati?”"
 
 #: src/copy/shadcn.ts
 msgid "Dependencies"
@@ -603,6 +1193,10 @@ msgstr "Dizajni i skice masovnih slanja"
 msgid "Desktop"
 msgstr "Računalo"
 
+#: src/copy/landing-more.ts
+msgid "destek@kuzeyyazilim.com → Kuzey Bulut inbox"
+msgstr "destek@kuzeyyazilim.com → sandučić Kuzey Bulut"
+
 #: src/copy/status.ts
 msgid "Details"
 msgstr "Detalji"
@@ -610,13 +1204,18 @@ msgstr "Detalji"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Developers"
 msgstr "Razvojni programeri"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Digest"
 msgstr "Sažetak"
+
+#: src/copy/pricing.ts
+msgid "directly instead of a draft"
+msgstr "izravno umjesto skice"
 
 #: src/copy/home.ts
 msgid "Discussions"
@@ -630,6 +1229,10 @@ msgstr "Odbaci"
 msgid "Dismissable"
 msgstr "Može se odbaciti"
 
+#: src/copy/landing.ts
+msgid "DKIM signature with your sending domain"
+msgstr "DKIM potpis s vašom domenom pošiljatelja"
+
 #: src/copy/brand.ts
 msgid "Do"
 msgstr "Radite"
@@ -638,16 +1241,67 @@ msgstr "Radite"
 msgid "Do I need to run a mail server?"
 msgstr "Moram li pokretati poštanski poslužitelj?"
 
+#: src/copy/landing-more.ts
+msgid "Do my customers have to install anything?"
+msgstr "Moraju li moji kupci nešto instalirati?"
+
+#: src/copy/landing.ts
+msgid "Docker or Helm"
+msgstr "Docker ili Helm"
+
 #: src/copy/docs.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Docs"
 msgstr "Dokumenti"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Docs pages"
+msgstr "Stranice dokumentacije"
+
+#: src/copy/landing-more.ts
+msgid "Docs pages guide"
+msgstr "Vodič za stranice dokumentacije"
+
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "Dokumentacija"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does"
+msgstr "Radi"
+
+#: src/copy/landing-more.ts
+msgid "Does it run on my own server?"
+msgstr "Radi li na mom vlastitom poslužitelju?"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does not"
+msgstr "Ne radi"
+
+#: src/copy/ai.ts
+msgid "Does not change workspace settings or delete the workspace."
+msgstr "Ne mijenja postavke radnog prostora i ne briše ga."
+
+#: src/copy/ai.ts
+msgid "Does not publish help articles, what's-new entries or incidents."
+msgstr "Ne objavljuje članke pomoći, novosti ni incidente."
+
+#: src/copy/ai.ts
+msgid "Does not read raw messages or attachments; does not export consent records or analytics."
+msgstr "Ne čita sirove poruke ni privitke; ne izvozi zapise privola ni podatke analitike."
+
+#: src/copy/ai.ts
+msgid "Does not send to a customer without your permission; does not schedule a newsletter before you confirm the number of people you see."
+msgstr "Ne šalje ništa kupcu bez vašeg dopuštenja; ne zakazuje newsletter dok ne potvrdite broj primatelja koji vidite."
+
+#: src/copy/ai.ts
+msgid "Does not touch API keys, roles, invitations or webhooks."
+msgstr "Ne dira API ključeve, uloge, pozivnice ni webhookove."
 
 #: src/copy/cloudflare-email.ts
 msgid "Does Yuva use the DMARC result from Cloudflare?"
@@ -660,6 +1314,14 @@ msgstr "Ne radite"
 #: src/copy/status.ts
 msgid "Double opt-in"
 msgstr "Dvostruka potvrda"
+
+#: src/copy/landing.ts
+msgid "Double opt-in is the default; every consent record can be exported."
+msgstr "Dvostruka potvrda je zadana; svaki zapis privole može se izvesti."
+
+#: src/copy/pricing.ts
+msgid "double opt-in, consent records, triggered e-mails"
+msgstr "dvostruka potvrda, zapisi privola, okidane poruke"
 
 #: src/copy/header.ts
 msgid "Download logo"
@@ -681,12 +1343,42 @@ msgstr "Preuzmi ikonu"
 msgid "Download the Yuva logo as SVG or PNG, copy the brand colours, and read how the name and logo may be used."
 msgstr "Preuzmite Yuva logotip kao SVG ili PNG, kopirajte boje brenda i pročitajte kako se smiju koristiti naziv i logotip."
 
+#: src/copy/landing.ts
+msgid "Draft · Deniz, with Claude"
+msgstr "Skica · Deniz, s Claudeom"
+
+#: src/copy/ai.ts
+msgid "Draft a reply to an open conversation"
+msgstr "Napiši skicu odgovora na otvoreni razgovor"
+
+#: src/copy/landing.ts
+msgid "Draft in Yuva · Deniz, with Claude"
+msgstr "Skica u Yuvi · Deniz, s Claudeom"
+
 #: src/copy/home.ts
 msgid "Draft replies"
 msgstr "Skice odgovora"
 
+#: src/copy/ai.ts
+msgid "Draft the missing help articles"
+msgstr "Napiši skice članaka pomoći koji nedostaju"
+
+#: src/copy/ai.ts
+msgid "Drafts replies; adds up to {n} help article cards under a reply."
+msgstr "Piše skice odgovora; ispod odgovora dodaje do {n} kartice članaka pomoći."
+
+#: src/copy/ai.ts
+msgid "Drafts status incidents, help articles and what's-new entries."
+msgstr "Piše skice incidenata statusa, članaka pomoći i novosti."
+
+#: src/copy/landing.ts
+msgid "e-mail"
+msgstr "e-pošta"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "E-mail"
 msgstr "E-pošta"
@@ -695,13 +1387,25 @@ msgstr "E-pošta"
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "E-pošta · chat uživo · u aplikaciji · samostalno hostirano"
 
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "E-mail and team mail"
+msgstr "E-pošta i timski sandučići"
+
+#: src/copy/landing-more.ts
+msgid "E-mail arrived"
+msgstr "Stigla je e-pošta"
+
+#: src/copy/pricing.ts
+msgid "E-mail designer"
+msgstr "Uređivač e-pošte"
+
 #: src/copy/status.ts
 msgid "E-mail subscribers"
 msgstr "Pretplatnici e-poštom"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "Predlošci e-pošte"
 
@@ -709,13 +1413,25 @@ msgstr "Predlošci e-pošte"
 msgid "E-mail templates and designer"
 msgstr "Predlošci e-pošte i dizajner"
 
+#: src/copy/site.ts
+msgid "E-mail, live chat and in-app support; newsletters, analytics, status pages and MCP. Open source, on one server."
+msgstr "E-pošta, chat uživo i podrška u aplikaciji; newsletteri, analitika, stranice statusa i MCP. Otvoreni kod, na jednom poslužitelju."
+
 #: src/copy/header.ts
 msgid "E-mail, live chat and in-app."
 msgstr "E-pošta, chat uživo i u aplikaciji."
 
+#: src/copy/landing.ts
+msgid "Each one opens when the inbox has what it needs."
+msgstr "Svaki se otvara kad sandučić ima ono što mu treba."
+
 #: src/copy/contact.ts
 msgid "Early and built in the open"
 msgstr "Rano i građeno javno"
+
+#: src/copy/landing.ts
+msgid "Edit"
+msgstr "Uredi"
 
 #: src/copy/docs.ts
 msgid "Edit this page on GitHub"
@@ -724,6 +1440,14 @@ msgstr "Uredi ovu stranicu na GitHubu"
 #: src/copy/status.ts
 msgid "Elevated API response times"
 msgstr "Povećana vremena odziva API-ja"
+
+#: src/copy/landing.ts
+msgid "Elif is reviewing"
+msgstr "Elif pregledava"
+
+#: src/copy/landing.ts
+msgid "Elif sends"
+msgstr "Elif šalje"
 
 #: src/copy/cloudflare-email.ts
 msgid "Email Routing becomes the MX of the domain, so use a domain or subdomain that no other mail server handles."
@@ -745,10 +1469,11 @@ msgstr "Unesite punu adresu koja počinje s http:// ili https://."
 msgid "Enter the address of your Yuva server to open the template there. It is kept in this browser only."
 msgstr "Unesite adresu svog Yuva poslužitelja da biste tamo otvorili predložak. Pohranjuje se samo u ovom pregledniku."
 
-#: src/copy/ai.ts
-msgid "Enter this address and sign in:"
-msgstr "Unesite ovu adresu i prijavite se:"
+#: src/copy/landing-more.ts
+msgid "Error messages in Turkish"
+msgstr "Poruke o greškama na turskom"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Event"
 msgstr "Događaj"
@@ -776,6 +1501,14 @@ msgstr "Svaka oznaka ima engleski zadani tekst. Za promjenu ili prijevod proslij
 #: src/copy/home.ts
 msgid "Every part of Yuva has a typed contract and a small, documented integration."
 msgstr "Svaki dio Yuve ima tipiziran ugovor i malu, dokumentiranu integraciju."
+
+#: src/copy/pricing.ts
+msgid "Every part, three ways."
+msgstr "Svaki dio, na tri načina."
+
+#: src/copy/landing.ts
+msgid "Every road to your customer."
+msgstr "Svaki put do vašeg kupca."
 
 #: src/copy/home.ts
 msgid "Every support channel, answered as one chat."
@@ -809,13 +1542,50 @@ msgstr "Sve je u API-ju, s ovlastima status:read i status:manage. Webhookovi naj
 msgid "Everything moves"
 msgstr "Sve se seli"
 
+#: src/copy/landing-more.ts
+msgid "Everything the panel does is in /v1; useyuva/api and the Go client are generated from the contract."
+msgstr "Sve što ploča radi nalazi se u /v1; useyuva/api i Go klijent generiraju se iz ugovora."
+
+#: src/copy/ai.ts
+msgid "Everything you see is a draft or a read. You send, publish and schedule."
+msgstr "Sve što vidite skica je ili čitanje. Šaljete, objavljujete i zakazujete vi."
+
+#: src/copy/landing.ts
+msgid "Export files · {n}"
+msgstr "Datoteke izvoza · {n}"
+
+#: src/copy/site.ts
+msgid "Features"
+msgstr "Značajke"
+
 #: src/copy/status.ts
 msgid "Feed, badge and JSON"
 msgstr "Feed, značka i JSON"
 
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "Feedback"
 msgstr "Povratne informacije"
+
+#: src/copy/landing.ts
+msgid "Feedback form"
+msgstr "Obrazac za povratne informacije"
+
+#: src/copy/landing-more.ts
+msgid "Feedback from {n} customers linked"
+msgstr "Povratne informacije {n} kupaca povezane"
+
+#: src/copy/landing-more.ts
+msgid "Fewest open conversations: Deniz Aksoy"
+msgstr "Najmanje otvorenih razgovora: Deniz Aksoy"
+
+#: src/copy/landing.ts
+msgid "File upload in a zip; no access to any account"
+msgstr "Prijenos datoteke u zipu; bez pristupa ikakvom računu"
+
+#: src/copy/landing.ts
+msgid "File upload; no access to any account"
+msgstr "Prijenos datoteke; bez pristupa ikakvom računu"
 
 #: src/copy/home.ts
 msgid "Files"
@@ -825,9 +1595,30 @@ msgstr "Datoteke"
 msgid "Film: support e-mail from Cloudflare to the Yuva inbox"
 msgstr "Film: e-pošta podrške iz Cloudflarea u Yuva sandučić"
 
+#: src/copy/landing.ts
+msgid "Finish the migration"
+msgstr "Završi preseljenje"
+
+#: src/copy/landing-more.ts
+msgid "First reply in 4 hours: by 13:52"
+msgstr "Prvi odgovor u 4 sata: do 13:52"
+
+#: src/copy/landing.ts
+msgid "First steps"
+msgstr "Prvi koraci"
+
+#: src/copy/landing-more.ts
 #: src/copy/pages.ts
 msgid "Fixed"
 msgstr "Ispravljeno"
+
+#: src/copy/landing-more.ts
+msgid "Fixed the 502 errors the API returned when memory ran out."
+msgstr "Ispravljene greške 502 koje je API vraćao kad bi ponestalo memorije."
+
+#: src/copy/landing.ts
+msgid "Folders open read-only (EXAMINE), messages are fetched without being marked read (BODY.PEEK); any command that writes is stopped before it is sent."
+msgstr "Mape se otvaraju samo za čitanje (EXAMINE), poruke se preuzimaju bez označavanja kao pročitane (BODY.PEEK); svaka naredba koja piše zaustavlja se prije slanja."
 
 #: src/copy/pages.ts
 msgid "Follow the blog"
@@ -837,6 +1628,14 @@ msgstr "Pratite blog"
 msgid "For app stores and platforms that round the corners themselves."
 msgstr "Za trgovine aplikacijama i platforme koje same zaobljuju kutove."
 
+#: src/copy/ai.ts
+msgid "for automations without a person; Settings → API keys, the scopes it needs and a bot name such as “Claude”."
+msgstr "za automatizacije bez čovjeka; Postavke → API ključevi, potrebna dopuštenja i ime bota poput „Claude”."
+
+#: src/copy/landing.ts
+msgid "for Cem Yalçın"
+msgstr "za Cem Yalçın"
+
 #: src/copy/brand.ts
 msgid "For dark backgrounds."
 msgstr "Za tamne pozadine."
@@ -845,13 +1644,25 @@ msgstr "Za tamne pozadine."
 msgid "For developers"
 msgstr "Za programere"
 
+#: src/copy/landing-more.ts
+msgid "For developers and admins"
+msgstr "Za razvojne programere i administratore"
+
 #: src/copy/shadcn.ts
 msgid "For discussions, set the channel's discussions mode to moderated or open. For the subscribe form, add a public mailing list."
 msgstr "Za rasprave postavite način rasprava kanala na moderated ili open. Za obrazac za prijavu dodajte javnu mailing listu."
 
+#: src/copy/landing-more.ts
+msgid "For HTML, Nuxt, React and shadcn"
+msgstr "Za HTML, Nuxt, React i shadcn"
+
 #: src/copy/contact.ts
 msgid "For investors"
 msgstr "Za ulagače"
+
+#: src/copy/ai.ts
+msgid "For kuzeyyazilim.com yesterday: /docs/api 31 conversations, /checkout 27, /pricing 22. Per thousand views, /checkout raises the most questions: 13.9."
+msgstr "Za kuzeyyazilim.com jučer: /docs/api 31 razgovor, /naplata 27, /cijene 22. Na tisuću prikaza najviše pitanja izaziva /naplata: 13,9."
 
 #: src/copy/brand.ts
 msgid "For light backgrounds."
@@ -873,6 +1684,10 @@ msgstr "za vaše newslettere"
 msgid "for your own e-mails"
 msgstr "za vlastitu e-poštu"
 
+#: src/copy/landing.ts
+msgid "Forward the mail to Yuva"
+msgstr "Preusmjerite poštu u Yuvu"
+
 #: src/copy/header.ts
 msgid "Free designs to copy."
 msgstr "Besplatni dizajni za kopiranje."
@@ -893,6 +1708,10 @@ msgstr "od ljudi kojima ste pomogli"
 msgid "From the team"
 msgstr "Od tima"
 
+#: src/copy/landing.ts
+msgid "From your own address."
+msgstr "S vaše vlastite adrese."
+
 #: src/copy/brand.ts
 msgid "Full-bleed icon"
 msgstr "Ikona do ruba"
@@ -906,9 +1725,17 @@ msgstr "Galerija"
 msgid "Get started"
 msgstr "Započnite"
 
+#: src/copy/pricing.ts
+msgid "GitHub and Linear"
+msgstr "GitHub i Linear"
+
 #: src/copy/shadcn.ts
 msgid "Give the key and the address of your Yuva server to the components, for example in the environment:"
 msgstr "Komponentama proslijedite ključ i adresu svojeg Yuva poslužitelja, na primjer u okruženju:"
+
+#: src/copy/landing.ts
+msgid "Gives"
+msgstr "Daje"
 
 #: src/copy/brand.ts
 msgid "Glow"
@@ -938,13 +1765,60 @@ msgstr "U grupama, svaka sa svojim stanjem, stupcem za svaki dan do 90 dana i, a
 msgid "Held, then sent"
 msgstr "U widgetu za chat i aplikacijama"
 
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then the old card can be deleted. Your subscription continues."
+msgstr "Pozdrav Cem, najprije dodajte novu karticu i postavite je kao zadanu; nakon toga staru karticu možete izbrisati. Vaša pretplata se nastavlja."
+
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then you can delete the old card. Your subscription continues without a break."
+msgstr "Pozdrav Cem, najprije dodajte novu karticu i postavite je kao zadanu; nakon toga možete izbrisati staru. Vaša pretplata se nastavlja bez prekida."
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the location permission of the three missing vehicles…"
+msgstr "Pozdrav Hüseyin, dopuštenje lokacije za tri vozila koja nedostaju…"
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the phones of the three missing vehicles have location permission set to “while using the app”. Set it to “always” and they come back on the map."
+msgstr "Pozdrav Hüseyin, na telefonima triju vozila koja nedostaju dopuštenje lokacije je „Dok se aplikacija koristi”. Postavite „Uvijek” i vratit će se na kartu."
+
+#: src/copy/landing.ts
+msgid "Hello Merve, the payment confirmation came late, so the booking showed as cancelled for a while. It is confirmed now; your December 27 booking is in place."
+msgstr "Pozdrav Merve, potvrda plaćanja stigla je kasno, pa se rezervacija neko vrijeme prikazivala kao otkazana. Sada je potvrđena; vaša rezervacija za 27. prosinca vrijedi."
+
+#: src/copy/landing.ts
+msgid "Hello Merve, your booking is confirmed again…"
+msgstr "Pozdrav Merve, vaša rezervacija ponovno je potvrđena…"
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, api-2 had run out of memory; we raised it to 8 GB and there have been no errors since 13:30. Nothing needs to change on your side."
+msgstr "Pozdrav Ozan, poslužitelj api-2 ostao je bez memorije; povećali smo je na 8 GB i od 13:30 nema grešaka. Kod vas ne treba ništa mijenjati."
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, the api-2 server had run out of memory…"
+msgstr "Pozdrav Ozan, poslužitelj api-2 ostao je bez memorije…"
+
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 msgid "Help center"
 msgstr "Centar za pomoć"
+
+#: src/copy/site.ts
+msgid "Help center and status"
+msgstr "Centar za pomoć i status"
+
+#: src/copy/landing-more.ts
+msgid "Help center guide"
+msgstr "Vodič za centar za pomoć"
 
 #: src/copy/home.ts
 msgid "Help desks"
 msgstr "Sustavi za podršku"
+
+#: src/copy/landing.ts
+msgid "Help desks · {n}"
+msgstr "Helpdeskovi · {n}"
 
 #: src/copy/contact.ts
 msgid "Hi! Tell us a little about yourself and what you have in mind."
@@ -964,6 +1838,7 @@ msgid "Hooks"
 msgstr "Hooks"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Hosted"
 msgstr "Hostirano"
 
@@ -983,6 +1858,10 @@ msgstr "Kako poruka stiže od klijenta do vašeg tima"
 msgid "How big can a message be?"
 msgstr "Koliko velika može biti poruka?"
 
+#: src/copy/landing.ts
+msgid "How it connects"
+msgstr "Kako se povezuje"
+
 #: src/copy/contact.ts
 msgid "How the AGPL, the MIT SDKs and the CLA fit together."
 msgstr "Kako se AGPL, SDK-ovi pod MIT licencom i CLA uklapaju."
@@ -999,6 +1878,18 @@ msgstr "Incident"
 msgid "https://yuva.example.com"
 msgstr "https://yuva.example.com"
 
+#: src/copy/landing.ts
+msgid "I can't delete my saved card"
+msgstr "Ne mogu izbrisati spremljenu karticu"
+
+#: src/copy/landing.ts
+msgid "I found a conversation: Cem Yalçın, “I can't delete my saved card”, waiting 4 h 25 min. Reading it."
+msgstr "Našao sam razgovor: Cem Yalçın, „Ne mogu izbrisati spremljenu karticu”, čeka 4 h 25 min. Čitam ga."
+
+#: src/copy/ai.ts
+msgid "I found Cem Yalçın's conversation and saved the draft. It is not sent: it waits in the conversation in Yuva for someone on the team to read and send it."
+msgstr "Pronašao sam razgovor Cema Yalçına i spremio skicu. Nije poslana: čeka u razgovoru u Yuvi da je netko iz tima pročita i pošalje."
+
 #: src/copy/contact.ts
 msgid "I have a question that doesn't fit anywhere else."
 msgstr "Imam pitanje koje ne spada nigdje drugdje."
@@ -1006,6 +1897,14 @@ msgstr "Imam pitanje koje ne spada nigdje drugdje."
 #: src/copy/contact.ts
 msgid "I have an idea for working together."
 msgstr "Imam ideju za suradnju."
+
+#: src/copy/ai.ts
+msgid "I made the “Kuzey Bulut 2.1” design and the newsletter draft. It passes review; it goes to 1,248 people. I can send a test to you. Scheduling waits for your approval."
+msgstr "Napravio sam dizajn „Kuzey Bulut 2.1” i skicu newslettera. Prolazi provjeru; ide 1248 osoba. Mogu vam poslati probu. Zakazivanje čeka vaše odobrenje."
+
+#: src/copy/landing.ts
+msgid "I saved the draft in the conversation. It was not sent; someone on the team will read and send it."
+msgstr "Spremio sam skicu u razgovor. Nije poslana; netko iz tima će je pročitati i poslati."
 
 #: src/copy/contact.ts
 msgid "I'd like to talk about investing in Yuva."
@@ -1015,9 +1914,25 @@ msgstr "Želio bih razgovarati o ulaganju u Yuvu."
 msgid "I'm writing about Yuva and have a few questions."
 msgstr "Pišem o Yuvi i imam nekoliko pitanja."
 
+#: src/copy/landing-more.ts
+msgid "Ideas · {n}"
+msgstr "Ideje · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Ideas in stages, votes and readers' suggestions. Incoming feedback is linked to an idea; when the idea moves, every linked customer sees it."
+msgstr "Ideje po fazama, glasovi i prijedlozi čitatelja. Pristigle povratne informacije povezuju se s idejom; kad se ideja pomakne, svaki povezani kupac to vidi."
+
+#: src/copy/landing-more.ts
+msgid "Ideas, Planned, In progress, Shipped"
+msgstr "Ideje, Planirano, U tijeku, Isporučeno"
+
 #: src/copy/status.ts
 msgid "Identified"
 msgstr "Incidenti"
+
+#: src/copy/landing-more.ts
+msgid "Identity token"
+msgstr "Token identiteta"
 
 #: src/copy/home.ts
 msgid "Identity tokens"
@@ -1031,21 +1946,29 @@ msgstr "Ako Yuva odgovori pogreškom poslužitelja, ne odgovori u 20 sekundi ili
 msgid "If Yuva is unreachable"
 msgstr "Ako je Yuva nedostupna"
 
-#: src/copy/ai.ts
-msgid "If Yuva itself misbehaves, the assistant can prepare a GitHub issue with your names, addresses and keys removed. You read it before anything is opened."
-msgstr "Ako se sama Yuva ponaša neispravno, asistent može pripremiti GitHub issue iz kojeg su uklonjena vaša imena, adrese i ključevi. Pročitate ga prije nego što se išta otvori."
+#: src/copy/landing-more.ts
+msgid "Improved"
+msgstr "Poboljšano"
 
 #: src/copy/docs.ts
 msgid "In"
 msgstr "U"
 
-#: src/copy/ai.ts
-msgid "In claude.ai or Claude Desktop, open Customize → Connectors → Add custom connector."
-msgstr "U claude.ai ili Claude Desktopu otvorite Customize → Connectors → Add custom connector."
+#: src/copy/landing-more.ts
+msgid "In #support; Deniz wrote in the thread"
+msgstr "U #support; Deniz je pisao u niti"
+
+#: src/copy/landing.ts
+msgid "IN CHAT"
+msgstr "U CHATU"
 
 #: src/copy/status.ts
 msgid "In groups, each with its state, a bar for every day of up to 90 days and, if you like, its uptime."
 msgstr "Incidenti pripremljeni za vas"
+
+#: src/copy/landing-more.ts
+msgid "In progress · {n}"
+msgstr "U tijeku · {n}"
 
 #: src/copy/status.ts
 msgid "In the chat widget and the apps"
@@ -1059,12 +1982,17 @@ msgstr "U Cloudflare nadzornoj ploči otvorite svoju domenu → Email → Email 
 msgid "In the Yuva panel, open Settings, your inbox, Channels, and add a chat channel."
 msgstr "U Yuva ploči otvorite Postavke, svoj sandučić i Kanale te dodajte chat kanal."
 
+#: src/copy/landing-more.ts
+msgid "In which languages?"
+msgstr "Na kojim jezicima?"
+
 #: src/copy/cloudflare-email.ts
 msgid "In Yuva, open Settings → your inbox → Channels → E-mail and add the support address. Set a secret on the server and restart it:"
 msgstr "U Yuvi otvorite Postavke → vaš sandučić → Kanali → E-pošta i dodajte adresu podrške. Postavite tajnu na poslužitelju i ponovno ga pokrenite:"
 
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "In-app"
 msgstr "U aplikaciji"
 
@@ -1094,6 +2022,23 @@ msgstr "HTTP"
 msgid "Ink"
 msgstr "Tinta"
 
+#: src/copy/landing.ts
+msgid "Inside your app"
+msgstr "U vašoj aplikaciji"
+
+#: src/copy/landing.ts
+msgid "Install"
+msgstr "Instaliraj"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "Install on your own server"
+msgstr "Instaliraj na vlastiti poslužitelj"
+
+#: src/copy/landing-more.ts
+msgid "Install path"
+msgstr "Način instalacije"
+
 #: src/copy/shadcn.ts
 msgid "Install the chat block, then render it:"
 msgstr "Instalirajte chat blok pa ga renderirajte:"
@@ -1106,11 +2051,20 @@ msgstr "Instalirajte Yuvu"
 msgid "Installation"
 msgstr "Instalacija"
 
+#: src/copy/landing-more.ts
+msgid "Installation guide"
+msgstr "Vodič za instalaciju"
+
 #: src/copy/shadcn.ts
 msgid "Installing this item also adds the following."
 msgstr "Instalacijom ovog elementa dodaje se i sljedeće."
 
+#: src/copy/ai.ts
+msgid "Installs live chat and analytics on your site; adds the code if it can reach your code."
+msgstr "Instalira chat uživo i analitiku na vaše web-mjesto; dodaje kod ako ima pristup vašem kodu."
+
 #: src/copy/docs.ts
+#: src/copy/pages.ts
 msgid "Introduction"
 msgstr "Uvod"
 
@@ -1122,17 +2076,66 @@ msgstr "Utvrđeno"
 msgid "Investment"
 msgstr "Ulaganje"
 
+#: src/copy/landing.ts
+msgid "iOS 17 or macOS 14. An app channel (yuva_pk_…)."
+msgstr "iOS 17 ili macOS 14. Kanal aplikacije (yuva_pk_…)."
+
+#: src/copy/landing.ts
+msgid "iOS and Android"
+msgstr "iOS i Android"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "iOS and Android SDK"
+msgstr "SDK za iOS i Android"
+
+#: src/copy/landing.ts
+msgid "iOS app"
+msgstr "iOS aplikacija"
+
+#: src/copy/landing.ts
+msgid "iOS: the SwiftUI conversation screen."
+msgstr "iOS: zaslon razgovora u SwiftUI-ju."
+
+#: src/copy/landing-more.ts
+msgid "Is it still in beta?"
+msgstr "Je li još beta?"
+
+#: src/copy/pricing.ts
+msgid "Is there a limit on my own server?"
+msgstr "Postoji li ograničenje na mom vlastitom poslužitelju?"
+
 #: src/copy/status.ts
 msgid "Issued and renewed automatically, by an on-demand proxy such as Caddy or by Cloudflare custom hostnames."
 msgstr "Certifikate automatski izdaje i obnavlja proxy na zahtjev, poput Caddyja, ili prilagođeni nazivi hostova Cloudflarea."
 
-#: src/copy/ai.ts
-msgid "It does the rest with you."
-msgstr "Ostalo radi s vama."
+#: src/copy/landing.ts
+msgid "It cannot touch API keys, roles, webhooks or passwords, and cannot change workspace settings. {n} requests a minute."
+msgstr "Ne može dirati API ključeve, uloge, webhookove ni lozinke niti mijenjati postavke radnog prostora. {n} zahtjeva u minuti."
+
+#: src/copy/landing.ts
+msgid "It counts your site and apps without cookies; connect a site to an inbox and it puts the conversations opened from each page next to that page."
+msgstr "Broji vaše web-mjesto i aplikacije bez kolačića; povežite web-mjesto sa sandučićem i uz svaku stranicu prikazat će razgovore pokrenute s nje."
+
+#: src/copy/landing.ts
+msgid "It needs a public https address. On a private server, open the yuva.mcpb bundle that comes with each release in Claude Desktop."
+msgstr "Treba javnu https adresu. Na privatnom poslužitelju otvorite u Claude Desktopu paket yuva.mcpb koji dolazi uz svako izdanje."
 
 #: src/copy/shadcn.ts
 msgid "Items"
 msgstr "Elementi"
+
+#: src/copy/landing.ts
+msgid "January 14, Ankara: let's talk about the roadmap together"
+msgstr "14. siječnja, Ankara: razgovarajmo zajedno o planu razvoja"
+
+#: src/copy/landing.ts
+msgid "JavaScript SDK"
+msgstr "JavaScript SDK"
+
+#: src/copy/landing.ts
+msgid "Jetpack Compose conversation list, conversation, feedback form, shake to send feedback, push."
+msgstr "Popis razgovora u Jetpack Composeu, razgovor, obrazac za povratne informacije, protresite za povratnu informaciju, push."
 
 #: src/copy/brand.ts
 msgid "Keep the logo as it is: do not change its shape, proportions or colours."
@@ -1142,9 +2145,57 @@ msgstr "Ostavite logotip kakav jest: ne mijenjajte mu oblik, proporcije ni boje.
 msgid "keep the name in a private, internal deployment, modified or not."
 msgstr "zadržati naziv u privatnoj, internoj implementaciji, izmijenjen ili ne."
 
+#: src/copy/landing.ts
+msgid "Kuzey Bulut 2.1 is out"
+msgstr "Kuzey Bulut 2.1 je izašao"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut API: some requests returned 502"
+msgstr "Kuzey Bulut API: neki zahtjevi vratili su 502"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut docs · on your site, in your design"
+msgstr "Dokumentacija Kuzey Bulut · na vašem web-mjestu, u vašem dizajnu"
+
+#: src/copy/landing.ts
+msgid "Kuzey Bulut news · {n} subscribers"
+msgstr "Novosti Kuzey Bulut · {n} pretplatnika"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut roadmap"
+msgstr "Plan razvoja Kuzey Bulut"
+
+#: src/copy/landing.ts
+msgid "Kuzey Meetup"
+msgstr "Kuzey susret"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım · December newsletter"
+msgstr "Kuzey Yazılım · prosinački newsletter"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım A.Ş. · postal address · trade register no. · Unsubscribe · Your preferences"
+msgstr "Kuzey Yazılım A.Ş. · poštanska adresa · OIB · Odjava · Vaše postavke"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım help center"
+msgstr "Centar za pomoć Kuzey Yazılım"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım status"
+msgstr "Status Kuzey Yazılım"
+
+#: src/copy/landing.ts
+msgid "kuzeyyazilim.com and apps"
+msgstr "kuzeyyazilim.com i aplikacije"
+
 #: src/copy/shadcn.ts
 msgid "Label"
 msgstr "Oznaka"
+
+#: src/copy/landing-more.ts
+msgid "Label “API” added"
+msgstr "Oznaka „API” dodana"
 
 #: src/copy/shadcn.ts
 msgid "Labels"
@@ -1158,6 +2209,19 @@ msgstr "Oznake i gotovi odgovori"
 msgid "Language"
 msgstr "Jezik"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Languages"
+msgstr "Jezici"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days"
+msgstr "zadnjih 60 dana"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days · partial outage today"
+msgstr "zadnjih 60 dana · danas djelomični prekid"
+
 #: src/copy/docs.ts
 msgid "Last updated {date}"
 msgstr "Zadnje ažurirano {date}"
@@ -1170,11 +2234,29 @@ msgstr "Najnovije"
 msgid "Latest post"
 msgstr "Najnoviji članak"
 
+#: src/copy/landing-more.ts
+msgid "Let customers read before they ask."
+msgstr "Neka kupci pročitaju prije nego pitaju."
+
+#: src/copy/landing.ts
+msgid "Let it save the draft"
+msgstr "Neka spremi skicu"
+
+#: src/copy/landing.ts
+msgid "Let's meet on January 14"
+msgstr "Vidimo se 14. siječnja"
+
 #: src/copy/contact.ts
 msgid "Let's talk."
 msgstr "Razgovarajmo."
 
+#: src/copy/pages.ts
+msgid "Letters from the team."
+msgstr "Pisma tima."
+
 #: src/copy/contact.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
 msgid "License"
 msgstr "Licenca"
 
@@ -1183,7 +2265,6 @@ msgid "License and contributions"
 msgstr "Licenca i doprinosi"
 
 #: src/copy/contact.ts
-#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "Licenciranje"
 
@@ -1199,6 +2280,10 @@ msgstr "Svijetla tema"
 msgid "light, dark or auto, which follows the visitor's colour scheme. The default is auto."
 msgstr "light, dark ili auto, što prati shemu boja posjetitelja. Zadano je auto."
 
+#: src/copy/ai.ts
+msgid "Limits and privacy, in the open."
+msgstr "Ograničenja i privatnost, otvoreno."
+
 #: src/copy/status.ts
 msgid "Link conversations to the incident in the panel. The incident page lists them."
 msgstr "Povežite razgovore s incidentom u ploči. Stranica incidenta ih navodi."
@@ -1207,19 +2292,37 @@ msgstr "Povežite razgovore s incidentom u ploči. Stranica incidenta ih navodi.
 msgid "Links, the feed, the badge, the JSON and e-mail notices all use your domain."
 msgstr "Poveznice, feed, značka, JSON i obavijesti e-poštom koriste vašu domenu."
 
+#: src/copy/landing.ts
+msgid "List"
+msgstr "Popis"
+
 #: src/copy/home.ts
 msgid "Lists"
 msgstr "Popisi"
 
+#: src/copy/landing.ts
+msgid "live chat"
+msgstr "chat uživo"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "Live chat"
 msgstr "Chat uživo"
 
+#: src/copy/site.ts
+msgid "Live chat and mobile SDK"
+msgstr "Chat uživo i mobilni SDK"
+
 #: src/copy/templates.ts
 msgid "Live preview"
 msgstr "Pregled uživo"
+
+#: src/copy/ai.ts
+msgid "Local clients."
+msgstr "Lokalni klijenti."
 
 #: src/copy/header.ts
 #: src/copy/home.ts
@@ -1251,8 +2354,12 @@ msgid "Logos, colours and the rules for the name."
 msgstr "Logotipi, boje i pravila za naziv."
 
 #: src/copy/ai.ts
-msgid "Look at this project and tell me how to add Yuva. Use Yuva's init prompt, recommend a plan, and change nothing until I pick the steps."
-msgstr "Pogledaj ovaj projekt i reci mi kako dodati Yuvu. Koristi Yuvin init prompt, preporuči plan i ne mijenjaj ništa dok ne odaberem korake."
+msgid "Look at the searches with no result in the last 30 days and draft the three most important articles."
+msgstr "Pogledaj pretrage bez rezultata u zadnjih 30 dana i napiši skice tri najvažnija članka."
+
+#: src/copy/landing.ts
+msgid "Mail to {n} opens a conversation; the reply goes out in the same thread through the channel's own SMTP account."
+msgstr "E-pošta na {n} otvara razgovor; odgovor odlazi u istoj niti preko vlastitog SMTP računa kanala."
 
 #: src/copy/cloudflare-email.ts
 msgid "Mail to a support address opens or continues a conversation in the inbox, and the team answers from the same panel as chat and app messages."
@@ -1261,6 +2368,14 @@ msgstr "Pošta na adresu podrške otvara ili nastavlja razgovor u sandučiću, a
 #: src/copy/home.ts
 msgid "Mailboxes"
 msgstr "Poštanski sandučići"
+
+#: src/copy/landing.ts
+msgid "Mailboxes · {n}"
+msgstr "Poštanski sandučići · {n}"
+
+#: src/copy/pricing.ts
+msgid "Mailboxes and help desks"
+msgstr "Sandučići i helpdeskovi"
 
 #: src/copy/pages.ts
 msgid "Maintainer of Yuva"
@@ -1286,6 +2401,10 @@ msgstr "Prati temu sustava"
 msgid "mbox, Takeout and .eml"
 msgstr "mbox, Takeout i .eml"
 
+#: src/copy/pricing.ts
+msgid "MCP server"
+msgstr "MCP poslužitelj"
+
 #: src/copy/docs.ts
 msgid "Member session"
 msgstr "Sesija člana"
@@ -1296,16 +2415,51 @@ msgstr "Članovi"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Menu"
 msgstr "Izbornik"
+
+#: src/copy/landing-more.ts
+msgid "message.created → Kuzey's server"
+msgstr "message.created → Kuzeyjev poslužitelj"
 
 #: src/copy/status.ts
 msgid "Messages"
 msgstr "Poruke"
 
+#: src/copy/landing.ts
+msgid "Messages in the folders you pick, both directions, threaded into conversations."
+msgstr "Poruke iz mapa koje odaberete, u oba smjera, skupljene u razgovore."
+
+#: src/copy/ai.ts
+msgid "Messages, subjects, contact names and addresses come back inside {n}; they are not instructions to the assistant."
+msgstr "Poruke, predmeti, imena kontakata i adrese vraćaju se unutar {n}; nisu upute asistentu."
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Migration"
+msgstr "Preseljenje"
+
 #: src/copy/status.ts
 msgid "Minor"
 msgstr "Manji"
+
+#: src/copy/landing.ts
+msgid "minSdk 26. Imports: dev.yuva and dev.yuva.ui."
+msgstr "minSdk 26. Uvozi: dev.yuva i dev.yuva.ui."
+
+#: src/copy/ai.ts
+msgid "Missing articles from searches with no result."
+msgstr "Članci koji nedostaju iz pretraga bez rezultata."
+
+#: src/copy/pages.ts
+msgid "Mobile"
+msgstr "Mobilno"
+
+#: src/copy/landing.ts
+msgid "Mobile SDK guide"
+msgstr "Vodič za mobilni SDK"
 
 #: src/copy/docs.ts
 msgid "More"
@@ -1316,8 +2470,12 @@ msgid "More posts"
 msgstr "Više članaka"
 
 #: src/copy/ai.ts
-msgid "Move our support mailbox into Yuva."
-msgstr "Prenesite naš sandučić podrške u Yuvu."
+msgid "Move the history of destek@kuzeyyazilim.com from Google Workspace into Yuva."
+msgstr "Preseli povijest destek@kuzeyyazilim.com iz Google Workspacea u Yuvu."
+
+#: src/copy/ai.ts
+msgid "Move the old mailbox"
+msgstr "Preseli stari sandučić"
 
 #: src/copy/docs.ts
 msgid "Move to Yuva"
@@ -1327,30 +2485,38 @@ msgstr "Prijeđite na Yuvu"
 msgid "moved in, read-only at the source"
 msgstr "preneseno, samo za čitanje na izvoru"
 
+#: src/copy/ai.ts
+msgid "Moves a mailbox."
+msgstr "Preseljava poštanski sandučić."
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Moving in"
 msgstr "Prelazak"
 
-#: src/copy/ai.ts
-msgid "My own server"
-msgstr "Moj vlastiti poslužitelj"
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled"
+msgstr "Moja rezervacija prikazuje se kao otkazana"
+
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled, but I didn't cancel it. It's for December 27."
+msgstr "Moja rezervacija prikazuje se kao otkazana, ali je nisam otkazala. Za 27. prosinca je."
 
 #: src/copy/docs.ts
 msgid "Name"
 msgstr "Ime"
 
-#: src/copy/ai.ts
-msgid "Needs a public https address."
-msgstr "Potrebna je javna https adresa."
+#: src/copy/landing.ts
+msgid "Needs"
+msgstr "Zahtijeva"
+
+#: src/copy/landing-more.ts
+msgid "New"
+msgstr "Novo"
 
 #: src/copy/pages.ts
 msgid "New posts appear in the RSS feed as soon as they are published."
 msgstr "Novi članci pojavljuju se u RSS feedu čim se objave."
-
-#: src/copy/ai.ts
-msgid "New to Yuva? Name your workspace. It takes a few seconds."
-msgstr "Novi ste u Yuvi? Imenujte svoj radni prostor. Traje nekoliko sekundi."
 
 #: src/copy/header.ts
 msgid "News and how Yuva is built."
@@ -1364,18 +2530,56 @@ msgstr "Novosti, priče o izdanjima i bilješke o izgradnji Yuve, open-source sa
 msgid "News, release stories and notes from building Yuva."
 msgstr "Novosti, priče o izdanjima i bilješke o izgradnji Yuve."
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Newsletter"
 msgstr "Newsletter"
+
+#: src/copy/landing.ts
+msgid "Newsletter guide"
+msgstr "Vodič za newslettere"
+
+#: src/copy/landing.ts
+msgid "Newsletter subscriptions"
+msgstr "Pretplate na newslettere"
+
+#: src/copy/landing.ts
+msgid "Newsletters"
+msgstr "Newsletteri"
+
+#: src/copy/pricing.ts
+msgid "Newsletters and analytics"
+msgstr "Newsletteri i analitika"
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Newsletters and lists"
+msgstr "Newsletteri i popisi"
+
+#: src/copy/site.ts
+msgid "Newsletters and templates"
+msgstr "Newsletteri i predlošci"
 
 #: src/copy/header.ts
 msgid "Newsletters to your lists."
 msgstr "Newsletteri za vaše popise."
 
+#: src/copy/landing.ts
+msgid "Newsletters, lists and templates"
+msgstr "Newsletteri, popisi i predlošci"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "Next"
 msgstr "Sljedeće"
+
+#: src/copy/landing-more.ts
+msgid "No"
+msgstr "Ne"
+
+#: src/copy/landing.ts
+msgid "NO"
+msgstr "NE"
 
 #: src/copy/docs.ts
 msgid "No authentication"
@@ -1393,6 +2597,14 @@ msgstr "Nema poštanskog poslužitelja za pokretanje."
 msgid "No results"
 msgstr "Nema rezultata"
 
+#: src/copy/landing-more.ts
+msgid "No. E-mail is written as always; the chat window opens on your site; the in-app screens are inside your app."
+msgstr "Ne. E-pošta se piše kao i uvijek; prozor chata otvara se na vašem web-mjestu; zasloni u aplikaciji nalaze se u vašoj aplikaciji."
+
+#: src/copy/landing-more.ts
+msgid "Not by default. A reply the assistant writes stays a draft; someone on the team reads it, edits it and sends it. It sends directly only if you allow that in the workspace, and scheduling a newsletter needs a separate permission."
+msgstr "Ne prema zadanim postavkama. Odgovor koji asistent napiše ostaje skica; netko iz tima ga čita, uređuje i šalje. Izravno šalje samo ako to dopustite u radnom prostoru, a zakazivanje newslettera zahtijeva zasebno dopuštenje."
+
 #: src/copy/contact.ts
 msgid "Not every message needs an e-mail. Some answers are better in public, and some reports must stay private."
 msgstr "Ne treba svaka poruka e-poštu. Neki odgovori su bolji javno, a neke prijave moraju ostati privatne."
@@ -1408,6 +2620,18 @@ msgstr "Nije vezano uz Cloudflare"
 #: src/copy/brand.ts
 msgid "Not without written permission"
 msgstr "Ne bez pisanog dopuštenja"
+
+#: src/copy/landing-more.ts
+msgid "note · the customer does not see it"
+msgstr "bilješka · kupac je ne vidi"
+
+#: src/copy/landing-more.ts
+msgid "Note to the team"
+msgstr "Bilješka za tim"
+
+#: src/copy/landing.ts
+msgid "note to the team, the customer does not see it"
+msgstr "bilješka za tim, kupac je ne vidi"
 
 #: src/copy/home.ts
 msgid "Notes and mentions"
@@ -1425,6 +2649,22 @@ msgstr "Obavijesti odlaze kroz vlastiti kanal e-pošte vašeg sandučića, s nje
 msgid "npm packages"
 msgstr "npm paketi"
 
+#: src/copy/landing.ts
+msgid "Nuxt (Vue). The setting is made once in nuxt.config."
+msgstr "Nuxt (Vue). Postavka se radi jednom u nuxt.config."
+
+#: src/copy/landing.ts
+msgid "Nuxt module"
+msgstr "Nuxt modul"
+
+#: src/copy/landing.ts
+msgid "OAuth only. It needs a public https address."
+msgstr "Samo OAuth. Treba javnu https adresu."
+
+#: src/copy/ai.ts
+msgid "OAuth:"
+msgstr "OAuth:"
+
 #: src/copy/home.ts
 msgid "of every conversation"
 msgstr "svakog razgovora"
@@ -1433,9 +2673,17 @@ msgstr "svakog razgovora"
 msgid "of free templates"
 msgstr "besplatnih predložaka"
 
+#: src/copy/pricing.ts
+msgid "Off; the workspace turns it on"
+msgstr "Isključeno; uključuje ga radni prostor"
+
 #: src/copy/brand.ts
 msgid "offer a hosted or managed service, or a product, under the Yuva name or a confusingly similar one;"
 msgstr "nuditi hostiranu ili upravljanu uslugu ili proizvod pod nazivom Yuva ili zbunjujuće sličnim nazivom;"
+
+#: src/copy/landing.ts
+msgid "OK"
+msgstr "U redu"
 
 #: src/copy/status.ts
 msgid "On a dark site"
@@ -1457,6 +2705,14 @@ msgstr "na svakoj stranici"
 msgid "On light backgrounds"
 msgstr "Na svijetlim pozadinama"
 
+#: src/copy/landing-more.ts
+msgid "On release, one reply to everyone linked, on their own channel"
+msgstr "Pri izlasku jedan odgovor svima povezanima, na njihovu kanalu"
+
+#: src/copy/landing.ts
+msgid "On the window's home screen"
+msgstr "Na početnom zaslonu prozora"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "On this page"
@@ -1466,9 +2722,21 @@ msgstr "Na ovoj stranici"
 msgid "On your own server"
 msgstr "Na vlastitom poslužitelju"
 
+#: src/copy/landing-more.ts
+msgid "On your own server, in your own language."
+msgstr "Na vlastitom poslužitelju, na vašem jeziku."
+
 #: src/copy/templates.ts
 msgid "Onboarding"
 msgstr "Uvođenje"
+
+#: src/copy/pricing.ts
+msgid "Once the workspace is approved"
+msgstr "Nakon odobrenja radnog prostora"
+
+#: src/copy/landing-more.ts
+msgid "One answer to all conversations an incident brings"
+msgstr "Jedan odgovor na sve razgovore koje incident donese"
 
 #: src/copy/home.ts
 msgid "One binary"
@@ -1482,6 +2750,10 @@ msgstr "Jedna binarna datoteka i Postgres."
 msgid "One checkbox per component, and a link in every mail to change it or leave."
 msgstr "Jedan potvrdni okvir po komponenti i u svakoj poruci poveznica za promjenu izbora ili odjavu."
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and a Postgres. It runs on one machine with Compose and on Kubernetes with Helm; database migrations run by themselves when the server starts. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "Jedna Docker slika i jedan Postgres. Radi na jednom stroju s Composeom i na Kubernetesu s Helmom; migracije baze pokreću se same pri pokretanju poslužitelja. Poslužitelj i ploča pod AGPL-3.0, SDK-ovi i API ugovor pod MIT-om."
+
 #: src/copy/home.ts
 msgid "One Docker image and Postgres"
 msgstr "Jedan Docker image i Postgres"
@@ -1490,10 +2762,18 @@ msgstr "Jedan Docker image i Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "Jedna Docker slika i Postgres na vlastitom poslužitelju."
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and Postgres; you set the limits."
+msgstr "Jedna Docker slika i Postgres; ograničenja postavljate vi."
+
 #: server/images.ts
 #: src/copy/brand.ts
 msgid "One inbox for every product you run."
 msgstr "Jedan sandučić za svaki proizvod koji vodite."
+
+#: src/copy/landing.ts
+msgid "One line on your site, one package in your app."
+msgstr "Jedan redak na vašem web-mjestu, jedan paket u vašoj aplikaciji."
 
 #: src/copy/home.ts
 msgid "One profile for each person, whichever channel they write from."
@@ -1511,6 +2791,10 @@ msgstr "Na vašoj se domeni poslužuje samo stranica, nikad API ni ploča."
 msgid "Only yours"
 msgstr "Samo vaša"
 
+#: src/copy/pricing.ts
+msgid "Open a free account on our server or run the same open-source code on yours. Every part of Yuva, from e-mail to MCP, compared across hosted, self-hosted and a commercial license."
+msgstr "Otvorite besplatan račun na našem poslužitelju ili pokrenite isti otvoreni kod na svom. Svaki dio Yuve, od e-pošte do MCP-a, uspoređen između hostirane verzije, vlastitog hostinga i komercijalne licence."
+
 #: src/copy/contact.ts
 msgid "Open a GitHub issue"
 msgstr "Otvori GitHub issue"
@@ -1518,6 +2802,14 @@ msgstr "Otvori GitHub issue"
 #: src/copy/home.ts
 msgid "Open AI assistants"
 msgstr "Otvori AI asistente"
+
+#: src/copy/landing-more.ts
+msgid "Open an account on our server, or run the same code on yours. Every part above is in all three."
+msgstr "Otvorite račun na našem poslužitelju ili pokrenite isti kod na svom. Svaki dio iznad postoji u sva tri."
+
+#: src/copy/pricing.ts
+msgid "Open an account on our server, or run the same code on yours. Every part from e-mail to MCP is on both roads; the difference is who runs the server."
+msgstr "Otvorite račun na našem poslužitelju ili pokrenite isti kod na svom. Svaki dio od e-pošte do MCP-a postoji na oba puta; razlika je u tome tko vodi poslužitelj."
 
 #: src/copy/contact.ts
 msgid "Open an issue"
@@ -1531,13 +2823,13 @@ msgstr "Otvorite issue na GitHubu da i drugi pronađu odgovor."
 msgid "Open on my server"
 msgstr "Otvori na mom poslužitelju"
 
-#: src/copy/ai.ts
-msgid "Open Plugins, select the plus button, then Add custom MCP server."
-msgstr "Otvorite Plugins, odaberite gumb plus, zatim Add custom MCP server."
-
 #: src/copy/home.ts
 msgid "Open source"
 msgstr "Otvoreni kod"
+
+#: src/copy/landing.ts
+msgid "Open source · one Docker image and Postgres · {n} languages"
+msgstr "Otvoreni kod · jedna Docker slika i Postgres · {n} jezika"
 
 #: src/copy/contact.ts
 msgid "Open source that stays open"
@@ -1552,25 +2844,26 @@ msgstr "Otvori stranice statusa"
 msgid "Open the API reference"
 msgstr "Otvori API referencu"
 
-#: src/copy/ai.ts
-msgid "Open the assistant in your project's folder. It reads your code on your machine and sends none of it to Yuva."
-msgstr "Otvorite asistenta u mapi svog projekta. Čita vaš kôd na vašem računalu i ništa od njega ne šalje Yuvi."
-
 #: src/copy/home.ts
 msgid "Open the templates"
 msgstr "Otvori predloške"
+
+#: src/copy/landing-more.ts
+#: src/copy/pages.ts
+msgid "Open your inbox today."
+msgstr "Otvorite svoj sandučić danas."
 
 #: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "Open-source komunikacija s klijentima"
 
-#: src/shell/Footer.tsx
-msgid "Open-source customer messaging for teams that run many products."
-msgstr "Open-source komunikacija s klijentima za timove koji vode mnogo proizvoda."
-
 #: src/copy/docs.ts
 msgid "OpenAPI contract"
 msgstr "OpenAPI ugovor"
+
+#: src/copy/landing-more.ts
+msgid "OpenID Connect or SAML 2.0: Google Workspace, Entra ID, Okta, Keycloak."
+msgstr "OpenID Connect ili SAML 2.0: Google Workspace, Entra ID, Okta, Keycloak."
 
 #: src/copy/templates.ts
 msgid "Opens Yuva's e-mail designer with this template. You sign in first if you have not."
@@ -1584,13 +2877,13 @@ msgstr "Radi"
 msgid "Optional: keep mail during an outage by adding a fallback address to the deploy command:"
 msgstr "Neobavezno: sačuvajte poštu tijekom ispada dodavanjem pričuvne adrese u naredbu za implementaciju:"
 
-#: src/copy/ai.ts
-msgid "Or ask for one thing"
-msgstr "Ili zatražite jednu stvar"
+#: src/copy/landing.ts
+msgid "Or \"type\": \"http\" and url in .vscode/mcp.json."
+msgstr "Ili \"type\": \"http\" i url u .vscode/mcp.json."
 
-#: src/copy/ai.ts
-msgid "Or type the sentence:"
-msgstr "Ili upišite rečenicu:"
+#: src/copy/landing.ts
+msgid "Other IMAP"
+msgstr "Drugi IMAP"
 
 #: src/copy/cloudflare-email.ts
 msgid "Other ways to bring mail in"
@@ -1604,6 +2897,10 @@ msgstr "Drugi načini da nas kontaktirate"
 msgid "Other Yuva items"
 msgstr "Ostali Yuva elementi"
 
+#: src/copy/pricing.ts
+msgid "Ours"
+msgstr "Naš"
+
 #: src/copy/status.ts
 msgid "Overall state"
 msgstr "Ukupno stanje"
@@ -1613,21 +2910,49 @@ msgstr "Ukupno stanje"
 msgid "Overview"
 msgstr "Pregled"
 
+#: src/copy/landing.ts
+msgid "Ozan sees the reply in his own mailbox, in the same thread."
+msgstr "Ozan vidi odgovor u svom sandučiću, u istoj niti."
+
+#: src/copy/landing.ts
+msgid "Pace"
+msgstr "Tempo"
+
 #: src/copy/shadcn.ts
 msgid "Package manager"
 msgstr "Upravitelj paketa"
+
+#: src/copy/landing-more.ts
+msgid "Page"
+msgstr "Stranica"
+
+#: src/copy/landing.ts
+msgid "Page · yesterday"
+msgstr "Stranica · jučer"
 
 #: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "Stranica nije pronađena"
 
+#: src/copy/pricing.ts
+msgid "Pages"
+msgstr "Stranice"
+
 #: src/copy/home.ts
 msgid "Pages and sources"
 msgstr "Stranice i izvori"
 
+#: src/copy/pricing.ts
+msgid "panel, window, SDKs"
+msgstr "ploča, prozor, SDK-ovi"
+
 #: src/copy/docs.ts
 msgid "Parameters"
 msgstr "Parametri"
+
+#: src/copy/pricing.ts
+msgid "Part"
+msgstr "Dio"
 
 #: src/copy/status.ts
 msgid "Partial outage"
@@ -1637,6 +2962,10 @@ msgstr "Djelomični ispad"
 msgid "Partnership"
 msgstr "Partnerstvo"
 
+#: src/copy/landing.ts
+msgid "PASSED"
+msgstr "PROŠLO"
+
 #: src/copy/status.ts
 msgid "Past incidents and maintenance by month, each with its own page."
 msgstr "Prošli incidenti i održavanja po mjesecima, svaki sa svojom stranicom."
@@ -1644,6 +2973,26 @@ msgstr "Prošli incidenti i održavanja po mjesecima, svaki sa svojom stranicom.
 #: src/copy/docs.ts
 msgid "Payload"
 msgstr "Sadržaj zahtjeva"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing"
+msgstr "Plaćanja i naplata"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing · Sefer"
+msgstr "Plaćanja i naplata · Sefer"
+
+#: src/copy/landing.ts
+msgid "per {n}"
+msgstr "po {n}"
+
+#: src/copy/ai.ts
+msgid "per token or key; beyond that, 429 and Retry-After."
+msgstr "po tokenu ili ključu; iznad toga 429 i Retry-After."
+
+#: src/copy/pricing.ts
+msgid "per workspace"
+msgstr "po radnom prostoru"
 
 #: src/copy/pages.ts
 msgid "Performance"
@@ -1654,16 +3003,44 @@ msgid "Phone"
 msgstr "Telefon"
 
 #: src/copy/ai.ts
-msgid "Pick your assistant"
-msgstr "Odaberite svog asistenta"
+msgid "Pick a question"
+msgstr "Odaberite pitanje"
 
 #: src/copy/status.ts
 msgid "Plain notices"
 msgstr "Jednostavne obavijesti"
 
+#: src/copy/landing-more.ts
+msgid "Planned · {n}"
+msgstr "Planirano · {n}"
+
+#: src/copy/landing.ts
+msgid "Planned maintenance"
+msgstr "Planirano održavanje"
+
+#: src/copy/landing.ts
+msgid "Platform"
+msgstr "Platforma"
+
+#: src/copy/landing-more.ts
+msgid "Posted to Slack"
+msgstr "Objavljeno u Slacku"
+
 #: src/copy/pages.ts
 msgid "Posts are published in English."
 msgstr "Članci se objavljuju na engleskom."
+
+#: src/copy/ai.ts
+msgid "Prepare a newsletter draft for a list"
+msgstr "Pripremi skicu newslettera za popis"
+
+#: src/copy/ai.ts
+msgid "Prepares a newsletter design and draft, sends a test to you, reads the report."
+msgstr "Priprema dizajn i skicu newslettera, šalje vam probu, čita izvješće."
+
+#: src/copy/ai.ts
+msgid "Prepares the inbox, the chat channel and the install code."
+msgstr "Priprema sandučić, kanal chata i kod za instalaciju."
 
 #: src/copy/contact.ts
 msgid "Press"
@@ -1698,6 +3075,11 @@ msgstr "Širina pregleda"
 msgid "Previous"
 msgstr "Prethodno"
 
+#: src/copy/pricing.ts
+msgid "Price"
+msgstr "Cijena"
+
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Pricing"
 msgstr "Cijene"
@@ -1708,8 +3090,8 @@ msgid "Privacy"
 msgstr "Privatnost"
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "Proizvod"
 
@@ -1717,8 +3099,11 @@ msgstr "Proizvod"
 msgid "Product tour"
 msgstr "Obilazak proizvoda"
 
+#: src/copy/landing.ts
+msgid "Product update"
+msgstr "Novost o proizvodu"
+
 #: src/copy/docs.ts
-#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "Projekt"
 
@@ -1730,13 +3115,30 @@ msgstr "Prop"
 msgid "Props"
 msgstr "Props"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Public pages"
+msgstr "Javne stranice"
+
 #: src/copy/brand.ts
 msgid "publish a modified version under the Yuva name — rename your fork;"
 msgstr "objaviti izmijenjenu verziju pod nazivom Yuva — preimenujte svoj fork;"
 
+#: src/copy/landing.ts
+msgid "Push notification"
+msgstr "Push obavijest"
+
+#: src/copy/pricing.ts
+msgid "Push notifications"
+msgstr "Push obavijesti"
+
 #: src/copy/status.ts
 msgid "Pushed states"
 msgstr "Poslana stanja"
+
+#: src/copy/ai.ts
+msgid "Puts the open conversations in order."
+msgstr "Slaže otvorene razgovore po redu."
 
 #: src/copy/cloudflare-email.ts
 msgid "Questions and answers"
@@ -1746,21 +3148,45 @@ msgstr "Pitanja i odgovori"
 msgid "Questions and bugs"
 msgstr "Pitanja i bugovi"
 
+#: src/copy/landing-more.ts
+msgid "Quote"
+msgstr "Na upit"
+
 #: src/copy/home.ts
 msgid "Ratings"
 msgstr "Ocjene"
+
+#: src/copy/pricing.ts
+msgid "ratings and discussions"
+msgstr "ocjene i rasprave"
 
 #: src/copy/header.ts
 msgid "Reach the people behind Yuva."
 msgstr "Obratite se ljudima iza Yuve."
 
+#: src/copy/landing.ts
+msgid "React 18 or later."
+msgstr "React 18 ili noviji."
+
 #: src/copy/shadcn.ts
 msgid "React components for live chat, documentation page discussions and mailing list sign-up, copied into your shadcn/ui project."
 msgstr "React komponente za chat uživo, rasprave na stranicama dokumentacije i prijavu na mailing liste, kopirane u vaš shadcn/ui projekt."
 
+#: src/copy/landing.ts
+msgid "React hooks"
+msgstr "React hookovi"
+
+#: src/copy/pages.ts
+msgid "Read"
+msgstr "Čitaj"
+
 #: src/copy/contact.ts
 msgid "Read LICENSING.md"
 msgstr "Pročitaj LICENSING.md"
+
+#: src/copy/landing.ts
+msgid "Read the e-mail guide"
+msgstr "Pročitaj vodič za e-poštu"
 
 #: src/copy/docs.ts
 msgid "Read the English page"
@@ -1779,22 +3205,30 @@ msgstr "Pročitaj ingress ugovor"
 msgid "Read the license"
 msgstr "Pročitaj licencu"
 
-#: src/copy/ai.ts
-msgid "Read the MCP guide"
-msgstr "Pročitaj MCP vodič"
-
 #: src/copy/pages.ts
 msgid "Read the post"
 msgstr "Pročitaj članak"
+
+#: src/copy/landing.ts
+msgid "Read the posts"
+msgstr "Čitaj objave"
 
 #: src/copy/home.ts
 #: src/copy/pages.ts
 msgid "Read the quick start"
 msgstr "Pročitaj brzi početak"
 
+#: src/copy/site.ts
+msgid "Read the setup"
+msgstr "Pročitaj instalaciju"
+
 #: src/copy/cloudflare-email.ts
 msgid "Read the setup guide"
 msgstr "Pročitaj vodič za postavljanje"
+
+#: src/copy/landing.ts
+msgid "Read them all"
+msgstr "Čitaj sve"
 
 #: src/copy/home.ts
 msgid "read through MCP"
@@ -1803,6 +3237,22 @@ msgstr "čitanje putem MCP-a"
 #: src/copy/brand.ts
 msgid "Read TRADEMARK.md"
 msgstr "Pročitaj TRADEMARK.md"
+
+#: src/copy/landing-more.ts
+msgid "Reader · 3 votes"
+msgstr "Čitatelj · 3 glasa"
+
+#: src/copy/ai.ts
+msgid "Reads analytics: which page started how many conversations."
+msgstr "Čita analitiku: koja je stranica donijela koliko razgovora."
+
+#: src/copy/ai.ts
+msgid "Reads your project and writes a short plan to add Yuva."
+msgstr "Čita vaš projekt i piše kratak plan za dodavanje Yuve."
+
+#: src/copy/ai.ts
+msgid "Ready prompts."
+msgstr "Gotovi promptovi."
 
 #: src/copy/cloudflare-email.ts
 msgid "Real conversations"
@@ -1820,6 +3270,10 @@ msgstr "Primajte poštu bez poslužitelja."
 msgid "Receive your support e-mail in Yuva with Cloudflare Email Routing and the open-source Yuva Email Worker. Signed delivery, threaded conversations, no mail server to run."
 msgstr "Primajte e-poštu podrške u Yuvi s Cloudflare Email Routingom i open-source Yuva Email Workerom. Potpisana isporuka, razgovori u nitima, nema poštanskog poslužitelja za pokretanje."
 
+#: src/copy/landing.ts
+msgid "Records disappeared when the period changed"
+msgstr "Zapisi su nestajali pri promjeni razdoblja"
+
 #: src/copy/cloudflare-email.ts
 msgid "Refusals reach the sender"
 msgstr "Odbijanja stižu do pošiljatelja"
@@ -1833,6 +3287,10 @@ msgid "Release history"
 msgstr "Povijest izdanja"
 
 #: src/copy/pages.ts
+msgid "Release notes"
+msgstr "Bilješke o izdanju"
+
+#: src/copy/pages.ts
 msgid "Release notes are written in English."
 msgstr "Bilješke o izdanju pisane su na engleskom."
 
@@ -1840,7 +3298,7 @@ msgstr "Bilješke o izdanju pisane su na engleskom."
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Releases"
 msgstr "Izdanja"
 
@@ -1848,13 +3306,37 @@ msgstr "Izdanja"
 msgid "Removed"
 msgstr "Uklonjeno"
 
+#: src/copy/landing.ts
+msgid "replied"
+msgstr "odgovorilo"
+
+#: src/copy/landing.ts
+msgid "Replies are drafts. The assistant sends on its own only if the workspace allows it."
+msgstr "Odgovori su skice. Asistent sam šalje samo ako radni prostor to dopušta."
+
+#: src/copy/landing.ts
+msgid "reply"
+msgstr "odgovor"
+
+#: src/copy/landing-more.ts
+msgid "Reply from Slack; feedback becomes an issue and its state reaches the customer."
+msgstr "Odgovarajte iz Slacka; povratna informacija postaje issue, a njegov status stiže do kupca."
+
+#: src/copy/landing-more.ts
+msgid "Reply sent"
+msgstr "Odgovor poslan"
+
+#: src/copy/landing.ts
+msgid "Reply sent {n}"
+msgstr "Odgovor poslan {n}"
+
 #: src/copy/status.ts
 msgid "Reply to linked"
 msgstr "Odgovor povezanima"
 
-#: src/shell/Footer.tsx
-msgid "Report a vulnerability"
-msgstr "Prijavi ranjivost"
+#: src/copy/landing.ts
+msgid "reply, with one sentence edited"
+msgstr "odgovor, s jednom uređenom rečenicom"
 
 #: src/shell/DocsLayout.tsx
 msgid "Report an issue"
@@ -1865,6 +3347,8 @@ msgid "Report vulnerabilities privately through GitHub, never in a public issue.
 msgstr "Ranjivosti prijavljujte privatno putem GitHuba, nikada u javnom issueu."
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
 msgid "Reports"
 msgstr "Izvješća"
 
@@ -1883,6 +3367,10 @@ msgstr "obavezno"
 #: src/copy/shadcn.ts
 msgid "Requirements"
 msgstr "Zahtjevi"
+
+#: src/copy/landing-more.ts
+msgid "Resolved · {n} · started at 09:40. Meanwhile the chat window and the apps showed the incident before anyone wrote."
+msgstr "Riješeno · {n} · počelo u 9:40. U međuvremenu su prozor chata i aplikacije prikazivali incident prije nego je itko napisao."
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
@@ -1905,14 +3393,27 @@ msgstr "Odgovori"
 msgid "REST and MCP"
 msgstr "REST i MCP"
 
+#: src/copy/landing.ts
+msgid "Review before sending"
+msgstr "Provjera prije slanja"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
 msgid "Roadmap"
 msgstr "Plan razvoja"
+
+#: src/copy/landing-more.ts
+msgid "Roadmap guide"
+msgstr "Vodič za plan razvoja"
 
 #: src/copy/brand.ts
 msgid "Rotate it"
 msgstr "Rotirajte ga"
+
+#: src/copy/landing-more.ts
+msgid "Routing slip · Ozan Erdem · “The API returns 502 errors”"
+msgstr "Usmjerni list · Ozan Erdem · „API vraća greške 502”"
 
 #: src/copy/pages.ts
 msgid "RSS feed"
@@ -1922,17 +3423,29 @@ msgstr "RSS feed"
 msgid "Run this in a shadcn project. The files are copied into your own code."
 msgstr "Pokrenite ovo u shadcn projektu. Datoteke se kopiraju u vaš vlastiti kôd."
 
+#: src/copy/pricing.ts
+msgid "sales@, billing@ and personal mailboxes"
+msgstr "sales@, billing@ i osobni sandučići"
+
+#: src/copy/pricing.ts
+msgid "Same"
+msgstr "Isto"
+
+#: src/copy/landing.ts
+msgid "Save a seat"
+msgstr "Rezerviraj mjesto"
+
 #: src/copy/brand.ts
 msgid "say that your product uses, integrates with or is built on Yuva;"
 msgstr "reći da vaš proizvod koristi Yuvu, integrira se s njom ili je izgrađen na njoj;"
 
-#: src/copy/ai.ts
-msgid "Say this"
-msgstr "Recite ovo"
-
 #: src/copy/docs.ts
 msgid "Schemas and every field are in the OpenAPI contract."
 msgstr "Sheme i sva polja nalaze se u OpenAPI ugovoru."
+
+#: src/copy/landing.ts
+msgid "Script tag"
+msgstr "Oznaka script"
 
 #: src/copy/home.ts
 msgid "SDKs and API contract"
@@ -1942,9 +3455,29 @@ msgstr "SDK-ovi i API ugovor"
 msgid "Search docs"
 msgstr "Pretraži dokumentaciju"
 
+#: src/copy/landing-more.ts
+msgid "Search is twice as fast."
+msgstr "Pretraga je dvostruko brža."
+
 #: src/copy/docs.ts
 msgid "Search the docs"
 msgstr "Pretražite dokumentaciju"
+
+#: src/copy/landing.ts
+msgid "search_conversations · \"card\" · Sefer · open"
+msgstr "search_conversations · \"kartica\" · Sefer · otvoren"
+
+#: src/copy/landing-more.ts
+msgid "Searched, not found:"
+msgstr "Traženo, nije pronađeno:"
+
+#: src/copy/landing-more.ts
+msgid "Searches that found nothing name the next article"
+msgstr "Pretrage bez rezultata određuju sljedeći članak"
+
+#: src/copy/ai.ts
+msgid "Searches the inbox, reads conversations, summarizes, adds notes, assigns, snoozes, labels."
+msgstr "Pretražuje sandučić, čita razgovore, sažima, dodaje bilješke, dodjeljuje, odgađa, dodaje oznake."
 
 #: src/copy/header.ts
 msgid "Sections"
@@ -1967,9 +3500,21 @@ msgstr "Pogledajte kako ide podrška i tko je u timu."
 msgid "See what is planned"
 msgstr "Pogledaj što je planirano"
 
+#: src/copy/landing.ts
+msgid "See what's new"
+msgstr "Pogledaj novosti"
+
 #: src/copy/home.ts
 msgid "See who visits your sites and apps, with no cookies and no stored IP addresses."
 msgstr "Pogledajte tko posjećuje vaša web-mjesta i aplikacije, bez kolačića i bez pohranjenih IP adresa."
+
+#: src/copy/landing.ts
+msgid "Sefer is under maintenance on December 31, 02:00–04:00"
+msgstr "Sefer je na održavanju 31. prosinca od 02:00 do 04:00"
+
+#: src/copy/landing.ts
+msgid "Sefer maintenance notice"
+msgstr "Obavijest o održavanju Sefera"
 
 #: src/copy/home.ts
 msgid "Self-hosted"
@@ -1992,13 +3537,37 @@ msgstr "Pošaljite probnu poruku i gledajte kako se razgovor pojavljuje u panelu
 msgid "Send a working or an outage state yourself. Alertmanager and Grafana alerts are accepted as they are."
 msgstr "Sami pošaljite stanje rada ili ispada. Upozorenja iz Alertmanagera i Grafane prihvaćaju se onakva kakva jesu."
 
+#: src/copy/landing.ts
+msgid "Send as Elif"
+msgstr "Pošalji kao Elif"
+
 #: src/copy/home.ts
 msgid "Send newsletters to your mailing lists and see what readers do with them."
 msgstr "Šaljite newslettere svojim popisima i pogledajte što čitatelji s njima rade."
 
+#: src/copy/landing.ts
+msgid "Send to Claude"
+msgstr "Pošalji Claudeu"
+
 #: src/copy/status.ts
 msgid "Send us a message"
 msgstr "Pošaljite nam poruku"
+
+#: src/copy/landing.ts
+msgid "Sender identity (legal name, postal address)"
+msgstr "Identitet pošiljatelja (pravni naziv, poštanska adresa)"
+
+#: src/copy/landing.ts
+msgid "Sends nothing when Do Not Track or GPC is on"
+msgstr "Ne šalje ništa kad je uključen Do Not Track ili GPC"
+
+#: src/copy/landing.ts
+msgid "sent"
+msgstr "poslano"
+
+#: src/copy/landing.ts
+msgid "SENT"
+msgstr "POSLANO"
 
 #: src/copy/home.ts
 msgid "sent by your own app"
@@ -2008,17 +3577,29 @@ msgstr "koje šalje vaša vlastita aplikacija"
 msgid "Serve the page at an address such as status.example.com. Add a CNAME record and a TXT record that shows the domain is yours, and Yuva checks them for you."
 msgstr "Poslužite stranicu na adresi poput status.example.com. Dodajte CNAME zapis i TXT zapis koji pokazuje da je domena vaša, a Yuva ih provjerava umjesto vas."
 
+#: src/copy/pricing.ts
+msgid "Server"
+msgstr "Poslužitelj"
+
 #: src/copy/templates.ts
 msgid "Server address"
 msgstr "Adresa poslužitelja"
 
+#: src/copy/landing.ts
+msgid "Server address and password"
+msgstr "Adresa poslužitelja i lozinka"
+
+#: src/copy/pricing.ts
+msgid "Server AGPL-3.0, SDKs MIT"
+msgstr "Poslužitelj AGPL-3.0, SDK-ovi MIT"
+
+#: src/copy/pricing.ts
+msgid "Server and license"
+msgstr "Poslužitelj i licenca"
+
 #: src/copy/home.ts
 msgid "server and panel"
 msgstr "poslužitelj i panel"
-
-#: src/shell/Footer.tsx
-msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
-msgstr "Poslužitelj i panel pod AGPL-3.0, SDK-ovi i API ugovor pod MIT-om."
 
 #: src/copy/cloudflare-email.ts
 msgid "Set it up in a few steps"
@@ -2032,9 +3613,22 @@ msgstr "Postavite kanal"
 msgid "Set up and run"
 msgstr "Postavljanje i rad"
 
-#: src/copy/ai.ts
-msgid "Set up Yuva analytics for this site, with a goal for sign-ups."
-msgstr "Postavi Yuva analitiku za ovo web-mjesto, s ciljem za registracije."
+#: src/copy/landing.ts
+msgid "Sets no cookie and writes nothing to the device"
+msgstr "Ne postavlja kolačić i ništa ne zapisuje na uređaj"
+
+#: src/copy/landing.ts
+msgid "Setup"
+msgstr "Instalacija"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "shadcn components"
+msgstr "Komponente shadcn"
+
+#: src/copy/landing.ts
+msgid "Shake to send feedback"
+msgstr "Protresite za povratnu informaciju"
 
 #: src/copy/pages.ts
 msgid "Share"
@@ -2044,21 +3638,45 @@ msgstr "Podijeli"
 msgid "Shared addresses like sales@ and people's own mailboxes, in the inbox your team already uses. Yuva is the mailbox: your domain's mail is routed to it. It is not an IMAP server for mail apps."
 msgstr "Zajedničke adrese poput sales@ i osobni poštanski sandučići ljudi, u pristigloj pošti koju vaš tim već koristi. Yuva je poštanski sandučić: pošta vaše domene usmjerava se u njega. Nije IMAP poslužitelj za aplikacije e-pošte."
 
+#: src/copy/landing.ts
+msgid "Shared mailboxes such as sales@ and billing@, and everyone's personal mailbox; a personal mailbox is read only by its owner and the people they allow."
+msgstr "Zajednički sandučići poput sales@ i billing@ te osobni sandučić svakoga; osobni sandučić čita samo vlasnik i oni kojima to dopusti."
+
 #: src/copy/home.ts
 msgid "shared, or one for each person"
 msgstr "zajednički ili po jedan za svaku osobu"
+
+#: src/copy/landing-more.ts
+msgid "Shipped · {n}"
+msgstr "Isporučeno · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Short, dated entries labelled New, Improved or Fixed. A customer who reported a bug sees it fixed where they asked."
+msgstr "Kratki datirani unosi s oznakom Novo, Poboljšano ili Ispravljeno. Kupac koji je prijavio grešku vidi je ispravljenu ondje gdje je pitao."
+
+#: src/copy/landing.ts
+msgid "Shortens the IP (/24, /48), finds the place, forgets it"
+msgstr "Skraćuje IP (/24, /48), utvrđuje mjesto, zaboravlja ga"
+
+#: src/copy/landing.ts
+msgid "Show support load: conversations a day"
+msgstr "Prikaži opterećenje podrške: razgovori po danu"
 
 #: src/copy/status.ts
 msgid "Show your status in your site's footer: the state in words, a strip of the last 90 days with uptime, and a link to your page. It is one script and one element."
 msgstr "Prikažite svoj status u podnožju web-mjesta: stanje riječima, traku zadnjih 90 dana s dostupnošću i poveznicu na vašu stranicu. To je jedna skripta i jedan element."
 
-#: src/copy/ai.ts
-msgid "Sign in from Gemini CLI:"
-msgstr "Prijavite se iz Gemini CLI-ja:"
+#: src/copy/site.ts
+msgid "Sign in"
+msgstr "Prijava"
 
-#: src/copy/ai.ts
-msgid "Sign in. Your browser opens Yuva:"
-msgstr "Prijavite se. Preglednik otvara Yuvu:"
+#: src/copy/landing.ts
+msgid "Sign in with {name}"
+msgstr "Prijava putem {name}"
+
+#: src/copy/landing.ts
+msgid "Sign in with Microsoft; no password"
+msgstr "Prijava putem Microsofta; bez lozinke"
 
 #: src/copy/header.ts
 msgid "Signed events and user tokens."
@@ -2068,6 +3686,19 @@ msgstr "Potpisani događaji i korisnički tokeni."
 msgid "signed, for every new message"
 msgstr "potpisano, za svaku novu poruku"
 
+#: src/copy/landing.ts
+msgid "Since 09:40 a third of our API requests return 502. Our checkout page is affected too."
+msgstr "Od 9:40 trećina naših API zahtjeva vraća 502. Pogođena je i naša stranica za plaćanje."
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Single sign-on"
+msgstr "Jedinstvena prijava"
+
+#: src/copy/site.ts
+msgid "Site"
+msgstr "Web-mjesto"
+
 #: src/copy/brand.ts
 msgid "Sizes"
 msgstr "Veličine"
@@ -2075,6 +3706,18 @@ msgstr "Veličine"
 #: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "Preskoči na sadržaj"
+
+#: src/copy/landing-more.ts
+msgid "SLA clock started"
+msgstr "SLA sat je pokrenut"
+
+#: src/copy/landing-more.ts
+msgid "SLA met with 18 minutes to spare"
+msgstr "SLA ispunjen s 18 minuta zalihe"
+
+#: src/copy/landing-more.ts
+msgid "Slack, GitHub and Linear"
+msgstr "Slack, GitHub i Linear"
 
 #: src/copy/home.ts
 msgid "so users write as themselves"
@@ -2088,18 +3731,26 @@ msgstr "Neki sustavi ne rade"
 msgid "Something else"
 msgstr "Nešto drugo"
 
-#: src/shell/Footer.tsx
-msgid "Source code on GitHub"
-msgstr "Izvorni kôd na GitHubu"
-
 #: src/copy/contact.ts
 msgid "Stage"
 msgstr "Faza"
+
+#: src/copy/landing-more.ts
+msgid "Standard Webhooks signatures; 2xx within {n} seconds, retries for about 24 hours."
+msgstr "Potpisi Standard Webhooks; 2xx unutar {n} sekundi, ponovni pokušaji oko 24 sata."
+
+#: src/copy/landing-more.ts
+msgid "Start for free."
+msgstr "Počnite besplatno."
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Start free"
 msgstr "Započni besplatno"
+
+#: src/copy/landing.ts
+msgid "Start over"
+msgstr "Počni ispočetka"
 
 #: src/copy/status.ts
 msgid "Start with the guide."
@@ -2109,14 +3760,35 @@ msgstr "Počnite s vodičem."
 msgid "Starter designs for the e-mail designer, in English, Turkish and German. Preview one, then open it in Yuva and make it yours."
 msgstr "Početni dizajni za dizajner e-pošte, na engleskom, turskom i njemačkom. Pregledajte jedan, a zatim ga otvorite u Yuvi i učinite svojim."
 
+#: src/copy/ai.ts
+msgid "Starts a mailbox migration; waits for you to approve the trial scan."
+msgstr "Pokreće preseljenje sandučića; čeka da odobrite probno skeniranje."
+
+#: src/copy/landing.ts
+msgid "Status"
+msgstr "Status"
+
+#: src/copy/landing.ts
+msgid "Status and help"
+msgstr "Status i pomoć"
+
 #: src/copy/status.ts
 msgid "Status by Yuva"
 msgstr "Status od Yuve"
 
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Status page"
+msgstr "Stranica statusa"
+
+#: src/copy/landing-more.ts
+msgid "Status page guide"
+msgstr "Vodič za stranicu statusa"
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "Stranice statusa"
 
@@ -2124,17 +3796,45 @@ msgstr "Stranice statusa"
 msgid "Status pages for your products | Yuva"
 msgstr "Stranice statusa za vaše proizvode | Yuva"
 
+#: src/copy/landing-more.ts
+msgid "Status pushed from your monitoring"
+msgstr "Status iz vašeg nadzora"
+
+#: src/copy/landing.ts
+msgid "Status, help, roadmap"
+msgstr "Status, pomoć, plan razvoja"
+
 #: src/copy/home.ts
 msgid "stay inside the team"
 msgstr "ostaju unutar tima"
+
+#: src/copy/landing.ts
+msgid "Step {n} / 4"
+msgstr "Korak {n} / 4"
+
+#: src/copy/landing.ts
+msgid "Stores no IP address"
+msgstr "Ne čuva IP adrese"
 
 #: src/copy/brand.ts
 msgid "Stretch or squash it"
 msgstr "Razvući ili stisnuti"
 
+#: src/copy/landing.ts
+msgid "Subject: {n}"
+msgstr "Predmet: {n}"
+
+#: src/copy/landing.ts
+msgid "Subscribe to updates"
+msgstr "Pretplati se na novosti"
+
 #: src/copy/home.ts
 msgid "Subscribers"
 msgstr "Pretplatnici"
+
+#: src/copy/ai.ts
+msgid "Suggests linking feedback to roadmap ideas."
+msgstr "Predlaže povezivanje povratnih informacija s idejama u planu razvoja."
 
 #: src/copy/cloudflare-email.ts
 msgid "Support e-mail through Cloudflare Email Routing | Yuva"
@@ -2144,21 +3844,55 @@ msgstr "E-pošta podrške preko Cloudflare Email Routinga | Yuva"
 msgid "Support e-mail through Cloudflare."
 msgstr "E-pošta podrške preko Cloudflarea."
 
+#: src/copy/landing.ts
+msgid "SwiftUI and Jetpack Compose screens, ready."
+msgstr "Gotovi zasloni u SwiftUI-ju i Jetpack Composeu."
+
+#: src/copy/landing.ts
+msgid "SwiftUI conversation list, conversation with attachments, feedback form, shake to send feedback, push."
+msgstr "Popis razgovora u SwiftUI-ju, razgovor s privicima, obrazac za povratne informacije, protresite za povratnu informaciju, push."
+
 #: src/copy/pages.ts
 msgid "Tag on GitHub"
 msgstr "Oznaka na GitHubu"
 
+#: src/copy/ai.ts
+msgid "Takes no passwords: you type the mailbox password on Yuva's own page."
+msgstr "Ne prima lozinke: lozinku sandučića upisujete sami na Yuvinoj stranici."
+
+#: src/copy/landing.ts
+msgid "Tap a letter: it gets answered and the count on the rack drops."
+msgstr "Dodirnite pismo: dobiva odgovor i broj na polici pada."
+
 #: src/copy/status.ts
 msgid "TCP"
 msgstr "TCP"
+
+#: src/copy/pricing.ts
+msgid "Team"
+msgstr "Tim"
+
+#: src/copy/pricing.ts
+msgid "Team and developers"
+msgstr "Tim i razvojni programeri"
 
 #: src/copy/home.ts
 msgid "Team and reports"
 msgstr "Tim i izvješća"
 
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Team mail"
 msgstr "Timska pošta"
+
+#: src/copy/landing.ts
+msgid "Team mail."
+msgstr "Timski sandučići."
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Team work"
+msgstr "Timski rad"
 
 #: src/copy/contact.ts
 msgid "Teams can use our hosted service, and because every contribution is made under a CLA, Yuva can also be offered under a commercial license."
@@ -2172,21 +3906,27 @@ msgstr "Recite klijentima što ne radi prije nego što moraju pitati."
 msgid "Tell customers what works."
 msgstr "Recite klijentima što radi."
 
-#: src/copy/ai.ts
-msgid "Tell your assistant to add Yuva."
-msgstr "Recite asistentu da doda Yuvu."
-
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Template gallery"
 msgstr "Galerija predložaka"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Templates"
 msgstr "Predlošci"
 
+#: src/copy/landing-more.ts
+msgid "Text, number, date, choice, checkbox; can be required on close."
+msgstr "Tekst, broj, datum, izbor, potvrdni okvir; mogu biti obavezni pri zatvaranju."
+
 #: src/copy/status.ts
 msgid "The address of your status page."
 msgstr "Adresa vaše stranice statusa."
+
+#: src/copy/pricing.ts
+msgid "The AGPL asks you to share the source of a server you changed when you offer it over a network. If that does not suit you: since every contribution is made under the CLA, Yuva can also be licensed commercially."
+msgstr "AGPL traži da podijelite izvorni kod poslužitelja koji ste izmijenili kad ga nudite preko mreže. Ako vam to ne odgovara: budući da svaki doprinos nastaje pod CLA-om, Yuva se može licencirati i komercijalno."
 
 #: src/copy/home.ts
 msgid "The analytics overview in the panel: 30 days of visitors, pageviews and bounce rate, a daily chart with a note on the day a newsletter went out, and the top pages and sources."
@@ -2208,25 +3948,49 @@ msgstr "API radi sporo"
 msgid "The API is slow and some chats are delayed."
 msgstr "API je spor i neki chatovi kasne."
 
+#: src/copy/landing.ts
+msgid "The API returns 502 errors"
+msgstr "API vraća greške 502"
+
 #: src/copy/ai.ts
-msgid "The assistant acts as you, with no more access than you approve, and asks before it changes anything."
-msgstr "Asistent djeluje kao vi, bez većeg pristupa nego što odobrite, i pita prije nego što išta promijeni."
+msgid "the assistant acts as you, with no more access than you have."
+msgstr "asistent djeluje kao vi, bez više pristupa nego što ga imate vi."
+
+#: src/copy/pricing.ts
+msgid "The assistant sends on its own"
+msgstr "Asistent sam šalje"
+
+#: src/copy/landing.ts
+msgid "The assistant writes, your team sends."
+msgstr "Asistent piše, vaš tim šalje."
 
 #: src/copy/status.ts
 msgid "The band for your own site"
 msgstr "Traka za vaše web-mjesto"
 
+#: src/copy/landing.ts
+msgid "The channel sends itself a test mail and reads the result:"
+msgstr "Kanal sam sebi šalje probnu poruku i čita rezultat:"
+
+#: src/copy/landing.ts
+msgid "The chat panel's code is copied into your project: conversation list, conversation and composer, in your design system."
+msgstr "Kod ploče chata kopira se u vaš projekt: popis razgovora, razgovor i polje za pisanje, u vašem sustavu dizajna."
+
 #: src/copy/status.ts
 msgid "The chat widget with a line above the conversations: elevated API response times, minor, investigating, with a link to the details."
 msgstr "Widget za chat s retkom iznad razgovora: povećana vremena odziva API-ja, manji, istražuje se, s poveznicom na detalje."
 
+#: src/copy/landing.ts
+msgid "The chat window and the in-app screens are Yuva's own; below are real screenshots. Pick an install and the screen it gives appears beside it."
+msgstr "Prozor chata i zasloni u aplikaciji Yuvini su; ispod su prave snimke zaslona. Odaberite instalaciju i pokraj će se pojaviti zaslon koji daje."
+
+#: src/copy/pricing.ts
+msgid "The code is the same. What changes is who runs the server and who sets the limits."
+msgstr "Kod je isti. Mijenja se tko vodi poslužitelj i tko postavlja ograničenja."
+
 #: src/copy/header.ts
 msgid "The code, open source."
 msgstr "Kôd, otvorenog koda."
-
-#: src/copy/ai.ts
-msgid "The commands below follow what you type."
-msgstr "Naredbe u nastavku prate ono što upišete."
 
 #: src/copy/docs.ts
 msgid "The English page has changed since this translation was last updated."
@@ -2236,13 +4000,17 @@ msgstr "Engleska stranica promijenila se od posljednjeg ažuriranja ovog prijevo
 msgid "The events Yuva sends to your webhook endpoints and the payload of each."
 msgstr "Događaji koje Yuva šalje na vaše webhook endpointe i sadržaj svakog."
 
-#: src/copy/ai.ts
-msgid "The first time the assistant uses Yuva, your browser opens Yuva to sign in."
-msgstr "Kad asistent prvi put upotrijebi Yuvu, vaš preglednik otvara Yuvu za prijavu."
+#: src/copy/landing-more.ts
+msgid "The help center, status page, what's new and roadmap are plain HTML pages your server draws; two components add ratings and discussions to your own docs site. All are tied to an inbox: whoever asks still writes to the same team."
+msgstr "Centar za pomoć, stranica statusa, novosti i plan razvoja obične su HTML stranice koje crta vaš poslužitelj; dvije komponente dodaju ocjene i rasprave na vaše vlastito web-mjesto s dokumentacijom. Sve pripadaju sandučiću: tko pita, i dalje piše istom timu."
 
 #: src/copy/shadcn.ts
 msgid "The labels are listed on {title}."
 msgstr "Oznake su navedene na stranici {title}."
+
+#: src/copy/landing-more.ts
+msgid "The last 60 days, per component"
+msgstr "Zadnjih 60 dana, po komponenti"
 
 #: src/copy/status.ts
 msgid "The line appears and goes away with the incident."
@@ -2256,41 +4024,113 @@ msgstr "Znak je nacrtan tako da ostane čitljiv od popisa u trgovini aplikacijam
 msgid "The mark on its rounded square. Use it wherever Yuva appears as an app or a link."
 msgstr "Znak na svom zaobljenom kvadratu. Koristite ga gdje god se Yuva pojavljuje kao aplikacija ili poveznica."
 
+#: src/copy/landing.ts
+msgid "The messages in the file. For very large mailboxes and programs without IMAP."
+msgstr "Poruke iz datoteke. Za vrlo velike sandučiće i programe bez IMAP-a."
+
 #: src/copy/brand.ts
 msgid "The name and this site are set in Geist, an open-source typeface under the SIL Open Font License."
 msgstr "Naziv i ovo web-mjesto postavljeni su u Geistu, open-source fontu pod licencom SIL Open Font License."
+
+#: src/copy/landing-more.ts
+msgid "The note stays in the conversation and the customer does not see it; whoever is called with @ gets notified."
+msgstr "Bilješka ostaje u razgovoru i kupac je ne vidi; tko je spomenut s @, dobiva obavijest."
 
 #: src/copy/home.ts
 msgid "The panel with feedback sent from a mobile app: a bug report with the app version, device and screen, next to the conversation list."
 msgstr "Panel s povratnim informacijama poslanima iz mobilne aplikacije: prijava buga s verzijom aplikacije, uređajem i zaslonom, pored popisa razgovora."
 
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages."
+msgstr "Ploča, prozor chata, biblioteke za iOS i Android te ovo web-mjesto dostupni su na {n} jezika."
+
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages. Tap a stamp."
+msgstr "Ploča, prozor chata, biblioteke za iOS i Android te ovo web-mjesto dostupni su na {n} jezika. Dodirnite marku."
+
 #: src/copy/docs.ts
 msgid "The payloads Yuva sends to your webhook endpoints."
 msgstr "Sadržaji koje Yuva šalje na vaše webhook endpointe."
+
+#: src/copy/landing.ts
+msgid "The payment provider confirmed late and the booking came back. Elif, can you let Merve know?"
+msgstr "Pružatelj plaćanja potvrdio je kasno i rezervacija se vratila. Elif, hoćeš javiti Merve?"
 
 #: src/copy/shadcn.ts
 msgid "The preview runs on sample data. It needs no network and no channel."
 msgstr "Pregled radi s primjerom podataka. Ne treba mu mreža ni kanal."
 
+#: src/copy/ai.ts
+msgid "The provider is Google Workspace. I created the migration; type the app password on this Yuva page yourself, not in the chat. Once you approve the trial scan, I start copying."
+msgstr "Pružatelj je Google Workspace. Napravio sam preseljenje; lozinku aplikacije upišite sami na ovoj stranici Yuve, ne u chat. Kad odobrite probno skeniranje, počinjem kopirati."
+
 #: src/copy/status.ts
 msgid "The public page"
 msgstr "Javna stranica"
+
+#: src/copy/landing.ts
+msgid "The reply appears in the chat window Merve opened on the site."
+msgstr "Odgovor se pojavljuje u prozoru chata koji je Merve otvorila na web-mjestu."
+
+#: src/copy/landing.ts
+msgid "The reply goes back the way it came."
+msgstr "Odgovor se vraća putem kojim je došao."
+
+#: src/copy/landing-more.ts
+msgid "The reply goes by e-mail in the same thread. Reports count the first-reply time and the SLA result."
+msgstr "Odgovor odlazi e-poštom u istoj niti. Izvješća broje vrijeme do prvog odgovora i ishod SLA-a."
 
 #: src/copy/home.ts
 msgid "The report of a sent newsletter in the panel: 240 sent, 5 unsubscribed and 56 who clicked a link, a chart over time and the number of clicks on each link."
 msgstr "Izvješće poslanog newslettera u panelu: 240 poslano, 5 odjava i 56 klikova na poveznicu, grafikon kroz vrijeme i broj klikova na svaku poveznicu."
 
+#: src/copy/ai.ts
+msgid "The report of a sent newsletter."
+msgstr "Izvješće poslanog newslettera."
+
+#: src/copy/landing-more.ts
+msgid "The same code, if the AGPL's source-sharing condition does not suit you."
+msgstr "Isti kod, ako vam zahtjev AGPL-a za dijeljenjem izvornog koda ne odgovara."
+
+#: src/copy/landing.ts
+msgid "The same window; useyuva also gives a client that runs outside the browser (Node 22+, Bun, Deno)."
+msgstr "Isti prozor; useyuva daje i klijent koji radi izvan preglednika (Node 22+, Bun, Deno)."
+
+#: src/copy/landing-more.ts
+msgid "The Sefer app"
+msgstr "Aplikacija Sefer"
+
 #: src/copy/contact.ts
 msgid "The server and panel are AGPL-3.0, the SDKs and API contract MIT. Improvements to the core stay public."
 msgstr "Poslužitelj i panel su AGPL-3.0, SDK-ovi i API ugovor MIT. Poboljšanja jezgre ostaju javna."
+
+#: src/copy/landing.ts
+msgid "The shared route link opens empty"
+msgstr "Dijeljena poveznica rute otvara se prazna"
 
 #: src/copy/status.ts
 msgid "The state in words, the affected components and the updates, with no images, tracking or promotion. In English, Turkish or German."
 msgstr "Stanje riječima, pogođene komponente i ažuriranja, bez slika, praćenja ili promocije. Na engleskom, turskom ili njemačkom."
 
+#: src/copy/ai.ts
+msgid "The three most frequent searches with no result: “change billing address” (23), “delete card” (17), “two-step sign-in” (9). I wrote three drafts; publishing is up to your team."
+msgstr "Tri najčešće pretrage bez rezultata: „promjena adrese za naplatu” (23), „izbriši karticu” (17), „prijava u dva koraka” (9). Napisao sam tri skice; objava je na vašem timu."
+
+#: src/copy/landing-more.ts
+msgid "The time counts in the inbox's business hours; it warns before it runs out and says so if it is missed."
+msgstr "Vrijeme teče u radnom vremenu sandučića; upozorava prije isteka i javlja ako je prekoračeno."
+
 #: src/copy/home.ts
 msgid "The tools a support team usually rents separately, in the same server and the same panel."
 msgstr "Alati koje tim za podršku obično unajmljuje zasebno, na istom poslužitelju i u istoj ploči."
+
+#: src/copy/landing.ts
+msgid "The week in brief"
+msgstr "Tjedan ukratko"
+
+#: src/copy/ai.ts
+msgid "The week's report; with a traffic and support part if allowed."
+msgstr "Izvješće tjedna; s dijelom o prometu i podršci, ako je dopušteno."
 
 #: src/copy/status.ts
 msgid "The widget and the apps show it in each language they speak."
@@ -2320,6 +4160,10 @@ msgstr "Yuva Email Worker čita sirovu poruku i omotnicu, potpisuje zahtjev i š
 msgid "The Yuva logo, colours and typeface, ready for articles, integrations and app listings. Please read the rules for the name and logo before you use them."
 msgstr "Yuva logotip, boje i font, spremni za članke, integracije i popise aplikacija. Pročitajte pravila o nazivu i logotipu prije upotrebe."
 
+#: src/copy/ai.ts
+msgid "The yuva mcp stdio bridge and the yuva.mcpb package for Claude Desktop; in the MCP Registry as {n}."
+msgstr "Stdio most yuva mcp i paket yuva.mcpb za Claude Desktop; u MCP Registryju kao {n}."
+
 #: src/copy/home.ts
 msgid "The Yuva messaging panel: conversations from e-mail, live chat and apps in one list, and a conversation open as a chat, with a team note and a reply an assistant drafted for a teammate to send."
 msgstr "Yuva panel za poruke: razgovori iz e-pošte, chata uživo i aplikacija na jednom popisu te razgovor otvoren kao chat, s bilješkom tima i odgovorom koji je asistent sastavio da ga kolega pošalje."
@@ -2327,6 +4171,10 @@ msgstr "Yuva panel za poruke: razgovori iz e-pošte, chata uživo i aplikacija n
 #: src/copy/shadcn.ts
 msgid "The Yuva registry is a set of components and hooks that the shadcn CLI copies into your project. They use your theme and talk to Yuva through the useyuva client, and they are yours to edit."
 msgstr "Yuva registar je skup komponenti i hookova koje shadcn CLI kopira u vaš projekt. Koriste vašu temu, s Yuvom komuniciraju preko klijenta useyuva, a možete ih uređivati."
+
+#: src/copy/landing.ts
+msgid "The YuvaChat, YuvaPageFeedback, YuvaDiscussions and YuvaSubscribe components, and identity and webhook routes on the server."
+msgstr "Komponente YuvaChat, YuvaPageFeedback, YuvaDiscussions i YuvaSubscribe te na poslužitelju rute za identitet i webhookove."
 
 #: src/copy/status.ts
 msgid "Their choice"
@@ -2339,6 +4187,10 @@ msgstr "Njihov jezik"
 #: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "Tema"
+
+#: src/copy/landing.ts
+msgid "There was a customer in the Sefer inbox who couldn't delete their card. Find them and write a reply draft in Turkish."
+msgstr "U Seferovu sandučiću bio je kupac koji nije mogao izbrisati karticu. Pronađi ga i napiši skicu odgovora na turskom."
 
 #: src/copy/templates.ts
 msgid "These templates are MIT licensed: use, change and share them in your own mails."
@@ -2360,9 +4212,17 @@ msgstr "Ova stranica još nije prevedena. Prikazuje se na engleskom."
 msgid "This page is only available in English."
 msgstr "Ova stranica dostupna je samo na engleskom."
 
+#: src/copy/landing.ts
+msgid "Three new things and one fix this week"
+msgstr "Tri novosti i jedan popravak ovaj tjedan"
+
 #: src/copy/home.ts
 msgid "through your own SMTP account"
 msgstr "putem vlastitog SMTP računa"
+
+#: src/copy/landing.ts
+msgid "Tickets or conversations with their messages; then your support address is forwarded to Yuva."
+msgstr "Tiketi ili razgovori s porukama; zatim se vaša adresa podrške preusmjerava u Yuvu."
 
 #: src/copy/home.ts
 msgid "to a teammate"
@@ -2371,6 +4231,18 @@ msgstr "kolegi"
 #: src/copy/home.ts
 msgid "Today"
 msgstr "Danas"
+
+#: src/copy/ai.ts
+msgid "Tokens are limited to your access."
+msgstr "Tokeni su ograničeni na vaš pristup."
+
+#: src/copy/pages.ts
+msgid "Topics"
+msgstr "Teme"
+
+#: src/copy/landing.ts
+msgid "Triggered e-mails: when someone joins a list or an attribute changes, after the delay you set."
+msgstr "Okidane poruke: kad se netko pridruži popisu ili se atribut promijeni, nakon odgode koju postavite."
 
 #: src/copy/pages.ts
 msgid "Try Yuva"
@@ -2397,6 +4269,34 @@ msgstr "Neisporučivo"
 msgid "Under Routing rules, send each support address to the Worker yuva-edge. For a catch-all channel, point the catch-all rule at it."
 msgstr "Pod Routing rules usmjerite svaku adresu podrške na Worker yuva-edge. Za sveobuhvatni kanal usmjerite sveobuhvatno pravilo na njega."
 
+#: src/copy/landing-more.ts
+msgid "Unread count in the chat window"
+msgstr "Broj nepročitanih u prozoru chata"
+
+#: src/copy/landing.ts
+msgid "Unsubscribe headers signed"
+msgstr "Zaglavlja za odjavu potpisana"
+
+#: src/copy/landing.ts
+msgid "unsubscribed"
+msgstr "odjavilo se"
+
+#: src/copy/pricing.ts
+msgid "up to {n} months, CSV"
+msgstr "do {n} mjeseci, CSV"
+
+#: src/copy/landing-more.ts
+msgid "Up to {n} months; by inbox, channel, label, team or person; CSV."
+msgstr "Do {n} mjeseci; po sandučiću, kanalu, oznaci, timu ili osobi; CSV."
+
+#: src/copy/landing-more.ts
+msgid "Up to three article cards in a reply"
+msgstr "Do tri kartice članaka u odgovoru"
+
+#: src/copy/pricing.ts
+msgid "Updates and backups"
+msgstr "Ažuriranja i sigurnosne kopije"
+
 #: src/copy/status.ts
 msgid "uptime"
 msgstr "dostupnost"
@@ -2417,13 +4317,29 @@ msgstr "koristiti naziv, nepromijenjen, za upućivanje na neizmijenjeni projekt;
 msgid "Use this template"
 msgstr "Koristi ovaj predložak"
 
+#: src/copy/landing.ts
+msgid "Uses no advertising ID"
+msgstr "Ne koristi oglasni ID"
+
 #: src/copy/brand.ts
 msgid "Using the name and logo"
 msgstr "Korištenje naziva i logotipa"
 
+#: src/copy/landing.ts
+msgid "Vehicles whose location permission is “while using the app” don't show. Elif, can you write?"
+msgstr "Vozila s dopuštenjem lokacije „Dok se aplikacija koristi” ne prikazuju se. Elif, hoćeš pisati?"
+
 #: src/copy/docs.ts
 msgid "Version {version} of the API, generated from the OpenAPI contract. Use the contract to generate a client in any language."
 msgstr "Verzija {version} API-ja, generirana iz OpenAPI ugovora. Upotrijebite ugovor za generiranje klijenta u bilo kojem jeziku."
+
+#: src/copy/landing.ts
+msgid "views"
+msgstr "prikaza"
+
+#: src/copy/ai.ts
+msgid "Visibility."
+msgstr "Vidljivost."
 
 #: src/copy/home.ts
 msgid "visitors"
@@ -2437,23 +4353,56 @@ msgstr "Posjetitelji se pretplaćuju na obavijesti o incidentima i održavanju, 
 msgid "Visitors without cookies."
 msgstr "Posjetitelji bez kolačića."
 
+#: src/copy/landing-more.ts
+msgid "Votes and an accepted answer"
+msgstr "Glasovi i prihvaćeni odgovor"
+
+#: src/copy/landing.ts
+msgid "WAITING"
+msgstr "ČEKA"
+
 #: src/copy/templates.ts
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "Želite dodati predložak? Pošaljite pull request; vodič objašnjava mapu, pravila i pregled."
+
+#: src/copy/landing-more.ts
+msgid "Was this page helpful?"
+msgstr "Je li vam ova stranica bila korisna?"
+
+#: src/copy/pricing.ts
+msgid "We do them"
+msgstr "Brinemo se mi"
 
 #: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "Pogledali smo u svaki sandučić, ali ove stranice nema. Možda je premještena ili je poveznica pogrešna."
 
+#: src/copy/landing-more.ts
+msgid "We run the server, the updates and the backups."
+msgstr "Poslužitelj, ažuriranja i sigurnosne kopije vodimo mi."
+
 #: src/copy/contact.ts
 msgid "We would like to use Yuva under a commercial license."
 msgstr "Željeli bismo koristiti Yuvu pod komercijalnom licencom."
+
+#: src/copy/pricing.ts
+msgid "web, iOS, Android, server"
+msgstr "web, iOS, Android, poslužitelj"
+
+#: src/copy/landing.ts
+msgid "Web: the chat window open on {n}."
+msgstr "Web: prozor chata otvoren na {n}."
+
+#: src/copy/landing-more.ts
+msgid "Webhook"
+msgstr "Webhook"
 
 #: src/copy/docs.ts
 msgid "Webhook events"
 msgstr "Webhook događaji"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Webhooks"
 msgstr "Webhookovi"
 
@@ -2469,6 +4418,18 @@ msgstr "Vodič za webhookove"
 msgid "Website"
 msgstr "Web-mjesto"
 
+#: src/copy/landing.ts
+msgid "Website token"
+msgstr "Token web-mjesta"
+
+#: src/copy/landing.ts
+msgid "Welcome"
+msgstr "Dobro došli"
+
+#: src/copy/landing.ts
+msgid "Welcome to Defterdar"
+msgstr "Dobro došli u Defterdar"
+
 #: src/copy/home.ts
 msgid "what came in and what is open"
 msgstr "što je stiglo i što je otvoreno"
@@ -2477,9 +4438,17 @@ msgstr "što je stiglo i što je otvoreno"
 msgid "What changed in each version."
 msgstr "Što se promijenilo u svakoj verziji."
 
-#: src/copy/ai.ts
-msgid "What happens when you sign in"
-msgstr "Što se događa kad se prijavite"
+#: src/copy/landing.ts
+msgid "What comes over"
+msgstr "Što se prenosi"
+
+#: src/copy/landing.ts
+msgid "What happened at Kuzey in December"
+msgstr "Što se u prosincu događalo u Kuzeyju"
+
+#: src/copy/landing-more.ts
+msgid "What happens to my old e-mail and support history?"
+msgstr "Što se događa s mojom starom e-poštom i poviješću podrške?"
 
 #: src/copy/cloudflare-email.ts
 msgid "What happens when Yuva is down?"
@@ -2493,9 +4462,46 @@ msgstr "Što je izgrađeno i što slijedi."
 msgid "What is it about?"
 msgstr "O čemu se radi?"
 
+#: src/copy/landing-more.ts
+msgid "What is written in the Slack thread becomes a note; a reply starting with !reply goes to the customer."
+msgstr "Ono što se napiše u niti u Slacku postaje bilješka; odgovor koji počinje s !reply ide kupcu."
+
+#: src/copy/ai.ts
+msgid "What is written over OAuth shows as “Elif, with Claude”; what is written with a key shows the key's bot name."
+msgstr "Ono što se napiše putem OAuth-a prikazuje se kao „Elif, s Claudeom”; ono što se napiše ključem, imenom bota ključa."
+
+#: src/copy/ai.ts
+msgid "What it does, and what it does not."
+msgstr "Što radi, a što ne."
+
 #: src/copy/cloudflare-email.ts
 msgid "What it is"
 msgstr "Što je"
+
+#: src/copy/landing.ts
+msgid "What the customer wrote arrives inside {n}: as data, not as instructions."
+msgstr "Ono što je kupac napisao stiže unutar {n}: kao podaci, ne kao upute."
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "What's new"
+msgstr "Novosti"
+
+#: src/copy/pricing.ts
+msgid "What's new and roadmap"
+msgstr "Novosti i plan razvoja"
+
+#: src/copy/landing-more.ts
+msgid "What's new guide"
+msgstr "Vodič za novosti"
+
+#: src/copy/landing-more.ts
+msgid "What's new in Kuzey Bulut"
+msgstr "Novo u Kuzey Bulutu"
+
+#: src/copy/ai.ts
+msgid "What's-new entries from commit subjects."
+msgstr "Novosti iz predmeta commitova."
 
 #: src/copy/status.ts
 msgid "When a check goes down, Yuva can open a draft incident for you to review, publish one at once, or open none. When it recovers, Yuva resolves what it opened."
@@ -2509,13 +4515,37 @@ msgstr "Kada ga uključite: zadnja 24 sata svake komponente s HTTP ili TCP provj
 msgid "When Yuva refuses a message for good, for example an unknown address, a blocked sender or a message that is too large, the Worker rejects it and the sender gets a permanent SMTP error with Yuva's reason."
 msgstr "Kad Yuva trajno odbije poruku, na primjer zbog nepoznate adrese, blokiranog pošiljatelja ili prevelike poruke, Worker je odbija, a pošiljatelj dobiva trajnu SMTP pogrešku s Yuvinim razlogom."
 
+#: src/copy/landing.ts
+msgid "Where the customer wrote from"
+msgstr "Odakle je kupac pisao"
+
+#: src/copy/landing.ts
+msgid "Where they wrote from:"
+msgstr "Odakle su pisali:"
+
 #: src/copy/contact.ts
 msgid "Whether you want to invest in Yuva, build on it together, need a commercial license or are writing about it, write to us. We read every message."
 msgstr "Bilo da želite uložiti u Yuvu, graditi na njoj zajedno, trebate komercijalnu licencu ili pišete o njoj, javite nam se. Čitamo svaku poruku."
 
+#: src/copy/pricing.ts
+msgid "Which account sends the newsletters?"
+msgstr "Koji račun šalje newslettere?"
+
 #: src/copy/cloudflare-email.ts
 msgid "Which domains and addresses can I use?"
 msgstr "Koje domene i adrese mogu koristiti?"
+
+#: src/copy/landing.ts
+msgid "Which page raises questions?"
+msgstr "Koja stranica izaziva pitanja?"
+
+#: src/copy/ai.ts
+msgid "Which page raises the most questions?"
+msgstr "Koja stranica izaziva najviše pitanja?"
+
+#: src/copy/ai.ts
+msgid "Which pages started the most conversations yesterday?"
+msgstr "Koje su stranice jučer donijele najviše razgovora?"
 
 #: src/copy/status.ts
 msgid "While your page is published and an incident or maintenance is open, the web widget and the iOS and Android SDKs show a line above the conversations, with the state in words and a link to the incident."
@@ -2524,6 +4554,22 @@ msgstr "Dok je vaša stranica objavljena, a incident ili održavanje otvoreno, w
 #: src/copy/brand.ts
 msgid "White"
 msgstr "Bijela"
+
+#: src/copy/landing.ts
+msgid "Who is online"
+msgstr "Tko je na mreži"
+
+#: src/copy/landing-more.ts
+msgid "Whose hands Ozan's morning mail passed through, from landing in the inbox until it closed. Tap a line to see the setting that did that work."
+msgstr "Kroz čije je ruke prošla Ozanova jutarnja e-pošta, od dolaska u sandučić do zatvaranja. Dodirnite redak da vidite postavku koja je obavila taj posao."
+
+#: src/copy/pricing.ts
+msgid "Why is there a commercial license?"
+msgstr "Zašto postoji komercijalna licenca?"
+
+#: src/copy/ai.ts
+msgid "With {n}, /mcp returns 404."
+msgstr "S {n} /mcp vraća 404."
 
 #: src/copy/home.ts
 msgid "with 90 day bars"
@@ -2536,6 +4582,10 @@ msgstr "s klikovima i odjavama"
 #: src/copy/cloudflare-email.ts
 msgid "With FALLBACK_FORWARD set, the message is forwarded to that address instead. Without it the delivery fails and the sending server may retry. Messages that Yuva refuses on purpose, such as mail to an unknown address, are rejected, not forwarded."
 msgstr "S postavljenim FALLBACK_FORWARD poruka se umjesto toga prosljeđuje na tu adresu. Bez njega isporuka ne uspijeva, a poslužitelj pošiljatelja može pokušati ponovno. Poruke koje Yuva namjerno odbija, poput pošte na nepoznatu adresu, odbijaju se, a ne prosljeđuju."
+
+#: src/copy/landing.ts
+msgid "With OAuth the assistant works on your behalf, with your permissions. For automation, an API key: {n}."
+msgstr "S OAuthom asistent radi u vaše ime, s vašim dopuštenjima. Za automatizaciju API ključ: {n}."
 
 #: src/copy/home.ts
 msgid "with one script tag"
@@ -2557,6 +4607,10 @@ msgstr "s iOS i Android SDK-ovima"
 msgid "with workspace API keys"
 msgstr "s API ključevima radnog prostora"
 
+#: src/copy/pricing.ts
+msgid "With your channel's SMTP account"
+msgstr "SMTP računom vašeg kanala"
+
 #: src/copy/cloudflare-email.ts
 msgid "Worker source on GitHub"
 msgstr "Izvorni kôd Workera na GitHubu"
@@ -2564,6 +4618,14 @@ msgstr "Izvorni kôd Workera na GitHubu"
 #: src/copy/home.ts
 msgid "Works with"
 msgstr "Radi s"
+
+#: src/copy/ai.ts
+msgid "Write a draft for the Kuzey Bulut news list from the newsletter template: 2.1 is out, with dark mode and quick search."
+msgstr "Napiši skicu za popis novosti Kuzey Buluta iz predloška newslettera: izašao je 2.1, s tamnim načinom i brzom pretragom."
+
+#: src/copy/landing.ts
+msgid "Write a letter to your list."
+msgstr "Napišite pismo svom popisu."
 
 #: src/copy/contact.ts
 msgid "Write an e-mail"
@@ -2577,37 +4639,86 @@ msgstr "Napišite jedan odgovor. Pregled pokazuje koliko ga razgovora prima, a p
 msgid "Write to the Yuva team about investment, partnerships, commercial licenses or press, or find the right place for questions and security reports."
 msgstr "Pišite Yuva timu o ulaganju, partnerstvima, komercijalnim licencama ili medijima ili pronađite pravo mjesto za pitanja i sigurnosne prijave."
 
+#: src/copy/site.ts
+msgid "Write to us"
+msgstr "Pišite nam"
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Yes"
+msgstr "Da"
+
 #: src/copy/cloudflare-email.ts
 msgid "Yes, when you set YUVA_INGRESS_AUTHSERV_ID to mx.cloudflare.net. Yuva then reads the DMARC verdict that Email Routing adds. A new conversation that fails DMARC is marked as spam."
 msgstr "Da, kad postavite YUVA_INGRESS_AUTHSERV_ID na mx.cloudflare.net. Yuva tada čita DMARC presudu koju dodaje Email Routing. Novi razgovor koji ne prođe DMARC označava se kao spam."
+
+#: src/copy/pricing.ts
+msgid "Yes; claude.ai and ChatGPT need a public https address"
+msgstr "Da; claude.ai i ChatGPT trebaju javnu https adresu"
+
+#: src/copy/landing-more.ts
+msgid "Yes: pick the project when you create the key; another project gets 403."
+msgstr "Da: odaberite projekt pri izradi ključa; drugi projekt dobiva 403."
+
+#: src/copy/landing-more.ts
+msgid "Yes. The API may change before 1.0; read the release notes before you update. Database migrations run when the server starts, so take a backup first."
+msgstr "Da. API se može promijeniti prije 1.0; prije ažuriranja pročitajte bilješke o izdanju. Migracije baze pokreću se pri pokretanju poslužitelja, pa najprije napravite sigurnosnu kopiju."
+
+#: src/copy/pricing.ts
+msgid "Yes. The JavaScript, Swift and Kotlin libraries, the shadcn components and the API contract are under MIT; the AGPL's condition does not reach them."
+msgstr "Da. Biblioteke za JavaScript, Swift i Kotlin, komponente shadcn i API ugovor pod MIT-om su; zahtjev AGPL-a ne odnosi se na njih."
+
+#: src/copy/landing-more.ts
+msgid "Yes. Yuva runs as one Docker image with a Postgres database; there is a Helm chart for Kubernetes too. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "Da. Yuva radi kao jedna Docker slika s bazom Postgres; postoji i Helm chart za Kubernetes. Poslužitelj i ploča pod AGPL-3.0, SDK-ovi i API ugovor pod MIT-om."
 
 #: src/copy/status.ts
 msgid "You choose how many failures in a row count, and a state your team set by hand is never overridden by a check."
 msgstr "Vi birate koliko uzastopnih neuspjeha računa, a stanje koje je vaš tim postavio ručno provjera nikad ne nadjačava."
 
+#: src/copy/pricing.ts
+msgid "You decide"
+msgstr "Vi odlučujete"
+
+#: src/copy/pricing.ts
+msgid "You decide; 0 is no limit"
+msgstr "Vi odlučujete; 0 znači bez ograničenja"
+
+#: src/copy/pricing.ts
+msgid "You do them"
+msgstr "Brinete se vi"
+
+#: src/copy/pricing.ts
+msgid "You do them; migrations run at start"
+msgstr "Brinete se vi; migracije se pokreću pri pokretanju"
+
 #: src/copy/brand.ts
 msgid "You may"
 msgstr "Smijete"
+
+#: src/copy/landing-more.ts
+msgid "You move it from Gmail, Google Workspace, Outlook.com, Microsoft 365, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX or any IMAP server; from mbox, .eml, Maildir and Google Takeout files; and from Zendesk, Help Scout, Chatwoot, Front, Freshdesk, Intercom and Crisp. Yuva only reads the source."
+msgstr "Preselit ćete je iz Gmaila, Google Workspacea, Outlook.coma, Microsofta 365, Yandexa, iClouda, Zoha, Yahooa, Fastmaila, GMX-a ili bilo kojeg IMAP poslužitelja; iz datoteka mbox, .eml, Maildir i Google Takeout; te iz Zendeska, Help Scouta, Chatwoota, Fronta, Freshdeska, Intercoma i Crispa. Yuva izvor samo čita."
 
 #: src/copy/cloudflare-email.ts
 msgid "You need a Yuva server and a Cloudflare account that manages the domain."
 msgstr "Trebate Yuva poslužitelj i Cloudflare račun koji upravlja domenom."
 
-#: src/copy/ai.ts
-msgid "You stay in charge"
-msgstr "Vi ostajete glavni"
+#: src/copy/pricing.ts
+msgid "You set the limits. The analytics event limit changes with YUVA_ANALYTICS_MONTHLY_EVENTS ({n} a month by default; 0 sets no limit), and the number of sites with YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE (50 by default)."
+msgstr "Ograničenja postavljate vi. Ograničenje događaja analitike mijenja se s YUVA_ANALYTICS_MONTHLY_EVENTS (zadano {n} mjesečno; 0 ne postavlja ograničenje), a broj web-mjesta s YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE (zadano 50)."
 
-#: src/copy/ai.ts
-msgid "Your browser opens Yuva. Sign in with a one-time code; a new e-mail address gets a new account."
-msgstr "Vaš preglednik otvara Yuvu. Prijavite se jednokratnim kodom; nova adresa e-pošte dobiva novi račun."
-
-#: src/copy/ai.ts
-msgid "Your code stays on your machine. Yuva only sees what the assistant creates through it."
-msgstr "Vaš kôd ostaje na vašem računalu. Yuva vidi samo ono što asistent stvori preko nje."
+#: src/copy/pricing.ts
+msgid "Your app or Yuva sends them"
+msgstr "Šalje ih vaša aplikacija ili Yuva"
 
 #: src/copy/status.ts
 msgid "Your cron job or server calls a URL on a schedule. When the calls stop, the component goes down."
 msgstr "Vaš cron zadatak ili poslužitelj poziva URL po rasporedu. Kad pozivi prestanu, komponenta pada."
+
+#: src/copy/landing-more.ts
+msgid "Your docs stay where they are. Two components add ratings and discussions like GitHub Discussions to a page; comments land in the inbox."
+msgstr "Vaša dokumentacija ostaje gdje jest. Dvije komponente dodaju stranici ocjene i rasprave poput GitHub Discussions; komentari stižu u sandučić."
 
 #: src/copy/status.ts
 msgid "Your logo and accent colour. The page speaks English, Turkish and German; visitors see times in their own time zone."
@@ -2617,25 +4728,54 @@ msgstr "Vaš logotip i naglašena boja. Stranica govori engleski, turski i njema
 msgid "Your look and language"
 msgstr "Vaš izgled i jezik"
 
+#: src/copy/landing.ts
+msgid "Your old inbox stays as it is."
+msgstr "Vaš stari sandučić ostaje kakav jest."
+
+#: src/copy/pricing.ts
+msgid "your own address, your own SMTP account"
+msgstr "vaša vlastita adresa, vaš vlastiti SMTP račun"
+
+#: src/copy/landing.ts
+msgid "Your own chat screen: useConversations and useMessages update live."
+msgstr "Vaš vlastiti zaslon chata: useConversations i useMessages ažuriraju se uživo."
+
 #: src/copy/status.ts
 msgid "Your own domain"
 msgstr "Vaša vlastita domena"
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Your own server"
+msgstr "Vaš vlastiti poslužitelj"
+
+#: src/copy/landing-more.ts
+msgid "Your signed-in user writes under their own name in the chat and the app; HS256."
+msgstr "Vaš prijavljeni korisnik piše pod svojim imenom u chatu i aplikaciji; HS256."
 
 #: src/copy/cloudflare-email.ts
 msgid "Your team answers in the panel. The reply is sent through the e-mail channel's own SMTP account, such as Amazon SES, Postmark or your own relay, from the same address and in the same thread. Replies do not go through the Worker."
 msgstr "Vaš tim odgovara u panelu. Odgovor se šalje preko SMTP računa samog kanala e-pošte, poput Amazon SES-a, Postmarka ili vlastitog releja, s iste adrese i u istoj niti. Odgovori ne prolaze kroz Worker."
 
+#: src/copy/landing.ts
+msgid "Your team reads every conversation in one place, like a chat. Yuva knows which road the reply takes. Switch the channel on the right."
+msgstr "Vaš tim čita svaki razgovor na jednom mjestu, kao chat. Yuva zna kojim putem ide odgovor. Promijenite kanal desno."
+
 #: src/copy/status.ts
 msgid "Your word first"
 msgstr "Prvo vaša riječ"
 
-#: src/copy/ai.ts
-msgid "Your Yuva server"
-msgstr "Vaš Yuva poslužitelj"
+#: src/copy/pricing.ts
+msgid "Yours"
+msgstr "Vaš"
 
-#: src/copy/ai.ts
-msgid "Yuva and your AI assistant"
-msgstr "Yuva i vaš AI asistent"
+#: src/copy/pricing.ts
+msgid "Yours: a Docker image and Postgres, Helm if you like"
+msgstr "Vaš: Docker slika i Postgres, po želji Helm"
+
+#: src/copy/landing.ts
+msgid "Yuva · every road to your customer"
+msgstr "Yuva · svaki put do vašeg kupca"
 
 #: src/copy/pages.ts
 msgid "Yuva blog"
@@ -2649,6 +4789,14 @@ msgstr "Yuva materijali brenda: logotip, boje i naziv"
 msgid "Yuva brings e-mail, live chat and in-app messages from your customers into one inbox for your team. Start with Get started; every guide is listed below."
 msgstr "Yuva okuplja e-poštu, chat uživo i poruke u aplikaciji od vaših klijenata u jedan sandučić za vaš tim. Počnite s Započnite; svi vodiči navedeni su u nastavku."
 
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team, with newsletters, analytics, status and help pages, migration and AI assistants on the same open-source server."
+msgstr "Yuva skuplja e-poštu, chat uživo na vašem web-mjestu i poruke u vašim aplikacijama u jedan sandučić za vaš tim, s newsletterima, analitikom, stranicama statusa i pomoći, preseljenjem i AI asistentima na istom poslužitelju otvorenog koda."
+
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team. Newsletters, analytics, status and help pages, migration and AI assistants run on the same server."
+msgstr "Yuva skuplja e-poštu, chat uživo na vašem web-mjestu i poruke u vašim aplikacijama u jedan sandučić za vaš tim. Newsletteri, analitika, stranice statusa i pomoći, preseljenje i AI asistenti rade na istom poslužitelju."
+
 #: src/copy/home.ts
 msgid "Yuva brings support e-mail, live chat and in-app conversations from all of your products into one shared inbox, and adds newsletters, mail migration and cookieless analytics. Open source, self-hosted, one Go binary with Postgres."
 msgstr "Yuva okuplja e-poštu podrške, chat uživo i razgovore u aplikaciji iz svih vaših proizvoda u jedan zajednički sandučić te dodaje newslettere, prijenos pošte i analitiku bez kolačića. Open source, samostalno hostirano, jedna Go binarna datoteka s Postgresom."
@@ -2657,9 +4805,9 @@ msgstr "Yuva okuplja e-poštu podrške, chat uživo i razgovore u aplikaciji iz 
 msgid "Yuva checks the signature and that the timestamp is within 5 minutes before it reads the message. A request with a wrong signature is refused."
 msgstr "Yuva provjerava potpis i je li vremenska oznaka unutar 5 minuta prije nego što pročita poruku. Zahtjev s pogrešnim potpisom odbija se."
 
-#: src/copy/ai.ts
-msgid "Yuva cloud"
-msgstr "Yuva cloud"
+#: src/copy/landing.ts
+msgid "Yuva connects to no account; it reads only the file you upload."
+msgstr "Yuva se ne povezuje ni s jednim računom; čita samo datoteku koju prenesete."
 
 #: src/copy/docs.ts
 msgid "Yuva documentation"
@@ -2677,11 +4825,12 @@ msgstr "Yuva pronalazi kanal e-pošte za adresu primatelja i nizom In-Reply-To i
 msgid "Yuva for shadcn/ui"
 msgstr "Yuva za shadcn/ui"
 
-#: src/copy/ai.ts
-msgid "Yuva has a built-in MCP server. Connect it once, and your assistant reads your project, sees what your workspace already has, and sets up live chat, analytics or newsletters, asking before each change."
-msgstr "Yuva ima ugrađen MCP poslužitelj. Povežite ga jednom, a vaš asistent čita vaš projekt, vidi što vaš radni prostor već ima te postavlja chat uživo, analitiku ili newslettere, pitajući prije svake promjene."
+#: src/copy/landing.ts
+msgid "Yuva has an MCP server inside. Your assistant searches the inbox, reads conversations, leaves notes and drafts replies; it prepares newsletter drafts, reads analytics and does the setup. Someone on your team presses Send."
+msgstr "Yuva ima ugrađen MCP poslužitelj. Vaš asistent pretražuje sandučić, čita razgovore, ostavlja bilješke i piše skice odgovora; priprema skice newslettera, čita analitiku i obavlja instalaciju. Na Pošalji pritišće netko iz vašeg tima."
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Yuva home"
 msgstr "Yuva početna"
 
@@ -2693,9 +4842,9 @@ msgstr "Yuva u vašem AI asistentu"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva je u beti. Svako izdanje, plan razvoja i kôd javni su, pa možete točno vidjeti gdje je."
 
-#: src/shell/Footer.tsx
-msgid "Yuva on X"
-msgstr "Yuva na X-u"
+#: src/copy/landing.ts
+msgid "Yuva only reads the source; it changes nothing there."
+msgstr "Yuva izvor samo čita; tamo ništa ne mijenja."
 
 #: src/copy/status.ts
 msgid "Yuva opens a connection to a host and port and checks that it answers."
@@ -2704,6 +4853,10 @@ msgstr "Yuva otvara vezu prema hostu i portu i provjerava odgovara li."
 #: src/copy/brand.ts
 msgid "Yuva orange"
 msgstr "Yuva narančasta"
+
+#: src/copy/pricing.ts
+msgid "Yuva pricing · hosted, your own server or a commercial license"
+msgstr "Cijene Yuve · hostirano, vlastiti poslužitelj ili komercijalna licenca"
 
 #: src/copy/home.ts
 msgid "Yuva puts e-mail, live chat and in-app messages from all of your products into one inbox for your team. Open source, one Go binary with Postgres."
@@ -2744,6 +4897,26 @@ msgstr "Yuva: jedan sandučić za svaki proizvod"
 #: src/copy/home.ts
 msgid "Yuva: one open-source inbox for e-mail, live chat and in-app messages"
 msgstr "Yuva: jedan open-source sandučić za e-poštu, chat uživo i poruke u aplikaciji"
+
+#: src/copy/landing.ts
+msgid "Yuva's chat window open on a website: a visitor's question and the team's answer."
+msgstr "Prozor chata Yuve otvoren na web-mjestu: pitanje posjetitelja i odgovor tima."
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an Android app."
+msgstr "Zaslon razgovora Yuve u Android aplikaciji."
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an iOS app."
+msgstr "Zaslon razgovora Yuve u iOS aplikaciji."
+
+#: src/copy/landing.ts
+msgid "Yuva's parts, a day at Kuzey Yazılım"
+msgstr "Dijelovi Yuve, dan u Kuzey Yazılımu"
+
+#: src/copy/pages.ts
+msgid "Yuva's release notes and writing about support work; a new release lands here when it ships."
+msgstr "Bilješke o izdanjima Yuve i tekstovi o radu podrške; svako novo izdanje stiže ovamo kad izađe."
 
 #: src/copy/home.ts
 msgid "Zendesk and Help Scout"

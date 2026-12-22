@@ -7,9 +7,21 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-Hans\n"
 
-#: src/shell/Footer.tsx
-msgid "“Yuva” is Turkish for nest, or home."
-msgstr "“Yuva”在土耳其语中意为巢，也有家的意思。"
+#: src/copy/landing.ts
+msgid "--header for an API key."
+msgstr "API 密钥用 --header。"
+
+#: src/copy/landing-more.ts
+msgid "“change billing address”, 23 times in the last 30 days. That is the next article."
+msgstr "“更改账单地址”，过去 30 天出现 23 次。这就是下一篇文章。"
+
+#: src/copy/ai.ts
+msgid "“List my inboxes in Yuva and draft a reply in Turkish to the open conversation in the Turkish inbox.” In your project's folder the {n} prompt plans how to add Yuva to the project; your code does not go to Yuva."
+msgstr "“列出我在 Yuva 的收件箱，并用土耳其语为土耳其语收件箱里的未结会话写一份回复草稿。”在你的项目文件夹里，{n} 提示词会规划如何把 Yuva 加进项目；你的代码不会发给 Yuva。"
+
+#: src/copy/landing-more.ts
+msgid "“Was this helpful?” beside the articles"
+msgstr "文章旁的“这有帮助吗？”"
 
 #: src/copy/pages.ts
 msgid "{count} changes"
@@ -28,6 +40,50 @@ msgstr "{count} 个版本，最新为 {version}"
 msgid "{count} sections"
 msgstr "{count} 个部分"
 
+#: src/copy/pricing.ts
+msgid "{n} a month"
+msgstr "每月 {n}"
+
+#: src/copy/landing-more.ts
+msgid "{n} articles"
+msgstr "{n} 篇文章"
+
+#: src/copy/landing.ts
+msgid "{n} conversations from Zendesk"
+msgstr "来自 Zendesk 的 {n} 个会话"
+
+#: src/copy/landing-more.ts
+msgid "{n} feedback linked"
+msgstr "已关联 {n} 条反馈"
+
+#: src/copy/landing.ts
+msgid "{n} mails a second"
+msgstr "每秒 {n} 封邮件"
+
+#: src/copy/ai.ts
+msgid "{n} requests a minute"
+msgstr "每分钟 {n} 次请求"
+
+#: src/copy/landing.ts
+msgid "{n} subscribers"
+msgstr "{n} 位订阅者"
+
+#: src/copy/pricing.ts
+msgid "{n} templates; English, Turkish, German"
+msgstr "{n} 个模板；英语、土耳其语、德语"
+
+#: src/copy/landing.ts
+msgid "{n} visitors"
+msgstr "{n} 位访客"
+
+#: src/copy/landing.ts
+msgid "{n} visitors yesterday"
+msgstr "昨天 {n} 位访客"
+
+#: src/copy/landing.ts
+msgid "{n} waiting"
+msgstr "{n} 个等待中"
+
 #: src/copy/templates.ts
 msgid "{name} e-mail preview"
 msgstr "邮件“{name}”预览"
@@ -36,13 +92,61 @@ msgstr "邮件“{name}”预览"
 msgid "{name} endpoints of the Yuva API."
 msgstr "Yuva API 的 {name} 端点。"
 
+#: src/copy/landing.ts
+msgid "{name} guide"
+msgstr "{name} 指南"
+
+#: src/copy/landing.ts
+msgid "{name}, answered"
+msgstr "{name}，已回复"
+
+#: src/copy/landing.ts
+msgid "{name}, waiting {n}"
+msgstr "{name}，等待 {n}"
+
 #: src/copy/templates.ts
 msgid "{name}: {description} A free Yuva e-mail template."
 msgstr "{name}：{description} Yuva 免费邮件模板。"
 
+#: src/copy/landing.ts
+msgid "{range} · daily visitors"
+msgstr "{range} · 每日访客"
+
+#: src/copy/landing.ts
+msgid "/checkout"
+msgstr "/checkout"
+
+#: src/copy/landing.ts
+msgid "/docs/api"
+msgstr "/docs/api"
+
+#: src/copy/landing.ts
+msgid "/pricing"
+msgstr "/pricing"
+
+#: src/copy/landing-more.ts
+msgid "$0"
+msgstr "$0"
+
+#: src/copy/pricing.ts
+msgid "11 mailboxes, 7 help desks, 4 file types"
+msgstr "11 种邮箱、7 个帮助台、4 种文件"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map"
+msgstr "12 辆车里有 3 辆不在地图上"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map. Screenshot attached. Version 4.2, iPhone 15."
+msgstr "12 辆车里有 3 辆不在地图上。附上截图。版本 4.2，iPhone 15。"
+
 #: src/copy/status.ts
 msgid "90 days"
 msgstr "90 天"
+
+#: src/copy/landing.ts
+msgid "A bundler. Give the <yuva-chat> element the server attribute."
+msgstr "一个打包工具。给 <yuva-chat> 元素加上 server 属性。"
 
 #: src/copy/status.ts
 msgid "A check sets a component's state without anyone's hand, and Yuva tells your team when it goes down or up."
@@ -52,33 +156,85 @@ msgstr "检查无需任何人动手即可设置组件状态，组件宕机或恢
 msgid "a contact and their data"
 msgstr "一个联系人及其数据"
 
+#: src/copy/landing-more.ts
+msgid "A conversation does not close while a required field is empty."
+msgstr "必填字段为空时，会话无法关闭。"
+
+#: src/copy/landing-more.ts
+msgid "A conversation opened; the customer installed nothing and wrote as usual."
+msgstr "会话已开启；客户什么都没安装，照常写信。"
+
 #: src/copy/status.ts
 msgid "A customer can dismiss it. It returns when the incident gets a new update."
 msgstr "客户可以关闭它。事件有新更新时它会再次出现。"
+
+#: src/copy/ai.ts
+msgid "A customer in the Sefer inbox could not delete their card. Find them and draft a reply in Turkish."
+msgstr "Sefer 收件箱里有位客户删不掉自己的卡。找到他，用土耳其语写一份回复草稿。"
 
 #: src/copy/cloudflare-email.ts
 msgid "A customer writes to one of your support addresses, for example support@example.com."
 msgstr "客户给你的某个支持地址发信，例如 support@example.com。"
 
+#: src/copy/landing-more.ts
+msgid "A day in a conversation's life."
+msgstr "一个会话的一天。"
+
 #: src/copy/home.ts
 msgid "A finished import in the panel: 6 conversations and 12 messages copied from an mbox file, with a note that Yuva has no access to your mailbox."
 msgstr "面板中一次已完成的导入：从 mbox 文件复制了 6 个对话和 12 条消息，并注明 Yuva 无法访问你的邮箱。"
+
+#: src/copy/landing.ts
+msgid "A floating button and the chat window: files, pasted images, a screenshot of the page, typing indicator, “Seen”."
+msgstr "悬浮按钮和聊天窗口：文件、粘贴的图片、页面截图、正在输入提示、“已读”。"
 
 #: src/copy/status.ts
 msgid "A footer band: a coloured square and the state in words, a strip of 90 days with the uptime, and Status by Yuva."
 msgstr "页脚横幅：一个彩色方块和文字状态、带可用率的 90 天色条，以及 Status by Yuva。"
 
+#: src/copy/landing-more.ts
+msgid "A GitHub or Linear issue"
+msgstr "GitHub 或 Linear 中的 issue"
+
+#: src/copy/ai.ts
+msgid "A help article draft from a conversation or a topic."
+msgstr "根据会话或主题写帮助文章草稿。"
+
 #: src/copy/contact.ts
 msgid "A hosted service and commercial licenses"
 msgstr "托管服务与商业许可"
+
+#: src/copy/landing.ts
+msgid "A live chat channel and your allowed addresses. The key (yuva_pk_…) is not a secret."
+msgstr "一个在线聊天渠道和你允许的地址。密钥（yuva_pk_…）不是机密。"
 
 #: src/copy/cloudflare-email.ts
 msgid "A message can be up to 25 MiB including attachments, which is the Cloudflare Email Routing limit. Yuva keeps up to 50 attachments per message, each within the server's attachment size limit (25 MiB by default) and allowed types; it leaves out the rest."
 msgstr "邮件连同附件最大 25 MiB，这是 Cloudflare Email Routing 的限制。Yuva 每封邮件最多保留 50 个附件，每个附件须在服务器的附件大小限制（默认 25 MiB）和允许的类型之内，其余的会被忽略。"
 
+#: src/copy/landing-more.ts
+msgid "a message starting with !reply → reply to the customer"
+msgstr "以 !reply 开头的消息 → 回复客户"
+
+#: src/copy/ai.ts
+msgid "A newsletter draft from a summary; it never schedules."
+msgstr "根据摘要写邮件通讯草稿；从不安排发送。"
+
+#: src/copy/landing-more.ts
+msgid "A newsletter draft to subscribers, if you like"
+msgstr "如果你愿意，再给订阅者写一份邮件通讯草稿"
+
+#: src/copy/landing.ts
+msgid "A newsletter, product news or an announcement to subscribers who opted in. Start from a ready template; the designer turns it into HTML that works in mail programs, plain text and dark mode."
+msgstr "发给已同意订阅者的邮件通讯、产品动态或公告。从现成模板开始；编辑器会把它变成在邮件客户端、纯文本和深色模式下都能正常显示的 HTML。"
+
 #: src/copy/status.ts
 msgid "A notice waits 60 seconds so you can undo it, and notices about one incident keep their distance, so a long outage does not flood inboxes."
 msgstr "通知会等待 60 秒，方便你撤销；同一事件的通知会保持间隔，长时间故障也不会塞满收件箱。"
+
+#: src/copy/landing.ts
+msgid "A notification goes to his phone; tapping it opens this conversation."
+msgstr "他的手机收到一条通知；点一下就打开这个会话。"
 
 #: src/copy/status.ts
 msgid "A page stays private until you publish it, and your team previews it in the panel before that."
@@ -100,13 +256,45 @@ msgstr "一个公开页面，展示你产品的状态，与你的支持在同一
 msgid "A public status page with components, incidents, maintenance and history, kept current by checks and by your team. E-mail subscribers, a line in the chat widget and the apps, and one reply to everyone who wrote."
 msgstr "一个包含组件、事件、维护和历史的公开状态页，由检查和你的团队保持最新。电子邮件订阅者、聊天小部件和应用中的一行提示，以及对所有来信者的一次回复。"
 
+#: src/copy/landing.ts
+msgid "A React project with shadcn/ui."
+msgstr "使用 shadcn/ui 的 React 项目。"
+
+#: src/copy/ai.ts
+msgid "A reply draft for a conversation."
+msgstr "为会话写回复草稿。"
+
+#: src/copy/landing.ts
+msgid "A reply to a newsletter becomes a conversation in the inbox."
+msgstr "对邮件通讯的回复会成为收件箱里的会话。"
+
+#: src/copy/landing-more.ts
+msgid "A rule runs by itself when something happens: it checks conditions, labels, assigns, replies or calls a webhook."
+msgstr "规则在事情发生时自动运行：检查条件、加标签、分配、回复或调用 Webhook。"
+
 #: src/copy/status.ts
 msgid "A sample status page: the overall state, an open incident and four components with their last 90 days as coloured bars."
 msgstr "示例状态页：整体状态、一个进行中的事件，以及四个组件，其最近 90 天以彩色条显示。"
 
+#: src/copy/landing-more.ts
+msgid "A separate API key per project"
+msgstr "每个项目单独的 API 密钥"
+
+#: src/copy/landing-more.ts
+msgid "A signed request goes to your backend: send a push, match contacts."
+msgstr "签名请求发到你的后端：发送推送，匹配联系人。"
+
 #: src/copy/cloudflare-email.ts
 msgid "A small open-source Worker"
 msgstr "一个小巧的开源 Worker"
+
+#: src/copy/landing-more.ts
+msgid "A subscription's payment method"
+msgstr "订阅的付款方式"
+
+#: src/copy/ai.ts
+msgid "A summary of a long conversation."
+msgstr "长会话的摘要。"
 
 #: src/copy/shadcn.ts
 msgid "A Yuva chat channel and its public key (yuva_pk_…)."
@@ -120,9 +308,21 @@ msgstr "Yuva 状态页显示你的产品是否正常运行。它位于你的支�
 msgid "Accepted answer"
 msgstr "已采纳的回答"
 
+#: src/copy/landing.ts
+msgid "Access token"
+msgstr "访问令牌"
+
+#: src/copy/landing-more.ts
+msgid "Account and sign-in"
+msgstr "账号与登录"
+
 #: src/copy/shadcn.ts
 msgid "Add every origin that will show the components as an allowed origin: your site and your development server."
 msgstr "把每个会显示这些组件的来源（你的网站和开发服务器）添加为允许的来源。"
+
+#: src/copy/landing.ts
+msgid "Add headers for an API key."
+msgstr "API 密钥要加 headers。"
 
 #: src/copy/status.ts
 msgid "Add it for a second row with each component's state."
@@ -137,37 +337,44 @@ msgid "Add shadows or outlines"
 msgstr "添加阴影或描边"
 
 #: src/copy/ai.ts
-msgid "Add this to .cursor/mcp.json in your project:"
-msgstr "将以下内容添加到项目中的 .cursor/mcp.json："
-
-#: src/copy/ai.ts
-msgid "Add this to .vscode/mcp.json in your project:"
-msgstr "将以下内容添加到项目中的 .vscode/mcp.json："
+msgid "Add the server to your assistant"
+msgstr "把服务器添加到你的助手"
 
 #: src/copy/shadcn.ts
 msgid "Add your first item"
 msgstr "添加你的第一项"
 
-#: src/copy/ai.ts
-msgid "Add Yuva in your terminal:"
-msgstr "在终端中添加 Yuva："
-
-#: src/copy/ai.ts
-msgid "Add Yuva live chat to this site."
-msgstr "将 Yuva 在线聊天添加到这个网站。"
-
 #: src/copy/pages.ts
 msgid "Added"
 msgstr "新增"
 
-#: src/shell/Footer.tsx
+#: src/copy/ai.ts
+msgid "Adds the site or app and puts the code in the project."
+msgstr "添加网站或应用，并把代码放进项目。"
+
+#: src/copy/landing.ts
+msgid "After sending · newsletter of {n}"
+msgstr "发送后 · 发给 {n} 人的邮件通讯"
+
+#: src/copy/site.ts
 msgid "AI assistants"
 msgstr "AI 助手"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "AI assistants · MCP"
+msgstr "AI 助手 · MCP"
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "AI assistants and MCP"
 msgstr "AI 助手与 MCP"
+
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/pricing.ts
+msgid "All"
+msgstr "全部"
 
 #: src/copy/pages.ts
 msgid "All posts"
@@ -177,6 +384,10 @@ msgstr "所有文章"
 msgid "All releases on GitHub"
 msgstr "GitHub 上的所有版本"
 
+#: src/copy/landing-more.ts
+msgid "All systems operational"
+msgstr "所有系统运行正常"
+
 #: src/copy/templates.ts
 msgid "All templates"
 msgstr "所有模板"
@@ -185,9 +396,25 @@ msgstr "所有模板"
 msgid "Already have an account?"
 msgstr "已有账号？"
 
+#: src/copy/pricing.ts
+msgid "Always the SMTP account of your e-mail channel, or a separate account for newsletters if you like. On a server someone else runs, a new workspace may need approval before it sends newsletters."
+msgstr "始终使用你邮件渠道的 SMTP 账号，也可以为邮件通讯单独设一个账号。在别人运营的服务器上，新工作区发送邮件通讯前可能需要审批。"
+
+#: src/copy/ai.ts
+msgid "An access token lives one hour and renews for up to {n} days. Revoke it in Settings → Connected apps."
+msgstr "访问令牌有效期一小时，最长续期 {n} 天。可在设置 → 已连接应用中撤销。"
+
+#: src/copy/landing.ts
+msgid "An admin's access token and the account number"
+msgstr "管理员的访问令牌和账号编号"
+
 #: src/copy/status.ts
 msgid "An Atom feed that needs no subscription, a badge for your README, and the same page as JSON for your own site or app."
 msgstr "无需订阅的 Atom 订阅源、用于 README 的徽章，以及供你自己的网站或应用使用的同一页面 JSON。"
+
+#: src/copy/pricing.ts
+msgid "an issue from feedback"
+msgstr "由反馈生成的 issue"
 
 #: src/copy/status.ts
 msgid "An outage brings the same question by e-mail, chat and in the apps. Link those conversations to the incident, write one answer, and send it to all of them."
@@ -196,8 +423,23 @@ msgstr "一次故障会让同样的问题通过电子邮件、聊天和应用涌
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Analytics"
 msgstr "分析"
+
+#: src/copy/pricing.ts
+msgid "Analytics events"
+msgstr "分析事件"
+
+#: src/copy/landing.ts
+msgid "Analytics guide"
+msgstr "分析指南"
+
+#: src/copy/pricing.ts
+msgid "Analytics sites"
+msgstr "分析网站"
 
 #: src/copy/home.ts
 msgid "and funnels"
@@ -211,17 +453,30 @@ msgstr "和计划维护"
 msgid "and Postgres"
 msgstr "和 Postgres"
 
+#: src/copy/landing.ts
+msgid "and the {init} prompt"
+msgstr "以及 {init} 提示词"
+
 #: src/copy/home.ts
 msgid "and the inboxes they can see"
 msgstr "以及他们能看到的收件箱"
+
+#: src/copy/landing.ts
+msgid "Android: the Jetpack Compose screens."
+msgstr "Android：Jetpack Compose 界面。"
 
 #: src/copy/status.ts
 msgid "Announce planned work with a window. Yuva starts and completes it on time."
 msgstr "用时间窗口公布计划中的工作。Yuva 会准时开始并完成。"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Announcement"
 msgstr "公告"
+
+#: src/copy/site.ts
+msgid "ANSWERED"
+msgstr "已回复"
 
 #: src/copy/cloudflare-email.ts
 msgid "Any domain you manage in Cloudflare and whose mail no other server handles, because Email Routing becomes its MX. Each e-mail channel has an address, or the catch-all *@example.com for every address of the domain that no channel has exactly. A subaddress such as support+billing@example.com reaches the channel of support@example.com."
@@ -231,12 +486,32 @@ msgstr "任何你在 Cloudflare 中管理、且没有其他服务器处理其邮
 msgid "API"
 msgstr "API"
 
-#: src/shell/Footer.tsx
-msgid "API contract"
-msgstr "API 契约"
+#: src/copy/site.ts
+msgid "API and OpenAPI"
+msgstr "API 与 OpenAPI"
+
+#: src/copy/landing-more.ts
+msgid "API and OpenAPI 3.1"
+msgstr "API 与 OpenAPI 3.1"
+
+#: src/copy/landing.ts
+msgid "API incident resolved"
+msgstr "API 故障已解决"
 
 #: src/copy/docs.ts
 msgid "API key"
+msgstr "API 密钥"
+
+#: src/copy/landing.ts
+msgid "API key and your subdomain"
+msgstr "API 密钥和你的子域名"
+
+#: src/copy/ai.ts
+msgid "API key:"
+msgstr "API 密钥："
+
+#: src/copy/landing-more.ts
+msgid "API keys"
 msgstr "API 密钥"
 
 #: src/copy/docs.ts
@@ -244,17 +519,87 @@ msgstr "API 密钥"
 msgid "API reference"
 msgstr "API 参考"
 
+#: src/copy/landing.ts
+msgid "API token"
+msgstr "API 令牌"
+
+#: src/copy/landing.ts
+msgid "api-2 ran out of memory. I moved it to 8 GB, no errors since 13:30. @Elif can you write to him?"
+msgstr "api-2 内存用完了。我调到了 8 GB，13:30 以后没有错误。@Elif，你来回复他？"
+
+#: src/copy/pricing.ts
+msgid "API, webhooks, identity token"
+msgstr "API、Webhook、身份令牌"
+
+#: src/copy/pricing.ts
+msgid "APNs and FCM"
+msgstr "APNs 和 FCM"
+
 #: src/copy/brand.ts
 msgid "App icon"
 msgstr "应用图标"
+
+#: src/copy/landing.ts
+msgid "App password, over IMAP"
+msgstr "应用密码，通过 IMAP"
+
+#: src/copy/landing.ts
+msgid "App-specific password, over IMAP"
+msgstr "应用专用密码，通过 IMAP"
+
+#: src/copy/landing.ts
+msgid "Approve the trial scan"
+msgstr "批准试扫描"
 
 #: src/copy/contact.ts
 msgid "Apps"
 msgstr "应用"
 
+#: src/copy/ai.ts
+msgid "Ask"
+msgstr "提问"
+
+#: src/copy/ai.ts
+msgid "Ask your assistant."
+msgstr "问问你的助手。"
+
+#: src/copy/landing-more.ts
+msgid "Asked before installing."
+msgstr "安装前的问题。"
+
+#: src/copy/pricing.ts
+msgid "Asked before paying."
+msgstr "付款前的问题。"
+
 #: src/copy/home.ts
 msgid "Assign"
 msgstr "分配"
+
+#: src/copy/pricing.ts
+msgid "Assignment, automation, SLA"
+msgstr "分配、自动化、SLA"
+
+#: src/copy/landing.ts
+msgid "Assignment, SLA, Slack"
+msgstr "分配、SLA、Slack"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Assistant"
+msgstr "助手"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Assistants"
+msgstr "助手"
+
+#: src/copy/landing.ts
+msgid "Assistants · MCP"
+msgstr "助手 · MCP"
+
+#: src/copy/landing.ts
+msgid "Assistants page"
+msgstr "助手页面"
 
 #: src/copy/home.ts
 msgid "at a glance"
@@ -264,6 +609,18 @@ msgstr "一览"
 msgid "At a glance"
 msgstr "一览"
 
+#: src/copy/landing.ts
+msgid "AT THE SOURCE"
+msgstr "在来源处"
+
+#: src/copy/landing-more.ts
+msgid "Atom feed"
+msgstr "Atom 订阅源"
+
+#: src/copy/pricing.ts
+msgid "Atom feed, votes"
+msgstr "Atom 订阅源、投票"
+
 #: src/copy/home.ts
 msgid "Attributes"
 msgstr "属性"
@@ -272,9 +629,13 @@ msgstr "属性"
 msgid "Authentication"
 msgstr "身份验证"
 
-#: src/copy/ai.ts
-msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
-msgstr "回到助手后，Yuva 已连接。设置 → 已连接的应用会显示它，并可在那里撤销。"
+#: src/copy/landing-more.ts
+msgid "Automatic assignment"
+msgstr "自动分配"
+
+#: src/copy/landing-more.ts
+msgid "Automation rule"
+msgstr "自动化规则"
 
 #: src/pages/_not-found.tsx
 msgid "Back to the home page"
@@ -293,24 +654,28 @@ msgstr "在任何内容发出之前"
 msgid "Beta"
 msgstr "公测"
 
+#: src/copy/landing-more.ts
+msgid "Beta: the API may change before 1.0. Read the release notes and take a backup before you update."
+msgstr "Beta：1.0 之前 API 可能变化。更新前请阅读版本说明并做好备份。"
+
 #: src/copy/shadcn.ts
 msgid "Blocks"
 msgstr "区块"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Blog"
 msgstr "博客"
 
 #: src/copy/brand.ts
+#: src/copy/site.ts
 msgid "Brand"
 msgstr "品牌"
 
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "品牌资源"
 
@@ -349,13 +714,49 @@ msgstr "商业"
 msgid "By"
 msgstr "作者"
 
+#: src/copy/landing-more.ts
+msgid "By default a reader's first post goes live once approved"
+msgstr "默认情况下，读者的第一篇帖子在批准后显示"
+
+#: src/copy/landing.ts
+msgid "BY E-MAIL"
+msgstr "通过邮件"
+
 #: src/copy/home.ts
 msgid "by e-mail, with double opt-in"
 msgstr "通过电子邮件，双重确认订阅"
 
+#: src/copy/landing-more.ts
+msgid "By inbox or team; round robin or to whoever has the fewest open conversations, with a cap per person."
+msgstr "按收件箱或团队；轮流分配，或分给未结会话最少的人，并设每人上限。"
+
+#: src/copy/landing.ts
+msgid "BY PUSH"
+msgstr "通过推送"
+
+#: src/copy/ai.ts
+msgid "Called by name in your assistant; each works only with the scopes you allow."
+msgstr "在助手中按名称调用；每个都只在你授予的权限内工作。"
+
+#: src/copy/ai.ts
+msgid "Can be turned off."
+msgstr "可以关闭。"
+
+#: src/copy/landing-more.ts
+msgid "Can I tie a key to a single project?"
+msgstr "能把一个密钥绑定到单个项目吗？"
+
+#: src/copy/pricing.ts
+msgid "Can I use the SDKs in my closed-source app?"
+msgstr "可以在闭源应用里使用这些 SDK 吗？"
+
 #: src/copy/cloudflare-email.ts
 msgid "Can someone forge mail to my Yuva server?"
 msgstr "有人能伪造发往我的 Yuva 服务器的邮件吗？"
+
+#: src/copy/landing-more.ts
+msgid "Can the assistant write to my customer on its own?"
+msgstr "助手会主动给我的客户写信吗？"
 
 #: src/copy/status.ts
 msgid "Certificates"
@@ -364,6 +765,10 @@ msgstr "证书"
 #: src/copy/brand.ts
 msgid "Change its colours"
 msgstr "更改它的颜色"
+
+#: src/copy/landing-more.ts
+msgid "Change or delete a saved card"
+msgstr "更改或删除保存的卡"
 
 #: src/copy/pages.ts
 msgid "Changed"
@@ -377,10 +782,19 @@ msgstr "更新日志"
 msgid "CHANGELOG.md"
 msgstr "CHANGELOG.md"
 
+#: src/copy/landing.ts
+msgid "CHANGES"
+msgstr "变更"
+
+#: src/copy/landing-more.ts
+msgid "channel: e-mail · destek@kuzeyyazilim.com"
+msgstr "渠道：邮件 · destek@kuzeyyazilim.com"
+
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Channels"
 msgstr "渠道"
 
@@ -392,6 +806,10 @@ msgstr "聊天和电子邮件运行正常。"
 msgid "Chat messages arrive late"
 msgstr "聊天消息延迟到达"
 
+#: src/copy/landing.ts
+msgid "Chat window guide"
+msgstr "聊天窗口指南"
+
 #: src/copy/home.ts
 msgid "checks before you send"
 msgstr "发送前的检查"
@@ -401,19 +819,38 @@ msgid "Checks keep it current"
 msgstr "检查让它保持最新"
 
 #: src/copy/ai.ts
-msgid "Choose the workspace and what the assistant may do, then approve."
-msgstr "选择工作区以及助手可以做什么，然后批准。"
+msgid "Choose how it signs in"
+msgstr "选择登录方式"
+
+#: src/copy/ai.ts
+msgid "Claude · connected to Yuva"
+msgstr "Claude · 已连接 Yuva"
 
 #: src/copy/header.ts
 msgid "Claude drafts, you send."
 msgstr "Claude 起草，你来发送。"
 
+#: src/copy/landing.ts
+msgid "Claude writes drafts"
+msgstr "Claude 写草稿"
+
+#: src/copy/ai.ts
+msgid "Claude, ChatGPT, Cursor, VS Code or Gemini CLI connect to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "Claude、ChatGPT、Cursor、VS Code 或 Gemini CLI 连接到 Yuva 中的 MCP 服务器。助手用你给的权限阅读和写草稿；发送的仍是你的团队。"
+
 #: src/copy/brand.ts
 msgid "Click a colour to copy its hex code."
 msgstr "点击一种颜色即可复制其十六进制代码。"
 
+#: src/copy/landing.ts
+msgid "clicked"
+msgstr "点击"
+
+#: src/copy/landing-more.ts
+msgid "Closed"
+msgstr "已关闭"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "通过 Cloudflare 收邮件"
 
@@ -437,17 +874,46 @@ msgstr "Cloudflare® Email Routing 接收你支持地址的邮件，开源的 Yu
 msgid "Code"
 msgstr "代码"
 
+#: src/copy/landing-more.ts
+msgid "Collections and articles in several languages. Searched from the page, from the chat window's home screen and from the team's reply box."
+msgstr "多语言的合集与文章。可在页面、聊天窗口主屏和团队回复框中搜索。"
+
+#: src/copy/pricing.ts
+msgid "collections, several languages"
+msgstr "合集、多语言"
+
 #: src/copy/brand.ts
 msgid "Colours"
 msgstr "颜色"
 
 #: src/copy/contact.ts
+#: src/copy/landing-more.ts
 msgid "Commercial license"
 msgstr "商业许可"
+
+#: src/copy/pricing.ts
+msgid "Commercial license; SDKs MIT"
+msgstr "商业许可；SDK 为 MIT"
+
+#: src/copy/landing-more.ts
+msgid "Company name on invoices"
+msgstr "发票上的公司名称"
 
 #: src/copy/pages.ts
 msgid "Compare changes"
 msgstr "比较更改"
+
+#: src/copy/landing-more.ts
+msgid "Compare every part by plan"
+msgstr "按方案比较每个部分"
+
+#: src/copy/ai.ts
+msgid "Compares a site's period with the one before."
+msgstr "把网站某个时段与上一时段对比。"
+
+#: src/copy/pricing.ts
+msgid "Comparison of the plans"
+msgstr "方案对比"
 
 #: src/copy/home.ts
 #: src/copy/shadcn.ts
@@ -459,6 +925,26 @@ msgstr "组件"
 msgid "Components from shadcn/ui"
 msgstr "来自 shadcn/ui 的组件"
 
+#: src/copy/pricing.ts
+msgid "components, incidents, maintenance"
+msgstr "组件、故障、维护"
+
+#: src/copy/landing-more.ts
+msgid "Components, incidents, planned maintenance and history. While an incident is open, the chat window and the apps show it before the customer writes."
+msgstr "组件、故障、计划维护和历史记录。故障未结束时，聊天窗口和应用会在客户写信之前显示它。"
+
+#: src/copy/landing.ts
+msgid "Connect"
+msgstr "连接"
+
+#: src/copy/landing-more.ts
+msgid "Connect a product; when the first message arrives, your team answers and your assistant writes the draft."
+msgstr "连接一个产品；第一条消息到来时，团队回复，助手写草稿。"
+
+#: src/copy/pages.ts
+msgid "Connect a product; when the first message arrives, your team answers."
+msgstr "连接一个产品；第一条消息到来时，团队就会回复。"
+
 #: src/copy/home.ts
 msgid "Connect a support address, a chat widget for your website or the SDKs for your apps."
 msgstr "连接支持地址、网站的聊天小组件，或应用的 SDK。"
@@ -468,16 +954,23 @@ msgid "Connect Claude, ChatGPT or Cursor. A teammate reviews and sends what they
 msgstr "连接 Claude、ChatGPT 或 Cursor。它们起草的内容由团队成员审阅后发送。"
 
 #: src/copy/ai.ts
-msgid "Connect Yuva"
-msgstr "连接 Yuva"
+msgid "Connect Claude, ChatGPT, Cursor, VS Code or Gemini CLI to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "把 Claude、ChatGPT、Cursor、VS Code 或 Gemini CLI 连接到 Yuva 中的 MCP 服务器。助手用你给的权限阅读和写草稿；发送的仍是你的团队。"
 
 #: src/copy/ai.ts
-msgid "Connect Yuva to Claude, ChatGPT, Cursor, VS Code or Gemini CLI, then let the assistant look at your project and set Yuva up with you."
-msgstr "将 Yuva 连接到 Claude、ChatGPT、Cursor、VS Code 或 Gemini CLI，然后让助手查看你的项目，并与你一起设置 Yuva。"
+msgid "Connect in three steps."
+msgstr "三步完成连接。"
+
+#: src/copy/ai.ts
+msgid "Connect your assistant today."
+msgstr "今天就连接你的助手。"
+
+#: src/copy/pricing.ts
+msgid "Connect your first product today."
+msgstr "今天就连接你的第一个产品。"
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "联系我们"
 
@@ -493,23 +986,35 @@ msgstr "联系 Yuva"
 msgid "Contacts"
 msgstr "联系人"
 
-#: src/shell/Footer.tsx
-msgid "Contributing"
-msgstr "参与贡献"
+#: src/copy/landing.ts
+msgid "Conversation list"
+msgstr "会话列表"
 
-#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Conversation with attachments"
+msgstr "带附件的会话"
+
+#: src/copy/landing.ts
+msgid "conversations"
+msgstr "会话"
+
+#: src/copy/landing.ts
+msgid "Conversations"
+msgstr "会话"
+
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Copied"
 msgstr "已复制"
 
-#: src/copy/ai.ts
 #: src/copy/docs.ts
 #: src/copy/home.ts
+#: src/copy/site.ts
 msgid "Copy"
 msgstr "复制"
 
@@ -537,8 +1042,33 @@ msgstr "复制 SVG"
 msgid "Copy the channel's public key. It is not a secret."
 msgstr "复制渠道的公钥。它不是机密。"
 
+#: src/copy/landing.ts
+msgid "Copy the history of the inbox you answer today into Yuva, then forward its mail. Yuva only reads the old one; your team keeps working meanwhile. Pick your source."
+msgstr "把你今天用来回复的收件箱的历史复制到 Yuva，然后转发它的邮件。Yuva 只读取旧收件箱；在此期间团队照常工作。选择你的来源。"
+
+#: src/copy/landing.ts
+msgid "Copying starts; the team keeps working"
+msgstr "复制开始；团队照常工作"
+
+#: src/copy/landing.ts
+msgid "Counts a visitor once a day"
+msgstr "每位访客每天只计一次"
+
+#: src/copy/landing.ts
+msgid "Counts page views, sources, devices, goals and funnels"
+msgstr "统计页面浏览、来源、设备、目标和漏斗"
+
+#: src/copy/landing.ts
+msgid "Counts screens, events and revenue on iOS and Android"
+msgstr "统计 iOS 和 Android 上的界面、事件和收入"
+
+#: src/copy/site.ts
+msgid "Create a free account"
+msgstr "免费创建账号"
+
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Create an account"
 msgstr "创建账号"
@@ -551,13 +1081,53 @@ msgstr "在我们的服务上创建账号，无需运行服务器即可开始。
 msgid "Create an account on our service, or run it on your own server."
 msgstr "在我们的服务上创建账号，或在你自己的服务器上运行。"
 
+#: src/copy/pricing.ts
+msgid "Create an account or install on your own server; the code is the same."
+msgstr "创建账号，或安装到你自己的服务器；代码相同。"
+
+#: src/copy/ai.ts
+msgid "Create an account, add the /mcp address to your assistant, read the first draft."
+msgstr "创建账号，把 /mcp 地址加到助手里，读读第一份草稿。"
+
+#: src/copy/landing-more.ts
+msgid "Custom field “Product area: API” filled in"
+msgstr "已填写自定义字段“产品领域：API”"
+
+#: src/copy/landing-more.ts
+msgid "Custom fields"
+msgstr "自定义字段"
+
+#: src/copy/pricing.ts
+msgid "custom fields, saved replies"
+msgstr "自定义字段、保存的回复"
+
+#: src/copy/ai.ts
+msgid "Customer text arrives as data."
+msgstr "客户的文字作为数据传来。"
+
+#: src/copy/landing.ts
+msgid "Daily visitors and conversations, {range}"
+msgstr "每日访客与会话，{range}"
+
 #: src/copy/templates.ts
 msgid "Dark"
 msgstr "深色"
 
+#: src/copy/landing.ts
+msgid "Dark mode and fast search are here"
+msgstr "深色模式和快速搜索上线了"
+
+#: src/copy/landing-more.ts
+msgid "Dark mode on every screen of the panel."
+msgstr "面板每个界面都有深色模式。"
+
 #: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "深色主题"
+
+#: src/copy/landing.ts
+msgid "December from Kuzey"
+msgstr "Kuzey 的十二月"
 
 #: src/copy/shadcn.ts
 msgid "Default"
@@ -571,9 +1141,29 @@ msgstr "性能下降"
 msgid "Delete"
 msgstr "删除"
 
+#: src/copy/landing-more.ts
+msgid "delete card"
+msgstr "删除卡"
+
 #: src/copy/home.ts
 msgid "Deliverability"
 msgstr "送达率"
+
+#: src/copy/landing.ts
+msgid "Delivery check."
+msgstr "投递检查。"
+
+#: src/copy/landing-more.ts
+msgid "Deniz Aksoy · Kuzey Yazılım · accepted answer"
+msgstr "Deniz Aksoy · Kuzey Yazılım · 采纳的回答"
+
+#: src/copy/landing.ts
+msgid "Deniz Aksoy · to Claude"
+msgstr "Deniz Aksoy · 给 Claude"
+
+#: src/copy/landing-more.ts
+msgid "Deniz: “@Elif can you write to him?”"
+msgstr "Deniz：“@Elif，你来回复他？”"
 
 #: src/copy/shadcn.ts
 msgid "Dependencies"
@@ -603,6 +1193,10 @@ msgstr "设计和群发草稿"
 msgid "Desktop"
 msgstr "桌面端"
 
+#: src/copy/landing-more.ts
+msgid "destek@kuzeyyazilim.com → Kuzey Bulut inbox"
+msgstr "destek@kuzeyyazilim.com → Kuzey Bulut 收件箱"
+
 #: src/copy/status.ts
 msgid "Details"
 msgstr "详情"
@@ -610,13 +1204,18 @@ msgstr "详情"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Developers"
 msgstr "开发者"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Digest"
 msgstr "摘要"
+
+#: src/copy/pricing.ts
+msgid "directly instead of a draft"
+msgstr "直接发送而不是草稿"
 
 #: src/copy/home.ts
 msgid "Discussions"
@@ -630,6 +1229,10 @@ msgstr "关闭"
 msgid "Dismissable"
 msgstr "可关闭"
 
+#: src/copy/landing.ts
+msgid "DKIM signature with your sending domain"
+msgstr "使用你的发信域名进行 DKIM 签名"
+
 #: src/copy/brand.ts
 msgid "Do"
 msgstr "建议"
@@ -638,16 +1241,67 @@ msgstr "建议"
 msgid "Do I need to run a mail server?"
 msgstr "我需要运行邮件服务器吗？"
 
+#: src/copy/landing-more.ts
+msgid "Do my customers have to install anything?"
+msgstr "我的客户需要安装什么吗？"
+
+#: src/copy/landing.ts
+msgid "Docker or Helm"
+msgstr "Docker 或 Helm"
+
 #: src/copy/docs.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Docs"
 msgstr "文档"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Docs pages"
+msgstr "文档页面"
+
+#: src/copy/landing-more.ts
+msgid "Docs pages guide"
+msgstr "文档页面指南"
+
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "文档"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does"
+msgstr "会做"
+
+#: src/copy/landing-more.ts
+msgid "Does it run on my own server?"
+msgstr "能在我自己的服务器上运行吗？"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does not"
+msgstr "不会做"
+
+#: src/copy/ai.ts
+msgid "Does not change workspace settings or delete the workspace."
+msgstr "不更改工作区设置，也不删除工作区。"
+
+#: src/copy/ai.ts
+msgid "Does not publish help articles, what's-new entries or incidents."
+msgstr "不发布帮助文章、新动态或故障。"
+
+#: src/copy/ai.ts
+msgid "Does not read raw messages or attachments; does not export consent records or analytics."
+msgstr "不读取原始邮件或附件；不导出同意记录或分析数据。"
+
+#: src/copy/ai.ts
+msgid "Does not send to a customer without your permission; does not schedule a newsletter before you confirm the number of people you see."
+msgstr "未经你允许不给客户发送任何内容；在你确认看到的收件人数之前不安排邮件通讯。"
+
+#: src/copy/ai.ts
+msgid "Does not touch API keys, roles, invitations or webhooks."
+msgstr "不碰 API 密钥、角色、邀请或 Webhook。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Does Yuva use the DMARC result from Cloudflare?"
@@ -660,6 +1314,14 @@ msgstr "避免"
 #: src/copy/status.ts
 msgid "Double opt-in"
 msgstr "双重确认"
+
+#: src/copy/landing.ts
+msgid "Double opt-in is the default; every consent record can be exported."
+msgstr "默认双重确认；每条同意记录都可以导出。"
+
+#: src/copy/pricing.ts
+msgid "double opt-in, consent records, triggered e-mails"
+msgstr "双重确认、同意记录、触发式邮件"
 
 #: src/copy/header.ts
 msgid "Download logo"
@@ -681,12 +1343,42 @@ msgstr "下载图标"
 msgid "Download the Yuva logo as SVG or PNG, copy the brand colours, and read how the name and logo may be used."
 msgstr "下载 SVG 或 PNG 格式的 Yuva 徽标，复制品牌颜色，并了解名称和徽标的使用方式。"
 
+#: src/copy/landing.ts
+msgid "Draft · Deniz, with Claude"
+msgstr "草稿 · Deniz，与 Claude"
+
+#: src/copy/ai.ts
+msgid "Draft a reply to an open conversation"
+msgstr "为未结会话写回复草稿"
+
+#: src/copy/landing.ts
+msgid "Draft in Yuva · Deniz, with Claude"
+msgstr "Yuva 中的草稿 · Deniz，与 Claude"
+
 #: src/copy/home.ts
 msgid "Draft replies"
 msgstr "回复草稿"
 
+#: src/copy/ai.ts
+msgid "Draft the missing help articles"
+msgstr "为缺失的帮助文章写草稿"
+
+#: src/copy/ai.ts
+msgid "Drafts replies; adds up to {n} help article cards under a reply."
+msgstr "撰写回复草稿；在回复下方最多附上 {n} 张帮助文章卡片。"
+
+#: src/copy/ai.ts
+msgid "Drafts status incidents, help articles and what's-new entries."
+msgstr "撰写状态故障、帮助文章和新动态的草稿。"
+
+#: src/copy/landing.ts
+msgid "e-mail"
+msgstr "邮件"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "E-mail"
 msgstr "邮件"
@@ -695,13 +1387,25 @@ msgstr "邮件"
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "邮件 · 在线聊天 · 应用内 · 自托管"
 
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "E-mail and team mail"
+msgstr "邮件与团队收件箱"
+
+#: src/copy/landing-more.ts
+msgid "E-mail arrived"
+msgstr "收到邮件"
+
+#: src/copy/pricing.ts
+msgid "E-mail designer"
+msgstr "邮件设计器"
+
 #: src/copy/status.ts
 msgid "E-mail subscribers"
 msgstr "电子邮件订阅者"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "邮件模板"
 
@@ -709,13 +1413,25 @@ msgstr "邮件模板"
 msgid "E-mail templates and designer"
 msgstr "邮件模板和设计器"
 
+#: src/copy/site.ts
+msgid "E-mail, live chat and in-app support; newsletters, analytics, status pages and MCP. Open source, on one server."
+msgstr "邮件、在线聊天和应用内支持；还有邮件通讯、分析、状态页和 MCP。开源，一台服务器即可。"
+
 #: src/copy/header.ts
 msgid "E-mail, live chat and in-app."
 msgstr "邮件、在线聊天和应用内消息。"
 
+#: src/copy/landing.ts
+msgid "Each one opens when the inbox has what it needs."
+msgstr "收件箱准备好所需内容后，每一项就会开启。"
+
 #: src/copy/contact.ts
 msgid "Early and built in the open"
 msgstr "处于早期，公开构建"
+
+#: src/copy/landing.ts
+msgid "Edit"
+msgstr "编辑"
 
 #: src/copy/docs.ts
 msgid "Edit this page on GitHub"
@@ -724,6 +1440,14 @@ msgstr "在 GitHub 上编辑此页面"
 #: src/copy/status.ts
 msgid "Elevated API response times"
 msgstr "API 响应时间变长"
+
+#: src/copy/landing.ts
+msgid "Elif is reviewing"
+msgstr "Elif 审阅"
+
+#: src/copy/landing.ts
+msgid "Elif sends"
+msgstr "Elif 发送"
 
 #: src/copy/cloudflare-email.ts
 msgid "Email Routing becomes the MX of the domain, so use a domain or subdomain that no other mail server handles."
@@ -745,10 +1469,11 @@ msgstr "输入以 http:// 或 https:// 开头的完整地址。"
 msgid "Enter the address of your Yuva server to open the template there. It is kept in this browser only."
 msgstr "输入你的 Yuva 服务器地址，以便在那里打开模板。它只保存在这个浏览器中。"
 
-#: src/copy/ai.ts
-msgid "Enter this address and sign in:"
-msgstr "输入此地址并登录："
+#: src/copy/landing-more.ts
+msgid "Error messages in Turkish"
+msgstr "土耳其语错误信息"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Event"
 msgstr "事件"
@@ -776,6 +1501,14 @@ msgstr "每个标签都有英文默认值。传入部分 labels 对象即可修�
 #: src/copy/home.ts
 msgid "Every part of Yuva has a typed contract and a small, documented integration."
 msgstr "Yuva 的每个部分都有类型化的契约和一个小而有文档的集成。"
+
+#: src/copy/pricing.ts
+msgid "Every part, three ways."
+msgstr "每个部分，三种方式。"
+
+#: src/copy/landing.ts
+msgid "Every road to your customer."
+msgstr "通往客户的每一条路。"
 
 #: src/copy/home.ts
 msgid "Every support channel, answered as one chat."
@@ -809,13 +1542,50 @@ msgstr "一切都在 API 中，权限为 status:read 和 status:manage。Webhook
 msgid "Everything moves"
 msgstr "一切随之迁移"
 
+#: src/copy/landing-more.ts
+msgid "Everything the panel does is in /v1; useyuva/api and the Go client are generated from the contract."
+msgstr "面板能做的一切都在 /v1 中；useyuva/api 和 Go 客户端由契约生成。"
+
+#: src/copy/ai.ts
+msgid "Everything you see is a draft or a read. You send, publish and schedule."
+msgstr "你看到的一切都是草稿或读取。发送、发布和安排都由你来做。"
+
+#: src/copy/landing.ts
+msgid "Export files · {n}"
+msgstr "导出文件 · {n}"
+
+#: src/copy/site.ts
+msgid "Features"
+msgstr "功能"
+
 #: src/copy/status.ts
 msgid "Feed, badge and JSON"
 msgstr "订阅源、徽章和 JSON"
 
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "Feedback"
 msgstr "反馈"
+
+#: src/copy/landing.ts
+msgid "Feedback form"
+msgstr "反馈表单"
+
+#: src/copy/landing-more.ts
+msgid "Feedback from {n} customers linked"
+msgstr "已关联 {n} 位客户的反馈"
+
+#: src/copy/landing-more.ts
+msgid "Fewest open conversations: Deniz Aksoy"
+msgstr "未结会话最少：Deniz Aksoy"
+
+#: src/copy/landing.ts
+msgid "File upload in a zip; no access to any account"
+msgstr "上传 zip 文件；不访问任何账号"
+
+#: src/copy/landing.ts
+msgid "File upload; no access to any account"
+msgstr "上传文件；不访问任何账号"
 
 #: src/copy/home.ts
 msgid "Files"
@@ -825,9 +1595,30 @@ msgstr "文件"
 msgid "Film: support e-mail from Cloudflare to the Yuva inbox"
 msgstr "视频：支持邮件从 Cloudflare 到 Yuva 收件箱"
 
+#: src/copy/landing.ts
+msgid "Finish the migration"
+msgstr "完成迁移"
+
+#: src/copy/landing-more.ts
+msgid "First reply in 4 hours: by 13:52"
+msgstr "4 小时内首次回复：13:52 前"
+
+#: src/copy/landing.ts
+msgid "First steps"
+msgstr "第一步"
+
+#: src/copy/landing-more.ts
 #: src/copy/pages.ts
 msgid "Fixed"
 msgstr "已修复"
+
+#: src/copy/landing-more.ts
+msgid "Fixed the 502 errors the API returned when memory ran out."
+msgstr "修复了内存耗尽时 API 返回的 502 错误。"
+
+#: src/copy/landing.ts
+msgid "Folders open read-only (EXAMINE), messages are fetched without being marked read (BODY.PEEK); any command that writes is stopped before it is sent."
+msgstr "文件夹以只读方式打开（EXAMINE），邮件读取时不标记为已读（BODY.PEEK）；任何写入命令在发出前都会被拦下。"
 
 #: src/copy/pages.ts
 msgid "Follow the blog"
@@ -837,6 +1628,14 @@ msgstr "关注博客"
 msgid "For app stores and platforms that round the corners themselves."
 msgstr "适用于会自行处理圆角的应用商店和平台。"
 
+#: src/copy/ai.ts
+msgid "for automations without a person; Settings → API keys, the scopes it needs and a bot name such as “Claude”."
+msgstr "用于无人值守的自动化；设置 → API 密钥、所需权限，以及类似“Claude”的机器人名称。"
+
+#: src/copy/landing.ts
+msgid "for Cem Yalçın"
+msgstr "给 Cem Yalçın"
+
 #: src/copy/brand.ts
 msgid "For dark backgrounds."
 msgstr "适用于深色背景。"
@@ -845,13 +1644,25 @@ msgstr "适用于深色背景。"
 msgid "For developers"
 msgstr "面向开发者"
 
+#: src/copy/landing-more.ts
+msgid "For developers and admins"
+msgstr "面向开发者和管理员"
+
 #: src/copy/shadcn.ts
 msgid "For discussions, set the channel's discussions mode to moderated or open. For the subscribe form, add a public mailing list."
 msgstr "若要使用讨论，请把渠道的讨论模式设为 moderated 或 open。若要使用订阅表单，请添加一个公开邮件列表。"
 
+#: src/copy/landing-more.ts
+msgid "For HTML, Nuxt, React and shadcn"
+msgstr "适用于 HTML、Nuxt、React 和 shadcn"
+
 #: src/copy/contact.ts
 msgid "For investors"
 msgstr "致投资者"
+
+#: src/copy/ai.ts
+msgid "For kuzeyyazilim.com yesterday: /docs/api 31 conversations, /checkout 27, /pricing 22. Per thousand views, /checkout raises the most questions: 13.9."
+msgstr "kuzeyyazilim.com 昨天：/docs/api 31 个会话，/checkout 27 个，/pricing 22 个。按每千次浏览计算，/checkout 引发的问题最多：13.9。"
 
 #: src/copy/brand.ts
 msgid "For light backgrounds."
@@ -873,6 +1684,10 @@ msgstr "用于你的新闻邮件"
 msgid "for your own e-mails"
 msgstr "用于你自己的邮件"
 
+#: src/copy/landing.ts
+msgid "Forward the mail to Yuva"
+msgstr "把邮件转发到 Yuva"
+
 #: src/copy/header.ts
 msgid "Free designs to copy."
 msgstr "可复制的免费设计。"
@@ -893,6 +1708,10 @@ msgstr "来自你帮助过的人"
 msgid "From the team"
 msgstr "来自团队"
 
+#: src/copy/landing.ts
+msgid "From your own address."
+msgstr "从你自己的地址发出。"
+
 #: src/copy/brand.ts
 msgid "Full-bleed icon"
 msgstr "满版图标"
@@ -906,9 +1725,17 @@ msgstr "图库"
 msgid "Get started"
 msgstr "开始使用"
 
+#: src/copy/pricing.ts
+msgid "GitHub and Linear"
+msgstr "GitHub 和 Linear"
+
 #: src/copy/shadcn.ts
 msgid "Give the key and the address of your Yuva server to the components, for example in the environment:"
 msgstr "把密钥和你的 Yuva 服务器地址交给组件，例如通过环境变量："
+
+#: src/copy/landing.ts
+msgid "Gives"
+msgstr "提供"
 
 #: src/copy/brand.ts
 msgid "Glow"
@@ -938,13 +1765,60 @@ msgstr "按分组显示，每个组件有自己的状态、最长 90 天的每�
 msgid "Held, then sent"
 msgstr "在聊天小部件和应用中"
 
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then the old card can be deleted. Your subscription continues."
+msgstr "Cem 你好，请先添加新卡并设为默认；之后就可以删除旧卡。你的订阅会继续。"
+
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then you can delete the old card. Your subscription continues without a break."
+msgstr "Cem 你好，请先添加新卡并设为默认；之后你就可以删除旧卡。你的订阅不会中断。"
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the location permission of the three missing vehicles…"
+msgstr "Hüseyin 你好，三辆缺失车辆的定位权限……"
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the phones of the three missing vehicles have location permission set to “while using the app”. Set it to “always” and they come back on the map."
+msgstr "Hüseyin 你好，三辆缺失车辆的手机上，定位权限是“使用应用期间”。改成“始终”，它们就会回到地图上。"
+
+#: src/copy/landing.ts
+msgid "Hello Merve, the payment confirmation came late, so the booking showed as cancelled for a while. It is confirmed now; your December 27 booking is in place."
+msgstr "Merve 你好，付款确认来得晚，所以预订有一段时间显示为已取消。现在已经确认；你 12 月 27 日的预订有效。"
+
+#: src/copy/landing.ts
+msgid "Hello Merve, your booking is confirmed again…"
+msgstr "Merve 你好，你的预订已再次确认……"
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, api-2 had run out of memory; we raised it to 8 GB and there have been no errors since 13:30. Nothing needs to change on your side."
+msgstr "Ozan 你好，api-2 的内存用完了；我们把它增加到了 8 GB，13:30 以后没有再出错。你那边不需要改任何东西。"
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, the api-2 server had run out of memory…"
+msgstr "Ozan 你好，api-2 服务器的内存用完了……"
+
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 msgid "Help center"
 msgstr "帮助中心"
+
+#: src/copy/site.ts
+msgid "Help center and status"
+msgstr "帮助中心与状态"
+
+#: src/copy/landing-more.ts
+msgid "Help center guide"
+msgstr "帮助中心指南"
 
 #: src/copy/home.ts
 msgid "Help desks"
 msgstr "帮助台"
+
+#: src/copy/landing.ts
+msgid "Help desks · {n}"
+msgstr "帮助台 · {n}"
 
 #: src/copy/contact.ts
 msgid "Hi! Tell us a little about yourself and what you have in mind."
@@ -964,6 +1838,7 @@ msgid "Hooks"
 msgstr "Hooks"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Hosted"
 msgstr "托管"
 
@@ -983,6 +1858,10 @@ msgstr "一封邮件如何从客户送达你的团队"
 msgid "How big can a message be?"
 msgstr "邮件最大可以多大？"
 
+#: src/copy/landing.ts
+msgid "How it connects"
+msgstr "连接方式"
+
 #: src/copy/contact.ts
 msgid "How the AGPL, the MIT SDKs and the CLA fit together."
 msgstr "AGPL、采用 MIT 许可的 SDK 与 CLA 如何配合。"
@@ -999,6 +1878,18 @@ msgstr "事件"
 msgid "https://yuva.example.com"
 msgstr "https://yuva.example.com"
 
+#: src/copy/landing.ts
+msgid "I can't delete my saved card"
+msgstr "我删不掉保存的卡"
+
+#: src/copy/landing.ts
+msgid "I found a conversation: Cem Yalçın, “I can't delete my saved card”, waiting 4 h 25 min. Reading it."
+msgstr "找到一个会话：Cem Yalçın，“我删不掉保存的卡”，已等待 4 小时 25 分。正在阅读。"
+
+#: src/copy/ai.ts
+msgid "I found Cem Yalçın's conversation and saved the draft. It is not sent: it waits in the conversation in Yuva for someone on the team to read and send it."
+msgstr "我找到了 Cem Yalçın 的会话并保存了草稿。还没有发送：它在 Yuva 的会话里等团队里有人阅读并发送。"
+
 #: src/copy/contact.ts
 msgid "I have a question that doesn't fit anywhere else."
 msgstr "我有个问题，不属于其他任何类别。"
@@ -1006,6 +1897,14 @@ msgstr "我有个问题，不属于其他任何类别。"
 #: src/copy/contact.ts
 msgid "I have an idea for working together."
 msgstr "我有一个合作的想法。"
+
+#: src/copy/ai.ts
+msgid "I made the “Kuzey Bulut 2.1” design and the newsletter draft. It passes review; it goes to 1,248 people. I can send a test to you. Scheduling waits for your approval."
+msgstr "我做好了“Kuzey Bulut 2.1”的设计和邮件通讯草稿。检查已通过；将发给 1,248 人。我可以先给你发一封测试邮件。安排发送等待你的批准。"
+
+#: src/copy/landing.ts
+msgid "I saved the draft in the conversation. It was not sent; someone on the team will read and send it."
+msgstr "我把草稿保存在会话里了。没有发送；团队里会有人阅读并发送。"
 
 #: src/copy/contact.ts
 msgid "I'd like to talk about investing in Yuva."
@@ -1015,9 +1914,25 @@ msgstr "我想聊聊投资 Yuva 的事。"
 msgid "I'm writing about Yuva and have a few questions."
 msgstr "我正在撰写关于 Yuva 的文章，有几个问题。"
 
+#: src/copy/landing-more.ts
+msgid "Ideas · {n}"
+msgstr "想法 · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Ideas in stages, votes and readers' suggestions. Incoming feedback is linked to an idea; when the idea moves, every linked customer sees it."
+msgstr "按阶段排列的想法、投票和读者建议。收到的反馈会关联到某个想法；想法推进时，每位关联的客户都能看到。"
+
+#: src/copy/landing-more.ts
+msgid "Ideas, Planned, In progress, Shipped"
+msgstr "想法、计划中、进行中、已发布"
+
 #: src/copy/status.ts
 msgid "Identified"
 msgstr "事件"
+
+#: src/copy/landing-more.ts
+msgid "Identity token"
+msgstr "身份令牌"
 
 #: src/copy/home.ts
 msgid "Identity tokens"
@@ -1031,21 +1946,29 @@ msgstr "如果 Yuva 返回服务器错误、20 秒内没有响应或无法访问
 msgid "If Yuva is unreachable"
 msgstr "如果无法访问 Yuva"
 
-#: src/copy/ai.ts
-msgid "If Yuva itself misbehaves, the assistant can prepare a GitHub issue with your names, addresses and keys removed. You read it before anything is opened."
-msgstr "如果 Yuva 本身出了问题，助手可以准备一个已移除你的姓名、地址和密钥的 GitHub issue。在任何内容被创建之前，你会先读到它。"
+#: src/copy/landing-more.ts
+msgid "Improved"
+msgstr "改进"
 
 #: src/copy/docs.ts
 msgid "In"
 msgstr "位置"
 
-#: src/copy/ai.ts
-msgid "In claude.ai or Claude Desktop, open Customize → Connectors → Add custom connector."
-msgstr "在 claude.ai 或 Claude Desktop 中，打开 Customize → Connectors → Add custom connector。"
+#: src/copy/landing-more.ts
+msgid "In #support; Deniz wrote in the thread"
+msgstr "在 #support 中；Deniz 在线程里写了"
+
+#: src/copy/landing.ts
+msgid "IN CHAT"
+msgstr "在聊天中"
 
 #: src/copy/status.ts
 msgid "In groups, each with its state, a bar for every day of up to 90 days and, if you like, its uptime."
 msgstr "为你起草的事件"
+
+#: src/copy/landing-more.ts
+msgid "In progress · {n}"
+msgstr "进行中 · {n}"
 
 #: src/copy/status.ts
 msgid "In the chat widget and the apps"
@@ -1059,12 +1982,17 @@ msgstr "在 Cloudflare 控制台中，打开你的域名 → Email → Email Rou
 msgid "In the Yuva panel, open Settings, your inbox, Channels, and add a chat channel."
 msgstr "在 Yuva 面板中依次打开设置、你的收件箱、渠道，然后添加一个聊天渠道。"
 
+#: src/copy/landing-more.ts
+msgid "In which languages?"
+msgstr "支持哪些语言？"
+
 #: src/copy/cloudflare-email.ts
 msgid "In Yuva, open Settings → your inbox → Channels → E-mail and add the support address. Set a secret on the server and restart it:"
 msgstr "在 Yuva 中，打开设置 → 你的收件箱 → 渠道 → 邮件，添加支持地址。在服务器上设置一个密钥并重启："
 
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "In-app"
 msgstr "应用内"
 
@@ -1094,6 +2022,23 @@ msgstr "HTTP"
 msgid "Ink"
 msgstr "墨色"
 
+#: src/copy/landing.ts
+msgid "Inside your app"
+msgstr "在你的应用里"
+
+#: src/copy/landing.ts
+msgid "Install"
+msgstr "安装"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "Install on your own server"
+msgstr "安装到你自己的服务器"
+
+#: src/copy/landing-more.ts
+msgid "Install path"
+msgstr "安装方式"
+
 #: src/copy/shadcn.ts
 msgid "Install the chat block, then render it:"
 msgstr "安装聊天区块，然后渲染它："
@@ -1106,11 +2051,20 @@ msgstr "安装 Yuva"
 msgid "Installation"
 msgstr "安装"
 
+#: src/copy/landing-more.ts
+msgid "Installation guide"
+msgstr "安装指南"
+
 #: src/copy/shadcn.ts
 msgid "Installing this item also adds the following."
 msgstr "安装此项时还会添加以下内容。"
 
+#: src/copy/ai.ts
+msgid "Installs live chat and analytics on your site; adds the code if it can reach your code."
+msgstr "在你的网站上安装在线聊天和分析；如果能访问你的代码，也会把代码加进去。"
+
 #: src/copy/docs.ts
+#: src/copy/pages.ts
 msgid "Introduction"
 msgstr "简介"
 
@@ -1122,17 +2076,66 @@ msgstr "已确认原因"
 msgid "Investment"
 msgstr "投资"
 
+#: src/copy/landing.ts
+msgid "iOS 17 or macOS 14. An app channel (yuva_pk_…)."
+msgstr "iOS 17 或 macOS 14。一个应用渠道（yuva_pk_…）。"
+
+#: src/copy/landing.ts
+msgid "iOS and Android"
+msgstr "iOS 和 Android"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "iOS and Android SDK"
+msgstr "iOS 和 Android SDK"
+
+#: src/copy/landing.ts
+msgid "iOS app"
+msgstr "iOS 应用"
+
+#: src/copy/landing.ts
+msgid "iOS: the SwiftUI conversation screen."
+msgstr "iOS：SwiftUI 会话界面。"
+
+#: src/copy/landing-more.ts
+msgid "Is it still in beta?"
+msgstr "还是 Beta 吗？"
+
+#: src/copy/pricing.ts
+msgid "Is there a limit on my own server?"
+msgstr "我自己的服务器有限额吗？"
+
 #: src/copy/status.ts
 msgid "Issued and renewed automatically, by an on-demand proxy such as Caddy or by Cloudflare custom hostnames."
 msgstr "证书会自动签发和续期，由 Caddy 之类的按需代理或 Cloudflare 自定义主机名完成。"
 
-#: src/copy/ai.ts
-msgid "It does the rest with you."
-msgstr "剩下的它与你一起完成。"
+#: src/copy/landing.ts
+msgid "It cannot touch API keys, roles, webhooks or passwords, and cannot change workspace settings. {n} requests a minute."
+msgstr "它不能动 API 密钥、角色、Webhook 或密码，也不能更改工作区设置。每分钟 {n} 次请求。"
+
+#: src/copy/landing.ts
+msgid "It counts your site and apps without cookies; connect a site to an inbox and it puts the conversations opened from each page next to that page."
+msgstr "不用 Cookie 统计你的网站和应用；把网站关联到收件箱后，它会在每个页面旁边列出从该页面发起的会话。"
+
+#: src/copy/landing.ts
+msgid "It needs a public https address. On a private server, open the yuva.mcpb bundle that comes with each release in Claude Desktop."
+msgstr "需要公开的 https 地址。在私有服务器上，用 Claude Desktop 打开每个版本附带的 yuva.mcpb 包。"
 
 #: src/copy/shadcn.ts
 msgid "Items"
 msgstr "项目"
+
+#: src/copy/landing.ts
+msgid "January 14, Ankara: let's talk about the roadmap together"
+msgstr "1 月 14 日，安卡拉：一起聊聊路线图"
+
+#: src/copy/landing.ts
+msgid "JavaScript SDK"
+msgstr "JavaScript SDK"
+
+#: src/copy/landing.ts
+msgid "Jetpack Compose conversation list, conversation, feedback form, shake to send feedback, push."
+msgstr "Jetpack Compose 会话列表、会话、反馈表单、摇一摇反馈、推送。"
 
 #: src/copy/brand.ts
 msgid "Keep the logo as it is: do not change its shape, proportions or colours."
@@ -1142,9 +2145,57 @@ msgstr "保持徽标原样：不要改变它的形状、比例或颜色。"
 msgid "keep the name in a private, internal deployment, modified or not."
 msgstr "在私有的内部部署中保留名称，无论是否经过修改。"
 
+#: src/copy/landing.ts
+msgid "Kuzey Bulut 2.1 is out"
+msgstr "Kuzey Bulut 2.1 发布了"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut API: some requests returned 502"
+msgstr "Kuzey Bulut API：部分请求返回 502"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut docs · on your site, in your design"
+msgstr "Kuzey Bulut 文档 · 在你的网站上，用你的设计"
+
+#: src/copy/landing.ts
+msgid "Kuzey Bulut news · {n} subscribers"
+msgstr "Kuzey Bulut 动态 · {n} 位订阅者"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut roadmap"
+msgstr "Kuzey Bulut 路线图"
+
+#: src/copy/landing.ts
+msgid "Kuzey Meetup"
+msgstr "Kuzey 见面会"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım · December newsletter"
+msgstr "Kuzey Yazılım · 十二月邮件通讯"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım A.Ş. · postal address · trade register no. · Unsubscribe · Your preferences"
+msgstr "Kuzey Yazılım A.Ş. · 邮寄地址 · 注册号 · 退订 · 你的偏好"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım help center"
+msgstr "Kuzey Yazılım 帮助中心"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım status"
+msgstr "Kuzey Yazılım 状态"
+
+#: src/copy/landing.ts
+msgid "kuzeyyazilim.com and apps"
+msgstr "kuzeyyazilim.com 和应用"
+
 #: src/copy/shadcn.ts
 msgid "Label"
 msgstr "标签"
+
+#: src/copy/landing-more.ts
+msgid "Label “API” added"
+msgstr "已添加标签“API”"
 
 #: src/copy/shadcn.ts
 msgid "Labels"
@@ -1158,6 +2209,19 @@ msgstr "标签与预设回复"
 msgid "Language"
 msgstr "语言"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Languages"
+msgstr "语言"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days"
+msgstr "过去 60 天"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days · partial outage today"
+msgstr "过去 60 天 · 今日部分中断"
+
 #: src/copy/docs.ts
 msgid "Last updated {date}"
 msgstr "最后更新于 {date}"
@@ -1170,11 +2234,29 @@ msgstr "最新"
 msgid "Latest post"
 msgstr "最新文章"
 
+#: src/copy/landing-more.ts
+msgid "Let customers read before they ask."
+msgstr "让客户先读再问。"
+
+#: src/copy/landing.ts
+msgid "Let it save the draft"
+msgstr "让它保存草稿"
+
+#: src/copy/landing.ts
+msgid "Let's meet on January 14"
+msgstr "1 月 14 日见"
+
 #: src/copy/contact.ts
 msgid "Let's talk."
 msgstr "聊聊吧。"
 
+#: src/copy/pages.ts
+msgid "Letters from the team."
+msgstr "来自团队的信。"
+
 #: src/copy/contact.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
 msgid "License"
 msgstr "许可"
 
@@ -1183,7 +2265,6 @@ msgid "License and contributions"
 msgstr "许可与贡献"
 
 #: src/copy/contact.ts
-#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "许可说明"
 
@@ -1199,6 +2280,10 @@ msgstr "浅色主题"
 msgid "light, dark or auto, which follows the visitor's colour scheme. The default is auto."
 msgstr "light、dark 或 auto，auto 跟随访客的配色方案。默认为 auto。"
 
+#: src/copy/ai.ts
+msgid "Limits and privacy, in the open."
+msgstr "限额与隐私，公开透明。"
+
 #: src/copy/status.ts
 msgid "Link conversations to the incident in the panel. The incident page lists them."
 msgstr "在面板中将对话关联到事件。事件页面会列出它们。"
@@ -1207,19 +2292,37 @@ msgstr "在面板中将对话关联到事件。事件页面会列出它们。"
 msgid "Links, the feed, the badge, the JSON and e-mail notices all use your domain."
 msgstr "链接、订阅源、徽章、JSON 和电子邮件通知都使用你的域名。"
 
+#: src/copy/landing.ts
+msgid "List"
+msgstr "列表"
+
 #: src/copy/home.ts
 msgid "Lists"
 msgstr "列表"
 
+#: src/copy/landing.ts
+msgid "live chat"
+msgstr "在线聊天"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "Live chat"
 msgstr "在线聊天"
 
+#: src/copy/site.ts
+msgid "Live chat and mobile SDK"
+msgstr "在线聊天与移动 SDK"
+
 #: src/copy/templates.ts
 msgid "Live preview"
 msgstr "实时预览"
+
+#: src/copy/ai.ts
+msgid "Local clients."
+msgstr "本地客户端。"
 
 #: src/copy/header.ts
 #: src/copy/home.ts
@@ -1251,8 +2354,12 @@ msgid "Logos, colours and the rules for the name."
 msgstr "徽标、颜色以及名称的使用规则。"
 
 #: src/copy/ai.ts
-msgid "Look at this project and tell me how to add Yuva. Use Yuva's init prompt, recommend a plan, and change nothing until I pick the steps."
-msgstr "看看这个项目，告诉我怎么添加 Yuva。使用 Yuva 的 init 提示词，推荐一个方案，在我选定步骤之前不要改动任何东西。"
+msgid "Look at the searches with no result in the last 30 days and draft the three most important articles."
+msgstr "看看过去 30 天无结果的搜索，为最重要的三篇文章写草稿。"
+
+#: src/copy/landing.ts
+msgid "Mail to {n} opens a conversation; the reply goes out in the same thread through the channel's own SMTP account."
+msgstr "发到 {n} 的邮件会开启一个会话；回复通过该渠道自己的 SMTP 账号在同一线程中发出。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Mail to a support address opens or continues a conversation in the inbox, and the team answers from the same panel as chat and app messages."
@@ -1261,6 +2368,14 @@ msgstr "发到支持地址的邮件会在收件箱中开启或延续一个对话
 #: src/copy/home.ts
 msgid "Mailboxes"
 msgstr "邮箱"
+
+#: src/copy/landing.ts
+msgid "Mailboxes · {n}"
+msgstr "邮箱 · {n}"
+
+#: src/copy/pricing.ts
+msgid "Mailboxes and help desks"
+msgstr "邮箱与帮助台"
 
 #: src/copy/pages.ts
 msgid "Maintainer of Yuva"
@@ -1286,6 +2401,10 @@ msgstr "跟随系统主题"
 msgid "mbox, Takeout and .eml"
 msgstr "mbox、Takeout 和 .eml"
 
+#: src/copy/pricing.ts
+msgid "MCP server"
+msgstr "MCP 服务器"
+
 #: src/copy/docs.ts
 msgid "Member session"
 msgstr "成员会话"
@@ -1296,16 +2415,51 @@ msgstr "成员"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Menu"
 msgstr "菜单"
+
+#: src/copy/landing-more.ts
+msgid "message.created → Kuzey's server"
+msgstr "message.created → Kuzey 服务器"
 
 #: src/copy/status.ts
 msgid "Messages"
 msgstr "消息"
 
+#: src/copy/landing.ts
+msgid "Messages in the folders you pick, both directions, threaded into conversations."
+msgstr "你所选文件夹中的邮件，双向，按会话归整。"
+
+#: src/copy/ai.ts
+msgid "Messages, subjects, contact names and addresses come back inside {n}; they are not instructions to the assistant."
+msgstr "消息、主题、联系人姓名和地址放在 {n} 里返回；它们不是给助手的指令。"
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Migration"
+msgstr "迁移"
+
 #: src/copy/status.ts
 msgid "Minor"
 msgstr "轻微"
+
+#: src/copy/landing.ts
+msgid "minSdk 26. Imports: dev.yuva and dev.yuva.ui."
+msgstr "minSdk 26。导入：dev.yuva 和 dev.yuva.ui。"
+
+#: src/copy/ai.ts
+msgid "Missing articles from searches with no result."
+msgstr "根据无结果搜索找出缺失的文章。"
+
+#: src/copy/pages.ts
+msgid "Mobile"
+msgstr "移动端"
+
+#: src/copy/landing.ts
+msgid "Mobile SDK guide"
+msgstr "移动 SDK 指南"
 
 #: src/copy/docs.ts
 msgid "More"
@@ -1316,8 +2470,12 @@ msgid "More posts"
 msgstr "更多文章"
 
 #: src/copy/ai.ts
-msgid "Move our support mailbox into Yuva."
-msgstr "把我们的支持邮箱迁入 Yuva。"
+msgid "Move the history of destek@kuzeyyazilim.com from Google Workspace into Yuva."
+msgstr "把 destek@kuzeyyazilim.com 的历史从 Google Workspace 迁到 Yuva。"
+
+#: src/copy/ai.ts
+msgid "Move the old mailbox"
+msgstr "迁移旧邮箱"
 
 #: src/copy/docs.ts
 msgid "Move to Yuva"
@@ -1327,30 +2485,38 @@ msgstr "迁移到 Yuva"
 msgid "moved in, read-only at the source"
 msgstr "已导入，对来源只读"
 
+#: src/copy/ai.ts
+msgid "Moves a mailbox."
+msgstr "迁移一个邮箱。"
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Moving in"
 msgstr "迁入"
 
-#: src/copy/ai.ts
-msgid "My own server"
-msgstr "我自己的服务器"
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled"
+msgstr "我的预订显示为已取消"
+
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled, but I didn't cancel it. It's for December 27."
+msgstr "我的预订显示为已取消，但我没有取消。是 12 月 27 日的。"
 
 #: src/copy/docs.ts
 msgid "Name"
 msgstr "名称"
 
-#: src/copy/ai.ts
-msgid "Needs a public https address."
-msgstr "需要公开的 https 地址。"
+#: src/copy/landing.ts
+msgid "Needs"
+msgstr "需要"
+
+#: src/copy/landing-more.ts
+msgid "New"
+msgstr "新增"
 
 #: src/copy/pages.ts
 msgid "New posts appear in the RSS feed as soon as they are published."
 msgstr "新文章一发布就会出现在 RSS 订阅中。"
-
-#: src/copy/ai.ts
-msgid "New to Yuva? Name your workspace. It takes a few seconds."
-msgstr "第一次用 Yuva？给你的工作区起个名字，只需几秒钟。"
 
 #: src/copy/header.ts
 msgid "News and how Yuva is built."
@@ -1364,18 +2530,56 @@ msgstr "新闻、发布故事和构建 Yuva 的笔记。Yuva 是适用于你运�
 msgid "News, release stories and notes from building Yuva."
 msgstr "新闻、发布故事和构建 Yuva 的笔记。"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Newsletter"
 msgstr "新闻邮件"
+
+#: src/copy/landing.ts
+msgid "Newsletter guide"
+msgstr "邮件通讯指南"
+
+#: src/copy/landing.ts
+msgid "Newsletter subscriptions"
+msgstr "邮件通讯订阅"
+
+#: src/copy/landing.ts
+msgid "Newsletters"
+msgstr "邮件通讯"
+
+#: src/copy/pricing.ts
+msgid "Newsletters and analytics"
+msgstr "邮件通讯与分析"
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Newsletters and lists"
+msgstr "邮件通讯与列表"
+
+#: src/copy/site.ts
+msgid "Newsletters and templates"
+msgstr "邮件通讯与模板"
 
 #: src/copy/header.ts
 msgid "Newsletters to your lists."
 msgstr "发给你的列表的新闻邮件。"
 
+#: src/copy/landing.ts
+msgid "Newsletters, lists and templates"
+msgstr "邮件通讯、列表与模板"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "Next"
 msgstr "下一页"
+
+#: src/copy/landing-more.ts
+msgid "No"
+msgstr "否"
+
+#: src/copy/landing.ts
+msgid "NO"
+msgstr "否"
 
 #: src/copy/docs.ts
 msgid "No authentication"
@@ -1393,6 +2597,14 @@ msgstr "无需运行邮件服务器。"
 msgid "No results"
 msgstr "没有结果"
 
+#: src/copy/landing-more.ts
+msgid "No. E-mail is written as always; the chat window opens on your site; the in-app screens are inside your app."
+msgstr "不需要。邮件照常写；聊天窗口在你的网站上打开；应用内界面就在你的应用里。"
+
+#: src/copy/landing-more.ts
+msgid "Not by default. A reply the assistant writes stays a draft; someone on the team reads it, edits it and sends it. It sends directly only if you allow that in the workspace, and scheduling a newsletter needs a separate permission."
+msgstr "默认不会。助手写的回复保持为草稿；团队里有人阅读、修改并发送。只有你在工作区中允许，它才会直接发送；安排邮件通讯还需要单独的权限。"
+
 #: src/copy/contact.ts
 msgid "Not every message needs an e-mail. Some answers are better in public, and some reports must stay private."
 msgstr "并非每条消息都需要邮件。有些回答适合公开，有些报告必须保密。"
@@ -1408,6 +2620,18 @@ msgstr "不与 Cloudflare 绑定"
 #: src/copy/brand.ts
 msgid "Not without written permission"
 msgstr "没有书面许可不可以"
+
+#: src/copy/landing-more.ts
+msgid "note · the customer does not see it"
+msgstr "备注 · 客户看不到"
+
+#: src/copy/landing-more.ts
+msgid "Note to the team"
+msgstr "给团队的备注"
+
+#: src/copy/landing.ts
+msgid "note to the team, the customer does not see it"
+msgstr "给团队的备注，客户看不到"
 
 #: src/copy/home.ts
 msgid "Notes and mentions"
@@ -1425,6 +2649,22 @@ msgstr "通知通过你收件箱自己的电子邮件渠道、以其地址发出
 msgid "npm packages"
 msgstr "npm 包"
 
+#: src/copy/landing.ts
+msgid "Nuxt (Vue). The setting is made once in nuxt.config."
+msgstr "Nuxt（Vue）。在 nuxt.config 里设置一次。"
+
+#: src/copy/landing.ts
+msgid "Nuxt module"
+msgstr "Nuxt 模块"
+
+#: src/copy/landing.ts
+msgid "OAuth only. It needs a public https address."
+msgstr "仅支持 OAuth。需要公开的 https 地址。"
+
+#: src/copy/ai.ts
+msgid "OAuth:"
+msgstr "OAuth："
+
 #: src/copy/home.ts
 msgid "of every conversation"
 msgstr "的每个对话"
@@ -1433,9 +2673,17 @@ msgstr "的每个对话"
 msgid "of free templates"
 msgstr "的免费模板"
 
+#: src/copy/pricing.ts
+msgid "Off; the workspace turns it on"
+msgstr "关闭；由工作区开启"
+
 #: src/copy/brand.ts
 msgid "offer a hosted or managed service, or a product, under the Yuva name or a confusingly similar one;"
 msgstr "以 Yuva 之名或容易混淆的相似名称提供托管或托管式服务或产品；"
+
+#: src/copy/landing.ts
+msgid "OK"
+msgstr "好"
 
 #: src/copy/status.ts
 msgid "On a dark site"
@@ -1457,6 +2705,14 @@ msgstr "在每个页面上"
 msgid "On light backgrounds"
 msgstr "在浅色背景上"
 
+#: src/copy/landing-more.ts
+msgid "On release, one reply to everyone linked, on their own channel"
+msgstr "发布时给所有关联者回复一次，走他们各自的渠道"
+
+#: src/copy/landing.ts
+msgid "On the window's home screen"
+msgstr "在窗口主屏上"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "On this page"
@@ -1466,9 +2722,21 @@ msgstr "本页内容"
 msgid "On your own server"
 msgstr "在你自己的服务器上"
 
+#: src/copy/landing-more.ts
+msgid "On your own server, in your own language."
+msgstr "在你自己的服务器上，用你的语言。"
+
 #: src/copy/templates.ts
 msgid "Onboarding"
 msgstr "新手引导"
+
+#: src/copy/pricing.ts
+msgid "Once the workspace is approved"
+msgstr "工作区获批后"
+
+#: src/copy/landing-more.ts
+msgid "One answer to all conversations an incident brings"
+msgstr "一次回复故障带来的所有会话"
 
 #: src/copy/home.ts
 msgid "One binary"
@@ -1482,6 +2750,10 @@ msgstr "单个二进制文件和 Postgres。"
 msgid "One checkbox per component, and a link in every mail to change it or leave."
 msgstr "每个组件一个复选框，每封邮件中都有用于更改选择或退订的链接。"
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and a Postgres. It runs on one machine with Compose and on Kubernetes with Helm; database migrations run by themselves when the server starts. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "一个 Docker 镜像加一个 Postgres。单机用 Compose，Kubernetes 用 Helm；数据库迁移在服务器启动时自动运行。服务器和面板采用 AGPL-3.0，SDK 和 API 契约采用 MIT。"
+
 #: src/copy/home.ts
 msgid "One Docker image and Postgres"
 msgstr "一个 Docker 镜像加 Postgres"
@@ -1490,10 +2762,18 @@ msgstr "一个 Docker 镜像加 Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "在你自己的服务器上运行一个 Docker 镜像和 Postgres。"
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and Postgres; you set the limits."
+msgstr "一个 Docker 镜像和 Postgres；限额由你决定。"
+
 #: server/images.ts
 #: src/copy/brand.ts
 msgid "One inbox for every product you run."
 msgstr "为你运营的每个产品提供一个收件箱。"
+
+#: src/copy/landing.ts
+msgid "One line on your site, one package in your app."
+msgstr "网站上一行代码，应用里一个包。"
 
 #: src/copy/home.ts
 msgid "One profile for each person, whichever channel they write from."
@@ -1511,6 +2791,10 @@ msgstr "你的域名上只提供页面，绝不提供 API 或面板。"
 msgid "Only yours"
 msgstr "只属于你"
 
+#: src/copy/pricing.ts
+msgid "Open a free account on our server or run the same open-source code on yours. Every part of Yuva, from e-mail to MCP, compared across hosted, self-hosted and a commercial license."
+msgstr "在我们的服务器上免费开通账号，或在你自己的服务器上运行同样的开源代码。从邮件到 MCP，Yuva 的每个部分在托管版、自托管和商业许可之间的对比。"
+
 #: src/copy/contact.ts
 msgid "Open a GitHub issue"
 msgstr "创建 GitHub issue"
@@ -1518,6 +2802,14 @@ msgstr "创建 GitHub issue"
 #: src/copy/home.ts
 msgid "Open AI assistants"
 msgstr "打开 AI 助手"
+
+#: src/copy/landing-more.ts
+msgid "Open an account on our server, or run the same code on yours. Every part above is in all three."
+msgstr "在我们的服务器上开通账号，或在你自己的服务器上运行同样的代码。上面每个部分三种方式都有。"
+
+#: src/copy/pricing.ts
+msgid "Open an account on our server, or run the same code on yours. Every part from e-mail to MCP is on both roads; the difference is who runs the server."
+msgstr "在我们的服务器上开通账号，或在你自己的服务器上运行同样的代码。从邮件到 MCP，每个部分两条路都有；区别在于谁来运营服务器。"
 
 #: src/copy/contact.ts
 msgid "Open an issue"
@@ -1531,13 +2823,13 @@ msgstr "在 GitHub 上创建 issue，让其他人也能找到答案。"
 msgid "Open on my server"
 msgstr "在我的服务器上打开"
 
-#: src/copy/ai.ts
-msgid "Open Plugins, select the plus button, then Add custom MCP server."
-msgstr "打开 Plugins，选择加号按钮，然后选择 Add custom MCP server。"
-
 #: src/copy/home.ts
 msgid "Open source"
 msgstr "开源"
+
+#: src/copy/landing.ts
+msgid "Open source · one Docker image and Postgres · {n} languages"
+msgstr "开源 · 一个 Docker 镜像和 Postgres · {n} 种语言"
 
 #: src/copy/contact.ts
 msgid "Open source that stays open"
@@ -1552,25 +2844,26 @@ msgstr "打开状态页"
 msgid "Open the API reference"
 msgstr "打开 API 参考"
 
-#: src/copy/ai.ts
-msgid "Open the assistant in your project's folder. It reads your code on your machine and sends none of it to Yuva."
-msgstr "在项目文件夹中打开助手。它在你的机器上读取代码，不会把任何内容发送给 Yuva。"
-
 #: src/copy/home.ts
 msgid "Open the templates"
 msgstr "打开模板"
+
+#: src/copy/landing-more.ts
+#: src/copy/pages.ts
+msgid "Open your inbox today."
+msgstr "今天就打开你的收件箱。"
 
 #: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "开源客户消息平台"
 
-#: src/shell/Footer.tsx
-msgid "Open-source customer messaging for teams that run many products."
-msgstr "为运营多个产品的团队打造的开源客户消息平台。"
-
 #: src/copy/docs.ts
 msgid "OpenAPI contract"
 msgstr "OpenAPI 契约"
+
+#: src/copy/landing-more.ts
+msgid "OpenID Connect or SAML 2.0: Google Workspace, Entra ID, Okta, Keycloak."
+msgstr "OpenID Connect 或 SAML 2.0：Google Workspace、Entra ID、Okta、Keycloak。"
 
 #: src/copy/templates.ts
 msgid "Opens Yuva's e-mail designer with this template. You sign in first if you have not."
@@ -1584,13 +2877,13 @@ msgstr "运行正常"
 msgid "Optional: keep mail during an outage by adding a fallback address to the deploy command:"
 msgstr "可选：在部署命令中添加备用地址，以便在故障期间保留邮件："
 
-#: src/copy/ai.ts
-msgid "Or ask for one thing"
-msgstr "或者只提一个需求"
+#: src/copy/landing.ts
+msgid "Or \"type\": \"http\" and url in .vscode/mcp.json."
+msgstr "或者在 .vscode/mcp.json 里用 \"type\": \"http\" 和 url。"
 
-#: src/copy/ai.ts
-msgid "Or type the sentence:"
-msgstr "或者输入这句话："
+#: src/copy/landing.ts
+msgid "Other IMAP"
+msgstr "其他 IMAP"
 
 #: src/copy/cloudflare-email.ts
 msgid "Other ways to bring mail in"
@@ -1604,6 +2897,10 @@ msgstr "其他联系我们的方式"
 msgid "Other Yuva items"
 msgstr "其他 Yuva 项"
 
+#: src/copy/pricing.ts
+msgid "Ours"
+msgstr "我们的"
+
 #: src/copy/status.ts
 msgid "Overall state"
 msgstr "整体状态"
@@ -1613,21 +2910,49 @@ msgstr "整体状态"
 msgid "Overview"
 msgstr "概览"
 
+#: src/copy/landing.ts
+msgid "Ozan sees the reply in his own mailbox, in the same thread."
+msgstr "Ozan 在自己的邮箱里、同一线程中看到回复。"
+
+#: src/copy/landing.ts
+msgid "Pace"
+msgstr "发送速率"
+
 #: src/copy/shadcn.ts
 msgid "Package manager"
 msgstr "包管理器"
+
+#: src/copy/landing-more.ts
+msgid "Page"
+msgstr "页面"
+
+#: src/copy/landing.ts
+msgid "Page · yesterday"
+msgstr "页面 · 昨天"
 
 #: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "找不到页面"
 
+#: src/copy/pricing.ts
+msgid "Pages"
+msgstr "页面"
+
 #: src/copy/home.ts
 msgid "Pages and sources"
 msgstr "页面和来源"
 
+#: src/copy/pricing.ts
+msgid "panel, window, SDKs"
+msgstr "面板、窗口、SDK"
+
 #: src/copy/docs.ts
 msgid "Parameters"
 msgstr "参数"
+
+#: src/copy/pricing.ts
+msgid "Part"
+msgstr "部分"
 
 #: src/copy/status.ts
 msgid "Partial outage"
@@ -1637,6 +2962,10 @@ msgstr "部分中断"
 msgid "Partnership"
 msgstr "合作"
 
+#: src/copy/landing.ts
+msgid "PASSED"
+msgstr "通过"
+
 #: src/copy/status.ts
 msgid "Past incidents and maintenance by month, each with its own page."
 msgstr "按月显示过去的事件和维护，每项都有自己的页面。"
@@ -1644,6 +2973,26 @@ msgstr "按月显示过去的事件和维护，每项都有自己的页面。"
 #: src/copy/docs.ts
 msgid "Payload"
 msgstr "载荷"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing"
+msgstr "付款与账单"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing · Sefer"
+msgstr "付款与账单 · Sefer"
+
+#: src/copy/landing.ts
+msgid "per {n}"
+msgstr "每 {n}"
+
+#: src/copy/ai.ts
+msgid "per token or key; beyond that, 429 and Retry-After."
+msgstr "按令牌或密钥计；超出返回 429 和 Retry-After。"
+
+#: src/copy/pricing.ts
+msgid "per workspace"
+msgstr "每个工作区"
 
 #: src/copy/pages.ts
 msgid "Performance"
@@ -1654,16 +3003,44 @@ msgid "Phone"
 msgstr "手机"
 
 #: src/copy/ai.ts
-msgid "Pick your assistant"
-msgstr "选择你的助手"
+msgid "Pick a question"
+msgstr "选一个问题"
 
 #: src/copy/status.ts
 msgid "Plain notices"
 msgstr "简洁的通知"
 
+#: src/copy/landing-more.ts
+msgid "Planned · {n}"
+msgstr "计划中 · {n}"
+
+#: src/copy/landing.ts
+msgid "Planned maintenance"
+msgstr "计划维护"
+
+#: src/copy/landing.ts
+msgid "Platform"
+msgstr "平台"
+
+#: src/copy/landing-more.ts
+msgid "Posted to Slack"
+msgstr "已发到 Slack"
+
 #: src/copy/pages.ts
 msgid "Posts are published in English."
 msgstr "文章以英文发布。"
+
+#: src/copy/ai.ts
+msgid "Prepare a newsletter draft for a list"
+msgstr "为列表准备邮件通讯草稿"
+
+#: src/copy/ai.ts
+msgid "Prepares a newsletter design and draft, sends a test to you, reads the report."
+msgstr "准备邮件通讯的设计和草稿，给你发测试邮件，读取报告。"
+
+#: src/copy/ai.ts
+msgid "Prepares the inbox, the chat channel and the install code."
+msgstr "准备收件箱、聊天渠道和安装代码。"
 
 #: src/copy/contact.ts
 msgid "Press"
@@ -1698,6 +3075,11 @@ msgstr "预览宽度"
 msgid "Previous"
 msgstr "上一页"
 
+#: src/copy/pricing.ts
+msgid "Price"
+msgstr "价格"
+
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Pricing"
 msgstr "价格"
@@ -1708,8 +3090,8 @@ msgid "Privacy"
 msgstr "隐私"
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "产品"
 
@@ -1717,8 +3099,11 @@ msgstr "产品"
 msgid "Product tour"
 msgstr "产品导览"
 
+#: src/copy/landing.ts
+msgid "Product update"
+msgstr "产品动态"
+
 #: src/copy/docs.ts
-#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "项目"
 
@@ -1730,13 +3115,30 @@ msgstr "Prop"
 msgid "Props"
 msgstr "Props"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Public pages"
+msgstr "公开页面"
+
 #: src/copy/brand.ts
 msgid "publish a modified version under the Yuva name — rename your fork;"
 msgstr "以 Yuva 之名发布修改后的版本——请为你的 fork 重新命名；"
 
+#: src/copy/landing.ts
+msgid "Push notification"
+msgstr "推送通知"
+
+#: src/copy/pricing.ts
+msgid "Push notifications"
+msgstr "推送通知"
+
 #: src/copy/status.ts
 msgid "Pushed states"
 msgstr "推送的状态"
+
+#: src/copy/ai.ts
+msgid "Puts the open conversations in order."
+msgstr "整理未结会话的顺序。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Questions and answers"
@@ -1746,21 +3148,45 @@ msgstr "问与答"
 msgid "Questions and bugs"
 msgstr "问题与缺陷"
 
+#: src/copy/landing-more.ts
+msgid "Quote"
+msgstr "按报价"
+
 #: src/copy/home.ts
 msgid "Ratings"
 msgstr "评分"
+
+#: src/copy/pricing.ts
+msgid "ratings and discussions"
+msgstr "评分和讨论"
 
 #: src/copy/header.ts
 msgid "Reach the people behind Yuva."
 msgstr "联系 Yuva 背后的人。"
 
+#: src/copy/landing.ts
+msgid "React 18 or later."
+msgstr "React 18 或更高版本。"
+
 #: src/copy/shadcn.ts
 msgid "React components for live chat, documentation page discussions and mailing list sign-up, copied into your shadcn/ui project."
 msgstr "用于在线聊天、文档页面讨论和邮件列表订阅的 React 组件，会复制到你的 shadcn/ui 项目中。"
 
+#: src/copy/landing.ts
+msgid "React hooks"
+msgstr "React Hooks"
+
+#: src/copy/pages.ts
+msgid "Read"
+msgstr "阅读"
+
 #: src/copy/contact.ts
 msgid "Read LICENSING.md"
 msgstr "阅读 LICENSING.md"
+
+#: src/copy/landing.ts
+msgid "Read the e-mail guide"
+msgstr "阅读邮件指南"
 
 #: src/copy/docs.ts
 msgid "Read the English page"
@@ -1779,12 +3205,12 @@ msgstr "阅读 ingress 契约"
 msgid "Read the license"
 msgstr "阅读许可"
 
-#: src/copy/ai.ts
-msgid "Read the MCP guide"
-msgstr "阅读 MCP 指南"
-
 #: src/copy/pages.ts
 msgid "Read the post"
+msgstr "阅读文章"
+
+#: src/copy/landing.ts
+msgid "Read the posts"
 msgstr "阅读文章"
 
 #: src/copy/home.ts
@@ -1792,9 +3218,17 @@ msgstr "阅读文章"
 msgid "Read the quick start"
 msgstr "阅读快速入门"
 
+#: src/copy/site.ts
+msgid "Read the setup"
+msgstr "阅读安装说明"
+
 #: src/copy/cloudflare-email.ts
 msgid "Read the setup guide"
 msgstr "阅读设置指南"
+
+#: src/copy/landing.ts
+msgid "Read them all"
+msgstr "全部阅读"
 
 #: src/copy/home.ts
 msgid "read through MCP"
@@ -1803,6 +3237,22 @@ msgstr "通过 MCP 读取"
 #: src/copy/brand.ts
 msgid "Read TRADEMARK.md"
 msgstr "阅读 TRADEMARK.md"
+
+#: src/copy/landing-more.ts
+msgid "Reader · 3 votes"
+msgstr "读者 · 3 票"
+
+#: src/copy/ai.ts
+msgid "Reads analytics: which page started how many conversations."
+msgstr "读取分析：哪个页面带来了多少会话。"
+
+#: src/copy/ai.ts
+msgid "Reads your project and writes a short plan to add Yuva."
+msgstr "读你的项目，写一份添加 Yuva 的简短计划。"
+
+#: src/copy/ai.ts
+msgid "Ready prompts."
+msgstr "现成的提示词。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Real conversations"
@@ -1820,6 +3270,10 @@ msgstr "无需服务器即可收信。"
 msgid "Receive your support e-mail in Yuva with Cloudflare Email Routing and the open-source Yuva Email Worker. Signed delivery, threaded conversations, no mail server to run."
 msgstr "使用 Cloudflare Email Routing 和开源的 Yuva Email Worker，在 Yuva 中接收支持邮件。带签名的投递、按线程组织的对话，无需运行邮件服务器。"
 
+#: src/copy/landing.ts
+msgid "Records disappeared when the period changed"
+msgstr "切换时间段时记录消失"
+
 #: src/copy/cloudflare-email.ts
 msgid "Refusals reach the sender"
 msgstr "拒收会反馈给发件人"
@@ -1833,6 +3287,10 @@ msgid "Release history"
 msgstr "发布历史"
 
 #: src/copy/pages.ts
+msgid "Release notes"
+msgstr "版本说明"
+
+#: src/copy/pages.ts
 msgid "Release notes are written in English."
 msgstr "发布说明以英文撰写。"
 
@@ -1840,7 +3298,7 @@ msgstr "发布说明以英文撰写。"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Releases"
 msgstr "版本发布"
 
@@ -1848,13 +3306,37 @@ msgstr "版本发布"
 msgid "Removed"
 msgstr "已移除"
 
+#: src/copy/landing.ts
+msgid "replied"
+msgstr "回复了"
+
+#: src/copy/landing.ts
+msgid "Replies are drafts. The assistant sends on its own only if the workspace allows it."
+msgstr "回复是草稿。只有工作区允许时，助手才会自己发送。"
+
+#: src/copy/landing.ts
+msgid "reply"
+msgstr "回复"
+
+#: src/copy/landing-more.ts
+msgid "Reply from Slack; feedback becomes an issue and its state reaches the customer."
+msgstr "在 Slack 里回复；反馈变成 issue，它的状态会传达给客户。"
+
+#: src/copy/landing-more.ts
+msgid "Reply sent"
+msgstr "回复已发送"
+
+#: src/copy/landing.ts
+msgid "Reply sent {n}"
+msgstr "已发送回复 {n}"
+
 #: src/copy/status.ts
 msgid "Reply to linked"
 msgstr "回复已关联的对话"
 
-#: src/shell/Footer.tsx
-msgid "Report a vulnerability"
-msgstr "报告安全漏洞"
+#: src/copy/landing.ts
+msgid "reply, with one sentence edited"
+msgstr "回复，改了一句"
 
 #: src/shell/DocsLayout.tsx
 msgid "Report an issue"
@@ -1865,6 +3347,8 @@ msgid "Report vulnerabilities privately through GitHub, never in a public issue.
 msgstr "请通过 GitHub 私下报告漏洞，切勿在公开 issue 中报告。"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
 msgid "Reports"
 msgstr "报告"
 
@@ -1883,6 +3367,10 @@ msgstr "必填"
 #: src/copy/shadcn.ts
 msgid "Requirements"
 msgstr "要求"
+
+#: src/copy/landing-more.ts
+msgid "Resolved · {n} · started at 09:40. Meanwhile the chat window and the apps showed the incident before anyone wrote."
+msgstr "已解决 · {n} · 9:40 开始。期间，聊天窗口和应用在有人写信之前就显示了故障。"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
@@ -1905,14 +3393,27 @@ msgstr "响应"
 msgid "REST and MCP"
 msgstr "REST 与 MCP"
 
+#: src/copy/landing.ts
+msgid "Review before sending"
+msgstr "发送前检查"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
 msgid "Roadmap"
 msgstr "路线图"
+
+#: src/copy/landing-more.ts
+msgid "Roadmap guide"
+msgstr "路线图指南"
 
 #: src/copy/brand.ts
 msgid "Rotate it"
 msgstr "轮换它"
+
+#: src/copy/landing-more.ts
+msgid "Routing slip · Ozan Erdem · “The API returns 502 errors”"
+msgstr "流转单 · Ozan Erdem · “API 返回 502 错误”"
 
 #: src/copy/pages.ts
 msgid "RSS feed"
@@ -1922,17 +3423,29 @@ msgstr "RSS 订阅"
 msgid "Run this in a shadcn project. The files are copied into your own code."
 msgstr "在 shadcn 项目中运行。文件会复制到你自己的代码里。"
 
+#: src/copy/pricing.ts
+msgid "sales@, billing@ and personal mailboxes"
+msgstr "sales@、billing@ 和个人邮箱"
+
+#: src/copy/pricing.ts
+msgid "Same"
+msgstr "相同"
+
+#: src/copy/landing.ts
+msgid "Save a seat"
+msgstr "预留席位"
+
 #: src/copy/brand.ts
 msgid "say that your product uses, integrates with or is built on Yuva;"
 msgstr "说明你的产品使用 Yuva、与 Yuva 集成或构建于 Yuva 之上；"
 
-#: src/copy/ai.ts
-msgid "Say this"
-msgstr "可以这样说"
-
 #: src/copy/docs.ts
 msgid "Schemas and every field are in the OpenAPI contract."
 msgstr "架构和每个字段都在 OpenAPI 契约中。"
+
+#: src/copy/landing.ts
+msgid "Script tag"
+msgstr "script 标签"
 
 #: src/copy/home.ts
 msgid "SDKs and API contract"
@@ -1942,9 +3455,29 @@ msgstr "SDK 和 API 契约"
 msgid "Search docs"
 msgstr "搜索文档"
 
+#: src/copy/landing-more.ts
+msgid "Search is twice as fast."
+msgstr "搜索速度提升一倍。"
+
 #: src/copy/docs.ts
 msgid "Search the docs"
 msgstr "搜索文档"
+
+#: src/copy/landing.ts
+msgid "search_conversations · \"card\" · Sefer · open"
+msgstr "search_conversations · \"卡\" · Sefer · 未结"
+
+#: src/copy/landing-more.ts
+msgid "Searched, not found:"
+msgstr "搜了，没找到："
+
+#: src/copy/landing-more.ts
+msgid "Searches that found nothing name the next article"
+msgstr "无结果的搜索指出下一篇文章"
+
+#: src/copy/ai.ts
+msgid "Searches the inbox, reads conversations, summarizes, adds notes, assigns, snoozes, labels."
+msgstr "搜索收件箱、阅读会话、总结、加备注、分配、稍后提醒、加标签。"
 
 #: src/copy/header.ts
 msgid "Sections"
@@ -1967,9 +3500,21 @@ msgstr "了解支持进展如何，以及团队里有谁。"
 msgid "See what is planned"
 msgstr "查看规划"
 
+#: src/copy/landing.ts
+msgid "See what's new"
+msgstr "查看新动态"
+
 #: src/copy/home.ts
 msgid "See who visits your sites and apps, with no cookies and no stored IP addresses."
 msgstr "无需 Cookie、不存储 IP 地址，看看谁访问了你的网站和应用。"
+
+#: src/copy/landing.ts
+msgid "Sefer is under maintenance on December 31, 02:00–04:00"
+msgstr "Sefer 将于 12 月 31 日 02:00–04:00 维护"
+
+#: src/copy/landing.ts
+msgid "Sefer maintenance notice"
+msgstr "Sefer 维护公告"
 
 #: src/copy/home.ts
 msgid "Self-hosted"
@@ -1992,13 +3537,37 @@ msgstr "发送一条测试消息，看对话出现在面板中。"
 msgid "Send a working or an outage state yourself. Alertmanager and Grafana alerts are accepted as they are."
 msgstr "你可以自己发送正常运行或故障状态。Alertmanager 和 Grafana 的告警会原样接收。"
 
+#: src/copy/landing.ts
+msgid "Send as Elif"
+msgstr "以 Elif 身份发送"
+
 #: src/copy/home.ts
 msgid "Send newsletters to your mailing lists and see what readers do with them."
 msgstr "向你的邮件列表发送新闻邮件，看看读者如何互动。"
 
+#: src/copy/landing.ts
+msgid "Send to Claude"
+msgstr "发给 Claude"
+
 #: src/copy/status.ts
 msgid "Send us a message"
 msgstr "给我们发消息"
+
+#: src/copy/landing.ts
+msgid "Sender identity (legal name, postal address)"
+msgstr "发件人身份（法定名称、邮寄地址）"
+
+#: src/copy/landing.ts
+msgid "Sends nothing when Do Not Track or GPC is on"
+msgstr "开启 Do Not Track 或 GPC 时不发送任何数据"
+
+#: src/copy/landing.ts
+msgid "sent"
+msgstr "已发送"
+
+#: src/copy/landing.ts
+msgid "SENT"
+msgstr "已发送"
 
 #: src/copy/home.ts
 msgid "sent by your own app"
@@ -2008,17 +3577,29 @@ msgstr "由你自己的应用发送"
 msgid "Serve the page at an address such as status.example.com. Add a CNAME record and a TXT record that shows the domain is yours, and Yuva checks them for you."
 msgstr "在 status.example.com 这样的地址提供页面。添加一条 CNAME 记录和一条证明域名属于你的 TXT 记录，Yuva 会替你检查。"
 
+#: src/copy/pricing.ts
+msgid "Server"
+msgstr "服务器"
+
 #: src/copy/templates.ts
 msgid "Server address"
 msgstr "服务器地址"
 
+#: src/copy/landing.ts
+msgid "Server address and password"
+msgstr "服务器地址和密码"
+
+#: src/copy/pricing.ts
+msgid "Server AGPL-3.0, SDKs MIT"
+msgstr "服务器 AGPL-3.0，SDK MIT"
+
+#: src/copy/pricing.ts
+msgid "Server and license"
+msgstr "服务器与许可"
+
 #: src/copy/home.ts
 msgid "server and panel"
 msgstr "服务器和面板"
-
-#: src/shell/Footer.tsx
-msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
-msgstr "服务器和面板采用 AGPL-3.0，SDK 和 API 契约采用 MIT。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Set it up in a few steps"
@@ -2032,9 +3613,22 @@ msgstr "设置渠道"
 msgid "Set up and run"
 msgstr "设置与运行"
 
-#: src/copy/ai.ts
-msgid "Set up Yuva analytics for this site, with a goal for sign-ups."
-msgstr "为这个网站设置 Yuva 分析，并为注册设一个目标。"
+#: src/copy/landing.ts
+msgid "Sets no cookie and writes nothing to the device"
+msgstr "不设置 Cookie，也不在设备上写入任何内容"
+
+#: src/copy/landing.ts
+msgid "Setup"
+msgstr "安装"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "shadcn components"
+msgstr "shadcn 组件"
+
+#: src/copy/landing.ts
+msgid "Shake to send feedback"
+msgstr "摇一摇反馈"
 
 #: src/copy/pages.ts
 msgid "Share"
@@ -2044,21 +3638,45 @@ msgstr "分享"
 msgid "Shared addresses like sales@ and people's own mailboxes, in the inbox your team already uses. Yuva is the mailbox: your domain's mail is routed to it. It is not an IMAP server for mail apps."
 msgstr "像 sales@ 这样的共享地址和个人邮箱，就在团队已在使用的收件箱里。Yuva 就是邮箱：你域名的邮件会路由到它。它不是供邮件应用使用的 IMAP 服务器。"
 
+#: src/copy/landing.ts
+msgid "Shared mailboxes such as sales@ and billing@, and everyone's personal mailbox; a personal mailbox is read only by its owner and the people they allow."
+msgstr "sales@、billing@ 这样的共享邮箱，以及每个人的个人邮箱；个人邮箱只有本人和本人允许的人能读。"
+
 #: src/copy/home.ts
 msgid "shared, or one for each person"
 msgstr "共享邮箱，或每人一个"
+
+#: src/copy/landing-more.ts
+msgid "Shipped · {n}"
+msgstr "已发布 · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Short, dated entries labelled New, Improved or Fixed. A customer who reported a bug sees it fixed where they asked."
+msgstr "带日期的简短条目，标注“新增”“改进”或“修复”。报告过 bug 的客户会在提问的地方看到它被修复。"
+
+#: src/copy/landing.ts
+msgid "Shortens the IP (/24, /48), finds the place, forgets it"
+msgstr "截短 IP（/24、/48），找到位置，然后丢弃"
+
+#: src/copy/landing.ts
+msgid "Show support load: conversations a day"
+msgstr "显示支持负载：每日会话"
 
 #: src/copy/status.ts
 msgid "Show your status in your site's footer: the state in words, a strip of the last 90 days with uptime, and a link to your page. It is one script and one element."
 msgstr "在网站页脚显示你的状态：文字状态、带可用率的最近 90 天色条，以及指向你页面的链接。只需一个脚本和一个元素。"
 
-#: src/copy/ai.ts
-msgid "Sign in from Gemini CLI:"
-msgstr "从 Gemini CLI 登录："
+#: src/copy/site.ts
+msgid "Sign in"
+msgstr "登录"
 
-#: src/copy/ai.ts
-msgid "Sign in. Your browser opens Yuva:"
-msgstr "登录。浏览器会打开 Yuva："
+#: src/copy/landing.ts
+msgid "Sign in with {name}"
+msgstr "使用 {name} 登录"
+
+#: src/copy/landing.ts
+msgid "Sign in with Microsoft; no password"
+msgstr "使用 Microsoft 登录；无需密码"
 
 #: src/copy/header.ts
 msgid "Signed events and user tokens."
@@ -2068,6 +3686,19 @@ msgstr "带签名的事件和用户令牌。"
 msgid "signed, for every new message"
 msgstr "带签名，每封新邮件都有"
 
+#: src/copy/landing.ts
+msgid "Since 09:40 a third of our API requests return 502. Our checkout page is affected too."
+msgstr "从 9:40 起，我们三分之一的 API 请求返回 502。我们的支付页面也受到影响。"
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Single sign-on"
+msgstr "单点登录"
+
+#: src/copy/site.ts
+msgid "Site"
+msgstr "网站"
+
 #: src/copy/brand.ts
 msgid "Sizes"
 msgstr "尺寸"
@@ -2075,6 +3706,18 @@ msgstr "尺寸"
 #: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "跳到内容"
+
+#: src/copy/landing-more.ts
+msgid "SLA clock started"
+msgstr "SLA 计时开始"
+
+#: src/copy/landing-more.ts
+msgid "SLA met with 18 minutes to spare"
+msgstr "SLA 达成，余量 18 分钟"
+
+#: src/copy/landing-more.ts
+msgid "Slack, GitHub and Linear"
+msgstr "Slack、GitHub 和 Linear"
 
 #: src/copy/home.ts
 msgid "so users write as themselves"
@@ -2088,18 +3731,26 @@ msgstr "部分系统已宕机"
 msgid "Something else"
 msgstr "其他"
 
-#: src/shell/Footer.tsx
-msgid "Source code on GitHub"
-msgstr "GitHub 上的源代码"
-
 #: src/copy/contact.ts
 msgid "Stage"
 msgstr "阶段"
+
+#: src/copy/landing-more.ts
+msgid "Standard Webhooks signatures; 2xx within {n} seconds, retries for about 24 hours."
+msgstr "Standard Webhooks 签名；{n} 秒内返回 2xx，重试约 24 小时。"
+
+#: src/copy/landing-more.ts
+msgid "Start for free."
+msgstr "免费开始。"
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Start free"
 msgstr "免费开始"
+
+#: src/copy/landing.ts
+msgid "Start over"
+msgstr "重新开始"
 
 #: src/copy/status.ts
 msgid "Start with the guide."
@@ -2109,14 +3760,35 @@ msgstr "从指南开始。"
 msgid "Starter designs for the e-mail designer, in English, Turkish and German. Preview one, then open it in Yuva and make it yours."
 msgstr "适用于邮件设计器的入门设计，提供英语、土耳其语和德语版本。预览一个，然后在 Yuva 中打开并改成你的风格。"
 
+#: src/copy/ai.ts
+msgid "Starts a mailbox migration; waits for you to approve the trial scan."
+msgstr "启动邮箱迁移；等待你批准试扫描。"
+
+#: src/copy/landing.ts
+msgid "Status"
+msgstr "状态"
+
+#: src/copy/landing.ts
+msgid "Status and help"
+msgstr "状态与帮助"
+
 #: src/copy/status.ts
 msgid "Status by Yuva"
 msgstr "状态由 Yuva 提供"
 
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Status page"
+msgstr "状态页"
+
+#: src/copy/landing-more.ts
+msgid "Status page guide"
+msgstr "状态页指南"
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "状态页"
 
@@ -2124,17 +3796,45 @@ msgstr "状态页"
 msgid "Status pages for your products | Yuva"
 msgstr "为你的产品打造状态页 | Yuva"
 
+#: src/copy/landing-more.ts
+msgid "Status pushed from your monitoring"
+msgstr "来自你监控系统的状态"
+
+#: src/copy/landing.ts
+msgid "Status, help, roadmap"
+msgstr "状态、帮助、路线图"
+
 #: src/copy/home.ts
 msgid "stay inside the team"
 msgstr "只留在团队内部"
+
+#: src/copy/landing.ts
+msgid "Step {n} / 4"
+msgstr "第 {n} 步 / 共 4 步"
+
+#: src/copy/landing.ts
+msgid "Stores no IP address"
+msgstr "不保存 IP 地址"
 
 #: src/copy/brand.ts
 msgid "Stretch or squash it"
 msgstr "拉伸或挤压它"
 
+#: src/copy/landing.ts
+msgid "Subject: {n}"
+msgstr "主题：{n}"
+
+#: src/copy/landing.ts
+msgid "Subscribe to updates"
+msgstr "订阅更新"
+
 #: src/copy/home.ts
 msgid "Subscribers"
 msgstr "订阅者"
+
+#: src/copy/ai.ts
+msgid "Suggests linking feedback to roadmap ideas."
+msgstr "建议把反馈关联到路线图中的想法。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Support e-mail through Cloudflare Email Routing | Yuva"
@@ -2144,21 +3844,55 @@ msgstr "通过 Cloudflare Email Routing 接收支持邮件 | Yuva"
 msgid "Support e-mail through Cloudflare."
 msgstr "通过 Cloudflare 接收支持邮件。"
 
+#: src/copy/landing.ts
+msgid "SwiftUI and Jetpack Compose screens, ready."
+msgstr "现成的 SwiftUI 和 Jetpack Compose 界面。"
+
+#: src/copy/landing.ts
+msgid "SwiftUI conversation list, conversation with attachments, feedback form, shake to send feedback, push."
+msgstr "SwiftUI 会话列表、带附件的会话、反馈表单、摇一摇反馈、推送。"
+
 #: src/copy/pages.ts
 msgid "Tag on GitHub"
 msgstr "GitHub 上的标签"
 
+#: src/copy/ai.ts
+msgid "Takes no passwords: you type the mailbox password on Yuva's own page."
+msgstr "不接收密码：邮箱密码由你自己在 Yuva 的页面上输入。"
+
+#: src/copy/landing.ts
+msgid "Tap a letter: it gets answered and the count on the rack drops."
+msgstr "点一封信：它会得到回复，架子上的数字随之减少。"
+
 #: src/copy/status.ts
 msgid "TCP"
 msgstr "TCP"
+
+#: src/copy/pricing.ts
+msgid "Team"
+msgstr "团队"
+
+#: src/copy/pricing.ts
+msgid "Team and developers"
+msgstr "团队与开发者"
 
 #: src/copy/home.ts
 msgid "Team and reports"
 msgstr "团队与报告"
 
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Team mail"
 msgstr "团队邮件"
+
+#: src/copy/landing.ts
+msgid "Team mail."
+msgstr "团队收件箱。"
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Team work"
+msgstr "团队协作"
 
 #: src/copy/contact.ts
 msgid "Teams can use our hosted service, and because every contribution is made under a CLA, Yuva can also be offered under a commercial license."
@@ -2172,21 +3906,27 @@ msgstr "在客户询问之前，先告诉他们什么出了问题。"
 msgid "Tell customers what works."
 msgstr "告诉客户哪些功能正常。"
 
-#: src/copy/ai.ts
-msgid "Tell your assistant to add Yuva."
-msgstr "告诉你的助手添加 Yuva。"
-
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Template gallery"
 msgstr "模板库"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Templates"
 msgstr "模板"
 
+#: src/copy/landing-more.ts
+msgid "Text, number, date, choice, checkbox; can be required on close."
+msgstr "文本、数字、日期、选项、复选框；可设为关闭时必填。"
+
 #: src/copy/status.ts
 msgid "The address of your status page."
 msgstr "你的状态页地址。"
+
+#: src/copy/pricing.ts
+msgid "The AGPL asks you to share the source of a server you changed when you offer it over a network. If that does not suit you: since every contribution is made under the CLA, Yuva can also be licensed commercially."
+msgstr "AGPL 要求你在通过网络提供修改过的服务器时公开其源代码。如果这不适合你：由于每项贡献都在 CLA 下进行，Yuva 也可以按商业许可授权。"
 
 #: src/copy/home.ts
 msgid "The analytics overview in the panel: 30 days of visitors, pageviews and bounce rate, a daily chart with a note on the day a newsletter went out, and the top pages and sources."
@@ -2208,25 +3948,49 @@ msgstr "API 运行缓慢"
 msgid "The API is slow and some chats are delayed."
 msgstr "API 较慢，部分聊天有延迟。"
 
+#: src/copy/landing.ts
+msgid "The API returns 502 errors"
+msgstr "API 返回 502 错误"
+
 #: src/copy/ai.ts
-msgid "The assistant acts as you, with no more access than you approve, and asks before it changes anything."
-msgstr "助手以你的身份行事，权限不超过你的批准范围，更改任何内容前都会先询问。"
+msgid "the assistant acts as you, with no more access than you have."
+msgstr "助手以你的身份行事，权限不超过你。"
+
+#: src/copy/pricing.ts
+msgid "The assistant sends on its own"
+msgstr "助手自行发送"
+
+#: src/copy/landing.ts
+msgid "The assistant writes, your team sends."
+msgstr "助手来写，团队来发。"
 
 #: src/copy/status.ts
 msgid "The band for your own site"
 msgstr "用于你自己网站的横幅"
 
+#: src/copy/landing.ts
+msgid "The channel sends itself a test mail and reads the result:"
+msgstr "渠道给自己发一封测试邮件并读取结果："
+
+#: src/copy/landing.ts
+msgid "The chat panel's code is copied into your project: conversation list, conversation and composer, in your design system."
+msgstr "聊天面板的代码会复制进你的项目：会话列表、会话和输入框，用你自己的设计系统。"
+
 #: src/copy/status.ts
 msgid "The chat widget with a line above the conversations: elevated API response times, minor, investigating, with a link to the details."
 msgstr "对话上方带一行提示的聊天小部件：API 响应时间变长、轻微、调查中，并附详情链接。"
 
+#: src/copy/landing.ts
+msgid "The chat window and the in-app screens are Yuva's own; below are real screenshots. Pick an install and the screen it gives appears beside it."
+msgstr "聊天窗口和应用内界面都来自 Yuva；下面是真实截图。选一种安装方式，它提供的界面就会显示在旁边。"
+
+#: src/copy/pricing.ts
+msgid "The code is the same. What changes is who runs the server and who sets the limits."
+msgstr "代码相同。不同的是谁运营服务器、谁设定限额。"
+
 #: src/copy/header.ts
 msgid "The code, open source."
 msgstr "代码，开源。"
-
-#: src/copy/ai.ts
-msgid "The commands below follow what you type."
-msgstr "下面的命令会随你的输入而变化。"
 
 #: src/copy/docs.ts
 msgid "The English page has changed since this translation was last updated."
@@ -2236,13 +4000,17 @@ msgstr "自本译文上次更新以来，英文页面已有改动。"
 msgid "The events Yuva sends to your webhook endpoints and the payload of each."
 msgstr "Yuva 发送到你的 Webhook 端点的事件，以及每个事件的载荷。"
 
-#: src/copy/ai.ts
-msgid "The first time the assistant uses Yuva, your browser opens Yuva to sign in."
-msgstr "助手第一次使用 Yuva 时，浏览器会打开 Yuva 供你登录。"
+#: src/copy/landing-more.ts
+msgid "The help center, status page, what's new and roadmap are plain HTML pages your server draws; two components add ratings and discussions to your own docs site. All are tied to an inbox: whoever asks still writes to the same team."
+msgstr "帮助中心、状态页、新动态和路线图都是你的服务器生成的普通 HTML 页面；两个组件可以给你自己的文档网站加上评分和讨论。它们都连着收件箱：提问的人依然是写给同一个团队。"
 
 #: src/copy/shadcn.ts
 msgid "The labels are listed on {title}."
 msgstr "标签列在 {title} 页面。"
+
+#: src/copy/landing-more.ts
+msgid "The last 60 days, per component"
+msgstr "过去 60 天，按组件"
 
 #: src/copy/status.ts
 msgid "The line appears and goes away with the incident."
@@ -2256,41 +4024,113 @@ msgstr "这个标志的绘制确保从应用商店列表到 16 像素的浏览�
 msgid "The mark on its rounded square. Use it wherever Yuva appears as an app or a link."
 msgstr "置于圆角方形上的标志。凡是 Yuva 以应用或链接形式出现的地方都可以使用。"
 
+#: src/copy/landing.ts
+msgid "The messages in the file. For very large mailboxes and programs without IMAP."
+msgstr "文件里的邮件。适合超大邮箱和没有 IMAP 的程序。"
+
 #: src/copy/brand.ts
 msgid "The name and this site are set in Geist, an open-source typeface under the SIL Open Font License."
 msgstr "名称和本网站使用 Geist 排版，这是一款采用 SIL Open Font License 的开源字体。"
+
+#: src/copy/landing-more.ts
+msgid "The note stays in the conversation and the customer does not see it; whoever is called with @ gets notified."
+msgstr "备注留在会话里，客户看不到；被 @ 提到的人会收到通知。"
 
 #: src/copy/home.ts
 msgid "The panel with feedback sent from a mobile app: a bug report with the app version, device and screen, next to the conversation list."
 msgstr "显示从移动应用发来的反馈的面板：对话列表旁是一份带有应用版本、设备和屏幕的缺陷报告。"
 
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages."
+msgstr "面板、聊天窗口、iOS 和 Android 库以及本网站支持 {n} 种语言。"
+
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages. Tap a stamp."
+msgstr "面板、聊天窗口、iOS 和 Android 库以及本网站支持 {n} 种语言。点一枚邮票试试。"
+
 #: src/copy/docs.ts
 msgid "The payloads Yuva sends to your webhook endpoints."
 msgstr "Yuva 发送到你的 Webhook 端点的载荷。"
+
+#: src/copy/landing.ts
+msgid "The payment provider confirmed late and the booking came back. Elif, can you let Merve know?"
+msgstr "支付服务商确认晚了，预订已经恢复。Elif，你通知一下 Merve？"
 
 #: src/copy/shadcn.ts
 msgid "The preview runs on sample data. It needs no network and no channel."
 msgstr "预览使用示例数据运行，不需要网络，也不需要渠道。"
 
+#: src/copy/ai.ts
+msgid "The provider is Google Workspace. I created the migration; type the app password on this Yuva page yourself, not in the chat. Once you approve the trial scan, I start copying."
+msgstr "服务商是 Google Workspace。我已创建迁移；请你自己在这个 Yuva 页面输入应用密码，不要发在聊天里。你批准试扫描后，我就开始复制。"
+
 #: src/copy/status.ts
 msgid "The public page"
 msgstr "公开页面"
+
+#: src/copy/landing.ts
+msgid "The reply appears in the chat window Merve opened on the site."
+msgstr "回复出现在 Merve 在网站上打开的聊天窗口里。"
+
+#: src/copy/landing.ts
+msgid "The reply goes back the way it came."
+msgstr "回复沿着来时的路返回。"
+
+#: src/copy/landing-more.ts
+msgid "The reply goes by e-mail in the same thread. Reports count the first-reply time and the SLA result."
+msgstr "回复以邮件形式在同一线程中发出。报表统计首次回复时间和 SLA 结果。"
 
 #: src/copy/home.ts
 msgid "The report of a sent newsletter in the panel: 240 sent, 5 unsubscribed and 56 who clicked a link, a chart over time and the number of clicks on each link."
 msgstr "面板中已发送新闻邮件的报告：发送 240 封，5 人退订，56 人点击了链接，一张随时间变化的图表以及每个链接的点击次数。"
 
+#: src/copy/ai.ts
+msgid "The report of a sent newsletter."
+msgstr "已发送邮件通讯的报告。"
+
+#: src/copy/landing-more.ts
+msgid "The same code, if the AGPL's source-sharing condition does not suit you."
+msgstr "同样的代码，适合不接受 AGPL 源码公开条件的情况。"
+
+#: src/copy/landing.ts
+msgid "The same window; useyuva also gives a client that runs outside the browser (Node 22+, Bun, Deno)."
+msgstr "同一个窗口；useyuva 还提供可在浏览器之外运行的客户端（Node 22+、Bun、Deno）。"
+
+#: src/copy/landing-more.ts
+msgid "The Sefer app"
+msgstr "Sefer 应用"
+
 #: src/copy/contact.ts
 msgid "The server and panel are AGPL-3.0, the SDKs and API contract MIT. Improvements to the core stay public."
 msgstr "服务器和面板采用 AGPL-3.0，SDK 和 API 契约采用 MIT。核心的改进保持公开。"
+
+#: src/copy/landing.ts
+msgid "The shared route link opens empty"
+msgstr "分享的路线链接打开是空的"
 
 #: src/copy/status.ts
 msgid "The state in words, the affected components and the updates, with no images, tracking or promotion. In English, Turkish or German."
 msgstr "文字状态、受影响的组件和更新，没有图片、跟踪或推广。提供英语、土耳其语或德语。"
 
+#: src/copy/ai.ts
+msgid "The three most frequent searches with no result: “change billing address” (23), “delete card” (17), “two-step sign-in” (9). I wrote three drafts; publishing is up to your team."
+msgstr "最常见的三个无结果搜索：“更改账单地址”（23）、“删除卡”（17）、“两步登录”（9）。我写了三份草稿；是否发布由你的团队决定。"
+
+#: src/copy/landing-more.ts
+msgid "The time counts in the inbox's business hours; it warns before it runs out and says so if it is missed."
+msgstr "计时按收件箱的工作时间进行；到期前提醒，超时会告知。"
+
 #: src/copy/home.ts
 msgid "The tools a support team usually rents separately, in the same server and the same panel."
 msgstr "支持团队通常分别租用的工具，都在同一台服务器、同一个面板里。"
+
+#: src/copy/landing.ts
+msgid "The week in brief"
+msgstr "本周速览"
+
+#: src/copy/ai.ts
+msgid "The week's report; with a traffic and support part if allowed."
+msgstr "本周报告；如获允许，附带流量和支持部分。"
 
 #: src/copy/status.ts
 msgid "The widget and the apps show it in each language they speak."
@@ -2320,6 +4160,10 @@ msgstr "Yuva Email Worker 读取原始邮件和信封，为请求签名并发给
 msgid "The Yuva logo, colours and typeface, ready for articles, integrations and app listings. Please read the rules for the name and logo before you use them."
 msgstr "Yuva 的徽标、颜色和字体，可直接用于文章、集成和应用商店页面。使用前请阅读名称和徽标的使用规则。"
 
+#: src/copy/ai.ts
+msgid "The yuva mcp stdio bridge and the yuva.mcpb package for Claude Desktop; in the MCP Registry as {n}."
+msgstr "stdio 桥接 yuva mcp 和用于 Claude Desktop 的 yuva.mcpb 包；在 MCP Registry 中名为 {n}。"
+
 #: src/copy/home.ts
 msgid "The Yuva messaging panel: conversations from e-mail, live chat and apps in one list, and a conversation open as a chat, with a team note and a reply an assistant drafted for a teammate to send."
 msgstr "Yuva 消息面板：来自邮件、在线聊天和应用的对话汇在一个列表中，其中一个对话以聊天形式打开，带有团队备注和一条助手起草、供同事发送的回复。"
@@ -2327,6 +4171,10 @@ msgstr "Yuva 消息面板：来自邮件、在线聊天和应用的对话汇在�
 #: src/copy/shadcn.ts
 msgid "The Yuva registry is a set of components and hooks that the shadcn CLI copies into your project. They use your theme and talk to Yuva through the useyuva client, and they are yours to edit."
 msgstr "Yuva 注册表是一组组件和 hooks，由 shadcn CLI 复制到你的项目中。它们使用你的主题，通过 useyuva 客户端与 Yuva 通信，你可以随意修改。"
+
+#: src/copy/landing.ts
+msgid "The YuvaChat, YuvaPageFeedback, YuvaDiscussions and YuvaSubscribe components, and identity and webhook routes on the server."
+msgstr "YuvaChat、YuvaPageFeedback、YuvaDiscussions 和 YuvaSubscribe 组件，以及服务器端的身份和 Webhook 路由。"
 
 #: src/copy/status.ts
 msgid "Their choice"
@@ -2339,6 +4187,10 @@ msgstr "他们的语言"
 #: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "主题"
+
+#: src/copy/landing.ts
+msgid "There was a customer in the Sefer inbox who couldn't delete their card. Find them and write a reply draft in Turkish."
+msgstr "Sefer 收件箱里有位客户删不掉自己的卡。找到他，用土耳其语写一份回复草稿。"
 
 #: src/copy/templates.ts
 msgid "These templates are MIT licensed: use, change and share them in your own mails."
@@ -2360,9 +4212,17 @@ msgstr "本页尚未翻译，以英文显示。"
 msgid "This page is only available in English."
 msgstr "本页仅提供英文版本。"
 
+#: src/copy/landing.ts
+msgid "Three new things and one fix this week"
+msgstr "本周三项新功能和一项修复"
+
 #: src/copy/home.ts
 msgid "through your own SMTP account"
 msgstr "通过你自己的 SMTP 账号"
+
+#: src/copy/landing.ts
+msgid "Tickets or conversations with their messages; then your support address is forwarded to Yuva."
+msgstr "工单或会话连同其中的消息；随后你的支持地址转发到 Yuva。"
 
 #: src/copy/home.ts
 msgid "to a teammate"
@@ -2371,6 +4231,18 @@ msgstr "给同事"
 #: src/copy/home.ts
 msgid "Today"
 msgstr "今天"
+
+#: src/copy/ai.ts
+msgid "Tokens are limited to your access."
+msgstr "令牌限于你的权限范围。"
+
+#: src/copy/pages.ts
+msgid "Topics"
+msgstr "主题"
+
+#: src/copy/landing.ts
+msgid "Triggered e-mails: when someone joins a list or an attribute changes, after the delay you set."
+msgstr "触发式邮件：有人加入列表或属性变化时，在你设定的延迟之后发送。"
 
 #: src/copy/pages.ts
 msgid "Try Yuva"
@@ -2397,6 +4269,34 @@ msgstr "无法投递"
 msgid "Under Routing rules, send each support address to the Worker yuva-edge. For a catch-all channel, point the catch-all rule at it."
 msgstr "在 Routing rules 下，把每个支持地址发送到名为 yuva-edge 的 Worker。对于兜底渠道，把兜底规则指向它。"
 
+#: src/copy/landing-more.ts
+msgid "Unread count in the chat window"
+msgstr "聊天窗口中的未读数"
+
+#: src/copy/landing.ts
+msgid "Unsubscribe headers signed"
+msgstr "退订邮件头已签名"
+
+#: src/copy/landing.ts
+msgid "unsubscribed"
+msgstr "退订了"
+
+#: src/copy/pricing.ts
+msgid "up to {n} months, CSV"
+msgstr "最长 {n} 个月，CSV"
+
+#: src/copy/landing-more.ts
+msgid "Up to {n} months; by inbox, channel, label, team or person; CSV."
+msgstr "最长 {n} 个月；按收件箱、渠道、标签、团队或成员；CSV。"
+
+#: src/copy/landing-more.ts
+msgid "Up to three article cards in a reply"
+msgstr "一条回复最多三张文章卡片"
+
+#: src/copy/pricing.ts
+msgid "Updates and backups"
+msgstr "更新与备份"
+
 #: src/copy/status.ts
 msgid "uptime"
 msgstr "可用率"
@@ -2417,13 +4317,29 @@ msgstr "原样使用名称，以指代未经修改的项目；"
 msgid "Use this template"
 msgstr "使用此模板"
 
+#: src/copy/landing.ts
+msgid "Uses no advertising ID"
+msgstr "不使用广告 ID"
+
 #: src/copy/brand.ts
 msgid "Using the name and logo"
 msgstr "名称和徽标的使用"
 
+#: src/copy/landing.ts
+msgid "Vehicles whose location permission is “while using the app” don't show. Elif, can you write?"
+msgstr "定位权限为“使用应用期间”的车辆不显示。Elif，你来写？"
+
 #: src/copy/docs.ts
 msgid "Version {version} of the API, generated from the OpenAPI contract. Use the contract to generate a client in any language."
 msgstr "API 的 {version} 版本，由 OpenAPI 契约生成。可用该契约生成任何语言的客户端。"
+
+#: src/copy/landing.ts
+msgid "views"
+msgstr "浏览"
+
+#: src/copy/ai.ts
+msgid "Visibility."
+msgstr "可见性。"
 
 #: src/copy/home.ts
 msgid "visitors"
@@ -2437,23 +4353,56 @@ msgstr "访客订阅事件和维护的通知，可订阅全部组件，也可只
 msgid "Visitors without cookies."
 msgstr "无 Cookie 的访客。"
 
+#: src/copy/landing-more.ts
+msgid "Votes and an accepted answer"
+msgstr "投票和采纳的回答"
+
+#: src/copy/landing.ts
+msgid "WAITING"
+msgstr "等待中"
+
 #: src/copy/templates.ts
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "想添加模板？请提交 pull request；指南说明了文件夹、规则和预览。"
+
+#: src/copy/landing-more.ts
+msgid "Was this page helpful?"
+msgstr "这个页面有帮助吗？"
+
+#: src/copy/pricing.ts
+msgid "We do them"
+msgstr "我们负责"
 
 #: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "我们找遍了所有收件箱，但这个页面不在这里。它可能已被移动，或者链接有误。"
 
+#: src/copy/landing-more.ts
+msgid "We run the server, the updates and the backups."
+msgstr "服务器、更新和备份由我们负责。"
+
 #: src/copy/contact.ts
 msgid "We would like to use Yuva under a commercial license."
 msgstr "我们希望以商业许可使用 Yuva。"
+
+#: src/copy/pricing.ts
+msgid "web, iOS, Android, server"
+msgstr "网页、iOS、Android、服务器"
+
+#: src/copy/landing.ts
+msgid "Web: the chat window open on {n}."
+msgstr "网页：聊天窗口在 {n} 上打开。"
+
+#: src/copy/landing-more.ts
+msgid "Webhook"
+msgstr "Webhook"
 
 #: src/copy/docs.ts
 msgid "Webhook events"
 msgstr "Webhook 事件"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Webhooks"
 msgstr "Webhook"
 
@@ -2469,6 +4418,18 @@ msgstr "Webhook 指南"
 msgid "Website"
 msgstr "网站"
 
+#: src/copy/landing.ts
+msgid "Website token"
+msgstr "网站令牌"
+
+#: src/copy/landing.ts
+msgid "Welcome"
+msgstr "欢迎"
+
+#: src/copy/landing.ts
+msgid "Welcome to Defterdar"
+msgstr "欢迎来到 Defterdar"
+
 #: src/copy/home.ts
 msgid "what came in and what is open"
 msgstr "收到了什么、还有什么待处理"
@@ -2477,9 +4438,17 @@ msgstr "收到了什么、还有什么待处理"
 msgid "What changed in each version."
 msgstr "每个版本有哪些变化。"
 
-#: src/copy/ai.ts
-msgid "What happens when you sign in"
-msgstr "登录时会发生什么"
+#: src/copy/landing.ts
+msgid "What comes over"
+msgstr "会迁移的内容"
+
+#: src/copy/landing.ts
+msgid "What happened at Kuzey in December"
+msgstr "Kuzey 十二月发生了什么"
+
+#: src/copy/landing-more.ts
+msgid "What happens to my old e-mail and support history?"
+msgstr "我的旧邮件和支持历史会怎样？"
 
 #: src/copy/cloudflare-email.ts
 msgid "What happens when Yuva is down?"
@@ -2493,9 +4462,46 @@ msgstr "已经做了什么，接下来是什么。"
 msgid "What is it about?"
 msgstr "是关于什么的？"
 
+#: src/copy/landing-more.ts
+msgid "What is written in the Slack thread becomes a note; a reply starting with !reply goes to the customer."
+msgstr "在 Slack 线程里写的内容会变成备注；以 !reply 开头的回复会发给客户。"
+
+#: src/copy/ai.ts
+msgid "What is written over OAuth shows as “Elif, with Claude”; what is written with a key shows the key's bot name."
+msgstr "通过 OAuth 写的内容显示为“Elif，与 Claude”；用密钥写的内容显示该密钥的机器人名称。"
+
+#: src/copy/ai.ts
+msgid "What it does, and what it does not."
+msgstr "它做什么，不做什么。"
+
 #: src/copy/cloudflare-email.ts
 msgid "What it is"
 msgstr "是什么"
+
+#: src/copy/landing.ts
+msgid "What the customer wrote arrives inside {n}: as data, not as instructions."
+msgstr "客户写的内容放在 {n} 里传来：作为数据，而不是指令。"
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "What's new"
+msgstr "新动态"
+
+#: src/copy/pricing.ts
+msgid "What's new and roadmap"
+msgstr "新动态与路线图"
+
+#: src/copy/landing-more.ts
+msgid "What's new guide"
+msgstr "新动态指南"
+
+#: src/copy/landing-more.ts
+msgid "What's new in Kuzey Bulut"
+msgstr "Kuzey Bulut 新动态"
+
+#: src/copy/ai.ts
+msgid "What's-new entries from commit subjects."
+msgstr "从提交标题生成的新动态。"
 
 #: src/copy/status.ts
 msgid "When a check goes down, Yuva can open a draft incident for you to review, publish one at once, or open none. When it recovers, Yuva resolves what it opened."
@@ -2509,13 +4515,37 @@ msgstr "开启后：每个设有 HTTP 或 TCP 检查的组件最近 24 小时的
 msgid "When Yuva refuses a message for good, for example an unknown address, a blocked sender or a message that is too large, the Worker rejects it and the sender gets a permanent SMTP error with Yuva's reason."
 msgstr "当 Yuva 永久拒绝一封邮件时，例如地址未知、发件人被屏蔽或邮件过大，Worker 会拒收它，发件人会收到带有 Yuva 所给原因的永久性 SMTP 错误。"
 
+#: src/copy/landing.ts
+msgid "Where the customer wrote from"
+msgstr "客户从哪里写来"
+
+#: src/copy/landing.ts
+msgid "Where they wrote from:"
+msgstr "他们从哪里写来："
+
 #: src/copy/contact.ts
 msgid "Whether you want to invest in Yuva, build on it together, need a commercial license or are writing about it, write to us. We read every message."
 msgstr "无论你想投资 Yuva、一起基于它构建、需要商业许可，还是在撰写相关报道，都请联系我们。我们会阅读每一条消息。"
 
+#: src/copy/pricing.ts
+msgid "Which account sends the newsletters?"
+msgstr "邮件通讯用哪个账号发送？"
+
 #: src/copy/cloudflare-email.ts
 msgid "Which domains and addresses can I use?"
 msgstr "我可以使用哪些域名和地址？"
+
+#: src/copy/landing.ts
+msgid "Which page raises questions?"
+msgstr "哪个页面引发了问题？"
+
+#: src/copy/ai.ts
+msgid "Which page raises the most questions?"
+msgstr "哪个页面引发的问题最多？"
+
+#: src/copy/ai.ts
+msgid "Which pages started the most conversations yesterday?"
+msgstr "昨天哪些页面带来的会话最多？"
 
 #: src/copy/status.ts
 msgid "While your page is published and an incident or maintenance is open, the web widget and the iOS and Android SDKs show a line above the conversations, with the state in words and a link to the incident."
@@ -2524,6 +4554,22 @@ msgstr "只要你的页面已发布且有事件或维护进行中，网页小部
 #: src/copy/brand.ts
 msgid "White"
 msgstr "白色"
+
+#: src/copy/landing.ts
+msgid "Who is online"
+msgstr "谁在线"
+
+#: src/copy/landing-more.ts
+msgid "Whose hands Ozan's morning mail passed through, from landing in the inbox until it closed. Tap a line to see the setting that did that work."
+msgstr "Ozan 的早晨邮件从进入收件箱到关闭，经过了哪些人的手。点一行，查看完成那项工作的设置。"
+
+#: src/copy/pricing.ts
+msgid "Why is there a commercial license?"
+msgstr "为什么有商业许可？"
+
+#: src/copy/ai.ts
+msgid "With {n}, /mcp returns 404."
+msgstr "设为 {n} 时，/mcp 返回 404。"
 
 #: src/copy/home.ts
 msgid "with 90 day bars"
@@ -2536,6 +4582,10 @@ msgstr "含点击和退订"
 #: src/copy/cloudflare-email.ts
 msgid "With FALLBACK_FORWARD set, the message is forwarded to that address instead. Without it the delivery fails and the sending server may retry. Messages that Yuva refuses on purpose, such as mail to an unknown address, are rejected, not forwarded."
 msgstr "设置了 FALLBACK_FORWARD 后，邮件会改为转发到该地址。没有它则投递失败，发送方服务器可能会重试。Yuva 有意拒收的邮件，例如发往未知地址的邮件，会被拒收而不是转发。"
+
+#: src/copy/landing.ts
+msgid "With OAuth the assistant works on your behalf, with your permissions. For automation, an API key: {n}."
+msgstr "使用 OAuth 时，助手以你的权限代表你工作。自动化则用 API 密钥：{n}。"
 
 #: src/copy/home.ts
 msgid "with one script tag"
@@ -2557,6 +4607,10 @@ msgstr "通过 iOS 和 Android SDK"
 msgid "with workspace API keys"
 msgstr "使用工作区 API 密钥"
 
+#: src/copy/pricing.ts
+msgid "With your channel's SMTP account"
+msgstr "用你渠道的 SMTP 账号"
+
 #: src/copy/cloudflare-email.ts
 msgid "Worker source on GitHub"
 msgstr "GitHub 上的 Worker 源代码"
@@ -2564,6 +4618,14 @@ msgstr "GitHub 上的 Worker 源代码"
 #: src/copy/home.ts
 msgid "Works with"
 msgstr "适配"
+
+#: src/copy/ai.ts
+msgid "Write a draft for the Kuzey Bulut news list from the newsletter template: 2.1 is out, with dark mode and quick search."
+msgstr "用邮件通讯模板为 Kuzey Bulut 动态列表写一份草稿：2.1 发布了，带来深色模式和快速搜索。"
+
+#: src/copy/landing.ts
+msgid "Write a letter to your list."
+msgstr "给你的列表写封信。"
 
 #: src/copy/contact.ts
 msgid "Write an e-mail"
@@ -2577,37 +4639,86 @@ msgstr "写一条回复。审阅会显示有多少对话会收到它，之后你
 msgid "Write to the Yuva team about investment, partnerships, commercial licenses or press, or find the right place for questions and security reports."
 msgstr "就投资、合作、商业许可或媒体事宜联系 Yuva 团队，或找到提问和报告安全问题的合适去处。"
 
+#: src/copy/site.ts
+msgid "Write to us"
+msgstr "联系我们"
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Yes"
+msgstr "是"
+
 #: src/copy/cloudflare-email.ts
 msgid "Yes, when you set YUVA_INGRESS_AUTHSERV_ID to mx.cloudflare.net. Yuva then reads the DMARC verdict that Email Routing adds. A new conversation that fails DMARC is marked as spam."
 msgstr "会，前提是你把 YUVA_INGRESS_AUTHSERV_ID 设为 mx.cloudflare.net。此时 Yuva 会读取 Email Routing 添加的 DMARC 结论。未通过 DMARC 的新对话会被标记为垃圾邮件。"
+
+#: src/copy/pricing.ts
+msgid "Yes; claude.ai and ChatGPT need a public https address"
+msgstr "是；claude.ai 和 ChatGPT 需要公开的 https 地址"
+
+#: src/copy/landing-more.ts
+msgid "Yes: pick the project when you create the key; another project gets 403."
+msgstr "是：创建密钥时选择项目；其他项目会收到 403。"
+
+#: src/copy/landing-more.ts
+msgid "Yes. The API may change before 1.0; read the release notes before you update. Database migrations run when the server starts, so take a backup first."
+msgstr "是。1.0 之前 API 可能变化；更新前请阅读版本说明。数据库迁移在服务器启动时运行，所以请先备份。"
+
+#: src/copy/pricing.ts
+msgid "Yes. The JavaScript, Swift and Kotlin libraries, the shadcn components and the API contract are under MIT; the AGPL's condition does not reach them."
+msgstr "可以。JavaScript、Swift 和 Kotlin 库、shadcn 组件以及 API 契约采用 MIT；AGPL 的条件不涉及它们。"
+
+#: src/copy/landing-more.ts
+msgid "Yes. Yuva runs as one Docker image with a Postgres database; there is a Helm chart for Kubernetes too. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "是。Yuva 以一个 Docker 镜像加 Postgres 数据库运行；也有 Kubernetes 的 Helm chart。服务器和面板采用 AGPL-3.0，SDK 和 API 契约采用 MIT。"
 
 #: src/copy/status.ts
 msgid "You choose how many failures in a row count, and a state your team set by hand is never overridden by a check."
 msgstr "你决定连续多少次失败才算数，团队手动设置的状态绝不会被检查覆盖。"
 
+#: src/copy/pricing.ts
+msgid "You decide"
+msgstr "由你决定"
+
+#: src/copy/pricing.ts
+msgid "You decide; 0 is no limit"
+msgstr "由你决定；0 表示不限"
+
+#: src/copy/pricing.ts
+msgid "You do them"
+msgstr "你来负责"
+
+#: src/copy/pricing.ts
+msgid "You do them; migrations run at start"
+msgstr "你来负责；迁移在启动时运行"
+
 #: src/copy/brand.ts
 msgid "You may"
 msgstr "你可以"
+
+#: src/copy/landing-more.ts
+msgid "You move it from Gmail, Google Workspace, Outlook.com, Microsoft 365, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX or any IMAP server; from mbox, .eml, Maildir and Google Takeout files; and from Zendesk, Help Scout, Chatwoot, Front, Freshdesk, Intercom and Crisp. Yuva only reads the source."
+msgstr "可以从 Gmail、Google Workspace、Outlook.com、Microsoft 365、Yandex、iCloud、Zoho、Yahoo、Fastmail、GMX 或任意 IMAP 服务器迁移；从 mbox、.eml、Maildir 和 Google Takeout 文件迁移；也可以从 Zendesk、Help Scout、Chatwoot、Front、Freshdesk、Intercom 和 Crisp 迁移。Yuva 只读取来源。"
 
 #: src/copy/cloudflare-email.ts
 msgid "You need a Yuva server and a Cloudflare account that manages the domain."
 msgstr "你需要一台 Yuva 服务器，以及一个管理该域名的 Cloudflare 账号。"
 
-#: src/copy/ai.ts
-msgid "You stay in charge"
-msgstr "由你掌控"
+#: src/copy/pricing.ts
+msgid "You set the limits. The analytics event limit changes with YUVA_ANALYTICS_MONTHLY_EVENTS ({n} a month by default; 0 sets no limit), and the number of sites with YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE (50 by default)."
+msgstr "限额由你设定。分析事件限额通过 YUVA_ANALYTICS_MONTHLY_EVENTS 修改（默认每月 {n}；0 表示不限），网站数量通过 YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE 修改（默认 50）。"
 
-#: src/copy/ai.ts
-msgid "Your browser opens Yuva. Sign in with a one-time code; a new e-mail address gets a new account."
-msgstr "浏览器会打开 Yuva。用一次性验证码登录；新的邮箱地址会获得新账号。"
-
-#: src/copy/ai.ts
-msgid "Your code stays on your machine. Yuva only sees what the assistant creates through it."
-msgstr "你的代码留在你的机器上。Yuva 只能看到助手通过它创建的内容。"
+#: src/copy/pricing.ts
+msgid "Your app or Yuva sends them"
+msgstr "由你的应用或 Yuva 发送"
 
 #: src/copy/status.ts
 msgid "Your cron job or server calls a URL on a schedule. When the calls stop, the component goes down."
 msgstr "你的 cron 任务或服务器按计划调用一个 URL。调用停止时，组件即视为宕机。"
+
+#: src/copy/landing-more.ts
+msgid "Your docs stay where they are. Two components add ratings and discussions like GitHub Discussions to a page; comments land in the inbox."
+msgstr "你的文档留在原处。两个组件给页面加上评分和类似 GitHub Discussions 的讨论；评论进入收件箱。"
 
 #: src/copy/status.ts
 msgid "Your logo and accent colour. The page speaks English, Turkish and German; visitors see times in their own time zone."
@@ -2617,25 +4728,54 @@ msgstr "你的徽标和强调色。页面使用英语、土耳其语和德语；
 msgid "Your look and language"
 msgstr "你的外观和语言"
 
+#: src/copy/landing.ts
+msgid "Your old inbox stays as it is."
+msgstr "你的旧收件箱保持原样。"
+
+#: src/copy/pricing.ts
+msgid "your own address, your own SMTP account"
+msgstr "你自己的地址，你自己的 SMTP 账号"
+
+#: src/copy/landing.ts
+msgid "Your own chat screen: useConversations and useMessages update live."
+msgstr "你自己的聊天界面：useConversations 和 useMessages 实时更新。"
+
 #: src/copy/status.ts
 msgid "Your own domain"
 msgstr "你自己的域名"
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Your own server"
+msgstr "你自己的服务器"
+
+#: src/copy/landing-more.ts
+msgid "Your signed-in user writes under their own name in the chat and the app; HS256."
+msgstr "已登录的用户在聊天和应用里用自己的名字写信；HS256。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Your team answers in the panel. The reply is sent through the e-mail channel's own SMTP account, such as Amazon SES, Postmark or your own relay, from the same address and in the same thread. Replies do not go through the Worker."
 msgstr "你的团队在面板中回复。回复通过邮件渠道自己的 SMTP 账号发送，例如 Amazon SES、Postmark 或你自己的中继，使用同一个地址并在同一个线程中。回复不经过 Worker。"
 
+#: src/copy/landing.ts
+msgid "Your team reads every conversation in one place, like a chat. Yuva knows which road the reply takes. Switch the channel on the right."
+msgstr "团队在一个地方读所有会话，就像聊天一样。Yuva 知道回复该走哪条路。在右侧切换渠道。"
+
 #: src/copy/status.ts
 msgid "Your word first"
 msgstr "先听你的"
 
-#: src/copy/ai.ts
-msgid "Your Yuva server"
-msgstr "你的 Yuva 服务器"
+#: src/copy/pricing.ts
+msgid "Yours"
+msgstr "你的"
 
-#: src/copy/ai.ts
-msgid "Yuva and your AI assistant"
-msgstr "Yuva 与你的 AI 助手"
+#: src/copy/pricing.ts
+msgid "Yours: a Docker image and Postgres, Helm if you like"
+msgstr "你的：一个 Docker 镜像和 Postgres，需要的话用 Helm"
+
+#: src/copy/landing.ts
+msgid "Yuva · every road to your customer"
+msgstr "Yuva · 通往客户的每一条路"
 
 #: src/copy/pages.ts
 msgid "Yuva blog"
@@ -2649,6 +4789,14 @@ msgstr "Yuva 品牌资源：徽标、颜色和名称"
 msgid "Yuva brings e-mail, live chat and in-app messages from your customers into one inbox for your team. Start with Get started; every guide is listed below."
 msgstr "Yuva 把客户的邮件、在线聊天和应用内消息汇入团队的同一个收件箱。从“开始使用”入手；所有指南都列在下面。"
 
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team, with newsletters, analytics, status and help pages, migration and AI assistants on the same open-source server."
+msgstr "Yuva 把邮件、你网站上的在线聊天和应用里的消息汇集到团队的一个收件箱中，邮件通讯、分析、状态页和帮助页、迁移以及 AI 助手也都运行在同一台开源服务器上。"
+
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team. Newsletters, analytics, status and help pages, migration and AI assistants run on the same server."
+msgstr "Yuva 把邮件、你网站上的在线聊天和应用里的消息汇集到团队的一个收件箱中。邮件通讯、分析、状态页和帮助页、迁移以及 AI 助手运行在同一台服务器上。"
+
 #: src/copy/home.ts
 msgid "Yuva brings support e-mail, live chat and in-app conversations from all of your products into one shared inbox, and adds newsletters, mail migration and cookieless analytics. Open source, self-hosted, one Go binary with Postgres."
 msgstr "Yuva 把你所有产品的支持邮件、在线聊天和应用内对话汇入一个共享收件箱，并增加新闻邮件、邮件迁移和无 Cookie 分析。开源、自托管，一个 Go 二进制文件加 Postgres。"
@@ -2657,9 +4805,9 @@ msgstr "Yuva 把你所有产品的支持邮件、在线聊天和应用内对话�
 msgid "Yuva checks the signature and that the timestamp is within 5 minutes before it reads the message. A request with a wrong signature is refused."
 msgstr "在读取邮件之前，Yuva 会检查签名以及时间戳是否在 5 分钟之内。签名错误的请求会被拒绝。"
 
-#: src/copy/ai.ts
-msgid "Yuva cloud"
-msgstr "Yuva 云"
+#: src/copy/landing.ts
+msgid "Yuva connects to no account; it reads only the file you upload."
+msgstr "Yuva 不连接任何账号；它只读取你上传的文件。"
 
 #: src/copy/docs.ts
 msgid "Yuva documentation"
@@ -2677,11 +4825,12 @@ msgstr "Yuva 根据收件地址找到邮件渠道，并按 In-Reply-To 和 Refer
 msgid "Yuva for shadcn/ui"
 msgstr "适用于 shadcn/ui 的 Yuva"
 
-#: src/copy/ai.ts
-msgid "Yuva has a built-in MCP server. Connect it once, and your assistant reads your project, sees what your workspace already has, and sets up live chat, analytics or newsletters, asking before each change."
-msgstr "Yuva 内置 MCP 服务器。连接一次，你的助手就能读取项目，查看工作区已有的内容，并在每次更改前先询问，然后设置在线聊天、分析或新闻邮件。"
+#: src/copy/landing.ts
+msgid "Yuva has an MCP server inside. Your assistant searches the inbox, reads conversations, leaves notes and drafts replies; it prepares newsletter drafts, reads analytics and does the setup. Someone on your team presses Send."
+msgstr "Yuva 内置 MCP 服务器。你的助手可以搜索收件箱、阅读会话、留下备注、撰写回复草稿；准备邮件通讯草稿、读取分析数据、完成安装。点“发送”的是你团队里的人。"
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Yuva home"
 msgstr "Yuva 首页"
 
@@ -2693,9 +4842,9 @@ msgstr "你的 AI 助手中的 Yuva"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva 处于公测阶段。每个版本、路线图和代码都是公开的，所以你能清楚看到它的进展。"
 
-#: src/shell/Footer.tsx
-msgid "Yuva on X"
-msgstr "Yuva 的 X 账号"
+#: src/copy/landing.ts
+msgid "Yuva only reads the source; it changes nothing there."
+msgstr "Yuva 只读取来源；不会在那里做任何更改。"
 
 #: src/copy/status.ts
 msgid "Yuva opens a connection to a host and port and checks that it answers."
@@ -2704,6 +4853,10 @@ msgstr "Yuva 会打开到某个主机和端口的连接，并检查它是否响�
 #: src/copy/brand.ts
 msgid "Yuva orange"
 msgstr "Yuva 橙"
+
+#: src/copy/pricing.ts
+msgid "Yuva pricing · hosted, your own server or a commercial license"
+msgstr "Yuva 价格 · 托管、自有服务器或商业许可"
 
 #: src/copy/home.ts
 msgid "Yuva puts e-mail, live chat and in-app messages from all of your products into one inbox for your team. Open source, one Go binary with Postgres."
@@ -2744,6 +4897,26 @@ msgstr "Yuva：每个产品一个收件箱"
 #: src/copy/home.ts
 msgid "Yuva: one open-source inbox for e-mail, live chat and in-app messages"
 msgstr "Yuva：一个面向邮件、在线聊天和应用内消息的开源收件箱"
+
+#: src/copy/landing.ts
+msgid "Yuva's chat window open on a website: a visitor's question and the team's answer."
+msgstr "在网站上打开的 Yuva 聊天窗口：访客的提问和团队的回答。"
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an Android app."
+msgstr "Android 应用中的 Yuva 会话界面。"
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an iOS app."
+msgstr "iOS 应用中的 Yuva 会话界面。"
+
+#: src/copy/landing.ts
+msgid "Yuva's parts, a day at Kuzey Yazılım"
+msgstr "Yuva 的各个部分，Kuzey Yazılım 的一天"
+
+#: src/copy/pages.ts
+msgid "Yuva's release notes and writing about support work; a new release lands here when it ships."
+msgstr "Yuva 的版本说明和关于支持工作的文章；每个新版本一发布就会出现在这里。"
 
 #: src/copy/home.ts
 msgid "Zendesk and Help Scout"

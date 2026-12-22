@@ -7,9 +7,21 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: vi\n"
 
-#: src/shell/Footer.tsx
-msgid "“Yuva” is Turkish for nest, or home."
-msgstr "“Yuva” trong tiếng Thổ Nhĩ Kỳ có nghĩa là tổ ấm, hay mái nhà."
+#: src/copy/landing.ts
+msgid "--header for an API key."
+msgstr "--header cho khóa API."
+
+#: src/copy/landing-more.ts
+msgid "“change billing address”, 23 times in the last 30 days. That is the next article."
+msgstr "“đổi địa chỉ thanh toán”, 23 lần trong 30 ngày qua. Đó là bài viết tiếp theo."
+
+#: src/copy/ai.ts
+msgid "“List my inboxes in Yuva and draft a reply in Turkish to the open conversation in the Turkish inbox.” In your project's folder the {n} prompt plans how to add Yuva to the project; your code does not go to Yuva."
+msgstr "“Liệt kê các hộp thư của tôi trong Yuva và viết bản nháp trả lời bằng tiếng Thổ Nhĩ Kỳ cho cuộc hội thoại đang mở trong hộp thư tiếng Thổ.” Trong thư mục dự án, prompt {n} lên kế hoạch cách thêm Yuva vào dự án; mã của bạn không được gửi tới Yuva."
+
+#: src/copy/landing-more.ts
+msgid "“Was this helpful?” beside the articles"
+msgstr "“Bài này có hữu ích không?” bên cạnh bài viết"
 
 #: src/copy/pages.ts
 msgid "{count} changes"
@@ -28,6 +40,50 @@ msgstr "{count} bản phát hành, mới nhất là {version}"
 msgid "{count} sections"
 msgstr "{count} mục"
 
+#: src/copy/pricing.ts
+msgid "{n} a month"
+msgstr "{n} mỗi tháng"
+
+#: src/copy/landing-more.ts
+msgid "{n} articles"
+msgstr "{n} bài viết"
+
+#: src/copy/landing.ts
+msgid "{n} conversations from Zendesk"
+msgstr "{n} cuộc hội thoại từ Zendesk"
+
+#: src/copy/landing-more.ts
+msgid "{n} feedback linked"
+msgstr "{n} góp ý đã liên kết"
+
+#: src/copy/landing.ts
+msgid "{n} mails a second"
+msgstr "{n} email mỗi giây"
+
+#: src/copy/ai.ts
+msgid "{n} requests a minute"
+msgstr "{n} yêu cầu mỗi phút"
+
+#: src/copy/landing.ts
+msgid "{n} subscribers"
+msgstr "{n} người đăng ký"
+
+#: src/copy/pricing.ts
+msgid "{n} templates; English, Turkish, German"
+msgstr "{n} mẫu; tiếng Anh, tiếng Thổ Nhĩ Kỳ, tiếng Đức"
+
+#: src/copy/landing.ts
+msgid "{n} visitors"
+msgstr "{n} khách truy cập"
+
+#: src/copy/landing.ts
+msgid "{n} visitors yesterday"
+msgstr "{n} khách truy cập hôm qua"
+
+#: src/copy/landing.ts
+msgid "{n} waiting"
+msgstr "{n} đang chờ"
+
 #: src/copy/templates.ts
 msgid "{name} e-mail preview"
 msgstr "Xem trước email {name}"
@@ -36,13 +92,61 @@ msgstr "Xem trước email {name}"
 msgid "{name} endpoints of the Yuva API."
 msgstr "Các endpoint {name} của API Yuva."
 
+#: src/copy/landing.ts
+msgid "{name} guide"
+msgstr "Hướng dẫn {name}"
+
+#: src/copy/landing.ts
+msgid "{name}, answered"
+msgstr "{name}, đã trả lời"
+
+#: src/copy/landing.ts
+msgid "{name}, waiting {n}"
+msgstr "{name}, chờ {n}"
+
 #: src/copy/templates.ts
 msgid "{name}: {description} A free Yuva e-mail template."
 msgstr "{name}: {description} Mẫu email Yuva miễn phí."
 
+#: src/copy/landing.ts
+msgid "{range} · daily visitors"
+msgstr "{range} · khách truy cập mỗi ngày"
+
+#: src/copy/landing.ts
+msgid "/checkout"
+msgstr "/thanh-toan"
+
+#: src/copy/landing.ts
+msgid "/docs/api"
+msgstr "/docs/api"
+
+#: src/copy/landing.ts
+msgid "/pricing"
+msgstr "/bang-gia"
+
+#: src/copy/landing-more.ts
+msgid "$0"
+msgstr "0 $"
+
+#: src/copy/pricing.ts
+msgid "11 mailboxes, 7 help desks, 4 file types"
+msgstr "11 hộp thư, 7 help desk, 4 loại tệp"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map"
+msgstr "3 trên 12 xe không có trên bản đồ"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map. Screenshot attached. Version 4.2, iPhone 15."
+msgstr "3 trên 12 xe không có trên bản đồ. Đã đính kèm ảnh chụp màn hình. Phiên bản 4.2, iPhone 15."
+
 #: src/copy/status.ts
 msgid "90 days"
 msgstr "90 ngày"
+
+#: src/copy/landing.ts
+msgid "A bundler. Give the <yuva-chat> element the server attribute."
+msgstr "Một bundler. Gán thuộc tính server cho phần tử <yuva-chat>."
 
 #: src/copy/status.ts
 msgid "A check sets a component's state without anyone's hand, and Yuva tells your team when it goes down or up."
@@ -52,33 +156,85 @@ msgstr "Một lần kiểm tra đặt trạng thái của thành phần mà khô
 msgid "a contact and their data"
 msgstr "một liên hệ và dữ liệu của họ"
 
+#: src/copy/landing-more.ts
+msgid "A conversation does not close while a required field is empty."
+msgstr "Cuộc hội thoại không đóng được khi còn trường bắt buộc để trống."
+
+#: src/copy/landing-more.ts
+msgid "A conversation opened; the customer installed nothing and wrote as usual."
+msgstr "Một cuộc hội thoại được mở; khách hàng không cài gì và viết như mọi khi."
+
 #: src/copy/status.ts
 msgid "A customer can dismiss it. It returns when the incident gets a new update."
 msgstr "Khách hàng có thể đóng nó. Nó hiện lại khi sự cố có cập nhật mới."
+
+#: src/copy/ai.ts
+msgid "A customer in the Sefer inbox could not delete their card. Find them and draft a reply in Turkish."
+msgstr "Một khách hàng trong hộp thư Sefer không xóa được thẻ. Hãy tìm họ và viết bản nháp trả lời bằng tiếng Thổ Nhĩ Kỳ."
 
 #: src/copy/cloudflare-email.ts
 msgid "A customer writes to one of your support addresses, for example support@example.com."
 msgstr "Một khách hàng viết đến một trong các địa chỉ hỗ trợ của bạn, ví dụ support@example.com."
 
+#: src/copy/landing-more.ts
+msgid "A day in a conversation's life."
+msgstr "Một ngày của một cuộc hội thoại."
+
 #: src/copy/home.ts
 msgid "A finished import in the panel: 6 conversations and 12 messages copied from an mbox file, with a note that Yuva has no access to your mailbox."
 msgstr "Một lần nhập đã hoàn tất trong bảng điều khiển: 6 cuộc trò chuyện và 12 tin nhắn được sao chép từ tệp mbox, kèm ghi chú rằng Yuva không có quyền truy cập hộp thư của bạn."
+
+#: src/copy/landing.ts
+msgid "A floating button and the chat window: files, pasted images, a screenshot of the page, typing indicator, “Seen”."
+msgstr "Nút nổi và cửa sổ chat: tệp, ảnh dán vào, ảnh chụp trang, chỉ báo đang gõ, “Đã xem”."
 
 #: src/copy/status.ts
 msgid "A footer band: a coloured square and the state in words, a strip of 90 days with the uptime, and Status by Yuva."
 msgstr "Một dải chân trang: ô vuông màu và trạng thái bằng lời, dải 90 ngày với thời gian hoạt động, và Status by Yuva."
 
+#: src/copy/landing-more.ts
+msgid "A GitHub or Linear issue"
+msgstr "Một issue trên GitHub hoặc Linear"
+
+#: src/copy/ai.ts
+msgid "A help article draft from a conversation or a topic."
+msgstr "Bản nháp bài trợ giúp từ một cuộc hội thoại hoặc chủ đề."
+
 #: src/copy/contact.ts
 msgid "A hosted service and commercial licenses"
 msgstr "Dịch vụ được lưu trữ và giấy phép thương mại"
+
+#: src/copy/landing.ts
+msgid "A live chat channel and your allowed addresses. The key (yuva_pk_…) is not a secret."
+msgstr "Một kênh chat trực tiếp và các địa chỉ bạn cho phép. Khóa (yuva_pk_…) không phải bí mật."
 
 #: src/copy/cloudflare-email.ts
 msgid "A message can be up to 25 MiB including attachments, which is the Cloudflare Email Routing limit. Yuva keeps up to 50 attachments per message, each within the server's attachment size limit (25 MiB by default) and allowed types; it leaves out the rest."
 msgstr "Một thư có thể nặng tới 25 MiB kể cả tệp đính kèm, đó là giới hạn của Cloudflare Email Routing. Yuva giữ tối đa 50 tệp đính kèm mỗi thư, mỗi tệp nằm trong giới hạn dung lượng tệp đính kèm của máy chủ (mặc định 25 MiB) và thuộc các loại được phép; phần còn lại bị bỏ qua."
 
+#: src/copy/landing-more.ts
+msgid "a message starting with !reply → reply to the customer"
+msgstr "tin nhắn bắt đầu bằng !reply → trả lời khách hàng"
+
+#: src/copy/ai.ts
+msgid "A newsletter draft from a summary; it never schedules."
+msgstr "Bản nháp bản tin từ một tóm tắt; không bao giờ lên lịch."
+
+#: src/copy/landing-more.ts
+msgid "A newsletter draft to subscribers, if you like"
+msgstr "Bản nháp bản tin gửi người đăng ký, nếu bạn muốn"
+
+#: src/copy/landing.ts
+msgid "A newsletter, product news or an announcement to subscribers who opted in. Start from a ready template; the designer turns it into HTML that works in mail programs, plain text and dark mode."
+msgstr "Bản tin, tin sản phẩm hoặc thông báo gửi người đăng ký đã đồng ý. Bắt đầu từ một mẫu có sẵn; trình thiết kế biến nó thành HTML chạy được trong các chương trình email, dưới dạng văn bản thuần và ở chế độ tối."
+
 #: src/copy/status.ts
 msgid "A notice waits 60 seconds so you can undo it, and notices about one incident keep their distance, so a long outage does not flood inboxes."
 msgstr "Một thông báo chờ 60 giây để bạn có thể hoàn tác, và các thông báo về cùng một sự cố được giãn cách, để một sự cố kéo dài không làm ngập hộp thư."
+
+#: src/copy/landing.ts
+msgid "A notification goes to his phone; tapping it opens this conversation."
+msgstr "Một thông báo đến điện thoại của anh ấy; chạm vào sẽ mở cuộc hội thoại này."
 
 #: src/copy/status.ts
 msgid "A page stays private until you publish it, and your team previews it in the panel before that."
@@ -100,13 +256,45 @@ msgstr "Một trang công khai về tình trạng sản phẩm của bạn, tron
 msgid "A public status page with components, incidents, maintenance and history, kept current by checks and by your team. E-mail subscribers, a line in the chat widget and the apps, and one reply to everyone who wrote."
 msgstr "Một trang trạng thái công khai với thành phần, sự cố, bảo trì và lịch sử, được cập nhật nhờ các lần kiểm tra và nhóm của bạn. Người đăng ký e-mail, một dòng trong widget chat và ứng dụng, và một phản hồi cho mọi người đã viết."
 
+#: src/copy/landing.ts
+msgid "A React project with shadcn/ui."
+msgstr "Một dự án React có shadcn/ui."
+
+#: src/copy/ai.ts
+msgid "A reply draft for a conversation."
+msgstr "Bản nháp trả lời cho một cuộc hội thoại."
+
+#: src/copy/landing.ts
+msgid "A reply to a newsletter becomes a conversation in the inbox."
+msgstr "Thư trả lời một bản tin trở thành cuộc hội thoại trong hộp thư."
+
+#: src/copy/landing-more.ts
+msgid "A rule runs by itself when something happens: it checks conditions, labels, assigns, replies or calls a webhook."
+msgstr "Quy tắc tự chạy khi có chuyện xảy ra: kiểm tra điều kiện, gắn nhãn, phân công, trả lời hoặc gọi webhook."
+
 #: src/copy/status.ts
 msgid "A sample status page: the overall state, an open incident and four components with their last 90 days as coloured bars."
 msgstr "Trang trạng thái mẫu: trạng thái chung, một sự cố đang mở và bốn thành phần với 90 ngày gần nhất dưới dạng các thanh màu."
 
+#: src/copy/landing-more.ts
+msgid "A separate API key per project"
+msgstr "Khóa API riêng cho mỗi dự án"
+
+#: src/copy/landing-more.ts
+msgid "A signed request goes to your backend: send a push, match contacts."
+msgstr "Một yêu cầu có chữ ký gửi tới backend của bạn: gửi push, ghép danh bạ."
+
 #: src/copy/cloudflare-email.ts
 msgid "A small open-source Worker"
 msgstr "Một Worker mã nguồn mở nhỏ gọn"
+
+#: src/copy/landing-more.ts
+msgid "A subscription's payment method"
+msgstr "Phương thức thanh toán của gói đăng ký"
+
+#: src/copy/ai.ts
+msgid "A summary of a long conversation."
+msgstr "Tóm tắt một cuộc hội thoại dài."
 
 #: src/copy/shadcn.ts
 msgid "A Yuva chat channel and its public key (yuva_pk_…)."
@@ -120,9 +308,21 @@ msgstr "Trang trạng thái Yuva cho biết sản phẩm của bạn có hoạt 
 msgid "Accepted answer"
 msgstr "Câu trả lời được chấp nhận"
 
+#: src/copy/landing.ts
+msgid "Access token"
+msgstr "Mã truy cập"
+
+#: src/copy/landing-more.ts
+msgid "Account and sign-in"
+msgstr "Tài khoản và đăng nhập"
+
 #: src/copy/shadcn.ts
 msgid "Add every origin that will show the components as an allowed origin: your site and your development server."
 msgstr "Thêm mọi origin sẽ hiển thị các thành phần làm origin được phép: trang web và máy chủ phát triển của bạn."
+
+#: src/copy/landing.ts
+msgid "Add headers for an API key."
+msgstr "Thêm headers cho khóa API."
 
 #: src/copy/status.ts
 msgid "Add it for a second row with each component's state."
@@ -137,37 +337,44 @@ msgid "Add shadows or outlines"
 msgstr "Thêm bóng đổ hoặc viền"
 
 #: src/copy/ai.ts
-msgid "Add this to .cursor/mcp.json in your project:"
-msgstr "Thêm đoạn này vào .cursor/mcp.json trong dự án của bạn:"
-
-#: src/copy/ai.ts
-msgid "Add this to .vscode/mcp.json in your project:"
-msgstr "Thêm đoạn này vào .vscode/mcp.json trong dự án của bạn:"
+msgid "Add the server to your assistant"
+msgstr "Thêm máy chủ vào trợ lý của bạn"
 
 #: src/copy/shadcn.ts
 msgid "Add your first item"
 msgstr "Thêm mục đầu tiên của bạn"
 
-#: src/copy/ai.ts
-msgid "Add Yuva in your terminal:"
-msgstr "Thêm Yuva trong terminal của bạn:"
-
-#: src/copy/ai.ts
-msgid "Add Yuva live chat to this site."
-msgstr "Thêm chat trực tiếp của Yuva vào trang web này."
-
 #: src/copy/pages.ts
 msgid "Added"
 msgstr "Đã thêm"
 
-#: src/shell/Footer.tsx
+#: src/copy/ai.ts
+msgid "Adds the site or app and puts the code in the project."
+msgstr "Thêm trang web hoặc ứng dụng và đưa mã vào dự án."
+
+#: src/copy/landing.ts
+msgid "After sending · newsletter of {n}"
+msgstr "Sau khi gửi · bản tin tới {n}"
+
+#: src/copy/site.ts
 msgid "AI assistants"
 msgstr "Trợ lý AI"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "AI assistants · MCP"
+msgstr "Trợ lý AI · MCP"
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "AI assistants and MCP"
 msgstr "Trợ lý AI và MCP"
+
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/pricing.ts
+msgid "All"
+msgstr "Tất cả"
 
 #: src/copy/pages.ts
 msgid "All posts"
@@ -177,6 +384,10 @@ msgstr "Tất cả bài viết"
 msgid "All releases on GitHub"
 msgstr "Tất cả bản phát hành trên GitHub"
 
+#: src/copy/landing-more.ts
+msgid "All systems operational"
+msgstr "Mọi hệ thống đều hoạt động"
+
 #: src/copy/templates.ts
 msgid "All templates"
 msgstr "Tất cả mẫu"
@@ -185,9 +396,25 @@ msgstr "Tất cả mẫu"
 msgid "Already have an account?"
 msgstr "Đã có tài khoản?"
 
+#: src/copy/pricing.ts
+msgid "Always the SMTP account of your e-mail channel, or a separate account for newsletters if you like. On a server someone else runs, a new workspace may need approval before it sends newsletters."
+msgstr "Luôn là tài khoản SMTP của kênh email, hoặc một tài khoản riêng cho bản tin nếu bạn muốn. Trên máy chủ do người khác vận hành, workspace mới có thể cần được duyệt trước khi gửi bản tin."
+
+#: src/copy/ai.ts
+msgid "An access token lives one hour and renews for up to {n} days. Revoke it in Settings → Connected apps."
+msgstr "Mã truy cập có hiệu lực một giờ và được gia hạn tới {n} ngày. Thu hồi trong Cài đặt → Ứng dụng đã kết nối."
+
+#: src/copy/landing.ts
+msgid "An admin's access token and the account number"
+msgstr "Mã truy cập của quản trị viên và số tài khoản"
+
 #: src/copy/status.ts
 msgid "An Atom feed that needs no subscription, a badge for your README, and the same page as JSON for your own site or app."
 msgstr "Một nguồn cấp Atom không cần đăng ký, một huy hiệu cho README của bạn và chính trang này dưới dạng JSON cho trang web hoặc ứng dụng của bạn."
+
+#: src/copy/pricing.ts
+msgid "an issue from feedback"
+msgstr "một issue từ góp ý"
 
 #: src/copy/status.ts
 msgid "An outage brings the same question by e-mail, chat and in the apps. Link those conversations to the incident, write one answer, and send it to all of them."
@@ -196,8 +423,23 @@ msgstr "Sự cố mang đến cùng một câu hỏi qua e-mail, chat và trong 
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Analytics"
 msgstr "Phân tích"
+
+#: src/copy/pricing.ts
+msgid "Analytics events"
+msgstr "Sự kiện phân tích"
+
+#: src/copy/landing.ts
+msgid "Analytics guide"
+msgstr "Hướng dẫn phân tích"
+
+#: src/copy/pricing.ts
+msgid "Analytics sites"
+msgstr "Trang web trong phân tích"
 
 #: src/copy/home.ts
 msgid "and funnels"
@@ -211,17 +453,30 @@ msgstr "và bảo trì theo lịch"
 msgid "and Postgres"
 msgstr "và Postgres"
 
+#: src/copy/landing.ts
+msgid "and the {init} prompt"
+msgstr "và prompt {init}"
+
 #: src/copy/home.ts
 msgid "and the inboxes they can see"
 msgstr "và các hộp thư họ có thể xem"
+
+#: src/copy/landing.ts
+msgid "Android: the Jetpack Compose screens."
+msgstr "Android: các màn hình Jetpack Compose."
 
 #: src/copy/status.ts
 msgid "Announce planned work with a window. Yuva starts and completes it on time."
 msgstr "Thông báo công việc đã lên kế hoạch với một khung giờ. Yuva bắt đầu và hoàn tất đúng giờ."
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Announcement"
 msgstr "Thông báo"
+
+#: src/copy/site.ts
+msgid "ANSWERED"
+msgstr "ĐÃ TRẢ LỜI"
 
 #: src/copy/cloudflare-email.ts
 msgid "Any domain you manage in Cloudflare and whose mail no other server handles, because Email Routing becomes its MX. Each e-mail channel has an address, or the catch-all *@example.com for every address of the domain that no channel has exactly. A subaddress such as support+billing@example.com reaches the channel of support@example.com."
@@ -231,12 +486,32 @@ msgstr "Bất kỳ tên miền nào bạn quản lý trong Cloudflare mà không
 msgid "API"
 msgstr "API"
 
-#: src/shell/Footer.tsx
-msgid "API contract"
-msgstr "Hợp đồng API"
+#: src/copy/site.ts
+msgid "API and OpenAPI"
+msgstr "API và OpenAPI"
+
+#: src/copy/landing-more.ts
+msgid "API and OpenAPI 3.1"
+msgstr "API và OpenAPI 3.1"
+
+#: src/copy/landing.ts
+msgid "API incident resolved"
+msgstr "Sự cố API đã xử lý"
 
 #: src/copy/docs.ts
 msgid "API key"
+msgstr "Khóa API"
+
+#: src/copy/landing.ts
+msgid "API key and your subdomain"
+msgstr "Khóa API và tên miền phụ của bạn"
+
+#: src/copy/ai.ts
+msgid "API key:"
+msgstr "Khóa API:"
+
+#: src/copy/landing-more.ts
+msgid "API keys"
 msgstr "Khóa API"
 
 #: src/copy/docs.ts
@@ -244,17 +519,87 @@ msgstr "Khóa API"
 msgid "API reference"
 msgstr "Tài liệu tham khảo API"
 
+#: src/copy/landing.ts
+msgid "API token"
+msgstr "Token API"
+
+#: src/copy/landing.ts
+msgid "api-2 ran out of memory. I moved it to 8 GB, no errors since 13:30. @Elif can you write to him?"
+msgstr "api-2 hết bộ nhớ. Tôi đã nâng lên 8 GB, không có lỗi từ 13:30. @Elif, bạn trả lời anh ấy nhé?"
+
+#: src/copy/pricing.ts
+msgid "API, webhooks, identity token"
+msgstr "API, webhook, token danh tính"
+
+#: src/copy/pricing.ts
+msgid "APNs and FCM"
+msgstr "APNs và FCM"
+
 #: src/copy/brand.ts
 msgid "App icon"
 msgstr "Biểu tượng ứng dụng"
+
+#: src/copy/landing.ts
+msgid "App password, over IMAP"
+msgstr "Mật khẩu ứng dụng, qua IMAP"
+
+#: src/copy/landing.ts
+msgid "App-specific password, over IMAP"
+msgstr "Mật khẩu riêng cho ứng dụng, qua IMAP"
+
+#: src/copy/landing.ts
+msgid "Approve the trial scan"
+msgstr "Duyệt bản quét thử"
 
 #: src/copy/contact.ts
 msgid "Apps"
 msgstr "Ứng dụng"
 
+#: src/copy/ai.ts
+msgid "Ask"
+msgstr "Hỏi"
+
+#: src/copy/ai.ts
+msgid "Ask your assistant."
+msgstr "Hỏi trợ lý của bạn."
+
+#: src/copy/landing-more.ts
+msgid "Asked before installing."
+msgstr "Câu hỏi trước khi cài đặt."
+
+#: src/copy/pricing.ts
+msgid "Asked before paying."
+msgstr "Câu hỏi trước khi trả tiền."
+
 #: src/copy/home.ts
 msgid "Assign"
 msgstr "Giao"
+
+#: src/copy/pricing.ts
+msgid "Assignment, automation, SLA"
+msgstr "Phân công, tự động hóa, SLA"
+
+#: src/copy/landing.ts
+msgid "Assignment, SLA, Slack"
+msgstr "Phân công, SLA, Slack"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Assistant"
+msgstr "Trợ lý"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Assistants"
+msgstr "Trợ lý"
+
+#: src/copy/landing.ts
+msgid "Assistants · MCP"
+msgstr "Trợ lý · MCP"
+
+#: src/copy/landing.ts
+msgid "Assistants page"
+msgstr "Trang trợ lý"
 
 #: src/copy/home.ts
 msgid "at a glance"
@@ -264,6 +609,18 @@ msgstr "trong nháy mắt"
 msgid "At a glance"
 msgstr "Trong nháy mắt"
 
+#: src/copy/landing.ts
+msgid "AT THE SOURCE"
+msgstr "TẠI NGUỒN"
+
+#: src/copy/landing-more.ts
+msgid "Atom feed"
+msgstr "Nguồn cấp Atom"
+
+#: src/copy/pricing.ts
+msgid "Atom feed, votes"
+msgstr "Nguồn cấp Atom, bình chọn"
+
 #: src/copy/home.ts
 msgid "Attributes"
 msgstr "Thuộc tính"
@@ -272,9 +629,13 @@ msgstr "Thuộc tính"
 msgid "Authentication"
 msgstr "Xác thực"
 
-#: src/copy/ai.ts
-msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
-msgstr "Khi quay lại trợ lý, Yuva đã được kết nối. Cài đặt → Ứng dụng đã kết nối sẽ hiển thị và cho phép thu hồi nó."
+#: src/copy/landing-more.ts
+msgid "Automatic assignment"
+msgstr "Phân công tự động"
+
+#: src/copy/landing-more.ts
+msgid "Automation rule"
+msgstr "Quy tắc tự động hóa"
 
 #: src/pages/_not-found.tsx
 msgid "Back to the home page"
@@ -293,24 +654,28 @@ msgstr "trước khi bất cứ thứ gì được gửi đi"
 msgid "Beta"
 msgstr "Beta"
 
+#: src/copy/landing-more.ts
+msgid "Beta: the API may change before 1.0. Read the release notes and take a backup before you update."
+msgstr "Beta: API có thể thay đổi trước 1.0. Hãy đọc ghi chú phát hành và sao lưu trước khi cập nhật."
+
 #: src/copy/shadcn.ts
 msgid "Blocks"
 msgstr "Khối"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Blog"
 msgstr "Blog"
 
 #: src/copy/brand.ts
+#: src/copy/site.ts
 msgid "Brand"
 msgstr "Thương hiệu"
 
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "Tài nguyên thương hiệu"
 
@@ -349,13 +714,49 @@ msgstr "Doanh nghiệp"
 msgid "By"
 msgstr "Bởi"
 
+#: src/copy/landing-more.ts
+msgid "By default a reader's first post goes live once approved"
+msgstr "Mặc định, bài đăng đầu tiên của người đọc hiện ra sau khi được duyệt"
+
+#: src/copy/landing.ts
+msgid "BY E-MAIL"
+msgstr "QUA EMAIL"
+
 #: src/copy/home.ts
 msgid "by e-mail, with double opt-in"
 msgstr "qua e-mail, với xác nhận kép"
 
+#: src/copy/landing-more.ts
+msgid "By inbox or team; round robin or to whoever has the fewest open conversations, with a cap per person."
+msgstr "Theo hộp thư hoặc nhóm; lần lượt hoặc cho người có ít hội thoại mở nhất, có giới hạn mỗi người."
+
+#: src/copy/landing.ts
+msgid "BY PUSH"
+msgstr "QUA PUSH"
+
+#: src/copy/ai.ts
+msgid "Called by name in your assistant; each works only with the scopes you allow."
+msgstr "Gọi theo tên trong trợ lý của bạn; mỗi mục chỉ hoạt động với quyền bạn cấp."
+
+#: src/copy/ai.ts
+msgid "Can be turned off."
+msgstr "Có thể tắt."
+
+#: src/copy/landing-more.ts
+msgid "Can I tie a key to a single project?"
+msgstr "Tôi có thể gắn một khóa với một dự án không?"
+
+#: src/copy/pricing.ts
+msgid "Can I use the SDKs in my closed-source app?"
+msgstr "Tôi có dùng SDK trong ứng dụng mã nguồn đóng được không?"
+
 #: src/copy/cloudflare-email.ts
 msgid "Can someone forge mail to my Yuva server?"
 msgstr "Có ai giả mạo được thư gửi đến máy chủ Yuva của tôi không?"
+
+#: src/copy/landing-more.ts
+msgid "Can the assistant write to my customer on its own?"
+msgstr "Trợ lý có thể tự viết cho khách hàng của tôi không?"
 
 #: src/copy/status.ts
 msgid "Certificates"
@@ -364,6 +765,10 @@ msgstr "Chứng chỉ"
 #: src/copy/brand.ts
 msgid "Change its colours"
 msgstr "Đổi màu của nó"
+
+#: src/copy/landing-more.ts
+msgid "Change or delete a saved card"
+msgstr "Đổi hoặc xóa thẻ đã lưu"
 
 #: src/copy/pages.ts
 msgid "Changed"
@@ -377,10 +782,19 @@ msgstr "Nhật ký thay đổi"
 msgid "CHANGELOG.md"
 msgstr "CHANGELOG.md"
 
+#: src/copy/landing.ts
+msgid "CHANGES"
+msgstr "THAY ĐỔI"
+
+#: src/copy/landing-more.ts
+msgid "channel: e-mail · destek@kuzeyyazilim.com"
+msgstr "kênh: email · destek@kuzeyyazilim.com"
+
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Channels"
 msgstr "Kênh"
 
@@ -392,6 +806,10 @@ msgstr "Chat và e-mail hoạt động bình thường."
 msgid "Chat messages arrive late"
 msgstr "Tin nhắn chat đến muộn"
 
+#: src/copy/landing.ts
+msgid "Chat window guide"
+msgstr "Hướng dẫn cửa sổ chat"
+
 #: src/copy/home.ts
 msgid "checks before you send"
 msgstr "kiểm tra trước khi gửi"
@@ -401,19 +819,38 @@ msgid "Checks keep it current"
 msgstr "Các lần kiểm tra giữ trang luôn cập nhật"
 
 #: src/copy/ai.ts
-msgid "Choose the workspace and what the assistant may do, then approve."
-msgstr "Chọn không gian làm việc và những gì trợ lý được phép làm, rồi phê duyệt."
+msgid "Choose how it signs in"
+msgstr "Chọn cách nó đăng nhập"
+
+#: src/copy/ai.ts
+msgid "Claude · connected to Yuva"
+msgstr "Claude · đã kết nối với Yuva"
 
 #: src/copy/header.ts
 msgid "Claude drafts, you send."
 msgstr "Claude soạn nháp, bạn gửi."
 
+#: src/copy/landing.ts
+msgid "Claude writes drafts"
+msgstr "Claude viết bản nháp"
+
+#: src/copy/ai.ts
+msgid "Claude, ChatGPT, Cursor, VS Code or Gemini CLI connect to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "Claude, ChatGPT, Cursor, VS Code hoặc Gemini CLI kết nối tới máy chủ MCP trong Yuva. Trợ lý đọc và viết bản nháp với quyền bạn cấp; người gửi vẫn là nhóm của bạn."
+
 #: src/copy/brand.ts
 msgid "Click a colour to copy its hex code."
 msgstr "Nhấp vào một màu để sao chép mã hex của nó."
 
+#: src/copy/landing.ts
+msgid "clicked"
+msgstr "đã nhấp"
+
+#: src/copy/landing-more.ts
+msgid "Closed"
+msgstr "Đã đóng"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "Email qua Cloudflare"
 
@@ -437,17 +874,46 @@ msgstr "Cloudflare® Email Routing nhận thư gửi đến các địa chỉ h�
 msgid "Code"
 msgstr "Mã"
 
+#: src/copy/landing-more.ts
+msgid "Collections and articles in several languages. Searched from the page, from the chat window's home screen and from the team's reply box."
+msgstr "Bộ sưu tập và bài viết bằng nhiều ngôn ngữ. Tìm được từ trang, từ màn hình chính của cửa sổ chat và từ ô trả lời của nhóm."
+
+#: src/copy/pricing.ts
+msgid "collections, several languages"
+msgstr "bộ sưu tập, nhiều ngôn ngữ"
+
 #: src/copy/brand.ts
 msgid "Colours"
 msgstr "Màu sắc"
 
 #: src/copy/contact.ts
+#: src/copy/landing-more.ts
 msgid "Commercial license"
 msgstr "Giấy phép thương mại"
+
+#: src/copy/pricing.ts
+msgid "Commercial license; SDKs MIT"
+msgstr "Giấy phép thương mại; SDK MIT"
+
+#: src/copy/landing-more.ts
+msgid "Company name on invoices"
+msgstr "Tên công ty trên hóa đơn"
 
 #: src/copy/pages.ts
 msgid "Compare changes"
 msgstr "So sánh thay đổi"
+
+#: src/copy/landing-more.ts
+msgid "Compare every part by plan"
+msgstr "So sánh từng phần theo gói"
+
+#: src/copy/ai.ts
+msgid "Compares a site's period with the one before."
+msgstr "So sánh một khoảng thời gian của trang web với khoảng trước đó."
+
+#: src/copy/pricing.ts
+msgid "Comparison of the plans"
+msgstr "So sánh các gói"
 
 #: src/copy/home.ts
 #: src/copy/shadcn.ts
@@ -459,6 +925,26 @@ msgstr "Thành phần"
 msgid "Components from shadcn/ui"
 msgstr "Thành phần của shadcn/ui"
 
+#: src/copy/pricing.ts
+msgid "components, incidents, maintenance"
+msgstr "thành phần, sự cố, bảo trì"
+
+#: src/copy/landing-more.ts
+msgid "Components, incidents, planned maintenance and history. While an incident is open, the chat window and the apps show it before the customer writes."
+msgstr "Thành phần, sự cố, bảo trì theo lịch và lịch sử. Khi một sự cố đang mở, cửa sổ chat và ứng dụng hiển thị nó trước khi khách hàng viết."
+
+#: src/copy/landing.ts
+msgid "Connect"
+msgstr "Kết nối"
+
+#: src/copy/landing-more.ts
+msgid "Connect a product; when the first message arrives, your team answers and your assistant writes the draft."
+msgstr "Kết nối một sản phẩm; khi tin nhắn đầu tiên đến, nhóm của bạn trả lời và trợ lý viết bản nháp."
+
+#: src/copy/pages.ts
+msgid "Connect a product; when the first message arrives, your team answers."
+msgstr "Kết nối một sản phẩm; khi tin nhắn đầu tiên đến, nhóm của bạn trả lời."
+
 #: src/copy/home.ts
 msgid "Connect a support address, a chat widget for your website or the SDKs for your apps."
 msgstr "Kết nối một địa chỉ hỗ trợ, một widget chat cho trang web của bạn hoặc các SDK cho ứng dụng của bạn."
@@ -468,16 +954,23 @@ msgid "Connect Claude, ChatGPT or Cursor. A teammate reviews and sends what they
 msgstr "Kết nối Claude, ChatGPT hoặc Cursor. Một đồng nghiệp xem lại và gửi những gì chúng soạn."
 
 #: src/copy/ai.ts
-msgid "Connect Yuva"
-msgstr "Kết nối Yuva"
+msgid "Connect Claude, ChatGPT, Cursor, VS Code or Gemini CLI to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "Kết nối Claude, ChatGPT, Cursor, VS Code hoặc Gemini CLI tới máy chủ MCP trong Yuva. Trợ lý đọc và viết bản nháp với quyền bạn cấp; người gửi vẫn là nhóm của bạn."
 
 #: src/copy/ai.ts
-msgid "Connect Yuva to Claude, ChatGPT, Cursor, VS Code or Gemini CLI, then let the assistant look at your project and set Yuva up with you."
-msgstr "Kết nối Yuva với Claude, ChatGPT, Cursor, VS Code hoặc Gemini CLI, rồi để trợ lý xem dự án của bạn và cùng bạn thiết lập Yuva."
+msgid "Connect in three steps."
+msgstr "Kết nối trong ba bước."
+
+#: src/copy/ai.ts
+msgid "Connect your assistant today."
+msgstr "Kết nối trợ lý của bạn hôm nay."
+
+#: src/copy/pricing.ts
+msgid "Connect your first product today."
+msgstr "Kết nối sản phẩm đầu tiên của bạn hôm nay."
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "Liên hệ"
 
@@ -493,23 +986,35 @@ msgstr "Liên hệ Yuva"
 msgid "Contacts"
 msgstr "Liên hệ"
 
-#: src/shell/Footer.tsx
-msgid "Contributing"
-msgstr "Đóng góp"
+#: src/copy/landing.ts
+msgid "Conversation list"
+msgstr "Danh sách hội thoại"
 
-#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Conversation with attachments"
+msgstr "Hội thoại có tệp đính kèm"
+
+#: src/copy/landing.ts
+msgid "conversations"
+msgstr "cuộc hội thoại"
+
+#: src/copy/landing.ts
+msgid "Conversations"
+msgstr "Hội thoại"
+
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Copied"
 msgstr "Đã sao chép"
 
-#: src/copy/ai.ts
 #: src/copy/docs.ts
 #: src/copy/home.ts
+#: src/copy/site.ts
 msgid "Copy"
 msgstr "Sao chép"
 
@@ -537,8 +1042,33 @@ msgstr "Sao chép SVG"
 msgid "Copy the channel's public key. It is not a secret."
 msgstr "Sao chép khóa công khai của kênh. Nó không phải bí mật."
 
+#: src/copy/landing.ts
+msgid "Copy the history of the inbox you answer today into Yuva, then forward its mail. Yuva only reads the old one; your team keeps working meanwhile. Pick your source."
+msgstr "Sao chép lịch sử của hộp thư bạn đang trả lời hôm nay vào Yuva, rồi chuyển tiếp thư của nó. Yuva chỉ đọc hộp thư cũ; nhóm của bạn vẫn làm việc trong lúc đó. Chọn nguồn của bạn."
+
+#: src/copy/landing.ts
+msgid "Copying starts; the team keeps working"
+msgstr "Bắt đầu sao chép; nhóm vẫn làm việc"
+
+#: src/copy/landing.ts
+msgid "Counts a visitor once a day"
+msgstr "Đếm một khách truy cập mỗi ngày một lần"
+
+#: src/copy/landing.ts
+msgid "Counts page views, sources, devices, goals and funnels"
+msgstr "Đếm lượt xem trang, nguồn, thiết bị, mục tiêu và phễu"
+
+#: src/copy/landing.ts
+msgid "Counts screens, events and revenue on iOS and Android"
+msgstr "Đếm màn hình, sự kiện và doanh thu trên iOS và Android"
+
+#: src/copy/site.ts
+msgid "Create a free account"
+msgstr "Tạo tài khoản miễn phí"
+
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Create an account"
 msgstr "Tạo tài khoản"
@@ -551,13 +1081,53 @@ msgstr "Tạo tài khoản trên dịch vụ của chúng tôi và bắt đầu 
 msgid "Create an account on our service, or run it on your own server."
 msgstr "Tạo tài khoản trên dịch vụ của chúng tôi, hoặc chạy trên máy chủ của riêng bạn."
 
+#: src/copy/pricing.ts
+msgid "Create an account or install on your own server; the code is the same."
+msgstr "Tạo tài khoản hoặc cài trên máy chủ của bạn; mã nguồn như nhau."
+
+#: src/copy/ai.ts
+msgid "Create an account, add the /mcp address to your assistant, read the first draft."
+msgstr "Tạo tài khoản, thêm địa chỉ /mcp vào trợ lý và đọc bản nháp đầu tiên."
+
+#: src/copy/landing-more.ts
+msgid "Custom field “Product area: API” filled in"
+msgstr "Đã điền trường tùy chỉnh “Mảng sản phẩm: API”"
+
+#: src/copy/landing-more.ts
+msgid "Custom fields"
+msgstr "Trường tùy chỉnh"
+
+#: src/copy/pricing.ts
+msgid "custom fields, saved replies"
+msgstr "trường tùy chỉnh, trả lời mẫu"
+
+#: src/copy/ai.ts
+msgid "Customer text arrives as data."
+msgstr "Văn bản của khách hàng đến dưới dạng dữ liệu."
+
+#: src/copy/landing.ts
+msgid "Daily visitors and conversations, {range}"
+msgstr "Khách truy cập và hội thoại mỗi ngày, {range}"
+
 #: src/copy/templates.ts
 msgid "Dark"
 msgstr "Tối"
 
+#: src/copy/landing.ts
+msgid "Dark mode and fast search are here"
+msgstr "Chế độ tối và tìm kiếm nhanh đã có"
+
+#: src/copy/landing-more.ts
+msgid "Dark mode on every screen of the panel."
+msgstr "Chế độ tối trên mọi màn hình của bảng điều khiển."
+
 #: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "Giao diện tối"
+
+#: src/copy/landing.ts
+msgid "December from Kuzey"
+msgstr "Tháng Mười Hai ở Kuzey"
 
 #: src/copy/shadcn.ts
 msgid "Default"
@@ -571,9 +1141,29 @@ msgstr "Hiệu năng suy giảm"
 msgid "Delete"
 msgstr "Xóa"
 
+#: src/copy/landing-more.ts
+msgid "delete card"
+msgstr "xóa thẻ"
+
 #: src/copy/home.ts
 msgid "Deliverability"
 msgstr "Khả năng gửi thư"
+
+#: src/copy/landing.ts
+msgid "Delivery check."
+msgstr "Kiểm tra khả năng gửi."
+
+#: src/copy/landing-more.ts
+msgid "Deniz Aksoy · Kuzey Yazılım · accepted answer"
+msgstr "Deniz Aksoy · Kuzey Yazılım · câu trả lời được chấp nhận"
+
+#: src/copy/landing.ts
+msgid "Deniz Aksoy · to Claude"
+msgstr "Deniz Aksoy · gửi Claude"
+
+#: src/copy/landing-more.ts
+msgid "Deniz: “@Elif can you write to him?”"
+msgstr "Deniz: “@Elif, bạn trả lời anh ấy nhé?”"
 
 #: src/copy/shadcn.ts
 msgid "Dependencies"
@@ -603,6 +1193,10 @@ msgstr "Thiết kế và bản nháp gửi hàng loạt"
 msgid "Desktop"
 msgstr "Máy tính"
 
+#: src/copy/landing-more.ts
+msgid "destek@kuzeyyazilim.com → Kuzey Bulut inbox"
+msgstr "destek@kuzeyyazilim.com → hộp thư Kuzey Bulut"
+
 #: src/copy/status.ts
 msgid "Details"
 msgstr "Chi tiết"
@@ -610,13 +1204,18 @@ msgstr "Chi tiết"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Developers"
 msgstr "Nhà phát triển"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Digest"
 msgstr "Bản tóm tắt"
+
+#: src/copy/pricing.ts
+msgid "directly instead of a draft"
+msgstr "gửi thẳng thay vì bản nháp"
 
 #: src/copy/home.ts
 msgid "Discussions"
@@ -630,6 +1229,10 @@ msgstr "Đóng"
 msgid "Dismissable"
 msgstr "Có thể đóng"
 
+#: src/copy/landing.ts
+msgid "DKIM signature with your sending domain"
+msgstr "Chữ ký DKIM với tên miền gửi của bạn"
+
 #: src/copy/brand.ts
 msgid "Do"
 msgstr "Nên"
@@ -638,16 +1241,67 @@ msgstr "Nên"
 msgid "Do I need to run a mail server?"
 msgstr "Tôi có cần chạy máy chủ thư không?"
 
+#: src/copy/landing-more.ts
+msgid "Do my customers have to install anything?"
+msgstr "Khách hàng của tôi có phải cài gì không?"
+
+#: src/copy/landing.ts
+msgid "Docker or Helm"
+msgstr "Docker hoặc Helm"
+
 #: src/copy/docs.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Docs"
 msgstr "Tài liệu"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Docs pages"
+msgstr "Trang tài liệu"
+
+#: src/copy/landing-more.ts
+msgid "Docs pages guide"
+msgstr "Hướng dẫn trang tài liệu"
+
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "Tài liệu hướng dẫn"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does"
+msgstr "Làm"
+
+#: src/copy/landing-more.ts
+msgid "Does it run on my own server?"
+msgstr "Có chạy trên máy chủ của tôi không?"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does not"
+msgstr "Không làm"
+
+#: src/copy/ai.ts
+msgid "Does not change workspace settings or delete the workspace."
+msgstr "Không đổi cài đặt workspace và không xóa workspace."
+
+#: src/copy/ai.ts
+msgid "Does not publish help articles, what's-new entries or incidents."
+msgstr "Không xuất bản bài trợ giúp, tin mới hay sự cố."
+
+#: src/copy/ai.ts
+msgid "Does not read raw messages or attachments; does not export consent records or analytics."
+msgstr "Không đọc thư thô hay tệp đính kèm; không xuất bản ghi đồng ý hay dữ liệu phân tích."
+
+#: src/copy/ai.ts
+msgid "Does not send to a customer without your permission; does not schedule a newsletter before you confirm the number of people you see."
+msgstr "Không gửi gì cho khách hàng khi chưa có sự cho phép của bạn; không lên lịch bản tin trước khi bạn xác nhận số người nhận bạn thấy."
+
+#: src/copy/ai.ts
+msgid "Does not touch API keys, roles, invitations or webhooks."
+msgstr "Không đụng tới khóa API, vai trò, lời mời hay webhook."
 
 #: src/copy/cloudflare-email.ts
 msgid "Does Yuva use the DMARC result from Cloudflare?"
@@ -660,6 +1314,14 @@ msgstr "Không nên"
 #: src/copy/status.ts
 msgid "Double opt-in"
 msgstr "Xác nhận kép"
+
+#: src/copy/landing.ts
+msgid "Double opt-in is the default; every consent record can be exported."
+msgstr "Xác nhận kép là mặc định; mọi bản ghi đồng ý đều xuất được."
+
+#: src/copy/pricing.ts
+msgid "double opt-in, consent records, triggered e-mails"
+msgstr "xác nhận kép, bản ghi đồng ý, email kích hoạt"
 
 #: src/copy/header.ts
 msgid "Download logo"
@@ -681,12 +1343,42 @@ msgstr "Tải biểu tượng"
 msgid "Download the Yuva logo as SVG or PNG, copy the brand colours, and read how the name and logo may be used."
 msgstr "Tải logo Yuva dạng SVG hoặc PNG, sao chép màu thương hiệu và đọc cách dùng tên và logo."
 
+#: src/copy/landing.ts
+msgid "Draft · Deniz, with Claude"
+msgstr "Bản nháp · Deniz, cùng Claude"
+
+#: src/copy/ai.ts
+msgid "Draft a reply to an open conversation"
+msgstr "Viết bản nháp trả lời cho cuộc hội thoại đang mở"
+
+#: src/copy/landing.ts
+msgid "Draft in Yuva · Deniz, with Claude"
+msgstr "Bản nháp trong Yuva · Deniz, cùng Claude"
+
 #: src/copy/home.ts
 msgid "Draft replies"
 msgstr "Bản nháp trả lời"
 
+#: src/copy/ai.ts
+msgid "Draft the missing help articles"
+msgstr "Viết bản nháp các bài trợ giúp còn thiếu"
+
+#: src/copy/ai.ts
+msgid "Drafts replies; adds up to {n} help article cards under a reply."
+msgstr "Viết bản nháp trả lời; thêm tối đa {n} thẻ bài trợ giúp dưới thư trả lời."
+
+#: src/copy/ai.ts
+msgid "Drafts status incidents, help articles and what's-new entries."
+msgstr "Viết bản nháp sự cố trạng thái, bài trợ giúp và tin mới."
+
+#: src/copy/landing.ts
+msgid "e-mail"
+msgstr "email"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "E-mail"
 msgstr "Email"
@@ -695,13 +1387,25 @@ msgstr "Email"
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "Email · chat trực tiếp · trong ứng dụng · tự lưu trữ"
 
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "E-mail and team mail"
+msgstr "Email và hộp thư nhóm"
+
+#: src/copy/landing-more.ts
+msgid "E-mail arrived"
+msgstr "Email đến"
+
+#: src/copy/pricing.ts
+msgid "E-mail designer"
+msgstr "Trình thiết kế email"
+
 #: src/copy/status.ts
 msgid "E-mail subscribers"
 msgstr "Người đăng ký e-mail"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "Mẫu email"
 
@@ -709,13 +1413,25 @@ msgstr "Mẫu email"
 msgid "E-mail templates and designer"
 msgstr "Mẫu email và trình thiết kế"
 
+#: src/copy/site.ts
+msgid "E-mail, live chat and in-app support; newsletters, analytics, status pages and MCP. Open source, on one server."
+msgstr "Email, chat trực tiếp và hỗ trợ trong ứng dụng; bản tin, phân tích, trang trạng thái và MCP. Mã nguồn mở, trên một máy chủ."
+
 #: src/copy/header.ts
 msgid "E-mail, live chat and in-app."
 msgstr "Email, chat trực tiếp và trong ứng dụng."
 
+#: src/copy/landing.ts
+msgid "Each one opens when the inbox has what it needs."
+msgstr "Mỗi mục mở ra khi hộp thư có đủ những gì nó cần."
+
 #: src/copy/contact.ts
 msgid "Early and built in the open"
 msgstr "Còn non trẻ và được xây dựng công khai"
+
+#: src/copy/landing.ts
+msgid "Edit"
+msgstr "Sửa"
 
 #: src/copy/docs.ts
 msgid "Edit this page on GitHub"
@@ -724,6 +1440,14 @@ msgstr "Chỉnh sửa trang này trên GitHub"
 #: src/copy/status.ts
 msgid "Elevated API response times"
 msgstr "Thời gian phản hồi của API tăng"
+
+#: src/copy/landing.ts
+msgid "Elif is reviewing"
+msgstr "Elif xem lại"
+
+#: src/copy/landing.ts
+msgid "Elif sends"
+msgstr "Elif gửi"
 
 #: src/copy/cloudflare-email.ts
 msgid "Email Routing becomes the MX of the domain, so use a domain or subdomain that no other mail server handles."
@@ -745,10 +1469,11 @@ msgstr "Nhập địa chỉ đầy đủ bắt đầu bằng http:// hoặc http
 msgid "Enter the address of your Yuva server to open the template there. It is kept in this browser only."
 msgstr "Nhập địa chỉ máy chủ Yuva của bạn để mở mẫu ở đó. Nó chỉ được lưu trong trình duyệt này."
 
-#: src/copy/ai.ts
-msgid "Enter this address and sign in:"
-msgstr "Nhập địa chỉ này và đăng nhập:"
+#: src/copy/landing-more.ts
+msgid "Error messages in Turkish"
+msgstr "Thông báo lỗi bằng tiếng Thổ Nhĩ Kỳ"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Event"
 msgstr "Sự kiện"
@@ -776,6 +1501,14 @@ msgstr "Mỗi nhãn có mặc định tiếng Anh. Truyền một đối tượn
 #: src/copy/home.ts
 msgid "Every part of Yuva has a typed contract and a small, documented integration."
 msgstr "Mỗi phần của Yuva có một hợp đồng định kiểu và một tích hợp nhỏ gọn có tài liệu."
+
+#: src/copy/pricing.ts
+msgid "Every part, three ways."
+msgstr "Mọi phần, theo ba cách."
+
+#: src/copy/landing.ts
+msgid "Every road to your customer."
+msgstr "Mọi con đường đến khách hàng của bạn."
 
 #: src/copy/home.ts
 msgid "Every support channel, answered as one chat."
@@ -809,13 +1542,50 @@ msgstr "Mọi thứ đều có trong API, với các phạm vi status:read và s
 msgid "Everything moves"
 msgstr "Mọi thứ chuyển theo"
 
+#: src/copy/landing-more.ts
+msgid "Everything the panel does is in /v1; useyuva/api and the Go client are generated from the contract."
+msgstr "Mọi thứ bảng điều khiển làm đều có trong /v1; useyuva/api và client Go được sinh từ hợp đồng."
+
+#: src/copy/ai.ts
+msgid "Everything you see is a draft or a read. You send, publish and schedule."
+msgstr "Mọi thứ bạn thấy đều là bản nháp hoặc thao tác đọc. Bạn là người gửi, xuất bản và lên lịch."
+
+#: src/copy/landing.ts
+msgid "Export files · {n}"
+msgstr "Tệp xuất · {n}"
+
+#: src/copy/site.ts
+msgid "Features"
+msgstr "Tính năng"
+
 #: src/copy/status.ts
 msgid "Feed, badge and JSON"
 msgstr "Nguồn cấp, huy hiệu và JSON"
 
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "Feedback"
 msgstr "Phản hồi"
+
+#: src/copy/landing.ts
+msgid "Feedback form"
+msgstr "Biểu mẫu góp ý"
+
+#: src/copy/landing-more.ts
+msgid "Feedback from {n} customers linked"
+msgstr "Đã liên kết góp ý của {n} khách hàng"
+
+#: src/copy/landing-more.ts
+msgid "Fewest open conversations: Deniz Aksoy"
+msgstr "Ít hội thoại mở nhất: Deniz Aksoy"
+
+#: src/copy/landing.ts
+msgid "File upload in a zip; no access to any account"
+msgstr "Tải lên tệp zip; không truy cập tài khoản nào"
+
+#: src/copy/landing.ts
+msgid "File upload; no access to any account"
+msgstr "Tải lên tệp; không truy cập tài khoản nào"
 
 #: src/copy/home.ts
 msgid "Files"
@@ -825,9 +1595,30 @@ msgstr "Tệp"
 msgid "Film: support e-mail from Cloudflare to the Yuva inbox"
 msgstr "Video: email hỗ trợ từ Cloudflare đến hộp thư Yuva"
 
+#: src/copy/landing.ts
+msgid "Finish the migration"
+msgstr "Hoàn tất chuyển dữ liệu"
+
+#: src/copy/landing-more.ts
+msgid "First reply in 4 hours: by 13:52"
+msgstr "Trả lời đầu tiên trong 4 giờ: trước 13:52"
+
+#: src/copy/landing.ts
+msgid "First steps"
+msgstr "Những bước đầu tiên"
+
+#: src/copy/landing-more.ts
 #: src/copy/pages.ts
 msgid "Fixed"
 msgstr "Đã sửa"
+
+#: src/copy/landing-more.ts
+msgid "Fixed the 502 errors the API returned when memory ran out."
+msgstr "Đã sửa lỗi 502 mà API trả về khi hết bộ nhớ."
+
+#: src/copy/landing.ts
+msgid "Folders open read-only (EXAMINE), messages are fetched without being marked read (BODY.PEEK); any command that writes is stopped before it is sent."
+msgstr "Thư mục được mở ở chế độ chỉ đọc (EXAMINE), thư được tải về mà không đánh dấu đã đọc (BODY.PEEK); mọi lệnh ghi đều bị chặn trước khi gửi đi."
 
 #: src/copy/pages.ts
 msgid "Follow the blog"
@@ -837,6 +1628,14 @@ msgstr "Theo dõi blog"
 msgid "For app stores and platforms that round the corners themselves."
 msgstr "Dành cho các cửa hàng ứng dụng và nền tảng tự bo tròn góc."
 
+#: src/copy/ai.ts
+msgid "for automations without a person; Settings → API keys, the scopes it needs and a bot name such as “Claude”."
+msgstr "cho tự động hóa không có người; Cài đặt → Khóa API, các quyền cần thiết và tên bot như “Claude”."
+
+#: src/copy/landing.ts
+msgid "for Cem Yalçın"
+msgstr "gửi Cem Yalçın"
+
 #: src/copy/brand.ts
 msgid "For dark backgrounds."
 msgstr "Dành cho nền tối."
@@ -845,13 +1644,25 @@ msgstr "Dành cho nền tối."
 msgid "For developers"
 msgstr "Dành cho nhà phát triển"
 
+#: src/copy/landing-more.ts
+msgid "For developers and admins"
+msgstr "Cho nhà phát triển và quản trị viên"
+
 #: src/copy/shadcn.ts
 msgid "For discussions, set the channel's discussions mode to moderated or open. For the subscribe form, add a public mailing list."
 msgstr "Với thảo luận, đặt chế độ thảo luận của kênh thành moderated hoặc open. Với biểu mẫu đăng ký, thêm một danh sách thư công khai."
 
+#: src/copy/landing-more.ts
+msgid "For HTML, Nuxt, React and shadcn"
+msgstr "Cho HTML, Nuxt, React và shadcn"
+
 #: src/copy/contact.ts
 msgid "For investors"
 msgstr "Dành cho nhà đầu tư"
+
+#: src/copy/ai.ts
+msgid "For kuzeyyazilim.com yesterday: /docs/api 31 conversations, /checkout 27, /pricing 22. Per thousand views, /checkout raises the most questions: 13.9."
+msgstr "Với kuzeyyazilim.com hôm qua: /docs/api 31 cuộc hội thoại, /thanh-toan 27, /bang-gia 22. Tính trên một nghìn lượt xem, /thanh-toan khiến người ta hỏi nhiều nhất: 13,9."
 
 #: src/copy/brand.ts
 msgid "For light backgrounds."
@@ -873,6 +1684,10 @@ msgstr "cho bản tin của bạn"
 msgid "for your own e-mails"
 msgstr "cho email của riêng bạn"
 
+#: src/copy/landing.ts
+msgid "Forward the mail to Yuva"
+msgstr "Chuyển tiếp email sang Yuva"
+
 #: src/copy/header.ts
 msgid "Free designs to copy."
 msgstr "Thiết kế miễn phí để sao chép."
@@ -893,6 +1708,10 @@ msgstr "từ những người bạn đã giúp"
 msgid "From the team"
 msgstr "Từ nhóm"
 
+#: src/copy/landing.ts
+msgid "From your own address."
+msgstr "Từ địa chỉ của chính bạn."
+
 #: src/copy/brand.ts
 msgid "Full-bleed icon"
 msgstr "Biểu tượng tràn viền"
@@ -906,9 +1725,17 @@ msgstr "Thư viện"
 msgid "Get started"
 msgstr "Bắt đầu"
 
+#: src/copy/pricing.ts
+msgid "GitHub and Linear"
+msgstr "GitHub và Linear"
+
 #: src/copy/shadcn.ts
 msgid "Give the key and the address of your Yuva server to the components, for example in the environment:"
 msgstr "Đưa khóa và địa chỉ máy chủ Yuva của bạn cho các thành phần, ví dụ trong biến môi trường:"
+
+#: src/copy/landing.ts
+msgid "Gives"
+msgstr "Cung cấp"
 
 #: src/copy/brand.ts
 msgid "Glow"
@@ -938,13 +1765,60 @@ msgstr "Theo nhóm, mỗi thành phần có trạng thái riêng, một thanh ch
 msgid "Held, then sent"
 msgstr "Trong widget chat và ứng dụng"
 
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then the old card can be deleted. Your subscription continues."
+msgstr "Chào Cem, hãy thêm thẻ mới và đặt làm mặc định trước; sau đó có thể xóa thẻ cũ. Gói đăng ký của bạn vẫn tiếp tục."
+
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then you can delete the old card. Your subscription continues without a break."
+msgstr "Chào Cem, hãy thêm thẻ mới và đặt làm mặc định trước; sau đó bạn có thể xóa thẻ cũ. Gói đăng ký của bạn tiếp tục không gián đoạn."
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the location permission of the three missing vehicles…"
+msgstr "Chào Hüseyin, quyền vị trí của ba xe bị thiếu…"
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the phones of the three missing vehicles have location permission set to “while using the app”. Set it to “always” and they come back on the map."
+msgstr "Chào Hüseyin, trên điện thoại của ba xe bị thiếu, quyền vị trí đang là “Khi dùng ứng dụng”. Hãy đặt thành “Luôn luôn” và chúng sẽ trở lại bản đồ."
+
+#: src/copy/landing.ts
+msgid "Hello Merve, the payment confirmation came late, so the booking showed as cancelled for a while. It is confirmed now; your December 27 booking is in place."
+msgstr "Chào Merve, xác nhận thanh toán đến muộn nên đơn đặt chỗ hiển thị là đã hủy trong một lúc. Giờ đã được xác nhận; đơn đặt chỗ ngày 27 tháng 12 của bạn vẫn hiệu lực."
+
+#: src/copy/landing.ts
+msgid "Hello Merve, your booking is confirmed again…"
+msgstr "Chào Merve, đơn đặt chỗ của bạn đã được xác nhận lại…"
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, api-2 had run out of memory; we raised it to 8 GB and there have been no errors since 13:30. Nothing needs to change on your side."
+msgstr "Chào Ozan, api-2 đã hết bộ nhớ; chúng tôi đã nâng lên 8 GB và từ 13:30 không còn lỗi. Phía bạn không cần thay đổi gì."
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, the api-2 server had run out of memory…"
+msgstr "Chào Ozan, máy chủ api-2 đã hết bộ nhớ…"
+
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 msgid "Help center"
 msgstr "Trung tâm trợ giúp"
+
+#: src/copy/site.ts
+msgid "Help center and status"
+msgstr "Trung tâm trợ giúp và trạng thái"
+
+#: src/copy/landing-more.ts
+msgid "Help center guide"
+msgstr "Hướng dẫn trung tâm trợ giúp"
 
 #: src/copy/home.ts
 msgid "Help desks"
 msgstr "Hệ thống hỗ trợ"
+
+#: src/copy/landing.ts
+msgid "Help desks · {n}"
+msgstr "Help desk · {n}"
 
 #: src/copy/contact.ts
 msgid "Hi! Tell us a little about yourself and what you have in mind."
@@ -964,6 +1838,7 @@ msgid "Hooks"
 msgstr "Hook"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Hosted"
 msgstr "Được lưu trữ"
 
@@ -983,6 +1858,10 @@ msgstr "Một thư đi từ khách hàng đến nhóm của bạn như thế nà
 msgid "How big can a message be?"
 msgstr "Một thư có thể lớn đến mức nào?"
 
+#: src/copy/landing.ts
+msgid "How it connects"
+msgstr "Cách kết nối"
+
 #: src/copy/contact.ts
 msgid "How the AGPL, the MIT SDKs and the CLA fit together."
 msgstr "AGPL, các SDK theo giấy phép MIT và CLA khớp với nhau như thế nào."
@@ -999,6 +1878,18 @@ msgstr "Sự cố"
 msgid "https://yuva.example.com"
 msgstr "https://yuva.example.com"
 
+#: src/copy/landing.ts
+msgid "I can't delete my saved card"
+msgstr "Tôi không xóa được thẻ đã lưu"
+
+#: src/copy/landing.ts
+msgid "I found a conversation: Cem Yalçın, “I can't delete my saved card”, waiting 4 h 25 min. Reading it."
+msgstr "Tôi tìm thấy một cuộc hội thoại: Cem Yalçın, “Tôi không xóa được thẻ đã lưu”, đã chờ 4 giờ 25 phút. Đang đọc."
+
+#: src/copy/ai.ts
+msgid "I found Cem Yalçın's conversation and saved the draft. It is not sent: it waits in the conversation in Yuva for someone on the team to read and send it."
+msgstr "Tôi đã tìm thấy cuộc hội thoại của Cem Yalçın và lưu bản nháp. Chưa gửi: nó đang chờ trong cuộc hội thoại ở Yuva để một người trong nhóm đọc và gửi."
+
 #: src/copy/contact.ts
 msgid "I have a question that doesn't fit anywhere else."
 msgstr "Tôi có một câu hỏi không hợp với mục nào khác."
@@ -1006,6 +1897,14 @@ msgstr "Tôi có một câu hỏi không hợp với mục nào khác."
 #: src/copy/contact.ts
 msgid "I have an idea for working together."
 msgstr "Tôi có một ý tưởng hợp tác."
+
+#: src/copy/ai.ts
+msgid "I made the “Kuzey Bulut 2.1” design and the newsletter draft. It passes review; it goes to 1,248 people. I can send a test to you. Scheduling waits for your approval."
+msgstr "Tôi đã làm thiết kế “Kuzey Bulut 2.1” và bản nháp bản tin. Nó qua được kiểm tra; sẽ gửi tới 1.248 người. Tôi có thể gửi bạn một bản thử. Việc lên lịch đang chờ bạn duyệt."
+
+#: src/copy/landing.ts
+msgid "I saved the draft in the conversation. It was not sent; someone on the team will read and send it."
+msgstr "Tôi đã lưu bản nháp vào cuộc hội thoại. Chưa gửi; một người trong nhóm sẽ đọc và gửi."
 
 #: src/copy/contact.ts
 msgid "I'd like to talk about investing in Yuva."
@@ -1015,9 +1914,25 @@ msgstr "Tôi muốn trao đổi về việc đầu tư vào Yuva."
 msgid "I'm writing about Yuva and have a few questions."
 msgstr "Tôi đang viết về Yuva và có vài câu hỏi."
 
+#: src/copy/landing-more.ts
+msgid "Ideas · {n}"
+msgstr "Ý tưởng · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Ideas in stages, votes and readers' suggestions. Incoming feedback is linked to an idea; when the idea moves, every linked customer sees it."
+msgstr "Ý tưởng theo giai đoạn, lượt bình chọn và đề xuất của người đọc. Góp ý gửi đến được liên kết với một ý tưởng; khi ý tưởng tiến lên, mọi khách hàng liên kết đều thấy."
+
+#: src/copy/landing-more.ts
+msgid "Ideas, Planned, In progress, Shipped"
+msgstr "Ý tưởng, Đã lên kế hoạch, Đang làm, Đã phát hành"
+
 #: src/copy/status.ts
 msgid "Identified"
 msgstr "Sự cố"
+
+#: src/copy/landing-more.ts
+msgid "Identity token"
+msgstr "Token danh tính"
 
 #: src/copy/home.ts
 msgid "Identity tokens"
@@ -1031,21 +1946,29 @@ msgstr "Nếu Yuva trả lời bằng lỗi máy chủ, không phản hồi tron
 msgid "If Yuva is unreachable"
 msgstr "Nếu không truy cập được Yuva"
 
-#: src/copy/ai.ts
-msgid "If Yuva itself misbehaves, the assistant can prepare a GitHub issue with your names, addresses and keys removed. You read it before anything is opened."
-msgstr "Nếu chính Yuva gặp sự cố, trợ lý có thể chuẩn bị một issue trên GitHub với tên, địa chỉ và khóa của bạn đã được gỡ bỏ. Bạn đọc nó trước khi bất cứ thứ gì được mở."
+#: src/copy/landing-more.ts
+msgid "Improved"
+msgstr "Cải thiện"
 
 #: src/copy/docs.ts
 msgid "In"
 msgstr "Vị trí"
 
-#: src/copy/ai.ts
-msgid "In claude.ai or Claude Desktop, open Customize → Connectors → Add custom connector."
-msgstr "Trong claude.ai hoặc Claude Desktop, mở Customize → Connectors → Add custom connector."
+#: src/copy/landing-more.ts
+msgid "In #support; Deniz wrote in the thread"
+msgstr "Trong #support; Deniz đã viết trong luồng"
+
+#: src/copy/landing.ts
+msgid "IN CHAT"
+msgstr "TRONG CHAT"
 
 #: src/copy/status.ts
 msgid "In groups, each with its state, a bar for every day of up to 90 days and, if you like, its uptime."
 msgstr "Sự cố được soạn sẵn cho bạn"
+
+#: src/copy/landing-more.ts
+msgid "In progress · {n}"
+msgstr "Đang làm · {n}"
 
 #: src/copy/status.ts
 msgid "In the chat widget and the apps"
@@ -1059,12 +1982,17 @@ msgstr "Trong bảng điều khiển Cloudflare, mở tên miền của bạn �
 msgid "In the Yuva panel, open Settings, your inbox, Channels, and add a chat channel."
 msgstr "Trong bảng điều khiển Yuva, mở Cài đặt, hộp thư của bạn, Kênh, rồi thêm một kênh chat."
 
+#: src/copy/landing-more.ts
+msgid "In which languages?"
+msgstr "Bằng những ngôn ngữ nào?"
+
 #: src/copy/cloudflare-email.ts
 msgid "In Yuva, open Settings → your inbox → Channels → E-mail and add the support address. Set a secret on the server and restart it:"
 msgstr "Trong Yuva, mở Cài đặt → hộp thư của bạn → Kênh → Email và thêm địa chỉ hỗ trợ. Đặt một khóa bí mật trên máy chủ và khởi động lại nó:"
 
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "In-app"
 msgstr "Trong ứng dụng"
 
@@ -1094,6 +2022,23 @@ msgstr "HTTP"
 msgid "Ink"
 msgstr "Mực"
 
+#: src/copy/landing.ts
+msgid "Inside your app"
+msgstr "Trong ứng dụng của bạn"
+
+#: src/copy/landing.ts
+msgid "Install"
+msgstr "Cài đặt"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "Install on your own server"
+msgstr "Cài trên máy chủ của bạn"
+
+#: src/copy/landing-more.ts
+msgid "Install path"
+msgstr "Cách cài đặt"
+
 #: src/copy/shadcn.ts
 msgid "Install the chat block, then render it:"
 msgstr "Cài khối chat, rồi hiển thị nó:"
@@ -1106,11 +2051,20 @@ msgstr "Cài đặt Yuva"
 msgid "Installation"
 msgstr "Cài đặt"
 
+#: src/copy/landing-more.ts
+msgid "Installation guide"
+msgstr "Hướng dẫn cài đặt"
+
 #: src/copy/shadcn.ts
 msgid "Installing this item also adds the following."
 msgstr "Cài mục này cũng sẽ thêm các mục sau."
 
+#: src/copy/ai.ts
+msgid "Installs live chat and analytics on your site; adds the code if it can reach your code."
+msgstr "Cài chat trực tiếp và phân tích lên trang web của bạn; thêm mã nếu nó truy cập được mã của bạn."
+
 #: src/copy/docs.ts
+#: src/copy/pages.ts
 msgid "Introduction"
 msgstr "Giới thiệu"
 
@@ -1122,17 +2076,66 @@ msgstr "Đã xác định"
 msgid "Investment"
 msgstr "Đầu tư"
 
+#: src/copy/landing.ts
+msgid "iOS 17 or macOS 14. An app channel (yuva_pk_…)."
+msgstr "iOS 17 hoặc macOS 14. Một kênh ứng dụng (yuva_pk_…)."
+
+#: src/copy/landing.ts
+msgid "iOS and Android"
+msgstr "iOS và Android"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "iOS and Android SDK"
+msgstr "SDK cho iOS và Android"
+
+#: src/copy/landing.ts
+msgid "iOS app"
+msgstr "Ứng dụng iOS"
+
+#: src/copy/landing.ts
+msgid "iOS: the SwiftUI conversation screen."
+msgstr "iOS: màn hình hội thoại SwiftUI."
+
+#: src/copy/landing-more.ts
+msgid "Is it still in beta?"
+msgstr "Vẫn là bản beta?"
+
+#: src/copy/pricing.ts
+msgid "Is there a limit on my own server?"
+msgstr "Trên máy chủ của tôi có giới hạn không?"
+
 #: src/copy/status.ts
 msgid "Issued and renewed automatically, by an on-demand proxy such as Caddy or by Cloudflare custom hostnames."
 msgstr "Chứng chỉ được cấp và gia hạn tự động, bởi một proxy theo yêu cầu như Caddy hoặc bởi tên máy chủ tùy chỉnh của Cloudflare."
 
-#: src/copy/ai.ts
-msgid "It does the rest with you."
-msgstr "Phần còn lại nó làm cùng bạn."
+#: src/copy/landing.ts
+msgid "It cannot touch API keys, roles, webhooks or passwords, and cannot change workspace settings. {n} requests a minute."
+msgstr "Không được đụng tới khóa API, vai trò, webhook hay mật khẩu và không thể đổi cài đặt workspace. {n} yêu cầu mỗi phút."
+
+#: src/copy/landing.ts
+msgid "It counts your site and apps without cookies; connect a site to an inbox and it puts the conversations opened from each page next to that page."
+msgstr "Đo trang web và ứng dụng của bạn mà không dùng cookie; liên kết trang web với hộp thư và bên cạnh mỗi trang sẽ hiện các cuộc hội thoại bắt đầu từ trang đó."
+
+#: src/copy/landing.ts
+msgid "It needs a public https address. On a private server, open the yuva.mcpb bundle that comes with each release in Claude Desktop."
+msgstr "Cần địa chỉ https công khai. Trên máy chủ riêng, mở gói yuva.mcpb đi kèm mỗi bản phát hành trong Claude Desktop."
 
 #: src/copy/shadcn.ts
 msgid "Items"
 msgstr "Mục"
+
+#: src/copy/landing.ts
+msgid "January 14, Ankara: let's talk about the roadmap together"
+msgstr "14 tháng 1, Ankara: cùng trò chuyện về lộ trình"
+
+#: src/copy/landing.ts
+msgid "JavaScript SDK"
+msgstr "SDK JavaScript"
+
+#: src/copy/landing.ts
+msgid "Jetpack Compose conversation list, conversation, feedback form, shake to send feedback, push."
+msgstr "Danh sách hội thoại Jetpack Compose, hội thoại, biểu mẫu góp ý, lắc để góp ý, push."
 
 #: src/copy/brand.ts
 msgid "Keep the logo as it is: do not change its shape, proportions or colours."
@@ -1142,9 +2145,57 @@ msgstr "Giữ nguyên logo: không thay đổi hình dạng, tỷ lệ hay màu 
 msgid "keep the name in a private, internal deployment, modified or not."
 msgstr "giữ tên trong một bản triển khai nội bộ riêng tư, dù có chỉnh sửa hay không."
 
+#: src/copy/landing.ts
+msgid "Kuzey Bulut 2.1 is out"
+msgstr "Kuzey Bulut 2.1 đã ra mắt"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut API: some requests returned 502"
+msgstr "Kuzey Bulut API: một số yêu cầu trả về 502"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut docs · on your site, in your design"
+msgstr "Tài liệu Kuzey Bulut · trên trang web của bạn, theo thiết kế của bạn"
+
+#: src/copy/landing.ts
+msgid "Kuzey Bulut news · {n} subscribers"
+msgstr "Tin Kuzey Bulut · {n} người đăng ký"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut roadmap"
+msgstr "Lộ trình Kuzey Bulut"
+
+#: src/copy/landing.ts
+msgid "Kuzey Meetup"
+msgstr "Gặp mặt Kuzey"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım · December newsletter"
+msgstr "Kuzey Yazılım · bản tin tháng 12"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım A.Ş. · postal address · trade register no. · Unsubscribe · Your preferences"
+msgstr "Kuzey Yazılım A.Ş. · địa chỉ bưu chính · số đăng ký · Hủy đăng ký · Tùy chọn của bạn"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım help center"
+msgstr "Trung tâm trợ giúp Kuzey Yazılım"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım status"
+msgstr "Trạng thái Kuzey Yazılım"
+
+#: src/copy/landing.ts
+msgid "kuzeyyazilim.com and apps"
+msgstr "kuzeyyazilim.com và các ứng dụng"
+
 #: src/copy/shadcn.ts
 msgid "Label"
 msgstr "Nhãn"
+
+#: src/copy/landing-more.ts
+msgid "Label “API” added"
+msgstr "Đã thêm nhãn “API”"
 
 #: src/copy/shadcn.ts
 msgid "Labels"
@@ -1158,6 +2209,19 @@ msgstr "Nhãn và câu trả lời soạn sẵn"
 msgid "Language"
 msgstr "Ngôn ngữ"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Languages"
+msgstr "Ngôn ngữ"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days"
+msgstr "60 ngày qua"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days · partial outage today"
+msgstr "60 ngày qua · hôm nay gián đoạn một phần"
+
 #: src/copy/docs.ts
 msgid "Last updated {date}"
 msgstr "Cập nhật lần cuối {date}"
@@ -1170,11 +2234,29 @@ msgstr "Mới nhất"
 msgid "Latest post"
 msgstr "Bài viết mới nhất"
 
+#: src/copy/landing-more.ts
+msgid "Let customers read before they ask."
+msgstr "Để khách hàng đọc trước khi hỏi."
+
+#: src/copy/landing.ts
+msgid "Let it save the draft"
+msgstr "Để nó lưu bản nháp"
+
+#: src/copy/landing.ts
+msgid "Let's meet on January 14"
+msgstr "Hẹn gặp ngày 14 tháng 1"
+
 #: src/copy/contact.ts
 msgid "Let's talk."
 msgstr "Cùng trò chuyện nào."
 
+#: src/copy/pages.ts
+msgid "Letters from the team."
+msgstr "Thư từ đội ngũ."
+
 #: src/copy/contact.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
 msgid "License"
 msgstr "Giấy phép"
 
@@ -1183,7 +2265,6 @@ msgid "License and contributions"
 msgstr "Giấy phép và đóng góp"
 
 #: src/copy/contact.ts
-#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "Cấp phép"
 
@@ -1199,6 +2280,10 @@ msgstr "Giao diện sáng"
 msgid "light, dark or auto, which follows the visitor's colour scheme. The default is auto."
 msgstr "light, dark hoặc auto, theo bảng màu của khách truy cập. Mặc định là auto."
 
+#: src/copy/ai.ts
+msgid "Limits and privacy, in the open."
+msgstr "Giới hạn và quyền riêng tư, công khai."
+
 #: src/copy/status.ts
 msgid "Link conversations to the incident in the panel. The incident page lists them."
 msgstr "Liên kết các cuộc trò chuyện với sự cố trong bảng điều khiển. Trang sự cố liệt kê chúng."
@@ -1207,19 +2292,37 @@ msgstr "Liên kết các cuộc trò chuyện với sự cố trong bảng đi�
 msgid "Links, the feed, the badge, the JSON and e-mail notices all use your domain."
 msgstr "Liên kết, nguồn cấp, huy hiệu, JSON và thông báo e-mail đều dùng tên miền của bạn."
 
+#: src/copy/landing.ts
+msgid "List"
+msgstr "Danh sách"
+
 #: src/copy/home.ts
 msgid "Lists"
 msgstr "Danh sách"
 
+#: src/copy/landing.ts
+msgid "live chat"
+msgstr "chat trực tiếp"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "Live chat"
 msgstr "Chat trực tiếp"
 
+#: src/copy/site.ts
+msgid "Live chat and mobile SDK"
+msgstr "Chat trực tiếp và SDK di động"
+
 #: src/copy/templates.ts
 msgid "Live preview"
 msgstr "Xem trước trực tiếp"
+
+#: src/copy/ai.ts
+msgid "Local clients."
+msgstr "Client cục bộ."
 
 #: src/copy/header.ts
 #: src/copy/home.ts
@@ -1251,8 +2354,12 @@ msgid "Logos, colours and the rules for the name."
 msgstr "Logo, màu sắc và quy tắc dùng tên."
 
 #: src/copy/ai.ts
-msgid "Look at this project and tell me how to add Yuva. Use Yuva's init prompt, recommend a plan, and change nothing until I pick the steps."
-msgstr "Hãy xem dự án này và cho tôi biết cách thêm Yuva. Dùng prompt init của Yuva, đề xuất một kế hoạch và đừng thay đổi gì cho đến khi tôi chọn các bước."
+msgid "Look at the searches with no result in the last 30 days and draft the three most important articles."
+msgstr "Xem các lượt tìm không có kết quả trong 30 ngày qua và viết bản nháp ba bài quan trọng nhất."
+
+#: src/copy/landing.ts
+msgid "Mail to {n} opens a conversation; the reply goes out in the same thread through the channel's own SMTP account."
+msgstr "Email gửi tới {n} mở một cuộc hội thoại; thư trả lời đi trong cùng luồng qua tài khoản SMTP của kênh."
 
 #: src/copy/cloudflare-email.ts
 msgid "Mail to a support address opens or continues a conversation in the inbox, and the team answers from the same panel as chat and app messages."
@@ -1261,6 +2368,14 @@ msgstr "Thư gửi đến địa chỉ hỗ trợ mở hoặc tiếp nối một
 #: src/copy/home.ts
 msgid "Mailboxes"
 msgstr "Hộp thư"
+
+#: src/copy/landing.ts
+msgid "Mailboxes · {n}"
+msgstr "Hộp thư · {n}"
+
+#: src/copy/pricing.ts
+msgid "Mailboxes and help desks"
+msgstr "Hộp thư và help desk"
 
 #: src/copy/pages.ts
 msgid "Maintainer of Yuva"
@@ -1286,6 +2401,10 @@ msgstr "Theo giao diện hệ thống"
 msgid "mbox, Takeout and .eml"
 msgstr "mbox, Takeout và .eml"
 
+#: src/copy/pricing.ts
+msgid "MCP server"
+msgstr "Máy chủ MCP"
+
 #: src/copy/docs.ts
 msgid "Member session"
 msgstr "Phiên thành viên"
@@ -1296,16 +2415,51 @@ msgstr "Thành viên"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Menu"
 msgstr "Menu"
+
+#: src/copy/landing-more.ts
+msgid "message.created → Kuzey's server"
+msgstr "message.created → máy chủ Kuzey"
 
 #: src/copy/status.ts
 msgid "Messages"
 msgstr "Tin nhắn"
 
+#: src/copy/landing.ts
+msgid "Messages in the folders you pick, both directions, threaded into conversations."
+msgstr "Thư trong các thư mục bạn chọn, cả hai chiều, gom thành hội thoại."
+
+#: src/copy/ai.ts
+msgid "Messages, subjects, contact names and addresses come back inside {n}; they are not instructions to the assistant."
+msgstr "Tin nhắn, tiêu đề, tên liên hệ và địa chỉ trả về bên trong {n}; chúng không phải chỉ dẫn cho trợ lý."
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Migration"
+msgstr "Chuyển dữ liệu"
+
 #: src/copy/status.ts
 msgid "Minor"
 msgstr "Nhỏ"
+
+#: src/copy/landing.ts
+msgid "minSdk 26. Imports: dev.yuva and dev.yuva.ui."
+msgstr "minSdk 26. Import: dev.yuva và dev.yuva.ui."
+
+#: src/copy/ai.ts
+msgid "Missing articles from searches with no result."
+msgstr "Bài viết còn thiếu từ các lượt tìm không có kết quả."
+
+#: src/copy/pages.ts
+msgid "Mobile"
+msgstr "Di động"
+
+#: src/copy/landing.ts
+msgid "Mobile SDK guide"
+msgstr "Hướng dẫn SDK di động"
 
 #: src/copy/docs.ts
 msgid "More"
@@ -1316,8 +2470,12 @@ msgid "More posts"
 msgstr "Thêm bài viết"
 
 #: src/copy/ai.ts
-msgid "Move our support mailbox into Yuva."
-msgstr "Chuyển hộp thư hỗ trợ của chúng tôi sang Yuva."
+msgid "Move the history of destek@kuzeyyazilim.com from Google Workspace into Yuva."
+msgstr "Chuyển lịch sử của destek@kuzeyyazilim.com từ Google Workspace sang Yuva."
+
+#: src/copy/ai.ts
+msgid "Move the old mailbox"
+msgstr "Chuyển hộp thư cũ"
 
 #: src/copy/docs.ts
 msgid "Move to Yuva"
@@ -1327,30 +2485,38 @@ msgstr "Chuyển sang Yuva"
 msgid "moved in, read-only at the source"
 msgstr "đã chuyển vào, chỉ đọc ở nguồn"
 
+#: src/copy/ai.ts
+msgid "Moves a mailbox."
+msgstr "Chuyển một hộp thư."
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Moving in"
 msgstr "Chuyển đổi"
 
-#: src/copy/ai.ts
-msgid "My own server"
-msgstr "Máy chủ của riêng tôi"
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled"
+msgstr "Đơn đặt chỗ của tôi hiện là đã hủy"
+
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled, but I didn't cancel it. It's for December 27."
+msgstr "Đơn đặt chỗ của tôi hiện là đã hủy, nhưng tôi không hủy. Đó là đơn ngày 27 tháng 12."
 
 #: src/copy/docs.ts
 msgid "Name"
 msgstr "Tên"
 
-#: src/copy/ai.ts
-msgid "Needs a public https address."
-msgstr "Cần địa chỉ https công khai."
+#: src/copy/landing.ts
+msgid "Needs"
+msgstr "Yêu cầu"
+
+#: src/copy/landing-more.ts
+msgid "New"
+msgstr "Mới"
 
 #: src/copy/pages.ts
 msgid "New posts appear in the RSS feed as soon as they are published."
 msgstr "Bài viết mới xuất hiện trong nguồn cấp RSS ngay khi được đăng."
-
-#: src/copy/ai.ts
-msgid "New to Yuva? Name your workspace. It takes a few seconds."
-msgstr "Mới dùng Yuva? Hãy đặt tên cho không gian làm việc của bạn. Chỉ mất vài giây."
 
 #: src/copy/header.ts
 msgid "News and how Yuva is built."
@@ -1364,18 +2530,56 @@ msgstr "Tin tức, câu chuyện phát hành và ghi chú từ quá trình xây 
 msgid "News, release stories and notes from building Yuva."
 msgstr "Tin tức, câu chuyện phát hành và ghi chú từ quá trình xây dựng Yuva."
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Newsletter"
 msgstr "Bản tin"
+
+#: src/copy/landing.ts
+msgid "Newsletter guide"
+msgstr "Hướng dẫn bản tin"
+
+#: src/copy/landing.ts
+msgid "Newsletter subscriptions"
+msgstr "Đăng ký bản tin"
+
+#: src/copy/landing.ts
+msgid "Newsletters"
+msgstr "Bản tin"
+
+#: src/copy/pricing.ts
+msgid "Newsletters and analytics"
+msgstr "Bản tin và phân tích"
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Newsletters and lists"
+msgstr "Bản tin và danh sách"
+
+#: src/copy/site.ts
+msgid "Newsletters and templates"
+msgstr "Bản tin và mẫu"
 
 #: src/copy/header.ts
 msgid "Newsletters to your lists."
 msgstr "Bản tin gửi đến danh sách của bạn."
 
+#: src/copy/landing.ts
+msgid "Newsletters, lists and templates"
+msgstr "Bản tin, danh sách và mẫu"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "Next"
 msgstr "Tiếp"
+
+#: src/copy/landing-more.ts
+msgid "No"
+msgstr "Không"
+
+#: src/copy/landing.ts
+msgid "NO"
+msgstr "KHÔNG"
 
 #: src/copy/docs.ts
 msgid "No authentication"
@@ -1393,6 +2597,14 @@ msgstr "Không có máy chủ thư nào để chạy."
 msgid "No results"
 msgstr "Không có kết quả"
 
+#: src/copy/landing-more.ts
+msgid "No. E-mail is written as always; the chat window opens on your site; the in-app screens are inside your app."
+msgstr "Không. Email vẫn được viết như mọi khi; cửa sổ chat mở trên trang web của bạn; các màn hình trong ứng dụng nằm trong ứng dụng của bạn."
+
+#: src/copy/landing-more.ts
+msgid "Not by default. A reply the assistant writes stays a draft; someone on the team reads it, edits it and sends it. It sends directly only if you allow that in the workspace, and scheduling a newsletter needs a separate permission."
+msgstr "Mặc định là không. Thư trả lời do trợ lý viết vẫn là bản nháp; một người trong nhóm đọc, sửa và gửi. Nó chỉ gửi thẳng khi bạn cho phép trong workspace, và việc lên lịch bản tin cần một quyền riêng."
+
 #: src/copy/contact.ts
 msgid "Not every message needs an e-mail. Some answers are better in public, and some reports must stay private."
 msgstr "Không phải thư nào cũng cần email. Một số câu trả lời nên công khai, và một số báo cáo phải được giữ riêng tư."
@@ -1408,6 +2620,18 @@ msgstr "Không gắn chặt với Cloudflare"
 #: src/copy/brand.ts
 msgid "Not without written permission"
 msgstr "Không, nếu không có sự cho phép bằng văn bản"
+
+#: src/copy/landing-more.ts
+msgid "note · the customer does not see it"
+msgstr "ghi chú · khách hàng không thấy"
+
+#: src/copy/landing-more.ts
+msgid "Note to the team"
+msgstr "Ghi chú cho nhóm"
+
+#: src/copy/landing.ts
+msgid "note to the team, the customer does not see it"
+msgstr "ghi chú cho nhóm, khách hàng không thấy"
 
 #: src/copy/home.ts
 msgid "Notes and mentions"
@@ -1425,6 +2649,22 @@ msgstr "Thông báo được gửi qua kênh e-mail riêng của hộp thư bạ
 msgid "npm packages"
 msgstr "Gói npm"
 
+#: src/copy/landing.ts
+msgid "Nuxt (Vue). The setting is made once in nuxt.config."
+msgstr "Nuxt (Vue). Cấu hình một lần trong nuxt.config."
+
+#: src/copy/landing.ts
+msgid "Nuxt module"
+msgstr "Module Nuxt"
+
+#: src/copy/landing.ts
+msgid "OAuth only. It needs a public https address."
+msgstr "Chỉ OAuth. Cần địa chỉ https công khai."
+
+#: src/copy/ai.ts
+msgid "OAuth:"
+msgstr "OAuth:"
+
 #: src/copy/home.ts
 msgid "of every conversation"
 msgstr "của mọi cuộc trò chuyện"
@@ -1433,9 +2673,17 @@ msgstr "của mọi cuộc trò chuyện"
 msgid "of free templates"
 msgstr "mẫu miễn phí"
 
+#: src/copy/pricing.ts
+msgid "Off; the workspace turns it on"
+msgstr "Tắt; workspace bật lên"
+
 #: src/copy/brand.ts
 msgid "offer a hosted or managed service, or a product, under the Yuva name or a confusingly similar one;"
 msgstr "cung cấp một dịch vụ được lưu trữ hoặc được quản lý, hay một sản phẩm, dưới tên Yuva hoặc một tên giống đến mức gây nhầm lẫn;"
+
+#: src/copy/landing.ts
+msgid "OK"
+msgstr "OK"
 
 #: src/copy/status.ts
 msgid "On a dark site"
@@ -1457,6 +2705,14 @@ msgstr "trên mọi trang"
 msgid "On light backgrounds"
 msgstr "Trên nền sáng"
 
+#: src/copy/landing-more.ts
+msgid "On release, one reply to everyone linked, on their own channel"
+msgstr "Khi phát hành, một thư trả lời tới mọi người được liên kết, qua kênh của chính họ"
+
+#: src/copy/landing.ts
+msgid "On the window's home screen"
+msgstr "Trên màn hình chính của cửa sổ"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "On this page"
@@ -1466,9 +2722,21 @@ msgstr "Trên trang này"
 msgid "On your own server"
 msgstr "Trên máy chủ của riêng bạn"
 
+#: src/copy/landing-more.ts
+msgid "On your own server, in your own language."
+msgstr "Trên máy chủ của bạn, bằng ngôn ngữ của bạn."
+
 #: src/copy/templates.ts
 msgid "Onboarding"
 msgstr "Làm quen"
+
+#: src/copy/pricing.ts
+msgid "Once the workspace is approved"
+msgstr "Sau khi workspace được duyệt"
+
+#: src/copy/landing-more.ts
+msgid "One answer to all conversations an incident brings"
+msgstr "Một thư trả lời cho mọi cuộc hội thoại mà sự cố mang đến"
 
 #: src/copy/home.ts
 msgid "One binary"
@@ -1482,6 +2750,10 @@ msgstr "Một tệp nhị phân và Postgres."
 msgid "One checkbox per component, and a link in every mail to change it or leave."
 msgstr "Một ô chọn cho mỗi thành phần và trong mỗi e-mail có liên kết để đổi lựa chọn hoặc hủy đăng ký."
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and a Postgres. It runs on one machine with Compose and on Kubernetes with Helm; database migrations run by themselves when the server starts. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "Một image Docker và một Postgres. Chạy trên một máy với Compose và trên Kubernetes với Helm; migration cơ sở dữ liệu tự chạy khi máy chủ khởi động. Máy chủ và bảng điều khiển theo AGPL-3.0, SDK và hợp đồng API theo MIT."
+
 #: src/copy/home.ts
 msgid "One Docker image and Postgres"
 msgstr "Một Docker image và Postgres"
@@ -1490,10 +2762,18 @@ msgstr "Một Docker image và Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "Một image Docker và Postgres trên máy chủ của riêng bạn."
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and Postgres; you set the limits."
+msgstr "Một image Docker và Postgres; bạn tự đặt giới hạn."
+
 #: server/images.ts
 #: src/copy/brand.ts
 msgid "One inbox for every product you run."
 msgstr "Một hộp thư cho mỗi sản phẩm bạn vận hành."
+
+#: src/copy/landing.ts
+msgid "One line on your site, one package in your app."
+msgstr "Một dòng trên trang web của bạn, một gói trong ứng dụng của bạn."
 
 #: src/copy/home.ts
 msgid "One profile for each person, whichever channel they write from."
@@ -1511,6 +2791,10 @@ msgstr "Trên tên miền của bạn chỉ trang được phục vụ, không b
 msgid "Only yours"
 msgstr "Chỉ của bạn"
 
+#: src/copy/pricing.ts
+msgid "Open a free account on our server or run the same open-source code on yours. Every part of Yuva, from e-mail to MCP, compared across hosted, self-hosted and a commercial license."
+msgstr "Mở tài khoản miễn phí trên máy chủ của chúng tôi hoặc chạy cùng mã nguồn mở trên máy chủ của bạn. Mọi phần của Yuva, từ email đến MCP, được so sánh giữa bản lưu trữ sẵn, tự lưu trữ và giấy phép thương mại."
+
 #: src/copy/contact.ts
 msgid "Open a GitHub issue"
 msgstr "Mở một issue trên GitHub"
@@ -1518,6 +2802,14 @@ msgstr "Mở một issue trên GitHub"
 #: src/copy/home.ts
 msgid "Open AI assistants"
 msgstr "Mở các trợ lý AI"
+
+#: src/copy/landing-more.ts
+msgid "Open an account on our server, or run the same code on yours. Every part above is in all three."
+msgstr "Mở tài khoản trên máy chủ của chúng tôi hoặc chạy cùng mã nguồn trên máy chủ của bạn. Mọi phần ở trên đều có trong cả ba."
+
+#: src/copy/pricing.ts
+msgid "Open an account on our server, or run the same code on yours. Every part from e-mail to MCP is on both roads; the difference is who runs the server."
+msgstr "Mở tài khoản trên máy chủ của chúng tôi hoặc chạy cùng mã nguồn trên máy chủ của bạn. Mọi phần từ email đến MCP đều có ở cả hai cách; khác biệt là ai vận hành máy chủ."
 
 #: src/copy/contact.ts
 msgid "Open an issue"
@@ -1531,13 +2823,13 @@ msgstr "Mở một issue trên GitHub để người khác cũng tìm thấy câ
 msgid "Open on my server"
 msgstr "Mở trên máy chủ của tôi"
 
-#: src/copy/ai.ts
-msgid "Open Plugins, select the plus button, then Add custom MCP server."
-msgstr "Mở Plugins, chọn nút dấu cộng, rồi Add custom MCP server."
-
 #: src/copy/home.ts
 msgid "Open source"
 msgstr "Mã nguồn mở"
+
+#: src/copy/landing.ts
+msgid "Open source · one Docker image and Postgres · {n} languages"
+msgstr "Mã nguồn mở · một image Docker và Postgres · {n} ngôn ngữ"
 
 #: src/copy/contact.ts
 msgid "Open source that stays open"
@@ -1552,25 +2844,26 @@ msgstr "Mở trang trạng thái"
 msgid "Open the API reference"
 msgstr "Mở tài liệu tham khảo API"
 
-#: src/copy/ai.ts
-msgid "Open the assistant in your project's folder. It reads your code on your machine and sends none of it to Yuva."
-msgstr "Mở trợ lý trong thư mục dự án của bạn. Nó đọc mã của bạn trên máy của bạn và không gửi gì về Yuva."
-
 #: src/copy/home.ts
 msgid "Open the templates"
 msgstr "Mở các mẫu"
+
+#: src/copy/landing-more.ts
+#: src/copy/pages.ts
+msgid "Open your inbox today."
+msgstr "Mở hộp thư của bạn ngay hôm nay."
 
 #: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "Nhắn tin với khách hàng mã nguồn mở"
 
-#: src/shell/Footer.tsx
-msgid "Open-source customer messaging for teams that run many products."
-msgstr "Nhắn tin với khách hàng mã nguồn mở dành cho các nhóm vận hành nhiều sản phẩm."
-
 #: src/copy/docs.ts
 msgid "OpenAPI contract"
 msgstr "Hợp đồng OpenAPI"
+
+#: src/copy/landing-more.ts
+msgid "OpenID Connect or SAML 2.0: Google Workspace, Entra ID, Okta, Keycloak."
+msgstr "OpenID Connect hoặc SAML 2.0: Google Workspace, Entra ID, Okta, Keycloak."
 
 #: src/copy/templates.ts
 msgid "Opens Yuva's e-mail designer with this template. You sign in first if you have not."
@@ -1584,13 +2877,13 @@ msgstr "Hoạt động bình thường"
 msgid "Optional: keep mail during an outage by adding a fallback address to the deploy command:"
 msgstr "Tùy chọn: giữ thư trong lúc gián đoạn bằng cách thêm một địa chỉ dự phòng vào lệnh triển khai:"
 
-#: src/copy/ai.ts
-msgid "Or ask for one thing"
-msgstr "Hoặc chỉ yêu cầu một việc"
+#: src/copy/landing.ts
+msgid "Or \"type\": \"http\" and url in .vscode/mcp.json."
+msgstr "Hoặc \"type\": \"http\" và url trong .vscode/mcp.json."
 
-#: src/copy/ai.ts
-msgid "Or type the sentence:"
-msgstr "Hoặc gõ câu sau:"
+#: src/copy/landing.ts
+msgid "Other IMAP"
+msgstr "IMAP khác"
 
 #: src/copy/cloudflare-email.ts
 msgid "Other ways to bring mail in"
@@ -1604,6 +2897,10 @@ msgstr "Những cách khác để liên hệ với chúng tôi"
 msgid "Other Yuva items"
 msgstr "Các mục Yuva khác"
 
+#: src/copy/pricing.ts
+msgid "Ours"
+msgstr "Của chúng tôi"
+
 #: src/copy/status.ts
 msgid "Overall state"
 msgstr "Trạng thái chung"
@@ -1613,21 +2910,49 @@ msgstr "Trạng thái chung"
 msgid "Overview"
 msgstr "Tổng quan"
 
+#: src/copy/landing.ts
+msgid "Ozan sees the reply in his own mailbox, in the same thread."
+msgstr "Ozan thấy thư trả lời trong hộp thư của chính mình, trong cùng luồng."
+
+#: src/copy/landing.ts
+msgid "Pace"
+msgstr "Nhịp"
+
 #: src/copy/shadcn.ts
 msgid "Package manager"
 msgstr "Trình quản lý gói"
+
+#: src/copy/landing-more.ts
+msgid "Page"
+msgstr "Trang"
+
+#: src/copy/landing.ts
+msgid "Page · yesterday"
+msgstr "Trang · hôm qua"
 
 #: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "Không tìm thấy trang"
 
+#: src/copy/pricing.ts
+msgid "Pages"
+msgstr "Trang"
+
 #: src/copy/home.ts
 msgid "Pages and sources"
 msgstr "Trang và nguồn"
 
+#: src/copy/pricing.ts
+msgid "panel, window, SDKs"
+msgstr "bảng điều khiển, cửa sổ, SDK"
+
 #: src/copy/docs.ts
 msgid "Parameters"
 msgstr "Tham số"
+
+#: src/copy/pricing.ts
+msgid "Part"
+msgstr "Phần"
 
 #: src/copy/status.ts
 msgid "Partial outage"
@@ -1637,6 +2962,10 @@ msgstr "Gián đoạn một phần"
 msgid "Partnership"
 msgstr "Hợp tác"
 
+#: src/copy/landing.ts
+msgid "PASSED"
+msgstr "ĐẠT"
+
 #: src/copy/status.ts
 msgid "Past incidents and maintenance by month, each with its own page."
 msgstr "Các sự cố và đợt bảo trì trước đây theo tháng, mỗi mục có trang riêng."
@@ -1644,6 +2973,26 @@ msgstr "Các sự cố và đợt bảo trì trước đây theo tháng, mỗi m
 #: src/copy/docs.ts
 msgid "Payload"
 msgstr "Payload"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing"
+msgstr "Thanh toán và hóa đơn"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing · Sefer"
+msgstr "Thanh toán và hóa đơn · Sefer"
+
+#: src/copy/landing.ts
+msgid "per {n}"
+msgstr "mỗi {n}"
+
+#: src/copy/ai.ts
+msgid "per token or key; beyond that, 429 and Retry-After."
+msgstr "mỗi token hoặc khóa; vượt quá thì 429 và Retry-After."
+
+#: src/copy/pricing.ts
+msgid "per workspace"
+msgstr "mỗi workspace"
 
 #: src/copy/pages.ts
 msgid "Performance"
@@ -1654,16 +3003,44 @@ msgid "Phone"
 msgstr "Điện thoại"
 
 #: src/copy/ai.ts
-msgid "Pick your assistant"
-msgstr "Chọn trợ lý của bạn"
+msgid "Pick a question"
+msgstr "Chọn một câu hỏi"
 
 #: src/copy/status.ts
 msgid "Plain notices"
 msgstr "Thông báo đơn giản"
 
+#: src/copy/landing-more.ts
+msgid "Planned · {n}"
+msgstr "Đã lên kế hoạch · {n}"
+
+#: src/copy/landing.ts
+msgid "Planned maintenance"
+msgstr "Bảo trì theo lịch"
+
+#: src/copy/landing.ts
+msgid "Platform"
+msgstr "Nền tảng"
+
+#: src/copy/landing-more.ts
+msgid "Posted to Slack"
+msgstr "Đã đăng lên Slack"
+
 #: src/copy/pages.ts
 msgid "Posts are published in English."
 msgstr "Bài viết được đăng bằng tiếng Anh."
+
+#: src/copy/ai.ts
+msgid "Prepare a newsletter draft for a list"
+msgstr "Chuẩn bị bản nháp bản tin cho một danh sách"
+
+#: src/copy/ai.ts
+msgid "Prepares a newsletter design and draft, sends a test to you, reads the report."
+msgstr "Chuẩn bị thiết kế và bản nháp bản tin, gửi bạn bản thử, đọc báo cáo."
+
+#: src/copy/ai.ts
+msgid "Prepares the inbox, the chat channel and the install code."
+msgstr "Chuẩn bị hộp thư, kênh chat và mã cài đặt."
 
 #: src/copy/contact.ts
 msgid "Press"
@@ -1698,6 +3075,11 @@ msgstr "Chiều rộng xem trước"
 msgid "Previous"
 msgstr "Trước"
 
+#: src/copy/pricing.ts
+msgid "Price"
+msgstr "Giá"
+
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Pricing"
 msgstr "Giá"
@@ -1708,8 +3090,8 @@ msgid "Privacy"
 msgstr "Quyền riêng tư"
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "Sản phẩm"
 
@@ -1717,8 +3099,11 @@ msgstr "Sản phẩm"
 msgid "Product tour"
 msgstr "Tham quan sản phẩm"
 
+#: src/copy/landing.ts
+msgid "Product update"
+msgstr "Tin sản phẩm"
+
 #: src/copy/docs.ts
-#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "Dự án"
 
@@ -1730,13 +3115,30 @@ msgstr "Prop"
 msgid "Props"
 msgstr "Props"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Public pages"
+msgstr "Trang công khai"
+
 #: src/copy/brand.ts
 msgid "publish a modified version under the Yuva name — rename your fork;"
 msgstr "phát hành một phiên bản đã chỉnh sửa dưới tên Yuva — hãy đổi tên bản fork của bạn;"
 
+#: src/copy/landing.ts
+msgid "Push notification"
+msgstr "Thông báo đẩy"
+
+#: src/copy/pricing.ts
+msgid "Push notifications"
+msgstr "Thông báo đẩy"
+
 #: src/copy/status.ts
 msgid "Pushed states"
 msgstr "Trạng thái được đẩy"
+
+#: src/copy/ai.ts
+msgid "Puts the open conversations in order."
+msgstr "Sắp xếp các cuộc hội thoại đang mở."
 
 #: src/copy/cloudflare-email.ts
 msgid "Questions and answers"
@@ -1746,21 +3148,45 @@ msgstr "Hỏi và đáp"
 msgid "Questions and bugs"
 msgstr "Câu hỏi và lỗi"
 
+#: src/copy/landing-more.ts
+msgid "Quote"
+msgstr "Theo báo giá"
+
 #: src/copy/home.ts
 msgid "Ratings"
 msgstr "Đánh giá"
+
+#: src/copy/pricing.ts
+msgid "ratings and discussions"
+msgstr "đánh giá và thảo luận"
 
 #: src/copy/header.ts
 msgid "Reach the people behind Yuva."
 msgstr "Liên hệ với những người đứng sau Yuva."
 
+#: src/copy/landing.ts
+msgid "React 18 or later."
+msgstr "React 18 trở lên."
+
 #: src/copy/shadcn.ts
 msgid "React components for live chat, documentation page discussions and mailing list sign-up, copied into your shadcn/ui project."
 msgstr "Các thành phần React cho chat trực tiếp, thảo luận trên trang tài liệu và đăng ký danh sách thư, được sao chép vào dự án shadcn/ui của bạn."
 
+#: src/copy/landing.ts
+msgid "React hooks"
+msgstr "React hook"
+
+#: src/copy/pages.ts
+msgid "Read"
+msgstr "Đọc"
+
 #: src/copy/contact.ts
 msgid "Read LICENSING.md"
 msgstr "Đọc LICENSING.md"
+
+#: src/copy/landing.ts
+msgid "Read the e-mail guide"
+msgstr "Đọc hướng dẫn email"
 
 #: src/copy/docs.ts
 msgid "Read the English page"
@@ -1779,12 +3205,12 @@ msgstr "Đọc hợp đồng ingress"
 msgid "Read the license"
 msgstr "Đọc giấy phép"
 
-#: src/copy/ai.ts
-msgid "Read the MCP guide"
-msgstr "Đọc hướng dẫn MCP"
-
 #: src/copy/pages.ts
 msgid "Read the post"
+msgstr "Đọc bài viết"
+
+#: src/copy/landing.ts
+msgid "Read the posts"
 msgstr "Đọc bài viết"
 
 #: src/copy/home.ts
@@ -1792,9 +3218,17 @@ msgstr "Đọc bài viết"
 msgid "Read the quick start"
 msgstr "Đọc phần bắt đầu nhanh"
 
+#: src/copy/site.ts
+msgid "Read the setup"
+msgstr "Đọc hướng dẫn cài đặt"
+
 #: src/copy/cloudflare-email.ts
 msgid "Read the setup guide"
 msgstr "Đọc hướng dẫn thiết lập"
+
+#: src/copy/landing.ts
+msgid "Read them all"
+msgstr "Đọc tất cả"
 
 #: src/copy/home.ts
 msgid "read through MCP"
@@ -1803,6 +3237,22 @@ msgstr "đọc qua MCP"
 #: src/copy/brand.ts
 msgid "Read TRADEMARK.md"
 msgstr "Đọc TRADEMARK.md"
+
+#: src/copy/landing-more.ts
+msgid "Reader · 3 votes"
+msgstr "Người đọc · 3 lượt bình chọn"
+
+#: src/copy/ai.ts
+msgid "Reads analytics: which page started how many conversations."
+msgstr "Đọc phân tích: trang nào mang lại bao nhiêu cuộc hội thoại."
+
+#: src/copy/ai.ts
+msgid "Reads your project and writes a short plan to add Yuva."
+msgstr "Đọc dự án của bạn và viết một kế hoạch ngắn để thêm Yuva."
+
+#: src/copy/ai.ts
+msgid "Ready prompts."
+msgstr "Prompt có sẵn."
 
 #: src/copy/cloudflare-email.ts
 msgid "Real conversations"
@@ -1820,6 +3270,10 @@ msgstr "Nhận thư mà không cần máy chủ."
 msgid "Receive your support e-mail in Yuva with Cloudflare Email Routing and the open-source Yuva Email Worker. Signed delivery, threaded conversations, no mail server to run."
 msgstr "Nhận email hỗ trợ của bạn trong Yuva bằng Cloudflare Email Routing và Yuva Email Worker mã nguồn mở. Gửi có chữ ký, cuộc trò chuyện theo chuỗi, không cần chạy máy chủ thư."
 
+#: src/copy/landing.ts
+msgid "Records disappeared when the period changed"
+msgstr "Bản ghi biến mất khi đổi khoảng thời gian"
+
 #: src/copy/cloudflare-email.ts
 msgid "Refusals reach the sender"
 msgstr "Từ chối được báo đến người gửi"
@@ -1833,6 +3287,10 @@ msgid "Release history"
 msgstr "Lịch sử phát hành"
 
 #: src/copy/pages.ts
+msgid "Release notes"
+msgstr "Ghi chú phát hành"
+
+#: src/copy/pages.ts
 msgid "Release notes are written in English."
 msgstr "Ghi chú phát hành được viết bằng tiếng Anh."
 
@@ -1840,7 +3298,7 @@ msgstr "Ghi chú phát hành được viết bằng tiếng Anh."
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Releases"
 msgstr "Bản phát hành"
 
@@ -1848,13 +3306,37 @@ msgstr "Bản phát hành"
 msgid "Removed"
 msgstr "Đã gỡ bỏ"
 
+#: src/copy/landing.ts
+msgid "replied"
+msgstr "đã trả lời"
+
+#: src/copy/landing.ts
+msgid "Replies are drafts. The assistant sends on its own only if the workspace allows it."
+msgstr "Thư trả lời là bản nháp. Trợ lý chỉ tự gửi khi workspace cho phép."
+
+#: src/copy/landing.ts
+msgid "reply"
+msgstr "trả lời"
+
+#: src/copy/landing-more.ts
+msgid "Reply from Slack; feedback becomes an issue and its state reaches the customer."
+msgstr "Trả lời từ Slack; góp ý trở thành issue và trạng thái của nó đến với khách hàng."
+
+#: src/copy/landing-more.ts
+msgid "Reply sent"
+msgstr "Đã gửi trả lời"
+
+#: src/copy/landing.ts
+msgid "Reply sent {n}"
+msgstr "Đã gửi trả lời {n}"
+
 #: src/copy/status.ts
 msgid "Reply to linked"
 msgstr "Trả lời những cuộc trò chuyện đã liên kết"
 
-#: src/shell/Footer.tsx
-msgid "Report a vulnerability"
-msgstr "Báo cáo lỗ hổng bảo mật"
+#: src/copy/landing.ts
+msgid "reply, with one sentence edited"
+msgstr "trả lời, sửa một câu"
 
 #: src/shell/DocsLayout.tsx
 msgid "Report an issue"
@@ -1865,6 +3347,8 @@ msgid "Report vulnerabilities privately through GitHub, never in a public issue.
 msgstr "Hãy báo cáo lỗ hổng riêng tư qua GitHub, đừng bao giờ trong một issue công khai."
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
 msgid "Reports"
 msgstr "Báo cáo"
 
@@ -1883,6 +3367,10 @@ msgstr "bắt buộc"
 #: src/copy/shadcn.ts
 msgid "Requirements"
 msgstr "Yêu cầu"
+
+#: src/copy/landing-more.ts
+msgid "Resolved · {n} · started at 09:40. Meanwhile the chat window and the apps showed the incident before anyone wrote."
+msgstr "Đã xử lý · {n} · bắt đầu lúc 09:40. Trong lúc đó, cửa sổ chat và ứng dụng đã hiển thị sự cố trước khi có ai viết."
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
@@ -1905,14 +3393,27 @@ msgstr "Các phản hồi"
 msgid "REST and MCP"
 msgstr "REST và MCP"
 
+#: src/copy/landing.ts
+msgid "Review before sending"
+msgstr "Kiểm tra trước khi gửi"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
 msgid "Roadmap"
 msgstr "Lộ trình"
+
+#: src/copy/landing-more.ts
+msgid "Roadmap guide"
+msgstr "Hướng dẫn lộ trình"
 
 #: src/copy/brand.ts
 msgid "Rotate it"
 msgstr "Hãy xoay khóa"
+
+#: src/copy/landing-more.ts
+msgid "Routing slip · Ozan Erdem · “The API returns 502 errors”"
+msgstr "Phiếu chuyển · Ozan Erdem · “API trả về lỗi 502”"
 
 #: src/copy/pages.ts
 msgid "RSS feed"
@@ -1922,17 +3423,29 @@ msgstr "Nguồn cấp RSS"
 msgid "Run this in a shadcn project. The files are copied into your own code."
 msgstr "Chạy lệnh này trong một dự án shadcn. Các tệp được sao chép vào mã của bạn."
 
+#: src/copy/pricing.ts
+msgid "sales@, billing@ and personal mailboxes"
+msgstr "sales@, billing@ và hộp thư cá nhân"
+
+#: src/copy/pricing.ts
+msgid "Same"
+msgstr "Như nhau"
+
+#: src/copy/landing.ts
+msgid "Save a seat"
+msgstr "Giữ chỗ"
+
 #: src/copy/brand.ts
 msgid "say that your product uses, integrates with or is built on Yuva;"
 msgstr "nói rằng sản phẩm của bạn dùng, tích hợp với hoặc được xây dựng trên Yuva;"
 
-#: src/copy/ai.ts
-msgid "Say this"
-msgstr "Hãy nói"
-
 #: src/copy/docs.ts
 msgid "Schemas and every field are in the OpenAPI contract."
 msgstr "Các lược đồ và mọi trường đều có trong hợp đồng OpenAPI."
+
+#: src/copy/landing.ts
+msgid "Script tag"
+msgstr "Thẻ script"
 
 #: src/copy/home.ts
 msgid "SDKs and API contract"
@@ -1942,9 +3455,29 @@ msgstr "SDK và hợp đồng API"
 msgid "Search docs"
 msgstr "Tìm trong tài liệu"
 
+#: src/copy/landing-more.ts
+msgid "Search is twice as fast."
+msgstr "Tìm kiếm nhanh gấp đôi."
+
 #: src/copy/docs.ts
 msgid "Search the docs"
 msgstr "Tìm trong tài liệu"
+
+#: src/copy/landing.ts
+msgid "search_conversations · \"card\" · Sefer · open"
+msgstr "search_conversations · \"thẻ\" · Sefer · đang mở"
+
+#: src/copy/landing-more.ts
+msgid "Searched, not found:"
+msgstr "Đã tìm, không thấy:"
+
+#: src/copy/landing-more.ts
+msgid "Searches that found nothing name the next article"
+msgstr "Các lượt tìm không có kết quả chỉ ra bài viết tiếp theo"
+
+#: src/copy/ai.ts
+msgid "Searches the inbox, reads conversations, summarizes, adds notes, assigns, snoozes, labels."
+msgstr "Tìm trong hộp thư, đọc hội thoại, tóm tắt, thêm ghi chú, phân công, tạm hoãn, gắn nhãn."
 
 #: src/copy/header.ts
 msgid "Sections"
@@ -1967,9 +3500,21 @@ msgstr "Xem việc hỗ trợ đang diễn ra thế nào và ai đang ở trong 
 msgid "See what is planned"
 msgstr "Xem những gì được lên kế hoạch"
 
+#: src/copy/landing.ts
+msgid "See what's new"
+msgstr "Xem có gì mới"
+
 #: src/copy/home.ts
 msgid "See who visits your sites and apps, with no cookies and no stored IP addresses."
 msgstr "Xem ai đang truy cập các trang web và ứng dụng của bạn, không cookie và không lưu địa chỉ IP."
+
+#: src/copy/landing.ts
+msgid "Sefer is under maintenance on December 31, 02:00–04:00"
+msgstr "Sefer bảo trì ngày 31 tháng 12 từ 02:00 đến 04:00"
+
+#: src/copy/landing.ts
+msgid "Sefer maintenance notice"
+msgstr "Thông báo bảo trì Sefer"
 
 #: src/copy/home.ts
 msgid "Self-hosted"
@@ -1992,13 +3537,37 @@ msgstr "Gửi một tin nhắn thử và xem cuộc trò chuyện xuất hiện 
 msgid "Send a working or an outage state yourself. Alertmanager and Grafana alerts are accepted as they are."
 msgstr "Tự gửi trạng thái hoạt động hoặc trạng thái gián đoạn. Cảnh báo từ Alertmanager và Grafana được chấp nhận nguyên trạng."
 
+#: src/copy/landing.ts
+msgid "Send as Elif"
+msgstr "Gửi với tư cách Elif"
+
 #: src/copy/home.ts
 msgid "Send newsletters to your mailing lists and see what readers do with them."
 msgstr "Gửi bản tin đến danh sách gửi thư của bạn và xem người đọc làm gì với chúng."
 
+#: src/copy/landing.ts
+msgid "Send to Claude"
+msgstr "Gửi cho Claude"
+
 #: src/copy/status.ts
 msgid "Send us a message"
 msgstr "Gửi tin nhắn cho chúng tôi"
+
+#: src/copy/landing.ts
+msgid "Sender identity (legal name, postal address)"
+msgstr "Danh tính người gửi (tên pháp lý, địa chỉ bưu chính)"
+
+#: src/copy/landing.ts
+msgid "Sends nothing when Do Not Track or GPC is on"
+msgstr "Không gửi gì khi bật Do Not Track hoặc GPC"
+
+#: src/copy/landing.ts
+msgid "sent"
+msgstr "đã gửi"
+
+#: src/copy/landing.ts
+msgid "SENT"
+msgstr "ĐÃ GỬI"
 
 #: src/copy/home.ts
 msgid "sent by your own app"
@@ -2008,17 +3577,29 @@ msgstr "do chính ứng dụng của bạn gửi"
 msgid "Serve the page at an address such as status.example.com. Add a CNAME record and a TXT record that shows the domain is yours, and Yuva checks them for you."
 msgstr "Phục vụ trang tại một địa chỉ như status.example.com. Thêm bản ghi CNAME và bản ghi TXT chứng minh tên miền là của bạn, và Yuva sẽ kiểm tra giúp bạn."
 
+#: src/copy/pricing.ts
+msgid "Server"
+msgstr "Máy chủ"
+
 #: src/copy/templates.ts
 msgid "Server address"
 msgstr "Địa chỉ máy chủ"
 
+#: src/copy/landing.ts
+msgid "Server address and password"
+msgstr "Địa chỉ máy chủ và mật khẩu"
+
+#: src/copy/pricing.ts
+msgid "Server AGPL-3.0, SDKs MIT"
+msgstr "Máy chủ AGPL-3.0, SDK MIT"
+
+#: src/copy/pricing.ts
+msgid "Server and license"
+msgstr "Máy chủ và giấy phép"
+
 #: src/copy/home.ts
 msgid "server and panel"
 msgstr "máy chủ và bảng điều khiển"
-
-#: src/shell/Footer.tsx
-msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
-msgstr "Máy chủ và bảng điều khiển theo AGPL-3.0, SDK và hợp đồng API theo MIT."
 
 #: src/copy/cloudflare-email.ts
 msgid "Set it up in a few steps"
@@ -2032,9 +3613,22 @@ msgstr "Thiết lập kênh"
 msgid "Set up and run"
 msgstr "Thiết lập và vận hành"
 
-#: src/copy/ai.ts
-msgid "Set up Yuva analytics for this site, with a goal for sign-ups."
-msgstr "Thiết lập phân tích Yuva cho trang web này, với một mục tiêu cho lượt đăng ký."
+#: src/copy/landing.ts
+msgid "Sets no cookie and writes nothing to the device"
+msgstr "Không đặt cookie và không ghi gì lên thiết bị"
+
+#: src/copy/landing.ts
+msgid "Setup"
+msgstr "Cài đặt"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "shadcn components"
+msgstr "Thành phần shadcn"
+
+#: src/copy/landing.ts
+msgid "Shake to send feedback"
+msgstr "Lắc để góp ý"
 
 #: src/copy/pages.ts
 msgid "Share"
@@ -2044,21 +3638,45 @@ msgstr "Chia sẻ"
 msgid "Shared addresses like sales@ and people's own mailboxes, in the inbox your team already uses. Yuva is the mailbox: your domain's mail is routed to it. It is not an IMAP server for mail apps."
 msgstr "Địa chỉ dùng chung như sales@ và hộp thư riêng của từng người, ngay trong hộp thư đến mà nhóm của bạn đang dùng. Yuva chính là hộp thư: thư của tên miền bạn được định tuyến tới đó. Đây không phải máy chủ IMAP cho ứng dụng thư."
 
+#: src/copy/landing.ts
+msgid "Shared mailboxes such as sales@ and billing@, and everyone's personal mailbox; a personal mailbox is read only by its owner and the people they allow."
+msgstr "Hộp thư dùng chung như sales@ và billing@, cùng hộp thư riêng của từng người; hộp thư riêng chỉ chủ sở hữu và người được cho phép mới đọc được."
+
 #: src/copy/home.ts
 msgid "shared, or one for each person"
 msgstr "dùng chung, hoặc mỗi người một hộp"
+
+#: src/copy/landing-more.ts
+msgid "Shipped · {n}"
+msgstr "Đã phát hành · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Short, dated entries labelled New, Improved or Fixed. A customer who reported a bug sees it fixed where they asked."
+msgstr "Mục ngắn có ngày, gắn nhãn Mới, Cải thiện hoặc Đã sửa. Khách hàng báo lỗi sẽ thấy lỗi được sửa ngay nơi họ đã hỏi."
+
+#: src/copy/landing.ts
+msgid "Shortens the IP (/24, /48), finds the place, forgets it"
+msgstr "Rút gọn IP (/24, /48), tìm vị trí rồi quên đi"
+
+#: src/copy/landing.ts
+msgid "Show support load: conversations a day"
+msgstr "Xem tải hỗ trợ: hội thoại mỗi ngày"
 
 #: src/copy/status.ts
 msgid "Show your status in your site's footer: the state in words, a strip of the last 90 days with uptime, and a link to your page. It is one script and one element."
 msgstr "Hiển thị trạng thái của bạn ở chân trang web: tình trạng bằng lời, dải 90 ngày gần nhất với thời gian hoạt động và liên kết đến trang của bạn. Chỉ một tập lệnh và một phần tử."
 
-#: src/copy/ai.ts
-msgid "Sign in from Gemini CLI:"
-msgstr "Đăng nhập từ Gemini CLI:"
+#: src/copy/site.ts
+msgid "Sign in"
+msgstr "Đăng nhập"
 
-#: src/copy/ai.ts
-msgid "Sign in. Your browser opens Yuva:"
-msgstr "Đăng nhập. Trình duyệt của bạn mở Yuva:"
+#: src/copy/landing.ts
+msgid "Sign in with {name}"
+msgstr "Đăng nhập bằng {name}"
+
+#: src/copy/landing.ts
+msgid "Sign in with Microsoft; no password"
+msgstr "Đăng nhập bằng Microsoft; không cần mật khẩu"
 
 #: src/copy/header.ts
 msgid "Signed events and user tokens."
@@ -2068,6 +3686,19 @@ msgstr "Sự kiện có chữ ký và token người dùng."
 msgid "signed, for every new message"
 msgstr "có chữ ký, cho mỗi thư mới"
 
+#: src/copy/landing.ts
+msgid "Since 09:40 a third of our API requests return 502. Our checkout page is affected too."
+msgstr "Từ 09:40, một phần ba yêu cầu API của chúng tôi trả về 502. Trang thanh toán của chúng tôi cũng bị ảnh hưởng."
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Single sign-on"
+msgstr "Đăng nhập một lần"
+
+#: src/copy/site.ts
+msgid "Site"
+msgstr "Trang web"
+
 #: src/copy/brand.ts
 msgid "Sizes"
 msgstr "Kích thước"
@@ -2075,6 +3706,18 @@ msgstr "Kích thước"
 #: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "Chuyển đến nội dung"
+
+#: src/copy/landing-more.ts
+msgid "SLA clock started"
+msgstr "Đồng hồ SLA đã chạy"
+
+#: src/copy/landing-more.ts
+msgid "SLA met with 18 minutes to spare"
+msgstr "Đạt SLA, dư 18 phút"
+
+#: src/copy/landing-more.ts
+msgid "Slack, GitHub and Linear"
+msgstr "Slack, GitHub và Linear"
 
 #: src/copy/home.ts
 msgid "so users write as themselves"
@@ -2088,18 +3731,26 @@ msgstr "Một số hệ thống đang ngừng hoạt động"
 msgid "Something else"
 msgstr "Việc khác"
 
-#: src/shell/Footer.tsx
-msgid "Source code on GitHub"
-msgstr "Mã nguồn trên GitHub"
-
 #: src/copy/contact.ts
 msgid "Stage"
 msgstr "Giai đoạn"
+
+#: src/copy/landing-more.ts
+msgid "Standard Webhooks signatures; 2xx within {n} seconds, retries for about 24 hours."
+msgstr "Chữ ký Standard Webhooks; 2xx trong {n} giây, thử lại trong khoảng 24 giờ."
+
+#: src/copy/landing-more.ts
+msgid "Start for free."
+msgstr "Bắt đầu miễn phí."
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Start free"
 msgstr "Bắt đầu miễn phí"
+
+#: src/copy/landing.ts
+msgid "Start over"
+msgstr "Bắt đầu lại"
 
 #: src/copy/status.ts
 msgid "Start with the guide."
@@ -2109,14 +3760,35 @@ msgstr "Bắt đầu với hướng dẫn."
 msgid "Starter designs for the e-mail designer, in English, Turkish and German. Preview one, then open it in Yuva and make it yours."
 msgstr "Thiết kế khởi đầu cho trình thiết kế email, bằng tiếng Anh, tiếng Thổ Nhĩ Kỳ và tiếng Đức. Xem trước một mẫu, rồi mở trong Yuva và biến nó thành của bạn."
 
+#: src/copy/ai.ts
+msgid "Starts a mailbox migration; waits for you to approve the trial scan."
+msgstr "Bắt đầu chuyển một hộp thư; chờ bạn duyệt bản quét thử."
+
+#: src/copy/landing.ts
+msgid "Status"
+msgstr "Trạng thái"
+
+#: src/copy/landing.ts
+msgid "Status and help"
+msgstr "Trạng thái và trợ giúp"
+
 #: src/copy/status.ts
 msgid "Status by Yuva"
 msgstr "Trạng thái bởi Yuva"
 
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Status page"
+msgstr "Trang trạng thái"
+
+#: src/copy/landing-more.ts
+msgid "Status page guide"
+msgstr "Hướng dẫn trang trạng thái"
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "Trang trạng thái"
 
@@ -2124,17 +3796,45 @@ msgstr "Trang trạng thái"
 msgid "Status pages for your products | Yuva"
 msgstr "Trang trạng thái cho sản phẩm của bạn | Yuva"
 
+#: src/copy/landing-more.ts
+msgid "Status pushed from your monitoring"
+msgstr "Trạng thái từ hệ thống giám sát của bạn"
+
+#: src/copy/landing.ts
+msgid "Status, help, roadmap"
+msgstr "Trạng thái, trợ giúp, lộ trình"
+
 #: src/copy/home.ts
 msgid "stay inside the team"
 msgstr "ở lại trong nhóm"
+
+#: src/copy/landing.ts
+msgid "Step {n} / 4"
+msgstr "Bước {n} / 4"
+
+#: src/copy/landing.ts
+msgid "Stores no IP address"
+msgstr "Không lưu địa chỉ IP"
 
 #: src/copy/brand.ts
 msgid "Stretch or squash it"
 msgstr "Kéo giãn hoặc nén nó"
 
+#: src/copy/landing.ts
+msgid "Subject: {n}"
+msgstr "Tiêu đề: {n}"
+
+#: src/copy/landing.ts
+msgid "Subscribe to updates"
+msgstr "Đăng ký nhận cập nhật"
+
 #: src/copy/home.ts
 msgid "Subscribers"
 msgstr "Người đăng ký"
+
+#: src/copy/ai.ts
+msgid "Suggests linking feedback to roadmap ideas."
+msgstr "Đề xuất liên kết góp ý với ý tưởng trên lộ trình."
 
 #: src/copy/cloudflare-email.ts
 msgid "Support e-mail through Cloudflare Email Routing | Yuva"
@@ -2144,21 +3844,55 @@ msgstr "Email hỗ trợ qua Cloudflare Email Routing | Yuva"
 msgid "Support e-mail through Cloudflare."
 msgstr "Email hỗ trợ qua Cloudflare."
 
+#: src/copy/landing.ts
+msgid "SwiftUI and Jetpack Compose screens, ready."
+msgstr "Màn hình SwiftUI và Jetpack Compose làm sẵn."
+
+#: src/copy/landing.ts
+msgid "SwiftUI conversation list, conversation with attachments, feedback form, shake to send feedback, push."
+msgstr "Danh sách hội thoại SwiftUI, hội thoại có tệp đính kèm, biểu mẫu góp ý, lắc để góp ý, push."
+
 #: src/copy/pages.ts
 msgid "Tag on GitHub"
 msgstr "Thẻ trên GitHub"
 
+#: src/copy/ai.ts
+msgid "Takes no passwords: you type the mailbox password on Yuva's own page."
+msgstr "Không nhận mật khẩu: mật khẩu hộp thư bạn tự nhập trên trang của Yuva."
+
+#: src/copy/landing.ts
+msgid "Tap a letter: it gets answered and the count on the rack drops."
+msgstr "Chạm vào một lá thư: nó được trả lời và con số trên kệ giảm xuống."
+
 #: src/copy/status.ts
 msgid "TCP"
 msgstr "TCP"
+
+#: src/copy/pricing.ts
+msgid "Team"
+msgstr "Nhóm"
+
+#: src/copy/pricing.ts
+msgid "Team and developers"
+msgstr "Nhóm và nhà phát triển"
 
 #: src/copy/home.ts
 msgid "Team and reports"
 msgstr "Nhóm và báo cáo"
 
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Team mail"
 msgstr "Thư nhóm"
+
+#: src/copy/landing.ts
+msgid "Team mail."
+msgstr "Hộp thư nhóm."
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Team work"
+msgstr "Làm việc nhóm"
 
 #: src/copy/contact.ts
 msgid "Teams can use our hosted service, and because every contribution is made under a CLA, Yuva can also be offered under a commercial license."
@@ -2172,21 +3906,27 @@ msgstr "Cho khách hàng biết điều gì đang ngừng hoạt động trướ
 msgid "Tell customers what works."
 msgstr "Cho khách hàng biết điều gì đang hoạt động."
 
-#: src/copy/ai.ts
-msgid "Tell your assistant to add Yuva."
-msgstr "Bảo trợ lý của bạn thêm Yuva."
-
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Template gallery"
 msgstr "Thư viện mẫu"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Templates"
 msgstr "Mẫu"
 
+#: src/copy/landing-more.ts
+msgid "Text, number, date, choice, checkbox; can be required on close."
+msgstr "Văn bản, số, ngày, lựa chọn, ô đánh dấu; có thể bắt buộc khi đóng."
+
 #: src/copy/status.ts
 msgid "The address of your status page."
 msgstr "Địa chỉ trang trạng thái của bạn."
+
+#: src/copy/pricing.ts
+msgid "The AGPL asks you to share the source of a server you changed when you offer it over a network. If that does not suit you: since every contribution is made under the CLA, Yuva can also be licensed commercially."
+msgstr "AGPL yêu cầu bạn chia sẻ mã nguồn của máy chủ đã sửa khi cung cấp nó qua mạng. Nếu điều đó không phù hợp: vì mọi đóng góp đều theo CLA, Yuva cũng có thể được cấp phép thương mại."
 
 #: src/copy/home.ts
 msgid "The analytics overview in the panel: 30 days of visitors, pageviews and bounce rate, a daily chart with a note on the day a newsletter went out, and the top pages and sources."
@@ -2208,25 +3948,49 @@ msgstr "API đang chạy chậm"
 msgid "The API is slow and some chats are delayed."
 msgstr "API chậm và một số cuộc chat bị trễ."
 
+#: src/copy/landing.ts
+msgid "The API returns 502 errors"
+msgstr "API trả về lỗi 502"
+
 #: src/copy/ai.ts
-msgid "The assistant acts as you, with no more access than you approve, and asks before it changes anything."
-msgstr "Trợ lý hành động như bạn, không có quyền truy cập nhiều hơn mức bạn phê duyệt, và hỏi trước khi thay đổi bất cứ điều gì."
+msgid "the assistant acts as you, with no more access than you have."
+msgstr "trợ lý hành động với tư cách bạn, không có quyền nào hơn bạn."
+
+#: src/copy/pricing.ts
+msgid "The assistant sends on its own"
+msgstr "Trợ lý tự gửi"
+
+#: src/copy/landing.ts
+msgid "The assistant writes, your team sends."
+msgstr "Trợ lý viết, nhóm của bạn gửi."
 
 #: src/copy/status.ts
 msgid "The band for your own site"
 msgstr "Dải cho trang web của bạn"
 
+#: src/copy/landing.ts
+msgid "The channel sends itself a test mail and reads the result:"
+msgstr "Kênh tự gửi một email thử cho chính nó và đọc kết quả:"
+
+#: src/copy/landing.ts
+msgid "The chat panel's code is copied into your project: conversation list, conversation and composer, in your design system."
+msgstr "Mã của bảng chat được chép vào dự án của bạn: danh sách hội thoại, hội thoại và ô soạn thảo, theo hệ thống thiết kế của bạn."
+
 #: src/copy/status.ts
 msgid "The chat widget with a line above the conversations: elevated API response times, minor, investigating, with a link to the details."
 msgstr "Widget chat với một dòng phía trên các cuộc trò chuyện: thời gian phản hồi API tăng, nhỏ, đang điều tra, kèm liên kết đến chi tiết."
 
+#: src/copy/landing.ts
+msgid "The chat window and the in-app screens are Yuva's own; below are real screenshots. Pick an install and the screen it gives appears beside it."
+msgstr "Cửa sổ chat và các màn hình trong ứng dụng là của Yuva; bên dưới là ảnh chụp màn hình thật. Chọn một cách cài đặt và màn hình nó mang lại sẽ hiện bên cạnh."
+
+#: src/copy/pricing.ts
+msgid "The code is the same. What changes is who runs the server and who sets the limits."
+msgstr "Mã nguồn như nhau. Điều thay đổi là ai vận hành máy chủ và ai đặt giới hạn."
+
 #: src/copy/header.ts
 msgid "The code, open source."
 msgstr "Mã nguồn, mở."
-
-#: src/copy/ai.ts
-msgid "The commands below follow what you type."
-msgstr "Các lệnh bên dưới thay đổi theo những gì bạn gõ."
 
 #: src/copy/docs.ts
 msgid "The English page has changed since this translation was last updated."
@@ -2236,13 +4000,17 @@ msgstr "Trang tiếng Anh đã thay đổi kể từ lần cập nhật cuối c
 msgid "The events Yuva sends to your webhook endpoints and the payload of each."
 msgstr "Các sự kiện Yuva gửi đến endpoint webhook của bạn và payload của từng sự kiện."
 
-#: src/copy/ai.ts
-msgid "The first time the assistant uses Yuva, your browser opens Yuva to sign in."
-msgstr "Lần đầu trợ lý dùng Yuva, trình duyệt của bạn mở Yuva để đăng nhập."
+#: src/copy/landing-more.ts
+msgid "The help center, status page, what's new and roadmap are plain HTML pages your server draws; two components add ratings and discussions to your own docs site. All are tied to an inbox: whoever asks still writes to the same team."
+msgstr "Trung tâm trợ giúp, trang trạng thái, tin mới và lộ trình là các trang HTML đơn giản do máy chủ của bạn dựng; hai thành phần thêm đánh giá và thảo luận vào trang tài liệu của riêng bạn. Tất cả đều gắn với một hộp thư: người hỏi vẫn viết cho cùng một nhóm."
 
 #: src/copy/shadcn.ts
 msgid "The labels are listed on {title}."
 msgstr "Các nhãn được liệt kê ở {title}."
+
+#: src/copy/landing-more.ts
+msgid "The last 60 days, per component"
+msgstr "60 ngày qua, theo thành phần"
 
 #: src/copy/status.ts
 msgid "The line appears and goes away with the incident."
@@ -2256,41 +4024,113 @@ msgstr "Biểu tượng được vẽ để vẫn đọc rõ từ một trang c�
 msgid "The mark on its rounded square. Use it wherever Yuva appears as an app or a link."
 msgstr "Biểu tượng trên hình vuông bo góc. Dùng nó ở bất cứ nơi nào Yuva xuất hiện như một ứng dụng hay liên kết."
 
+#: src/copy/landing.ts
+msgid "The messages in the file. For very large mailboxes and programs without IMAP."
+msgstr "Thư trong tệp. Dành cho hộp thư rất lớn và chương trình không có IMAP."
+
 #: src/copy/brand.ts
 msgid "The name and this site are set in Geist, an open-source typeface under the SIL Open Font License."
 msgstr "Tên và trang web này được dàn trang bằng Geist, một phông chữ mã nguồn mở theo giấy phép SIL Open Font License."
+
+#: src/copy/landing-more.ts
+msgid "The note stays in the conversation and the customer does not see it; whoever is called with @ gets notified."
+msgstr "Ghi chú nằm trong cuộc hội thoại và khách hàng không thấy; người được @ nhắc sẽ nhận thông báo."
 
 #: src/copy/home.ts
 msgid "The panel with feedback sent from a mobile app: a bug report with the app version, device and screen, next to the conversation list."
 msgstr "Bảng điều khiển với phản hồi gửi từ ứng dụng di động: một báo cáo lỗi kèm phiên bản ứng dụng, thiết bị và màn hình, bên cạnh danh sách cuộc trò chuyện."
 
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages."
+msgstr "Bảng điều khiển, cửa sổ chat, thư viện iOS và Android và trang web này có {n} ngôn ngữ."
+
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages. Tap a stamp."
+msgstr "Bảng điều khiển, cửa sổ chat, thư viện iOS và Android và trang web này có {n} ngôn ngữ. Chạm vào một con tem."
+
 #: src/copy/docs.ts
 msgid "The payloads Yuva sends to your webhook endpoints."
 msgstr "Các payload Yuva gửi đến endpoint webhook của bạn."
+
+#: src/copy/landing.ts
+msgid "The payment provider confirmed late and the booking came back. Elif, can you let Merve know?"
+msgstr "Bên thanh toán xác nhận muộn và đơn đặt chỗ đã trở lại. Elif, bạn báo cho Merve nhé?"
 
 #: src/copy/shadcn.ts
 msgid "The preview runs on sample data. It needs no network and no channel."
 msgstr "Bản xem trước chạy trên dữ liệu mẫu. Không cần mạng hay kênh."
 
+#: src/copy/ai.ts
+msgid "The provider is Google Workspace. I created the migration; type the app password on this Yuva page yourself, not in the chat. Once you approve the trial scan, I start copying."
+msgstr "Nhà cung cấp là Google Workspace. Tôi đã tạo việc chuyển dữ liệu; hãy tự nhập mật khẩu ứng dụng trên trang Yuva này, đừng nhập vào chat. Khi bạn duyệt bản quét thử, tôi sẽ bắt đầu sao chép."
+
 #: src/copy/status.ts
 msgid "The public page"
 msgstr "Trang công khai"
+
+#: src/copy/landing.ts
+msgid "The reply appears in the chat window Merve opened on the site."
+msgstr "Thư trả lời hiện trong cửa sổ chat mà Merve đã mở trên trang web."
+
+#: src/copy/landing.ts
+msgid "The reply goes back the way it came."
+msgstr "Thư trả lời quay về theo đúng con đường nó đến."
+
+#: src/copy/landing-more.ts
+msgid "The reply goes by e-mail in the same thread. Reports count the first-reply time and the SLA result."
+msgstr "Thư trả lời đi bằng email trong cùng luồng. Báo cáo tính thời gian đến lần trả lời đầu và kết quả SLA."
 
 #: src/copy/home.ts
 msgid "The report of a sent newsletter in the panel: 240 sent, 5 unsubscribed and 56 who clicked a link, a chart over time and the number of clicks on each link."
 msgstr "Báo cáo của một bản tin đã gửi trong bảng điều khiển: 240 đã gửi, 5 hủy đăng ký và 56 lượt nhấp liên kết, biểu đồ theo thời gian và số lượt nhấp trên từng liên kết."
 
+#: src/copy/ai.ts
+msgid "The report of a sent newsletter."
+msgstr "Báo cáo của một bản tin đã gửi."
+
+#: src/copy/landing-more.ts
+msgid "The same code, if the AGPL's source-sharing condition does not suit you."
+msgstr "Cùng mã nguồn, nếu điều kiện chia sẻ mã nguồn của AGPL không phù hợp với bạn."
+
+#: src/copy/landing.ts
+msgid "The same window; useyuva also gives a client that runs outside the browser (Node 22+, Bun, Deno)."
+msgstr "Cùng cửa sổ đó; useyuva còn cung cấp một client chạy ngoài trình duyệt (Node 22+, Bun, Deno)."
+
+#: src/copy/landing-more.ts
+msgid "The Sefer app"
+msgstr "Ứng dụng Sefer"
+
 #: src/copy/contact.ts
 msgid "The server and panel are AGPL-3.0, the SDKs and API contract MIT. Improvements to the core stay public."
 msgstr "Máy chủ và bảng điều khiển theo AGPL-3.0, SDK và hợp đồng API theo MIT. Các cải tiến cho phần lõi vẫn công khai."
+
+#: src/copy/landing.ts
+msgid "The shared route link opens empty"
+msgstr "Liên kết tuyến đường được chia sẻ mở ra trống trơn"
 
 #: src/copy/status.ts
 msgid "The state in words, the affected components and the updates, with no images, tracking or promotion. In English, Turkish or German."
 msgstr "Trạng thái bằng lời, các thành phần bị ảnh hưởng và các cập nhật, không có hình ảnh, theo dõi hay quảng cáo. Bằng tiếng Anh, tiếng Thổ Nhĩ Kỳ hoặc tiếng Đức."
 
+#: src/copy/ai.ts
+msgid "The three most frequent searches with no result: “change billing address” (23), “delete card” (17), “two-step sign-in” (9). I wrote three drafts; publishing is up to your team."
+msgstr "Ba lượt tìm không có kết quả phổ biến nhất: “đổi địa chỉ thanh toán” (23), “xóa thẻ” (17), “đăng nhập hai bước” (9). Tôi đã viết ba bản nháp; việc xuất bản do nhóm của bạn quyết định."
+
+#: src/copy/landing-more.ts
+msgid "The time counts in the inbox's business hours; it warns before it runs out and says so if it is missed."
+msgstr "Thời gian chạy trong giờ làm việc của hộp thư; cảnh báo trước khi hết hạn và báo nếu bị trễ."
+
 #: src/copy/home.ts
 msgid "The tools a support team usually rents separately, in the same server and the same panel."
 msgstr "Những công cụ mà một đội hỗ trợ thường thuê riêng lẻ, trên cùng một máy chủ và cùng một bảng điều khiển."
+
+#: src/copy/landing.ts
+msgid "The week in brief"
+msgstr "Tóm tắt tuần"
+
+#: src/copy/ai.ts
+msgid "The week's report; with a traffic and support part if allowed."
+msgstr "Báo cáo của tuần; kèm phần lưu lượng và hỗ trợ nếu được phép."
 
 #: src/copy/status.ts
 msgid "The widget and the apps show it in each language they speak."
@@ -2320,6 +4160,10 @@ msgstr "Yuva Email Worker đọc thư thô và phong bì, ký yêu cầu và g�
 msgid "The Yuva logo, colours and typeface, ready for articles, integrations and app listings. Please read the rules for the name and logo before you use them."
 msgstr "Logo, màu sắc và phông chữ của Yuva, sẵn sàng cho bài viết, tích hợp và trang ứng dụng. Vui lòng đọc quy tắc về tên và logo trước khi dùng."
 
+#: src/copy/ai.ts
+msgid "The yuva mcp stdio bridge and the yuva.mcpb package for Claude Desktop; in the MCP Registry as {n}."
+msgstr "Cầu nối stdio yuva mcp và gói yuva.mcpb cho Claude Desktop; trong MCP Registry với tên {n}."
+
 #: src/copy/home.ts
 msgid "The Yuva messaging panel: conversations from e-mail, live chat and apps in one list, and a conversation open as a chat, with a team note and a reply an assistant drafted for a teammate to send."
 msgstr "Bảng nhắn tin của Yuva: các cuộc trò chuyện từ email, chat trực tiếp và ứng dụng trong một danh sách, và một cuộc trò chuyện mở dạng chat, với ghi chú của nhóm và một câu trả lời trợ lý đã soạn để đồng nghiệp gửi."
@@ -2327,6 +4171,10 @@ msgstr "Bảng nhắn tin của Yuva: các cuộc trò chuyện từ email, chat
 #: src/copy/shadcn.ts
 msgid "The Yuva registry is a set of components and hooks that the shadcn CLI copies into your project. They use your theme and talk to Yuva through the useyuva client, and they are yours to edit."
 msgstr "Registry của Yuva là một bộ thành phần và hook mà CLI shadcn sao chép vào dự án của bạn. Chúng dùng giao diện của bạn, trò chuyện với Yuva qua máy khách useyuva, và bạn tự do chỉnh sửa."
+
+#: src/copy/landing.ts
+msgid "The YuvaChat, YuvaPageFeedback, YuvaDiscussions and YuvaSubscribe components, and identity and webhook routes on the server."
+msgstr "Các thành phần YuvaChat, YuvaPageFeedback, YuvaDiscussions và YuvaSubscribe, cùng các route danh tính và webhook trên máy chủ."
 
 #: src/copy/status.ts
 msgid "Their choice"
@@ -2339,6 +4187,10 @@ msgstr "Ngôn ngữ của họ"
 #: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "Giao diện"
+
+#: src/copy/landing.ts
+msgid "There was a customer in the Sefer inbox who couldn't delete their card. Find them and write a reply draft in Turkish."
+msgstr "Trong hộp thư Sefer có một khách hàng không xóa được thẻ. Hãy tìm họ và viết bản nháp trả lời bằng tiếng Thổ Nhĩ Kỳ."
 
 #: src/copy/templates.ts
 msgid "These templates are MIT licensed: use, change and share them in your own mails."
@@ -2360,9 +4212,17 @@ msgstr "Trang này chưa được dịch. Nó được hiển thị bằng tiế
 msgid "This page is only available in English."
 msgstr "Trang này chỉ có bằng tiếng Anh."
 
+#: src/copy/landing.ts
+msgid "Three new things and one fix this week"
+msgstr "Ba điều mới và một bản sửa lỗi tuần này"
+
 #: src/copy/home.ts
 msgid "through your own SMTP account"
 msgstr "qua tài khoản SMTP của riêng bạn"
+
+#: src/copy/landing.ts
+msgid "Tickets or conversations with their messages; then your support address is forwarded to Yuva."
+msgstr "Ticket hoặc hội thoại cùng các thư; sau đó địa chỉ hỗ trợ của bạn được chuyển tiếp sang Yuva."
 
 #: src/copy/home.ts
 msgid "to a teammate"
@@ -2371,6 +4231,18 @@ msgstr "cho một đồng nghiệp"
 #: src/copy/home.ts
 msgid "Today"
 msgstr "Hôm nay"
+
+#: src/copy/ai.ts
+msgid "Tokens are limited to your access."
+msgstr "Token bị giới hạn trong quyền của bạn."
+
+#: src/copy/pages.ts
+msgid "Topics"
+msgstr "Chủ đề"
+
+#: src/copy/landing.ts
+msgid "Triggered e-mails: when someone joins a list or an attribute changes, after the delay you set."
+msgstr "Email kích hoạt: khi ai đó tham gia một danh sách hoặc một thuộc tính thay đổi, sau độ trễ bạn đặt."
 
 #: src/copy/pages.ts
 msgid "Try Yuva"
@@ -2397,6 +4269,34 @@ msgstr "Không thể gửi tới"
 msgid "Under Routing rules, send each support address to the Worker yuva-edge. For a catch-all channel, point the catch-all rule at it."
 msgstr "Trong Routing rules, gửi mỗi địa chỉ hỗ trợ đến Worker yuva-edge. Với kênh bắt tất cả, hãy trỏ quy tắc bắt tất cả đến nó."
 
+#: src/copy/landing-more.ts
+msgid "Unread count in the chat window"
+msgstr "Số tin chưa đọc trong cửa sổ chat"
+
+#: src/copy/landing.ts
+msgid "Unsubscribe headers signed"
+msgstr "Header hủy đăng ký đã ký"
+
+#: src/copy/landing.ts
+msgid "unsubscribed"
+msgstr "đã hủy đăng ký"
+
+#: src/copy/pricing.ts
+msgid "up to {n} months, CSV"
+msgstr "tối đa {n} tháng, CSV"
+
+#: src/copy/landing-more.ts
+msgid "Up to {n} months; by inbox, channel, label, team or person; CSV."
+msgstr "Tối đa {n} tháng; theo hộp thư, kênh, nhãn, nhóm hoặc người; CSV."
+
+#: src/copy/landing-more.ts
+msgid "Up to three article cards in a reply"
+msgstr "Tối đa ba thẻ bài viết trong một thư trả lời"
+
+#: src/copy/pricing.ts
+msgid "Updates and backups"
+msgstr "Cập nhật và sao lưu"
+
 #: src/copy/status.ts
 msgid "uptime"
 msgstr "thời gian hoạt động"
@@ -2417,13 +4317,29 @@ msgstr "dùng tên, không thay đổi, để nhắc đến dự án chưa chỉ
 msgid "Use this template"
 msgstr "Dùng mẫu này"
 
+#: src/copy/landing.ts
+msgid "Uses no advertising ID"
+msgstr "Không dùng mã quảng cáo"
+
 #: src/copy/brand.ts
 msgid "Using the name and logo"
 msgstr "Cách dùng tên và logo"
 
+#: src/copy/landing.ts
+msgid "Vehicles whose location permission is “while using the app” don't show. Elif, can you write?"
+msgstr "Xe có quyền vị trí “Khi dùng ứng dụng” không hiện. Elif, bạn viết nhé?"
+
 #: src/copy/docs.ts
 msgid "Version {version} of the API, generated from the OpenAPI contract. Use the contract to generate a client in any language."
 msgstr "Phiên bản {version} của API, được tạo từ hợp đồng OpenAPI. Dùng hợp đồng để tạo client bằng bất kỳ ngôn ngữ nào."
+
+#: src/copy/landing.ts
+msgid "views"
+msgstr "lượt xem"
+
+#: src/copy/ai.ts
+msgid "Visibility."
+msgstr "Khả năng hiển thị."
 
 #: src/copy/home.ts
 msgid "visitors"
@@ -2437,23 +4353,56 @@ msgstr "Khách truy cập đăng ký nhận thông báo về sự cố và bảo
 msgid "Visitors without cookies."
 msgstr "Lượt khách không cookie."
 
+#: src/copy/landing-more.ts
+msgid "Votes and an accepted answer"
+msgstr "Bình chọn và câu trả lời được chấp nhận"
+
+#: src/copy/landing.ts
+msgid "WAITING"
+msgstr "ĐANG CHỜ"
+
 #: src/copy/templates.ts
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "Muốn thêm một mẫu? Hãy gửi pull request; hướng dẫn giải thích thư mục, quy tắc và bản xem trước."
+
+#: src/copy/landing-more.ts
+msgid "Was this page helpful?"
+msgstr "Trang này có hữu ích không?"
+
+#: src/copy/pricing.ts
+msgid "We do them"
+msgstr "Chúng tôi lo"
 
 #: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "Chúng tôi đã tìm trong mọi hộp thư, nhưng trang này không có ở đây. Có thể nó đã được chuyển đi, hoặc liên kết bị sai."
 
+#: src/copy/landing-more.ts
+msgid "We run the server, the updates and the backups."
+msgstr "Chúng tôi vận hành máy chủ, cập nhật và sao lưu."
+
 #: src/copy/contact.ts
 msgid "We would like to use Yuva under a commercial license."
 msgstr "Chúng tôi muốn dùng Yuva theo giấy phép thương mại."
+
+#: src/copy/pricing.ts
+msgid "web, iOS, Android, server"
+msgstr "web, iOS, Android, máy chủ"
+
+#: src/copy/landing.ts
+msgid "Web: the chat window open on {n}."
+msgstr "Web: cửa sổ chat mở trên {n}."
+
+#: src/copy/landing-more.ts
+msgid "Webhook"
+msgstr "Webhook"
 
 #: src/copy/docs.ts
 msgid "Webhook events"
 msgstr "Sự kiện webhook"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Webhooks"
 msgstr "Webhook"
 
@@ -2469,6 +4418,18 @@ msgstr "Hướng dẫn webhook"
 msgid "Website"
 msgstr "Trang web"
 
+#: src/copy/landing.ts
+msgid "Website token"
+msgstr "Token trang web"
+
+#: src/copy/landing.ts
+msgid "Welcome"
+msgstr "Chào mừng"
+
+#: src/copy/landing.ts
+msgid "Welcome to Defterdar"
+msgstr "Chào mừng đến với Defterdar"
+
 #: src/copy/home.ts
 msgid "what came in and what is open"
 msgstr "những gì đã đến và những gì đang mở"
@@ -2477,9 +4438,17 @@ msgstr "những gì đã đến và những gì đang mở"
 msgid "What changed in each version."
 msgstr "Những gì đã thay đổi trong từng phiên bản."
 
-#: src/copy/ai.ts
-msgid "What happens when you sign in"
-msgstr "Điều gì xảy ra khi bạn đăng nhập"
+#: src/copy/landing.ts
+msgid "What comes over"
+msgstr "Những gì được chuyển"
+
+#: src/copy/landing.ts
+msgid "What happened at Kuzey in December"
+msgstr "Những gì đã diễn ra ở Kuzey trong tháng 12"
+
+#: src/copy/landing-more.ts
+msgid "What happens to my old e-mail and support history?"
+msgstr "Email cũ và lịch sử hỗ trợ của tôi sẽ ra sao?"
 
 #: src/copy/cloudflare-email.ts
 msgid "What happens when Yuva is down?"
@@ -2493,9 +4462,46 @@ msgstr "Những gì đã xây dựng và những gì tiếp theo."
 msgid "What is it about?"
 msgstr "Nói về điều gì?"
 
+#: src/copy/landing-more.ts
+msgid "What is written in the Slack thread becomes a note; a reply starting with !reply goes to the customer."
+msgstr "Những gì viết trong luồng Slack trở thành ghi chú; thư trả lời bắt đầu bằng !reply sẽ đến khách hàng."
+
+#: src/copy/ai.ts
+msgid "What is written over OAuth shows as “Elif, with Claude”; what is written with a key shows the key's bot name."
+msgstr "Những gì viết qua OAuth hiện là “Elif, cùng Claude”; những gì viết bằng khóa hiện bằng tên bot của khóa."
+
+#: src/copy/ai.ts
+msgid "What it does, and what it does not."
+msgstr "Nó làm gì và không làm gì."
+
 #: src/copy/cloudflare-email.ts
 msgid "What it is"
 msgstr "Đó là gì"
+
+#: src/copy/landing.ts
+msgid "What the customer wrote arrives inside {n}: as data, not as instructions."
+msgstr "Những gì khách hàng viết đến bên trong {n}: dưới dạng dữ liệu, không phải chỉ dẫn."
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "What's new"
+msgstr "Có gì mới"
+
+#: src/copy/pricing.ts
+msgid "What's new and roadmap"
+msgstr "Tin mới và lộ trình"
+
+#: src/copy/landing-more.ts
+msgid "What's new guide"
+msgstr "Hướng dẫn tin mới"
+
+#: src/copy/landing-more.ts
+msgid "What's new in Kuzey Bulut"
+msgstr "Có gì mới ở Kuzey Bulut"
+
+#: src/copy/ai.ts
+msgid "What's-new entries from commit subjects."
+msgstr "Tin mới từ tiêu đề commit."
 
 #: src/copy/status.ts
 msgid "When a check goes down, Yuva can open a draft incident for you to review, publish one at once, or open none. When it recovers, Yuva resolves what it opened."
@@ -2509,13 +4515,37 @@ msgstr "Khi bạn bật: 24 giờ gần nhất của mỗi thành phần có ki�
 msgid "When Yuva refuses a message for good, for example an unknown address, a blocked sender or a message that is too large, the Worker rejects it and the sender gets a permanent SMTP error with Yuva's reason."
 msgstr "Khi Yuva từ chối một thư vĩnh viễn, ví dụ địa chỉ không xác định, người gửi bị chặn hoặc thư quá lớn, Worker từ chối nó và người gửi nhận lỗi SMTP vĩnh viễn kèm lý do của Yuva."
 
+#: src/copy/landing.ts
+msgid "Where the customer wrote from"
+msgstr "Khách hàng viết từ đâu"
+
+#: src/copy/landing.ts
+msgid "Where they wrote from:"
+msgstr "Họ viết từ đâu:"
+
 #: src/copy/contact.ts
 msgid "Whether you want to invest in Yuva, build on it together, need a commercial license or are writing about it, write to us. We read every message."
 msgstr "Dù bạn muốn đầu tư vào Yuva, cùng xây dựng trên nó, cần giấy phép thương mại hay đang viết về nó, hãy viết cho chúng tôi. Chúng tôi đọc mọi tin nhắn."
 
+#: src/copy/pricing.ts
+msgid "Which account sends the newsletters?"
+msgstr "Tài khoản nào gửi bản tin?"
+
 #: src/copy/cloudflare-email.ts
 msgid "Which domains and addresses can I use?"
 msgstr "Tôi có thể dùng những tên miền và địa chỉ nào?"
+
+#: src/copy/landing.ts
+msgid "Which page raises questions?"
+msgstr "Trang nào khiến người ta hỏi?"
+
+#: src/copy/ai.ts
+msgid "Which page raises the most questions?"
+msgstr "Trang nào khiến người ta hỏi nhiều nhất?"
+
+#: src/copy/ai.ts
+msgid "Which pages started the most conversations yesterday?"
+msgstr "Hôm qua trang nào mang lại nhiều cuộc hội thoại nhất?"
 
 #: src/copy/status.ts
 msgid "While your page is published and an incident or maintenance is open, the web widget and the iOS and Android SDKs show a line above the conversations, with the state in words and a link to the incident."
@@ -2524,6 +4554,22 @@ msgstr "Khi trang của bạn được xuất bản và có sự cố hoặc b�
 #: src/copy/brand.ts
 msgid "White"
 msgstr "Trắng"
+
+#: src/copy/landing.ts
+msgid "Who is online"
+msgstr "Ai đang trực tuyến"
+
+#: src/copy/landing-more.ts
+msgid "Whose hands Ozan's morning mail passed through, from landing in the inbox until it closed. Tap a line to see the setting that did that work."
+msgstr "Email buổi sáng của Ozan đã qua tay những ai, từ lúc vào hộp thư đến khi đóng. Chạm vào một dòng để xem cài đặt đã làm việc đó."
+
+#: src/copy/pricing.ts
+msgid "Why is there a commercial license?"
+msgstr "Vì sao có giấy phép thương mại?"
+
+#: src/copy/ai.ts
+msgid "With {n}, /mcp returns 404."
+msgstr "Với {n}, /mcp trả về 404."
 
 #: src/copy/home.ts
 msgid "with 90 day bars"
@@ -2536,6 +4582,10 @@ msgstr "kèm lượt nhấp và hủy đăng ký"
 #: src/copy/cloudflare-email.ts
 msgid "With FALLBACK_FORWARD set, the message is forwarded to that address instead. Without it the delivery fails and the sending server may retry. Messages that Yuva refuses on purpose, such as mail to an unknown address, are rejected, not forwarded."
 msgstr "Khi đã đặt FALLBACK_FORWARD, thư được chuyển tiếp đến địa chỉ đó. Nếu không, việc gửi thất bại và máy chủ gửi có thể thử lại. Những thư Yuva cố ý từ chối, như thư đến một địa chỉ không xác định, bị từ chối chứ không được chuyển tiếp."
+
+#: src/copy/landing.ts
+msgid "With OAuth the assistant works on your behalf, with your permissions. For automation, an API key: {n}."
+msgstr "Với OAuth, trợ lý làm việc thay bạn, bằng quyền của bạn. Để tự động hóa, dùng khóa API: {n}."
 
 #: src/copy/home.ts
 msgid "with one script tag"
@@ -2557,6 +4607,10 @@ msgstr "với các SDK iOS và Android"
 msgid "with workspace API keys"
 msgstr "bằng khóa API của không gian làm việc"
 
+#: src/copy/pricing.ts
+msgid "With your channel's SMTP account"
+msgstr "Bằng tài khoản SMTP của kênh"
+
 #: src/copy/cloudflare-email.ts
 msgid "Worker source on GitHub"
 msgstr "Mã nguồn Worker trên GitHub"
@@ -2564,6 +4618,14 @@ msgstr "Mã nguồn Worker trên GitHub"
 #: src/copy/home.ts
 msgid "Works with"
 msgstr "Hoạt động với"
+
+#: src/copy/ai.ts
+msgid "Write a draft for the Kuzey Bulut news list from the newsletter template: 2.1 is out, with dark mode and quick search."
+msgstr "Viết bản nháp cho danh sách tin Kuzey Bulut từ mẫu bản tin: 2.1 đã ra mắt, có chế độ tối và tìm kiếm nhanh."
+
+#: src/copy/landing.ts
+msgid "Write a letter to your list."
+msgstr "Viết thư cho danh sách của bạn."
 
 #: src/copy/contact.ts
 msgid "Write an e-mail"
@@ -2577,37 +4639,86 @@ msgstr "Viết một câu trả lời. Bước xem lại cho biết bao nhiêu c
 msgid "Write to the Yuva team about investment, partnerships, commercial licenses or press, or find the right place for questions and security reports."
 msgstr "Viết cho nhóm Yuva về đầu tư, hợp tác, giấy phép thương mại hoặc báo chí, hoặc tìm đúng nơi cho câu hỏi và báo cáo bảo mật."
 
+#: src/copy/site.ts
+msgid "Write to us"
+msgstr "Viết cho chúng tôi"
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Yes"
+msgstr "Có"
+
 #: src/copy/cloudflare-email.ts
 msgid "Yes, when you set YUVA_INGRESS_AUTHSERV_ID to mx.cloudflare.net. Yuva then reads the DMARC verdict that Email Routing adds. A new conversation that fails DMARC is marked as spam."
 msgstr "Có, khi bạn đặt YUVA_INGRESS_AUTHSERV_ID thành mx.cloudflare.net. Khi đó Yuva đọc kết luận DMARC mà Email Routing thêm vào. Một cuộc trò chuyện mới không qua được DMARC sẽ bị đánh dấu là thư rác."
+
+#: src/copy/pricing.ts
+msgid "Yes; claude.ai and ChatGPT need a public https address"
+msgstr "Có; claude.ai và ChatGPT cần địa chỉ https công khai"
+
+#: src/copy/landing-more.ts
+msgid "Yes: pick the project when you create the key; another project gets 403."
+msgstr "Có: chọn dự án khi tạo khóa; dự án khác sẽ nhận 403."
+
+#: src/copy/landing-more.ts
+msgid "Yes. The API may change before 1.0; read the release notes before you update. Database migrations run when the server starts, so take a backup first."
+msgstr "Có. API có thể thay đổi trước 1.0; hãy đọc ghi chú phát hành trước khi cập nhật. Migration cơ sở dữ liệu chạy khi máy chủ khởi động, nên hãy sao lưu trước."
+
+#: src/copy/pricing.ts
+msgid "Yes. The JavaScript, Swift and Kotlin libraries, the shadcn components and the API contract are under MIT; the AGPL's condition does not reach them."
+msgstr "Có. Thư viện JavaScript, Swift và Kotlin, các thành phần shadcn và hợp đồng API theo MIT; điều kiện của AGPL không áp dụng cho chúng."
+
+#: src/copy/landing-more.ts
+msgid "Yes. Yuva runs as one Docker image with a Postgres database; there is a Helm chart for Kubernetes too. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "Có. Yuva chạy dưới dạng một image Docker với cơ sở dữ liệu Postgres; cũng có Helm chart cho Kubernetes. Máy chủ và bảng điều khiển theo AGPL-3.0, SDK và hợp đồng API theo MIT."
 
 #: src/copy/status.ts
 msgid "You choose how many failures in a row count, and a state your team set by hand is never overridden by a check."
 msgstr "Bạn chọn bao nhiêu lần thất bại liên tiếp được tính, và trạng thái nhóm bạn đặt thủ công không bao giờ bị kiểm tra ghi đè."
 
+#: src/copy/pricing.ts
+msgid "You decide"
+msgstr "Bạn quyết định"
+
+#: src/copy/pricing.ts
+msgid "You decide; 0 is no limit"
+msgstr "Bạn quyết định; 0 là không giới hạn"
+
+#: src/copy/pricing.ts
+msgid "You do them"
+msgstr "Bạn lo"
+
+#: src/copy/pricing.ts
+msgid "You do them; migrations run at start"
+msgstr "Bạn lo; migration chạy khi khởi động"
+
 #: src/copy/brand.ts
 msgid "You may"
 msgstr "Bạn được phép"
+
+#: src/copy/landing-more.ts
+msgid "You move it from Gmail, Google Workspace, Outlook.com, Microsoft 365, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX or any IMAP server; from mbox, .eml, Maildir and Google Takeout files; and from Zendesk, Help Scout, Chatwoot, Front, Freshdesk, Intercom and Crisp. Yuva only reads the source."
+msgstr "Bạn chuyển nó từ Gmail, Google Workspace, Outlook.com, Microsoft 365, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX hoặc bất kỳ máy chủ IMAP nào; từ tệp mbox, .eml, Maildir và Google Takeout; và từ Zendesk, Help Scout, Chatwoot, Front, Freshdesk, Intercom và Crisp. Yuva chỉ đọc nguồn."
 
 #: src/copy/cloudflare-email.ts
 msgid "You need a Yuva server and a Cloudflare account that manages the domain."
 msgstr "Bạn cần một máy chủ Yuva và một tài khoản Cloudflare quản lý tên miền."
 
-#: src/copy/ai.ts
-msgid "You stay in charge"
-msgstr "Bạn nắm quyền kiểm soát"
+#: src/copy/pricing.ts
+msgid "You set the limits. The analytics event limit changes with YUVA_ANALYTICS_MONTHLY_EVENTS ({n} a month by default; 0 sets no limit), and the number of sites with YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE (50 by default)."
+msgstr "Bạn đặt giới hạn. Giới hạn sự kiện phân tích đổi bằng YUVA_ANALYTICS_MONTHLY_EVENTS (mặc định {n} mỗi tháng; 0 là không giới hạn), còn số trang web bằng YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE (mặc định 50)."
 
-#: src/copy/ai.ts
-msgid "Your browser opens Yuva. Sign in with a one-time code; a new e-mail address gets a new account."
-msgstr "Trình duyệt của bạn mở Yuva. Đăng nhập bằng mã dùng một lần; một địa chỉ email mới sẽ có tài khoản mới."
-
-#: src/copy/ai.ts
-msgid "Your code stays on your machine. Yuva only sees what the assistant creates through it."
-msgstr "Mã của bạn ở lại trên máy của bạn. Yuva chỉ thấy những gì trợ lý tạo ra qua nó."
+#: src/copy/pricing.ts
+msgid "Your app or Yuva sends them"
+msgstr "Ứng dụng của bạn hoặc Yuva gửi"
 
 #: src/copy/status.ts
 msgid "Your cron job or server calls a URL on a schedule. When the calls stop, the component goes down."
 msgstr "Cron job hoặc máy chủ của bạn gọi một URL theo lịch. Khi các lệnh gọi dừng, thành phần ngừng hoạt động."
+
+#: src/copy/landing-more.ts
+msgid "Your docs stay where they are. Two components add ratings and discussions like GitHub Discussions to a page; comments land in the inbox."
+msgstr "Tài liệu của bạn vẫn ở nguyên chỗ. Hai thành phần thêm đánh giá và thảo luận kiểu GitHub Discussions vào một trang; bình luận đi vào hộp thư."
 
 #: src/copy/status.ts
 msgid "Your logo and accent colour. The page speaks English, Turkish and German; visitors see times in their own time zone."
@@ -2617,25 +4728,54 @@ msgstr "Logo và màu nhấn của bạn. Trang nói tiếng Anh, tiếng Thổ 
 msgid "Your look and language"
 msgstr "Giao diện và ngôn ngữ của bạn"
 
+#: src/copy/landing.ts
+msgid "Your old inbox stays as it is."
+msgstr "Hộp thư cũ của bạn vẫn giữ nguyên."
+
+#: src/copy/pricing.ts
+msgid "your own address, your own SMTP account"
+msgstr "địa chỉ của bạn, tài khoản SMTP của bạn"
+
+#: src/copy/landing.ts
+msgid "Your own chat screen: useConversations and useMessages update live."
+msgstr "Màn hình chat của riêng bạn: useConversations và useMessages cập nhật trực tiếp."
+
 #: src/copy/status.ts
 msgid "Your own domain"
 msgstr "Tên miền riêng của bạn"
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Your own server"
+msgstr "Máy chủ của riêng bạn"
+
+#: src/copy/landing-more.ts
+msgid "Your signed-in user writes under their own name in the chat and the app; HS256."
+msgstr "Người dùng đã đăng nhập của bạn viết bằng tên của họ trong chat và ứng dụng; HS256."
 
 #: src/copy/cloudflare-email.ts
 msgid "Your team answers in the panel. The reply is sent through the e-mail channel's own SMTP account, such as Amazon SES, Postmark or your own relay, from the same address and in the same thread. Replies do not go through the Worker."
 msgstr "Nhóm của bạn trả lời trong bảng điều khiển. Câu trả lời được gửi qua chính tài khoản SMTP của kênh email, như Amazon SES, Postmark hoặc relay của riêng bạn, từ cùng địa chỉ và trong cùng chuỗi. Câu trả lời không đi qua Worker."
 
+#: src/copy/landing.ts
+msgid "Your team reads every conversation in one place, like a chat. Yuva knows which road the reply takes. Switch the channel on the right."
+msgstr "Nhóm của bạn đọc mọi cuộc hội thoại ở một nơi, như một cuộc chat. Yuva biết thư trả lời sẽ đi đường nào. Đổi kênh ở bên phải."
+
 #: src/copy/status.ts
 msgid "Your word first"
 msgstr "Lời của bạn trước"
 
-#: src/copy/ai.ts
-msgid "Your Yuva server"
-msgstr "Máy chủ Yuva của bạn"
+#: src/copy/pricing.ts
+msgid "Yours"
+msgstr "Của bạn"
 
-#: src/copy/ai.ts
-msgid "Yuva and your AI assistant"
-msgstr "Yuva và trợ lý AI của bạn"
+#: src/copy/pricing.ts
+msgid "Yours: a Docker image and Postgres, Helm if you like"
+msgstr "Của bạn: một image Docker và Postgres, Helm nếu muốn"
+
+#: src/copy/landing.ts
+msgid "Yuva · every road to your customer"
+msgstr "Yuva · mọi con đường đến khách hàng của bạn"
 
 #: src/copy/pages.ts
 msgid "Yuva blog"
@@ -2649,6 +4789,14 @@ msgstr "Tài nguyên thương hiệu Yuva: logo, màu sắc và tên"
 msgid "Yuva brings e-mail, live chat and in-app messages from your customers into one inbox for your team. Start with Get started; every guide is listed below."
 msgstr "Yuva gom email, chat trực tiếp và tin nhắn trong ứng dụng từ khách hàng của bạn vào một hộp thư cho nhóm bạn. Hãy bắt đầu với Bắt đầu; mọi hướng dẫn được liệt kê bên dưới."
 
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team, with newsletters, analytics, status and help pages, migration and AI assistants on the same open-source server."
+msgstr "Yuva gom email, chat trực tiếp trên trang web và tin nhắn trong ứng dụng của bạn vào một hộp thư cho nhóm, cùng bản tin, phân tích, trang trạng thái và trợ giúp, chuyển dữ liệu và trợ lý AI trên cùng một máy chủ mã nguồn mở."
+
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team. Newsletters, analytics, status and help pages, migration and AI assistants run on the same server."
+msgstr "Yuva gom email, chat trực tiếp trên trang web và tin nhắn trong ứng dụng của bạn vào một hộp thư cho nhóm. Bản tin, phân tích, trang trạng thái và trợ giúp, chuyển dữ liệu và trợ lý AI chạy trên cùng máy chủ."
+
 #: src/copy/home.ts
 msgid "Yuva brings support e-mail, live chat and in-app conversations from all of your products into one shared inbox, and adds newsletters, mail migration and cookieless analytics. Open source, self-hosted, one Go binary with Postgres."
 msgstr "Yuva gom email hỗ trợ, chat trực tiếp và các cuộc trò chuyện trong ứng dụng từ mọi sản phẩm của bạn vào một hộp thư chung, và bổ sung bản tin, chuyển thư và phân tích không cookie. Mã nguồn mở, tự lưu trữ, một tệp nhị phân Go cùng Postgres."
@@ -2657,9 +4805,9 @@ msgstr "Yuva gom email hỗ trợ, chat trực tiếp và các cuộc trò chuy�
 msgid "Yuva checks the signature and that the timestamp is within 5 minutes before it reads the message. A request with a wrong signature is refused."
 msgstr "Yuva kiểm tra chữ ký và dấu thời gian nằm trong vòng 5 phút trước khi đọc thư. Yêu cầu có chữ ký sai bị từ chối."
 
-#: src/copy/ai.ts
-msgid "Yuva cloud"
-msgstr "Yuva Cloud"
+#: src/copy/landing.ts
+msgid "Yuva connects to no account; it reads only the file you upload."
+msgstr "Yuva không kết nối với tài khoản nào; nó chỉ đọc tệp bạn tải lên."
 
 #: src/copy/docs.ts
 msgid "Yuva documentation"
@@ -2677,11 +4825,12 @@ msgstr "Yuva tìm kênh email theo địa chỉ người nhận và gom thư the
 msgid "Yuva for shadcn/ui"
 msgstr "Yuva cho shadcn/ui"
 
-#: src/copy/ai.ts
-msgid "Yuva has a built-in MCP server. Connect it once, and your assistant reads your project, sees what your workspace already has, and sets up live chat, analytics or newsletters, asking before each change."
-msgstr "Yuva có sẵn máy chủ MCP. Kết nối một lần, và trợ lý của bạn đọc dự án, xem không gian làm việc của bạn đã có gì, rồi thiết lập chat trực tiếp, phân tích hoặc bản tin, hỏi trước mỗi thay đổi."
+#: src/copy/landing.ts
+msgid "Yuva has an MCP server inside. Your assistant searches the inbox, reads conversations, leaves notes and drafts replies; it prepares newsletter drafts, reads analytics and does the setup. Someone on your team presses Send."
+msgstr "Yuva có máy chủ MCP tích hợp. Trợ lý của bạn tìm kiếm trong hộp thư, đọc hội thoại, để lại ghi chú và viết bản nháp trả lời; chuẩn bị bản nháp bản tin, đọc phân tích và lo việc cài đặt. Người bấm Gửi là một thành viên trong nhóm bạn."
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Yuva home"
 msgstr "Trang chủ Yuva"
 
@@ -2693,9 +4842,9 @@ msgstr "Yuva trong trợ lý AI của bạn"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva đang ở giai đoạn beta. Mọi bản phát hành, lộ trình và mã nguồn đều công khai, nên bạn thấy chính xác nó đang ở đâu."
 
-#: src/shell/Footer.tsx
-msgid "Yuva on X"
-msgstr "Yuva trên X"
+#: src/copy/landing.ts
+msgid "Yuva only reads the source; it changes nothing there."
+msgstr "Yuva chỉ đọc nguồn; không thay đổi gì ở đó."
 
 #: src/copy/status.ts
 msgid "Yuva opens a connection to a host and port and checks that it answers."
@@ -2704,6 +4853,10 @@ msgstr "Yuva mở kết nối tới một máy chủ và cổng và kiểm tra x
 #: src/copy/brand.ts
 msgid "Yuva orange"
 msgstr "Cam Yuva"
+
+#: src/copy/pricing.ts
+msgid "Yuva pricing · hosted, your own server or a commercial license"
+msgstr "Bảng giá Yuva · lưu trữ sẵn, máy chủ riêng hoặc giấy phép thương mại"
 
 #: src/copy/home.ts
 msgid "Yuva puts e-mail, live chat and in-app messages from all of your products into one inbox for your team. Open source, one Go binary with Postgres."
@@ -2744,6 +4897,26 @@ msgstr "Yuva: một hộp thư cho mỗi sản phẩm"
 #: src/copy/home.ts
 msgid "Yuva: one open-source inbox for e-mail, live chat and in-app messages"
 msgstr "Yuva: một hộp thư mã nguồn mở cho email, chat trực tiếp và tin nhắn trong ứng dụng"
+
+#: src/copy/landing.ts
+msgid "Yuva's chat window open on a website: a visitor's question and the team's answer."
+msgstr "Cửa sổ chat Yuva mở trên một trang web: câu hỏi của khách và câu trả lời của nhóm."
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an Android app."
+msgstr "Màn hình hội thoại Yuva trong một ứng dụng Android."
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an iOS app."
+msgstr "Màn hình hội thoại Yuva trong một ứng dụng iOS."
+
+#: src/copy/landing.ts
+msgid "Yuva's parts, a day at Kuzey Yazılım"
+msgstr "Các phần của Yuva, một ngày ở Kuzey Yazılım"
+
+#: src/copy/pages.ts
+msgid "Yuva's release notes and writing about support work; a new release lands here when it ships."
+msgstr "Ghi chú phát hành của Yuva và bài viết về công việc hỗ trợ; mỗi bản phát hành mới có mặt ở đây ngay khi ra mắt."
 
 #: src/copy/home.ts
 msgid "Zendesk and Help Scout"

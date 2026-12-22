@@ -7,9 +7,21 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: he\n"
 
-#: src/shell/Footer.tsx
-msgid "“Yuva” is Turkish for nest, or home."
-msgstr "“Yuva” פירושו קן, או בית, בטורקית."
+#: src/copy/landing.ts
+msgid "--header for an API key."
+msgstr "עבור מפתח API השתמשו ב-‎--header."
+
+#: src/copy/landing-more.ts
+msgid "“change billing address”, 23 times in the last 30 days. That is the next article."
+msgstr "„שינוי כתובת לחיוב”, 23 פעמים ב-30 הימים האחרונים. זה המאמר הבא."
+
+#: src/copy/ai.ts
+msgid "“List my inboxes in Yuva and draft a reply in Turkish to the open conversation in the Turkish inbox.” In your project's folder the {n} prompt plans how to add Yuva to the project; your code does not go to Yuva."
+msgstr "„הצג את התיבות שלי ב-Yuva וכתוב בטורקית טיוטת תשובה לשיחה הפתוחה בתיבה הטורקית.” בתיקיית הפרויקט, ההנחיה {n} מתכננת איך להוסיף את Yuva לפרויקט; הקוד שלכם לא נשלח ל-Yuva."
+
+#: src/copy/landing-more.ts
+msgid "“Was this helpful?” beside the articles"
+msgstr "„האם זה עזר?” ליד המאמר"
 
 #: src/copy/pages.ts
 msgid "{count} changes"
@@ -28,6 +40,50 @@ msgstr "{count} גרסאות, האחרונה {version}"
 msgid "{count} sections"
 msgstr "{count} פרקים"
 
+#: src/copy/pricing.ts
+msgid "{n} a month"
+msgstr "{n} בחודש"
+
+#: src/copy/landing-more.ts
+msgid "{n} articles"
+msgstr "{n} מאמרים"
+
+#: src/copy/landing.ts
+msgid "{n} conversations from Zendesk"
+msgstr "{n} שיחות מ-Zendesk"
+
+#: src/copy/landing-more.ts
+msgid "{n} feedback linked"
+msgstr "{n} משובים מקושרים"
+
+#: src/copy/landing.ts
+msgid "{n} mails a second"
+msgstr "{n} הודעות בשנייה"
+
+#: src/copy/ai.ts
+msgid "{n} requests a minute"
+msgstr "{n} בקשות לדקה"
+
+#: src/copy/landing.ts
+msgid "{n} subscribers"
+msgstr "{n} מנויים"
+
+#: src/copy/pricing.ts
+msgid "{n} templates; English, Turkish, German"
+msgstr "{n} תבניות; אנגלית, טורקית, גרמנית"
+
+#: src/copy/landing.ts
+msgid "{n} visitors"
+msgstr "{n} מבקרים"
+
+#: src/copy/landing.ts
+msgid "{n} visitors yesterday"
+msgstr "{n} מבקרים אתמול"
+
+#: src/copy/landing.ts
+msgid "{n} waiting"
+msgstr "{n} ממתינות"
+
 #: src/copy/templates.ts
 msgid "{name} e-mail preview"
 msgstr "תצוגה מקדימה של המייל {name}"
@@ -36,13 +92,61 @@ msgstr "תצוגה מקדימה של המייל {name}"
 msgid "{name} endpoints of the Yuva API."
 msgstr "נקודות הקצה של {name} ב-API של Yuva."
 
+#: src/copy/landing.ts
+msgid "{name} guide"
+msgstr "מדריך {name}"
+
+#: src/copy/landing.ts
+msgid "{name}, answered"
+msgstr "{name}, נענה"
+
+#: src/copy/landing.ts
+msgid "{name}, waiting {n}"
+msgstr "{name}, {n} ממתינות"
+
 #: src/copy/templates.ts
 msgid "{name}: {description} A free Yuva e-mail template."
 msgstr "{name}: {description} תבנית מייל חינמית של Yuva."
 
+#: src/copy/landing.ts
+msgid "{range} · daily visitors"
+msgstr "{range} · מבקרים ביום"
+
+#: src/copy/landing.ts
+msgid "/checkout"
+msgstr "/checkout"
+
+#: src/copy/landing.ts
+msgid "/docs/api"
+msgstr "/docs/api"
+
+#: src/copy/landing.ts
+msgid "/pricing"
+msgstr "/pricing"
+
+#: src/copy/landing-more.ts
+msgid "$0"
+msgstr "‏0 $"
+
+#: src/copy/pricing.ts
+msgid "11 mailboxes, 7 help desks, 4 file types"
+msgstr "11 תיבות דואר, 7 מערכות תמיכה, 4 סוגי קבצים"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map"
+msgstr "3 מתוך 12 רכבים לא מופיעים במפה"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map. Screenshot attached. Version 4.2, iPhone 15."
+msgstr "3 מתוך 12 רכבים לא מופיעים במפה. צירפתי צילום מסך. גרסה 4.2, iPhone 15."
+
 #: src/copy/status.ts
 msgid "90 days"
 msgstr "90 ימים"
+
+#: src/copy/landing.ts
+msgid "A bundler. Give the <yuva-chat> element the server attribute."
+msgstr "כלי bundler. תנו לרכיב <yuva-chat> את המאפיין server."
 
 #: src/copy/status.ts
 msgid "A check sets a component's state without anyone's hand, and Yuva tells your team when it goes down or up."
@@ -52,33 +156,85 @@ msgstr "בדיקה קובעת את מצב הרכיב בלי שאף אחד יתע
 msgid "a contact and their data"
 msgstr "איש קשר והנתונים שלו"
 
+#: src/copy/landing-more.ts
+msgid "A conversation does not close while a required field is empty."
+msgstr "אי אפשר לסגור שיחה כל עוד שדה חובה ריק."
+
+#: src/copy/landing-more.ts
+msgid "A conversation opened; the customer installed nothing and wrote as usual."
+msgstr "שיחה נפתחה; הלקוח לא התקין דבר וכתב כרגיל."
+
 #: src/copy/status.ts
 msgid "A customer can dismiss it. It returns when the incident gets a new update."
 msgstr "לקוח יכול לסגור אותה. היא חוזרת כשהאירוע מקבל עדכון חדש."
+
+#: src/copy/ai.ts
+msgid "A customer in the Sefer inbox could not delete their card. Find them and draft a reply in Turkish."
+msgstr "לקוח בתיבת Sefer לא הצליח למחוק את הכרטיס שלו. מצא אותו וכתוב טיוטת תשובה בטורקית."
 
 #: src/copy/cloudflare-email.ts
 msgid "A customer writes to one of your support addresses, for example support@example.com."
 msgstr "לקוח כותב לאחת מכתובות התמיכה שלכם, למשל support@example.com."
 
+#: src/copy/landing-more.ts
+msgid "A day in a conversation's life."
+msgstr "יום בחייה של שיחה."
+
 #: src/copy/home.ts
 msgid "A finished import in the panel: 6 conversations and 12 messages copied from an mbox file, with a note that Yuva has no access to your mailbox."
 msgstr "ייבוא שהושלם בלוח: 6 שיחות ו-12 הודעות הועתקו מקובץ mbox, עם הערה ש-Yuva אין גישה לתיבת הדואר שלכם."
+
+#: src/copy/landing.ts
+msgid "A floating button and the chat window: files, pasted images, a screenshot of the page, typing indicator, “Seen”."
+msgstr "כפתור צף וחלון צ'אט: קבצים, תמונות מודבקות, צילום של הדף, חיווי הקלדה, „נקרא”."
 
 #: src/copy/status.ts
 msgid "A footer band: a coloured square and the state in words, a strip of 90 days with the uptime, and Status by Yuva."
 msgstr "פס בתחתית האתר: ריבוע צבעוני והמצב במילים, רצועה של 90 ימים עם זמינות, ו-Status by Yuva."
 
+#: src/copy/landing-more.ts
+msgid "A GitHub or Linear issue"
+msgstr "issue ב-GitHub או ב-Linear"
+
+#: src/copy/ai.ts
+msgid "A help article draft from a conversation or a topic."
+msgstr "טיוטת מאמר עזרה משיחה או מנושא."
+
 #: src/copy/contact.ts
 msgid "A hosted service and commercial licenses"
 msgstr "שירות מתארח ורישיונות מסחריים"
+
+#: src/copy/landing.ts
+msgid "A live chat channel and your allowed addresses. The key (yuva_pk_…) is not a secret."
+msgstr "ערוץ צ'אט חי אחד והכתובות שאתם מתירים. המפתח (yuva_pk_…) אינו סוד."
 
 #: src/copy/cloudflare-email.ts
 msgid "A message can be up to 25 MiB including attachments, which is the Cloudflare Email Routing limit. Yuva keeps up to 50 attachments per message, each within the server's attachment size limit (25 MiB by default) and allowed types; it leaves out the rest."
 msgstr "הודעה יכולה להגיע ל-25 MiB כולל קבצים מצורפים, וזו המגבלה של Cloudflare Email Routing. Yuva שומרת עד 50 קבצים מצורפים להודעה, כל אחד בגבולות מגבלת גודל הקבצים המצורפים של השרת (25 MiB כברירת מחדל) ומהסוגים המותרים; את השאר היא משמיטה."
 
+#: src/copy/landing-more.ts
+msgid "a message starting with !reply → reply to the customer"
+msgstr "הודעה שמתחילה ב-‎!reply ← תשובה ללקוח"
+
+#: src/copy/ai.ts
+msgid "A newsletter draft from a summary; it never schedules."
+msgstr "טיוטת ניוזלטר מתקציר; אף פעם לא מתזמן."
+
+#: src/copy/landing-more.ts
+msgid "A newsletter draft to subscribers, if you like"
+msgstr "ואם תרצו, טיוטת ניוזלטר למנויים"
+
+#: src/copy/landing.ts
+msgid "A newsletter, product news or an announcement to subscribers who opted in. Start from a ready template; the designer turns it into HTML that works in mail programs, plain text and dark mode."
+msgstr "ניוזלטר, חדשות מוצר או הודעה למנויים שהסכימו. מתחילים מתבנית מוכנה; העורך הופך אותה ל-HTML שנראה נכון בתוכנות דואר, כטקסט פשוט ובמצב כהה."
+
 #: src/copy/status.ts
 msgid "A notice waits 60 seconds so you can undo it, and notices about one incident keep their distance, so a long outage does not flood inboxes."
 msgstr "ההודעה ממתינה 60 שניות כדי שתוכלו לבטל אותה, והודעות על אותו אירוע נשלחות במרווחים, כך שתקלה ארוכה לא תציף תיבות דואר."
+
+#: src/copy/landing.ts
+msgid "A notification goes to his phone; tapping it opens this conversation."
+msgstr "התראה מגיעה לטלפון שלו; נגיעה פותחת את השיחה הזו."
 
 #: src/copy/status.ts
 msgid "A page stays private until you publish it, and your team previews it in the panel before that."
@@ -100,13 +256,45 @@ msgstr "דף ציבורי על מצב המוצרים שלכם, באותה תיב
 msgid "A public status page with components, incidents, maintenance and history, kept current by checks and by your team. E-mail subscribers, a line in the chat widget and the apps, and one reply to everyone who wrote."
 msgstr "דף סטטוס ציבורי עם רכיבים, אירועים, תחזוקה והיסטוריה, שנשמר מעודכן על ידי בדיקות והצוות שלכם. מנויים בדוא״ל, שורה בווידג׳ט הצ׳אט ובאפליקציות, ותשובה אחת לכל מי שכתב."
 
+#: src/copy/landing.ts
+msgid "A React project with shadcn/ui."
+msgstr "פרויקטי React עם shadcn/ui."
+
+#: src/copy/ai.ts
+msgid "A reply draft for a conversation."
+msgstr "טיוטת תשובה לשיחה."
+
+#: src/copy/landing.ts
+msgid "A reply to a newsletter becomes a conversation in the inbox."
+msgstr "תשובות לניוזלטר הופכות לשיחות בתיבה."
+
+#: src/copy/landing-more.ts
+msgid "A rule runs by itself when something happens: it checks conditions, labels, assigns, replies or calls a webhook."
+msgstr "כללים פועלים לבד כשמשהו קורה: בודקים תנאים, מוסיפים תווית, משייכים, עונים או קוראים ל-webhook."
+
 #: src/copy/status.ts
 msgid "A sample status page: the overall state, an open incident and four components with their last 90 days as coloured bars."
 msgstr "דף סטטוס לדוגמה: המצב הכולל, אירוע פתוח וארבעה רכיבים עם 90 הימים האחרונים שלהם כעמודות צבעוניות."
 
+#: src/copy/landing-more.ts
+msgid "A separate API key per project"
+msgstr "מפתח API נפרד לכל פרויקט"
+
+#: src/copy/landing-more.ts
+msgid "A signed request goes to your backend: send a push, match contacts."
+msgstr "בקשה חתומה מגיעה לשרת שלכם: שלחו התראה, התאימו איש קשר."
+
 #: src/copy/cloudflare-email.ts
 msgid "A small open-source Worker"
 msgstr "Worker קטן בקוד פתוח"
+
+#: src/copy/landing-more.ts
+msgid "A subscription's payment method"
+msgstr "אמצעי תשלום למנוי"
+
+#: src/copy/ai.ts
+msgid "A summary of a long conversation."
+msgstr "תקציר של שיחה ארוכה."
 
 #: src/copy/shadcn.ts
 msgid "A Yuva chat channel and its public key (yuva_pk_…)."
@@ -120,9 +308,21 @@ msgstr "דף סטטוס של Yuva מראה אם המוצר שלכם עובד. ה
 msgid "Accepted answer"
 msgstr "תשובה מאושרת"
 
+#: src/copy/landing.ts
+msgid "Access token"
+msgstr "אסימון גישה"
+
+#: src/copy/landing-more.ts
+msgid "Account and sign-in"
+msgstr "חשבון וכניסה"
+
 #: src/copy/shadcn.ts
 msgid "Add every origin that will show the components as an allowed origin: your site and your development server."
 msgstr "הוסיפו כל origin שיציג את הרכיבים כ-origin מותר: האתר שלכם ושרת הפיתוח."
+
+#: src/copy/landing.ts
+msgid "Add headers for an API key."
+msgstr "עבור מפתח API הוסיפו headers."
 
 #: src/copy/status.ts
 msgid "Add it for a second row with each component's state."
@@ -137,37 +337,44 @@ msgid "Add shadows or outlines"
 msgstr "להוסיף צללים או קווי מתאר"
 
 #: src/copy/ai.ts
-msgid "Add this to .cursor/mcp.json in your project:"
-msgstr "הוסיפו את זה ל-.cursor/mcp.json בפרויקט שלכם:"
-
-#: src/copy/ai.ts
-msgid "Add this to .vscode/mcp.json in your project:"
-msgstr "הוסיפו את זה ל-.vscode/mcp.json בפרויקט שלכם:"
+msgid "Add the server to your assistant"
+msgstr "הוסיפו את השרת לעוזר שלכם"
 
 #: src/copy/shadcn.ts
 msgid "Add your first item"
 msgstr "הוסיפו את הפריט הראשון שלכם"
 
-#: src/copy/ai.ts
-msgid "Add Yuva in your terminal:"
-msgstr "הוסיפו את Yuva בטרמינל:"
-
-#: src/copy/ai.ts
-msgid "Add Yuva live chat to this site."
-msgstr "הוסיפו לאתר הזה את הצ'אט החי של Yuva."
-
 #: src/copy/pages.ts
 msgid "Added"
 msgstr "נוסף"
 
-#: src/shell/Footer.tsx
+#: src/copy/ai.ts
+msgid "Adds the site or app and puts the code in the project."
+msgstr "מוסיף אתר או אפליקציה ומכניס את הקוד לפרויקט."
+
+#: src/copy/landing.ts
+msgid "After sending · newsletter of {n}"
+msgstr "אחרי השליחה · ניוזלטר שנשלח ל-{n} אנשים"
+
+#: src/copy/site.ts
 msgid "AI assistants"
 msgstr "עוזרי בינה מלאכותית"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "AI assistants · MCP"
+msgstr "עוזרי AI · MCP"
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "AI assistants and MCP"
 msgstr "עוזרי בינה מלאכותית ו-MCP"
+
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/pricing.ts
+msgid "All"
+msgstr "הכול"
 
 #: src/copy/pages.ts
 msgid "All posts"
@@ -177,6 +384,10 @@ msgstr "כל הפוסטים"
 msgid "All releases on GitHub"
 msgstr "כל הגרסאות ב-GitHub"
 
+#: src/copy/landing-more.ts
+msgid "All systems operational"
+msgstr "כל המערכות פועלות"
+
 #: src/copy/templates.ts
 msgid "All templates"
 msgstr "כל התבניות"
@@ -185,9 +396,25 @@ msgstr "כל התבניות"
 msgid "Already have an account?"
 msgstr "כבר יש לך חשבון?"
 
+#: src/copy/pricing.ts
+msgid "Always the SMTP account of your e-mail channel, or a separate account for newsletters if you like. On a server someone else runs, a new workspace may need approval before it sends newsletters."
+msgstr "תמיד חשבון ה-SMTP של ערוץ הדואר שלכם, או חשבון נפרד לניוזלטרים אם תרצו. בשרת שמישהו אחר מפעיל, ייתכן שסביבת עבודה חדשה תצטרך אישור לפני שליחת ניוזלטרים."
+
+#: src/copy/ai.ts
+msgid "An access token lives one hour and renews for up to {n} days. Revoke it in Settings → Connected apps."
+msgstr "אסימון הגישה תקף לשעה ומתחדש עד {n} ימים. בטלו בהגדרות ← אפליקציות מחוברות."
+
+#: src/copy/landing.ts
+msgid "An admin's access token and the account number"
+msgstr "אסימון גישה של מנהל ומספר חשבון"
+
 #: src/copy/status.ts
 msgid "An Atom feed that needs no subscription, a badge for your README, and the same page as JSON for your own site or app."
 msgstr "פיד Atom שאינו דורש מנוי, תג ל-README שלכם, ואותו דף כ-JSON לאתר או לאפליקציה שלכם."
+
+#: src/copy/pricing.ts
+msgid "an issue from feedback"
+msgstr "issue ממשוב"
 
 #: src/copy/status.ts
 msgid "An outage brings the same question by e-mail, chat and in the apps. Link those conversations to the incident, write one answer, and send it to all of them."
@@ -196,8 +423,23 @@ msgstr "תקלה מביאה את אותה שאלה בדוא״ל, בצ׳אט וב
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Analytics"
 msgstr "אנליטיקה"
+
+#: src/copy/pricing.ts
+msgid "Analytics events"
+msgstr "אירועי אנליטיקה"
+
+#: src/copy/landing.ts
+msgid "Analytics guide"
+msgstr "מדריך האנליטיקה"
+
+#: src/copy/pricing.ts
+msgid "Analytics sites"
+msgstr "אתרי אנליטיקה"
 
 #: src/copy/home.ts
 msgid "and funnels"
@@ -211,17 +453,30 @@ msgstr "ותחזוקה מתוכננת"
 msgid "and Postgres"
 msgstr "ו-Postgres"
 
+#: src/copy/landing.ts
+msgid "and the {init} prompt"
+msgstr "והנחיית {init}"
+
 #: src/copy/home.ts
 msgid "and the inboxes they can see"
 msgstr "ואת התיבות שהם יכולים לראות"
+
+#: src/copy/landing.ts
+msgid "Android: the Jetpack Compose screens."
+msgstr "Android: מסכי Jetpack Compose."
 
 #: src/copy/status.ts
 msgid "Announce planned work with a window. Yuva starts and completes it on time."
 msgstr "הודיעו על עבודה מתוכננת עם חלון זמן. Yuva מתחילה ומסיימת אותה בזמן."
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Announcement"
 msgstr "הודעה"
+
+#: src/copy/site.ts
+msgid "ANSWERED"
+msgstr "נענה"
 
 #: src/copy/cloudflare-email.ts
 msgid "Any domain you manage in Cloudflare and whose mail no other server handles, because Email Routing becomes its MX. Each e-mail channel has an address, or the catch-all *@example.com for every address of the domain that no channel has exactly. A subaddress such as support+billing@example.com reaches the channel of support@example.com."
@@ -231,30 +486,120 @@ msgstr "כל דומיין שאתם מנהלים ב-Cloudflare ושאף שרת א
 msgid "API"
 msgstr "API"
 
-#: src/shell/Footer.tsx
-msgid "API contract"
-msgstr "חוזה ה-API"
+#: src/copy/site.ts
+msgid "API and OpenAPI"
+msgstr "API ו-OpenAPI"
+
+#: src/copy/landing-more.ts
+msgid "API and OpenAPI 3.1"
+msgstr "API ו-OpenAPI 3.1"
+
+#: src/copy/landing.ts
+msgid "API incident resolved"
+msgstr "תקלת ה-API נפתרה"
 
 #: src/copy/docs.ts
 msgid "API key"
 msgstr "מפתח API"
+
+#: src/copy/landing.ts
+msgid "API key and your subdomain"
+msgstr "מפתח API ותת-הדומיין שלכם"
+
+#: src/copy/ai.ts
+msgid "API key:"
+msgstr "מפתח API:"
+
+#: src/copy/landing-more.ts
+msgid "API keys"
+msgstr "מפתחות API"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
 msgid "API reference"
 msgstr "מדריך ה-API"
 
+#: src/copy/landing.ts
+msgid "API token"
+msgstr "אסימון API"
+
+#: src/copy/landing.ts
+msgid "api-2 ran out of memory. I moved it to 8 GB, no errors since 13:30. @Elif can you write to him?"
+msgstr "ל-api-2 נגמר הזיכרון. העליתי ל-8 GB, אין שגיאות מאז 13:30. ‎@Elif, תכתבי לו?"
+
+#: src/copy/pricing.ts
+msgid "API, webhooks, identity token"
+msgstr "API, ‏webhooks, אסימוני זהות"
+
+#: src/copy/pricing.ts
+msgid "APNs and FCM"
+msgstr "APNs ו-FCM"
+
 #: src/copy/brand.ts
 msgid "App icon"
 msgstr "אייקון האפליקציה"
+
+#: src/copy/landing.ts
+msgid "App password, over IMAP"
+msgstr "סיסמת אפליקציה, דרך IMAP"
+
+#: src/copy/landing.ts
+msgid "App-specific password, over IMAP"
+msgstr "סיסמה ייעודית לאפליקציה, דרך IMAP"
+
+#: src/copy/landing.ts
+msgid "Approve the trial scan"
+msgstr "אישור סריקת ניסיון"
 
 #: src/copy/contact.ts
 msgid "Apps"
 msgstr "אפליקציות"
 
+#: src/copy/ai.ts
+msgid "Ask"
+msgstr "שאלו"
+
+#: src/copy/ai.ts
+msgid "Ask your assistant."
+msgstr "שאלו את העוזר שלכם."
+
+#: src/copy/landing-more.ts
+msgid "Asked before installing."
+msgstr "שאלות לפני ההתקנה."
+
+#: src/copy/pricing.ts
+msgid "Asked before paying."
+msgstr "שאלות לפני תשלום."
+
 #: src/copy/home.ts
 msgid "Assign"
 msgstr "שיוך"
+
+#: src/copy/pricing.ts
+msgid "Assignment, automation, SLA"
+msgstr "שיוך, אוטומציה, SLA"
+
+#: src/copy/landing.ts
+msgid "Assignment, SLA, Slack"
+msgstr "שיוך, SLA, Slack"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Assistant"
+msgstr "העוזר"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Assistants"
+msgstr "העוזר"
+
+#: src/copy/landing.ts
+msgid "Assistants · MCP"
+msgstr "העוזר · MCP"
+
+#: src/copy/landing.ts
+msgid "Assistants page"
+msgstr "דף העוזר"
 
 #: src/copy/home.ts
 msgid "at a glance"
@@ -264,6 +609,18 @@ msgstr "במבט אחד"
 msgid "At a glance"
 msgstr "במבט אחד"
 
+#: src/copy/landing.ts
+msgid "AT THE SOURCE"
+msgstr "במקור"
+
+#: src/copy/landing-more.ts
+msgid "Atom feed"
+msgstr "פיד Atom"
+
+#: src/copy/pricing.ts
+msgid "Atom feed, votes"
+msgstr "פיד Atom, הצבעות"
+
 #: src/copy/home.ts
 msgid "Attributes"
 msgstr "תכונות"
@@ -272,9 +629,13 @@ msgstr "תכונות"
 msgid "Authentication"
 msgstr "אימות"
 
-#: src/copy/ai.ts
-msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
-msgstr "בחזרה בעוזר, Yuva מחוברת. הגדרות ← אפליקציות מחוברות מציג אותה ומאפשר לבטל אותה."
+#: src/copy/landing-more.ts
+msgid "Automatic assignment"
+msgstr "שיוך אוטומטי"
+
+#: src/copy/landing-more.ts
+msgid "Automation rule"
+msgstr "כללי אוטומציה"
 
 #: src/pages/_not-found.tsx
 msgid "Back to the home page"
@@ -293,24 +654,28 @@ msgstr "לפני ששולחים משהו"
 msgid "Beta"
 msgstr "בטא"
 
+#: src/copy/landing-more.ts
+msgid "Beta: the API may change before 1.0. Read the release notes and take a backup before you update."
+msgstr "בטא: ה-API עשוי להשתנות לפני 1.0. קראו את הערות הגרסה וגבו לפני עדכון."
+
 #: src/copy/shadcn.ts
 msgid "Blocks"
 msgstr "בלוקים"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Blog"
 msgstr "בלוג"
 
 #: src/copy/brand.ts
+#: src/copy/site.ts
 msgid "Brand"
 msgstr "מותג"
 
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "נכסי המותג"
 
@@ -349,13 +714,49 @@ msgstr "עסקים"
 msgid "By"
 msgstr "מאת"
 
+#: src/copy/landing-more.ts
+msgid "By default a reader's first post goes live once approved"
+msgstr "כברירת מחדל, הפוסט הראשון של קורא מופיע אחרי אישור"
+
+#: src/copy/landing.ts
+msgid "BY E-MAIL"
+msgstr "בדואר"
+
 #: src/copy/home.ts
 msgid "by e-mail, with double opt-in"
 msgstr "בדוא״ל, באישור כפול"
 
+#: src/copy/landing-more.ts
+msgid "By inbox or team; round robin or to whoever has the fewest open conversations, with a cap per person."
+msgstr "לפי תיבה או צוות; בסבב או למי שיש הכי מעט שיחות פתוחות, עם תקרה לאדם."
+
+#: src/copy/landing.ts
+msgid "BY PUSH"
+msgstr "בהתראה"
+
+#: src/copy/ai.ts
+msgid "Called by name in your assistant; each works only with the scopes you allow."
+msgstr "קוראים להם בשם בעוזר; כל אחד פועל רק בתוך ההרשאות שנתתם."
+
+#: src/copy/ai.ts
+msgid "Can be turned off."
+msgstr "אפשר לכבות."
+
+#: src/copy/landing-more.ts
+msgid "Can I tie a key to a single project?"
+msgstr "אפשר להגביל מפתח לפרויקט אחד?"
+
+#: src/copy/pricing.ts
+msgid "Can I use the SDKs in my closed-source app?"
+msgstr "אפשר להשתמש בערכות באפליקציה בקוד סגור?"
+
 #: src/copy/cloudflare-email.ts
 msgid "Can someone forge mail to my Yuva server?"
 msgstr "האם מישהו יכול לזייף דואר לשרת ה-Yuva שלי?"
+
+#: src/copy/landing-more.ts
+msgid "Can the assistant write to my customer on its own?"
+msgstr "העוזר יכול לכתוב ללקוחות שלי מיוזמתו?"
 
 #: src/copy/status.ts
 msgid "Certificates"
@@ -364,6 +765,10 @@ msgstr "אישורים"
 #: src/copy/brand.ts
 msgid "Change its colours"
 msgstr "שנו את הצבעים שלו"
+
+#: src/copy/landing-more.ts
+msgid "Change or delete a saved card"
+msgstr "שינוי או מחיקה של כרטיס שמור"
 
 #: src/copy/pages.ts
 msgid "Changed"
@@ -377,10 +782,19 @@ msgstr "יומן שינויים"
 msgid "CHANGELOG.md"
 msgstr "CHANGELOG.md"
 
+#: src/copy/landing.ts
+msgid "CHANGES"
+msgstr "שינויים"
+
+#: src/copy/landing-more.ts
+msgid "channel: e-mail · destek@kuzeyyazilim.com"
+msgstr "ערוץ: דואר · destek@kuzeyyazilim.com"
+
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Channels"
 msgstr "ערוצים"
 
@@ -392,6 +806,10 @@ msgstr "הצ׳אט והדוא״ל פועלים כרגיל."
 msgid "Chat messages arrive late"
 msgstr "הודעות צ׳אט מגיעות באיחור"
 
+#: src/copy/landing.ts
+msgid "Chat window guide"
+msgstr "מדריך חלון הצ'אט"
+
 #: src/copy/home.ts
 msgid "checks before you send"
 msgstr "בדיקות לפני השליחה"
@@ -401,19 +819,38 @@ msgid "Checks keep it current"
 msgstr "הבדיקות שומרות עליו מעודכן"
 
 #: src/copy/ai.ts
-msgid "Choose the workspace and what the assistant may do, then approve."
-msgstr "בחרו את סביבת העבודה ומה העוזר רשאי לעשות, ואז אשרו."
+msgid "Choose how it signs in"
+msgstr "בחרו איך להיכנס"
+
+#: src/copy/ai.ts
+msgid "Claude · connected to Yuva"
+msgstr "Claude · מחובר ל-Yuva"
 
 #: src/copy/header.ts
 msgid "Claude drafts, you send."
 msgstr "Claude מנסח, אתם שולחים."
 
+#: src/copy/landing.ts
+msgid "Claude writes drafts"
+msgstr "Claude כותב טיוטה"
+
+#: src/copy/ai.ts
+msgid "Claude, ChatGPT, Cursor, VS Code or Gemini CLI connect to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "Claude, ‏ChatGPT, ‏Cursor, ‏VS Code ו-Gemini CLI מתחברים לשרת ה-MCP של Yuva. העוזר קורא וכותב טיוטות עם ההרשאות שנתתם; מי ששולח הוא עדיין הצוות שלכם."
+
 #: src/copy/brand.ts
 msgid "Click a colour to copy its hex code."
 msgstr "לחצו על צבע כדי להעתיק את קוד ההקס שלו."
 
+#: src/copy/landing.ts
+msgid "clicked"
+msgstr "הקלקות"
+
+#: src/copy/landing-more.ts
+msgid "Closed"
+msgstr "סגורה"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "מייל דרך Cloudflare"
 
@@ -437,17 +874,46 @@ msgstr "Cloudflare® Email Routing מקבל את הדואר של כתובות ה
 msgid "Code"
 msgstr "קוד"
 
+#: src/copy/landing-more.ts
+msgid "Collections and articles in several languages. Searched from the page, from the chat window's home screen and from the team's reply box."
+msgstr "אוספים ומאמרים בכמה שפות. ניתן לחפש בהם מהדף, ממסך הבית של חלון הצ'אט ומשדה התשובה של הצוות."
+
+#: src/copy/pricing.ts
+msgid "collections, several languages"
+msgstr "אוספים, בכמה שפות"
+
 #: src/copy/brand.ts
 msgid "Colours"
 msgstr "צבעים"
 
 #: src/copy/contact.ts
+#: src/copy/landing-more.ts
 msgid "Commercial license"
 msgstr "רישיון מסחרי"
+
+#: src/copy/pricing.ts
+msgid "Commercial license; SDKs MIT"
+msgstr "רישיון מסחרי; הערכות ב-MIT"
+
+#: src/copy/landing-more.ts
+msgid "Company name on invoices"
+msgstr "שם החברה בחשבונית"
 
 #: src/copy/pages.ts
 msgid "Compare changes"
 msgstr "השוואת שינויים"
+
+#: src/copy/landing-more.ts
+msgid "Compare every part by plan"
+msgstr "השוו כל חלק לפי תוכנית"
+
+#: src/copy/ai.ts
+msgid "Compares a site's period with the one before."
+msgstr "משווה תקופה באתר לתקופה הקודמת."
+
+#: src/copy/pricing.ts
+msgid "Comparison of the plans"
+msgstr "השוואת תוכניות"
 
 #: src/copy/home.ts
 #: src/copy/shadcn.ts
@@ -459,6 +925,26 @@ msgstr "רכיבים"
 msgid "Components from shadcn/ui"
 msgstr "רכיבים מ-shadcn/ui"
 
+#: src/copy/pricing.ts
+msgid "components, incidents, maintenance"
+msgstr "רכיבים, תקלות, תחזוקה"
+
+#: src/copy/landing-more.ts
+msgid "Components, incidents, planned maintenance and history. While an incident is open, the chat window and the apps show it before the customer writes."
+msgstr "רכיבים, תקלות, תחזוקה מתוכננת והיסטוריה. כל עוד תקלה פתוחה, חלון הצ'אט והאפליקציה מציגים אותה לפני שהלקוח כותב."
+
+#: src/copy/landing.ts
+msgid "Connect"
+msgstr "התחברות"
+
+#: src/copy/landing-more.ts
+msgid "Connect a product; when the first message arrives, your team answers and your assistant writes the draft."
+msgstr "חברו מוצר; כשההודעה הראשונה מגיעה, הצוות עונה והעוזר כותב טיוטה."
+
+#: src/copy/pages.ts
+msgid "Connect a product; when the first message arrives, your team answers."
+msgstr "חברו מוצר; כשההודעה הראשונה מגיעה, הצוות עונה."
+
 #: src/copy/home.ts
 msgid "Connect a support address, a chat widget for your website or the SDKs for your apps."
 msgstr "חברו כתובת תמיכה, ווידג'ט צ'אט לאתר שלכם או את ה-SDK לאפליקציות שלכם."
@@ -468,16 +954,23 @@ msgid "Connect Claude, ChatGPT or Cursor. A teammate reviews and sends what they
 msgstr "חברו את Claude, ChatGPT או Cursor. חבר צוות בודק ושולח את מה שהם מנסחים."
 
 #: src/copy/ai.ts
-msgid "Connect Yuva"
-msgstr "חיבור Yuva"
+msgid "Connect Claude, ChatGPT, Cursor, VS Code or Gemini CLI to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "חברו את Claude, ‏ChatGPT, ‏Cursor, ‏VS Code ו-Gemini CLI לשרת ה-MCP של Yuva. העוזר קורא וכותב טיוטות עם ההרשאות שנתתם; מי ששולח הוא עדיין הצוות שלכם."
 
 #: src/copy/ai.ts
-msgid "Connect Yuva to Claude, ChatGPT, Cursor, VS Code or Gemini CLI, then let the assistant look at your project and set Yuva up with you."
-msgstr "חברו את Yuva ל-Claude, ל-ChatGPT, ל-Cursor, ל-VS Code או ל-Gemini CLI, ותנו לעוזר להסתכל על הפרויקט שלכם ולהגדיר איתכם את Yuva."
+msgid "Connect in three steps."
+msgstr "מתחברים בשלושה צעדים."
+
+#: src/copy/ai.ts
+msgid "Connect your assistant today."
+msgstr "חברו את העוזר שלכם היום."
+
+#: src/copy/pricing.ts
+msgid "Connect your first product today."
+msgstr "חברו את המוצר הראשון שלכם היום."
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "צור קשר"
 
@@ -493,23 +986,35 @@ msgstr "צרו קשר עם Yuva"
 msgid "Contacts"
 msgstr "אנשי קשר"
 
-#: src/shell/Footer.tsx
-msgid "Contributing"
-msgstr "תרומה לפרויקט"
+#: src/copy/landing.ts
+msgid "Conversation list"
+msgstr "רשימת שיחות"
 
-#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Conversation with attachments"
+msgstr "שיחה עם קבצים מצורפים"
+
+#: src/copy/landing.ts
+msgid "conversations"
+msgstr "שיחות"
+
+#: src/copy/landing.ts
+msgid "Conversations"
+msgstr "שיחות"
+
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Copied"
 msgstr "הועתק"
 
-#: src/copy/ai.ts
 #: src/copy/docs.ts
 #: src/copy/home.ts
+#: src/copy/site.ts
 msgid "Copy"
 msgstr "העתקה"
 
@@ -537,8 +1042,33 @@ msgstr "העתקת SVG"
 msgid "Copy the channel's public key. It is not a secret."
 msgstr "העתיקו את המפתח הציבורי של הערוץ. הוא אינו סוד."
 
+#: src/copy/landing.ts
+msgid "Copy the history of the inbox you answer today into Yuva, then forward its mail. Yuva only reads the old one; your team keeps working meanwhile. Pick your source."
+msgstr "העתיקו ל-Yuva את ההיסטוריה של התיבה שממנה אתם עונים היום, ואז העבירו את הדואר שלה. Yuva רק קורא את התיבה הישנה; הצוות ממשיך לעבוד בינתיים. בחרו מקור."
+
+#: src/copy/landing.ts
+msgid "Copying starts; the team keeps working"
+msgstr "ההעתקה מתחילה; הצוות ממשיך לעבוד"
+
+#: src/copy/landing.ts
+msgid "Counts a visitor once a day"
+msgstr "כל מבקר נספר פעם אחת ביום"
+
+#: src/copy/landing.ts
+msgid "Counts page views, sources, devices, goals and funnels"
+msgstr "סופר צפיות בדפים, מקורות, מכשירים, יעדים ומשפכים"
+
+#: src/copy/landing.ts
+msgid "Counts screens, events and revenue on iOS and Android"
+msgstr "סופר מסכים, אירועים והכנסות ב-iOS וב-Android"
+
+#: src/copy/site.ts
+msgid "Create a free account"
+msgstr "צרו חשבון בחינם"
+
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Create an account"
 msgstr "יצירת חשבון"
@@ -551,13 +1081,53 @@ msgstr "צרו חשבון בשירות שלנו והתחילו בלי להריץ
 msgid "Create an account on our service, or run it on your own server."
 msgstr "צרו חשבון בשירות שלנו, או הריצו אותה על השרת שלכם."
 
+#: src/copy/pricing.ts
+msgid "Create an account or install on your own server; the code is the same."
+msgstr "פתחו חשבון או התקינו בשרת שלכם; הקוד זהה."
+
+#: src/copy/ai.ts
+msgid "Create an account, add the /mcp address to your assistant, read the first draft."
+msgstr "פתחו חשבון, הוסיפו את כתובת ‎/mcp לעוזר וקראו את הטיוטה הראשונה."
+
+#: src/copy/landing-more.ts
+msgid "Custom field “Product area: API” filled in"
+msgstr "מולא השדה המותאם „תחום מוצר: API”"
+
+#: src/copy/landing-more.ts
+msgid "Custom fields"
+msgstr "שדות מותאמים"
+
+#: src/copy/pricing.ts
+msgid "custom fields, saved replies"
+msgstr "שדות מותאמים, תשובות שמורות"
+
+#: src/copy/ai.ts
+msgid "Customer text arrives as data."
+msgstr "טקסט הלקוח מגיע כנתונים."
+
+#: src/copy/landing.ts
+msgid "Daily visitors and conversations, {range}"
+msgstr "מבקרים ושיחות ביום, {range}"
+
 #: src/copy/templates.ts
 msgid "Dark"
 msgstr "כהה"
 
+#: src/copy/landing.ts
+msgid "Dark mode and fast search are here"
+msgstr "מצב כהה וחיפוש מהיר הגיעו"
+
+#: src/copy/landing-more.ts
+msgid "Dark mode on every screen of the panel."
+msgstr "מצב כהה בכל מסכי הלוח."
+
 #: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "ערכת נושא כהה"
+
+#: src/copy/landing.ts
+msgid "December from Kuzey"
+msgstr "דצמבר ב-Kuzey"
 
 #: src/copy/shadcn.ts
 msgid "Default"
@@ -571,9 +1141,29 @@ msgstr "ביצועים מופחתים"
 msgid "Delete"
 msgstr "מחיקה"
 
+#: src/copy/landing-more.ts
+msgid "delete card"
+msgstr "מחיקת כרטיס"
+
 #: src/copy/home.ts
 msgid "Deliverability"
 msgstr "יכולת מסירה"
+
+#: src/copy/landing.ts
+msgid "Delivery check."
+msgstr "בדיקות מסירה."
+
+#: src/copy/landing-more.ts
+msgid "Deniz Aksoy · Kuzey Yazılım · accepted answer"
+msgstr "Deniz Aksoy · Kuzey Yazılım · תשובה שהתקבלה"
+
+#: src/copy/landing.ts
+msgid "Deniz Aksoy · to Claude"
+msgstr "Deniz Aksoy · אל Claude"
+
+#: src/copy/landing-more.ts
+msgid "Deniz: “@Elif can you write to him?”"
+msgstr "Deniz: „‎@Elif, תכתבי לו?”"
 
 #: src/copy/shadcn.ts
 msgid "Dependencies"
@@ -603,6 +1193,10 @@ msgstr "עיצובים וטיוטות שליחות"
 msgid "Desktop"
 msgstr "מחשב"
 
+#: src/copy/landing-more.ts
+msgid "destek@kuzeyyazilim.com → Kuzey Bulut inbox"
+msgstr "destek@kuzeyyazilim.com ← תיבת Kuzey Bulut"
+
 #: src/copy/status.ts
 msgid "Details"
 msgstr "פרטים"
@@ -610,13 +1204,18 @@ msgstr "פרטים"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Developers"
 msgstr "מפתחים"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Digest"
 msgstr "סיכום"
+
+#: src/copy/pricing.ts
+msgid "directly instead of a draft"
+msgstr "ישירות במקום טיוטה"
 
 #: src/copy/home.ts
 msgid "Discussions"
@@ -630,6 +1229,10 @@ msgstr "סגירה"
 msgid "Dismissable"
 msgstr "ניתן לסגירה"
 
+#: src/copy/landing.ts
+msgid "DKIM signature with your sending domain"
+msgstr "חתימת DKIM עם דומיין השליחה שלכם"
+
 #: src/copy/brand.ts
 msgid "Do"
 msgstr "כדאי"
@@ -638,16 +1241,67 @@ msgstr "כדאי"
 msgid "Do I need to run a mail server?"
 msgstr "האם אני צריך להריץ שרת דואר?"
 
+#: src/copy/landing-more.ts
+msgid "Do my customers have to install anything?"
+msgstr "הלקוחות שלי צריכים להתקין משהו?"
+
+#: src/copy/landing.ts
+msgid "Docker or Helm"
+msgstr "Docker או Helm"
+
 #: src/copy/docs.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Docs"
 msgstr "מסמכים"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Docs pages"
+msgstr "דפי תיעוד"
+
+#: src/copy/landing-more.ts
+msgid "Docs pages guide"
+msgstr "מדריך דפי התיעוד"
+
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "תיעוד"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does"
+msgstr "מה הוא עושה"
+
+#: src/copy/landing-more.ts
+msgid "Does it run on my own server?"
+msgstr "זה רץ על השרת שלי?"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does not"
+msgstr "מה הוא לא עושה"
+
+#: src/copy/ai.ts
+msgid "Does not change workspace settings or delete the workspace."
+msgstr "לא משנה את הגדרות סביבת העבודה ולא מוחק אותה."
+
+#: src/copy/ai.ts
+msgid "Does not publish help articles, what's-new entries or incidents."
+msgstr "לא מפרסם מאמרי עזרה, מה חדש או תקלות."
+
+#: src/copy/ai.ts
+msgid "Does not read raw messages or attachments; does not export consent records or analytics."
+msgstr "לא קורא הודעות גולמיות או קבצים מצורפים; לא מייצא רשומות הסכמה או נתוני אנליטיקה."
+
+#: src/copy/ai.ts
+msgid "Does not send to a customer without your permission; does not schedule a newsletter before you confirm the number of people you see."
+msgstr "לא שולח דבר ללקוח בלי אישורכם; לא מתזמן ניוזלטר לפני שאישרתם את מספר הנמענים המוצג."
+
+#: src/copy/ai.ts
+msgid "Does not touch API keys, roles, invitations or webhooks."
+msgstr "לא נוגע במפתחות API, תפקידים, הזמנות או webhooks."
 
 #: src/copy/cloudflare-email.ts
 msgid "Does Yuva use the DMARC result from Cloudflare?"
@@ -660,6 +1314,14 @@ msgstr "אל תעשו"
 #: src/copy/status.ts
 msgid "Double opt-in"
 msgstr "אישור כפול"
+
+#: src/copy/landing.ts
+msgid "Double opt-in is the default; every consent record can be exported."
+msgstr "אישור כפול כברירת מחדל; כל רשומת הסכמה ניתנת לייצוא."
+
+#: src/copy/pricing.ts
+msgid "double opt-in, consent records, triggered e-mails"
+msgstr "אישור כפול, רשומת הסכמה, מכתבים אוטומטיים"
 
 #: src/copy/header.ts
 msgid "Download logo"
@@ -681,12 +1343,42 @@ msgstr "הורדת האייקון"
 msgid "Download the Yuva logo as SVG or PNG, copy the brand colours, and read how the name and logo may be used."
 msgstr "הורידו את הלוגו של Yuva כ-SVG או PNG, העתיקו את צבעי המותג וקראו איך מותר להשתמש בשם ובלוגו."
 
+#: src/copy/landing.ts
+msgid "Draft · Deniz, with Claude"
+msgstr "טיוטה · Deniz, עם Claude"
+
+#: src/copy/ai.ts
+msgid "Draft a reply to an open conversation"
+msgstr "כתוב טיוטת תשובה לשיחה הפתוחה"
+
+#: src/copy/landing.ts
+msgid "Draft in Yuva · Deniz, with Claude"
+msgstr "טיוטה ב-Yuva · Deniz, עם Claude"
+
 #: src/copy/home.ts
 msgid "Draft replies"
 msgstr "טיוטות תשובה"
 
+#: src/copy/ai.ts
+msgid "Draft the missing help articles"
+msgstr "כתוב טיוטה למאמר העזרה החסר"
+
+#: src/copy/ai.ts
+msgid "Drafts replies; adds up to {n} help article cards under a reply."
+msgstr "כותב טיוטות תשובה; מצרף מתחת לתשובה עד {n} כרטיסי מאמרי עזרה."
+
+#: src/copy/ai.ts
+msgid "Drafts status incidents, help articles and what's-new entries."
+msgstr "כותב טיוטות לתקלות סטטוס, מאמרי עזרה ומה חדש."
+
+#: src/copy/landing.ts
+msgid "e-mail"
+msgstr "דואר אלקטרוני"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "E-mail"
 msgstr "מייל"
@@ -695,13 +1387,25 @@ msgstr "מייל"
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "מייל · צ'אט חי · בתוך האפליקציה · אירוח עצמי"
 
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "E-mail and team mail"
+msgstr "דואר ותיבת הצוות"
+
+#: src/copy/landing-more.ts
+msgid "E-mail arrived"
+msgstr "הגיע דואר"
+
+#: src/copy/pricing.ts
+msgid "E-mail designer"
+msgstr "מעצב הדואר"
+
 #: src/copy/status.ts
 msgid "E-mail subscribers"
 msgstr "מנויים בדוא״ל"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "תבניות מייל"
 
@@ -709,13 +1413,25 @@ msgstr "תבניות מייל"
 msgid "E-mail templates and designer"
 msgstr "תבניות מייל ומעצב"
 
+#: src/copy/site.ts
+msgid "E-mail, live chat and in-app support; newsletters, analytics, status pages and MCP. Open source, on one server."
+msgstr "דואר אלקטרוני, צ'אט חי ותמיכה בתוך האפליקציה; וגם ניוזלטרים, אנליטיקה, דף סטטוס ו-MCP. קוד פתוח, על שרת אחד."
+
 #: src/copy/header.ts
 msgid "E-mail, live chat and in-app."
 msgstr "מייל, צ'אט חי ובתוך האפליקציה."
 
+#: src/copy/landing.ts
+msgid "Each one opens when the inbox has what it needs."
+msgstr "כל אחד נפתח כשיש לתיבה את מה שהוא צריך."
+
 #: src/copy/contact.ts
 msgid "Early and built in the open"
 msgstr "בראשית דרכו ונבנה בגלוי"
+
+#: src/copy/landing.ts
+msgid "Edit"
+msgstr "עריכה"
 
 #: src/copy/docs.ts
 msgid "Edit this page on GitHub"
@@ -724,6 +1440,14 @@ msgstr "עריכת הדף ב-GitHub"
 #: src/copy/status.ts
 msgid "Elevated API response times"
 msgstr "זמני תגובה מוגברים של ה-API"
+
+#: src/copy/landing.ts
+msgid "Elif is reviewing"
+msgstr "Elif בודקת"
+
+#: src/copy/landing.ts
+msgid "Elif sends"
+msgstr "Elif שולחת"
 
 #: src/copy/cloudflare-email.ts
 msgid "Email Routing becomes the MX of the domain, so use a domain or subdomain that no other mail server handles."
@@ -745,10 +1469,11 @@ msgstr "הזינו כתובת מלאה שמתחילה ב-http:// או ב-https:/
 msgid "Enter the address of your Yuva server to open the template there. It is kept in this browser only."
 msgstr "הזינו את כתובת שרת ה-Yuva שלכם כדי לפתוח שם את התבנית. היא נשמרת בדפדפן הזה בלבד."
 
-#: src/copy/ai.ts
-msgid "Enter this address and sign in:"
-msgstr "הזינו את הכתובת הזו והתחברו:"
+#: src/copy/landing-more.ts
+msgid "Error messages in Turkish"
+msgstr "הודעות שגיאה בטורקית"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Event"
 msgstr "אירוע"
@@ -776,6 +1501,14 @@ msgstr "לכל תווית יש ברירת מחדל באנגלית. העבירו 
 #: src/copy/home.ts
 msgid "Every part of Yuva has a typed contract and a small, documented integration."
 msgstr "לכל חלק ב-Yuva יש חוזה מוגדר-טיפוסים ואינטגרציה קטנה ומתועדת."
+
+#: src/copy/pricing.ts
+msgid "Every part, three ways."
+msgstr "כל חלק, בשלוש דרכים."
+
+#: src/copy/landing.ts
+msgid "Every road to your customer."
+msgstr "כל דרך אל הלקוחות שלכם."
 
 #: src/copy/home.ts
 msgid "Every support channel, answered as one chat."
@@ -809,13 +1542,50 @@ msgstr "הכול נמצא ב-API, עם ההרשאות status:read ו-status:mana
 msgid "Everything moves"
 msgstr "הכול עובר איתכם"
 
+#: src/copy/landing-more.ts
+msgid "Everything the panel does is in /v1; useyuva/api and the Go client are generated from the contract."
+msgstr "כל מה שהלוח עושה נמצא ב-‎/v1; ‏useyuva/api ולקוח ה-Go נוצרים מהחוזה."
+
+#: src/copy/ai.ts
+msgid "Everything you see is a draft or a read. You send, publish and schedule."
+msgstr "כל מה שאתם רואים הוא טיוטה או קריאה. שליחה, פרסום ותזמון עושים אתם."
+
+#: src/copy/landing.ts
+msgid "Export files · {n}"
+msgstr "קובץ ייצוא · {n}"
+
+#: src/copy/site.ts
+msgid "Features"
+msgstr "תכונות"
+
 #: src/copy/status.ts
 msgid "Feed, badge and JSON"
 msgstr "פיד, תג ו-JSON"
 
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "Feedback"
 msgstr "משוב"
+
+#: src/copy/landing.ts
+msgid "Feedback form"
+msgstr "טופס משוב"
+
+#: src/copy/landing-more.ts
+msgid "Feedback from {n} customers linked"
+msgstr "קושר משוב של {n} לקוחות"
+
+#: src/copy/landing-more.ts
+msgid "Fewest open conversations: Deniz Aksoy"
+msgstr "הכי מעט שיחות פתוחות: Deniz Aksoy"
+
+#: src/copy/landing.ts
+msgid "File upload in a zip; no access to any account"
+msgstr "העלאת קובץ zip; בלי גישה לשום חשבון"
+
+#: src/copy/landing.ts
+msgid "File upload; no access to any account"
+msgstr "העלאת קובץ; בלי גישה לשום חשבון"
 
 #: src/copy/home.ts
 msgid "Files"
@@ -825,9 +1595,30 @@ msgstr "קבצים"
 msgid "Film: support e-mail from Cloudflare to the Yuva inbox"
 msgstr "סרטון: מייל תמיכה מ-Cloudflare לתיבת Yuva"
 
+#: src/copy/landing.ts
+msgid "Finish the migration"
+msgstr "סיום ההעברה"
+
+#: src/copy/landing-more.ts
+msgid "First reply in 4 hours: by 13:52"
+msgstr "תשובה ראשונה תוך 4 שעות: עד 13:52"
+
+#: src/copy/landing.ts
+msgid "First steps"
+msgstr "צעדים ראשונים"
+
+#: src/copy/landing-more.ts
 #: src/copy/pages.ts
 msgid "Fixed"
 msgstr "תוקן"
+
+#: src/copy/landing-more.ts
+msgid "Fixed the 502 errors the API returned when memory ran out."
+msgstr "תיקנו את שגיאת 502 שה-API החזיר כשנגמר הזיכרון."
+
+#: src/copy/landing.ts
+msgid "Folders open read-only (EXAMINE), messages are fetched without being marked read (BODY.PEEK); any command that writes is stopped before it is sent."
+msgstr "התיקיות נפתחות לקריאה בלבד (EXAMINE), וההודעות נמשכות בלי לסמן אותן כנקראו (BODY.PEEK); כל פקודת כתיבה נחסמת לפני שהיא יוצאת."
 
 #: src/copy/pages.ts
 msgid "Follow the blog"
@@ -837,6 +1628,14 @@ msgstr "עקבו אחרי הבלוג"
 msgid "For app stores and platforms that round the corners themselves."
 msgstr "לחנויות אפליקציות ופלטפורמות שמעגלות את הפינות בעצמן."
 
+#: src/copy/ai.ts
+msgid "for automations without a person; Settings → API keys, the scopes it needs and a bot name such as “Claude”."
+msgstr "לאוטומציה בלי אדם; הגדרות ← מפתחות API, ההרשאות הדרושות ושם בוט כמו „Claude”."
+
+#: src/copy/landing.ts
+msgid "for Cem Yalçın"
+msgstr "אל Cem Yalçın"
+
 #: src/copy/brand.ts
 msgid "For dark backgrounds."
 msgstr "לרקעים כהים."
@@ -845,13 +1644,25 @@ msgstr "לרקעים כהים."
 msgid "For developers"
 msgstr "למפתחים"
 
+#: src/copy/landing-more.ts
+msgid "For developers and admins"
+msgstr "למפתחים ולמנהלים"
+
 #: src/copy/shadcn.ts
 msgid "For discussions, set the channel's discussions mode to moderated or open. For the subscribe form, add a public mailing list."
 msgstr "לדיונים, הגדירו את מצב הדיונים של הערוץ ל-moderated או ל-open. לטופס ההרשמה, הוסיפו רשימת תפוצה ציבורית."
 
+#: src/copy/landing-more.ts
+msgid "For HTML, Nuxt, React and shadcn"
+msgstr "ל-HTML, ‏Nuxt, ‏React ו-shadcn"
+
 #: src/copy/contact.ts
 msgid "For investors"
 msgstr "למשקיעים"
+
+#: src/copy/ai.ts
+msgid "For kuzeyyazilim.com yesterday: /docs/api 31 conversations, /checkout 27, /pricing 22. Per thousand views, /checkout raises the most questions: 13.9."
+msgstr "kuzeyyazilim.com אתמול: ‎/docs/api ‏31 שיחות, ‎/checkout ‏27, ‎/pricing ‏22. ל-1,000 צפיות, ‎/checkout מייצר הכי הרבה שאלות: 13.9."
 
 #: src/copy/brand.ts
 msgid "For light backgrounds."
@@ -873,6 +1684,10 @@ msgstr "לניוזלטרים שלכם"
 msgid "for your own e-mails"
 msgstr "למיילים שלכם"
 
+#: src/copy/landing.ts
+msgid "Forward the mail to Yuva"
+msgstr "העבירו את הדואר ל-Yuva"
+
 #: src/copy/header.ts
 msgid "Free designs to copy."
 msgstr "עיצובים חינמיים להעתקה."
@@ -893,6 +1708,10 @@ msgstr "מהאנשים שעזרתם להם"
 msgid "From the team"
 msgstr "מהצוות"
 
+#: src/copy/landing.ts
+msgid "From your own address."
+msgstr "מהכתובת שלכם."
+
 #: src/copy/brand.ts
 msgid "Full-bleed icon"
 msgstr "אייקון עד הקצה"
@@ -906,9 +1725,17 @@ msgstr "גלריה"
 msgid "Get started"
 msgstr "מתחילים"
 
+#: src/copy/pricing.ts
+msgid "GitHub and Linear"
+msgstr "GitHub ו-Linear"
+
 #: src/copy/shadcn.ts
 msgid "Give the key and the address of your Yuva server to the components, for example in the environment:"
 msgstr "העבירו לרכיבים את המפתח ואת כתובת שרת Yuva שלכם, למשל בסביבה:"
+
+#: src/copy/landing.ts
+msgid "Gives"
+msgstr "מספק"
 
 #: src/copy/brand.ts
 msgid "Glow"
@@ -938,13 +1765,60 @@ msgstr "בקבוצות, לכל רכיב המצב שלו, עמודה לכל יו�
 msgid "Held, then sent"
 msgstr "בווידג׳ט הצ׳אט ובאפליקציות"
 
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then the old card can be deleted. Your subscription continues."
+msgstr "היי Cem, קודם הוסף את הכרטיס החדש והגדר אותו כברירת מחדל; אחר כך אפשר למחוק את הישן. המנוי שלך ממשיך."
+
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then you can delete the old card. Your subscription continues without a break."
+msgstr "היי Cem, קודם הוסף את הכרטיס החדש והגדר אותו כברירת מחדל; אחר כך תוכל למחוק את הישן. המנוי שלך ממשיך בלי הפסקה."
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the location permission of the three missing vehicles…"
+msgstr "היי Hüseyin, הרשאת המיקום בשלושת הרכבים החסרים…"
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the phones of the three missing vehicles have location permission set to “while using the app”. Set it to “always” and they come back on the map."
+msgstr "היי Hüseyin, בטלפונים של שלושת הרכבים החסרים הרשאת המיקום היא „בזמן השימוש באפליקציה”. שנה ל„תמיד” והם יחזרו למפה."
+
+#: src/copy/landing.ts
+msgid "Hello Merve, the payment confirmation came late, so the booking showed as cancelled for a while. It is confirmed now; your December 27 booking is in place."
+msgstr "היי Merve, אישור התשלום הגיע באיחור, ולכן ההזמנה שלך הופיעה כמבוטלת לזמן מה. עכשיו היא מאושרת; ההזמנה שלך ל-27 בדצמבר תקפה."
+
+#: src/copy/landing.ts
+msgid "Hello Merve, your booking is confirmed again…"
+msgstr "היי Merve, ההזמנה שלך אושרה שוב…"
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, api-2 had run out of memory; we raised it to 8 GB and there have been no errors since 13:30. Nothing needs to change on your side."
+msgstr "היי Ozan, לשרת api-2 נגמר הזיכרון; הגדלנו ל-8 GB ואין שגיאות מאז 13:30. אין צורך לשנות דבר אצלך."
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, the api-2 server had run out of memory…"
+msgstr "היי Ozan, לשרת api-2 נגמר הזיכרון…"
+
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 msgid "Help center"
 msgstr "מרכז עזרה"
+
+#: src/copy/site.ts
+msgid "Help center and status"
+msgstr "מרכז עזרה וסטטוס"
+
+#: src/copy/landing-more.ts
+msgid "Help center guide"
+msgstr "מדריך מרכז העזרה"
 
 #: src/copy/home.ts
 msgid "Help desks"
 msgstr "מערכות תמיכה"
+
+#: src/copy/landing.ts
+msgid "Help desks · {n}"
+msgstr "מערכות תמיכה · {n}"
 
 #: src/copy/contact.ts
 msgid "Hi! Tell us a little about yourself and what you have in mind."
@@ -964,6 +1838,7 @@ msgid "Hooks"
 msgstr "Hooks"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Hosted"
 msgstr "מתארח"
 
@@ -983,6 +1858,10 @@ msgstr "איך הודעה מגיעה מהלקוח לצוות שלכם"
 msgid "How big can a message be?"
 msgstr "עד כמה גדולה יכולה להיות הודעה?"
 
+#: src/copy/landing.ts
+msgid "How it connects"
+msgstr "איך מתחברים"
+
 #: src/copy/contact.ts
 msgid "How the AGPL, the MIT SDKs and the CLA fit together."
 msgstr "איך AGPL, ה-SDK ברישיון MIT וה-CLA משתלבים."
@@ -999,6 +1878,18 @@ msgstr "אירוע"
 msgid "https://yuva.example.com"
 msgstr "https://yuva.example.com"
 
+#: src/copy/landing.ts
+msgid "I can't delete my saved card"
+msgstr "אני לא מצליח למחוק את הכרטיס השמור"
+
+#: src/copy/landing.ts
+msgid "I found a conversation: Cem Yalçın, “I can't delete my saved card”, waiting 4 h 25 min. Reading it."
+msgstr "מצאתי שיחה: Cem Yalçın, „אני לא מצליח למחוק את הכרטיס השמור”, ממתין 4 ש' 25 ד'. קורא אותה."
+
+#: src/copy/ai.ts
+msgid "I found Cem Yalçın's conversation and saved the draft. It is not sent: it waits in the conversation in Yuva for someone on the team to read and send it."
+msgstr "מצאתי את השיחה של Cem Yalçın ושמרתי טיוטה. היא לא נשלחה: היא מחכה בשיחה ב-Yuva שמישהו מהצוות יקרא וישלח."
+
 #: src/copy/contact.ts
 msgid "I have a question that doesn't fit anywhere else."
 msgstr "יש לי שאלה שלא מתאימה לשום מקום אחר."
@@ -1006,6 +1897,14 @@ msgstr "יש לי שאלה שלא מתאימה לשום מקום אחר."
 #: src/copy/contact.ts
 msgid "I have an idea for working together."
 msgstr "יש לי רעיון לעבודה משותפת."
+
+#: src/copy/ai.ts
+msgid "I made the “Kuzey Bulut 2.1” design and the newsletter draft. It passes review; it goes to 1,248 people. I can send a test to you. Scheduling waits for your approval."
+msgstr "הכנתי את העיצוב ואת טיוטת הניוזלטר „Kuzey Bulut 2.1”. הבדיקות עברו; הוא יגיע ל-1,248 אנשים. אוכל לשלוח לכם עותק בדיקה. התזמון ממתין לאישורכם."
+
+#: src/copy/landing.ts
+msgid "I saved the draft in the conversation. It was not sent; someone on the team will read and send it."
+msgstr "שמרתי את הטיוטה בשיחה. היא לא נשלחה; מישהו מהצוות יקרא וישלח."
 
 #: src/copy/contact.ts
 msgid "I'd like to talk about investing in Yuva."
@@ -1015,9 +1914,25 @@ msgstr "אשמח לדבר על השקעה ב-Yuva."
 msgid "I'm writing about Yuva and have a few questions."
 msgstr "אני כותב על Yuva ויש לי כמה שאלות."
 
+#: src/copy/landing-more.ts
+msgid "Ideas · {n}"
+msgstr "רעיונות · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Ideas in stages, votes and readers' suggestions. Incoming feedback is linked to an idea; when the idea moves, every linked customer sees it."
+msgstr "רעיונות לפי שלב, הצבעות והצעות קוראים. משוב נכנס מקושר לרעיון; כשהרעיון מתקדם, כל לקוח מקושר יודע."
+
+#: src/copy/landing-more.ts
+msgid "Ideas, Planned, In progress, Shipped"
+msgstr "רעיונות, מתוכנן, בעבודה, יצא"
+
 #: src/copy/status.ts
 msgid "Identified"
 msgstr "אירועים"
+
+#: src/copy/landing-more.ts
+msgid "Identity token"
+msgstr "אסימון זהות"
 
 #: src/copy/home.ts
 msgid "Identity tokens"
@@ -1031,21 +1946,29 @@ msgstr "אם Yuva עונה בשגיאת שרת, לא עונה תוך 20 שניו
 msgid "If Yuva is unreachable"
 msgstr "אם אי אפשר להגיע ל-Yuva"
 
-#: src/copy/ai.ts
-msgid "If Yuva itself misbehaves, the assistant can prepare a GitHub issue with your names, addresses and keys removed. You read it before anything is opened."
-msgstr "אם Yuva עצמה מתנהגת לא כראוי, העוזר יכול להכין issue ב-GitHub כשהשמות, הכתובות והמפתחות שלכם הוסרו. אתם קוראים אותו לפני שמשהו נפתח."
+#: src/copy/landing-more.ts
+msgid "Improved"
+msgstr "שיפור"
 
 #: src/copy/docs.ts
 msgid "In"
 msgstr "ב"
 
-#: src/copy/ai.ts
-msgid "In claude.ai or Claude Desktop, open Customize → Connectors → Add custom connector."
-msgstr "ב-claude.ai או ב-Claude Desktop, פתחו Customize ← Connectors ← Add custom connector."
+#: src/copy/landing-more.ts
+msgid "In #support; Deniz wrote in the thread"
+msgstr "ב-‎#support; ‏Deniz כתב בשרשור"
+
+#: src/copy/landing.ts
+msgid "IN CHAT"
+msgstr "בצ'אט"
 
 #: src/copy/status.ts
 msgid "In groups, each with its state, a bar for every day of up to 90 days and, if you like, its uptime."
 msgstr "אירועים שנוסחו עבורכם"
+
+#: src/copy/landing-more.ts
+msgid "In progress · {n}"
+msgstr "בעבודה · {n}"
 
 #: src/copy/status.ts
 msgid "In the chat widget and the apps"
@@ -1059,12 +1982,17 @@ msgstr "בלוח הבקרה של Cloudflare, פתחו את הדומיין שלכ
 msgid "In the Yuva panel, open Settings, your inbox, Channels, and add a chat channel."
 msgstr "בלוח הבקרה של Yuva פתחו הגדרות, את תיבת הדואר שלכם, ערוצים, והוסיפו ערוץ צ׳אט."
 
+#: src/copy/landing-more.ts
+msgid "In which languages?"
+msgstr "באילו שפות?"
+
 #: src/copy/cloudflare-email.ts
 msgid "In Yuva, open Settings → your inbox → Channels → E-mail and add the support address. Set a secret on the server and restart it:"
 msgstr "ב-Yuva, פתחו הגדרות ← התיבה שלכם ← ערוצים ← מייל והוסיפו את כתובת התמיכה. הגדירו סוד בשרת והפעילו אותו מחדש:"
 
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "In-app"
 msgstr "בתוך האפליקציה"
 
@@ -1094,6 +2022,23 @@ msgstr "HTTP"
 msgid "Ink"
 msgstr "דיו"
 
+#: src/copy/landing.ts
+msgid "Inside your app"
+msgstr "באפליקציה שלכם"
+
+#: src/copy/landing.ts
+msgid "Install"
+msgstr "התקנה"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "Install on your own server"
+msgstr "התקנה בשרת שלך"
+
+#: src/copy/landing-more.ts
+msgid "Install path"
+msgstr "דרך ההתקנה"
+
 #: src/copy/shadcn.ts
 msgid "Install the chat block, then render it:"
 msgstr "התקינו את בלוק הצ׳אט ואז רנדרו אותו:"
@@ -1106,11 +2051,20 @@ msgstr "התקנת Yuva"
 msgid "Installation"
 msgstr "התקנה"
 
+#: src/copy/landing-more.ts
+msgid "Installation guide"
+msgstr "מדריך ההתקנה"
+
 #: src/copy/shadcn.ts
 msgid "Installing this item also adds the following."
 msgstr "התקנת הפריט הזה מוסיפה גם את הבאים."
 
+#: src/copy/ai.ts
+msgid "Installs live chat and analytics on your site; adds the code if it can reach your code."
+msgstr "מתקין צ'אט חי ואנליטיקה באתר שלכם; אם יש לו גישה לקוד, מוסיף גם את הקוד."
+
 #: src/copy/docs.ts
+#: src/copy/pages.ts
 msgid "Introduction"
 msgstr "מבוא"
 
@@ -1122,17 +2076,66 @@ msgstr "זוהה"
 msgid "Investment"
 msgstr "השקעה"
 
+#: src/copy/landing.ts
+msgid "iOS 17 or macOS 14. An app channel (yuva_pk_…)."
+msgstr "iOS 17 או macOS 14. ערוץ אפליקציה אחד (yuva_pk_…)."
+
+#: src/copy/landing.ts
+msgid "iOS and Android"
+msgstr "iOS ו-Android"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "iOS and Android SDK"
+msgstr "ערכות iOS ו-Android"
+
+#: src/copy/landing.ts
+msgid "iOS app"
+msgstr "אפליקציית iOS"
+
+#: src/copy/landing.ts
+msgid "iOS: the SwiftUI conversation screen."
+msgstr "iOS: מסך שיחה ב-SwiftUI."
+
+#: src/copy/landing-more.ts
+msgid "Is it still in beta?"
+msgstr "זה עדיין בטא?"
+
+#: src/copy/pricing.ts
+msgid "Is there a limit on my own server?"
+msgstr "יש מגבלות בשרת שלי?"
+
 #: src/copy/status.ts
 msgid "Issued and renewed automatically, by an on-demand proxy such as Caddy or by Cloudflare custom hostnames."
 msgstr "אישורים מונפקים ומתחדשים אוטומטית, על ידי פרוקסי לפי דרישה כמו Caddy או על ידי שמות מארח מותאמים של Cloudflare."
 
-#: src/copy/ai.ts
-msgid "It does the rest with you."
-msgstr "היא עושה את השאר יחד איתכם."
+#: src/copy/landing.ts
+msgid "It cannot touch API keys, roles, webhooks or passwords, and cannot change workspace settings. {n} requests a minute."
+msgstr "אינו יכול לגעת במפתחות API, תפקידים, webhooks או סיסמאות, ואינו יכול לשנות את הגדרות סביבת העבודה. {n} בקשות לדקה."
+
+#: src/copy/landing.ts
+msgid "It counts your site and apps without cookies; connect a site to an inbox and it puts the conversations opened from each page next to that page."
+msgstr "סופר את האתר והאפליקציה בלי עוגיות; כשמקשרים אתר לתיבה, הוא מציג ליד כל דף את השיחות שהתחילו בו."
+
+#: src/copy/landing.ts
+msgid "It needs a public https address. On a private server, open the yuva.mcpb bundle that comes with each release in Claude Desktop."
+msgstr "נדרשת כתובת https ציבורית. בשרת פרטי פתחו ב-Claude Desktop את חבילת yuva.mcpb שמגיעה עם כל גרסה."
 
 #: src/copy/shadcn.ts
 msgid "Items"
 msgstr "פריטים"
+
+#: src/copy/landing.ts
+msgid "January 14, Ankara: let's talk about the roadmap together"
+msgstr "14 בינואר, אנקרה: בואו נדבר על מפת הדרכים"
+
+#: src/copy/landing.ts
+msgid "JavaScript SDK"
+msgstr "ערכת JavaScript"
+
+#: src/copy/landing.ts
+msgid "Jetpack Compose conversation list, conversation, feedback form, shake to send feedback, push."
+msgstr "רשימת שיחות ב-Jetpack Compose, שיחה, טופס משוב, משוב בניעור, התראות."
 
 #: src/copy/brand.ts
 msgid "Keep the logo as it is: do not change its shape, proportions or colours."
@@ -1142,9 +2145,57 @@ msgstr "השאירו את הלוגו כמו שהוא: אל תשנו את צור�
 msgid "keep the name in a private, internal deployment, modified or not."
 msgstr "להשאיר את השם בפריסה פנימית פרטית, ששונתה או לא."
 
+#: src/copy/landing.ts
+msgid "Kuzey Bulut 2.1 is out"
+msgstr "Kuzey Bulut 2.1 יצא"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut API: some requests returned 502"
+msgstr "Kuzey Bulut API: חלק מהבקשות החזירו 502"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut docs · on your site, in your design"
+msgstr "תיעוד Kuzey Bulut · באתר שלכם, בעיצוב שלכם"
+
+#: src/copy/landing.ts
+msgid "Kuzey Bulut news · {n} subscribers"
+msgstr "חדשות Kuzey Bulut · {n} מנויים"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut roadmap"
+msgstr "מפת הדרכים של Kuzey Bulut"
+
+#: src/copy/landing.ts
+msgid "Kuzey Meetup"
+msgstr "מפגש Kuzey"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım · December newsletter"
+msgstr "Kuzey Yazılım · ניוזלטר דצמבר"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım A.Ş. · postal address · trade register no. · Unsubscribe · Your preferences"
+msgstr "Kuzey Yazılım A.Ş. · כתובת דואר · מספר רישום · הסרה מרשימה · ההעדפות שלך"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım help center"
+msgstr "מרכז העזרה של Kuzey Yazılım"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım status"
+msgstr "סטטוס Kuzey Yazılım"
+
+#: src/copy/landing.ts
+msgid "kuzeyyazilim.com and apps"
+msgstr "kuzeyyazilim.com והאפליקציות"
+
 #: src/copy/shadcn.ts
 msgid "Label"
 msgstr "תווית"
+
+#: src/copy/landing-more.ts
+msgid "Label “API” added"
+msgstr "נוספה התווית „API”"
 
 #: src/copy/shadcn.ts
 msgid "Labels"
@@ -1158,6 +2209,19 @@ msgstr "תוויות ותשובות מוכנות"
 msgid "Language"
 msgstr "שפה"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Languages"
+msgstr "שפות"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days"
+msgstr "60 הימים האחרונים"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days · partial outage today"
+msgstr "60 הימים האחרונים · השבתה חלקית היום"
+
 #: src/copy/docs.ts
 msgid "Last updated {date}"
 msgstr "עודכן לאחרונה {date}"
@@ -1170,11 +2234,29 @@ msgstr "אחרון"
 msgid "Latest post"
 msgstr "הפוסט האחרון"
 
+#: src/copy/landing-more.ts
+msgid "Let customers read before they ask."
+msgstr "שיקראו לפני שישאלו."
+
+#: src/copy/landing.ts
+msgid "Let it save the draft"
+msgstr "שישמור טיוטה"
+
+#: src/copy/landing.ts
+msgid "Let's meet on January 14"
+msgstr "נתראה ב-14 בינואר"
+
 #: src/copy/contact.ts
 msgid "Let's talk."
 msgstr "בואו נדבר."
 
+#: src/copy/pages.ts
+msgid "Letters from the team."
+msgstr "מכתבים מהצוות."
+
 #: src/copy/contact.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
 msgid "License"
 msgstr "רישיון"
 
@@ -1183,7 +2265,6 @@ msgid "License and contributions"
 msgstr "רישיון ותרומות"
 
 #: src/copy/contact.ts
-#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "רישוי"
 
@@ -1199,6 +2280,10 @@ msgstr "ערכת נושא בהירה"
 msgid "light, dark or auto, which follows the visitor's colour scheme. The default is auto."
 msgstr "light‏, dark או auto, שעוקב אחר ערכת הצבעים של המבקר. ברירת המחדל היא auto."
 
+#: src/copy/ai.ts
+msgid "Limits and privacy, in the open."
+msgstr "מגבלות ופרטיות, בגלוי."
+
 #: src/copy/status.ts
 msgid "Link conversations to the incident in the panel. The incident page lists them."
 msgstr "קשרו שיחות לאירוע בלוח הבקרה. דף האירוע מפרט אותן."
@@ -1207,19 +2292,37 @@ msgstr "קשרו שיחות לאירוע בלוח הבקרה. דף האירוע 
 msgid "Links, the feed, the badge, the JSON and e-mail notices all use your domain."
 msgstr "קישורים, הפיד, התג, ה-JSON והודעות הדוא״ל משתמשים כולם בדומיין שלכם."
 
+#: src/copy/landing.ts
+msgid "List"
+msgstr "רשימות"
+
 #: src/copy/home.ts
 msgid "Lists"
 msgstr "רשימות"
 
+#: src/copy/landing.ts
+msgid "live chat"
+msgstr "צ'אט חי"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "Live chat"
 msgstr "צ'אט חי"
 
+#: src/copy/site.ts
+msgid "Live chat and mobile SDK"
+msgstr "צ'אט חי וערכות מובייל"
+
 #: src/copy/templates.ts
 msgid "Live preview"
 msgstr "תצוגה חיה"
+
+#: src/copy/ai.ts
+msgid "Local clients."
+msgstr "לקוחות מקומיים."
 
 #: src/copy/header.ts
 #: src/copy/home.ts
@@ -1251,8 +2354,12 @@ msgid "Logos, colours and the rules for the name."
 msgstr "לוגואים, צבעים וכללי השימוש בשם."
 
 #: src/copy/ai.ts
-msgid "Look at this project and tell me how to add Yuva. Use Yuva's init prompt, recommend a plan, and change nothing until I pick the steps."
-msgstr "תסתכל על הפרויקט הזה ותגיד לי איך להוסיף את Yuva. השתמש ב-init prompt של Yuva, המלץ על תוכנית, ואל תשנה כלום עד שאבחר את השלבים."
+msgid "Look at the searches with no result in the last 30 days and draft the three most important articles."
+msgstr "עבור על החיפושים בלי תוצאות ב-30 הימים האחרונים וכתוב טיוטות לשלושת המאמרים החשובים ביותר."
+
+#: src/copy/landing.ts
+msgid "Mail to {n} opens a conversation; the reply goes out in the same thread through the channel's own SMTP account."
+msgstr "דואר שנשלח ל-{n} פותח שיחה; התשובה יוצאת באותו שרשור דרך חשבון ה-SMTP של הערוץ עצמו."
 
 #: src/copy/cloudflare-email.ts
 msgid "Mail to a support address opens or continues a conversation in the inbox, and the team answers from the same panel as chat and app messages."
@@ -1261,6 +2368,14 @@ msgstr "דואר שנשלח לכתובת תמיכה פותח או ממשיך ש�
 #: src/copy/home.ts
 msgid "Mailboxes"
 msgstr "תיבות דואר"
+
+#: src/copy/landing.ts
+msgid "Mailboxes · {n}"
+msgstr "תיבות דואר · {n}"
+
+#: src/copy/pricing.ts
+msgid "Mailboxes and help desks"
+msgstr "תיבות דואר ומערכות תמיכה"
 
 #: src/copy/pages.ts
 msgid "Maintainer of Yuva"
@@ -1286,6 +2401,10 @@ msgstr "התאמה לערכת הנושא של המערכת"
 msgid "mbox, Takeout and .eml"
 msgstr "mbox, Takeout ו-.eml"
 
+#: src/copy/pricing.ts
+msgid "MCP server"
+msgstr "שרת MCP"
+
 #: src/copy/docs.ts
 msgid "Member session"
 msgstr "הפעלת חבר צוות"
@@ -1296,16 +2415,51 @@ msgstr "חברים"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Menu"
 msgstr "תפריט"
+
+#: src/copy/landing-more.ts
+msgid "message.created → Kuzey's server"
+msgstr "message.created ← השרת של Kuzey"
 
 #: src/copy/status.ts
 msgid "Messages"
 msgstr "הודעות"
 
+#: src/copy/landing.ts
+msgid "Messages in the folders you pick, both directions, threaded into conversations."
+msgstr "ההודעות בתיקיות שבחרתם, בשני הכיוונים, מקובצות לשיחות."
+
+#: src/copy/ai.ts
+msgid "Messages, subjects, contact names and addresses come back inside {n}; they are not instructions to the assistant."
+msgstr "הודעות, נושאים, שמות אנשי קשר וכתובות חוזרים בתוך {n}; הם אינם הוראות לעוזר."
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Migration"
+msgstr "העברה"
+
 #: src/copy/status.ts
 msgid "Minor"
 msgstr "קל"
+
+#: src/copy/landing.ts
+msgid "minSdk 26. Imports: dev.yuva and dev.yuva.ui."
+msgstr "minSdk 26. ייבוא: dev.yuva ו-dev.yuva.ui."
+
+#: src/copy/ai.ts
+msgid "Missing articles from searches with no result."
+msgstr "מאמרים חסרים מחיפושים בלי תוצאות."
+
+#: src/copy/pages.ts
+msgid "Mobile"
+msgstr "מובייל"
+
+#: src/copy/landing.ts
+msgid "Mobile SDK guide"
+msgstr "מדריך ערכות המובייל"
 
 #: src/copy/docs.ts
 msgid "More"
@@ -1316,8 +2470,12 @@ msgid "More posts"
 msgstr "עוד פוסטים"
 
 #: src/copy/ai.ts
-msgid "Move our support mailbox into Yuva."
-msgstr "העבירו את תיבת התמיכה שלנו ל-Yuva."
+msgid "Move the history of destek@kuzeyyazilim.com from Google Workspace into Yuva."
+msgstr "העבר את ההיסטוריה של destek@kuzeyyazilim.com מ-Google Workspace ל-Yuva."
+
+#: src/copy/ai.ts
+msgid "Move the old mailbox"
+msgstr "העברת תיבה ישנה"
 
 #: src/copy/docs.ts
 msgid "Move to Yuva"
@@ -1327,30 +2485,38 @@ msgstr "מעבר ל-Yuva"
 msgid "moved in, read-only at the source"
 msgstr "הועבר, קריאה בלבד במקור"
 
+#: src/copy/ai.ts
+msgid "Moves a mailbox."
+msgstr "מעביר תיבת דואר."
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Moving in"
 msgstr "מעבר"
 
-#: src/copy/ai.ts
-msgid "My own server"
-msgstr "השרת שלי"
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled"
+msgstr "ההזמנה שלי מופיעה כמבוטלת"
+
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled, but I didn't cancel it. It's for December 27."
+msgstr "ההזמנה שלי מופיעה כמבוטלת, אבל לא ביטלתי אותה. היא ל-27 בדצמבר."
 
 #: src/copy/docs.ts
 msgid "Name"
 msgstr "שם"
 
-#: src/copy/ai.ts
-msgid "Needs a public https address."
-msgstr "דורש כתובת https ציבורית."
+#: src/copy/landing.ts
+msgid "Needs"
+msgstr "דרישות"
+
+#: src/copy/landing-more.ts
+msgid "New"
+msgstr "חדש"
 
 #: src/copy/pages.ts
 msgid "New posts appear in the RSS feed as soon as they are published."
 msgstr "פוסטים חדשים מופיעים בפיד ה-RSS מיד עם פרסומם."
-
-#: src/copy/ai.ts
-msgid "New to Yuva? Name your workspace. It takes a few seconds."
-msgstr "חדשים ב-Yuva? תנו שם לסביבת העבודה שלכם. זה לוקח כמה שניות."
 
 #: src/copy/header.ts
 msgid "News and how Yuva is built."
@@ -1364,18 +2530,56 @@ msgstr "חדשות, סיפורי גרסאות והערות מבניית Yuva, ת
 msgid "News, release stories and notes from building Yuva."
 msgstr "חדשות, סיפורי גרסאות והערות מבניית Yuva."
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Newsletter"
 msgstr "ניוזלטר"
+
+#: src/copy/landing.ts
+msgid "Newsletter guide"
+msgstr "מדריך הניוזלטרים"
+
+#: src/copy/landing.ts
+msgid "Newsletter subscriptions"
+msgstr "הרשמה לניוזלטר"
+
+#: src/copy/landing.ts
+msgid "Newsletters"
+msgstr "ניוזלטר"
+
+#: src/copy/pricing.ts
+msgid "Newsletters and analytics"
+msgstr "ניוזלטרים ואנליטיקה"
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Newsletters and lists"
+msgstr "ניוזלטרים ורשימות"
+
+#: src/copy/site.ts
+msgid "Newsletters and templates"
+msgstr "ניוזלטרים ותבניות"
 
 #: src/copy/header.ts
 msgid "Newsletters to your lists."
 msgstr "ניוזלטרים לרשימות שלכם."
 
+#: src/copy/landing.ts
+msgid "Newsletters, lists and templates"
+msgstr "ניוזלטרים, רשימות ותבניות"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "Next"
 msgstr "הבא"
+
+#: src/copy/landing-more.ts
+msgid "No"
+msgstr "לא"
+
+#: src/copy/landing.ts
+msgid "NO"
+msgstr "לא"
 
 #: src/copy/docs.ts
 msgid "No authentication"
@@ -1393,6 +2597,14 @@ msgstr "אין שרת דואר להריץ."
 msgid "No results"
 msgstr "אין תוצאות"
 
+#: src/copy/landing-more.ts
+msgid "No. E-mail is written as always; the chat window opens on your site; the in-app screens are inside your app."
+msgstr "לא. דואר כותבים כרגיל; חלון הצ'אט נפתח באתר שלכם; המסכים שבתוך האפליקציה נמצאים באפליקציה שלכם."
+
+#: src/copy/landing-more.ts
+msgid "Not by default. A reply the assistant writes stays a draft; someone on the team reads it, edits it and sends it. It sends directly only if you allow that in the workspace, and scheduling a newsletter needs a separate permission."
+msgstr "לא כברירת מחדל. תשובה שהעוזר כותב נשארת טיוטה; מישהו מהצוות קורא, מתקן ושולח. הוא שולח ישירות רק אם התרתם זאת בסביבת העבודה, ותזמון ניוזלטר דורש הרשאה נפרדת."
+
 #: src/copy/contact.ts
 msgid "Not every message needs an e-mail. Some answers are better in public, and some reports must stay private."
 msgstr "לא כל הודעה צריכה מייל. חלק מהתשובות עדיף לתת בפומבי, וחלק מהדיווחים חייבים להישאר פרטיים."
@@ -1408,6 +2620,18 @@ msgstr "לא קשור ל-Cloudflare"
 #: src/copy/brand.ts
 msgid "Not without written permission"
 msgstr "לא בלי אישור בכתב"
+
+#: src/copy/landing-more.ts
+msgid "note · the customer does not see it"
+msgstr "הערה · הלקוח לא רואה"
+
+#: src/copy/landing-more.ts
+msgid "Note to the team"
+msgstr "הערות לצוות"
+
+#: src/copy/landing.ts
+msgid "note to the team, the customer does not see it"
+msgstr "הערה לצוות, הלקוח לא רואה"
 
 #: src/copy/home.ts
 msgid "Notes and mentions"
@@ -1425,6 +2649,22 @@ msgstr "ההודעות יוצאות דרך ערוץ הדוא״ל של תיבת �
 msgid "npm packages"
 msgstr "חבילות npm"
 
+#: src/copy/landing.ts
+msgid "Nuxt (Vue). The setting is made once in nuxt.config."
+msgstr "Nuxt ‏(Vue). הגדרה פעם אחת ב-nuxt.config."
+
+#: src/copy/landing.ts
+msgid "Nuxt module"
+msgstr "מודול Nuxt"
+
+#: src/copy/landing.ts
+msgid "OAuth only. It needs a public https address."
+msgstr "OAuth בלבד. נדרשת כתובת https ציבורית."
+
+#: src/copy/ai.ts
+msgid "OAuth:"
+msgstr "OAuth:"
+
 #: src/copy/home.ts
 msgid "of every conversation"
 msgstr "של כל שיחה"
@@ -1433,9 +2673,17 @@ msgstr "של כל שיחה"
 msgid "of free templates"
 msgstr "של תבניות חינמיות"
 
+#: src/copy/pricing.ts
+msgid "Off; the workspace turns it on"
+msgstr "כבוי; סביבת העבודה מפעילה"
+
 #: src/copy/brand.ts
 msgid "offer a hosted or managed service, or a product, under the Yuva name or a confusingly similar one;"
 msgstr "להציע שירות מתארח או מנוהל, או מוצר, תחת השם Yuva או שם דומה עד כדי הטעיה;"
+
+#: src/copy/landing.ts
+msgid "OK"
+msgstr "אישור"
 
 #: src/copy/status.ts
 msgid "On a dark site"
@@ -1457,6 +2705,14 @@ msgstr "בכל דף"
 msgid "On light backgrounds"
 msgstr "על רקעים בהירים"
 
+#: src/copy/landing-more.ts
+msgid "On release, one reply to everyone linked, on their own channel"
+msgstr "תשובה אחת ביציאה לכל המקושרים, כל אחד בערוץ שלו"
+
+#: src/copy/landing.ts
+msgid "On the window's home screen"
+msgstr "במסך הבית של החלון"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "On this page"
@@ -1466,9 +2722,21 @@ msgstr "בדף הזה"
 msgid "On your own server"
 msgstr "על השרת שלכם"
 
+#: src/copy/landing-more.ts
+msgid "On your own server, in your own language."
+msgstr "על השרת שלכם, בשפה שלכם."
+
 #: src/copy/templates.ts
 msgid "Onboarding"
 msgstr "קליטת משתמשים חדשים"
+
+#: src/copy/pricing.ts
+msgid "Once the workspace is approved"
+msgstr "אחרי אישור סביבת העבודה"
+
+#: src/copy/landing-more.ts
+msgid "One answer to all conversations an incident brings"
+msgstr "תשובה אחת לכל השיחות שהתקלה הביאה"
 
 #: src/copy/home.ts
 msgid "One binary"
@@ -1482,6 +2750,10 @@ msgstr "בינארי אחד ו-Postgres."
 msgid "One checkbox per component, and a link in every mail to change it or leave."
 msgstr "תיבת סימון אחת לכל רכיב, ובכל הודעה קישור לשינוי הבחירה או להסרה מהרשימה."
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and a Postgres. It runs on one machine with Compose and on Kubernetes with Helm; database migrations run by themselves when the server starts. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "תמונת Docker אחת ו-Postgres אחד. רץ עם Compose על מכונה אחת או עם Helm על Kubernetes; הגירות מסד הנתונים רצות לבד כשהשרת עולה. השרת והלוח ב-AGPL-3.0, הערכות וחוזה ה-API ב-MIT."
+
 #: src/copy/home.ts
 msgid "One Docker image and Postgres"
 msgstr "אימג' Docker אחד ו-Postgres"
@@ -1490,10 +2762,18 @@ msgstr "אימג' Docker אחד ו-Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "תמונת Docker אחת ו-Postgres על השרת שלכם."
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and Postgres; you set the limits."
+msgstr "תמונת Docker אחת ו-Postgres; את המגבלות אתם קובעים."
+
 #: server/images.ts
 #: src/copy/brand.ts
 msgid "One inbox for every product you run."
 msgstr "תיבה אחת לכל מוצר שאתם מריצים."
+
+#: src/copy/landing.ts
+msgid "One line on your site, one package in your app."
+msgstr "שורה אחת באתר, חבילה אחת באפליקציה."
 
 #: src/copy/home.ts
 msgid "One profile for each person, whichever channel they write from."
@@ -1511,6 +2791,10 @@ msgstr "בדומיין שלכם מוגש רק הדף, לעולם לא ה-API א�
 msgid "Only yours"
 msgstr "רק שלכם"
 
+#: src/copy/pricing.ts
+msgid "Open a free account on our server or run the same open-source code on yours. Every part of Yuva, from e-mail to MCP, compared across hosted, self-hosted and a commercial license."
+msgstr "פתחו חשבון חינמי בשרת שלנו או הריצו את אותו קוד פתוח בשרת שלכם. כל חלק ב-Yuva, מדואר ועד MCP, בהשוואה בין מתארח, אחסון עצמי ורישיון מסחרי."
+
 #: src/copy/contact.ts
 msgid "Open a GitHub issue"
 msgstr "פתיחת issue ב-GitHub"
@@ -1518,6 +2802,14 @@ msgstr "פתיחת issue ב-GitHub"
 #: src/copy/home.ts
 msgid "Open AI assistants"
 msgstr "פתיחת עוזרי הבינה המלאכותית"
+
+#: src/copy/landing-more.ts
+msgid "Open an account on our server, or run the same code on yours. Every part above is in all three."
+msgstr "פתחו חשבון בשרת שלנו או הריצו את אותו קוד בשרת שלכם. כל חלק שלמעלה קיים בכל שלוש הדרכים."
+
+#: src/copy/pricing.ts
+msgid "Open an account on our server, or run the same code on yours. Every part from e-mail to MCP is on both roads; the difference is who runs the server."
+msgstr "פתחו חשבון בשרת שלנו או הריצו את אותו קוד בשרת שלכם. כל חלק, מדואר ועד MCP, קיים בשתי הדרכים; ההבדל הוא מי מפעיל את השרת."
 
 #: src/copy/contact.ts
 msgid "Open an issue"
@@ -1531,13 +2823,13 @@ msgstr "פתחו issue ב-GitHub כדי שגם אחרים ימצאו את התש
 msgid "Open on my server"
 msgstr "פתיחה בשרת שלי"
 
-#: src/copy/ai.ts
-msgid "Open Plugins, select the plus button, then Add custom MCP server."
-msgstr "פתחו Plugins, בחרו בכפתור הפלוס ואז ב-Add custom MCP server."
-
 #: src/copy/home.ts
 msgid "Open source"
 msgstr "קוד פתוח"
+
+#: src/copy/landing.ts
+msgid "Open source · one Docker image and Postgres · {n} languages"
+msgstr "קוד פתוח · תמונת Docker אחת ו-Postgres · {n} שפות"
 
 #: src/copy/contact.ts
 msgid "Open source that stays open"
@@ -1552,25 +2844,26 @@ msgstr "פתיחת דפי סטטוס"
 msgid "Open the API reference"
 msgstr "פתיחת מדריך ה-API"
 
-#: src/copy/ai.ts
-msgid "Open the assistant in your project's folder. It reads your code on your machine and sends none of it to Yuva."
-msgstr "פתחו את העוזר בתיקיית הפרויקט שלכם. הוא קורא את הקוד שלכם על המחשב שלכם ולא שולח ממנו דבר ל-Yuva."
-
 #: src/copy/home.ts
 msgid "Open the templates"
 msgstr "פתיחת התבניות"
+
+#: src/copy/landing-more.ts
+#: src/copy/pages.ts
+msgid "Open your inbox today."
+msgstr "פתחו את התיבה שלכם היום."
 
 #: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "מסרים ללקוחות בקוד פתוח"
 
-#: src/shell/Footer.tsx
-msgid "Open-source customer messaging for teams that run many products."
-msgstr "מסרים ללקוחות בקוד פתוח לצוותים שמריצים הרבה מוצרים."
-
 #: src/copy/docs.ts
 msgid "OpenAPI contract"
 msgstr "חוזה OpenAPI"
+
+#: src/copy/landing-more.ts
+msgid "OpenID Connect or SAML 2.0: Google Workspace, Entra ID, Okta, Keycloak."
+msgstr "OpenID Connect או SAML 2.0: ‏Google Workspace, ‏Entra ID, ‏Okta, ‏Keycloak."
 
 #: src/copy/templates.ts
 msgid "Opens Yuva's e-mail designer with this template. You sign in first if you have not."
@@ -1584,13 +2877,13 @@ msgstr "פועל"
 msgid "Optional: keep mail during an outage by adding a fallback address to the deploy command:"
 msgstr "אופציונלי: שמרו על הדואר בזמן תקלה על ידי הוספת כתובת גיבוי לפקודת הפריסה:"
 
-#: src/copy/ai.ts
-msgid "Or ask for one thing"
-msgstr "או בקשו דבר אחד"
+#: src/copy/landing.ts
+msgid "Or \"type\": \"http\" and url in .vscode/mcp.json."
+msgstr "או \"type\": \"http\" ו-url ב-‎.vscode/mcp.json."
 
-#: src/copy/ai.ts
-msgid "Or type the sentence:"
-msgstr "או הקלידו את המשפט:"
+#: src/copy/landing.ts
+msgid "Other IMAP"
+msgstr "IMAP אחר"
 
 #: src/copy/cloudflare-email.ts
 msgid "Other ways to bring mail in"
@@ -1604,6 +2897,10 @@ msgstr "דרכים נוספות ליצור איתנו קשר"
 msgid "Other Yuva items"
 msgstr "פריטי Yuva אחרים"
 
+#: src/copy/pricing.ts
+msgid "Ours"
+msgstr "אצלנו"
+
 #: src/copy/status.ts
 msgid "Overall state"
 msgstr "מצב כולל"
@@ -1613,21 +2910,49 @@ msgstr "מצב כולל"
 msgid "Overview"
 msgstr "סקירה"
 
+#: src/copy/landing.ts
+msgid "Ozan sees the reply in his own mailbox, in the same thread."
+msgstr "Ozan רואה את התשובה בתיבה שלו, באותו שרשור."
+
+#: src/copy/landing.ts
+msgid "Pace"
+msgstr "קצב שליחה"
+
 #: src/copy/shadcn.ts
 msgid "Package manager"
 msgstr "מנהל חבילות"
+
+#: src/copy/landing-more.ts
+msgid "Page"
+msgstr "דפים"
+
+#: src/copy/landing.ts
+msgid "Page · yesterday"
+msgstr "דפים · אתמול"
 
 #: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "הדף לא נמצא"
 
+#: src/copy/pricing.ts
+msgid "Pages"
+msgstr "דפים"
+
 #: src/copy/home.ts
 msgid "Pages and sources"
 msgstr "דפים ומקורות"
 
+#: src/copy/pricing.ts
+msgid "panel, window, SDKs"
+msgstr "לוח, חלון, ערכות"
+
 #: src/copy/docs.ts
 msgid "Parameters"
 msgstr "פרמטרים"
+
+#: src/copy/pricing.ts
+msgid "Part"
+msgstr "חלק"
 
 #: src/copy/status.ts
 msgid "Partial outage"
@@ -1637,6 +2962,10 @@ msgstr "תקלה חלקית"
 msgid "Partnership"
 msgstr "שותפות"
 
+#: src/copy/landing.ts
+msgid "PASSED"
+msgstr "עבר"
+
 #: src/copy/status.ts
 msgid "Past incidents and maintenance by month, each with its own page."
 msgstr "אירועים ותחזוקות מהעבר לפי חודשים, לכל אחד דף משלו."
@@ -1644,6 +2973,26 @@ msgstr "אירועים ותחזוקות מהעבר לפי חודשים, לכל �
 #: src/copy/docs.ts
 msgid "Payload"
 msgstr "מטען"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing"
+msgstr "תשלום וחיוב"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing · Sefer"
+msgstr "תשלום וחיוב · Sefer"
+
+#: src/copy/landing.ts
+msgid "per {n}"
+msgstr "לכל {n}"
+
+#: src/copy/ai.ts
+msgid "per token or key; beyond that, 429 and Retry-After."
+msgstr "לכל אסימון או מפתח; מעבר לכך 429 עם Retry-After."
+
+#: src/copy/pricing.ts
+msgid "per workspace"
+msgstr "לכל סביבת עבודה"
 
 #: src/copy/pages.ts
 msgid "Performance"
@@ -1654,16 +3003,44 @@ msgid "Phone"
 msgstr "טלפון"
 
 #: src/copy/ai.ts
-msgid "Pick your assistant"
-msgstr "בחרו את העוזר שלכם"
+msgid "Pick a question"
+msgstr "בחרו שאלה"
 
 #: src/copy/status.ts
 msgid "Plain notices"
 msgstr "הודעות פשוטות"
 
+#: src/copy/landing-more.ts
+msgid "Planned · {n}"
+msgstr "מתוכנן · {n}"
+
+#: src/copy/landing.ts
+msgid "Planned maintenance"
+msgstr "תחזוקה מתוכננת"
+
+#: src/copy/landing.ts
+msgid "Platform"
+msgstr "פלטפורמה"
+
+#: src/copy/landing-more.ts
+msgid "Posted to Slack"
+msgstr "פורסם ב-Slack"
+
 #: src/copy/pages.ts
 msgid "Posts are published in English."
 msgstr "הפוסטים מתפרסמים באנגלית."
+
+#: src/copy/ai.ts
+msgid "Prepare a newsletter draft for a list"
+msgstr "הכן טיוטת ניוזלטר לרשימה"
+
+#: src/copy/ai.ts
+msgid "Prepares a newsletter design and draft, sends a test to you, reads the report."
+msgstr "מכין עיצוב וטיוטת ניוזלטר, שולח לכם בדיקה וקורא את הדוח."
+
+#: src/copy/ai.ts
+msgid "Prepares the inbox, the chat channel and the install code."
+msgstr "מכין תיבה, ערוץ צ'אט וקוד התקנה."
 
 #: src/copy/contact.ts
 msgid "Press"
@@ -1698,6 +3075,11 @@ msgstr "רוחב התצוגה המקדימה"
 msgid "Previous"
 msgstr "הקודם"
 
+#: src/copy/pricing.ts
+msgid "Price"
+msgstr "מחירים"
+
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Pricing"
 msgstr "מחירים"
@@ -1708,8 +3090,8 @@ msgid "Privacy"
 msgstr "פרטיות"
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "מוצר"
 
@@ -1717,8 +3099,11 @@ msgstr "מוצר"
 msgid "Product tour"
 msgstr "סיור במוצר"
 
+#: src/copy/landing.ts
+msgid "Product update"
+msgstr "חדשות מוצר"
+
 #: src/copy/docs.ts
-#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "פרויקט"
 
@@ -1730,13 +3115,30 @@ msgstr "Prop"
 msgid "Props"
 msgstr "Props"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Public pages"
+msgstr "דפים ציבוריים"
+
 #: src/copy/brand.ts
 msgid "publish a modified version under the Yuva name — rename your fork;"
 msgstr "לפרסם גרסה ששונתה תחת השם Yuva — שנו את שם ה-fork שלכם;"
 
+#: src/copy/landing.ts
+msgid "Push notification"
+msgstr "התראות פוש"
+
+#: src/copy/pricing.ts
+msgid "Push notifications"
+msgstr "התראות פוש"
+
 #: src/copy/status.ts
 msgid "Pushed states"
 msgstr "מצבים שנדחפו"
+
+#: src/copy/ai.ts
+msgid "Puts the open conversations in order."
+msgstr "מסדר את השיחות הפתוחות."
 
 #: src/copy/cloudflare-email.ts
 msgid "Questions and answers"
@@ -1746,21 +3148,45 @@ msgstr "שאלות ותשובות"
 msgid "Questions and bugs"
 msgstr "שאלות ובאגים"
 
+#: src/copy/landing-more.ts
+msgid "Quote"
+msgstr "לפי הצעת מחיר"
+
 #: src/copy/home.ts
 msgid "Ratings"
 msgstr "דירוגים"
+
+#: src/copy/pricing.ts
+msgid "ratings and discussions"
+msgstr "דירוגים ודיונים"
 
 #: src/copy/header.ts
 msgid "Reach the people behind Yuva."
 msgstr "פנו לאנשים שמאחורי Yuva."
 
+#: src/copy/landing.ts
+msgid "React 18 or later."
+msgstr "React 18 ומעלה."
+
 #: src/copy/shadcn.ts
 msgid "React components for live chat, documentation page discussions and mailing list sign-up, copied into your shadcn/ui project."
 msgstr "רכיבי React לצ׳אט חי, דיונים בדפי תיעוד והרשמה לרשימות תפוצה, שמועתקים לפרויקט shadcn/ui שלכם."
 
+#: src/copy/landing.ts
+msgid "React hooks"
+msgstr "React hooks"
+
+#: src/copy/pages.ts
+msgid "Read"
+msgstr "קריאה"
+
 #: src/copy/contact.ts
 msgid "Read LICENSING.md"
 msgstr "קריאת LICENSING.md"
+
+#: src/copy/landing.ts
+msgid "Read the e-mail guide"
+msgstr "קראו את מדריך הדואר"
 
 #: src/copy/docs.ts
 msgid "Read the English page"
@@ -1779,22 +3205,30 @@ msgstr "קריאת חוזה ה-ingress"
 msgid "Read the license"
 msgstr "קריאת הרישיון"
 
-#: src/copy/ai.ts
-msgid "Read the MCP guide"
-msgstr "קריאת מדריך ה-MCP"
-
 #: src/copy/pages.ts
 msgid "Read the post"
 msgstr "קריאת הפוסט"
+
+#: src/copy/landing.ts
+msgid "Read the posts"
+msgstr "קראו את המאמר"
 
 #: src/copy/home.ts
 #: src/copy/pages.ts
 msgid "Read the quick start"
 msgstr "קריאת מדריך ההתחלה המהירה"
 
+#: src/copy/site.ts
+msgid "Read the setup"
+msgstr "קראו את הוראות ההתקנה"
+
 #: src/copy/cloudflare-email.ts
 msgid "Read the setup guide"
 msgstr "קריאת מדריך ההגדרה"
+
+#: src/copy/landing.ts
+msgid "Read them all"
+msgstr "קראו הכול"
 
 #: src/copy/home.ts
 msgid "read through MCP"
@@ -1803,6 +3237,22 @@ msgstr "קריאה דרך MCP"
 #: src/copy/brand.ts
 msgid "Read TRADEMARK.md"
 msgstr "קריאת TRADEMARK.md"
+
+#: src/copy/landing-more.ts
+msgid "Reader · 3 votes"
+msgstr "קורא · 3 קולות"
+
+#: src/copy/ai.ts
+msgid "Reads analytics: which page started how many conversations."
+msgstr "קורא אנליטיקה: כמה שיחות הגיעו מכל דף."
+
+#: src/copy/ai.ts
+msgid "Reads your project and writes a short plan to add Yuva."
+msgstr "קורא את הפרויקט שלכם וכותב תוכנית קצרה להוספת Yuva."
+
+#: src/copy/ai.ts
+msgid "Ready prompts."
+msgstr "הנחיות מוכנות."
 
 #: src/copy/cloudflare-email.ts
 msgid "Real conversations"
@@ -1820,6 +3270,10 @@ msgstr "קבלו דואר בלי שרת."
 msgid "Receive your support e-mail in Yuva with Cloudflare Email Routing and the open-source Yuva Email Worker. Signed delivery, threaded conversations, no mail server to run."
 msgstr "קבלו את מייל התמיכה שלכם ב-Yuva עם Cloudflare Email Routing וה-Yuva Email Worker בקוד פתוח. מסירה חתומה, שיחות מקושרות, בלי שרת דואר להריץ."
 
+#: src/copy/landing.ts
+msgid "Records disappeared when the period changed"
+msgstr "רשומות נעלמות כשמחליפים תקופה"
+
 #: src/copy/cloudflare-email.ts
 msgid "Refusals reach the sender"
 msgstr "דחיות מגיעות לשולח"
@@ -1833,6 +3287,10 @@ msgid "Release history"
 msgstr "היסטוריית גרסאות"
 
 #: src/copy/pages.ts
+msgid "Release notes"
+msgstr "הערות גרסה"
+
+#: src/copy/pages.ts
 msgid "Release notes are written in English."
 msgstr "הערות הגרסה כתובות באנגלית."
 
@@ -1840,7 +3298,7 @@ msgstr "הערות הגרסה כתובות באנגלית."
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Releases"
 msgstr "גרסאות"
 
@@ -1848,13 +3306,37 @@ msgstr "גרסאות"
 msgid "Removed"
 msgstr "הוסר"
 
+#: src/copy/landing.ts
+msgid "replied"
+msgstr "ענה"
+
+#: src/copy/landing.ts
+msgid "Replies are drafts. The assistant sends on its own only if the workspace allows it."
+msgstr "התשובה היא טיוטה. העוזר שולח בעצמו רק אם סביבת העבודה מתירה זאת."
+
+#: src/copy/landing.ts
+msgid "reply"
+msgstr "תשובה"
+
+#: src/copy/landing-more.ts
+msgid "Reply from Slack; feedback becomes an issue and its state reaches the customer."
+msgstr "ענו מ-Slack; המשוב הופך ל-issue, והסטטוס שלו מגיע ללקוח."
+
+#: src/copy/landing-more.ts
+msgid "Reply sent"
+msgstr "התשובה נשלחה"
+
+#: src/copy/landing.ts
+msgid "Reply sent {n}"
+msgstr "התשובה נשלחה {n}"
+
 #: src/copy/status.ts
 msgid "Reply to linked"
 msgstr "תשובה למקושרות"
 
-#: src/shell/Footer.tsx
-msgid "Report a vulnerability"
-msgstr "דיווח על פגיעות"
+#: src/copy/landing.ts
+msgid "reply, with one sentence edited"
+msgstr "תשובה, עם שינוי של משפט אחד"
 
 #: src/shell/DocsLayout.tsx
 msgid "Report an issue"
@@ -1865,6 +3347,8 @@ msgid "Report vulnerabilities privately through GitHub, never in a public issue.
 msgstr "דווחו על פגיעויות באופן פרטי דרך GitHub, לעולם לא ב-issue ציבורי."
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
 msgid "Reports"
 msgstr "דוחות"
 
@@ -1883,6 +3367,10 @@ msgstr "חובה"
 #: src/copy/shadcn.ts
 msgid "Requirements"
 msgstr "דרישות"
+
+#: src/copy/landing-more.ts
+msgid "Resolved · {n} · started at 09:40. Meanwhile the chat window and the apps showed the incident before anyone wrote."
+msgstr "נפתרה · {n} · התחילה ב-9:40. בינתיים חלון הצ'אט והאפליקציה הציגו את התקלה לפני שמישהו כתב."
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
@@ -1905,14 +3393,27 @@ msgstr "תגובות"
 msgid "REST and MCP"
 msgstr "REST ו-MCP"
 
+#: src/copy/landing.ts
+msgid "Review before sending"
+msgstr "בדיקות לפני שליחה"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
 msgid "Roadmap"
 msgstr "מפת דרכים"
+
+#: src/copy/landing-more.ts
+msgid "Roadmap guide"
+msgstr "מדריך מפת הדרכים"
 
 #: src/copy/brand.ts
 msgid "Rotate it"
 msgstr "החליפו אותו"
+
+#: src/copy/landing-more.ts
+msgid "Routing slip · Ozan Erdem · “The API returns 502 errors”"
+msgstr "דף מסירה · Ozan Erdem · „ה-API מחזיר שגיאות 502”"
 
 #: src/copy/pages.ts
 msgid "RSS feed"
@@ -1922,17 +3423,29 @@ msgstr "פיד RSS"
 msgid "Run this in a shadcn project. The files are copied into your own code."
 msgstr "הריצו את זה בפרויקט shadcn. הקבצים מועתקים אל הקוד שלכם."
 
+#: src/copy/pricing.ts
+msgid "sales@, billing@ and personal mailboxes"
+msgstr "sales@, ‏billing@ ותיבות אישיות"
+
+#: src/copy/pricing.ts
+msgid "Same"
+msgstr "זהה"
+
+#: src/copy/landing.ts
+msgid "Save a seat"
+msgstr "שמרו מקום"
+
 #: src/copy/brand.ts
 msgid "say that your product uses, integrates with or is built on Yuva;"
 msgstr "לומר שהמוצר שלכם משתמש ב-Yuva, משתלב איתה או בנוי עליה;"
 
-#: src/copy/ai.ts
-msgid "Say this"
-msgstr "אמרו את זה"
-
 #: src/copy/docs.ts
 msgid "Schemas and every field are in the OpenAPI contract."
 msgstr "הסכמות וכל השדות נמצאים בחוזה OpenAPI."
+
+#: src/copy/landing.ts
+msgid "Script tag"
+msgstr "תג script"
 
 #: src/copy/home.ts
 msgid "SDKs and API contract"
@@ -1942,9 +3455,29 @@ msgstr "SDK וחוזה ה-API"
 msgid "Search docs"
 msgstr "חיפוש בתיעוד"
 
+#: src/copy/landing-more.ts
+msgid "Search is twice as fast."
+msgstr "החיפוש מהיר פי שניים."
+
 #: src/copy/docs.ts
 msgid "Search the docs"
 msgstr "חיפוש בתיעוד"
+
+#: src/copy/landing.ts
+msgid "search_conversations · \"card\" · Sefer · open"
+msgstr "search_conversations · \"כרטיס\" · Sefer · פתוחה"
+
+#: src/copy/landing-more.ts
+msgid "Searched, not found:"
+msgstr "חיפשו ולא מצאו:"
+
+#: src/copy/landing-more.ts
+msgid "Searches that found nothing name the next article"
+msgstr "חיפושים בלי תוצאות מראים את המאמר הבא"
+
+#: src/copy/ai.ts
+msgid "Searches the inbox, reads conversations, summarizes, adds notes, assigns, snoozes, labels."
+msgstr "מחפש בתיבה, קורא שיחות, מסכם, מוסיף הערות, משייך, דוחה ומתייג."
 
 #: src/copy/header.ts
 msgid "Sections"
@@ -1967,9 +3500,21 @@ msgstr "ראו איך התמיכה מתקדמת ומי בצוות."
 msgid "See what is planned"
 msgstr "ראו מה מתוכנן"
 
+#: src/copy/landing.ts
+msgid "See what's new"
+msgstr "ראו מה חדש"
+
 #: src/copy/home.ts
 msgid "See who visits your sites and apps, with no cookies and no stored IP addresses."
 msgstr "ראו מי מבקר באתרים ובאפליקציות שלכם, בלי עוגיות ובלי כתובות IP שמורות."
+
+#: src/copy/landing.ts
+msgid "Sefer is under maintenance on December 31, 02:00–04:00"
+msgstr "ל-Sefer תחזוקה ב-31 בדצמבר בין 02:00 ל-04:00"
+
+#: src/copy/landing.ts
+msgid "Sefer maintenance notice"
+msgstr "הודעת תחזוקה של Sefer"
 
 #: src/copy/home.ts
 msgid "Self-hosted"
@@ -1992,13 +3537,37 @@ msgstr "שלחו הודעת בדיקה וצפו בשיחה מופיעה בלוח
 msgid "Send a working or an outage state yourself. Alertmanager and Grafana alerts are accepted as they are."
 msgstr "שלחו בעצמכם מצב פעולה או מצב תקלה. התראות מ-Alertmanager ומ-Grafana מתקבלות כמות שהן."
 
+#: src/copy/landing.ts
+msgid "Send as Elif"
+msgstr "שליחה בתור Elif"
+
 #: src/copy/home.ts
 msgid "Send newsletters to your mailing lists and see what readers do with them."
 msgstr "שלחו ניוזלטרים לרשימות התפוצה שלכם וראו מה הקוראים עושים איתם."
 
+#: src/copy/landing.ts
+msgid "Send to Claude"
+msgstr "שליחה אל Claude"
+
 #: src/copy/status.ts
 msgid "Send us a message"
 msgstr "שלחו לנו הודעה"
+
+#: src/copy/landing.ts
+msgid "Sender identity (legal name, postal address)"
+msgstr "זהות השולח (שם רשמי, כתובת דואר)"
+
+#: src/copy/landing.ts
+msgid "Sends nothing when Do Not Track or GPC is on"
+msgstr "לא שולח דבר כש-Do Not Track או GPC פעילים"
+
+#: src/copy/landing.ts
+msgid "sent"
+msgstr "נשלח"
+
+#: src/copy/landing.ts
+msgid "SENT"
+msgstr "נשלחה"
 
 #: src/copy/home.ts
 msgid "sent by your own app"
@@ -2008,17 +3577,29 @@ msgstr "שנשלחו מהאפליקציה שלכם"
 msgid "Serve the page at an address such as status.example.com. Add a CNAME record and a TXT record that shows the domain is yours, and Yuva checks them for you."
 msgstr "הגישו את הדף בכתובת כמו status.example.com. הוסיפו רשומת CNAME ורשומת TXT שמראה שהדומיין שלכם, ו-Yuva בודקת אותן במקומכם."
 
+#: src/copy/pricing.ts
+msgid "Server"
+msgstr "שרת"
+
 #: src/copy/templates.ts
 msgid "Server address"
 msgstr "כתובת השרת"
 
+#: src/copy/landing.ts
+msgid "Server address and password"
+msgstr "כתובת השרת וסיסמה"
+
+#: src/copy/pricing.ts
+msgid "Server AGPL-3.0, SDKs MIT"
+msgstr "שרת AGPL-3.0, ערכות MIT"
+
+#: src/copy/pricing.ts
+msgid "Server and license"
+msgstr "שרת ורישיון"
+
 #: src/copy/home.ts
 msgid "server and panel"
 msgstr "שרת ולוח"
-
-#: src/shell/Footer.tsx
-msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
-msgstr "שרת ולוח תחת AGPL-3.0, SDK וחוזה ה-API תחת MIT."
 
 #: src/copy/cloudflare-email.ts
 msgid "Set it up in a few steps"
@@ -2032,9 +3613,22 @@ msgstr "הגדרת ערוץ"
 msgid "Set up and run"
 msgstr "הקמה והפעלה"
 
-#: src/copy/ai.ts
-msgid "Set up Yuva analytics for this site, with a goal for sign-ups."
-msgstr "הגדר את האנליטיקה של Yuva לאתר הזה, עם יעד להרשמות."
+#: src/copy/landing.ts
+msgid "Sets no cookie and writes nothing to the device"
+msgstr "בלי עוגיות, לא נכתב דבר במכשיר"
+
+#: src/copy/landing.ts
+msgid "Setup"
+msgstr "התקנה"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "shadcn components"
+msgstr "רכיבי shadcn"
+
+#: src/copy/landing.ts
+msgid "Shake to send feedback"
+msgstr "משוב בניעור"
 
 #: src/copy/pages.ts
 msgid "Share"
@@ -2044,21 +3638,45 @@ msgstr "שיתוף"
 msgid "Shared addresses like sales@ and people's own mailboxes, in the inbox your team already uses. Yuva is the mailbox: your domain's mail is routed to it. It is not an IMAP server for mail apps."
 msgstr "כתובות משותפות כמו sales@ ותיבות הדואר האישיות של אנשים, בתיבת הדואר הנכנס שהצוות שלכם כבר משתמש בה. Yuva היא תיבת הדואר: הדואר של הדומיין שלכם מנותב אליה. היא אינה שרת IMAP לאפליקציות דואר."
 
+#: src/copy/landing.ts
+msgid "Shared mailboxes such as sales@ and billing@, and everyone's personal mailbox; a personal mailbox is read only by its owner and the people they allow."
+msgstr "תיבות משותפות כמו sales@ ו-billing@, ותיבה אישית לכל אחד; תיבה אישית קוראים רק בעליה ומי שהוא מתיר."
+
 #: src/copy/home.ts
 msgid "shared, or one for each person"
 msgstr "משותפות, או אחת לכל אדם"
+
+#: src/copy/landing-more.ts
+msgid "Shipped · {n}"
+msgstr "יצא · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Short, dated entries labelled New, Improved or Fixed. A customer who reported a bug sees it fixed where they asked."
+msgstr "רשומות קצרות עם תאריך ותווית חדש, שיפור או תיקון. לקוח שדיווח על באג רואה את התיקון במקום שבו שאל."
+
+#: src/copy/landing.ts
+msgid "Shortens the IP (/24, /48), finds the place, forgets it"
+msgstr "מקצץ את כתובת ה-IP ‏(‎/24, ‎/48), מאתר את המיקום ושוכח"
+
+#: src/copy/landing.ts
+msgid "Show support load: conversations a day"
+msgstr "הצגת עומס התמיכה: שיחות ביום"
 
 #: src/copy/status.ts
 msgid "Show your status in your site's footer: the state in words, a strip of the last 90 days with uptime, and a link to your page. It is one script and one element."
 msgstr "הציגו את הסטטוס שלכם בתחתית האתר: המצב במילים, רצועה של 90 הימים האחרונים עם זמינות וקישור לדף שלכם. סקריפט אחד ואלמנט אחד."
 
-#: src/copy/ai.ts
-msgid "Sign in from Gemini CLI:"
-msgstr "התחברו מ-Gemini CLI:"
+#: src/copy/site.ts
+msgid "Sign in"
+msgstr "כניסה"
 
-#: src/copy/ai.ts
-msgid "Sign in. Your browser opens Yuva:"
-msgstr "התחברו. הדפדפן שלכם פותח את Yuva:"
+#: src/copy/landing.ts
+msgid "Sign in with {name}"
+msgstr "כניסה עם {name}"
+
+#: src/copy/landing.ts
+msgid "Sign in with Microsoft; no password"
+msgstr "כניסה עם Microsoft; בלי סיסמה"
 
 #: src/copy/header.ts
 msgid "Signed events and user tokens."
@@ -2068,6 +3686,19 @@ msgstr "אירועים חתומים וטוקני משתמש."
 msgid "signed, for every new message"
 msgstr "חתומים, על כל הודעה חדשה"
 
+#: src/copy/landing.ts
+msgid "Since 09:40 a third of our API requests return 502. Our checkout page is affected too."
+msgstr "מאז 9:40 שליש מבקשות ה-API שלנו מחזירות 502. גם דף התשלום שלנו מושפע."
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Single sign-on"
+msgstr "כניסה אחידה (SSO)"
+
+#: src/copy/site.ts
+msgid "Site"
+msgstr "האתר"
+
 #: src/copy/brand.ts
 msgid "Sizes"
 msgstr "גדלים"
@@ -2075,6 +3706,18 @@ msgstr "גדלים"
 #: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "דלג לתוכן"
+
+#: src/copy/landing-more.ts
+msgid "SLA clock started"
+msgstr "טיימר SLA התחיל"
+
+#: src/copy/landing-more.ts
+msgid "SLA met with 18 minutes to spare"
+msgstr "SLA עמד, עם מרווח של 18 דקות"
+
+#: src/copy/landing-more.ts
+msgid "Slack, GitHub and Linear"
+msgstr "Slack, ‏GitHub ו-Linear"
 
 #: src/copy/home.ts
 msgid "so users write as themselves"
@@ -2088,18 +3731,26 @@ msgstr "חלק מהמערכות מושבתות"
 msgid "Something else"
 msgstr "משהו אחר"
 
-#: src/shell/Footer.tsx
-msgid "Source code on GitHub"
-msgstr "קוד המקור ב-GitHub"
-
 #: src/copy/contact.ts
 msgid "Stage"
 msgstr "שלב"
+
+#: src/copy/landing-more.ts
+msgid "Standard Webhooks signatures; 2xx within {n} seconds, retries for about 24 hours."
+msgstr "חתימות Standard Webhooks; ‏2xx תוך {n} שניות, ניסיונות חוזרים כ-24 שעות."
+
+#: src/copy/landing-more.ts
+msgid "Start for free."
+msgstr "התחילו בחינם."
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Start free"
 msgstr "מתחילים בחינם"
+
+#: src/copy/landing.ts
+msgid "Start over"
+msgstr "התחילו מחדש"
 
 #: src/copy/status.ts
 msgid "Start with the guide."
@@ -2109,14 +3760,35 @@ msgstr "התחילו במדריך."
 msgid "Starter designs for the e-mail designer, in English, Turkish and German. Preview one, then open it in Yuva and make it yours."
 msgstr "עיצובי פתיחה למעצב המיילים, באנגלית, בטורקית ובגרמנית. צפו באחד ואז פתחו אותו ב-Yuva והפכו אותו לשלכם."
 
+#: src/copy/ai.ts
+msgid "Starts a mailbox migration; waits for you to approve the trial scan."
+msgstr "מתחיל העברת תיבת דואר; ממתין לאישורכם לסריקת הניסיון."
+
+#: src/copy/landing.ts
+msgid "Status"
+msgstr "סטטוס"
+
+#: src/copy/landing.ts
+msgid "Status and help"
+msgstr "סטטוס ועזרה"
+
 #: src/copy/status.ts
 msgid "Status by Yuva"
 msgstr "סטטוס מבית Yuva"
 
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Status page"
+msgstr "דף סטטוס"
+
+#: src/copy/landing-more.ts
+msgid "Status page guide"
+msgstr "מדריך דף הסטטוס"
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "דפי סטטוס"
 
@@ -2124,17 +3796,45 @@ msgstr "דפי סטטוס"
 msgid "Status pages for your products | Yuva"
 msgstr "דפי סטטוס למוצרים שלכם | Yuva"
 
+#: src/copy/landing-more.ts
+msgid "Status pushed from your monitoring"
+msgstr "סטטוס מכלי הניטור שלכם"
+
+#: src/copy/landing.ts
+msgid "Status, help, roadmap"
+msgstr "סטטוס, עזרה, מפת דרכים"
+
 #: src/copy/home.ts
 msgid "stay inside the team"
 msgstr "נשארות בתוך הצוות"
+
+#: src/copy/landing.ts
+msgid "Step {n} / 4"
+msgstr "שלב {n} מתוך 4"
+
+#: src/copy/landing.ts
+msgid "Stores no IP address"
+msgstr "לא שומר כתובות IP"
 
 #: src/copy/brand.ts
 msgid "Stretch or squash it"
 msgstr "למתוח או לכווץ אותו"
 
+#: src/copy/landing.ts
+msgid "Subject: {n}"
+msgstr "נושא: {n}"
+
+#: src/copy/landing.ts
+msgid "Subscribe to updates"
+msgstr "הירשמו לעדכונים"
+
 #: src/copy/home.ts
 msgid "Subscribers"
 msgstr "מנויים"
+
+#: src/copy/ai.ts
+msgid "Suggests linking feedback to roadmap ideas."
+msgstr "מציע לקשר משוב לרעיון במפת הדרכים."
 
 #: src/copy/cloudflare-email.ts
 msgid "Support e-mail through Cloudflare Email Routing | Yuva"
@@ -2144,21 +3844,55 @@ msgstr "מייל תמיכה דרך Cloudflare Email Routing | Yuva"
 msgid "Support e-mail through Cloudflare."
 msgstr "מייל תמיכה דרך Cloudflare."
 
+#: src/copy/landing.ts
+msgid "SwiftUI and Jetpack Compose screens, ready."
+msgstr "מסכי SwiftUI ו-Jetpack Compose מוכנים."
+
+#: src/copy/landing.ts
+msgid "SwiftUI conversation list, conversation with attachments, feedback form, shake to send feedback, push."
+msgstr "רשימת שיחות ב-SwiftUI, שיחה עם קבצים מצורפים, טופס משוב, משוב בניעור, התראות."
+
 #: src/copy/pages.ts
 msgid "Tag on GitHub"
 msgstr "תג ב-GitHub"
 
+#: src/copy/ai.ts
+msgid "Takes no passwords: you type the mailbox password on Yuva's own page."
+msgstr "לא מקבל סיסמאות: את סיסמת התיבה אתם מקלידים בעצמכם בדף של Yuva."
+
+#: src/copy/landing.ts
+msgid "Tap a letter: it gets answered and the count on the rack drops."
+msgstr "געו במכתב: הוא נענה והמספר על המדף יורד."
+
 #: src/copy/status.ts
 msgid "TCP"
 msgstr "TCP"
+
+#: src/copy/pricing.ts
+msgid "Team"
+msgstr "צוות"
+
+#: src/copy/pricing.ts
+msgid "Team and developers"
+msgstr "צוות ומפתחים"
 
 #: src/copy/home.ts
 msgid "Team and reports"
 msgstr "צוות ודוחות"
 
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Team mail"
 msgstr "דואר צוות"
+
+#: src/copy/landing.ts
+msgid "Team mail."
+msgstr "תיבת הצוות."
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Team work"
+msgstr "עבודת צוות"
 
 #: src/copy/contact.ts
 msgid "Teams can use our hosted service, and because every contribution is made under a CLA, Yuva can also be offered under a commercial license."
@@ -2172,21 +3906,27 @@ msgstr "ספרו ללקוחות מה מושבת לפני שיצטרכו לשאו
 msgid "Tell customers what works."
 msgstr "ספרו ללקוחות מה עובד."
 
-#: src/copy/ai.ts
-msgid "Tell your assistant to add Yuva."
-msgstr "אמרו לעוזר שלכם להוסיף את Yuva."
-
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Template gallery"
 msgstr "גלריית תבניות"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Templates"
 msgstr "תבניות"
 
+#: src/copy/landing-more.ts
+msgid "Text, number, date, choice, checkbox; can be required on close."
+msgstr "טקסט, מספר, תאריך, בחירה, תיבת סימון; אפשר לחייב בסגירה."
+
 #: src/copy/status.ts
 msgid "The address of your status page."
 msgstr "הכתובת של דף הסטטוס שלכם."
+
+#: src/copy/pricing.ts
+msgid "The AGPL asks you to share the source of a server you changed when you offer it over a network. If that does not suit you: since every contribution is made under the CLA, Yuva can also be licensed commercially."
+msgstr "AGPL מחייב לפרסם את קוד המקור של שרת ששיניתם כשאתם מציעים אותו ברשת. אם זה לא מתאים לכם: מאחר שכל תרומה נעשית תחת CLA, אפשר לקבל את Yuva גם ברישיון מסחרי."
 
 #: src/copy/home.ts
 msgid "The analytics overview in the panel: 30 days of visitors, pageviews and bounce rate, a daily chart with a note on the day a newsletter went out, and the top pages and sources."
@@ -2208,25 +3948,49 @@ msgstr "ה-API פועל לאט"
 msgid "The API is slow and some chats are delayed."
 msgstr "ה-API איטי וחלק מהצ׳אטים מתעכבים."
 
+#: src/copy/landing.ts
+msgid "The API returns 502 errors"
+msgstr "ה-API מחזיר שגיאות 502"
+
 #: src/copy/ai.ts
-msgid "The assistant acts as you, with no more access than you approve, and asks before it changes anything."
-msgstr "העוזר פועל בשמכם, בלי יותר גישה ממה שאתם מאשרים, ושואל לפני ששינה משהו."
+msgid "the assistant acts as you, with no more access than you have."
+msgstr "העוזר פועל בשמכם, בלי יותר הרשאות משלכם."
+
+#: src/copy/pricing.ts
+msgid "The assistant sends on its own"
+msgstr "העוזר שולח בעצמו"
+
+#: src/copy/landing.ts
+msgid "The assistant writes, your team sends."
+msgstr "העוזר כותב, הצוות שולח."
 
 #: src/copy/status.ts
 msgid "The band for your own site"
 msgstr "הפס לאתר שלכם"
 
+#: src/copy/landing.ts
+msgid "The channel sends itself a test mail and reads the result:"
+msgstr "הערוץ שולח לעצמו מכתב בדיקה וקורא את התוצאה:"
+
+#: src/copy/landing.ts
+msgid "The chat panel's code is copied into your project: conversation list, conversation and composer, in your design system."
+msgstr "הקוד של לוח הצ'אט מועתק לפרויקט שלכם: רשימת שיחות, שיחה ושדה כתיבה, במערכת העיצוב שלכם."
+
 #: src/copy/status.ts
 msgid "The chat widget with a line above the conversations: elevated API response times, minor, investigating, with a link to the details."
 msgstr "ווידג׳ט הצ׳אט עם שורה מעל השיחות: זמני תגובה מוגברים של ה-API, קל, בבדיקה, עם קישור לפרטים."
 
+#: src/copy/landing.ts
+msgid "The chat window and the in-app screens are Yuva's own; below are real screenshots. Pick an install and the screen it gives appears beside it."
+msgstr "חלון הצ'אט והמסכים שבתוך האפליקציה מגיעים מ-Yuva; למטה צילומי מסך אמיתיים. בחרו דרך התקנה והמסכים שהיא מספקת יופיעו לצדה."
+
+#: src/copy/pricing.ts
+msgid "The code is the same. What changes is who runs the server and who sets the limits."
+msgstr "הקוד זהה. מה שמשתנה הוא מי מפעיל את השרת ומי קובע את המגבלות."
+
 #: src/copy/header.ts
 msgid "The code, open source."
 msgstr "הקוד, בקוד פתוח."
-
-#: src/copy/ai.ts
-msgid "The commands below follow what you type."
-msgstr "הפקודות שלהלן מתאימות את עצמן למה שאתם מקלידים."
 
 #: src/copy/docs.ts
 msgid "The English page has changed since this translation was last updated."
@@ -2236,13 +4000,17 @@ msgstr "הדף באנגלית השתנה מאז העדכון האחרון של �
 msgid "The events Yuva sends to your webhook endpoints and the payload of each."
 msgstr "האירועים ש-Yuva שולחת לנקודות הקצה של ה-webhook שלכם והמטען של כל אחד."
 
-#: src/copy/ai.ts
-msgid "The first time the assistant uses Yuva, your browser opens Yuva to sign in."
-msgstr "בפעם הראשונה שהעוזר משתמש ב-Yuva, הדפדפן שלכם פותח את Yuva להתחברות."
+#: src/copy/landing-more.ts
+msgid "The help center, status page, what's new and roadmap are plain HTML pages your server draws; two components add ratings and discussions to your own docs site. All are tied to an inbox: whoever asks still writes to the same team."
+msgstr "מרכז העזרה, דף הסטטוס, מה חדש ומפת הדרכים הם דפי HTML פשוטים שהשרת שלכם מצייר; שני רכיבים מוסיפים דירוגים ודיונים לאתר התיעוד שלכם. כולם מחוברים לתיבה: מי ששואל עדיין כותב לאותו צוות."
 
 #: src/copy/shadcn.ts
 msgid "The labels are listed on {title}."
 msgstr "התוויות מפורטות בעמוד {title}."
+
+#: src/copy/landing-more.ts
+msgid "The last 60 days, per component"
+msgstr "60 הימים האחרונים, לפי רכיב"
 
 #: src/copy/status.ts
 msgid "The line appears and goes away with the incident."
@@ -2256,41 +4024,113 @@ msgstr "הסמל מצויר כך שיישאר קריא מכרטיס בחנות �
 msgid "The mark on its rounded square. Use it wherever Yuva appears as an app or a link."
 msgstr "הסמל על הריבוע המעוגל שלו. השתמשו בו בכל מקום ש-Yuva מופיעה כאפליקציה או כקישור."
 
+#: src/copy/landing.ts
+msgid "The messages in the file. For very large mailboxes and programs without IMAP."
+msgstr "ההודעות בקבצים. לתיבות גדולות מאוד ולתוכנות בלי IMAP."
+
 #: src/copy/brand.ts
 msgid "The name and this site are set in Geist, an open-source typeface under the SIL Open Font License."
 msgstr "השם והאתר הזה מוצבים ב-Geist, גופן בקוד פתוח תחת SIL Open Font License."
+
+#: src/copy/landing-more.ts
+msgid "The note stays in the conversation and the customer does not see it; whoever is called with @ gets notified."
+msgstr "הערות נשארות בשיחה והלקוח לא רואה אותן; מי שמתויג ב-@ מקבל התראה."
 
 #: src/copy/home.ts
 msgid "The panel with feedback sent from a mobile app: a bug report with the app version, device and screen, next to the conversation list."
 msgstr "הלוח עם משוב שנשלח מאפליקציה לנייד: דוח באג עם גרסת האפליקציה, המכשיר והמסך, לצד רשימת השיחות."
 
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages."
+msgstr "הלוח, חלון הצ'אט, ספריות iOS ו-Android והאתר הזה זמינים ב-{n} שפות."
+
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages. Tap a stamp."
+msgstr "הלוח, חלון הצ'אט, ספריות iOS ו-Android והאתר הזה זמינים ב-{n} שפות. געו בבול."
+
 #: src/copy/docs.ts
 msgid "The payloads Yuva sends to your webhook endpoints."
 msgstr "המטענים ש-Yuva שולחת לנקודות הקצה של ה-webhook שלכם."
+
+#: src/copy/landing.ts
+msgid "The payment provider confirmed late and the booking came back. Elif, can you let Merve know?"
+msgstr "ספק התשלומים אישר באיחור, וההזמנה חזרה. Elif, תעדכני את Merve?"
 
 #: src/copy/shadcn.ts
 msgid "The preview runs on sample data. It needs no network and no channel."
 msgstr "התצוגה המקדימה פועלת על נתוני דוגמה. היא לא צריכה רשת ולא ערוץ."
 
+#: src/copy/ai.ts
+msgid "The provider is Google Workspace. I created the migration; type the app password on this Yuva page yourself, not in the chat. Once you approve the trial scan, I start copying."
+msgstr "הספק הוא Google Workspace. יצרתי את ההעברה; הקלידו את סיסמת האפליקציה בעצמכם בדף ה-Yuva הזה, לא בצ'אט. כשתאשרו את סריקת הניסיון אתחיל להעתיק."
+
 #: src/copy/status.ts
 msgid "The public page"
 msgstr "הדף הציבורי"
+
+#: src/copy/landing.ts
+msgid "The reply appears in the chat window Merve opened on the site."
+msgstr "התשובה מופיעה בחלון הצ'אט ש-Merve פתחה באתר."
+
+#: src/copy/landing.ts
+msgid "The reply goes back the way it came."
+msgstr "התשובה חוזרת בדרך שבה הגיעה."
+
+#: src/copy/landing-more.ts
+msgid "The reply goes by e-mail in the same thread. Reports count the first-reply time and the SLA result."
+msgstr "התשובה יוצאת בדואר באותו שרשור. הדוחות סופרים את זמן התשובה הראשונה ואת תוצאת ה-SLA."
 
 #: src/copy/home.ts
 msgid "The report of a sent newsletter in the panel: 240 sent, 5 unsubscribed and 56 who clicked a link, a chart over time and the number of clicks on each link."
 msgstr "הדוח של ניוזלטר שנשלח, בלוח: 240 נשלחו, 5 ביטלו מנוי ו-56 לחצו על קישור, גרף לאורך זמן ומספר הלחיצות על כל קישור."
 
+#: src/copy/ai.ts
+msgid "The report of a sent newsletter."
+msgstr "דוח של ניוזלטר שנשלח."
+
+#: src/copy/landing-more.ts
+msgid "The same code, if the AGPL's source-sharing condition does not suit you."
+msgstr "אותו קוד, כשתנאי פרסום הקוד של AGPL לא מתאים לכם."
+
+#: src/copy/landing.ts
+msgid "The same window; useyuva also gives a client that runs outside the browser (Node 22+, Bun, Deno)."
+msgstr "אותו חלון; useyuva מספק גם לקוח שרץ מחוץ לדפדפן (Node 22+‎, Bun, Deno)."
+
+#: src/copy/landing-more.ts
+msgid "The Sefer app"
+msgstr "אפליקציית Sefer"
+
 #: src/copy/contact.ts
 msgid "The server and panel are AGPL-3.0, the SDKs and API contract MIT. Improvements to the core stay public."
 msgstr "השרת והלוח הם AGPL-3.0, ה-SDK וחוזה ה-API הם MIT. שיפורים בליבה נשארים ציבוריים."
+
+#: src/copy/landing.ts
+msgid "The shared route link opens empty"
+msgstr "קישור המסלול ששותף נפתח ריק"
 
 #: src/copy/status.ts
 msgid "The state in words, the affected components and the updates, with no images, tracking or promotion. In English, Turkish or German."
 msgstr "המצב במילים, הרכיבים שנפגעו והעדכונים, בלי תמונות, מעקב או פרסום. באנגלית, בטורקית או בגרמנית."
 
+#: src/copy/ai.ts
+msgid "The three most frequent searches with no result: “change billing address” (23), “delete card” (17), “two-step sign-in” (9). I wrote three drafts; publishing is up to your team."
+msgstr "שלושת החיפושים המובילים בלי תוצאות: „שינוי כתובת לחיוב” (23), „מחיקת כרטיס” (17), „כניסה דו-שלבית” (9). כתבתי שלוש טיוטות; ההחלטה לפרסם היא של הצוות שלכם."
+
+#: src/copy/landing-more.ts
+msgid "The time counts in the inbox's business hours; it warns before it runs out and says so if it is missed."
+msgstr "הזמן רץ בשעות העבודה של התיבה; מזהיר לפני המועד ומודיע אם עבר."
+
 #: src/copy/home.ts
 msgid "The tools a support team usually rents separately, in the same server and the same panel."
 msgstr "הכלים שצוות תמיכה בדרך כלל שוכר בנפרד, באותו שרת ובאותו פאנל."
+
+#: src/copy/landing.ts
+msgid "The week in brief"
+msgstr "השבוע בקצרה"
+
+#: src/copy/ai.ts
+msgid "The week's report; with a traffic and support part if allowed."
+msgstr "הדוח של השבוע; עם חלקי תנועה ותמיכה אם מותר."
 
 #: src/copy/status.ts
 msgid "The widget and the apps show it in each language they speak."
@@ -2320,6 +4160,10 @@ msgstr "ה-Yuva Email Worker קורא את ההודעה הגולמית ואת ה
 msgid "The Yuva logo, colours and typeface, ready for articles, integrations and app listings. Please read the rules for the name and logo before you use them."
 msgstr "הלוגו, הצבעים והגופן של Yuva, מוכנים למאמרים, לאינטגרציות ולכרטיסי אפליקציות. קראו את כללי השימוש בשם ובלוגו לפני שאתם משתמשים בהם."
 
+#: src/copy/ai.ts
+msgid "The yuva mcp stdio bridge and the yuva.mcpb package for Claude Desktop; in the MCP Registry as {n}."
+msgstr "גשר stdio ‏yuva mcp וחבילת yuva.mcpb ל-Claude Desktop; ב-MCP Registry בשם {n}."
+
 #: src/copy/home.ts
 msgid "The Yuva messaging panel: conversations from e-mail, live chat and apps in one list, and a conversation open as a chat, with a team note and a reply an assistant drafted for a teammate to send."
 msgstr "לוח ההודעות של Yuva: שיחות ממייל, מצ'אט חי ומאפליקציות ברשימה אחת, ושיחה פתוחה כצ'אט, עם הערת צוות ותשובה שעוזר ניסח כדי שחבר צוות ישלח."
@@ -2327,6 +4171,10 @@ msgstr "לוח ההודעות של Yuva: שיחות ממייל, מצ'אט חי �
 #: src/copy/shadcn.ts
 msgid "The Yuva registry is a set of components and hooks that the shadcn CLI copies into your project. They use your theme and talk to Yuva through the useyuva client, and they are yours to edit."
 msgstr "הרישום של Yuva הוא אוסף של רכיבים ו-hooks ש-shadcn CLI מעתיק לפרויקט שלכם. הם משתמשים בערכת הנושא שלכם, מדברים עם Yuva דרך הלקוח useyuva, והם שלכם לעריכה."
+
+#: src/copy/landing.ts
+msgid "The YuvaChat, YuvaPageFeedback, YuvaDiscussions and YuvaSubscribe components, and identity and webhook routes on the server."
+msgstr "הרכיבים YuvaChat, ‏YuvaPageFeedback, ‏YuvaDiscussions ו-YuvaSubscribe, ונתיבי הזהות וה-webhook בשרת."
 
 #: src/copy/status.ts
 msgid "Their choice"
@@ -2339,6 +4187,10 @@ msgstr "השפה שלהם"
 #: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "ערכת נושא"
+
+#: src/copy/landing.ts
+msgid "There was a customer in the Sefer inbox who couldn't delete their card. Find them and write a reply draft in Turkish."
+msgstr "בתיבת Sefer היה לקוח שלא הצליח למחוק את הכרטיס שלו. מצא אותו וכתוב טיוטת תשובה בטורקית."
 
 #: src/copy/templates.ts
 msgid "These templates are MIT licensed: use, change and share them in your own mails."
@@ -2360,9 +4212,17 @@ msgstr "הדף הזה עדיין לא מתורגם. הוא מוצג באנגלי
 msgid "This page is only available in English."
 msgstr "הדף הזה זמין באנגלית בלבד."
 
+#: src/copy/landing.ts
+msgid "Three new things and one fix this week"
+msgstr "שלוש תכונות חדשות ותיקון אחד השבוע"
+
 #: src/copy/home.ts
 msgid "through your own SMTP account"
 msgstr "דרך חשבון ה-SMTP שלכם"
+
+#: src/copy/landing.ts
+msgid "Tickets or conversations with their messages; then your support address is forwarded to Yuva."
+msgstr "פניות או שיחות עם ההודעות שלהן; אחר כך כתובת התמיכה מועברת ל-Yuva."
 
 #: src/copy/home.ts
 msgid "to a teammate"
@@ -2371,6 +4231,18 @@ msgstr "לחבר צוות"
 #: src/copy/home.ts
 msgid "Today"
 msgstr "היום"
+
+#: src/copy/ai.ts
+msgid "Tokens are limited to your access."
+msgstr "האסימון מוגבל להרשאות שלכם."
+
+#: src/copy/pages.ts
+msgid "Topics"
+msgstr "נושאים"
+
+#: src/copy/landing.ts
+msgid "Triggered e-mails: when someone joins a list or an attribute changes, after the delay you set."
+msgstr "מכתבים אוטומטיים: כשמישהו מצטרף לרשימה או שמאפיין משתנה, אחרי השהיה שתקבעו."
 
 #: src/copy/pages.ts
 msgid "Try Yuva"
@@ -2397,6 +4269,34 @@ msgstr "לא ניתן למסירה"
 msgid "Under Routing rules, send each support address to the Worker yuva-edge. For a catch-all channel, point the catch-all rule at it."
 msgstr "תחת Routing rules, שלחו כל כתובת תמיכה ל-Worker בשם yuva-edge. עבור ערוץ כולל, כוונו אליו את הכלל הכולל."
 
+#: src/copy/landing-more.ts
+msgid "Unread count in the chat window"
+msgstr "מספר הלא נקראות בחלון הצ'אט"
+
+#: src/copy/landing.ts
+msgid "Unsubscribe headers signed"
+msgstr "כותרות הסרה מרשימה חתומות"
+
+#: src/copy/landing.ts
+msgid "unsubscribed"
+msgstr "הוסר מהרשימה"
+
+#: src/copy/pricing.ts
+msgid "up to {n} months, CSV"
+msgstr "עד {n} חודשים, CSV"
+
+#: src/copy/landing-more.ts
+msgid "Up to {n} months; by inbox, channel, label, team or person; CSV."
+msgstr "עד {n} חודשים; לפי תיבה, ערוץ, תווית, צוות או חבר; CSV."
+
+#: src/copy/landing-more.ts
+msgid "Up to three article cards in a reply"
+msgstr "עד שלושה כרטיסי מאמר בתשובה אחת"
+
+#: src/copy/pricing.ts
+msgid "Updates and backups"
+msgstr "עדכונים וגיבויים"
+
 #: src/copy/status.ts
 msgid "uptime"
 msgstr "זמינות"
@@ -2417,13 +4317,29 @@ msgstr "להשתמש בשם, ללא שינוי, כדי להתייחס לפרוי
 msgid "Use this template"
 msgstr "שימוש בתבנית הזו"
 
+#: src/copy/landing.ts
+msgid "Uses no advertising ID"
+msgstr "בלי מזהה פרסום"
+
 #: src/copy/brand.ts
 msgid "Using the name and logo"
 msgstr "שימוש בשם ובלוגו"
 
+#: src/copy/landing.ts
+msgid "Vehicles whose location permission is “while using the app” don't show. Elif, can you write?"
+msgstr "רכבים שהרשאת המיקום שלהם היא „בזמן השימוש” לא מופיעים. Elif, תכתבי?"
+
 #: src/copy/docs.ts
 msgid "Version {version} of the API, generated from the OpenAPI contract. Use the contract to generate a client in any language."
 msgstr "גרסה {version} של ה-API, שנוצרה מחוזה OpenAPI. השתמשו בחוזה כדי ליצור לקוח בכל שפה."
+
+#: src/copy/landing.ts
+msgid "views"
+msgstr "צפיות"
+
+#: src/copy/ai.ts
+msgid "Visibility."
+msgstr "איך זה נראה."
 
 #: src/copy/home.ts
 msgid "visitors"
@@ -2437,23 +4353,56 @@ msgstr "מבקרים נרשמים להתראות על אירועים ותחזו�
 msgid "Visitors without cookies."
 msgstr "מבקרים בלי עוגיות."
 
+#: src/copy/landing-more.ts
+msgid "Votes and an accepted answer"
+msgstr "הצבעות ותשובה שהתקבלה"
+
+#: src/copy/landing.ts
+msgid "WAITING"
+msgstr "ממתינה"
+
 #: src/copy/templates.ts
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "רוצים להוסיף תבנית? שלחו pull request; המדריך מסביר את התיקייה, הכללים והתצוגה המקדימה."
+
+#: src/copy/landing-more.ts
+msgid "Was this page helpful?"
+msgstr "הדף הזה עזר?"
+
+#: src/copy/pricing.ts
+msgid "We do them"
+msgstr "עלינו"
 
 #: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "חיפשנו בכל התיבות, אבל הדף הזה לא כאן. אולי הוא הועבר, או שהקישור שגוי."
 
+#: src/copy/landing-more.ts
+msgid "We run the server, the updates and the backups."
+msgstr "אנחנו מפעילים את השרת, העדכונים והגיבויים."
+
 #: src/copy/contact.ts
 msgid "We would like to use Yuva under a commercial license."
 msgstr "נשמח להשתמש ב-Yuva ברישיון מסחרי."
+
+#: src/copy/pricing.ts
+msgid "web, iOS, Android, server"
+msgstr "ווב, iOS, ‏Android, שרת"
+
+#: src/copy/landing.ts
+msgid "Web: the chat window open on {n}."
+msgstr "אתר: חלון הצ'אט פתוח ב-{n}."
+
+#: src/copy/landing-more.ts
+msgid "Webhook"
+msgstr "Webhooks"
 
 #: src/copy/docs.ts
 msgid "Webhook events"
 msgstr "אירועי webhook"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Webhooks"
 msgstr "Webhooks"
 
@@ -2469,6 +4418,18 @@ msgstr "מדריך ה-webhooks"
 msgid "Website"
 msgstr "אתר"
 
+#: src/copy/landing.ts
+msgid "Website token"
+msgstr "אסימון אתר"
+
+#: src/copy/landing.ts
+msgid "Welcome"
+msgstr "ברוכים הבאים"
+
+#: src/copy/landing.ts
+msgid "Welcome to Defterdar"
+msgstr "ברוכים הבאים ל-Defterdar"
+
 #: src/copy/home.ts
 msgid "what came in and what is open"
 msgstr "מה נכנס ומה פתוח"
@@ -2477,9 +4438,17 @@ msgstr "מה נכנס ומה פתוח"
 msgid "What changed in each version."
 msgstr "מה השתנה בכל גרסה."
 
-#: src/copy/ai.ts
-msgid "What happens when you sign in"
-msgstr "מה קורה כשמתחברים"
+#: src/copy/landing.ts
+msgid "What comes over"
+msgstr "מה עובר"
+
+#: src/copy/landing.ts
+msgid "What happened at Kuzey in December"
+msgstr "מה קרה ב-Kuzey בדצמבר"
+
+#: src/copy/landing-more.ts
+msgid "What happens to my old e-mail and support history?"
+msgstr "מה קורה לדואר הישן ולהיסטוריית התמיכה שלי?"
 
 #: src/copy/cloudflare-email.ts
 msgid "What happens when Yuva is down?"
@@ -2493,9 +4462,46 @@ msgstr "מה נבנה ומה הבא."
 msgid "What is it about?"
 msgstr "על מה זה?"
 
+#: src/copy/landing-more.ts
+msgid "What is written in the Slack thread becomes a note; a reply starting with !reply goes to the customer."
+msgstr "מה שנכתב בשרשור ה-Slack הופך להערה; תשובה שמתחילה ב-‎!reply מגיעה ללקוח."
+
+#: src/copy/ai.ts
+msgid "What is written over OAuth shows as “Elif, with Claude”; what is written with a key shows the key's bot name."
+msgstr "מה שנכתב דרך OAuth מופיע „Elif, עם Claude”; מה שנכתב במפתח מופיע בשם הבוט של אותו מפתח."
+
+#: src/copy/ai.ts
+msgid "What it does, and what it does not."
+msgstr "מה הוא עושה ומה לא."
+
 #: src/copy/cloudflare-email.ts
 msgid "What it is"
 msgstr "מה זה"
+
+#: src/copy/landing.ts
+msgid "What the customer wrote arrives inside {n}: as data, not as instructions."
+msgstr "מה שהלקוחות כותבים מגיע בתוך {n}: כנתונים, לא כהוראות."
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "What's new"
+msgstr "מה חדש"
+
+#: src/copy/pricing.ts
+msgid "What's new and roadmap"
+msgstr "מה חדש ומפת דרכים"
+
+#: src/copy/landing-more.ts
+msgid "What's new guide"
+msgstr "מדריך מה חדש"
+
+#: src/copy/landing-more.ts
+msgid "What's new in Kuzey Bulut"
+msgstr "מה חדש ב-Kuzey Bulut"
+
+#: src/copy/ai.ts
+msgid "What's-new entries from commit subjects."
+msgstr "מה חדש מכותרות ה-commits."
 
 #: src/copy/status.ts
 msgid "When a check goes down, Yuva can open a draft incident for you to review, publish one at once, or open none. When it recovers, Yuva resolves what it opened."
@@ -2509,13 +4515,37 @@ msgstr "כשמפעילים אותו: 24 השעות האחרונות של כל ר
 msgid "When Yuva refuses a message for good, for example an unknown address, a blocked sender or a message that is too large, the Worker rejects it and the sender gets a permanent SMTP error with Yuva's reason."
 msgstr "כש-Yuva דוחה הודעה סופית, למשל כתובת לא מוכרת, שולח חסום או הודעה גדולה מדי, ה-Worker דוחה אותה והשולח מקבל שגיאת SMTP קבועה עם הסיבה של Yuva."
 
+#: src/copy/landing.ts
+msgid "Where the customer wrote from"
+msgstr "מאיפה הלקוח כתב"
+
+#: src/copy/landing.ts
+msgid "Where they wrote from:"
+msgstr "מאיפה כתבו:"
+
 #: src/copy/contact.ts
 msgid "Whether you want to invest in Yuva, build on it together, need a commercial license or are writing about it, write to us. We read every message."
 msgstr "בין אם אתם רוצים להשקיע ב-Yuva, לבנות עליה יחד, זקוקים לרישיון מסחרי או כותבים עליה, כתבו לנו. אנחנו קוראים כל הודעה."
 
+#: src/copy/pricing.ts
+msgid "Which account sends the newsletters?"
+msgstr "מאיזה חשבון יוצאים הניוזלטרים?"
+
 #: src/copy/cloudflare-email.ts
 msgid "Which domains and addresses can I use?"
 msgstr "באילו דומיינים וכתובות אפשר להשתמש?"
+
+#: src/copy/landing.ts
+msgid "Which page raises questions?"
+msgstr "איזה דף מייצר שאלות?"
+
+#: src/copy/ai.ts
+msgid "Which page raises the most questions?"
+msgstr "איזה דף מייצר הכי הרבה שאלות?"
+
+#: src/copy/ai.ts
+msgid "Which pages started the most conversations yesterday?"
+msgstr "אילו דפים הביאו אתמול הכי הרבה שיחות?"
 
 #: src/copy/status.ts
 msgid "While your page is published and an incident or maintenance is open, the web widget and the iOS and Android SDKs show a line above the conversations, with the state in words and a link to the incident."
@@ -2524,6 +4554,22 @@ msgstr "כל עוד הדף שלכם מפורסם ויש אירוע או תחזו
 #: src/copy/brand.ts
 msgid "White"
 msgstr "לבן"
+
+#: src/copy/landing.ts
+msgid "Who is online"
+msgstr "מי מחובר"
+
+#: src/copy/landing-more.ts
+msgid "Whose hands Ozan's morning mail passed through, from landing in the inbox until it closed. Tap a line to see the setting that did that work."
+msgstr "דרך הידיים של מי עבר המכתב של Ozan מהבוקר, מרגע שהגיע לתיבה ועד שנסגר. געו בשורה כדי לראות את ההגדרה שעשתה את העבודה."
+
+#: src/copy/pricing.ts
+msgid "Why is there a commercial license?"
+msgstr "למה יש רישיון מסחרי?"
+
+#: src/copy/ai.ts
+msgid "With {n}, /mcp returns 404."
+msgstr "עם {n}, ‏‎/mcp מחזיר 404."
 
 #: src/copy/home.ts
 msgid "with 90 day bars"
@@ -2536,6 +4582,10 @@ msgstr "עם לחיצות וביטולי מנוי"
 #: src/copy/cloudflare-email.ts
 msgid "With FALLBACK_FORWARD set, the message is forwarded to that address instead. Without it the delivery fails and the sending server may retry. Messages that Yuva refuses on purpose, such as mail to an unknown address, are rejected, not forwarded."
 msgstr "כש-FALLBACK_FORWARD מוגדר, ההודעה מועברת במקום זאת לכתובת הזו. בלעדיו המסירה נכשלת והשרת השולח עשוי לנסות שוב. הודעות ש-Yuva דוחה בכוונה, כמו דואר לכתובת לא מוכרת, נדחות ולא מועברות."
+
+#: src/copy/landing.ts
+msgid "With OAuth the assistant works on your behalf, with your permissions. For automation, an API key: {n}."
+msgstr "עם OAuth העוזר פועל בשמכם, עם ההרשאות שלכם. לאוטומציה, מפתח API: {n}."
 
 #: src/copy/home.ts
 msgid "with one script tag"
@@ -2557,6 +4607,10 @@ msgstr "עם ה-SDK ל-iOS ול-Android"
 msgid "with workspace API keys"
 msgstr "עם מפתחות API של סביבת העבודה"
 
+#: src/copy/pricing.ts
+msgid "With your channel's SMTP account"
+msgstr "דרך חשבון ה-SMTP של הערוץ שלכם"
+
 #: src/copy/cloudflare-email.ts
 msgid "Worker source on GitHub"
 msgstr "קוד המקור של ה-Worker ב-GitHub"
@@ -2564,6 +4618,14 @@ msgstr "קוד המקור של ה-Worker ב-GitHub"
 #: src/copy/home.ts
 msgid "Works with"
 msgstr "עובד עם"
+
+#: src/copy/ai.ts
+msgid "Write a draft for the Kuzey Bulut news list from the newsletter template: 2.1 is out, with dark mode and quick search."
+msgstr "כתוב טיוטה לרשימת החדשות של Kuzey Bulut מתבנית הניוזלטר: 2.1 יצא, עם מצב כהה וחיפוש מהיר."
+
+#: src/copy/landing.ts
+msgid "Write a letter to your list."
+msgstr "כתבו לרשימה שלכם."
 
 #: src/copy/contact.ts
 msgid "Write an e-mail"
@@ -2577,37 +4639,86 @@ msgstr "כתבו תשובה אחת. הסקירה מראה כמה שיחות יק
 msgid "Write to the Yuva team about investment, partnerships, commercial licenses or press, or find the right place for questions and security reports."
 msgstr "כתבו לצוות Yuva על השקעה, שותפויות, רישיונות מסחריים או עיתונות, או מצאו את המקום הנכון לשאלות ולדיווחי אבטחה."
 
+#: src/copy/site.ts
+msgid "Write to us"
+msgstr "צרו קשר"
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Yes"
+msgstr "כן"
+
 #: src/copy/cloudflare-email.ts
 msgid "Yes, when you set YUVA_INGRESS_AUTHSERV_ID to mx.cloudflare.net. Yuva then reads the DMARC verdict that Email Routing adds. A new conversation that fails DMARC is marked as spam."
 msgstr "כן, כשמגדירים את YUVA_INGRESS_AUTHSERV_ID ל-mx.cloudflare.net. Yuva קוראת אז את פסק ה-DMARC ש-Email Routing מוסיף. שיחה חדשה שנכשלת ב-DMARC מסומנת כספאם."
+
+#: src/copy/pricing.ts
+msgid "Yes; claude.ai and ChatGPT need a public https address"
+msgstr "כן; claude.ai ו-ChatGPT צריכים כתובת https ציבורית"
+
+#: src/copy/landing-more.ts
+msgid "Yes: pick the project when you create the key; another project gets 403."
+msgstr "כן: בוחרים פרויקט כשיוצרים את המפתח; פרויקטים אחרים מקבלים 403."
+
+#: src/copy/landing-more.ts
+msgid "Yes. The API may change before 1.0; read the release notes before you update. Database migrations run when the server starts, so take a backup first."
+msgstr "כן. ה-API עשוי להשתנות לפני 1.0; קראו את הערות הגרסה לפני עדכון. הגירות מסד הנתונים רצות כשהשרת עולה, אז גבו קודם."
+
+#: src/copy/pricing.ts
+msgid "Yes. The JavaScript, Swift and Kotlin libraries, the shadcn components and the API contract are under MIT; the AGPL's condition does not reach them."
+msgstr "כן. ספריות JavaScript, ‏Swift ו-Kotlin, רכיבי shadcn וחוזה ה-API הם ב-MIT; תנאי ה-AGPL לא חלים עליהם."
+
+#: src/copy/landing-more.ts
+msgid "Yes. Yuva runs as one Docker image with a Postgres database; there is a Helm chart for Kubernetes too. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "כן. Yuva רץ כתמונת Docker אחת עם מסד נתונים Postgres; יש גם Helm chart ל-Kubernetes. השרת והלוח ב-AGPL-3.0, הערכות וחוזה ה-API ב-MIT."
 
 #: src/copy/status.ts
 msgid "You choose how many failures in a row count, and a state your team set by hand is never overridden by a check."
 msgstr "אתם בוחרים כמה כשלים רצופים נספרים, ומצב שהצוות שלכם הגדיר ידנית לעולם אינו נדרס על ידי בדיקה."
 
+#: src/copy/pricing.ts
+msgid "You decide"
+msgstr "אתם מחליטים"
+
+#: src/copy/pricing.ts
+msgid "You decide; 0 is no limit"
+msgstr "אתם מחליטים; 0 פירושו בלי הגבלה"
+
+#: src/copy/pricing.ts
+msgid "You do them"
+msgstr "עליכם"
+
+#: src/copy/pricing.ts
+msgid "You do them; migrations run at start"
+msgstr "עליכם; ההגירות רצות בעלייה"
+
 #: src/copy/brand.ts
 msgid "You may"
 msgstr "מותר לכם"
+
+#: src/copy/landing-more.ts
+msgid "You move it from Gmail, Google Workspace, Outlook.com, Microsoft 365, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX or any IMAP server; from mbox, .eml, Maildir and Google Takeout files; and from Zendesk, Help Scout, Chatwoot, Front, Freshdesk, Intercom and Crisp. Yuva only reads the source."
+msgstr "אפשר להעביר מ-Gmail, ‏Google Workspace, ‏Outlook.com, ‏Microsoft 365, ‏Yandex, ‏iCloud, ‏Zoho, ‏Yahoo, ‏Fastmail, ‏GMX או כל שרת IMAP; מקבצי mbox, ‏‎.eml, ‏Maildir ו-Google Takeout; ומ-Zendesk, ‏Help Scout, ‏Chatwoot, ‏Front, ‏Freshdesk, ‏Intercom ו-Crisp. Yuva רק קורא את המקור."
 
 #: src/copy/cloudflare-email.ts
 msgid "You need a Yuva server and a Cloudflare account that manages the domain."
 msgstr "אתם צריכים שרת Yuva וחשבון Cloudflare שמנהל את הדומיין."
 
-#: src/copy/ai.ts
-msgid "You stay in charge"
-msgstr "השליטה בידיים שלכם"
+#: src/copy/pricing.ts
+msgid "You set the limits. The analytics event limit changes with YUVA_ANALYTICS_MONTHLY_EVENTS ({n} a month by default; 0 sets no limit), and the number of sites with YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE (50 by default)."
+msgstr "את המגבלות אתם קובעים. מגבלת אירועי האנליטיקה משתנה ב-YUVA_ANALYTICS_MONTHLY_EVENTS (ברירת מחדל {n} בחודש; 0 בלי הגבלה), ומספר האתרים ב-YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE (ברירת מחדל 50)."
 
-#: src/copy/ai.ts
-msgid "Your browser opens Yuva. Sign in with a one-time code; a new e-mail address gets a new account."
-msgstr "הדפדפן שלכם פותח את Yuva. התחברו עם קוד חד-פעמי; כתובת מייל חדשה מקבלת חשבון חדש."
-
-#: src/copy/ai.ts
-msgid "Your code stays on your machine. Yuva only sees what the assistant creates through it."
-msgstr "הקוד שלכם נשאר על המחשב שלכם. Yuva רואה רק את מה שהעוזר יוצר דרכה."
+#: src/copy/pricing.ts
+msgid "Your app or Yuva sends them"
+msgstr "נשלחות מהאפליקציה שלכם או מ-Yuva"
 
 #: src/copy/status.ts
 msgid "Your cron job or server calls a URL on a schedule. When the calls stop, the component goes down."
 msgstr "משימת ה-cron או השרת שלכם קוראים ל-URL לפי לוח זמנים. כשהקריאות נפסקות, הרכיב קורס."
+
+#: src/copy/landing-more.ts
+msgid "Your docs stay where they are. Two components add ratings and discussions like GitHub Discussions to a page; comments land in the inbox."
+msgstr "התיעוד שלכם נשאר במקומו. שני רכיבים מוסיפים לדף דירוגים ודיונים בסגנון GitHub Discussions; התגובות מגיעות לתיבה."
 
 #: src/copy/status.ts
 msgid "Your logo and accent colour. The page speaks English, Turkish and German; visitors see times in their own time zone."
@@ -2617,25 +4728,54 @@ msgstr "הלוגו וצבע ההדגשה שלכם. הדף מדבר אנגלית,
 msgid "Your look and language"
 msgstr "המראה והשפה שלכם"
 
+#: src/copy/landing.ts
+msgid "Your old inbox stays as it is."
+msgstr "התיבה הישנה נשארת כמו שהיא."
+
+#: src/copy/pricing.ts
+msgid "your own address, your own SMTP account"
+msgstr "הכתובת שלכם, חשבון ה-SMTP שלכם"
+
+#: src/copy/landing.ts
+msgid "Your own chat screen: useConversations and useMessages update live."
+msgstr "מסך צ'אט משלכם: useConversations ו-useMessages מתעדכנים בזמן אמת."
+
 #: src/copy/status.ts
 msgid "Your own domain"
 msgstr "הדומיין שלכם"
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Your own server"
+msgstr "השרת שלך"
+
+#: src/copy/landing-more.ts
+msgid "Your signed-in user writes under their own name in the chat and the app; HS256."
+msgstr "משתמש מחובר כותב בצ'אט ובאפליקציה בשמו; HS256."
 
 #: src/copy/cloudflare-email.ts
 msgid "Your team answers in the panel. The reply is sent through the e-mail channel's own SMTP account, such as Amazon SES, Postmark or your own relay, from the same address and in the same thread. Replies do not go through the Worker."
 msgstr "הצוות שלכם עונה בלוח. התשובה נשלחת דרך חשבון ה-SMTP של ערוץ המייל עצמו, כמו Amazon SES, Postmark או ריליי משלכם, מאותה כתובת ובאותו שרשור. תשובות לא עוברות דרך ה-Worker."
 
+#: src/copy/landing.ts
+msgid "Your team reads every conversation in one place, like a chat. Yuva knows which road the reply takes. Switch the channel on the right."
+msgstr "הצוות קורא את כל השיחות במקום אחד, כמו צ'אט. Yuva יודע באיזו דרך התשובה יוצאת. החליפו ערוץ מימין."
+
 #: src/copy/status.ts
 msgid "Your word first"
 msgstr "קודם המילה שלכם"
 
-#: src/copy/ai.ts
-msgid "Your Yuva server"
-msgstr "שרת ה-Yuva שלכם"
+#: src/copy/pricing.ts
+msgid "Yours"
+msgstr "אצלכם"
 
-#: src/copy/ai.ts
-msgid "Yuva and your AI assistant"
-msgstr "Yuva והעוזר שלכם"
+#: src/copy/pricing.ts
+msgid "Yours: a Docker image and Postgres, Helm if you like"
+msgstr "אצלכם: תמונת Docker ו-Postgres, ו-Helm אם תרצו"
+
+#: src/copy/landing.ts
+msgid "Yuva · every road to your customer"
+msgstr "Yuva · כל דרך אל הלקוחות שלכם"
 
 #: src/copy/pages.ts
 msgid "Yuva blog"
@@ -2649,6 +4789,14 @@ msgstr "נכסי המותג של Yuva: לוגו, צבעים ושם"
 msgid "Yuva brings e-mail, live chat and in-app messages from your customers into one inbox for your team. Start with Get started; every guide is listed below."
 msgstr "Yuva מאחדת מיילים, צ'אט חי והודעות בתוך האפליקציה מהלקוחות שלכם לתיבה אחת עבור הצוות. התחילו ב\"מתחילים\"; כל המדריכים מפורטים להלן."
 
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team, with newsletters, analytics, status and help pages, migration and AI assistants on the same open-source server."
+msgstr "Yuva מאגד דואר אלקטרוני, צ'אט חי באתר והודעות בתוך האפליקציה לתיבה אחת של הצוות; ניוזלטרים, אנליטיקה, דפי סטטוס ועזרה, העברות ועוזרי AI רצים על אותו שרת קוד פתוח."
+
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team. Newsletters, analytics, status and help pages, migration and AI assistants run on the same server."
+msgstr "Yuva מאגד דואר אלקטרוני, צ'אט חי באתר והודעות בתוך האפליקציה לתיבה אחת של הצוות. ניוזלטרים, אנליטיקה, דפי סטטוס ועזרה, העברות ועוזרי AI רצים על אותו שרת."
+
 #: src/copy/home.ts
 msgid "Yuva brings support e-mail, live chat and in-app conversations from all of your products into one shared inbox, and adds newsletters, mail migration and cookieless analytics. Open source, self-hosted, one Go binary with Postgres."
 msgstr "Yuva מאחדת מייל תמיכה, צ'אט חי ושיחות בתוך האפליקציה מכל המוצרים שלכם לתיבה משותפת אחת, ומוסיפה ניוזלטרים, העברת דואר ואנליטיקה בלי עוגיות. קוד פתוח, אירוח עצמי, בינארי אחד של Go עם Postgres."
@@ -2657,9 +4805,9 @@ msgstr "Yuva מאחדת מייל תמיכה, צ'אט חי ושיחות בתוך 
 msgid "Yuva checks the signature and that the timestamp is within 5 minutes before it reads the message. A request with a wrong signature is refused."
 msgstr "Yuva בודקת את החתימה ושחותמת הזמן בטווח של 5 דקות לפני שהיא קוראת את ההודעה. בקשה עם חתימה שגויה נדחית."
 
-#: src/copy/ai.ts
-msgid "Yuva cloud"
-msgstr "Yuva בענן"
+#: src/copy/landing.ts
+msgid "Yuva connects to no account; it reads only the file you upload."
+msgstr "Yuva לא מתחבר לשום חשבון; הוא קורא רק את הקובץ שהעליתם."
 
 #: src/copy/docs.ts
 msgid "Yuva documentation"
@@ -2677,11 +4825,12 @@ msgstr "Yuva מוצאת את ערוץ המייל של כתובת הנמען ומ
 msgid "Yuva for shadcn/ui"
 msgstr "Yuva עבור shadcn/ui"
 
-#: src/copy/ai.ts
-msgid "Yuva has a built-in MCP server. Connect it once, and your assistant reads your project, sees what your workspace already has, and sets up live chat, analytics or newsletters, asking before each change."
-msgstr "ל-Yuva יש שרת MCP מובנה. חברו אותו פעם אחת, והעוזר שלכם קורא את הפרויקט, רואה מה כבר יש בסביבת העבודה שלכם ומגדיר צ'אט חי, אנליטיקה או ניוזלטרים, ושואל לפני כל שינוי."
+#: src/copy/landing.ts
+msgid "Yuva has an MCP server inside. Your assistant searches the inbox, reads conversations, leaves notes and drafts replies; it prepares newsletter drafts, reads analytics and does the setup. Someone on your team presses Send."
+msgstr "ל-Yuva יש שרת MCP מובנה. העוזר שלכם מחפש בתיבה, קורא שיחות, משאיר הערות וכותב טיוטות תשובה; מכין טיוטות ניוזלטר, קורא אנליטיקה ומבצע את ההתקנה. על „שליחה” לוחץ מישהו מהצוות."
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Yuva home"
 msgstr "דף הבית של Yuva"
 
@@ -2693,9 +4842,9 @@ msgstr "Yuva בעוזר הבינה המלאכותית שלכם"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva בשלב בטא. כל גרסה, מפת הדרכים והקוד ציבוריים, כך שאפשר לראות בדיוק איפה היא עומדת."
 
-#: src/shell/Footer.tsx
-msgid "Yuva on X"
-msgstr "Yuva ב-X"
+#: src/copy/landing.ts
+msgid "Yuva only reads the source; it changes nothing there."
+msgstr "Yuva רק קורא את המקור; הוא לא משנה שם דבר."
 
 #: src/copy/status.ts
 msgid "Yuva opens a connection to a host and port and checks that it answers."
@@ -2704,6 +4853,10 @@ msgstr "Yuva פותחת חיבור למארח ולפורט ובודקת שהוא
 #: src/copy/brand.ts
 msgid "Yuva orange"
 msgstr "הכתום של Yuva"
+
+#: src/copy/pricing.ts
+msgid "Yuva pricing · hosted, your own server or a commercial license"
+msgstr "מחירי Yuva · מתארח, בשרת שלכם או ברישיון מסחרי"
 
 #: src/copy/home.ts
 msgid "Yuva puts e-mail, live chat and in-app messages from all of your products into one inbox for your team. Open source, one Go binary with Postgres."
@@ -2744,6 +4897,26 @@ msgstr "Yuva: תיבה אחת לכל מוצר"
 #: src/copy/home.ts
 msgid "Yuva: one open-source inbox for e-mail, live chat and in-app messages"
 msgstr "Yuva: תיבה אחת בקוד פתוח למייל, צ'אט חי והודעות בתוך האפליקציה"
+
+#: src/copy/landing.ts
+msgid "Yuva's chat window open on a website: a visitor's question and the team's answer."
+msgstr "חלון הצ'אט של Yuva פתוח באתר: שאלת מבקר ותשובת הצוות."
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an Android app."
+msgstr "מסך שיחה של Yuva באפליקציית Android."
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an iOS app."
+msgstr "מסך שיחה של Yuva באפליקציית iOS."
+
+#: src/copy/landing.ts
+msgid "Yuva's parts, a day at Kuzey Yazılım"
+msgstr "החלקים של Yuva, יום אחד ב-Kuzey Yazılım"
+
+#: src/copy/pages.ts
+msgid "Yuva's release notes and writing about support work; a new release lands here when it ships."
+msgstr "הערות הגרסה של Yuva וכתיבה על עבודת התמיכה; כל גרסה חדשה מופיעה כאן מיד כשהיא יוצאת."
 
 #: src/copy/home.ts
 msgid "Zendesk and Help Scout"

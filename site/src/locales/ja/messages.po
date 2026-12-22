@@ -7,9 +7,21 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ja\n"
 
-#: src/shell/Footer.tsx
-msgid "“Yuva” is Turkish for nest, or home."
-msgstr "「Yuva」はトルコ語で、巣、あるいは家を意味します。"
+#: src/copy/landing.ts
+msgid "--header for an API key."
+msgstr "API キーには --header。"
+
+#: src/copy/landing-more.ts
+msgid "“change billing address”, 23 times in the last 30 days. That is the next article."
+msgstr "「請求先住所の変更」が過去 30 日で 23 回。これが次の記事です。"
+
+#: src/copy/ai.ts
+msgid "“List my inboxes in Yuva and draft a reply in Turkish to the open conversation in the Turkish inbox.” In your project's folder the {n} prompt plans how to add Yuva to the project; your code does not go to Yuva."
+msgstr "「Yuva の受信箱を一覧にして、トルコ語の受信箱で未対応の会話にトルコ語で返信の下書きを書いて」。プロジェクトのフォルダーでは、{n} プロンプトが Yuva をプロジェクトに追加する方法を計画します。コードが Yuva に送られることはありません。"
+
+#: src/copy/landing-more.ts
+msgid "“Was this helpful?” beside the articles"
+msgstr "記事の横に「役に立ちましたか？」"
 
 #: src/copy/pages.ts
 msgid "{count} changes"
@@ -28,6 +40,50 @@ msgstr "{count} 件のリリース、最新は {version}"
 msgid "{count} sections"
 msgstr "{count} 個のセクション"
 
+#: src/copy/pricing.ts
+msgid "{n} a month"
+msgstr "月 {n}"
+
+#: src/copy/landing-more.ts
+msgid "{n} articles"
+msgstr "{n} 件の記事"
+
+#: src/copy/landing.ts
+msgid "{n} conversations from Zendesk"
+msgstr "Zendesk から {n} 件の会話"
+
+#: src/copy/landing-more.ts
+msgid "{n} feedback linked"
+msgstr "{n} 件のフィードバックを紐付け"
+
+#: src/copy/landing.ts
+msgid "{n} mails a second"
+msgstr "毎秒 {n} 通"
+
+#: src/copy/ai.ts
+msgid "{n} requests a minute"
+msgstr "毎分 {n} リクエスト"
+
+#: src/copy/landing.ts
+msgid "{n} subscribers"
+msgstr "購読者 {n} 人"
+
+#: src/copy/pricing.ts
+msgid "{n} templates; English, Turkish, German"
+msgstr "{n} 種のテンプレート。英語、トルコ語、ドイツ語"
+
+#: src/copy/landing.ts
+msgid "{n} visitors"
+msgstr "訪問者 {n} 人"
+
+#: src/copy/landing.ts
+msgid "{n} visitors yesterday"
+msgstr "昨日の訪問者 {n} 人"
+
+#: src/copy/landing.ts
+msgid "{n} waiting"
+msgstr "{n} 件待ち"
+
 #: src/copy/templates.ts
 msgid "{name} e-mail preview"
 msgstr "メール「{name}」のプレビュー"
@@ -36,13 +92,61 @@ msgstr "メール「{name}」のプレビュー"
 msgid "{name} endpoints of the Yuva API."
 msgstr "Yuva API の {name} エンドポイント。"
 
+#: src/copy/landing.ts
+msgid "{name} guide"
+msgstr "{name} ガイド"
+
+#: src/copy/landing.ts
+msgid "{name}, answered"
+msgstr "{name}、返信済み"
+
+#: src/copy/landing.ts
+msgid "{name}, waiting {n}"
+msgstr "{name}、{n} 待ち"
+
 #: src/copy/templates.ts
 msgid "{name}: {description} A free Yuva e-mail template."
 msgstr "{name}: {description} Yuva の無料メールテンプレートです。"
 
+#: src/copy/landing.ts
+msgid "{range} · daily visitors"
+msgstr "{range} · 1 日あたりの訪問者"
+
+#: src/copy/landing.ts
+msgid "/checkout"
+msgstr "/checkout"
+
+#: src/copy/landing.ts
+msgid "/docs/api"
+msgstr "/docs/api"
+
+#: src/copy/landing.ts
+msgid "/pricing"
+msgstr "/pricing"
+
+#: src/copy/landing-more.ts
+msgid "$0"
+msgstr "$0"
+
+#: src/copy/pricing.ts
+msgid "11 mailboxes, 7 help desks, 4 file types"
+msgstr "メールボックス 11、ヘルプデスク 7、ファイル形式 4"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map"
+msgstr "12 台中 3 台が地図に表示されない"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map. Screenshot attached. Version 4.2, iPhone 15."
+msgstr "12 台中 3 台が地図に表示されません。スクリーンショットを添付します。バージョン 4.2、iPhone 15。"
+
 #: src/copy/status.ts
 msgid "90 days"
 msgstr "90日間"
+
+#: src/copy/landing.ts
+msgid "A bundler. Give the <yuva-chat> element the server attribute."
+msgstr "バンドラー。<yuva-chat> 要素に server 属性を指定します。"
 
 #: src/copy/status.ts
 msgid "A check sets a component's state without anyone's hand, and Yuva tells your team when it goes down or up."
@@ -52,33 +156,85 @@ msgstr "チェックが誰の手も借りずにコンポーネントの状態を
 msgid "a contact and their data"
 msgstr "連絡先とそのデータ"
 
+#: src/copy/landing-more.ts
+msgid "A conversation does not close while a required field is empty."
+msgstr "必須項目が空のあいだは会話を閉じられません。"
+
+#: src/copy/landing-more.ts
+msgid "A conversation opened; the customer installed nothing and wrote as usual."
+msgstr "会話が始まりました。お客様は何もインストールせず、いつもどおり書きました。"
+
 #: src/copy/status.ts
 msgid "A customer can dismiss it. It returns when the incident gets a new update."
 msgstr "お客様は閉じることができます。インシデントに新しい更新があると再び表示されます。"
+
+#: src/copy/ai.ts
+msgid "A customer in the Sefer inbox could not delete their card. Find them and draft a reply in Turkish."
+msgstr "Sefer の受信箱で、カードを削除できないお客様がいました。見つけて、トルコ語で返信の下書きを書いて。"
 
 #: src/copy/cloudflare-email.ts
 msgid "A customer writes to one of your support addresses, for example support@example.com."
 msgstr "お客様がサポート用アドレスのいずれか(例: support@example.com)にメールを送ります。"
 
+#: src/copy/landing-more.ts
+msgid "A day in a conversation's life."
+msgstr "ある会話の 1 日。"
+
 #: src/copy/home.ts
 msgid "A finished import in the panel: 6 conversations and 12 messages copied from an mbox file, with a note that Yuva has no access to your mailbox."
 msgstr "パネルで完了したインポート: mbox ファイルから 6 件の会話と 12 件のメッセージをコピーしました。Yuva があなたのメールボックスにアクセスできないことも表示されます。"
+
+#: src/copy/landing.ts
+msgid "A floating button and the chat window: files, pasted images, a screenshot of the page, typing indicator, “Seen”."
+msgstr "フローティングボタンとチャットウィンドウ：ファイル、貼り付けた画像、ページのスクリーンショット、入力中表示、「既読」。"
 
 #: src/copy/status.ts
 msgid "A footer band: a coloured square and the state in words, a strip of 90 days with the uptime, and Status by Yuva."
 msgstr "フッターバンド：色付きの四角と言葉による状態、稼働率つきの90日間のストリップ、そして Status by Yuva。"
 
+#: src/copy/landing-more.ts
+msgid "A GitHub or Linear issue"
+msgstr "GitHub または Linear の issue"
+
+#: src/copy/ai.ts
+msgid "A help article draft from a conversation or a topic."
+msgstr "会話やトピックからヘルプ記事の下書き。"
+
 #: src/copy/contact.ts
 msgid "A hosted service and commercial licenses"
 msgstr "ホスティングサービスと商用ライセンス"
+
+#: src/copy/landing.ts
+msgid "A live chat channel and your allowed addresses. The key (yuva_pk_…) is not a secret."
+msgstr "ライブチャットのチャネル 1 つと許可するアドレス。キー（yuva_pk_…）は秘密ではありません。"
 
 #: src/copy/cloudflare-email.ts
 msgid "A message can be up to 25 MiB including attachments, which is the Cloudflare Email Routing limit. Yuva keeps up to 50 attachments per message, each within the server's attachment size limit (25 MiB by default) and allowed types; it leaves out the rest."
 msgstr "メッセージは添付ファイルを含めて最大 25 MiB まで(Cloudflare Email Routing の上限)です。Yuva は 1 通につき最大 50 件の添付ファイルを保持します。それぞれサーバーの添付ファイルサイズ上限(既定は 25 MiB)と許可された種類の範囲内に限られ、それ以外は除外されます。"
 
+#: src/copy/landing-more.ts
+msgid "a message starting with !reply → reply to the customer"
+msgstr "!reply で始まるメッセージ → お客様への返信"
+
+#: src/copy/ai.ts
+msgid "A newsletter draft from a summary; it never schedules."
+msgstr "要約からニュースレターの下書き。予約はしません。"
+
+#: src/copy/landing-more.ts
+msgid "A newsletter draft to subscribers, if you like"
+msgstr "必要なら購読者へのニュースレター下書き"
+
+#: src/copy/landing.ts
+msgid "A newsletter, product news or an announcement to subscribers who opted in. Start from a ready template; the designer turns it into HTML that works in mail programs, plain text and dark mode."
+msgstr "同意した購読者へのニュースレター、製品ニュース、お知らせ。用意されたテンプレートから始めると、エディターがメールソフトでもプレーンテキストでもダークモードでも崩れない HTML にします。"
+
 #: src/copy/status.ts
 msgid "A notice waits 60 seconds so you can undo it, and notices about one incident keep their distance, so a long outage does not flood inboxes."
 msgstr "通知は取り消せるよう60秒待機し、同じインシデントの通知は間隔をあけて送られるので、長い障害でも受信トレイがあふれません。"
+
+#: src/copy/landing.ts
+msgid "A notification goes to his phone; tapping it opens this conversation."
+msgstr "彼の電話に通知が届き、タップするとこの会話が開きます。"
 
 #: src/copy/status.ts
 msgid "A page stays private until you publish it, and your team previews it in the panel before that."
@@ -100,13 +256,45 @@ msgstr "製品の状態を伝える公開ページ。サポートと同じ受信
 msgid "A public status page with components, incidents, maintenance and history, kept current by checks and by your team. E-mail subscribers, a line in the chat widget and the apps, and one reply to everyone who wrote."
 msgstr "コンポーネント、インシデント、メンテナンス、履歴を備えた公開ステータスページ。チェックとチームが最新に保ちます。メール購読者、チャットウィジェットとアプリの1行、そして書いてきた全員への1通の返信。"
 
+#: src/copy/landing.ts
+msgid "A React project with shadcn/ui."
+msgstr "shadcn/ui を使った React プロジェクト。"
+
+#: src/copy/ai.ts
+msgid "A reply draft for a conversation."
+msgstr "会話への返信の下書き。"
+
+#: src/copy/landing.ts
+msgid "A reply to a newsletter becomes a conversation in the inbox."
+msgstr "ニュースレターへの返信は受信箱の会話になります。"
+
+#: src/copy/landing-more.ts
+msgid "A rule runs by itself when something happens: it checks conditions, labels, assigns, replies or calls a webhook."
+msgstr "何かが起きるとルールが自動で動きます。条件を確認し、ラベルを付け、割り当て、返信し、Webhook を呼び出します。"
+
 #: src/copy/status.ts
 msgid "A sample status page: the overall state, an open incident and four components with their last 90 days as coloured bars."
 msgstr "サンプルのステータスページ：全体の状態、進行中のインシデント、直近90日間を色付きのバーで示す4つのコンポーネント。"
 
+#: src/copy/landing-more.ts
+msgid "A separate API key per project"
+msgstr "プロジェクトごとに別の API キー"
+
+#: src/copy/landing-more.ts
+msgid "A signed request goes to your backend: send a push, match contacts."
+msgstr "署名付きリクエストがバックエンドに届きます。プッシュを送り、連絡先を照合します。"
+
 #: src/copy/cloudflare-email.ts
 msgid "A small open-source Worker"
 msgstr "オープンソースの小さな Worker"
+
+#: src/copy/landing-more.ts
+msgid "A subscription's payment method"
+msgstr "サブスクリプションの支払い方法"
+
+#: src/copy/ai.ts
+msgid "A summary of a long conversation."
+msgstr "長い会話の要約。"
 
 #: src/copy/shadcn.ts
 msgid "A Yuva chat channel and its public key (yuva_pk_…)."
@@ -120,9 +308,21 @@ msgstr "Yuva のステータスページは、製品が動いているかどう�
 msgid "Accepted answer"
 msgstr "承認された回答"
 
+#: src/copy/landing.ts
+msgid "Access token"
+msgstr "アクセストークン"
+
+#: src/copy/landing-more.ts
+msgid "Account and sign-in"
+msgstr "アカウントとログイン"
+
 #: src/copy/shadcn.ts
 msgid "Add every origin that will show the components as an allowed origin: your site and your development server."
 msgstr "コンポーネントを表示するすべてのオリジン（サイトと開発サーバー）を許可オリジンとして追加します。"
+
+#: src/copy/landing.ts
+msgid "Add headers for an API key."
+msgstr "API キーには headers を追加。"
 
 #: src/copy/status.ts
 msgid "Add it for a second row with each component's state."
@@ -137,37 +337,44 @@ msgid "Add shadows or outlines"
 msgstr "影や輪郭線を付けない"
 
 #: src/copy/ai.ts
-msgid "Add this to .cursor/mcp.json in your project:"
-msgstr "プロジェクトの .cursor/mcp.json に次を追加します。"
-
-#: src/copy/ai.ts
-msgid "Add this to .vscode/mcp.json in your project:"
-msgstr "プロジェクトの .vscode/mcp.json に次を追加します。"
+msgid "Add the server to your assistant"
+msgstr "アシスタントにサーバーを追加"
 
 #: src/copy/shadcn.ts
 msgid "Add your first item"
 msgstr "最初の項目を追加する"
 
-#: src/copy/ai.ts
-msgid "Add Yuva in your terminal:"
-msgstr "ターミナルで Yuva を追加します。"
-
-#: src/copy/ai.ts
-msgid "Add Yuva live chat to this site."
-msgstr "このサイトに Yuva のライブチャットを追加してください。"
-
 #: src/copy/pages.ts
 msgid "Added"
 msgstr "追加"
 
-#: src/shell/Footer.tsx
+#: src/copy/ai.ts
+msgid "Adds the site or app and puts the code in the project."
+msgstr "サイトやアプリを追加し、コードをプロジェクトに入れます。"
+
+#: src/copy/landing.ts
+msgid "After sending · newsletter of {n}"
+msgstr "送信後 · {n} 人へのニュースレター"
+
+#: src/copy/site.ts
 msgid "AI assistants"
 msgstr "AI アシスタント"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "AI assistants · MCP"
+msgstr "AI アシスタント · MCP"
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "AI assistants and MCP"
 msgstr "AI アシスタントと MCP"
+
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/pricing.ts
+msgid "All"
+msgstr "すべて"
 
 #: src/copy/pages.ts
 msgid "All posts"
@@ -177,6 +384,10 @@ msgstr "すべての記事"
 msgid "All releases on GitHub"
 msgstr "GitHub のすべてのリリース"
 
+#: src/copy/landing-more.ts
+msgid "All systems operational"
+msgstr "すべてのシステムが稼働中"
+
 #: src/copy/templates.ts
 msgid "All templates"
 msgstr "すべてのテンプレート"
@@ -185,9 +396,25 @@ msgstr "すべてのテンプレート"
 msgid "Already have an account?"
 msgstr "アカウントをお持ちですか？"
 
+#: src/copy/pricing.ts
+msgid "Always the SMTP account of your e-mail channel, or a separate account for newsletters if you like. On a server someone else runs, a new workspace may need approval before it sends newsletters."
+msgstr "常にメールチャネルの SMTP アカウント、または必要ならニュースレター専用のアカウント。他人が運用するサーバーでは、新しいワークスペースがニュースレターを送る前に承認が必要な場合があります。"
+
+#: src/copy/ai.ts
+msgid "An access token lives one hour and renews for up to {n} days. Revoke it in Settings → Connected apps."
+msgstr "アクセストークンの有効期間は 1 時間で、最大 {n} 日まで更新されます。設定 → 接続済みアプリから取り消せます。"
+
+#: src/copy/landing.ts
+msgid "An admin's access token and the account number"
+msgstr "管理者のアクセストークンとアカウント番号"
+
 #: src/copy/status.ts
 msgid "An Atom feed that needs no subscription, a badge for your README, and the same page as JSON for your own site or app."
 msgstr "購読が不要な Atom フィード、README 用のバッジ、そして自分のサイトやアプリ向けに同じページを JSON で。"
+
+#: src/copy/pricing.ts
+msgid "an issue from feedback"
+msgstr "フィードバックからの issue"
 
 #: src/copy/status.ts
 msgid "An outage brings the same question by e-mail, chat and in the apps. Link those conversations to the incident, write one answer, and send it to all of them."
@@ -196,8 +423,23 @@ msgstr "障害が起きると、同じ質問がメール、チャット、アプ
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Analytics"
 msgstr "アナリティクス"
+
+#: src/copy/pricing.ts
+msgid "Analytics events"
+msgstr "アナリティクスのイベント"
+
+#: src/copy/landing.ts
+msgid "Analytics guide"
+msgstr "アナリティクスガイド"
+
+#: src/copy/pricing.ts
+msgid "Analytics sites"
+msgstr "アナリティクスのサイト"
 
 #: src/copy/home.ts
 msgid "and funnels"
@@ -211,17 +453,30 @@ msgstr "と予定メンテナンス"
 msgid "and Postgres"
 msgstr "と Postgres"
 
+#: src/copy/landing.ts
+msgid "and the {init} prompt"
+msgstr "と {init} プロンプト"
+
 #: src/copy/home.ts
 msgid "and the inboxes they can see"
 msgstr "と、閲覧できる受信トレイ"
+
+#: src/copy/landing.ts
+msgid "Android: the Jetpack Compose screens."
+msgstr "Android：Jetpack Compose の画面。"
 
 #: src/copy/status.ts
 msgid "Announce planned work with a window. Yuva starts and completes it on time."
 msgstr "予定された作業を時間枠つきで告知します。Yuva が時間どおりに開始し、完了します。"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Announcement"
 msgstr "お知らせ"
+
+#: src/copy/site.ts
+msgid "ANSWERED"
+msgstr "返信済み"
 
 #: src/copy/cloudflare-email.ts
 msgid "Any domain you manage in Cloudflare and whose mail no other server handles, because Email Routing becomes its MX. Each e-mail channel has an address, or the catch-all *@example.com for every address of the domain that no channel has exactly. A subaddress such as support+billing@example.com reaches the channel of support@example.com."
@@ -231,12 +486,32 @@ msgstr "Cloudflare で管理していて、ほかのサーバーがメールを�
 msgid "API"
 msgstr "API"
 
-#: src/shell/Footer.tsx
-msgid "API contract"
-msgstr "API 契約"
+#: src/copy/site.ts
+msgid "API and OpenAPI"
+msgstr "API と OpenAPI"
+
+#: src/copy/landing-more.ts
+msgid "API and OpenAPI 3.1"
+msgstr "API と OpenAPI 3.1"
+
+#: src/copy/landing.ts
+msgid "API incident resolved"
+msgstr "API 障害は解決済み"
 
 #: src/copy/docs.ts
 msgid "API key"
+msgstr "API キー"
+
+#: src/copy/landing.ts
+msgid "API key and your subdomain"
+msgstr "API キーとサブドメイン"
+
+#: src/copy/ai.ts
+msgid "API key:"
+msgstr "API キー："
+
+#: src/copy/landing-more.ts
+msgid "API keys"
 msgstr "API キー"
 
 #: src/copy/docs.ts
@@ -244,17 +519,87 @@ msgstr "API キー"
 msgid "API reference"
 msgstr "API リファレンス"
 
+#: src/copy/landing.ts
+msgid "API token"
+msgstr "API トークン"
+
+#: src/copy/landing.ts
+msgid "api-2 ran out of memory. I moved it to 8 GB, no errors since 13:30. @Elif can you write to him?"
+msgstr "api-2 がメモリ不足になりました。8 GB にしたところ、13:30 以降エラーなし。@Elif、返信お願いできる？"
+
+#: src/copy/pricing.ts
+msgid "API, webhooks, identity token"
+msgstr "API、Webhook、ID トークン"
+
+#: src/copy/pricing.ts
+msgid "APNs and FCM"
+msgstr "APNs と FCM"
+
 #: src/copy/brand.ts
 msgid "App icon"
 msgstr "アプリアイコン"
+
+#: src/copy/landing.ts
+msgid "App password, over IMAP"
+msgstr "アプリパスワード、IMAP 経由"
+
+#: src/copy/landing.ts
+msgid "App-specific password, over IMAP"
+msgstr "アプリ用パスワード、IMAP 経由"
+
+#: src/copy/landing.ts
+msgid "Approve the trial scan"
+msgstr "試験スキャンを承認"
 
 #: src/copy/contact.ts
 msgid "Apps"
 msgstr "アプリ"
 
+#: src/copy/ai.ts
+msgid "Ask"
+msgstr "質問する"
+
+#: src/copy/ai.ts
+msgid "Ask your assistant."
+msgstr "アシスタントに聞いてみましょう。"
+
+#: src/copy/landing-more.ts
+msgid "Asked before installing."
+msgstr "インストール前の質問。"
+
+#: src/copy/pricing.ts
+msgid "Asked before paying."
+msgstr "お支払い前の質問。"
+
 #: src/copy/home.ts
 msgid "Assign"
 msgstr "割り当て"
+
+#: src/copy/pricing.ts
+msgid "Assignment, automation, SLA"
+msgstr "割り当て、自動化、SLA"
+
+#: src/copy/landing.ts
+msgid "Assignment, SLA, Slack"
+msgstr "割り当て、SLA、Slack"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Assistant"
+msgstr "アシスタント"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Assistants"
+msgstr "アシスタント"
+
+#: src/copy/landing.ts
+msgid "Assistants · MCP"
+msgstr "アシスタント · MCP"
+
+#: src/copy/landing.ts
+msgid "Assistants page"
+msgstr "アシスタントのページ"
 
 #: src/copy/home.ts
 msgid "at a glance"
@@ -264,6 +609,18 @@ msgstr "ひと目でわかる"
 msgid "At a glance"
 msgstr "ひと目でわかる"
 
+#: src/copy/landing.ts
+msgid "AT THE SOURCE"
+msgstr "移行元で"
+
+#: src/copy/landing-more.ts
+msgid "Atom feed"
+msgstr "Atom フィード"
+
+#: src/copy/pricing.ts
+msgid "Atom feed, votes"
+msgstr "Atom フィード、投票"
+
 #: src/copy/home.ts
 msgid "Attributes"
 msgstr "属性"
@@ -272,9 +629,13 @@ msgstr "属性"
 msgid "Authentication"
 msgstr "認証"
 
-#: src/copy/ai.ts
-msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
-msgstr "アシスタントに戻ると、Yuva が接続されています。設定 → 接続済みアプリで確認でき、接続を取り消すこともできます。"
+#: src/copy/landing-more.ts
+msgid "Automatic assignment"
+msgstr "自動割り当て"
+
+#: src/copy/landing-more.ts
+msgid "Automation rule"
+msgstr "自動化ルール"
 
 #: src/pages/_not-found.tsx
 msgid "Back to the home page"
@@ -293,24 +654,28 @@ msgstr "送信される前に"
 msgid "Beta"
 msgstr "ベータ"
 
+#: src/copy/landing-more.ts
+msgid "Beta: the API may change before 1.0. Read the release notes and take a backup before you update."
+msgstr "ベータ：1.0 までに API が変わることがあります。更新前にリリースノートを読み、バックアップを取ってください。"
+
 #: src/copy/shadcn.ts
 msgid "Blocks"
 msgstr "ブロック"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Blog"
 msgstr "ブログ"
 
 #: src/copy/brand.ts
+#: src/copy/site.ts
 msgid "Brand"
 msgstr "ブランド"
 
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "ブランド素材"
 
@@ -349,13 +714,49 @@ msgstr "ビジネス"
 msgid "By"
 msgstr "投稿者"
 
+#: src/copy/landing-more.ts
+msgid "By default a reader's first post goes live once approved"
+msgstr "既定では、読者の最初の投稿は承認後に表示されます"
+
+#: src/copy/landing.ts
+msgid "BY E-MAIL"
+msgstr "メールで"
+
 #: src/copy/home.ts
 msgid "by e-mail, with double opt-in"
 msgstr "メールで、ダブルオプトインで"
 
+#: src/copy/landing-more.ts
+msgid "By inbox or team; round robin or to whoever has the fewest open conversations, with a cap per person."
+msgstr "受信箱またはチームごと。順番に、または未対応の会話が最も少ない人へ。1 人あたりの上限付き。"
+
+#: src/copy/landing.ts
+msgid "BY PUSH"
+msgstr "プッシュで"
+
+#: src/copy/ai.ts
+msgid "Called by name in your assistant; each works only with the scopes you allow."
+msgstr "アシスタントの中で名前で呼び出します。どれも、与えた権限の範囲でだけ動きます。"
+
+#: src/copy/ai.ts
+msgid "Can be turned off."
+msgstr "オフにできます。"
+
+#: src/copy/landing-more.ts
+msgid "Can I tie a key to a single project?"
+msgstr "キーを 1 つのプロジェクトに限定できますか？"
+
+#: src/copy/pricing.ts
+msgid "Can I use the SDKs in my closed-source app?"
+msgstr "クローズドソースのアプリで SDK を使えますか？"
+
 #: src/copy/cloudflare-email.ts
 msgid "Can someone forge mail to my Yuva server?"
 msgstr "Yuva サーバー宛てのメールを偽装される心配はありませんか?"
+
+#: src/copy/landing-more.ts
+msgid "Can the assistant write to my customer on its own?"
+msgstr "アシスタントが自分からお客様に書くことはありますか？"
 
 #: src/copy/status.ts
 msgid "Certificates"
@@ -364,6 +765,10 @@ msgstr "証明書"
 #: src/copy/brand.ts
 msgid "Change its colours"
 msgstr "色を変えない"
+
+#: src/copy/landing-more.ts
+msgid "Change or delete a saved card"
+msgstr "保存したカードの変更・削除"
 
 #: src/copy/pages.ts
 msgid "Changed"
@@ -377,10 +782,19 @@ msgstr "変更履歴"
 msgid "CHANGELOG.md"
 msgstr "CHANGELOG.md"
 
+#: src/copy/landing.ts
+msgid "CHANGES"
+msgstr "変更点"
+
+#: src/copy/landing-more.ts
+msgid "channel: e-mail · destek@kuzeyyazilim.com"
+msgstr "チャネル：メール · destek@kuzeyyazilim.com"
+
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Channels"
 msgstr "チャネル"
 
@@ -392,6 +806,10 @@ msgstr "チャットとメールは通常どおり動作しています。"
 msgid "Chat messages arrive late"
 msgstr "チャットメッセージの到着が遅れています"
 
+#: src/copy/landing.ts
+msgid "Chat window guide"
+msgstr "チャットウィンドウのガイド"
+
 #: src/copy/home.ts
 msgid "checks before you send"
 msgstr "送信前のチェック"
@@ -401,19 +819,38 @@ msgid "Checks keep it current"
 msgstr "チェックが最新に保つ"
 
 #: src/copy/ai.ts
-msgid "Choose the workspace and what the assistant may do, then approve."
-msgstr "ワークスペースとアシスタントに許可する操作を選んで、承認します。"
+msgid "Choose how it signs in"
+msgstr "ログイン方法を選ぶ"
+
+#: src/copy/ai.ts
+msgid "Claude · connected to Yuva"
+msgstr "Claude · Yuva に接続済み"
 
 #: src/copy/header.ts
 msgid "Claude drafts, you send."
 msgstr "Claude が下書きを作成し、あなたが送信します。"
 
+#: src/copy/landing.ts
+msgid "Claude writes drafts"
+msgstr "Claude が下書き"
+
+#: src/copy/ai.ts
+msgid "Claude, ChatGPT, Cursor, VS Code or Gemini CLI connect to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "Claude、ChatGPT、Cursor、VS Code、Gemini CLI が Yuva の MCP サーバーに接続します。アシスタントは与えられた権限で読み、下書きを書きます。送るのはあくまでチームです。"
+
 #: src/copy/brand.ts
 msgid "Click a colour to copy its hex code."
 msgstr "色をクリックすると、その HEX コードをコピーします。"
 
+#: src/copy/landing.ts
+msgid "clicked"
+msgstr "クリック"
+
+#: src/copy/landing-more.ts
+msgid "Closed"
+msgstr "クローズ"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "Cloudflare メール"
 
@@ -437,17 +874,46 @@ msgstr "Cloudflare® Email Routing がサポート用アドレス宛てのメー
 msgid "Code"
 msgstr "コード"
 
+#: src/copy/landing-more.ts
+msgid "Collections and articles in several languages. Searched from the page, from the chat window's home screen and from the team's reply box."
+msgstr "複数言語のコレクションと記事。ページ、チャットウィンドウのホーム画面、チームの返信欄から検索できます。"
+
+#: src/copy/pricing.ts
+msgid "collections, several languages"
+msgstr "コレクション、多言語"
+
 #: src/copy/brand.ts
 msgid "Colours"
 msgstr "カラー"
 
 #: src/copy/contact.ts
+#: src/copy/landing-more.ts
 msgid "Commercial license"
 msgstr "商用ライセンス"
+
+#: src/copy/pricing.ts
+msgid "Commercial license; SDKs MIT"
+msgstr "商用ライセンス。SDK は MIT"
+
+#: src/copy/landing-more.ts
+msgid "Company name on invoices"
+msgstr "請求書の会社名"
 
 #: src/copy/pages.ts
 msgid "Compare changes"
 msgstr "変更点を比較"
+
+#: src/copy/landing-more.ts
+msgid "Compare every part by plan"
+msgstr "各部分をプランごとに比較"
+
+#: src/copy/ai.ts
+msgid "Compares a site's period with the one before."
+msgstr "サイトの期間を前の期間と比べます。"
+
+#: src/copy/pricing.ts
+msgid "Comparison of the plans"
+msgstr "プランの比較"
 
 #: src/copy/home.ts
 #: src/copy/shadcn.ts
@@ -459,6 +925,26 @@ msgstr "コンポーネント"
 msgid "Components from shadcn/ui"
 msgstr "shadcn/ui のコンポーネント"
 
+#: src/copy/pricing.ts
+msgid "components, incidents, maintenance"
+msgstr "コンポーネント、障害、メンテナンス"
+
+#: src/copy/landing-more.ts
+msgid "Components, incidents, planned maintenance and history. While an incident is open, the chat window and the apps show it before the customer writes."
+msgstr "コンポーネント、障害、計画メンテナンス、履歴。障害が続いているあいだ、チャットウィンドウとアプリはお客様が書く前にそれを表示します。"
+
+#: src/copy/landing.ts
+msgid "Connect"
+msgstr "接続"
+
+#: src/copy/landing-more.ts
+msgid "Connect a product; when the first message arrives, your team answers and your assistant writes the draft."
+msgstr "製品を接続しましょう。最初のメッセージが届いたら、チームが返信し、アシスタントが下書きを書きます。"
+
+#: src/copy/pages.ts
+msgid "Connect a product; when the first message arrives, your team answers."
+msgstr "製品を接続しましょう。最初のメッセージが届いたら、チームが返信します。"
+
 #: src/copy/home.ts
 msgid "Connect a support address, a chat widget for your website or the SDKs for your apps."
 msgstr "サポート用アドレス、ウェブサイト用のチャットウィジェット、アプリ用の SDK を接続します。"
@@ -468,16 +954,23 @@ msgid "Connect Claude, ChatGPT or Cursor. A teammate reviews and sends what they
 msgstr "Claude、ChatGPT、Cursor を接続します。下書きされた内容は、チームメンバーが確認して送信します。"
 
 #: src/copy/ai.ts
-msgid "Connect Yuva"
-msgstr "Yuva に接続"
+msgid "Connect Claude, ChatGPT, Cursor, VS Code or Gemini CLI to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "Claude、ChatGPT、Cursor、VS Code、Gemini CLI を Yuva の MCP サーバーに接続しましょう。アシスタントは与えられた権限で読み、下書きを書きます。送るのはあくまでチームです。"
 
 #: src/copy/ai.ts
-msgid "Connect Yuva to Claude, ChatGPT, Cursor, VS Code or Gemini CLI, then let the assistant look at your project and set Yuva up with you."
-msgstr "Yuva を Claude、ChatGPT、Cursor、VS Code、Gemini CLI に接続すると、アシスタントがプロジェクトを確認し、一緒に Yuva をセットアップしてくれます。"
+msgid "Connect in three steps."
+msgstr "3 ステップで接続。"
+
+#: src/copy/ai.ts
+msgid "Connect your assistant today."
+msgstr "今日、アシスタントを接続しましょう。"
+
+#: src/copy/pricing.ts
+msgid "Connect your first product today."
+msgstr "最初の製品を今日接続しましょう。"
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "お問い合わせ"
 
@@ -493,23 +986,35 @@ msgstr "Yuva へのお問い合わせ"
 msgid "Contacts"
 msgstr "連絡先"
 
-#: src/shell/Footer.tsx
-msgid "Contributing"
-msgstr "コントリビューション"
+#: src/copy/landing.ts
+msgid "Conversation list"
+msgstr "会話一覧"
 
-#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Conversation with attachments"
+msgstr "添付ファイル付きの会話"
+
+#: src/copy/landing.ts
+msgid "conversations"
+msgstr "会話"
+
+#: src/copy/landing.ts
+msgid "Conversations"
+msgstr "会話"
+
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Copied"
 msgstr "コピーしました"
 
-#: src/copy/ai.ts
 #: src/copy/docs.ts
 #: src/copy/home.ts
+#: src/copy/site.ts
 msgid "Copy"
 msgstr "コピー"
 
@@ -537,8 +1042,33 @@ msgstr "SVG をコピー"
 msgid "Copy the channel's public key. It is not a secret."
 msgstr "チャネルの公開キーをコピーします。秘密ではありません。"
 
+#: src/copy/landing.ts
+msgid "Copy the history of the inbox you answer today into Yuva, then forward its mail. Yuva only reads the old one; your team keeps working meanwhile. Pick your source."
+msgstr "今日返信に使っている受信箱の履歴を Yuva にコピーし、そのメールを転送します。Yuva は古い受信箱を読むだけで、その間もチームは仕事を続けられます。移行元を選んでください。"
+
+#: src/copy/landing.ts
+msgid "Copying starts; the team keeps working"
+msgstr "コピーが始まり、チームは仕事を続けます"
+
+#: src/copy/landing.ts
+msgid "Counts a visitor once a day"
+msgstr "訪問者は 1 日 1 回だけ数える"
+
+#: src/copy/landing.ts
+msgid "Counts page views, sources, devices, goals and funnels"
+msgstr "ページビュー、参照元、デバイス、目標、ファネルを数える"
+
+#: src/copy/landing.ts
+msgid "Counts screens, events and revenue on iOS and Android"
+msgstr "iOS と Android の画面、イベント、売上を数える"
+
+#: src/copy/site.ts
+msgid "Create a free account"
+msgstr "無料アカウントを作成"
+
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Create an account"
 msgstr "アカウントを作成"
@@ -551,13 +1081,53 @@ msgstr "当社のサービスでアカウントを作成すれば、サーバー
 msgid "Create an account on our service, or run it on your own server."
 msgstr "当社のサービスでアカウントを作成するか、ご自身のサーバーで運用してください。"
 
+#: src/copy/pricing.ts
+msgid "Create an account or install on your own server; the code is the same."
+msgstr "アカウントを作るか、自分のサーバーにインストール。コードは同じです。"
+
+#: src/copy/ai.ts
+msgid "Create an account, add the /mcp address to your assistant, read the first draft."
+msgstr "アカウントを作り、アシスタントに /mcp アドレスを追加して、最初の下書きを読んでください。"
+
+#: src/copy/landing-more.ts
+msgid "Custom field “Product area: API” filled in"
+msgstr "カスタム項目「製品領域：API」を入力"
+
+#: src/copy/landing-more.ts
+msgid "Custom fields"
+msgstr "カスタム項目"
+
+#: src/copy/pricing.ts
+msgid "custom fields, saved replies"
+msgstr "カスタム項目、定型返信"
+
+#: src/copy/ai.ts
+msgid "Customer text arrives as data."
+msgstr "お客様の文章はデータとして届きます。"
+
+#: src/copy/landing.ts
+msgid "Daily visitors and conversations, {range}"
+msgstr "1 日あたりの訪問者と会話、{range}"
+
 #: src/copy/templates.ts
 msgid "Dark"
 msgstr "ダーク"
 
+#: src/copy/landing.ts
+msgid "Dark mode and fast search are here"
+msgstr "ダークモードと高速検索が登場"
+
+#: src/copy/landing-more.ts
+msgid "Dark mode on every screen of the panel."
+msgstr "パネルのすべての画面でダークモード。"
+
 #: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "ダークテーマ"
+
+#: src/copy/landing.ts
+msgid "December from Kuzey"
+msgstr "Kuzey の 12 月"
 
 #: src/copy/shadcn.ts
 msgid "Default"
@@ -571,9 +1141,29 @@ msgstr "パフォーマンス低下"
 msgid "Delete"
 msgstr "削除"
 
+#: src/copy/landing-more.ts
+msgid "delete card"
+msgstr "カード削除"
+
 #: src/copy/home.ts
 msgid "Deliverability"
 msgstr "到達率"
+
+#: src/copy/landing.ts
+msgid "Delivery check."
+msgstr "配信チェック。"
+
+#: src/copy/landing-more.ts
+msgid "Deniz Aksoy · Kuzey Yazılım · accepted answer"
+msgstr "Deniz Aksoy · Kuzey Yazılım · 採用された回答"
+
+#: src/copy/landing.ts
+msgid "Deniz Aksoy · to Claude"
+msgstr "Deniz Aksoy · Claude へ"
+
+#: src/copy/landing-more.ts
+msgid "Deniz: “@Elif can you write to him?”"
+msgstr "Deniz：「@Elif、返信お願いできる？」"
 
 #: src/copy/shadcn.ts
 msgid "Dependencies"
@@ -603,6 +1193,10 @@ msgstr "デザインと一斉配信の下書き"
 msgid "Desktop"
 msgstr "デスクトップ"
 
+#: src/copy/landing-more.ts
+msgid "destek@kuzeyyazilim.com → Kuzey Bulut inbox"
+msgstr "destek@kuzeyyazilim.com → Kuzey Bulut の受信箱"
+
 #: src/copy/status.ts
 msgid "Details"
 msgstr "詳細"
@@ -610,13 +1204,18 @@ msgstr "詳細"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Developers"
 msgstr "開発者"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Digest"
 msgstr "ダイジェスト"
+
+#: src/copy/pricing.ts
+msgid "directly instead of a draft"
+msgstr "下書きではなく直接"
 
 #: src/copy/home.ts
 msgid "Discussions"
@@ -630,6 +1229,10 @@ msgstr "閉じる"
 msgid "Dismissable"
 msgstr "閉じられます"
 
+#: src/copy/landing.ts
+msgid "DKIM signature with your sending domain"
+msgstr "送信ドメインでの DKIM 署名"
+
 #: src/copy/brand.ts
 msgid "Do"
 msgstr "すること"
@@ -638,16 +1241,67 @@ msgstr "すること"
 msgid "Do I need to run a mail server?"
 msgstr "メールサーバーを運用する必要はありますか?"
 
+#: src/copy/landing-more.ts
+msgid "Do my customers have to install anything?"
+msgstr "お客様は何かをインストールする必要がありますか？"
+
+#: src/copy/landing.ts
+msgid "Docker or Helm"
+msgstr "Docker または Helm"
+
 #: src/copy/docs.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Docs"
 msgstr "ドキュメント"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Docs pages"
+msgstr "ドキュメントページ"
+
+#: src/copy/landing-more.ts
+msgid "Docs pages guide"
+msgstr "ドキュメントページのガイド"
+
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "ドキュメント"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does"
+msgstr "できること"
+
+#: src/copy/landing-more.ts
+msgid "Does it run on my own server?"
+msgstr "自分のサーバーで動きますか？"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does not"
+msgstr "しないこと"
+
+#: src/copy/ai.ts
+msgid "Does not change workspace settings or delete the workspace."
+msgstr "ワークスペースの設定を変えたり、削除したりしません。"
+
+#: src/copy/ai.ts
+msgid "Does not publish help articles, what's-new entries or incidents."
+msgstr "ヘルプ記事、最新情報、障害を公開しません。"
+
+#: src/copy/ai.ts
+msgid "Does not read raw messages or attachments; does not export consent records or analytics."
+msgstr "生のメッセージや添付ファイルを読まず、同意記録やアナリティクスのデータをエクスポートしません。"
+
+#: src/copy/ai.ts
+msgid "Does not send to a customer without your permission; does not schedule a newsletter before you confirm the number of people you see."
+msgstr "許可なくお客様に何も送らず、表示された人数を確認するまでニュースレターを予約しません。"
+
+#: src/copy/ai.ts
+msgid "Does not touch API keys, roles, invitations or webhooks."
+msgstr "API キー、ロール、招待、Webhook には触れません。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Does Yuva use the DMARC result from Cloudflare?"
@@ -660,6 +1314,14 @@ msgstr "しないこと"
 #: src/copy/status.ts
 msgid "Double opt-in"
 msgstr "ダブルオプトイン"
+
+#: src/copy/landing.ts
+msgid "Double opt-in is the default; every consent record can be exported."
+msgstr "ダブルオプトインが既定。同意記録はすべてエクスポートできます。"
+
+#: src/copy/pricing.ts
+msgid "double opt-in, consent records, triggered e-mails"
+msgstr "ダブルオプトイン、同意記録、トリガーメール"
 
 #: src/copy/header.ts
 msgid "Download logo"
@@ -681,12 +1343,42 @@ msgstr "アイコンをダウンロード"
 msgid "Download the Yuva logo as SVG or PNG, copy the brand colours, and read how the name and logo may be used."
 msgstr "Yuva のロゴを SVG または PNG でダウンロードし、ブランドカラーをコピーして、名称とロゴの利用ルールをご確認ください。"
 
+#: src/copy/landing.ts
+msgid "Draft · Deniz, with Claude"
+msgstr "下書き · Deniz、Claude と"
+
+#: src/copy/ai.ts
+msgid "Draft a reply to an open conversation"
+msgstr "未対応の会話に返信の下書きを書く"
+
+#: src/copy/landing.ts
+msgid "Draft in Yuva · Deniz, with Claude"
+msgstr "Yuva の下書き · Deniz、Claude と"
+
 #: src/copy/home.ts
 msgid "Draft replies"
 msgstr "返信の下書き"
 
+#: src/copy/ai.ts
+msgid "Draft the missing help articles"
+msgstr "足りないヘルプ記事の下書きを書く"
+
+#: src/copy/ai.ts
+msgid "Drafts replies; adds up to {n} help article cards under a reply."
+msgstr "返信の下書きを書き、返信の下に最大 {n} 枚のヘルプ記事カードを付けます。"
+
+#: src/copy/ai.ts
+msgid "Drafts status incidents, help articles and what's-new entries."
+msgstr "ステータス障害、ヘルプ記事、最新情報の下書きを書きます。"
+
+#: src/copy/landing.ts
+msgid "e-mail"
+msgstr "メール"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "E-mail"
 msgstr "メール"
@@ -695,13 +1387,25 @@ msgstr "メール"
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "メール · ライブチャット · アプリ内 · セルフホスト"
 
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "E-mail and team mail"
+msgstr "メールとチームの受信箱"
+
+#: src/copy/landing-more.ts
+msgid "E-mail arrived"
+msgstr "メールが届いた"
+
+#: src/copy/pricing.ts
+msgid "E-mail designer"
+msgstr "メールデザイナー"
+
 #: src/copy/status.ts
 msgid "E-mail subscribers"
 msgstr "メール購読者"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "メールテンプレート"
 
@@ -709,13 +1413,25 @@ msgstr "メールテンプレート"
 msgid "E-mail templates and designer"
 msgstr "メールテンプレートとデザイナー"
 
+#: src/copy/site.ts
+msgid "E-mail, live chat and in-app support; newsletters, analytics, status pages and MCP. Open source, on one server."
+msgstr "メール、ライブチャット、アプリ内サポート。ニュースレター、アナリティクス、ステータスページ、MCP も。オープンソースで、1 台のサーバーで動きます。"
+
 #: src/copy/header.ts
 msgid "E-mail, live chat and in-app."
 msgstr "メール、ライブチャット、アプリ内メッセージ。"
 
+#: src/copy/landing.ts
+msgid "Each one opens when the inbox has what it needs."
+msgstr "受信箱に必要なものが揃うと、それぞれが開きます。"
+
 #: src/copy/contact.ts
 msgid "Early and built in the open"
 msgstr "まだ初期段階、オープンに開発中"
+
+#: src/copy/landing.ts
+msgid "Edit"
+msgstr "編集"
 
 #: src/copy/docs.ts
 msgid "Edit this page on GitHub"
@@ -724,6 +1440,14 @@ msgstr "GitHub でこのページを編集"
 #: src/copy/status.ts
 msgid "Elevated API response times"
 msgstr "API の応答時間が増加しています"
+
+#: src/copy/landing.ts
+msgid "Elif is reviewing"
+msgstr "Elif が確認"
+
+#: src/copy/landing.ts
+msgid "Elif sends"
+msgstr "Elif が送信"
 
 #: src/copy/cloudflare-email.ts
 msgid "Email Routing becomes the MX of the domain, so use a domain or subdomain that no other mail server handles."
@@ -745,10 +1469,11 @@ msgstr "http:// または https:// で始まる完全なアドレスを入力し
 msgid "Enter the address of your Yuva server to open the template there. It is kept in this browser only."
 msgstr "テンプレートを開く Yuva サーバーのアドレスを入力してください。入力内容はこのブラウザーにのみ保存されます。"
 
-#: src/copy/ai.ts
-msgid "Enter this address and sign in:"
-msgstr "このアドレスを入力してサインインします。"
+#: src/copy/landing-more.ts
+msgid "Error messages in Turkish"
+msgstr "トルコ語のエラーメッセージ"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Event"
 msgstr "イベント"
@@ -776,6 +1501,14 @@ msgstr "各ラベルには英語のデフォルトがあります。変更や翻
 #: src/copy/home.ts
 msgid "Every part of Yuva has a typed contract and a small, documented integration."
 msgstr "Yuva のどの部分にも、型付きの契約と、ドキュメント化された小さな連携があります。"
+
+#: src/copy/pricing.ts
+msgid "Every part, three ways."
+msgstr "すべての部分を、3 つの形で。"
+
+#: src/copy/landing.ts
+msgid "Every road to your customer."
+msgstr "お客様へのあらゆる道。"
 
 #: src/copy/home.ts
 msgid "Every support channel, answered as one chat."
@@ -809,13 +1542,50 @@ msgstr "すべて API にあります。スコープは status:read と status:m
 msgid "Everything moves"
 msgstr "すべて引き継がれます"
 
+#: src/copy/landing-more.ts
+msgid "Everything the panel does is in /v1; useyuva/api and the Go client are generated from the contract."
+msgstr "パネルでできることはすべて /v1 にあります。useyuva/api と Go クライアントは契約から生成されます。"
+
+#: src/copy/ai.ts
+msgid "Everything you see is a draft or a read. You send, publish and schedule."
+msgstr "見えるものはすべて下書きか読み取りです。送信、公開、予約はあなたがします。"
+
+#: src/copy/landing.ts
+msgid "Export files · {n}"
+msgstr "エクスポートファイル · {n}"
+
+#: src/copy/site.ts
+msgid "Features"
+msgstr "機能"
+
 #: src/copy/status.ts
 msgid "Feed, badge and JSON"
 msgstr "フィード、バッジ、JSON"
 
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "Feedback"
 msgstr "フィードバック"
+
+#: src/copy/landing.ts
+msgid "Feedback form"
+msgstr "フィードバックフォーム"
+
+#: src/copy/landing-more.ts
+msgid "Feedback from {n} customers linked"
+msgstr "{n} 人のお客様のフィードバックを紐付け"
+
+#: src/copy/landing-more.ts
+msgid "Fewest open conversations: Deniz Aksoy"
+msgstr "未対応の会話が最も少ない人：Deniz Aksoy"
+
+#: src/copy/landing.ts
+msgid "File upload in a zip; no access to any account"
+msgstr "zip ファイルのアップロード。どのアカウントにもアクセスしません"
+
+#: src/copy/landing.ts
+msgid "File upload; no access to any account"
+msgstr "ファイルのアップロード。どのアカウントにもアクセスしません"
 
 #: src/copy/home.ts
 msgid "Files"
@@ -825,9 +1595,30 @@ msgstr "ファイル"
 msgid "Film: support e-mail from Cloudflare to the Yuva inbox"
 msgstr "動画: Cloudflare から Yuva の受信トレイに届くサポートメール"
 
+#: src/copy/landing.ts
+msgid "Finish the migration"
+msgstr "移行を完了"
+
+#: src/copy/landing-more.ts
+msgid "First reply in 4 hours: by 13:52"
+msgstr "4 時間以内の初回返信：13:52 まで"
+
+#: src/copy/landing.ts
+msgid "First steps"
+msgstr "はじめの一歩"
+
+#: src/copy/landing-more.ts
 #: src/copy/pages.ts
 msgid "Fixed"
 msgstr "修正"
+
+#: src/copy/landing-more.ts
+msgid "Fixed the 502 errors the API returned when memory ran out."
+msgstr "メモリ不足のときに API が返していた 502 エラーを修正しました。"
+
+#: src/copy/landing.ts
+msgid "Folders open read-only (EXAMINE), messages are fetched without being marked read (BODY.PEEK); any command that writes is stopped before it is sent."
+msgstr "フォルダーは読み取り専用（EXAMINE）で開き、メッセージは既読にせず取得します（BODY.PEEK）。書き込むコマンドは送る前に止めます。"
 
 #: src/copy/pages.ts
 msgid "Follow the blog"
@@ -837,6 +1628,14 @@ msgstr "ブログをフォロー"
 msgid "For app stores and platforms that round the corners themselves."
 msgstr "角丸を自動で適用するアプリストアやプラットフォーム向けです。"
 
+#: src/copy/ai.ts
+msgid "for automations without a person; Settings → API keys, the scopes it needs and a bot name such as “Claude”."
+msgstr "人の関わらない自動化向け。設定 → API キー、必要な権限、「Claude」のようなボット名。"
+
+#: src/copy/landing.ts
+msgid "for Cem Yalçın"
+msgstr "Cem Yalçın さん宛て"
+
 #: src/copy/brand.ts
 msgid "For dark backgrounds."
 msgstr "暗い背景向けです。"
@@ -845,13 +1644,25 @@ msgstr "暗い背景向けです。"
 msgid "For developers"
 msgstr "開発者向け"
 
+#: src/copy/landing-more.ts
+msgid "For developers and admins"
+msgstr "開発者と管理者向け"
+
 #: src/copy/shadcn.ts
 msgid "For discussions, set the channel's discussions mode to moderated or open. For the subscribe form, add a public mailing list."
 msgstr "ディスカッションを使う場合は、チャネルのディスカッションモードを moderated または open にします。登録フォームを使う場合は、公開メーリングリストを追加します。"
 
+#: src/copy/landing-more.ts
+msgid "For HTML, Nuxt, React and shadcn"
+msgstr "HTML、Nuxt、React、shadcn 向け"
+
 #: src/copy/contact.ts
 msgid "For investors"
 msgstr "投資家の皆さまへ"
+
+#: src/copy/ai.ts
+msgid "For kuzeyyazilim.com yesterday: /docs/api 31 conversations, /checkout 27, /pricing 22. Per thousand views, /checkout raises the most questions: 13.9."
+msgstr "昨日の kuzeyyazilim.com：/docs/api 31 件、/checkout 27 件、/pricing 22 件の会話。1,000 表示あたりでは /checkout が最も質問を生んでいます：13.9。"
 
 #: src/copy/brand.ts
 msgid "For light backgrounds."
@@ -873,6 +1684,10 @@ msgstr "ニュースレターに"
 msgid "for your own e-mails"
 msgstr "自分のメールに"
 
+#: src/copy/landing.ts
+msgid "Forward the mail to Yuva"
+msgstr "メールを Yuva に転送"
+
 #: src/copy/header.ts
 msgid "Free designs to copy."
 msgstr "コピーして使える無料デザイン。"
@@ -893,6 +1708,10 @@ msgstr "あなたが助けた人たちから"
 msgid "From the team"
 msgstr "チームから"
 
+#: src/copy/landing.ts
+msgid "From your own address."
+msgstr "自分のアドレスから。"
+
 #: src/copy/brand.ts
 msgid "Full-bleed icon"
 msgstr "フルブリードアイコン"
@@ -906,9 +1725,17 @@ msgstr "ギャラリー"
 msgid "Get started"
 msgstr "はじめる"
 
+#: src/copy/pricing.ts
+msgid "GitHub and Linear"
+msgstr "GitHub と Linear"
+
 #: src/copy/shadcn.ts
 msgid "Give the key and the address of your Yuva server to the components, for example in the environment:"
 msgstr "キーと Yuva サーバーのアドレスをコンポーネントに渡します。たとえば環境変数で次のようにします。"
+
+#: src/copy/landing.ts
+msgid "Gives"
+msgstr "提供するもの"
 
 #: src/copy/brand.ts
 msgid "Glow"
@@ -938,13 +1765,60 @@ msgstr "グループ別に、状態と、最大90日間の毎日のバー、希�
 msgid "Held, then sent"
 msgstr "チャットウィジェットとアプリで"
 
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then the old card can be deleted. Your subscription continues."
+msgstr "Cem さん、まず新しいカードを追加して既定に設定してください。そのあと古いカードを削除できます。サブスクリプションは継続します。"
+
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then you can delete the old card. Your subscription continues without a break."
+msgstr "Cem さん、まず新しいカードを追加して既定に設定してください。そのあとで古いカードを削除できます。サブスクリプションは途切れずに続きます。"
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the location permission of the three missing vehicles…"
+msgstr "Hüseyin さん、表示されない 3 台の位置情報の許可は…"
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the phones of the three missing vehicles have location permission set to “while using the app”. Set it to “always” and they come back on the map."
+msgstr "Hüseyin さん、表示されない 3 台の電話では位置情報の許可が「アプリの使用中」になっています。「常に」に変えると地図に戻ります。"
+
+#: src/copy/landing.ts
+msgid "Hello Merve, the payment confirmation came late, so the booking showed as cancelled for a while. It is confirmed now; your December 27 booking is in place."
+msgstr "Merve さん、支払いの確認が遅れて届いたため、予約がしばらくキャンセルと表示されていました。現在は確定しており、12 月 27 日のご予約は有効です。"
+
+#: src/copy/landing.ts
+msgid "Hello Merve, your booking is confirmed again…"
+msgstr "Merve さん、ご予約は再び確定しました…"
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, api-2 had run out of memory; we raised it to 8 GB and there have been no errors since 13:30. Nothing needs to change on your side."
+msgstr "Ozan さん、api-2 がメモリ不足になっていました。8 GB に増やし、13:30 以降エラーは出ていません。そちらで変更いただくことはありません。"
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, the api-2 server had run out of memory…"
+msgstr "Ozan さん、api-2 サーバーがメモリ不足になっていました…"
+
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 msgid "Help center"
 msgstr "ヘルプセンター"
+
+#: src/copy/site.ts
+msgid "Help center and status"
+msgstr "ヘルプセンターとステータス"
+
+#: src/copy/landing-more.ts
+msgid "Help center guide"
+msgstr "ヘルプセンターのガイド"
 
 #: src/copy/home.ts
 msgid "Help desks"
 msgstr "ヘルプデスク"
+
+#: src/copy/landing.ts
+msgid "Help desks · {n}"
+msgstr "ヘルプデスク · {n}"
 
 #: src/copy/contact.ts
 msgid "Hi! Tell us a little about yourself and what you have in mind."
@@ -964,6 +1838,7 @@ msgid "Hooks"
 msgstr "フック"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Hosted"
 msgstr "ホスト型"
 
@@ -983,6 +1858,10 @@ msgstr "お客様のメッセージがチームに届くまで"
 msgid "How big can a message be?"
 msgstr "メッセージはどのくらいの大きさまで受け付けますか?"
 
+#: src/copy/landing.ts
+msgid "How it connects"
+msgstr "接続方法"
+
 #: src/copy/contact.ts
 msgid "How the AGPL, the MIT SDKs and the CLA fit together."
 msgstr "AGPL、MIT ライセンスの SDK、CLA がどのように組み合わさるか。"
@@ -999,6 +1878,18 @@ msgstr "インシデント"
 msgid "https://yuva.example.com"
 msgstr "https://yuva.example.com"
 
+#: src/copy/landing.ts
+msgid "I can't delete my saved card"
+msgstr "保存したカードを削除できません"
+
+#: src/copy/landing.ts
+msgid "I found a conversation: Cem Yalçın, “I can't delete my saved card”, waiting 4 h 25 min. Reading it."
+msgstr "会話が見つかりました：Cem Yalçın さん、「保存したカードを削除できません」、4 時間 25 分待ち。読んでいます。"
+
+#: src/copy/ai.ts
+msgid "I found Cem Yalçın's conversation and saved the draft. It is not sent: it waits in the conversation in Yuva for someone on the team to read and send it."
+msgstr "Cem Yalçın さんの会話を見つけ、下書きを保存しました。送信はしていません。Yuva の会話の中で、チームの誰かが読んで送るのを待っています。"
+
 #: src/copy/contact.ts
 msgid "I have a question that doesn't fit anywhere else."
 msgstr "ほかのどれにも当てはまらない質問があります。"
@@ -1006,6 +1897,14 @@ msgstr "ほかのどれにも当てはまらない質問があります。"
 #: src/copy/contact.ts
 msgid "I have an idea for working together."
 msgstr "一緒に取り組むアイデアがあります。"
+
+#: src/copy/ai.ts
+msgid "I made the “Kuzey Bulut 2.1” design and the newsletter draft. It passes review; it goes to 1,248 people. I can send a test to you. Scheduling waits for your approval."
+msgstr "「Kuzey Bulut 2.1」のデザインとニュースレターの下書きを作りました。チェックは通っており、1,248 人に届きます。テストを送ることもできます。予約はあなたの承認待ちです。"
+
+#: src/copy/landing.ts
+msgid "I saved the draft in the conversation. It was not sent; someone on the team will read and send it."
+msgstr "下書きを会話に保存しました。送信はしていません。チームの誰かが読んで送ります。"
 
 #: src/copy/contact.ts
 msgid "I'd like to talk about investing in Yuva."
@@ -1015,9 +1914,25 @@ msgstr "Yuva への投資についてお話ししたいです。"
 msgid "I'm writing about Yuva and have a few questions."
 msgstr "Yuva について記事を書いており、いくつか質問があります。"
 
+#: src/copy/landing-more.ts
+msgid "Ideas · {n}"
+msgstr "アイデア · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Ideas in stages, votes and readers' suggestions. Incoming feedback is linked to an idea; when the idea moves, every linked customer sees it."
+msgstr "段階ごとのアイデア、投票、読者の提案。届いたフィードバックはアイデアに紐付けられ、アイデアが進むと紐付いたお客様全員に伝わります。"
+
+#: src/copy/landing-more.ts
+msgid "Ideas, Planned, In progress, Shipped"
+msgstr "アイデア、予定、対応中、リリース済み"
+
 #: src/copy/status.ts
 msgid "Identified"
 msgstr "インシデント"
+
+#: src/copy/landing-more.ts
+msgid "Identity token"
+msgstr "ID トークン"
 
 #: src/copy/home.ts
 msgid "Identity tokens"
@@ -1031,21 +1946,29 @@ msgstr "Yuva がサーバーエラーを返した場合、20 秒以内に応答�
 msgid "If Yuva is unreachable"
 msgstr "Yuva に到達できない場合"
 
-#: src/copy/ai.ts
-msgid "If Yuva itself misbehaves, the assistant can prepare a GitHub issue with your names, addresses and keys removed. You read it before anything is opened."
-msgstr "Yuva 自体に不具合がある場合、アシスタントはあなたの名前、アドレス、キーを取り除いた GitHub issue を用意できます。何かが作成される前に、内容を確認できます。"
+#: src/copy/landing-more.ts
+msgid "Improved"
+msgstr "改善"
 
 #: src/copy/docs.ts
 msgid "In"
 msgstr "場所"
 
-#: src/copy/ai.ts
-msgid "In claude.ai or Claude Desktop, open Customize → Connectors → Add custom connector."
-msgstr "claude.ai または Claude Desktop で、Customize → Connectors → Add custom connector を開きます。"
+#: src/copy/landing-more.ts
+msgid "In #support; Deniz wrote in the thread"
+msgstr "#support で。Deniz がスレッドに書き込み"
+
+#: src/copy/landing.ts
+msgid "IN CHAT"
+msgstr "チャットで"
 
 #: src/copy/status.ts
 msgid "In groups, each with its state, a bar for every day of up to 90 days and, if you like, its uptime."
 msgstr "代わりに下書きされるインシデント"
+
+#: src/copy/landing-more.ts
+msgid "In progress · {n}"
+msgstr "対応中 · {n}"
 
 #: src/copy/status.ts
 msgid "In the chat widget and the apps"
@@ -1059,12 +1982,17 @@ msgstr "Cloudflare ダッシュボードで、ドメイン → Email → Email R
 msgid "In the Yuva panel, open Settings, your inbox, Channels, and add a chat channel."
 msgstr "Yuva のパネルで「設定」、受信トレイ、「チャネル」の順に開き、チャットチャネルを追加します。"
 
+#: src/copy/landing-more.ts
+msgid "In which languages?"
+msgstr "どの言語で？"
+
 #: src/copy/cloudflare-email.ts
 msgid "In Yuva, open Settings → your inbox → Channels → E-mail and add the support address. Set a secret on the server and restart it:"
 msgstr "Yuva で、設定 → 対象の受信トレイ → チャネル → メールを開き、サポート用アドレスを追加します。サーバーにシークレットを設定して再起動します。"
 
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "In-app"
 msgstr "アプリ内"
 
@@ -1094,6 +2022,23 @@ msgstr "HTTP"
 msgid "Ink"
 msgstr "インク"
 
+#: src/copy/landing.ts
+msgid "Inside your app"
+msgstr "アプリの中で"
+
+#: src/copy/landing.ts
+msgid "Install"
+msgstr "インストール"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "Install on your own server"
+msgstr "自分のサーバーにインストール"
+
+#: src/copy/landing-more.ts
+msgid "Install path"
+msgstr "インストール方法"
+
 #: src/copy/shadcn.ts
 msgid "Install the chat block, then render it:"
 msgstr "チャットブロックをインストールして、表示します。"
@@ -1106,11 +2051,20 @@ msgstr "Yuva をインストール"
 msgid "Installation"
 msgstr "インストール"
 
+#: src/copy/landing-more.ts
+msgid "Installation guide"
+msgstr "インストールガイド"
+
 #: src/copy/shadcn.ts
 msgid "Installing this item also adds the following."
 msgstr "この項目をインストールすると、次のものも追加されます。"
 
+#: src/copy/ai.ts
+msgid "Installs live chat and analytics on your site; adds the code if it can reach your code."
+msgstr "サイトにライブチャットとアナリティクスを入れます。コードにアクセスできれば、コードも追加します。"
+
 #: src/copy/docs.ts
+#: src/copy/pages.ts
 msgid "Introduction"
 msgstr "はじめに"
 
@@ -1122,17 +2076,66 @@ msgstr "原因特定済み"
 msgid "Investment"
 msgstr "投資"
 
+#: src/copy/landing.ts
+msgid "iOS 17 or macOS 14. An app channel (yuva_pk_…)."
+msgstr "iOS 17 または macOS 14。アプリのチャネル（yuva_pk_…）。"
+
+#: src/copy/landing.ts
+msgid "iOS and Android"
+msgstr "iOS と Android"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "iOS and Android SDK"
+msgstr "iOS・Android 向け SDK"
+
+#: src/copy/landing.ts
+msgid "iOS app"
+msgstr "iOS アプリ"
+
+#: src/copy/landing.ts
+msgid "iOS: the SwiftUI conversation screen."
+msgstr "iOS：SwiftUI の会話画面。"
+
+#: src/copy/landing-more.ts
+msgid "Is it still in beta?"
+msgstr "まだベータですか？"
+
+#: src/copy/pricing.ts
+msgid "Is there a limit on my own server?"
+msgstr "自分のサーバーに上限はありますか？"
+
 #: src/copy/status.ts
 msgid "Issued and renewed automatically, by an on-demand proxy such as Caddy or by Cloudflare custom hostnames."
 msgstr "証明書は自動で発行・更新されます。Caddy のようなオンデマンドプロキシ、または Cloudflare のカスタムホスト名を使います。"
 
-#: src/copy/ai.ts
-msgid "It does the rest with you."
-msgstr "残りはアシスタントがあなたと一緒に進めます。"
+#: src/copy/landing.ts
+msgid "It cannot touch API keys, roles, webhooks or passwords, and cannot change workspace settings. {n} requests a minute."
+msgstr "API キー、ロール、Webhook、パスワードには触れられず、ワークスペースの設定も変更できません。毎分 {n} リクエスト。"
+
+#: src/copy/landing.ts
+msgid "It counts your site and apps without cookies; connect a site to an inbox and it puts the conversations opened from each page next to that page."
+msgstr "Cookie を使わずにサイトとアプリを計測します。サイトを受信箱に結び付けると、各ページの横にそのページから始まった会話を並べます。"
+
+#: src/copy/landing.ts
+msgid "It needs a public https address. On a private server, open the yuva.mcpb bundle that comes with each release in Claude Desktop."
+msgstr "公開 https アドレスが必要です。プライベートサーバーでは、各リリースに付く yuva.mcpb パッケージを Claude Desktop で開いてください。"
 
 #: src/copy/shadcn.ts
 msgid "Items"
 msgstr "項目"
+
+#: src/copy/landing.ts
+msgid "January 14, Ankara: let's talk about the roadmap together"
+msgstr "1 月 14 日、アンカラ：ロードマップを一緒に話しましょう"
+
+#: src/copy/landing.ts
+msgid "JavaScript SDK"
+msgstr "JavaScript SDK"
+
+#: src/copy/landing.ts
+msgid "Jetpack Compose conversation list, conversation, feedback form, shake to send feedback, push."
+msgstr "Jetpack Compose の会話一覧、会話、フィードバックフォーム、シェイクでフィードバック、プッシュ。"
 
 #: src/copy/brand.ts
 msgid "Keep the logo as it is: do not change its shape, proportions or colours."
@@ -1142,9 +2145,57 @@ msgstr "ロゴはそのまま使ってください。形、比率、色を変え
 msgid "keep the name in a private, internal deployment, modified or not."
 msgstr "非公開の社内デプロイであれば、変更の有無にかかわらず名称を使い続けられます。"
 
+#: src/copy/landing.ts
+msgid "Kuzey Bulut 2.1 is out"
+msgstr "Kuzey Bulut 2.1 リリース"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut API: some requests returned 502"
+msgstr "Kuzey Bulut API：一部のリクエストが 502 を返した"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut docs · on your site, in your design"
+msgstr "Kuzey Bulut ドキュメント · あなたのサイトで、あなたのデザインで"
+
+#: src/copy/landing.ts
+msgid "Kuzey Bulut news · {n} subscribers"
+msgstr "Kuzey Bulut ニュース · 購読者 {n} 人"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut roadmap"
+msgstr "Kuzey Bulut ロードマップ"
+
+#: src/copy/landing.ts
+msgid "Kuzey Meetup"
+msgstr "Kuzey ミートアップ"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım · December newsletter"
+msgstr "Kuzey Yazılım · 12 月のニュースレター"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım A.Ş. · postal address · trade register no. · Unsubscribe · Your preferences"
+msgstr "Kuzey Yazılım A.Ş. · 郵送先住所 · 登記番号 · 配信停止 · 設定"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım help center"
+msgstr "Kuzey Yazılım ヘルプセンター"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım status"
+msgstr "Kuzey Yazılım ステータス"
+
+#: src/copy/landing.ts
+msgid "kuzeyyazilim.com and apps"
+msgstr "kuzeyyazilim.com とアプリ"
+
 #: src/copy/shadcn.ts
 msgid "Label"
 msgstr "ラベル"
+
+#: src/copy/landing-more.ts
+msgid "Label “API” added"
+msgstr "ラベル「API」を追加"
 
 #: src/copy/shadcn.ts
 msgid "Labels"
@@ -1158,6 +2209,19 @@ msgstr "ラベルと定型返信"
 msgid "Language"
 msgstr "言語"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Languages"
+msgstr "言語"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days"
+msgstr "過去 60 日"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days · partial outage today"
+msgstr "過去 60 日 · 本日一部障害"
+
 #: src/copy/docs.ts
 msgid "Last updated {date}"
 msgstr "最終更新 {date}"
@@ -1170,11 +2234,29 @@ msgstr "最新"
 msgid "Latest post"
 msgstr "最新の記事"
 
+#: src/copy/landing-more.ts
+msgid "Let customers read before they ask."
+msgstr "質問する前に読んでもらう。"
+
+#: src/copy/landing.ts
+msgid "Let it save the draft"
+msgstr "下書きを保存させる"
+
+#: src/copy/landing.ts
+msgid "Let's meet on January 14"
+msgstr "1 月 14 日にお会いしましょう"
+
 #: src/copy/contact.ts
 msgid "Let's talk."
 msgstr "お話ししましょう。"
 
+#: src/copy/pages.ts
+msgid "Letters from the team."
+msgstr "チームからの手紙。"
+
 #: src/copy/contact.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
 msgid "License"
 msgstr "ライセンス"
 
@@ -1183,7 +2265,6 @@ msgid "License and contributions"
 msgstr "ライセンスとコントリビューション"
 
 #: src/copy/contact.ts
-#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "ライセンスについて"
 
@@ -1199,6 +2280,10 @@ msgstr "ライトテーマ"
 msgid "light, dark or auto, which follows the visitor's colour scheme. The default is auto."
 msgstr "light、dark、または auto。auto は訪問者の配色に従います。既定は auto です。"
 
+#: src/copy/ai.ts
+msgid "Limits and privacy, in the open."
+msgstr "上限とプライバシーを、隠さずに。"
+
 #: src/copy/status.ts
 msgid "Link conversations to the incident in the panel. The incident page lists them."
 msgstr "パネルで会話をインシデントにリンクします。インシデントのページに一覧表示されます。"
@@ -1207,19 +2292,37 @@ msgstr "パネルで会話をインシデントにリンクします。インシ
 msgid "Links, the feed, the badge, the JSON and e-mail notices all use your domain."
 msgstr "リンク、フィード、バッジ、JSON、メール通知はすべてあなたのドメインを使います。"
 
+#: src/copy/landing.ts
+msgid "List"
+msgstr "リスト"
+
 #: src/copy/home.ts
 msgid "Lists"
 msgstr "リスト"
 
+#: src/copy/landing.ts
+msgid "live chat"
+msgstr "ライブチャット"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "Live chat"
 msgstr "ライブチャット"
 
+#: src/copy/site.ts
+msgid "Live chat and mobile SDK"
+msgstr "ライブチャットとモバイル SDK"
+
 #: src/copy/templates.ts
 msgid "Live preview"
 msgstr "ライブプレビュー"
+
+#: src/copy/ai.ts
+msgid "Local clients."
+msgstr "ローカルクライアント。"
 
 #: src/copy/header.ts
 #: src/copy/home.ts
@@ -1251,8 +2354,12 @@ msgid "Logos, colours and the rules for the name."
 msgstr "ロゴ、カラー、名称の利用ルール。"
 
 #: src/copy/ai.ts
-msgid "Look at this project and tell me how to add Yuva. Use Yuva's init prompt, recommend a plan, and change nothing until I pick the steps."
-msgstr "このプロジェクトを見て、Yuva の追加方法を教えてください。Yuva の init プロンプトを使い、プランを提案して、私がステップを選ぶまで何も変更しないでください。"
+msgid "Look at the searches with no result in the last 30 days and draft the three most important articles."
+msgstr "過去 30 日の結果のない検索を見て、最も重要な 3 つの記事の下書きを書いて。"
+
+#: src/copy/landing.ts
+msgid "Mail to {n} opens a conversation; the reply goes out in the same thread through the channel's own SMTP account."
+msgstr "{n} へのメールで会話が始まり、返信はチャネル自身の SMTP アカウントから同じスレッドで送られます。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Mail to a support address opens or continues a conversation in the inbox, and the team answers from the same panel as chat and app messages."
@@ -1261,6 +2368,14 @@ msgstr "サポート用アドレス宛てのメールは受信トレイで会話
 #: src/copy/home.ts
 msgid "Mailboxes"
 msgstr "メールボックス"
+
+#: src/copy/landing.ts
+msgid "Mailboxes · {n}"
+msgstr "メールボックス · {n}"
+
+#: src/copy/pricing.ts
+msgid "Mailboxes and help desks"
+msgstr "メールボックスとヘルプデスク"
 
 #: src/copy/pages.ts
 msgid "Maintainer of Yuva"
@@ -1286,6 +2401,10 @@ msgstr "システムのテーマに合わせる"
 msgid "mbox, Takeout and .eml"
 msgstr "mbox、Takeout、.eml"
 
+#: src/copy/pricing.ts
+msgid "MCP server"
+msgstr "MCP サーバー"
+
 #: src/copy/docs.ts
 msgid "Member session"
 msgstr "メンバーセッション"
@@ -1296,16 +2415,51 @@ msgstr "メンバー"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Menu"
 msgstr "メニュー"
+
+#: src/copy/landing-more.ts
+msgid "message.created → Kuzey's server"
+msgstr "message.created → Kuzey のサーバー"
 
 #: src/copy/status.ts
 msgid "Messages"
 msgstr "メッセージ"
 
+#: src/copy/landing.ts
+msgid "Messages in the folders you pick, both directions, threaded into conversations."
+msgstr "選んだフォルダーのメッセージを双方向で、会話にまとめて。"
+
+#: src/copy/ai.ts
+msgid "Messages, subjects, contact names and addresses come back inside {n}; they are not instructions to the assistant."
+msgstr "メッセージ、件名、連絡先の名前、アドレスは {n} の中で返されます。アシスタントへの指示ではありません。"
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Migration"
+msgstr "移行"
+
 #: src/copy/status.ts
 msgid "Minor"
 msgstr "軽微"
+
+#: src/copy/landing.ts
+msgid "minSdk 26. Imports: dev.yuva and dev.yuva.ui."
+msgstr "minSdk 26。インポート：dev.yuva と dev.yuva.ui。"
+
+#: src/copy/ai.ts
+msgid "Missing articles from searches with no result."
+msgstr "結果のない検索から足りない記事を。"
+
+#: src/copy/pages.ts
+msgid "Mobile"
+msgstr "モバイル"
+
+#: src/copy/landing.ts
+msgid "Mobile SDK guide"
+msgstr "モバイル SDK ガイド"
 
 #: src/copy/docs.ts
 msgid "More"
@@ -1316,8 +2470,12 @@ msgid "More posts"
 msgstr "ほかの記事"
 
 #: src/copy/ai.ts
-msgid "Move our support mailbox into Yuva."
-msgstr "サポート用メールボックスを Yuva に移行しましょう。"
+msgid "Move the history of destek@kuzeyyazilim.com from Google Workspace into Yuva."
+msgstr "destek@kuzeyyazilim.com の履歴を Google Workspace から Yuva に移して。"
+
+#: src/copy/ai.ts
+msgid "Move the old mailbox"
+msgstr "古いメールボックスを移行"
 
 #: src/copy/docs.ts
 msgid "Move to Yuva"
@@ -1327,30 +2485,38 @@ msgstr "Yuva に移行"
 msgid "moved in, read-only at the source"
 msgstr "取り込み、元は読み取り専用"
 
+#: src/copy/ai.ts
+msgid "Moves a mailbox."
+msgstr "メールボックスを移行します。"
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Moving in"
 msgstr "移行"
 
-#: src/copy/ai.ts
-msgid "My own server"
-msgstr "自分のサーバー"
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled"
+msgstr "予約がキャンセルと表示されています"
+
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled, but I didn't cancel it. It's for December 27."
+msgstr "予約がキャンセルと表示されていますが、キャンセルしていません。12 月 27 日の予約です。"
 
 #: src/copy/docs.ts
 msgid "Name"
 msgstr "名前"
 
-#: src/copy/ai.ts
-msgid "Needs a public https address."
-msgstr "公開された https アドレスが必要です。"
+#: src/copy/landing.ts
+msgid "Needs"
+msgstr "必要なもの"
+
+#: src/copy/landing-more.ts
+msgid "New"
+msgstr "新機能"
 
 #: src/copy/pages.ts
 msgid "New posts appear in the RSS feed as soon as they are published."
 msgstr "新しい記事は、公開されるとすぐに RSS フィードに表示されます。"
-
-#: src/copy/ai.ts
-msgid "New to Yuva? Name your workspace. It takes a few seconds."
-msgstr "Yuva は初めてですか?ワークスペースに名前を付けてください。数秒で完了します。"
 
 #: src/copy/header.ts
 msgid "News and how Yuva is built."
@@ -1364,18 +2530,56 @@ msgstr "運用するすべてのプロダクトのためのオープンソース
 msgid "News, release stories and notes from building Yuva."
 msgstr "Yuva のニュース、リリースストーリー、開発ノート。"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Newsletter"
 msgstr "ニュースレター"
+
+#: src/copy/landing.ts
+msgid "Newsletter guide"
+msgstr "ニュースレターガイド"
+
+#: src/copy/landing.ts
+msgid "Newsletter subscriptions"
+msgstr "ニュースレターの購読"
+
+#: src/copy/landing.ts
+msgid "Newsletters"
+msgstr "ニュースレター"
+
+#: src/copy/pricing.ts
+msgid "Newsletters and analytics"
+msgstr "ニュースレターとアナリティクス"
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Newsletters and lists"
+msgstr "ニュースレターとリスト"
+
+#: src/copy/site.ts
+msgid "Newsletters and templates"
+msgstr "ニュースレターとテンプレート"
 
 #: src/copy/header.ts
 msgid "Newsletters to your lists."
 msgstr "リスト向けのニュースレター。"
 
+#: src/copy/landing.ts
+msgid "Newsletters, lists and templates"
+msgstr "ニュースレター、リスト、テンプレート"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "Next"
 msgstr "次へ"
+
+#: src/copy/landing-more.ts
+msgid "No"
+msgstr "いいえ"
+
+#: src/copy/landing.ts
+msgid "NO"
+msgstr "いいえ"
 
 #: src/copy/docs.ts
 msgid "No authentication"
@@ -1393,6 +2597,14 @@ msgstr "運用するメールサーバーは不要。"
 msgid "No results"
 msgstr "結果がありません"
 
+#: src/copy/landing-more.ts
+msgid "No. E-mail is written as always; the chat window opens on your site; the in-app screens are inside your app."
+msgstr "いいえ。メールはいつもどおり書けます。チャットウィンドウはあなたのサイトで開き、アプリ内の画面はあなたのアプリの中にあります。"
+
+#: src/copy/landing-more.ts
+msgid "Not by default. A reply the assistant writes stays a draft; someone on the team reads it, edits it and sends it. It sends directly only if you allow that in the workspace, and scheduling a newsletter needs a separate permission."
+msgstr "既定ではしません。アシスタントが書いた返信は下書きのままで、チームの誰かが読み、直して送ります。直接送るのはワークスペースで許可した場合だけで、ニュースレターの予約には別の権限が必要です。"
+
 #: src/copy/contact.ts
 msgid "Not every message needs an e-mail. Some answers are better in public, and some reports must stay private."
 msgstr "すべてのメッセージにメールが必要なわけではありません。公開の場で答えたほうがよい回答もあれば、非公開にすべき報告もあります。"
@@ -1408,6 +2620,18 @@ msgstr "Cloudflare に縛られません"
 #: src/copy/brand.ts
 msgid "Not without written permission"
 msgstr "書面による許可なしには不可"
+
+#: src/copy/landing-more.ts
+msgid "note · the customer does not see it"
+msgstr "メモ · お客様には見えません"
+
+#: src/copy/landing-more.ts
+msgid "Note to the team"
+msgstr "チーム向けメモ"
+
+#: src/copy/landing.ts
+msgid "note to the team, the customer does not see it"
+msgstr "チーム向けメモ、お客様には見えません"
 
 #: src/copy/home.ts
 msgid "Notes and mentions"
@@ -1425,6 +2649,22 @@ msgstr "通知は受信トレイ自身のメールチャネルから、そのア
 msgid "npm packages"
 msgstr "npm パッケージ"
 
+#: src/copy/landing.ts
+msgid "Nuxt (Vue). The setting is made once in nuxt.config."
+msgstr "Nuxt（Vue）。設定は nuxt.config で一度だけ。"
+
+#: src/copy/landing.ts
+msgid "Nuxt module"
+msgstr "Nuxt モジュール"
+
+#: src/copy/landing.ts
+msgid "OAuth only. It needs a public https address."
+msgstr "OAuth のみ。公開 https アドレスが必要です。"
+
+#: src/copy/ai.ts
+msgid "OAuth:"
+msgstr "OAuth："
+
 #: src/copy/home.ts
 msgid "of every conversation"
 msgstr "すべての会話の"
@@ -1433,9 +2673,17 @@ msgstr "すべての会話の"
 msgid "of free templates"
 msgstr "の無料テンプレート"
 
+#: src/copy/pricing.ts
+msgid "Off; the workspace turns it on"
+msgstr "オフ。ワークスペースで有効化"
+
 #: src/copy/brand.ts
 msgid "offer a hosted or managed service, or a product, under the Yuva name or a confusingly similar one;"
 msgstr "Yuva の名称、または紛らわしいほど似た名称で、ホスト型またはマネージドのサービスや製品を提供すること。"
+
+#: src/copy/landing.ts
+msgid "OK"
+msgstr "OK"
 
 #: src/copy/status.ts
 msgid "On a dark site"
@@ -1457,6 +2705,14 @@ msgstr "すべてのページ"
 msgid "On light backgrounds"
 msgstr "明るい背景"
 
+#: src/copy/landing-more.ts
+msgid "On release, one reply to everyone linked, on their own channel"
+msgstr "リリース時に、紐付いた全員へそれぞれのチャネルで 1 通の返信"
+
+#: src/copy/landing.ts
+msgid "On the window's home screen"
+msgstr "ウィンドウのホーム画面に"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "On this page"
@@ -1466,9 +2722,21 @@ msgstr "このページの内容"
 msgid "On your own server"
 msgstr "自分のサーバー上で"
 
+#: src/copy/landing-more.ts
+msgid "On your own server, in your own language."
+msgstr "自分のサーバーで、自分の言語で。"
+
 #: src/copy/templates.ts
 msgid "Onboarding"
 msgstr "オンボーディング"
+
+#: src/copy/pricing.ts
+msgid "Once the workspace is approved"
+msgstr "ワークスペースの承認後"
+
+#: src/copy/landing-more.ts
+msgid "One answer to all conversations an incident brings"
+msgstr "障害で届いた会話すべてに 1 通の返信"
 
 #: src/copy/home.ts
 msgid "One binary"
@@ -1482,6 +2750,10 @@ msgstr "1 つのバイナリと Postgres。"
 msgid "One checkbox per component, and a link in every mail to change it or leave."
 msgstr "コンポーネントごとに1つのチェックボックスがあり、各メールには選択の変更や配信停止のリンクがあります。"
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and a Postgres. It runs on one machine with Compose and on Kubernetes with Helm; database migrations run by themselves when the server starts. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "Docker イメージ 1 つと Postgres 1 つ。1 台のマシンなら Compose、Kubernetes なら Helm で動きます。データベースのマイグレーションはサーバー起動時に自動で実行されます。サーバーとパネルは AGPL-3.0、SDK と API 契約は MIT。"
+
 #: src/copy/home.ts
 msgid "One Docker image and Postgres"
 msgstr "Docker イメージひとつと Postgres"
@@ -1490,10 +2762,18 @@ msgstr "Docker イメージひとつと Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "自分のサーバーに Docker イメージ 1 つと Postgres。"
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and Postgres; you set the limits."
+msgstr "Docker イメージ 1 つと Postgres。上限はあなたが決めます。"
+
 #: server/images.ts
 #: src/copy/brand.ts
 msgid "One inbox for every product you run."
 msgstr "運用するすべてのプロダクトに、ひとつの受信トレイを。"
+
+#: src/copy/landing.ts
+msgid "One line on your site, one package in your app."
+msgstr "サイトに 1 行、アプリに 1 パッケージ。"
 
 #: src/copy/home.ts
 msgid "One profile for each person, whichever channel they write from."
@@ -1511,6 +2791,10 @@ msgstr "あなたのドメインではページだけが提供され、API や�
 msgid "Only yours"
 msgstr "あなただけのもの"
 
+#: src/copy/pricing.ts
+msgid "Open a free account on our server or run the same open-source code on yours. Every part of Yuva, from e-mail to MCP, compared across hosted, self-hosted and a commercial license."
+msgstr "私たちのサーバーで無料アカウントを作るか、同じオープンソースのコードを自分のサーバーで動かしてください。メールから MCP まで、Yuva の各部分をホスト版、セルフホスト、商用ライセンスで比較します。"
+
 #: src/copy/contact.ts
 msgid "Open a GitHub issue"
 msgstr "GitHub で issue を作成"
@@ -1518,6 +2802,14 @@ msgstr "GitHub で issue を作成"
 #: src/copy/home.ts
 msgid "Open AI assistants"
 msgstr "AI アシスタントを開く"
+
+#: src/copy/landing-more.ts
+msgid "Open an account on our server, or run the same code on yours. Every part above is in all three."
+msgstr "私たちのサーバーでアカウントを作るか、同じコードを自分のサーバーで動かしてください。上の各部分は 3 つすべてにあります。"
+
+#: src/copy/pricing.ts
+msgid "Open an account on our server, or run the same code on yours. Every part from e-mail to MCP is on both roads; the difference is who runs the server."
+msgstr "私たちのサーバーでアカウントを作るか、同じコードを自分のサーバーで動かしてください。メールから MCP まで、どの部分もどちらの道にもあります。違いはサーバーを誰が運用するかです。"
 
 #: src/copy/contact.ts
 msgid "Open an issue"
@@ -1531,13 +2823,13 @@ msgstr "ほかの人も答えを見つけられるよう、GitHub で issue を�
 msgid "Open on my server"
 msgstr "自分のサーバーで開く"
 
-#: src/copy/ai.ts
-msgid "Open Plugins, select the plus button, then Add custom MCP server."
-msgstr "Plugins を開き、プラスボタンを選んで、Add custom MCP server を選びます。"
-
 #: src/copy/home.ts
 msgid "Open source"
 msgstr "オープンソース"
+
+#: src/copy/landing.ts
+msgid "Open source · one Docker image and Postgres · {n} languages"
+msgstr "オープンソース · Docker イメージ 1 つと Postgres · {n} 言語"
 
 #: src/copy/contact.ts
 msgid "Open source that stays open"
@@ -1552,25 +2844,26 @@ msgstr "ステータスページを開く"
 msgid "Open the API reference"
 msgstr "API リファレンスを開く"
 
-#: src/copy/ai.ts
-msgid "Open the assistant in your project's folder. It reads your code on your machine and sends none of it to Yuva."
-msgstr "プロジェクトのフォルダーでアシスタントを開きます。コードはお使いのマシン上で読み取られ、Yuva には一切送信されません。"
-
 #: src/copy/home.ts
 msgid "Open the templates"
 msgstr "テンプレートを開く"
+
+#: src/copy/landing-more.ts
+#: src/copy/pages.ts
+msgid "Open your inbox today."
+msgstr "今日、受信箱を開きましょう。"
 
 #: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "オープンソースのカスタマーメッセージング"
 
-#: src/shell/Footer.tsx
-msgid "Open-source customer messaging for teams that run many products."
-msgstr "多くのプロダクトを運用するチームのための、オープンソースのカスタマーメッセージング。"
-
 #: src/copy/docs.ts
 msgid "OpenAPI contract"
 msgstr "OpenAPI 契約"
+
+#: src/copy/landing-more.ts
+msgid "OpenID Connect or SAML 2.0: Google Workspace, Entra ID, Okta, Keycloak."
+msgstr "OpenID Connect または SAML 2.0：Google Workspace、Entra ID、Okta、Keycloak。"
 
 #: src/copy/templates.ts
 msgid "Opens Yuva's e-mail designer with this template. You sign in first if you have not."
@@ -1584,13 +2877,13 @@ msgstr "正常稼働"
 msgid "Optional: keep mail during an outage by adding a fallback address to the deploy command:"
 msgstr "任意: デプロイコマンドにフォールバック用アドレスを追加すると、障害中もメールを保持できます。"
 
-#: src/copy/ai.ts
-msgid "Or ask for one thing"
-msgstr "または、ひとつだけお願いする"
+#: src/copy/landing.ts
+msgid "Or \"type\": \"http\" and url in .vscode/mcp.json."
+msgstr "または .vscode/mcp.json に \"type\": \"http\" と url。"
 
-#: src/copy/ai.ts
-msgid "Or type the sentence:"
-msgstr "または、次の文を入力します。"
+#: src/copy/landing.ts
+msgid "Other IMAP"
+msgstr "その他の IMAP"
 
 #: src/copy/cloudflare-email.ts
 msgid "Other ways to bring mail in"
@@ -1604,6 +2897,10 @@ msgstr "そのほかの連絡方法"
 msgid "Other Yuva items"
 msgstr "その他の Yuva 項目"
 
+#: src/copy/pricing.ts
+msgid "Ours"
+msgstr "私たち"
+
 #: src/copy/status.ts
 msgid "Overall state"
 msgstr "全体の状態"
@@ -1613,21 +2910,49 @@ msgstr "全体の状態"
 msgid "Overview"
 msgstr "概要"
 
+#: src/copy/landing.ts
+msgid "Ozan sees the reply in his own mailbox, in the same thread."
+msgstr "Ozan さんは自分の受信箱の同じスレッドで返信を見ます。"
+
+#: src/copy/landing.ts
+msgid "Pace"
+msgstr "送信ペース"
+
 #: src/copy/shadcn.ts
 msgid "Package manager"
 msgstr "パッケージマネージャー"
+
+#: src/copy/landing-more.ts
+msgid "Page"
+msgstr "ページ"
+
+#: src/copy/landing.ts
+msgid "Page · yesterday"
+msgstr "ページ · 昨日"
 
 #: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "ページが見つかりません"
 
+#: src/copy/pricing.ts
+msgid "Pages"
+msgstr "ページ"
+
 #: src/copy/home.ts
 msgid "Pages and sources"
 msgstr "ページとソース"
 
+#: src/copy/pricing.ts
+msgid "panel, window, SDKs"
+msgstr "パネル、ウィンドウ、SDK"
+
 #: src/copy/docs.ts
 msgid "Parameters"
 msgstr "パラメーター"
+
+#: src/copy/pricing.ts
+msgid "Part"
+msgstr "部分"
 
 #: src/copy/status.ts
 msgid "Partial outage"
@@ -1637,6 +2962,10 @@ msgstr "一部障害"
 msgid "Partnership"
 msgstr "パートナーシップ"
 
+#: src/copy/landing.ts
+msgid "PASSED"
+msgstr "合格"
+
 #: src/copy/status.ts
 msgid "Past incidents and maintenance by month, each with its own page."
 msgstr "過去のインシデントとメンテナンスを月別に表示し、それぞれに専用ページがあります。"
@@ -1644,6 +2973,26 @@ msgstr "過去のインシデントとメンテナンスを月別に表示し、
 #: src/copy/docs.ts
 msgid "Payload"
 msgstr "ペイロード"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing"
+msgstr "支払いと請求"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing · Sefer"
+msgstr "支払いと請求 · Sefer"
+
+#: src/copy/landing.ts
+msgid "per {n}"
+msgstr "{n} あたり"
+
+#: src/copy/ai.ts
+msgid "per token or key; beyond that, 429 and Retry-After."
+msgstr "トークンまたはキーごと。超えると 429 と Retry-After。"
+
+#: src/copy/pricing.ts
+msgid "per workspace"
+msgstr "ワークスペースごと"
 
 #: src/copy/pages.ts
 msgid "Performance"
@@ -1654,16 +3003,44 @@ msgid "Phone"
 msgstr "スマートフォン"
 
 #: src/copy/ai.ts
-msgid "Pick your assistant"
-msgstr "アシスタントを選択"
+msgid "Pick a question"
+msgstr "質問を選ぶ"
 
 #: src/copy/status.ts
 msgid "Plain notices"
 msgstr "シンプルな通知"
 
+#: src/copy/landing-more.ts
+msgid "Planned · {n}"
+msgstr "予定 · {n}"
+
+#: src/copy/landing.ts
+msgid "Planned maintenance"
+msgstr "計画メンテナンス"
+
+#: src/copy/landing.ts
+msgid "Platform"
+msgstr "プラットフォーム"
+
+#: src/copy/landing-more.ts
+msgid "Posted to Slack"
+msgstr "Slack に投稿"
+
 #: src/copy/pages.ts
 msgid "Posts are published in English."
 msgstr "記事は英語で公開されます。"
+
+#: src/copy/ai.ts
+msgid "Prepare a newsletter draft for a list"
+msgstr "リスト向けのニュースレター下書きを用意"
+
+#: src/copy/ai.ts
+msgid "Prepares a newsletter design and draft, sends a test to you, reads the report."
+msgstr "ニュースレターのデザインと下書きを用意し、テストを送り、レポートを読みます。"
+
+#: src/copy/ai.ts
+msgid "Prepares the inbox, the chat channel and the install code."
+msgstr "受信箱、チャットチャネル、インストールコードを用意します。"
 
 #: src/copy/contact.ts
 msgid "Press"
@@ -1698,6 +3075,11 @@ msgstr "プレビューの幅"
 msgid "Previous"
 msgstr "前へ"
 
+#: src/copy/pricing.ts
+msgid "Price"
+msgstr "料金"
+
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Pricing"
 msgstr "料金"
@@ -1708,8 +3090,8 @@ msgid "Privacy"
 msgstr "プライバシー"
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "プロダクト"
 
@@ -1717,8 +3099,11 @@ msgstr "プロダクト"
 msgid "Product tour"
 msgstr "プロダクトツアー"
 
+#: src/copy/landing.ts
+msgid "Product update"
+msgstr "製品ニュース"
+
 #: src/copy/docs.ts
-#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "プロジェクト"
 
@@ -1730,13 +3115,30 @@ msgstr "Prop"
 msgid "Props"
 msgstr "Props"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Public pages"
+msgstr "公開ページ"
+
 #: src/copy/brand.ts
 msgid "publish a modified version under the Yuva name — rename your fork;"
 msgstr "変更したバージョンを Yuva の名称で公開すること。フォークの名前を変更してください。"
 
+#: src/copy/landing.ts
+msgid "Push notification"
+msgstr "プッシュ通知"
+
+#: src/copy/pricing.ts
+msgid "Push notifications"
+msgstr "プッシュ通知"
+
 #: src/copy/status.ts
 msgid "Pushed states"
 msgstr "プッシュされた状態"
+
+#: src/copy/ai.ts
+msgid "Puts the open conversations in order."
+msgstr "未対応の会話を並べ替えます。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Questions and answers"
@@ -1746,21 +3148,45 @@ msgstr "Q&A"
 msgid "Questions and bugs"
 msgstr "質問と不具合"
 
+#: src/copy/landing-more.ts
+msgid "Quote"
+msgstr "見積もり"
+
 #: src/copy/home.ts
 msgid "Ratings"
 msgstr "評価"
+
+#: src/copy/pricing.ts
+msgid "ratings and discussions"
+msgstr "評価とディスカッション"
 
 #: src/copy/header.ts
 msgid "Reach the people behind Yuva."
 msgstr "Yuva を作っている人たちに連絡できます。"
 
+#: src/copy/landing.ts
+msgid "React 18 or later."
+msgstr "React 18 以降。"
+
 #: src/copy/shadcn.ts
 msgid "React components for live chat, documentation page discussions and mailing list sign-up, copied into your shadcn/ui project."
 msgstr "ライブチャット、ドキュメントページのディスカッション、メーリングリスト登録のための React コンポーネントを、shadcn/ui プロジェクトにコピーします。"
 
+#: src/copy/landing.ts
+msgid "React hooks"
+msgstr "React フック"
+
+#: src/copy/pages.ts
+msgid "Read"
+msgstr "読む"
+
 #: src/copy/contact.ts
 msgid "Read LICENSING.md"
 msgstr "LICENSING.md を読む"
+
+#: src/copy/landing.ts
+msgid "Read the e-mail guide"
+msgstr "メールガイドを読む"
 
 #: src/copy/docs.ts
 msgid "Read the English page"
@@ -1779,12 +3205,12 @@ msgstr "Ingress 契約を読む"
 msgid "Read the license"
 msgstr "ライセンスを読む"
 
-#: src/copy/ai.ts
-msgid "Read the MCP guide"
-msgstr "MCP ガイドを読む"
-
 #: src/copy/pages.ts
 msgid "Read the post"
+msgstr "記事を読む"
+
+#: src/copy/landing.ts
+msgid "Read the posts"
 msgstr "記事を読む"
 
 #: src/copy/home.ts
@@ -1792,9 +3218,17 @@ msgstr "記事を読む"
 msgid "Read the quick start"
 msgstr "クイックスタートを読む"
 
+#: src/copy/site.ts
+msgid "Read the setup"
+msgstr "インストール手順を読む"
+
 #: src/copy/cloudflare-email.ts
 msgid "Read the setup guide"
 msgstr "セットアップガイドを読む"
+
+#: src/copy/landing.ts
+msgid "Read them all"
+msgstr "すべて読む"
 
 #: src/copy/home.ts
 msgid "read through MCP"
@@ -1803,6 +3237,22 @@ msgstr "MCP 経由で読み取り"
 #: src/copy/brand.ts
 msgid "Read TRADEMARK.md"
 msgstr "TRADEMARK.md を読む"
+
+#: src/copy/landing-more.ts
+msgid "Reader · 3 votes"
+msgstr "読者 · 3 票"
+
+#: src/copy/ai.ts
+msgid "Reads analytics: which page started how many conversations."
+msgstr "アナリティクスを読みます：どのページから何件の会話が生まれたか。"
+
+#: src/copy/ai.ts
+msgid "Reads your project and writes a short plan to add Yuva."
+msgstr "プロジェクトを読み、Yuva を追加する短い計画を書きます。"
+
+#: src/copy/ai.ts
+msgid "Ready prompts."
+msgstr "用意されたプロンプト。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Real conversations"
@@ -1820,6 +3270,10 @@ msgstr "サーバーなしでメールを受信。"
 msgid "Receive your support e-mail in Yuva with Cloudflare Email Routing and the open-source Yuva Email Worker. Signed delivery, threaded conversations, no mail server to run."
 msgstr "Cloudflare Email Routing とオープンソースの Yuva Email Worker で、サポートメールを Yuva に受信します。署名付き配信、スレッド化された会話、運用するメールサーバーは不要です。"
 
+#: src/copy/landing.ts
+msgid "Records disappeared when the period changed"
+msgstr "期間を変えると記録が消えていた"
+
 #: src/copy/cloudflare-email.ts
 msgid "Refusals reach the sender"
 msgstr "拒否は送信者に届きます"
@@ -1833,6 +3287,10 @@ msgid "Release history"
 msgstr "リリース履歴"
 
 #: src/copy/pages.ts
+msgid "Release notes"
+msgstr "リリースノート"
+
+#: src/copy/pages.ts
 msgid "Release notes are written in English."
 msgstr "リリースノートは英語で書かれています。"
 
@@ -1840,7 +3298,7 @@ msgstr "リリースノートは英語で書かれています。"
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Releases"
 msgstr "リリース"
 
@@ -1848,13 +3306,37 @@ msgstr "リリース"
 msgid "Removed"
 msgstr "削除"
 
+#: src/copy/landing.ts
+msgid "replied"
+msgstr "返信"
+
+#: src/copy/landing.ts
+msgid "Replies are drafts. The assistant sends on its own only if the workspace allows it."
+msgstr "返信は下書きです。アシスタントが自分で送るのは、ワークスペースが許可した場合だけです。"
+
+#: src/copy/landing.ts
+msgid "reply"
+msgstr "返信"
+
+#: src/copy/landing-more.ts
+msgid "Reply from Slack; feedback becomes an issue and its state reaches the customer."
+msgstr "Slack から返信。フィードバックは issue になり、その状態がお客様に届きます。"
+
+#: src/copy/landing-more.ts
+msgid "Reply sent"
+msgstr "返信を送信"
+
+#: src/copy/landing.ts
+msgid "Reply sent {n}"
+msgstr "返信送信 {n}"
+
 #: src/copy/status.ts
 msgid "Reply to linked"
 msgstr "リンクされた会話へ返信"
 
-#: src/shell/Footer.tsx
-msgid "Report a vulnerability"
-msgstr "脆弱性を報告"
+#: src/copy/landing.ts
+msgid "reply, with one sentence edited"
+msgstr "返信、1 文を修正"
 
 #: src/shell/DocsLayout.tsx
 msgid "Report an issue"
@@ -1865,6 +3347,8 @@ msgid "Report vulnerabilities privately through GitHub, never in a public issue.
 msgstr "脆弱性は、公開の issue ではなく、GitHub 経由で非公開で報告してください。"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
 msgid "Reports"
 msgstr "レポート"
 
@@ -1883,6 +3367,10 @@ msgstr "必須"
 #: src/copy/shadcn.ts
 msgid "Requirements"
 msgstr "必要なもの"
+
+#: src/copy/landing-more.ts
+msgid "Resolved · {n} · started at 09:40. Meanwhile the chat window and the apps showed the incident before anyone wrote."
+msgstr "解決済み · {n} · 9:40 に発生。その間、チャットウィンドウとアプリは誰かが書く前に障害を表示していました。"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
@@ -1905,14 +3393,27 @@ msgstr "レスポンス"
 msgid "REST and MCP"
 msgstr "REST と MCP"
 
+#: src/copy/landing.ts
+msgid "Review before sending"
+msgstr "送信前チェック"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
 msgid "Roadmap"
 msgstr "ロードマップ"
+
+#: src/copy/landing-more.ts
+msgid "Roadmap guide"
+msgstr "ロードマップのガイド"
 
 #: src/copy/brand.ts
 msgid "Rotate it"
 msgstr "ローテーションする"
+
+#: src/copy/landing-more.ts
+msgid "Routing slip · Ozan Erdem · “The API returns 502 errors”"
+msgstr "回覧票 · Ozan Erdem ·「API が 502 エラーを返す」"
 
 #: src/copy/pages.ts
 msgid "RSS feed"
@@ -1922,17 +3423,29 @@ msgstr "RSS フィード"
 msgid "Run this in a shadcn project. The files are copied into your own code."
 msgstr "shadcn プロジェクトで実行してください。ファイルはあなた自身のコードにコピーされます。"
 
+#: src/copy/pricing.ts
+msgid "sales@, billing@ and personal mailboxes"
+msgstr "sales@、billing@、個人のメールボックス"
+
+#: src/copy/pricing.ts
+msgid "Same"
+msgstr "同じ"
+
+#: src/copy/landing.ts
+msgid "Save a seat"
+msgstr "席を予約"
+
 #: src/copy/brand.ts
 msgid "say that your product uses, integrates with or is built on Yuva;"
 msgstr "自社のプロダクトが Yuva を使用している、Yuva と連携している、または Yuva をベースに作られていると述べること。"
 
-#: src/copy/ai.ts
-msgid "Say this"
-msgstr "こう伝える"
-
 #: src/copy/docs.ts
 msgid "Schemas and every field are in the OpenAPI contract."
 msgstr "スキーマと全フィールドは OpenAPI 契約に記載されています。"
+
+#: src/copy/landing.ts
+msgid "Script tag"
+msgstr "script タグ"
 
 #: src/copy/home.ts
 msgid "SDKs and API contract"
@@ -1942,9 +3455,29 @@ msgstr "SDK と API 契約"
 msgid "Search docs"
 msgstr "ドキュメントを検索"
 
+#: src/copy/landing-more.ts
+msgid "Search is twice as fast."
+msgstr "検索が 2 倍速くなりました。"
+
 #: src/copy/docs.ts
 msgid "Search the docs"
 msgstr "ドキュメントを検索"
+
+#: src/copy/landing.ts
+msgid "search_conversations · \"card\" · Sefer · open"
+msgstr "search_conversations · \"カード\" · Sefer · 未対応"
+
+#: src/copy/landing-more.ts
+msgid "Searched, not found:"
+msgstr "検索されたが見つからなかった："
+
+#: src/copy/landing-more.ts
+msgid "Searches that found nothing name the next article"
+msgstr "結果のない検索が次の記事を教えてくれる"
+
+#: src/copy/ai.ts
+msgid "Searches the inbox, reads conversations, summarizes, adds notes, assigns, snoozes, labels."
+msgstr "受信箱を検索し、会話を読み、要約し、メモを付け、割り当て、スヌーズし、ラベルを付けます。"
 
 #: src/copy/header.ts
 msgid "Sections"
@@ -1967,9 +3500,21 @@ msgstr "サポートの状況と、チームのメンバーをご覧いただけ
 msgid "See what is planned"
 msgstr "今後の予定を見る"
 
+#: src/copy/landing.ts
+msgid "See what's new"
+msgstr "最新情報を見る"
+
 #: src/copy/home.ts
 msgid "See who visits your sites and apps, with no cookies and no stored IP addresses."
 msgstr "Cookie も保存された IP アドレスもなしで、サイトやアプリの訪問者を把握できます。"
+
+#: src/copy/landing.ts
+msgid "Sefer is under maintenance on December 31, 02:00–04:00"
+msgstr "Sefer は 12 月 31 日 02:00〜04:00 にメンテナンスを行います"
+
+#: src/copy/landing.ts
+msgid "Sefer maintenance notice"
+msgstr "Sefer メンテナンスのお知らせ"
 
 #: src/copy/home.ts
 msgid "Self-hosted"
@@ -1992,13 +3537,37 @@ msgstr "テストメッセージを送信して、パネルに会話が現れる
 msgid "Send a working or an outage state yourself. Alertmanager and Grafana alerts are accepted as they are."
 msgstr "稼働中や障害の状態を自分で送れます。Alertmanager と Grafana のアラートはそのまま受け付けます。"
 
+#: src/copy/landing.ts
+msgid "Send as Elif"
+msgstr "Elif として送信"
+
 #: src/copy/home.ts
 msgid "Send newsletters to your mailing lists and see what readers do with them."
 msgstr "メーリングリストにニュースレターを送り、読者の反応を確認できます。"
 
+#: src/copy/landing.ts
+msgid "Send to Claude"
+msgstr "Claude に送信"
+
 #: src/copy/status.ts
 msgid "Send us a message"
 msgstr "メッセージを送る"
+
+#: src/copy/landing.ts
+msgid "Sender identity (legal name, postal address)"
+msgstr "送信者情報（正式名称、郵送先住所）"
+
+#: src/copy/landing.ts
+msgid "Sends nothing when Do Not Track or GPC is on"
+msgstr "Do Not Track または GPC が有効なら何も送らない"
+
+#: src/copy/landing.ts
+msgid "sent"
+msgstr "送信済み"
+
+#: src/copy/landing.ts
+msgid "SENT"
+msgstr "送信済み"
 
 #: src/copy/home.ts
 msgid "sent by your own app"
@@ -2008,17 +3577,29 @@ msgstr "自分のアプリから送信"
 msgid "Serve the page at an address such as status.example.com. Add a CNAME record and a TXT record that shows the domain is yours, and Yuva checks them for you."
 msgstr "status.example.com のようなアドレスでページを提供します。ドメインがあなたのものだと示す CNAME レコードと TXT レコードを追加すれば、Yuva が確認します。"
 
+#: src/copy/pricing.ts
+msgid "Server"
+msgstr "サーバー"
+
 #: src/copy/templates.ts
 msgid "Server address"
 msgstr "サーバーのアドレス"
 
+#: src/copy/landing.ts
+msgid "Server address and password"
+msgstr "サーバーのアドレスとパスワード"
+
+#: src/copy/pricing.ts
+msgid "Server AGPL-3.0, SDKs MIT"
+msgstr "サーバー AGPL-3.0、SDK MIT"
+
+#: src/copy/pricing.ts
+msgid "Server and license"
+msgstr "サーバーとライセンス"
+
 #: src/copy/home.ts
 msgid "server and panel"
 msgstr "サーバーとパネル"
-
-#: src/shell/Footer.tsx
-msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
-msgstr "サーバーとパネルは AGPL-3.0、SDK と API 契約は MIT です。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Set it up in a few steps"
@@ -2032,9 +3613,22 @@ msgstr "チャネルを設定する"
 msgid "Set up and run"
 msgstr "セットアップと運用"
 
-#: src/copy/ai.ts
-msgid "Set up Yuva analytics for this site, with a goal for sign-ups."
-msgstr "このサイトに Yuva アナリティクスをセットアップして、サインアップのゴールを設定してください。"
+#: src/copy/landing.ts
+msgid "Sets no cookie and writes nothing to the device"
+msgstr "Cookie を置かず、端末に何も書き込まない"
+
+#: src/copy/landing.ts
+msgid "Setup"
+msgstr "インストール"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "shadcn components"
+msgstr "shadcn コンポーネント"
+
+#: src/copy/landing.ts
+msgid "Shake to send feedback"
+msgstr "シェイクでフィードバック"
 
 #: src/copy/pages.ts
 msgid "Share"
@@ -2044,21 +3638,45 @@ msgstr "共有"
 msgid "Shared addresses like sales@ and people's own mailboxes, in the inbox your team already uses. Yuva is the mailbox: your domain's mail is routed to it. It is not an IMAP server for mail apps."
 msgstr "sales@ のような共有アドレスと個人のメールボックスを、チームがすでに使っている受信トレイで扱えます。Yuva がメールボックスそのものです。ドメインのメールは Yuva に振り分けられます。メールアプリ向けの IMAP サーバーではありません。"
 
+#: src/copy/landing.ts
+msgid "Shared mailboxes such as sales@ and billing@, and everyone's personal mailbox; a personal mailbox is read only by its owner and the people they allow."
+msgstr "sales@ や billing@ のような共有メールボックスと、各メンバー個人のメールボックス。個人のメールボックスは本人と本人が許可した人だけが読めます。"
+
 #: src/copy/home.ts
 msgid "shared, or one for each person"
 msgstr "共有、または1人に1つ"
+
+#: src/copy/landing-more.ts
+msgid "Shipped · {n}"
+msgstr "リリース済み · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Short, dated entries labelled New, Improved or Fixed. A customer who reported a bug sees it fixed where they asked."
+msgstr "新機能・改善・修正のラベルが付いた、日付入りの短い項目。バグを報告したお客様は、質問した場所で修正を確認できます。"
+
+#: src/copy/landing.ts
+msgid "Shortens the IP (/24, /48), finds the place, forgets it"
+msgstr "IP を短縮し（/24、/48）、場所を割り出して忘れる"
+
+#: src/copy/landing.ts
+msgid "Show support load: conversations a day"
+msgstr "サポートの負荷を表示：1 日あたりの会話"
 
 #: src/copy/status.ts
 msgid "Show your status in your site's footer: the state in words, a strip of the last 90 days with uptime, and a link to your page. It is one script and one element."
 msgstr "サイトのフッターにステータスを表示します。言葉による状態、稼働率つきの直近90日間のストリップ、ページへのリンク。スクリプト1つと要素1つです。"
 
-#: src/copy/ai.ts
-msgid "Sign in from Gemini CLI:"
-msgstr "Gemini CLI からサインインします。"
+#: src/copy/site.ts
+msgid "Sign in"
+msgstr "ログイン"
 
-#: src/copy/ai.ts
-msgid "Sign in. Your browser opens Yuva:"
-msgstr "サインインします。ブラウザーで Yuva が開きます。"
+#: src/copy/landing.ts
+msgid "Sign in with {name}"
+msgstr "{name} でログイン"
+
+#: src/copy/landing.ts
+msgid "Sign in with Microsoft; no password"
+msgstr "Microsoft でログイン。パスワード不要"
 
 #: src/copy/header.ts
 msgid "Signed events and user tokens."
@@ -2068,6 +3686,19 @@ msgstr "署名付きイベントとユーザートークン。"
 msgid "signed, for every new message"
 msgstr "新しいメッセージごとに署名付きで"
 
+#: src/copy/landing.ts
+msgid "Since 09:40 a third of our API requests return 502. Our checkout page is affected too."
+msgstr "9:40 以降、API リクエストの 3 分の 1 が 502 を返しています。決済ページにも影響が出ています。"
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Single sign-on"
+msgstr "シングルサインオン"
+
+#: src/copy/site.ts
+msgid "Site"
+msgstr "サイト"
+
 #: src/copy/brand.ts
 msgid "Sizes"
 msgstr "サイズ"
@@ -2075,6 +3706,18 @@ msgstr "サイズ"
 #: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "コンテンツへスキップ"
+
+#: src/copy/landing-more.ts
+msgid "SLA clock started"
+msgstr "SLA タイマー開始"
+
+#: src/copy/landing-more.ts
+msgid "SLA met with 18 minutes to spare"
+msgstr "SLA を 18 分の余裕で達成"
+
+#: src/copy/landing-more.ts
+msgid "Slack, GitHub and Linear"
+msgstr "Slack、GitHub、Linear"
 
 #: src/copy/home.ts
 msgid "so users write as themselves"
@@ -2088,18 +3731,26 @@ msgstr "一部のシステムが停止しています"
 msgid "Something else"
 msgstr "その他"
 
-#: src/shell/Footer.tsx
-msgid "Source code on GitHub"
-msgstr "GitHub のソースコード"
-
 #: src/copy/contact.ts
 msgid "Stage"
 msgstr "ステージ"
+
+#: src/copy/landing-more.ts
+msgid "Standard Webhooks signatures; 2xx within {n} seconds, retries for about 24 hours."
+msgstr "Standard Webhooks 署名。{n} 秒以内に 2xx、再試行は約 24 時間。"
+
+#: src/copy/landing-more.ts
+msgid "Start for free."
+msgstr "無料で始める。"
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Start free"
 msgstr "無料ではじめる"
+
+#: src/copy/landing.ts
+msgid "Start over"
+msgstr "最初からやり直す"
 
 #: src/copy/status.ts
 msgid "Start with the guide."
@@ -2109,14 +3760,35 @@ msgstr "ガイドから始めましょう。"
 msgid "Starter designs for the e-mail designer, in English, Turkish and German. Preview one, then open it in Yuva and make it yours."
 msgstr "メールデザイナー用のスターターデザイン(英語、トルコ語、ドイツ語)。プレビューして、Yuva で開き、自分好みに仕上げましょう。"
 
+#: src/copy/ai.ts
+msgid "Starts a mailbox migration; waits for you to approve the trial scan."
+msgstr "メールボックスの移行を始め、試験スキャンの承認を待ちます。"
+
+#: src/copy/landing.ts
+msgid "Status"
+msgstr "ステータス"
+
+#: src/copy/landing.ts
+msgid "Status and help"
+msgstr "ステータスとヘルプ"
+
 #: src/copy/status.ts
 msgid "Status by Yuva"
 msgstr "Yuva によるステータス"
 
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Status page"
+msgstr "ステータスページ"
+
+#: src/copy/landing-more.ts
+msgid "Status page guide"
+msgstr "ステータスページのガイド"
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "ステータスページ"
 
@@ -2124,17 +3796,45 @@ msgstr "ステータスページ"
 msgid "Status pages for your products | Yuva"
 msgstr "製品のためのステータスページ | Yuva"
 
+#: src/copy/landing-more.ts
+msgid "Status pushed from your monitoring"
+msgstr "監視ツールからのステータス"
+
+#: src/copy/landing.ts
+msgid "Status, help, roadmap"
+msgstr "ステータス、ヘルプ、ロードマップ"
+
 #: src/copy/home.ts
 msgid "stay inside the team"
 msgstr "チーム内にとどまる"
+
+#: src/copy/landing.ts
+msgid "Step {n} / 4"
+msgstr "ステップ {n} / 4"
+
+#: src/copy/landing.ts
+msgid "Stores no IP address"
+msgstr "IP アドレスを保存しない"
 
 #: src/copy/brand.ts
 msgid "Stretch or squash it"
 msgstr "引き伸ばしたり、つぶしたりしない"
 
+#: src/copy/landing.ts
+msgid "Subject: {n}"
+msgstr "件名：{n}"
+
+#: src/copy/landing.ts
+msgid "Subscribe to updates"
+msgstr "更新を購読"
+
 #: src/copy/home.ts
 msgid "Subscribers"
 msgstr "購読者"
+
+#: src/copy/ai.ts
+msgid "Suggests linking feedback to roadmap ideas."
+msgstr "フィードバックをロードマップのアイデアに紐付けることを提案します。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Support e-mail through Cloudflare Email Routing | Yuva"
@@ -2144,21 +3844,55 @@ msgstr "Cloudflare Email Routing でサポートメール | Yuva"
 msgid "Support e-mail through Cloudflare."
 msgstr "Cloudflare 経由のサポートメール。"
 
+#: src/copy/landing.ts
+msgid "SwiftUI and Jetpack Compose screens, ready."
+msgstr "SwiftUI と Jetpack Compose の画面を用意済み。"
+
+#: src/copy/landing.ts
+msgid "SwiftUI conversation list, conversation with attachments, feedback form, shake to send feedback, push."
+msgstr "SwiftUI の会話一覧、添付ファイル付きの会話、フィードバックフォーム、シェイクでフィードバック、プッシュ。"
+
 #: src/copy/pages.ts
 msgid "Tag on GitHub"
 msgstr "GitHub のタグ"
 
+#: src/copy/ai.ts
+msgid "Takes no passwords: you type the mailbox password on Yuva's own page."
+msgstr "パスワードは受け取りません。メールボックスのパスワードは Yuva のページにあなたが入力します。"
+
+#: src/copy/landing.ts
+msgid "Tap a letter: it gets answered and the count on the rack drops."
+msgstr "手紙をタップすると返信され、棚の数字が減ります。"
+
 #: src/copy/status.ts
 msgid "TCP"
 msgstr "TCP"
+
+#: src/copy/pricing.ts
+msgid "Team"
+msgstr "チーム"
+
+#: src/copy/pricing.ts
+msgid "Team and developers"
+msgstr "チームと開発者"
 
 #: src/copy/home.ts
 msgid "Team and reports"
 msgstr "チームとレポート"
 
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Team mail"
 msgstr "チームメール"
+
+#: src/copy/landing.ts
+msgid "Team mail."
+msgstr "チームの受信箱。"
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Team work"
+msgstr "チームワーク"
 
 #: src/copy/contact.ts
 msgid "Teams can use our hosted service, and because every contribution is made under a CLA, Yuva can also be offered under a commercial license."
@@ -2172,21 +3906,27 @@ msgstr "お客様に聞かれる前に、何が止まっているかを伝えま
 msgid "Tell customers what works."
 msgstr "お客様に、何が動いているかを伝えましょう。"
 
-#: src/copy/ai.ts
-msgid "Tell your assistant to add Yuva."
-msgstr "アシスタントに Yuva の追加を頼みましょう。"
-
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Template gallery"
 msgstr "テンプレートギャラリー"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Templates"
 msgstr "テンプレート"
 
+#: src/copy/landing-more.ts
+msgid "Text, number, date, choice, checkbox; can be required on close."
+msgstr "テキスト、数値、日付、選択、チェックボックス。クローズ時に必須にできます。"
+
 #: src/copy/status.ts
 msgid "The address of your status page."
 msgstr "ステータスページのアドレス。"
+
+#: src/copy/pricing.ts
+msgid "The AGPL asks you to share the source of a server you changed when you offer it over a network. If that does not suit you: since every contribution is made under the CLA, Yuva can also be licensed commercially."
+msgstr "AGPL では、変更したサーバーをネットワーク越しに提供する場合、そのソースコードの公開が求められます。それが合わない場合でも、すべての貢献は CLA のもとで行われているため、Yuva は商用ライセンスでも提供できます。"
 
 #: src/copy/home.ts
 msgid "The analytics overview in the panel: 30 days of visitors, pageviews and bounce rate, a daily chart with a note on the day a newsletter went out, and the top pages and sources."
@@ -2208,25 +3948,49 @@ msgstr "API の動作が遅くなっています"
 msgid "The API is slow and some chats are delayed."
 msgstr "API が遅く、一部のチャットが遅延しています。"
 
+#: src/copy/landing.ts
+msgid "The API returns 502 errors"
+msgstr "API が 502 エラーを返す"
+
 #: src/copy/ai.ts
-msgid "The assistant acts as you, with no more access than you approve, and asks before it changes anything."
-msgstr "アシスタントはあなたとして動作し、承認した範囲を超えるアクセス権は持たず、変更の前に必ず確認します。"
+msgid "the assistant acts as you, with no more access than you have."
+msgstr "アシスタントはあなたとして動き、あなた以上の権限は持ちません。"
+
+#: src/copy/pricing.ts
+msgid "The assistant sends on its own"
+msgstr "アシスタントが自分で送る"
+
+#: src/copy/landing.ts
+msgid "The assistant writes, your team sends."
+msgstr "アシスタントが書き、チームが送る。"
 
 #: src/copy/status.ts
 msgid "The band for your own site"
 msgstr "自分のサイト用のバンド"
 
+#: src/copy/landing.ts
+msgid "The channel sends itself a test mail and reads the result:"
+msgstr "チャネルが自分宛てにテストメールを送り、結果を読み取ります："
+
+#: src/copy/landing.ts
+msgid "The chat panel's code is copied into your project: conversation list, conversation and composer, in your design system."
+msgstr "チャットパネルのコードがプロジェクトにコピーされます。会話一覧、会話、入力欄を、あなたのデザインシステムで。"
+
 #: src/copy/status.ts
 msgid "The chat widget with a line above the conversations: elevated API response times, minor, investigating, with a link to the details."
 msgstr "会話の上に1行を表示したチャットウィジェット：API の応答時間の増加、軽微、調査中、詳細へのリンクつき。"
 
+#: src/copy/landing.ts
+msgid "The chat window and the in-app screens are Yuva's own; below are real screenshots. Pick an install and the screen it gives appears beside it."
+msgstr "チャットウィンドウとアプリ内の画面は Yuva のものです。下は実際のスクリーンショット。インストール方法を選ぶと、それが提供する画面が横に表示されます。"
+
+#: src/copy/pricing.ts
+msgid "The code is the same. What changes is who runs the server and who sets the limits."
+msgstr "コードは同じです。変わるのは、誰がサーバーを運用し、誰が上限を決めるかです。"
+
 #: src/copy/header.ts
 msgid "The code, open source."
 msgstr "コードは、オープンソース。"
-
-#: src/copy/ai.ts
-msgid "The commands below follow what you type."
-msgstr "下のコマンドは、入力した内容に合わせて変わります。"
 
 #: src/copy/docs.ts
 msgid "The English page has changed since this translation was last updated."
@@ -2236,13 +4000,17 @@ msgstr "この翻訳が最後に更新されてから、英語のページが変
 msgid "The events Yuva sends to your webhook endpoints and the payload of each."
 msgstr "Yuva が Webhook エンドポイントに送信するイベントと、それぞれのペイロード。"
 
-#: src/copy/ai.ts
-msgid "The first time the assistant uses Yuva, your browser opens Yuva to sign in."
-msgstr "アシスタントが初めて Yuva を使うとき、サインインのためにブラウザーで Yuva が開きます。"
+#: src/copy/landing-more.ts
+msgid "The help center, status page, what's new and roadmap are plain HTML pages your server draws; two components add ratings and discussions to your own docs site. All are tied to an inbox: whoever asks still writes to the same team."
+msgstr "ヘルプセンター、ステータスページ、最新情報、ロードマップは、あなたのサーバーが描くシンプルな HTML ページです。2 つのコンポーネントで、自分のドキュメントサイトに評価とディスカッションを追加できます。すべて受信箱に結び付いているので、質問した人は同じチームに書くことになります。"
 
 #: src/copy/shadcn.ts
 msgid "The labels are listed on {title}."
 msgstr "ラベルの一覧は {title} にあります。"
+
+#: src/copy/landing-more.ts
+msgid "The last 60 days, per component"
+msgstr "過去 60 日、コンポーネント別"
 
 #: src/copy/status.ts
 msgid "The line appears and goes away with the incident."
@@ -2256,41 +4024,113 @@ msgstr "マークは、アプリストアの掲載から 16 ピクセルのブ�
 msgid "The mark on its rounded square. Use it wherever Yuva appears as an app or a link."
 msgstr "角丸の正方形に収めたマークです。Yuva をアプリやリンクとして表示する場所で使ってください。"
 
+#: src/copy/landing.ts
+msgid "The messages in the file. For very large mailboxes and programs without IMAP."
+msgstr "ファイル内のメッセージ。非常に大きなメールボックスや IMAP のないソフト向け。"
+
 #: src/copy/brand.ts
 msgid "The name and this site are set in Geist, an open-source typeface under the SIL Open Font License."
 msgstr "名称とこのサイトは、SIL Open Font License のオープンソース書体 Geist で組まれています。"
+
+#: src/copy/landing-more.ts
+msgid "The note stays in the conversation and the customer does not see it; whoever is called with @ gets notified."
+msgstr "メモは会話に残り、お客様には見えません。@ でメンションされた人に通知が届きます。"
 
 #: src/copy/home.ts
 msgid "The panel with feedback sent from a mobile app: a bug report with the app version, device and screen, next to the conversation list."
 msgstr "モバイルアプリから送られたフィードバックが表示されたパネル: アプリのバージョン、デバイス、画面が記録された不具合レポートが、会話一覧の隣に表示されています。"
 
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages."
+msgstr "パネル、チャットウィンドウ、iOS と Android のライブラリ、そしてこのサイトは {n} 言語に対応しています。"
+
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages. Tap a stamp."
+msgstr "パネル、チャットウィンドウ、iOS と Android のライブラリ、そしてこのサイトは {n} 言語に対応しています。切手をタップしてください。"
+
 #: src/copy/docs.ts
 msgid "The payloads Yuva sends to your webhook endpoints."
 msgstr "Yuva が Webhook エンドポイントに送信するペイロード。"
+
+#: src/copy/landing.ts
+msgid "The payment provider confirmed late and the booking came back. Elif, can you let Merve know?"
+msgstr "決済代行の確認が遅れ、予約が戻りました。Elif、Merve さんに知らせてくれる？"
 
 #: src/copy/shadcn.ts
 msgid "The preview runs on sample data. It needs no network and no channel."
 msgstr "プレビューはサンプルデータで動作します。ネットワークもチャネルも不要です。"
 
+#: src/copy/ai.ts
+msgid "The provider is Google Workspace. I created the migration; type the app password on this Yuva page yourself, not in the chat. Once you approve the trial scan, I start copying."
+msgstr "プロバイダーは Google Workspace です。移行を作成しました。アプリパスワードはチャットではなく、この Yuva のページにご自身で入力してください。試験スキャンを承認いただければコピーを始めます。"
+
 #: src/copy/status.ts
 msgid "The public page"
 msgstr "公開ページ"
+
+#: src/copy/landing.ts
+msgid "The reply appears in the chat window Merve opened on the site."
+msgstr "返信は、Merve さんがサイトで開いたチャットウィンドウに表示されます。"
+
+#: src/copy/landing.ts
+msgid "The reply goes back the way it came."
+msgstr "返信は来た道を戻ります。"
+
+#: src/copy/landing-more.ts
+msgid "The reply goes by e-mail in the same thread. Reports count the first-reply time and the SLA result."
+msgstr "返信はメールで同じスレッドに送られます。レポートは初回返信までの時間と SLA の結果を数えます。"
 
 #: src/copy/home.ts
 msgid "The report of a sent newsletter in the panel: 240 sent, 5 unsubscribed and 56 who clicked a link, a chart over time and the number of clicks on each link."
 msgstr "パネルで見る、送信済みニュースレターのレポート: 送信 240 件、配信停止 5 件、リンククリック 56 件、時系列のグラフ、各リンクのクリック数。"
 
+#: src/copy/ai.ts
+msgid "The report of a sent newsletter."
+msgstr "送信済みニュースレターのレポート。"
+
+#: src/copy/landing-more.ts
+msgid "The same code, if the AGPL's source-sharing condition does not suit you."
+msgstr "AGPL のソース公開条件が合わない場合の、同じコード。"
+
+#: src/copy/landing.ts
+msgid "The same window; useyuva also gives a client that runs outside the browser (Node 22+, Bun, Deno)."
+msgstr "同じウィンドウ。useyuva はブラウザー外で動くクライアントも提供します（Node 22+、Bun、Deno）。"
+
+#: src/copy/landing-more.ts
+msgid "The Sefer app"
+msgstr "Sefer アプリ"
+
 #: src/copy/contact.ts
 msgid "The server and panel are AGPL-3.0, the SDKs and API contract MIT. Improvements to the core stay public."
 msgstr "サーバーとパネルは AGPL-3.0、SDK と API 契約は MIT です。コアの改善は公開されたままです。"
+
+#: src/copy/landing.ts
+msgid "The shared route link opens empty"
+msgstr "共有したルートのリンクが空で開く"
 
 #: src/copy/status.ts
 msgid "The state in words, the affected components and the updates, with no images, tracking or promotion. In English, Turkish or German."
 msgstr "言葉による状態、影響を受けるコンポーネントと更新。画像、トラッキング、宣伝はありません。英語、トルコ語、ドイツ語で提供します。"
 
+#: src/copy/ai.ts
+msgid "The three most frequent searches with no result: “change billing address” (23), “delete card” (17), “two-step sign-in” (9). I wrote three drafts; publishing is up to your team."
+msgstr "結果のない検索の上位 3 件：「請求先住所の変更」（23）、「カード削除」（17）、「2 段階ログイン」（9）。下書きを 3 つ書きました。公開するかどうかはチームが決めます。"
+
+#: src/copy/landing-more.ts
+msgid "The time counts in the inbox's business hours; it warns before it runs out and says so if it is missed."
+msgstr "受信箱の営業時間内で時間が進み、期限前に警告し、超過したら知らせます。"
+
 #: src/copy/home.ts
 msgid "The tools a support team usually rents separately, in the same server and the same panel."
 msgstr "サポートチームがふだん個別に契約しているツールを、同じサーバーと同じパネルで。"
+
+#: src/copy/landing.ts
+msgid "The week in brief"
+msgstr "今週のまとめ"
+
+#: src/copy/ai.ts
+msgid "The week's report; with a traffic and support part if allowed."
+msgstr "今週のレポート。許可されていればトラフィックとサポートの項目付き。"
 
 #: src/copy/status.ts
 msgid "The widget and the apps show it in each language they speak."
@@ -2320,6 +4160,10 @@ msgstr "Yuva Email Worker は生のメッセージとエンベロープを読み
 msgid "The Yuva logo, colours and typeface, ready for articles, integrations and app listings. Please read the rules for the name and logo before you use them."
 msgstr "記事、連携、アプリ掲載にすぐ使える Yuva のロゴ、カラー、書体。使用前に名称とロゴのルールをお読みください。"
 
+#: src/copy/ai.ts
+msgid "The yuva mcp stdio bridge and the yuva.mcpb package for Claude Desktop; in the MCP Registry as {n}."
+msgstr "stdio ブリッジ yuva mcp と Claude Desktop 用の yuva.mcpb パッケージ。MCP Registry では {n} として。"
+
 #: src/copy/home.ts
 msgid "The Yuva messaging panel: conversations from e-mail, live chat and apps in one list, and a conversation open as a chat, with a team note and a reply an assistant drafted for a teammate to send."
 msgstr "Yuva のメッセージングパネル: メール、ライブチャット、アプリからの会話を 1 つの一覧にまとめ、会話をチャットとして表示。チームのメモと、アシスタントが下書きして同僚が送信する返信付き。"
@@ -2327,6 +4171,10 @@ msgstr "Yuva のメッセージングパネル: メール、ライブチャッ�
 #: src/copy/shadcn.ts
 msgid "The Yuva registry is a set of components and hooks that the shadcn CLI copies into your project. They use your theme and talk to Yuva through the useyuva client, and they are yours to edit."
 msgstr "Yuva レジストリは、shadcn CLI がプロジェクトにコピーするコンポーネントとフックの集まりです。あなたのテーマを使い、useyuva クライアント経由で Yuva と通信し、自由に編集できます。"
+
+#: src/copy/landing.ts
+msgid "The YuvaChat, YuvaPageFeedback, YuvaDiscussions and YuvaSubscribe components, and identity and webhook routes on the server."
+msgstr "YuvaChat、YuvaPageFeedback、YuvaDiscussions、YuvaSubscribe コンポーネントと、サーバー側の ID・Webhook ルート。"
 
 #: src/copy/status.ts
 msgid "Their choice"
@@ -2339,6 +4187,10 @@ msgstr "購読者の言語"
 #: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "テーマ"
+
+#: src/copy/landing.ts
+msgid "There was a customer in the Sefer inbox who couldn't delete their card. Find them and write a reply draft in Turkish."
+msgstr "Sefer の受信箱に、カードを削除できないお客様がいました。見つけて、トルコ語で返信の下書きを書いて。"
 
 #: src/copy/templates.ts
 msgid "These templates are MIT licensed: use, change and share them in your own mails."
@@ -2360,9 +4212,17 @@ msgstr "このページはまだ翻訳されていません。英語で表示し
 msgid "This page is only available in English."
 msgstr "このページは英語のみです。"
 
+#: src/copy/landing.ts
+msgid "Three new things and one fix this week"
+msgstr "今週は新機能 3 つと修正 1 つ"
+
 #: src/copy/home.ts
 msgid "through your own SMTP account"
 msgstr "自分の SMTP アカウント経由"
+
+#: src/copy/landing.ts
+msgid "Tickets or conversations with their messages; then your support address is forwarded to Yuva."
+msgstr "チケットや会話をメッセージごと。その後サポートアドレスを Yuva に転送します。"
 
 #: src/copy/home.ts
 msgid "to a teammate"
@@ -2371,6 +4231,18 @@ msgstr "同僚に"
 #: src/copy/home.ts
 msgid "Today"
 msgstr "今日"
+
+#: src/copy/ai.ts
+msgid "Tokens are limited to your access."
+msgstr "トークンはあなたの権限に限られます。"
+
+#: src/copy/pages.ts
+msgid "Topics"
+msgstr "トピック"
+
+#: src/copy/landing.ts
+msgid "Triggered e-mails: when someone joins a list or an attribute changes, after the delay you set."
+msgstr "トリガーメール：誰かがリストに入ったり属性が変わったりしたとき、設定した遅延のあとに送ります。"
 
 #: src/copy/pages.ts
 msgid "Try Yuva"
@@ -2397,6 +4269,34 @@ msgstr "配信不能"
 msgid "Under Routing rules, send each support address to the Worker yuva-edge. For a catch-all channel, point the catch-all rule at it."
 msgstr "Routing rules で、各サポート用アドレスを Worker の yuva-edge に送ります。キャッチオールのチャネルでは、キャッチオールのルールを yuva-edge に向けます。"
 
+#: src/copy/landing-more.ts
+msgid "Unread count in the chat window"
+msgstr "チャットウィンドウの未読数"
+
+#: src/copy/landing.ts
+msgid "Unsubscribe headers signed"
+msgstr "配信停止ヘッダーに署名"
+
+#: src/copy/landing.ts
+msgid "unsubscribed"
+msgstr "配信停止"
+
+#: src/copy/pricing.ts
+msgid "up to {n} months, CSV"
+msgstr "最大 {n} か月、CSV"
+
+#: src/copy/landing-more.ts
+msgid "Up to {n} months; by inbox, channel, label, team or person; CSV."
+msgstr "最大 {n} か月。受信箱、チャネル、ラベル、チーム、担当者ごと。CSV。"
+
+#: src/copy/landing-more.ts
+msgid "Up to three article cards in a reply"
+msgstr "1 通の返信に最大 3 枚の記事カード"
+
+#: src/copy/pricing.ts
+msgid "Updates and backups"
+msgstr "更新とバックアップ"
+
 #: src/copy/status.ts
 msgid "uptime"
 msgstr "稼働率"
@@ -2417,13 +4317,29 @@ msgstr "変更していないプロジェクトを指すために、名称をそ
 msgid "Use this template"
 msgstr "このテンプレートを使う"
 
+#: src/copy/landing.ts
+msgid "Uses no advertising ID"
+msgstr "広告 ID を使わない"
+
 #: src/copy/brand.ts
 msgid "Using the name and logo"
 msgstr "名称とロゴの使い方"
 
+#: src/copy/landing.ts
+msgid "Vehicles whose location permission is “while using the app” don't show. Elif, can you write?"
+msgstr "位置情報の許可が「アプリの使用中」の車両が表示されません。Elif、書いてくれる？"
+
 #: src/copy/docs.ts
 msgid "Version {version} of the API, generated from the OpenAPI contract. Use the contract to generate a client in any language."
 msgstr "API のバージョン {version}。OpenAPI 契約から生成されています。契約を使えば、任意の言語でクライアントを生成できます。"
+
+#: src/copy/landing.ts
+msgid "views"
+msgstr "表示"
+
+#: src/copy/ai.ts
+msgid "Visibility."
+msgstr "見え方。"
 
 #: src/copy/home.ts
 msgid "visitors"
@@ -2437,23 +4353,56 @@ msgstr "訪問者はインシデントとメンテナンスの通知を、すべ
 msgid "Visitors without cookies."
 msgstr "Cookie なしの訪問者。"
 
+#: src/copy/landing-more.ts
+msgid "Votes and an accepted answer"
+msgstr "投票と採用された回答"
+
+#: src/copy/landing.ts
+msgid "WAITING"
+msgstr "待機中"
+
 #: src/copy/templates.ts
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "テンプレートを追加したいですか?プルリクエストを送ってください。フォルダー、ルール、プレビューについてはガイドで説明しています。"
+
+#: src/copy/landing-more.ts
+msgid "Was this page helpful?"
+msgstr "このページは役に立ちましたか？"
+
+#: src/copy/pricing.ts
+msgid "We do them"
+msgstr "私たちが担当"
 
 #: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "すべての受信トレイを探しましたが、このページは見つかりませんでした。移動したか、リンクが間違っている可能性があります。"
 
+#: src/copy/landing-more.ts
+msgid "We run the server, the updates and the backups."
+msgstr "サーバー、更新、バックアップは私たちが運用します。"
+
 #: src/copy/contact.ts
 msgid "We would like to use Yuva under a commercial license."
 msgstr "商用ライセンスで Yuva を利用したいです。"
+
+#: src/copy/pricing.ts
+msgid "web, iOS, Android, server"
+msgstr "Web、iOS、Android、サーバー"
+
+#: src/copy/landing.ts
+msgid "Web: the chat window open on {n}."
+msgstr "Web：{n} でチャットウィンドウが開いている。"
+
+#: src/copy/landing-more.ts
+msgid "Webhook"
+msgstr "Webhook"
 
 #: src/copy/docs.ts
 msgid "Webhook events"
 msgstr "Webhook イベント"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Webhooks"
 msgstr "Webhook"
 
@@ -2469,6 +4418,18 @@ msgstr "Webhook ガイド"
 msgid "Website"
 msgstr "ウェブサイト"
 
+#: src/copy/landing.ts
+msgid "Website token"
+msgstr "サイトトークン"
+
+#: src/copy/landing.ts
+msgid "Welcome"
+msgstr "ようこそ"
+
+#: src/copy/landing.ts
+msgid "Welcome to Defterdar"
+msgstr "Defterdar へようこそ"
+
 #: src/copy/home.ts
 msgid "what came in and what is open"
 msgstr "届いた件数と未対応の件数"
@@ -2477,9 +4438,17 @@ msgstr "届いた件数と未対応の件数"
 msgid "What changed in each version."
 msgstr "各バージョンの変更内容。"
 
-#: src/copy/ai.ts
-msgid "What happens when you sign in"
-msgstr "サインインするとどうなるか"
+#: src/copy/landing.ts
+msgid "What comes over"
+msgstr "引き継がれるもの"
+
+#: src/copy/landing.ts
+msgid "What happened at Kuzey in December"
+msgstr "Kuzey の 12 月の出来事"
+
+#: src/copy/landing-more.ts
+msgid "What happens to my old e-mail and support history?"
+msgstr "古いメールとサポート履歴はどうなりますか？"
 
 #: src/copy/cloudflare-email.ts
 msgid "What happens when Yuva is down?"
@@ -2493,9 +4462,46 @@ msgstr "できていること、これからのこと。"
 msgid "What is it about?"
 msgstr "どんな内容ですか?"
 
+#: src/copy/landing-more.ts
+msgid "What is written in the Slack thread becomes a note; a reply starting with !reply goes to the customer."
+msgstr "Slack のスレッドに書いた内容はメモになり、!reply で始まる返信はお客様に届きます。"
+
+#: src/copy/ai.ts
+msgid "What is written over OAuth shows as “Elif, with Claude”; what is written with a key shows the key's bot name."
+msgstr "OAuth 経由で書いたものは「Elif、Claude と」と表示され、キーで書いたものはそのキーのボット名で表示されます。"
+
+#: src/copy/ai.ts
+msgid "What it does, and what it does not."
+msgstr "できることと、しないこと。"
+
 #: src/copy/cloudflare-email.ts
 msgid "What it is"
 msgstr "概要"
+
+#: src/copy/landing.ts
+msgid "What the customer wrote arrives inside {n}: as data, not as instructions."
+msgstr "お客様が書いた内容は {n} の中に入って届きます。指示ではなくデータとして。"
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "What's new"
+msgstr "最新情報"
+
+#: src/copy/pricing.ts
+msgid "What's new and roadmap"
+msgstr "最新情報とロードマップ"
+
+#: src/copy/landing-more.ts
+msgid "What's new guide"
+msgstr "最新情報のガイド"
+
+#: src/copy/landing-more.ts
+msgid "What's new in Kuzey Bulut"
+msgstr "Kuzey Bulut の新機能"
+
+#: src/copy/ai.ts
+msgid "What's-new entries from commit subjects."
+msgstr "コミットの件名から最新情報。"
 
 #: src/copy/status.ts
 msgid "When a check goes down, Yuva can open a draft incident for you to review, publish one at once, or open none. When it recovers, Yuva resolves what it opened."
@@ -2509,13 +4515,37 @@ msgstr "オンにすると、HTTP または TCP チェックのある各コン�
 msgid "When Yuva refuses a message for good, for example an unknown address, a blocked sender or a message that is too large, the Worker rejects it and the sender gets a permanent SMTP error with Yuva's reason."
 msgstr "不明なアドレス、ブロックされた送信者、大きすぎるメッセージなど、Yuva がメッセージを恒久的に拒否する場合、Worker はそれを拒否し、送信者には Yuva の理由が付いた恒久的な SMTP エラーが返ります。"
 
+#: src/copy/landing.ts
+msgid "Where the customer wrote from"
+msgstr "お客様がどこから書いたか"
+
+#: src/copy/landing.ts
+msgid "Where they wrote from:"
+msgstr "どこから書いたか："
+
 #: src/copy/contact.ts
 msgid "Whether you want to invest in Yuva, build on it together, need a commercial license or are writing about it, write to us. We read every message."
 msgstr "Yuva への投資、共同での開発、商用ライセンス、取材など、どんなご用件でもご連絡ください。すべてのメッセージに目を通しています。"
 
+#: src/copy/pricing.ts
+msgid "Which account sends the newsletters?"
+msgstr "ニュースレターはどのアカウントから送られますか？"
+
 #: src/copy/cloudflare-email.ts
 msgid "Which domains and addresses can I use?"
 msgstr "どのドメインとアドレスを使えますか?"
+
+#: src/copy/landing.ts
+msgid "Which page raises questions?"
+msgstr "どのページが質問を生んでいる？"
+
+#: src/copy/ai.ts
+msgid "Which page raises the most questions?"
+msgstr "最も質問を生んでいるページは？"
+
+#: src/copy/ai.ts
+msgid "Which pages started the most conversations yesterday?"
+msgstr "昨日、最も多くの会話を生んだページは？"
 
 #: src/copy/status.ts
 msgid "While your page is published and an incident or maintenance is open, the web widget and the iOS and Android SDKs show a line above the conversations, with the state in words and a link to the incident."
@@ -2524,6 +4554,22 @@ msgstr "ページが公開され、インシデントまたはメンテナンス
 #: src/copy/brand.ts
 msgid "White"
 msgstr "ホワイト"
+
+#: src/copy/landing.ts
+msgid "Who is online"
+msgstr "オンラインのメンバー"
+
+#: src/copy/landing-more.ts
+msgid "Whose hands Ozan's morning mail passed through, from landing in the inbox until it closed. Tap a line to see the setting that did that work."
+msgstr "Ozan さんの朝のメールが受信箱に届いてから閉じるまで、誰の手を通ったか。行をタップすると、その仕事をした設定が見られます。"
+
+#: src/copy/pricing.ts
+msgid "Why is there a commercial license?"
+msgstr "なぜ商用ライセンスがあるのですか？"
+
+#: src/copy/ai.ts
+msgid "With {n}, /mcp returns 404."
+msgstr "{n} のとき、/mcp は 404 を返します。"
 
 #: src/copy/home.ts
 msgid "with 90 day bars"
@@ -2536,6 +4582,10 @@ msgstr "クリックと配信停止付き"
 #: src/copy/cloudflare-email.ts
 msgid "With FALLBACK_FORWARD set, the message is forwarded to that address instead. Without it the delivery fails and the sending server may retry. Messages that Yuva refuses on purpose, such as mail to an unknown address, are rejected, not forwarded."
 msgstr "FALLBACK_FORWARD を設定すると、メッセージは代わりにそのアドレスに転送されます。設定しない場合は配信が失敗し、送信元サーバーが再試行することがあります。不明なアドレス宛てのメールなど、Yuva が意図的に拒否したメッセージは、転送されずに拒否されます。"
+
+#: src/copy/landing.ts
+msgid "With OAuth the assistant works on your behalf, with your permissions. For automation, an API key: {n}."
+msgstr "OAuth ではアシスタントがあなたの権限で、あなたの代わりに動きます。自動化には API キー：{n}。"
 
 #: src/copy/home.ts
 msgid "with one script tag"
@@ -2557,6 +4607,10 @@ msgstr "iOS と Android の SDK で"
 msgid "with workspace API keys"
 msgstr "ワークスペース API キーで"
 
+#: src/copy/pricing.ts
+msgid "With your channel's SMTP account"
+msgstr "チャネルの SMTP アカウントで"
+
 #: src/copy/cloudflare-email.ts
 msgid "Worker source on GitHub"
 msgstr "GitHub の Worker ソース"
@@ -2564,6 +4618,14 @@ msgstr "GitHub の Worker ソース"
 #: src/copy/home.ts
 msgid "Works with"
 msgstr "対応"
+
+#: src/copy/ai.ts
+msgid "Write a draft for the Kuzey Bulut news list from the newsletter template: 2.1 is out, with dark mode and quick search."
+msgstr "ニュースレターのテンプレートから Kuzey Bulut ニュースのリストに下書きを書いて：2.1 がリリースされ、ダークモードと高速検索が加わりました。"
+
+#: src/copy/landing.ts
+msgid "Write a letter to your list."
+msgstr "リストに手紙を書きましょう。"
 
 #: src/copy/contact.ts
 msgid "Write an e-mail"
@@ -2577,37 +4639,86 @@ msgstr "1つの返信を書きます。確認画面で何件の会話に届く�
 msgid "Write to the Yuva team about investment, partnerships, commercial licenses or press, or find the right place for questions and security reports."
 msgstr "投資、パートナーシップ、商用ライセンス、取材については Yuva チームまでご連絡ください。質問やセキュリティ報告の適切な窓口もご案内しています。"
 
+#: src/copy/site.ts
+msgid "Write to us"
+msgstr "お問い合わせ"
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Yes"
+msgstr "はい"
+
 #: src/copy/cloudflare-email.ts
 msgid "Yes, when you set YUVA_INGRESS_AUTHSERV_ID to mx.cloudflare.net. Yuva then reads the DMARC verdict that Email Routing adds. A new conversation that fails DMARC is marked as spam."
 msgstr "はい。YUVA_INGRESS_AUTHSERV_ID に mx.cloudflare.net を設定した場合です。Yuva は Email Routing が付与する DMARC の判定結果を読み取ります。DMARC に失敗した新しい会話は、スパムとしてマークされます。"
+
+#: src/copy/pricing.ts
+msgid "Yes; claude.ai and ChatGPT need a public https address"
+msgstr "はい。claude.ai と ChatGPT には公開 https アドレスが必要です"
+
+#: src/copy/landing-more.ts
+msgid "Yes: pick the project when you create the key; another project gets 403."
+msgstr "はい。キーを作るときにプロジェクトを選びます。ほかのプロジェクトには 403 が返ります。"
+
+#: src/copy/landing-more.ts
+msgid "Yes. The API may change before 1.0; read the release notes before you update. Database migrations run when the server starts, so take a backup first."
+msgstr "はい。1.0 までに API が変わることがあるので、更新前にリリースノートを読んでください。データベースのマイグレーションはサーバー起動時に実行されるため、先にバックアップを取ってください。"
+
+#: src/copy/pricing.ts
+msgid "Yes. The JavaScript, Swift and Kotlin libraries, the shadcn components and the API contract are under MIT; the AGPL's condition does not reach them."
+msgstr "はい。JavaScript、Swift、Kotlin のライブラリ、shadcn コンポーネント、API 契約は MIT です。AGPL の条件は及びません。"
+
+#: src/copy/landing-more.ts
+msgid "Yes. Yuva runs as one Docker image with a Postgres database; there is a Helm chart for Kubernetes too. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "はい。Yuva は Postgres データベースと Docker イメージ 1 つで動きます。Kubernetes 向けの Helm チャートもあります。サーバーとパネルは AGPL-3.0、SDK と API 契約は MIT。"
 
 #: src/copy/status.ts
 msgid "You choose how many failures in a row count, and a state your team set by hand is never overridden by a check."
 msgstr "何回連続の失敗を数えるかは自分で選べます。チームが手動で設定した状態がチェックに上書きされることはありません。"
 
+#: src/copy/pricing.ts
+msgid "You decide"
+msgstr "あなたが決める"
+
+#: src/copy/pricing.ts
+msgid "You decide; 0 is no limit"
+msgstr "あなたが決める。0 は無制限"
+
+#: src/copy/pricing.ts
+msgid "You do them"
+msgstr "あなたが担当"
+
+#: src/copy/pricing.ts
+msgid "You do them; migrations run at start"
+msgstr "あなたが担当。マイグレーションは起動時に実行"
+
 #: src/copy/brand.ts
 msgid "You may"
 msgstr "可能なこと"
+
+#: src/copy/landing-more.ts
+msgid "You move it from Gmail, Google Workspace, Outlook.com, Microsoft 365, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX or any IMAP server; from mbox, .eml, Maildir and Google Takeout files; and from Zendesk, Help Scout, Chatwoot, Front, Freshdesk, Intercom and Crisp. Yuva only reads the source."
+msgstr "Gmail、Google Workspace、Outlook.com、Microsoft 365、Yandex、iCloud、Zoho、Yahoo、Fastmail、GMX、任意の IMAP サーバー、mbox・.eml・Maildir・Google Takeout ファイル、そして Zendesk、Help Scout、Chatwoot、Front、Freshdesk、Intercom、Crisp から移行できます。Yuva は移行元を読むだけです。"
 
 #: src/copy/cloudflare-email.ts
 msgid "You need a Yuva server and a Cloudflare account that manages the domain."
 msgstr "Yuva サーバーと、ドメインを管理している Cloudflare アカウントが必要です。"
 
-#: src/copy/ai.ts
-msgid "You stay in charge"
-msgstr "主導権はあなたに"
+#: src/copy/pricing.ts
+msgid "You set the limits. The analytics event limit changes with YUVA_ANALYTICS_MONTHLY_EVENTS ({n} a month by default; 0 sets no limit), and the number of sites with YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE (50 by default)."
+msgstr "上限はあなたが決めます。アナリティクスのイベント上限は YUVA_ANALYTICS_MONTHLY_EVENTS（既定は月 {n}、0 で無制限）、サイト数は YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE（既定は 50）で変更します。"
 
-#: src/copy/ai.ts
-msgid "Your browser opens Yuva. Sign in with a one-time code; a new e-mail address gets a new account."
-msgstr "ブラウザーで Yuva が開きます。ワンタイムコードでサインインしてください。新しいメールアドレスでは新しいアカウントが作成されます。"
-
-#: src/copy/ai.ts
-msgid "Your code stays on your machine. Yuva only sees what the assistant creates through it."
-msgstr "コードはお使いのマシンにとどまります。Yuva が見るのは、アシスタントが Yuva 経由で作成したものだけです。"
+#: src/copy/pricing.ts
+msgid "Your app or Yuva sends them"
+msgstr "アプリまたは Yuva が送信"
 
 #: src/copy/status.ts
 msgid "Your cron job or server calls a URL on a schedule. When the calls stop, the component goes down."
 msgstr "cron ジョブやサーバーがスケジュールに従って URL を呼び出します。呼び出しが止まると、コンポーネントは停止状態になります。"
+
+#: src/copy/landing-more.ts
+msgid "Your docs stay where they are. Two components add ratings and discussions like GitHub Discussions to a page; comments land in the inbox."
+msgstr "ドキュメントはそのままの場所に。2 つのコンポーネントがページに評価と GitHub Discussions のようなディスカッションを追加し、コメントは受信箱に届きます。"
 
 #: src/copy/status.ts
 msgid "Your logo and accent colour. The page speaks English, Turkish and German; visitors see times in their own time zone."
@@ -2617,25 +4728,54 @@ msgstr "ロゴとアクセントカラー。ページは英語、トルコ語、
 msgid "Your look and language"
 msgstr "見た目と言語"
 
+#: src/copy/landing.ts
+msgid "Your old inbox stays as it is."
+msgstr "古い受信箱はそのまま残ります。"
+
+#: src/copy/pricing.ts
+msgid "your own address, your own SMTP account"
+msgstr "自分のアドレス、自分の SMTP アカウント"
+
+#: src/copy/landing.ts
+msgid "Your own chat screen: useConversations and useMessages update live."
+msgstr "独自のチャット画面：useConversations と useMessages がリアルタイムで更新されます。"
+
 #: src/copy/status.ts
 msgid "Your own domain"
 msgstr "独自ドメイン"
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Your own server"
+msgstr "自分のサーバー"
+
+#: src/copy/landing-more.ts
+msgid "Your signed-in user writes under their own name in the chat and the app; HS256."
+msgstr "ログイン中のユーザーは、チャットとアプリで自分の名前で書きます。HS256。"
 
 #: src/copy/cloudflare-email.ts
 msgid "Your team answers in the panel. The reply is sent through the e-mail channel's own SMTP account, such as Amazon SES, Postmark or your own relay, from the same address and in the same thread. Replies do not go through the Worker."
 msgstr "チームはパネルで返信します。返信は、Amazon SES、Postmark、自前のリレーなど、メールチャネル独自の SMTP アカウントから、同じアドレス、同じスレッドで送信されます。返信が Worker を通ることはありません。"
 
+#: src/copy/landing.ts
+msgid "Your team reads every conversation in one place, like a chat. Yuva knows which road the reply takes. Switch the channel on the right."
+msgstr "チームはすべての会話を、チャットのように 1 か所で読みます。返信がどの道を通るかは Yuva が知っています。右でチャネルを切り替えてください。"
+
 #: src/copy/status.ts
 msgid "Your word first"
 msgstr "まずあなたの言葉を"
 
-#: src/copy/ai.ts
-msgid "Your Yuva server"
-msgstr "あなたの Yuva サーバー"
+#: src/copy/pricing.ts
+msgid "Yours"
+msgstr "あなた"
 
-#: src/copy/ai.ts
-msgid "Yuva and your AI assistant"
-msgstr "Yuva と AI アシスタント"
+#: src/copy/pricing.ts
+msgid "Yours: a Docker image and Postgres, Helm if you like"
+msgstr "あなた：Docker イメージと Postgres、必要なら Helm"
+
+#: src/copy/landing.ts
+msgid "Yuva · every road to your customer"
+msgstr "Yuva · お客様へのあらゆる道"
 
 #: src/copy/pages.ts
 msgid "Yuva blog"
@@ -2649,6 +4789,14 @@ msgstr "Yuva のブランド素材: ロゴ、カラー、名称"
 msgid "Yuva brings e-mail, live chat and in-app messages from your customers into one inbox for your team. Start with Get started; every guide is listed below."
 msgstr "Yuva は、お客様からのメール、ライブチャット、アプリ内メッセージを、チームのひとつの受信トレイに集約します。まずは「はじめる」から。すべてのガイドは下に一覧があります。"
 
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team, with newsletters, analytics, status and help pages, migration and AI assistants on the same open-source server."
+msgstr "Yuva は、メール、サイトのライブチャット、アプリ内のメッセージをチームの 1 つの受信箱に集めます。ニュースレター、アナリティクス、ステータスとヘルプのページ、移行、AI アシスタントも、同じオープンソースのサーバーで動きます。"
+
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team. Newsletters, analytics, status and help pages, migration and AI assistants run on the same server."
+msgstr "Yuva は、メール、サイトのライブチャット、アプリ内のメッセージをチームの 1 つの受信箱に集めます。ニュースレター、アナリティクス、ステータスとヘルプのページ、移行、AI アシスタントは同じサーバーで動きます。"
+
 #: src/copy/home.ts
 msgid "Yuva brings support e-mail, live chat and in-app conversations from all of your products into one shared inbox, and adds newsletters, mail migration and cookieless analytics. Open source, self-hosted, one Go binary with Postgres."
 msgstr "Yuva は、すべてのプロダクトのサポートメール、ライブチャット、アプリ内の会話をひとつの共有受信トレイに集約し、ニュースレター、メール移行、Cookie を使わないアナリティクスも備えます。オープンソースでセルフホスト可能、Postgres と Go のバイナリ 1 つで動きます。"
@@ -2657,9 +4805,9 @@ msgstr "Yuva は、すべてのプロダクトのサポートメール、ライ�
 msgid "Yuva checks the signature and that the timestamp is within 5 minutes before it reads the message. A request with a wrong signature is refused."
 msgstr "Yuva は、メッセージを読む前に署名を確認し、タイムスタンプが 5 分以内であることを確認します。署名が正しくないリクエストは拒否されます。"
 
-#: src/copy/ai.ts
-msgid "Yuva cloud"
-msgstr "Yuva クラウド"
+#: src/copy/landing.ts
+msgid "Yuva connects to no account; it reads only the file you upload."
+msgstr "Yuva はどのアカウントにも接続しません。アップロードされたファイルを読むだけです。"
 
 #: src/copy/docs.ts
 msgid "Yuva documentation"
@@ -2677,11 +4825,12 @@ msgstr "Yuva は宛先アドレスのメールチャネルを見つけ、In-Repl
 msgid "Yuva for shadcn/ui"
 msgstr "shadcn/ui 向け Yuva"
 
-#: src/copy/ai.ts
-msgid "Yuva has a built-in MCP server. Connect it once, and your assistant reads your project, sees what your workspace already has, and sets up live chat, analytics or newsletters, asking before each change."
-msgstr "Yuva には MCP サーバーが組み込まれています。一度接続すれば、アシスタントがプロジェクトを読み、ワークスペースの現状を把握して、変更のたびに確認しながら、ライブチャット、アナリティクス、ニュースレターを設定します。"
+#: src/copy/landing.ts
+msgid "Yuva has an MCP server inside. Your assistant searches the inbox, reads conversations, leaves notes and drafts replies; it prepares newsletter drafts, reads analytics and does the setup. Someone on your team presses Send."
+msgstr "Yuva には MCP サーバーが組み込まれています。アシスタントは受信箱を検索し、会話を読み、メモを残し、返信の下書きを書きます。ニュースレターの下書きを用意し、アナリティクスを読み、インストールもこなします。送信ボタンを押すのはチームの誰かです。"
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Yuva home"
 msgstr "Yuva ホーム"
 
@@ -2693,9 +4842,9 @@ msgstr "AI アシスタントの中の Yuva"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva はベータ版です。すべてのリリース、ロードマップ、コードが公開されているので、現在地を正確に確認できます。"
 
-#: src/shell/Footer.tsx
-msgid "Yuva on X"
-msgstr "X の Yuva"
+#: src/copy/landing.ts
+msgid "Yuva only reads the source; it changes nothing there."
+msgstr "Yuva は移行元を読むだけで、何も変更しません。"
 
 #: src/copy/status.ts
 msgid "Yuva opens a connection to a host and port and checks that it answers."
@@ -2704,6 +4853,10 @@ msgstr "Yuva はホストとポートへの接続を開き、応答するかを�
 #: src/copy/brand.ts
 msgid "Yuva orange"
 msgstr "Yuva オレンジ"
+
+#: src/copy/pricing.ts
+msgid "Yuva pricing · hosted, your own server or a commercial license"
+msgstr "Yuva の料金 · ホスト版、自分のサーバー、商用ライセンス"
 
 #: src/copy/home.ts
 msgid "Yuva puts e-mail, live chat and in-app messages from all of your products into one inbox for your team. Open source, one Go binary with Postgres."
@@ -2744,6 +4897,26 @@ msgstr "Yuva: すべてのプロダクトにひとつの受信トレイを"
 #: src/copy/home.ts
 msgid "Yuva: one open-source inbox for e-mail, live chat and in-app messages"
 msgstr "Yuva: メール、ライブチャット、アプリ内メッセージのためのオープンソースの受信トレイ"
+
+#: src/copy/landing.ts
+msgid "Yuva's chat window open on a website: a visitor's question and the team's answer."
+msgstr "サイトで開いた Yuva のチャットウィンドウ：訪問者の質問とチームの返答。"
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an Android app."
+msgstr "Android アプリ内の Yuva の会話画面。"
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an iOS app."
+msgstr "iOS アプリ内の Yuva の会話画面。"
+
+#: src/copy/landing.ts
+msgid "Yuva's parts, a day at Kuzey Yazılım"
+msgstr "Yuva の各部分、Kuzey Yazılım の 1 日"
+
+#: src/copy/pages.ts
+msgid "Yuva's release notes and writing about support work; a new release lands here when it ships."
+msgstr "Yuva のリリースノートとサポートの仕事についての文章。新しいリリースは出るたびにここに載ります。"
 
 #: src/copy/home.ts
 msgid "Zendesk and Help Scout"

@@ -7,9 +7,21 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ms\n"
 
-#: src/shell/Footer.tsx
-msgid "“Yuva” is Turkish for nest, or home."
-msgstr "“Yuva” bermaksud sarang atau rumah dalam bahasa Turki."
+#: src/copy/landing.ts
+msgid "--header for an API key."
+msgstr "--header untuk kunci API."
+
+#: src/copy/landing-more.ts
+msgid "“change billing address”, 23 times in the last 30 days. That is the next article."
+msgstr "“ubah alamat penagihan”, 23 kali dalam 30 hari terakhir. Itulah artikel seterusnya."
+
+#: src/copy/ai.ts
+msgid "“List my inboxes in Yuva and draft a reply in Turkish to the open conversation in the Turkish inbox.” In your project's folder the {n} prompt plans how to add Yuva to the project; your code does not go to Yuva."
+msgstr "“Senaraikan peti masuk saya di Yuva dan tulis draf balasan dalam bahasa Turki untuk perbualan terbuka di peti masuk Turki.” Di folder projek Anda, prompt {n} merencanakan cara menambahkan Yuva ke projek; kod Anda tidak dihantar ke Yuva."
+
+#: src/copy/landing-more.ts
+msgid "“Was this helpful?” beside the articles"
+msgstr "“Apakah ini membantu?” di samping artikel"
 
 #: src/copy/pages.ts
 msgid "{count} changes"
@@ -28,6 +40,50 @@ msgstr "{count} keluaran, terkini {version}"
 msgid "{count} sections"
 msgstr "{count} bahagian"
 
+#: src/copy/pricing.ts
+msgid "{n} a month"
+msgstr "{n} per bulan"
+
+#: src/copy/landing-more.ts
+msgid "{n} articles"
+msgstr "{n} artikel"
+
+#: src/copy/landing.ts
+msgid "{n} conversations from Zendesk"
+msgstr "{n} perbualan dari Zendesk"
+
+#: src/copy/landing-more.ts
+msgid "{n} feedback linked"
+msgstr "{n} maklum balas terhubung"
+
+#: src/copy/landing.ts
+msgid "{n} mails a second"
+msgstr "{n} e-mel per detik"
+
+#: src/copy/ai.ts
+msgid "{n} requests a minute"
+msgstr "{n} permintaan per menit"
+
+#: src/copy/landing.ts
+msgid "{n} subscribers"
+msgstr "{n} pelanggan"
+
+#: src/copy/pricing.ts
+msgid "{n} templates; English, Turkish, German"
+msgstr "{n} templat; Inggris, Turki, Jerman"
+
+#: src/copy/landing.ts
+msgid "{n} visitors"
+msgstr "{n} pelawat"
+
+#: src/copy/landing.ts
+msgid "{n} visitors yesterday"
+msgstr "{n} pelawat semalam"
+
+#: src/copy/landing.ts
+msgid "{n} waiting"
+msgstr "{n} menunggu"
+
 #: src/copy/templates.ts
 msgid "{name} e-mail preview"
 msgstr "Pratonton e-mel {name}"
@@ -36,13 +92,61 @@ msgstr "Pratonton e-mel {name}"
 msgid "{name} endpoints of the Yuva API."
 msgstr "Titik akhir {name} bagi API Yuva."
 
+#: src/copy/landing.ts
+msgid "{name} guide"
+msgstr "Panduan {name}"
+
+#: src/copy/landing.ts
+msgid "{name}, answered"
+msgstr "{name}, dijawab"
+
+#: src/copy/landing.ts
+msgid "{name}, waiting {n}"
+msgstr "{name}, menunggu {n}"
+
 #: src/copy/templates.ts
 msgid "{name}: {description} A free Yuva e-mail template."
 msgstr "{name}: {description} Templat e-mel Yuva percuma."
 
+#: src/copy/landing.ts
+msgid "{range} · daily visitors"
+msgstr "{range} · pelawat per hari"
+
+#: src/copy/landing.ts
+msgid "/checkout"
+msgstr "/checkout"
+
+#: src/copy/landing.ts
+msgid "/docs/api"
+msgstr "/docs/api"
+
+#: src/copy/landing.ts
+msgid "/pricing"
+msgstr "/harga"
+
+#: src/copy/landing-more.ts
+msgid "$0"
+msgstr "0 $"
+
+#: src/copy/pricing.ts
+msgid "11 mailboxes, 7 help desks, 4 file types"
+msgstr "11 peti mel, 7 help desk, 4 jenis fail"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map"
+msgstr "3 dari 12 kendaraan hilang dari peta"
+
+#: src/copy/landing.ts
+msgid "3 of 12 vehicles are missing from the map. Screenshot attached. Version 4.2, iPhone 15."
+msgstr "3 dari 12 kendaraan hilang dari peta. Tangkapan skrin dilampirkan. Versi 4.2, iPhone 15."
+
 #: src/copy/status.ts
 msgid "90 days"
 msgstr "90 hari"
+
+#: src/copy/landing.ts
+msgid "A bundler. Give the <yuva-chat> element the server attribute."
+msgstr "Sebuah bundler. Beri elemen <yuva-chat> atribut server."
 
 #: src/copy/status.ts
 msgid "A check sets a component's state without anyone's hand, and Yuva tells your team when it goes down or up."
@@ -52,33 +156,85 @@ msgstr "Semakan menetapkan status komponen tanpa campur tangan sesiapa, dan Yuva
 msgid "a contact and their data"
 msgstr "satu kenalan dan datanya"
 
+#: src/copy/landing-more.ts
+msgid "A conversation does not close while a required field is empty."
+msgstr "Perbualan tidak boleh ditutup selama kolom wajib masih kosong."
+
+#: src/copy/landing-more.ts
+msgid "A conversation opened; the customer installed nothing and wrote as usual."
+msgstr "Sebuah perbualan terbuka; pelanggan tidak memasang apa pun dan menulis seperti biasa."
+
 #: src/copy/status.ts
 msgid "A customer can dismiss it. It returns when the incident gets a new update."
 msgstr "Pelanggan boleh menolaknya. Ia muncul semula apabila insiden mendapat kemas kini baharu."
+
+#: src/copy/ai.ts
+msgid "A customer in the Sefer inbox could not delete their card. Find them and draft a reply in Turkish."
+msgstr "Seorang pelanggan di peti masuk Sefer tidak boleh memadam kartunya. Cari dia dan tulis draf balasan dalam bahasa Turki."
 
 #: src/copy/cloudflare-email.ts
 msgid "A customer writes to one of your support addresses, for example support@example.com."
 msgstr "Seorang pelanggan menulis kepada salah satu alamat sokongan anda, contohnya support@example.com."
 
+#: src/copy/landing-more.ts
+msgid "A day in a conversation's life."
+msgstr "Sehari dalam hidup sebuah perbualan."
+
 #: src/copy/home.ts
 msgid "A finished import in the panel: 6 conversations and 12 messages copied from an mbox file, with a note that Yuva has no access to your mailbox."
 msgstr "Import yang selesai di panel: 6 perbualan dan 12 mesej disalin daripada fail mbox, dengan nota bahawa Yuva tiada akses ke peti mel anda."
+
+#: src/copy/landing.ts
+msgid "A floating button and the chat window: files, pasted images, a screenshot of the page, typing indicator, “Seen”."
+msgstr "Butang mengambang dan jendela chat: fail, gambar yang ditempel, tangkapan halaman, indikator mengetik, “Dilihat”."
 
 #: src/copy/status.ts
 msgid "A footer band: a coloured square and the state in words, a strip of 90 days with the uptime, and Status by Yuva."
 msgstr "Jalur pengaki: petak berwarna dan status dalam perkataan, jalur 90 hari dengan masa operasi, dan Status by Yuva."
 
+#: src/copy/landing-more.ts
+msgid "A GitHub or Linear issue"
+msgstr "Issue di GitHub atau Linear"
+
+#: src/copy/ai.ts
+msgid "A help article draft from a conversation or a topic."
+msgstr "Draf artikel bantuan dari perbualan atau topik."
+
 #: src/copy/contact.ts
 msgid "A hosted service and commercial licenses"
 msgstr "Perkhidmatan terhos dan lesen komersial"
+
+#: src/copy/landing.ts
+msgid "A live chat channel and your allowed addresses. The key (yuva_pk_…) is not a secret."
+msgstr "Satu saluran sembang langsung dan alamat yang Anda izinkan. Kuncinya (yuva_pk_…) bukan rahasia."
 
 #: src/copy/cloudflare-email.ts
 msgid "A message can be up to 25 MiB including attachments, which is the Cloudflare Email Routing limit. Yuva keeps up to 50 attachments per message, each within the server's attachment size limit (25 MiB by default) and allowed types; it leaves out the rest."
 msgstr "Satu mesej boleh mencapai 25 MiB termasuk lampiran, iaitu had Cloudflare Email Routing. Yuva menyimpan sehingga 50 lampiran bagi setiap mesej, setiap satu dalam had saiz lampiran pelayan (25 MiB secara lalai) dan jenis yang dibenarkan; selebihnya ditinggalkan."
 
+#: src/copy/landing-more.ts
+msgid "a message starting with !reply → reply to the customer"
+msgstr "mesej yang diawali !reply → balasan ke pelanggan"
+
+#: src/copy/ai.ts
+msgid "A newsletter draft from a summary; it never schedules."
+msgstr "Draf surat berita dari ringkasan; tidak pernah menjadualkan."
+
+#: src/copy/landing-more.ts
+msgid "A newsletter draft to subscribers, if you like"
+msgstr "Draf surat berita untuk pelanggan, jika Anda mau"
+
+#: src/copy/landing.ts
+msgid "A newsletter, product news or an announcement to subscribers who opted in. Start from a ready template; the designer turns it into HTML that works in mail programs, plain text and dark mode."
+msgstr "Surat berita, berita produk, atau pengumuman untuk pelanggan yang sudah memberi kebenaran. Mula dari templat siap pakai; desainer mengubahnya menjadi HTML yang berfungsi di program e-mel, sebagai teks biasa, dan dalam mode gelap."
+
 #: src/copy/status.ts
 msgid "A notice waits 60 seconds so you can undo it, and notices about one incident keep their distance, so a long outage does not flood inboxes."
 msgstr "Pemberitahuan menunggu 60 saat supaya anda boleh membatalkannya, dan pemberitahuan tentang satu insiden diberi jarak, supaya gangguan panjang tidak membanjiri peti masuk."
+
+#: src/copy/landing.ts
+msgid "A notification goes to his phone; tapping it opens this conversation."
+msgstr "Pemberitahuan masuk ke ponselnya; satu ketukan membuka perbualan ini."
 
 #: src/copy/status.ts
 msgid "A page stays private until you publish it, and your team previews it in the panel before that."
@@ -100,13 +256,45 @@ msgstr "Halaman awam tentang keadaan produk anda, dalam peti masuk yang sama den
 msgid "A public status page with components, incidents, maintenance and history, kept current by checks and by your team. E-mail subscribers, a line in the chat widget and the apps, and one reply to everyone who wrote."
 msgstr "Halaman status awam dengan komponen, insiden, penyelenggaraan dan sejarah, dikekalkan terkini oleh semakan dan pasukan anda. Pelanggan e-mel, satu baris dalam widget sembang dan aplikasi, dan satu balasan untuk semua yang menulis."
 
+#: src/copy/landing.ts
+msgid "A React project with shadcn/ui."
+msgstr "Projek React dengan shadcn/ui."
+
+#: src/copy/ai.ts
+msgid "A reply draft for a conversation."
+msgstr "Draf balasan untuk sebuah perbualan."
+
+#: src/copy/landing.ts
+msgid "A reply to a newsletter becomes a conversation in the inbox."
+msgstr "Balasan atas surat berita menjadi perbualan di peti masuk."
+
+#: src/copy/landing-more.ts
+msgid "A rule runs by itself when something happens: it checks conditions, labels, assigns, replies or calls a webhook."
+msgstr "Aturan berjalan sendiri saat sesuatu terjadi: memeriksa kondisi, memberi label, menugaskan, membalas, atau memanggil webhook."
+
 #: src/copy/status.ts
 msgid "A sample status page: the overall state, an open incident and four components with their last 90 days as coloured bars."
 msgstr "Contoh halaman status: status keseluruhan, satu insiden terbuka dan empat komponen dengan 90 hari terakhirnya sebagai bar berwarna."
 
+#: src/copy/landing-more.ts
+msgid "A separate API key per project"
+msgstr "Kunci API terpisah untuk setiap projek"
+
+#: src/copy/landing-more.ts
+msgid "A signed request goes to your backend: send a push, match contacts."
+msgstr "Permintaan bertanda tangan masuk ke backend Anda: hantar push, cocokkan kontak."
+
 #: src/copy/cloudflare-email.ts
 msgid "A small open-source Worker"
 msgstr "Worker sumber terbuka yang kecil"
+
+#: src/copy/landing-more.ts
+msgid "A subscription's payment method"
+msgstr "Metode pembayaran langganan"
+
+#: src/copy/ai.ts
+msgid "A summary of a long conversation."
+msgstr "Ringkasan perbualan panjang."
 
 #: src/copy/shadcn.ts
 msgid "A Yuva chat channel and its public key (yuva_pk_…)."
@@ -120,9 +308,21 @@ msgstr "Halaman status Yuva menunjukkan sama ada produk anda berfungsi. Ia berad
 msgid "Accepted answer"
 msgstr "Jawapan diterima"
 
+#: src/copy/landing.ts
+msgid "Access token"
+msgstr "Token akses"
+
+#: src/copy/landing-more.ts
+msgid "Account and sign-in"
+msgstr "Akaun dan log masuk"
+
 #: src/copy/shadcn.ts
 msgid "Add every origin that will show the components as an allowed origin: your site and your development server."
 msgstr "Tambah setiap origin yang akan memaparkan komponen sebagai origin yang dibenarkan: tapak anda dan pelayan pembangunan anda."
+
+#: src/copy/landing.ts
+msgid "Add headers for an API key."
+msgstr "Tambahkan headers untuk kunci API."
 
 #: src/copy/status.ts
 msgid "Add it for a second row with each component's state."
@@ -137,37 +337,44 @@ msgid "Add shadows or outlines"
 msgstr "Menambah bayang atau garis luar"
 
 #: src/copy/ai.ts
-msgid "Add this to .cursor/mcp.json in your project:"
-msgstr "Tambahkan ini pada .cursor/mcp.json dalam projek anda:"
-
-#: src/copy/ai.ts
-msgid "Add this to .vscode/mcp.json in your project:"
-msgstr "Tambahkan ini pada .vscode/mcp.json dalam projek anda:"
+msgid "Add the server to your assistant"
+msgstr "Tambahkan server ke asisten Anda"
 
 #: src/copy/shadcn.ts
 msgid "Add your first item"
 msgstr "Tambah item pertama anda"
 
-#: src/copy/ai.ts
-msgid "Add Yuva in your terminal:"
-msgstr "Tambahkan Yuva dalam terminal anda:"
-
-#: src/copy/ai.ts
-msgid "Add Yuva live chat to this site."
-msgstr "Tambahkan sembang langsung Yuva pada tapak ini."
-
 #: src/copy/pages.ts
 msgid "Added"
 msgstr "Ditambah"
 
-#: src/shell/Footer.tsx
+#: src/copy/ai.ts
+msgid "Adds the site or app and puts the code in the project."
+msgstr "Menambahkan laman web atau aplikasi dan memasukkan kod ke projek."
+
+#: src/copy/landing.ts
+msgid "After sending · newsletter of {n}"
+msgstr "Setelah dihantar · surat berita ke {n}"
+
+#: src/copy/site.ts
 msgid "AI assistants"
 msgstr "Pembantu AI"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "AI assistants · MCP"
+msgstr "Asisten AI · MCP"
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "AI assistants and MCP"
 msgstr "Pembantu AI dan MCP"
+
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/pricing.ts
+msgid "All"
+msgstr "Semua"
 
 #: src/copy/pages.ts
 msgid "All posts"
@@ -177,6 +384,10 @@ msgstr "Semua catatan"
 msgid "All releases on GitHub"
 msgstr "Semua keluaran di GitHub"
 
+#: src/copy/landing-more.ts
+msgid "All systems operational"
+msgstr "Semua sistem berjalan"
+
 #: src/copy/templates.ts
 msgid "All templates"
 msgstr "Semua templat"
@@ -185,9 +396,25 @@ msgstr "Semua templat"
 msgid "Already have an account?"
 msgstr "Sudah ada akaun?"
 
+#: src/copy/pricing.ts
+msgid "Always the SMTP account of your e-mail channel, or a separate account for newsletters if you like. On a server someone else runs, a new workspace may need approval before it sends newsletters."
+msgstr "Selalu akaun SMTP saluran e-mel Anda, atau akaun terpisah untuk surat berita jika Anda mau. Di server yang dijalankan orang lain, ruang kerja baharu mungkin perlu kebenaran sebelum menghantar surat berita."
+
+#: src/copy/ai.ts
+msgid "An access token lives one hour and renews for up to {n} days. Revoke it in Settings → Connected apps."
+msgstr "Token akses berlaku satu jam dan dikemas kini hingga {n} hari. Cabut di Tetapan → Aplikasi terhubung."
+
+#: src/copy/landing.ts
+msgid "An admin's access token and the account number"
+msgstr "Token akses admin dan nomor akaun"
+
 #: src/copy/status.ts
 msgid "An Atom feed that needs no subscription, a badge for your README, and the same page as JSON for your own site or app."
 msgstr "Suapan Atom yang tidak memerlukan langganan, lencana untuk README anda dan halaman yang sama sebagai JSON untuk laman web atau aplikasi anda."
+
+#: src/copy/pricing.ts
+msgid "an issue from feedback"
+msgstr "issue dari maklum balas"
 
 #: src/copy/status.ts
 msgid "An outage brings the same question by e-mail, chat and in the apps. Link those conversations to the incident, write one answer, and send it to all of them."
@@ -196,8 +423,23 @@ msgstr "Gangguan membawa soalan yang sama melalui e-mel, sembang dan dalam aplik
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Analytics"
 msgstr "Analitik"
+
+#: src/copy/pricing.ts
+msgid "Analytics events"
+msgstr "Peristiwa analitik"
+
+#: src/copy/landing.ts
+msgid "Analytics guide"
+msgstr "Panduan analitik"
+
+#: src/copy/pricing.ts
+msgid "Analytics sites"
+msgstr "Laman web analitik"
 
 #: src/copy/home.ts
 msgid "and funnels"
@@ -211,17 +453,30 @@ msgstr "dan penyelenggaraan berjadual"
 msgid "and Postgres"
 msgstr "dan Postgres"
 
+#: src/copy/landing.ts
+msgid "and the {init} prompt"
+msgstr "dan prompt {init}"
+
 #: src/copy/home.ts
 msgid "and the inboxes they can see"
 msgstr "dan peti masuk yang boleh mereka lihat"
+
+#: src/copy/landing.ts
+msgid "Android: the Jetpack Compose screens."
+msgstr "Android: skrin Jetpack Compose."
 
 #: src/copy/status.ts
 msgid "Announce planned work with a window. Yuva starts and completes it on time."
 msgstr "Umumkan kerja berjadual dengan satu tetingkap masa. Yuva memulakan dan menyiapkannya tepat pada masanya."
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Announcement"
 msgstr "Pengumuman"
+
+#: src/copy/site.ts
+msgid "ANSWERED"
+msgstr "DIJAWAB"
 
 #: src/copy/cloudflare-email.ts
 msgid "Any domain you manage in Cloudflare and whose mail no other server handles, because Email Routing becomes its MX. Each e-mail channel has an address, or the catch-all *@example.com for every address of the domain that no channel has exactly. A subaddress such as support+billing@example.com reaches the channel of support@example.com."
@@ -231,12 +486,32 @@ msgstr "Mana-mana domain yang anda urus dalam Cloudflare dan yang melaluinya tia
 msgid "API"
 msgstr "API"
 
-#: src/shell/Footer.tsx
-msgid "API contract"
-msgstr "Kontrak API"
+#: src/copy/site.ts
+msgid "API and OpenAPI"
+msgstr "API dan OpenAPI"
+
+#: src/copy/landing-more.ts
+msgid "API and OpenAPI 3.1"
+msgstr "API dan OpenAPI 3.1"
+
+#: src/copy/landing.ts
+msgid "API incident resolved"
+msgstr "Insiden API selesai"
 
 #: src/copy/docs.ts
 msgid "API key"
+msgstr "Kunci API"
+
+#: src/copy/landing.ts
+msgid "API key and your subdomain"
+msgstr "Kunci API dan subdomain Anda"
+
+#: src/copy/ai.ts
+msgid "API key:"
+msgstr "Kunci API:"
+
+#: src/copy/landing-more.ts
+msgid "API keys"
 msgstr "Kunci API"
 
 #: src/copy/docs.ts
@@ -244,17 +519,87 @@ msgstr "Kunci API"
 msgid "API reference"
 msgstr "Rujukan API"
 
+#: src/copy/landing.ts
+msgid "API token"
+msgstr "Token API"
+
+#: src/copy/landing.ts
+msgid "api-2 ran out of memory. I moved it to 8 GB, no errors since 13:30. @Elif can you write to him?"
+msgstr "Memori api-2 habis. Saya naikkan ke 8 GB, tidak ada ralat sejak 13.30. @Elif, kamu yang balas dia?"
+
+#: src/copy/pricing.ts
+msgid "API, webhooks, identity token"
+msgstr "API, webhook, token identitas"
+
+#: src/copy/pricing.ts
+msgid "APNs and FCM"
+msgstr "APNs dan FCM"
+
 #: src/copy/brand.ts
 msgid "App icon"
 msgstr "Ikon aplikasi"
+
+#: src/copy/landing.ts
+msgid "App password, over IMAP"
+msgstr "Kata laluan aplikasi, lewat IMAP"
+
+#: src/copy/landing.ts
+msgid "App-specific password, over IMAP"
+msgstr "Kata laluan khusus aplikasi, lewat IMAP"
+
+#: src/copy/landing.ts
+msgid "Approve the trial scan"
+msgstr "Luluskan pemindaian percubaan"
 
 #: src/copy/contact.ts
 msgid "Apps"
 msgstr "Aplikasi"
 
+#: src/copy/ai.ts
+msgid "Ask"
+msgstr "Tanya"
+
+#: src/copy/ai.ts
+msgid "Ask your assistant."
+msgstr "Tanya asisten Anda."
+
+#: src/copy/landing-more.ts
+msgid "Asked before installing."
+msgstr "Ditanyakan sebelum pemasangan."
+
+#: src/copy/pricing.ts
+msgid "Asked before paying."
+msgstr "Ditanyakan sebelum membayar."
+
 #: src/copy/home.ts
 msgid "Assign"
 msgstr "Tugaskan"
+
+#: src/copy/pricing.ts
+msgid "Assignment, automation, SLA"
+msgstr "Penugasan, automasi, SLA"
+
+#: src/copy/landing.ts
+msgid "Assignment, SLA, Slack"
+msgstr "Penugasan, SLA, Slack"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Assistant"
+msgstr "Asisten"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Assistants"
+msgstr "Asisten"
+
+#: src/copy/landing.ts
+msgid "Assistants · MCP"
+msgstr "Asisten · MCP"
+
+#: src/copy/landing.ts
+msgid "Assistants page"
+msgstr "Halaman asisten"
 
 #: src/copy/home.ts
 msgid "at a glance"
@@ -264,6 +609,18 @@ msgstr "sepintas lalu"
 msgid "At a glance"
 msgstr "Sepintas lalu"
 
+#: src/copy/landing.ts
+msgid "AT THE SOURCE"
+msgstr "DI SUMBER"
+
+#: src/copy/landing-more.ts
+msgid "Atom feed"
+msgstr "Feed Atom"
+
+#: src/copy/pricing.ts
+msgid "Atom feed, votes"
+msgstr "Feed Atom, undian"
+
 #: src/copy/home.ts
 msgid "Attributes"
 msgstr "Atribut"
@@ -272,9 +629,13 @@ msgstr "Atribut"
 msgid "Authentication"
 msgstr "Pengesahan"
 
-#: src/copy/ai.ts
-msgid "Back in the assistant, Yuva is connected. Settings → Connected apps shows it and revokes it."
-msgstr "Kembali dalam pembantu, Yuva sudah disambungkan. Tetapan → Aplikasi disambungkan memaparkannya dan boleh membatalkannya."
+#: src/copy/landing-more.ts
+msgid "Automatic assignment"
+msgstr "Penugasan automatik"
+
+#: src/copy/landing-more.ts
+msgid "Automation rule"
+msgstr "Aturan automasi"
 
 #: src/pages/_not-found.tsx
 msgid "Back to the home page"
@@ -293,24 +654,28 @@ msgstr "sebelum apa-apa dihantar"
 msgid "Beta"
 msgstr "Beta"
 
+#: src/copy/landing-more.ts
+msgid "Beta: the API may change before 1.0. Read the release notes and take a backup before you update."
+msgstr "Beta: API boleh berubah sebelum 1.0. Baca catatan keluaran dan buat sandaran sebelum mengemas kini."
+
 #: src/copy/shadcn.ts
 msgid "Blocks"
 msgstr "Blok"
 
 #: src/copy/header.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Blog"
 msgstr "Blog"
 
 #: src/copy/brand.ts
+#: src/copy/site.ts
 msgid "Brand"
 msgstr "Jenama"
 
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Brand assets"
 msgstr "Aset jenama"
 
@@ -349,13 +714,49 @@ msgstr "Perniagaan"
 msgid "By"
 msgstr "Oleh"
 
+#: src/copy/landing-more.ts
+msgid "By default a reader's first post goes live once approved"
+msgstr "Secara lalai, hantaran pertama pembaca tampil setelah diluluskan"
+
+#: src/copy/landing.ts
+msgid "BY E-MAIL"
+msgstr "LEWAT EMAIL"
+
 #: src/copy/home.ts
 msgid "by e-mail, with double opt-in"
 msgstr "melalui e-mel, dengan pengesahan berganda"
 
+#: src/copy/landing-more.ts
+msgid "By inbox or team; round robin or to whoever has the fewest open conversations, with a cap per person."
+msgstr "Per peti masuk atau pasukan; bergiliran atau ke orang dengan perbualan terbuka paling sedikit, dengan batas per orang."
+
+#: src/copy/landing.ts
+msgid "BY PUSH"
+msgstr "LEWAT PUSH"
+
+#: src/copy/ai.ts
+msgid "Called by name in your assistant; each works only with the scopes you allow."
+msgstr "Dipanggil dengan nama di asisten Anda; masing-masing hanya bekerja dengan izin yang Anda berikan."
+
+#: src/copy/ai.ts
+msgid "Can be turned off."
+msgstr "Bisa dimatikan."
+
+#: src/copy/landing-more.ts
+msgid "Can I tie a key to a single project?"
+msgstr "Bolehkah saya mengikat kunci ke satu projek?"
+
+#: src/copy/pricing.ts
+msgid "Can I use the SDKs in my closed-source app?"
+msgstr "Bolehkah saya memakai SDK di aplikasi closed source saya?"
+
 #: src/copy/cloudflare-email.ts
 msgid "Can someone forge mail to my Yuva server?"
 msgstr "Bolehkah seseorang memalsukan mel ke pelayan Yuva saya?"
+
+#: src/copy/landing-more.ts
+msgid "Can the assistant write to my customer on its own?"
+msgstr "Bolehkah asisten menulis ke pelanggan saya atas inisiatif sendiri?"
 
 #: src/copy/status.ts
 msgid "Certificates"
@@ -364,6 +765,10 @@ msgstr "Sijil"
 #: src/copy/brand.ts
 msgid "Change its colours"
 msgstr "Tukar warnanya"
+
+#: src/copy/landing-more.ts
+msgid "Change or delete a saved card"
+msgstr "Mengubah atau memadam kartu tersimpan"
 
 #: src/copy/pages.ts
 msgid "Changed"
@@ -377,10 +782,19 @@ msgstr "Log perubahan"
 msgid "CHANGELOG.md"
 msgstr "CHANGELOG.md"
 
+#: src/copy/landing.ts
+msgid "CHANGES"
+msgstr "PERUBAHAN"
+
+#: src/copy/landing-more.ts
+msgid "channel: e-mail · destek@kuzeyyazilim.com"
+msgstr "saluran: e-mel · destek@kuzeyyazilim.com"
+
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Channels"
 msgstr "Saluran"
 
@@ -392,6 +806,10 @@ msgstr "Sembang dan e-mel berfungsi seperti biasa."
 msgid "Chat messages arrive late"
 msgstr "Mesej sembang sampai lewat"
 
+#: src/copy/landing.ts
+msgid "Chat window guide"
+msgstr "Panduan jendela chat"
+
 #: src/copy/home.ts
 msgid "checks before you send"
 msgstr "semakan sebelum menghantar"
@@ -401,19 +819,38 @@ msgid "Checks keep it current"
 msgstr "Semakan memastikannya terkini"
 
 #: src/copy/ai.ts
-msgid "Choose the workspace and what the assistant may do, then approve."
-msgstr "Pilih ruang kerja dan perkara yang boleh dilakukan pembantu, kemudian luluskan."
+msgid "Choose how it signs in"
+msgstr "Pilih cara ia masuk"
+
+#: src/copy/ai.ts
+msgid "Claude · connected to Yuva"
+msgstr "Claude · terhubung ke Yuva"
 
 #: src/copy/header.ts
 msgid "Claude drafts, you send."
 msgstr "Claude menyediakan draf, anda yang menghantar."
 
+#: src/copy/landing.ts
+msgid "Claude writes drafts"
+msgstr "Claude menulis draf"
+
+#: src/copy/ai.ts
+msgid "Claude, ChatGPT, Cursor, VS Code or Gemini CLI connect to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "Claude, ChatGPT, Cursor, VS Code, atau Gemini CLI terhubung ke server MCP di Yuva. Asisten membaca dan menulis draf dengan akses yang Anda berikan; yang menghantar tetap pasukan Anda."
+
 #: src/copy/brand.ts
 msgid "Click a colour to copy its hex code."
 msgstr "Klik warna untuk menyalin kod hex-nya."
 
+#: src/copy/landing.ts
+msgid "clicked"
+msgstr "mengklik"
+
+#: src/copy/landing-more.ts
+msgid "Closed"
+msgstr "Ditutup"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Cloudflare e-mail"
 msgstr "E-mel Cloudflare"
 
@@ -437,17 +874,46 @@ msgstr "Cloudflare® Email Routing menerima mel untuk alamat sokongan anda, dan 
 msgid "Code"
 msgstr "Kod"
 
+#: src/copy/landing-more.ts
+msgid "Collections and articles in several languages. Searched from the page, from the chat window's home screen and from the team's reply box."
+msgstr "Koleksi dan artikel dalam banyak bahasa. Dicari dari halaman, dari skrin beranda jendela chat, dan dari kotak balasan pasukan."
+
+#: src/copy/pricing.ts
+msgid "collections, several languages"
+msgstr "koleksi, banyak bahasa"
+
 #: src/copy/brand.ts
 msgid "Colours"
 msgstr "Warna"
 
 #: src/copy/contact.ts
+#: src/copy/landing-more.ts
 msgid "Commercial license"
 msgstr "Lesen komersial"
+
+#: src/copy/pricing.ts
+msgid "Commercial license; SDKs MIT"
+msgstr "Lesen komersial; SDK MIT"
+
+#: src/copy/landing-more.ts
+msgid "Company name on invoices"
+msgstr "Nama syarikat di invois"
 
 #: src/copy/pages.ts
 msgid "Compare changes"
 msgstr "Bandingkan perubahan"
+
+#: src/copy/landing-more.ts
+msgid "Compare every part by plan"
+msgstr "Bandingkan setiap bagian per paket"
+
+#: src/copy/ai.ts
+msgid "Compares a site's period with the one before."
+msgstr "Membandingkan periode sebuah laman web dengan periode sebelumnya."
+
+#: src/copy/pricing.ts
+msgid "Comparison of the plans"
+msgstr "Perbandingan paket"
 
 #: src/copy/home.ts
 #: src/copy/shadcn.ts
@@ -459,6 +925,26 @@ msgstr "Komponen"
 msgid "Components from shadcn/ui"
 msgstr "Komponen daripada shadcn/ui"
 
+#: src/copy/pricing.ts
+msgid "components, incidents, maintenance"
+msgstr "komponen, insiden, penyelenggaraan"
+
+#: src/copy/landing-more.ts
+msgid "Components, incidents, planned maintenance and history. While an incident is open, the chat window and the apps show it before the customer writes."
+msgstr "Komponen, insiden, penyelenggaraan berjadual, dan riwayat. Selama insiden terbuka, jendela chat dan aplikasi menampilkannya sebelum pelanggan menulis."
+
+#: src/copy/landing.ts
+msgid "Connect"
+msgstr "Hubungkan"
+
+#: src/copy/landing-more.ts
+msgid "Connect a product; when the first message arrives, your team answers and your assistant writes the draft."
+msgstr "Hubungkan sebuah produk; saat mesej pertama datang, pasukan Anda menjawab dan asisten Anda menulis drafnya."
+
+#: src/copy/pages.ts
+msgid "Connect a product; when the first message arrives, your team answers."
+msgstr "Hubungkan sebuah produk; saat mesej pertama datang, pasukan Anda menjawab."
+
 #: src/copy/home.ts
 msgid "Connect a support address, a chat widget for your website or the SDKs for your apps."
 msgstr "Sambungkan alamat sokongan, widget sembang untuk laman web anda atau SDK untuk aplikasi anda."
@@ -468,16 +954,23 @@ msgid "Connect Claude, ChatGPT or Cursor. A teammate reviews and sends what they
 msgstr "Sambungkan Claude, ChatGPT atau Cursor. Rakan sepasukan menyemak dan menghantar apa yang mereka sediakan."
 
 #: src/copy/ai.ts
-msgid "Connect Yuva"
-msgstr "Sambung Yuva"
+msgid "Connect Claude, ChatGPT, Cursor, VS Code or Gemini CLI to the MCP server inside Yuva. The assistant reads and drafts with the access you give it; your team still sends."
+msgstr "Hubungkan Claude, ChatGPT, Cursor, VS Code, atau Gemini CLI ke server MCP di Yuva. Asisten membaca dan menulis draf dengan akses yang Anda berikan; yang menghantar tetap pasukan Anda."
 
 #: src/copy/ai.ts
-msgid "Connect Yuva to Claude, ChatGPT, Cursor, VS Code or Gemini CLI, then let the assistant look at your project and set Yuva up with you."
-msgstr "Sambungkan Yuva kepada Claude, ChatGPT, Cursor, VS Code atau Gemini CLI, kemudian biarkan pembantu melihat projek anda dan menyediakan Yuva bersama anda."
+msgid "Connect in three steps."
+msgstr "Hubungkan dalam tiga langkah."
+
+#: src/copy/ai.ts
+msgid "Connect your assistant today."
+msgstr "Hubungkan asisten Anda hari ini."
+
+#: src/copy/pricing.ts
+msgid "Connect your first product today."
+msgstr "Hubungkan produk pertama Anda hari ini."
 
 #: src/copy/contact.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Contact"
 msgstr "Hubungi"
 
@@ -493,23 +986,35 @@ msgstr "Hubungi Yuva"
 msgid "Contacts"
 msgstr "Kenalan"
 
-#: src/shell/Footer.tsx
-msgid "Contributing"
-msgstr "Menyumbang"
+#: src/copy/landing.ts
+msgid "Conversation list"
+msgstr "Senarai perbualan"
 
-#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Conversation with attachments"
+msgstr "Perbualan dengan lampiran"
+
+#: src/copy/landing.ts
+msgid "conversations"
+msgstr "perbualan"
+
+#: src/copy/landing.ts
+msgid "Conversations"
+msgstr "Perbualan"
+
 #: src/copy/brand.ts
 #: src/copy/contact.ts
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 msgid "Copied"
 msgstr "Disalin"
 
-#: src/copy/ai.ts
 #: src/copy/docs.ts
 #: src/copy/home.ts
+#: src/copy/site.ts
 msgid "Copy"
 msgstr "Salin"
 
@@ -537,8 +1042,33 @@ msgstr "Salin SVG"
 msgid "Copy the channel's public key. It is not a secret."
 msgstr "Salin kunci awam saluran. Ia bukan rahsia."
 
+#: src/copy/landing.ts
+msgid "Copy the history of the inbox you answer today into Yuva, then forward its mail. Yuva only reads the old one; your team keeps working meanwhile. Pick your source."
+msgstr "Salin riwayat peti masuk yang Anda pakai hari ini ke Yuva, lalu teruskan e-mel-nya. Yuva hanya membaca yang lama; pasukan Anda tetap bekerja selama itu. Pilih sumbernya."
+
+#: src/copy/landing.ts
+msgid "Copying starts; the team keeps working"
+msgstr "Penyalinan dimulakan; pasukan tetap bekerja"
+
+#: src/copy/landing.ts
+msgid "Counts a visitor once a day"
+msgstr "Menghitung pelawat sekali sehari"
+
+#: src/copy/landing.ts
+msgid "Counts page views, sources, devices, goals and funnels"
+msgstr "Menghitung tampilan halaman, sumber, perangkat, sasaran, dan corong"
+
+#: src/copy/landing.ts
+msgid "Counts screens, events and revenue on iOS and Android"
+msgstr "Menghitung skrin, peristiwa, dan pendapatan di iOS dan Android"
+
+#: src/copy/site.ts
+msgid "Create a free account"
+msgstr "Cipta akaun percuma"
+
 #: src/copy/home.ts
 #: src/copy/pages.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Create an account"
 msgstr "Buat akaun"
@@ -551,13 +1081,53 @@ msgstr "Buat akaun pada perkhidmatan kami dan mulakan tanpa menjalankan pelayan.
 msgid "Create an account on our service, or run it on your own server."
 msgstr "Buat akaun pada perkhidmatan kami, atau jalankan pada pelayan anda sendiri."
 
+#: src/copy/pricing.ts
+msgid "Create an account or install on your own server; the code is the same."
+msgstr "Cipta akaun atau pasang di server sendiri; kodenya sama."
+
+#: src/copy/ai.ts
+msgid "Create an account, add the /mcp address to your assistant, read the first draft."
+msgstr "Cipta akaun, tambahkan alamat /mcp ke asisten Anda, dan baca draf pertama."
+
+#: src/copy/landing-more.ts
+msgid "Custom field “Product area: API” filled in"
+msgstr "Kolom kustom “Area produk: API” diisi"
+
+#: src/copy/landing-more.ts
+msgid "Custom fields"
+msgstr "Kolom kustom"
+
+#: src/copy/pricing.ts
+msgid "custom fields, saved replies"
+msgstr "kolom kustom, balasan tersimpan"
+
+#: src/copy/ai.ts
+msgid "Customer text arrives as data."
+msgstr "Teks pelanggan datang sebagai data."
+
+#: src/copy/landing.ts
+msgid "Daily visitors and conversations, {range}"
+msgstr "Pelawat dan perbualan per hari, {range}"
+
 #: src/copy/templates.ts
 msgid "Dark"
 msgstr "Gelap"
 
+#: src/copy/landing.ts
+msgid "Dark mode and fast search are here"
+msgstr "Mode gelap dan carian cepat sudah hadir"
+
+#: src/copy/landing-more.ts
+msgid "Dark mode on every screen of the panel."
+msgstr "Mode gelap di setiap skrin panel."
+
 #: src/ui/ThemeToggle.tsx
 msgid "Dark theme"
 msgstr "Tema gelap"
+
+#: src/copy/landing.ts
+msgid "December from Kuzey"
+msgstr "Disember di Kuzey"
 
 #: src/copy/shadcn.ts
 msgid "Default"
@@ -571,9 +1141,29 @@ msgstr "Prestasi merosot"
 msgid "Delete"
 msgstr "Padam"
 
+#: src/copy/landing-more.ts
+msgid "delete card"
+msgstr "padam kartu"
+
 #: src/copy/home.ts
 msgid "Deliverability"
 msgstr "Kebolehhantaran"
+
+#: src/copy/landing.ts
+msgid "Delivery check."
+msgstr "Pemeriksaan penghantaran."
+
+#: src/copy/landing-more.ts
+msgid "Deniz Aksoy · Kuzey Yazılım · accepted answer"
+msgstr "Deniz Aksoy · Kuzey Yazılım · jawapan diterima"
+
+#: src/copy/landing.ts
+msgid "Deniz Aksoy · to Claude"
+msgstr "Deniz Aksoy · ke Claude"
+
+#: src/copy/landing-more.ts
+msgid "Deniz: “@Elif can you write to him?”"
+msgstr "Deniz: “@Elif, kamu yang balas dia?”"
 
 #: src/copy/shadcn.ts
 msgid "Dependencies"
@@ -603,6 +1193,10 @@ msgstr "Reka bentuk dan draf siaran"
 msgid "Desktop"
 msgstr "Desktop"
 
+#: src/copy/landing-more.ts
+msgid "destek@kuzeyyazilim.com → Kuzey Bulut inbox"
+msgstr "destek@kuzeyyazilim.com → peti masuk Kuzey Bulut"
+
 #: src/copy/status.ts
 msgid "Details"
 msgstr "Butiran"
@@ -610,13 +1204,18 @@ msgstr "Butiran"
 #: src/copy/docs.ts
 #: src/copy/header.ts
 #: src/copy/home.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Developers"
 msgstr "Pembangun"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Digest"
 msgstr "Ringkasan"
+
+#: src/copy/pricing.ts
+msgid "directly instead of a draft"
+msgstr "langsung, bukan draf"
 
 #: src/copy/home.ts
 msgid "Discussions"
@@ -630,6 +1229,10 @@ msgstr "Tolak"
 msgid "Dismissable"
 msgstr "Boleh ditolak"
 
+#: src/copy/landing.ts
+msgid "DKIM signature with your sending domain"
+msgstr "Tanda tangan DKIM dengan domain penghantar Anda"
+
 #: src/copy/brand.ts
 msgid "Do"
 msgstr "Buat"
@@ -638,16 +1241,67 @@ msgstr "Buat"
 msgid "Do I need to run a mail server?"
 msgstr "Adakah saya perlu menjalankan pelayan mel?"
 
+#: src/copy/landing-more.ts
+msgid "Do my customers have to install anything?"
+msgstr "Apakah pelanggan saya harus memasang sesuatu?"
+
+#: src/copy/landing.ts
+msgid "Docker or Helm"
+msgstr "Docker atau Helm"
+
 #: src/copy/docs.ts
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Docs"
 msgstr "Dokumen"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Docs pages"
+msgstr "Halaman dokumentasi"
+
+#: src/copy/landing-more.ts
+msgid "Docs pages guide"
+msgstr "Panduan halaman dokumentasi"
+
 #: src/copy/docs.ts
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
 msgid "Documentation"
 msgstr "Dokumentasi"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does"
+msgstr "Melakukan"
+
+#: src/copy/landing-more.ts
+msgid "Does it run on my own server?"
+msgstr "Apakah boleh berjalan di server saya sendiri?"
+
+#: src/copy/ai.ts
+#: src/copy/landing.ts
+msgid "Does not"
+msgstr "Tidak melakukan"
+
+#: src/copy/ai.ts
+msgid "Does not change workspace settings or delete the workspace."
+msgstr "Tidak mengubah tetapan ruang kerja dan tidak menghapusnya."
+
+#: src/copy/ai.ts
+msgid "Does not publish help articles, what's-new entries or incidents."
+msgstr "Tidak menerbitkan artikel bantuan, berita terkini, atau insiden."
+
+#: src/copy/ai.ts
+msgid "Does not read raw messages or attachments; does not export consent records or analytics."
+msgstr "Tidak membaca mesej mentah atau lampiran; tidak mengekspor catatan kebenaran atau data analitik."
+
+#: src/copy/ai.ts
+msgid "Does not send to a customer without your permission; does not schedule a newsletter before you confirm the number of people you see."
+msgstr "Tidak menghantar apa pun ke pelanggan tanpa izin Anda; tidak menjadualkan surat berita sebelum Anda mengesahkan jumlah penerima yang Anda lihat."
+
+#: src/copy/ai.ts
+msgid "Does not touch API keys, roles, invitations or webhooks."
+msgstr "Tidak menyentuh kunci API, peranan, undangan, atau webhook."
 
 #: src/copy/cloudflare-email.ts
 msgid "Does Yuva use the DMARC result from Cloudflare?"
@@ -660,6 +1314,14 @@ msgstr "Jangan"
 #: src/copy/status.ts
 msgid "Double opt-in"
 msgstr "Pengesahan berganda"
+
+#: src/copy/landing.ts
+msgid "Double opt-in is the default; every consent record can be exported."
+msgstr "Double opt-in adalah lalai; setiap catatan kebenaran boleh diekspor."
+
+#: src/copy/pricing.ts
+msgid "double opt-in, consent records, triggered e-mails"
+msgstr "double opt-in, catatan kebenaran, e-mel terpicu"
 
 #: src/copy/header.ts
 msgid "Download logo"
@@ -681,12 +1343,42 @@ msgstr "Muat turun ikon"
 msgid "Download the Yuva logo as SVG or PNG, copy the brand colours, and read how the name and logo may be used."
 msgstr "Muat turun logo Yuva sebagai SVG atau PNG, salin warna jenama dan baca bagaimana nama dan logo boleh digunakan."
 
+#: src/copy/landing.ts
+msgid "Draft · Deniz, with Claude"
+msgstr "Draf · Deniz, bersama Claude"
+
+#: src/copy/ai.ts
+msgid "Draft a reply to an open conversation"
+msgstr "Tulis draf balasan untuk perbualan terbuka"
+
+#: src/copy/landing.ts
+msgid "Draft in Yuva · Deniz, with Claude"
+msgstr "Draf di Yuva · Deniz, bersama Claude"
+
 #: src/copy/home.ts
 msgid "Draft replies"
 msgstr "Draf balasan"
 
+#: src/copy/ai.ts
+msgid "Draft the missing help articles"
+msgstr "Tulis draf artikel bantuan yang belum ada"
+
+#: src/copy/ai.ts
+msgid "Drafts replies; adds up to {n} help article cards under a reply."
+msgstr "Menulis draf balasan; menambahkan hingga {n} kartu artikel bantuan di bawah balasan."
+
+#: src/copy/ai.ts
+msgid "Drafts status incidents, help articles and what's-new entries."
+msgstr "Menulis draf insiden status, artikel bantuan, dan berita terkini."
+
+#: src/copy/landing.ts
+msgid "e-mail"
+msgstr "e-mel"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "E-mail"
 msgstr "E-mel"
@@ -695,13 +1387,25 @@ msgstr "E-mel"
 msgid "E-mail · live chat · in-app · self-hosted"
 msgstr "E-mel · sembang langsung · dalam aplikasi · dihos sendiri"
 
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "E-mail and team mail"
+msgstr "E-mel dan peti masuk pasukan"
+
+#: src/copy/landing-more.ts
+msgid "E-mail arrived"
+msgstr "E-mel masuk"
+
+#: src/copy/pricing.ts
+msgid "E-mail designer"
+msgstr "Desainer e-mel"
+
 #: src/copy/status.ts
 msgid "E-mail subscribers"
 msgstr "Pelanggan e-mel"
 
 #: src/copy/header.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "E-mail templates"
 msgstr "Templat e-mel"
 
@@ -709,13 +1413,25 @@ msgstr "Templat e-mel"
 msgid "E-mail templates and designer"
 msgstr "Templat e-mel dan pereka bentuk"
 
+#: src/copy/site.ts
+msgid "E-mail, live chat and in-app support; newsletters, analytics, status pages and MCP. Open source, on one server."
+msgstr "E-mel, sembang langsung, dan sokongan di dalam aplikasi; surat berita, analitik, halaman status, dan MCP. Sumber terbuka, di satu server."
+
 #: src/copy/header.ts
 msgid "E-mail, live chat and in-app."
 msgstr "E-mel, sembang langsung dan dalam aplikasi."
 
+#: src/copy/landing.ts
+msgid "Each one opens when the inbox has what it needs."
+msgstr "Masing-masing terbuka saat peti masuk punya yang dibutuhkannya."
+
 #: src/copy/contact.ts
 msgid "Early and built in the open"
 msgstr "Awal dan dibina secara terbuka"
+
+#: src/copy/landing.ts
+msgid "Edit"
+msgstr "Sunting"
 
 #: src/copy/docs.ts
 msgid "Edit this page on GitHub"
@@ -724,6 +1440,14 @@ msgstr "Sunting halaman ini di GitHub"
 #: src/copy/status.ts
 msgid "Elevated API response times"
 msgstr "Masa tindak balas API meningkat"
+
+#: src/copy/landing.ts
+msgid "Elif is reviewing"
+msgstr "Elif meninjau"
+
+#: src/copy/landing.ts
+msgid "Elif sends"
+msgstr "Elif menghantar"
 
 #: src/copy/cloudflare-email.ts
 msgid "Email Routing becomes the MX of the domain, so use a domain or subdomain that no other mail server handles."
@@ -745,10 +1469,11 @@ msgstr "Masukkan alamat penuh yang bermula dengan http:// atau https://."
 msgid "Enter the address of your Yuva server to open the template there. It is kept in this browser only."
 msgstr "Masukkan alamat pelayan Yuva anda untuk membuka templat di sana. Ia disimpan dalam pelayar ini sahaja."
 
-#: src/copy/ai.ts
-msgid "Enter this address and sign in:"
-msgstr "Masukkan alamat ini dan log masuk:"
+#: src/copy/landing-more.ts
+msgid "Error messages in Turkish"
+msgstr "Mesej ralat dalam bahasa Turki"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Event"
 msgstr "Peristiwa"
@@ -776,6 +1501,14 @@ msgstr "Setiap label mempunyai lalai bahasa Inggeris. Beri objek labels separa u
 #: src/copy/home.ts
 msgid "Every part of Yuva has a typed contract and a small, documented integration."
 msgstr "Setiap bahagian Yuva mempunyai kontrak bertaip dan integrasi kecil yang didokumenkan."
+
+#: src/copy/pricing.ts
+msgid "Every part, three ways."
+msgstr "Setiap bagian, dengan tiga cara."
+
+#: src/copy/landing.ts
+msgid "Every road to your customer."
+msgstr "Setiap jalan menuju pelanggan Anda."
 
 #: src/copy/home.ts
 msgid "Every support channel, answered as one chat."
@@ -809,13 +1542,50 @@ msgstr "Semuanya ada dalam API, dengan skop status:read dan status:manage. Webho
 msgid "Everything moves"
 msgstr "Semuanya berpindah"
 
+#: src/copy/landing-more.ts
+msgid "Everything the panel does is in /v1; useyuva/api and the Go client are generated from the contract."
+msgstr "Semua yang dilakukan panel ada di /v1; useyuva/api dan klien Go dihasilkan dari kontrak."
+
+#: src/copy/ai.ts
+msgid "Everything you see is a draft or a read. You send, publish and schedule."
+msgstr "Semua yang Anda lihat adalah draf atau bacaan. Anda yang menghantar, menerbitkan, dan menjadualkan."
+
+#: src/copy/landing.ts
+msgid "Export files · {n}"
+msgstr "Fail ekspor · {n}"
+
+#: src/copy/site.ts
+msgid "Features"
+msgstr "Fitur"
+
 #: src/copy/status.ts
 msgid "Feed, badge and JSON"
 msgstr "Suapan, lencana dan JSON"
 
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "Feedback"
 msgstr "Maklum balas"
+
+#: src/copy/landing.ts
+msgid "Feedback form"
+msgstr "Borang maklum balas"
+
+#: src/copy/landing-more.ts
+msgid "Feedback from {n} customers linked"
+msgstr "Maklum balas dari {n} pelanggan terhubung"
+
+#: src/copy/landing-more.ts
+msgid "Fewest open conversations: Deniz Aksoy"
+msgstr "Perbualan terbuka paling sedikit: Deniz Aksoy"
+
+#: src/copy/landing.ts
+msgid "File upload in a zip; no access to any account"
+msgstr "Muat naik fail zip; tanpa akses ke akaun mana pun"
+
+#: src/copy/landing.ts
+msgid "File upload; no access to any account"
+msgstr "Muat naik fail; tanpa akses ke akaun mana pun"
 
 #: src/copy/home.ts
 msgid "Files"
@@ -825,9 +1595,30 @@ msgstr "Fail"
 msgid "Film: support e-mail from Cloudflare to the Yuva inbox"
 msgstr "Filem: e-mel sokongan dari Cloudflare ke peti masuk Yuva"
 
+#: src/copy/landing.ts
+msgid "Finish the migration"
+msgstr "Selesaikan pemindahan"
+
+#: src/copy/landing-more.ts
+msgid "First reply in 4 hours: by 13:52"
+msgstr "Balasan pertama dalam 4 jam: paling lambat 13.52"
+
+#: src/copy/landing.ts
+msgid "First steps"
+msgstr "Langkah pertama"
+
+#: src/copy/landing-more.ts
 #: src/copy/pages.ts
 msgid "Fixed"
 msgstr "Dibaiki"
+
+#: src/copy/landing-more.ts
+msgid "Fixed the 502 errors the API returned when memory ran out."
+msgstr "Membaiki ralat 502 yang dikembalikan API saat memori habis."
+
+#: src/copy/landing.ts
+msgid "Folders open read-only (EXAMINE), messages are fetched without being marked read (BODY.PEEK); any command that writes is stopped before it is sent."
+msgstr "Folder dibuka baca sahaja (EXAMINE), mesej diambil tanpa ditandai terbaca (BODY.PEEK); setiap perintah yang menulis dihentikan sebelum dihantar."
 
 #: src/copy/pages.ts
 msgid "Follow the blog"
@@ -837,6 +1628,14 @@ msgstr "Ikuti blog"
 msgid "For app stores and platforms that round the corners themselves."
 msgstr "Untuk kedai aplikasi dan platform yang membulatkan sudut sendiri."
 
+#: src/copy/ai.ts
+msgid "for automations without a person; Settings → API keys, the scopes it needs and a bot name such as “Claude”."
+msgstr "untuk automasi tanpa manusia; Tetapan → Kunci API, izin yang diperlukan, dan nama bot seperti “Claude”."
+
+#: src/copy/landing.ts
+msgid "for Cem Yalçın"
+msgstr "untuk Cem Yalçın"
+
 #: src/copy/brand.ts
 msgid "For dark backgrounds."
 msgstr "Untuk latar belakang gelap."
@@ -845,13 +1644,25 @@ msgstr "Untuk latar belakang gelap."
 msgid "For developers"
 msgstr "Untuk pembangun"
 
+#: src/copy/landing-more.ts
+msgid "For developers and admins"
+msgstr "Untuk developer dan admin"
+
 #: src/copy/shadcn.ts
 msgid "For discussions, set the channel's discussions mode to moderated or open. For the subscribe form, add a public mailing list."
 msgstr "Untuk perbincangan, tetapkan mod perbincangan saluran kepada moderated atau open. Untuk borang langganan, tambah senarai mel awam."
 
+#: src/copy/landing-more.ts
+msgid "For HTML, Nuxt, React and shadcn"
+msgstr "Untuk HTML, Nuxt, React, dan shadcn"
+
 #: src/copy/contact.ts
 msgid "For investors"
 msgstr "Untuk pelabur"
+
+#: src/copy/ai.ts
+msgid "For kuzeyyazilim.com yesterday: /docs/api 31 conversations, /checkout 27, /pricing 22. Per thousand views, /checkout raises the most questions: 13.9."
+msgstr "Untuk kuzeyyazilim.com semalam: /docs/api 31 perbualan, /checkout 27, /harga 22. Per seribu tampilan, /checkout paling banyak memancing pertanyaan: 13,9."
 
 #: src/copy/brand.ts
 msgid "For light backgrounds."
@@ -873,6 +1684,10 @@ msgstr "untuk surat berita anda"
 msgid "for your own e-mails"
 msgstr "untuk e-mel anda sendiri"
 
+#: src/copy/landing.ts
+msgid "Forward the mail to Yuva"
+msgstr "Teruskan e-mel ke Yuva"
+
 #: src/copy/header.ts
 msgid "Free designs to copy."
 msgstr "Reka bentuk percuma untuk disalin."
@@ -893,6 +1708,10 @@ msgstr "daripada orang yang anda bantu"
 msgid "From the team"
 msgstr "Daripada pasukan"
 
+#: src/copy/landing.ts
+msgid "From your own address."
+msgstr "Dari alamat Anda sendiri."
+
 #: src/copy/brand.ts
 msgid "Full-bleed icon"
 msgstr "Ikon penuh"
@@ -906,9 +1725,17 @@ msgstr "Galeri"
 msgid "Get started"
 msgstr "Mulakan"
 
+#: src/copy/pricing.ts
+msgid "GitHub and Linear"
+msgstr "GitHub dan Linear"
+
 #: src/copy/shadcn.ts
 msgid "Give the key and the address of your Yuva server to the components, for example in the environment:"
 msgstr "Beri kunci dan alamat pelayan Yuva anda kepada komponen, contohnya dalam persekitaran:"
+
+#: src/copy/landing.ts
+msgid "Gives"
+msgstr "Memberi"
 
 #: src/copy/brand.ts
 msgid "Glow"
@@ -938,13 +1765,60 @@ msgstr "Dalam kumpulan, masing-masing dengan statusnya, satu bar untuk setiap ha
 msgid "Held, then sent"
 msgstr "Dalam widget sembang dan aplikasi"
 
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then the old card can be deleted. Your subscription continues."
+msgstr "Hai Cem, tambahkan dahulu kartu baharu dan jadikan lalai; setelah itu kartu lama boleh dipadam. Langganan Anda tetap berjalan."
+
+#: src/copy/landing.ts
+msgid "Hello Cem, first add the new card and make it the default; then you can delete the old card. Your subscription continues without a break."
+msgstr "Hai Cem, tambahkan dahulu kartu baharu dan jadikan lalai; setelah itu Anda boleh memadam kartu lama. Langganan Anda berjalan tanpa terputus."
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the location permission of the three missing vehicles…"
+msgstr "Hai Hüseyin, izin lokasi ketiga kendaraan yang hilang…"
+
+#: src/copy/landing.ts
+msgid "Hello Hüseyin, the phones of the three missing vehicles have location permission set to “while using the app”. Set it to “always” and they come back on the map."
+msgstr "Hai Hüseyin, di telefon ketiga kendaraan yang hilang, izin lokasinya “Saat aplikasi digunakan”. Ubah ke “Selalu” dan kendaraan akan kembali ke peta."
+
+#: src/copy/landing.ts
+msgid "Hello Merve, the payment confirmation came late, so the booking showed as cancelled for a while. It is confirmed now; your December 27 booking is in place."
+msgstr "Hai Merve, pengesahan pembayaran datang terlambat, jadi tempahan sempat tampil dibatalkan. Sekarang sudah disahkan; tempahan Anda pada 27 Disember tetap berlaku."
+
+#: src/copy/landing.ts
+msgid "Hello Merve, your booking is confirmed again…"
+msgstr "Hai Merve, tempahan Anda sudah disahkan lagi…"
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, api-2 had run out of memory; we raised it to 8 GB and there have been no errors since 13:30. Nothing needs to change on your side."
+msgstr "Hai Ozan, memori api-2 habis; kami menaikkannya ke 8 GB dan sejak 13.30 tidak ada ralat. Tidak ada yang perlu diubah di pihak Anda."
+
+#: src/copy/landing.ts
+msgid "Hello Ozan, the api-2 server had run out of memory…"
+msgstr "Hai Ozan, memori server api-2 habis…"
+
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 msgid "Help center"
 msgstr "Pusat bantuan"
+
+#: src/copy/site.ts
+msgid "Help center and status"
+msgstr "Pusat bantuan dan status"
+
+#: src/copy/landing-more.ts
+msgid "Help center guide"
+msgstr "Panduan pusat bantuan"
 
 #: src/copy/home.ts
 msgid "Help desks"
 msgstr "Meja bantuan"
+
+#: src/copy/landing.ts
+msgid "Help desks · {n}"
+msgstr "Help desk · {n}"
 
 #: src/copy/contact.ts
 msgid "Hi! Tell us a little about yourself and what you have in mind."
@@ -964,6 +1838,7 @@ msgid "Hooks"
 msgstr "Hook"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Hosted"
 msgstr "Terhos"
 
@@ -983,6 +1858,10 @@ msgstr "Bagaimana mesej sampai daripada pelanggan kepada pasukan anda"
 msgid "How big can a message be?"
 msgstr "Sebesar mana mesej boleh jadi?"
 
+#: src/copy/landing.ts
+msgid "How it connects"
+msgstr "Cara terhubung"
+
 #: src/copy/contact.ts
 msgid "How the AGPL, the MIT SDKs and the CLA fit together."
 msgstr "Bagaimana AGPL, SDK berlesen MIT dan CLA saling melengkapi."
@@ -999,6 +1878,18 @@ msgstr "Insiden"
 msgid "https://yuva.example.com"
 msgstr "https://yuva.example.com"
 
+#: src/copy/landing.ts
+msgid "I can't delete my saved card"
+msgstr "Saya tidak boleh memadam kartu tersimpan"
+
+#: src/copy/landing.ts
+msgid "I found a conversation: Cem Yalçın, “I can't delete my saved card”, waiting 4 h 25 min. Reading it."
+msgstr "Saya menjumpai satu perbualan: Cem Yalçın, “Saya tidak boleh memadam kartu tersimpan”, menunggu 4 j 25 m. Sedang saya baca."
+
+#: src/copy/ai.ts
+msgid "I found Cem Yalçın's conversation and saved the draft. It is not sent: it waits in the conversation in Yuva for someone on the team to read and send it."
+msgstr "Saya menjumpai perbualan Cem Yalçın dan menyimpan drafnya. Belum dihantar: draf menunggu di perbualan di Yuva sampai seseorang di pasukan membaca dan menghantarnya."
+
 #: src/copy/contact.ts
 msgid "I have a question that doesn't fit anywhere else."
 msgstr "Saya ada soalan yang tidak sesuai di tempat lain."
@@ -1006,6 +1897,14 @@ msgstr "Saya ada soalan yang tidak sesuai di tempat lain."
 #: src/copy/contact.ts
 msgid "I have an idea for working together."
 msgstr "Saya ada idea untuk bekerjasama."
+
+#: src/copy/ai.ts
+msgid "I made the “Kuzey Bulut 2.1” design and the newsletter draft. It passes review; it goes to 1,248 people. I can send a test to you. Scheduling waits for your approval."
+msgstr "Saya membuat desain “Kuzey Bulut 2.1” dan draf surat berita-nya. Lolos tinjauan; akan dihantar ke 1.248 orang. Saya boleh menghantar kepada Anda e-mel uji. Penjadualan menunggu kebenaran Anda."
+
+#: src/copy/landing.ts
+msgid "I saved the draft in the conversation. It was not sent; someone on the team will read and send it."
+msgstr "Saya menyimpan draf di perbualan. Belum dihantar; seseorang di pasukan akan membaca dan menghantarnya."
 
 #: src/copy/contact.ts
 msgid "I'd like to talk about investing in Yuva."
@@ -1015,9 +1914,25 @@ msgstr "Saya ingin berbincang tentang melabur dalam Yuva."
 msgid "I'm writing about Yuva and have a few questions."
 msgstr "Saya menulis tentang Yuva dan ada beberapa soalan."
 
+#: src/copy/landing-more.ts
+msgid "Ideas · {n}"
+msgstr "Ide · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Ideas in stages, votes and readers' suggestions. Incoming feedback is linked to an idea; when the idea moves, every linked customer sees it."
+msgstr "Ide per tahap, undian, dan usulan pembaca. Maklum balas yang datang dihubungkan ke sebuah ide; saat ide bergerak, setiap pelanggan yang terhubung melihatnya."
+
+#: src/copy/landing-more.ts
+msgid "Ideas, Planned, In progress, Shipped"
+msgstr "Ide, Direncanakan, Dikerjakan, Dikeluarkan"
+
 #: src/copy/status.ts
 msgid "Identified"
 msgstr "Insiden"
+
+#: src/copy/landing-more.ts
+msgid "Identity token"
+msgstr "Token identitas"
 
 #: src/copy/home.ts
 msgid "Identity tokens"
@@ -1031,21 +1946,29 @@ msgstr "Jika Yuva menjawab dengan ralat pelayan, tidak menjawab dalam 20 saat at
 msgid "If Yuva is unreachable"
 msgstr "Jika Yuva tidak dapat dicapai"
 
-#: src/copy/ai.ts
-msgid "If Yuva itself misbehaves, the assistant can prepare a GitHub issue with your names, addresses and keys removed. You read it before anything is opened."
-msgstr "Jika Yuva sendiri bermasalah, pembantu boleh menyediakan isu GitHub dengan nama, alamat dan kunci anda dibuang. Anda membacanya sebelum apa-apa dibuka."
+#: src/copy/landing-more.ts
+msgid "Improved"
+msgstr "Dipertingkat"
 
 #: src/copy/docs.ts
 msgid "In"
 msgstr "Dalam"
 
-#: src/copy/ai.ts
-msgid "In claude.ai or Claude Desktop, open Customize → Connectors → Add custom connector."
-msgstr "Dalam claude.ai atau Claude Desktop, buka Customize → Connectors → Add custom connector."
+#: src/copy/landing-more.ts
+msgid "In #support; Deniz wrote in the thread"
+msgstr "Di #support; Deniz menulis di utas"
+
+#: src/copy/landing.ts
+msgid "IN CHAT"
+msgstr "DI CHAT"
 
 #: src/copy/status.ts
 msgid "In groups, each with its state, a bar for every day of up to 90 days and, if you like, its uptime."
 msgstr "Insiden yang disediakan untuk anda"
+
+#: src/copy/landing-more.ts
+msgid "In progress · {n}"
+msgstr "Dikerjakan · {n}"
 
 #: src/copy/status.ts
 msgid "In the chat widget and the apps"
@@ -1059,12 +1982,17 @@ msgstr "Dalam papan pemuka Cloudflare, buka domain anda → Email → Email Rout
 msgid "In the Yuva panel, open Settings, your inbox, Channels, and add a chat channel."
 msgstr "Dalam panel Yuva, buka Tetapan, peti masuk anda, Saluran, dan tambah saluran sembang."
 
+#: src/copy/landing-more.ts
+msgid "In which languages?"
+msgstr "Dalam bahasa apa saja?"
+
 #: src/copy/cloudflare-email.ts
 msgid "In Yuva, open Settings → your inbox → Channels → E-mail and add the support address. Set a secret on the server and restart it:"
 msgstr "Dalam Yuva, buka Tetapan → peti masuk anda → Saluran → E-mel dan tambah alamat sokongan. Tetapkan rahsia pada pelayan dan mulakan semula:"
 
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
 msgid "In-app"
 msgstr "Dalam aplikasi"
 
@@ -1094,6 +2022,23 @@ msgstr "HTTP"
 msgid "Ink"
 msgstr "Dakwat"
 
+#: src/copy/landing.ts
+msgid "Inside your app"
+msgstr "Di dalam aplikasi Anda"
+
+#: src/copy/landing.ts
+msgid "Install"
+msgstr "Pasang"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "Install on your own server"
+msgstr "Pasang di server sendiri"
+
+#: src/copy/landing-more.ts
+msgid "Install path"
+msgstr "Cara pasang"
+
 #: src/copy/shadcn.ts
 msgid "Install the chat block, then render it:"
 msgstr "Pasang blok sembang, kemudian paparkannya:"
@@ -1106,11 +2051,20 @@ msgstr "Pasang Yuva"
 msgid "Installation"
 msgstr "Pemasangan"
 
+#: src/copy/landing-more.ts
+msgid "Installation guide"
+msgstr "Panduan pemasangan"
+
 #: src/copy/shadcn.ts
 msgid "Installing this item also adds the following."
 msgstr "Memasang item ini turut menambah yang berikut."
 
+#: src/copy/ai.ts
+msgid "Installs live chat and analytics on your site; adds the code if it can reach your code."
+msgstr "Memasang sembang langsung dan analitik di laman web Anda; menambahkan kod jika punya akses ke kod Anda."
+
 #: src/copy/docs.ts
+#: src/copy/pages.ts
 msgid "Introduction"
 msgstr "Pengenalan"
 
@@ -1122,17 +2076,66 @@ msgstr "Dikenal pasti"
 msgid "Investment"
 msgstr "Pelaburan"
 
+#: src/copy/landing.ts
+msgid "iOS 17 or macOS 14. An app channel (yuva_pk_…)."
+msgstr "iOS 17 atau macOS 14. Satu saluran aplikasi (yuva_pk_…)."
+
+#: src/copy/landing.ts
+msgid "iOS and Android"
+msgstr "iOS dan Android"
+
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "iOS and Android SDK"
+msgstr "SDK untuk iOS dan Android"
+
+#: src/copy/landing.ts
+msgid "iOS app"
+msgstr "Aplikasi iOS"
+
+#: src/copy/landing.ts
+msgid "iOS: the SwiftUI conversation screen."
+msgstr "iOS: skrin perbualan SwiftUI."
+
+#: src/copy/landing-more.ts
+msgid "Is it still in beta?"
+msgstr "Apakah masih beta?"
+
+#: src/copy/pricing.ts
+msgid "Is there a limit on my own server?"
+msgstr "Apakah ada batas di server saya sendiri?"
+
 #: src/copy/status.ts
 msgid "Issued and renewed automatically, by an on-demand proxy such as Caddy or by Cloudflare custom hostnames."
 msgstr "Sijil dikeluarkan dan diperbaharui secara automatik, oleh proksi atas permintaan seperti Caddy atau oleh nama hos tersuai Cloudflare."
 
-#: src/copy/ai.ts
-msgid "It does the rest with you."
-msgstr "Selebihnya ia lakukan bersama anda."
+#: src/copy/landing.ts
+msgid "It cannot touch API keys, roles, webhooks or passwords, and cannot change workspace settings. {n} requests a minute."
+msgstr "Tidak boleh menyentuh kunci API, peranan, webhook, atau kata laluan, dan tidak boleh mengubah tetapan ruang kerja. {n} permintaan per menit."
+
+#: src/copy/landing.ts
+msgid "It counts your site and apps without cookies; connect a site to an inbox and it puts the conversations opened from each page next to that page."
+msgstr "Menghitung laman web dan aplikasi Anda tanpa cookie; hubungkan laman web dengan peti masuk dan di samping setiap halaman tampil perbualan yang dimulakan dari halaman itu."
+
+#: src/copy/landing.ts
+msgid "It needs a public https address. On a private server, open the yuva.mcpb bundle that comes with each release in Claude Desktop."
+msgstr "Perlu alamat https publik. Di server privat, buka paket yuva.mcpb yang disertakan di setiap keluaran di Claude Desktop."
 
 #: src/copy/shadcn.ts
 msgid "Items"
 msgstr "Item"
+
+#: src/copy/landing.ts
+msgid "January 14, Ankara: let's talk about the roadmap together"
+msgstr "14 Januari, Ankara: mari bicarakan peta jalan bersama"
+
+#: src/copy/landing.ts
+msgid "JavaScript SDK"
+msgstr "SDK JavaScript"
+
+#: src/copy/landing.ts
+msgid "Jetpack Compose conversation list, conversation, feedback form, shake to send feedback, push."
+msgstr "Senarai perbualan Jetpack Compose, perbualan, borang maklum balas, goncang untuk maklum balas, push."
 
 #: src/copy/brand.ts
 msgid "Keep the logo as it is: do not change its shape, proportions or colours."
@@ -1142,9 +2145,57 @@ msgstr "Biarkan logo seperti sedia ada: jangan ubah bentuk, perkadaran atau warn
 msgid "keep the name in a private, internal deployment, modified or not."
 msgstr "mengekalkan nama dalam pelaksanaan dalaman persendirian, diubah suai atau tidak."
 
+#: src/copy/landing.ts
+msgid "Kuzey Bulut 2.1 is out"
+msgstr "Kuzey Bulut 2.1 sudah keluaran"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut API: some requests returned 502"
+msgstr "Kuzey Bulut API: beberapa permintaan mengembalikan 502"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut docs · on your site, in your design"
+msgstr "Dokumentasi Kuzey Bulut · di laman web Anda, dengan desain Anda"
+
+#: src/copy/landing.ts
+msgid "Kuzey Bulut news · {n} subscribers"
+msgstr "Berita Kuzey Bulut · {n} pelanggan"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Bulut roadmap"
+msgstr "Peta jalan Kuzey Bulut"
+
+#: src/copy/landing.ts
+msgid "Kuzey Meetup"
+msgstr "Temu Kuzey"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım · December newsletter"
+msgstr "Kuzey Yazılım · surat berita Disember"
+
+#: src/copy/landing.ts
+msgid "Kuzey Yazılım A.Ş. · postal address · trade register no. · Unsubscribe · Your preferences"
+msgstr "Kuzey Yazılım A.Ş. · alamat pos · no. registrasi · Berhenti berlangganan · Preferensi Anda"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım help center"
+msgstr "Pusat bantuan Kuzey Yazılım"
+
+#: src/copy/landing-more.ts
+msgid "Kuzey Yazılım status"
+msgstr "Status Kuzey Yazılım"
+
+#: src/copy/landing.ts
+msgid "kuzeyyazilim.com and apps"
+msgstr "kuzeyyazilim.com dan aplikasi"
+
 #: src/copy/shadcn.ts
 msgid "Label"
 msgstr "Label"
+
+#: src/copy/landing-more.ts
+msgid "Label “API” added"
+msgstr "Label “API” ditambahkan"
 
 #: src/copy/shadcn.ts
 msgid "Labels"
@@ -1158,6 +2209,19 @@ msgstr "Label dan balasan sedia ada"
 msgid "Language"
 msgstr "Bahasa"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Languages"
+msgstr "Bahasa"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days"
+msgstr "60 hari terakhir"
+
+#: src/copy/landing-more.ts
+msgid "last 60 days · partial outage today"
+msgstr "60 hari terakhir · gangguan sebagian hari ini"
+
 #: src/copy/docs.ts
 msgid "Last updated {date}"
 msgstr "Dikemas kini kali terakhir {date}"
@@ -1170,11 +2234,29 @@ msgstr "Terkini"
 msgid "Latest post"
 msgstr "Catatan terkini"
 
+#: src/copy/landing-more.ts
+msgid "Let customers read before they ask."
+msgstr "Biarkan pelanggan membaca sebelum bertanya."
+
+#: src/copy/landing.ts
+msgid "Let it save the draft"
+msgstr "Biarkan ia menyimpan draf"
+
+#: src/copy/landing.ts
+msgid "Let's meet on January 14"
+msgstr "Jumpa lagi 14 Januari"
+
 #: src/copy/contact.ts
 msgid "Let's talk."
 msgstr "Mari berbual."
 
+#: src/copy/pages.ts
+msgid "Letters from the team."
+msgstr "Surat dari pasukan."
+
 #: src/copy/contact.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
 msgid "License"
 msgstr "Lesen"
 
@@ -1183,7 +2265,6 @@ msgid "License and contributions"
 msgstr "Lesen dan sumbangan"
 
 #: src/copy/contact.ts
-#: src/shell/Footer.tsx
 msgid "Licensing"
 msgstr "Pelesenan"
 
@@ -1199,6 +2280,10 @@ msgstr "Tema cerah"
 msgid "light, dark or auto, which follows the visitor's colour scheme. The default is auto."
 msgstr "light, dark atau auto, yang mengikut skema warna pelawat. Lalai ialah auto."
 
+#: src/copy/ai.ts
+msgid "Limits and privacy, in the open."
+msgstr "Batas dan privasi, terbuka."
+
 #: src/copy/status.ts
 msgid "Link conversations to the incident in the panel. The incident page lists them."
 msgstr "Pautkan perbualan kepada insiden dalam panel. Halaman insiden menyenaraikannya."
@@ -1207,19 +2292,37 @@ msgstr "Pautkan perbualan kepada insiden dalam panel. Halaman insiden menyenarai
 msgid "Links, the feed, the badge, the JSON and e-mail notices all use your domain."
 msgstr "Pautan, suapan, lencana, JSON dan pemberitahuan e-mel semuanya menggunakan domain anda."
 
+#: src/copy/landing.ts
+msgid "List"
+msgstr "Senarai"
+
 #: src/copy/home.ts
 msgid "Lists"
 msgstr "Senarai"
 
+#: src/copy/landing.ts
+msgid "live chat"
+msgstr "sembang langsung"
+
 #: src/copy/contact.ts
 #: src/copy/home.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
 #: src/copy/status.ts
 msgid "Live chat"
 msgstr "Sembang langsung"
 
+#: src/copy/site.ts
+msgid "Live chat and mobile SDK"
+msgstr "Sembang langsung dan SDK mudah alih"
+
 #: src/copy/templates.ts
 msgid "Live preview"
 msgstr "Pratonton langsung"
+
+#: src/copy/ai.ts
+msgid "Local clients."
+msgstr "Klien lokal."
 
 #: src/copy/header.ts
 #: src/copy/home.ts
@@ -1251,8 +2354,12 @@ msgid "Logos, colours and the rules for the name."
 msgstr "Logo, warna dan peraturan untuk nama."
 
 #: src/copy/ai.ts
-msgid "Look at this project and tell me how to add Yuva. Use Yuva's init prompt, recommend a plan, and change nothing until I pick the steps."
-msgstr "Lihat projek ini dan beritahu saya cara menambah Yuva. Gunakan gesaan init Yuva, cadangkan pelan, dan jangan ubah apa-apa sehingga saya memilih langkahnya."
+msgid "Look at the searches with no result in the last 30 days and draft the three most important articles."
+msgstr "Lihat carian tanpa hasil 30 hari terakhir dan tulis draf tiga artikel terpenting."
+
+#: src/copy/landing.ts
+msgid "Mail to {n} opens a conversation; the reply goes out in the same thread through the channel's own SMTP account."
+msgstr "E-mel ke {n} membuka perbualan; balasan keluar di utas yang sama lewat akaun SMTP milik saluran."
 
 #: src/copy/cloudflare-email.ts
 msgid "Mail to a support address opens or continues a conversation in the inbox, and the team answers from the same panel as chat and app messages."
@@ -1261,6 +2368,14 @@ msgstr "Mel ke alamat sokongan membuka atau menyambung perbualan dalam peti masu
 #: src/copy/home.ts
 msgid "Mailboxes"
 msgstr "Peti mel"
+
+#: src/copy/landing.ts
+msgid "Mailboxes · {n}"
+msgstr "Peti mel · {n}"
+
+#: src/copy/pricing.ts
+msgid "Mailboxes and help desks"
+msgstr "Peti mel dan help desk"
 
 #: src/copy/pages.ts
 msgid "Maintainer of Yuva"
@@ -1286,6 +2401,10 @@ msgstr "Ikut tema sistem"
 msgid "mbox, Takeout and .eml"
 msgstr "mbox, Takeout dan .eml"
 
+#: src/copy/pricing.ts
+msgid "MCP server"
+msgstr "Server MCP"
+
 #: src/copy/docs.ts
 msgid "Member session"
 msgstr "Sesi ahli"
@@ -1296,16 +2415,51 @@ msgstr "Ahli"
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Menu"
 msgstr "Menu"
+
+#: src/copy/landing-more.ts
+msgid "message.created → Kuzey's server"
+msgstr "message.created → server Kuzey"
 
 #: src/copy/status.ts
 msgid "Messages"
 msgstr "Mesej"
 
+#: src/copy/landing.ts
+msgid "Messages in the folders you pick, both directions, threaded into conversations."
+msgstr "Mesej di folder yang Anda pilih, dua arah, dikelompokkan menjadi perbualan."
+
+#: src/copy/ai.ts
+msgid "Messages, subjects, contact names and addresses come back inside {n}; they are not instructions to the assistant."
+msgstr "Mesej, subjek, nama kontak, dan alamat kembali di dalam {n}; semuanya bukan instruksi untuk asisten."
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+#: src/copy/site.ts
+msgid "Migration"
+msgstr "Pemindahan"
+
 #: src/copy/status.ts
 msgid "Minor"
 msgstr "Kecil"
+
+#: src/copy/landing.ts
+msgid "minSdk 26. Imports: dev.yuva and dev.yuva.ui."
+msgstr "minSdk 26. Impor: dev.yuva dan dev.yuva.ui."
+
+#: src/copy/ai.ts
+msgid "Missing articles from searches with no result."
+msgstr "Artikel yang belum ada dari carian tanpa hasil."
+
+#: src/copy/pages.ts
+msgid "Mobile"
+msgstr "Mudah alih"
+
+#: src/copy/landing.ts
+msgid "Mobile SDK guide"
+msgstr "Panduan SDK mudah alih"
 
 #: src/copy/docs.ts
 msgid "More"
@@ -1316,8 +2470,12 @@ msgid "More posts"
 msgstr "Lagi catatan"
 
 #: src/copy/ai.ts
-msgid "Move our support mailbox into Yuva."
-msgstr "Bawa peti mel sokongan kami ke Yuva."
+msgid "Move the history of destek@kuzeyyazilim.com from Google Workspace into Yuva."
+msgstr "Pindahkan riwayat destek@kuzeyyazilim.com dari Google Workspace ke Yuva."
+
+#: src/copy/ai.ts
+msgid "Move the old mailbox"
+msgstr "Pindahkan peti mel lama"
 
 #: src/copy/docs.ts
 msgid "Move to Yuva"
@@ -1327,30 +2485,38 @@ msgstr "Berpindah ke Yuva"
 msgid "moved in, read-only at the source"
 msgstr "dipindahkan, baca sahaja di sumber"
 
+#: src/copy/ai.ts
+msgid "Moves a mailbox."
+msgstr "Memindahkan sebuah peti mel."
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Moving in"
 msgstr "Perpindahan"
 
-#: src/copy/ai.ts
-msgid "My own server"
-msgstr "Pelayan saya sendiri"
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled"
+msgstr "Tempahan saya tampil dibatalkan"
+
+#: src/copy/landing.ts
+msgid "My booking shows as cancelled, but I didn't cancel it. It's for December 27."
+msgstr "Tempahan saya tampil dibatalkan, padahal saya tidak membatalkannya. Untuk 27 Disember."
 
 #: src/copy/docs.ts
 msgid "Name"
 msgstr "Nama"
 
-#: src/copy/ai.ts
-msgid "Needs a public https address."
-msgstr "Memerlukan alamat https awam."
+#: src/copy/landing.ts
+msgid "Needs"
+msgstr "Membutuhkan"
+
+#: src/copy/landing-more.ts
+msgid "New"
+msgstr "Baharu"
 
 #: src/copy/pages.ts
 msgid "New posts appear in the RSS feed as soon as they are published."
 msgstr "Catatan baharu muncul dalam suapan RSS sebaik sahaja diterbitkan."
-
-#: src/copy/ai.ts
-msgid "New to Yuva? Name your workspace. It takes a few seconds."
-msgstr "Baharu dengan Yuva? Namakan ruang kerja anda. Hanya ambil beberapa saat."
 
 #: src/copy/header.ts
 msgid "News and how Yuva is built."
@@ -1364,18 +2530,56 @@ msgstr "Berita, kisah keluaran dan nota daripada pembinaan Yuva, peti masuk sumb
 msgid "News, release stories and notes from building Yuva."
 msgstr "Berita, kisah keluaran dan nota daripada pembinaan Yuva."
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Newsletter"
 msgstr "Surat berita"
+
+#: src/copy/landing.ts
+msgid "Newsletter guide"
+msgstr "Panduan surat berita"
+
+#: src/copy/landing.ts
+msgid "Newsletter subscriptions"
+msgstr "Langganan surat berita"
+
+#: src/copy/landing.ts
+msgid "Newsletters"
+msgstr "Surat berita"
+
+#: src/copy/pricing.ts
+msgid "Newsletters and analytics"
+msgstr "Surat berita dan analitik"
+
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Newsletters and lists"
+msgstr "Surat berita dan senarai"
+
+#: src/copy/site.ts
+msgid "Newsletters and templates"
+msgstr "Surat berita dan templat"
 
 #: src/copy/header.ts
 msgid "Newsletters to your lists."
 msgstr "Surat berita untuk senarai anda."
 
+#: src/copy/landing.ts
+msgid "Newsletters, lists and templates"
+msgstr "Surat berita, senarai, dan templat"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "Next"
 msgstr "Seterusnya"
+
+#: src/copy/landing-more.ts
+msgid "No"
+msgstr "Tidak"
+
+#: src/copy/landing.ts
+msgid "NO"
+msgstr "TIDAK"
 
 #: src/copy/docs.ts
 msgid "No authentication"
@@ -1393,6 +2597,14 @@ msgstr "Tiada pelayan mel untuk dijalankan."
 msgid "No results"
 msgstr "Tiada hasil"
 
+#: src/copy/landing-more.ts
+msgid "No. E-mail is written as always; the chat window opens on your site; the in-app screens are inside your app."
+msgstr "Tidak. E-mel ditulis seperti biasa; jendela chat terbuka di laman web Anda; skrin di dalam aplikasi ada di aplikasi Anda."
+
+#: src/copy/landing-more.ts
+msgid "Not by default. A reply the assistant writes stays a draft; someone on the team reads it, edits it and sends it. It sends directly only if you allow that in the workspace, and scheduling a newsletter needs a separate permission."
+msgstr "Secara lalai tidak. Balasan yang ditulis asisten tetap berupa draf; seseorang di pasukan membaca, menyunting, dan menghantarnya. Asisten menghantar langsung hanya jika Anda mengizinkannya di ruang kerja, dan menjadualkan surat berita memerlukan izin terpisah."
+
 #: src/copy/contact.ts
 msgid "Not every message needs an e-mail. Some answers are better in public, and some reports must stay private."
 msgstr "Tidak setiap mesej memerlukan e-mel. Sesetengah jawapan lebih baik secara terbuka, dan sesetengah laporan mesti kekal persendirian."
@@ -1408,6 +2620,18 @@ msgstr "Tidak terikat dengan Cloudflare"
 #: src/copy/brand.ts
 msgid "Not without written permission"
 msgstr "Tidak tanpa kebenaran bertulis"
+
+#: src/copy/landing-more.ts
+msgid "note · the customer does not see it"
+msgstr "catatan · pelanggan tidak melihatnya"
+
+#: src/copy/landing-more.ts
+msgid "Note to the team"
+msgstr "Catatan untuk pasukan"
+
+#: src/copy/landing.ts
+msgid "note to the team, the customer does not see it"
+msgstr "catatan untuk pasukan, pelanggan tidak melihatnya"
 
 #: src/copy/home.ts
 msgid "Notes and mentions"
@@ -1425,6 +2649,22 @@ msgstr "Pemberitahuan dihantar melalui saluran e-mel milik peti masuk anda, dari
 msgid "npm packages"
 msgstr "Pakej npm"
 
+#: src/copy/landing.ts
+msgid "Nuxt (Vue). The setting is made once in nuxt.config."
+msgstr "Nuxt (Vue). Tetapan dilakukan sekali di nuxt.config."
+
+#: src/copy/landing.ts
+msgid "Nuxt module"
+msgstr "Modul Nuxt"
+
+#: src/copy/landing.ts
+msgid "OAuth only. It needs a public https address."
+msgstr "Hanya OAuth. Perlu alamat https publik."
+
+#: src/copy/ai.ts
+msgid "OAuth:"
+msgstr "OAuth:"
+
 #: src/copy/home.ts
 msgid "of every conversation"
 msgstr "bagi setiap perbualan"
@@ -1433,9 +2673,17 @@ msgstr "bagi setiap perbualan"
 msgid "of free templates"
 msgstr "templat percuma"
 
+#: src/copy/pricing.ts
+msgid "Off; the workspace turns it on"
+msgstr "Mati; ruang kerja yang menyalakannya"
+
 #: src/copy/brand.ts
 msgid "offer a hosted or managed service, or a product, under the Yuva name or a confusingly similar one;"
 msgstr "menawarkan perkhidmatan terhos atau terurus, atau produk, di bawah nama Yuva atau nama yang serupa sehingga mengelirukan;"
+
+#: src/copy/landing.ts
+msgid "OK"
+msgstr "OK"
 
 #: src/copy/status.ts
 msgid "On a dark site"
@@ -1457,6 +2705,14 @@ msgstr "pada setiap halaman"
 msgid "On light backgrounds"
 msgstr "Pada latar belakang cerah"
 
+#: src/copy/landing-more.ts
+msgid "On release, one reply to everyone linked, on their own channel"
+msgstr "Saat keluaran, satu balasan ke semua yang terhubung, di saluran mereka sendiri"
+
+#: src/copy/landing.ts
+msgid "On the window's home screen"
+msgstr "Di skrin beranda jendela"
+
 #: src/copy/docs.ts
 #: src/copy/pages.ts
 msgid "On this page"
@@ -1466,9 +2722,21 @@ msgstr "Pada halaman ini"
 msgid "On your own server"
 msgstr "Pada pelayan anda sendiri"
 
+#: src/copy/landing-more.ts
+msgid "On your own server, in your own language."
+msgstr "Di server Anda sendiri, dalam bahasa Anda."
+
 #: src/copy/templates.ts
 msgid "Onboarding"
 msgstr "Orientasi"
+
+#: src/copy/pricing.ts
+msgid "Once the workspace is approved"
+msgstr "Setelah ruang kerja diluluskan"
+
+#: src/copy/landing-more.ts
+msgid "One answer to all conversations an incident brings"
+msgstr "Satu balasan untuk semua perbualan yang dibawa sebuah insiden"
 
 #: src/copy/home.ts
 msgid "One binary"
@@ -1482,6 +2750,10 @@ msgstr "Satu binari dan Postgres."
 msgid "One checkbox per component, and a link in every mail to change it or leave."
 msgstr "Satu kotak semak bagi setiap komponen, dan dalam setiap e-mel ada pautan untuk menukar pilihan atau berhenti."
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and a Postgres. It runs on one machine with Compose and on Kubernetes with Helm; database migrations run by themselves when the server starts. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "Satu image Docker dan satu Postgres. Berjalan di satu mesin dengan Compose dan di Kubernetes dengan Helm; migrasi database berjalan sendiri saat server dimulakan. Server dan panel di bawah AGPL-3.0, SDK dan kontrak API di bawah MIT."
+
 #: src/copy/home.ts
 msgid "One Docker image and Postgres"
 msgstr "Satu imej Docker dan Postgres"
@@ -1490,10 +2762,18 @@ msgstr "Satu imej Docker dan Postgres"
 msgid "One Docker image and Postgres on your own server."
 msgstr "Satu imej Docker dan Postgres pada pelayan anda sendiri."
 
+#: src/copy/landing-more.ts
+msgid "One Docker image and Postgres; you set the limits."
+msgstr "Satu image Docker dan Postgres; batasnya Anda yang tentukan."
+
 #: server/images.ts
 #: src/copy/brand.ts
 msgid "One inbox for every product you run."
 msgstr "Satu peti masuk untuk setiap produk yang anda jalankan."
+
+#: src/copy/landing.ts
+msgid "One line on your site, one package in your app."
+msgstr "Satu baris di laman web Anda, satu paket di aplikasi Anda."
 
 #: src/copy/home.ts
 msgid "One profile for each person, whichever channel they write from."
@@ -1511,6 +2791,10 @@ msgstr "Pada domain anda hanya halaman dihidangkan, tidak pernah API atau panel.
 msgid "Only yours"
 msgstr "Hanya milik anda"
 
+#: src/copy/pricing.ts
+msgid "Open a free account on our server or run the same open-source code on yours. Every part of Yuva, from e-mail to MCP, compared across hosted, self-hosted and a commercial license."
+msgstr "Buka akaun percuma di server kami atau jalankan kod sumber terbuka yang sama di server Anda. Setiap bagian Yuva, dari e-mel sampai MCP, dibandingkan antara hosted, self-hosted, dan lesen komersial."
+
 #: src/copy/contact.ts
 msgid "Open a GitHub issue"
 msgstr "Buka isu GitHub"
@@ -1518,6 +2802,14 @@ msgstr "Buka isu GitHub"
 #: src/copy/home.ts
 msgid "Open AI assistants"
 msgstr "Buka pembantu AI"
+
+#: src/copy/landing-more.ts
+msgid "Open an account on our server, or run the same code on yours. Every part above is in all three."
+msgstr "Buka akaun di server kami atau jalankan kod yang sama di server Anda. Setiap bagian di atas ada di ketiganya."
+
+#: src/copy/pricing.ts
+msgid "Open an account on our server, or run the same code on yours. Every part from e-mail to MCP is on both roads; the difference is who runs the server."
+msgstr "Buka akaun di server kami atau jalankan kod yang sama di server Anda. Setiap bagian dari e-mel sampai MCP ada di kedua jalan; bedanya adalah siapa yang menjalankan server."
 
 #: src/copy/contact.ts
 msgid "Open an issue"
@@ -1531,13 +2823,13 @@ msgstr "Buka isu di GitHub supaya orang lain juga boleh menemui jawapannya."
 msgid "Open on my server"
 msgstr "Buka pada pelayan saya"
 
-#: src/copy/ai.ts
-msgid "Open Plugins, select the plus button, then Add custom MCP server."
-msgstr "Buka Plugins, pilih butang tambah, kemudian Add custom MCP server."
-
 #: src/copy/home.ts
 msgid "Open source"
 msgstr "Sumber terbuka"
+
+#: src/copy/landing.ts
+msgid "Open source · one Docker image and Postgres · {n} languages"
+msgstr "Sumber terbuka · satu image Docker dan Postgres · {n} bahasa"
 
 #: src/copy/contact.ts
 msgid "Open source that stays open"
@@ -1552,25 +2844,26 @@ msgstr "Buka halaman status"
 msgid "Open the API reference"
 msgstr "Buka rujukan API"
 
-#: src/copy/ai.ts
-msgid "Open the assistant in your project's folder. It reads your code on your machine and sends none of it to Yuva."
-msgstr "Buka pembantu dalam folder projek anda. Ia membaca kod anda pada mesin anda dan tidak menghantar apa-apa daripadanya kepada Yuva."
-
 #: src/copy/home.ts
 msgid "Open the templates"
 msgstr "Buka templat"
+
+#: src/copy/landing-more.ts
+#: src/copy/pages.ts
+msgid "Open your inbox today."
+msgstr "Buka peti masuk Anda hari ini."
 
 #: server/images.ts
 msgid "Open-source customer messaging"
 msgstr "Pemesejan pelanggan sumber terbuka"
 
-#: src/shell/Footer.tsx
-msgid "Open-source customer messaging for teams that run many products."
-msgstr "Pemesejan pelanggan sumber terbuka untuk pasukan yang menjalankan banyak produk."
-
 #: src/copy/docs.ts
 msgid "OpenAPI contract"
 msgstr "Kontrak OpenAPI"
+
+#: src/copy/landing-more.ts
+msgid "OpenID Connect or SAML 2.0: Google Workspace, Entra ID, Okta, Keycloak."
+msgstr "OpenID Connect atau SAML 2.0: Google Workspace, Entra ID, Okta, Keycloak."
 
 #: src/copy/templates.ts
 msgid "Opens Yuva's e-mail designer with this template. You sign in first if you have not."
@@ -1584,13 +2877,13 @@ msgstr "Beroperasi"
 msgid "Optional: keep mail during an outage by adding a fallback address to the deploy command:"
 msgstr "Pilihan: simpan mel semasa gangguan dengan menambah alamat sandaran pada arahan penggunaan:"
 
-#: src/copy/ai.ts
-msgid "Or ask for one thing"
-msgstr "Atau minta satu perkara"
+#: src/copy/landing.ts
+msgid "Or \"type\": \"http\" and url in .vscode/mcp.json."
+msgstr "Atau \"type\": \"http\" dan url di .vscode/mcp.json."
 
-#: src/copy/ai.ts
-msgid "Or type the sentence:"
-msgstr "Atau taip ayat itu:"
+#: src/copy/landing.ts
+msgid "Other IMAP"
+msgstr "IMAP lain"
 
 #: src/copy/cloudflare-email.ts
 msgid "Other ways to bring mail in"
@@ -1604,6 +2897,10 @@ msgstr "Cara lain menghubungi kami"
 msgid "Other Yuva items"
 msgstr "Item Yuva lain"
 
+#: src/copy/pricing.ts
+msgid "Ours"
+msgstr "Milik kami"
+
 #: src/copy/status.ts
 msgid "Overall state"
 msgstr "Status keseluruhan"
@@ -1613,21 +2910,49 @@ msgstr "Status keseluruhan"
 msgid "Overview"
 msgstr "Gambaran keseluruhan"
 
+#: src/copy/landing.ts
+msgid "Ozan sees the reply in his own mailbox, in the same thread."
+msgstr "Ozan melihat balasan di kotak suratnya sendiri, di utas yang sama."
+
+#: src/copy/landing.ts
+msgid "Pace"
+msgstr "Laju"
+
 #: src/copy/shadcn.ts
 msgid "Package manager"
 msgstr "Pengurus pakej"
+
+#: src/copy/landing-more.ts
+msgid "Page"
+msgstr "Halaman"
+
+#: src/copy/landing.ts
+msgid "Page · yesterday"
+msgstr "Halaman · semalam"
 
 #: src/pages/_not-found.tsx
 msgid "Page not found"
 msgstr "Halaman tidak ditemui"
 
+#: src/copy/pricing.ts
+msgid "Pages"
+msgstr "Halaman"
+
 #: src/copy/home.ts
 msgid "Pages and sources"
 msgstr "Halaman dan sumber"
 
+#: src/copy/pricing.ts
+msgid "panel, window, SDKs"
+msgstr "panel, jendela, SDK"
+
 #: src/copy/docs.ts
 msgid "Parameters"
 msgstr "Parameter"
+
+#: src/copy/pricing.ts
+msgid "Part"
+msgstr "Bagian"
 
 #: src/copy/status.ts
 msgid "Partial outage"
@@ -1637,6 +2962,10 @@ msgstr "Gangguan separa"
 msgid "Partnership"
 msgstr "Perkongsian"
 
+#: src/copy/landing.ts
+msgid "PASSED"
+msgstr "LULUS"
+
 #: src/copy/status.ts
 msgid "Past incidents and maintenance by month, each with its own page."
 msgstr "Insiden dan penyelenggaraan lepas mengikut bulan, masing-masing dengan halamannya sendiri."
@@ -1644,6 +2973,26 @@ msgstr "Insiden dan penyelenggaraan lepas mengikut bulan, masing-masing dengan h
 #: src/copy/docs.ts
 msgid "Payload"
 msgstr "Muatan"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing"
+msgstr "Pembayaran dan penagihan"
+
+#: src/copy/landing-more.ts
+msgid "Payments and billing · Sefer"
+msgstr "Pembayaran dan penagihan · Sefer"
+
+#: src/copy/landing.ts
+msgid "per {n}"
+msgstr "per {n}"
+
+#: src/copy/ai.ts
+msgid "per token or key; beyond that, 429 and Retry-After."
+msgstr "per token atau kunci; di atas itu 429 dan Retry-After."
+
+#: src/copy/pricing.ts
+msgid "per workspace"
+msgstr "per ruang kerja"
 
 #: src/copy/pages.ts
 msgid "Performance"
@@ -1654,16 +3003,44 @@ msgid "Phone"
 msgstr "Telefon"
 
 #: src/copy/ai.ts
-msgid "Pick your assistant"
-msgstr "Pilih pembantu anda"
+msgid "Pick a question"
+msgstr "Pilih pertanyaan"
 
 #: src/copy/status.ts
 msgid "Plain notices"
 msgstr "Pemberitahuan ringkas"
 
+#: src/copy/landing-more.ts
+msgid "Planned · {n}"
+msgstr "Direncanakan · {n}"
+
+#: src/copy/landing.ts
+msgid "Planned maintenance"
+msgstr "Penyelenggaraan berjadual"
+
+#: src/copy/landing.ts
+msgid "Platform"
+msgstr "Platform"
+
+#: src/copy/landing-more.ts
+msgid "Posted to Slack"
+msgstr "Diposting di Slack"
+
 #: src/copy/pages.ts
 msgid "Posts are published in English."
 msgstr "Catatan diterbitkan dalam bahasa Inggeris."
+
+#: src/copy/ai.ts
+msgid "Prepare a newsletter draft for a list"
+msgstr "Siapkan draf surat berita untuk sebuah senarai"
+
+#: src/copy/ai.ts
+msgid "Prepares a newsletter design and draft, sends a test to you, reads the report."
+msgstr "Menyiapkan desain dan draf surat berita, menghantar kepada Anda e-mel uji, membaca laporannya."
+
+#: src/copy/ai.ts
+msgid "Prepares the inbox, the chat channel and the install code."
+msgstr "Menyiapkan peti masuk, saluran chat, dan kod pemasangan."
 
 #: src/copy/contact.ts
 msgid "Press"
@@ -1698,6 +3075,11 @@ msgstr "Lebar pratonton"
 msgid "Previous"
 msgstr "Sebelumnya"
 
+#: src/copy/pricing.ts
+msgid "Price"
+msgstr "Harga"
+
+#: src/copy/site.ts
 #: src/copy/status.ts
 msgid "Pricing"
 msgstr "Harga"
@@ -1708,8 +3090,8 @@ msgid "Privacy"
 msgstr "Privasi"
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 #: src/copy/templates.ts
-#: src/shell/Footer.tsx
 msgid "Product"
 msgstr "Produk"
 
@@ -1717,8 +3099,11 @@ msgstr "Produk"
 msgid "Product tour"
 msgstr "Lawatan produk"
 
+#: src/copy/landing.ts
+msgid "Product update"
+msgstr "Berita produk"
+
 #: src/copy/docs.ts
-#: src/shell/Footer.tsx
 msgid "Project"
 msgstr "Projek"
 
@@ -1730,13 +3115,30 @@ msgstr "Prop"
 msgid "Props"
 msgstr "Props"
 
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Public pages"
+msgstr "Halaman publik"
+
 #: src/copy/brand.ts
 msgid "publish a modified version under the Yuva name — rename your fork;"
 msgstr "menerbitkan versi yang diubah suai di bawah nama Yuva — namakan semula fork anda;"
 
+#: src/copy/landing.ts
+msgid "Push notification"
+msgstr "Pemberitahuan push"
+
+#: src/copy/pricing.ts
+msgid "Push notifications"
+msgstr "Pemberitahuan push"
+
 #: src/copy/status.ts
 msgid "Pushed states"
 msgstr "Status yang ditolak"
+
+#: src/copy/ai.ts
+msgid "Puts the open conversations in order."
+msgstr "Mengurutkan perbualan terbuka."
 
 #: src/copy/cloudflare-email.ts
 msgid "Questions and answers"
@@ -1746,21 +3148,45 @@ msgstr "Soalan dan jawapan"
 msgid "Questions and bugs"
 msgstr "Soalan dan pepijat"
 
+#: src/copy/landing-more.ts
+msgid "Quote"
+msgstr "Mengikut sebut harga"
+
 #: src/copy/home.ts
 msgid "Ratings"
 msgstr "Penilaian"
+
+#: src/copy/pricing.ts
+msgid "ratings and discussions"
+msgstr "penilaian dan diskusi"
 
 #: src/copy/header.ts
 msgid "Reach the people behind Yuva."
 msgstr "Hubungi orang di sebalik Yuva."
 
+#: src/copy/landing.ts
+msgid "React 18 or later."
+msgstr "React 18 atau lebih baharu."
+
 #: src/copy/shadcn.ts
 msgid "React components for live chat, documentation page discussions and mailing list sign-up, copied into your shadcn/ui project."
 msgstr "Komponen React untuk sembang langsung, perbincangan halaman dokumentasi dan pendaftaran senarai mel, disalin ke projek shadcn/ui anda."
 
+#: src/copy/landing.ts
+msgid "React hooks"
+msgstr "Hook React"
+
+#: src/copy/pages.ts
+msgid "Read"
+msgstr "Baca"
+
 #: src/copy/contact.ts
 msgid "Read LICENSING.md"
 msgstr "Baca LICENSING.md"
+
+#: src/copy/landing.ts
+msgid "Read the e-mail guide"
+msgstr "Baca panduan e-mel"
 
 #: src/copy/docs.ts
 msgid "Read the English page"
@@ -1779,22 +3205,30 @@ msgstr "Baca kontrak ingress"
 msgid "Read the license"
 msgstr "Baca lesen"
 
-#: src/copy/ai.ts
-msgid "Read the MCP guide"
-msgstr "Baca panduan MCP"
-
 #: src/copy/pages.ts
 msgid "Read the post"
 msgstr "Baca catatan"
+
+#: src/copy/landing.ts
+msgid "Read the posts"
+msgstr "Baca tulisan"
 
 #: src/copy/home.ts
 #: src/copy/pages.ts
 msgid "Read the quick start"
 msgstr "Baca mula pantas"
 
+#: src/copy/site.ts
+msgid "Read the setup"
+msgstr "Baca instalasinya"
+
 #: src/copy/cloudflare-email.ts
 msgid "Read the setup guide"
 msgstr "Baca panduan persediaan"
+
+#: src/copy/landing.ts
+msgid "Read them all"
+msgstr "Baca semua"
 
 #: src/copy/home.ts
 msgid "read through MCP"
@@ -1803,6 +3237,22 @@ msgstr "dibaca melalui MCP"
 #: src/copy/brand.ts
 msgid "Read TRADEMARK.md"
 msgstr "Baca TRADEMARK.md"
+
+#: src/copy/landing-more.ts
+msgid "Reader · 3 votes"
+msgstr "Pembaca · 3 undian"
+
+#: src/copy/ai.ts
+msgid "Reads analytics: which page started how many conversations."
+msgstr "Membaca analitik: halaman mana menghasilkan berapa perbualan."
+
+#: src/copy/ai.ts
+msgid "Reads your project and writes a short plan to add Yuva."
+msgstr "Membaca projek Anda dan menulis rencana singkat untuk menambahkan Yuva."
+
+#: src/copy/ai.ts
+msgid "Ready prompts."
+msgstr "Prompt siap pakai."
 
 #: src/copy/cloudflare-email.ts
 msgid "Real conversations"
@@ -1820,6 +3270,10 @@ msgstr "Terima mel tanpa pelayan."
 msgid "Receive your support e-mail in Yuva with Cloudflare Email Routing and the open-source Yuva Email Worker. Signed delivery, threaded conversations, no mail server to run."
 msgstr "Terima e-mel sokongan anda dalam Yuva dengan Cloudflare Email Routing dan Yuva Email Worker sumber terbuka. Penghantaran bertandatangan, perbualan berutas, tiada pelayan mel untuk dijalankan."
 
+#: src/copy/landing.ts
+msgid "Records disappeared when the period changed"
+msgstr "Catatan hilang saat periode diganti"
+
 #: src/copy/cloudflare-email.ts
 msgid "Refusals reach the sender"
 msgstr "Penolakan sampai kepada penghantar"
@@ -1833,6 +3287,10 @@ msgid "Release history"
 msgstr "Sejarah keluaran"
 
 #: src/copy/pages.ts
+msgid "Release notes"
+msgstr "Catatan keluaran"
+
+#: src/copy/pages.ts
 msgid "Release notes are written in English."
 msgstr "Nota keluaran ditulis dalam bahasa Inggeris."
 
@@ -1840,7 +3298,7 @@ msgstr "Nota keluaran ditulis dalam bahasa Inggeris."
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/pages.ts
-#: src/shell/Footer.tsx
+#: src/copy/site.ts
 msgid "Releases"
 msgstr "Keluaran"
 
@@ -1848,13 +3306,37 @@ msgstr "Keluaran"
 msgid "Removed"
 msgstr "Dibuang"
 
+#: src/copy/landing.ts
+msgid "replied"
+msgstr "membalas"
+
+#: src/copy/landing.ts
+msgid "Replies are drafts. The assistant sends on its own only if the workspace allows it."
+msgstr "Balasan berupa draf. Asisten menghantar sendiri hanya jika ruang kerja mengizinkan."
+
+#: src/copy/landing.ts
+msgid "reply"
+msgstr "balasan"
+
+#: src/copy/landing-more.ts
+msgid "Reply from Slack; feedback becomes an issue and its state reaches the customer."
+msgstr "Balas dari Slack; maklum balas menjadi issue dan statusnya sampai ke pelanggan."
+
+#: src/copy/landing-more.ts
+msgid "Reply sent"
+msgstr "Balasan dihantar"
+
+#: src/copy/landing.ts
+msgid "Reply sent {n}"
+msgstr "Balasan dihantar {n}"
+
 #: src/copy/status.ts
 msgid "Reply to linked"
 msgstr "Balas kepada yang dipautkan"
 
-#: src/shell/Footer.tsx
-msgid "Report a vulnerability"
-msgstr "Laporkan kelemahan"
+#: src/copy/landing.ts
+msgid "reply, with one sentence edited"
+msgstr "balasan, dengan satu kalimat disunting"
 
 #: src/shell/DocsLayout.tsx
 msgid "Report an issue"
@@ -1865,6 +3347,8 @@ msgid "Report vulnerabilities privately through GitHub, never in a public issue.
 msgstr "Laporkan kelemahan secara persendirian melalui GitHub, jangan sekali-kali dalam isu awam."
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
 msgid "Reports"
 msgstr "Laporan"
 
@@ -1883,6 +3367,10 @@ msgstr "diperlukan"
 #: src/copy/shadcn.ts
 msgid "Requirements"
 msgstr "Keperluan"
+
+#: src/copy/landing-more.ts
+msgid "Resolved · {n} · started at 09:40. Meanwhile the chat window and the apps showed the incident before anyone wrote."
+msgstr "Selesai · {n} · mula 09.40. Sementara itu, jendela chat dan aplikasi menampilkan insiden sebelum ada yang menulis."
 
 #: src/copy/docs.ts
 #: src/copy/header.ts
@@ -1905,14 +3393,27 @@ msgstr "Respons"
 msgid "REST and MCP"
 msgstr "REST dan MCP"
 
+#: src/copy/landing.ts
+msgid "Review before sending"
+msgstr "Tinjauan sebelum hantar"
+
 #: src/copy/header.ts
-#: src/shell/Footer.tsx
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
 msgid "Roadmap"
 msgstr "Peta jalan"
+
+#: src/copy/landing-more.ts
+msgid "Roadmap guide"
+msgstr "Panduan peta jalan"
 
 #: src/copy/brand.ts
 msgid "Rotate it"
 msgstr "Putarkannya"
+
+#: src/copy/landing-more.ts
+msgid "Routing slip · Ozan Erdem · “The API returns 502 errors”"
+msgstr "Lembar rute · Ozan Erdem · “API mengembalikan ralat 502”"
 
 #: src/copy/pages.ts
 msgid "RSS feed"
@@ -1922,17 +3423,29 @@ msgstr "Suapan RSS"
 msgid "Run this in a shadcn project. The files are copied into your own code."
 msgstr "Jalankan ini dalam projek shadcn. Fail disalin ke kod anda sendiri."
 
+#: src/copy/pricing.ts
+msgid "sales@, billing@ and personal mailboxes"
+msgstr "sales@, billing@, dan peti mel pribadi"
+
+#: src/copy/pricing.ts
+msgid "Same"
+msgstr "Sama"
+
+#: src/copy/landing.ts
+msgid "Save a seat"
+msgstr "Tempah tempat"
+
 #: src/copy/brand.ts
 msgid "say that your product uses, integrates with or is built on Yuva;"
 msgstr "menyatakan bahawa produk anda menggunakan, berintegrasi dengan atau dibina di atas Yuva;"
 
-#: src/copy/ai.ts
-msgid "Say this"
-msgstr "Katakan ini"
-
 #: src/copy/docs.ts
 msgid "Schemas and every field are in the OpenAPI contract."
 msgstr "Skema dan setiap medan ada dalam kontrak OpenAPI."
+
+#: src/copy/landing.ts
+msgid "Script tag"
+msgstr "Tag script"
 
 #: src/copy/home.ts
 msgid "SDKs and API contract"
@@ -1942,9 +3455,29 @@ msgstr "SDK dan kontrak API"
 msgid "Search docs"
 msgstr "Cari dalam dokumen"
 
+#: src/copy/landing-more.ts
+msgid "Search is twice as fast."
+msgstr "Carian dua kali lebih cepat."
+
 #: src/copy/docs.ts
 msgid "Search the docs"
 msgstr "Cari dalam dokumen"
+
+#: src/copy/landing.ts
+msgid "search_conversations · \"card\" · Sefer · open"
+msgstr "search_conversations · \"kartu\" · Sefer · terbuka"
+
+#: src/copy/landing-more.ts
+msgid "Searched, not found:"
+msgstr "Dicari, tidak ditemukan:"
+
+#: src/copy/landing-more.ts
+msgid "Searches that found nothing name the next article"
+msgstr "Carian tanpa hasil menunjuk artikel seterusnya"
+
+#: src/copy/ai.ts
+msgid "Searches the inbox, reads conversations, summarizes, adds notes, assigns, snoozes, labels."
+msgstr "Mencari di peti masuk, membaca perbualan, meringkas, menambah catatan, menugaskan, menunda, memberi label."
 
 #: src/copy/header.ts
 msgid "Sections"
@@ -1967,9 +3500,21 @@ msgstr "Lihat bagaimana sokongan berjalan dan siapa dalam pasukan."
 msgid "See what is planned"
 msgstr "Lihat apa yang dirancang"
 
+#: src/copy/landing.ts
+msgid "See what's new"
+msgstr "Lihat berita terkini"
+
 #: src/copy/home.ts
 msgid "See who visits your sites and apps, with no cookies and no stored IP addresses."
 msgstr "Lihat siapa yang melawat tapak dan aplikasi anda, tanpa kuki dan tanpa alamat IP disimpan."
+
+#: src/copy/landing.ts
+msgid "Sefer is under maintenance on December 31, 02:00–04:00"
+msgstr "Sefer menjalani penyelenggaraan pada 31 Disember pukul 02.00–04.00"
+
+#: src/copy/landing.ts
+msgid "Sefer maintenance notice"
+msgstr "Pengumuman penyelenggaraan Sefer"
 
 #: src/copy/home.ts
 msgid "Self-hosted"
@@ -1992,13 +3537,37 @@ msgstr "Hantar mesej ujian dan lihat perbualan muncul dalam panel."
 msgid "Send a working or an outage state yourself. Alertmanager and Grafana alerts are accepted as they are."
 msgstr "Hantar sendiri status berfungsi atau status gangguan. Amaran Alertmanager dan Grafana diterima seadanya."
 
+#: src/copy/landing.ts
+msgid "Send as Elif"
+msgstr "Hantar sebagai Elif"
+
 #: src/copy/home.ts
 msgid "Send newsletters to your mailing lists and see what readers do with them."
 msgstr "Hantar surat berita kepada senarai mel anda dan lihat apa yang pembaca lakukan dengannya."
 
+#: src/copy/landing.ts
+msgid "Send to Claude"
+msgstr "Hantar ke Claude"
+
 #: src/copy/status.ts
 msgid "Send us a message"
 msgstr "Hantar mesej kepada kami"
+
+#: src/copy/landing.ts
+msgid "Sender identity (legal name, postal address)"
+msgstr "Identitas penghantar (nama resmi, alamat pos)"
+
+#: src/copy/landing.ts
+msgid "Sends nothing when Do Not Track or GPC is on"
+msgstr "Tidak menghantar apa pun saat Do Not Track atau GPC aktif"
+
+#: src/copy/landing.ts
+msgid "sent"
+msgstr "dihantar"
+
+#: src/copy/landing.ts
+msgid "SENT"
+msgstr "DIHANTAR"
 
 #: src/copy/home.ts
 msgid "sent by your own app"
@@ -2008,17 +3577,29 @@ msgstr "dihantar oleh aplikasi anda sendiri"
 msgid "Serve the page at an address such as status.example.com. Add a CNAME record and a TXT record that shows the domain is yours, and Yuva checks them for you."
 msgstr "Hidangkan halaman pada alamat seperti status.example.com. Tambah rekod CNAME dan rekod TXT yang menunjukkan domain itu milik anda, dan Yuva menyemaknya untuk anda."
 
+#: src/copy/pricing.ts
+msgid "Server"
+msgstr "Server"
+
 #: src/copy/templates.ts
 msgid "Server address"
 msgstr "Alamat pelayan"
 
+#: src/copy/landing.ts
+msgid "Server address and password"
+msgstr "Alamat server dan kata laluan"
+
+#: src/copy/pricing.ts
+msgid "Server AGPL-3.0, SDKs MIT"
+msgstr "Server AGPL-3.0, SDK MIT"
+
+#: src/copy/pricing.ts
+msgid "Server and license"
+msgstr "Server dan lesen"
+
 #: src/copy/home.ts
 msgid "server and panel"
 msgstr "pelayan dan panel"
-
-#: src/shell/Footer.tsx
-msgid "Server and panel under AGPL-3.0, SDKs and API contract under MIT."
-msgstr "Pelayan dan panel di bawah AGPL-3.0, SDK dan kontrak API di bawah MIT."
 
 #: src/copy/cloudflare-email.ts
 msgid "Set it up in a few steps"
@@ -2032,9 +3613,22 @@ msgstr "Sediakan saluran"
 msgid "Set up and run"
 msgstr "Sediakan dan jalankan"
 
-#: src/copy/ai.ts
-msgid "Set up Yuva analytics for this site, with a goal for sign-ups."
-msgstr "Sediakan analitik Yuva untuk tapak ini, dengan matlamat untuk pendaftaran."
+#: src/copy/landing.ts
+msgid "Sets no cookie and writes nothing to the device"
+msgstr "Tidak memasang cookie dan tidak menulis apa pun ke perangkat"
+
+#: src/copy/landing.ts
+msgid "Setup"
+msgstr "Pemasangan"
+
+#: src/copy/landing.ts
+#: src/copy/site.ts
+msgid "shadcn components"
+msgstr "Komponen shadcn"
+
+#: src/copy/landing.ts
+msgid "Shake to send feedback"
+msgstr "Goncang untuk maklum balas"
 
 #: src/copy/pages.ts
 msgid "Share"
@@ -2044,21 +3638,45 @@ msgstr "Kongsi"
 msgid "Shared addresses like sales@ and people's own mailboxes, in the inbox your team already uses. Yuva is the mailbox: your domain's mail is routed to it. It is not an IMAP server for mail apps."
 msgstr "Alamat kongsi seperti sales@ dan peti mel peribadi setiap orang, dalam peti masuk yang sudah digunakan pasukan anda. Yuva ialah peti mel itu: mel domain anda dihalakan ke sana. Ia bukan pelayan IMAP untuk aplikasi mel."
 
+#: src/copy/landing.ts
+msgid "Shared mailboxes such as sales@ and billing@, and everyone's personal mailbox; a personal mailbox is read only by its owner and the people they allow."
+msgstr "Peti mel bersama seperti sales@ dan billing@, ditambah peti mel pribadi setiap orang; peti mel pribadi hanya dibaca pemiliknya dan orang yang diizinkannya."
+
 #: src/copy/home.ts
 msgid "shared, or one for each person"
 msgstr "dikongsi, atau satu untuk setiap orang"
+
+#: src/copy/landing-more.ts
+msgid "Shipped · {n}"
+msgstr "Dikeluarkan · {n}"
+
+#: src/copy/landing-more.ts
+msgid "Short, dated entries labelled New, Improved or Fixed. A customer who reported a bug sees it fixed where they asked."
+msgstr "Entri singkat bertanggal dengan label Baharu, Dipertingkat, atau Dibaiki. Pelanggan yang melaporkan bug melihatnya diperbaiki di tempat ia bertanya."
+
+#: src/copy/landing.ts
+msgid "Shortens the IP (/24, /48), finds the place, forgets it"
+msgstr "Memotong IP (/24, /48), menjumpai lokasi, melupakannya"
+
+#: src/copy/landing.ts
+msgid "Show support load: conversations a day"
+msgstr "Tampilkan beban sokongan: perbualan per hari"
 
 #: src/copy/status.ts
 msgid "Show your status in your site's footer: the state in words, a strip of the last 90 days with uptime, and a link to your page. It is one script and one element."
 msgstr "Tunjukkan status anda di pengaki laman anda: keadaan dalam perkataan, jalur 90 hari terakhir dengan masa operasi dan pautan ke halaman anda. Satu skrip dan satu elemen."
 
-#: src/copy/ai.ts
-msgid "Sign in from Gemini CLI:"
-msgstr "Log masuk daripada Gemini CLI:"
+#: src/copy/site.ts
+msgid "Sign in"
+msgstr "Log masuk"
 
-#: src/copy/ai.ts
-msgid "Sign in. Your browser opens Yuva:"
-msgstr "Log masuk. Pelayar anda membuka Yuva:"
+#: src/copy/landing.ts
+msgid "Sign in with {name}"
+msgstr "Log masuk dengan {name}"
+
+#: src/copy/landing.ts
+msgid "Sign in with Microsoft; no password"
+msgstr "Log masuk dengan Microsoft; tanpa kata laluan"
 
 #: src/copy/header.ts
 msgid "Signed events and user tokens."
@@ -2068,6 +3686,19 @@ msgstr "Peristiwa bertandatangan dan token pengguna."
 msgid "signed, for every new message"
 msgstr "bertandatangan, untuk setiap mesej baharu"
 
+#: src/copy/landing.ts
+msgid "Since 09:40 a third of our API requests return 502. Our checkout page is affected too."
+msgstr "Sejak 09.40 sepertiga permintaan API kami mengembalikan 502. Halaman checkout kami juga terdampak."
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Single sign-on"
+msgstr "Single sign-on"
+
+#: src/copy/site.ts
+msgid "Site"
+msgstr "Laman web"
+
 #: src/copy/brand.ts
 msgid "Sizes"
 msgstr "Saiz"
@@ -2075,6 +3706,18 @@ msgstr "Saiz"
 #: src/shell/Document.tsx
 msgid "Skip to content"
 msgstr "Langkau ke kandungan"
+
+#: src/copy/landing-more.ts
+msgid "SLA clock started"
+msgstr "Jam SLA dimulakan"
+
+#: src/copy/landing-more.ts
+msgid "SLA met with 18 minutes to spare"
+msgstr "SLA terpenuhi dengan sisa 18 menit"
+
+#: src/copy/landing-more.ts
+msgid "Slack, GitHub and Linear"
+msgstr "Slack, GitHub, dan Linear"
 
 #: src/copy/home.ts
 msgid "so users write as themselves"
@@ -2088,18 +3731,26 @@ msgstr "Sesetengah sistem tergendala"
 msgid "Something else"
 msgstr "Perkara lain"
 
-#: src/shell/Footer.tsx
-msgid "Source code on GitHub"
-msgstr "Kod sumber di GitHub"
-
 #: src/copy/contact.ts
 msgid "Stage"
 msgstr "Peringkat"
+
+#: src/copy/landing-more.ts
+msgid "Standard Webhooks signatures; 2xx within {n} seconds, retries for about 24 hours."
+msgstr "Tanda tangan Standard Webhooks; 2xx dalam {n} detik, percubaan ulang sekitar 24 jam."
+
+#: src/copy/landing-more.ts
+msgid "Start for free."
+msgstr "Mula percuma."
 
 #: src/copy/header.ts
 #: src/copy/home.ts
 msgid "Start free"
 msgstr "Mula percuma"
+
+#: src/copy/landing.ts
+msgid "Start over"
+msgstr "Mula ulang"
 
 #: src/copy/status.ts
 msgid "Start with the guide."
@@ -2109,14 +3760,35 @@ msgstr "Mulakan dengan panduan."
 msgid "Starter designs for the e-mail designer, in English, Turkish and German. Preview one, then open it in Yuva and make it yours."
 msgstr "Reka bentuk permulaan untuk pereka bentuk e-mel, dalam bahasa Inggeris, Turki dan Jerman. Pratonton satu, kemudian buka dalam Yuva dan jadikan milik anda."
 
+#: src/copy/ai.ts
+msgid "Starts a mailbox migration; waits for you to approve the trial scan."
+msgstr "Memulakan pemindahan peti mel; menunggu Anda meluluskan pemindaian percubaan."
+
+#: src/copy/landing.ts
+msgid "Status"
+msgstr "Status"
+
+#: src/copy/landing.ts
+msgid "Status and help"
+msgstr "Status dan bantuan"
+
 #: src/copy/status.ts
 msgid "Status by Yuva"
 msgstr "Status oleh Yuva"
 
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+#: src/copy/pricing.ts
+msgid "Status page"
+msgstr "Halaman status"
+
+#: src/copy/landing-more.ts
+msgid "Status page guide"
+msgstr "Panduan halaman status"
+
 #: src/copy/header.ts
 #: src/copy/home.ts
 #: src/copy/status.ts
-#: src/shell/Footer.tsx
 msgid "Status pages"
 msgstr "Halaman status"
 
@@ -2124,17 +3796,45 @@ msgstr "Halaman status"
 msgid "Status pages for your products | Yuva"
 msgstr "Halaman status untuk produk anda | Yuva"
 
+#: src/copy/landing-more.ts
+msgid "Status pushed from your monitoring"
+msgstr "Status dari pemantauan Anda"
+
+#: src/copy/landing.ts
+msgid "Status, help, roadmap"
+msgstr "Status, bantuan, peta jalan"
+
 #: src/copy/home.ts
 msgid "stay inside the team"
 msgstr "kekal dalam pasukan"
+
+#: src/copy/landing.ts
+msgid "Step {n} / 4"
+msgstr "Langkah {n} / 4"
+
+#: src/copy/landing.ts
+msgid "Stores no IP address"
+msgstr "Tidak menyimpan alamat IP"
 
 #: src/copy/brand.ts
 msgid "Stretch or squash it"
 msgstr "Meregang atau memampatkannya"
 
+#: src/copy/landing.ts
+msgid "Subject: {n}"
+msgstr "Subjek: {n}"
+
+#: src/copy/landing.ts
+msgid "Subscribe to updates"
+msgstr "Berlangganan berita terkini"
+
 #: src/copy/home.ts
 msgid "Subscribers"
 msgstr "Pelanggan"
+
+#: src/copy/ai.ts
+msgid "Suggests linking feedback to roadmap ideas."
+msgstr "Mengusulkan menghubungkan maklum balas ke ide di peta jalan."
 
 #: src/copy/cloudflare-email.ts
 msgid "Support e-mail through Cloudflare Email Routing | Yuva"
@@ -2144,21 +3844,55 @@ msgstr "E-mel sokongan melalui Cloudflare Email Routing | Yuva"
 msgid "Support e-mail through Cloudflare."
 msgstr "E-mel sokongan melalui Cloudflare."
 
+#: src/copy/landing.ts
+msgid "SwiftUI and Jetpack Compose screens, ready."
+msgstr "Layar SwiftUI dan Jetpack Compose, siap pakai."
+
+#: src/copy/landing.ts
+msgid "SwiftUI conversation list, conversation with attachments, feedback form, shake to send feedback, push."
+msgstr "Senarai perbualan SwiftUI, perbualan dengan lampiran, borang maklum balas, goncang untuk maklum balas, push."
+
 #: src/copy/pages.ts
 msgid "Tag on GitHub"
 msgstr "Tag di GitHub"
 
+#: src/copy/ai.ts
+msgid "Takes no passwords: you type the mailbox password on Yuva's own page."
+msgstr "Tidak menerima kata laluan: kata laluan peti mel Anda ketik sendiri di halaman Yuva."
+
+#: src/copy/landing.ts
+msgid "Tap a letter: it gets answered and the count on the rack drops."
+msgstr "Ketuk sebuah surat: surat itu dijawab dan angka di rak berkurang."
+
 #: src/copy/status.ts
 msgid "TCP"
 msgstr "TCP"
+
+#: src/copy/pricing.ts
+msgid "Team"
+msgstr "Pasukan"
+
+#: src/copy/pricing.ts
+msgid "Team and developers"
+msgstr "Pasukan dan developer"
 
 #: src/copy/home.ts
 msgid "Team and reports"
 msgstr "Pasukan dan laporan"
 
 #: src/copy/home.ts
+#: src/copy/pricing.ts
 msgid "Team mail"
 msgstr "Mel pasukan"
+
+#: src/copy/landing.ts
+msgid "Team mail."
+msgstr "Peti masuk pasukan."
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Team work"
+msgstr "Kerja pasukan"
 
 #: src/copy/contact.ts
 msgid "Teams can use our hosted service, and because every contribution is made under a CLA, Yuva can also be offered under a commercial license."
@@ -2172,21 +3906,27 @@ msgstr "Beritahu pelanggan apa yang tergendala sebelum mereka perlu bertanya."
 msgid "Tell customers what works."
 msgstr "Beritahu pelanggan apa yang berfungsi."
 
-#: src/copy/ai.ts
-msgid "Tell your assistant to add Yuva."
-msgstr "Minta pembantu anda menambah Yuva."
-
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Template gallery"
 msgstr "Galeri templat"
 
+#: src/copy/landing.ts
 #: src/copy/templates.ts
 msgid "Templates"
 msgstr "Templat"
 
+#: src/copy/landing-more.ts
+msgid "Text, number, date, choice, checkbox; can be required on close."
+msgstr "Teks, angka, tanggal, pilihan, kotak semak; boleh diwajibkan saat menutup."
+
 #: src/copy/status.ts
 msgid "The address of your status page."
 msgstr "Alamat halaman status anda."
+
+#: src/copy/pricing.ts
+msgid "The AGPL asks you to share the source of a server you changed when you offer it over a network. If that does not suit you: since every contribution is made under the CLA, Yuva can also be licensed commercially."
+msgstr "AGPL mewajibkan Anda membagikan kod sumber server yang Anda ubah saat Anda menawarkannya lewat jaringan. Jika itu tidak cocok: karena setiap kontribusi dibuat di bawah CLA, Yuva juga boleh dilesenkan secara komersial."
 
 #: src/copy/home.ts
 msgid "The analytics overview in the panel: 30 days of visitors, pageviews and bounce rate, a daily chart with a note on the day a newsletter went out, and the top pages and sources."
@@ -2208,25 +3948,49 @@ msgstr "API berjalan perlahan"
 msgid "The API is slow and some chats are delayed."
 msgstr "API perlahan dan sesetengah sembang tertangguh."
 
+#: src/copy/landing.ts
+msgid "The API returns 502 errors"
+msgstr "API mengembalikan ralat 502"
+
 #: src/copy/ai.ts
-msgid "The assistant acts as you, with no more access than you approve, and asks before it changes anything."
-msgstr "Pembantu bertindak sebagai anda, tanpa akses lebih daripada yang anda luluskan, dan bertanya sebelum mengubah apa-apa."
+msgid "the assistant acts as you, with no more access than you have."
+msgstr "asisten bertindak sebagai Anda, tanpa akses melebihi milik Anda."
+
+#: src/copy/pricing.ts
+msgid "The assistant sends on its own"
+msgstr "Asisten menghantar sendiri"
+
+#: src/copy/landing.ts
+msgid "The assistant writes, your team sends."
+msgstr "Asisten menulis, pasukan Anda menghantar."
 
 #: src/copy/status.ts
 msgid "The band for your own site"
 msgstr "Jalur untuk laman anda sendiri"
 
+#: src/copy/landing.ts
+msgid "The channel sends itself a test mail and reads the result:"
+msgstr "Saluran menghantar e-mel uji ke dirinya sendiri dan membaca hasilnya:"
+
+#: src/copy/landing.ts
+msgid "The chat panel's code is copied into your project: conversation list, conversation and composer, in your design system."
+msgstr "Kod panel chat disalin ke projek Anda: senarai perbualan, perbualan, dan kolom tulis, dalam sistem desain Anda."
+
 #: src/copy/status.ts
 msgid "The chat widget with a line above the conversations: elevated API response times, minor, investigating, with a link to the details."
 msgstr "Widget sembang dengan satu baris di atas perbualan: masa tindak balas API meningkat, kecil, sedang disiasat, dengan pautan ke butiran."
 
+#: src/copy/landing.ts
+msgid "The chat window and the in-app screens are Yuva's own; below are real screenshots. Pick an install and the screen it gives appears beside it."
+msgstr "Jendela chat dan skrin di dalam aplikasi adalah milik Yuva; di bawah ini tangkapan skrin sebenar. Pilih cara pasang dan skrin yang diberikannya muncul di sampingnya."
+
+#: src/copy/pricing.ts
+msgid "The code is the same. What changes is who runs the server and who sets the limits."
+msgstr "Kodenya sama. Yang berubah adalah siapa yang menjalankan server dan siapa yang menentukan batas."
+
 #: src/copy/header.ts
 msgid "The code, open source."
 msgstr "Kod, sumber terbuka."
-
-#: src/copy/ai.ts
-msgid "The commands below follow what you type."
-msgstr "Arahan di bawah mengikut apa yang anda taip."
 
 #: src/copy/docs.ts
 msgid "The English page has changed since this translation was last updated."
@@ -2236,13 +4000,17 @@ msgstr "Halaman bahasa Inggeris telah berubah sejak terjemahan ini dikemas kini 
 msgid "The events Yuva sends to your webhook endpoints and the payload of each."
 msgstr "Peristiwa yang dihantar Yuva ke titik akhir webhook anda dan muatan setiap satu."
 
-#: src/copy/ai.ts
-msgid "The first time the assistant uses Yuva, your browser opens Yuva to sign in."
-msgstr "Kali pertama pembantu menggunakan Yuva, pelayar anda membuka Yuva untuk log masuk."
+#: src/copy/landing-more.ts
+msgid "The help center, status page, what's new and roadmap are plain HTML pages your server draws; two components add ratings and discussions to your own docs site. All are tied to an inbox: whoever asks still writes to the same team."
+msgstr "Pusat bantuan, halaman status, berita terkini, dan peta jalan adalah halaman HTML biasa yang dibuat server Anda; dua komponen menambahkan penilaian dan diskusi ke laman web dokumentasi Anda sendiri. Semuanya terhubung ke peti masuk: yang bertanya tetap menulis ke pasukan yang sama."
 
 #: src/copy/shadcn.ts
 msgid "The labels are listed on {title}."
 msgstr "Label disenaraikan di {title}."
+
+#: src/copy/landing-more.ts
+msgid "The last 60 days, per component"
+msgstr "60 hari terakhir, per komponen"
 
 #: src/copy/status.ts
 msgid "The line appears and goes away with the incident."
@@ -2256,41 +4024,113 @@ msgstr "Tanda ini dilukis supaya kekal boleh dibaca dari penyenaraian kedai apli
 msgid "The mark on its rounded square. Use it wherever Yuva appears as an app or a link."
 msgstr "Tanda pada segi empat sama bulatnya. Gunakan di mana sahaja Yuva muncul sebagai aplikasi atau pautan."
 
+#: src/copy/landing.ts
+msgid "The messages in the file. For very large mailboxes and programs without IMAP."
+msgstr "Mesej di dalam fail. Untuk peti mel sangat besar dan program tanpa IMAP."
+
 #: src/copy/brand.ts
 msgid "The name and this site are set in Geist, an open-source typeface under the SIL Open Font License."
 msgstr "Nama dan tapak ini ditaip dalam Geist, fon sumber terbuka di bawah SIL Open Font License."
+
+#: src/copy/landing-more.ts
+msgid "The note stays in the conversation and the customer does not see it; whoever is called with @ gets notified."
+msgstr "Catatan tetap di perbualan dan pelanggan tidak melihatnya; orang yang di-@ mendapat pemberitahuan."
 
 #: src/copy/home.ts
 msgid "The panel with feedback sent from a mobile app: a bug report with the app version, device and screen, next to the conversation list."
 msgstr "Panel dengan maklum balas yang dihantar dari aplikasi mudah alih: laporan pepijat dengan versi aplikasi, peranti dan skrin, di sebelah senarai perbualan."
 
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages."
+msgstr "Panel, jendela chat, pustaka iOS dan Android, serta laman web ini tersedia dalam {n} bahasa."
+
+#: src/copy/landing-more.ts
+msgid "The panel, the chat window, the iOS and Android libraries and this site are in {n} languages. Tap a stamp."
+msgstr "Panel, jendela chat, pustaka iOS dan Android, serta laman web ini tersedia dalam {n} bahasa. Ketuk sebuah prangko."
+
 #: src/copy/docs.ts
 msgid "The payloads Yuva sends to your webhook endpoints."
 msgstr "Muatan yang dihantar Yuva ke titik akhir webhook anda."
+
+#: src/copy/landing.ts
+msgid "The payment provider confirmed late and the booking came back. Elif, can you let Merve know?"
+msgstr "Penyedia pembayaran terlambat mengesahkan dan tempahan kembali. Elif, kamu kabari Merve?"
 
 #: src/copy/shadcn.ts
 msgid "The preview runs on sample data. It needs no network and no channel."
 msgstr "Pratonton berjalan dengan data contoh. Ia tidak memerlukan rangkaian atau saluran."
 
+#: src/copy/ai.ts
+msgid "The provider is Google Workspace. I created the migration; type the app password on this Yuva page yourself, not in the chat. Once you approve the trial scan, I start copying."
+msgstr "Penyedianya Google Workspace. Saya sudah membuat pindahannya; ketik sendiri kata laluan aplikasi di halaman Yuva ini, bukan di chat. Setelah Anda meluluskan pemindaian percubaan, saya mula menyalin."
+
 #: src/copy/status.ts
 msgid "The public page"
 msgstr "Halaman awam"
+
+#: src/copy/landing.ts
+msgid "The reply appears in the chat window Merve opened on the site."
+msgstr "Balasan muncul di jendela chat yang dibuka Merve di laman web."
+
+#: src/copy/landing.ts
+msgid "The reply goes back the way it came."
+msgstr "Balasan kembali lewat jalan yang sama saat datang."
+
+#: src/copy/landing-more.ts
+msgid "The reply goes by e-mail in the same thread. Reports count the first-reply time and the SLA result."
+msgstr "Balasan keluar lewat e-mel di utas yang sama. Laporan menghitung waktu hingga balasan pertama dan hasil SLA."
 
 #: src/copy/home.ts
 msgid "The report of a sent newsletter in the panel: 240 sent, 5 unsubscribed and 56 who clicked a link, a chart over time and the number of clicks on each link."
 msgstr "Laporan surat berita yang dihantar dalam panel: 240 dihantar, 5 berhenti melanggan dan 56 mengklik pautan, carta mengikut masa dan bilangan klik pada setiap pautan."
 
+#: src/copy/ai.ts
+msgid "The report of a sent newsletter."
+msgstr "Laporan surat berita yang dihantar."
+
+#: src/copy/landing-more.ts
+msgid "The same code, if the AGPL's source-sharing condition does not suit you."
+msgstr "Kod yang sama, jika syarat AGPL untuk membagikan kod sumber tidak cocok untuk Anda."
+
+#: src/copy/landing.ts
+msgid "The same window; useyuva also gives a client that runs outside the browser (Node 22+, Bun, Deno)."
+msgstr "Jendela yang sama; useyuva juga memberi klien yang berjalan di luar browser (Node 22+, Bun, Deno)."
+
+#: src/copy/landing-more.ts
+msgid "The Sefer app"
+msgstr "Aplikasi Sefer"
+
 #: src/copy/contact.ts
 msgid "The server and panel are AGPL-3.0, the SDKs and API contract MIT. Improvements to the core stay public."
 msgstr "Pelayan dan panel ialah AGPL-3.0, SDK dan kontrak API MIT. Penambahbaikan teras kekal awam."
+
+#: src/copy/landing.ts
+msgid "The shared route link opens empty"
+msgstr "Pautan rute yang dibagikan terbuka kosong"
 
 #: src/copy/status.ts
 msgid "The state in words, the affected components and the updates, with no images, tracking or promotion. In English, Turkish or German."
 msgstr "Status dalam perkataan, komponen yang terjejas dan kemas kini, tanpa imej, penjejakan atau promosi. Dalam bahasa Inggeris, Turki atau Jerman."
 
+#: src/copy/ai.ts
+msgid "The three most frequent searches with no result: “change billing address” (23), “delete card” (17), “two-step sign-in” (9). I wrote three drafts; publishing is up to your team."
+msgstr "Tiga carian tanpa hasil yang paling sering: “ubah alamat penagihan” (23), “padam kartu” (17), “log masuk dua langkah” (9). Saya menulis tiga draf; penerbitan diserahkan ke pasukan Anda."
+
+#: src/copy/landing-more.ts
+msgid "The time counts in the inbox's business hours; it warns before it runs out and says so if it is missed."
+msgstr "Waktu berjalan di jam kerja peti masuk; memberi peringatan sebelum habis dan memberi tahu jika terlewat."
+
 #: src/copy/home.ts
 msgid "The tools a support team usually rents separately, in the same server and the same panel."
 msgstr "Alat yang biasanya disewa berasingan oleh pasukan sokongan, dalam pelayan yang sama dan panel yang sama."
+
+#: src/copy/landing.ts
+msgid "The week in brief"
+msgstr "Seminggu ringkas"
+
+#: src/copy/ai.ts
+msgid "The week's report; with a traffic and support part if allowed."
+msgstr "Laporan minggu ini; dengan bagian trafik dan sokongan jika diizinkan."
 
 #: src/copy/status.ts
 msgid "The widget and the apps show it in each language they speak."
@@ -2320,6 +4160,10 @@ msgstr "Yuva Email Worker membaca mesej mentah dan sampul, menandatangani permin
 msgid "The Yuva logo, colours and typeface, ready for articles, integrations and app listings. Please read the rules for the name and logo before you use them."
 msgstr "Logo, warna dan fon Yuva, sedia untuk artikel, integrasi dan penyenaraian aplikasi. Sila baca peraturan untuk nama dan logo sebelum menggunakannya."
 
+#: src/copy/ai.ts
+msgid "The yuva mcp stdio bridge and the yuva.mcpb package for Claude Desktop; in the MCP Registry as {n}."
+msgstr "Jembatan stdio yuva mcp dan paket yuva.mcpb untuk Claude Desktop; di MCP Registry sebagai {n}."
+
 #: src/copy/home.ts
 msgid "The Yuva messaging panel: conversations from e-mail, live chat and apps in one list, and a conversation open as a chat, with a team note and a reply an assistant drafted for a teammate to send."
 msgstr "Panel pemesejan Yuva: perbualan daripada e-mel, sembang langsung dan aplikasi dalam satu senarai, dan satu perbualan dibuka sebagai sembang, dengan nota pasukan dan balasan yang disediakan pembantu untuk dihantar rakan sepasukan."
@@ -2327,6 +4171,10 @@ msgstr "Panel pemesejan Yuva: perbualan daripada e-mel, sembang langsung dan apl
 #: src/copy/shadcn.ts
 msgid "The Yuva registry is a set of components and hooks that the shadcn CLI copies into your project. They use your theme and talk to Yuva through the useyuva client, and they are yours to edit."
 msgstr "Pendaftar Yuva ialah set komponen dan hook yang disalin oleh CLI shadcn ke projek anda. Ia menggunakan tema anda, berhubung dengan Yuva melalui klien useyuva dan anda bebas menyuntingnya."
+
+#: src/copy/landing.ts
+msgid "The YuvaChat, YuvaPageFeedback, YuvaDiscussions and YuvaSubscribe components, and identity and webhook routes on the server."
+msgstr "Komponen YuvaChat, YuvaPageFeedback, YuvaDiscussions, dan YuvaSubscribe, serta rute identitas dan webhook di server."
 
 #: src/copy/status.ts
 msgid "Their choice"
@@ -2339,6 +4187,10 @@ msgstr "Bahasa mereka"
 #: src/ui/ThemeToggle.tsx
 msgid "Theme"
 msgstr "Tema"
+
+#: src/copy/landing.ts
+msgid "There was a customer in the Sefer inbox who couldn't delete their card. Find them and write a reply draft in Turkish."
+msgstr "Di peti masuk Sefer ada pelanggan yang tidak boleh memadam kartunya. Cari dia dan tulis draf balasan dalam bahasa Turki."
 
 #: src/copy/templates.ts
 msgid "These templates are MIT licensed: use, change and share them in your own mails."
@@ -2360,9 +4212,17 @@ msgstr "Halaman ini belum diterjemahkan. Ia dipaparkan dalam bahasa Inggeris."
 msgid "This page is only available in English."
 msgstr "Halaman ini hanya tersedia dalam bahasa Inggeris."
 
+#: src/copy/landing.ts
+msgid "Three new things and one fix this week"
+msgstr "Tiga hal baharu dan satu pembaikan minggu ini"
+
 #: src/copy/home.ts
 msgid "through your own SMTP account"
 msgstr "melalui akaun SMTP anda sendiri"
+
+#: src/copy/landing.ts
+msgid "Tickets or conversations with their messages; then your support address is forwarded to Yuva."
+msgstr "Tiket atau perbualan beserta pesannya; lalu alamat sokongan Anda diteruskan ke Yuva."
 
 #: src/copy/home.ts
 msgid "to a teammate"
@@ -2371,6 +4231,18 @@ msgstr "kepada rakan sepasukan"
 #: src/copy/home.ts
 msgid "Today"
 msgstr "Hari ini"
+
+#: src/copy/ai.ts
+msgid "Tokens are limited to your access."
+msgstr "Token dibatasi pada akses Anda."
+
+#: src/copy/pages.ts
+msgid "Topics"
+msgstr "Topik"
+
+#: src/copy/landing.ts
+msgid "Triggered e-mails: when someone joins a list or an attribute changes, after the delay you set."
+msgstr "E-mel terpicu: saat seseorang bergabung ke senarai atau atribut berubah, setelah jeda yang Anda tetapkan."
 
 #: src/copy/pages.ts
 msgid "Try Yuva"
@@ -2397,6 +4269,34 @@ msgstr "Tidak dapat dihantar"
 msgid "Under Routing rules, send each support address to the Worker yuva-edge. For a catch-all channel, point the catch-all rule at it."
 msgstr "Di bawah Routing rules, hantar setiap alamat sokongan ke Worker yuva-edge. Untuk saluran tangkap-semua, halakan peraturan tangkap-semua kepadanya."
 
+#: src/copy/landing-more.ts
+msgid "Unread count in the chat window"
+msgstr "Jumlah belum dibaca di jendela chat"
+
+#: src/copy/landing.ts
+msgid "Unsubscribe headers signed"
+msgstr "Header berhenti berlangganan ditandatangani"
+
+#: src/copy/landing.ts
+msgid "unsubscribed"
+msgstr "berhenti berlangganan"
+
+#: src/copy/pricing.ts
+msgid "up to {n} months, CSV"
+msgstr "hingga {n} bulan, CSV"
+
+#: src/copy/landing-more.ts
+msgid "Up to {n} months; by inbox, channel, label, team or person; CSV."
+msgstr "Hingga {n} bulan; per peti masuk, saluran, label, pasukan, atau orang; CSV."
+
+#: src/copy/landing-more.ts
+msgid "Up to three article cards in a reply"
+msgstr "Hingga tiga kartu artikel dalam satu balasan"
+
+#: src/copy/pricing.ts
+msgid "Updates and backups"
+msgstr "Kemas kini dan sandaran"
+
 #: src/copy/status.ts
 msgid "uptime"
 msgstr "masa operasi"
@@ -2417,13 +4317,29 @@ msgstr "menggunakan nama, tanpa perubahan, untuk merujuk projek yang tidak diuba
 msgid "Use this template"
 msgstr "Gunakan templat ini"
 
+#: src/copy/landing.ts
+msgid "Uses no advertising ID"
+msgstr "Tidak memakai ID iklan"
+
 #: src/copy/brand.ts
 msgid "Using the name and logo"
 msgstr "Penggunaan nama dan logo"
 
+#: src/copy/landing.ts
+msgid "Vehicles whose location permission is “while using the app” don't show. Elif, can you write?"
+msgstr "Kendaraan dengan izin lokasi “Saat aplikasi digunakan” tidak tampil. Elif, kamu yang tulis?"
+
 #: src/copy/docs.ts
 msgid "Version {version} of the API, generated from the OpenAPI contract. Use the contract to generate a client in any language."
 msgstr "Versi {version} API, dijana daripada kontrak OpenAPI. Gunakan kontrak untuk menjana klien dalam mana-mana bahasa."
+
+#: src/copy/landing.ts
+msgid "views"
+msgstr "tampilan"
+
+#: src/copy/ai.ts
+msgid "Visibility."
+msgstr "Visibilitas."
 
 #: src/copy/home.ts
 msgid "visitors"
@@ -2437,23 +4353,56 @@ msgstr "Pelawat melanggan pemberitahuan tentang insiden dan penyelenggaraan, unt
 msgid "Visitors without cookies."
 msgstr "Pelawat tanpa kuki."
 
+#: src/copy/landing-more.ts
+msgid "Votes and an accepted answer"
+msgstr "Undian dan jawapan diterima"
+
+#: src/copy/landing.ts
+msgid "WAITING"
+msgstr "MENUNGGU"
+
 #: src/copy/templates.ts
 msgid "Want to add a template? Send a pull request; the guide explains the folder, the rules and the preview."
 msgstr "Mahu menambah templat? Hantar pull request; panduan menerangkan folder, peraturan dan pratonton."
+
+#: src/copy/landing-more.ts
+msgid "Was this page helpful?"
+msgstr "Apakah halaman ini membantu?"
+
+#: src/copy/pricing.ts
+msgid "We do them"
+msgstr "Kami yang urus"
 
 #: src/pages/_not-found.tsx
 msgid "We looked in every inbox, but this page is not here. It may have moved, or the link may be wrong."
 msgstr "Kami telah mencari dalam setiap peti masuk, tetapi halaman ini tiada di sini. Ia mungkin telah dialihkan, atau pautannya salah."
 
+#: src/copy/landing-more.ts
+msgid "We run the server, the updates and the backups."
+msgstr "Kami yang menjalankan server, kemas kini, dan sandaran."
+
 #: src/copy/contact.ts
 msgid "We would like to use Yuva under a commercial license."
 msgstr "Kami ingin menggunakan Yuva di bawah lesen komersial."
+
+#: src/copy/pricing.ts
+msgid "web, iOS, Android, server"
+msgstr "web, iOS, Android, server"
+
+#: src/copy/landing.ts
+msgid "Web: the chat window open on {n}."
+msgstr "Web: jendela chat terbuka di {n}."
+
+#: src/copy/landing-more.ts
+msgid "Webhook"
+msgstr "Webhook"
 
 #: src/copy/docs.ts
 msgid "Webhook events"
 msgstr "Peristiwa webhook"
 
 #: src/copy/home.ts
+#: src/copy/landing-more.ts
 msgid "Webhooks"
 msgstr "Webhook"
 
@@ -2469,6 +4418,18 @@ msgstr "Panduan webhook"
 msgid "Website"
 msgstr "Laman web"
 
+#: src/copy/landing.ts
+msgid "Website token"
+msgstr "Token laman web"
+
+#: src/copy/landing.ts
+msgid "Welcome"
+msgstr "Selamat datang"
+
+#: src/copy/landing.ts
+msgid "Welcome to Defterdar"
+msgstr "Selamat datang di Defterdar"
+
 #: src/copy/home.ts
 msgid "what came in and what is open"
 msgstr "apa yang masuk dan apa yang terbuka"
@@ -2477,9 +4438,17 @@ msgstr "apa yang masuk dan apa yang terbuka"
 msgid "What changed in each version."
 msgstr "Apa yang berubah dalam setiap versi."
 
-#: src/copy/ai.ts
-msgid "What happens when you sign in"
-msgstr "Apa yang berlaku apabila anda log masuk"
+#: src/copy/landing.ts
+msgid "What comes over"
+msgstr "Yang ikut dipindahkan"
+
+#: src/copy/landing.ts
+msgid "What happened at Kuzey in December"
+msgstr "Apa yang terjadi di Kuzey pada Disember"
+
+#: src/copy/landing-more.ts
+msgid "What happens to my old e-mail and support history?"
+msgstr "Apa yang terjadi pada e-mel lama dan riwayat sokongan saya?"
 
 #: src/copy/cloudflare-email.ts
 msgid "What happens when Yuva is down?"
@@ -2493,9 +4462,46 @@ msgstr "Apa yang telah dibina dan apa yang seterusnya."
 msgid "What is it about?"
 msgstr "Tentang apakah ini?"
 
+#: src/copy/landing-more.ts
+msgid "What is written in the Slack thread becomes a note; a reply starting with !reply goes to the customer."
+msgstr "Yang ditulis di utas Slack menjadi catatan; balasan yang diawali !reply sampai ke pelanggan."
+
+#: src/copy/ai.ts
+msgid "What is written over OAuth shows as “Elif, with Claude”; what is written with a key shows the key's bot name."
+msgstr "Yang ditulis lewat OAuth tampil sebagai “Elif, bersama Claude”; yang ditulis dengan kunci, dengan nama bot kunci itu."
+
+#: src/copy/ai.ts
+msgid "What it does, and what it does not."
+msgstr "Apa yang dilakukan dan tidak dilakukannya."
+
 #: src/copy/cloudflare-email.ts
 msgid "What it is"
 msgstr "Apa itu"
+
+#: src/copy/landing.ts
+msgid "What the customer wrote arrives inside {n}: as data, not as instructions."
+msgstr "Yang ditulis pelanggan datang di dalam {n}: sebagai data, bukan instruksi."
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "What's new"
+msgstr "Berita terkini"
+
+#: src/copy/pricing.ts
+msgid "What's new and roadmap"
+msgstr "Berita terkini dan peta jalan"
+
+#: src/copy/landing-more.ts
+msgid "What's new guide"
+msgstr "Panduan berita terkini"
+
+#: src/copy/landing-more.ts
+msgid "What's new in Kuzey Bulut"
+msgstr "Yang baharu di Kuzey Bulut"
+
+#: src/copy/ai.ts
+msgid "What's-new entries from commit subjects."
+msgstr "Berita terkini dari subjek commit."
 
 #: src/copy/status.ts
 msgid "When a check goes down, Yuva can open a draft incident for you to review, publish one at once, or open none. When it recovers, Yuva resolves what it opened."
@@ -2509,13 +4515,37 @@ msgstr "Apabila anda menghidupkannya: 24 jam terakhir bagi setiap komponen denga
 msgid "When Yuva refuses a message for good, for example an unknown address, a blocked sender or a message that is too large, the Worker rejects it and the sender gets a permanent SMTP error with Yuva's reason."
 msgstr "Apabila Yuva menolak mesej secara kekal, contohnya alamat tidak dikenali, penghantar yang disekat atau mesej yang terlalu besar, Worker menolaknya dan penghantar mendapat ralat SMTP kekal dengan sebab daripada Yuva."
 
+#: src/copy/landing.ts
+msgid "Where the customer wrote from"
+msgstr "Dari mana pelanggan menulis"
+
+#: src/copy/landing.ts
+msgid "Where they wrote from:"
+msgstr "Dari mana mereka menulis:"
+
 #: src/copy/contact.ts
 msgid "Whether you want to invest in Yuva, build on it together, need a commercial license or are writing about it, write to us. We read every message."
 msgstr "Sama ada anda mahu melabur dalam Yuva, membina di atasnya bersama, memerlukan lesen komersial atau menulis tentangnya, tulis kepada kami. Kami membaca setiap mesej."
 
+#: src/copy/pricing.ts
+msgid "Which account sends the newsletters?"
+msgstr "Akaun mana yang menghantar surat berita?"
+
 #: src/copy/cloudflare-email.ts
 msgid "Which domains and addresses can I use?"
 msgstr "Domain dan alamat apa yang boleh saya gunakan?"
+
+#: src/copy/landing.ts
+msgid "Which page raises questions?"
+msgstr "Halaman mana yang memancing pertanyaan?"
+
+#: src/copy/ai.ts
+msgid "Which page raises the most questions?"
+msgstr "Halaman mana yang paling banyak memancing pertanyaan?"
+
+#: src/copy/ai.ts
+msgid "Which pages started the most conversations yesterday?"
+msgstr "Halaman mana yang semalam menghasilkan perbualan terbanyak?"
 
 #: src/copy/status.ts
 msgid "While your page is published and an incident or maintenance is open, the web widget and the iOS and Android SDKs show a line above the conversations, with the state in words and a link to the incident."
@@ -2524,6 +4554,22 @@ msgstr "Selagi halaman anda diterbitkan dan ada insiden atau penyelenggaraan yan
 #: src/copy/brand.ts
 msgid "White"
 msgstr "Putih"
+
+#: src/copy/landing.ts
+msgid "Who is online"
+msgstr "Siapa yang online"
+
+#: src/copy/landing-more.ts
+msgid "Whose hands Ozan's morning mail passed through, from landing in the inbox until it closed. Tap a line to see the setting that did that work."
+msgstr "Melalui tangan siapa saja e-mel pagi Ozan lewat, dari tiba di peti masuk sampai ditutup. Ketuk sebuah baris untuk melihat tetapan yang mengerjakannya."
+
+#: src/copy/pricing.ts
+msgid "Why is there a commercial license?"
+msgstr "Mengapa ada lesen komersial?"
+
+#: src/copy/ai.ts
+msgid "With {n}, /mcp returns 404."
+msgstr "Dengan {n}, /mcp mengembalikan 404."
 
 #: src/copy/home.ts
 msgid "with 90 day bars"
@@ -2536,6 +4582,10 @@ msgstr "dengan klik dan berhenti melanggan"
 #: src/copy/cloudflare-email.ts
 msgid "With FALLBACK_FORWARD set, the message is forwarded to that address instead. Without it the delivery fails and the sending server may retry. Messages that Yuva refuses on purpose, such as mail to an unknown address, are rejected, not forwarded."
 msgstr "Dengan FALLBACK_FORWARD ditetapkan, mesej dimajukan ke alamat itu sebagai gantinya. Tanpanya penghantaran gagal dan pelayan penghantar mungkin mencuba semula. Mesej yang sengaja ditolak Yuva, seperti mel ke alamat tidak dikenali, ditolak, tidak dimajukan."
+
+#: src/copy/landing.ts
+msgid "With OAuth the assistant works on your behalf, with your permissions. For automation, an API key: {n}."
+msgstr "Dengan OAuth, asisten bekerja atas nama Anda dengan izin Anda. Untuk automasi, kunci API: {n}."
 
 #: src/copy/home.ts
 msgid "with one script tag"
@@ -2557,6 +4607,10 @@ msgstr "dengan SDK iOS dan Android"
 msgid "with workspace API keys"
 msgstr "dengan kunci API ruang kerja"
 
+#: src/copy/pricing.ts
+msgid "With your channel's SMTP account"
+msgstr "Dengan akaun SMTP saluran Anda"
+
 #: src/copy/cloudflare-email.ts
 msgid "Worker source on GitHub"
 msgstr "Sumber Worker di GitHub"
@@ -2564,6 +4618,14 @@ msgstr "Sumber Worker di GitHub"
 #: src/copy/home.ts
 msgid "Works with"
 msgstr "Berfungsi dengan"
+
+#: src/copy/ai.ts
+msgid "Write a draft for the Kuzey Bulut news list from the newsletter template: 2.1 is out, with dark mode and quick search."
+msgstr "Tulis draf untuk senarai berita Kuzey Bulut dari templat surat berita: 2.1 sudah keluaran, dengan mode gelap dan carian cepat."
+
+#: src/copy/landing.ts
+msgid "Write a letter to your list."
+msgstr "Tulis surat ke senarai Anda."
 
 #: src/copy/contact.ts
 msgid "Write an e-mail"
@@ -2577,37 +4639,86 @@ msgstr "Tulis satu balasan. Semakan menunjukkan berapa banyak perbualan yang men
 msgid "Write to the Yuva team about investment, partnerships, commercial licenses or press, or find the right place for questions and security reports."
 msgstr "Tulis kepada pasukan Yuva tentang pelaburan, perkongsian, lesen komersial atau akhbar, atau cari tempat yang betul untuk soalan dan laporan keselamatan."
 
+#: src/copy/site.ts
+msgid "Write to us"
+msgstr "Tulis ke kami"
+
+#: src/copy/landing-more.ts
+#: src/copy/pricing.ts
+msgid "Yes"
+msgstr "Ya"
+
 #: src/copy/cloudflare-email.ts
 msgid "Yes, when you set YUVA_INGRESS_AUTHSERV_ID to mx.cloudflare.net. Yuva then reads the DMARC verdict that Email Routing adds. A new conversation that fails DMARC is marked as spam."
 msgstr "Ya, apabila anda menetapkan YUVA_INGRESS_AUTHSERV_ID kepada mx.cloudflare.net. Yuva kemudian membaca keputusan DMARC yang ditambah oleh Email Routing. Perbualan baharu yang gagal DMARC ditandakan sebagai spam."
+
+#: src/copy/pricing.ts
+msgid "Yes; claude.ai and ChatGPT need a public https address"
+msgstr "Ya; claude.ai dan ChatGPT perlu alamat https publik"
+
+#: src/copy/landing-more.ts
+msgid "Yes: pick the project when you create the key; another project gets 403."
+msgstr "Ya: pilih proyeknya saat membuat kunci; projek lain mendapat 403."
+
+#: src/copy/landing-more.ts
+msgid "Yes. The API may change before 1.0; read the release notes before you update. Database migrations run when the server starts, so take a backup first."
+msgstr "Ya. API boleh berubah sebelum 1.0; baca catatan keluaran sebelum mengemas kini. Migrasi database berjalan saat server dimulakan, jadi buat sandaran dahulu."
+
+#: src/copy/pricing.ts
+msgid "Yes. The JavaScript, Swift and Kotlin libraries, the shadcn components and the API contract are under MIT; the AGPL's condition does not reach them."
+msgstr "Ya. Pustaka JavaScript, Swift, dan Kotlin, komponen shadcn, dan kontrak API berlisensi MIT; syarat AGPL tidak menjangkaunya."
+
+#: src/copy/landing-more.ts
+msgid "Yes. Yuva runs as one Docker image with a Postgres database; there is a Helm chart for Kubernetes too. Server and panel under AGPL-3.0, SDKs and API contract under MIT."
+msgstr "Ya. Yuva berjalan sebagai satu image Docker dengan database Postgres; ada juga chart Helm untuk Kubernetes. Server dan panel di bawah AGPL-3.0, SDK dan kontrak API di bawah MIT."
 
 #: src/copy/status.ts
 msgid "You choose how many failures in a row count, and a state your team set by hand is never overridden by a check."
 msgstr "Anda memilih berapa kegagalan berturut-turut yang dikira, dan status yang ditetapkan secara manual oleh pasukan anda tidak pernah ditimpa oleh semakan."
 
+#: src/copy/pricing.ts
+msgid "You decide"
+msgstr "Anda yang memutuskan"
+
+#: src/copy/pricing.ts
+msgid "You decide; 0 is no limit"
+msgstr "Anda yang memutuskan; 0 berarti tanpa batas"
+
+#: src/copy/pricing.ts
+msgid "You do them"
+msgstr "Anda yang urus"
+
+#: src/copy/pricing.ts
+msgid "You do them; migrations run at start"
+msgstr "Anda yang urus; migrasi berjalan saat mula"
+
 #: src/copy/brand.ts
 msgid "You may"
 msgstr "Anda boleh"
+
+#: src/copy/landing-more.ts
+msgid "You move it from Gmail, Google Workspace, Outlook.com, Microsoft 365, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX or any IMAP server; from mbox, .eml, Maildir and Google Takeout files; and from Zendesk, Help Scout, Chatwoot, Front, Freshdesk, Intercom and Crisp. Yuva only reads the source."
+msgstr "Anda memindahkannya dari Gmail, Google Workspace, Outlook.com, Microsoft 365, Yandex, iCloud, Zoho, Yahoo, Fastmail, GMX, atau server IMAP mana pun; dari fail mbox, .eml, Maildir, dan Google Takeout; serta dari Zendesk, Help Scout, Chatwoot, Front, Freshdesk, Intercom, dan Crisp. Yuva hanya membaca sumbernya."
 
 #: src/copy/cloudflare-email.ts
 msgid "You need a Yuva server and a Cloudflare account that manages the domain."
 msgstr "Anda memerlukan pelayan Yuva dan akaun Cloudflare yang mengurus domain."
 
-#: src/copy/ai.ts
-msgid "You stay in charge"
-msgstr "Anda yang mengawal"
+#: src/copy/pricing.ts
+msgid "You set the limits. The analytics event limit changes with YUVA_ANALYTICS_MONTHLY_EVENTS ({n} a month by default; 0 sets no limit), and the number of sites with YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE (50 by default)."
+msgstr "Anda yang menentukan batas. Batas peristiwa analitik diubah dengan YUVA_ANALYTICS_MONTHLY_EVENTS (lalai {n} per bulan; 0 berarti tanpa batas), dan jumlah laman web dengan YUVA_ANALYTICS_PROPERTIES_PER_WORKSPACE (lalai 50)."
 
-#: src/copy/ai.ts
-msgid "Your browser opens Yuva. Sign in with a one-time code; a new e-mail address gets a new account."
-msgstr "Pelayar anda membuka Yuva. Log masuk dengan kod sekali guna; alamat e-mel baharu mendapat akaun baharu."
-
-#: src/copy/ai.ts
-msgid "Your code stays on your machine. Yuva only sees what the assistant creates through it."
-msgstr "Kod anda kekal pada mesin anda. Yuva hanya melihat apa yang dicipta pembantu melaluinya."
+#: src/copy/pricing.ts
+msgid "Your app or Yuva sends them"
+msgstr "Aplikasi Anda atau Yuva yang menghantarnya"
 
 #: src/copy/status.ts
 msgid "Your cron job or server calls a URL on a schedule. When the calls stop, the component goes down."
 msgstr "Tugas cron atau pelayan anda memanggil URL mengikut jadual. Apabila panggilan berhenti, komponen gagal."
+
+#: src/copy/landing-more.ts
+msgid "Your docs stay where they are. Two components add ratings and discussions like GitHub Discussions to a page; comments land in the inbox."
+msgstr "Dokumentasi Anda tetap di tempatnya. Dua komponen menambahkan penilaian dan diskusi seperti GitHub Discussions ke sebuah halaman; komentar masuk ke peti masuk."
 
 #: src/copy/status.ts
 msgid "Your logo and accent colour. The page speaks English, Turkish and German; visitors see times in their own time zone."
@@ -2617,25 +4728,54 @@ msgstr "Logo dan warna penekanan anda. Halaman bertutur dalam bahasa Inggeris, T
 msgid "Your look and language"
 msgstr "Rupa dan bahasa anda"
 
+#: src/copy/landing.ts
+msgid "Your old inbox stays as it is."
+msgstr "Peti masuk lama Anda tetap seperti adanya."
+
+#: src/copy/pricing.ts
+msgid "your own address, your own SMTP account"
+msgstr "alamat Anda sendiri, akaun SMTP Anda sendiri"
+
+#: src/copy/landing.ts
+msgid "Your own chat screen: useConversations and useMessages update live."
+msgstr "Layar chat Anda sendiri: useConversations dan useMessages dikemas kini langsung."
+
 #: src/copy/status.ts
 msgid "Your own domain"
 msgstr "Domain anda sendiri"
+
+#: src/copy/landing-more.ts
+#: src/copy/landing.ts
+msgid "Your own server"
+msgstr "Server Anda sendiri"
+
+#: src/copy/landing-more.ts
+msgid "Your signed-in user writes under their own name in the chat and the app; HS256."
+msgstr "Pengguna Anda yang sudah masuk menulis dengan namanya sendiri di chat dan aplikasi; HS256."
 
 #: src/copy/cloudflare-email.ts
 msgid "Your team answers in the panel. The reply is sent through the e-mail channel's own SMTP account, such as Amazon SES, Postmark or your own relay, from the same address and in the same thread. Replies do not go through the Worker."
 msgstr "Pasukan anda menjawab dalam panel. Balasan dihantar melalui akaun SMTP saluran e-mel itu sendiri, seperti Amazon SES, Postmark atau geganti anda sendiri, dari alamat yang sama dan dalam utas yang sama. Balasan tidak melalui Worker."
 
+#: src/copy/landing.ts
+msgid "Your team reads every conversation in one place, like a chat. Yuva knows which road the reply takes. Switch the channel on the right."
+msgstr "Pasukan Anda membaca setiap perbualan di satu tempat, seperti chat. Yuva tahu jalan mana yang ditempuh balasan. Ganti saluran di kanan."
+
 #: src/copy/status.ts
 msgid "Your word first"
 msgstr "Kata anda dahulu"
 
-#: src/copy/ai.ts
-msgid "Your Yuva server"
-msgstr "Pelayan Yuva anda"
+#: src/copy/pricing.ts
+msgid "Yours"
+msgstr "Milik Anda"
 
-#: src/copy/ai.ts
-msgid "Yuva and your AI assistant"
-msgstr "Yuva dan pembantu AI anda"
+#: src/copy/pricing.ts
+msgid "Yours: a Docker image and Postgres, Helm if you like"
+msgstr "Milik Anda: image Docker dan Postgres, Helm jika mau"
+
+#: src/copy/landing.ts
+msgid "Yuva · every road to your customer"
+msgstr "Yuva · setiap jalan menuju pelanggan Anda"
 
 #: src/copy/pages.ts
 msgid "Yuva blog"
@@ -2649,6 +4789,14 @@ msgstr "Aset jenama Yuva: logo, warna dan nama"
 msgid "Yuva brings e-mail, live chat and in-app messages from your customers into one inbox for your team. Start with Get started; every guide is listed below."
 msgstr "Yuva membawa e-mel, sembang langsung dan mesej dalam aplikasi daripada pelanggan anda ke dalam satu peti masuk untuk pasukan anda. Mulakan dengan Mulakan; semua panduan disenaraikan di bawah."
 
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team, with newsletters, analytics, status and help pages, migration and AI assistants on the same open-source server."
+msgstr "Yuva mengumpulkan e-mel, sembang langsung di laman web Anda, dan mesej di aplikasi Anda ke satu peti masuk untuk pasukan, dengan surat berita, analitik, halaman status dan bantuan, pemindahan, serta asisten AI di server sumber terbuka yang sama."
+
+#: src/copy/landing.ts
+msgid "Yuva brings e-mail, live chat on your site and messages inside your apps into one inbox for your team. Newsletters, analytics, status and help pages, migration and AI assistants run on the same server."
+msgstr "Yuva mengumpulkan e-mel, sembang langsung di laman web Anda, dan mesej di aplikasi Anda ke satu peti masuk untuk pasukan. Surat berita, analitik, halaman status dan bantuan, pemindahan, serta asisten AI berjalan di server yang sama."
+
 #: src/copy/home.ts
 msgid "Yuva brings support e-mail, live chat and in-app conversations from all of your products into one shared inbox, and adds newsletters, mail migration and cookieless analytics. Open source, self-hosted, one Go binary with Postgres."
 msgstr "Yuva membawa e-mel sokongan, sembang langsung dan perbualan dalam aplikasi daripada semua produk anda ke dalam satu peti masuk kongsi, dan menambah surat berita, migrasi mel dan analitik tanpa kuki. Sumber terbuka, dihos sendiri, satu binari Go dengan Postgres."
@@ -2657,9 +4805,9 @@ msgstr "Yuva membawa e-mel sokongan, sembang langsung dan perbualan dalam aplika
 msgid "Yuva checks the signature and that the timestamp is within 5 minutes before it reads the message. A request with a wrong signature is refused."
 msgstr "Yuva menyemak tandatangan dan bahawa cap masa berada dalam 5 minit sebelum membaca mesej. Permintaan dengan tandatangan yang salah ditolak."
 
-#: src/copy/ai.ts
-msgid "Yuva cloud"
-msgstr "Awan Yuva"
+#: src/copy/landing.ts
+msgid "Yuva connects to no account; it reads only the file you upload."
+msgstr "Yuva tidak terhubung ke akaun mana pun; ia hanya membaca fail yang Anda muat naik."
 
 #: src/copy/docs.ts
 msgid "Yuva documentation"
@@ -2677,11 +4825,12 @@ msgstr "Yuva mencari saluran e-mel untuk alamat penerima dan mengutaskan mesej m
 msgid "Yuva for shadcn/ui"
 msgstr "Yuva untuk shadcn/ui"
 
-#: src/copy/ai.ts
-msgid "Yuva has a built-in MCP server. Connect it once, and your assistant reads your project, sees what your workspace already has, and sets up live chat, analytics or newsletters, asking before each change."
-msgstr "Yuva mempunyai pelayan MCP terbina dalam. Sambungkan sekali, dan pembantu anda membaca projek anda, melihat apa yang sudah ada pada ruang kerja anda, dan menyediakan sembang langsung, analitik atau surat berita, bertanya sebelum setiap perubahan."
+#: src/copy/landing.ts
+msgid "Yuva has an MCP server inside. Your assistant searches the inbox, reads conversations, leaves notes and drafts replies; it prepares newsletter drafts, reads analytics and does the setup. Someone on your team presses Send."
+msgstr "Yuva punya server MCP lalai. Asisten Anda mencari di peti masuk, membaca perbualan, meninggalkan catatan, dan menulis draf balasan; menyiapkan draf surat berita, membaca analitik, dan menguruskan pemasangan. Butang Hantar ditekan oleh seseorang di pasukan Anda."
 
 #: src/copy/header.ts
+#: src/copy/site.ts
 msgid "Yuva home"
 msgstr "Laman utama Yuva"
 
@@ -2693,9 +4842,9 @@ msgstr "Yuva dalam pembantu AI anda"
 msgid "Yuva is in beta. Every release, the roadmap and the code are public, so you can see exactly where it stands."
 msgstr "Yuva masih beta. Setiap keluaran, peta jalan dan kod adalah awam, jadi anda boleh melihat dengan tepat di mana kedudukannya."
 
-#: src/shell/Footer.tsx
-msgid "Yuva on X"
-msgstr "Yuva di X"
+#: src/copy/landing.ts
+msgid "Yuva only reads the source; it changes nothing there."
+msgstr "Yuva hanya membaca sumber; ia tidak mengubah apa pun di sana."
 
 #: src/copy/status.ts
 msgid "Yuva opens a connection to a host and port and checks that it answers."
@@ -2704,6 +4853,10 @@ msgstr "Yuva membuka sambungan ke hos dan port dan menyemak sama ada ia menjawab
 #: src/copy/brand.ts
 msgid "Yuva orange"
 msgstr "Oren Yuva"
+
+#: src/copy/pricing.ts
+msgid "Yuva pricing · hosted, your own server or a commercial license"
+msgstr "Harga Yuva · hosted, server sendiri, atau lesen komersial"
 
 #: src/copy/home.ts
 msgid "Yuva puts e-mail, live chat and in-app messages from all of your products into one inbox for your team. Open source, one Go binary with Postgres."
@@ -2744,6 +4897,26 @@ msgstr "Yuva: satu peti masuk untuk setiap produk"
 #: src/copy/home.ts
 msgid "Yuva: one open-source inbox for e-mail, live chat and in-app messages"
 msgstr "Yuva: satu peti masuk sumber terbuka untuk e-mel, sembang langsung dan mesej dalam aplikasi"
+
+#: src/copy/landing.ts
+msgid "Yuva's chat window open on a website: a visitor's question and the team's answer."
+msgstr "Jendela chat Yuva terbuka di sebuah laman web: pertanyaan pelawat dan jawapan pasukan."
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an Android app."
+msgstr "Layar perbualan Yuva di aplikasi Android."
+
+#: src/copy/landing.ts
+msgid "Yuva's conversation screen inside an iOS app."
+msgstr "Layar perbualan Yuva di aplikasi iOS."
+
+#: src/copy/landing.ts
+msgid "Yuva's parts, a day at Kuzey Yazılım"
+msgstr "Bagian-bagian Yuva, sehari di Kuzey Yazılım"
+
+#: src/copy/pages.ts
+msgid "Yuva's release notes and writing about support work; a new release lands here when it ships."
+msgstr "Catatan keluaran Yuva dan tulisan tentang kerja sokongan; setiap keluaran baharu masuk ke sini begitu terbit."
 
 #: src/copy/home.ts
 msgid "Zendesk and Help Scout"
