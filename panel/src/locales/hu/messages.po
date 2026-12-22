@@ -2560,6 +2560,10 @@ msgstr "hozzáférési kulcs"
 msgid "A PDF can have at most 100 pages."
 msgstr "Egy PDF legfeljebb 100 oldalas lehet."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Ennek a szabálynak az egyik személycímkéjét törölték. Amíg el nem távolítja a címkét vagy a szabályt, a címzettek nem mentődnek, és ezt nem lehet elküldeni, folytatni vagy célközönségként menteni."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Válassz legalább egy jogosultságot."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Minden jogosultságot te választasz ki."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Válassza a „Szerkesztés” lehetőséget, módosítsa vagy távolítsa el a szabályt, majd folytassa."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -9830,21 +9838,26 @@ msgstr "Szabad formátumú beállítások, amelyeket az integrációd olvas, JSO
 msgid "Friday"
 msgstr "Péntek"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Feladó"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "Kezdete"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
-msgstr "Feladó (nem kötelező)"
+msgstr "Kezdete (nem kötelező)"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "From {from}"
@@ -11303,7 +11316,7 @@ msgstr "Csak piszkozatokat írhat. Egy tag átnézi és elküldi őket; ez a mun
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Csak piszkozatokat írhat. Te vagy a csapatod átnézi és elküldi őket."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18399,10 @@ msgstr "Feltétel eltávolítása"
 msgid "Remove condition {n}"
 msgstr "A(z) {n}. feltétel eltávolítása"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Törölt címkék eltávolítása"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Domain eltávolítása"
@@ -19268,6 +19285,8 @@ msgstr "Sorban"
 msgid "Row actions"
 msgstr "Sorműveletek"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24007,6 +24026,10 @@ msgstr "A címzetteket ekkor veszi a rendszer; az indulásig visszatérhet a pis
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "A címzettek a küldés indításakor kerülnek kiválasztásra: akik később iratkoznak fel, nem kapják meg, és aki leiratkozik, mielőtt a levele kimenne, kimarad. Küldés közben szüneteltetheted vagy megszakíthatod."
 
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "A címzettek itt már nem módosíthatók. Kettőzze meg ezt a tömeges levelet, módosítsa a szabályt a másolatban, majd szakítsa meg ezt."
+
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
 msgstr "A(z) {name} rekordja közzé van téve."
@@ -25554,7 +25577,6 @@ msgstr "Cím"
 msgid "TLS (port 465)"
 msgstr "TLS (465-ös port)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25565,10 +25587,15 @@ msgstr "TLS (465-ös port)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Címzett"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "Vége"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."

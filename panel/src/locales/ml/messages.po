@@ -2560,6 +2560,10 @@ msgstr "ഒരു പാസ്കീ"
 msgid "A PDF can have at most 100 pages."
 msgstr "ഒരു PDF-ൽ പരമാവധി 100 പേജുകൾ ആകാം."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "ഈ നിയമത്തിലെ വ്യക്തിയുടെ ഒരു ടാഗ് ഇല്ലാതാക്കി. ടാഗോ നിയമമോ നീക്കം ചെയ്യുന്നതുവരെ സ്വീകർത്താക്കൾ സേവ് ചെയ്യപ്പെടില്ല, ഇത് അയയ്ക്കാനോ തുടരാനോ പ്രേക്ഷകരായി സേവ് ചെയ്യാനോ കഴിയില്ല."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "കുറഞ്ഞത് ഒരു അനുമതി തിരഞ്ഞ
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "ഓരോ അനുമതിയും സ്വയം തിരഞ്ഞെടുക്കുക."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "“എഡിറ്റ് ചെയ്യുക” തിരഞ്ഞെടുത്ത് നിയമം മാറ്റുകയോ നീക്കം ചെയ്യുകയോ ചെയ്യുക, എന്നിട്ട് തുടരുക."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -9830,21 +9838,26 @@ msgstr "നിങ്ങളുടെ ഇന്റഗ്രേഷൻ വായി�
 msgid "Friday"
 msgstr "വെള്ളിയാഴ്ച"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "അയച്ചത്"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "തുടക്കം"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
-msgstr "അയച്ചത് (ഓപ്ഷണൽ)"
+msgstr "തുടക്കം (ഓപ്ഷണൽ)"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "From {from}"
@@ -11303,7 +11316,7 @@ msgstr "ഇതിന് ഡ്രാഫ്റ്റുകൾ മാത്രമ�
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "ഇതിന് ഡ്രാഫ്റ്റുകൾ മാത്രമേ എഴുതാനാകൂ. നിങ്ങളോ നിങ്ങളുടെ ടീമോ അവ അവലോകനം ചെയ്ത് അയയ്ക്കുന്നു."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18399,10 @@ msgstr "വ്യവസ്ഥ നീക്കുക"
 msgid "Remove condition {n}"
 msgstr "നിബന്ധന {n} നീക്കം ചെയ്യുക"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "ഇല്ലാതാക്കിയ ടാഗുകൾ നീക്കം ചെയ്യുക"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "ഡൊമെയ്ൻ നീക്കം ചെയ്യുക"
@@ -19268,6 +19285,8 @@ msgstr "ഊഴമനുസരിച്ച്"
 msgid "Row actions"
 msgstr "വരിയിലെ പ്രവർത്തനങ്ങൾ"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24007,6 +24026,10 @@ msgstr "സ്വീകർത്താക്കളെ അപ്പോഴാണ�
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "അയയ്ക്കൽ ആരംഭിക്കുമ്പോൾ സ്വീകർത്താക്കളെ എടുക്കുന്നു: പിന്നീട് സബ്സ്ക്രൈബ് ചെയ്യുന്നവർക്ക് ലഭിക്കില്ല, അവരുടെ മെയിൽ പോകുന്നതിന് മുമ്പ് അൺസബ്സ്ക്രൈബ് ചെയ്യുന്നവരെ ഒഴിവാക്കും. അയയ്ക്കുമ്പോൾ നിങ്ങൾക്ക് താൽക്കാലികമായി നിർത്താനോ റദ്ദാക്കാനോ കഴിയും."
 
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "ഇവിടെ ഇനി സ്വീകർത്താക്കളെ മാറ്റാനാകില്ല. ഈ ബ്രോഡ്കാസ്റ്റിന്റെ പകർപ്പ് ഉണ്ടാക്കുക, പകർപ്പിൽ നിയമം മാറ്റുക, തുടർന്ന് ഇത് റദ്ദാക്കുക."
+
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
 msgstr "{name}-ലെ റെക്കോർഡ് പ്രസിദ്ധീകരിച്ചു."
@@ -25554,7 +25577,6 @@ msgstr "ശീർഷകം"
 msgid "TLS (port 465)"
 msgstr "TLS (പോർട്ട് 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25565,10 +25587,15 @@ msgstr "TLS (പോർട്ട് 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "ഇവർക്ക്"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "അവസാനം"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."

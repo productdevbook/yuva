@@ -65,6 +65,7 @@ ON CONFLICT (workspace_id, month) DO UPDATE SET
     spent_micros = b.spent_micros + excluded.spent_micros,
     day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END + excluded.day_customer_micros,
     day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
+    day_stopped_micros = CASE WHEN b.day < excluded.day THEN '{}' ELSE b.day_stopped_micros END,
     day = greatest(b.day, excluded.day), stopped_at = NULL
 WHERE @unlimited::boolean OR EXISTS (
     SELECT 1 FROM ai_connections c WHERE c.workspace_id = @workspace_id
@@ -80,17 +81,25 @@ VALUES (@workspace_id, @month::date, 0, @day::date, 0)
 ON CONFLICT (workspace_id, month) DO UPDATE SET
     day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END,
     day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
+    day_stopped_micros = CASE WHEN b.day < excluded.day THEN '{}' ELSE b.day_stopped_micros END,
     day = greatest(b.day, excluded.day)
 RETURNING *;
 
+-- StopAiMonth and StopAiDay keep when a call was refused first and, for each model that customers' runs use, the
+-- smallest that was. An empty model keeps only the time.
 -- name: StopAiMonth :exec
-UPDATE ai_budgets SET stopped_at = @now::timestamptz WHERE workspace_id = @workspace_id AND month = @month::date;
+UPDATE ai_budgets SET stopped_at = coalesce(stopped_at, @now::timestamptz), stopped_micros = CASE WHEN @model::text = '' THEN stopped_micros
+    ELSE stopped_micros || jsonb_build_object(@model::text, least((stopped_micros ->> @model::text)::bigint, @micros::bigint)) END
+WHERE workspace_id = @workspace_id AND month = @month::date;
 
 -- name: StopAiDay :exec
-UPDATE ai_budgets SET day_stopped_at = @now::timestamptz WHERE workspace_id = @workspace_id AND month = @month::date;
+UPDATE ai_budgets SET day_stopped_at = coalesce(day_stopped_at, @now::timestamptz), day_stopped_micros = CASE WHEN @model::text = '' THEN day_stopped_micros
+    ELSE day_stopped_micros || jsonb_build_object(@model::text, least((day_stopped_micros ->> @model::text)::bigint, @micros::bigint)) END
+WHERE workspace_id = @workspace_id AND month = @month::date;
 
 -- name: ResumeAiBudget :exec
-UPDATE ai_budgets SET stopped_at = NULL, day_stopped_at = NULL WHERE workspace_id = @workspace_id AND month = @month::date;
+UPDATE ai_budgets SET stopped_at = NULL, stopped_micros = '{}', day_stopped_at = NULL, day_stopped_micros = '{}'
+WHERE workspace_id = @workspace_id AND month = @month::date;
 
 -- name: SettleAiBudget :exec
 UPDATE ai_budgets SET spent_micros = spent_micros + @delta::bigint,

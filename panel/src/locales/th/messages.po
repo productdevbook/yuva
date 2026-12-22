@@ -2560,6 +2560,10 @@ msgstr "พาสคีย์"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF มีได้ไม่เกิน 100 หน้า"
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "แท็กบุคคลในกฎนี้ถูกลบแล้ว จนกว่าคุณจะนำแท็กหรือกฎออก ระบบจะไม่บันทึกผู้รับ และจะส่ง ดำเนินการต่อ หรือบันทึกเป็นกลุ่มผู้รับไม่ได้"
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "เลือกอย่างน้อยหนึ่งสิทธิ
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "เลือกสิทธิ์แต่ละรายการด้วยตนเอง"
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "เลือก “แก้ไข” เปลี่ยนหรือนำกฎออก แล้วดำเนินการต่อ"
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -9830,21 +9838,26 @@ msgstr "การตั้งค่าอิสระที่การเชื
 msgid "Friday"
 msgstr "วันศุกร์"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "จาก"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "ตั้งแต่"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
-msgstr "จาก (ไม่บังคับ)"
+msgstr "ตั้งแต่ (ไม่บังคับ)"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "From {from}"
@@ -11303,7 +11316,7 @@ msgstr "เขียนได้เฉพาะฉบับร่าง สม�
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "เขียนได้เฉพาะฉบับร่าง คุณหรือทีมของคุณตรวจสอบแล้วส่ง"
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18399,10 @@ msgstr "เอาเงื่อนไขออก"
 msgid "Remove condition {n}"
 msgstr "นำเงื่อนไข {n} ออก"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "นำแท็กที่ถูกลบออก"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "ลบโดเมน"
@@ -19268,6 +19285,8 @@ msgstr "สลับกัน"
 msgid "Row actions"
 msgstr "การดำเนินการของแถว"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24007,6 +24026,10 @@ msgstr "ผู้รับจะถูกกำหนดในตอนนั้
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "ผู้รับถูกเลือกเมื่อเริ่มส่ง: ผู้ที่สมัครรับภายหลังไม่ได้รับ และผู้ที่ยกเลิกการสมัครรับก่อนอีเมลของพวกเขาส่งออกจะถูกข้าม คุณหยุดชั่วคราวหรือยกเลิกได้ขณะส่ง"
 
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "ที่นี่เปลี่ยนผู้รับไม่ได้แล้ว ให้ทำสำเนาบรอดคาสต์นี้ เปลี่ยนกฎในสำเนา แล้วยกเลิกรายการนี้"
+
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
 msgstr "เผยแพร่ระเบียนที่ {name} แล้ว"
@@ -25554,7 +25577,6 @@ msgstr "ชื่อเรื่อง"
 msgid "TLS (port 465)"
 msgstr "TLS (พอร์ต 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25565,8 +25587,13 @@ msgstr "TLS (พอร์ต 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "ถึง"
+
+#: src/components/DatesDialog.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
 msgid "To"
 msgstr "ถึง"
 

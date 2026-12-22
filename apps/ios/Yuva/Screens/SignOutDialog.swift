@@ -13,7 +13,12 @@ private struct SignOutDialog: ViewModifier {
             Button("Sign Out", role: .destructive) { Task { await accounts.signOut(account.id) } }
             Button("Cancel", role: .cancel) {}
         } message: { account in
-            Text("This device is signed out of \(account.workspaceName). Other devices stay signed in.")
+            let unsent = accounts.outbox(account.id)?.unsent ?? 0
+            if unsent > 0 {
+                Text("\(unsent) replies or notes were not sent yet. Signing out deletes them.")
+            } else {
+                Text("This device is signed out of \(account.workspaceName). Other devices stay signed in.")
+            }
         }
     }
 }

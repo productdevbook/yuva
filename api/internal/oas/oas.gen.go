@@ -11425,8 +11425,9 @@ type AiSpending struct {
 	// CustomerDaySpentUsd What they cost today (UTC).
 	CustomerDaySpentUsd float64 `json:"customer_day_spent_usd"`
 
-	// CustomerRestUntil Set when today's share is spent: customers' messages start no run until then. What members
-	// start themselves goes on.
+	// CustomerRestUntil Set when the rest of today's share does not cover an answer: customers' messages start no run
+	// until then, except in inboxes whose model costs less and still fits. What members start
+	// themselves goes on.
 	CustomerRestUntil *time.Time `json:"customer_rest_until,omitempty"`
 
 	// Month The first day of the calendar month (UTC).
@@ -17894,7 +17895,8 @@ type ClientInboxAi struct {
 	Name string `json:"name"`
 
 	// Now It answers a new conversation at this moment. `false` outside the hours it answers in and while
-	// the team's budget for it is used up; the team answers then.
+	// the rest of the team's budget, or of the day's share, does not cover an answer; the team answers
+	// then.
 	Now bool `json:"now"`
 
 	// PrivacyUrl The team's page about privacy, to link where the agent is named; absent when there is none.

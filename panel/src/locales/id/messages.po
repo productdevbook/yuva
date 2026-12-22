@@ -2560,6 +2560,10 @@ msgstr "passkey"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF dapat memiliki paling banyak 100 halaman."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Sebuah tag orang dalam aturan ini telah dihapus. Sampai Anda menghilangkan tag atau aturannya, penerima tidak disimpan dan ini tidak dapat dikirim, dilanjutkan, atau disimpan sebagai audiens."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Pilih setidaknya satu izin."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Pilih setiap izin sendiri."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Pilih “Edit”, ubah atau hilangkan aturannya, lalu lanjutkan."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -9830,21 +9838,26 @@ msgstr "Pengaturan bebas yang dibaca integrasi Anda, sebagai objek JSON."
 msgid "Friday"
 msgstr "Jumat"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Dari"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "Mulai"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
-msgstr "Dari (opsional)"
+msgstr "Mulai (opsional)"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "From {from}"
@@ -11303,7 +11316,7 @@ msgstr "Hanya dapat menulis draf. Anggota meninjau dan mengirimnya; ruang kerja 
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Hanya dapat menulis draf. Anda atau tim Anda meninjau dan mengirimnya."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18399,10 @@ msgstr "Hapus kondisi"
 msgid "Remove condition {n}"
 msgstr "Hapus kondisi {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Hilangkan tag yang sudah dihapus"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Hapus domain"
@@ -19268,6 +19285,8 @@ msgstr "Bergiliran"
 msgid "Row actions"
 msgstr "Tindakan baris"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24007,6 +24026,10 @@ msgstr "Penerima ditentukan saat itu; Anda bisa kembali ke draf sampai mulai."
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Penerima diambil saat pengiriman dimulai: orang yang berlangganan kemudian tidak mendapatkannya, dan siapa pun yang berhenti sebelum emailnya keluar dilewati. Anda dapat menjeda atau membatalkan selagi dikirim."
 
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Penerima tidak bisa lagi diubah di sini. Duplikat siaran massal ini, ubah aturannya di salinan, lalu batalkan yang ini."
+
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
 msgstr "Rekaman di {name} dipublikasikan."
@@ -25554,7 +25577,6 @@ msgstr "Judul"
 msgid "TLS (port 465)"
 msgstr "TLS (port 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25565,10 +25587,15 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Kepada"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "Sampai"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."

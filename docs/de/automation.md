@@ -58,6 +58,7 @@ ersetzt, und `inbox_id` oder `idle_minutes` mit `null` werden geleert.
 | `message_received` | Der Kontakt eine Nachricht geschrieben hat. Importierte Nachrichten und Entwürfe zählen nicht. |
 | `status_changed` | Der Status sich geändert hat, auch wenn die Nachricht eines Kontakts oder das Ende einer Zurückstellung ihn wieder geöffnet hat. |
 | `idle` | In einer offenen oder wartenden Unterhaltung `idle_minutes` lang nichts geschrieben wurde. |
+| `ai_handed_over` | Der [KI-Agent](ai-agent.md) hat die Unterhaltung an das Team übergeben. |
 
 `idle` wird alle 5 Minuten geprüft, die Regel läuft also höchstens ein paar Minuten zu spät und einmal je ruhiger
 Phase: Die nächste beginnt erst, wenn jemand schreibt. Eine Notiz oder Antwort der Regel selbst beginnt keine neue
@@ -83,6 +84,7 @@ Eine Bedingung hat ein `field`, einen `operator` und den Vergleichswert: `values
 | `label` | `in`, `not_in` | `in`: hat eines der Labels. `not_in`: hat keines davon. |
 | `team` | `in`, `not_in`, `is_set`, `is_not_set` | Team-IDs. |
 | `assignee` | `is_set`, `is_not_set` | Ob ein Mitglied zugewiesen ist. |
+| `ai_state` | `in`, `not_in` | Was der [KI-Agent](ai-agent.md) in der Unterhaltung tut: `handling`, `handed_over` oder `stopped`. Nicht für `mail_received`. |
 | `business_hours` | `equals` | `inside` oder `outside` der Geschäftszeiten des Posteingangs. Ein Posteingang ohne Zeiten ist immer innerhalb, außer an seinen [geschlossenen Tagen](sla.md#geschlossene-tage). |
 
 `equals` vergleicht exakt, außer bei `contact_email`; `contains` ignoriert die Schreibweise. Bedingungen werden auf die Unterhaltung geprüft,
@@ -104,6 +106,8 @@ Eine Adresse, die ein Besucher im Chat eingibt, zählt erst, wenn sie bestätigt
 `mail_received` prüft den Absender stattdessen mit `from`; `contact_email` antwortet dort mit
 `400 validation_failed`. Eine [SLA-Richtlinie](sla.md) hat keine E-Mail-Bedingung: Lassen Sie eine Regel für die
 Adresse oder Domain eine Priorität oder ein Label setzen, und gleichen Sie die Richtlinie damit ab.
+
+Regeln laufen vor dem [KI-Agenten](ai-agent.md), und was der Agent schreibt oder ändert, löst keine Regel aus.
 
 ## 4. Aktionen
 

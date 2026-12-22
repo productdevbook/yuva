@@ -184,6 +184,13 @@ In the panel, members see the page a conversation started on as "Page" under Lin
 the visitor writes from another page, "Latest page" under it links to the page of their latest message; it changes
 while the conversation is open. No earlier pages are kept.
 
+## AI agent
+
+Where the chat channel's [AI agent](ai-agent.md) answers by itself, the widget says "An AI agent answers first." before
+the first message, with your privacy link, and marks its messages "AI". If you ask customers first, the visitor chooses
+"Ask the AI agent" or "Talk to a person"; a message sent without a choice goes to the team. While the agent answers,
+"Talk to a person" stands under the message field. There is nothing to set in the embed code.
+
 ## Replies while the chat is closed
 
 A new reply from a member or a bot reaches a visitor who is not looking at the chat:

@@ -2,7 +2,8 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query"
 
 import { addDays, useReportZone } from "@/features/reports/data"
 import type { ReportPeriod } from "@/features/reports/period"
-import { api, unwrap, type AiPurpose, type AiReport } from "@/lib/api"
+import { customerMessage } from "@/features/settings/ai/savedQuestions"
+import { api, unwrap, type AiPurpose, type AiReport, type ConversationListItem, type Message } from "@/lib/api"
 import { saveDownload } from "@/lib/download"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
@@ -43,6 +44,24 @@ export function costDays({ from, to, cost }: AiReport, today: string) {
   const rows: { at: string; cost: number }[] = []
   for (let at = from; at <= last; at = addDays(at, 1)) rows.push({ at, cost: costs.get(at) ?? 0 })
   return rows
+}
+
+const QUESTION_MOST = 120
+
+function shortened(question: string) {
+  const text = question.trim().replace(/\s+/g, " ")
+  const letters = [...text]
+  if (letters.length <= QUESTION_MOST) return text
+  const cut = letters.slice(0, QUESTION_MOST).join("")
+  const space = cut.lastIndexOf(" ")
+  return `${(space > QUESTION_MOST / 2 ? cut.slice(0, space) : cut).trimEnd()}…`
+}
+
+export function askedIn({ subject, ai, last_message: last }: ConversationListItem, newestFirst: Message[]) {
+  if (subject.trim()) return subject.trim()
+  const before = (m: { created_at: string }) => !ai || Date.parse(m.created_at) <= Date.parse(ai.since)
+  const asked = customerMessage(newestFirst.filter(before))?.text
+  return shortened(asked ?? (last?.author_type === "contact" && before(last) ? last.text : ""))
 }
 
 function cell(value: string | number) {

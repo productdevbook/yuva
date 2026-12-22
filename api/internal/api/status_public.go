@@ -14,6 +14,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode"
 	"uuid"
 
 	openapi_types "github.com/oapi-codegen/runtime/types"
@@ -622,16 +623,30 @@ func marshalAtom(feed atomFeed) ([]byte, error) {
 	return append([]byte(xml.Header), out...), nil
 }
 
+func badgeTextWidth(s string) int {
+	width := 0
+	for _, r := range s {
+		switch {
+		case unicode.In(r, unicode.Mn, unicode.Me):
+		case unicode.In(r, unicode.Han, unicode.Hiragana, unicode.Katakana, unicode.Hangul) || r == 'ー' || (r >= 0x3000 && r <= 0x303F) || (r >= 0xFF01 && r <= 0xFF60):
+			width += 11
+		default:
+			width += 7
+		}
+	}
+	return width
+}
+
 func statusBadge(snap *statusSnap) []byte {
 	state := string(snap.out.State)
-	label, value := "status", snap.words.States[state]
-	lw, vw := 6*len([]rune(label))+12, 7*len([]rune(value))+12
+	label, value := snap.words.BadgeLabel, snap.words.States[state]
+	lw, vw := badgeTextWidth(label)+12, badgeTextWidth(value)+12
 	var b bytes.Buffer
 	fmt.Fprintf(&b, `<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="20" role="img" aria-label="%s: %s">`, lw+vw,
 		template.HTMLEscapeString(label), template.HTMLEscapeString(value))
 	fmt.Fprintf(&b, `<rect width="%d" height="20" rx="3" fill="#555"/><rect x="%d" width="%d" height="20" rx="3" fill="%s"/><rect x="%d" width="4" height="20" fill="%s"/>`,
 		lw+vw, lw, vw, statusColors[state], lw, statusColors[state])
-	fmt.Fprintf(&b, `<g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11"><text x="%d" y="14">%s</text><text x="%d" y="14">%s</text></g></svg>`,
-		6, template.HTMLEscapeString(label), lw+6, template.HTMLEscapeString(value))
+	fmt.Fprintf(&b, `<g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11"><text x="%d" y="14" textLength="%d" lengthAdjust="spacingAndGlyphs">%s</text><text x="%d" y="14" textLength="%d" lengthAdjust="spacingAndGlyphs">%s</text></g></svg>`,
+		6, lw-12, template.HTMLEscapeString(label), lw+6, vw-12, template.HTMLEscapeString(value))
 	return b.Bytes()
 }

@@ -18,6 +18,7 @@ import { scoped } from "@/app/places"
 import { SideNav, type SideNavItem } from "@/components/SideNav"
 import { useRealtime } from "@/features/analytics/queries"
 import { VIEWS } from "@/features/analytics/views"
+import { useAiOff } from "@/features/settings/ai/useAi"
 import { useProduct } from "@/lib/products"
 
 export type ReportKey =
@@ -70,6 +71,7 @@ export function ReportNav() {
   const { path: pathname } = useRoute()
   const product = useProduct().id
   const { key, property } = reportAt(pathname)
+  const noAi = useAiOff()
   const live = useRealtime(property, !!property).data?.visitors
   const visit = (view: string) =>
     scoped(
@@ -99,7 +101,7 @@ export function ReportNav() {
             item("sla", scoped("/reports/sla", product), t`Response times`, ClockIcon),
             item("team", scoped("/reports/team", product), t`Team performance`, UsersIcon),
             item("ratings", scoped("/reports/ratings", product), t`Satisfaction`, ThumbsUpIcon),
-            item("ai", scoped("/reports/ai", product), t`AI agent`, SparklesIcon),
+            ...(noAi ? [] : [item("ai", scoped("/reports/ai", product), t`AI agent`, SparklesIcon)]),
           ],
         },
       ]}

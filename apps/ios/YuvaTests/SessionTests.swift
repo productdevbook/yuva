@@ -17,8 +17,11 @@ struct SessionTests {
         return session()
     }
 
-    private func session() -> Session {
-        Session(id: "a", server: Server(issuer: yuva.issuer), transport: yuva, store: store, revocations: Revocations(store: MemoryStore()), clock: clock.session)
+    private func session(_ clock: Session.Clock? = nil) -> Session {
+        Session(
+            id: "a", server: Server(issuer: yuva.issuer), transport: yuva, store: store, revocations: Revocations(store: MemoryStore()),
+            clock: clock ?? self.clock.session
+        )
     }
 
     private func saved() throws -> Tokens? { try store.value(Tokens.self, for: "a") }
@@ -30,11 +33,12 @@ struct SessionTests {
     @Test func requestsAtOnceShareOneRefresh() async throws {
         let session = try await signedIn()
         await yuva.expireAccess()
-        await yuva.change { $0.refreshDelay = .milliseconds(50) }
-        try await withThrowingTaskGroup { group in
-            for _ in 0..<8 { group.addTask { _ = try await session.send(Me.request, as: Me.self) } }
-            try await group.waitForAll()
-        }
+        let gate = await yuva.hold("/oauth/token")
+        let requests = (0..<8).map { _ in Task { try await session.send(Me.request, as: Me.self) } }
+        while await yuva.count("/v1/me") < 8 { await Task.yield() }
+        while await refreshes().isEmpty { await Task.yield() }
+        await gate.open()
+        for request in requests { _ = try await request.value }
         #expect(await refreshes() == ["rt1"])
         #expect(try saved()?.refresh == "rt2")
     }
@@ -59,6 +63,34 @@ struct SessionTests {
         #expect(await yuva.liveGrants == 1)
     }
 
+    /// The connection goes after the answer got lost and is back after `pauses` of them.
+    private func gap(until pauses: Int) async throws -> Session {
+        _ = try await signedIn()
+        await yuva.expireAccess()
+        await yuva.change { $0.lostRefreshAnswers = 1 }
+        let start = clock.now
+        return session(Session.Clock(now: { clock.now }, pause: { pause in
+            if clock.now == start { await yuva.change { $0.offline = true } }
+            clock.advance(pause / .seconds(1))
+            if clock.now.timeIntervalSince(start) >= Double(1 + 3 * pauses) { await yuva.change { $0.offline = false } }
+        }))
+    }
+
+    @Test func aLostAnswerIsAskedForThroughAGapInTheConnection() async throws {
+        let session = try await gap(until: 5)
+        _ = try await session.send(Me.request, as: Me.self)
+        #expect(await refreshes() == ["rt1", "rt1"])
+        #expect(try saved()?.refresh == "rt3")
+    }
+
+    @Test func aGapLongerThanTheServerWaitsEndsTheRepeating() async throws {
+        let session = try await gap(until: 100)
+        let start = clock.now
+        await #expect(throws: URLError(.notConnectedToInternet)) { try await session.send(Me.request, as: Me.self) }
+        #expect(clock.now.timeIntervalSince(start) <= 40)
+        #expect(try saved()?.refresh == "rt1")
+    }
+
     @Test func aRestartAfterALostAnswerStillSignsIn() async throws {
         let first = try await signedIn()
         await yuva.expireAccess()
@@ -72,10 +104,11 @@ struct SessionTests {
     @Test func aScreenThatGoesAwayDoesNotStopTheRefresh() async throws {
         let session = try await signedIn()
         await yuva.expireAccess()
-        await yuva.change { $0.refreshDelay = .milliseconds(100) }
+        let gate = await yuva.hold("/oauth/token")
         let screen = Task { try await session.send(Me.request, as: Me.self) }
         while await refreshes().isEmpty { await Task.yield() }
         screen.cancel()
+        await gate.open()
         _ = await screen.result
         _ = try await session.send(Me.request, as: Me.self)
         #expect(await refreshes() == ["rt1"])
@@ -142,10 +175,13 @@ struct SessionTests {
     @Test func closingWaitsForTheRefreshAndReturnsItsToken() async throws {
         let session = try await signedIn()
         await yuva.expireAccess()
-        await yuva.change { $0.refreshDelay = .milliseconds(100) }
+        let gate = await yuva.hold("/oauth/token")
         let request = Task { try await session.send(Me.request, as: Me.self) }
         while await refreshes().isEmpty { await Task.yield() }
-        #expect(await session.close() == "rt2")
+        let closing = Task { await session.close() }
+        while await session.isSignedIn { await Task.yield() }
+        await gate.open()
+        #expect(await closing.value?.revocation.refresh == "rt2")
         _ = await request.result
         #expect(try saved() == nil)
     }

@@ -2560,6 +2560,10 @@ msgstr "ఒక పాస్‌కీ"
 msgid "A PDF can have at most 100 pages."
 msgstr "ఒక PDFలో గరిష్ఠంగా 100 పేజీలు ఉండవచ్చు."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "ఈ నియమంలోని వ్యక్తి ట్యాగ్ ఒకటి తొలగించబడింది. మీరు ట్యాగ్‌ను లేదా నియమాన్ని తీసివేసే వరకు గ్రహీతలు సేవ్ కారు, దీన్ని పంపడం, కొనసాగించడం లేదా ప్రేక్షకులుగా సేవ్ చేయడం కుదరదు."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "కనీసం ఒక అనుమతిని ఎంచుకోండ
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "ప్రతి అనుమతిని మీరే ఎంచుకోండి."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "“సవరించండి” ఎంచుకుని, నియమాన్ని మార్చండి లేదా తీసివేయండి, తర్వాత కొనసాగించండి."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -9830,21 +9838,26 @@ msgstr "మీ ఇంటిగ్రేషన్ చదివే స్వేచ
 msgid "Friday"
 msgstr "శుక్రవారం"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "పంపినవారు"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "ప్రారంభం"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
-msgstr "From (ఐచ్ఛికం)"
+msgstr "ప్రారంభం (ఐచ్ఛికం)"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "From {from}"
@@ -11303,7 +11316,7 @@ msgstr "ఇది డ్రాఫ్ట్‌లు మాత్రమే రా
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "ఇది డ్రాఫ్ట్‌లు మాత్రమే రాయగలదు. మీరు లేదా మీ బృందం వాటిని సమీక్షించి పంపుతారు."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18399,10 @@ msgstr "షరతును తీసివేయండి"
 msgid "Remove condition {n}"
 msgstr "షరతు {n} ను తొలగించండి"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "తొలగించబడిన ట్యాగ్‌లను తీసివేయండి"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "డొమైన్ తీసివేయండి"
@@ -19268,6 +19285,8 @@ msgstr "వంతుల వారీగా"
 msgid "Row actions"
 msgstr "అడ్డు వరుస చర్యలు"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24007,6 +24026,10 @@ msgstr "గ్రహీతలు అప్పుడే నిర్ణయమవ�
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "పంపడం ప్రారంభమైనప్పుడు గ్రహీతలు తీసుకోబడతారు: తర్వాత సబ్‌స్క్రైబ్ చేసేవారికి రాదు, మరియు వారి మెయిల్ వెళ్లే ముందు అన్‌సబ్‌స్క్రైబ్ చేసేవారు దాటవేయబడతారు. అది పంపుతున్నప్పుడు మీరు పాజ్ చేయవచ్చు లేదా రద్దు చేయవచ్చు."
 
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "ఇక్కడ ఇకపై గ్రహీతలను మార్చలేరు. ఈ బ్రాడ్‌కాస్ట్‌కు నకలు చేసి, నకలులో నియమాన్ని మార్చి, తర్వాత దీన్ని రద్దు చేయండి."
+
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
 msgstr "{name} వద్ద రికార్డ్ ప్రచురించబడింది."
@@ -25554,7 +25577,6 @@ msgstr "శీర్షిక"
 msgid "TLS (port 465)"
 msgstr "TLS (పోర్ట్ 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25565,10 +25587,15 @@ msgstr "TLS (పోర్ట్ 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "To"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "ముగింపు"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."

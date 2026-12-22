@@ -2560,6 +2560,10 @@ msgstr "een passkey"
 msgid "A PDF can have at most 100 pages."
 msgstr "Een pdf kan hoogstens 100 pagina’s hebben."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Een persoonstag in deze regel is verwijderd. Totdat u de tag of de regel weghaalt, worden de ontvangers niet opgeslagen en kan dit niet worden verzonden, hervat of als doelgroep opgeslagen."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Kies minstens één machtiging."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Kies elke machtiging zelf."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Kies ‘Bewerken’, wijzig of verwijder de regel en hervat daarna."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -9830,19 +9838,24 @@ msgstr "Vrije instellingen die je integratie leest, als JSON-object."
 msgid "Friday"
 msgstr "Vrijdag"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Van"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "Van"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
 msgstr "Van (optioneel)"
 
@@ -11303,7 +11316,7 @@ msgstr "Het kan alleen concepten schrijven. Een lid controleert en verstuurt ze;
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Het kan alleen concepten schrijven. Jij of je team controleert en verstuurt ze."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18399,10 @@ msgstr "Voorwaarde verwijderen"
 msgid "Remove condition {n}"
 msgstr "Voorwaarde {n} verwijderen"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Verwijderde tags weghalen"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Domein verwijderen"
@@ -19268,6 +19285,8 @@ msgstr "Om de beurt"
 msgid "Row actions"
 msgstr "Rijacties"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24007,6 +24026,10 @@ msgstr "De ontvangers worden dan bepaald; tot de start kun je terug naar het con
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "De ontvangers worden bepaald wanneer het verzenden begint: mensen die zich later aanmelden, krijgen hem niet, en wie zich afmeldt voordat zijn mail uitgaat, wordt overgeslagen. Je kunt pauzeren of annuleren terwijl hij verzendt."
 
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "De ontvangers kunnen hier niet meer worden gewijzigd. Dupliceer deze mailing, wijzig de regel in de kopie en annuleer daarna deze."
+
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
 msgstr "Het record op {name} is gepubliceerd."
@@ -25554,7 +25577,6 @@ msgstr "Titel"
 msgid "TLS (port 465)"
 msgstr "TLS (poort 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25565,10 +25587,15 @@ msgstr "TLS (poort 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Aan"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "Tot en met"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."

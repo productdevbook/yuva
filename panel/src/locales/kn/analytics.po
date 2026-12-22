@@ -1028,8 +1028,9 @@ msgstr "ಸ್ವರೂಪ"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
-msgstr "ಇವರಿಂದ"
+msgstr "ಆರಂಭ"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
@@ -2431,8 +2432,9 @@ msgstr "ಪುಟವನ್ನು ಸಹಾಯಕವಲ್ಲ ಎಂದು ರೇ
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "ಇವರಿಗೆ"
+msgstr "ಕೊನೆ"
 
 #: src/features/analytics/text.ts
 msgid "Today"

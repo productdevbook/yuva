@@ -1,6 +1,7 @@
 package api
 
 import (
+	"fmt"
 	"reflect"
 	"strings"
 	"testing"
@@ -83,6 +84,36 @@ func TestHomeCatalogCoversEveryLocale(t *testing.T) {
 					t.Errorf("%s: %s has %d entries, English %d", l.Code, name, f.Len(), en.Field(i).Len())
 				}
 			}
+		}
+	}
+}
+
+func TestStatusBadgeInTheLanguageOfTheValue(t *testing.T) {
+	for _, c := range []struct {
+		lang, label, value string
+		width              int
+	}{
+		{"en", "status", "Degraded performance", 54 + 152},
+		{"de", "Status", "Eingeschränkte Leistung", 54 + 173},
+		{"ja", "ステータス", "パフォーマンス低下", 67 + 111},
+		{"ar", "الحالة", "أداء متدهور", 54 + 89},
+	} {
+		snap := &statusSnap{words: statusLanguages[c.lang]}
+		snap.out.State = "degraded"
+		snap.words.States = map[string]string{"degraded": c.value}
+		svg := string(statusBadge(snap))
+		for _, want := range []string{fmt.Sprintf(`width="%d" height="20" role="img" aria-label="%s: %s"`, c.width, c.label, c.value), ">" + c.label + "</text>", ">" + c.value + "</text>"} {
+			if !strings.Contains(svg, want) {
+				t.Errorf("%s: no %s in %s", c.lang, want, svg)
+			}
+		}
+	}
+}
+
+func TestStatusDaysAgoFitsEveryCount(t *testing.T) {
+	for code, want := range map[string]string{"ar": "الأيام الماضية: 59", "ro": "zile în urmă: 59", "hr": "prije (dana): 59"} {
+		if got := fill1(statusLanguages[code].DaysAgo, 59); got != want {
+			t.Errorf("%s: %q, want %q", code, got, want)
 		}
 	}
 }

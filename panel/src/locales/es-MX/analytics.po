@@ -1028,8 +1028,9 @@ msgstr "Formato"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
-msgstr "De"
+msgstr "Desde"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
@@ -2431,8 +2432,9 @@ msgstr "Veces que la página se valoró como no útil."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "Para"
+msgstr "Hasta"
 
 #: src/features/analytics/text.ts
 msgid "Today"

@@ -197,6 +197,14 @@ Im Panel sehen Mitglieder neben der Unterhaltung unter „Links“ die Seite, au
 Besucher von einer anderen Seite, führt „Letzte Seite“ darunter zur Seite seiner neuesten Nachricht; das ändert sich
 auch, während die Unterhaltung geöffnet ist. Frühere Seiten werden nicht gespeichert.
 
+## KI-Agent
+
+Beantwortet im Chat-Kanal der [KI-Agent](ai-agent.md) selbst, sagt das Widget vor der ersten Nachricht „Zuerst antwortet
+ein KI-Agent.“, mit Ihrem Datenschutzlink, und kennzeichnet seine Nachrichten mit „KI“. Wenn Sie Kunden zuerst fragen,
+wählt der Besucher „KI-Agenten fragen“ oder „Mit einer Person sprechen“; eine Nachricht ohne Wahl geht an das Team.
+Während der Agent antwortet, steht „Mit einer Person sprechen“ unter dem Nachrichtenfeld. Im Einbettungscode ist nichts
+einzustellen.
+
 ## Antworten bei geschlossenem Chat
 
 Eine neue Antwort eines Mitglieds oder Bots erreicht auch Besucher, die gerade nicht auf den Chat schauen:

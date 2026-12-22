@@ -121,6 +121,7 @@ send `visibility` when you create the article or with
   it, or with `{"ai_use": "never"}` to keep any article, public or internal, from the agent. That needs the right to publish,
   also for a draft; an assistant or OAuth token cannot do it. An article that becomes internal loses the mark
   `answers`. The audit log records `help.article_ai_use_changed`.
+  See [AI agent](ai-agent.md).
 - **Images** of an internal article have addresses nobody can guess, but whoever has the address can open the
   image.
 

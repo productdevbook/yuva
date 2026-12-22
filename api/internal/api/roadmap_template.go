@@ -25,8 +25,8 @@ a.card:hover b{text-decoration:underline;text-underline-offset:3px}
 .prose p,.prose li{font-size:16px;line-height:1.65}
 .prose ul,.prose ol{padding-inline-start:24px}
 .prose a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
-.prose pre{margin:0;padding:14px 16px;overflow:auto;background:var(--deep);border:1px solid var(--rule);border-radius:8px}
-.prose code{font-size:.9em}
+.prose pre{direction:ltr;text-align:left;margin:0;padding:14px 16px;overflow:auto;background:var(--deep);border:1px solid var(--rule);border-radius:8px}
+.prose code{direction:ltr;unicode-bidi:isolate;font-size:.9em}
 .prose blockquote{margin-inline:0;padding:4px 16px;border-inline-start:3px solid var(--strong);color:var(--soft)}
 .reply{padding:16px 28px;border-top:1px solid var(--rule);background:var(--paper)}
 .reply header{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--soft)}

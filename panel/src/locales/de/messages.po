@@ -2560,6 +2560,10 @@ msgstr "ein Passkey"
 msgid "A PDF can have at most 100 pages."
 msgstr "Eine PDF-Datei kann höchstens 100 Seiten haben."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Ein Personen-Tag in dieser Regel wurde gelöscht. Bis Sie das Tag oder die Regel entfernen, werden die Empfänger nicht gespeichert, und dies lässt sich nicht senden, fortsetzen oder als Zielgruppe speichern."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Wählen Sie mindestens eine Berechtigung."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Wählen Sie jede Berechtigung selbst."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Wählen Sie „Bearbeiten“, ändern oder entfernen Sie die Regel und setzen Sie dann fort."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -9830,19 +9838,24 @@ msgstr "Freie Einstellungen, die Ihre Integration liest, als JSON-Objekt."
 msgid "Friday"
 msgstr "Freitag"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Von"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "Von"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
 msgstr "Von (optional)"
 
@@ -11303,7 +11316,7 @@ msgstr "Es kann nur Entwürfe schreiben. Ein Mitglied prüft und sendet sie; die
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Es kann nur Entwürfe schreiben. Sie oder Ihr Team prüfen und senden sie."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "Sie kann noch nicht fortgesetzt werden:"
 
@@ -18386,6 +18399,10 @@ msgstr "Bedingung entfernen"
 msgid "Remove condition {n}"
 msgstr "Bedingung {n} entfernen"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Gelöschte Tags entfernen"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Domain entfernen"
@@ -19268,6 +19285,8 @@ msgstr "Reihum"
 msgid "Row actions"
 msgstr "Zeilenaktionen"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24007,6 +24026,10 @@ msgstr "Die Empfänger werden dann festgelegt; bis zum Start können Sie zum Ent
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Die Empfänger werden beim Start des Sendens ermittelt: Wer sich später anmeldet, erhält sie nicht, und wer sich abmeldet, bevor seine Mail rausgeht, wird übersprungen. Sie können während des Sendens pausieren oder abbrechen."
 
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Die Empfänger lassen sich hier nicht mehr ändern. Duplizieren Sie diesen Broadcast, ändern Sie die Regel in der Kopie und brechen Sie dann diesen ab."
+
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
 msgstr "Der Eintrag bei {name} ist veröffentlicht."
@@ -25554,7 +25577,6 @@ msgstr "Titel"
 msgid "TLS (port 465)"
 msgstr "TLS (Port 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25565,10 +25587,15 @@ msgstr "TLS (Port 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "An"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "Bis"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."

@@ -13,6 +13,7 @@ import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { useReturnFocus } from "@/hooks/use-return-focus"
 import { api, ApiError, unwrap, type ContactTag } from "@/lib/api"
 import { changesOf } from "@/lib/changes"
 import { keys } from "@/lib/keys"
@@ -76,6 +77,7 @@ function useTagForm(tags: ContactTag[], tag?: ContactTag) {
 }
 
 function NewTag({ tags, onClose }: { tags: ContactTag[]; onClose: () => void }) {
+  useReturnFocus()
   const form = useTagForm(tags)
   return (
     <SaveCard

@@ -46,7 +46,7 @@ func TestMCPAIToolsAreListedToWhoMayUseThem(t *testing.T) {
 		"key that reads":         {tm.scopedKey(h, "inboxes:read").bearer, []string{"get_ai_agent", "get_ai_report"}},
 		"key of something else":  {tm.scopedKey(h, "contacts:read").bearer, nil},
 		"key with help alone":    {tm.scopedKey(h, "help:read").bearer, nil},
-		"key that manages alone": {tm.scopedKey(h, "inboxes:manage").bearer, []string{"save_ai_text"}},
+		"key that manages alone": {tm.scopedKey(h, "inboxes:manage").bearer, nil},
 	} {
 		cs := h.mcpSession(tc.token)
 		if got := aiToolsOf(t, cs); !slices.Equal(got, tc.want) {

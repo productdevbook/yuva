@@ -125,6 +125,7 @@ und kann nur sie zeigen. Per API senden Sie `visibility` beim Anlegen des Artike
   `{"ai_use": "never"}` nutzt er einen Artikel gar nicht, ob öffentlich oder intern. Dafür braucht es auch bei einem
   Entwurf das Recht zu veröffentlichen; ein Assistent oder OAuth-Token kann es nicht. Ein Artikel, der intern
   wird, verliert die Markierung `answers`. Das Audit-Log hält `help.article_ai_use_changed` fest.
+  Siehe [KI-Agent](ai-agent.md).
 - **Bilder** eines internen Artikels haben Adressen, die niemand erraten kann; wer die Adresse hat, kann das
   Bild aber öffnen.
 

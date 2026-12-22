@@ -11471,8 +11471,9 @@ type AiSpending struct {
 	// CustomerDaySpentUsd What they cost today (UTC).
 	CustomerDaySpentUsd float64 `json:"customer_day_spent_usd"`
 
-	// CustomerRestUntil Set when today's share is spent: customers' messages start no run until then. What members
-	// start themselves goes on.
+	// CustomerRestUntil Set when the rest of today's share does not cover an answer: customers' messages start no run
+	// until then, except in inboxes whose model costs less and still fits. What members start
+	// themselves goes on.
 	CustomerRestUntil *time.Time `json:"customer_rest_until,omitempty"`
 
 	// Month The first day of the calendar month (UTC).
@@ -17940,7 +17941,8 @@ type ClientInboxAi struct {
 	Name string `json:"name"`
 
 	// Now It answers a new conversation at this moment. `false` outside the hours it answers in and while
-	// the team's budget for it is used up; the team answers then.
+	// the rest of the team's budget, or of the day's share, does not cover an answer; the team answers
+	// then.
 	Now bool `json:"now"`
 
 	// PrivacyUrl The team's page about privacy, to link where the agent is named; absent when there is none.
@@ -47234,7 +47236,8 @@ type ClientInterface interface {
 	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 	// `to_review`.
 	//
-	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+	// document's text. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 	// recorded as `ai.document_audience_changed`.
@@ -47258,7 +47261,8 @@ type ClientInterface interface {
 	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 	// `to_review`.
 	//
-	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+	// document's text. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 	// recorded as `ai.document_audience_changed`.
@@ -47311,8 +47315,8 @@ type ClientInterface interface {
 	// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
 	// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -47331,8 +47335,8 @@ type ClientInterface interface {
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -47351,8 +47355,8 @@ type ClientInterface interface {
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -63928,7 +63932,8 @@ func (c *Client) GetAiDocument(ctx context.Context, documentId AiDocumentId, par
 // `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 // `to_review`.
 //
-// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+// document's text. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 // recorded as `ai.document_audience_changed`.
@@ -63962,7 +63967,8 @@ func (c *Client) UpdateAiDocumentWithBody(ctx context.Context, documentId AiDocu
 // `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 // `to_review`.
 //
-// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+// document's text. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 // recorded as `ai.document_audience_changed`.
@@ -64055,8 +64061,8 @@ func (c *Client) DownloadAiDocumentFile(ctx context.Context, documentId AiDocume
 // `base_version` is the `version` of the document the sender saw, so no file lands under an audience
 // they did not see: `409 version_conflict` with the document in `document` when it was changed since.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -64085,8 +64091,8 @@ func (c *Client) ReplaceAiDocumentFileWithBody(ctx context.Context, documentId A
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -64115,8 +64121,8 @@ func (c *Client) RetryAiDocumentWithBody(ctx context.Context, documentId AiDocum
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -131792,7 +131798,8 @@ type ClientWithResponsesInterface interface {
 	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 	// `to_review`.
 	//
-	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+	// document's text. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 	// recorded as `ai.document_audience_changed`.
@@ -131816,7 +131823,8 @@ type ClientWithResponsesInterface interface {
 	// `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 	// `to_review`.
 	//
-	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+	// document's text. Changing a `customers` document, or any
 	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 	// recorded as `ai.document_audience_changed`.
@@ -131871,8 +131879,8 @@ type ClientWithResponsesInterface interface {
 	// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
 	// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131891,8 +131899,8 @@ type ClientWithResponsesInterface interface {
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -131911,8 +131919,8 @@ type ClientWithResponsesInterface interface {
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
-	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-	// `inboxes:manage`.
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+	// `inboxes:manage` and `help:read`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -195425,7 +195433,8 @@ func (c *ClientWithResponses) GetAiDocumentWithResponse(ctx context.Context, doc
 // `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 // `to_review`.
 //
-// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+// document's text. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 // recorded as `ai.document_audience_changed`.
@@ -195455,7 +195464,8 @@ func (c *ClientWithResponses) UpdateAiDocumentWithBodyWithResponse(ctx context.C
 // `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
 // `to_review`.
 //
-// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+// document's text. Changing a `customers` document, or any
 // document's `audience`, needs an owner or admin signed in to the panel or an API key that also
 // has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
 // recorded as `ai.document_audience_changed`.
@@ -195534,8 +195544,8 @@ func (c *ClientWithResponses) DownloadAiDocumentFileWithResponse(ctx context.Con
 // `base_version` is the `version` of the document the sender saw, so no file lands under an audience
 // they did not see: `409 version_conflict` with the document in `document` when it was changed since.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -195560,8 +195570,8 @@ func (c *ClientWithResponses) ReplaceAiDocumentFileWithBodyWithResponse(ctx cont
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -195586,8 +195596,8 @@ func (c *ClientWithResponses) RetryAiDocumentWithBodyWithResponse(ctx context.Co
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
-// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-// `inboxes:manage`.
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+// `inboxes:manage` and `help:read`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

@@ -55,11 +55,11 @@ func (s *Server) clientInboxAI(ctx context.Context, q *store.Queries, in store.I
 	if err != nil || door == nil {
 		return nil, err
 	}
-	spent, err := s.aiSpent(ctx, q, door.conn, true)
+	rests, err := s.aiRests(ctx, q, door.conn, door.agent)
 	if err != nil {
 		return nil, err
 	}
-	return &oas.ClientInboxAi{Name: door.agent.Name, Now: door.now && !spent, AskConsent: door.agent.AskConsent, PrivacyUrl: door.agent.PrivacyUrl}, nil
+	return &oas.ClientInboxAi{Name: door.agent.Name, Now: door.now && !rests, AskConsent: door.agent.AskConsent, PrivacyUrl: door.agent.PrivacyUrl}, nil
 }
 
 // aiFrames sends the inbox's settings when the agent stopped or started answering since this connection last saw them.

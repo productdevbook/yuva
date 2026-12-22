@@ -2560,6 +2560,10 @@ msgstr "một khóa truy cập"
 msgid "A PDF can have at most 100 pages."
 msgstr "Một tệp PDF có tối đa 100 trang."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Một thẻ người trong quy tắc này đã bị xóa. Cho đến khi bạn gỡ thẻ hoặc quy tắc, người nhận không được lưu và không thể gửi, tiếp tục hay lưu thành đối tượng."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Chọn ít nhất một quyền."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Tự chọn từng quyền."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Chọn “Sửa”, đổi hoặc gỡ quy tắc, rồi tiếp tục."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -9830,19 +9838,24 @@ msgstr "Cài đặt tự do mà tích hợp của bạn đọc, dưới dạng �
 msgid "Friday"
 msgstr "Thứ Sáu"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Từ"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "Từ"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
 msgstr "Từ (không bắt buộc)"
 
@@ -11303,7 +11316,7 @@ msgstr "Nó chỉ có thể viết bản nháp. Một thành viên duyệt và g
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Nó chỉ có thể viết bản nháp. Bạn hoặc nhóm của bạn xem lại và gửi."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18399,10 @@ msgstr "Xóa điều kiện"
 msgid "Remove condition {n}"
 msgstr "Gỡ điều kiện {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Gỡ các thẻ đã bị xóa"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Xóa tên miền"
@@ -19268,6 +19285,8 @@ msgstr "Luân phiên"
 msgid "Row actions"
 msgstr "Hành động của dòng"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24007,6 +24026,10 @@ msgstr "Người nhận được xác định khi đó; bạn có thể quay l�
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Người nhận được lấy khi bắt đầu gửi: người đăng ký sau đó không nhận, và ai hủy đăng ký trước khi thư của họ được gửi sẽ bị bỏ qua. Bạn có thể tạm dừng hoặc hủy khi đang gửi."
 
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Không thể thay đổi người nhận ở đây nữa. Hãy nhân đôi thư hàng loạt này, đổi quy tắc trong bản sao, rồi hủy thư này."
+
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
 msgstr "Bản ghi tại {name} đã được đăng."
@@ -25554,7 +25577,6 @@ msgstr "Tiêu đề"
 msgid "TLS (port 465)"
 msgstr "TLS (cổng 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25565,8 +25587,13 @@ msgstr "TLS (cổng 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "Đến"
+
+#: src/components/DatesDialog.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
 msgid "To"
 msgstr "Đến"
 

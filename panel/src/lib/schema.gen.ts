@@ -14727,9 +14727,10 @@ export interface paths {
         /**
          * Live events for a contact (WebSocket)
          * @description Upgrades to a WebSocket that streams the events of the contact's own conversations in the
-         *     session's inbox. Authenticate with the session token, either as the `token` query
-         *     parameter or as a WebSocket subprotocol: offer `yuva` and `yuva.token.<token>`
-         *     (`new WebSocket(url, ["yuva", "yuva.token." + token])`); the server selects `yuva`.
+         *     session's inbox. Authenticate with the session token as a WebSocket subprotocol: offer
+         *     `yuva` and `yuva.token.<token>`
+         *     (`new WebSocket(url, ["yuva", "yuva.token." + token])`); the server selects `yuva`. A token
+         *     in the URL would end up in logs, so `?token=` is refused with `401`.
          *     Cookies are not used. A browser's `Origin` must be one of the channel's allowed origins.
          *
          *     Every server message is one JSON text frame matching `ClientRealtimeMessage`. Stored events
@@ -15306,7 +15307,8 @@ export interface paths {
          *     `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
          *     `to_review`.
          *
-         *     Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+         *     Owners, admins and API keys. Scopes: `inboxes:manage` and `help:read`, since the answer holds the
+         *     document's text. Changing a `customers` document, or any
          *     document's `audience`, needs an owner or admin signed in to the panel or an API key that also
          *     has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
          *     recorded as `ai.document_audience_changed`.
@@ -15339,8 +15341,8 @@ export interface paths {
          *     `base_version` is the `version` of the document the sender saw, so no file lands under an audience
          *     they did not see: `409 version_conflict` with the document in `document` when it was changed since.
          *
-         *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-         *     `inboxes:manage`.
+         *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+         *     `inboxes:manage` and `help:read`.
          */
         post: operations["replaceAiDocumentFile"];
         delete?: never;
@@ -15370,8 +15372,8 @@ export interface paths {
          *     `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
          *     when the budget is spent or the provider refuses the key.
          *
-         *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
-         *     `inboxes:manage`.
+         *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scopes:
+         *     `inboxes:manage` and `help:read`.
          */
         post: operations["retryAiDocument"];
         delete?: never;
@@ -31263,7 +31265,8 @@ export interface components {
             name: string;
             /**
              * @description It answers a new conversation at this moment. `false` outside the hours it answers in and while
-             *     the team's budget for it is used up; the team answers then.
+             *     the rest of the team's budget, or of the day's share, does not cover an answer; the team answers
+             *     then.
              */
             now: boolean;
             /**
@@ -35603,8 +35606,9 @@ export interface components {
             customer_day_spent_usd: number;
             /**
              * Format: date-time
-             * @description Set when today's share is spent: customers' messages start no run until then. What members
-             *     start themselves goes on.
+             * @description Set when the rest of today's share does not cover an answer: customers' messages start no run
+             *     until then, except in inboxes whose model costs less and still fits. What members start
+             *     themselves goes on.
              */
             customer_rest_until?: string;
         };
@@ -57470,8 +57474,6 @@ export interface operations {
     clientRealtime: {
         parameters: {
             query?: {
-                /** @description The contact session token, when it is not sent as a subprotocol. */
-                token?: string;
                 /** @description Replay the events after this one before streaming live ones. */
                 last_event_id?: number;
                 /**

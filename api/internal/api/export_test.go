@@ -294,7 +294,11 @@ func (s *Server) CompleteAI(ctx context.Context, c AICall, req ai.Request) (ai.R
 	if err != nil {
 		return ai.Result{}, 0, err
 	}
-	return s.completeAI(ctx, aiCall{workspaceID: c.Workspace, inboxID: c.Inbox, purpose: aiPurpose(c.Purpose), customer: c.Customer}, conn, req)
+	call := aiCall{workspaceID: c.Workspace, inboxID: c.Inbox, purpose: aiPurpose(c.Purpose), customer: c.Customer}
+	if c.Customer {
+		call.stops = string(req.Model)
+	}
+	return s.completeAI(ctx, call, conn, req)
 }
 
 func (s *Server) InAISlot(ctx context.Context, ws uuid.UUID, purpose string, work func(context.Context) error) error {

@@ -255,6 +255,16 @@ Eine Nachricht, die ein Mitglied entfernt hat, erscheint als „Diese Nachricht 
 in der Listenvorschau. Ihr `redacted` ist true, der Text leer, und `events()` sendet `YuvaEvent.messageRedacted(message)`
 (Kotlin `YuvaEvent.MessageRedacted(message)`).
 
+### KI-Agent
+
+Beantwortet im App-Kanal der [KI-Agent](ai-agent.md) selbst, kennzeichnet `YuvaThreadView` seine Nachrichten mit „KI“,
+sagt „Zuerst antwortet ein KI-Agent.“, fragt nach Zustimmung, wenn das Postfach sie verlangt, und bietet „Mit einer
+Person sprechen“ an. Für eigene Ansichten: `YuvaInbox.ai` (Name, ob er gerade antwortet, `askConsent`, Datenschutzlink),
+`YuvaConversation.aiHandling`, die Optionen `askPerson` und `aiConsent` der Sendeaufrufe und `askPerson(...)`.
+
+Swift: `YuvaEvent.conversationUpdated` hat einen neuen letzten Wert, `aiHandling: Bool?`. Ein `switch`, das jeden Wert
+dieses Falls benennt, braucht ihn.
+
 ### Schütteln, um Feedback zu senden
 
 Optional. Ein Aufruf schaltet es ein; beim Schütteln des Geräts nimmt das SDK einen Screenshot des

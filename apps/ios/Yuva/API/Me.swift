@@ -2,9 +2,22 @@ import Foundation
 
 struct Me: Decodable, Sendable {
     struct Person: Decodable, Sendable {
+        enum Availability: String, Tolerant { case auto, away, unknown }
+
         let id: String
         let email: String
-        let name: String
+        var name: String
+        var locale: String?
+        var availability: Availability?
+        /// When `away` ends by itself.
+        var availabilityUntil: Date?
+        var timeZone: String?
+        var notificationsPausedUntil: Date?
+        var quietHours: QuietHours?
+        /// A path on the server, another one for every picture.
+        var avatarUrl: String?
+
+        func pausedUntil(_ now: Date = .now) -> Date? { notificationsPausedUntil.flatMap { $0 > now ? $0 : nil } }
     }
 
     struct Workspace: Decodable, Sendable {

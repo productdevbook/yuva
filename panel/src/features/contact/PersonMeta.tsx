@@ -35,14 +35,16 @@ export function PersonMeta({ contact }: { contact: Contact }) {
   return (
     <>
       {typeof company === "string" && company && (
-        <span className="font-medium text-foreground" dir="auto">
+        <span className="max-w-full truncate font-medium text-foreground" dir="auto" title={company}>
           {company}
         </span>
       )}
       {contact.inboxes.slice(0, 3).map((i) => (
-        <span key={i.id} className="flex items-center gap-1.5">
+        <span key={i.id} className="flex max-w-full items-center gap-1.5">
           <ProductMark inbox={productOf(products, i.id)?.inbox} size="sm" />
-          {i.name}
+          <span className="truncate" dir="auto" title={i.name}>
+            {i.name}
+          </span>
         </span>
       ))}
       <span>

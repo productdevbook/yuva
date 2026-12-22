@@ -1028,8 +1028,9 @@ msgstr "ਫਾਰਮੈਟ"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
-msgstr "ਭੇਜਣ ਵਾਲਾ"
+msgstr "ਸ਼ੁਰੂਆਤ"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
@@ -2431,8 +2432,9 @@ msgstr "ਪੰਨੇ ਨੂੰ ਮਦਦਗਾਰ ਨਹੀਂ ਰੇਟ ਕੀ�
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "ਨੂੰ"
+msgstr "ਅੰਤ"
 
 #: src/features/analytics/text.ts
 msgid "Today"

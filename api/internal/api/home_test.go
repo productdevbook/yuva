@@ -574,6 +574,7 @@ func TestHomeStatusIdeasAndUpcoming(t *testing.T) {
 	themes := idea(chatBoard, "Themes", 3, "ideas")
 	idea(chatBoard, "Shipped thing", 50, "shipped")
 	secret := idea(supportBoard, "Audit log", 20, "in_progress")
+	h.clock.Advance(time.Second)
 
 	r := homeOf(o)
 	pages := r.body["status_pages"].([]any)
