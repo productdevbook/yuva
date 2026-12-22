@@ -6352,6 +6352,10 @@ msgstr "Kontakt"
 msgid "Contact attribute"
 msgstr "Kapcsolattartó attribútuma"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Kapcsolattartó e-mail-címe"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Kapcsolatmezők"
@@ -20621,9 +20625,21 @@ msgstr "Az SPF átmegy a(z) {spfDomain} domainre, nem a(z) {from} küldési doma
 msgid "SPF passes for {spfDomain}."
 msgstr "Az SPF átmegy a(z) {spfDomain} domainre."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Egy beszélgetés szét lett választva"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Bontás"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Másik beszélgetésből leválasztva"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Üzenetek új beszélgetésbe leválasztva"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "A Yuva kikapcsolja azt a végpontot, amely 24 órán át minden próbál
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "A Yuva saját jegyzetei nem módosíthatók."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kapcsolattartó e-mail-címe"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Egy beszélgetés szét lett választva"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Másik beszélgetésből leválasztva"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Üzenetek új beszélgetésbe leválasztva"

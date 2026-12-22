@@ -6352,6 +6352,10 @@ msgstr "連絡先"
 msgid "Contact attribute"
 msgstr "連絡先の属性"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "連絡先のメールアドレス"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "連絡先フィールド"
@@ -20621,9 +20625,21 @@ msgstr "SPF は送信ドメイン {from} ではなく {spfDomain} で合格し�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} の SPF は合格しています。"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "会話が分割されました"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "分割"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "別の会話から分割しました"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "メッセージを新しい会話に分割しました"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva は、24 時間すべての試行が失敗した、または 410 Go
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva 自身のメモは変更できません。"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "連絡先のメールアドレス"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "会話が分割されました"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "別の会話から分割しました"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "メッセージを新しい会話に分割しました"

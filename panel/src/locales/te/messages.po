@@ -6352,6 +6352,10 @@ msgstr "కాంటాక్ట్"
 msgid "Contact attribute"
 msgstr "సంప్రదింపు అట్రిబ్యూట్"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "కాంటాక్ట్ ఇమెయిల్"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "కాంటాక్ట్ ఫీల్డ్‌లు"
@@ -20621,9 +20625,21 @@ msgstr "SPF {spfDomain} కు పాస్ అవుతుంది, పంప�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} కు SPF పాస్ అవుతుంది."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "ఒక సంభాషణ విభజించబడింది"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "దీని ప్రకారం విభజించండి"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "మరో సంభాషణ నుండి వేరు చేయబడింది"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "సందేశాలు కొత్త సంభాషణగా వేరు చేయబడ్డాయి"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "24 గంటల పాటు ప్రతి ప్రయత్నం �
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva స్వంత గమనికలను మార్చలేరు."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "కాంటాక్ట్ ఇమెయిల్"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ఒక సంభాషణ విభజించబడింది"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "మరో సంభాషణ నుండి వేరు చేయబడింది"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "సందేశాలు కొత్త సంభాషణగా వేరు చేయబడ్డాయి"

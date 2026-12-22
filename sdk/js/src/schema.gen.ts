@@ -1995,6 +1995,10 @@ export interface paths {
          *     for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
          *     and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
          *
+         *     A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+         *     inbox's conversations in the same request: each keeps the business time it had left, and
+         *     its new due time follows the new calendar. Targets already met or breached stay as they are.
+         *
          *     Scope: `inboxes:manage`.
          */
         patch: operations["updateInbox"];
@@ -4722,6 +4726,58 @@ export interface paths {
          *     Scope: `conversations:write`.
          */
         post: operations["mergeConversations"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversations/{conversationId}/split": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Split a customer message into a new conversation
+         * @description Moves the message named by `message_id` out of this conversation (the original) into a new
+         *     one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+         *     later message, note and forward moves too. Timeline events, drafts and scheduled messages
+         *     stay. Only merging the two brings them together again.
+         *
+         *     The new conversation is `open`, has its own number, the original's contact, inbox and
+         *     channel, and copies of its labels, priority, custom fields and participants, its team and
+         *     its assignee when they still have access to the inbox. Followers, stars, pins, the links
+         *     of incidents and issues and the Slack thread stay with the original. Its subject is
+         *     `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+         *     the original and `split_at` is set on both. Whoever had read the moved messages, members
+         *     and contact, has read the new conversation that far.
+         *
+         *     An e-mail reply to a moved message continues the new conversation.
+         *
+         *     `400 validation_failed` when `message_id` is not a message of this conversation;
+         *     `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+         *     forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+         *     from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+         *     conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+         *     its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+         *
+         *     Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+         *     the other's `conversation_id`. Emits `conversation.updated` for the original and
+         *     `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+         *     moved messages, so load them again. No rule, automatic assignment, notification,
+         *     automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+         *     the new conversation starts before the split. Earlier events and webhook deliveries of the
+         *     moved messages stay, filed under the new conversation, with their payloads unchanged.
+         *     Reports count the new conversation as opened at the split. The audit log records
+         *     `conversation.split` on the new conversation.
+         *
+         *     Scope: `conversations:write`.
+         */
+        post: operations["splitConversation"];
         delete?: never;
         options?: never;
         head?: never;
@@ -14625,7 +14681,8 @@ export interface webhooks {
         put?: never;
         /**
          * A conversation started
-         * @description Any channel, feedback included (which also sends `feedback.created`).
+         * @description Any channel, feedback included (which also sends `feedback.created`). One a split created
+         *     has `split_from_id`; its messages came earlier, with the original's `conversation_id`.
          */
         post: operations["webhookConversationCreated"];
         delete?: never;
@@ -15777,6 +15834,8 @@ export interface components {
          *     - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
          *       `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
          *       target is the conversation the others went into; `inbox_id`, `source_count`.
+         *       `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
+         *       `message_count` (the messages, notes and forwards moved).
          *     - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
          *       deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
          *       its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -15866,7 +15925,7 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
@@ -16772,10 +16831,46 @@ export interface components {
              */
             end: string;
         };
-        /** @description When `enabled` is false the inbox counts as always open. */
+        /**
+         * @description Whole days, in the inbox's timezone, on which it is closed whatever its weekly hours say. A
+         *     closure spans at most 366 days, a yearly one at most 31.
+         */
+        BusinessHoursClosure: {
+            /**
+             * Format: date
+             * @description The first closed day.
+             * @example 2026-12-24
+             */
+            from: string;
+            /**
+             * Format: date
+             * @description The last closed day, not before `from`.
+             * @example 2027-01-01
+             */
+            to: string;
+            /**
+             * @description Closed on these days every year, whatever year `from` and `to` name; 29 February counts
+             *     only in leap years. `false` when absent.
+             */
+            yearly?: boolean;
+            /**
+             * @description For members only; never sent on `/client/v1`.
+             * @example Winter break
+             */
+            name?: string;
+        };
+        /**
+         * @description When `enabled` is false the inbox counts as always open, except on its closed days
+         *     (`closures`).
+         */
         BusinessHours: {
             enabled: boolean;
             intervals: components["schemas"]["BusinessHoursInterval"][];
+            /**
+             * @description Closed days. Always present in answers. Absent on write keeps the stored list; `[]`
+             *     clears it.
+             */
+            closures?: components["schemas"]["BusinessHoursClosure"][];
         };
         InboxBranding: {
             /** @example #2563eb */
@@ -18503,6 +18598,18 @@ export interface components {
              *     only to this conversation's contact. Absent otherwise or when that conversation is gone.
              */
             related_conversation_id?: string;
+            /**
+             * Format: uuid
+             * @description Read-only. The conversation it was split from (`POST /v1/conversations/{id}/split`);
+             *     absent otherwise or when that conversation is gone.
+             */
+            split_from_id?: string;
+            /**
+             * Format: date-time
+             * @description Read-only. When it was last split or was created by a split; absent otherwise. Load its
+             *     messages again when it changes.
+             */
+            split_at?: string;
             subject: string;
             status: components["schemas"]["ConversationStatus"];
             /** Format: date-time */
@@ -18887,6 +18994,20 @@ export interface components {
         ConversationMergeRequest: {
             /** @description The conversations merged into the target and then deleted. */
             source_ids: string[];
+        };
+        ConversationSplitRequest: {
+            /**
+             * Format: uuid
+             * @description A message of this conversation that the contact wrote.
+             */
+            message_id: string;
+            /**
+             * @description Move every later message, note and forward too.
+             * @default false
+             */
+            include_later: boolean;
+            /** @description The new conversation's subject; blank is the same as absent. */
+            subject?: string;
         };
         /** @description The conversation's contact, enough for a list row. */
         ConversationContact: {
@@ -20142,7 +20263,7 @@ export interface components {
             via?: string;
         };
         /** @enum {string} */
-        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "spam_flagged" | "unsubscribed";
+        EventType: "assigned" | "unassigned" | "status_changed" | "labels_changed" | "moved" | "rated" | "broadcast_reply" | "feedback_progress" | "macro_applied" | "rule_applied" | "merged" | "split_from" | "split_to" | "spam_flagged" | "unsubscribed";
         /**
          * @description `snooze_ended`: `snooze_until` passed and the conversation opened again.
          * @enum {string}
@@ -20194,6 +20315,11 @@ export interface components {
              * @description `merged` only: how many conversations were merged into this one.
              */
             source_count?: number;
+            /**
+             * Format: uuid
+             * @description `split_from` and `split_to` only: the conversation this one was split from, or the one its messages went to. It may be gone by now.
+             */
+            conversation_id?: string;
             /**
              * @description `spam_flagged` only: why the conversation started in Spam (the author is `system`).
              *     A member's own spam change writes no event.
@@ -23005,7 +23131,8 @@ export interface components {
             ids: string[];
         };
         /**
-         * @description `conversation_created`: a conversation was created (by a contact, a member or a key).
+         * @description `conversation_created`: a conversation was created (by a contact, a member or a key), not
+         *     by a split.
          *     `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
          *     the status changed, also when a contact's message or the snooze time reopened it.
          *     `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -23027,10 +23154,16 @@ export interface components {
          *       `not_contains`, `is_set`, `is_not_set`) with `key`: a contact attribute, or a conversation
          *       custom field (`CustomField.key`). Numbers, checkboxes and dates compare as their JSON
          *       text (`42`, `true`, `2026-01-31`).
+         *     - `contact_email` (`contains`, `not_contains`, `equals`; case-insensitive, a value of 3 to
+         *       200 characters without spaces or commas): any of the contact's addresses (`Contact.emails`;
+         *       a typed, unconfirmed one does not count). `equals` takes a whole address
+         *       (`jane@example.com`) or an exact domain (`@example.com` or `example.com`, not its
+         *       subdomains). `not_contains` holds when none contains the value, also without an address.
+         *       Every trigger but `mail_received`, which has `from` (`400 validation_failed`).
          *     - `label` (`in`: has any of the labels, `not_in`: has none of them), `team` (`in`, `not_in`
          *       with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
          *     - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
-         *       inbox without hours is always inside.
+         *       inbox without hours is always inside, except on its closed days.
          *     - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
          *       `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
          *       brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -23039,7 +23172,7 @@ export interface components {
          *       validation_failed`).
          * @enum {string}
          */
-        AutomationConditionField: "channel_kind" | "kind" | "feedback_category" | "priority" | "status" | "subject" | "body" | "contact_attribute" | "custom_field" | "label" | "team" | "assignee" | "business_hours" | "from" | "to" | "cc" | "has_attachment" | "list_id";
+        AutomationConditionField: "channel_kind" | "kind" | "feedback_category" | "priority" | "status" | "subject" | "body" | "contact_attribute" | "contact_email" | "custom_field" | "label" | "team" | "assignee" | "business_hours" | "from" | "to" | "cc" | "has_attachment" | "list_id";
         /** @enum {string} */
         AutomationConditionOperator: "in" | "not_in" | "equals" | "not_equals" | "contains" | "not_contains" | "is_set" | "is_not_set";
         /**
@@ -27095,7 +27228,10 @@ export interface components {
             timezone: string;
             mode: components["schemas"]["InboxMode"];
             business_hours: components["schemas"]["BusinessHours"];
-            /** @description Within business hours now (always true when they are not enabled). */
+            /**
+             * @description Within business hours now and not on a closed day (always true when the hours are not
+             *     enabled and today is no closed day).
+             */
             open_now: boolean;
             /**
              * Format: int32
@@ -27228,6 +27364,11 @@ export interface components {
             /** @description As on `ClientConversation`. */
             can_rate: boolean;
             rating?: components["schemas"]["Rating"];
+            /**
+             * Format: date-time
+             * @description As on `ClientConversation`.
+             */
+            split_at?: string;
             /** Format: date-time */
             updated_at: string;
         };
@@ -27272,6 +27413,12 @@ export interface components {
             can_rate: boolean;
             /** @description The contact's rating since the last close; absent when they have not rated it. */
             rating?: components["schemas"]["Rating"];
+            /**
+             * Format: date-time
+             * @description When a member last moved messages out of it into a new conversation, or created it that
+             *     way; absent otherwise. Load its messages again when it changes.
+             */
+            split_at?: string;
             /** Format: date-time */
             created_at: string;
         };
@@ -27459,7 +27606,7 @@ export interface components {
             created_at: string;
             data: components["schemas"]["ClientConversation"];
         };
-        /** @description The conversation's status or a feedback's progress changed. */
+        /** @description The conversation's status, a feedback's progress or `split_at` changed. */
         ClientConversationUpdatedEvent: {
             /** Format: int64 */
             id: number;
@@ -40110,6 +40257,43 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+        };
+    };
+    splitConversation: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                conversationId: components["parameters"]["ConversationId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConversationSplitRequest"];
+            };
+        };
+        responses: {
+            /** @description The new conversation. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Conversation"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
         };
     };
     createDiscussionFromConversation: {

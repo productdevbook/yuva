@@ -6352,6 +6352,10 @@ msgstr "Kontakt"
 msgid "Contact attribute"
 msgstr "Kontaktattributt"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Kontaktens e-post"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Kontaktfelt"
@@ -20621,9 +20625,21 @@ msgstr "SPF består for {spfDomain}, ikke for avsenderdomenet {from}, så DMARC 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF består for {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "En samtale ble delt"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Del opp etter"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Skilt ut fra en annen samtale"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Meldinger skilt ut i en ny samtale"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva slår av et endepunkt der hvert forsøk mislyktes i 24 timer eller 
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvas egne notater kan ikke endres."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kontaktens e-post"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "En samtale ble delt"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Skilt ut fra en annen samtale"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Meldinger skilt ut i en ny samtale"

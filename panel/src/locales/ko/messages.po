@@ -6352,6 +6352,10 @@ msgstr "연락처"
 msgid "Contact attribute"
 msgstr "연락처 속성"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "연락처 이메일"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "연락처 필드"
@@ -20621,9 +20625,21 @@ msgstr "SPF가 발송 도메인 {from}이(가) 아니라 {spfDomain}에서 통�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}의 SPF가 통과합니다."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "대화가 분할되었습니다"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "나누기"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "다른 대화에서 분할했습니다"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "메시지를 새 대화로 분할했습니다"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva는 24시간 동안 모든 시도가 실패했거나 410 Gone으로 
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva 자체의 메모는 변경할 수 없습니다."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "연락처 이메일"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "대화가 분할되었습니다"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "다른 대화에서 분할했습니다"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "메시지를 새 대화로 분할했습니다"

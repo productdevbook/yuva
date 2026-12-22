@@ -6352,6 +6352,10 @@ msgstr "Kişi"
 msgid "Contact attribute"
 msgstr "Kişi özelliği"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Kişinin e-postası"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Kişi alanları"
@@ -20621,9 +20625,21 @@ msgstr "SPF gönderen alan adı {from} için değil, {spfDomain} için geçiyor;
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF {spfDomain} için geçiyor."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Bir konuşma bölündü"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Dilimle"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Başka bir konuşmadan ayırdı"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Mesajları yeni bir konuşmaya ayırdı"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva, 24 saat boyunca her denemede başarısız olan ya da 410 Gone yan�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva'nın kendi notları değiştirilemez."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kişinin e-postası"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Bir konuşma bölündü"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Başka bir konuşmadan ayırdı"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Mesajları yeni bir konuşmaya ayırdı"

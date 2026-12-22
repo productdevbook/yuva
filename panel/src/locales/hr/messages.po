@@ -6352,6 +6352,10 @@ msgstr "Kontakt"
 msgid "Contact attribute"
 msgstr "Atribut kontakta"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-pošta kontakta"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Polja kontakta"
@@ -20621,9 +20625,21 @@ msgstr "SPF prolazi za {spfDomain}, a ne za domenu slanja {from}, pa se DMARC os
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF prolazi za {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Razgovor je podijeljen"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Podijeli po"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Izdvojeno iz drugog razgovora"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Poruke su izdvojene u novi razgovor"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva isključuje krajnju točku na kojoj su svi pokušaji neuspješni 24
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvine vlastite bilješke ne mogu se mijenjati."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "E-pošta kontakta"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Razgovor je podijeljen"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Izdvojeno iz drugog razgovora"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Poruke su izdvojene u novi razgovor"

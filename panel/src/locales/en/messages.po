@@ -6346,6 +6346,10 @@ msgstr "Contact"
 msgid "Contact attribute"
 msgstr "Contact attribute"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Contact e-mail"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Contact fields"
@@ -20615,9 +20619,21 @@ msgstr "SPF passes for {spfDomain}, not for the sending domain {from}, so DMARC 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF passes for {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Split a conversation"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Split by"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Split from another conversation"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Split messages into a new conversation"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27062,19 +27078,3 @@ msgstr "Yuva turns off an endpoint that failed every attempt for 24 hours or ans
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva's own notes cannot be changed."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Contact e-mail"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Split a conversation"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Split from another conversation"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Split messages into a new conversation"

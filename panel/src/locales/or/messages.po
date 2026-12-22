@@ -6352,6 +6352,10 @@ msgstr "ଯୋଗାଯୋଗ"
 msgid "Contact attribute"
 msgstr "ଯୋଗାଯୋଗର ଆଟ୍ରିବ୍ୟୁଟ୍"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "ଯୋଗାଯୋଗର ଇମେଲ୍"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "ଯୋଗାଯୋଗ ଫିଲ୍ଡ"
@@ -20621,9 +20625,21 @@ msgstr "SPF {spfDomain} ପାଇଁ ପାସ୍ ହୁଏ, ପଠାଉଥି�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} ପାଇଁ SPF ପାସ୍ ହୁଏ।"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "ଏକ ବାର୍ତ୍ତାଳାପ ବିଭାଜିତ ହେଲା"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "ଏହା ଅନୁସାରେ ଭାଗ କରନ୍ତୁ"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "ଅନ୍ୟ ଏକ ବାର୍ତ୍ତାଳାପରୁ ଅଲଗା କରାଗଲା"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "ବାର୍ତ୍ତାଗୁଡ଼ିକୁ ଏକ ନୂଆ ବାର୍ତ୍ତାଳାପକୁ ଅଲଗା କରାଗଲା"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "24 ଘଣ୍ଟା ପ୍ରତ୍ୟେକ ଚେଷ୍ଟା ବିଫ
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva ର ନିଜ ନୋଟ୍ ବଦଳାଯାଇପାରିବ ନାହିଁ।"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "ଯୋଗାଯୋଗର ଇମେଲ୍"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ଏକ ବାର୍ତ୍ତାଳାପ ବିଭାଜିତ ହେଲା"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "ଅନ୍ୟ ଏକ ବାର୍ତ୍ତାଳାପରୁ ଅଲଗା କରାଗଲା"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "ବାର୍ତ୍ତାଗୁଡ଼ିକୁ ଏକ ନୂଆ ବାର୍ତ୍ତାଳାପକୁ ଅଲଗା କରାଗଲା"

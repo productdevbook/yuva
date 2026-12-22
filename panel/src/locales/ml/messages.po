@@ -6352,6 +6352,10 @@ msgstr "കോൺടാക്റ്റ്"
 msgid "Contact attribute"
 msgstr "കോൺടാക്റ്റിന്റെ ആട്രിബ്യൂട്ട്"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "കോൺടാക്റ്റിന്റെ ഇമെയിൽ"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "കോൺടാക്റ്റ് ഫീൽഡുകൾ"
@@ -20621,9 +20625,21 @@ msgstr "{spfDomain}-ന് SPF വിജയിക്കുന്നു, അയ�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}-ന് SPF വിജയിക്കുന്നു."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "ഒരു സംഭാഷണം വിഭജിച്ചു"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "ഇതനുസരിച്ച് വിഭജിക്കുക"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "മറ്റൊരു സംഭാഷണത്തിൽ നിന്ന് വേർതിരിച്ചു"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "സന്ദേശങ്ങൾ പുതിയ സംഭാഷണത്തിലേക്ക് വേർതിരിച്ചു"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "24 മണിക്കൂർ എല്ലാ ശ്രമവും പര
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva-യുടെ സ്വന്തം കുറിപ്പുകൾ മാറ്റാൻ കഴിയില്ല."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "കോൺടാക്റ്റിന്റെ ഇമെയിൽ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ഒരു സംഭാഷണം വിഭജിച്ചു"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "മറ്റൊരു സംഭാഷണത്തിൽ നിന്ന് വേർതിരിച്ചു"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "സന്ദേശങ്ങൾ പുതിയ സംഭാഷണത്തിലേക്ക് വേർതിരിച്ചു"

@@ -6352,6 +6352,10 @@ msgstr "Kontakt"
 msgid "Contact attribute"
 msgstr "Kontaktattribut"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Kontaktens e-mail"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Kontaktfelter"
@@ -20621,9 +20625,21 @@ msgstr "SPF bestås for {spfDomain}, ikke for afsenderdomænet {from}, så DMARC
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF bestås for {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "En samtale blev opdelt"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Opdel efter"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Udskilt fra en anden samtale"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Beskeder udskilt til en ny samtale"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva slår et endepunkt fra, hvor hvert forsøg fejlede i 24 timer, elle
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvas egne noter kan ikke ændres."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kontaktens e-mail"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "En samtale blev opdelt"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Udskilt fra en anden samtale"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Beskeder udskilt til en ny samtale"

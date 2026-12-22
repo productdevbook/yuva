@@ -6352,6 +6352,10 @@ msgstr "Kontakt"
 msgid "Contact attribute"
 msgstr "Kontaktattribut"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Kontaktens e-post"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Kontaktfält"
@@ -20621,9 +20625,21 @@ msgstr "SPF godkänns för {spfDomain}, inte för avsändardomänen {from}, så 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF godkänns för {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "En konversation delades upp"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Dela upp efter"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Utbruten från en annan konversation"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Meddelanden utbrutna till en ny konversation"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva stänger av en slutpunkt där varje försök misslyckades i 24 timm
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvas egna anteckningar kan inte ändras."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kontaktens e-post"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "En konversation delades upp"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Utbruten från en annan konversation"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Meddelanden utbrutna till en ny konversation"

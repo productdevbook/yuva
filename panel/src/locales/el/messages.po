@@ -6352,6 +6352,10 @@ msgstr "Επαφή"
 msgid "Contact attribute"
 msgstr "Χαρακτηριστικό επαφής"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mail επαφής"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Πεδία επαφής"
@@ -20621,9 +20625,21 @@ msgstr "Το SPF περνά για το {spfDomain}, όχι για τον τομ
 msgid "SPF passes for {spfDomain}."
 msgstr "Το SPF περνά για το {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Μια συνομιλία διαχωρίστηκε"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Διαχωρισμός ανά"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Διαχωρίστηκε από άλλη συνομιλία"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Μηνύματα διαχωρίστηκαν σε νέα συνομιλία"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Το Yuva απενεργοποιεί ένα endpoint που απέτυχ
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Οι δικές του σημειώσεις του Yuva δεν αλλάζουν."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "E-mail επαφής"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Μια συνομιλία διαχωρίστηκε"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Διαχωρίστηκε από άλλη συνομιλία"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Μηνύματα διαχωρίστηκαν σε νέα συνομιλία"

@@ -6352,6 +6352,10 @@ msgstr "Контакт"
 msgid "Contact attribute"
 msgstr "Атрибут контакту"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Електронна пошта контакту"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Поля контакту"
@@ -20621,9 +20625,21 @@ msgstr "SPF проходить для {spfDomain}, а не для домену �
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF проходить для {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Розмову розділено"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Розбити за"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Виокремлено з іншої розмови"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Повідомлення виокремлено в нову розмову"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva вимикає кінцеву точку, на якій усі сп
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Власні нотатки Yuva змінити не можна."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Електронна пошта контакту"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Розмову розділено"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Виокремлено з іншої розмови"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Повідомлення виокремлено в нову розмову"

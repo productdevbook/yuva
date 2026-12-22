@@ -6352,6 +6352,10 @@ msgstr "Kontakti"
 msgid "Contact attribute"
 msgstr "Yhteystiedon määrite"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Kontaktin sähköposti"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Yhteystiedon kentät"
@@ -20621,9 +20625,21 @@ msgstr "SPF läpäisee verkkotunnukselle {spfDomain}, ei lähetysverkkotunnuksel
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF läpäisee verkkotunnukselle {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Keskustelu jaettiin"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Jaa"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Erotettu toisesta keskustelusta"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Viestejä erotettiin uuteen keskusteluun"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva poistaa käytöstä päätepisteen, joka epäonnistui jokaisella yr
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvan omia muistiinpanoja ei voi muuttaa."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kontaktin sähköposti"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Keskustelu jaettiin"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Erotettu toisesta keskustelusta"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Viestejä erotettiin uuteen keskusteluun"

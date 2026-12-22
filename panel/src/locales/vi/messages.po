@@ -6352,6 +6352,10 @@ msgstr "Liên hệ"
 msgid "Contact attribute"
 msgstr "Thuộc tính liên hệ"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Email của liên hệ"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Trường liên hệ"
@@ -20621,9 +20625,21 @@ msgstr "SPF đạt cho {spfDomain}, không phải cho tên miền gửi {from}, 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF đạt cho {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Một cuộc trò chuyện đã được tách"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Chia theo"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Đã tách từ cuộc trò chuyện khác"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Đã tách tin nhắn sang cuộc trò chuyện mới"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva tắt điểm cuối thất bại mọi lần thử trong 24 giờ 
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Không thể thay đổi ghi chú của chính Yuva."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Email của liên hệ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Một cuộc trò chuyện đã được tách"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Đã tách từ cuộc trò chuyện khác"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Đã tách tin nhắn sang cuộc trò chuyện mới"

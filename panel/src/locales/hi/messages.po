@@ -6352,6 +6352,10 @@ msgstr "कॉन्टैक्ट"
 msgid "Contact attribute"
 msgstr "संपर्क का एट्रिब्यूट"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "कॉन्टैक्ट का ई-मेल"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "संपर्क फ़ील्ड"
@@ -20621,9 +20625,21 @@ msgstr "SPF {spfDomain} के लिए पास होता है, भे�
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF {spfDomain} के लिए पास होता है।"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "एक बातचीत विभाजित की गई"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "इसके अनुसार बाँटें"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "दूसरी बातचीत से अलग की गई"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "संदेश नई बातचीत में अलग किए गए"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "जो एंडपॉइंट 24 घंटे तक हर प्र�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva के अपने नोट बदले नहीं जा सकते।"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "कॉन्टैक्ट का ई-मेल"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "एक बातचीत विभाजित की गई"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "दूसरी बातचीत से अलग की गई"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "संदेश नई बातचीत में अलग किए गए"

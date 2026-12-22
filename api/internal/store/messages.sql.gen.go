@@ -45,7 +45,7 @@ func (q *Queries) CallerDraftInConversation(ctx context.Context, arg CallerDraft
 const clearConversationSubject = `-- name: ClearConversationSubject :one
 UPDATE conversations SET subject = '', updated_at = $1::timestamptz
 WHERE workspace_id = $2 AND id = $3
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at
 `
 
 type ClearConversationSubjectParams struct {
@@ -116,6 +116,8 @@ func (q *Queries) ClearConversationSubject(ctx context.Context, arg ClearConvers
 		&i.LatestPageUrl,
 		&i.LatestPageTitle,
 		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
 	)
 	return i, err
 }
@@ -139,7 +141,7 @@ func (q *Queries) ClearEmailSubjects(ctx context.Context, arg ClearEmailSubjects
 const clearFeedbackText = `-- name: ClearFeedbackText :one
 UPDATE conversations SET feedback = feedback || '{"text": "", "attachment_count": 0}'::jsonb, updated_at = $1::timestamptz
 WHERE workspace_id = $2 AND id = $3 AND kind = 'feedback'
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at
 `
 
 type ClearFeedbackTextParams struct {
@@ -210,6 +212,8 @@ func (q *Queries) ClearFeedbackText(ctx context.Context, arg ClearFeedbackTextPa
 		&i.LatestPageUrl,
 		&i.LatestPageTitle,
 		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
 	)
 	return i, err
 }
@@ -1549,10 +1553,12 @@ func (q *Queries) ListForwardableMessageIDs(ctx context.Context, arg ListForward
 }
 
 const listLaterInboundEmails = `-- name: ListLaterInboundEmails :many
-SELECT me.message_id, me.full_text, me.full_html, me.raw_key, me.in_reply_to, me.references_ids, m.body, m.html FROM message_emails me
+SELECT me.message_id, me.full_text, me.full_html, me.raw_key, m.body, m.html FROM message_emails me
 JOIN messages m ON m.workspace_id = me.workspace_id AND m.id = me.message_id
-WHERE me.workspace_id = $1 AND me.conversation_id = $2 AND me.direction = 'in'
-  AND me.message_id <> $3 AND me.created_at >= $4::timestamptz AND m.redacted_at IS NULL
+JOIN conversations c ON c.workspace_id = me.workspace_id AND c.id = me.conversation_id
+WHERE me.workspace_id = $1 AND (c.id = $2 OR c.contact_id = $3) AND me.direction = 'in'
+  AND (me.in_reply_to = ANY($4::text[]) OR me.references_ids && $4::text[])
+  AND me.message_id <> $5 AND me.created_at >= $6::timestamptz AND m.redacted_at IS NULL
   AND (me.quoted OR me.raw_key IS NOT NULL)
 ORDER BY me.created_at, me.message_id
 `
@@ -1560,25 +1566,28 @@ ORDER BY me.created_at, me.message_id
 type ListLaterInboundEmailsParams struct {
 	WorkspaceID    uuid.UUID
 	ConversationID uuid.UUID
+	ContactID      uuid.UUID
+	HeaderIds      []string
 	MessageID      uuid.UUID
 	Since          time.Time
 }
 
 type ListLaterInboundEmailsRow struct {
-	MessageID     uuid.UUID
-	FullText      string
-	FullHtml      *string
-	RawKey        *string
-	InReplyTo     *string
-	ReferencesIds []string
-	Body          string
-	Html          *string
+	MessageID uuid.UUID
+	FullText  string
+	FullHtml  *string
+	RawKey    *string
+	Body      string
+	Html      *string
 }
 
+// The contact's other conversations count too: a split may have moved a quoting e-mail there.
 func (q *Queries) ListLaterInboundEmails(ctx context.Context, arg ListLaterInboundEmailsParams) ([]ListLaterInboundEmailsRow, error) {
 	rows, err := q.db.Query(ctx, listLaterInboundEmails,
 		arg.WorkspaceID,
 		arg.ConversationID,
+		arg.ContactID,
+		arg.HeaderIds,
 		arg.MessageID,
 		arg.Since,
 	)
@@ -1594,8 +1603,6 @@ func (q *Queries) ListLaterInboundEmails(ctx context.Context, arg ListLaterInbou
 			&i.FullText,
 			&i.FullHtml,
 			&i.RawKey,
-			&i.InReplyTo,
-			&i.ReferencesIds,
 			&i.Body,
 			&i.Html,
 		); err != nil {

@@ -6352,6 +6352,10 @@ msgstr "Kenalan"
 msgid "Contact attribute"
 msgstr "Atribut kenalan"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mel kenalan"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Medan kenalan"
@@ -20621,9 +20625,21 @@ msgstr "SPF lulus untuk {spfDomain}, bukan untuk domain penghantaran {from}, jad
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF lulus untuk {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Perbualan telah dipisahkan"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Pecahkan mengikut"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Dipisahkan daripada perbualan lain"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Mesej dipisahkan ke dalam perbualan baharu"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva mematikan titik akhir yang gagal pada setiap percubaan selama 24 ja
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Nota Yuva sendiri tidak boleh diubah."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "E-mel kenalan"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Perbualan telah dipisahkan"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Dipisahkan daripada perbualan lain"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Mesej dipisahkan ke dalam perbualan baharu"

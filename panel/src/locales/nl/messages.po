@@ -6352,6 +6352,10 @@ msgstr "Contact"
 msgid "Contact attribute"
 msgstr "Contactattribuut"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mail van contact"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "Contactvelden"
@@ -20621,9 +20625,21 @@ msgstr "SPF slaagt voor {spfDomain}, niet voor het afzenderdomein {from}, dus DM
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF slaagt voor {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "Een gesprek is gesplitst"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Splitsen op"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "Afgesplitst van een ander gesprek"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "Berichten afgesplitst naar een nieuw gesprek"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "Yuva schakelt een eindpunt uit dat 24 uur lang bij elke poging faalde of
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "De eigen notities van Yuva kunnen niet worden gewijzigd."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "E-mail van contact"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Een gesprek is gesplitst"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Afgesplitst van een ander gesprek"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Berichten afgesplitst naar een nieuw gesprek"

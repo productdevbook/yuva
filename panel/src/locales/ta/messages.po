@@ -6352,6 +6352,10 @@ msgstr "தொடர்பு"
 msgid "Contact attribute"
 msgstr "தொடர்பின் பண்புக்கூறு"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "தொடர்பின் மின்னஞ்சல்"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "தொடர்புப் புலங்கள்"
@@ -20621,9 +20625,21 @@ msgstr "SPF {spfDomain}-க்குத் தேர்ச்சி பெறு
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}-க்கு SPF தேர்ச்சி பெறுகிறது."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "ஒரு உரையாடல் பிரிக்கப்பட்டது"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "இதன்படி பிரி"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "மற்றொரு உரையாடலிலிருந்து பிரிக்கப்பட்டது"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "செய்திகள் புதிய உரையாடலாகப் பிரிக்கப்பட்டன"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "24 மணி நேரம் ஒவ்வொரு முயற்சி
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva-வின் சொந்தக் குறிப்புகளை மாற்ற முடியாது."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "தொடர்பின் மின்னஞ்சல்"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ஒரு உரையாடல் பிரிக்கப்பட்டது"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "மற்றொரு உரையாடலிலிருந்து பிரிக்கப்பட்டது"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "செய்திகள் புதிய உரையாடலாகப் பிரிக்கப்பட்டன"

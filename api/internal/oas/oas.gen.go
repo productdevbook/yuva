@@ -1225,6 +1225,7 @@ const (
 	AuditConversationDeleted                     AuditAction = "conversation.deleted"
 	AuditConversationMerged                      AuditAction = "conversation.merged"
 	AuditConversationRestored                    AuditAction = "conversation.restored"
+	AuditConversationSplit                       AuditAction = "conversation.split"
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
@@ -1364,6 +1365,8 @@ func (e AuditAction) Valid() bool {
 	case AuditConversationMerged:
 		return true
 	case AuditConversationRestored:
+		return true
+	case AuditConversationSplit:
 		return true
 	case AuditConversationTrashed:
 		return true
@@ -1756,6 +1759,7 @@ const (
 	AutomationFieldCc               AutomationConditionField = "cc"
 	AutomationFieldChannelKind      AutomationConditionField = "channel_kind"
 	AutomationFieldContactAttribute AutomationConditionField = "contact_attribute"
+	AutomationFieldContactEmail     AutomationConditionField = "contact_email"
 	AutomationFieldCustomField      AutomationConditionField = "custom_field"
 	AutomationFieldFeedbackCategory AutomationConditionField = "feedback_category"
 	AutomationFieldFrom             AutomationConditionField = "from"
@@ -1784,6 +1788,8 @@ func (e AutomationConditionField) Valid() bool {
 	case AutomationFieldChannelKind:
 		return true
 	case AutomationFieldContactAttribute:
+		return true
+	case AutomationFieldContactEmail:
 		return true
 	case AutomationFieldCustomField:
 		return true
@@ -4404,6 +4410,8 @@ const (
 	Rated                     EventType = "rated"
 	RuleApplied               EventType = "rule_applied"
 	SpamFlagged               EventType = "spam_flagged"
+	SplitFrom                 EventType = "split_from"
+	SplitTo                   EventType = "split_to"
 	StatusChanged             EventType = "status_changed"
 	Unassigned                EventType = "unassigned"
 )
@@ -4432,6 +4440,10 @@ func (e EventType) Valid() bool {
 	case RuleApplied:
 		return true
 	case SpamFlagged:
+		return true
+	case SplitFrom:
+		return true
+	case SplitTo:
 		return true
 	case StatusChanged:
 		return true
@@ -11861,6 +11873,8 @@ type Attributes map[string]interface{}
 //   - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
 //     `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
 //     target is the conversation the others went into; `inbox_id`, `source_count`.
+//     `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
+//     `message_count` (the messages, notes and forwards moved).
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12028,6 +12042,8 @@ type AuditEntry struct {
 	// - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
 	//   `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
 	//   target is the conversation the others went into; `inbox_id`, `source_count`.
+	//   `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
+	//   `message_count` (the messages, notes and forwards moved).
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12232,10 +12248,16 @@ type AutomationCondition struct {
 	//   `not_contains`, `is_set`, `is_not_set`) with `key`: a contact attribute, or a conversation
 	//   custom field (`CustomField.key`). Numbers, checkboxes and dates compare as their JSON
 	//   text (`42`, `true`, `2026-01-31`).
+	// - `contact_email` (`contains`, `not_contains`, `equals`; case-insensitive, a value of 3 to
+	//   200 characters without spaces or commas): any of the contact's addresses (`Contact.emails`;
+	//   a typed, unconfirmed one does not count). `equals` takes a whole address
+	//   (`jane@example.com`) or an exact domain (`@example.com` or `example.com`, not its
+	//   subdomains). `not_contains` holds when none contains the value, also without an address.
+	//   Every trigger but `mail_received`, which has `from` (`400 validation_failed`).
 	// - `label` (`in`: has any of the labels, `not_in`: has none of them), `team` (`in`, `not_in`
 	//   with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
 	// - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
-	//   inbox without hours is always inside.
+	//   inbox without hours is always inside, except on its closed days.
 	// - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
 	//   `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
 	//   brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -12261,10 +12283,16 @@ type AutomationCondition struct {
 //     `not_contains`, `is_set`, `is_not_set`) with `key`: a contact attribute, or a conversation
 //     custom field (`CustomField.key`). Numbers, checkboxes and dates compare as their JSON
 //     text (`42`, `true`, `2026-01-31`).
+//   - `contact_email` (`contains`, `not_contains`, `equals`; case-insensitive, a value of 3 to
+//     200 characters without spaces or commas): any of the contact's addresses (`Contact.emails`;
+//     a typed, unconfirmed one does not count). `equals` takes a whole address
+//     (`jane@example.com`) or an exact domain (`@example.com` or `example.com`, not its
+//     subdomains). `not_contains` holds when none contains the value, also without an address.
+//     Every trigger but `mail_received`, which has `from` (`400 validation_failed`).
 //   - `label` (`in`: has any of the labels, `not_in`: has none of them), `team` (`in`, `not_in`
 //     with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
 //   - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
-//     inbox without hours is always inside.
+//     inbox without hours is always inside, except on its closed days.
 //   - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
 //     `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
 //     brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -12306,7 +12334,8 @@ type AutomationRule struct {
 	// runs.
 	SavedBy AutomationRuleAuthor `json:"saved_by"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -12345,7 +12374,8 @@ type AutomationRuleCreate struct {
 	InboxId     *uuid.UUID `json:"inbox_id,omitempty"`
 	Name        string     `json:"name"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -12371,7 +12401,8 @@ type AutomationRulePreview struct {
 	Conditions *[]AutomationCondition `json:"conditions,omitempty"`
 	InboxId    uuid.UUID              `json:"inbox_id"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -12434,7 +12465,8 @@ type AutomationRuleUpdate struct {
 	InboxId nullable.Nullable[uuid.UUID] `json:"inbox_id,omitempty"`
 	Name    *string                      `json:"name,omitempty"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -12469,7 +12501,8 @@ type AutomationRun struct {
 	Outcome AutomationRunOutcome `json:"outcome"`
 	RuleId  uuid.UUID            `json:"rule_id"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -12527,7 +12560,8 @@ type AutomationRunPage struct {
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
-// AutomationTrigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+// AutomationTrigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+// by a split.
 // `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 // the status changed, also when a contact's message or the snooze time reopened it.
 // `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -13908,10 +13942,37 @@ type BulkResult struct {
 	Succeeded []uuid.UUID `json:"succeeded"`
 }
 
-// BusinessHours When `enabled` is false the inbox counts as always open.
+// BusinessHours When `enabled` is false the inbox counts as always open, except on its closed days
+// (`closures`).
 type BusinessHours struct {
+	// Closures Closed days. Always present in answers. Absent on write keeps the stored list; `[]`
+	// clears it.
+	Closures  *[]BusinessHoursClosure `json:"closures,omitempty"`
 	Enabled   bool                    `json:"enabled"`
 	Intervals []BusinessHoursInterval `json:"intervals"`
+}
+
+// BusinessHoursClosure Whole days, in the inbox's timezone, on which it is closed whatever its weekly hours say. A
+// closure spans at most 366 days, a yearly one at most 31.
+type BusinessHoursClosure struct {
+	// From The first closed day.
+	//
+	// Examples: 2026-12-24
+	From openapi_types.Date `json:"from"`
+
+	// Name For members only; never sent on `/client/v1`.
+	//
+	// Examples: Winter break
+	Name *string `json:"name,omitempty"`
+
+	// To The last closed day, not before `from`.
+	//
+	// Examples: 2027-01-01
+	To openapi_types.Date `json:"to"`
+
+	// Yearly Closed on these days every year, whatever year `from` and `to` name; 29 February counts
+	// only in leap years. `false` when absent.
+	Yearly *bool `json:"yearly,omitempty"`
 }
 
 // BusinessHoursInterval defines model for BusinessHoursInterval.
@@ -15033,7 +15094,11 @@ type ClientConversation struct {
 	LastReadByMemberAt *time.Time `json:"last_read_by_member_at,omitempty"`
 
 	// Rating The contact's rating since the last close; absent when they have not rated it.
-	Rating  *Rating            `json:"rating,omitempty"`
+	Rating *Rating `json:"rating,omitempty"`
+
+	// SplitAt When a member last moved messages out of it into a new conversation, or created it that
+	// way; absent otherwise. Load its messages again when it changes.
+	SplitAt *time.Time         `json:"split_at,omitempty"`
 	Status  ConversationStatus `json:"status"`
 	Subject string             `json:"subject"`
 
@@ -15142,14 +15207,17 @@ type ClientConversationStatus struct {
 	// FeedbackProgress `feedback` conversations only: `feedback.progress` now. Every frame carries the current
 	// value, so an absent `feedback_progress` means none (cleared): replace the shown progress
 	// with the frame's, do not merge.
-	FeedbackProgress *FeedbackProgress  `json:"feedback_progress,omitempty"`
-	Id               uuid.UUID          `json:"id"`
-	Rating           *Rating            `json:"rating,omitempty"`
-	Status           ConversationStatus `json:"status"`
-	UpdatedAt        time.Time          `json:"updated_at"`
+	FeedbackProgress *FeedbackProgress `json:"feedback_progress,omitempty"`
+	Id               uuid.UUID         `json:"id"`
+	Rating           *Rating           `json:"rating,omitempty"`
+
+	// SplitAt As on `ClientConversation`.
+	SplitAt   *time.Time         `json:"split_at,omitempty"`
+	Status    ConversationStatus `json:"status"`
+	UpdatedAt time.Time          `json:"updated_at"`
 }
 
-// ClientConversationUpdatedEvent The conversation's status or a feedback's progress changed.
+// ClientConversationUpdatedEvent The conversation's status, a feedback's progress or `split_at` changed.
 type ClientConversationUpdatedEvent struct {
 	ConversationId uuid.UUID                          `json:"conversation_id"`
 	CreatedAt      time.Time                          `json:"created_at"`
@@ -15491,7 +15559,8 @@ type ClientInbox struct {
 	Attachments ClientAttachmentLimits `json:"attachments"`
 	Branding    ClientInboxBranding    `json:"branding"`
 
-	// BusinessHours When `enabled` is false the inbox counts as always open.
+	// BusinessHours When `enabled` is false the inbox counts as always open, except on its closed days
+	// (`closures`).
 	BusinessHours BusinessHours      `json:"business_hours"`
 	Chat          ClientChatSettings `json:"chat"`
 
@@ -15523,7 +15592,8 @@ type ClientInbox struct {
 	Mode InboxMode `json:"mode"`
 	Name string    `json:"name"`
 
-	// OpenNow Within business hours now (always true when they are not enabled).
+	// OpenNow Within business hours now and not on a closed day (always true when the hours are not
+	// enabled and today is no closed day).
 	OpenNow bool `json:"open_now"`
 
 	// Presence Who can answer now, in a `live` inbox.
@@ -17027,6 +17097,14 @@ type Conversation struct {
 	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
 	SpamSpread *int `json:"spam_spread,omitempty"`
 
+	// SplitAt Read-only. When it was last split or was created by a split; absent otherwise. Load its
+	// messages again when it changes.
+	SplitAt *time.Time `json:"split_at,omitempty"`
+
+	// SplitFromId Read-only. The conversation it was split from (`POST /v1/conversations/{id}/split`);
+	// absent otherwise or when that conversation is gone.
+	SplitFromId *uuid.UUID `json:"split_from_id,omitempty"`
+
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
 	// sessions) and in the `conversation.updated` event a member's own star change sends to
@@ -17528,6 +17606,14 @@ type ConversationListItem struct {
 	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
 	SpamSpread *int `json:"spam_spread,omitempty"`
 
+	// SplitAt Read-only. When it was last split or was created by a split; absent otherwise. Load its
+	// messages again when it changes.
+	SplitAt *time.Time `json:"split_at,omitempty"`
+
+	// SplitFromId Read-only. The conversation it was split from (`POST /v1/conversations/{id}/split`);
+	// absent otherwise or when that conversation is gone.
+	SplitFromId *uuid.UUID `json:"split_from_id,omitempty"`
+
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
 	// sessions) and in the `conversation.updated` event a member's own star change sends to
@@ -17811,6 +17897,18 @@ type ConversationSlaTarget struct {
 	// `resolution`: from the conversation's creation to its first close.
 	Target   SlaTargetName `json:"target"`
 	WarnedAt *time.Time    `json:"warned_at,omitempty"`
+}
+
+// ConversationSplitRequest defines model for ConversationSplitRequest.
+type ConversationSplitRequest struct {
+	// IncludeLater Move every later message, note and forward too.
+	IncludeLater *bool `json:"include_later,omitempty"`
+
+	// MessageId A message of this conversation that the contact wrote.
+	MessageId uuid.UUID `json:"message_id"`
+
+	// Subject The new conversation's subject; blank is the same as absent.
+	Subject *string `json:"subject,omitempty"`
 }
 
 // ConversationStatus defines model for ConversationStatus.
@@ -21715,7 +21813,8 @@ type Inbox struct {
 	AssignmentMode AssignmentMode `json:"assignment_mode"`
 	Branding       InboxBranding  `json:"branding"`
 
-	// BusinessHours When `enabled` is false the inbox counts as always open.
+	// BusinessHours When `enabled` is false the inbox counts as always open, except on its closed days
+	// (`closures`).
 	BusinessHours BusinessHours `json:"business_hours"`
 
 	// ChannelCounts How many channels of each kind the inbox has; on `GET /v1/inboxes` and `GET /v1/inboxes/{id}`.
@@ -21877,7 +21976,8 @@ type InboxCreate struct {
 	AssignmentMode *AssignmentMode `json:"assignment_mode,omitempty"`
 	Branding       *InboxBranding  `json:"branding,omitempty"`
 
-	// BusinessHours When `enabled` is false the inbox counts as always open.
+	// BusinessHours When `enabled` is false the inbox counts as always open, except on its closed days
+	// (`closures`).
 	BusinessHours *BusinessHours `json:"business_hours,omitempty"`
 
 	// DefaultLocale A BCP 47 language tag.
@@ -22205,7 +22305,8 @@ type InboxUpdate struct {
 	AssignmentMode *AssignmentMode `json:"assignment_mode,omitempty"`
 	Branding       *InboxBranding  `json:"branding,omitempty"`
 
-	// BusinessHours When `enabled` is false the inbox counts as always open.
+	// BusinessHours When `enabled` is false the inbox counts as always open, except on its closed days
+	// (`closures`).
 	BusinessHours *BusinessHours `json:"business_hours,omitempty"`
 
 	// DefaultLocale A BCP 47 language tag.
@@ -22979,7 +23080,8 @@ type MailFilterSuggestion struct {
 	InboxId    uuid.UUID             `json:"inbox_id"`
 	Name       string                `json:"name"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -23929,6 +24031,9 @@ type MessageEvent struct {
 
 	// Broadcast `broadcast_reply` only: the broadcast the contact answered; the first entry of the conversation.
 	Broadcast *BroadcastRef `json:"broadcast,omitempty"`
+
+	// ConversationId `split_from` and `split_to` only: the conversation this one was split from, or the one its messages went to. It may be gone by now.
+	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
 
 	// FeedbackProgress `feedback_progress` only: the new progress, `null` when it was cleared.
 	FeedbackProgress nullable.Nullable[FeedbackProgress] `json:"feedback_progress,omitempty"`
@@ -27986,6 +28091,14 @@ type StatusIncidentConversation struct {
 	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
 	SpamSpread *int `json:"spam_spread,omitempty"`
 
+	// SplitAt Read-only. When it was last split or was created by a split; absent otherwise. Load its
+	// messages again when it changes.
+	SplitAt *time.Time `json:"split_at,omitempty"`
+
+	// SplitFromId Read-only. The conversation it was split from (`POST /v1/conversations/{id}/split`);
+	// absent otherwise or when that conversation is gone.
+	SplitFromId *uuid.UUID `json:"split_from_id,omitempty"`
+
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
 	// sessions) and in the `conversation.updated` event a member's own star change sends to
@@ -29510,7 +29623,8 @@ type WebhookAutomationTriggeredData struct {
 	Conversation Conversation      `json:"conversation"`
 	Rule         AutomationRuleRef `json:"rule"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -32693,6 +32807,15 @@ type MarkConversationReadParams struct {
 
 // RestoreConversationParams defines parameters for RestoreConversation.
 type RestoreConversationParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SplitConversationParams defines parameters for SplitConversation.
+type SplitConversationParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -36479,6 +36602,9 @@ type AddConversationParticipantJSONRequestBody = ConversationParticipantCreate
 
 // MarkConversationReadJSONRequestBody defines body for MarkConversationRead for application/json ContentType.
 type MarkConversationReadJSONRequestBody = ConversationReadCreate
+
+// SplitConversationJSONRequestBody defines body for SplitConversation for application/json ContentType.
+type SplitConversationJSONRequestBody = ConversationSplitRequest
 
 // SetMemberTypingJSONRequestBody defines body for SetMemberTyping for application/json ContentType.
 type SetMemberTypingJSONRequestBody = TypingCreate
@@ -42044,6 +42170,9 @@ type ServerInterface interface {
 	// RestoreConversation Bring a conversation back from the trash
 	// (POST /v1/conversations/{conversationId}/restore)
 	RestoreConversation(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params RestoreConversationParams)
+	// SplitConversation Split a customer message into a new conversation
+	// (POST /v1/conversations/{conversationId}/split)
+	SplitConversation(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SplitConversationParams)
 	// UnstarConversation Remove a star
 	// (DELETE /v1/conversations/{conversationId}/star)
 	UnstarConversation(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params UnstarConversationParams)
@@ -58166,6 +58295,75 @@ func (siw *ServerInterfaceWrapper) RestoreConversation(w http.ResponseWriter, r 
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.RestoreConversation(w, r, conversationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SplitConversation operation middleware
+func (siw *ServerInterfaceWrapper) SplitConversation(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "conversationId" -------------
+	var conversationId ConversationId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "conversationId", r.PathValue("conversationId"), &conversationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "conversationId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SplitConversationParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SplitConversation(w, r, conversationId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -79533,6 +79731,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/restore", wrapper.RestoreConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/move", wrapper.MoveConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/merge", wrapper.MergeConversations)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/split", wrapper.SplitConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/discussion", wrapper.CreateDiscussionFromConversation)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversations/{conversationId}/messages", wrapper.ListMessages)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/messages", wrapper.CreateMessage)
@@ -105292,6 +105491,116 @@ func (response RestoreConversation409ApplicationProblemPlusJSONResponse) VisitRe
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SplitConversationRequestObject struct {
+	ConversationId ConversationId `json:"conversationId"`
+	Params         SplitConversationParams
+	Body           *SplitConversationJSONRequestBody
+}
+
+type SplitConversationResponseObject interface {
+	VisitSplitConversationResponse(w http.ResponseWriter) error
+}
+
+type SplitConversation201JSONResponse Conversation
+
+func (response SplitConversation201JSONResponse) VisitSplitConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SplitConversation400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SplitConversation400ApplicationProblemPlusJSONResponse) VisitSplitConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SplitConversation401ApplicationProblemPlusJSONResponse Problem
+
+func (response SplitConversation401ApplicationProblemPlusJSONResponse) VisitSplitConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SplitConversation403ApplicationProblemPlusJSONResponse Problem
+
+func (response SplitConversation403ApplicationProblemPlusJSONResponse) VisitSplitConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SplitConversation404ApplicationProblemPlusJSONResponse Problem
+
+func (response SplitConversation404ApplicationProblemPlusJSONResponse) VisitSplitConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SplitConversation409ApplicationProblemPlusJSONResponse Problem
+
+func (response SplitConversation409ApplicationProblemPlusJSONResponse) VisitSplitConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SplitConversation422ApplicationProblemPlusJSONResponse Problem
+
+func (response SplitConversation422ApplicationProblemPlusJSONResponse) VisitSplitConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -134174,6 +134483,9 @@ type StrictServerInterface interface {
 	// RestoreConversation Bring a conversation back from the trash
 	// (POST /v1/conversations/{conversationId}/restore)
 	RestoreConversation(ctx context.Context, request RestoreConversationRequestObject) (RestoreConversationResponseObject, error)
+	// SplitConversation Split a customer message into a new conversation
+	// (POST /v1/conversations/{conversationId}/split)
+	SplitConversation(ctx context.Context, request SplitConversationRequestObject) (SplitConversationResponseObject, error)
 	// UnstarConversation Remove a star
 	// (DELETE /v1/conversations/{conversationId}/star)
 	UnstarConversation(ctx context.Context, request UnstarConversationRequestObject) (UnstarConversationResponseObject, error)
@@ -143125,6 +143437,40 @@ func (sh *strictHandler) RestoreConversation(w http.ResponseWriter, r *http.Requ
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(RestoreConversationResponseObject); ok {
 		if err := validResponse.VisitRestoreConversationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SplitConversation operation middleware
+func (sh *strictHandler) SplitConversation(w http.ResponseWriter, r *http.Request, conversationId ConversationId, params SplitConversationParams) {
+	var request SplitConversationRequestObject
+
+	request.ConversationId = conversationId
+	request.Params = params
+
+	var body SplitConversationJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SplitConversation(ctx, request.(SplitConversationRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SplitConversation")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SplitConversationResponseObject); ok {
+		if err := validResponse.VisitSplitConversationResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

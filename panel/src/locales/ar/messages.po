@@ -6352,6 +6352,10 @@ msgstr "جهة الاتصال"
 msgid "Contact attribute"
 msgstr "سمة جهة الاتصال"
 
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "البريد الإلكتروني لجهة الاتصال"
+
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
 msgstr "حقول جهة الاتصال"
@@ -20621,9 +20625,21 @@ msgstr "ينجح SPF لـ {spfDomain}، وليس لنطاق الإرسال {from
 msgid "SPF passes for {spfDomain}."
 msgstr "ينجح SPF لـ {spfDomain}."
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Split a conversation"
+msgstr "تم تقسيم محادثة"
+
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "تقسيم حسب"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split from another conversation"
+msgstr "فُصلت من محادثة أخرى"
+
+#: src/features/conversation/messages/Events.tsx
+msgid "Split messages into a new conversation"
+msgstr "نُقلت رسائل إلى محادثة جديدة"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -27068,19 +27084,3 @@ msgstr "توقف Yuva نقطة النهاية التي فشلت كل محاول�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "لا يمكن تغيير ملاحظات Yuva نفسها."
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "البريد الإلكتروني لجهة الاتصال"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "تم تقسيم محادثة"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "فُصلت من محادثة أخرى"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "نُقلت رسائل إلى محادثة جديدة"
