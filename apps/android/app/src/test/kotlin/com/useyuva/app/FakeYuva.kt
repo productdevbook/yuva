@@ -125,7 +125,9 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
     }
 
     @Synchronized private fun workspace(request: Request): Answer {
-        val answer = answers["${request.method} ${request.url.encodedPath}"] ?: return Answer(404, "<html>")
+        val call = "${request.method} ${request.url.encodedPath}"
+        val device = grant(request)?.takeIf { call == "POST /v1/me/devices" }?.let { Answer(201, """{"id":"device-${it.member.id}"}""") }
+        val answer = answers[call] ?: device ?: return Answer(404, "<html>")
         if (!isSignedIn(request)) return expired
         if (lostAnswers > 0) {
             lostAnswers--
@@ -143,7 +145,9 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
         return FakeSocket().also { sockets += it }
     }
 
-    private fun isSignedIn(request: Request) = grants.any { "Bearer ${it.access}" == request.header("Authorization") }
+    private fun grant(request: Request) = grants.firstOrNull { "Bearer ${it.access}" == request.header("Authorization") }
+
+    private fun isSignedIn(request: Request) = grant(request) != null
 
     private val expired = Answer(401, """{"status":401,"code":"token_expired","detail":"the access token has expired; refresh it"}""")
 
@@ -228,6 +232,7 @@ class MemoryStore : SecretStore {
 
     /** Fails the next writes, as a full disk does. */
     @Volatile var refusedWrites = 0
+    @Volatile var refusedDeletes = 0
 
     override fun read(key: String): ByteArray? = items[key]
 
@@ -239,7 +244,11 @@ class MemoryStore : SecretStore {
         items[key] = data
     }
 
-    override fun delete(key: String) {
+    @Synchronized override fun delete(key: String) {
+        if (refusedDeletes > 0) {
+            refusedDeletes--
+            throw SecretStoreException("no space", IOException())
+        }
         items.remove(key)
     }
 

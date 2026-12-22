@@ -289,4 +289,24 @@
     <string name="add_attribute">Attribut hinzufügen</string>
     <string name="discard_title">Änderungen verwerfen?</string>
     <string name="discard">Verwerfen</string>
+    <string name="notifications">Benachrichtigungen</string>
+    <string name="notify_title">Erfahren, wenn Kunden schreiben</string>
+    <string name="notify_text">Yuva kann dich über neue Nachrichten und über Unterhaltungen informieren, die dich brauchen. Nur dieses Gerät kann lesen, was dein Server sendet.</string>
+    <string name="notify_turn_on">Benachrichtigungen aktivieren</string>
+    <string name="not_now">Nicht jetzt</string>
+    <string name="notify_on">An</string>
+    <string name="notify_off">Aus</string>
+    <string name="notify_turning_on">Wird aktiviert…</string>
+    <string name="notify_unavailable">Nicht verfügbar</string>
+    <string name="notify_failed">Nicht aktiviert</string>
+    <string name="notify_denied">Erlaube Benachrichtigungen in den Einstellungen, um von neuen Nachrichten zu erfahren.</string>
+    <string name="notify_not_built">Dieser Build der App kann keine Benachrichtigungen empfangen.</string>
+    <string name="notify_not_offered">%1$s sendet keine Benachrichtigungen an die App.</string>
+    <string name="notify_failed_text">Yuva versucht es erneut, wenn du die App mit einer Verbindung öffnest.</string>
+    <string name="channel_messages">Kundennachrichten</string>
+    <string name="channel_other">Zuweisungen, Erwähnungen und Hinweise</string>
+    <string name="channel_unsent">Nicht gesendete Antworten</string>
+    <string name="push_fallback">Neue Aktivität in Yuva</string>
+    <string name="reply_not_sent">Antwort nicht gesendet</string>
+    <string name="reply_not_sent_yet">Antwort noch nicht gesendet</string>
 </resources>

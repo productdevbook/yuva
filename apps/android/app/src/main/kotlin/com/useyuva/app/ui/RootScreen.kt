@@ -58,6 +58,8 @@ import androidx.lifecycle.withResumed
 import com.useyuva.app.R
 import com.useyuva.app.accounts.Account
 import com.useyuva.app.accounts.Accounts
+import com.useyuva.app.push.Pushes
+import com.useyuva.app.push.Route as NoticeRoute
 import com.useyuva.app.signin.SignIn
 import com.useyuva.app.ui.inbox.InboxScreen
 import com.useyuva.app.ui.thread.ThreadScreen
@@ -68,7 +70,7 @@ import kotlinx.coroutines.launch
 private val TwoPanes = 600.dp
 
 @Composable
-fun RootScreen(accounts: Accounts, signIn: SignIn) {
+fun RootScreen(accounts: Accounts, signIn: SignIn, pushes: Pushes) {
     val scope = rememberCoroutineScope()
     var isAddingServer by rememberSaveable { mutableStateOf(false) }
     val showsServer = accounts.items.isEmpty() || isAddingServer
@@ -76,6 +78,7 @@ fun RootScreen(accounts: Accounts, signIn: SignIn) {
     OpenBrowser(signIn)
     LifecycleStartEffect(accounts) {
         accounts.sendWaiting()
+        pushes.update()
         val refresh = scope.launch { accounts.refreshAll() }
         onStopOrDispose {
             refresh.cancel()
@@ -87,12 +90,13 @@ fun RootScreen(accounts: Accounts, signIn: SignIn) {
         isAddingServer = false
         signIn.isDone = false
     }
+    LaunchedEffect(pushes.route) { if (pushes.route != null) isAddingServer = false }
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainer) {
         if (accounts.items.isEmpty()) {
             ServerScreen(signIn)
         } else {
-            Workspaces(accounts, signIn, onAddServer = {
+            Workspaces(accounts, signIn, pushes, onAddServer = {
                 signIn.error = null
                 isAddingServer = true
             })
@@ -118,6 +122,7 @@ fun RootScreen(accounts: Accounts, signIn: SignIn) {
     accounts.removed?.let {
         Notice(stringResource(R.string.removed_title), stringResource(R.string.removed_text, it.workspaceName)) { accounts.removed = null }
     }
+    if (pushes.hasToExplain && !isAddingServer) NotificationReason(pushes)
 }
 
 @Composable
@@ -171,7 +176,7 @@ private sealed interface Route {
 }
 
 @Composable
-private fun Workspaces(accounts: Accounts, signIn: SignIn, onAddServer: () -> Unit) {
+private fun Workspaces(accounts: Accounts, signIn: SignIn, pushes: Pushes, onAddServer: () -> Unit) {
     val scope = rememberCoroutineScope()
     var signingOut by remember { mutableStateOf<Account?>(null) }
     val selection = accounts.account(accounts.selection)
@@ -180,8 +185,15 @@ private fun Workspaces(accounts: Accounts, signIn: SignIn, onAddServer: () -> Un
     val place = if (isActive && saved.workspace == selection.id) saved else Place(selection?.id)
     if (isActive) accounts.workspace(selection.id)?.let { StayLive(it) }
 
+    LaunchedEffect(pushes.route) {
+        val route = pushes.route ?: return@LaunchedEffect
+        accounts.selection = route.account
+        saved = Place(route.account, conversation = route.conversation)
+        pushes.route = null
+    }
+
     val screens = Screens(
-        accounts, signIn,
+        accounts, signIn, pushes,
         onAddServer = onAddServer,
         onSignOut = { signingOut = it },
         onRemove = { if (accounts.unsent(it.id) > 0) signingOut = it else scope.launch { accounts.signOut(it.id) } },
@@ -250,6 +262,7 @@ private fun StayLive(workspace: Workspace) {
 private class Screens(
     private val accounts: Accounts,
     private val signIn: SignIn,
+    private val pushes: Pushes,
     private val onAddServer: () -> Unit,
     private val onSignOut: (Account) -> Unit,
     private val onRemove: (Account) -> Unit,
@@ -286,7 +299,7 @@ private class Screens(
         val close = { closePage(place) }
         when (page) {
             Page.Activity -> workspace?.let { open -> ActivityScreen(open, close) { onPlace(place.copy(conversation = it)) } }
-            Page.Account -> AccountScreen(account, accounts, close) { onSignOut(account) }
+            Page.Account -> AccountScreen(account, accounts, pushes, close) { onSignOut(account) }
             Page.Outbox -> workspace?.let { open -> OutboxScreen(open.outbox, close) { onPlace(place.copy(conversation = it)) } }
         }
     }
@@ -294,6 +307,11 @@ private class Screens(
     @Composable
     fun Thread(id: String, conversation: String, place: Place, isAlone: Boolean) = Account(id) { _, workspace ->
         if (workspace == null) return@Account
+        LifecycleStartEffect(id, conversation) {
+            val route = NoticeRoute(id, conversation)
+            pushes.opened(route)
+            onStopOrDispose { pushes.closed(route) }
+        }
         ThreadScreen(
             workspace, conversation,
             onBack = if (isAlone) ({ onPlace(place.copy(conversation = null)) }) else null,

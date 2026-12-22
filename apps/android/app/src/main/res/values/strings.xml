@@ -290,4 +290,24 @@
     <string name="add_attribute">Add attribute</string>
     <string name="discard_title">Discard changes?</string>
     <string name="discard">Discard</string>
+    <string name="notifications">Notifications</string>
+    <string name="notify_title">Know when customers write</string>
+    <string name="notify_text">Yuva can tell you about new messages and about conversations that need you. Only this device can read what your server sends.</string>
+    <string name="notify_turn_on">Turn on notifications</string>
+    <string name="not_now">Not now</string>
+    <string name="notify_on">On</string>
+    <string name="notify_off">Off</string>
+    <string name="notify_turning_on">Turning on…</string>
+    <string name="notify_unavailable">Not available</string>
+    <string name="notify_failed">Not turned on</string>
+    <string name="notify_denied">Allow notifications in the settings to hear about new messages.</string>
+    <string name="notify_not_built">This build of the app cannot receive notifications.</string>
+    <string name="notify_not_offered">%1$s does not send notifications to the app.</string>
+    <string name="notify_failed_text">Yuva tries again when you open it with a connection.</string>
+    <string name="channel_messages">Customer messages</string>
+    <string name="channel_other">Assignments, mentions and alerts</string>
+    <string name="channel_unsent">Replies not sent</string>
+    <string name="push_fallback">New activity in Yuva</string>
+    <string name="reply_not_sent">Reply not sent</string>
+    <string name="reply_not_sent_yet">Reply not sent yet</string>
 </resources>

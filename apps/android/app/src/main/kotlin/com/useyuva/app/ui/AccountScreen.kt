@@ -25,12 +25,13 @@ import com.useyuva.app.R
 import com.useyuva.app.accounts.Account
 import com.useyuva.app.accounts.Accounts
 import com.useyuva.app.api.Role
+import com.useyuva.app.push.Pushes
 import java.time.Instant
 import kotlinx.coroutines.launch
 
 /** Who is signed in to a workspace, and signing out. */
 @Composable
-fun AccountScreen(account: Account, accounts: Accounts, onBack: () -> Unit, onSignOut: () -> Unit) =
+fun AccountScreen(account: Account, accounts: Accounts, pushes: Pushes, onBack: () -> Unit, onSignOut: () -> Unit) =
     PageScaffold(account.workspaceName, subtitle = account.server.name, onBack = onBack) { insets ->
         val scope = rememberCoroutineScope()
         var isRefreshing by remember { mutableStateOf(false) }
@@ -44,11 +45,11 @@ fun AccountScreen(account: Account, accounts: Accounts, onBack: () -> Unit, onSi
                 }
             },
             Modifier.padding(insets).fillMaxSize(),
-        ) { Details(account, accounts.troubles[account.id], onSignOut) }
+        ) { Details(account, accounts.troubles[account.id], pushes, onSignOut) }
     }
 
 @Composable
-private fun Details(account: Account, trouble: Accounts.Trouble?, onSignOut: () -> Unit) {
+private fun Details(account: Account, trouble: Accounts.Trouble?, pushes: Pushes, onSignOut: () -> Unit) {
     val rows = buildList {
         if (account.personName.isNotEmpty()) add(stringResource(R.string.name) to account.personName)
         add(stringResource(R.string.email) to account.email)
@@ -74,6 +75,8 @@ private fun Details(account: Account, trouble: Accounts.Trouble?, onSignOut: () 
                 contentPadding = ItemPadding,
             ) { Text(label) }
         }
+
+        NotificationSection(account, pushes)
 
         Column(Modifier.padding(top = 24.dp)) {
             SegmentedListItem(

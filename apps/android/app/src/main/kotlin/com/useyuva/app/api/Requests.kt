@@ -1,9 +1,11 @@
 package com.useyuva.app.api
 
+import com.useyuva.app.BuildConfig
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -21,6 +23,9 @@ fun JsonObject.body(): RequestBody = toString().toByteArray().toRequestBody("app
 fun strings(values: List<String>) = JsonArray(values.map(::JsonPrimitive))
 
 fun time(time: Instant) = JsonPrimitive(time.truncatedTo(ChronoUnit.SECONDS).toString())
+
+@Serializable
+class RegisteredDevice(val id: String)
 
 /** What the app asks of `/v1`. */
 object Requests {
@@ -72,6 +77,16 @@ object Requests {
     fun inboxMembers(inbox: String) = ApiRequest("/v1/inboxes/$inbox/members", Page.serializer(Member.serializer()))
 
     fun fullEmail(message: String) = ApiRequest("/v1/messages/$message/email", FullEmail.serializer())
+
+    /** Android has one push service, so there is no sandbox. */
+    fun registerDevice(token: String, key: String) = ApiRequest(
+        "/v1/me/devices", "POST",
+        body = json(
+            "platform" to JsonPrimitive("android"), "environment" to JsonPrimitive("production"), "token" to JsonPrimitive(token),
+            "app_id" to JsonPrimitive(BuildConfig.APPLICATION_ID), "key" to JsonPrimitive(key),
+        ),
+        read = RegisteredDevice.serializer().reader(),
+    )
 
     fun attachment(id: String) = ApiRequest("/v1/attachments/$id", read = { it })
 

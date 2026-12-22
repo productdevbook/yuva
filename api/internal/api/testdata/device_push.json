@@ -1,0 +1,17 @@
+{
+  "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "device_id": "0199a3f0-1111-7000-8000-00000000000a",
+  "notification": {
+    "body": "Merhaba 👋 <my> order & the \"blue\" one\nis late",
+    "conversation_id": "0199a3f0-7c1e-7b4a-9d2e-3f1c2b4a5d6e",
+    "event": "message_in_my_conversation",
+    "inbox_id": "0199a3f0-0000-7000-8000-000000000002",
+    "tag": "conversation-0199a3f0-7c1e-7b4a-9d2e-3f1c2b4a5d6e",
+    "title": "Support · Ayşe Yılmaz",
+    "url": "/conversations/0199a3f0-7c1e-7b4a-9d2e-3f1c2b4a5d6e?workspace_id=0199a3f0-0000-7000-8000-000000000001",
+    "workspace_id": "0199a3f0-0000-7000-8000-000000000001"
+  },
+  "badge": 7,
+  "plaintext": "{\"body\":\"Merhaba 👋 <my> order & the \\\"blue\\\" one\\nis late\",\"conversation_id\":\"0199a3f0-7c1e-7b4a-9d2e-3f1c2b4a5d6e\",\"event\":\"message_in_my_conversation\",\"inbox_id\":\"0199a3f0-0000-7000-8000-000000000002\",\"tag\":\"conversation-0199a3f0-7c1e-7b4a-9d2e-3f1c2b4a5d6e\",\"title\":\"Support · Ayşe Yılmaz\",\"url\":\"/conversations/0199a3f0-7c1e-7b4a-9d2e-3f1c2b4a5d6e?workspace_id=0199a3f0-0000-7000-8000-000000000001\",\"workspace_id\":\"0199a3f0-0000-7000-8000-000000000001\",\"badge\":7}",
+  "payload": "Zml4ZWQgbm9uY2UhrfJow86x2ifQw6U1XwGWGDdG0KuAF6zYx9xCGw+bgYR6L0K8vTukTgmI1uSgPJ4ZUKtrhPUDSDqNqdyMTib5Fafc+W0xMlbRzAJFNPFhMfbk5jFFaneeqV8ziTiwEFR9iX7A9H9g6vi4tp9AwNvZ9dHyJZmZRrZvqUzsE4FZNF8+KoYJlMRYw6eMH6vNksSo8FQrVH3srhrNCw8Y6F82/qAt5t+HrlxlWrp6wJ068C7kwqfSV5wtwBzHJg3Akox401pKZmvHNYXxm81D1CnVxq5NA1WJ1zaM09RgrjjRBxSFtQwaGtdE92wiJxV3Rr1n/uI7mV+mr2olBQzDW+2Nd9TQo6jv3Exs/0Isb1G1Np/HPAqkMq/0W8u4+vTVdhN2d7FCdTX+tFK+GzXq1cVIGSLD1CaqP0mQAJUf5WCyFDwJ5CVvXNlpQpTt9Gvj6vw/n0T8/2kKEzOBbtfUIXVs/SfpQ/bn6We6zdjiR4ZfWt+0uocDCsEaWlhMgtmeSz3ar712u0buwOvrulN6IrjtFnURpquAl19D8tNlkF87PTKQxkep7zp5GVdsj+BDJfU7Wb2TMskV30Ugi4J469qmKo+sEIHc7qzWIVYhuegk5pH9fipFUGPLShpB5PxeVQ63X4b+VrGF3tWk"
+}

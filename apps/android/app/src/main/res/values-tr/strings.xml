@@ -289,4 +289,24 @@
     <string name="add_attribute">Özellik ekle</string>
     <string name="discard_title">Değişiklikler silinsin mi?</string>
     <string name="discard">Sil</string>
+    <string name="notifications">Bildirimler</string>
+    <string name="notify_title">Müşteriler yazdığında haberiniz olsun</string>
+    <string name="notify_text">Yuva yeni mesajları ve sizi bekleyen konuşmaları size bildirebilir. Sunucunuzun gönderdiklerini yalnızca bu cihaz okuyabilir.</string>
+    <string name="notify_turn_on">Bildirimleri aç</string>
+    <string name="not_now">Şimdi değil</string>
+    <string name="notify_on">Açık</string>
+    <string name="notify_off">Kapalı</string>
+    <string name="notify_turning_on">Açılıyor…</string>
+    <string name="notify_unavailable">Kullanılamıyor</string>
+    <string name="notify_failed">Açılamadı</string>
+    <string name="notify_denied">Yeni mesajlardan haberdar olmak için ayarlarda bildirimlere izin verin.</string>
+    <string name="notify_not_built">Uygulamanın bu derlemesi bildirim alamaz.</string>
+    <string name="notify_not_offered">%1$s uygulamaya bildirim göndermiyor.</string>
+    <string name="notify_failed_text">Yuva, bağlantı varken açtığınızda yeniden dener.</string>
+    <string name="channel_messages">Müşteri mesajları</string>
+    <string name="channel_other">Atamalar, söz etmeler ve uyarılar</string>
+    <string name="channel_unsent">Gönderilmeyen yanıtlar</string>
+    <string name="push_fallback">Yuva’da yeni etkinlik var</string>
+    <string name="reply_not_sent">Yanıt gönderilmedi</string>
+    <string name="reply_not_sent_yet">Yanıt henüz gönderilmedi</string>
 </resources>
