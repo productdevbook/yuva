@@ -156,7 +156,7 @@ SELECT * FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @
 SELECT * FROM help_articles WHERE workspace_id = @workspace_id AND center_id = @center_id AND id = @id FOR UPDATE;
 
 -- name: UpdateHelpArticle :one
-UPDATE help_articles SET collection_id = sqlc.narg(collection_id), position = @position, paths = @paths::text[], visibility = @visibility, updated_at = @now
+UPDATE help_articles SET collection_id = sqlc.narg(collection_id), position = @position, paths = @paths::text[], visibility = @visibility, ai_use = @ai_use, updated_at = @now
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 

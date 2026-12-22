@@ -77,7 +77,7 @@ export function byCreated({ created_at: a }: ClientMessage, { created_at: b }: C
 export const byActivity = (a: ClientConversation, b: ClientConversation) =>
   time(b.last_message_at ?? b.created_at) - time(a.last_message_at ?? a.created_at)
 export const authorKey = (m: ClientMessage) =>
-  m.author.type === "contact" ? "contact" : `${m.author.type}:${m.author.name ?? ""}`
+  m.author.type === "contact" ? "contact" : `${m.author.type}:${m.author.ai ?? ""}:${m.author.name ?? ""}`
 export const isImage = (a: ClientAttachment) => /^image\/(png|jpeg|gif|webp)$/.test(a.content_type)
 
 export function initialsOf(name: string): string {

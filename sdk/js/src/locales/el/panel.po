@@ -35,6 +35,10 @@ msgstr "Ο/Η {name} μπήκε στη συνομιλία"
 msgid "A bug, an idea, a thank-you"
 msgstr "Ένα σφάλμα, μια ιδέα, ένα ευχαριστώ"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "ΤΝ"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "Όλες οι συνομιλίες"
 msgid "All systems operational"
 msgstr "Όλα τα συστήματα λειτουργούν"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "Πρώτα απαντά ένας πράκτορας ΤΝ."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "Θέλετε να προσθέσετε κάτι; (προαιρετικό)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "Ρωτήστε τον πράκτορα ΤΝ"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "Πώς τα πήγαμε;"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "Θα ήθελα να μιλήσω με άνθρωπο."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "Εντοπίστηκε η αιτία"
 
@@ -303,6 +319,10 @@ msgstr "Μερική διακοπή"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "Με την υποστήριξη του {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "Πολιτική απορρήτου"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "Κατάσταση"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "Λήψη στιγμιότυπου οθόνης"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "Μιλήστε με άνθρωπο"
 
 #: src/panel/home.ts
 msgid "Talk to us"

@@ -314,6 +314,41 @@ func dropAIContexts(ctx context.Context, q *store.Queries, ws, inboxID uuid.UUID
 	return q.DeleteAiContexts(ctx, store.DeleteAiContextsParams{WorkspaceID: ws, InboxID: inboxID})
 }
 
+// aiArticleAudience is who the agent may tell what an article says, empty when it does not use the article.
+func aiArticleAudience(visibility, use string) string {
+	switch {
+	case use == string(oas.HelpAiNever):
+		return ""
+	case visibility == helpPublic, use == string(oas.HelpAiAnswers):
+		return string(oas.AiAudienceCustomers)
+	}
+	return aiAudienceTeam
+}
+
+// readdressArticle follows a change of who may be told what an article says, in the transaction that makes it. The
+// caller holds the center and the article.
+func (s *Server) readdressArticle(ctx context.Context, q *store.Queries, ev *eventBatch, c store.HelpCenter, articleID uuid.UUID, from, to string) error {
+	switch {
+	case from == to:
+		return nil
+	case to == "":
+		return s.forgetArticle(ctx, q, ev, c, articleID, nil)
+	case from == "":
+		return learnArticle(ctx, q, ev, c, articleID)
+	}
+	a, ok, err := lockAIInbox(ctx, q, c.WorkspaceID, c.InboxID)
+	if err != nil || !ok || !a.UseHelpCenter {
+		return err
+	}
+	if to == aiAudienceTeam {
+		if err := s.withdrawAISources(ctx, q, ev, c.WorkspaceID, c.InboxID, []uuid.UUID{articleID}); err != nil {
+			return err
+		}
+	}
+	// Read again and not only marked: the passages can hold an older text until the job has run.
+	return s.storeAIArticle(ctx, q, a, articleID, to)
+}
+
 // learnArticle queues reading an article that was just published, when the center's inbox has an agent that
 // uses articles.
 func learnArticle(ctx context.Context, q *store.Queries, ev *eventBatch, c store.HelpCenter, articleID uuid.UUID) error {
@@ -404,25 +439,36 @@ func (s *Server) IndexAIArticle(ctx context.Context, args AIIndexArticleArgs) er
 		if err != nil {
 			return err
 		}
-		if _, err := q.ShareHelpArticle(ctx, store.ShareHelpArticleParams{WorkspaceID: args.WorkspaceID, CenterID: c.ID, ID: args.ArticleID}); store.IsNotFound(err) {
+		article, err := q.ShareHelpArticle(ctx, store.ShareHelpArticleParams{WorkspaceID: args.WorkspaceID, CenterID: c.ID, ID: args.ArticleID})
+		if store.IsNotFound(err) {
 			return nil
-		} else if err != nil {
+		}
+		if err != nil {
 			return err
 		}
 		a, ok, err := lockAIInbox(ctx, q, c.WorkspaceID, c.InboxID)
 		if err != nil || !ok || !a.UseHelpCenter {
 			return err
 		}
-		rows, err := q.ListPublishedHelpTexts(ctx, store.ListPublishedHelpTextsParams{WorkspaceID: args.WorkspaceID, ArticleID: args.ArticleID})
-		if err != nil {
-			return err
+		audience := aiArticleAudience(article.Visibility, article.AiUse)
+		if audience == "" {
+			return nil
 		}
-		texts := make([]aiText, len(rows))
-		for i, r := range rows {
-			texts[i] = aiText{locale: r.Locale, title: deref(r.PublishedTitle), keywords: deref(r.PublishedKeywords), body: deref(r.PublishedBody), config: r.SearchConfig}
-		}
-		return s.storeAIPassages(ctx, q, a, aiSource{articleID: &args.ArticleID}, string(oas.AiAudienceCustomers), texts)
+		return s.storeAIArticle(ctx, q, a, article.ID, audience)
 	})
+}
+
+// storeAIArticle makes the passages of an article be those of its published texts. The caller holds the inbox's agent.
+func (s *Server) storeAIArticle(ctx context.Context, q *store.Queries, a store.AiInbox, articleID uuid.UUID, audience string) error {
+	rows, err := q.ListPublishedHelpTexts(ctx, store.ListPublishedHelpTextsParams{WorkspaceID: a.WorkspaceID, ArticleID: articleID})
+	if err != nil {
+		return err
+	}
+	texts := make([]aiText, len(rows))
+	for i, r := range rows {
+		texts[i] = aiText{locale: r.Locale, title: deref(r.PublishedTitle), keywords: deref(r.PublishedKeywords), body: deref(r.PublishedBody), config: r.SearchConfig}
+	}
+	return s.storeAIPassages(ctx, q, a, aiSource{articleID: &articleID}, audience, texts)
 }
 
 // AIIndexDocumentArgs makes the passages of a document.
@@ -463,15 +509,18 @@ func (s *Server) IndexAIDocument(ctx context.Context, args AIIndexDocumentArgs) 
 		if err != nil {
 			return err
 		}
-		if err := s.storeAIPassages(ctx, q, a, aiSource{documentID: &d.ID}, d.Audience,
+		if !aiDocumentHasText(d) {
+			return nil
+		}
+		if err := s.storeAIPassages(ctx, q, a, aiSource{documentID: &d.ID}, aiDocumentAudience(d),
 			[]aiText{{locale: d.Locale, title: d.Title, body: d.Body, config: helpSearchConfig(d.Locale)}}); err != nil {
 			return err
 		}
-		return q.SetAiDocumentReady(ctx, store.SetAiDocumentReadyParams{WorkspaceID: d.WorkspaceID, ID: d.ID})
+		return q.SetAiDocumentState(ctx, store.SetAiDocumentStateParams{WorkspaceID: d.WorkspaceID, ID: d.ID, State: aiDocumentRead(d)})
 	})
 }
 
-// AIIndexInboxArgs queues every published article of the inbox's center, when the agent is set up or starts
+// AIIndexInboxArgs queues every published article of the inbox's center the agent may use, when the agent is set up or starts
 // to use articles again.
 type AIIndexInboxArgs struct {
 	WorkspaceID uuid.UUID `json:"workspace_id"`
@@ -505,7 +554,7 @@ func (s *Server) IndexAIInbox(ctx context.Context, args AIIndexInboxArgs) error 
 		} else if err != nil {
 			return err
 		}
-		ids, err := q.ListPublishedHelpArticleIDs(ctx, store.ListPublishedHelpArticleIDsParams{WorkspaceID: args.WorkspaceID, CenterID: c.ID})
+		ids, err := q.ListAiHelpArticleIDs(ctx, store.ListAiHelpArticleIDsParams{WorkspaceID: args.WorkspaceID, CenterID: c.ID})
 		for _, id := range ids {
 			ev.job(AIIndexArticleArgs{WorkspaceID: args.WorkspaceID, ArticleID: id}, nil)
 		}

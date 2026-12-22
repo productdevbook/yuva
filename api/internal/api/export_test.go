@@ -446,3 +446,14 @@ func (s *Server) HandOver(ctx context.Context, ws, conversation uuid.UUID, reaso
 		return err
 	})
 }
+
+// PDFMemory is what the parsing of a PDF may take under the memory limit of the process.
+func PDFMemory(limit int64) uint64 {
+	return pdfMemory(limit)
+}
+
+// ReadAIFile is the text found in an uploaded file.
+func ReadAIFile(ctx context.Context, data []byte, name string) (string, error) {
+	f, err := parseAIFile(ctx, data, name)
+	return f.text, err
+}

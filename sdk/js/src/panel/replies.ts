@@ -3,6 +3,7 @@ import { msg } from "@lingui/core/macro"
 import type { ClientConversation, ClientInbox, ClientMessage } from "../client/api"
 import { storageKey, type PanelHost } from "../types"
 import type { Bubble } from "./bubble"
+import { spokenName } from "./ai"
 import { el, pause, plainText, time } from "./helpers"
 import { Sound } from "./sound"
 
@@ -169,7 +170,7 @@ export class Replies {
 
   #words(message: ClientMessage): { name: string; text: string } {
     return {
-      name: message.author.name || this.#context.inbox()?.name || "",
+      name: spokenName(message.author, this.#context.t) || this.#context.inbox()?.name || "",
       text: plainText(message.body).slice(0, 200) || this.#context.t(msg`Attachment`),
     }
   }

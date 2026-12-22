@@ -35,6 +35,10 @@ msgstr "انضم {name} إلى المحادثة"
 msgid "A bug, an idea, a thank-you"
 msgstr "خطأ أو فكرة أو شكر"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "ذكاء اصطناعي"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "كل المحادثات"
 msgid "All systems operational"
 msgstr "جميع الأنظمة تعمل"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "يجيب وكيل ذكاء اصطناعي أولاً."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "هل تريد إضافة شيء؟ (اختياري)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "اسأل وكيل الذكاء الاصطناعي"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "كيف كانت تجربتك معنا؟"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "أود التحدث إلى شخص."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "تم تحديد السبب"
 
@@ -303,6 +319,10 @@ msgstr "انقطاع جزئي"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "مدعوم من {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "سياسة الخصوصية"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "الحالة"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "التقاط لقطة شاشة"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "التحدث إلى شخص"
 
 #: src/panel/home.ts
 msgid "Talk to us"

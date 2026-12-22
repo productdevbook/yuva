@@ -20,6 +20,7 @@ npx shadcn@latest add https://useyuva.com/r/yuva-discussions.json
 | `yuva-chat` | block | Live chat panel: conversation list, thread and composer, with the next opening in the header while the inbox is closed and a slot for the e-mail confirmation card. Built on shadcn's `message`, `bubble`, `message-scroller`, `marker`, `attachment`, `input-group`, `kbd`, `spinner`, `empty` and `item`. |
 | `yuva-chat-thread` | component | One conversation with grouped messages, day separators, attachments, typing and a jump-to-latest button. |
 | `yuva-chat-composer` | component | Message box with file chips, file drop (on itself, or on the element of `dropArea`), an Enter to send hint and a send button. Shows the channel's pre-chat form. |
+| `yuva-chat-ai` | component | `YuvaChatAiLabel` ("AI" beside a name), `YuvaChatAiConsent` (the line before the first message with the privacy link, or a card with "Ask the AI agent" and "Talk to a person" where the inbox asks for consent) and `YuvaChatAskPerson` (the button while the AI agent answers). The thread and the composer use them. |
 | `yuva-chat-conversations` | component | The visitor's conversations as rows, with an empty state. |
 | `yuva-help` | block | The help center: search, best matches or popular articles, collections, the article view with a Yes and No rating and related articles, and a Message us row. |
 | `yuva-help-search` | component | Search field with live results, highlighted words and counted clicks. |
@@ -29,7 +30,7 @@ npx shadcn@latest add https://useyuva.com/r/yuva-discussions.json
 | `yuva-idea` | component | One idea with its stage, vote and replies, built on `yuva-discussion-thread`. |
 | `yuva-idea-suggest` | component | The suggest form with similar ideas while the title is typed, built on `yuva-discussion-composer`. |
 | `use-yuva-roadmap` | hook | `useRoadmap` and `useIdeas` on the discussion hooks, plus labels in `lib/yuva-roadmap-utils.ts`. |
-| `use-yuva-chat` | hook | `useYuvaChat`: session, conversations, one thread over realtime, typing, read state, sending text and files, the details the pre-chat form asks for, and what is typed and not sent yet, kept per conversation in memory (`draft`, `setDraft()`). |
+| `use-yuva-chat` | hook | `useYuvaChat`: session, conversations, one thread over realtime, typing, read state, sending text and files, the details the pre-chat form asks for, and what is typed and not sent yet, kept per conversation in memory (`draft`, `setDraft()`), and the AI agent: `aiFirst`, `aiChoice`, `chooseAi()`, `canAskPerson`, `askPerson()`. |
 | `use-yuva-subscribe` | hook | `useYuvaSubscribe`: public lists, form subscribing and the signed-in user's subscriptions. |
 | `use-yuva-discussions` | hook | `YuvaDiscussionsProvider` and the hooks, plus labels and helpers in `lib/yuva-utils.ts`. |
 

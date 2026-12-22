@@ -35,6 +35,10 @@ msgstr "{name} menyertai perbualan"
 msgid "A bug, an idea, a thank-you"
 msgstr "Pepijat, idea atau ucapan terima kasih"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "Semua perbualan"
 msgid "All systems operational"
 msgstr "Semua sistem berfungsi"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "Ejen AI menjawab dahulu."
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "Ada apa-apa yang ingin anda tambah? (pilihan)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "Tanya ejen AI"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "Bagaimana perkhidmatan kami?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "Saya ingin bercakap dengan seseorang."
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "Punca dikenal pasti"
 
@@ -303,6 +319,10 @@ msgstr "Gangguan separa"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "Dikuasakan oleh {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "Dasar privasi"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "Status"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "Ambil tangkapan skrin"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "Bercakap dengan seseorang"
 
 #: src/panel/home.ts
 msgid "Talk to us"
