@@ -16854,6 +16854,10 @@ msgstr "Sivu"
 msgid "Page {number}"
 msgstr "Sivu {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Sivua {number} ei voitu näyttää."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Sivu, jolla he suostuivat (valinnainen)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Joku vastaa edelleenlähetykseen"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Joku muutti tätä tekstiä. Tarkista se uudelleen."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Kenelle se on?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

@@ -16854,6 +16854,10 @@ msgstr "पेज"
 msgid "Page {number}"
 msgstr "पेज {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "पेज {number} दिखाया नहीं जा सका।"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "जिस पेज पर वे सहमत हुए (वैकल्पिक)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "कोई फ़ॉरवर्ड का जवाब देता है"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "किसी ने यह टेक्स्ट बदल दिया है। इसे फिर से जाँचें।"
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "यह किसके लिए है?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

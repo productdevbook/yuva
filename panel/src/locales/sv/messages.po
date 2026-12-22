@@ -16854,6 +16854,10 @@ msgstr "Sida"
 msgid "Page {number}"
 msgstr "Sida {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Sida {number} kunde inte visas."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Sida där de gick med på det (valfritt)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Någon svarar på en vidarebefordran"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Någon har ändrat den här texten. Kontrollera den igen."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Vem är det för?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

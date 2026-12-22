@@ -16854,6 +16854,10 @@ msgstr "الصفحة"
 msgid "Page {number}"
 msgstr "الصفحة {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "تعذّر عرض الصفحة {number}."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "الصفحة التي وافقوا فيها (اختياري)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "شخص ما يرد على رسالة محوّلة"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "غيّر شخص آخر هذا النص. تحقق منه مرة أخرى."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "لمن هو؟"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

@@ -16854,6 +16854,10 @@ msgstr "页面"
 msgid "Page {number}"
 msgstr "第 {number} 页"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "无法显示第 {number} 页。"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "他们同意时所在的页面(可选)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "有人回复了转发"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "有人更改了这段文本。请重新检查。"
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "它面向谁?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

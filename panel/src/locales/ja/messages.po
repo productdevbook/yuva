@@ -16854,6 +16854,10 @@ msgstr "ページ"
 msgid "Page {number}"
 msgstr "{number} ページ"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "{number} ページを表示できませんでした。"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "同意したページ(任意)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "転送に返信があった"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "誰かがこのテキストを変更しました。もう一度確認してください。"
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "誰向けですか?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

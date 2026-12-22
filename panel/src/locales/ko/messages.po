@@ -16854,6 +16854,10 @@ msgstr "페이지"
 msgid "Page {number}"
 msgstr "{number}페이지"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "{number}페이지를 표시할 수 없었습니다."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "동의한 페이지(선택)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "누군가 전달에 답장함"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "누군가 이 텍스트를 변경했습니다. 다시 확인하세요."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "누구를 위한 것인가요?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

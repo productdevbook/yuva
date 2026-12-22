@@ -16848,6 +16848,10 @@ msgstr "Page"
 msgid "Page {number}"
 msgstr "Page {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Page {number} could not be shown."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Page where they agreed (optional)"
@@ -21935,6 +21939,7 @@ msgid "Someone answers a forward"
 msgstr "Someone answers a forward"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Someone changed this text. Check it again."
 
@@ -27989,6 +27994,7 @@ msgid "Who is it for?"
 msgstr "Who is it for?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

@@ -13,7 +13,7 @@ import { ReadState, useDocumentReason } from "@/features/settings/ai/DocumentSta
 import { FileButton } from "@/features/settings/ai/FileButton"
 import { useAiDocument, useAiDocumentMutations } from "@/features/settings/ai/queries"
 import { RetryButton } from "@/features/settings/ai/RetryButton"
-import { checkLink, knowledgeLink, useAiError, useMoney } from "@/features/settings/ai/text"
+import { checkLink, knowledgeLink, textLink, useAiError, useMoney } from "@/features/settings/ai/text"
 import { TheirVersion, useTextEdit, WholeText } from "@/features/settings/ai/textEdit"
 import { AreaField, FieldRow, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
@@ -232,6 +232,7 @@ export function TextPage() {
   const document = useAiDocument(documentId, !fresh)
   const saved = document.data
   if (fresh && !canManage) return <Navigate to={knowledgeLink(inboxId)} replace />
+  if (saved && saved.inbox_id !== inboxId) return <Navigate to={textLink(saved.inbox_id, documentId)} replace />
   return (
     <SettingsPage
       part="ai"

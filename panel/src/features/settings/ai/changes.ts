@@ -89,6 +89,9 @@ export const hasText = ({ state }: AiDocument) => state !== "reading" && state !
 
 export const unchecked = (d: AiDocument) => d.kind === "pdf" && d.audience === "customers" && !d.reviewed_at
 
+export const mayConfirm = (d: AiDocument, seen: string | undefined) =>
+  unchecked(d) && hasText(d) && !!d.version && d.version === seen
+
 export type Told = AiAudience | "checked" | "never"
 
 export const toldOf = (d: AiDocument): Told => (unchecked(d) ? "checked" : d.audience)

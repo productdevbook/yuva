@@ -16854,6 +16854,10 @@ msgstr "പേജ്"
 msgid "Page {number}"
 msgstr "പേജ് {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "പേജ് {number} കാണിക്കാനായില്ല."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "അവർ സമ്മതിച്ച പേജ് (ഓപ്ഷണൽ)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "ആരെങ്കിലും ഒരു ഫോർവേഡിന് മറുപടി നൽകുന്നു"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "ആരോ ഈ ടെക്സ്റ്റ് മാറ്റി. വീണ്ടും പരിശോധിക്കുക."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "ഇത് ആർക്കുള്ളതാണ്?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

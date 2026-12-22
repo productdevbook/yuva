@@ -16854,6 +16854,10 @@ msgstr "Страница"
 msgid "Page {number}"
 msgstr "Страница {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Не удалось показать страницу {number}."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Страница, где они согласились (необязательно)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Кто-то отвечает на пересылку"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Кто-то изменил этот текст. Проверьте его ещё раз."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Для кого это?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

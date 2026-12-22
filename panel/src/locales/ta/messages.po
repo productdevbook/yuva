@@ -16854,6 +16854,10 @@ msgstr "பக்கம்"
 msgid "Page {number}"
 msgstr "பக்கம் {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "பக்கம் {number}-ஐக் காட்ட முடியவில்லை."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "அவர்கள் ஒப்புக்கொண்ட பக்கம் (விருப்பம்)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "யாரோ ஒரு முன்னனுப்புதலுக்குப் பதிலளிக்கிறார்"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "யாரோ இந்த உரையை மாற்றியுள்ளனர். மீண்டும் சரிபாருங்கள்."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "இது யாருக்கு?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

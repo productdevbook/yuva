@@ -16854,6 +16854,10 @@ msgstr "Pàgina"
 msgid "Page {number}"
 msgstr "Pàgina {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "No s’ha pogut mostrar la pàgina {number}."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Pàgina on han acceptat (opcional)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Algú respon un reenviament"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Algú ha canviat aquest text. Reviseu-lo de nou."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Per a qui és?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

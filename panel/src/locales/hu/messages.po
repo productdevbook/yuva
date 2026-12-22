@@ -16854,6 +16854,10 @@ msgstr "Oldal"
 msgid "Page {number}"
 msgstr "{number}. oldal"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "A(z) {number}. oldalt nem sikerült megjeleníteni."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Az oldal, ahol beleegyeztek (nem kötelező)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Valaki válaszol egy továbbításra"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Valaki módosította ezt a szöveget. Ellenőrizd újra."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Kinek szól?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

@@ -6,11 +6,11 @@ import { Segments } from "@/components/SettingsBlocks"
 import { SaveCard } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
-import { changedDocument, hasText, NO_EDIT, unchecked } from "@/features/settings/ai/changes"
+import { changedDocument, hasText, mayConfirm, NO_EDIT, unchecked } from "@/features/settings/ai/changes"
 import { ReadState } from "@/features/settings/ai/DocumentState"
 import { MarkedArea } from "@/features/settings/ai/MarkedArea"
 import { useAiDocument, useAiDocumentMutations } from "@/features/settings/ai/queries"
-import { knowledgeLink, textLink, useAiError } from "@/features/settings/ai/text"
+import { checkLink, knowledgeLink, textLink, useAiError } from "@/features/settings/ai/text"
 import { TheirVersion, useTextEdit } from "@/features/settings/ai/textEdit"
 import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
@@ -36,25 +36,39 @@ function Check({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
   const [pane, setPane] = useState<Pane>("text")
   const [opened, setOpened] = useState(false)
   const beside = useMediaQuery("(min-width: 1024px)")
+  const [seen, setSeen] = useState(saved.version)
+  const [confirming, setConfirming] = useState(false)
   const { values, theirs, update } = edit
+  if ((beside || pane === "text") && seen !== saved.version) setSeen(saved.version)
   const written = !!values.body.trim()
-  const busy = update.isPending || confirm.isPending
+  const busy = update.isPending || confirming
+  const seenNow = mayConfirm(saved, seen)
+  const save = async () => {
+    const doc = await edit.save()
+    if (doc) setSeen(doc.version)
+    return doc
+  }
   const right = async () => {
-    const doc = edit.changed ? await edit.save() : saved
-    if (!doc?.version) return
-    await confirm.mutateAsync(doc.version)
-    void replace(knowledgeLink(inboxId), { block: false })
+    setConfirming(true)
+    try {
+      const doc = edit.changed ? await save() : saved
+      if (!doc?.version) return
+      await confirm.mutateAsync(doc.version)
+      void replace(knowledgeLink(inboxId), { block: false })
+    } finally {
+      setConfirming(false)
+    }
   }
   const error = theirs
     ? t`Someone saved this text while you were editing.`
-    : changedDocument(confirm.error)
+    : changedDocument(confirm.error) || (unchecked(saved) && !seenNow && !busy)
       ? t`Someone changed this text. Check it again.`
       : errorText(update.error ?? confirm.error)
   return (
     <SaveCard
       changed={edit.changed}
       ready={written}
-      saving={update.isPending}
+      saving={busy}
       error={error}
       extra={
         theirs ? (
@@ -66,17 +80,17 @@ function Check({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
               size="sm"
               className="max-sm:h-10"
               variant={edit.changed ? "outline" : "default"}
-              disabled={busy || !written}
+              disabled={busy || !written || !seenNow}
               onClick={() => void right().catch(() => {})}
             >
-              {confirm.isPending && <Spinner data-icon="inline-start" />}
+              {confirming && <Spinner data-icon="inline-start" />}
               <Trans>The text is right</Trans>
             </Button>
           )
         )
       }
-      onCancel={() => edit.settle(NO_EDIT)}
-      onSave={() => void edit.save().catch(() => {})}
+      onCancel={busy ? undefined : () => edit.settle(NO_EDIT)}
+      onSave={() => void save().catch(() => {})}
       text={<Trans>Numbers, dates and addresses are marked. Compare them with the original.</Trans>}
       rows={
         <>
@@ -100,6 +114,7 @@ function Check({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
                 aria-label={t`Text`}
                 maxLength={400_000}
                 locale={saved.locale}
+                readOnly={confirming}
                 value={values.body}
                 onChange={(body) => {
                   confirm.reset()
@@ -133,6 +148,7 @@ export function CheckPage() {
   const document = useAiDocument(documentId, true)
   const saved = document.data
   const text = textLink(inboxId, documentId)
+  if (saved && saved.inbox_id !== inboxId) return <Navigate to={checkLink(saved.inbox_id, documentId)} replace />
   if (!canManage || (saved && (saved.kind !== "pdf" || !hasText(saved)))) return <Navigate to={text} replace />
   return (
     <SettingsPage

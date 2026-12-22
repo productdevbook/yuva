@@ -3,12 +3,15 @@ import { FileUpIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { LanguagePicker } from "@/components/LanguagePicker"
+import { KeyValues } from "@/components/SettingsBlocks"
 import { Button } from "@/components/ui/button"
+import { FieldGroup } from "@/components/ui/field"
 import { Progress } from "@/components/ui/progress"
 import { LinkForm } from "@/features/linking/LinkForm"
 import { AudienceField } from "@/features/settings/ai/AudienceField"
-import { readingCost, titleOf, type ReadingCost } from "@/features/settings/ai/changes"
+import { changedDocument, readingCost, titleOf, type ReadingCost } from "@/features/settings/ai/changes"
 import { CostForm } from "@/features/settings/ai/CostForm"
+import { ToldText } from "@/features/settings/ai/DocumentState"
 import { useAi, useAiDocumentMutations } from "@/features/settings/ai/queries"
 import { PROVIDERS, useAiError } from "@/features/settings/ai/text"
 import { FieldRow, TextField } from "@/features/settings/inputs"
@@ -93,6 +96,7 @@ export function FileDialog({
   const inbox = useInboxes().data?.find((i) => i.id === inboxId)
   const ai = useAi().data
   const provider = ai?.connection && PROVIDERS[ai.connection.provider].name
+  const [base, setBase] = useState(replaces)
   const [file, setFile] = useState<File>()
   const [typed, setTyped] = useState<string>()
   const [picked, setPicked] = useState("")
@@ -136,7 +140,13 @@ export function FileDialog({
           ...(confirmed !== undefined && { confirm_cost_usd: String(confirmed) }),
         },
       },
-      { onSuccess: onClose, onError: (err) => setCost(readingCost(err)) }
+      {
+        onSuccess: onClose,
+        onError: (err) => {
+          setCost(readingCost(err))
+          setBase((was) => changedDocument(err) ?? was)
+        },
+      }
     )
   }
   const name = file?.name ?? ""
@@ -174,29 +184,38 @@ export function FileDialog({
       submit={replaces ? <Trans>Replace file</Trans> : <Trans>Add file</Trans>}
       ready={ready}
       busy={upload.isPending}
-      error={readingCost(upload.error) ? undefined : errorText(upload.error)}
+      error={
+        readingCost(upload.error)
+          ? undefined
+          : changedDocument(upload.error)
+            ? t`Someone changed this text. Check it again.`
+            : errorText(upload.error)
+      }
       onClose={onClose}
       onSubmit={() => send()}
     >
-      <FilePick file={file} error={wrong} onPick={change(setFile)} />
-      {pdf && sentTo && <p className="text-[13px] text-muted-foreground">{sentTo}</p>}
-      {!replaces && (
-        <>
-          <TextField
-            id="document-title"
-            label={<Trans>Title</Trans>}
-            dir="auto"
-            maxLength={200}
-            value={title}
-            error={!!title.trim() && !named && <Trans>Enter a title of at least 3 characters.</Trans>}
-            onChange={change(setTyped)}
-          />
-          <FieldRow id="document-language" label={<Trans>Language</Trans>}>
-            <LanguagePicker id="document-language" label={t`Language`} value={locale} onChange={change(setPicked)} />
-          </FieldRow>
-          <AudienceField id="document-audience" value={audience} onChange={change(setAudience)} />
-        </>
-      )}
+      <FieldGroup inert={upload.isPending}>
+        {base && <KeyValues rows={[[t`Who may be told`, <ToldText key="audience" told={base.audience} />]]} />}
+        <FilePick file={file} error={wrong} onPick={change(setFile)} />
+        {pdf && sentTo && <p className="text-[13px] text-muted-foreground">{sentTo}</p>}
+        {!replaces && (
+          <>
+            <TextField
+              id="document-title"
+              label={<Trans>Title</Trans>}
+              dir="auto"
+              maxLength={200}
+              value={title}
+              error={!!title.trim() && !named && <Trans>Enter a title of at least 3 characters.</Trans>}
+              onChange={change(setTyped)}
+            />
+            <FieldRow id="document-language" label={<Trans>Language</Trans>}>
+              <LanguagePicker id="document-language" label={t`Language`} value={locale} onChange={change(setPicked)} />
+            </FieldRow>
+            <AudienceField id="document-audience" value={audience} onChange={change(setAudience)} />
+          </>
+        )}
+      </FieldGroup>
       {progress}
     </LinkForm>
   )

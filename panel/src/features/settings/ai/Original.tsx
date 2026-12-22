@@ -13,12 +13,23 @@ import { useSession } from "@/lib/session"
 const A4 = Math.SQRT2
 const SHARPEST = 3
 
-function PdfPage({ pdf, number, width }: { pdf: PDFDocumentProxy; number: number; width: number }) {
+function PdfPage({
+  pdf,
+  number,
+  width,
+  onRetry,
+}: {
+  pdf: PDFDocumentProxy
+  number: number
+  width: number
+  onRetry: () => void
+}) {
   const { t } = useLingui()
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [near, setNear] = useState(false)
   const [ratio, setRatio] = useState(A4)
+  const [failed, setFailed] = useState(false)
   useEffect(() => {
     if (!box.current) return
     const watch = new IntersectionObserver((entries) => setNear(entries.some((e) => e.isIntersecting)), {
@@ -45,9 +56,10 @@ function PdfPage({ pdf, number, width }: { pdf: PDFDocumentProxy; number: number
       stop = () => task.cancel()
       await task.promise
     }
-    draw().catch((err: unknown) => {
-      if (!gone) console.warn("a page of the PDF was not drawn", err)
-    })
+    draw().then(
+      () => !gone && setFailed(false),
+      () => !gone && setFailed(true)
+    )
     return () => {
       gone = true
       stop()
@@ -56,8 +68,13 @@ function PdfPage({ pdf, number, width }: { pdf: PDFDocumentProxy; number: number
     }
   }, [pdf, number, width, near])
   return (
-    <div ref={box} className="w-full bg-white shadow-xs" style={{ aspectRatio: `1 / ${ratio}` }}>
+    <div ref={box} className="relative w-full bg-white shadow-xs" style={{ aspectRatio: `1 / ${ratio}` }}>
       <canvas ref={canvas} role="img" aria-label={t`Page ${number}`} className="size-full" />
+      {failed && (
+        <div className="absolute inset-0 bg-card p-3">
+          <ErrorAlert error={t`Page ${number} could not be shown.`} onRetry={onRetry} />
+        </div>
+      )}
     </div>
   )
 }
@@ -78,6 +95,7 @@ export function Original({ document: { id, filename, size_bytes } }: { document:
     gcTime: 0,
   })
   const [opened, setOpened] = useState<{ from: ArrayBuffer; pdf?: PDFDocumentProxy }>()
+  const [tries, setTries] = useState(0)
   const [width, setWidth] = useState(0)
   const pages = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -93,7 +111,7 @@ export function Original({ document: { id, filename, size_bytes } }: { document:
       gone = true
       void task.destroy()
     }
-  }, [file.data])
+  }, [file.data, tries])
   useEffect(() => {
     const el = pages.current
     if (!el) return
@@ -110,7 +128,9 @@ export function Original({ document: { id, filename, size_bytes } }: { document:
         <ErrorAlert error={failed} onRetry={file.error ? () => void file.refetch() : undefined} />
         {!failed && !pdf && <Spinner className="mx-auto my-8" />}
         {pdf &&
-          Array.from({ length: pdf.numPages }, (_, i) => <PdfPage key={i} pdf={pdf} number={i + 1} width={width} />)}
+          Array.from({ length: pdf.numPages }, (_, i) => (
+            <PdfPage key={i} pdf={pdf} number={i + 1} width={width} onRetry={() => setTries(tries + 1)} />
+          ))}
       </div>
     </div>
   )

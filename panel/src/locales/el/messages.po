@@ -16854,6 +16854,10 @@ msgstr "Σελίδα"
 msgid "Page {number}"
 msgstr "Σελίδα {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Δεν ήταν δυνατή η εμφάνιση της σελίδας {number}."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Σελίδα όπου συναίνεσαν (προαιρετικά)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Κάποιος απαντά σε μια προώθηση"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Κάποιος άλλαξε αυτό το κείμενο. Ελέγξτε το ξανά."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Για ποιον είναι;"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

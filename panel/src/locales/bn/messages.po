@@ -16854,6 +16854,10 @@ msgstr "পেজ"
 msgid "Page {number}"
 msgstr "পৃষ্ঠা {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "পৃষ্ঠা {number} দেখানো যায়নি।"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "যে পেজে তারা রাজি হয়েছে (ঐচ্ছিক)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "কেউ একটি ফরোয়ার্ডের উত্তর দেয়"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "কেউ এই টেক্সট বদলেছেন। আবার যাচাই করুন।"
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "এটি কার জন্য?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

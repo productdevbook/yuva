@@ -16854,6 +16854,10 @@ msgstr "Сторінка"
 msgid "Page {number}"
 msgstr "Сторінка {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Не вдалося показати сторінку {number}."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Сторінка, де вони погодилися (необов'язково)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Хтось відповідає на пересилання"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Хтось змінив цей текст. Перевірте його ще раз."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Для кого це?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

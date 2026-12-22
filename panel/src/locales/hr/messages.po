@@ -16854,6 +16854,10 @@ msgstr "Stranica"
 msgid "Page {number}"
 msgstr "Stranica {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Stranicu {number} nije bilo moguće prikazati."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Stranica na kojoj su pristali (neobavezno)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Netko odgovori na proslijeđenu poruku"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Netko je promijenio ovaj tekst. Provjerite ga ponovno."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Za koga je?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

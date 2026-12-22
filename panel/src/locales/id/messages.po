@@ -16854,6 +16854,10 @@ msgstr "Halaman"
 msgid "Page {number}"
 msgstr "Halaman {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Halaman {number} tidak dapat ditampilkan."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Halaman tempat mereka setuju (opsional)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Seseorang membalas penerusan"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Seseorang mengubah teks ini. Periksa lagi."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Untuk siapa?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

@@ -16854,6 +16854,10 @@ msgstr "Trang"
 msgid "Page {number}"
 msgstr "Trang {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Không hiển thị được trang {number}."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Trang họ đã đồng ý (không bắt buộc)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Ai đó trả lời một thư chuyển tiếp"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Có người đã thay đổi văn bản này. Hãy kiểm tra lại."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Dành cho ai?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

@@ -12,6 +12,7 @@ const {
   changedSince,
   keepMine,
   keepsPages,
+  mayConfirm,
   NO_EDIT,
   openText,
   readingCost,
@@ -126,4 +127,12 @@ test("a stopped reading can go on, one with too much text cannot", () => {
 test("a file's name becomes its title", () => {
   assert.equal(titleOf("Price_list  2026.v2.pdf"), "Price list 2026.v2")
   assert.equal(titleOf("README"), "README")
+})
+
+test("only the version of the text that was on screen can be confirmed", () => {
+  const pdf = { kind: "pdf", audience: "customers", state: "to_review", version: "2" }
+  assert.equal(mayConfirm(pdf as never, "2"), true)
+  assert.equal(mayConfirm(pdf as never, "1"), false)
+  assert.equal(mayConfirm({ ...pdf, version: undefined } as never, undefined), false)
+  assert.equal(mayConfirm({ ...pdf, reviewed_at: "2026-12-22T10:00:00Z" } as never, "2"), false)
 })

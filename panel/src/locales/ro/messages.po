@@ -16854,6 +16854,10 @@ msgstr "Pagină"
 msgid "Page {number}"
 msgstr "Pagina {number}"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Pagina {number} nu a putut fi afișată."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Pagina unde au fost de acord (opțional)"
@@ -21941,6 +21945,7 @@ msgid "Someone answers a forward"
 msgstr "Cineva răspunde la o redirecționare"
 
 #: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Someone changed this text. Check it again."
 msgstr "Cineva a modificat acest text. Verifică-l din nou."
 
@@ -27995,6 +28000,7 @@ msgid "Who is it for?"
 msgstr "Pentru cine este?"
 
 #: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"

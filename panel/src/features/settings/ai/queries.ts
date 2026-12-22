@@ -160,6 +160,7 @@ export function useAiDocumentMutations(inboxId: string, documentId: string) {
           options
         ),
       onSuccess: put,
+      onError: showTheirs,
     }),
     retry: useMutation({
       mutationFn: (confirm_cost_usd?: number) =>
