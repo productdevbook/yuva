@@ -91,7 +91,7 @@ yoktur.
 |---|---|---|
 | `default` | 10 | Atama, otomasyon, SLA denetimleri, bildirimler, erteleme uyandırmaları, webhook dağıtımı, saklama ve yalnızca veritabanını okuyup yazan diğer işler. |
 | `webhooks` | 10 | Webhook teslimatları. |
-| `outbound` | 10 | Web Push, uygulama push'u (APNs ve FCM), Slack gönderileri ve sorun izleyici eşitlemesi. |
+| `outbound` | 10 | Web Push, üye uygulaması push'u (aktarıcı üzerinden), uygulama push'u (APNs ve FCM), Slack gönderileri ve sorun izleyici eşitlemesi. |
 | `email` | 10 | Bir çalışma alanının SMTP hesabıyla giden e-posta: yanıtlar, liste e-postaları ve teslim edilebilirlik denetimleri. |
 | `imports` | 2 | Yardım merkezi içe aktarmaları. |
 

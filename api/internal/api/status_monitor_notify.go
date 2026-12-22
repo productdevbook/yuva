@@ -128,7 +128,7 @@ func (s *Server) NotifyStatusMonitor(ctx context.Context, a StatusMonitorNotifyA
 		events := applyNotificationEvents(roleNotificationDefaults(r.Role), parseNotificationUpdate(r.NotificationEvents))
 		ch := notificationChannelsFor(applyNotificationEvents(events, perMember[r.ID]), ev)
 		channels := []string{}
-		if ch.Push && s.push != nil {
+		if ch.Push && s.pushOn() {
 			channels = append(channels, monitorNotifyPush)
 		}
 		if ch.Email {
@@ -187,7 +187,7 @@ func (s *Server) NotifyStatusMonitorMember(ctx context.Context, a StatusMonitorN
 			data.State = statusWordsFor(mail.Language(r.Locale)).States[a.State]
 		}
 		if a.Channel == monitorNotifyPush {
-			return s.pushStatusMonitor(ctx, r.PersonID, r.Locale, in, pg, m, data)
+			return s.pushStatusMonitor(ctx, r.ID, r.PersonID, r.Locale, in, pg, m, data)
 		}
 		if paused, err := s.notificationsPaused(ctx, r.PersonID, s.now()); err != nil || paused {
 			return err
@@ -205,14 +205,11 @@ func (s *Server) NotifyStatusMonitorMember(ctx context.Context, a StatusMonitorN
 	return nil
 }
 
-func (s *Server) pushStatusMonitor(ctx context.Context, person uuid.UUID, locale string, in store.Inbox, pg store.StatusPage,
+func (s *Server) pushStatusMonitor(ctx context.Context, member, person uuid.UUID, locale string, in store.Inbox, pg store.StatusPage,
 	m store.StatusMonitor, data statusMonitorMail) error {
-	if s.push == nil {
-		return nil
-	}
-	ws, now := m.WorkspaceID, s.now()
-	subs, err := s.pushSubscriptionsFor(ctx, person, ws, now)
-	if err != nil || len(subs) == 0 {
+	ws := m.WorkspaceID
+	targets, err := s.pushTargetsFor(ctx, member, person, ws, s.now())
+	if err != nil || len(targets) == 0 {
 		return err
 	}
 	msg, err := mail.Render("push_status_monitor", locale, data)
@@ -224,13 +221,9 @@ func (s *Server) pushStatusMonitor(ctx context.Context, person uuid.UUID, locale
 		Event: monitorNotifyEvent(in), Title: msg.Subject, Body: strings.TrimSpace(msg.Text), Url: statusMonitorPath(ws, pg.ID),
 		Tag: "status-monitor-" + m.ID.String(), WorkspaceId: &ws, InboxId: &inbox,
 	}
-	queued := make([]river.InsertManyParams, len(subs))
-	for i, id := range subs {
-		queued[i] = river.InsertManyParams{Args: PushArgs{
-			WorkspaceID: &ws, SubscriptionID: id, Payload: mustJSON(payload), TTL: int(liveNotificationTTL / time.Second), Urgency: "high",
-			Topic: strings.ReplaceAll(m.ID.String(), "-", ""),
-		}, InsertOpts: pushOpts()}
-	}
-	_, err = s.jobs.InsertMany(ctx, queued)
+	_, err = s.jobs.InsertMany(ctx, pushJobs(targets, PushArgs{
+		WorkspaceID: &ws, Payload: mustJSON(payload), TTL: int(liveNotificationTTL / time.Second), Urgency: "high",
+		Topic: strings.ReplaceAll(m.ID.String(), "-", ""),
+	}))
 	return err
 }

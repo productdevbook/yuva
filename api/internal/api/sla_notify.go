@@ -171,12 +171,12 @@ func (s *Server) NotifySLA(ctx context.Context, a SLANotifyArgs) error {
 		}
 		events := applyNotificationEvents(roleNotificationDefaults(r.Role), parseNotificationUpdate(r.NotificationEvents))
 		ch := notificationChannelsFor(applyNotificationEvents(events, perMember[r.ID]), ev)
-		if ch.Push && s.push != nil {
-			subs, err := s.pushSubscriptionsFor(ctx, r.PersonID, ws, now)
+		if ch.Push && s.pushOn() {
+			targets, err := s.pushTargetsFor(ctx, r.ID, r.PersonID, ws, now)
 			if err != nil {
 				return err
 			}
-			if len(subs) > 0 {
+			if len(targets) > 0 {
 				msg, err := mail.Render(tmpl, r.Locale, data)
 				if err != nil {
 					return err
@@ -186,9 +186,7 @@ func (s *Server) NotifySLA(ctx context.Context, a SLANotifyArgs) error {
 					Event: ev, Title: msg.Subject, Body: strings.TrimSpace(msg.Text), Url: conversationPath(ws, c.ID),
 					Tag: "conversation-" + c.ID.String(), ConversationId: &conv, WorkspaceId: &ws, InboxId: &inbox,
 				}
-				for _, id := range subs {
-					jobs = append(jobs, river.InsertManyParams{Args: s.pushArgs(&ws, id, payload, in, c), InsertOpts: pushOpts()})
-				}
+				jobs = append(jobs, pushJobs(targets, s.pushArgs(&ws, payload, in, c))...)
 			}
 		}
 		if a.Breached && ch.Email {

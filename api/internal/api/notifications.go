@@ -664,26 +664,24 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 		events = applyNotificationEvents(events, perMember[r.ID])
 		ch := notificationChannelsFor(events, ev)
 		if grouped {
-			if ch.Push && s.push != nil {
+			if ch.Push && s.pushOn() {
 				jobs = append(jobs, replyNotifyArgs(ws, *c.BroadcastID, r.ID, now))
 			}
 			continue
 		}
-		if ch.Push && s.push != nil {
-			subs, err := s.pushSubscriptionsFor(ctx, r.PersonID, ws, now)
+		if ch.Push && s.pushOn() {
+			targets, err := s.pushTargetsFor(ctx, r.ID, r.PersonID, ws, now)
 			if err != nil {
 				return err
 			}
-			if len(subs) > 0 {
+			if len(targets) > 0 {
 				payload, err := s.pushPayload(ev, r.Locale, ws, c, in, contact, actor, team, m)
 				if err != nil {
 					return err
 				}
-				for _, id := range subs {
-					args := s.pushArgs(&ws, id, payload, in, c)
-					args.MessageID = &m.ID
-					jobs = append(jobs, river.InsertManyParams{Args: args, InsertOpts: pushOpts()})
-				}
+				args := s.pushArgs(&ws, payload, in, c)
+				args.MessageID = &m.ID
+				jobs = append(jobs, pushJobs(targets, args)...)
 			}
 		}
 		if ch.Email {
@@ -770,13 +768,13 @@ func (s *Server) pushPayload(ev notificationEvent, locale string, ws uuid.UUID, 
 	}, nil
 }
 
-func (s *Server) pushArgs(ws *uuid.UUID, sub uuid.UUID, p oas.PushNotification, in store.Inbox, c store.Conversation) PushArgs {
+func (s *Server) pushArgs(ws *uuid.UUID, p oas.PushNotification, in store.Inbox, c store.Conversation) PushArgs {
 	ttl, urgency := asyncNotificationTTL, "normal"
 	if in.Mode == string(oas.Live) {
 		ttl, urgency = liveNotificationTTL, "high"
 	}
 	return PushArgs{
-		WorkspaceID: ws, SubscriptionID: sub, Payload: mustJSON(p), TTL: int(ttl / time.Second), Urgency: urgency,
+		WorkspaceID: ws, Payload: mustJSON(p), TTL: int(ttl / time.Second), Urgency: urgency,
 		Topic: strings.ReplaceAll(c.ID.String(), "-", ""),
 	}
 }
@@ -1142,16 +1140,6 @@ func (s *Server) personMute(ctx context.Context, personID uuid.UUID, now time.Ti
 		m.quietUntil = &end
 	}
 	return m, nil
-}
-
-// pushSubscriptionsFor lists the subscriptions a notification in the workspace goes to now: none
-// while the person paused notifications or is inside their quiet hours.
-func (s *Server) pushSubscriptionsFor(ctx context.Context, personID, ws uuid.UUID, now time.Time) ([]uuid.UUID, error) {
-	m, err := s.personMute(ctx, personID, now)
-	if err != nil || m.noPush() {
-		return nil, err
-	}
-	return s.st.ListLivePushSubscriptionIDs(ctx, store.ListLivePushSubscriptionIDsParams{PersonID: personID, Now: now, WorkspaceID: &ws})
 }
 
 // notificationsPaused tells whether notification e-mails to the person wait out their pause.
