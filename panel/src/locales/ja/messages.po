@@ -2560,6 +2560,10 @@ msgstr "パスキー"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF は 100 ページまでです。"
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "このルールの人のタグが削除されました。タグかルールを外すまで、宛先は保存されず、送信、再開、配信対象としての保存はできません。"
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "権限を 1 つ以上選んでください。"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "権限を 1 つずつ選びます。"
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "「編集」を選び、ルールを変更または削除してから再開してください。"
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "下書きのみ作成できます。メンバーが確認して送信し
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "下書きの作成のみ可能です。あなたまたはチームが確認して送信します。"
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "条件を削除"
 msgid "Remove condition {n}"
 msgstr "条件 {n} を削除"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "削除されたタグを外す"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "ドメインを削除"
@@ -19268,6 +19280,8 @@ msgstr "順番に"
 msgid "Row actions"
 msgstr "行のアクション"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "受信者はそのときに決まり、開始までは下書きに戻せ
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "宛先は送信開始時に確定します。後から登録した人には届かず、メールが送られる前に配信停止した人はスキップされます。送信中でも一時停止またはキャンセルできます。"
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "ここでは宛先を変更できなくなりました。この一斉配信を複製し、コピーでルールを変更してから、こちらをキャンセルしてください。"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

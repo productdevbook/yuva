@@ -2560,6 +2560,10 @@ msgstr "κλειδί πρόσβασης"
 msgid "A PDF can have at most 100 pages."
 msgstr "Ένα PDF μπορεί να έχει έως 100 σελίδες."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Μια ετικέτα ατόμων σε αυτόν τον κανόνα διαγράφηκε. Μέχρι να αφαιρέσετε την ετικέτα ή τον κανόνα, οι παραλήπτες δεν αποθηκεύονται και δεν είναι δυνατή η αποστολή, η συνέχιση ή η αποθήκευση ως κοινό."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Επιλέξτε τουλάχιστον ένα δικαίωμα."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Επιλέξτε μόνοι σας κάθε δικαίωμα."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Επιλέξτε «Επεξεργασία», αλλάξτε ή αφαιρέστε τον κανόνα και μετά συνεχίστε."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Μπορεί να γράφει μόνο πρόχειρα. Ένα μέλ�
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Μπορεί να γράφει μόνο πρόχειρα. Εσείς ή η ομάδα σας τα ελέγχετε και τα στέλνετε."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "Αφαίρεση συνθήκης"
 msgid "Remove condition {n}"
 msgstr "Αφαίρεση συνθήκης {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Αφαίρεση διαγραμμένων ετικετών"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Αφαίρεση domain"
@@ -19268,6 +19280,8 @@ msgstr "Εκ περιτροπής"
 msgid "Row actions"
 msgstr "Ενέργειες γραμμής"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "Οι παραλήπτες καθορίζονται τότε· μπορε
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Οι παραλήπτες λαμβάνονται όταν ξεκινά η αποστολή: όσοι εγγραφούν αργότερα δεν το παίρνουν και όσοι διαγραφούν πριν φύγει το e-mail τους παραλείπονται. Μπορείτε να κάνετε παύση ή ακύρωση ενώ στέλνεται."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Οι παραλήπτες δεν μπορούν πλέον να αλλάξουν εδώ. Διπλασιάστε αυτή τη μαζική αποστολή, αλλάξτε τον κανόνα στο αντίγραφο και μετά ακυρώστε αυτήν."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

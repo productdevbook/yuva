@@ -2560,6 +2560,10 @@ msgstr "מפתח גישה"
 msgid "A PDF can have at most 100 pages."
 msgstr "בקובץ PDF יכולים להיות לכל היותר 100 עמודים."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "תגית אנשים בכלל הזה נמחקה. עד שהתגית או הכלל יוסרו, הנמענים לא נשמרים ואי אפשר לשלוח, להמשיך או לשמור כקהל."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "בחרו הרשאה אחת לפחות."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "בחרו כל הרשאה בעצמכם."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "יש לבחור ב„עריכה”, לשנות או להסיר את הכלל ואז להמשיך."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "הוא יכול לכתוב טיוטות בלבד. חבר צוות בוד
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "הוא יכול לכתוב טיוטות בלבד. אתם או הצוות שלכם בודקים ושולחים אותן."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "הסרת התנאי"
 msgid "Remove condition {n}"
 msgstr "הסרת תנאי {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "הסרת תגיות שנמחקו"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "הסרת דומיין"
@@ -19268,6 +19280,8 @@ msgstr "לפי תור"
 msgid "Row actions"
 msgstr "פעולות שורה"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "הנמענים נקבעים אז; עד שזה מתחיל אפשר לחז
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "הנמענים נקבעים כשהשליחה מתחילה: מי שנרשם אחר כך לא מקבל, ומי שמסיר את עצמו לפני שהדואר שלו יוצא מדולג. אפשר להשהות או לבטל בזמן השליחה."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "כבר אי אפשר לשנות כאן את הנמענים. יש לשכפל את השליחה ההמונית, לשנות את הכלל בעותק ואז לבטל את זו."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

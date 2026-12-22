@@ -2,14 +2,13 @@ import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
-import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
 import { PanelDialog } from "@/components/PanelDialog"
-import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import { ActionProblem } from "@/features/broadcasts/ActionProblem"
 import { BackToList } from "@/features/broadcasts/BackToList"
 import { ASIDE_KEYS, BroadcastAside } from "@/features/broadcasts/BroadcastAside"
-import { problemOf, useBroadcastAction } from "@/features/broadcasts/broadcastQueries"
+import { useBroadcastAction } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
 import { Details } from "@/features/broadcasts/Details"
 import { DraftPage } from "@/features/broadcasts/DraftPage"
@@ -17,7 +16,6 @@ import { Enrolled } from "@/features/broadcasts/Enrolled"
 import { PageTabs } from "@/features/broadcasts/PageTabs"
 import { Recipients } from "@/features/broadcasts/Recipients"
 import { Report } from "@/features/broadcasts/Report"
-import { useItemText } from "@/features/broadcasts/reviewText"
 import { SendingBanner } from "@/features/broadcasts/SendingBanner"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
 import { TestForm } from "@/features/broadcasts/TestForm"
@@ -37,28 +35,6 @@ import { useSession } from "@/lib/session"
 type Tab = "report" | "waiting" | "sent" | "settings"
 
 const TAB_KEYS: Record<Tab, string> = { report: "r", waiting: "w", sent: "d", settings: "b" }
-
-function ResumeProblem({ b, error }: { b: Broadcast; error: unknown }) {
-  const items = problemOf(error)?.items ?? []
-  const { titles, problem } = useItemText(b, { ready: false, recipients: 0, items })
-  if (items.length === 0) return <ErrorAlert error={error} />
-  return (
-    <Alert variant="destructive" role="alert">
-      <AlertDescription>
-        <p>
-          <Trans>It cannot resume yet:</Trans>
-        </p>
-        <ul>
-          {items.map((it) => (
-            <li key={it.key}>
-              <strong>{titles[it.key]}</strong> {problem(it)}
-            </li>
-          ))}
-        </ul>
-      </AlertDescription>
-    </Alert>
-  )
-}
 
 function Running({ b, onEdit }: { b: Broadcast; onEdit: () => void }) {
   const { t, i18n } = useLingui()
@@ -184,11 +160,7 @@ function Running({ b, onEdit }: { b: Broadcast; onEdit: () => void }) {
       }
     >
       <StatusNotice />
-      {action.error && action.variables === "resume" ? (
-        <ResumeProblem b={b} error={action.error} />
-      ) : (
-        <ErrorAlert error={action.error} />
-      )}
+      <ActionProblem b={b} error={action.error} />
       <SendingBanner b={b} />
       {tab === "report" && (
         <>

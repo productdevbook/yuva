@@ -2,10 +2,10 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { CircleAlertIcon, CircleCheckIcon } from "lucide-react"
 import { Link } from "@hamur/adapter-react"
 
-import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
 import { ProductMark } from "@/components/ProductMark"
 import { Button } from "@/components/ui/button"
+import { ActionProblem } from "@/features/broadcasts/ActionProblem"
 import { Box } from "@/features/broadcasts/Box"
 import { isActive, useBroadcastAction } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastProgress, BroadcastState } from "@/features/broadcasts/BroadcastState"
@@ -94,7 +94,7 @@ function Action({ b }: { b: Broadcast }) {
         >
           {paused ? <Trans>Resume</Trans> : <Trans>Pause</Trans>}
         </Button>
-        <ErrorAlert error={action.error} />
+        <ActionProblem b={b} error={action.error} />
       </span>
     )
   }

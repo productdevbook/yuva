@@ -2560,6 +2560,10 @@ msgstr "مفتاح مرور"
 msgid "A PDF can have at most 100 pages."
 msgstr "يمكن أن يحتوي ملف PDF على 100 صفحة كحد أقصى."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "حُذف وسم أشخاص في هذه القاعدة. وحتى تزيل الوسم أو القاعدة، لا يُحفظ المستلمون ولا يمكن الإرسال أو الاستئناف أو الحفظ كجمهور محفوظ."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "اختر إذنًا واحدًا على الأقل."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "اختر كل إذن بنفسك."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "اختر «تعديل»، وغيّر القاعدة أو أزلها، ثم استأنف."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "يمكنه كتابة المسودات فقط. يراجعها عضو و�
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "يمكنه كتابة المسودات فقط. تراجعها أنت أو فريقك وترسلها."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "إزالة الشرط"
 msgid "Remove condition {n}"
 msgstr "إزالة الشرط {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "إزالة الوسوم المحذوفة"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "إزالة النطاق"
@@ -19268,6 +19280,8 @@ msgstr "بالتناوب"
 msgid "Row actions"
 msgstr "إجراءات الصف"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "يتم تحديد المستلمين حينها؛ يمكنك العود�
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "يُحدَّد المستلمون عند بدء الإرسال: من يشترك لاحقًا لا يتلقاها، ومن يلغي اشتراكه قبل خروج رسالته يُتخطّى. يمكنك الإيقاف المؤقت أو الإلغاء أثناء الإرسال."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "لم يعد من الممكن تغيير المستلمين هنا. كرّر هذه الرسالة الجماعية عبر «تكرار»، وغيّر القاعدة في النسخة، ثم ألغِ هذه."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

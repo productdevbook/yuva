@@ -2560,6 +2560,10 @@ msgstr "একটি পাসকি"
 msgid "A PDF can have at most 100 pages."
 msgstr "একটি PDF-এ সর্বোচ্চ 100টি পৃষ্ঠা থাকতে পারে।"
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "এই নিয়মের ব্যক্তির একটি ট্যাগ মুছে ফেলা হয়েছে। ট্যাগ বা নিয়মটি না সরানো পর্যন্ত প্রাপকেরা সংরক্ষিত হয় না এবং এটি পাঠানো, আবার শুরু করা বা শ্রোতা হিসেবে সংরক্ষণ করা যায় না।"
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "কমপক্ষে একটি অনুমতি বাছুন।
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "প্রতিটি অনুমতি নিজে বাছুন।"
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "“সম্পাদনা করুন” বেছে নিন, নিয়মটি বদলান বা সরান, তারপর আবার শুরু করুন।"
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "এটি শুধু খসড়া লিখতে পারে। �
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "এটি শুধু খসড়া লিখতে পারে। আপনি বা আপনার টিম পর্যালোচনা করে পাঠান।"
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "শর্ত সরান"
 msgid "Remove condition {n}"
 msgstr "শর্ত {n} সরান"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "মুছে ফেলা ট্যাগ সরান"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "ডোমেন সরান"
@@ -19268,6 +19280,8 @@ msgstr "পালাক্রমে"
 msgid "Row actions"
 msgstr "সারির অ্যাকশন"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "প্রাপকদের তখনই নেওয়া হয়; �
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "পাঠানো শুরু হলে প্রাপক নেওয়া হয়: যারা পরে সাবস্ক্রাইব করে তারা পায় না, এবং যে তার মেইল যাওয়ার আগে আনসাবস্ক্রাইব করে তাকে বাদ দেওয়া হয়। পাঠানোর সময় আপনি থামাতে বা বাতিল করতে পারেন।"
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "এখানে আর প্রাপক বদলানো যায় না। এই ব্রডকাস্টের একটি কপি তৈরি করুন (“ডুপ্লিকেট করুন”), কপিতে নিয়মটি বদলান, তারপর এটি বাতিল করুন।"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
