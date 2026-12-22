@@ -248,12 +248,12 @@ func (s *Server) scrubRedacted(ctx context.Context, q *store.Queries, workspaceI
 	return raw, changed, nil
 }
 
-// scrubGoneAIDrafts empties the drafts of the AI agent in a kept reply that are deleted by now: a redaction may have
+// scrubGoneAIDrafts empties the drafts of the AI agent, and those written from one, in a kept reply that are deleted by now: a redaction may have
 // taken them before the reply was kept.
 func scrubGoneAIDrafts(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, raw []byte) ([]byte, bool, error) {
 	ids := messageIDsWhere(raw, func(m map[string]any) bool {
 		author, _ := m["author"].(map[string]any)
-		return m["draft"] == true && author["ai"] == true
+		return m["draft"] == true && (author["ai"] == true || m["ai_draft_id"] != nil)
 	})
 	if len(ids) == 0 {
 		return raw, false, nil
