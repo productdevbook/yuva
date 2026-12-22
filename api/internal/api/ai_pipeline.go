@@ -77,6 +77,8 @@ type aiRun struct {
 	teamToo bool
 	// check compares the text with its sources before anybody gets it.
 	check bool
+	// released says whether the agent may send a text in the language by itself; nil when a person reads it first.
+	released func(language string) bool
 	// asked says that the agent's last text in the conversation was a question or a greeting.
 	asked bool
 	// turns end with the customer's last message.
@@ -102,11 +104,14 @@ type aiStep struct {
 }
 
 type aiResult struct {
-	outcome  oas.AiOutcome
-	reason   oas.AiHandoverReason
-	text     string
+	outcome oas.AiOutcome
+	reason  oas.AiHandoverReason
+	text    string
+	// refused is the text nobody but the team may read.
 	refused  string
 	language string
+	// heard says that language is the customer's, not the inbox's.
+	heard    bool
 	question string
 	sources  []store.ReadAiPassagesRow
 	// given is what the model wrote from; with whole, contextHash names the built text it stood in.
@@ -455,6 +460,10 @@ func (w *aiWork) judge(ctx context.Context, out aiAnswered, given []store.ReadAi
 		outcome == oas.AiOutcomeAsk && (w.asked || length > aiAskRunes):
 		return aiStop(oas.AiHandoverUnsure)
 	}
+	if !w.speaks() {
+		w.res.refused = text
+		return aiStop(oas.AiHandoverLanguage)
+	}
 	if w.check {
 		if err := w.verify(ctx, text); err != nil {
 			return err
@@ -466,11 +475,11 @@ func (w *aiWork) judge(ctx context.Context, out aiAnswered, given []store.ReadAi
 
 // verify is step C. The text it refuses, or cannot check, is kept for the team.
 func (w *aiWork) verify(ctx context.Context, text string) error {
+	w.res.refused = text
 	req := ai.Request{Model: ai.Economy, Stable: aiCheckRules + aiAbout(w.inbox, w.agent), Schema: aiCheckSchema, MaxOutput: aiCheckOutput}
 	var tokens int64
 	for i, r := range w.res.sources {
 		if tokens += int64(r.Tokens); tokens > aiCheckTokens {
-			w.res.refused = text
 			return aiStop(oas.AiHandoverUnsure)
 		}
 		req.Input += aiPassageLine(i+1, r)
@@ -481,14 +490,16 @@ func (w *aiWork) verify(ctx context.Context, text string) error {
 	stop, stopped := errors.AsType[aiStop](err)
 	switch {
 	case stopped && stop == aiStop(oas.AiHandoverBudget):
-		w.res.refused = text
 		return err
 	case stopped, err == nil && !(out.Answers && out.Supported):
-		w.res.refused = text
 		return aiStop(oas.AiHandoverUnsure)
+	case err == nil:
+		w.res.refused = ""
 	}
 	return err
 }
+
+func (w *aiWork) speaks() bool { return w.released == nil || w.released(w.res.language) }
 
 // say ends the run with one of the server's own lines. A greeting after a question or a greeting of the agent
 // is the second message in a row that brought no question.
@@ -496,13 +507,16 @@ func (w *aiWork) say(outcome oas.AiOutcome) error {
 	if outcome == oas.AiOutcomeGreeting && w.asked {
 		return aiStop(oas.AiHandoverUnsure)
 	}
+	if !w.speaks() {
+		return aiStop(oas.AiHandoverLanguage)
+	}
 	w.res.outcome, w.res.text = outcome, aiLineFor(w.res.language, outcome)
 	return nil
 }
 
 func (w *aiWork) understood(language, question string) {
 	if validHelpLocale(language, "language") == nil {
-		w.res.language = language
+		w.res.language, w.res.heard = language, true
 	}
 	if q := cutRunes(strings.TrimSpace(question), aiQuestionRunes); q != "" {
 		w.res.question = q

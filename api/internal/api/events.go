@@ -53,6 +53,8 @@ type eventBatch struct {
 	aiLeft []uuid.UUID
 	// heldWith are messages whose notification also stands for one the AI agent held.
 	heldWith []uuid.UUID
+	// aiQuiet are the customers' messages nobody is told of as usual: the AI agent answers them, or its handover tells.
+	aiQuiet []uuid.UUID
 }
 
 func (b *eventBatch) job(args river.JobArgs, opts *river.InsertOpts) {

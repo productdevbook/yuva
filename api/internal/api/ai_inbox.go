@@ -250,10 +250,10 @@ func (s *Server) SetChannelAi(ctx context.Context, req oas.SetChannelAiRequestOb
 	}
 	next := store.AiChannel{Mode: string(req.Body.Mode), ClosedMode: (*string)(req.Body.ClosedMode)}
 	if !req.Body.Mode.Valid() {
-		return nil, errValidation("mode must be off or drafts")
+		return nil, errValidation("mode must be off, drafts or automatic")
 	}
 	if req.Body.ClosedMode != nil && !req.Body.ClosedMode.Valid() {
-		return nil, errValidation("closed_mode must be off or drafts")
+		return nil, errValidation("closed_mode must be off, drafts or automatic")
 	}
 	if equalPtr(next.ClosedMode, &next.Mode) {
 		next.ClosedMode = nil
@@ -262,6 +262,12 @@ func (s *Server) SetChannelAi(ctx context.Context, req oas.SetChannelAiRequestOb
 	if err != nil {
 		return nil, err
 	}
+	automatic := string(oas.AiModeAutomatic)
+	answers := next.Mode == automatic || next.ClosedMode != nil && *next.ClosedMode == automatic
+	if answers && ch.Kind == string(oas.ChannelKindEmail) {
+		return nil, errValidation("automatic is only for chat, app and api channels")
+	}
+	knows := true
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, ev *eventBatch) error {
 		in, err := q.GetInbox(ctx, store.GetInboxParams{WorkspaceID: p.workspaceID, ID: ch.InboxID})
 		if err != nil {
@@ -272,13 +278,28 @@ func (s *Server) SetChannelAi(ctx context.Context, req oas.SetChannelAiRequestOb
 		}
 		if next.Mode != string(oas.AiModeOff) || next.ClosedMode != nil {
 			// Held so that a disconnect waits and turns this channel off too.
-			if _, err := q.ShareLockAiConnection(ctx, p.workspaceID); store.IsNotFound(err) {
+			conn, err := q.ShareLockAiConnection(ctx, p.workspaceID)
+			if store.IsNotFound(err) {
 				return errAINotConnected
-			} else if err != nil {
+			}
+			if err != nil {
 				return err
+			}
+			if answers && conn.State == string(oas.AiConnectionFailing) {
+				return errAIRefused
 			}
 			if _, err := s.setUpAI(ctx, q, ev, in); err != nil {
 				return err
+			}
+			if answers {
+				known, err := aiPassages(ctx, q, aiReach{workspaceID: p.workspaceID, inboxID: in.ID}, aiSearch{})
+				if err != nil {
+					return err
+				}
+				if knows = len(known) > 0; !knows {
+					// Committed: an agent set up just now reads the help center in the background, for the next try.
+					return nil
+				}
 			}
 		}
 		cur, err := q.GetAiChannel(ctx, store.GetAiChannelParams{WorkspaceID: p.workspaceID, ChannelID: ch.ID})
@@ -302,6 +323,9 @@ func (s *Server) SetChannelAi(ctx context.Context, req oas.SetChannelAiRequestOb
 	})
 	if err != nil {
 		return nil, err
+	}
+	if !knows {
+		return nil, errAINoKnowledge
 	}
 	return oas.SetChannelAi200JSONResponse{ChannelId: ch.ID, Mode: oas.AiMode(next.Mode), ClosedMode: (*oas.AiMode)(next.ClosedMode)}, nil
 }

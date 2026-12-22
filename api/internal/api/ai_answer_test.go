@@ -5,13 +5,16 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
 	"time"
+	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/ai"
 	"github.com/productdevbook/yuva/api/internal/api"
+	"github.com/productdevbook/yuva/api/internal/store"
 )
 
 // runAIDrafts runs the queued jobs of the agent and says how many there were.
@@ -87,16 +90,21 @@ func TestAIDraftForWaitingQuestion(t *testing.T) {
 	drafts := map[string]any{"mode": "drafts"}
 	ct.owner.expectProblem(http.StatusConflict, "ai_not_connected", "PUT", path, drafts)
 	ct.connectAI()
-	for _, mode := range []string{"automatic", "on", ""} {
+	for _, mode := range []string{"on", ""} {
 		ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "PUT", path, map[string]any{"mode": mode})
 	}
-	ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "PUT", path, map[string]any{"mode": "off", "closed_mode": "automatic"})
+	ct.owner.expectProblem(http.StatusBadRequest, "validation_failed", "PUT", path, map[string]any{"mode": "off", "closed_mode": "on"})
 	ct.agent.expectProblem(http.StatusForbidden, "forbidden", "PUT", path, drafts)
 	ct.apiKey(h).expectProblem(http.StatusForbidden, "member_session_required", "PUT", path, drafts)
 	other.owner.expectProblem(http.StatusNotFound, "not_found", "PUT", path, drafts)
 
 	doc := ct.aiDocument(ct.owner, "Refunds", "team", "A refund takes five days.")
 	h.runAIIndex(ct.ws)
+	for _, body := range []map[string]any{{"mode": "automatic"}, {"mode": "drafts", "closed_mode": "automatic"}} {
+		ct.owner.expectProblem(http.StatusConflict, "ai_no_knowledge", "PUT", path, body)
+		ct.agent.expectProblem(http.StatusForbidden, "forbidden", "PUT", path, body)
+		ct.apiKey(h).expectProblem(http.StatusForbidden, "member_session_required", "PUT", path, body)
+	}
 	before := lastEvent(ct.owner)
 	if r := ct.owner.expect(http.StatusOK, "PUT", path, map[string]any{"mode": "drafts", "closed_mode": "off"}); r.str("mode") != "drafts" || r.str("closed_mode") != "off" {
 		t.Fatalf("mode %s", r.raw)
@@ -349,6 +357,7 @@ func TestAIDraftMail(t *testing.T) {
 	et.connectAI()
 	et.aiDocument(et.owner, "Refunds", "customers", "A refund takes five days.")
 	h.runAIIndex(et.ws)
+	et.owner.expectProblem(http.StatusBadRequest, "validation_failed", "PUT", "/v1/channels/"+et.channel+"/ai", map[string]any{"mode": "automatic"})
 	et.aiMode(et.channel, "drafts")
 	mail := func(from, body string, headers map[string]string) string {
 		t.Helper()
@@ -781,4 +790,484 @@ func TestAIModeOfPersonalMailbox(t *testing.T) {
 	}
 	pm.owner.expect(http.StatusForbidden, "PUT", "/v1/channels/"+channel+"/ai", map[string]any{"mode": "drafts"})
 	ct.owner.expect(http.StatusNotFound, "PUT", "/v1/channels/"+channel+"/ai", map[string]any{"mode": "drafts"})
+}
+
+// newAnsweringTeam is an AI team whose chat channel answers customers by itself, in an inbox with automatic assignment.
+func newAnsweringTeam(t *testing.T, fake *stepAI) (*harness, chatTeam, string) {
+	t.Helper()
+	h, ct, doc := newAITeam(t, fake)
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/inboxes/"+ct.chatInbox, map[string]any{"assignment_mode": "round_robin"})
+	ct.aiMode(ct.channel, "automatic")
+	h.dropJobs(ct.ws, "ai_let_go")
+	return h, ct, doc
+}
+
+func (h *harness) dropJobs(ws string, kinds ...string) {
+	h.t.Helper()
+	for _, kind := range kinds {
+		for _, j := range h.jobs(kind, ws) {
+			h.dropJob(j.id)
+		}
+	}
+}
+
+// aiSaid are the texts of the agent the customer got.
+func aiSaid(c *client, conv string) []string {
+	c.h.t.Helper()
+	var out []string
+	for _, m := range inOrder(c, conv) {
+		if m["kind"] == "message" && m["draft"] != true && m["author"].(map[string]any)["ai"] == true {
+			out = append(out, m["body"].(string))
+		}
+	}
+	return out
+}
+
+// inOrder are the messages of a conversation, oldest first.
+func inOrder(c *client, conv string) []map[string]any {
+	c.h.t.Helper()
+	ms := messages(c, conv)
+	slices.SortStableFunc(ms, func(a, b map[string]any) int { return at(c.h.t, a["created_at"]).Compare(at(c.h.t, b["created_at"])) })
+	return ms
+}
+
+func at(t *testing.T, v any) time.Time {
+	t.Helper()
+	when, err := time.Parse(time.RFC3339Nano, v.(string))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return when
+}
+
+// toldOf counts the notifications of a message, and how many of them are of a handover.
+func (h *harness) toldOf(ws, message string) (all, handovers int) {
+	h.t.Helper()
+	for _, j := range h.jobs("notify", ws) {
+		var a api.NotifyArgs
+		if err := json.Unmarshal(j.args, &a); err != nil {
+			h.t.Fatal(err)
+		}
+		if a.MessageID.String() == message {
+			all++
+			if a.Handover {
+				handovers++
+			}
+		}
+	}
+	return all, handovers
+}
+
+func TestAIAnswers(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h, ct, _ := newAnsweringTeam(t, fake)
+	ct.policy(map[string]any{"name": "Everyone", "first_reply_minutes": 30})
+	ct.rule(ct.owner, map[string]any{"name": "Mark", "trigger": "status_changed", "actions": []map[string]any{{"type": "set_priority", "priority": "high"}}})
+	inbox := ct.owner.expect(http.StatusOK, "GET", "/v1/inboxes/"+ct.chatInbox, nil).str("name")
+	first := "I'm the AI agent of " + inbox + ". You can ask for a person at any time.\n\n"
+	before := lastEvent(ct.owner)
+	cs := ct.session(h, map[string]any{})
+	conv := cs.start("When is my refund coming?")
+	asked := messageID(ct.owner, conv, "When is my refund coming?")
+
+	changed := eventsOf(ct.owner, before, "conversation.updated")
+	if len(changed) == 0 {
+		t.Fatal("the claim was not announced")
+	}
+	if state, _ := changed[len(changed)-1]["data"].(map[string]any)["ai"].(map[string]any); state["state"] != "handling" {
+		t.Errorf("the claim announced %v", state)
+	}
+	if n := h.count("SELECT count(*) FROM conversations WHERE id = $1 AND ai_deadline BETWEEN $2 AND $3", conv, h.clock.Now().Add(3*time.Minute-time.Second), h.clock.Now().Add(3*time.Minute+time.Second)); n != 1 {
+		t.Error("no deadline three minutes away")
+	}
+	if all, _ := h.toldOf(ct.ws, asked); all != 0 || len(h.jobs("auto_assign", ct.ws)) != 0 {
+		t.Errorf("%d notifications, %d jobs look for a member", all, len(h.jobs("auto_assign", ct.ws)))
+	}
+	jobs := h.jobs("ai_answer", ct.ws)
+	if len(jobs) != 1 {
+		t.Fatalf("%d jobs", len(jobs))
+	}
+	h.clock.Advance(4 * time.Second)
+	fake.script(nil)
+	h.runAIDrafts(ct.ws)
+	if len(fake.requests()) != 2 {
+		t.Errorf("%d calls, want the answer and its check", len(fake.requests()))
+	}
+	if got := aiSaid(ct.owner, conv); len(got) != 1 || got[0] != first+"Refunds: A refund takes five days." {
+		t.Fatalf("said %q", got)
+	}
+	run := aiRuns(ct.owner, conv)
+	if len(run) != 1 || run[0]["purpose"] != "answer" || run[0]["outcome"] != "answer" || run[0]["reply_message_id"] == nil {
+		t.Errorf("runs %v", run)
+	}
+	got := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil)
+	if state, _ := aiStateOf(ct.owner, conv); state != "handling" || got.str("status") != "pending" || got.body["assignee_id"] != nil {
+		t.Errorf("%s and %s", state, got.str("status"))
+	}
+	if n := h.count("SELECT count(*) FROM conversations WHERE id = $1 AND ai_deadline IS NULL", conv); n != 1 || waitsForTeam(ct.owner, conv) {
+		t.Error("something is still due")
+	}
+	if target := slaTarget(t, got.body["sla"].(map[string]any), "first_reply"); target["state"] != "met" {
+		t.Errorf("the SLA clock %v", target)
+	}
+	if n := h.count("SELECT count(*) FROM river_job WHERE kind = 'automation_run' AND args->>'conversation_id' = $1", conv); n != 0 {
+		t.Errorf("the agent's change of the status queued %d rule runs", n)
+	}
+	pending, err := h.st.ListPendingReplies(context.Background(), store.ListPendingRepliesParams{WorkspaceID: uuid.MustParse(ct.ws), ConversationID: uuid.MustParse(conv)})
+	if err != nil || len(pending) != 1 || len(h.jobs("chat_continuity", ct.ws)) != 1 {
+		t.Errorf("%d answers to mail to a customer who left, %d checks, %v", len(pending), len(h.jobs("chat_continuity", ct.ws)), err)
+	}
+
+	fake.script(nil)
+	h.answerCustomer(jobs[0].args)
+	if len(fake.requests()) != 0 || len(aiSaid(ct.owner, conv)) != 1 || len(aiRuns(ct.owner, conv)) != 1 || len(notices(ct.owner, conv)) != 0 {
+		t.Error("a job run again after its commit did something")
+	}
+
+	h.dropJobs(ct.ws, "notify", "automation_run")
+	for _, text := range []string{"And for a bicycle?", "When is that refund coming?"} {
+		h.clock.Advance(time.Second)
+		cs.say(conv, text)
+	}
+	if got := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil).str("status"); got != "open" {
+		t.Errorf("%s after the customer wrote", got)
+	}
+	h.clock.Advance(4 * time.Second)
+	h.runAIDrafts(ct.ws)
+	if got := aiSaid(ct.owner, conv); len(got) != 2 || strings.Contains(got[1], "AI agent") {
+		t.Errorf("two quick messages got %q", got)
+	}
+	if all, _ := h.toldOf(ct.ws, messageID(ct.owner, conv, "When is that refund coming?")); all != 0 {
+		t.Error("the team was told")
+	}
+
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"assignee_id": ct.agentID})
+	h.clock.Advance(time.Second)
+	cs.say(conv, "A refund for the helmet?")
+	h.dropJobs(ct.ws, "automation_run")
+	h.runAIDrafts(ct.ws)
+	if len(aiSaid(ct.owner, conv)) != 2 || len(aiDrafts(ct.owner, conv)) != 0 {
+		t.Error("the agent went on after a member took over")
+	}
+}
+
+func TestAIAnswersWithFixedLines(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h, ct, _ := newAnsweringTeam(t, fake)
+	cs := ct.session(h, map[string]any{})
+	say := func(conv, text string) {
+		t.Helper()
+		h.clock.Advance(time.Second)
+		cs.say(conv, text)
+		h.clock.Advance(4 * time.Second)
+		h.runAIDrafts(ct.ws)
+	}
+	conv := cs.start("hello")
+	h.clock.Advance(4 * time.Second)
+	h.runAIDrafts(ct.ws)
+	if got := aiSaid(ct.owner, conv); len(got) != 1 || !strings.HasPrefix(got[0], "I'm the AI agent of ") || !strings.HasSuffix(got[0], "\n\nHow can I help?") {
+		t.Fatalf("a greeting got %q", got)
+	}
+	say(conv, "When is my refund coming?")
+	say(conv, "thanks")
+	if got := aiSaid(ct.owner, conv); len(got) != 3 || !strings.HasPrefix(got[2], "You're welcome.") {
+		t.Fatalf("thanks got %q", got)
+	}
+	h.dropJobs(ct.ws, "notify", "auto_assign")
+	say(conv, "thanks")
+	var id string
+	for _, m := range inOrder(ct.owner, conv) {
+		if m["body"] == "thanks" {
+			id = m["id"].(string)
+		}
+	}
+	if state, _ := aiStateOf(ct.owner, conv); state != "stopped" || len(aiSaid(ct.owner, conv)) != 3 || len(notices(ct.owner, conv)) != 0 {
+		t.Errorf("a second thanks: %s, said %q", state, aiSaid(ct.owner, conv))
+	}
+	if all, over := h.toldOf(ct.ws, id); all != 1 || over != 1 || len(h.jobs("auto_assign", ct.ws)) != 1 {
+		t.Errorf("a second thanks: %d notifications, %d jobs look for a member", all, len(h.jobs("auto_assign", ct.ws)))
+	}
+
+	twice := cs.start("hello")
+	h.clock.Advance(4 * time.Second)
+	h.runAIDrafts(ct.ws)
+	say(twice, "hello")
+	if state, reason := aiStateOf(ct.owner, twice); state != "handed_over" || reason != "unsure" {
+		t.Errorf("a second greeting: %s for %s", state, reason)
+	}
+
+	fake.script(func(step string, _ ai.Request) (any, error) {
+		if step == "check" {
+			return checkPasses, nil
+		}
+		r := answers("Beş gün sürer.", "1")
+		r.Language = "tr"
+		return r, nil
+	})
+	turkish := cs.start("İadem ne zaman gelir?")
+	h.clock.Advance(4 * time.Second)
+	h.runAIDrafts(ct.ws)
+	if got := aiSaid(ct.owner, turkish); len(got) != 1 || !strings.HasPrefix(got[0], "Ben ") || !strings.HasSuffix(got[0], "\n\nBeş gün sürer.") {
+		t.Errorf("in Turkish %q", got)
+	}
+}
+
+func TestAIAnswerStops(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h, ct, doc := newAnsweringTeam(t, fake)
+	second := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Second", "slug": unique("second")}).body["inbox"].(map[string]any)["id"].(string)
+	patch := func(c *client, body map[string]any) func(contactSession, string) {
+		return func(_ contactSession, conv string) {
+			c.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, body)
+		}
+	}
+	for _, tc := range []struct {
+		name          string
+		act           func(cs contactSession, conv string)
+		state, reason string
+		calls         int
+	}{
+		{"a member replies", func(_ contactSession, conv string) { ct.say(ct.agent, conv, "Tomorrow") }, "stopped", "", 1},
+		{"it is assigned", patch(ct.owner, map[string]any{"assignee_id": ct.agentID}), "stopped", "", 1},
+		{"it is taken over", patch(ct.agent, map[string]any{"assignee_id": ct.agentID}), "stopped", "", 1},
+		{"it is spam", patch(ct.owner, map[string]any{"spam": true}), "stopped", "", 1},
+		{"it is closed", patch(ct.owner, map[string]any{"status": "closed"}), "", "", 1},
+		{"it is moved", func(_ contactSession, conv string) {
+			ct.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+conv+"/move", map[string]any{"inbox_id": second})
+		}, "stopped", "", 1},
+		{"it is trashed", func(_ contactSession, conv string) {
+			ct.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+conv, nil)
+		}, "stopped", "", 1},
+		{"it is redacted", func(_ contactSession, conv string) {
+			ct.owner.expect(http.StatusOK, "POST", "/v1/messages/"+messages(ct.owner, conv)[0]["id"].(string)+"/redact", nil)
+		}, "handed_over", "unsure", 1},
+		{"the mode changes", func(_ contactSession, _ string) { ct.aiMode(ct.channel, "drafts") }, "handed_over", "turned_off", 1},
+		{"a message arrives", func(cs contactSession, conv string) { cs.say(conv, "When is the refund coming?") }, "handling", "", 1},
+		{"the source is withdrawn", func(_ contactSession, _ string) {
+			ct.owner.expect(http.StatusNoContent, "DELETE", "/v1/ai/documents/"+doc, nil)
+		}, "handed_over", "not_in_sources", 2},
+	} {
+		cs := ct.session(h, map[string]any{})
+		conv := cs.start("Refund?")
+		asked := messages(ct.owner, conv)[0]["id"].(string)
+		h.dropJobs(ct.ws, "notify")
+		h.clock.Advance(4 * time.Second)
+		calls := 0
+		fake.script(func(step string, _ ai.Request) (any, error) {
+			if calls++; calls == 1 {
+				tc.act(cs, conv)
+			}
+			if step == "check" {
+				return checkPasses, nil
+			}
+			return answers("It takes five days.", "1"), nil
+		})
+		jobs := h.jobs("ai_answer", ct.ws)
+		h.dropJob(jobs[0].id)
+		h.answerCustomer(jobs[0].args)
+		if calls != tc.calls {
+			t.Errorf("%s: %d calls", tc.name, calls)
+		}
+		if n := h.count("SELECT count(*) FROM messages WHERE conversation_id = $1 AND author_ai AND kind = 'message'", conv); n != 0 {
+			t.Errorf("%s: %d texts", tc.name, n)
+		}
+		if n := h.count("SELECT count(*) FROM conversations WHERE id = $1 AND coalesce(ai_state, '') = $2 AND coalesce(ai_reason, '') = $3", conv, tc.state, tc.reason); n != 1 {
+			t.Errorf("%s: not %q for %q", tc.name, tc.state, tc.reason)
+		}
+		if _, over := h.toldOf(ct.ws, asked); (over == 1) != (tc.state == "handed_over" || strings.HasSuffix(tc.name, "assigned") || strings.HasSuffix(tc.name, "taken over") || strings.HasSuffix(tc.name, "moved")) {
+			t.Errorf("%s: %d notifications of the handover", tc.name, over)
+		}
+		if tc.name == "a message arrives" {
+			fake.script(nil)
+			h.clock.Advance(4 * time.Second)
+			h.runAIDrafts(ct.ws)
+			if n := len(aiSaid(ct.owner, conv)); n != 1 {
+				t.Errorf("%s: %d answers to both", tc.name, n)
+			}
+		}
+		if tc.name == "the mode changes" {
+			ct.aiMode(ct.channel, "automatic")
+		}
+		h.dropJobs(ct.ws, "ai_answer", "ai_let_go")
+	}
+}
+
+func TestAIAnswerHandsOver(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h, ct, _ := newAnsweringTeam(t, fake)
+	refuses := func(check func() (any, error)) func(string, ai.Request) (any, error) {
+		return func(step string, _ ai.Request) (any, error) {
+			if step == "check" {
+				return check()
+			}
+			return answers("It takes ten days.", "1"), nil
+		}
+	}
+	for _, tc := range []struct {
+		name, reason string
+		reply        func(string, ai.Request) (any, error)
+		draft        bool
+	}{
+		{"the model hands over", "needs_person", func(string, ai.Request) (any, error) {
+			return aiReply{Action: "hand_over", Language: "en", Question: "?", Sources: []string{}, Reason: "needs_person"}, nil
+		}, false},
+		{"the check refuses", "unsure", refuses(func() (any, error) { return map[string]any{"answers": true, "supported": false}, nil }), true},
+		{"the check fails", "unsure", refuses(func() (any, error) { return nil, &ai.Error{Kind: ai.ErrDown} }), true},
+		{"the check refuses a question", "unsure", func(step string, _ ai.Request) (any, error) {
+			if step == "check" {
+				return map[string]any{"answers": false, "supported": true}, nil
+			}
+			return aiReply{Action: "ask", Language: "en", Question: "?", Text: "Which order?", Sources: []string{}, Reason: "none"}, nil
+		}, true},
+		{"the provider is down", "provider", func(string, ai.Request) (any, error) { return nil, &ai.Error{Kind: ai.ErrDown} }, false},
+	} {
+		conv := ct.session(h, map[string]any{}).start("Refund?")
+		h.dropJobs(ct.ws, "notify", "auto_assign")
+		h.clock.Advance(4 * time.Second)
+		fake.script(tc.reply)
+		h.runAIDrafts(ct.ws)
+		if state, reason := aiStateOf(ct.owner, conv); state != "handed_over" || reason != tc.reason {
+			t.Errorf("%s: %s for %s", tc.name, state, reason)
+		}
+		if len(aiSaid(ct.owner, conv)) != 0 || len(notices(ct.owner, conv)) != 1 || h.heldNotice(ct.ws) == nil || len(h.jobs("auto_assign", ct.ws)) != 1 {
+			t.Errorf("%s: said %q and %q", tc.name, aiSaid(ct.owner, conv), notices(ct.owner, conv))
+		}
+		drafts, runs := aiDrafts(ct.owner, conv), aiRuns(ct.owner, conv)
+		if (len(drafts) == 1) != tc.draft || len(runs) != 1 || runs[0]["outcome"] != "hand_over" || (runs[0]["reply_message_id"] != nil) != tc.draft {
+			t.Errorf("%s: drafts %v, runs %v", tc.name, drafts, runs)
+		}
+	}
+	fake.script(nil)
+
+	for _, tc := range []struct {
+		reason string
+		set    func(cs contactSession, conv string)
+		undo   string
+	}{
+		{"attachment", nil, ""},
+		{"limit", func(_ contactSession, conv string) {
+			h.exec(`INSERT INTO messages (id, workspace_id, conversation_id, kind, direction, author_type, author_ai, body, created_at)
+				SELECT gen_random_uuid(), $1, $2, 'message', 'out', 'bot', true, 'An answer', $3 FROM generate_series(1, 9)`, ct.ws, conv, h.clock.Now())
+		}, ""},
+		{"budget", func(contactSession, string) {
+			h.exec("UPDATE ai_budgets SET spent_micros = 10000000 WHERE workspace_id = $1", ct.ws)
+		}, "UPDATE ai_budgets SET spent_micros = 0 WHERE workspace_id = $1"},
+		{"provider", func(contactSession, string) {
+			h.exec("UPDATE ai_connections SET state = 'failing', failing_since = now(), last_error = 'key', last_error_at = now() WHERE workspace_id = $1", ct.ws)
+		}, "UPDATE ai_connections SET state = 'ok', failing_since = NULL WHERE workspace_id = $1"},
+	} {
+		cs := ct.session(h, map[string]any{})
+		conv := cs.start("Refund?")
+		h.clock.Advance(4 * time.Second)
+		h.runAIDrafts(ct.ws)
+		if len(aiSaid(ct.owner, conv)) != 1 {
+			t.Fatalf("%s: no answer to begin with", tc.reason)
+		}
+		h.clock.Advance(time.Second)
+		h.dropJobs(ct.ws, "notify", "auto_assign")
+		if tc.set != nil {
+			tc.set(cs, conv)
+			h.clock.Advance(time.Second)
+			cs.say(conv, "And the other refund?")
+		} else if r := cs.upload("/client/v1/conversations/"+conv+"/messages", map[string]string{"client_id": unique("c")}, []file{{name: "a.png", contentType: "image/png", data: pngOf(200)}}); r.status != http.StatusCreated {
+			t.Fatalf("upload %d %s", r.status, r.raw)
+		}
+		if state, reason := aiStateOf(ct.owner, conv); state != "handed_over" || reason != tc.reason {
+			t.Errorf("%s: %s for %s", tc.reason, state, reason)
+		}
+		if h.heldNotice(ct.ws) == nil || len(h.jobs("notify", ct.ws)) != 1 || len(h.jobs("auto_assign", ct.ws)) != 1 || len(h.jobs("ai_answer", ct.ws)) != 0 || len(notices(ct.owner, conv)) != 1 {
+			t.Errorf("%s: %d notifications, %d jobs to answer, notices %q", tc.reason, len(h.jobs("notify", ct.ws)), len(h.jobs("ai_answer", ct.ws)), notices(ct.owner, conv))
+		}
+		if tc.undo != "" {
+			h.exec(tc.undo, ct.ws)
+		}
+	}
+
+	late := ct.session(h, map[string]any{}).start("Refund?")
+	h.clock.Advance(3*time.Minute + time.Second)
+	fake.script(nil)
+	h.runAIDrafts(ct.ws)
+	if state, reason := aiStateOf(ct.owner, late); state != "handed_over" || reason != "provider" || len(fake.requests()) != 0 {
+		t.Errorf("past the deadline: %s for %s, %d calls", state, reason, len(fake.requests()))
+	}
+}
+
+func TestAIAnswersInReleasedLanguages(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	fake.tested = true
+	h, ct, _ := newAnsweringTeam(t, fake)
+	conv := ct.session(h, map[string]any{}).start("When is my refund coming?")
+	h.clock.Advance(4 * time.Second)
+	h.runAIDrafts(ct.ws)
+	if state, reason := aiStateOf(ct.owner, conv); state != "handed_over" || reason != "language" || len(aiDrafts(ct.owner, conv)) != 1 || len(aiSaid(ct.owner, conv)) != 0 {
+		t.Errorf("a language not tested: %s for %s, %d drafts, said %q", state, reason, len(aiDrafts(ct.owner, conv)), aiSaid(ct.owner, conv))
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", ct.aiPath(""), map[string]any{"other_languages": true})
+	conv = ct.session(h, map[string]any{}).start("When is my refund coming?")
+	h.clock.Advance(4 * time.Second)
+	h.runAIDrafts(ct.ws)
+	if len(aiSaid(ct.owner, conv)) != 1 {
+		t.Error("no answer though the team ticked other languages")
+	}
+}
+
+func TestAIAnswerNamesPublicArticles(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h, ct, _ := newAnsweringTeam(t, fake)
+	ht := helpTeam{team: ct.team, h: h, center: ct.owner.expect(http.StatusCreated, "POST", "/v1/help-centers", map[string]any{"inbox_id": ct.inbox, "name": "Help", "slug": unique("help"), "locales": []string{"en"}, "default_locale": "en"}).str("id")}
+	ht.owner.expect(http.StatusOK, "PATCH", "/v1/help-centers/"+ht.center, map[string]any{"published": true})
+	article, _ := ht.article(ht.owner, "en", "Money back", "Send the bicycle back first.")
+	ht.publish(ht.owner, article, "en")
+	h.runAIIndex(ct.ws)
+	cs := ct.session(h, map[string]any{})
+	conv := cs.start("Refund?")
+	h.clock.Advance(4 * time.Second)
+	fake.script(func(step string, _ ai.Request) (any, error) {
+		if step == "check" {
+			return checkPasses, nil
+		}
+		return answers("Five days.", "1", "2"), nil
+	})
+	h.runAIDrafts(ct.ws)
+	raw := string(cs.expect(http.StatusOK, "GET", "/client/v1/conversations/"+conv+"/messages", nil).raw)
+	if !strings.Contains(raw, "Five days.") || !strings.Contains(raw, "Money back") || strings.Contains(raw, "Refunds") || strings.Contains(raw, "document") {
+		t.Errorf("the customer reads %s", raw)
+	}
+	run := aiRuns(ct.owner, conv)[0]
+	if n := len(run["sources"].([]any)); n != 2 {
+		t.Errorf("the team reads %d sources", n)
+	}
+	for _, m := range messages(ct.owner, conv) {
+		if m["author"].(map[string]any)["ai"] != true || m["kind"] != "message" {
+			continue
+		}
+		if cards, _ := m["cards"].([]any); len(cards) != 1 || cards[0].(map[string]any)["article_id"] != article {
+			t.Errorf("cards %v", m["cards"])
+		}
+	}
+}
+
+func TestAIAnswerShowsTyping(t *testing.T) {
+	t.Parallel()
+	h, ct, _ := newAnsweringTeam(t, newStepAI())
+	cs := ct.session(h, map[string]any{})
+	conv := cs.start("Refund?")
+	ws, _, err := dialContact(h, cs.token, ct.origin, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ws.ready()
+	h.clock.Advance(4 * time.Second)
+	h.runAIDrafts(ct.ws)
+	for _, want := range []string{`"typing":true`, `"typing":false`} {
+		if m := ws.nextOf("typing"); !strings.Contains(string(m.Data), want) || !strings.Contains(string(m.Data), `"type":"bot"`) || !strings.Contains(string(m.Data), `"AI agent"`) || !strings.Contains(string(m.Data), conv) {
+			t.Errorf("want %s, got %s", want, m.Data)
+		}
+	}
 }

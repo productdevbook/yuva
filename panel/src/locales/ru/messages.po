@@ -5059,6 +5059,7 @@ msgid "Auto-reply"
 msgstr "Автоответ"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Автоматически"

@@ -648,3 +648,43 @@ UPDATE ai_questions SET run_id = NULL, run_at = NULL, run_error = NULL,
     outcome = @outcome, reason = sqlc.narg(reason), answer = sqlc.narg(answer), language = @language::text, article_ids = @article_ids,
     document_ids = @document_ids, model = sqlc.narg(model), cost_micros = @cost_micros, ran_at = @now::timestamptz, verdict = NULL, verdict_by_member_id = NULL
 WHERE workspace_id = @workspace_id AND id = @id AND run_id = @run_id::uuid AND question = @question;
+
+-- The agent has the conversation until the deadline to answer the customer's message.
+-- name: ClaimAiHandling :one
+UPDATE conversations SET ai_since = CASE WHEN ai_state = 'handling' THEN ai_since ELSE @now::timestamptz END,
+    ai_state = 'handling', ai_reason = NULL, ai_deadline = @deadline::timestamptz, ai_message_id = @message_id::uuid,
+    assign_waiting_since = NULL, assign_after_rules = false, updated_at = @now::timestamptz
+WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- Its text is sent, so nothing is due until the customer writes again.
+-- name: ClearAiDeadline :one
+UPDATE conversations SET ai_deadline = NULL WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- What a rule sent is no reply.
+-- name: TeamRepliedSinceClose :one
+SELECT EXISTS (
+    SELECT 1 FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+    WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
+      AND m.author_type IN ('member', 'bot') AND NOT m.author_ai AND m.rule IS NULL AND (c.closed_at IS NULL OR m.created_at > c.closed_at)
+) AS replied;
+
+-- name: CountAiAnswersSinceClose :one
+SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
+  AND m.author_ai AND (c.closed_at IS NULL OR m.created_at > c.closed_at);
+
+-- Whether the customer read an answer of the agent in the conversation before.
+-- name: AiSpokeBefore :one
+SELECT EXISTS (
+    SELECT 1 FROM messages WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind = 'message' AND direction = 'out'
+      AND NOT draft AND author_ai AND redacted_at IS NULL
+) AS spoke;
+
+-- name: AiThankedSinceClose :one
+SELECT EXISTS (
+    SELECT 1 FROM ai_runs r JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.conversation_id
+    WHERE r.workspace_id = @workspace_id AND r.conversation_id = @conversation_id AND r.purpose = 'answer' AND r.outcome = 'thanks' AND r.id <> @run_id
+      AND (c.closed_at IS NULL OR r.created_at > c.closed_at)
+) AS thanked;

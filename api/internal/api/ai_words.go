@@ -1,5 +1,11 @@
 package api
 
+import (
+	"fmt"
+
+	"github.com/productdevbook/yuva/api/internal/oas"
+)
+
 // aiNotice is what the customer reads when the AI agent hands over: while the team is there, and outside business
 // hours.
 type aiNotice struct{ Open, Closed string }
@@ -60,4 +66,71 @@ func aiNoticeIn(language string, open bool) string {
 		return aiNotices[code].Open
 	}
 	return aiNotices[code].Closed
+}
+
+// aiLine is what the server adds to the agent's texts or says for it: the sentence before its first text, with the
+// inbox's name, and its answers to a greeting and to thanks.
+type aiLine struct{ First, Greeting, Thanks string }
+
+var aiLines = map[string]aiLine{
+	"en":      {"I'm the AI agent of %s. You can ask for a person at any time.", "How can I help?", "You're welcome. If it still doesn't work, tell me here or ask for a person."},
+	"ar":      {"أنا وكيل الذكاء الاصطناعي لدى %s. يمكنك طلب التحدث إلى شخص في أي وقت.", "كيف يمكنني مساعدتك؟", "على الرحب والسعة. إذا استمرت المشكلة، فأخبرني هنا أو اطلب التحدث إلى شخص."},
+	"bn":      {"আমি %s-এর AI এজেন্ট। আপনি যেকোনো সময় একজন ব্যক্তির সঙ্গে কথা বলতে চাইতে পারেন।", "আমি কীভাবে সাহায্য করতে পারি?", "আপনাকে স্বাগতম। সমস্যা থেকে গেলে এখানে জানান অথবা একজন ব্যক্তির সঙ্গে কথা বলতে চান।"},
+	"ca":      {"Soc l'agent d'IA de %s. Podeu demanar parlar amb una persona en qualsevol moment.", "Com us puc ajudar?", "De res. Si encara no funciona, digueu-m'ho aquí o demaneu parlar amb una persona."},
+	"cs":      {"Jsem AI agent, který odpovídá za %s. Kdykoli můžete požádat o člověka.", "Jak vám mohu pomoci?", "Není zač. Pokud to stále nefunguje, napište mi sem nebo požádejte o člověka."},
+	"da":      {"Jeg er AI-agenten for %s. Du kan altid bede om at tale med en person.", "Hvordan kan jeg hjælpe?", "Velbekomme. Hvis det stadig ikke virker, så skriv det her eller bed om at tale med en person."},
+	"de":      {"Ich bin der KI-Agent von %s. Sie können jederzeit nach einer Person fragen.", "Wie kann ich helfen?", "Gern geschehen. Wenn es noch nicht klappt, schreiben Sie es hier oder fragen Sie nach einer Person."},
+	"el":      {"Είμαι ο πράκτορας ΤΝ για: %s. Μπορείτε να ζητήσετε να μιλήσετε με άνθρωπο οποιαδήποτε στιγμή.", "Πώς μπορώ να βοηθήσω;", "Παρακαλώ. Αν το πρόβλημα συνεχίζεται, γράψτε μου εδώ ή ζητήστε να μιλήσετε με άνθρωπο."},
+	"es":      {"Soy el agente de IA de %s. Puede pedir hablar con una persona en cualquier momento.", "¿En qué puedo ayudarle?", "De nada. Si sigue sin funcionar, dígamelo aquí o pida hablar con una persona."},
+	"es-MX":   {"Soy el agente de IA de %s. Puede pedir hablar con una persona en cualquier momento.", "¿En qué le puedo ayudar?", "De nada. Si todavía no funciona, dígamelo aquí o pida hablar con una persona."},
+	"fi":      {"Olen tekoälyagentti, joka vastaa täällä: %s. Voit milloin tahansa pyytää ihmistä vastaamaan.", "Miten voin auttaa?", "Ole hyvä. Jos se ei vieläkään toimi, kerro siitä täällä tai pyydä ihmistä vastaamaan."},
+	"fr":      {"Je suis l'agent IA de %s. Vous pouvez demander à parler à une personne à tout moment.", "Comment puis-je vous aider ?", "Je vous en prie. Si cela ne fonctionne toujours pas, dites-le-moi ici ou demandez à parler à une personne."},
+	"fr-CA":   {"Je suis l'agent IA de %s. Vous pouvez demander à parler à une personne en tout temps.", "Comment puis-je vous aider?", "Je vous en prie. Si cela ne fonctionne toujours pas, dites-le-moi ici ou demandez à parler à une personne."},
+	"gu":      {"હું %sનો AI એજન્ટ છું. તમે કોઈપણ સમયે વ્યક્તિ સાથે વાત કરવાનું કહી શકો છો.", "હું કેવી રીતે મદદ કરી શકું?", "તમારું સ્વાગત છે. જો હજી પણ કામ ન કરે, તો મને અહીં જણાવો અથવા વ્યક્તિ સાથે વાત કરવાનું કહો."},
+	"he":      {"כאן סוכן ה-AI של %s. אפשר לבקש לדבר עם אדם בכל עת.", "איך אפשר לעזור?", "בשמחה. אם זה עדיין לא עובד, אפשר לכתוב לי כאן או לבקש לדבר עם אדם."},
+	"hi":      {"मैं %s का AI एजेंट हूँ। आप कभी भी किसी व्यक्ति से बात करने के लिए कह सकते हैं।", "मैं आपकी कैसे मदद कर सकता हूँ?", "आपका स्वागत है। अगर अब भी काम नहीं हो रहा, तो यहीं बताएँ या किसी व्यक्ति से बात करने के लिए कहें।"},
+	"hr":      {"Ja sam AI agent za %s. U svakom trenutku možete zatražiti osobu.", "Kako mogu pomoći?", "Nema na čemu. Ako i dalje ne radi, napišite mi ovdje ili zatražite osobu."},
+	"hu":      {"Én vagyok a(z) %s MI-ügynöke. Bármikor kérheti, hogy munkatárs válaszoljon.", "Miben segíthetek?", "Szívesen. Ha még mindig nem működik, írja meg itt, vagy kérje, hogy munkatárs válaszoljon."},
+	"id":      {"Saya agen AI dari %s. Anda dapat meminta berbicara dengan seseorang kapan saja.", "Apa yang bisa saya bantu?", "Sama-sama. Jika masih belum berhasil, beri tahu saya di sini atau minta berbicara dengan seseorang."},
+	"it":      {"Sono l'agente IA di %s. Può chiedere di parlare con una persona in qualsiasi momento.", "Come posso aiutarla?", "Prego. Se ancora non funziona, me lo scriva qui o chieda di parlare con una persona."},
+	"ja":      {"%s の AI エージェントです。いつでも担当者への引き継ぎをご依頼いただけます。", "どのようなご用件でしょうか？", "どういたしまして。まだ解決しない場合は、こちらでお知らせいただくか、担当者への引き継ぎをご依頼ください。"},
+	"kn":      {"ನಾನು %s ನ AI ಏಜೆಂಟ್. ನೀವು ಯಾವಾಗ ಬೇಕಾದರೂ ಒಬ್ಬ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಮಾತನಾಡಲು ಕೇಳಬಹುದು.", "ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?", "ಪರವಾಗಿಲ್ಲ. ಇನ್ನೂ ಕೆಲಸ ಮಾಡದಿದ್ದರೆ, ನನಗೆ ಇಲ್ಲಿ ತಿಳಿಸಿ ಅಥವಾ ಒಬ್ಬ ವ್ಯಕ್ತಿಯೊಂದಿಗೆ ಮಾತನಾಡಲು ಕೇಳಿ."},
+	"ko":      {"저는 %s의 AI 에이전트입니다. 언제든지 담당자 연결을 요청하실 수 있습니다.", "무엇을 도와드릴까요?", "천만에요. 아직 해결되지 않았다면 여기에 알려 주시거나 담당자 연결을 요청해 주세요."},
+	"ml":      {"ഞാൻ %s-ന്റെ AI ഏജന്റാണ്. നിങ്ങൾക്ക് എപ്പോൾ വേണമെങ്കിലും ഒരു വ്യക്തിയോട് സംസാരിക്കാൻ ആവശ്യപ്പെടാം.", "ഞാൻ എങ്ങനെ സഹായിക്കണം?", "സാരമില്ല. ഇപ്പോഴും ശരിയായില്ലെങ്കിൽ ഇവിടെ എന്നെ അറിയിക്കുക, അല്ലെങ്കിൽ ഒരു വ്യക്തിയോട് സംസാരിക്കാൻ ആവശ്യപ്പെടുക."},
+	"mr":      {"मी %s चा AI एजंट आहे. तुम्ही कधीही एखाद्या व्यक्तीशी बोलण्याची विनंती करू शकता.", "मी कशी मदत करू शकतो?", "तुमचे स्वागत आहे. अजूनही काम होत नसेल, तर मला इथे सांगा किंवा एखाद्या व्यक्तीशी बोलण्याची विनंती करा."},
+	"ms":      {"Saya ejen AI bagi %s. Anda boleh meminta untuk bercakap dengan seseorang pada bila-bila masa.", "Bagaimana saya boleh membantu?", "Sama-sama. Jika masih tidak berjaya, beritahu saya di sini atau minta untuk bercakap dengan seseorang."},
+	"nb":      {"Jeg er AI-agenten for %s. Du kan når som helst be om å snakke med en person.", "Hvordan kan jeg hjelpe?", "Bare hyggelig. Hvis det fortsatt ikke virker, skriv det her eller be om å snakke med en person."},
+	"nl":      {"Ik ben de AI-agent van %s. U kunt op elk moment om een medewerker vragen.", "Hoe kan ik u helpen?", "Graag gedaan. Als het nog steeds niet werkt, laat het me hier weten of vraag om een medewerker."},
+	"or":      {"ମୁଁ %s ର AI ଏଜେଣ୍ଟ। ଆପଣ ଯେକୌଣସି ସମୟରେ ଜଣେ ବ୍ୟକ୍ତିଙ୍କ ସହ କଥା ହେବାକୁ କହିପାରିବେ।", "ମୁଁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?", "ଆପଣଙ୍କୁ ସ୍ୱାଗତ। ଯଦି ଏବେ ବି କାମ କରୁନାହିଁ, ତେବେ ମୋତେ ଏଠାରେ ଜଣାନ୍ତୁ କିମ୍ବା ଜଣେ ବ୍ୟକ୍ତିଙ୍କ ସହ କଥା ହେବାକୁ କୁହନ୍ତୁ।"},
+	"pa":      {"ਮੈਂ %s ਦਾ AI ਏਜੰਟ ਹਾਂ। ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਸਮੇਂ ਕਿਸੇ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰਨ ਲਈ ਕਹਿ ਸਕਦੇ ਹੋ।", "ਮੈਂ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?", "ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ। ਜੇ ਅਜੇ ਵੀ ਕੰਮ ਨਹੀਂ ਕਰਦਾ, ਤਾਂ ਮੈਨੂੰ ਇੱਥੇ ਦੱਸੋ ਜਾਂ ਕਿਸੇ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰਨ ਲਈ ਕਹੋ।"},
+	"pl":      {"Jestem agentem AI, który odpowiada w imieniu %s. W każdej chwili możesz poprosić o rozmowę z człowiekiem.", "W czym mogę pomóc?", "Nie ma za co. Jeśli nadal nie działa, napisz mi tutaj lub poproś o rozmowę z człowiekiem."},
+	"pt-BR":   {"Sou o agente de IA de %s. Você pode pedir para falar com uma pessoa a qualquer momento.", "Como posso ajudar?", "De nada. Se ainda não funcionar, me avise aqui ou peça para falar com uma pessoa."},
+	"pt-PT":   {"Sou o agente de IA de %s. Pode pedir para falar com uma pessoa a qualquer momento.", "Como posso ajudar?", "De nada. Se ainda não funcionar, diga-me aqui ou peça para falar com uma pessoa."},
+	"ro":      {"Sunt agentul AI pentru %s. Puteți cere oricând să vorbiți cu o persoană.", "Cu ce vă pot ajuta?", "Cu plăcere. Dacă tot nu funcționează, spuneți-mi aici sau cereți să vorbiți cu o persoană."},
+	"ru":      {"Я ИИ-агент, отвечаю от имени %s. Вы можете в любой момент попросить, чтобы вам ответил человек.", "Чем могу помочь?", "Пожалуйста. Если всё ещё не работает, напишите мне здесь или попросите, чтобы вам ответил человек."},
+	"sk":      {"Som AI agent, ktorý odpovedá za %s. Kedykoľvek môžete požiadať o človeka.", "Ako vám môžem pomôcť?", "Niet za čo. Ak to stále nefunguje, napíšte mi sem alebo požiadajte o človeka."},
+	"sl":      {"Sem agent UI za %s. Kadar koli lahko zaprosite za pogovor s človekom.", "Kako vam lahko pomagam?", "Ni za kaj. Če še vedno ne deluje, mi napišite tukaj ali zaprosite za pogovor s človekom."},
+	"sv":      {"Jag är AI-agenten för %s. Du kan när som helst be att få prata med en person.", "Hur kan jag hjälpa till?", "Varsågod. Om det fortfarande inte fungerar, skriv det här eller be att få prata med en person."},
+	"ta":      {"நான் %s இன் AI ஏஜென்ட். நீங்கள் எப்போது வேண்டுமானாலும் ஒருவருடன் பேசக் கேட்கலாம்.", "நான் எப்படி உதவலாம்?", "பரவாயில்லை. இன்னும் சரியாகவில்லை என்றால், என்னிடம் இங்கே சொல்லுங்கள் அல்லது ஒருவருடன் பேசக் கேளுங்கள்."},
+	"te":      {"నేను %s యొక్క AI ఏజెంట్‌ను. మీరు ఎప్పుడైనా ఒక వ్యక్తితో మాట్లాడాలని అడగవచ్చు.", "నేను ఎలా సహాయపడగలను?", "పర్వాలేదు. ఇంకా పని చేయకపోతే, నాకు ఇక్కడ చెప్పండి లేదా ఒక వ్యక్తితో మాట్లాడాలని అడగండి."},
+	"th":      {"นี่คือเอเจนต์ AI ของ %s คุณขอคุยกับเจ้าหน้าที่ได้ทุกเมื่อ", "มีอะไรให้ช่วยไหม", "ยินดีให้บริการ หากยังใช้งานไม่ได้ บอกได้ที่นี่หรือขอคุยกับเจ้าหน้าที่"},
+	"tr":      {"Ben %s için yanıt veren yapay zekâ temsilcisiyim. İstediğiniz zaman bir kişiyle görüşmek isteyebilirsiniz.", "Size nasıl yardımcı olabilirim?", "Rica ederim. Sorun sürüyorsa buraya yazın ya da bir kişiyle görüşmek istediğinizi söyleyin."},
+	"uk":      {"Я ШІ-агент, відповідаю від імені %s. Ви можете будь-коли попросити, щоб вам відповіла людина.", "Чим можу допомогти?", "Будь ласка. Якщо все ще не працює, напишіть мені тут або попросіть, щоб вам відповіла людина."},
+	"ur":      {"میں %s کا AI ایجنٹ ہوں۔ آپ کسی بھی وقت کسی شخص سے بات کرنے کا کہہ سکتے ہیں۔", "میں کیسے مدد کر سکتا ہوں؟", "کوئی بات نہیں۔ اگر اب بھی کام نہیں کر رہا تو مجھے یہاں بتائیں یا کسی شخص سے بات کرنے کا کہیں۔"},
+	"vi":      {"Tôi là trợ lý AI của %s. Bạn có thể yêu cầu nói chuyện với một người bất cứ lúc nào.", "Tôi có thể giúp gì cho bạn?", "Không có gì. Nếu vẫn chưa được, hãy cho tôi biết tại đây hoặc yêu cầu nói chuyện với một người."},
+	"zh-Hans": {"我是 %s 的 AI 智能体。您可以随时要求与真人沟通。", "有什么可以帮您？", "不客气。如果问题仍未解决，请在这里告诉我，或要求与真人沟通。"},
+	"zh-Hant": {"我是 %s 的 AI 代理。您可以隨時要求與真人對話。", "有什麼可以為您服務？", "不客氣。如果問題仍未解決，請在這裡告訴我，或要求與真人對話。"},
+}
+
+func aiLineFor(language string, outcome oas.AiOutcome) string {
+	code, _ := publicLanguage(language)
+	if outcome == oas.AiOutcomeThanks {
+		return aiLines[code].Thanks
+	}
+	return aiLines[code].Greeting
+}
+
+func aiFirstSentence(language, inbox string) string {
+	code, _ := publicLanguage(language)
+	return fmt.Sprintf(aiLines[code].First, inbox)
 }

@@ -24159,7 +24159,8 @@ paths:
         `resync_required`. `typing`, `presence` and `inbox.updated` have no `id` and are not
         replayed. `message.*` carries only messages (no notes or internal events),
         and `conversation.updated` only the status and a feedback's progress (a change to either
-        sends it; show a progress change as a line in the thread). `typing` (a member typing), `read` (how far
+        sends it; show a progress change as a line in the thread). `typing` with the author `bot` (the AI
+        agent writes an answer) comes for every inbox; `typing` of a member, `read` (how far
         members have read) and `presence` (whether someone is available; sent after `ready` and
         whenever it changes) come only for `live` inboxes. `inbox.updated` carries the inbox's
         public settings, the same `ClientInbox` as `GET /client/v1/channels/{channel_key}`, whenever
@@ -24795,12 +24796,21 @@ paths:
         `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
         it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
         With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-        customers see nothing of the agent. Answering by itself is not available yet.
+        customers see nothing of the agent.
+
+        With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+        or replied since the conversation was last closed. Its first text says that it is an AI. While it
+        handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+        the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+        limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+        notified. A text its own check refused is kept as a draft.
 
         Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-        a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-        Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-        the team when it no longer answers by itself. Owners and admins with a member session.
+        a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+        is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+        customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+        provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+        longer answers by itself. Owners and admins with a member session.
         Recorded as `ai.mode_changed`.
       tags: [ai]
       parameters:
@@ -45517,7 +45527,8 @@ components:
       properties:
         type:
           type: string
-          enum: [member, contact]
+          description: "`bot`: the AI agent writes an answer."
+          enum: [member, contact, bot]
         member_id:
           type: string
           format: uuid
@@ -45526,7 +45537,7 @@ components:
           format: uuid
         name:
           type: string
-          description: The member's display name.
+          description: The member's display name, or the AI agent's name.
     Typing:
       type: object
       required: [conversation_id, typing, author]
@@ -46479,7 +46490,7 @@ components:
           $ref: "#/components/schemas/ClientMessageAuthor"
     ClientTypingEvent:
       type: object
-      description: A member is typing a reply (`live` inboxes). No `id`; not replayed.
+      description: A member is typing a reply (`live` inboxes), or the AI agent writes an answer (every inbox, author `bot`). No `id`; not replayed.
       required: [type, conversation_id, created_at, data]
       properties:
         type:
@@ -55864,10 +55875,12 @@ components:
       description: |
         - `off`: nothing; no text of a customer leaves the server for the agent.
         - `drafts`: a draft for every question that waits; a member sends it.
+        - `automatic`: the agent answers customers by itself and hands over to the team when it is
+          unsure or asked for a person. For `chat`, `app` and `api` channels.
 
         More modes are added over time.
-      enum: ["off", drafts]
-      x-enum-varnames: [AiModeOff, AiModeDrafts]
+      enum: ["off", drafts, automatic]
+      x-enum-varnames: [AiModeOff, AiModeDrafts, AiModeAutomatic]
     AiChannelInput:
       type: object
       required: [mode]
@@ -55901,11 +55914,12 @@ components:
       type: string
       description: |
         - `draft`: a draft for the team.
+        - `answer`: an answer the agent sent by itself, or its handover.
         - `summary`: the note for the team at a handover; `hand_over` means that there is none.
 
         More purposes are added over time.
-      enum: [draft, summary]
-      x-enum-varnames: [AiRunDraft, AiRunSummary]
+      enum: [draft, answer, summary]
+      x-enum-varnames: [AiRunDraft, AiRunAnswer, AiRunSummary]
     AiVerdict:
       type: string
       enum: [right, wrong]
@@ -55951,7 +55965,9 @@ components:
           description: The member who asked for it; absent when a customer's message started it.
         outcome:
           $ref: "#/components/schemas/AiOutcome"
-          description: Only `answer` and `ask` make a draft.
+          description: |
+            Only `answer` and `ask` make a draft. With the purpose `answer`, `greeting` and `thanks` were
+            sent too; a second `thanks` passed the conversation to the team without a text.
         reason:
           $ref: "#/components/schemas/AiHandoverReason"
           description: Only for `hand_over`.
@@ -55961,7 +55977,7 @@ components:
         reply_message_id:
           type: string
           format: uuid
-          description: The draft, or the message it became, or the summary's note; absent when there was none or it was discarded.
+          description: The draft, or the message it became, or the answer that was sent, or the summary's note; absent when there was none or it was discarded.
         sources:
           type: array
           items:

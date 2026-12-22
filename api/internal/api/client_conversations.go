@@ -404,7 +404,8 @@ func (s *Server) addContactMessage(ctx context.Context, q *store.Queries, events
 	if err := tellOfHeldWith(ctx, q, events, c, msg.ID); err != nil {
 		return msg, nil, err
 	}
-	return msg, atts, s.claimAI(ctx, q, events, c, msg, cp.aiFlooded)
+	_, err = s.claimAI(ctx, q, events, c, msg, aiArrival{flooded: cp.aiFlooded})
+	return msg, atts, err
 }
 
 func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateClientConversationRequestObject) (oas.CreateClientConversationResponseObject, error) {

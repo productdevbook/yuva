@@ -1007,7 +1007,7 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			if err := tellOfHeldWith(ctx, q, events, c, msg.ID); err != nil {
 				return err
 			}
-			if err := s.claimAI(ctx, q, events, c, msg, false); err != nil {
+			if c, err = s.claimAI(ctx, q, events, c, msg, aiArrival{}); err != nil {
 				return err
 			}
 		}

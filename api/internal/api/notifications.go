@@ -354,6 +354,9 @@ func (s *Server) queueNotifications(ctx context.Context, tx pgx.Tx, workspaceID 
 		if err := json.Unmarshal(e.data, &m); err != nil {
 			return err
 		}
+		if slices.Contains(ev.aiQuiet, m.ID) {
+			continue
+		}
 		job := river.InsertManyParams{Args: NotifyArgs{WorkspaceID: workspaceID, MessageID: m.ID, Handover: slices.Contains(ev.heldWith, m.ID)}}
 		if m.Rule != nil && m.Event != nil && m.Event.Type == oas.TeamAssigned {
 			job.InsertOpts = &river.InsertOpts{ScheduledAt: s.now().Add(ruleTeamNotifyDelay)}

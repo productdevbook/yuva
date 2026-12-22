@@ -14624,7 +14624,8 @@ export interface paths {
          *     `resync_required`. `typing`, `presence` and `inbox.updated` have no `id` and are not
          *     replayed. `message.*` carries only messages (no notes or internal events),
          *     and `conversation.updated` only the status and a feedback's progress (a change to either
-         *     sends it; show a progress change as a line in the thread). `typing` (a member typing), `read` (how far
+         *     sends it; show a progress change as a line in the thread). `typing` with the author `bot` (the AI
+         *     agent writes an answer) comes for every inbox; `typing` of a member, `read` (how far
          *     members have read) and `presence` (whether someone is available; sent after `ready` and
          *     whenever it changes) come only for `live` inboxes. `inbox.updated` carries the inbox's
          *     public settings, the same `ClientInbox` as `GET /client/v1/channels/{channel_key}`, whenever
@@ -14961,12 +14962,21 @@ export interface paths {
          * @description `mode` is what the agent does with the messages customers send to this channel, `closed_mode` what
          *     it does outside the inbox's business hours; without `closed_mode` it does the same at all hours.
          *     With `drafts` every waiting question gets a draft that a member sends, edits or discards, and
-         *     customers see nothing of the agent. Answering by itself is not available yet.
+         *     customers see nothing of the agent.
+         *
+         *     With `automatic` the agent answers a new customer by itself while nobody of the team is assigned
+         *     or replied since the conversation was last closed. Its first text says that it is an AI. While it
+         *     handles a conversation (`ai.state` `handling`), the team is not notified and nobody is assigned;
+         *     the conversation is `pending` after each answer. When it is unsure, asked for a person, over a
+         *     limit or cannot work, it hands over: the customer reads that a person answers, and the team is
+         *     notified. A text its own check refused is kept as a draft.
          *
          *     Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
-         *     a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox.
-         *     Disconnecting the provider turns every channel `off`. Conversations the agent is handling go to
-         *     the team when it no longer answers by itself. Owners and admins with a member session.
+         *     a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
+         *     is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+         *     customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
+         *     provider turns every channel `off`. Conversations the agent is handling go to the team when it no
+         *     longer answers by itself. Owners and admins with a member session.
          *     Recorded as `ai.mode_changed`.
          */
         put: operations["setChannelAi"];
@@ -28591,13 +28601,16 @@ export interface components {
             typing: boolean;
         };
         TypingAuthor: {
-            /** @enum {string} */
-            type: "member" | "contact";
+            /**
+             * @description `bot`: the AI agent writes an answer.
+             * @enum {string}
+             */
+            type: "member" | "contact" | "bot";
             /** Format: uuid */
             member_id?: string;
             /** Format: uuid */
             contact_id?: string;
-            /** @description The member's display name. */
+            /** @description The member's display name, or the AI agent's name. */
             name?: string;
         };
         Typing: {
@@ -29267,7 +29280,7 @@ export interface components {
             typing: boolean;
             author: components["schemas"]["ClientMessageAuthor"];
         };
-        /** @description A member is typing a reply (`live` inboxes). No `id`; not replayed. */
+        /** @description A member is typing a reply (`live` inboxes), or the AI agent writes an answer (every inbox, author `bot`). No `id`; not replayed. */
         ClientTypingEvent: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -35421,11 +35434,13 @@ export interface components {
         /**
          * @description - `off`: nothing; no text of a customer leaves the server for the agent.
          *     - `drafts`: a draft for every question that waits; a member sends it.
+         *     - `automatic`: the agent answers customers by itself and hands over to the team when it is
+         *       unsure or asked for a person. For `chat`, `app` and `api` channels.
          *
          *     More modes are added over time.
          * @enum {string}
          */
-        AiMode: "off" | "drafts";
+        AiMode: "off" | "drafts" | "automatic";
         AiChannelInput: {
             mode: components["schemas"]["AiMode"];
             /** @description Outside the inbox's business hours; as `mode` when absent. */
@@ -35447,12 +35462,13 @@ export interface components {
         };
         /**
          * @description - `draft`: a draft for the team.
+         *     - `answer`: an answer the agent sent by itself, or its handover.
          *     - `summary`: the note for the team at a handover; `hand_over` means that there is none.
          *
          *     More purposes are added over time.
          * @enum {string}
          */
-        AiRunPurpose: "draft" | "summary";
+        AiRunPurpose: "draft" | "answer" | "summary";
         /** @enum {string} */
         AiVerdict: "right" | "wrong";
         AiRunVerdictInput: {
@@ -35483,7 +35499,10 @@ export interface components {
              * @description The member who asked for it; absent when a customer's message started it.
              */
             requested_by_member_id?: string;
-            /** @description Only `answer` and `ask` make a draft. */
+            /**
+             * @description Only `answer` and `ask` make a draft. With the purpose `answer`, `greeting` and `thanks` were
+             *     sent too; a second `thanks` passed the conversation to the team without a text.
+             */
             outcome: components["schemas"]["AiOutcome"];
             /** @description Only for `hand_over`. */
             reason?: components["schemas"]["AiHandoverReason"];
@@ -35491,7 +35510,7 @@ export interface components {
             language: components["schemas"]["LanguageTag"];
             /**
              * Format: uuid
-             * @description The draft, or the message it became, or the summary's note; absent when there was none or it was discarded.
+             * @description The draft, or the message it became, or the answer that was sent, or the summary's note; absent when there was none or it was discarded.
              */
             reply_message_id?: string;
             sources: components["schemas"]["AiRunSource"][];

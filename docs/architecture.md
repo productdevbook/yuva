@@ -1027,6 +1027,15 @@ key's. Whoever sends it becomes its author, a member or, where bots may send, a 
 for it; the message keeps `ai_draft: true` on `/v1` only. A key's draft keeps its author. One draft of the agent waits
 in a conversation: a newer run discards it unless somebody edited it, and what the server discards is announced as
 `draft.deleted` with an empty body.
+On a chat, app or API channel with the mode `automatic` the agent answers by itself (`ai_claim.go`, `ai_automatic.go`). The
+transaction that stores the customer's message claims it: `handling`, a deadline 3 minutes away and
+`conversation.updated`; assignment and notifications skip the message. The answer is stored only if, with the
+conversation locked, everything that allowed it still holds, so a member's reply, assignment, takeover, move, trash or
+redaction during the call stops the text, and the run row makes a job that runs twice send once. The text has the author
+`bot` with `ai: true`, starts with a fixed sentence that says it is an AI, sets the conversation to `pending`, stops the
+SLA reply clocks and triggers no rule; a visitor who left gets it by continuity mail. Only public articles are named, as
+cards. A text whose check failed, or in a language the release test does not cover, becomes a draft and the
+conversation is handed over; every run ends with a text or with the team told.
 A conversation the agent handles (`conversations.ai_state = 'handling'`) leaves it only through `leaveHandling`, in the
 transaction of whatever ends it. When a customer waits, that sends the notification held back until then, to
 everyone it concerns but the member who acted, and queues automatic assignment if nobody is assigned. If it
@@ -2313,7 +2322,7 @@ inline thread inside a product's own panel.
   conversation status, and of members only the display name and initials.
 - `live` inboxes show who is available: members with access to the inbox, with an open
   `/v1/realtime` connection, not set to `away`, while the inbox is within business hours. They also
-  show members typing and how far members have read.
+  show members typing and how far members have read; the AI agent's typing (`bot`) shows in every mode.
 - `async` inboxes show the expected reply time instead and no presence.
 - While the inbox is closed, the web widget shows `opens_at` on Home and in the thread header, in the visitor's language
   and time zone, and reads the settings again at that time. The shadcn chat block does the same in its header.

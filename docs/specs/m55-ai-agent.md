@@ -303,7 +303,7 @@ As built (Y-399):
 
 ## 4. When it answers
 
-### 4.1 Modes: `off`, `drafts` and `closed_mode` **[Exists]**, `automatic` **[New]**
+### 4.1 Modes: `off`, `drafts` and `closed_mode` **[Exists]**, `automatic` **[Exists]** for `chat`, `app` and `api`, **[New]** for `email`
 
 | Mode | What it does |
 |---|---|
@@ -322,12 +322,19 @@ which says that we have not tested them. This does **not** depend on "Bots may s
 API keys and connected assistants; both guides say so next to each other. "Draft with AI" in the reply box works
 on any conversation of an inbox with an agent, in every mode, for members.
 
-As built (Y-403): `PUT /v1/channels/{channelId}/ai` takes `off` and `drafts`; `automatic` is `400` until Y-411, though
-`ai_channels` already allows it. Turning a channel on needs a stored key (`409 ai_not_connected`), not a working one, and
+As built (Y-403): turning a channel on needs a stored key (`409 ai_not_connected`), not a working one, and
 sets the inbox's agent up. Where the key has no access to Stronger, drafts of an inbox set to it are written with
 Economy.
 
-### 4.2 Silent, always: both modes **[Exists]**, automatic **[New]**
+As built (Y-411):
+
+- `automatic` in `mode` or `closed_mode` is `400` for an e-mail channel until Y-422, `409 ai_paused` while the connection
+  is failing and `409 ai_no_knowledge` while there is no passage customers may be told. The last one still sets the
+  inbox's agent up, so that its help center is indexed; the answer is `200` once that is done.
+- `aiReleased` (`ai_automatic.go`) asks the compiled list. "Answer in other languages too" opens a language that was
+  not tested, never one that failed. The fake provider counts as passed in every language. Try it does not apply the rule.
+
+### 4.2 Silent, always **[Exists]**
 
 Checked before any model call, and again before sending.
 
@@ -360,6 +367,12 @@ and every conversation that holds a message it may repeat must pass the gate of 
   run with that reason, and the older draft stays.
 - Mail that a migration's sync found in the old mailbox starts nothing, like imported history.
 
+As built (Y-411): `aiMayAnswer` holds the rules of automatic mode as well. In a handled conversation, whatever stops the
+AI is a handover with its reason, written with the message, or before the slot when it shows later: a file only, a limit,
+the budget, a failing provider, the mode. Mail in a handled conversation of a chat channel hands over (`unsure`) until
+Y-422. A new conversation that may not start an automatic run takes the ordinary path. Members' own texts that began as
+drafts are replies of a member and stop it.
+
 A team being assigned does not silence it, because rules route conversations to teams on arrival. Closing resets
 the state: a customer who comes back later is met by the AI again, unless a member is still assigned.
 
@@ -383,7 +396,7 @@ the state: a customer who comes back later is met by the AI again, unless a memb
 
 Rules, then the AI, then assignment.
 
-1. **Claim** **[Exists]** for drafts, **[New]** for automatic, one function called where a customer's message is stored, with the conversation row locked:
+1. **Claim** **[Exists]**, one function called where a customer's message is stored, with the conversation row locked:
    `addContactMessage` (`client_conversations.go`), mail ingestion before `autoReply` (`ingress.go`), and
    `CreateMessage` for `direction: in` (`messages.go`). It checks 4.1 and 4.2 and stores `ai_message_id`, the message
    the next run answers. Automatic: `ai_state = handling`, `ai_deadline` 3 minutes away, and the
@@ -392,14 +405,14 @@ Rules, then the AI, then assignment.
    transaction **[Exists]**.
 2. **[Exists]** `queueAutomations` queues `ai_answer` `{workspace_id, conversation_id, message_id}` for a claimed
    message, 4 seconds later: from the message's last rule run, as `Assign` does today (`assignAfter`), or directly
-   when no rule runs. For a claimed automatic message, assignment and `queueNotifications` are skipped **[Change]**
+   when no rule runs. For a claimed automatic message, assignment and `queueNotifications` are skipped **[Exists]**
    (7.3, 7.4).
 3. **[Exists]** The job ends when `ai_message_id` names another message: that one has a job of its own, which answers all of them
    together. This is how several short messages make one answer, without locks. A newer message that started no run
    does not end it.
 4. **[Exists]** Read what is needed in a short transaction, through one gate (9.1), and call the model with **no transaction
    open**.
-5. **[Exists]** for drafts: send in a second transaction with the conversation locked: everything of 4.2 is checked again, and the text is
+5. **[Exists]** Send in a second transaction with the conversation locked: everything of 4.2 is checked again, and the text is
    dropped when `ai_message_id` or the state changed or a message used in the prompt was redacted. An assignment ends the
    state of an automatic answer (6.5); a draft helps whoever is assigned, so it stays.
 6. **[Exists]** The same transaction checks the knowledge: every passage given to the model still exists with the same content
@@ -415,6 +428,13 @@ As built (Y-403): `ai_claim.go` and `ai_answer.go`. In drafts mode the claim set
 before the conversation, the order in which knowledge is withdrawn. "Draft with AI" is a job of its own, `ai_draft`, on
 the same queue. Both tries of a run share its 90 seconds.
 
+As built (Y-411): `claimAI` (`ai_claim.go`) decides for both modes. A later message of a handled conversation moves the
+claim and its deadline. `sendAIAnswer` (`ai_automatic.go`) takes the contact's lock, the agent, then the conversation, and
+stores text, cards, status and run in one transaction. When it may not send any more and the AI still handles the
+conversation, the same transaction hands over; when somebody else ended the state, they told the team. A redaction of the
+message during the run hands over (`unsure`). A run that starts after the deadline makes no call and hands over
+(`provider`), as the sweep would.
+
 **Slots** **[Exists]**. Queue `ai`, 10 workers a process, 3 answers at once per workspace. Files, tries, saved questions and
 indexing have a slot key of their own with one slot, so a long PDF never keeps a customer waiting. A job that finds
 no free slot is snoozed for 2 seconds and gives its worker back (`river.JobSnooze`), so a busy workspace cannot hold
@@ -425,7 +445,7 @@ returns the database's error; `acquireSlot` is built on it and keeps its behavio
 answer slots. Work in a slot ends after 150 seconds, before its lease of 170 does, so a file takes a slot for each part.
 
 
-**Time.** 30 seconds a call, 90 a job, 120 a call for PDF parts. While it works the customer sees the typing sign,
+**Time** **[Exists]**. 30 seconds a call, 90 a job, 120 a call for PDF parts. While it works the customer sees the typing sign,
 renewed every 5 seconds. A sweep every minute hands over what is past its deadline, so a crash never strands a
 customer.
 
@@ -516,8 +536,10 @@ As built (Y-400):
   is no step A.
 - The run is told whether the agent's last text was a question or a greeting (`asked`); then another `ask` or
   `greeting` is a handover (`unsure`). A draft sets it when the last reply began as a draft that asked
-  (Y-403), Y-411 will for its own texts; a try has no earlier agent text.
-- The fixed lines exist in English, Turkish and German; other languages get English until Y-411.
+  (Y-403) or was a text of the agent that asked or greeted (Y-411); a try has no earlier agent text.
+- The fixed lines are in `aiLines` (`ai_words.go`), one row for each widget language, with the first sentence of 6.1.
+  Thanks are believed once between two closes (Y-411); the next ones stop the AI, notify the team and send the customer
+  nothing.
 - A bare address without `https://` counts as a link too, with a country ending as well (`example.de`), and an e-mail
   address must stand in the passages given. Two sentences without a space ("Kapatın.Ve sonra") are no address when the
   second starts with one of a few capitalised words that are also country endings.
@@ -593,7 +615,7 @@ answers); longer cache lifetimes (dearer writes, no measured traffic yet); batch
 
 ## 6. What the customer sees
 
-### 6.1 It is an AI **[New]** (D4)
+### 6.1 It is an AI, first sentence, author and fixed texts **[Exists]**, label and e-mail footer **[New]** (D4)
 
 - The first AI text of a conversation, a greeting included, starts with a sentence the server adds, in the answer's
   language: "I'm the AI agent of {inbox}. You can ask for a person at any time." It cannot be edited or turned off.
@@ -605,11 +627,14 @@ answers); longer cache lifetimes (dearer writes, no measured traffic yet); batch
   answer."
 - Fixed texts (first sentence, footer, notices, the greeting and thanks lines of 5.3) exist in the 47 widget
   languages, chosen by the answer's language (M53's resolver), else English.
+- As built (Y-411): the sentence comes once in a conversation, also after a close, and again only when every text that
+  could have carried it was redacted. The footer follows with Y-422.
 
-### 6.2 Sources **[New]**
+### 6.2 Sources **[Exists]**
 
 Up to 3 public articles named by the answer go as cards **[Exists]**, in the contact's language where published,
 with the text fallback for older clients. Documents and team-only articles are never named to the customer.
+The run keeps every source for the team.
 
 ### 6.3 Asking for a person **[New]**
 
@@ -672,7 +697,7 @@ notice; rules with that trigger (7.1) **[New]**, then assignment; then the summa
 - It is final until the conversation is closed. A member replying, being assigned or taking it ("Take over",
   which assigns it to them) stops the AI at once, also in the middle of an answer.
 
-As built (Y-410): `ai_handover.go`, migrations 00222 and 00223. Nothing sets `handling` before Y-411.
+As built (Y-410): `ai_handover.go`, migrations 00222 and 00223.
 
 - A customer waits when the last public message that is not from the system is theirs and the conversation is open or
   pending, as in `sort=waiting`. A snooze or a close by somebody therefore announces nothing. `leaveHandling` opens a
@@ -698,21 +723,21 @@ As built (Y-410): `ai_handover.go`, migrations 00222 and 00223. Nothing sets `ha
    nothing loops. **[New]** Trigger `ai_handed_over` and condition `ai_state`. The handover transaction queues the
    `AutomationRunArgs` of this trigger itself, keyed by the timeline event's id; `assignAfter` learns the trigger, so
    assignment follows those rules.
-2. **[New]** (D7) After a text of the AI (answer, question, greeting or thanks line) the status becomes `pending` and
+2. **[Exists]** (D7) After a text of the AI (answer, question, greeting or thanks line) the status becomes `pending` and
    the state stays `handling` without a deadline; a customer's reply reopens it **[Exists]**; `leaveHandling` makes it
    `open` when a customer waits. A run that sends no text never sets `pending`. The AI never closes: a rule with the
    idle trigger can **[Exists]**, and the rating is asked then as today.
-3. **[Change]** Customer messages notify nobody while the AI is handling; leaving it sends the notification of the
+3. **[Exists]** Customer messages notify nobody while the AI is handling; leaving it sends the notification of the
    last one (6.5). Reason: notifying on every message the AI answers would make automatic mode louder than none.
    Drafts mode is unchanged.
-4. **[Change]** Automatic assignment skips `handling`. Reason: it would give a member every conversation the AI
+4. **[Exists]** Automatic assignment skips `handling`. Reason: it would give a member every conversation the AI
    answers.
 5. **[Exists]** (D6) A bot's reply stops the SLA first-reply and next-reply clocks; system messages do not.
    Reports go on counting members' replies only; the AI has its own report.
-6. **[Change]** The mail for replies a visitor did not see (`continuity.go`) covers AI answers too. Today it covers
-   members only, so a visitor who left would never get the answer. App push has no such limit **[Exists]**.
-7. **[Change]** `TypingAuthor.type` gains `bot`, shown to the contact also in `async` inboxes for the AI
-   (`client_realtime.go` passes on members only today).
+6. **[Exists]** The mail for replies a visitor did not see (`continuity.go`) covers AI answers too, but no other bot's:
+   without it a visitor who left would never get the answer. App push has no such limit **[Exists]**.
+7. **[Exists]** `TypingAuthor.type` has `bot`, shown to the contact also in `async` inboxes (`client_realtime.go`),
+   where a member's typing is not.
 8. **[Exists]** `isOperator` (`audit.go`), `authorFor` (`conversations.go`) and `mayDeliver` (`mcp_tools.go`) learn
    an AI principal. Without it the AI would be recorded in the audit log as the server's operator and author
    messages as a member without an id.
@@ -738,7 +763,7 @@ with an unknown outcome is in it at its highest cost without tokens. One that a 
 sum. Purposes are `answer`, `draft`, `summary`, `try`, `question`, `file` and `test`; a key test has no inbox.
 Rows of a deleted inbox go with it, the month's sum stays.
 
-### 8.2 Budget **[Exists]** (D9), handover of running conversations **[New]**
+### 8.2 Budget, handover of running conversations **[Exists]** (D9)
 
 - `monthly_budget_usd`: 1 to 10,000, whole dollars, 10 at connection. Calendar month in UTC, like the other
   usage counters.

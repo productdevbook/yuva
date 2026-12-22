@@ -250,13 +250,16 @@ func (e AiKnowledgeUse) Valid() bool {
 
 // Defines values for AiMode.
 const (
-	AiModeDrafts AiMode = "drafts"
-	AiModeOff    AiMode = "off"
+	AiModeAutomatic AiMode = "automatic"
+	AiModeDrafts    AiMode = "drafts"
+	AiModeOff       AiMode = "off"
 )
 
 // Valid indicates whether the value is a known member of the AiMode enum.
 func (e AiMode) Valid() bool {
 	switch e {
+	case AiModeAutomatic:
+		return true
 	case AiModeDrafts:
 		return true
 	case AiModeOff:
@@ -391,6 +394,7 @@ func (e AiRegion) Valid() bool {
 
 // Defines values for AiRunPurpose.
 const (
+	AiRunAnswer  AiRunPurpose = "answer"
 	AiRunDraft   AiRunPurpose = "draft"
 	AiRunSummary AiRunPurpose = "summary"
 )
@@ -398,6 +402,8 @@ const (
 // Valid indicates whether the value is a known member of the AiRunPurpose enum.
 func (e AiRunPurpose) Valid() bool {
 	switch e {
+	case AiRunAnswer:
+		return true
 	case AiRunDraft:
 		return true
 	case AiRunSummary:
@@ -9349,6 +9355,7 @@ func (e TriggeredSkipReason) Valid() bool {
 
 // Defines values for TypingAuthorType.
 const (
+	TypingAuthorTypeBot     TypingAuthorType = "bot"
 	TypingAuthorTypeContact TypingAuthorType = "contact"
 	TypingAuthorTypeMember  TypingAuthorType = "member"
 )
@@ -9356,6 +9363,8 @@ const (
 // Valid indicates whether the value is a known member of the TypingAuthorType enum.
 func (e TypingAuthorType) Valid() bool {
 	switch e {
+	case TypingAuthorTypeBot:
+		return true
 	case TypingAuthorTypeContact:
 		return true
 	case TypingAuthorTypeMember:
@@ -10356,6 +10365,8 @@ type AiChannel struct {
 
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10368,6 +10379,8 @@ type AiChannelInput struct {
 
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10637,7 +10650,9 @@ type AiKnowledge struct {
 type AiKnowledgeUse string
 
 // AiMode - `off`: nothing; no text of a customer leaves the server for the agent.
-// - `drafts`: a draft for every question that waits; a member sends it.
+//   - `drafts`: a draft for every question that waits; a member sends it.
+//   - `automatic`: the agent answers customers by itself and hands over to the team when it is
+//     unsure or asked for a person. For `chat`, `app` and `api` channels.
 //
 // More modes are added over time.
 type AiMode string
@@ -10939,7 +10954,8 @@ type AiRun struct {
 	// Ms How long the calls took together.
 	Ms int64 `json:"ms"`
 
-	// Outcome Only `answer` and `ask` make a draft.
+	// Outcome Only `answer` and `ask` make a draft. With the purpose `answer`, `greeting` and `thanks` were
+	// sent too; a second `thanks` passed the conversation to the team without a text.
 	Outcome      AiOutcome `json:"outcome"`
 	OutputTokens int64     `json:"output_tokens"`
 
@@ -10947,6 +10963,7 @@ type AiRun struct {
 	PromptVersion int32 `json:"prompt_version"`
 
 	// Purpose - `draft`: a draft for the team.
+	// - `answer`: an answer the agent sent by itself, or its handover.
 	// - `summary`: the note for the team at a handover; `hand_over` means that there is none.
 	//
 	// More purposes are added over time.
@@ -10955,7 +10972,7 @@ type AiRun struct {
 	// Reason Only for `hand_over`.
 	Reason *AiHandoverReason `json:"reason,omitempty"`
 
-	// ReplyMessageId The draft, or the message it became, or the summary's note; absent when there was none or it was discarded.
+	// ReplyMessageId The draft, or the message it became, or the answer that was sent, or the summary's note; absent when there was none or it was discarded.
 	ReplyMessageId *uuid.UUID `json:"reply_message_id,omitempty"`
 
 	// RequestedByMemberId The member who asked for it; absent when a customer's message started it.
@@ -10981,6 +10998,7 @@ type AiRunPage struct {
 }
 
 // AiRunPurpose - `draft`: a draft for the team.
+// - `answer`: an answer the agent sent by itself, or its handover.
 // - `summary`: the note for the team at a handover; `hand_over` means that there is none.
 //
 // More purposes are added over time.
@@ -17931,7 +17949,7 @@ type ClientTyping struct {
 	Typing         bool                `json:"typing"`
 }
 
-// ClientTypingEvent A member is typing a reply (`live` inboxes). No `id`; not replayed.
+// ClientTypingEvent A member is typing a reply (`live` inboxes), or the AI agent writes an answer (every inbox, author `bot`). No `id`; not replayed.
 type ClientTypingEvent struct {
 	ConversationId uuid.UUID             `json:"conversation_id"`
 	CreatedAt      time.Time             `json:"created_at"`
@@ -31793,12 +31811,14 @@ type TypingAuthor struct {
 	ContactId *uuid.UUID `json:"contact_id,omitempty"`
 	MemberId  *uuid.UUID `json:"member_id,omitempty"`
 
-	// Name The member's display name.
-	Name *string          `json:"name,omitempty"`
+	// Name The member's display name, or the AI agent's name.
+	Name *string `json:"name,omitempty"`
+
+	// Type `bot`: the AI agent writes an answer.
 	Type TypingAuthorType `json:"type"`
 }
 
-// TypingAuthorType defines model for TypingAuthor.Type.
+// TypingAuthorType `bot`: the AI agent writes an answer.
 type TypingAuthorType string
 
 // TypingCreate defines model for TypingCreate.

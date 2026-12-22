@@ -598,14 +598,18 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 		f.readAt[*e.ConversationID] = pos.CreatedAt
 		return frameAs("read", oas.ClientRead{ConversationId: *e.ConversationID, ReadAt: pos.CreatedAt}), nil
 	case realtime.Typing:
-		if !ownConv || !f.live() {
+		if !ownConv {
 			return nil, nil
 		}
 		var ty oas.Typing
 		if err := json.Unmarshal(e.Data, &ty); err != nil {
 			return nil, err
 		}
-		if ty.Author.Type != oas.TypingAuthorTypeMember {
+		author := oas.AuthorTypeMember
+		switch {
+		case ty.Author.Type == oas.TypingAuthorTypeBot:
+			author = oas.AuthorTypeBot
+		case ty.Author.Type != oas.TypingAuthorTypeMember || !f.live():
 			return nil, nil
 		}
 		name := ""
@@ -615,7 +619,7 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 		ini := initials(name)
 		return frame(oas.ClientTyping{
 			ConversationId: ty.ConversationId, Typing: ty.Typing,
-			Author: oas.ClientMessageAuthor{Type: oas.AuthorTypeMember, Name: &name, Initials: &ini},
+			Author: oas.ClientMessageAuthor{Type: author, Name: &name, Initials: &ini},
 		}), nil
 	case realtime.ContactUpdated:
 		var ref oas.ContactRef

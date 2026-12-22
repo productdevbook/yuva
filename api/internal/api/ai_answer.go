@@ -88,10 +88,26 @@ type aiDraft struct {
 	run          uuid.UUID
 	message      uuid.UUID
 	member       *uuid.UUID
+	// sends: the agent handles the conversation, so its text goes to the customer without a member.
+	sends bool
+}
+
+func (d aiDraft) purpose() aiPurpose {
+	if d.sends {
+		return aiForAnswer
+	}
+	return aiForDraft
 }
 
 func (s *Server) AnswerCustomer(ctx context.Context, a AIAnswerArgs) error {
-	return s.draftWithAI(ctx, aiDraft{workspaceID: a.WorkspaceID, conversation: a.ConversationID, run: newID(), message: a.MessageID})
+	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID})
+	if store.IsNotFound(err) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	return s.draftWithAI(ctx, aiDraft{workspaceID: a.WorkspaceID, conversation: a.ConversationID, run: newID(), message: a.MessageID, sends: aiHandles(c)})
 }
 
 func (s *Server) DraftForMember(ctx context.Context, a AIDraftArgs) error {
@@ -106,13 +122,57 @@ func (s *Server) draftWithAI(ctx context.Context, d aiDraft) error {
 		if _, _, err := s.aiDraftWanted(ctx, s.st.Queries, d, false); err != nil {
 			return err
 		}
-		return s.inAISlot(ctx, d.workspaceID, aiForDraft, func(ctx context.Context) error { return s.writeAIDraft(ctx, d) })
+		return s.inAISlot(ctx, d.workspaceID, d.purpose(), func(ctx context.Context) error { return s.writeAIDraft(ctx, d) })
 	}()
+	if d.sends && err != nil {
+		return s.endWithoutAnswer(ctx, d, err)
+	}
 	var refused *apiError
 	if errors.Is(err, errAISilent) || errors.As(err, &refused) {
 		return nil
 	}
 	return err
+}
+
+// endWithoutAnswer passes the conversation to the team when a run that had to answer ended with nothing stored. A
+// failure of our own is returned, so the job runs again; past the deadline the sweep hands over.
+func (s *Server) endWithoutAnswer(ctx context.Context, d aiDraft, cause error) error {
+	reason := oas.AiHandoverUnsure
+	var refused *apiError
+	if stop, ok := errors.AsType[aiStop](cause); ok {
+		reason = oas.AiHandoverReason(stop)
+	} else if out, ok := errors.AsType[aiKeepsOut](cause); ok {
+		reason = oas.AiHandoverReason(out)
+	} else if errors.Is(cause, errAINoKnowledge) {
+		reason = oas.AiHandoverNotInSources
+	} else if errors.Is(cause, errAIConsentMissing) {
+		reason = oas.AiHandoverTurnedOff
+	} else if !errors.Is(cause, errAISilent) && !errors.As(cause, &refused) {
+		return cause
+	}
+	return s.inTx(ctx, d.workspaceID, func(q *store.Queries, ev *eventBatch) error {
+		if err := shareLockConversationContact(ctx, q, d.workspaceID, d.conversation); err != nil {
+			return err
+		}
+		c, err := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: d.workspaceID, ID: d.conversation})
+		if store.IsNotFound(err) || err == nil && !d.claims(c) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		finished, err := q.HasAiRun(ctx, store.HasAiRunParams{WorkspaceID: d.workspaceID, MessageID: d.message, Purpose: string(d.purpose())})
+		if err != nil || finished {
+			return err
+		}
+		_, err = s.handOver(ctx, q, ev, c, reason, "")
+		return err
+	})
+}
+
+// claims says whether the conversation still has the run's message claimed, and for the same end: a draft or an answer.
+func (d aiDraft) claims(c store.Conversation) bool {
+	return c.AiMessageID != nil && *c.AiMessageID == d.message && aiHandles(c) == d.sends
 }
 
 // aiPrincipal is who a draft is written for: the member who asked, with the access they have now, or the agent.
@@ -147,11 +207,17 @@ func (s *Server) aiDraftWanted(ctx context.Context, q *store.Queries, d aiDraft,
 			return c, st, err
 		}
 	} else {
-		if c.AiMessageID == nil || *c.AiMessageID != d.message || c.Status != string(oas.ConversationStatusOpen) {
+		if !d.claims(c) || !d.sends && c.Status != string(oas.ConversationStatusOpen) {
 			return c, st, errAISilent
 		}
 		if st, err = s.aiMayAnswer(ctx, q, c); err != nil {
 			return c, st, err
+		}
+		if (st.mode == oas.AiModeAutomatic) != d.sends {
+			return c, st, aiKeepsOut(oas.AiHandoverTurnedOff)
+		}
+		if d.sends && (c.AiDeadline == nil || !s.now().Before(*c.AiDeadline)) {
+			return c, st, aiStop(oas.AiHandoverProvider)
 		}
 		ids := []uuid.UUID{d.message}
 		usable, err := q.CountUsableAiMessages(ctx, store.CountUsableAiMessagesParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Ids: ids})
@@ -162,12 +228,15 @@ func (s *Server) aiDraftWanted(ctx context.Context, q *store.Queries, d aiDraft,
 		if err != nil {
 			return c, st, err
 		}
-		finished, err := q.HasAiRun(ctx, store.HasAiRunParams{WorkspaceID: c.WorkspaceID, MessageID: d.message, Purpose: string(aiForDraft)})
+		finished, err := q.HasAiRun(ctx, store.HasAiRunParams{WorkspaceID: c.WorkspaceID, MessageID: d.message, Purpose: string(d.purpose())})
 		if err != nil {
 			return c, st, err
 		}
 		if usable == 0 || answered || finished {
 			return c, st, errAISilent
+		}
+		if d.sends {
+			return c, st, nil
 		}
 	}
 	drafts, err := q.ListPendingAiDrafts(ctx, store.ListPendingAiDraftsParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
@@ -217,13 +286,21 @@ func (s *Server) writeAIDraft(ctx context.Context, d aiDraft) error {
 	}
 	// Counted here and not on the stored runs, which leave out those a newer message overtook.
 	if d.member == nil && !s.limits.allow(ctx, nil, "ai:contact:"+c.WorkspaceID.String()+":"+c.ContactID.String(), limitAIContact) {
+		if d.sends {
+			return aiStop(oas.AiHandoverLimit)
+		}
 		return nil
 	}
-	work, cancel := context.WithTimeout(ctx, aiRunTimeout)
+	most := aiRunTimeout
+	if d.sends {
+		most = min(most, c.AiDeadline.Sub(s.now()))
+		defer s.showAITyping(ctx, d, c, st.agent.Name)()
+	}
+	work, cancel := context.WithTimeout(ctx, most)
 	defer cancel()
 	for last := false; ; last = true {
 		run := aiRun{
-			conn: st.conn, inbox: st.inbox, agent: st.agent, model: aiChoice(st.agent, st.conn), purpose: aiForDraft, customer: d.member == nil, teamToo: true, conversation: c.ID,
+			conn: st.conn, inbox: st.inbox, agent: st.agent, model: aiChoice(st.agent, st.conn), purpose: d.purpose(), customer: d.member == nil, teamToo: !d.sends, check: d.sends, conversation: c.ID,
 			gate: func(ctx context.Context) error {
 				now, _, err := s.aiDraftWanted(ctx, s.st.Queries, d, false)
 				if err == nil && now.InboxID != c.InboxID {
@@ -231,6 +308,9 @@ func (s *Server) writeAIDraft(ctx context.Context, d aiDraft) error {
 				}
 				return err
 			},
+		}
+		if d.sends {
+			run.released = s.aiReleased(st.conn, run.model, st.agent)
 		}
 		if run.turns, run.situation, err = s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c); err != nil {
 			return err
@@ -248,6 +328,9 @@ func (s *Server) writeAIDraft(ctx context.Context, d aiDraft) error {
 			return err
 		}
 		if d.member == nil && res.reason == oas.AiHandoverBudget && len(res.steps) == 0 {
+			if d.sends {
+				return aiStop(oas.AiHandoverBudget)
+			}
 			return nil
 		}
 		changed, err := s.storeAIDraft(ctx, d, c, st, run, res, last)
@@ -287,7 +370,13 @@ func (s *Server) storeAIDraft(ctx context.Context, d aiDraft, read store.Convers
 		answered = d.message
 	}
 	writes := res.outcome == oas.AiOutcomeAnswer || res.outcome == oas.AiOutcomeAsk
+	var cards []oas.MessageCard
 	err = s.inTx(ctx, d.workspaceID, func(q *store.Queries, ev *eventBatch) error {
+		if d.sends {
+			if err := shareLockConversationContact(ctx, q, d.workspaceID, d.conversation); err != nil {
+				return err
+			}
+		}
 		// Before the conversation, as whoever changes the inbox or withdraws knowledge does; the run's row needs the inbox.
 		if _, err := q.ShareInboxPurpose(ctx, store.ShareInboxPurposeParams{WorkspaceID: d.workspaceID, ID: st.inbox.ID}); store.IsNotFound(err) {
 			return errAISilent
@@ -335,16 +424,24 @@ func (s *Server) storeAIDraft(ctx context.Context, d aiDraft, read store.Convers
 				}
 			}
 		}
-		if writes {
+		if writes || res.refused != "" {
 			ok, err := aiKnowledgeStands(ctx, q, run, res)
 			if err != nil {
 				return err
 			}
 			if !ok {
-				if changed = !last; changed {
+				if changed = writes && !last; changed {
 					return nil
 				}
-				res.outcome, res.reason, res.text, res.sources, writes = oas.AiOutcomeHandOver, oas.AiHandoverUnsure, "", nil, false
+				if writes {
+					res.outcome, res.reason, res.text, writes = oas.AiOutcomeHandOver, oas.AiHandoverUnsure, "", false
+				}
+				res.refused, res.sources = "", nil
+			}
+		}
+		if d.sends && !res.heard {
+			if res.language, err = aiLanguageOf(ctx, q, c, st.inbox); err != nil {
+				return err
 			}
 		}
 		arg := aiRunRow(d, c, st, res)
@@ -358,25 +455,42 @@ func (s *Server) storeAIDraft(ctx context.Context, d aiDraft, read store.Convers
 				return err
 			}
 		}
+		if d.sends {
+			cards, err = s.sendAIAnswer(ctx, q, ev, d, c, st.inbox, res)
+			return err
+		}
 		if !writes {
 			return nil
 		}
-		direction := string(oas.Out)
-		author, _, _ := authorFor(principal{workspaceID: d.workspaceID, ai: true})
-		msg, err := q.CreateMessage(ctx, store.CreateMessageParams{
-			ID: newID(), WorkspaceID: d.workspaceID, ConversationID: c.ID, Kind: string(oas.MessageKindMessage), Direction: &direction,
-			AuthorType: author, AuthorAi: true, Body: res.text, Draft: true, CreatedAt: s.now(),
-		})
-		if err != nil {
-			return err
-		}
-		if err := q.SetAiRunReply(ctx, store.SetAiRunReplyParams{WorkspaceID: d.workspaceID, ID: d.run, MessageID: msg.ID}); err != nil {
-			return err
-		}
-		ev.conversation(realtime.DraftCreated, c, messageBody(messageRow(msg), nil))
-		return nil
+		return s.draftAIText(ctx, q, ev, d, c, res.text)
 	})
+	if err == nil {
+		s.countHelpSent(ctx, d.workspaceID, st.inbox.ID, cards)
+	}
 	return changed && err == nil, err
+}
+
+// draftAIText keeps the text of a run as a draft for the team.
+func (s *Server) draftAIText(ctx context.Context, q *store.Queries, ev *eventBatch, d aiDraft, c store.Conversation, text string) error {
+	msg, err := s.writeAIText(ctx, q, d, c, store.CreateMessageParams{Body: text, Draft: true, CreatedAt: s.now()})
+	if err != nil {
+		return err
+	}
+	ev.conversation(realtime.DraftCreated, c, messageBody(msg, nil))
+	return nil
+}
+
+// writeAIText stores a message of the agent as the reply of the run.
+func (s *Server) writeAIText(ctx context.Context, q *store.Queries, d aiDraft, c store.Conversation, arg store.CreateMessageParams) (messageRow, error) {
+	direction := string(oas.Out)
+	arg.ID, arg.WorkspaceID, arg.ConversationID, arg.Kind, arg.Direction = newID(), d.workspaceID, c.ID, string(oas.MessageKindMessage), &direction
+	arg.AuthorType, _, _ = authorFor(principal{workspaceID: d.workspaceID, ai: true})
+	arg.AuthorAi = true
+	msg, err := q.CreateMessage(ctx, arg)
+	if err != nil {
+		return messageRow(msg), err
+	}
+	return messageRow(msg), q.SetAiRunReply(ctx, store.SetAiRunReplyParams{WorkspaceID: d.workspaceID, ID: d.run, MessageID: msg.ID})
 }
 
 // aiFailedRunWanted lets a run whose own call made the connection fail be recorded, so the team reads why there is
@@ -387,7 +501,7 @@ func (s *Server) aiFailedRunWanted(ctx context.Context, q *store.Queries, d aiDr
 		return store.Conversation{}, err
 	}
 	c, err := aiConversation(ctx, q, p, nil, d.conversation, true)
-	if err == nil && d.member == nil && (c.AiMessageID == nil || *c.AiMessageID != d.message) {
+	if err == nil && d.member == nil && !d.claims(c) {
 		err = errAISilent
 	}
 	return c, err
@@ -426,7 +540,7 @@ func aiKnowledgeStands(ctx context.Context, q *store.Queries, run aiRun, res aiR
 
 func aiRunRow(d aiDraft, c store.Conversation, st aiStanding, res aiResult) store.CreateAiRunParams {
 	arg := store.CreateAiRunParams{
-		ID: d.run, WorkspaceID: d.workspaceID, ConversationID: c.ID, InboxID: c.InboxID, Purpose: string(aiForDraft), Requested: d.member != nil,
+		ID: d.run, WorkspaceID: d.workspaceID, ConversationID: c.ID, InboxID: c.InboxID, Purpose: string(d.purpose()), Requested: d.member != nil,
 		RequestedByMemberID: d.member, Mode: string(st.mode), Outcome: string(res.outcome), Reason: nonEmpty(string(res.reason)), Language: res.language,
 		PassageIds: []uuid.UUID{}, GivenIds: []uuid.UUID{}, ArticleIds: []uuid.UUID{}, DocumentIds: []uuid.UUID{}, PromptVersion: aiPromptVersion,
 	}

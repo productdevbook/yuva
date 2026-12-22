@@ -271,6 +271,47 @@ func (q *Queries) AiSourceHashes(ctx context.Context, arg AiSourceHashesParams) 
 	return items, nil
 }
 
+const aiSpokeBefore = `-- name: AiSpokeBefore :one
+SELECT EXISTS (
+    SELECT 1 FROM messages WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'message' AND direction = 'out'
+      AND NOT draft AND author_ai AND redacted_at IS NULL
+) AS spoke
+`
+
+type AiSpokeBeforeParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+// Whether the customer read an answer of the agent in the conversation before.
+func (q *Queries) AiSpokeBefore(ctx context.Context, arg AiSpokeBeforeParams) (bool, error) {
+	row := q.db.QueryRow(ctx, aiSpokeBefore, arg.WorkspaceID, arg.ConversationID)
+	var spoke bool
+	err := row.Scan(&spoke)
+	return spoke, err
+}
+
+const aiThankedSinceClose = `-- name: AiThankedSinceClose :one
+SELECT EXISTS (
+    SELECT 1 FROM ai_runs r JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.conversation_id
+    WHERE r.workspace_id = $1 AND r.conversation_id = $2 AND r.purpose = 'answer' AND r.outcome = 'thanks' AND r.id <> $3
+      AND (c.closed_at IS NULL OR r.created_at > c.closed_at)
+) AS thanked
+`
+
+type AiThankedSinceCloseParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	RunID          uuid.UUID
+}
+
+func (q *Queries) AiThankedSinceClose(ctx context.Context, arg AiThankedSinceCloseParams) (bool, error) {
+	row := q.db.QueryRow(ctx, aiThankedSinceClose, arg.WorkspaceID, arg.ConversationID, arg.RunID)
+	var thanked bool
+	err := row.Scan(&thanked)
+	return thanked, err
+}
+
 const claimAiFailingNotice = `-- name: ClaimAiFailingNotice :execrows
 UPDATE ai_connections SET failing_notified_at = $1::timestamptz
 WHERE workspace_id = $2 AND state = 'failing' AND failing_notified_at IS NULL
@@ -287,6 +328,105 @@ func (q *Queries) ClaimAiFailingNotice(ctx context.Context, arg ClaimAiFailingNo
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const claimAiHandling = `-- name: ClaimAiHandling :one
+UPDATE conversations SET ai_since = CASE WHEN ai_state = 'handling' THEN ai_since ELSE $1::timestamptz END,
+    ai_state = 'handling', ai_reason = NULL, ai_deadline = $2::timestamptz, ai_message_id = $3::uuid,
+    assign_waiting_since = NULL, assign_after_rules = false, updated_at = $1::timestamptz
+WHERE workspace_id = $4 AND id = $5
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id, ai_message_id, ai_consent_at, ai_state, ai_reason, ai_since, ai_deadline, ai_held
+`
+
+type ClaimAiHandlingParams struct {
+	Now         time.Time
+	Deadline    time.Time
+	MessageID   uuid.UUID
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+// The agent has the conversation until the deadline to answer the customer's message.
+func (q *Queries) ClaimAiHandling(ctx context.Context, arg ClaimAiHandlingParams) (Conversation, error) {
+	row := q.db.QueryRow(ctx, claimAiHandling,
+		arg.Now,
+		arg.Deadline,
+		arg.MessageID,
+		arg.WorkspaceID,
+		arg.ID,
+	)
+	var i Conversation
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.ContactID,
+		&i.ChannelID,
+		&i.Subject,
+		&i.Status,
+		&i.SnoozeUntil,
+		&i.Priority,
+		&i.AssigneeID,
+		&i.LastMessageAt,
+		&i.LastActivityAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Spam,
+		&i.EmailToken,
+		&i.RelatedConversationID,
+		&i.ContinuityThrough,
+		&i.ContinuitySentAt,
+		&i.Kind,
+		&i.Feedback,
+		&i.EmailAddress,
+		&i.ClosedAt,
+		&i.Rating,
+		&i.RatingComment,
+		&i.RatedAt,
+		&i.RatingRequestedAt,
+		&i.LastReadByContactAt,
+		&i.PageUrl,
+		&i.PageTitle,
+		&i.ChannelKind,
+		&i.BroadcastID,
+		&i.MigrationID,
+		&i.ImportedAt,
+		&i.FeedbackProgress,
+		&i.HelpArticleID,
+		&i.TrashedAt,
+		&i.TrashedByMemberID,
+		&i.TrashedByApiKeyID,
+		&i.PushThrough,
+		&i.PushSentAt,
+		&i.TeamID,
+		&i.Fields,
+		&i.SlaDueAt,
+		&i.SnoozeRuleID,
+		&i.AssignWaitingSince,
+		&i.AssignAfterRules,
+		&i.DraftOf,
+		&i.ClientInfo,
+		&i.ClientInfoAt,
+		&i.SpamSender,
+		&i.Automatic,
+		&i.Number,
+		&i.SnoozedByMemberID,
+		&i.SnoozeReturnedAt,
+		&i.LatestPageUrl,
+		&i.LatestPageTitle,
+		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
+		&i.ProactiveMessageID,
+		&i.AiMessageID,
+		&i.AiConsentAt,
+		&i.AiState,
+		&i.AiReason,
+		&i.AiSince,
+		&i.AiDeadline,
+		&i.AiHeld,
+	)
+	return i, err
 }
 
 const claimAiWarning = `-- name: ClaimAiWarning :one
@@ -311,6 +451,93 @@ func (q *Queries) ClaimAiWarning(ctx context.Context, arg ClaimAiWarningParams) 
 	row := q.db.QueryRow(ctx, claimAiWarning, arg.Now, arg.WorkspaceID, arg.Month)
 	var i ClaimAiWarningRow
 	err := row.Scan(&i.SpentMicros, &i.MonthlyBudgetUsd)
+	return i, err
+}
+
+const clearAiDeadline = `-- name: ClearAiDeadline :one
+UPDATE conversations SET ai_deadline = NULL WHERE workspace_id = $1 AND id = $2
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id, ai_message_id, ai_consent_at, ai_state, ai_reason, ai_since, ai_deadline, ai_held
+`
+
+type ClearAiDeadlineParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+// Its text is sent, so nothing is due until the customer writes again.
+func (q *Queries) ClearAiDeadline(ctx context.Context, arg ClearAiDeadlineParams) (Conversation, error) {
+	row := q.db.QueryRow(ctx, clearAiDeadline, arg.WorkspaceID, arg.ID)
+	var i Conversation
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.ContactID,
+		&i.ChannelID,
+		&i.Subject,
+		&i.Status,
+		&i.SnoozeUntil,
+		&i.Priority,
+		&i.AssigneeID,
+		&i.LastMessageAt,
+		&i.LastActivityAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Spam,
+		&i.EmailToken,
+		&i.RelatedConversationID,
+		&i.ContinuityThrough,
+		&i.ContinuitySentAt,
+		&i.Kind,
+		&i.Feedback,
+		&i.EmailAddress,
+		&i.ClosedAt,
+		&i.Rating,
+		&i.RatingComment,
+		&i.RatedAt,
+		&i.RatingRequestedAt,
+		&i.LastReadByContactAt,
+		&i.PageUrl,
+		&i.PageTitle,
+		&i.ChannelKind,
+		&i.BroadcastID,
+		&i.MigrationID,
+		&i.ImportedAt,
+		&i.FeedbackProgress,
+		&i.HelpArticleID,
+		&i.TrashedAt,
+		&i.TrashedByMemberID,
+		&i.TrashedByApiKeyID,
+		&i.PushThrough,
+		&i.PushSentAt,
+		&i.TeamID,
+		&i.Fields,
+		&i.SlaDueAt,
+		&i.SnoozeRuleID,
+		&i.AssignWaitingSince,
+		&i.AssignAfterRules,
+		&i.DraftOf,
+		&i.ClientInfo,
+		&i.ClientInfoAt,
+		&i.SpamSender,
+		&i.Automatic,
+		&i.Number,
+		&i.SnoozedByMemberID,
+		&i.SnoozeReturnedAt,
+		&i.LatestPageUrl,
+		&i.LatestPageTitle,
+		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
+		&i.ProactiveMessageID,
+		&i.AiMessageID,
+		&i.AiConsentAt,
+		&i.AiState,
+		&i.AiReason,
+		&i.AiSince,
+		&i.AiDeadline,
+		&i.AiHeld,
+	)
 	return i, err
 }
 
@@ -397,6 +624,24 @@ func (q *Queries) ClearAiHeld(ctx context.Context, arg ClearAiHeldParams) (Conve
 		&i.AiHeld,
 	)
 	return i, err
+}
+
+const countAiAnswersSinceClose = `-- name: CountAiAnswersSinceClose :one
+SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
+  AND m.author_ai AND (c.closed_at IS NULL OR m.created_at > c.closed_at)
+`
+
+type CountAiAnswersSinceCloseParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) CountAiAnswersSinceClose(ctx context.Context, arg CountAiAnswersSinceCloseParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countAiAnswersSinceClose, arg.WorkspaceID, arg.ConversationID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
 }
 
 const countAiCustomerFiles = `-- name: CountAiCustomerFiles :one
@@ -3565,6 +3810,27 @@ func (q *Queries) StopAiQuestionRun(ctx context.Context, arg StopAiQuestionRunPa
 		arg.ID,
 	)
 	return err
+}
+
+const teamRepliedSinceClose = `-- name: TeamRepliedSinceClose :one
+SELECT EXISTS (
+    SELECT 1 FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+    WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
+      AND m.author_type IN ('member', 'bot') AND NOT m.author_ai AND m.rule IS NULL AND (c.closed_at IS NULL OR m.created_at > c.closed_at)
+) AS replied
+`
+
+type TeamRepliedSinceCloseParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+// What a rule sent is no reply.
+func (q *Queries) TeamRepliedSinceClose(ctx context.Context, arg TeamRepliedSinceCloseParams) (bool, error) {
+	row := q.db.QueryRow(ctx, teamRepliedSinceClose, arg.WorkspaceID, arg.ConversationID)
+	var replied bool
+	err := row.Scan(&replied)
+	return replied, err
 }
 
 const touchAiConnectionCheck = `-- name: TouchAiConnectionCheck :exec

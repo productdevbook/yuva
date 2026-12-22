@@ -424,7 +424,7 @@ func PublicWordTables() map[string]map[string]any {
 }
 
 func ReaderWordTables() map[string]map[string]any {
-	return map[string]map[string]any{"list": anyWords(listLanguages), "rating": anyWords(ratingLanguages), "unsubscribe": anyWords(unsubscribeLanguages), "confirm": anyWords(confirmLanguages), "ai notice": anyWords(aiNotices)}
+	return map[string]map[string]any{"list": anyWords(listLanguages), "rating": anyWords(ratingLanguages), "unsubscribe": anyWords(unsubscribeLanguages), "confirm": anyWords(confirmLanguages), "ai notice": anyWords(aiNotices), "ai line": anyWords(aiLines)}
 }
 
 func anyWords[W any](in map[string]W) map[string]any {
@@ -442,6 +442,7 @@ func (s *Server) HandOver(ctx context.Context, ws, conversation uuid.UUID, reaso
 		if err != nil {
 			return err
 		}
-		return s.handOver(ctx, q, ev, c, oas.AiHandoverReason(reason), language)
+		_, err = s.handOver(ctx, q, ev, c, oas.AiHandoverReason(reason), language)
+		return err
 	})
 }
