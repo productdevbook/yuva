@@ -9739,6 +9739,10 @@ msgstr "పోస్ట్‌ను దాచండి"
 msgid "High"
 msgstr "అధికం"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "అత్యధిక ప్రాధాన్యత ముందు"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

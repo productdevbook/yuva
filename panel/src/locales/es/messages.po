@@ -9739,6 +9739,10 @@ msgstr "Ocultar la publicación"
 msgid "High"
 msgstr "Alta"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "mayor prioridad primero"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

@@ -9739,6 +9739,10 @@ msgstr "ซ่อนโพสต์"
 msgid "High"
 msgstr "สูง"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "ลำดับความสำคัญสูงสุดก่อน"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

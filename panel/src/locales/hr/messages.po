@@ -9739,6 +9739,10 @@ msgstr "Sakrij objavu"
 msgid "High"
 msgstr "Visok"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "najviši prioritet prvo"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

@@ -75,5 +75,6 @@ export function useSampleValues(inboxName: string | undefined): Record<string, s
     "member.name": name,
     "member.first_name": name.split(/\s+/)[0] ?? "",
     "inbox.name": inboxName ?? t`Support`,
+    "conversation.number": "1234",
   }
 }

@@ -9739,6 +9739,10 @@ msgstr "ಪೋಸ್ಟ್ ಮರೆಮಾಡಿ"
 msgid "High"
 msgstr "ಹೆಚ್ಚು"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "ಅತ್ಯಧಿಕ ಆದ್ಯತೆ ಮೊದಲು"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

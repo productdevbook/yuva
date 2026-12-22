@@ -9739,6 +9739,10 @@ msgstr "게시물 숨기기"
 msgid "High"
 msgstr "높음"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "우선순위 높은 순"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

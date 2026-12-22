@@ -1,25 +1,12 @@
 import assert from "node:assert/strict"
-import { createRequire } from "node:module"
 import { test } from "node:test"
 
 import { renderComponent } from "hamur/test"
 
+import "./browser.ts"
+
 const ws = "ws_1"
 const at = "2026-12-01T10:00:00Z"
-
-// The panel's stores pass no server snapshot; the client one stands in so the tree renders on the server.
-const react = createRequire(import.meta.url)("react")
-const clientStore = react.useSyncExternalStore
-react.useSyncExternalStore = (subscribe: unknown, get: () => unknown, server?: () => unknown) =>
-  clientStore(subscribe, get, server ?? get)
-
-const events = { addEventListener: () => {}, removeEventListener: () => {} }
-Object.assign(globalThis, events, {
-  window: globalThis,
-  location: new URL("http://localhost/inbox"),
-  document: { ...events, documentElement: { classList: { contains: () => false } }, visibilityState: "visible" },
-  matchMedia: () => ({ matches: false, ...events }),
-})
 
 const { createElement: h, Suspense } = await import("react")
 const { setupI18n } = await import("@lingui/core")

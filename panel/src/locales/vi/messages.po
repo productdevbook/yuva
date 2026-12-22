@@ -9739,6 +9739,10 @@ msgstr "Ẩn bài đăng"
 msgid "High"
 msgstr "Cao"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "ưu tiên cao nhất trước"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

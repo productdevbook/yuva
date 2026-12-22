@@ -9739,6 +9739,10 @@ msgstr "இடுகையை மறை"
 msgid "High"
 msgstr "உயர்"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "அதிக முன்னுரிமை முதலில்"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

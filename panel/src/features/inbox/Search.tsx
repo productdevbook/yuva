@@ -15,7 +15,7 @@ function ViewTokens({ address, id }: { address: InboxAddress; id: string }) {
   const { t } = useLingui()
   const text = useEnumText()
   const { status, sort } = address.filters
-  const sorts = { waiting: t`longest waiting`, sla_due: t`due first` }
+  const sorts = { waiting: t`longest waiting`, sla_due: t`due first`, priority: t`highest priority first` }
   const tokens = [
     status?.length ? { key: t`status`, value: status.map((s) => text.status[s]).join(", ") } : null,
     sort && sort !== "last_activity" ? { key: t`sort`, value: sorts[sort] } : null,

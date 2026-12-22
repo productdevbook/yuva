@@ -9739,6 +9739,10 @@ msgstr "ਪੋਸਟ ਲੁਕਾਓ"
 msgid "High"
 msgstr "ਉੱਚ"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "ਸਭ ਤੋਂ ਉੱਚੀ ਤਰਜੀਹ ਪਹਿਲਾਂ"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

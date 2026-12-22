@@ -9739,6 +9739,10 @@ msgstr "Skrýt příspěvek"
 msgid "High"
 msgstr "Vysoká"
 
+#: src/features/inbox/Search.tsx
+msgid "highest priority first"
+msgstr "nejvyšší priorita první"
+
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
 msgid "History"

@@ -150,6 +150,9 @@ function updateLists(qc: QueryClient, ctx: LiveContext, c: Conversation, patch: 
       f.fields ||
       f.sent ||
       f.scheduled ||
+      f.priority?.length ||
+      f.number ||
+      f.sort === "priority" ||
       f.team === "mine" ||
       (!base && matches(qc, ctx, c, f))
     ) {
