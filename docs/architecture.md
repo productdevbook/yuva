@@ -97,7 +97,8 @@ that carried one, set at the start too (page feedback included) and shown to mem
 `{url, title?, seen_at}`; `page` stays where the conversation started, and pages, sites and reports still count that
 one. Only the last page is kept, no history: the conversation answers "where is the visitor now" without becoming a
 record of their browsing, and it goes with the row. `conversation.updated` (realtime and webhook) is sent when the URL
-changes, not for a new title or time. A conversation merge keeps the newer of the two; the conversation that replaces
+changes, not for a new title or time. A conversation merge keeps the newer of the two; a split moves
+it with the message that brought it, and the original goes back to the page it started on; the conversation that replaces
 a trashed one takes the message's page, else the trashed one's latest. `/client/v1` never returns it.
 
 Feedback has its own place (M18). It stays a conversation, so replies, notes, assignment, e-mail
@@ -197,6 +198,26 @@ so identity tokens and mail for its keys find the target.
   `merged` event with a count and no subject; the audit row `conversation.merged` holds the target and the
   count, never content. Reports no longer count the source as opened after the next rebuild. No MCP tool,
   as for deletes.
+- `POST /v1/conversations/{id}/split` with `{message_id, include_later, subject}` (#278, scope and access as
+  for merge) moves a message the contact wrote, and with `include_later` every later message, note and
+  forward, into a new conversation; events and drafts stay. Refused: a message that is not in the
+  conversation (`400`), one the contact did not write or a redacted one (`422 split_not_from_contact`),
+  leaving no public message behind (`409 split_nothing_left`), and feedback, spam, trash and a private draft
+  (`409 not_splittable`). One transaction moves the messages with attachments, e-mail records, feed items,
+  and their stored events and webhook deliveries; Slack posts stay with the original and are rewritten through
+  the message they quote. The new conversation is open, keeps contact,
+  inbox, channel, labels, priority, fields, participants, and team and assignee that still have access;
+  followers, stars, pins and links to incidents and issues stay. Every read cursor, members' and the
+  contact's, is carried over and the original's goes back to a message that stayed; marking as read locks the
+  conversation before it looks a message up, so a place never lands on a moved one. `split_from_id` names the
+  original and `split_at` is set on both, for the contact too: just before the original's `conversation.updated`,
+  whose id a client resumes after, their stream gets `resync_required`, so released clients reload the messages. The
+  timelines get `split_to` and `split_from`. `conversation.created` carries `split_from_id`: webhooks receive
+  it; rules, automatic assignment, notifications, auto-reply and greeting do not run. The SLA of the new one
+  starts at the split. The original's reply target moves to the oldest unanswered message that stayed, or
+  ends without an outcome when none did: the business time the target ran between the two messages is given back, not the time
+  it was pending or snoozed (read from the timeline's `status_changed` events); the rest of its SLA stays. Audit `conversation.split` with `source_id`,
+  `inbox_id` and `message_count`. Undone only by a merge; no MCP tool.
 - Home gains `closed_by_me` (closes whose event author is the caller) and, for the inboxes the member
   sees, `sla_met` and `sla_breached` over the period, as columns of the existing grouped reads. The
   number of open conversations over target (`HomeInbox.sla_breached`, `HomeProduct.open_sla_breached`)
@@ -240,7 +261,7 @@ while it is on; a reopened conversation gets no new resolution target.
 - **Eligible members.** A member is eligible when all of these hold:
   - they have access to the inbox (`member_inbox_access`);
   - they have a fresh realtime connection (`presenceFresh`) and `availability = 'auto'`;
-  - the inbox is inside its business hours (`inboxOpen`);
+  - the inbox is inside its business hours and not on a closed day (`inboxOpen`);
   - they are under the cap;
   - for a team pool, they are a member of the team.
 - **Cap.** The cap counts the member's `open`, non-spam, untrashed conversations across the workspace. Manual assignment ignores the cap; the hand-off menu shows "over cap".
@@ -278,10 +299,12 @@ while it is on; a reopened conversation gets no new resolution target.
 **SLA policies (#140).**
 - **Policies.** `sla_policies (workspace_id, id, name, position, enabled, inbox_ids uuid[], channel_kinds text[], label_ids uuid[], priorities text[], first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes default 15)`. An empty array matches anything; at least one target is required. The first enabled policy by `position` whose conditions match applies.
 - **Per-conversation state.** `conversation_sla (workspace_id, conversation_id PK, policy_id, assignee_id_at_outcome, team_id_at_outcome)`, plus for each target `t ∈ {first_reply, next_reply, resolution}`: `t_due_at`, `t_remaining_s` (business seconds left while paused), `t_met_at`, `t_breached_at`, `t_warned_at`, and `paused_at`. The list's `sla_due_at` is `least(open due times)`, stored on `conversations` (indexed `(workspace_id, sla_due_at) WHERE sla_due_at IS NOT NULL`) so the list sorts by `sort=sla_due`.
-- **Clocks.** Every target counts in the inbox's business hours and timezone, and in plain time when hours are off. The arithmetic is one Go function `addBusinessSeconds(inbox, from, secs)`.
+- **Clocks.** Every target counts in the inbox's business hours and timezone, and in plain time when hours are off; closed days (#271) never count. The arithmetic is one Go function `addBusinessSeconds(inbox, from, secs)`.
   - First reply: starts at the first contact message.
   - Next reply: starts at a contact message that follows a team reply.
   - Resolution: starts at creation.
+  - In a conversation a split created (#278) no target starts before the split; older messages in it only
+    tell whether the contact waits, and then first reply starts at the split.
 - **What meets a target.** A member's or a bot's sent public reply meets first and next reply. Notes, drafts, system auto-replies and rule replies never do. Resolution is met at the first close.
 - **Reopen.** A reopened conversation runs no new resolution target: the outcome of the first close stands. Only next reply applies. 
 - **Pausing.** `pending` and `snoozed` pause every running target: `t_remaining_s` is stored and `t_due_at` cleared. `open` resumes them with `t_due_at = addBusinessSeconds(now, t_remaining_s)`.
@@ -467,7 +490,7 @@ not the product alias of #210.
   and merging contacts hold them `FOR NO KEY UPDATE`, so a foreign key to them still passes.
 - Merging contacts (by a member or at sign-in) against what is written meanwhile: whatever locks a conversation, a
   discussion or a board and then needs the contact (a message or mail from them, also one posted with an API key, a
-  rating, new recipients of a composed draft, a reader's posts, votes and follows) first takes the contact's advisory
+  rating, new recipients of a composed draft, a split, a reader's posts, votes and follows) first takes the contact's advisory
   lock shared, which a merge, a deletion of the contact or of the reader's account and a post marked as spam take
   exclusively before any row (`LockSpamSender`). The merge locks the contact's discussions, then its conversations (the
   order linking feedback to an idea uses), moves the contact's rows, then locks the contact `FOR UPDATE`, which waits
@@ -502,6 +525,33 @@ the conversation's inbox lists that id in `failed` with `422 team_access`. Neith
 The panel's bulk bar (#281) therefore offers every team, lists the refused conversations with the reason and keeps them
 selected for another try.
 
+**Closed days (M49, #271).** `inboxes.business_hours` holds `closures`: at most 100 of `{from, to, yearly, name}`, whole
+civil days in the inbox's timezone. They are dates the team types, not a public-holiday database, which would need
+upkeep for every country and still miss a company's own days. A write without `closures` keeps the stored list, so a
+client that does not know the field cannot erase it. `/client/v1` gets the days without `name`.
+
+- Weekly hours turned off mean always open except on closed days: a team without weekly hours still has holidays.
+- `inboxOpen` (`open_now`, presence, automatic assignment, the `business_hours` condition) and `businessClock` (SLA) read
+  the same `closedDays`. A yearly closure is kept by month and day and walked in a leap year, so one that spans the end
+  of February closes the 29th too. Yearly closures that together cover every day count as plain time in the SLA clock,
+  like hours without intervals: a target could never be due.
+- An inbox update that changes the calendar recomputes the running targets of its conversations in the same transaction:
+  the business time left on the old calendar is counted from now on the new one, and new `sla_check` jobs are queued;
+  the old ones no longer match the due time and do nothing. Met, breached and paused targets stay, and so does a due
+  time already passed, whose breach is about to be recorded. `warned_at` stays: each target warns once. Rows with
+  `dropped_at` get the time they had left as `remaining_s`, so the old due time is never read on the new calendar.
+- The conversations are locked before the inbox, the order SLA writers take. One whose target started in between is
+  locked without waiting; when a writer holds it, the update starts over.
+
+**Contact e-mail in rules (M49, #269).** The condition `contact_email` (`contains`, `not_contains`, `equals`; 3 to 200
+characters without spaces or commas) tests every address in `contact_emails`, case-insensitive. `equals` with a local
+part is a whole address; `@example.com` or `example.com` is that exact domain, never its subdomains. `not_contains`
+holds when no address contains the value, also without one. An unconfirmed typed address is not in `contact_emails`, so
+a visitor cannot reach a rule by typing someone's domain.
+
+- It goes with every trigger but `mail_received`, which tests the sender of the arriving e-mail with `from`.
+- SLA policy conditions stay without e-mail: a rule sets a priority or label for the address, and the policy matches it.
+
 **Settings objects (M45 API, package K).** `Label.description`, `Inbox.description`, `Inbox.languages` and
 `Inbox.channel_counts` (email, chat, app, api; one grouped read). Canned replies, macros and custom
 fields take `inbox_ids`: empty means every inbox, the writer must see each one, lists take `inbox_id` for
@@ -534,7 +584,6 @@ never customer text, and writes nothing and runs no action.
 **Webhook and event types added:** `team.created`, `team.updated`, `team.deleted`, `conversation.sla_warning`, `conversation.sla_breached`, `automation.triggered` (endpoint action only).
 
 **Left out of M28:**
-- holiday calendars;
 - per-member business hours;
 - skills-based routing;
 - load weighting by channel;
@@ -1497,7 +1546,9 @@ Inbound:
    than 998 bytes dropped, read from at most 64 KiB at each end of the header);
    our outbound Message-IDs are `<token.random@sending domain>` where the token is an opaque random
    value stored on the conversation, so a reply finds its conversation even when the client drops
-   `References` or a relay rewrites the domain. A relay that replaces our Message-ID (Amazon SES writes
+   `References` or a relay rewrites the domain. Among the matches a conversation of the sender's contact
+   comes first, then the message `In-Reply-To` names, then the newest: after a split `References` still
+   lists messages of the original. A relay that replaces our Message-ID (Amazon SES writes
    `<id@region.amazonses.com>`, `email.amazonses.com` in us-east-1, from the id in its reply to `DATA`)
    has that id stored next to ours as `relay_message_id`, and threading, broadcast replies and delivery
    reports match either. Otherwise a new conversation starts, with the
@@ -2838,8 +2889,11 @@ its own).
   transaction of the change, the post rows are taken out of `slack_posts` and one `slack_scrub` job
   per post is queued on the `outbound` queue (5 attempts; a rate limit snoozes it; the job carries
   the post's address and a reason, never text). Redacting a message rewrites the posts that carried
-  text for it, and SLA posts of that conversation that carried text, to "Message removed." with
-  the link to the conversation; trashing a conversation rewrites all its posts to "This
+  text for it, SLA posts included (they record the message they quote; one recorded without it counts
+  as quoting any message of its conversation), to "Message removed." with the link to the
+  conversation. Trash and deletion also reach the posts about a message a split moved in. A post is checked
+  once more after it is recorded, under share locks on its conversation and the one its message is in by
+  then, so a change made while it was on its way to Slack rewrites it too; trashing a conversation rewrites all its posts to "This
   conversation is in the trash." with the link (restoring does not bring the text back); deleting
   a conversation for good (trash purge, retention, migration cut-over) or deleting its contact
   rewrites them to "This conversation was deleted." without a link. None of the placeholders holds a
@@ -5784,7 +5838,8 @@ they belong to no channel. (#136, migration 00095)
   later inbound e-mails of the conversation lose their quoted history and raw source only when the
   redacted message is an e-mail, sent or received, the later e-mail names it or any mail we sent after
   it (our Message-ID or the relay's, in In-Reply-To or References), since our replies quote earlier
-  mail, and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
+  mail (in the contact's other conversations only mail of ours that names the redacted one counts, or that
+  went before the splits that separated the two, followed through the timelines' split events), and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
   the full text or HTML); partial quotes keep their history. A queued e-mail is not sent (its
   delivery becomes `failed`, "removed before it was sent"); sending reads its messages under row
   locks, so it waits for a redaction in progress and leaves redacted ones out of a batch while the

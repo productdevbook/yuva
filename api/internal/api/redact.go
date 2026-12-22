@@ -121,7 +121,7 @@ func (s *Server) RedactMessage(ctx context.Context, req oas.RedactMessageRequest
 			}
 		}
 		if me != nil && (me.Direction == string(oas.In) || m.Kind == string(oas.MessageKindMessage)) {
-			quoting, err := dropQuotesOf(ctx, q, p.workspaceID, m, me.HeaderMessageID)
+			quoting, err := dropQuotesOf(ctx, q, p.workspaceID, c.ContactID, m, me.HeaderMessageID)
 			if err != nil {
 				return err
 			}
@@ -202,44 +202,42 @@ func (s *Server) oneMessage(ctx context.Context, q *store.Queries, m messageRow)
 // dropQuotesOf takes the quoted history and raw source from the later inbound e-mails that quote all
 // of the redacted e-mail's text, keeping only what they newly said; it returns the raw sources to
 // delete. A later e-mail counts when it names the redacted one (headerID or the relay's id) or any
-// mail we sent after it, since ours quote the conversation's earlier mail.
-func dropQuotesOf(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, m store.GetMessageRow, headerID string) ([]string, error) {
+// mail we sent after it, since ours quote the conversation's earlier mail; in the contact's other
+// conversations our mail counts when it names it too or was sent before the splits that separated
+// the two.
+func dropQuotesOf(ctx context.Context, q *store.Queries, workspaceID, contactID uuid.UUID, m store.GetMessageRow, headerID string) ([]string, error) {
 	quoted := quoteText(m.Body)
 	if quoted == "" {
 		return nil, nil
-	}
-	rows, err := q.ListLaterInboundEmails(ctx, store.ListLaterInboundEmailsParams{
-		WorkspaceID: workspaceID, ConversationID: m.ConversationID, MessageID: m.ID, Since: m.CreatedAt,
-	})
-	if err != nil {
-		return nil, err
 	}
 	relayed, err := q.ListRelayMessageIDs(ctx, store.ListRelayMessageIDsParams{WorkspaceID: workspaceID, Ids: []string{headerID}})
 	if err != nil {
 		return nil, err
 	}
+	ids := []string{headerID}
+	for _, r := range relayed {
+		ids = append(ids, r.RelayMessageID)
+	}
 	ours, err := q.ListLaterOutboundEmailIDs(ctx, store.ListLaterOutboundEmailIDsParams{
-		WorkspaceID: workspaceID, ConversationID: m.ConversationID, MessageID: m.ID, Since: m.CreatedAt,
+		WorkspaceID: workspaceID, ConversationID: m.ConversationID, ContactID: contactID, HeaderIds: ids, MessageID: m.ID, Since: m.CreatedAt,
 	})
 	if err != nil {
 		return nil, err
 	}
-	ids := map[string]bool{headerID: true}
-	for _, r := range relayed {
-		ids[r.RelayMessageID] = true
-	}
 	for _, r := range ours {
-		ids[r.HeaderMessageID] = true
+		ids = append(ids, r.HeaderMessageID)
 		if r.RelayMessageID != nil {
-			ids[*r.RelayMessageID] = true
+			ids = append(ids, *r.RelayMessageID)
 		}
+	}
+	rows, err := q.ListLaterInboundEmails(ctx, store.ListLaterInboundEmailsParams{
+		WorkspaceID: workspaceID, ConversationID: m.ConversationID, ContactID: contactID, HeaderIds: ids, MessageID: m.ID, Since: m.CreatedAt,
+	})
+	if err != nil {
+		return nil, err
 	}
 	var keys []string
 	for _, r := range rows {
-		answers := r.InReplyTo != nil && ids[*r.InReplyTo] || slices.ContainsFunc(r.ReferencesIds, func(id string) bool { return ids[id] })
-		if !answers {
-			continue
-		}
 		if !strings.Contains(quoteText(r.FullText), quoted) && (r.FullHtml == nil || !strings.Contains(quoteText(htmlText(*r.FullHtml)), quoted)) {
 			continue
 		}

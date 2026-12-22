@@ -41,6 +41,7 @@ var automationFieldOps = map[oas.AutomationConditionField][]oas.AutomationCondit
 	oas.AutomationFieldSubject:          {oas.AutomationOpContains, oas.AutomationOpNotContains},
 	oas.AutomationFieldBody:             {oas.AutomationOpContains, oas.AutomationOpNotContains},
 	oas.AutomationFieldContactAttribute: {oas.AutomationOpEquals, oas.AutomationOpNotEquals, oas.AutomationOpContains, oas.AutomationOpNotContains, oas.AutomationOpIsSet, oas.AutomationOpIsNotSet},
+	oas.AutomationFieldContactEmail:     {oas.AutomationOpContains, oas.AutomationOpNotContains, oas.AutomationOpEquals},
 	oas.AutomationFieldCustomField:      {oas.AutomationOpEquals, oas.AutomationOpNotEquals, oas.AutomationOpContains, oas.AutomationOpNotContains, oas.AutomationOpIsSet, oas.AutomationOpIsNotSet},
 	oas.AutomationFieldLabel:            {oas.AutomationOpIn, oas.AutomationOpNotIn},
 	oas.AutomationFieldTeam:             {oas.AutomationOpIn, oas.AutomationOpNotIn, oas.AutomationOpIsSet, oas.AutomationOpIsNotSet},
@@ -163,6 +164,9 @@ func checkCondition(ctx context.Context, q *store.Queries, ws uuid.UUID, c *oas.
 	if mailFilterFields[c.Field] && !mail {
 		return errValidation(at + ": " + string(c.Field) + " goes with the mail_received trigger only")
 	}
+	if c.Field == oas.AutomationFieldContactEmail && mail {
+		return errValidation(at + ": contact_email is not for mail_received; use from")
+	}
 	if !slices.Contains(ops, c.Operator) {
 		return errValidation(at + ": " + string(c.Field) + " does not take " + string(c.Operator))
 	}
@@ -186,7 +190,7 @@ func checkCondition(ctx context.Context, q *store.Queries, ws uuid.UUID, c *oas.
 		if c.Value == nil || c.Values != nil {
 			return errValidation(at + ": " + string(c.Operator) + " takes value")
 		}
-		if mailFilterFields[c.Field] || (mail && c.Field == oas.AutomationFieldSubject) {
+		if mailFilterFields[c.Field] || c.Field == oas.AutomationFieldContactEmail || (mail && c.Field == oas.AutomationFieldSubject) {
 			if err := checkMailCondition(c, at); err != nil {
 				return err
 			}

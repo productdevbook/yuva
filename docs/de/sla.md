@@ -70,8 +70,40 @@ Schließen gilt. Eine Kontaktnachricht nach dem Schließen startet ein Ziel für
 
 Jedes Ziel zählt nur die Zeit, in der der Posteingang geöffnet ist, in dessen Zeitzone (`timezone` und
 `business_hours` des Posteingangs). Sind die Geschäftszeiten aus oder ohne Intervalle eingeschaltet, zählt
-jede Stunde. Zeitumstellungen werden berücksichtigt: Eine Uhrzeit, die es nicht gibt, rückt auf das Ende
-des Sprungs vor.
+jede Stunde außer an geschlossenen Tagen. Zeitumstellungen werden berücksichtigt: Eine Uhrzeit, die es
+nicht gibt, rückt auf das Ende des Sprungs vor.
+
+### Geschlossene Tage
+
+`business_hours.closures` listet die Tage, an denen der Posteingang geschlossen ist, etwa Feiertage. Sie
+geben die Daten selbst ein; Yuva hat keinen Feiertagskalender.
+
+```sh
+curl -X PATCH https://support.example.com/v1/inboxes/$INBOX_ID \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"business_hours": {"enabled": true,
+       "intervals": [{"day": "mon", "start": "09:00", "end": "17:00"}],
+       "closures": [{"from": "2026-12-24", "to": "2027-01-01", "yearly": true, "name": "Winter break"},
+                    {"from": "2027-04-23", "to": "2027-04-23"}]}}'
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `from`, `to` | Der erste und der letzte geschlossene Tag, ganze Tage in der Zeitzone des Posteingangs. Eine Schließung umfasst höchstens 366 Tage. |
+| `yearly` | `true` schließt dieselben Tage jedes Jahr, höchstens 31. Der 29. Februar zählt nur in Schaltjahren. |
+| `name` | Bis zu 100 Zeichen, für Ihr Team. Kunden bekommen ihn nie. |
+
+Ein Posteingang hat höchstens 100 Schließungen. Lassen Sie `closures` weg, um die gespeicherte Liste zu
+behalten; `[]` leert sie. Geschlossene Tage gelten auch, wenn die Wochenzeiten aus sind. An ihnen läuft
+keine SLA-Zeit, der Chat zeigt das Team als abwesend, die automatische Zuweisung wartet, und die Bedingung
+`business_hours` der [Regeln](automation.md) ist `outside`.
+
+### Zeiten ändern
+
+Eine Änderung der Zeiten, der Zeitzone oder der geschlossenen Tage verschiebt die Fälligkeit jedes laufenden
+Ziels: Es behält die verbleibende Geschäftszeit, die ab jetzt nach dem neuen Kalender zählt. Pausierte Ziele
+behalten ihre verbleibende Zeit; erreichte oder verletzte Ziele bleiben, wie sie sind. Für ein Ziel, vor dem
+schon gewarnt wurde, kommt keine zweite Warnung.
 
 ## 5. Pausieren
 

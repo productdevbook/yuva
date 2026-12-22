@@ -78,14 +78,32 @@ Eine Bedingung hat ein `field`, einen `operator` und den Vergleichswert: `values
 | `priority`, `status` | `in`, `not_in` | Priorität oder Status der Unterhaltung. |
 | `subject`, `body` | `contains`, `not_contains` | Ohne Beachtung der Groß-/Kleinschreibung. `body` ist die Nachricht, die die Regel ausgelöst hat, bei anderen Auslösern die letzte Nachricht des Kontakts. |
 | `contact_attribute` | `equals`, `not_equals`, `contains`, `not_contains`, `is_set`, `is_not_set` | Das in `key` genannte Kontaktattribut. |
-| `custom_field` | gleich | Das [benutzerdefinierte Feld](custom-fields.md) der Unterhaltung mit diesem `key`. Zahlen, Kontrollkästchen und Daten werden als JSON-Text verglichen (`42`, `true`, `2026-01-31`). |
+| `contact_email` | `contains`, `not_contains`, `equals` | Irgendeine E-Mail-Adresse des Kontakts, siehe [E-Mail des Kontakts](#e-mail-des-kontakts). Nicht für `mail_received`. |
+| `custom_field` | wie `contact_attribute` | Das [benutzerdefinierte Feld](custom-fields.md) der Unterhaltung mit diesem `key`. Zahlen, Kontrollkästchen und Daten werden als JSON-Text verglichen (`42`, `true`, `2026-01-31`). |
 | `label` | `in`, `not_in` | `in`: hat eines der Labels. `not_in`: hat keines davon. |
 | `team` | `in`, `not_in`, `is_set`, `is_not_set` | Team-IDs. |
 | `assignee` | `is_set`, `is_not_set` | Ob ein Mitglied zugewiesen ist. |
-| `business_hours` | `equals` | `inside` oder `outside` der Geschäftszeiten des Posteingangs. Ein Posteingang ohne Zeiten ist immer innerhalb. |
+| `business_hours` | `equals` | `inside` oder `outside` der Geschäftszeiten des Posteingangs. Ein Posteingang ohne Zeiten ist immer innerhalb, außer an seinen [geschlossenen Tagen](sla.md#geschlossene-tage). |
 
-`equals` vergleicht exakt; `contains` ignoriert die Schreibweise. Bedingungen werden auf die Unterhaltung geprüft,
+`equals` vergleicht exakt, außer bei `contact_email`; `contains` ignoriert die Schreibweise. Bedingungen werden auf die Unterhaltung geprüft,
 wie sie beim Lauf der Regel ist; eine Regel sieht also, was frühere Regeln geändert haben.
+
+### E-Mail des Kontakts
+
+`contact_email` prüft alle Adressen des Kontakts und ignoriert die Groß-/Kleinschreibung. `value` hat 3 bis 200
+Zeichen und keine Leerzeichen oder Kommas.
+
+| Bedingung | Trifft zu, wenn |
+|---|---|
+| `equals` `jane@example.com` | Eine der Adressen genau diese ist. |
+| `equals` `@example.com` oder `example.com` | Eine der Adressen zu dieser Domain gehört. Subdomains wie `eu.example.com` zählen nicht. |
+| `contains` `example` | Eine der Adressen den Text enthält. |
+| `not_contains` `example` | Keine der Adressen ihn enthält, auch wenn der Kontakt keine Adresse hat. |
+
+Eine Adresse, die ein Besucher im Chat eingibt, zählt erst, wenn sie bestätigt ist. Eine Regel mit
+`mail_received` prüft den Absender stattdessen mit `from`; `contact_email` antwortet dort mit
+`400 validation_failed`. Eine [SLA-Richtlinie](sla.md) hat keine E-Mail-Bedingung: Lassen Sie eine Regel für die
+Adresse oder Domain eine Priorität oder ein Label setzen, und gleichen Sie die Richtlinie damit ab.
 
 ## 4. Aktionen
 

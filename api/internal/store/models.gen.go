@@ -1035,6 +1035,8 @@ type Conversation struct {
 	LatestPageUrl         *string
 	LatestPageTitle       *string
 	LatestPageAt          *time.Time
+	SplitFromID           *uuid.UUID
+	SplitAt               *time.Time
 }
 
 type ConversationCounter struct {

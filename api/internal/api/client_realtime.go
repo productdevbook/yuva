@@ -39,7 +39,7 @@ type channelRef struct {
 	ID uuid.UUID `json:"id"`
 }
 
-var browserLanguage = regexp.MustCompile(`^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*$`)
+var browserLanguage = regexp.MustCompile(`^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*(-[Xx](-[A-Za-z0-9]{1,8})+)?$`)
 
 type closeStream struct {
 	code   websocket.StatusCode
@@ -67,7 +67,7 @@ func (s *Server) serveClientRealtime(w http.ResponseWriter, r *http.Request) {
 		resumeFrom = &id
 	}
 	if v := r.URL.Query().Get("locale"); v != "" {
-		if len(v) > 35 || !browserLanguage.MatchString(v) {
+		if len(v) > 100 || !browserLanguage.MatchString(v) {
 			writeProblem(w, errValidation("locale must be a language tag such as en or tr"))
 			return
 		}
@@ -348,7 +348,7 @@ func (f *clientFilter) load(ctx context.Context, resuming bool) error {
 	}
 	f.convs = make(map[uuid.UUID]string, len(rows))
 	for _, r := range rows {
-		f.convs[r.ID] = clientConvState(r.Status, r.FeedbackProgress)
+		f.convs[r.ID] = clientConvState(r.Status, r.FeedbackProgress, r.SplitAt)
 		if resuming {
 			f.convs[r.ID] = statusUnsent
 		}
@@ -356,11 +356,14 @@ func (f *clientFilter) load(ctx context.Context, resuming bool) error {
 	return nil
 }
 
-func clientConvState(status string, progress *string) string {
-	if progress == nil {
-		return status
+func clientConvState(status string, progress *string, splitAt *time.Time) string {
+	if progress != nil {
+		status += "/" + *progress
 	}
-	return status + "/" + *progress
+	if splitAt != nil {
+		status += "@" + strconv.FormatInt(splitAt.UnixMicro(), 10)
+	}
+	return status
 }
 
 func (f *clientFilter) live() bool { return f.inbox.Mode == string(oas.Live) }
@@ -532,23 +535,28 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 		if c.Feedback != nil {
 			progress = c.Feedback.Progress
 		}
-		state := clientConvState(string(c.Status), (*string)(progress))
+		state := clientConvState(string(c.Status), (*string)(progress), c.SplitAt)
 		f.convs[c.Id] = state
 		if !known || e.Type == realtime.ConversationCreated {
 			return frameAs(realtime.ConversationCreated, oas.ClientConversation{
-				Id: c.Id, Kind: c.Kind, Feedback: clientFeedback(ctx, f.inbox, c.Feedback), Subject: c.Subject, Status: c.Status, LastMessageAt: c.LastMessageAt, CreatedAt: c.CreatedAt,
+				Id: c.Id, Kind: c.Kind, Feedback: clientFeedback(ctx, f.inbox, c.Feedback), Subject: c.Subject, Status: c.Status, LastMessageAt: c.LastMessageAt, SplitAt: c.SplitAt, CreatedAt: c.CreatedAt,
 			}), nil
 		}
-		if prev != statusUnsent && prev == state {
+		split := c.SplitAt != nil && c.SplitAt.Equal(c.UpdatedAt)
+		if !split && prev != statusUnsent && prev == state {
 			return nil, nil
 		}
-		st := oas.ClientConversationStatus{Id: c.Id, Status: c.Status, FeedbackProgress: progress, UpdatedAt: c.UpdatedAt}
+		st := oas.ClientConversationStatus{Id: c.Id, Status: c.Status, FeedbackProgress: progress, SplitAt: c.SplitAt, UpdatedAt: c.UpdatedAt}
 		var ratedAt *time.Time
 		var rating *string
 		if c.Rating != nil {
 			ratedAt, rating = &c.Rating.RatedAt, (*string)(&c.Rating.Rating)
 		}
 		st.CanRate, st.Rating = ratingState(ratingSince(f.inbox), string(c.Kind), string(c.Status), c.ClosedAt, ratedAt, rating, f.s.now())
+		if split {
+			// First, so a client cut off in between does not resume past the split without reloading.
+			return append([]any{realtimeResync{Type: "resync_required"}}, frame(st)...), nil
+		}
 		return frame(st), nil
 	case realtime.MessageCreated, realtime.MessageUpdated, realtime.MessageRedacted:
 		if !ownConv {

@@ -1049,3 +1049,130 @@ func TestAutomationRateLimitPerRule(t *testing.T) {
 		t.Fatalf("%d rules on the second big conversation", n)
 	}
 }
+
+func TestAutomationContactEmailCondition(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	contact := func(emails ...string) string {
+		return tm.owner.expect(http.StatusCreated, "POST", "/v1/contacts", map[string]any{"name": unique("contact"), "emails": emails}).str("id")
+	}
+	people := map[string]string{
+		"two":  contact("Jane@Customer.Example.com", "jane.doe@example.org"),
+		"sub":  contact("bob@eu.example.org"),
+		"near": contact("kim@notexample.org"),
+		"none": tm.owner.expect(http.StatusCreated, "POST", "/v1/contacts", map[string]any{"name": "No address"}).str("id"),
+	}
+	cond := func(op, value string) []map[string]any {
+		return []map[string]any{{"field": "contact_email", "operator": op, "value": value}}
+	}
+	cases := []struct {
+		op, value string
+		want      []string
+	}{
+		{"contains", "JANE@", []string{"two"}},
+		{"contains", "example.org", []string{"near", "sub", "two"}},
+		{"not_contains", "Doe@Example", []string{"near", "none", "sub"}},
+		{"equals", "JANE.DOE@example.ORG", []string{"two"}},
+		{"equals", "doe@example.org", []string{}},
+		{"equals", "@Example.org", []string{"two"}},
+		{"equals", "example.org", []string{"two"}},
+		{"equals", "eu.example.org", []string{"sub"}},
+		{"equals", "customer.example.com", []string{"two"}},
+	}
+	rules := make([]string, len(cases))
+	for i, c := range cases {
+		rules[i] = tm.rule(tm.owner, map[string]any{"name": c.op + " " + c.value, "trigger": "conversation_created", "conditions": cond(c.op, c.value),
+			"actions": []map[string]any{{"type": "set_priority", "priority": "high"}}})
+	}
+	who := map[string]string{}
+	for name, id := range people {
+		who[tm.owner.expect(http.StatusCreated, "POST", "/v1/conversations", map[string]any{"inbox_id": tm.inbox, "contact_id": id, "subject": name}).str("id")] = name
+	}
+	h.runAutomations(tm.ws)
+	names := func(ids []string) []string {
+		out := []string{}
+		for _, id := range ids {
+			out = append(out, who[id])
+		}
+		slices.Sort(out)
+		return out
+	}
+	for i, c := range cases {
+		var ids []string
+		for _, r := range ruleRuns(tm.owner, rules[i]) {
+			if r["outcome"] == "applied" {
+				ids = append(ids, r["conversation_id"].(string))
+			}
+		}
+		if got := names(ids); !slices.Equal(got, c.want) {
+			t.Errorf("%s %q applied to %v, want %v", c.op, c.value, got, c.want)
+		}
+		p := tm.owner.expect(http.StatusOK, "POST", "/v1/automation-rules/preview", map[string]any{"inbox_id": tm.inbox, "trigger": "conversation_created", "conditions": cond(c.op, c.value)})
+		if got := names(previewIDs(p, "conversation_id")); !slices.Equal(got, c.want) {
+			t.Errorf("%s %q previews %v, want %v", c.op, c.value, got, c.want)
+		}
+	}
+}
+
+func TestAutomationContactEmailOnEveryTrigger(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	tm := et.team
+	rules := map[string]string{}
+	for _, trigger := range []string{"conversation_created", "message_received", "status_changed", "idle"} {
+		body := map[string]any{"name": trigger, "trigger": trigger,
+			"conditions": []map[string]any{{"field": "contact_email", "operator": "equals", "value": "@vip.example.com"}},
+			"actions":    []map[string]any{{"type": "add_note", "body": trigger}}}
+		if trigger == "idle" {
+			body["idle_minutes"] = 30
+		}
+		rules[trigger] = tm.rule(tm.owner, body)
+	}
+	r := h.ingest(et.address, buildMail(mailOpts{from: "Jane@VIP.example.com", to: et.address, subject: "Hello", messageID: newMessageID(), body: "Hi"}), nil)
+	if r.status != http.StatusAccepted {
+		t.Fatalf("ingest: %d %v", r.status, r.body)
+	}
+	tm.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+r.str("conversation_id"), map[string]any{"status": "pending"})
+	h.runAutomations(tm.ws)
+	h.clock.Advance(31 * time.Minute)
+	if err := h.srv.SweepIdleAutomationsIn(context.Background(), uuid.MustParse(tm.ws)); err != nil {
+		t.Fatal(err)
+	}
+	h.runAutomations(tm.ws)
+	for trigger, id := range rules {
+		if got := runOutcomes(tm.owner, id); !slices.Contains(got, "applied") || slices.Contains(got, "failed") {
+			t.Errorf("%s ran %v", trigger, got)
+		}
+	}
+}
+
+func TestAutomationContactEmailValidation(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	inbox := tm.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Mail", "slug": unique("mail"), "purpose": "mail"}).body["inbox"].(map[string]any)["id"].(string)
+	body := func(trigger string, cond map[string]any) map[string]any {
+		return map[string]any{"name": "x", "inbox_id": inbox, "trigger": trigger, "conditions": []map[string]any{cond},
+			"actions": []map[string]any{{"type": "set_priority", "priority": "high"}}}
+	}
+	refused := func(method, path string, body map[string]any, detail string) {
+		t.Helper()
+		if r := tm.owner.expect(http.StatusBadRequest, method, path, body); r.str("code") != "validation_failed" || !strings.Contains(r.str("detail"), detail) {
+			t.Errorf("answered %s, want %q", r.raw, detail)
+		}
+	}
+	const mailOnly = "contact_email is not for mail_received; use from"
+	mail := body("mail_received", contains("contact_email", "example.com"))
+	refused("POST", "/v1/automation-rules", mail, mailOnly)
+	refused("POST", "/v1/automation-rules/preview", map[string]any{"inbox_id": inbox, "trigger": "mail_received", "conditions": mail["conditions"]}, mailOnly)
+	id := tm.rule(tm.owner, body("message_received", contains("contact_email", " "+strings.Repeat("a", 200)+" ")))
+	refused("PATCH", "/v1/automation-rules/"+id, map[string]any{"trigger": "mail_received"}, mailOnly)
+	for _, value := range []string{"ab", " ab ", strings.Repeat("a", 201), "a@example.com, b@example.com"} {
+		refused("POST", "/v1/automation-rules", body("message_received", contains("contact_email", value)), "conditions[0].value")
+	}
+	for _, op := range []string{"not_equals", "is_set", "in"} {
+		refused("POST", "/v1/automation-rules", body("message_received", map[string]any{"field": "contact_email", "operator": op, "value": "example.com"}), "contact_email does not take "+op)
+	}
+}

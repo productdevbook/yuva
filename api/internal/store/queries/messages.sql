@@ -338,10 +338,13 @@ FROM (SELECT raw_key FROM message_emails WHERE workspace_id = @workspace_id AND 
 WHERE me.workspace_id = @workspace_id AND me.message_id = @message_id
 RETURNING old.raw_key;
 
+-- The contact's other conversations count too: a split may have moved a quoting e-mail there.
 -- name: ListLaterInboundEmails :many
-SELECT me.message_id, me.full_text, me.full_html, me.raw_key, me.in_reply_to, me.references_ids, m.body, m.html FROM message_emails me
+SELECT me.message_id, me.full_text, me.full_html, me.raw_key, m.body, m.html FROM message_emails me
 JOIN messages m ON m.workspace_id = me.workspace_id AND m.id = me.message_id
-WHERE me.workspace_id = @workspace_id AND me.conversation_id = @conversation_id AND me.direction = 'in'
+JOIN conversations c ON c.workspace_id = me.workspace_id AND c.id = me.conversation_id
+WHERE me.workspace_id = @workspace_id AND (c.id = @conversation_id OR c.contact_id = @contact_id) AND me.direction = 'in'
+  AND (me.in_reply_to = ANY(@header_ids::text[]) OR me.references_ids && @header_ids::text[])
   AND me.message_id <> @message_id AND me.created_at >= @since::timestamptz AND m.redacted_at IS NULL
   AND (me.quoted OR me.raw_key IS NOT NULL)
 ORDER BY me.created_at, me.message_id;

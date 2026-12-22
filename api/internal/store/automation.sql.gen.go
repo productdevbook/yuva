@@ -699,7 +699,7 @@ func (q *Queries) ListIdleConversations(ctx context.Context, arg ListIdleConvers
 }
 
 const listRulePreviewConversationRows = `-- name: ListRulePreviewConversationRows :many
-SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at FROM conversations WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at FROM conversations WHERE workspace_id = $1 AND id = ANY($2::uuid[])
 `
 
 type ListRulePreviewConversationRowsParams struct {
@@ -775,6 +775,8 @@ func (q *Queries) ListRulePreviewConversationRows(ctx context.Context, arg ListR
 			&i.LatestPageUrl,
 			&i.LatestPageTitle,
 			&i.LatestPageAt,
+			&i.SplitFromID,
+			&i.SplitAt,
 		); err != nil {
 			return nil, err
 		}
@@ -787,9 +789,13 @@ func (q *Queries) ListRulePreviewConversationRows(ctx context.Context, arg ListR
 }
 
 const listRulePreviewConversations = `-- name: ListRulePreviewConversations :many
-SELECT id, created_at FROM conversations
-WHERE workspace_id = $1 AND inbox_id = $2 AND trashed_at IS NULL AND imported_at IS NULL AND created_at >= $3
-ORDER BY created_at DESC, id DESC
+SELECT c.id, c.created_at FROM conversations c
+WHERE c.workspace_id = $1 AND c.inbox_id = $2 AND c.trashed_at IS NULL AND c.imported_at IS NULL AND c.created_at >= $3
+  AND NOT EXISTS (
+      SELECT 1 FROM messages s
+      WHERE s.workspace_id = c.workspace_id AND s.conversation_id = c.id AND s.created_at = c.created_at
+        AND s.kind = 'event' AND s.event->>'type' = 'split_from')
+ORDER BY c.created_at DESC, c.id DESC
 LIMIT $4
 `
 
@@ -805,6 +811,8 @@ type ListRulePreviewConversationsRow struct {
 	CreatedAt time.Time
 }
 
+// Without those a split created, which trigger nothing. Their split_from event, as old as they are, stays
+// when the original is deleted; one that a merge brought in is not from the conversation's creation.
 func (q *Queries) ListRulePreviewConversations(ctx context.Context, arg ListRulePreviewConversationsParams) ([]ListRulePreviewConversationsRow, error) {
 	rows, err := q.db.Query(ctx, listRulePreviewConversations,
 		arg.WorkspaceID,

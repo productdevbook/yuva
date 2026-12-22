@@ -95,9 +95,9 @@ tags:
   - name: sla
     description: |
       Service level policies: targets for the first reply, the next reply and the resolution of a
-      conversation, counted in the inbox's business hours (plain time when its hours are off). The
-      first enabled policy, in `position` order, whose conditions match a conversation applies to
-      it; `sla` on the conversation shows its targets, due time and state.
+      conversation, counted in the inbox's business hours (plain time when its hours are off; closed
+      days never count). The first enabled policy, in `position` order, whose conditions match a
+      conversation applies to it; `sla` on the conversation shows its targets, due time and state.
 
       - A first-reply target starts at the contact's first message, a next-reply target at a
         contact message that follows a reply, and the resolution target at the conversation's
@@ -3584,6 +3584,10 @@ paths:
         A personal mailbox is updated by its owner, whatever their role, and by owners and admins
         for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
         and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
+
+        A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+        inbox's conversations in the same request: each keeps the business time it had left, and
+        its new due time follows the new calendar. Targets already met or breached stay as they are.
 
         Scope: `inboxes:manage`.
       tags: [inboxes]
@@ -8161,6 +8165,74 @@ paths:
         "404":
           $ref: "#/components/responses/Problem"
         "409":
+          $ref: "#/components/responses/Problem"
+  /v1/conversations/{conversationId}/split:
+    post:
+      operationId: splitConversation
+      summary: Split a customer message into a new conversation
+      description: |
+        Moves the message named by `message_id` out of this conversation (the original) into a new
+        one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+        later message, note and forward moves too. Timeline events, drafts and scheduled messages
+        stay. Only merging the two brings them together again.
+
+        The new conversation is `open`, has its own number, the original's contact, inbox and
+        channel, and copies of its labels, priority, custom fields and participants, its team and
+        its assignee when they still have access to the inbox. Followers, stars, pins, the links
+        of incidents and issues and the Slack thread stay with the original. Its subject is
+        `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+        the original and `split_at` is set on both. Whoever had read the moved messages, members
+        and contact, has read the new conversation that far.
+
+        An e-mail reply to a moved message continues the new conversation.
+
+        `400 validation_failed` when `message_id` is not a message of this conversation;
+        `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+        forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+        from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+        conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+        its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+
+        Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+        the other's `conversation_id`. Emits `conversation.updated` for the original and
+        `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+        moved messages, so load them again. No rule, automatic assignment, notification,
+        automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+        the new conversation starts before the split. Earlier events and webhook deliveries of the
+        moved messages stay, filed under the new conversation, with their payloads unchanged.
+        Reports count the new conversation as opened at the split. The audit log records
+        `conversation.split` on the new conversation.
+
+        Scope: `conversations:write`.
+      tags: [conversations]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ConversationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConversationSplitRequest"
+      responses:
+        "201":
+          description: The new conversation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "422":
           $ref: "#/components/responses/Problem"
   /v1/conversations/{conversationId}/discussion:
     post:
@@ -23106,8 +23178,8 @@ paths:
             capitals included; the texts are found by it and then by its parents.
           schema:
             type: string
-            pattern: "^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*$"
-            maxLength: 35
+            pattern: "^[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*(-[Xx](-[A-Za-z0-9]{1,8})+)?$"
+            maxLength: 100
             examples: [en, en-US-u-hc-h12]
       responses:
         "101":
@@ -24053,7 +24125,8 @@ webhooks:
       operationId: webhookConversationCreated
       summary: A conversation started
       description: |
-        Any channel, feedback included (which also sends `feedback.created`).
+        Any channel, feedback included (which also sends `feedback.created`). One a split created
+        has `split_from_id`; its messages came earlier, with the original's `conversation_id`.
       tags: [webhooks]
       security: []
       parameters:
@@ -26252,6 +26325,8 @@ components:
         - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
           `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
           target is the conversation the others went into; `inbox_id`, `source_count`.
+          `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
+          `message_count` (the messages, notes and forwards moved).
         - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
           deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
           its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -26379,6 +26454,7 @@ components:
         - conversation.deleted
         - conversations.deleted
         - conversation.merged
+        - conversation.split
         - trash.emptied
         - message.redacted
         - contact.deleted
@@ -26442,7 +26518,7 @@ components:
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
         - broadcast.recipients_exported
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
@@ -27812,9 +27888,38 @@ components:
           description: Local time, `HH:MM` or `24:00`; after `start`.
           pattern: "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$"
           examples: ["17:30"]
+    BusinessHoursClosure:
+      type: object
+      description: |
+        Whole days, in the inbox's timezone, on which it is closed whatever its weekly hours say. A
+        closure spans at most 366 days, a yearly one at most 31.
+      required: [from, to]
+      properties:
+        from:
+          type: string
+          format: date
+          description: The first closed day.
+          examples: ["2026-12-24"]
+        to:
+          type: string
+          format: date
+          description: The last closed day, not before `from`.
+          examples: ["2027-01-01"]
+        yearly:
+          type: boolean
+          description: |
+            Closed on these days every year, whatever year `from` and `to` name; 29 February counts
+            only in leap years. `false` when absent.
+        name:
+          type: string
+          maxLength: 100
+          description: For members only; never sent on `/client/v1`.
+          examples: ["Winter break"]
     BusinessHours:
       type: object
-      description: When `enabled` is false the inbox counts as always open.
+      description: |
+        When `enabled` is false the inbox counts as always open, except on its closed days
+        (`closures`).
       required: [enabled, intervals]
       properties:
         enabled:
@@ -27824,6 +27929,14 @@ components:
           maxItems: 50
           items:
             $ref: "#/components/schemas/BusinessHoursInterval"
+        closures:
+          type: array
+          maxItems: 100
+          description: |
+            Closed days. Always present in answers. Absent on write keeps the stored list; `[]`
+            clears it.
+          items:
+            $ref: "#/components/schemas/BusinessHoursClosure"
     InboxBranding:
       type: object
       properties:
@@ -30354,7 +30467,7 @@ components:
           description: |
             Read-only. The page the visitor was on when they sent their latest message that carried
             a kept `page_url`, the first message included. Only the last one is kept, no history; a
-            merge keeps the newest. Absent when none did, and on older conversations until the
+            merge keeps the newest, a split moves it with its message. Absent when none did, and on older conversations until the
             visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
             returns it.
         client_info:
@@ -30411,6 +30524,18 @@ components:
             another contact's conversation (a forward, a CC'd colleague): the conversation whose
             thread the mail named. That mail never joins the other conversation and replies here go
             only to this conversation's contact. Absent otherwise or when that conversation is gone.
+        split_from_id:
+          type: string
+          format: uuid
+          description: |
+            Read-only. The conversation it was split from (`POST /v1/conversations/{id}/split`);
+            absent otherwise or when that conversation is gone.
+        split_at:
+          type: string
+          format: date-time
+          description: |
+            Read-only. When it was last split or was created by a split; absent otherwise. Load its
+            messages again when it changes.
         subject:
           type: string
         status:
@@ -30972,6 +31097,22 @@ components:
           items:
             type: string
             format: uuid
+    ConversationSplitRequest:
+      type: object
+      required: [message_id]
+      properties:
+        message_id:
+          type: string
+          format: uuid
+          description: A message of this conversation that the contact wrote.
+        include_later:
+          type: boolean
+          default: false
+          description: Move every later message, note and forward too.
+        subject:
+          type: string
+          maxLength: 500
+          description: The new conversation's subject; blank is the same as absent.
     ConversationContact:
       type: object
       description: The conversation's contact, enough for a list row.
@@ -32665,8 +32806,8 @@ components:
             for the panel, API keys and contacts.
     EventType:
       type: string
-      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, spam_flagged, unsubscribed]
-      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SpamFlagged, EventTypeUnsubscribed]
+      enum: [assigned, unassigned, status_changed, labels_changed, moved, rated, broadcast_reply, feedback_progress, macro_applied, rule_applied, merged, split_from, split_to, spam_flagged, unsubscribed]
+      x-enum-varnames: [Assigned, Unassigned, StatusChanged, LabelsChanged, Moved, Rated, BroadcastReply, EventTypeFeedbackProgress, MacroApplied, RuleApplied, Merged, SplitFrom, SplitTo, SpamFlagged, EventTypeUnsubscribed]
     EventReason:
       type: string
       description: "`snooze_ended`: `snooze_until` passed and the conversation opened again."
@@ -32729,6 +32870,10 @@ components:
           type: integer
           format: int32
           description: "`merged` only: how many conversations were merged into this one."
+        conversation_id:
+          type: string
+          format: uuid
+          description: "`split_from` and `split_to` only: the conversation this one was split from, or the one its messages went to. It may be gone by now."
         spam_reason:
           $ref: "#/components/schemas/SpamReason"
           description: |
@@ -36752,7 +36897,8 @@ components:
     AutomationTrigger:
       type: string
       description: |
-        `conversation_created`: a conversation was created (by a contact, a member or a key).
+        `conversation_created`: a conversation was created (by a contact, a member or a key), not
+        by a split.
         `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
         the status changed, also when a contact's message or the snooze time reopened it.
         `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -36775,18 +36921,24 @@ components:
           `not_contains`, `is_set`, `is_not_set`) with `key`: a contact attribute, or a conversation
           custom field (`CustomField.key`). Numbers, checkboxes and dates compare as their JSON
           text (`42`, `true`, `2026-01-31`).
+        - `contact_email` (`contains`, `not_contains`, `equals`; case-insensitive, a value of 3 to
+          200 characters without spaces or commas): any of the contact's addresses (`Contact.emails`;
+          a typed, unconfirmed one does not count). `equals` takes a whole address
+          (`jane@example.com`) or an exact domain (`@example.com` or `example.com`, not its
+          subdomains). `not_contains` holds when none contains the value, also without an address.
+          Every trigger but `mail_received`, which has `from` (`400 validation_failed`).
         - `label` (`in`: has any of the labels, `not_in`: has none of them), `team` (`in`, `not_in`
           with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
         - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
-          inbox without hours is always inside.
+          inbox without hours is always inside, except on its closed days.
         - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
           `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
           brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
           characters (no spaces or commas for addresses); `has_attachment` (`equals` `true` or
           `false`): it carries a file that is not shown inline. Other triggers refuse them (`400
           validation_failed`).
-      enum: [channel_kind, kind, feedback_category, priority, status, subject, body, contact_attribute, custom_field, label, team, assignee, business_hours, from, to, cc, has_attachment, list_id]
-      x-enum-varnames: [AutomationFieldChannelKind, AutomationFieldKind, AutomationFieldFeedbackCategory, AutomationFieldPriority, AutomationFieldStatus, AutomationFieldSubject, AutomationFieldBody, AutomationFieldContactAttribute, AutomationFieldCustomField, AutomationFieldLabel, AutomationFieldTeam, AutomationFieldAssignee, AutomationFieldBusinessHours, AutomationFieldFrom, AutomationFieldTo, AutomationFieldCc, AutomationFieldHasAttachment, AutomationFieldListId]
+      enum: [channel_kind, kind, feedback_category, priority, status, subject, body, contact_attribute, contact_email, custom_field, label, team, assignee, business_hours, from, to, cc, has_attachment, list_id]
+      x-enum-varnames: [AutomationFieldChannelKind, AutomationFieldKind, AutomationFieldFeedbackCategory, AutomationFieldPriority, AutomationFieldStatus, AutomationFieldSubject, AutomationFieldBody, AutomationFieldContactAttribute, AutomationFieldContactEmail, AutomationFieldCustomField, AutomationFieldLabel, AutomationFieldTeam, AutomationFieldAssignee, AutomationFieldBusinessHours, AutomationFieldFrom, AutomationFieldTo, AutomationFieldCc, AutomationFieldHasAttachment, AutomationFieldListId]
     AutomationConditionOperator:
       type: string
       enum: [in, not_in, equals, not_equals, contains, not_contains, is_set, is_not_set]
@@ -42986,7 +43138,9 @@ components:
           $ref: "#/components/schemas/BusinessHours"
         open_now:
           type: boolean
-          description: Within business hours now (always true when they are not enabled).
+          description: |
+            Within business hours now and not on a closed day (always true when the hours are not
+            enabled and today is no closed day).
         expected_reply_minutes:
           type: integer
           format: int32
@@ -43155,6 +43309,10 @@ components:
           description: As on `ClientConversation`.
         rating:
           $ref: "#/components/schemas/Rating"
+        split_at:
+          type: string
+          format: date-time
+          description: As on `ClientConversation`.
         updated_at:
           type: string
           format: date-time
@@ -43218,6 +43376,12 @@ components:
         rating:
           $ref: "#/components/schemas/Rating"
           description: The contact's rating since the last close; absent when they have not rated it.
+        split_at:
+          type: string
+          format: date-time
+          description: |
+            When a member last moved messages out of it into a new conversation, or created it that
+            way; absent otherwise. Load its messages again when it changes.
         created_at:
           type: string
           format: date-time
@@ -43528,7 +43692,9 @@ components:
           $ref: "#/components/schemas/ClientConversation"
     ClientConversationUpdatedEvent:
       type: object
-      description: The conversation's status or a feedback's progress changed.
+      description: |
+        The conversation's status, a feedback's progress or `split_at` changed. When a split moved
+        messages out of it, a `resync_required` frame comes just before.
       required: [id, type, conversation_id, created_at, data]
       properties:
         id:

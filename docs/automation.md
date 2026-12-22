@@ -77,14 +77,32 @@ A condition has a `field`, an `operator` and what to compare with: `values` for 
 | `priority`, `status` | `in`, `not_in` | The conversation's priority or status. |
 | `subject`, `body` | `contains`, `not_contains` | Case-insensitive. `body` is the message that triggered the rule, or the contact's latest message for other triggers. |
 | `contact_attribute` | `equals`, `not_equals`, `contains`, `not_contains`, `is_set`, `is_not_set` | The contact attribute named in `key`. |
-| `custom_field` | same | The conversation [custom field](custom-fields.md) with that `key`. Numbers, checkboxes and dates compare as their JSON text (`42`, `true`, `2026-01-31`). |
+| `contact_email` | `contains`, `not_contains`, `equals` | Any of the contact's e-mail addresses, see [contact e-mail](#contact-e-mail). Not for `mail_received`. |
+| `custom_field` | same as `contact_attribute` | The conversation [custom field](custom-fields.md) with that `key`. Numbers, checkboxes and dates compare as their JSON text (`42`, `true`, `2026-01-31`). |
 | `label` | `in`, `not_in` | `in`: has any of the labels. `not_in`: has none of them. |
 | `team` | `in`, `not_in`, `is_set`, `is_not_set` | Team ids. |
 | `assignee` | `is_set`, `is_not_set` | Whether a member is assigned. |
-| `business_hours` | `equals` | `inside` or `outside` the inbox's business hours. An inbox without hours is always inside. |
+| `business_hours` | `equals` | `inside` or `outside` the inbox's business hours. An inbox without hours is always inside, except on its [closed days](sla.md#closed-days). |
 
-`equals` is exact; `contains` ignores case. Conditions are checked on the conversation as it is when the
+`equals` is exact, except for `contact_email`; `contains` ignores case. Conditions are checked on the conversation as it is when the
 rule runs, so a rule sees what earlier rules changed.
+
+### Contact e-mail
+
+`contact_email` looks at every address of the contact and ignores case. Its `value` has 3 to 200 characters
+and no spaces or commas.
+
+| Condition | Matches when |
+|---|---|
+| `equals` `jane@example.com` | One of the addresses is exactly this one. |
+| `equals` `@example.com` or `example.com` | One of the addresses is at this domain. Subdomains such as `eu.example.com` do not count. |
+| `contains` `example` | One of the addresses contains the text. |
+| `not_contains` `example` | None of the addresses contains it, also when the contact has no address. |
+
+An address a visitor typed in the chat counts only once it is confirmed. A `mail_received` rule tests the
+sender with `from` instead; `contact_email` there answers `400 validation_failed`. An
+[SLA policy](sla.md) has no e-mail condition: let a rule set a priority or a label for the address or
+domain, and match that in the policy.
 
 ## 4. Actions
 

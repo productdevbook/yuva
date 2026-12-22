@@ -870,14 +870,15 @@ func (s *Server) contactForSender(ctx context.Context, q *store.Queries, ws uuid
 
 // threadOf is the conversation of the inbox that the mail's In-Reply-To and References name, by
 // stored Message-IDs and then by the conversation token inside our own Message-IDs, a merged
-// conversation's token naming the one it was merged into, preferring one of contactID.
+// conversation's token naming the one it was merged into, preferring one of contactID, then the
+// message In-Reply-To names: after a split References still lists messages of the original.
 func threadOf(ctx context.Context, q *store.Queries, ch store.FindEmailChannelByAddressRow, m *email.Message, contactID uuid.UUID) (*store.Conversation, error) {
 	ws := ch.WorkspaceID
 	ids := slices.Concat(m.InReplyTo, m.References)
 	if len(ids) == 0 {
 		return nil, nil
 	}
-	c, err := q.FindConversationByHeaders(ctx, store.FindConversationByHeadersParams{WorkspaceID: ws, InboxID: ch.InboxID, Ids: ids, ContactID: contactID})
+	c, err := q.FindConversationByHeaders(ctx, store.FindConversationByHeadersParams{WorkspaceID: ws, InboxID: ch.InboxID, Ids: ids, InReplyTo: m.InReplyTo, ContactID: contactID})
 	if err == nil {
 		return &c, nil
 	}

@@ -25,6 +25,14 @@ LIMIT 1;
 -- name: LockConversation :one
 SELECT * FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
 
+-- Taken before a read position is looked up, so a split or merge cannot move that message meanwhile;
+-- messages being added are not kept waiting.
+-- name: LockConversationForRead :one
+SELECT * FROM conversations WHERE workspace_id = @workspace_id AND id = @id FOR NO KEY UPDATE;
+
+-- name: TryLockConversations :many
+SELECT id FROM conversations WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]) ORDER BY id FOR UPDATE SKIP LOCKED;
+
 -- name: UpdateConversation :one
 UPDATE conversations SET subject = @subject, status = @status, snooze_until = @snooze_until,
     priority = @priority, assignee_id = @assignee_id, spam = @spam, feedback_progress = @feedback_progress, updated_at = @now,

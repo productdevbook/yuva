@@ -27,12 +27,12 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
 8. [New] A `bad` rating notifies the assignee, else the last member who replied.
 9. [Change] An SLA warning or breach with no assignee and no team goes to members chosen on the
    policy, else everyone with a grant on the inbox. Reason: `slaRecipients` returns nobody.
-10. [Change] Business hours get closed days. Reason: holiday calendars were left out of M28 for scope.
+10. [Exists] Business hours have closed days. Reason: holiday calendars were left out of M28 for scope.
     They are dates the team types, not a public-holiday database.
-11. [Change] Changing business hours, time zone or closures recomputes running SLA targets. Reason:
-    today only a policy change or a move to `mail` does, so due times keep the old calendar.
+11. [Exists] Changing business hours, time zone or closures recomputes running SLA targets. Reason:
+    before, only a policy change or a move to `mail` did, so due times kept the old calendar.
 12. [New] Saved replies and macros hold files; a sent message gets its own copy.
-13. [New] Split moves a customer message (and optionally what follows) to a new conversation. There is
+13. [Exists] Split moves a customer message (and optionally what follows) to a new conversation. There is
     no undo other than merge [Exists].
 14. [New] A transcript is mail about a conversation, not a message in it. A visitor gets it only at a
     verified address. The mobile SDKs get none: the app keeps the history.
@@ -137,27 +137,35 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
 
 ### 2.6 Rule conditions and SLA recipients
 
-- [New] `AutomationConditionField.contact_email` with `contains`, `not_contains`, `equals`; value 3 to
+- [Exists] `AutomationConditionField.contact_email` with `contains`, `not_contains`, `equals`; value 3 to
   200 characters. `equals` with a local part is a whole address; `@example.com` or `example.com` is the
   exact domain (not its subdomains). Any of the contact's addresses counts, case ignored;
   `not_contains` holds when none contains it, also with no address. All triggers but
   `mail_received` (it has `from`): `400 validation_failed` "contact_email is not for mail_received;
-  use from". SLA policy conditions are unchanged: a rule sets priority or a label they match.
+  use from". SLA policy conditions are unchanged: a rule sets priority or a label they match. As built
+  (#269): the value has no spaces or commas, as for `from`; the detail starts with the condition's place
+  (`conditions[0]: `); a typed address counts once confirmed. The panel's rule editor does not list the
+  field yet and drops conditions it does not list when it saves a rule, so #284 adds it before the release.
 - [New] `SlaPolicy.notify_member_ids` (array, at most 50; create and update). `400 validation_failed`
   "notify_member_ids must be members of the workspace". A removed member is stripped.
 
 ### 2.7 Closed days
 
-- [New] `BusinessHours.closures`: at most 100 of `{from: date, to: date, yearly: bool, name: string
+- [Exists] `BusinessHours.closures`: at most 100 of `{from: date, to: date, yearly: bool, name: string
   (0 to 100)}`. Absent on write keeps the stored list, so older clients do not erase it; `[]` clears.
 - Errors, all `400 validation_failed`: "closures[i].to must not be before from", "a closure spans at
   most 366 days", "a yearly closure spans at most 31 days".
 - Whole civil days in the inbox's time zone; yearly ignores the year (29 February only in leap years).
-- [Change] `enabled: false` means always open except on closures. Reason: a team without weekly hours
+- [Exists] `enabled: false` means always open except on closures. Reason: a team without weekly hours
   still has holidays.
 - [Exists] `open_now`, presence, automatic assignment and the `business_hours` condition use
-  `inboxOpen`; SLA uses `businessClock`. Both learn closures, as does M50's `opens_at` (whichever
-  lands second). `ClientInbox.business_hours` omits `name`.
+  `inboxOpen`; SLA uses `businessClock`. Both know closures (`closedDays` in
+  `api/internal/api/closures.go`); M50's `opens_at` will read the same. `ClientInbox.business_hours` omits
+  `name`.
+- As built (#271): `yearly` and `name` may be left out and are stored as `false` and `""`; answers always carry
+  `closures`. More errors, same code: "business_hours has more than 100 closures", "closures[i] needs from
+  and to", "closures[i].name must be at most 100 characters". A yearly closure over the end of February
+  closes 29 February too. When yearly closures cover every day the SLA counts plain time.
 
 ### 2.8 Saved files
 
@@ -175,7 +183,7 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
 
 ### 2.9 Split
 
-[New] `POST /v1/conversations/{id}/split` `{message_id, include_later?: false, subject?}` answers `201`
+[Exists] `POST /v1/conversations/{id}/split` `{message_id, include_later?: false, subject?}` answers `201`
 with the new `Conversation`. Scope `conversations:write`, write access to the inbox (as merge).
 `Idempotency-Key` works [Exists]. No MCP tool, as for merge.
 
@@ -192,12 +200,25 @@ with the new `Conversation`. Scope `conversations:write`, write access to the in
   (if still allowed), fields and participants copied; followers not. Subject: given, else the moved
   e-mail's subject, else the old one. New number. `split_from_id` and `split_at` set.
 - Both timelines get an event (`split_from` / `split_to` with the other id).
-- [New] `ClientConversation.split_at` (date-time, absent otherwise) on the original conversation too:
+- [Exists] `ClientConversation.split_at` (date-time, absent otherwise) on the original conversation too:
   the last time it was split or was created by a split. Clients reload its messages when it changes.
 - The `conversation.created` of a split carries `split_from_id`; automation, automatic assignment and
   notifications skip it, as they skip an imported one. Webhooks receive it.
 - Rules and automatic assignment do not run; no notification, auto-reply or greeting.
 - Unread state: the new one is read up to the last moved message for whoever had read that far.
+
+As built (#278):
+
+- Only messages, not notes, count as left behind for `split_nothing_left`: the contact would see an empty
+  conversation. A reply, note, forward, event or draft as `message_id` is `split_not_from_contact`.
+- In a personal mailbox only its owner splits (`403 forbidden`), as for merge.
+- The id in both timeline events is `MessageEvent.conversation_id`.
+- `split_at` is also on `ClientConversationStatus`, so `conversation.updated` tells a connected contact.
+- Whoever had read part of what moved is read that far; a cursor of the original on a moved message goes
+  back to a message that stayed.
+- Stored events and webhook deliveries of moved messages are filed under the new conversation, so redaction
+  and deletion reach them. Slack threads, incident and issue links stay with the original.
+- The new conversation counts as one in the workspace's usage.
 
 ### 2.10 Transcript
 
@@ -296,10 +317,11 @@ Every new table has `workspace_id` and every query filters by it.
 - [Exists] **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
   PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
 - **sla recipients**: `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
-- **closures**: none; they live in `inboxes.business_hours` jsonb.
+- [Exists] **closures**: no table or migration; they live in `inboxes.business_hours` jsonb.
 - **saved files**: `saved_files (id, workspace_id, canned_reply_id, macro_id, storage_key unique,
   filename, content_type, size_bytes, created_at)`, exactly one owner.
-- **split**: `conversations.split_from_id`, `split_at` (set on both sides).
+- [Exists] **split**: `conversations.split_from_id` (`SET NULL`), `split_at` (set on both sides), migrations 00189
+  and 00190.
 - **transcripts**: `email_confirmations.transcript_conversation_id`; channel setting `transcript`.
 - **channel sending state**: `channels.send_failures`, `failing_since`, `last_send_error`,
   `last_send_error_at`, `failing_notified_at`; `webhook_endpoints.disabled_notified_at`.
@@ -333,13 +355,18 @@ Every new table has `workspace_id` and every query filters by it.
 - Rating: queued from `rate`; a repeated rating of the same close replaces the unread item.
 - SLA: `NotifySLA` uses the order of decision 9; away members are skipped, paused ones not pushed
   [Exists]; each target still notifies once.
-- Reclock: in the inbox update's transaction, as the move to `mail` does today: remaining time with
-  the old calendar, new due time with the new one, new `sla_check` jobs; breached and met untouched.
-- Split: one transaction, locks as merge; `conversation.updated` (original), `conversation.created`
+- [Exists] Reclock: in the inbox update's transaction, as the move to `mail` does: remaining time with
+  the old calendar, new due time with the new one, new `sla_check` jobs; breached and met untouched. As built
+  (#271): paused targets keep their remaining time, a due time already passed stays, a target warned once
+  is not warned again, and a row whose policy stopped applying keeps the time it had left when it was dropped.
+- [Exists] Split: one transaction, locks as merge; `conversation.updated` (original), `conversation.created`
   (new), re-evaluated SLA for both. No target of the new one starts before `split_at`.
-  [Change] `FindConversationByHeaders` prefers the `In-Reply-To` match over newer `References` ones,
+  `FindConversationByHeaders` prefers the `In-Reply-To` match over newer `References` ones,
   so an answer to a moved mail lands in the new conversation. Audit `conversation.split` with
-  `source_id`, `inbox_id`, `message_count`.
+  `source_id`, `inbox_id`, `message_count`. As built (#278): the original's SLA is not built anew, which would
+  lose its pauses and breach late replies again; only a running reply target that a moved message started
+  moves to the oldest unanswered message that stayed, or ends without an outcome. A match in a conversation
+  of the sender's contact still comes before the `In-Reply-To` one.
 - Transcript and failing mails run as River jobs; audit `conversation.transcript_sent` for member
   sends (no address, no content).
 - Export: job `conversation_export` streams to object storage; the daily clean-up deletes files after

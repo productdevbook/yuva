@@ -161,7 +161,7 @@ func (q *Queries) DropRepeatedFollowedFeed(ctx context.Context, arg DropRepeated
 }
 
 const findRedirectedConversationByEmailToken = `-- name: FindRedirectedConversationByEmailToken :one
-SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, c.automatic, c.number, c.snoozed_by_member_id, c.snooze_returned_at, c.latest_page_url, c.latest_page_title, c.latest_page_at FROM conversation_redirects r
+SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, c.automatic, c.number, c.snoozed_by_member_id, c.snooze_returned_at, c.latest_page_url, c.latest_page_title, c.latest_page_at, c.split_from_id, c.split_at FROM conversation_redirects r
 JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.to_id
 WHERE r.workspace_id = $1 AND r.email_token = ANY($2::text[]) AND c.inbox_id = $3 AND c.trashed_at IS NULL
 ORDER BY (c.contact_id = $4) DESC, r.created_at DESC, r.from_id
@@ -242,12 +242,14 @@ func (q *Queries) FindRedirectedConversationByEmailToken(ctx context.Context, ar
 		&i.LatestPageUrl,
 		&i.LatestPageTitle,
 		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
 	)
 	return i, err
 }
 
 const findRedirectedConversationByEmailTokenAnyInbox = `-- name: FindRedirectedConversationByEmailTokenAnyInbox :one
-SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, c.automatic, c.number, c.snoozed_by_member_id, c.snooze_returned_at, c.latest_page_url, c.latest_page_title, c.latest_page_at FROM conversation_redirects r
+SELECT c.id, c.workspace_id, c.inbox_id, c.contact_id, c.channel_id, c.subject, c.status, c.snooze_until, c.priority, c.assignee_id, c.last_message_at, c.last_activity_at, c.created_at, c.updated_at, c.spam, c.email_token, c.related_conversation_id, c.continuity_through, c.continuity_sent_at, c.kind, c.feedback, c.email_address, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.rating_requested_at, c.last_read_by_contact_at, c.page_url, c.page_title, c.channel_kind, c.broadcast_id, c.migration_id, c.imported_at, c.feedback_progress, c.help_article_id, c.trashed_at, c.trashed_by_member_id, c.trashed_by_api_key_id, c.push_through, c.push_sent_at, c.team_id, c.fields, c.sla_due_at, c.snooze_rule_id, c.assign_waiting_since, c.assign_after_rules, c.draft_of, c.client_info, c.client_info_at, c.spam_sender, c.automatic, c.number, c.snoozed_by_member_id, c.snooze_returned_at, c.latest_page_url, c.latest_page_title, c.latest_page_at, c.split_from_id, c.split_at FROM conversation_redirects r
 JOIN conversations c ON c.workspace_id = r.workspace_id AND c.id = r.to_id
 WHERE r.workspace_id = $1 AND r.email_token = ANY($2::text[]) AND c.trashed_at IS NULL AND c.channel_id IS NOT NULL
 ORDER BY r.created_at DESC, r.from_id
@@ -321,6 +323,8 @@ func (q *Queries) FindRedirectedConversationByEmailTokenAnyInbox(ctx context.Con
 		&i.LatestPageUrl,
 		&i.LatestPageTitle,
 		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
 	)
 	return i, err
 }
@@ -729,7 +733,7 @@ UPDATE conversations c SET last_message_at = $1, last_activity_at = greatest(c.l
     latest_page_url = $3, latest_page_title = $4, latest_page_at = $5,
     updated_at = $6
 WHERE c.workspace_id = $7 AND c.id = $8
-RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at
+RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at
 `
 
 type SetMergedConversationTimesParams struct {
@@ -814,6 +818,8 @@ func (q *Queries) SetMergedConversationTimes(ctx context.Context, arg SetMergedC
 		&i.LatestPageUrl,
 		&i.LatestPageTitle,
 		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
 	)
 	return i, err
 }

@@ -1223,6 +1223,7 @@ const (
 	AuditConversationDeleted                     AuditAction = "conversation.deleted"
 	AuditConversationMerged                      AuditAction = "conversation.merged"
 	AuditConversationRestored                    AuditAction = "conversation.restored"
+	AuditConversationSplit                       AuditAction = "conversation.split"
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
@@ -1362,6 +1363,8 @@ func (e AuditAction) Valid() bool {
 	case AuditConversationMerged:
 		return true
 	case AuditConversationRestored:
+		return true
+	case AuditConversationSplit:
 		return true
 	case AuditConversationTrashed:
 		return true
@@ -1754,6 +1757,7 @@ const (
 	AutomationFieldCc               AutomationConditionField = "cc"
 	AutomationFieldChannelKind      AutomationConditionField = "channel_kind"
 	AutomationFieldContactAttribute AutomationConditionField = "contact_attribute"
+	AutomationFieldContactEmail     AutomationConditionField = "contact_email"
 	AutomationFieldCustomField      AutomationConditionField = "custom_field"
 	AutomationFieldFeedbackCategory AutomationConditionField = "feedback_category"
 	AutomationFieldFrom             AutomationConditionField = "from"
@@ -1782,6 +1786,8 @@ func (e AutomationConditionField) Valid() bool {
 	case AutomationFieldChannelKind:
 		return true
 	case AutomationFieldContactAttribute:
+		return true
+	case AutomationFieldContactEmail:
 		return true
 	case AutomationFieldCustomField:
 		return true
@@ -4402,6 +4408,8 @@ const (
 	Rated                     EventType = "rated"
 	RuleApplied               EventType = "rule_applied"
 	SpamFlagged               EventType = "spam_flagged"
+	SplitFrom                 EventType = "split_from"
+	SplitTo                   EventType = "split_to"
 	StatusChanged             EventType = "status_changed"
 	Unassigned                EventType = "unassigned"
 )
@@ -4430,6 +4438,10 @@ func (e EventType) Valid() bool {
 	case RuleApplied:
 		return true
 	case SpamFlagged:
+		return true
+	case SplitFrom:
+		return true
+	case SplitTo:
 		return true
 	case StatusChanged:
 		return true
@@ -11907,6 +11919,8 @@ type Attributes map[string]interface{}
 //   - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
 //     `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
 //     target is the conversation the others went into; `inbox_id`, `source_count`.
+//     `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
+//     `message_count` (the messages, notes and forwards moved).
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12074,6 +12088,8 @@ type AuditEntry struct {
 	// - `conversation.trashed`, `conversation.restored`: `inbox_id`. `conversation.deleted`:
 	//   `inbox_id`, by `system` (never the subject or content). `conversation.merged`: the
 	//   target is the conversation the others went into; `inbox_id`, `source_count`.
+	//   `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
+	//   `message_count` (the messages, notes and forwards moved).
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12278,10 +12294,16 @@ type AutomationCondition struct {
 	//   `not_contains`, `is_set`, `is_not_set`) with `key`: a contact attribute, or a conversation
 	//   custom field (`CustomField.key`). Numbers, checkboxes and dates compare as their JSON
 	//   text (`42`, `true`, `2026-01-31`).
+	// - `contact_email` (`contains`, `not_contains`, `equals`; case-insensitive, a value of 3 to
+	//   200 characters without spaces or commas): any of the contact's addresses (`Contact.emails`;
+	//   a typed, unconfirmed one does not count). `equals` takes a whole address
+	//   (`jane@example.com`) or an exact domain (`@example.com` or `example.com`, not its
+	//   subdomains). `not_contains` holds when none contains the value, also without an address.
+	//   Every trigger but `mail_received`, which has `from` (`400 validation_failed`).
 	// - `label` (`in`: has any of the labels, `not_in`: has none of them), `team` (`in`, `not_in`
 	//   with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
 	// - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
-	//   inbox without hours is always inside.
+	//   inbox without hours is always inside, except on its closed days.
 	// - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
 	//   `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
 	//   brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -12307,10 +12329,16 @@ type AutomationCondition struct {
 //     `not_contains`, `is_set`, `is_not_set`) with `key`: a contact attribute, or a conversation
 //     custom field (`CustomField.key`). Numbers, checkboxes and dates compare as their JSON
 //     text (`42`, `true`, `2026-01-31`).
+//   - `contact_email` (`contains`, `not_contains`, `equals`; case-insensitive, a value of 3 to
+//     200 characters without spaces or commas): any of the contact's addresses (`Contact.emails`;
+//     a typed, unconfirmed one does not count). `equals` takes a whole address
+//     (`jane@example.com`) or an exact domain (`@example.com` or `example.com`, not its
+//     subdomains). `not_contains` holds when none contains the value, also without an address.
+//     Every trigger but `mail_received`, which has `from` (`400 validation_failed`).
 //   - `label` (`in`: has any of the labels, `not_in`: has none of them), `team` (`in`, `not_in`
 //     with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
 //   - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
-//     inbox without hours is always inside.
+//     inbox without hours is always inside, except on its closed days.
 //   - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
 //     `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
 //     brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -12352,7 +12380,8 @@ type AutomationRule struct {
 	// runs.
 	SavedBy AutomationRuleAuthor `json:"saved_by"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -12391,7 +12420,8 @@ type AutomationRuleCreate struct {
 	InboxId     *uuid.UUID `json:"inbox_id,omitempty"`
 	Name        string     `json:"name"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -12417,7 +12447,8 @@ type AutomationRulePreview struct {
 	Conditions *[]AutomationCondition `json:"conditions,omitempty"`
 	InboxId    uuid.UUID              `json:"inbox_id"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -12480,7 +12511,8 @@ type AutomationRuleUpdate struct {
 	InboxId nullable.Nullable[uuid.UUID] `json:"inbox_id,omitempty"`
 	Name    *string                      `json:"name,omitempty"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -12515,7 +12547,8 @@ type AutomationRun struct {
 	Outcome AutomationRunOutcome `json:"outcome"`
 	RuleId  uuid.UUID            `json:"rule_id"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -12573,7 +12606,8 @@ type AutomationRunPage struct {
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
-// AutomationTrigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+// AutomationTrigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+// by a split.
 // `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 // the status changed, also when a contact's message or the snooze time reopened it.
 // `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -13954,10 +13988,37 @@ type BulkResult struct {
 	Succeeded []uuid.UUID `json:"succeeded"`
 }
 
-// BusinessHours When `enabled` is false the inbox counts as always open.
+// BusinessHours When `enabled` is false the inbox counts as always open, except on its closed days
+// (`closures`).
 type BusinessHours struct {
+	// Closures Closed days. Always present in answers. Absent on write keeps the stored list; `[]`
+	// clears it.
+	Closures  *[]BusinessHoursClosure `json:"closures,omitempty"`
 	Enabled   bool                    `json:"enabled"`
 	Intervals []BusinessHoursInterval `json:"intervals"`
+}
+
+// BusinessHoursClosure Whole days, in the inbox's timezone, on which it is closed whatever its weekly hours say. A
+// closure spans at most 366 days, a yearly one at most 31.
+type BusinessHoursClosure struct {
+	// From The first closed day.
+	//
+	// Examples: 2026-12-24
+	From openapi_types.Date `json:"from"`
+
+	// Name For members only; never sent on `/client/v1`.
+	//
+	// Examples: Winter break
+	Name *string `json:"name,omitempty"`
+
+	// To The last closed day, not before `from`.
+	//
+	// Examples: 2027-01-01
+	To openapi_types.Date `json:"to"`
+
+	// Yearly Closed on these days every year, whatever year `from` and `to` name; 29 February counts
+	// only in leap years. `false` when absent.
+	Yearly *bool `json:"yearly,omitempty"`
 }
 
 // BusinessHoursInterval defines model for BusinessHoursInterval.
@@ -15079,7 +15140,11 @@ type ClientConversation struct {
 	LastReadByMemberAt *time.Time `json:"last_read_by_member_at,omitempty"`
 
 	// Rating The contact's rating since the last close; absent when they have not rated it.
-	Rating  *Rating            `json:"rating,omitempty"`
+	Rating *Rating `json:"rating,omitempty"`
+
+	// SplitAt When a member last moved messages out of it into a new conversation, or created it that
+	// way; absent otherwise. Load its messages again when it changes.
+	SplitAt *time.Time         `json:"split_at,omitempty"`
 	Status  ConversationStatus `json:"status"`
 	Subject string             `json:"subject"`
 
@@ -15188,14 +15253,18 @@ type ClientConversationStatus struct {
 	// FeedbackProgress `feedback` conversations only: `feedback.progress` now. Every frame carries the current
 	// value, so an absent `feedback_progress` means none (cleared): replace the shown progress
 	// with the frame's, do not merge.
-	FeedbackProgress *FeedbackProgress  `json:"feedback_progress,omitempty"`
-	Id               uuid.UUID          `json:"id"`
-	Rating           *Rating            `json:"rating,omitempty"`
-	Status           ConversationStatus `json:"status"`
-	UpdatedAt        time.Time          `json:"updated_at"`
+	FeedbackProgress *FeedbackProgress `json:"feedback_progress,omitempty"`
+	Id               uuid.UUID         `json:"id"`
+	Rating           *Rating           `json:"rating,omitempty"`
+
+	// SplitAt As on `ClientConversation`.
+	SplitAt   *time.Time         `json:"split_at,omitempty"`
+	Status    ConversationStatus `json:"status"`
+	UpdatedAt time.Time          `json:"updated_at"`
 }
 
-// ClientConversationUpdatedEvent The conversation's status or a feedback's progress changed.
+// ClientConversationUpdatedEvent The conversation's status, a feedback's progress or `split_at` changed. When a split moved
+// messages out of it, a `resync_required` frame comes just before.
 type ClientConversationUpdatedEvent struct {
 	ConversationId uuid.UUID                          `json:"conversation_id"`
 	CreatedAt      time.Time                          `json:"created_at"`
@@ -15537,7 +15606,8 @@ type ClientInbox struct {
 	Attachments ClientAttachmentLimits `json:"attachments"`
 	Branding    ClientInboxBranding    `json:"branding"`
 
-	// BusinessHours When `enabled` is false the inbox counts as always open.
+	// BusinessHours When `enabled` is false the inbox counts as always open, except on its closed days
+	// (`closures`).
 	BusinessHours BusinessHours      `json:"business_hours"`
 	Chat          ClientChatSettings `json:"chat"`
 
@@ -15569,7 +15639,8 @@ type ClientInbox struct {
 	Mode InboxMode `json:"mode"`
 	Name string    `json:"name"`
 
-	// OpenNow Within business hours now (always true when they are not enabled).
+	// OpenNow Within business hours now and not on a closed day (always true when the hours are not
+	// enabled and today is no closed day).
 	OpenNow bool `json:"open_now"`
 
 	// Presence Who can answer now, in a `live` inbox.
@@ -17029,7 +17100,7 @@ type Conversation struct {
 
 	// LatestPage Read-only. The page the visitor was on when they sent their latest message that carried
 	// a kept `page_url`, the first message included. Only the last one is kept, no history; a
-	// merge keeps the newest. Absent when none did, and on older conversations until the
+	// merge keeps the newest, a split moves it with its message. Absent when none did, and on older conversations until the
 	// visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
 	// returns it.
 	LatestPage *ConversationLatestPage `json:"latest_page,omitempty"`
@@ -17072,6 +17143,14 @@ type Conversation struct {
 	// conversations of the same contact were flagged as spam (`spam: true`) or brought
 	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
 	SpamSpread *int `json:"spam_spread,omitempty"`
+
+	// SplitAt Read-only. When it was last split or was created by a split; absent otherwise. Load its
+	// messages again when it changes.
+	SplitAt *time.Time `json:"split_at,omitempty"`
+
+	// SplitFromId Read-only. The conversation it was split from (`POST /v1/conversations/{id}/split`);
+	// absent otherwise or when that conversation is gone.
+	SplitFromId *uuid.UUID `json:"split_from_id,omitempty"`
 
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
@@ -17519,7 +17598,7 @@ type ConversationListItem struct {
 
 	// LatestPage Read-only. The page the visitor was on when they sent their latest message that carried
 	// a kept `page_url`, the first message included. Only the last one is kept, no history; a
-	// merge keeps the newest. Absent when none did, and on older conversations until the
+	// merge keeps the newest, a split moves it with its message. Absent when none did, and on older conversations until the
 	// visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
 	// returns it.
 	LatestPage *ConversationLatestPage `json:"latest_page,omitempty"`
@@ -17573,6 +17652,14 @@ type ConversationListItem struct {
 	// conversations of the same contact were flagged as spam (`spam: true`) or brought
 	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
 	SpamSpread *int `json:"spam_spread,omitempty"`
+
+	// SplitAt Read-only. When it was last split or was created by a split; absent otherwise. Load its
+	// messages again when it changes.
+	SplitAt *time.Time `json:"split_at,omitempty"`
+
+	// SplitFromId Read-only. The conversation it was split from (`POST /v1/conversations/{id}/split`);
+	// absent otherwise or when that conversation is gone.
+	SplitFromId *uuid.UUID `json:"split_from_id,omitempty"`
 
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
@@ -17857,6 +17944,18 @@ type ConversationSlaTarget struct {
 	// `resolution`: from the conversation's creation to its first close.
 	Target   SlaTargetName `json:"target"`
 	WarnedAt *time.Time    `json:"warned_at,omitempty"`
+}
+
+// ConversationSplitRequest defines model for ConversationSplitRequest.
+type ConversationSplitRequest struct {
+	// IncludeLater Move every later message, note and forward too.
+	IncludeLater *bool `json:"include_later,omitempty"`
+
+	// MessageId A message of this conversation that the contact wrote.
+	MessageId uuid.UUID `json:"message_id"`
+
+	// Subject The new conversation's subject; blank is the same as absent.
+	Subject *string `json:"subject,omitempty"`
 }
 
 // ConversationStatus defines model for ConversationStatus.
@@ -21761,7 +21860,8 @@ type Inbox struct {
 	AssignmentMode AssignmentMode `json:"assignment_mode"`
 	Branding       InboxBranding  `json:"branding"`
 
-	// BusinessHours When `enabled` is false the inbox counts as always open.
+	// BusinessHours When `enabled` is false the inbox counts as always open, except on its closed days
+	// (`closures`).
 	BusinessHours BusinessHours `json:"business_hours"`
 
 	// ChannelCounts How many channels of each kind the inbox has; on `GET /v1/inboxes` and `GET /v1/inboxes/{id}`.
@@ -21923,7 +22023,8 @@ type InboxCreate struct {
 	AssignmentMode *AssignmentMode `json:"assignment_mode,omitempty"`
 	Branding       *InboxBranding  `json:"branding,omitempty"`
 
-	// BusinessHours When `enabled` is false the inbox counts as always open.
+	// BusinessHours When `enabled` is false the inbox counts as always open, except on its closed days
+	// (`closures`).
 	BusinessHours *BusinessHours `json:"business_hours,omitempty"`
 
 	// DefaultLocale A BCP 47 language tag.
@@ -22251,7 +22352,8 @@ type InboxUpdate struct {
 	AssignmentMode *AssignmentMode `json:"assignment_mode,omitempty"`
 	Branding       *InboxBranding  `json:"branding,omitempty"`
 
-	// BusinessHours When `enabled` is false the inbox counts as always open.
+	// BusinessHours When `enabled` is false the inbox counts as always open, except on its closed days
+	// (`closures`).
 	BusinessHours *BusinessHours `json:"business_hours,omitempty"`
 
 	// DefaultLocale A BCP 47 language tag.
@@ -23025,7 +23127,8 @@ type MailFilterSuggestion struct {
 	InboxId    uuid.UUID             `json:"inbox_id"`
 	Name       string                `json:"name"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -23975,6 +24078,9 @@ type MessageEvent struct {
 
 	// Broadcast `broadcast_reply` only: the broadcast the contact answered; the first entry of the conversation.
 	Broadcast *BroadcastRef `json:"broadcast,omitempty"`
+
+	// ConversationId `split_from` and `split_to` only: the conversation this one was split from, or the one its messages went to. It may be gone by now.
+	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
 
 	// FeedbackProgress `feedback_progress` only: the new progress, `null` when it was cleared.
 	FeedbackProgress nullable.Nullable[FeedbackProgress] `json:"feedback_progress,omitempty"`
@@ -27976,7 +28082,7 @@ type StatusIncidentConversation struct {
 
 	// LatestPage Read-only. The page the visitor was on when they sent their latest message that carried
 	// a kept `page_url`, the first message included. Only the last one is kept, no history; a
-	// merge keeps the newest. Absent when none did, and on older conversations until the
+	// merge keeps the newest, a split moves it with its message. Absent when none did, and on older conversations until the
 	// visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
 	// returns it.
 	LatestPage *ConversationLatestPage `json:"latest_page,omitempty"`
@@ -28031,6 +28137,14 @@ type StatusIncidentConversation struct {
 	// conversations of the same contact were flagged as spam (`spam: true`) or brought
 	// back (`spam: false`) with this one. Sending the opposite `spam` undoes it.
 	SpamSpread *int `json:"spam_spread,omitempty"`
+
+	// SplitAt Read-only. When it was last split or was created by a split; absent otherwise. Load its
+	// messages again when it changes.
+	SplitAt *time.Time `json:"split_at,omitempty"`
+
+	// SplitFromId Read-only. The conversation it was split from (`POST /v1/conversations/{id}/split`);
+	// absent otherwise or when that conversation is gone.
+	SplitFromId *uuid.UUID `json:"split_from_id,omitempty"`
 
 	// Starred Whether the calling member starred it (`PUT /v1/conversations/{id}/star`). Present
 	// only in the caller's own reads (list items and `GET /v1/conversations/{id}` for member
@@ -29556,7 +29670,8 @@ type WebhookAutomationTriggeredData struct {
 	Conversation Conversation      `json:"conversation"`
 	Rule         AutomationRuleRef `json:"rule"`
 
-	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key).
+	// Trigger `conversation_created`: a conversation was created (by a contact, a member or a key), not
+	// by a split.
 	// `message_received`: the contact wrote (not imported messages or drafts). `status_changed`:
 	// the status changed, also when a contact's message or the snooze time reopened it.
 	// `idle`: nothing was written in an open or pending conversation for `idle_minutes`
@@ -32793,6 +32908,15 @@ type MarkConversationReadParams struct {
 
 // RestoreConversationParams defines parameters for RestoreConversation.
 type RestoreConversationParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SplitConversationParams defines parameters for SplitConversation.
+type SplitConversationParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -36594,6 +36718,9 @@ type AddConversationParticipantJSONRequestBody = ConversationParticipantCreate
 
 // MarkConversationReadJSONRequestBody defines body for MarkConversationRead for application/json ContentType.
 type MarkConversationReadJSONRequestBody = ConversationReadCreate
+
+// SplitConversationJSONRequestBody defines body for SplitConversation for application/json ContentType.
+type SplitConversationJSONRequestBody = ConversationSplitRequest
 
 // SetMemberTypingJSONRequestBody defines body for SetMemberTyping for application/json ContentType.
 type SetMemberTypingJSONRequestBody = TypingCreate
@@ -48222,6 +48349,88 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/conversations/{conversationId}/restore (the `RestoreConversation` operationId).
 	RestoreConversation(ctx context.Context, conversationId ConversationId, params *RestoreConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SplitConversationWithBody Split a customer message into a new conversation
+	//
+	// Moves the message named by `message_id` out of this conversation (the original) into a new
+	// one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+	// later message, note and forward moves too. Timeline events, drafts and scheduled messages
+	// stay. Only merging the two brings them together again.
+	//
+	// The new conversation is `open`, has its own number, the original's contact, inbox and
+	// channel, and copies of its labels, priority, custom fields and participants, its team and
+	// its assignee when they still have access to the inbox. Followers, stars, pins, the links
+	// of incidents and issues and the Slack thread stay with the original. Its subject is
+	// `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+	// the original and `split_at` is set on both. Whoever had read the moved messages, members
+	// and contact, has read the new conversation that far.
+	//
+	// An e-mail reply to a moved message continues the new conversation.
+	//
+	// `400 validation_failed` when `message_id` is not a message of this conversation;
+	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+	//
+	// Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+	// the other's `conversation_id`. Emits `conversation.updated` for the original and
+	// `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+	// moved messages, so load them again. No rule, automatic assignment, notification,
+	// automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+	// the new conversation starts before the split. Earlier events and webhook deliveries of the
+	// moved messages stay, filed under the new conversation, with their payloads unchanged.
+	// Reports count the new conversation as opened at the split. The audit log records
+	// `conversation.split` on the new conversation.
+	//
+	// Scope: `conversations:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/split (the `SplitConversation` operationId).
+	SplitConversationWithBody(ctx context.Context, conversationId ConversationId, params *SplitConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SplitConversation Split a customer message into a new conversation
+	//
+	// Moves the message named by `message_id` out of this conversation (the original) into a new
+	// one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+	// later message, note and forward moves too. Timeline events, drafts and scheduled messages
+	// stay. Only merging the two brings them together again.
+	//
+	// The new conversation is `open`, has its own number, the original's contact, inbox and
+	// channel, and copies of its labels, priority, custom fields and participants, its team and
+	// its assignee when they still have access to the inbox. Followers, stars, pins, the links
+	// of incidents and issues and the Slack thread stay with the original. Its subject is
+	// `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+	// the original and `split_at` is set on both. Whoever had read the moved messages, members
+	// and contact, has read the new conversation that far.
+	//
+	// An e-mail reply to a moved message continues the new conversation.
+	//
+	// `400 validation_failed` when `message_id` is not a message of this conversation;
+	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+	//
+	// Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+	// the other's `conversation_id`. Emits `conversation.updated` for the original and
+	// `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+	// moved messages, so load them again. No rule, automatic assignment, notification,
+	// automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+	// the new conversation starts before the split. Earlier events and webhook deliveries of the
+	// moved messages stay, filed under the new conversation, with their payloads unchanged.
+	// Reports count the new conversation as opened at the split. The audit log records
+	// `conversation.split` on the new conversation.
+	//
+	// Scope: `conversations:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/split (the `SplitConversation` operationId).
+	SplitConversation(ctx context.Context, conversationId ConversationId, params *SplitConversationParams, body SplitConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// UnstarConversation Remove a star
 	//
 	// Takes the calling member's star away; unstarring a conversation that is not starred
@@ -50281,6 +50490,10 @@ type ClientInterface interface {
 	// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 	// and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 	//
+	// A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+	// inbox's conversations in the same request: each keeps the business time it had left, and
+	// its new due time follows the new calendar. Targets already met or breached stay as they are.
+	//
 	// Scope: `inboxes:manage`.
 	//
 	// Takes any type of body and a specified content type.
@@ -50296,6 +50509,10 @@ type ClientInterface interface {
 	// A personal mailbox is updated by its owner, whatever their role, and by owners and admins
 	// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 	// and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
+	//
+	// A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+	// inbox's conversations in the same request: each keeps the business time it had left, and
+	// its new due time follows the new calendar. Targets already met or breached stay as they are.
 	//
 	// Scope: `inboxes:manage`.
 	//
@@ -66018,6 +66235,108 @@ func (c *Client) RestoreConversation(ctx context.Context, conversationId Convers
 	return c.Client.Do(req)
 }
 
+// SplitConversationWithBody Split a customer message into a new conversation
+//
+// Moves the message named by `message_id` out of this conversation (the original) into a new
+// one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+// later message, note and forward moves too. Timeline events, drafts and scheduled messages
+// stay. Only merging the two brings them together again.
+//
+// The new conversation is `open`, has its own number, the original's contact, inbox and
+// channel, and copies of its labels, priority, custom fields and participants, its team and
+// its assignee when they still have access to the inbox. Followers, stars, pins, the links
+// of incidents and issues and the Slack thread stay with the original. Its subject is
+// `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+// the original and `split_at` is set on both. Whoever had read the moved messages, members
+// and contact, has read the new conversation that far.
+//
+// An e-mail reply to a moved message continues the new conversation.
+//
+// `400 validation_failed` when `message_id` is not a message of this conversation;
+// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+//
+// Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+// the other's `conversation_id`. Emits `conversation.updated` for the original and
+// `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+// moved messages, so load them again. No rule, automatic assignment, notification,
+// automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+// the new conversation starts before the split. Earlier events and webhook deliveries of the
+// moved messages stay, filed under the new conversation, with their payloads unchanged.
+// Reports count the new conversation as opened at the split. The audit log records
+// `conversation.split` on the new conversation.
+//
+// Scope: `conversations:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/conversations/{conversationId}/split (the `SplitConversation` operationId).
+func (c *Client) SplitConversationWithBody(ctx context.Context, conversationId ConversationId, params *SplitConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSplitConversationRequestWithBody(c.Server, conversationId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SplitConversation Split a customer message into a new conversation
+//
+// Moves the message named by `message_id` out of this conversation (the original) into a new
+// one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+// later message, note and forward moves too. Timeline events, drafts and scheduled messages
+// stay. Only merging the two brings them together again.
+//
+// The new conversation is `open`, has its own number, the original's contact, inbox and
+// channel, and copies of its labels, priority, custom fields and participants, its team and
+// its assignee when they still have access to the inbox. Followers, stars, pins, the links
+// of incidents and issues and the Slack thread stay with the original. Its subject is
+// `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+// the original and `split_at` is set on both. Whoever had read the moved messages, members
+// and contact, has read the new conversation that far.
+//
+// An e-mail reply to a moved message continues the new conversation.
+//
+// `400 validation_failed` when `message_id` is not a message of this conversation;
+// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+//
+// Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+// the other's `conversation_id`. Emits `conversation.updated` for the original and
+// `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+// moved messages, so load them again. No rule, automatic assignment, notification,
+// automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+// the new conversation starts before the split. Earlier events and webhook deliveries of the
+// moved messages stay, filed under the new conversation, with their payloads unchanged.
+// Reports count the new conversation as opened at the split. The audit log records
+// `conversation.split` on the new conversation.
+//
+// Scope: `conversations:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/conversations/{conversationId}/split (the `SplitConversation` operationId).
+func (c *Client) SplitConversation(ctx context.Context, conversationId ConversationId, params *SplitConversationParams, body SplitConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSplitConversationRequest(c.Server, conversationId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // UnstarConversation Remove a star
 //
 // Takes the calling member's star away; unstarring a conversation that is not starred
@@ -69397,6 +69716,10 @@ func (c *Client) GetInbox(ctx context.Context, inboxId InboxId, params *GetInbox
 // for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 // and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 //
+// A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+// inbox's conversations in the same request: each keeps the business time it had left, and
+// its new due time follows the new calendar. Targets already met or breached stay as they are.
+//
 // Scope: `inboxes:manage`.
 //
 // Takes any type of body and a specified content type.
@@ -69422,6 +69745,10 @@ func (c *Client) UpdateInboxWithBody(ctx context.Context, inboxId InboxId, param
 // A personal mailbox is updated by its owner, whatever their role, and by owners and admins
 // for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 // and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
+//
+// A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+// inbox's conversations in the same request: each keeps the business time it had left, and
+// its new due time follows the new calendar. Targets already met or breached stay as they are.
 //
 // Scope: `inboxes:manage`.
 //
@@ -95547,6 +95874,79 @@ func NewRestoreConversationRequest(server string, conversationId ConversationId,
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSplitConversationRequest calls the generic SplitConversation builder with application/json body
+func NewSplitConversationRequest(server string, conversationId ConversationId, params *SplitConversationParams, body SplitConversationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSplitConversationRequestWithBody(server, conversationId, params, "application/json", bodyReader)
+}
+
+// NewSplitConversationRequestWithBody constructs an http.Request for the SplitConversation method, with any body, and a specified content type
+func NewSplitConversationRequestWithBody(server string, conversationId ConversationId, params *SplitConversationParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversationId", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversations/%s/split", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
 		}
 
 	}
@@ -125310,6 +125710,88 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/conversations/{conversationId}/restore (the `RestoreConversation` operationId).
 	RestoreConversationWithResponse(ctx context.Context, conversationId ConversationId, params *RestoreConversationParams, reqEditors ...RequestEditorFn) (*RestoreConversationResponse, error)
 
+	// SplitConversationWithBodyWithResponse Split a customer message into a new conversation
+	//
+	// Moves the message named by `message_id` out of this conversation (the original) into a new
+	// one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+	// later message, note and forward moves too. Timeline events, drafts and scheduled messages
+	// stay. Only merging the two brings them together again.
+	//
+	// The new conversation is `open`, has its own number, the original's contact, inbox and
+	// channel, and copies of its labels, priority, custom fields and participants, its team and
+	// its assignee when they still have access to the inbox. Followers, stars, pins, the links
+	// of incidents and issues and the Slack thread stay with the original. Its subject is
+	// `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+	// the original and `split_at` is set on both. Whoever had read the moved messages, members
+	// and contact, has read the new conversation that far.
+	//
+	// An e-mail reply to a moved message continues the new conversation.
+	//
+	// `400 validation_failed` when `message_id` is not a message of this conversation;
+	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+	//
+	// Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+	// the other's `conversation_id`. Emits `conversation.updated` for the original and
+	// `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+	// moved messages, so load them again. No rule, automatic assignment, notification,
+	// automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+	// the new conversation starts before the split. Earlier events and webhook deliveries of the
+	// moved messages stay, filed under the new conversation, with their payloads unchanged.
+	// Reports count the new conversation as opened at the split. The audit log records
+	// `conversation.split` on the new conversation.
+	//
+	// Scope: `conversations:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/split (the `SplitConversation` operationId).
+	SplitConversationWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *SplitConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SplitConversationResponse, error)
+
+	// SplitConversationWithResponse Split a customer message into a new conversation
+	//
+	// Moves the message named by `message_id` out of this conversation (the original) into a new
+	// one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+	// later message, note and forward moves too. Timeline events, drafts and scheduled messages
+	// stay. Only merging the two brings them together again.
+	//
+	// The new conversation is `open`, has its own number, the original's contact, inbox and
+	// channel, and copies of its labels, priority, custom fields and participants, its team and
+	// its assignee when they still have access to the inbox. Followers, stars, pins, the links
+	// of incidents and issues and the Slack thread stay with the original. Its subject is
+	// `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+	// the original and `split_at` is set on both. Whoever had read the moved messages, members
+	// and contact, has read the new conversation that far.
+	//
+	// An e-mail reply to a moved message continues the new conversation.
+	//
+	// `400 validation_failed` when `message_id` is not a message of this conversation;
+	// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+	// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+	// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+	// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+	// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+	//
+	// Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+	// the other's `conversation_id`. Emits `conversation.updated` for the original and
+	// `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+	// moved messages, so load them again. No rule, automatic assignment, notification,
+	// automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+	// the new conversation starts before the split. Earlier events and webhook deliveries of the
+	// moved messages stay, filed under the new conversation, with their payloads unchanged.
+	// Reports count the new conversation as opened at the split. The audit log records
+	// `conversation.split` on the new conversation.
+	//
+	// Scope: `conversations:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/split (the `SplitConversation` operationId).
+	SplitConversationWithResponse(ctx context.Context, conversationId ConversationId, params *SplitConversationParams, body SplitConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*SplitConversationResponse, error)
+
 	// UnstarConversationWithResponse Remove a star
 	//
 	// Takes the calling member's star away; unstarring a conversation that is not starred
@@ -127489,6 +127971,10 @@ type ClientWithResponsesInterface interface {
 	// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 	// and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 	//
+	// A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+	// inbox's conversations in the same request: each keeps the business time it had left, and
+	// its new due time follows the new calendar. Targets already met or breached stay as they are.
+	//
 	// Scope: `inboxes:manage`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -127504,6 +127990,10 @@ type ClientWithResponsesInterface interface {
 	// A personal mailbox is updated by its owner, whatever their role, and by owners and admins
 	// for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 	// and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
+	//
+	// A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+	// inbox's conversations in the same request: each keeps the business time it had left, and
+	// its new due time follows the new calendar. Targets already met or breached stay as they are.
 	//
 	// Scope: `inboxes:manage`.
 	//
@@ -151367,6 +151857,89 @@ func (r RestoreConversationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RestoreConversationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SplitConversationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Conversation
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r SplitConversationResponse) GetJSON201() *Conversation {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SplitConversationResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SplitConversationResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SplitConversationResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SplitConversationResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SplitConversationResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r SplitConversationResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SplitConversationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SplitConversationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SplitConversationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SplitConversationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -184579,6 +185152,100 @@ func (c *ClientWithResponses) RestoreConversationWithResponse(ctx context.Contex
 	return ParseRestoreConversationResponse(rsp)
 }
 
+// SplitConversationWithBodyWithResponse Split a customer message into a new conversation
+//
+// Moves the message named by `message_id` out of this conversation (the original) into a new
+// one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+// later message, note and forward moves too. Timeline events, drafts and scheduled messages
+// stay. Only merging the two brings them together again.
+//
+// The new conversation is `open`, has its own number, the original's contact, inbox and
+// channel, and copies of its labels, priority, custom fields and participants, its team and
+// its assignee when they still have access to the inbox. Followers, stars, pins, the links
+// of incidents and issues and the Slack thread stay with the original. Its subject is
+// `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+// the original and `split_at` is set on both. Whoever had read the moved messages, members
+// and contact, has read the new conversation that far.
+//
+// An e-mail reply to a moved message continues the new conversation.
+//
+// `400 validation_failed` when `message_id` is not a message of this conversation;
+// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+//
+// Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+// the other's `conversation_id`. Emits `conversation.updated` for the original and
+// `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+// moved messages, so load them again. No rule, automatic assignment, notification,
+// automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+// the new conversation starts before the split. Earlier events and webhook deliveries of the
+// moved messages stay, filed under the new conversation, with their payloads unchanged.
+// Reports count the new conversation as opened at the split. The audit log records
+// `conversation.split` on the new conversation.
+//
+// Scope: `conversations:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversations/{conversationId}/split (the `SplitConversation` operationId).
+func (c *ClientWithResponses) SplitConversationWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *SplitConversationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SplitConversationResponse, error) {
+	rsp, err := c.SplitConversationWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSplitConversationResponse(rsp)
+}
+
+// SplitConversationWithResponse Split a customer message into a new conversation
+//
+// Moves the message named by `message_id` out of this conversation (the original) into a new
+// one, in one transaction, with its attachments and raw e-mail. With `include_later` every
+// later message, note and forward moves too. Timeline events, drafts and scheduled messages
+// stay. Only merging the two brings them together again.
+//
+// The new conversation is `open`, has its own number, the original's contact, inbox and
+// channel, and copies of its labels, priority, custom fields and participants, its team and
+// its assignee when they still have access to the inbox. Followers, stars, pins, the links
+// of incidents and issues and the Slack thread stay with the original. Its subject is
+// `subject`, else the subject of the moved e-mail, else the original's. `split_from_id` names
+// the original and `split_at` is set on both. Whoever had read the moved messages, members
+// and contact, has read the new conversation that far.
+//
+// An e-mail reply to a moved message continues the new conversation.
+//
+// `400 validation_failed` when `message_id` is not a message of this conversation;
+// `422 split_not_from_contact` when the contact did not write it as a message (a reply, note,
+// forward, event or draft) or it was redacted; `409 split_nothing_left` when no message to or
+// from the contact would stay behind; `409 not_splittable` for feedback, spam, a
+// conversation in the trash or a member's unsent new-mail draft. In a personal mailbox only
+// its owner splits (`403 forbidden`). Agents split in inboxes they may write to.
+//
+// Both timelines get an event, `split_to` here and `split_from` in the new conversation, with
+// the other's `conversation_id`. Emits `conversation.updated` for the original and
+// `conversation.created` with `split_from_id` for the new one; no `message.created` is sent for
+// moved messages, so load them again. No rule, automatic assignment, notification,
+// automatic reply or greeting runs. The SLA of both is worked out again, and no target of
+// the new conversation starts before the split. Earlier events and webhook deliveries of the
+// moved messages stay, filed under the new conversation, with their payloads unchanged.
+// Reports count the new conversation as opened at the split. The audit log records
+// `conversation.split` on the new conversation.
+//
+// Scope: `conversations:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversations/{conversationId}/split (the `SplitConversation` operationId).
+func (c *ClientWithResponses) SplitConversationWithResponse(ctx context.Context, conversationId ConversationId, params *SplitConversationParams, body SplitConversationJSONRequestBody, reqEditors ...RequestEditorFn) (*SplitConversationResponse, error) {
+	rsp, err := c.SplitConversation(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSplitConversationResponse(rsp)
+}
+
 // UnstarConversationWithResponse Remove a star
 //
 // Takes the calling member's star away; unstarring a conversation that is not starred
@@ -187550,6 +188217,10 @@ func (c *ClientWithResponses) GetInboxWithResponse(ctx context.Context, inboxId 
 // for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 // and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
 //
+// A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+// inbox's conversations in the same request: each keeps the business time it had left, and
+// its new due time follows the new calendar. Targets already met or breached stay as they are.
+//
 // Scope: `inboxes:manage`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -187571,6 +188242,10 @@ func (c *ClientWithResponses) UpdateInboxWithBodyWithResponse(ctx context.Contex
 // A personal mailbox is updated by its owner, whatever their role, and by owners and admins
 // for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
 // and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
+//
+// A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+// inbox's conversations in the same request: each keeps the business time it had left, and
+// its new due time follows the new calendar. Targets already met or breached stay as they are.
 //
 // Scope: `inboxes:manage`.
 //
@@ -209750,6 +210425,74 @@ func ParseRestoreConversationResponse(rsp *http.Response) (*RestoreConversationR
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSplitConversationResponse parses an HTTP response from a SplitConversationWithResponse call
+func ParseSplitConversationResponse(rsp *http.Response) (*SplitConversationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SplitConversationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Conversation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
 
 	}
 

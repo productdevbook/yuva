@@ -17,11 +17,20 @@ const maxClockDays = 100_000
 type clockSpan struct{ start, end int }
 
 // businessClock is an inbox's weekly business hours in its timezone, as minutes from local
-// midnight per weekday; plain means every second counts.
+// midnight per weekday, without its closed days; plain means every second counts.
 type businessClock struct {
-	loc   *time.Location
-	days  [7][]clockSpan
-	plain bool
+	loc    *time.Location
+	days   [7][]clockSpan
+	closed closedDays
+	plain  bool
+}
+
+func (c businessClock) same(o businessClock) bool {
+	if c.plain || o.plain {
+		return c.plain == o.plain
+	}
+	return c.loc.String() == o.loc.String() && c.closed.yearly == o.closed.yearly && slices.Equal(c.closed.ranges, o.closed.ranges) &&
+		slices.EqualFunc(c.days[:], o.days[:], slices.Equal[[]clockSpan])
 }
 
 func clockMinutes(v string) (int, bool) {
@@ -38,16 +47,23 @@ func clockMinutes(v string) (int, bool) {
 
 func inboxClock(in store.Inbox) businessClock {
 	var h oas.BusinessHours
-	if json.Unmarshal(in.BusinessHours, &h) != nil || !h.Enabled {
+	if json.Unmarshal(in.BusinessHours, &h) != nil {
+		return businessClock{plain: true}
+	}
+	closed := closedDaysOf(h.Closures)
+	if (!h.Enabled && closed.none()) || closed.everyDay() {
 		return businessClock{plain: true}
 	}
 	loc, err := time.LoadLocation(in.Timezone)
 	if err != nil {
 		loc = time.UTC
 	}
-	c := businessClock{loc: loc}
+	c := businessClock{loc: loc, closed: closed}
 	open := false
 	for _, iv := range h.Intervals {
+		if !h.Enabled {
+			break
+		}
 		day := slices.Index(weekdayNames[:], iv.Day)
 		s, ok1 := clockMinutes(iv.Start)
 		e, ok2 := clockMinutes(iv.End)
@@ -58,7 +74,12 @@ func inboxClock(in store.Inbox) businessClock {
 		open = true
 	}
 	if !open {
-		return businessClock{plain: true}
+		if closed.none() {
+			return businessClock{plain: true}
+		}
+		for d := range c.days {
+			c.days[d] = []clockSpan{{0, 24 * 60}}
+		}
 	}
 	for d := range c.days {
 		spans := c.days[d]
@@ -102,6 +123,9 @@ func (c businessClock) spans(from time.Time, fn func(s, e time.Time) bool) bool 
 	for i := 0; i < maxClockDays; i++ {
 		day := first.AddDate(0, 0, i)
 		dy, dm, dd := day.Date()
+		if c.closed.on(dy, dm, dd) {
+			continue
+		}
 		for _, sp := range c.days[day.Weekday()] {
 			s := wallTime(dy, dm, dd, sp.start, c.loc)
 			e := wallTime(dy, dm, dd, sp.end, c.loc)
@@ -168,7 +192,7 @@ func (c businessClock) between(a, b time.Time) time.Duration {
 }
 
 // addBusinessSeconds is when secs seconds of the inbox's business hours have passed after from,
-// counted in its timezone; with business hours off it is plain time. Seconds are real elapsed
+// counted in its timezone; with business hours off and no closed days it is plain time. Seconds are real elapsed
 // time, so a span that crosses a clock change counts what really passed.
 func addBusinessSeconds(in store.Inbox, from time.Time, secs int64) time.Time {
 	return inboxClock(in).add(from, time.Duration(secs)*time.Second)

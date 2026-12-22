@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -53,6 +54,9 @@ func inboxBody(in store.Inbox) oas.Inbox {
 	_ = json.Unmarshal(in.BusinessHours, &out.BusinessHours)
 	if out.BusinessHours.Intervals == nil {
 		out.BusinessHours.Intervals = []oas.BusinessHoursInterval{}
+	}
+	if out.BusinessHours.Closures == nil {
+		out.BusinessHours.Closures = &[]oas.BusinessHoursClosure{}
 	}
 	return out
 }
@@ -232,7 +236,7 @@ func validBusinessHours(h oas.BusinessHours) error {
 			return errValidation("business_hours intervals need HH:MM start and a later end")
 		}
 	}
-	return nil
+	return validClosures(*h.Closures)
 }
 
 func validTimezone(tz string) error {
@@ -306,6 +310,9 @@ func (f *inboxFields) validate() error {
 	}
 	if f.hours.Intervals == nil {
 		f.hours.Intervals = []oas.BusinessHoursInterval{}
+	}
+	if f.hours.Closures == nil {
+		f.hours.Closures = &[]oas.BusinessHoursClosure{}
 	}
 	return validBusinessHours(f.hours)
 }
@@ -515,6 +522,10 @@ func (s *Server) GetInbox(ctx context.Context, req oas.GetInboxRequestObject) (o
 	return oas.GetInbox200JSONResponse(items[0]), nil
 }
 
+// inboxUpdateTries is how often a change of the inbox starts over for a conversation being changed
+// before it waits for it with the inbox locked.
+const inboxUpdateTries = 5
+
 func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObject) (oas.UpdateInboxResponseObject, error) {
 	p := principalFrom(ctx)
 	b := req.Body
@@ -548,16 +559,11 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 		}
 	}
 	var out oas.Inbox
-	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		if b.Purpose != nil && *b.Purpose == oas.InboxPurposeMail {
-			// SLA writers hold their conversation before the inbox's share lock, so these go first.
-			early, err := q.ListInboxSLAConversations(ctx, store.ListInboxSLAConversationsParams{WorkspaceID: p.workspaceID, InboxID: req.InboxId})
-			if err != nil {
-				return err
-			}
-			if err := lockSLAConversations(ctx, q, p.workspaceID, early); err != nil {
-				return err
-			}
+	last := false
+	update := func(q *store.Queries, events *eventBatch) error {
+		// SLA writers hold their conversation before the inbox's share lock, so these go first.
+		if _, _, err := lockInboxSLA(ctx, q, p.workspaceID, req.InboxId, b.Purpose != nil && *b.Purpose == oas.InboxPurposeMail, b.BusinessHours != nil || b.Timezone != nil, true); err != nil {
+			return err
 		}
 		if product != nil {
 			if err := productInbox(ctx, q, p, *product); err != nil {
@@ -611,7 +617,11 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			}
 		}
 		if b.BusinessHours != nil {
+			kept := f.hours.Closures
 			f.hours = *b.BusinessHours
+			if f.hours.Closures == nil {
+				f.hours.Closures = kept
+			}
 		}
 		ask := cur.AskForRating
 		if b.AskForRating != nil {
@@ -638,17 +648,15 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			belongsTo = nil
 		}
 		toMail := f.purpose == purposeMail && cur.Purpose != purposeMail
-		var unSLA []uuid.UUID
 		if toMail {
 			if err := mailBlockers(ctx, q, p.workspaceID, cur.ID); err != nil {
 				return err
 			}
-			if unSLA, err = q.ListInboxSLAConversations(ctx, store.ListInboxSLAConversationsParams{WorkspaceID: p.workspaceID, InboxID: cur.ID}); err != nil {
-				return err
-			}
-			if err := lockSLAConversations(ctx, q, p.workspaceID, unSLA); err != nil {
-				return err
-			}
+		}
+		was, clock := inboxClock(cur), inboxClock(store.Inbox{Timezone: f.timezone, BusinessHours: mustJSON(f.hours)})
+		unSLA, running, err := lockInboxSLA(ctx, q, p.workspaceID, cur.ID, toMail, !clock.same(was), last)
+		if err != nil {
+			return err
 		}
 		in, err := q.UpdateInbox(ctx, store.UpdateInboxParams{
 			WorkspaceID: p.workspaceID, ID: cur.ID, Name: f.name, Slug: f.slug, Description: f.description, Languages: f.languages,
@@ -688,6 +696,9 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 				return err
 			}
 		}
+		if err := s.reclockSLA(ctx, q, events, p.workspaceID, running, was, clock); err != nil {
+			return err
+		}
 		if err := s.syncSLAConversations(ctx, q, events, p.workspaceID, unSLA); err != nil {
 			return err
 		}
@@ -699,7 +710,13 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			events.jobOnce(AssignWaitingArgs{WorkspaceID: p.workspaceID}, nil)
 		}
 		return nil
-	})
+	}
+	for try := 1; ; try++ {
+		last = try == inboxUpdateTries
+		if err = s.inTx(ctx, p.workspaceID, update); !errors.Is(err, errInboxSLABusy) {
+			break
+		}
+	}
 	if err != nil {
 		return nil, err
 	}

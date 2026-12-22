@@ -597,7 +597,7 @@ func (s *Server) clientInbox(ctx context.Context, q *store.Queries, in store.Inb
 	}
 	out := oas.ClientInbox{
 		Id: in.ID, Name: in.Name, Branding: clientBranding(b.Branding, accept), DefaultLocale: in.DefaultLocale, Timezone: in.Timezone,
-		Mode: b.Mode, BusinessHours: b.BusinessHours, OpenNow: inboxOpen(in, s.now()),
+		Mode: b.Mode, BusinessHours: clientBusinessHours(b.BusinessHours), OpenNow: inboxOpen(in, s.now()),
 		Chat: oas.ClientChatSettings{
 			Greeting: greetingIn(accept, chat.Greeting, languageTexts(chat.GreetingTranslations)), LauncherPosition: oas.Right, LauncherColor: chat.LauncherColor,
 			AskEmailOffline: chat.AskEmailOffline, AllowAnonymous: chat.AllowAnonymous, Discussions: clientDiscussionMode(chat),

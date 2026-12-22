@@ -65,7 +65,39 @@ close stands. A contact message after a close starts a next-reply target.
 
 Each target counts only the time the inbox is open, in the inbox's time zone (`timezone` and
 `business_hours` of the inbox). With business hours off, or turned on without intervals,
-every hour counts. Clock changes are handled: a wall time that does not exist moves forward to the jump.
+every hour counts except those of closed days. Clock changes are handled: a wall time that does not exist
+moves forward to the jump.
+
+### Closed days
+
+`business_hours.closures` lists the days the inbox is closed, such as public holidays. You type the dates;
+Yuva has no holiday calendar.
+
+```sh
+curl -X PATCH https://support.example.com/v1/inboxes/$INBOX_ID \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"business_hours": {"enabled": true,
+       "intervals": [{"day": "mon", "start": "09:00", "end": "17:00"}],
+       "closures": [{"from": "2026-12-24", "to": "2027-01-01", "yearly": true, "name": "Winter break"},
+                    {"from": "2027-04-23", "to": "2027-04-23"}]}}'
+```
+
+| Field | Meaning |
+|---|---|
+| `from`, `to` | The first and the last closed day, whole days in the inbox's time zone. One closure spans at most 366 days. |
+| `yearly` | `true` closes the same days every year, at most 31. 29 February counts only in leap years. |
+| `name` | Up to 100 characters, for your team. Customers never get it. |
+
+An inbox holds at most 100 closures. Leave `closures` out to keep the stored list; `[]` clears it. Closed
+days apply also when weekly hours are off. On them no SLA time counts, the chat shows the team as away,
+automatic assignment waits, and the `business_hours` condition of [rules](automation.md) is `outside`.
+
+### Changing hours
+
+A change of the hours, the time zone or the closed days moves the due time of every running target: it
+keeps the business time it had left, counted from now on the new calendar. Paused targets keep their
+remaining time; targets already met or breached stay as they are. A target that was already warned about
+is not warned about again.
 
 ## 5. Pausing
 

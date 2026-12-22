@@ -83,7 +83,7 @@ ORDER BY i.name, x.external_id;
 -- name: ListExportedConversations :many
 SELECT c.id, c.number, c.subject, i.name AS inbox_name, c.kind, c.channel_kind, c.status, c.spam, c.trashed_at, c.created_at,
        c.last_message_at, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.feedback, c.fields, c.page_url, c.page_title,
-       c.latest_page_url, c.latest_page_title, c.latest_page_at, c.client_info, c.client_info_at
+       c.latest_page_url, c.latest_page_title, c.latest_page_at, c.split_from_id, c.split_at, c.client_info, c.client_info_at
 FROM conversations c
 JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 WHERE c.workspace_id = @workspace_id AND c.contact_id = @contact_id AND NOT i.personal AND c.draft_of IS NULL

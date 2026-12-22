@@ -47,7 +47,7 @@ func (q *Queries) AddSlackMemberLink(ctx context.Context, arg AddSlackMemberLink
 	return i, err
 }
 
-const addSlackPost = `-- name: AddSlackPost :execrows
+const addSlackPost = `-- name: AddSlackPost :exec
 INSERT INTO slack_posts (workspace_id, channel_id, ts, conversation_id, message_id, with_content, created_at)
 SELECT $1, $2, $3, c.id, $4, $5, $6 FROM conversations c
 WHERE c.workspace_id = $1 AND c.id = $7 AND c.trashed_at IS NULL
@@ -66,8 +66,8 @@ type AddSlackPostParams struct {
 	ConversationID uuid.UUID
 }
 
-func (q *Queries) AddSlackPost(ctx context.Context, arg AddSlackPostParams) (int64, error) {
-	result, err := q.db.Exec(ctx, addSlackPost,
+func (q *Queries) AddSlackPost(ctx context.Context, arg AddSlackPostParams) error {
+	_, err := q.db.Exec(ctx, addSlackPost,
 		arg.WorkspaceID,
 		arg.ChannelID,
 		arg.Ts,
@@ -76,10 +76,7 @@ func (q *Queries) AddSlackPost(ctx context.Context, arg AddSlackPostParams) (int
 		arg.Now,
 		arg.ConversationID,
 	)
-	if err != nil {
-		return 0, err
-	}
-	return result.RowsAffected(), nil
+	return err
 }
 
 const addSlackThread = `-- name: AddSlackThread :exec
@@ -787,6 +784,27 @@ func (q *Queries) SetSlackReplyCommand(ctx context.Context, arg SetSlackReplyCom
 	return i, err
 }
 
+const shareSlackPostConversations = `-- name: ShareSlackPostConversations :exec
+SELECT c.id FROM conversations c
+WHERE c.workspace_id = $1 AND (c.id = $2::uuid
+    OR c.id = (SELECT m.conversation_id FROM messages m WHERE m.workspace_id = $1 AND m.id = $3::uuid))
+ORDER BY c.id
+FOR SHARE
+`
+
+type ShareSlackPostConversationsParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	MessageID      *uuid.UUID
+}
+
+// The conversation of a post and the one its message is in now; waits for a trash, deletion, redaction
+// or split of them in progress.
+func (q *Queries) ShareSlackPostConversations(ctx context.Context, arg ShareSlackPostConversationsParams) error {
+	_, err := q.db.Exec(ctx, shareSlackPostConversations, arg.WorkspaceID, arg.ConversationID, arg.MessageID)
+	return err
+}
+
 const takeSlackConnectState = `-- name: TakeSlackConnectState :one
 DELETE FROM slack_connect_states
 WHERE workspace_id = $1 AND state_hash = $2 AND expires_at > $3
@@ -844,8 +862,11 @@ func (q *Queries) TakeSlackPostsOfContact(ctx context.Context, arg TakeSlackPost
 }
 
 const takeSlackPostsOfConversations = `-- name: TakeSlackPostsOfConversations :many
-DELETE FROM slack_posts WHERE workspace_id = $1 AND conversation_id = ANY($2::uuid[])
-RETURNING channel_id, ts, conversation_id
+DELETE FROM slack_posts p
+WHERE p.workspace_id = $1 AND (p.conversation_id = ANY($2::uuid[])
+    OR p.message_id IN (SELECT m.id FROM messages m WHERE m.workspace_id = $1 AND m.conversation_id = ANY($2::uuid[])))
+RETURNING p.channel_id, p.ts, (CASE WHEN p.conversation_id = ANY($2::uuid[]) THEN p.conversation_id
+    ELSE (SELECT m.conversation_id FROM messages m WHERE m.workspace_id = p.workspace_id AND m.id = p.message_id) END)::uuid AS conversation_id
 `
 
 type TakeSlackPostsOfConversationsParams struct {
@@ -859,6 +880,7 @@ type TakeSlackPostsOfConversationsRow struct {
 	ConversationID uuid.UUID
 }
 
+// Posts of these conversations and posts elsewhere about a message a split moved into them.
 func (q *Queries) TakeSlackPostsOfConversations(ctx context.Context, arg TakeSlackPostsOfConversationsParams) ([]TakeSlackPostsOfConversationsRow, error) {
 	rows, err := q.db.Query(ctx, takeSlackPostsOfConversations, arg.WorkspaceID, arg.ConversationIds)
 	if err != nil {
@@ -880,8 +902,11 @@ func (q *Queries) TakeSlackPostsOfConversations(ctx context.Context, arg TakeSla
 }
 
 const takeSlackPostsOfInbox = `-- name: TakeSlackPostsOfInbox :many
-DELETE FROM slack_posts p USING conversations c
-WHERE p.workspace_id = $1 AND c.workspace_id = p.workspace_id AND c.id = p.conversation_id AND c.inbox_id = $2
+DELETE FROM slack_posts p
+WHERE p.workspace_id = $1 AND (
+    EXISTS (SELECT 1 FROM conversations c WHERE c.workspace_id = p.workspace_id AND c.id = p.conversation_id AND c.inbox_id = $2)
+    OR EXISTS (SELECT 1 FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+               WHERE m.workspace_id = p.workspace_id AND m.id = p.message_id AND c.inbox_id = $2))
 RETURNING p.channel_id, p.ts, p.conversation_id
 `
 
@@ -918,15 +943,15 @@ func (q *Queries) TakeSlackPostsOfInbox(ctx context.Context, arg TakeSlackPostsO
 
 const takeSlackPostsOfMessage = `-- name: TakeSlackPostsOfMessage :many
 DELETE FROM slack_posts
-WHERE workspace_id = $1 AND conversation_id = $2 AND with_content
-  AND (message_id = $3 OR message_id IS NULL)
+WHERE workspace_id = $1 AND with_content
+  AND (message_id = $2 OR (conversation_id = $3 AND message_id IS NULL))
 RETURNING channel_id, ts, conversation_id
 `
 
 type TakeSlackPostsOfMessageParams struct {
 	WorkspaceID    uuid.UUID
-	ConversationID uuid.UUID
 	MessageID      *uuid.UUID
+	ConversationID uuid.UUID
 }
 
 type TakeSlackPostsOfMessageRow struct {
@@ -936,7 +961,7 @@ type TakeSlackPostsOfMessageRow struct {
 }
 
 func (q *Queries) TakeSlackPostsOfMessage(ctx context.Context, arg TakeSlackPostsOfMessageParams) ([]TakeSlackPostsOfMessageRow, error) {
-	rows, err := q.db.Query(ctx, takeSlackPostsOfMessage, arg.WorkspaceID, arg.ConversationID, arg.MessageID)
+	rows, err := q.db.Query(ctx, takeSlackPostsOfMessage, arg.WorkspaceID, arg.MessageID, arg.ConversationID)
 	if err != nil {
 		return nil, err
 	}

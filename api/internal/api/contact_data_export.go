@@ -444,6 +444,8 @@ type exportedConversation struct {
 	LatestPageURL   *string         `json:"latest_page_url,omitempty"`
 	LatestPageTitle *string         `json:"latest_page_title,omitempty"`
 	LatestPageAt    *time.Time      `json:"latest_page_at,omitempty"`
+	SplitFromID     *uuid.UUID      `json:"split_from_id,omitempty"`
+	SplitAt         *time.Time      `json:"split_at,omitempty"`
 	Device          json.RawMessage `json:"device_info,omitempty"`
 	DeviceAt        *time.Time      `json:"device_info_at,omitempty"`
 }
@@ -635,6 +637,7 @@ func (a *contactArchive) conversation(ctx context.Context, c store.ListExportedC
 		TrashedAt: c.TrashedAt, CreatedAt: c.CreatedAt, LastMessageAt: c.LastMessageAt, ClosedAt: c.ClosedAt, Rating: c.Rating,
 		RatingComment: c.RatingComment, RatedAt: c.RatedAt, Feedback: rawOrNil(c.Feedback), Fields: rawOrNil(c.Fields),
 		PageURL: c.PageUrl, PageTitle: c.PageTitle, LatestPageURL: c.LatestPageUrl, LatestPageTitle: c.LatestPageTitle, LatestPageAt: c.LatestPageAt,
+		SplitFromID: c.SplitFromID, SplitAt: c.SplitAt,
 		Device: rawOrNil(c.ClientInfo), DeviceAt: c.ClientInfoAt,
 	}
 	var files []exportedFile

@@ -112,7 +112,7 @@ func (s *Server) PostSLAToSlack(ctx context.Context, a SlackSLAArgs) (time.Durat
 		return 0, nil
 	}
 	channel := deref(set.SlaChannel)
-	text, err := s.slackSLAText(ctx, inst, set, c, a)
+	text, quoted, err := s.slackSLAText(ctx, inst, set, c, a)
 	if err != nil {
 		return 0, err
 	}
@@ -124,37 +124,38 @@ func (s *Server) PostSLAToSlack(ctx context.Context, a SlackSLAArgs) (time.Durat
 	case !store.IsNotFound(err):
 		return 0, err
 	}
-	return s.sendSlackPost(ctx, inst, c.ID, nil, set.IncludeContent, msg)
+	return s.sendSlackPost(ctx, inst, c.ID, quoted, set.IncludeContent, msg)
 }
 
-func (s *Server) slackSLAText(ctx context.Context, inst store.SlackInstallation, set store.SlackInboxSetting, c store.Conversation, a SlackSLAArgs) (string, error) {
+// slackSLAText also returns the message the text quotes, if any.
+func (s *Server) slackSLAText(ctx context.Context, inst store.SlackInstallation, set store.SlackInboxSetting, c store.Conversation, a SlackSLAArgs) (string, *uuid.UUID, error) {
 	ws := c.WorkspaceID
 	in, err := s.st.GetInbox(ctx, store.GetInboxParams{WorkspaceID: ws, ID: c.InboxID})
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	contact, err := s.contactDisplayName(ctx, ws, c.ContactID)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	owner := "Unassigned"
 	switch {
 	case c.AssigneeID != nil:
 		name, err := s.memberDisplayName(ctx, ws, c.AssigneeID)
 		if err != nil {
-			return "", err
+			return "", nil, err
 		}
 		owner = "Assigned to " + slack.Escape(cmp.Or(name, "a member"))
 		link, err := s.st.GetSlackMemberLink(ctx, store.GetSlackMemberLinkParams{WorkspaceID: ws, MemberID: *c.AssigneeID})
 		if err == nil {
 			owner = "Assigned to <@" + link.SlackUserID + ">"
 		} else if !store.IsNotFound(err) {
-			return "", err
+			return "", nil, err
 		}
 	case c.TeamID != nil:
 		team, err := s.st.GetTeam(ctx, store.GetTeamParams{WorkspaceID: ws, ID: *c.TeamID})
 		if err != nil && !store.IsNotFound(err) {
-			return "", err
+			return "", nil, err
 		}
 		owner = "Team " + slack.Escape(cmp.Or(team.Name, "(removed)"))
 	}
@@ -167,12 +168,14 @@ func (s *Server) slackSLAText(ctx context.Context, inst store.SlackInstallation,
 		fmt.Fprintf(&b, "*SLA warning*: %s due in %s", target, slackDuration(a.DueAt.Sub(a.At)))
 	}
 	fmt.Fprintf(&b, "\n*%s*\n%s · %s · %s", slack.Escape(subject), slack.Escape(cmp.Or(contact, "Unknown contact")), slack.Escape(in.Name), owner)
+	var quoted *uuid.UUID
 	if set.IncludeContent {
 		rows, err := s.st.ListConversationPreviews(ctx, store.ListConversationPreviewsParams{WorkspaceID: ws, ConversationIds: []uuid.UUID{c.ID}})
 		if err != nil {
-			return "", err
+			return "", nil, err
 		}
 		if len(rows) > 0 && !rows[0].Redacted {
+			quoted = &rows[0].ID
 			for line := range strings.SplitSeq(excerpt(rows[0].Body, slackPreviewRunes), "\n") {
 				b.WriteString("\n> " + slack.Escape(line))
 			}
@@ -180,5 +183,5 @@ func (s *Server) slackSLAText(ctx context.Context, inst store.SlackInstallation,
 	}
 	link := strings.TrimRight(s.auth.PublicURL, "/") + conversationPath(ws, c.ID)
 	fmt.Fprintf(&b, "\n<%s|Open in Yuva> · Reply in this thread to add a note; start with `%s` to answer the customer.", link, inst.ReplyCommand)
-	return b.String(), nil
+	return b.String(), quoted, nil
 }

@@ -899,8 +899,12 @@ Status: planned. Design `docs/specs/m49-support-workflow.md`; 28 items in `backl
 A support team misses nothing and routes work faster: priority, follow, snooze return, delivery failures,
 numbers, split, transcripts, holidays and export.
 
-Built: conversation numbers, with their search and reply variable (#267), shown and opened in the panel (#282); the priority filter and sort of the
-conversation list, its counts and saved views (#263); priority and team in bulk changes (#268).
+Built: conversation numbers, with their search and reply variable (#267), shown and opened in the
+panel (#282); the priority filter and sort of the
+conversation list, its counts and saved views (#263); priority and team in bulk changes (#268); closed days
+in business hours, with running SLA targets recomputed when the hours change (#271); the
+contact's e-mail address or domain as a condition of automation rules (#269); splitting a customer message
+into a new conversation through the API (#278).
 
 Accept: every item of the milestone is closed with its acceptance shown on a running instance (#292).
 

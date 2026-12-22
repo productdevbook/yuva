@@ -86,7 +86,7 @@ func memberNames(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, i
 
 func clientConversationBody(c store.Conversation) oas.ClientConversation {
 	return oas.ClientConversation{
-		Id: c.ID, Kind: oas.ConversationKind(c.Kind), Feedback: conversationFeedback(c), Subject: c.Subject, Status: oas.ConversationStatus(c.Status), LastMessageAt: c.LastMessageAt, CreatedAt: c.CreatedAt,
+		Id: c.ID, Kind: oas.ConversationKind(c.Kind), Feedback: conversationFeedback(c), Subject: c.Subject, Status: oas.ConversationStatus(c.Status), LastMessageAt: c.LastMessageAt, SplitAt: c.SplitAt, CreatedAt: c.CreatedAt,
 	}
 }
 
@@ -741,54 +741,65 @@ func (s *Server) MarkClientConversationRead(ctx context.Context, req oas.MarkCli
 		return nil, err
 	}
 	out := oas.ClientReadState{ConversationId: c.ID}
-	var (
-		msgID uuid.UUID
-		msgAt time.Time
-	)
-	if req.Body != nil && req.Body.MessageId != nil {
-		m, err := s.st.GetMessage(ctx, store.GetMessageParams{WorkspaceID: cp.workspaceID, ID: *req.Body.MessageId})
-		if store.IsNotFound(err) || (err == nil && (m.ConversationID != c.ID || m.Kind != string(oas.MessageKindMessage))) {
-			return nil, errValidation("message_id must be a message of the conversation")
-		}
-		if err != nil {
-			return nil, err
-		}
-		msgID, msgAt = m.ID, m.CreatedAt
-	} else {
-		m, err := s.st.GetLatestPublicMessagePosition(ctx, store.GetLatestPublicMessagePositionParams{WorkspaceID: cp.workspaceID, ConversationID: c.ID})
-		if store.IsNotFound(err) {
-			return oas.MarkClientConversationRead200JSONResponse(out), nil
-		}
-		if err != nil {
-			return nil, err
-		}
-		msgID, msgAt = m.ID, m.CreatedAt
-	}
-	var read store.ContactRead
+	var read *store.ContactRead
 	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		var err error
-		read, err = q.MarkContactRead(ctx, store.MarkContactReadParams{
+		if _, err := q.LockConversationForRead(ctx, store.LockConversationForReadParams{WorkspaceID: cp.workspaceID, ID: c.ID}); store.IsNotFound(err) {
+			return errConversationGone
+		} else if err != nil {
+			return err
+		}
+		var (
+			msgID uuid.UUID
+			msgAt time.Time
+		)
+		if req.Body != nil && req.Body.MessageId != nil {
+			m, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: cp.workspaceID, ID: *req.Body.MessageId})
+			if store.IsNotFound(err) || (err == nil && (m.ConversationID != c.ID || m.Kind != string(oas.MessageKindMessage))) {
+				return errValidation("message_id must be a message of the conversation")
+			}
+			if err != nil {
+				return err
+			}
+			msgID, msgAt = m.ID, m.CreatedAt
+		} else {
+			m, err := q.GetLatestPublicMessagePosition(ctx, store.GetLatestPublicMessagePositionParams{WorkspaceID: cp.workspaceID, ConversationID: c.ID})
+			if store.IsNotFound(err) {
+				return nil
+			}
+			if err != nil {
+				return err
+			}
+			msgID, msgAt = m.ID, m.CreatedAt
+		}
+		r, err := q.MarkContactRead(ctx, store.MarkContactReadParams{
 			WorkspaceID: cp.workspaceID, ConversationID: c.ID, MessageID: msgID, MessageAt: msgAt, Now: s.now(),
 		})
+		moved := err == nil
 		if store.IsNotFound(err) {
-			read, err = q.GetContactRead(ctx, store.GetContactReadParams{WorkspaceID: cp.workspaceID, ConversationID: c.ID})
-			return err
+			r, err = q.GetContactRead(ctx, store.GetContactReadParams{WorkspaceID: cp.workspaceID, ConversationID: c.ID})
 		}
 		if err != nil {
 			return err
 		}
-		moved, err := q.SetConversationContactRead(ctx, store.SetConversationContactReadParams{WorkspaceID: cp.workspaceID, ID: c.ID, ReadAt: &read.LastReadAt})
+		read = &r
+		if !moved {
+			return nil
+		}
+		shown, err := q.SetConversationContactRead(ctx, store.SetConversationContactReadParams{WorkspaceID: cp.workspaceID, ID: c.ID, ReadAt: &r.LastReadAt})
 		if store.IsNotFound(err) {
 			return nil
 		}
 		if err != nil {
 			return err
 		}
-		events.conversation(realtime.ContactRead, moved, oas.ContactRead{ConversationId: c.ID, LastReadMessageId: read.LastReadMessageID, ReadAt: read.LastReadAt})
+		events.conversation(realtime.ContactRead, shown, oas.ContactRead{ConversationId: c.ID, LastReadMessageId: r.LastReadMessageID, ReadAt: r.LastReadAt})
 		return nil
 	})
 	if err != nil {
 		return nil, err
+	}
+	if read == nil {
+		return oas.MarkClientConversationRead200JSONResponse(out), nil
 	}
 	out.LastReadMessageId = &read.LastReadMessageID
 	unread, err := s.st.ListUnreadForContact(ctx, store.ListUnreadForContactParams{WorkspaceID: cp.workspaceID, ConversationIds: []uuid.UUID{c.ID}})

@@ -76,14 +76,32 @@ Bir koşulun `field`, `operator` ve karşılaştırılacak değeri vardır: `in`
 | `priority`, `status` | `in`, `not_in` | Konuşmanın önceliği ya da durumu. |
 | `subject`, `body` | `contains`, `not_contains` | Büyük/küçük harf duyarsız. `body` kuralı tetikleyen mesajdır; diğer tetikleyicilerde kişinin son mesajı. |
 | `contact_attribute` | `equals`, `not_equals`, `contains`, `not_contains`, `is_set`, `is_not_set` | `key` ile adı verilen kişi özniteliği. |
-| `custom_field` | aynı | O `key` ile konuşmanın [özel alanı](custom-fields.md). Sayılar, onay kutuları ve tarihler JSON metni olarak karşılaştırılır (`42`, `true`, `2026-01-31`). |
+| `contact_email` | `contains`, `not_contains`, `equals` | Kişinin e-posta adreslerinden herhangi biri, bkz. [kişinin e-postası](#kişinin-e-postası). `mail_received` için geçerli değildir. |
+| `custom_field` | `contact_attribute` ile aynı | O `key` ile konuşmanın [özel alanı](custom-fields.md). Sayılar, onay kutuları ve tarihler JSON metni olarak karşılaştırılır (`42`, `true`, `2026-01-31`). |
 | `label` | `in`, `not_in` | `in`: etiketlerden herhangi birine sahip. `not_in`: hiçbirine sahip değil. |
 | `team` | `in`, `not_in`, `is_set`, `is_not_set` | Ekip kimlikleri. |
 | `assignee` | `is_set`, `is_not_set` | Atanmış bir üye olup olmadığı. |
-| `business_hours` | `equals` | Gelen kutusunun mesai saatleri `inside` (içinde) ya da `outside` (dışında). Mesai saati olmayan gelen kutusu her zaman içindedir. |
+| `business_hours` | `equals` | Gelen kutusunun mesai saatleri `inside` (içinde) ya da `outside` (dışında). Mesai saati olmayan gelen kutusu, [kapalı günleri](sla.md#kapalı-günler) dışında her zaman içindedir. |
 
-`equals` birebir eşleşir; `contains` büyük/küçük harfe bakmaz. Koşullar konuşmanın kural çalıştığı andaki hâline
+`equals`, `contact_email` dışında birebir eşleşir; `contains` büyük/küçük harfe bakmaz. Koşullar konuşmanın kural çalıştığı andaki hâline
 göre denetlenir; yani bir kural, öncekilerin değiştirdiğini görür.
+
+### Kişinin e-postası
+
+`contact_email` kişinin bütün adreslerine bakar ve büyük/küçük harfe duyarsızdır. `value` 3 ile 200 karakter
+arasındadır; boşluk ve virgül içermez.
+
+| Koşul | Ne zaman eşleşir |
+|---|---|
+| `equals` `jane@example.com` | Adreslerden biri tam olarak budur. |
+| `equals` `@example.com` ya da `example.com` | Adreslerden biri bu alan adındadır. `eu.example.com` gibi alt alan adları sayılmaz. |
+| `contains` `example` | Adreslerden biri bu metni içerir. |
+| `not_contains` `example` | Adreslerin hiçbiri bu metni içermez; kişinin adresi yoksa da eşleşir. |
+
+Ziyaretçinin sohbette yazdığı adres ancak doğrulandıktan sonra sayılır. `mail_received` kuralı göndereni bunun
+yerine `from` ile denetler; orada `contact_email` `400 validation_failed` döner. [SLA politikasında](sla.md)
+e-posta koşulu yoktur: bir kural o adres ya da alan adı için öncelik ya da etiket belirlesin, politika da onunla
+eşleşsin.
 
 ## 4. Eylemler
 
