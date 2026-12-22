@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"mime/multipart"
 	"net/http"
@@ -234,6 +235,38 @@ func TestListImportConstantsLimitsAndSize(t *testing.T) {
 	if r := other.owner.uploadImport(base, csv, consent(mapping(nil))); r.status != http.StatusNotFound {
 		t.Fatalf("upload to another workspace's list: %d %s", r.status, r.raw)
 	}
+}
+
+func TestImportFindsATagBehindTheCountedNames(t *testing.T) {
+	h := newHarnessWith(t, func(d *api.Deps) { d.Imports.Resolver = importMX{} })
+	tm := newTeam(t, h)
+	vip := tm.newTag("VIP")
+	var csv strings.Builder
+	csv.WriteString("email,Tags\n")
+	for row := range 100 {
+		fmt.Fprintf(&csv, "p%d@example.test,x%d", row, row*100)
+		for n := range 99 {
+			fmt.Fprintf(&csv, ";x%d", row*100+n+1)
+		}
+		csv.WriteString("\n")
+	}
+	csv.WriteString("last@example.test,vip\n")
+	up := tm.owner.uploadImport("/v1/contact-imports", csv.String(), nil)
+	if up.status != http.StatusAccepted {
+		t.Fatalf("upload: %d %s", up.status, up.raw)
+	}
+	path := "/v1/contact-imports/" + up.str("id")
+	runListImports(t, h, tm.ws)
+	tm.owner.expect(http.StatusAccepted, "POST", path+"/start", nil)
+	runListImports(t, h, tm.ws)
+	if done := tm.owner.expect(http.StatusOK, "GET", path, nil); done.str("state") != "done" || done.body["counts"].(map[string]any)["unknown_tags"] != 10000.0 {
+		t.Fatalf("done: %s", done.raw)
+	}
+	found := items(tm.owner.expect(http.StatusOK, "GET", "/v1/contacts?q=last@example.test", nil))
+	if len(found) != 1 {
+		t.Fatalf("contacts: %v", found)
+	}
+	expectTags(t, tagsIn(found[0]["tag_ids"]), vip)
 }
 
 func TestImportsAddContactTags(t *testing.T) {

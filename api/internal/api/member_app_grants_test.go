@@ -488,6 +488,70 @@ func TestMemberAppThroughSingleSignOnEndsLikeASession(t *testing.T) {
 	h.withToken(refresh(refreshOf(free))).expect(http.StatusOK, "GET", "/v1/me", nil)
 }
 
+func TestAnUnlistedMemberAppKeepsItsSingleSignOnEnd(t *testing.T) {
+	h := newHarness(t)
+	email := unique("ada") + "@example.com"
+	w := h.bootstrap(email, unique("w"))
+	ws := w.WorkspaceID.String()
+	code := h.client()
+	code.signIn(email)
+	h.oauthToken(code, ws, "Listed app", testOrigin+"/mcp", []string{"conversations:read"})
+	var clientID string
+	if err := h.st.Pool.QueryRow(context.Background(),
+		"SELECT c.client_id FROM oauth_grants g JOIN oauth_clients c ON c.id = g.client_id WHERE g.workspace_id = $1", ws).Scan(&clientID); err != nil {
+		t.Fatal(err)
+	}
+	settings := uuid.New()
+	if _, err := h.st.Pool.Exec(context.Background(), "INSERT INTO sso_settings (id, workspace_id, created_at, updated_at) VALUES ($1, $2, now(), now())", settings, ws); err != nil {
+		t.Fatal(err)
+	}
+	sso := ssoSessionFor(t, h, email, w.WorkspaceID)
+	if _, err := h.st.Pool.Exec(context.Background(), "UPDATE sessions SET sso_settings_id = $1 WHERE sso_workspace_id = $2", settings, ws); err != nil {
+		t.Fatal(err)
+	}
+	h.firstParty.Store(clientID, true)
+	_, tok := h.memberListedApp(sso, ws, clientID)
+	h.firstParty.Delete(clientID)
+	h.clock.Advance(20 * 24 * time.Hour)
+	status, next := h.refresh(clientID, refreshOf(tok))
+	if status != http.StatusOK {
+		t.Fatalf("refresh before the end: %d %v", status, next)
+	}
+	h.clock.Advance(10*24*time.Hour + time.Minute)
+	if status, body := h.refresh(clientID, refreshOf(next)); status != http.StatusBadRequest || body["error_description"] != "the single sign-on sign-in has ended; sign in again" {
+		t.Fatalf("refresh past the end: %d %v", status, body)
+	}
+}
+
+func TestACodeReplayedWhileItsDeviceSignsOut(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	id := h.memberRequest(iosClient, nil)
+	approved := tm.owner.expect(http.StatusOK, "POST", "/v1/oauth/requests/"+id+"/approve", map[string]any{"workspace_id": tm.ws, "scopes": strings.Fields(memberScopes)})
+	back, _ := url.Parse(approved.str("redirect_url"))
+	form := url.Values{
+		"grant_type": {"authorization_code"}, "code": {back.Query().Get("code")}, "code_verifier": {memberVerifier},
+		"client_id": {iosClient}, "redirect_uri": {memberRedirect},
+	}
+	if status, tok := h.tokenCall(form); status != http.StatusOK {
+		t.Fatalf("token: %d %v", status, tok)
+	}
+	tx := h.begin()
+	execTx(t, tx, "sign out", "UPDATE oauth_grants SET revoked_at = now() WHERE workspace_id = $1 AND revoked_at IS NULL", tm.ws)
+	replayed := make(chan int, 1)
+	go func() {
+		status, _ := h.tokenCall(form)
+		replayed <- status
+	}()
+	h.waitBehind(tx)
+	execTx(t, tx, "delete the codes", "DELETE FROM oauth_codes WHERE workspace_id = $1", tm.ws)
+	commitTx(t, tx)
+	if status := <-replayed; status != http.StatusBadRequest {
+		t.Fatalf("replay: %d", status)
+	}
+}
+
 func TestMemberAppConnectedMail(t *testing.T) {
 	h := newHarness(t)
 	tm := newTeam(t, h)

@@ -630,9 +630,10 @@ type tokenPair struct {
 }
 
 // memberAppEnds is when a member app approved through single sign-on must sign in through the provider
-// again, like a session made that way; nil for any other grant.
-func (s *Server) memberAppEnds(clientID string, ssoSettings *uuid.UUID, grantedAt time.Time) *time.Time {
-	if ssoSettings == nil || !s.firstParty(clientID) {
+// again, like a session made that way; nil for any other grant. A device's grant keeps its end when its
+// client is no longer listed as a member app.
+func (s *Server) memberAppEnds(clientID string, perDevice bool, ssoSettings *uuid.UUID, grantedAt time.Time) *time.Time {
+	if ssoSettings == nil || !perDevice && !s.firstParty(clientID) {
 		return nil
 	}
 	return new(grantedAt.Add(sessionTTL))
@@ -744,6 +745,9 @@ func (s *Server) serveOAuthToken(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		err = s.st.InTx(r.Context(), func(q *store.Queries) error {
+			if err := q.LockOAuthCodeGrant(r.Context(), hashSecret(code)); err != nil {
+				return err
+			}
 			c, err := q.LockOAuthCode(r.Context(), hashSecret(code))
 			if store.IsNotFound(err) {
 				failed = oauthErr("invalid_grant", "the code is not valid")
@@ -752,7 +756,7 @@ func (s *Server) serveOAuthToken(w http.ResponseWriter, r *http.Request) {
 			if err != nil {
 				return err
 			}
-			ends := s.memberAppEnds(clientID, c.SsoSettingsID, c.GrantedAt)
+			ends := s.memberAppEnds(clientID, c.PerDevice, c.SsoSettingsID, c.GrantedAt)
 			switch {
 			case c.ClientKey != clientID:
 				failed = oauthErr("invalid_grant", "the code was issued to another client")
@@ -793,7 +797,7 @@ func (s *Server) serveOAuthToken(w http.ResponseWriter, r *http.Request) {
 			if err != nil {
 				return err
 			}
-			ends := s.memberAppEnds(clientID, t.SsoSettingsID, t.GrantedAt)
+			ends := s.memberAppEnds(clientID, t.PerDevice, t.SsoSettingsID, t.GrantedAt)
 			switch {
 			case t.ClientKey != clientID:
 				failed = oauthErr("invalid_grant", "the refresh token was issued to another client")

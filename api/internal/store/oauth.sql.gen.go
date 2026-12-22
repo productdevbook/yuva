@@ -863,7 +863,7 @@ func (q *Queries) LockDeviceGrants(ctx context.Context, memberID uuid.UUID) erro
 
 const lockOAuthCode = `-- name: LockOAuthCode :one
 SELECT oc.workspace_id, oc.id, oc.grant_id, oc.redirect_uri, oc.redirect_uri_sent, oc.code_challenge, oc.expires_at, oc.used_at,
-       g.scopes, g.resource, g.member_id, g.sso_settings_id, g.created_at AS granted_at, cl.client_id AS client_key
+       g.scopes, g.resource, g.member_id, g.sso_settings_id, g.per_device, g.created_at AS granted_at, cl.client_id AS client_key
 FROM oauth_codes oc
 JOIN oauth_grants g ON g.workspace_id = oc.workspace_id AND g.id = oc.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -884,6 +884,7 @@ type LockOAuthCodeRow struct {
 	Resource        string
 	MemberID        uuid.UUID
 	SsoSettingsID   *uuid.UUID
+	PerDevice       bool
 	GrantedAt       time.Time
 	ClientKey       string
 }
@@ -904,10 +905,24 @@ func (q *Queries) LockOAuthCode(ctx context.Context, codeHash []byte) (LockOAuth
 		&i.Resource,
 		&i.MemberID,
 		&i.SsoSettingsID,
+		&i.PerDevice,
 		&i.GrantedAt,
 		&i.ClientKey,
 	)
 	return i, err
+}
+
+const lockOAuthCodeGrant = `-- name: LockOAuthCodeGrant :exec
+SELECT g.id FROM oauth_grants g
+WHERE (g.workspace_id, g.id) IN (SELECT oc.workspace_id, oc.grant_id FROM oauth_codes oc WHERE oc.code_hash = $1)
+  AND g.revoked_at IS NULL
+FOR NO KEY UPDATE OF g
+`
+
+// Taken before the code, the order a revocation locks in.
+func (q *Queries) LockOAuthCodeGrant(ctx context.Context, codeHash []byte) error {
+	_, err := q.db.Exec(ctx, lockOAuthCodeGrant, codeHash)
+	return err
 }
 
 const lockOAuthRefreshGrant = `-- name: LockOAuthRefreshGrant :exec
@@ -925,7 +940,7 @@ func (q *Queries) LockOAuthRefreshGrant(ctx context.Context, tokenHash []byte) e
 
 const lockOAuthRefreshToken = `-- name: LockOAuthRefreshToken :one
 SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, t.successor_id, g.scopes, g.resource, g.member_id,
-       g.sso_settings_id, g.created_at AS granted_at, cl.client_id AS client_key
+       g.sso_settings_id, g.per_device, g.created_at AS granted_at, cl.client_id AS client_key
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -944,6 +959,7 @@ type LockOAuthRefreshTokenRow struct {
 	Resource      string
 	MemberID      uuid.UUID
 	SsoSettingsID *uuid.UUID
+	PerDevice     bool
 	GrantedAt     time.Time
 	ClientKey     string
 }
@@ -962,6 +978,7 @@ func (q *Queries) LockOAuthRefreshToken(ctx context.Context, tokenHash []byte) (
 		&i.Resource,
 		&i.MemberID,
 		&i.SsoSettingsID,
+		&i.PerDevice,
 		&i.GrantedAt,
 		&i.ClientKey,
 	)

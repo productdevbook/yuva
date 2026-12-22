@@ -7,6 +7,7 @@ import (
 	"io"
 	"iter"
 	"log/slog"
+	"math"
 	"net"
 	"slices"
 	"strconv"
@@ -524,7 +525,7 @@ func (s *Server) validateListImport(ctx context.Context, imp store.ListImport, d
 			return false, s.st.SaveListImportDomains(ctx, store.SaveListImportDomainsParams{WorkspaceID: ws, ID: imp.ID, Domains: mustJSON(domains)})
 		}
 		rows = importRows(f, cols, nil, domains)
-		named := importTagNames(rows)
+		named := importTagNames(rows, importMaxTagNames)
 		for start := 0; start < len(rows); start += importBatch {
 			batch := make([]*importRow, 0, importBatch)
 			for i := start; i < min(start+importBatch, len(rows)); i++ {
@@ -589,7 +590,7 @@ func (s *Server) importListImport(ctx context.Context, imp store.ListImport, dea
 	domains := map[string]bool{}
 	_ = json.Unmarshal(imp.Domains, &domains)
 	rows := importRows(f, cols, importConstants(imp.Constants), domains)
-	named := importTagNames(rows)
+	named := importTagNames(rows, importMaxTagNames)
 	if imp.ListID == nil {
 		return s.importContactRows(ctx, imp, rows, named, deadline)
 	}
@@ -806,7 +807,8 @@ func eachImportTag(cell string) iter.Seq[string] {
 	}
 }
 
-func importTagNames(rows []importRow) []string {
+// importTagNames are the different names in the tags column, at most limit of them.
+func importTagNames(rows []importRow, limit int) []string {
 	seen := map[string]bool{}
 	names := []string{}
 	for _, r := range rows {
@@ -814,7 +816,7 @@ func importTagNames(rows []importRow) []string {
 			if seen[name] {
 				continue
 			}
-			if len(names) == importMaxTagNames {
+			if len(names) == limit {
 				return names
 			}
 			seen[name] = true
@@ -833,7 +835,7 @@ func unknownImportTags(ctx context.Context, q *store.Queries, ws uuid.UUID, name
 
 // lockImportTags finds the tags a batch names and holds them until it is written.
 func lockImportTags(ctx context.Context, q *store.Queries, ws uuid.UUID, rows []importRow) (map[string]uuid.UUID, error) {
-	names := importTagNames(rows)
+	names := importTagNames(rows, math.MaxInt)
 	if len(names) == 0 {
 		return nil, nil
 	}

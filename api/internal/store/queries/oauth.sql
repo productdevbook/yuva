@@ -98,9 +98,16 @@ ORDER BY i.name, i.id;
 INSERT INTO oauth_codes (workspace_id, id, grant_id, code_hash, redirect_uri, redirect_uri_sent, code_challenge, created_at, expires_at)
 VALUES (@workspace_id, @id, @grant_id, @code_hash, @redirect_uri, @redirect_uri_sent, @code_challenge, @created_at, @expires_at);
 
+-- name: LockOAuthCodeGrant :exec
+-- Taken before the code, the order a revocation locks in.
+SELECT g.id FROM oauth_grants g
+WHERE (g.workspace_id, g.id) IN (SELECT oc.workspace_id, oc.grant_id FROM oauth_codes oc WHERE oc.code_hash = $1)
+  AND g.revoked_at IS NULL
+FOR NO KEY UPDATE OF g;
+
 -- name: LockOAuthCode :one
 SELECT oc.workspace_id, oc.id, oc.grant_id, oc.redirect_uri, oc.redirect_uri_sent, oc.code_challenge, oc.expires_at, oc.used_at,
-       g.scopes, g.resource, g.member_id, g.sso_settings_id, g.created_at AS granted_at, cl.client_id AS client_key
+       g.scopes, g.resource, g.member_id, g.sso_settings_id, g.per_device, g.created_at AS granted_at, cl.client_id AS client_key
 FROM oauth_codes oc
 JOIN oauth_grants g ON g.workspace_id = oc.workspace_id AND g.id = oc.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -123,7 +130,7 @@ FOR NO KEY UPDATE OF g;
 
 -- name: LockOAuthRefreshToken :one
 SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, t.successor_id, g.scopes, g.resource, g.member_id,
-       g.sso_settings_id, g.created_at AS granted_at, cl.client_id AS client_key
+       g.sso_settings_id, g.per_device, g.created_at AS granted_at, cl.client_id AS client_key
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
