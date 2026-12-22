@@ -1,6 +1,7 @@
 import { msg } from "@lingui/core/macro"
 import type { ChangelogLabel, ClientWhatsNewEntry } from "../client/api"
 import { el, textButton } from "../panel/helpers"
+import { focusKeeper } from "../panel/focus"
 import { icons } from "../panel/icons"
 import { readStored, writeStored, type AppContext } from "../types"
 import { updatesSince } from "../updates"
@@ -24,6 +25,7 @@ export function whatsNewApp(context: AppContext, t: Translate, root: HTMLElement
   let failed = false
   let single: { entry?: ClientWhatsNewEntry; failed?: boolean } = {}
   let destroyed = false
+  const focus = focusKeeper(root)
 
   const labelText = (label: ChangelogLabel): string =>
     label === "new" ? t(msg`New`) : label === "improved" ? t(msg`Improved`) : t(msg`Fixed`)
@@ -98,6 +100,7 @@ export function whatsNewApp(context: AppContext, t: Translate, root: HTMLElement
   function go(next: Screen): void {
     stack.push(screen)
     screen = next
+    focus.arrive()
     if (next.kind === "entry") void loadEntry(next.id)
     render()
     root.scrollTop = 0
@@ -107,6 +110,7 @@ export function whatsNewApp(context: AppContext, t: Translate, root: HTMLElement
     const previous = stack.pop()
     if (!previous) return context.back()
     screen = previous
+    focus.arrive()
     render()
     root.scrollTop = 0
   }
@@ -125,6 +129,7 @@ export function whatsNewApp(context: AppContext, t: Translate, root: HTMLElement
     for (const entry of items) {
       const row = el("button", "wn-entry")
       row.type = "button"
+      row.dataset.key = entry.id
       const title = el("b", "", entry.title)
       title.dir = "auto"
       row.append(meta(entry), title)
@@ -136,8 +141,11 @@ export function whatsNewApp(context: AppContext, t: Translate, root: HTMLElement
       row.addEventListener("click", () => go({ kind: "entry", id: entry.id }))
       list.append(row)
     }
-    if (cursor)
-      list.append(textButton(loading ? t(msg`Loading…`) : t(msg`Load more`), "link brand", () => void load(true)))
+    if (cursor) {
+      const more = textButton(loading ? t(msg`Loading…`) : t(msg`Load more`), "link brand", () => void load(true))
+      more.dataset.key = "more"
+      list.append(more)
+    }
     if (failed) list.append(el("p", "error", t(msg`Could not load this. Try again.`)))
     return [list, el("div", "fill")]
   }
@@ -183,7 +191,7 @@ export function whatsNewApp(context: AppContext, t: Translate, root: HTMLElement
     if (screen.kind === "list") nodes.push(...listNodes())
     else nodes.push(backRow(), ...entryNodes(screen.id))
     const scroll = root.scrollTop
-    root.replaceChildren(...nodes)
+    focus.draw(() => root.replaceChildren(...nodes))
     root.scrollTop = scroll
   }
 

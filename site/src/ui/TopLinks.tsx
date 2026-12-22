@@ -24,7 +24,7 @@ export default function TopLinks({ locale, paths, children }: Props) {
         X
       </a>
       <LangMenu locale={locale} paths={paths} className="hidden px-2.5 md:block" />
-      <ThemeToggle locale={locale} className="ms-1 hidden md:inline-flex min-[1180px]:hidden" />
+      <ThemeToggle locale={locale} className="ms-1 max-md:hidden min-[1180px]:hidden" />
       {children}
     </div>
   )

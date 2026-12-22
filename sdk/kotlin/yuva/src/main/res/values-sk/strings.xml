@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Neprečítané</string>
     <string name="yuva_error_attachment_mismatch">Snímku obrazovky sa nepodarilo prečítať ako obrázok. Vyberte inú.</string>
     <string name="yuva_error_attachment_too_large">Snímka obrazovky je príliš veľká. Odstráňte ju alebo vyberte menšiu.</string>
-    <string name="yuva_error_attachment_type">Tento typ súboru sa nedá odoslať. Vyberte fotku alebo snímku obrazovky.</string>
+    <string name="yuva_error_attachment_type">Tento typ súboru sa nedá odoslať.</string>
     <string name="yuva_error_generic">Niečo sa pokazilo.</string>
     <string name="yuva_error_network">Bez pripojenia. Skontrolujte internet a skúste to znova.</string>
     <string name="yuva_error_retry">Skúsiť znova</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">Táto verzia aplikácie už nie je podporovaná. Ak chcete pokračovať, aktualizujte ju.</string>
     <string name="yuva_update_action">Aktualizovať</string>
     <string name="yuva_update_later">Neskôr</string>
+    <string name="yuva_email_ask">Momentálne nie je nikto k dispozícii. Zanechajte nám e-mail a odpoveď pošleme aj tam.</string>
+    <string name="yuva_email_label">E-mailová adresa</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Uložiť</string>
+    <string name="yuva_email_cancel">Zrušiť</string>
+    <string name="yuva_email_sent_title">Skontrolujte si schránku</string>
+    <string name="yuva_email_sent">Poslali sme odkaz na %1$s. Otvorte ho, aby vám odpovede chodili aj e-mailom.</string>
+    <string name="yuva_email_change">Zmeniť adresu</string>
+    <string name="yuva_email_resend">Odoslať znova</string>
+    <string name="yuva_email_resent">Poslali sme ho znova.</string>
+    <string name="yuva_email_limited">Potvrdenie sa teraz nepodarilo odoslať. Skúste to neskôr.</string>
+    <string name="yuva_email_undeliverable_title">Nepodarilo sa nám spojiť s %1$s</string>
+    <string name="yuva_email_undeliverable">Táto adresa neprijíma poštu. Skontrolujte, či v nej nie je preklep.</string>
+    <string name="yuva_email_confirmed">Odpovede budú chodiť aj na %1$s</string>
+    <string name="yuva_email_saved">Ďakujeme! Keď potvrdíte %1$s, pošleme vám e-mail, ak tu už nebudete, keď odpovieme.</string>
+    <string name="yuva_email_invalid">Zadajte platnú e-mailovú adresu.</string>
+    <string name="yuva_email_too_many">Príliš veľa pokusov. Chvíľu počkajte a skúste to znova.</string>
+    <string name="yuva_email_failed">Váš e-mail sa nepodarilo uložiť. Skúste to znova.</string>
+    <string name="yuva_thread_attach_files">Pripojiť súbory</string>
+    <string name="yuva_attach_photos">Fotky</string>
+    <string name="yuva_attach_files">Súbory</string>
+    <string name="yuva_attachment_remove">Odstrániť %1$s</string>
+    <string name="yuva_attachment_too_many">Pripojiť môžete najviac %1$d súborov.</string>
+    <string name="yuva_feedback_attachment">Príloha</string>
 </resources>

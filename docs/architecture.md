@@ -1967,6 +1967,14 @@ inline thread inside a product's own panel.
   `email_confirmation` on the client contact and the `contact.updated` frame: `sent` (until
   `expires_at`, then it asks for the address again), `undeliverable` (an inline field to fix the
   address) and `confirmed` (a quiet line).
+- Focus moves into the panel when the launcher or a method opens it and on every new screen (the composer, else
+  the heading or first control), and a re-render keeps it on the same control. Nothing takes focus on page
+  load. At 480 px and narrower the open panel is modal and holds `Tab`.
+- The open state, screen and unsent text live in `sessionStorage` (`yuva:<channel>:tab`) with the identity
+  subject, so the chat survives a page load in the same tab; `signOut()` or another subject clears them.
+- While the first message of a new conversation is typed (12 characters, 600 ms pause), the widget sends its first
+  200 characters to the help search without `final`, so drafts stay out of the search report, and shows up to three
+  articles above the composer. It needs no session; an opened article is sent as `help_article_id`.
 - Each panel language is its own content-hashed chunk (`/widget/yuva-panel-<locale>-<hash>.js`), so
   `/yuva-chat.js` carries no catalog and a visitor downloads one.
 - Home offers apps inside the same panel, loaded on first use from a chunk of their own
@@ -2037,8 +2045,10 @@ inline thread inside a product's own panel.
 ### In-app messaging (mobile)
 
 - `sdk/swift` (Swift package `YuvaKit`): a headless client plus SwiftUI screens (conversation list,
-  thread, composer, attachments, feedback form, the rating card and the status line), mailing list
-  subscriptions, opt-in shake to send feedback, and analytics (`YuvaAnalytics`).
+  thread, composer, attachments, feedback form, the rating card, the e-mail card and the status line), mailing list
+  subscriptions, opt-in shake to send feedback, and analytics (`YuvaAnalytics`). Both SDKs keep downloaded
+  attachments in one temporary directory per channel and delete it, with the images in memory, at `signOut()`
+  and when `identify()` starts a session for another user.
 - `sdk/kotlin`: the same for Android, Compose UI.
 - The apps talk to `/client/v1` with the public key of an `app` channel: like a chat key it starts
   contact sessions and can be rotated, anonymous use is off unless the channel allows it, and the
@@ -3668,6 +3678,10 @@ in six steps (M15.1–M15.6 in the roadmap). Decisions:
   moves the day's sequence so the fold stops counting until the next one. No Postgres extension. The query
   layer sits behind a `Store` interface so a column store can be added later without a contract change;
   Postgres is the only store in M15 and fits up to about 100M events a month per property.
+  Measured on 2026-12-21 on GitHub's 4-CPU runner, which also runs Postgres and the load generator: 3,369
+  to 4,952 events a second in three runs of 300,000 events, none refused, at most 252 MiB of Go memory. The
+  nightly load test asks for 5,000 a second and fails under 3,000 or over a query target on two of its three
+  runners.
 - **Events, goals, funnels (M15.2).** Custom and built-in events (`outbound_click` and `file_download`
   with an http(s) `url`, `not_found`, `chat_open`) carry up to 30 props (keys 1–300 characters, none
   starting with `$` or `yuva_`; text up to 2,000 characters; e-mail-shaped values dropped and counted as

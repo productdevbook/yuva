@@ -146,7 +146,8 @@ unter `/` auf dieser Domain (die Servereinstellung ist `YUVA_STATUS_DOMAINS` in 
 Panel, Widget, öffentliche Seiten und Assistenten teilen sich eine Volltextsuche pro Sprache. Alle Wörter
 müssen passen, und das letzte passt als Präfix, sodass Ergebnisse schon beim Tippen erscheinen; hat kein
 Artikel alle Wörter, werden Artikel mit einigen davon gezeigt. Der Titel wiegt am meisten, dann die
-Schlüsselwörter, dann der Text. Suchen von Mitgliedern im Panel werden nicht gezählt.
+Schlüsselwörter, dann der Text. Suchen von Mitgliedern im Panel werden nicht gezählt,
+ebenso wenig die [Artikelvorschläge](widget.md#was-besucher-sehen) des Widgets, während ein Besucher schreibt.
 
 Der Bericht (Hilfe → das Center → Bericht oder `GET /v1/help-centers/{centerId}/report?days=7|30|90`)
 zeigt für die letzten 7, 30 oder 90 Tage:

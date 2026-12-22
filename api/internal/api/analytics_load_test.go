@@ -185,7 +185,7 @@ func loadIngest(t *testing.T, h *harness, rep *loadReport) {
 	}()
 	client := &http.Client{Transport: &http.Transport{MaxIdleConnsPerHost: 256, MaxConnsPerHost: 256}}
 	url := h.url + "/client/v1/analytics/" + key
-	var accepted, refused, busy atomic.Int64
+	var accepted, limited, refused, busy atomic.Int64
 	mem := sampleMemory()
 	cpu0, start := cpuSeconds(), time.Now()
 	jobs := make(chan int, rate)
@@ -196,7 +196,7 @@ func loadIngest(t *testing.T, h *harness, rep *loadReport) {
 			defer wg.Done()
 			r := rand.New(rand.NewPCG(uint64(w), 7))
 			for i := range jobs {
-				ip := fmt.Sprintf("100.%d.%d.%d", 64+r.IntN(64), r.IntN(256), r.IntN(256))
+				ip := fmt.Sprintf("11.%d.%d.%d", r.IntN(256), r.IntN(256), r.IntN(256))
 				body := fmt.Sprintf(`{"n":"pageview","u":"https://example.com/p/%d?utm_source=s%d","r":"https://www.google.com/","w":%d}`, r.IntN(500), i%40, 360+r.IntN(1600))
 				req, _ := http.NewRequest(http.MethodPost, url, strings.NewReader(body))
 				req.Header.Set("Content-Type", "text/plain")
@@ -214,6 +214,8 @@ func loadIngest(t *testing.T, h *harness, rep *loadReport) {
 				switch res.StatusCode {
 				case http.StatusAccepted:
 					accepted.Add(1)
+				case http.StatusTooManyRequests:
+					limited.Add(1)
 				case http.StatusServiceUnavailable:
 					busy.Add(1)
 				default:
@@ -223,13 +225,11 @@ func loadIngest(t *testing.T, h *harness, rep *loadReport) {
 		}()
 	}
 	tick := time.NewTicker(10 * time.Millisecond)
-	per := rate / 100
-	n := 0
-	for time.Since(start) < time.Duration(seconds)*time.Second {
+	offered := rate * seconds
+	for n := 0; n < offered; {
 		<-tick.C
-		for i := 0; i < per; i++ {
+		for due := min(offered, int(time.Since(start).Seconds()*float64(rate))); n < due; n++ {
 			jobs <- n
-			n++
 		}
 	}
 	tick.Stop()
@@ -244,13 +244,27 @@ func loadIngest(t *testing.T, h *harness, rep *loadReport) {
 	}
 	cpu := cpuSeconds() - cpu0
 	total, heap := mem.end()
+	var stored int64
+	if err := h.st.Pool.QueryRow(context.Background(), "SELECT count(*) FROM "+analytics.EventsTable+" WHERE workspace_id = $1 AND property_id = $2", tm.ws, id).Scan(&stored); err != nil {
+		t.Fatal(err)
+	}
+	perSecond := float64(accepted.Load()) / sent.Seconds()
 	flushMu.Lock()
 	defer flushMu.Unlock()
 	rep.add(t, "## Ingest: %d events/s asked for %ds", rate, seconds)
-	rep.add(t, "- accepted %d (%.0f/s), 503 %d, other %d; CPU %.1f cores (server and load generator in one process)",
-		accepted.Load(), float64(accepted.Load())/sent.Seconds(), busy.Load(), refused.Load(), cpu/sent.Seconds())
+	rep.add(t, "- accepted %d of %d offered (%.0f/s), 429 %d, 503 %d, other %d, stored %d; CPU %.1f cores (server and load generator in one process)",
+		accepted.Load(), offered, perSecond, limited.Load(), busy.Load(), refused.Load(), stored, cpu/sent.Seconds())
 	rep.add(t, "- flush p50 %v, p95 %v, max %v over %d flushes", quantile(flushes, 0.5), quantile(flushes, 0.95), slices.Max(append(flushes, 0)), len(flushes))
 	rep.add(t, "- peak Go memory %d MiB (heap objects %d MiB); target under 384 MiB", total>>20, heap>>20)
+	if accepted.Load()*100 < int64(offered)*99 {
+		t.Errorf("ingest accepted %d of %d offered", accepted.Load(), offered)
+	}
+	if floor := float64(rate) * 0.6; perSecond < floor {
+		t.Errorf("ingest ran at %.0f events a second, under %.0f", perSecond, floor)
+	}
+	if stored*100 < accepted.Load()*99 {
+		t.Errorf("stored %d of %d accepted events", stored, accepted.Load())
+	}
 	if busy.Load() > 0 {
 		t.Errorf("the buffer refused %d events", busy.Load())
 	}

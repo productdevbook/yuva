@@ -1,7 +1,8 @@
 # Operations
 
 How to upgrade, back up, restore and watch a Yuva server. The examples use the Compose setup from
-the [install guide](install.md) and run from its directory.
+the [install guide](install.md) and run from its directory; for the Helm chart see
+[Kubernetes (Helm)](#kubernetes-helm).
 
 ## Upgrading to 0.1.0
 
@@ -152,6 +153,193 @@ docker compose start yuva
 ```
 
 A backup from an older version is migrated forward when the server starts.
+
+## Kubernetes (Helm)
+
+The same tasks for the [Helm chart](install.md#kubernetes-with-helm), written for the release, namespace
+and Secret `yuva` of the install guide. If yours differ, change `-n yuva`, `deploy/yuva`, the Secret's
+name and key (`secrets.existingSecret`, `secrets.keys`) and the claim `yuva-attachments`
+(`persistence.attachments.existingClaim`).
+
+### Upgrade the release
+
+1. Read the release notes of every version between yours and the new one.
+2. [Back up](#back-up-the-release) the database and the attachments.
+3. Upgrade with your `values.yaml`. If it sets `image.tag` or `image.digest`, change that too:
+
+   ```sh
+   helm upgrade yuva oci://ghcr.io/productdevbook/charts/yuva --version 0.8.0 -n yuva -f values.yaml
+   kubectl -n yuva rollout status deploy/yuva --timeout=10m
+   ```
+
+The `migrate` init container runs the migrations before the new pod starts, and the rollout ends when
+`/readyz` answers `200`. If it does not end, read what the migrations said:
+
+```sh
+kubectl -n yuva logs deploy/yuva -c migrate
+```
+
+With attachments on a volume the old pod stops first, so Yuva is away until the new one is ready.
+
+### Back up the release
+
+1. Dump the database, from a temporary pod that reads `YUVA_DATABASE_URL` from the Secret. Use the
+   `postgres` image of your server's major version:
+
+   ```sh
+   kubectl -n yuva apply -f - <<'EOF'
+   apiVersion: v1
+   kind: Pod
+   metadata:
+     name: yuva-pgtools
+   spec:
+     restartPolicy: Never
+     containers:
+       - name: pgtools
+         image: postgres:18
+         command: [sleep, infinity]
+         env:
+           - name: YUVA_DATABASE_URL
+             valueFrom:
+               secretKeyRef:
+                 name: yuva
+                 key: YUVA_DATABASE_URL
+   EOF
+   kubectl -n yuva wait --for=condition=Ready pod/yuva-pgtools --timeout=5m
+   kubectl -n yuva exec yuva-pgtools -- sh -c 'pg_dump -Fc "$YUVA_DATABASE_URL"' > yuva-$(date +%F).dump
+   kubectl -n yuva delete pod yuva-pgtools --now
+   ```
+
+2. Then archive the attachments, from a temporary pod on the server's node, because the volume can be
+   mounted on one node only:
+
+   ```sh
+   NODE=$(kubectl -n yuva get pod -l app.kubernetes.io/instance=yuva -o jsonpath='{.items[0].spec.nodeName}')
+   kubectl -n yuva apply -f - <<EOF
+   apiVersion: v1
+   kind: Pod
+   metadata:
+     name: yuva-files
+   spec:
+     nodeName: $NODE
+     restartPolicy: Never
+     securityContext:
+       runAsUser: 65532
+       runAsGroup: 65532
+     containers:
+       - name: files
+         image: alpine
+         command: [sleep, infinity]
+         volumeMounts:
+           - name: attachments
+             mountPath: /data
+             readOnly: true
+     volumes:
+       - name: attachments
+         persistentVolumeClaim:
+           claimName: yuva-attachments
+   EOF
+   kubectl -n yuva wait --for=condition=Ready pod/yuva-files --timeout=5m
+   kubectl -n yuva exec yuva-files -- tar czf - -C /data --exclude ./lost+found . > yuva-attachments-$(date +%F).tgz
+   kubectl -n yuva delete pod yuva-files --now
+   ```
+
+   With `storage.driver: s3` skip this step: use the provider's versioning or replication, or copy the
+   bucket with `rclone sync`.
+
+3. Keep `YUVA_MASTER_KEY` apart from both ([Master key](install.md#master-key)). It is in the Secret, not
+   in the dump.
+
+Keep a file only if its command ended without an error.
+
+### Restore the release
+
+The Secret must hold the `YUVA_MASTER_KEY` the backup was made with. On a new cluster, [install](install.md#kubernetes-with-helm)
+the chart with it first.
+
+1. Stop the server:
+
+   ```sh
+   kubectl -n yuva scale deploy/yuva --replicas=0
+   kubectl -n yuva wait --for=delete pod -l app.kubernetes.io/instance=yuva --timeout=2m
+   ```
+
+2. Start the `yuva-pgtools` pod again (the `apply` and `wait` commands of [backup](#back-up-the-release) step 1).
+   Then empty the database, which **deletes everything in it**, and restore the dump:
+
+   ```sh
+   kubectl -n yuva exec yuva-pgtools -- sh -c \
+     'psql -v ON_ERROR_STOP=1 -c "DROP SCHEMA public CASCADE" -c "CREATE SCHEMA public" "$YUVA_DATABASE_URL"'
+   kubectl -n yuva exec -i yuva-pgtools -- sh -c \
+     'pg_restore --no-owner -d "$YUVA_DATABASE_URL"' < yuva-2026-10-07.dump
+   kubectl -n yuva delete pod yuva-pgtools --now
+   ```
+
+   The database user must own the database. If it does not, create a new empty database, put its URL in the
+   Secret before you start the pod, and leave out the `psql` command.
+
+3. Replace the attachments with the archive:
+
+   ```sh
+   kubectl -n yuva apply -f - <<'EOF'
+   apiVersion: v1
+   kind: Pod
+   metadata:
+     name: yuva-files
+   spec:
+     restartPolicy: Never
+     securityContext:
+       runAsUser: 65532
+       runAsGroup: 65532
+     containers:
+       - name: files
+         image: alpine
+         command: [sleep, infinity]
+         volumeMounts:
+           - name: attachments
+             mountPath: /data
+     volumes:
+       - name: attachments
+         persistentVolumeClaim:
+           claimName: yuva-attachments
+   EOF
+   kubectl -n yuva wait --for=condition=Ready pod/yuva-files --timeout=5m
+   kubectl -n yuva exec -i yuva-files -- sh -c \
+     'find /data -mindepth 1 -maxdepth 1 ! -name lost+found -exec rm -rf {} + && tar xzf - -C /data' \
+     < yuva-attachments-2026-10-07.tgz
+   kubectl -n yuva delete pod yuva-files --now
+   ```
+
+   With `storage.driver: s3` skip this step, and bring back missing objects from the provider's versions or
+   your copy.
+
+4. Start the server, with your own `replicaCount` if it is not 1:
+
+   ```sh
+   kubectl -n yuva scale deploy/yuva --replicas=1
+   kubectl -n yuva rollout status deploy/yuva --timeout=10m
+   curl -s https://support.example.com/readyz     # {"status":"ok"}
+   ```
+
+A backup from an older version is migrated forward by the `migrate` init container.
+
+### Roll back an upgrade
+
+`helm rollback` brings back the old version but does not undo migrations, so restore the backup taken before
+the upgrade first. Everything that arrived after that backup is lost.
+
+1. Follow steps 1 to 3 of [Restore the release](#restore-the-release). Leave out step 4: it would start the
+   new version and migrate the database again.
+2. Go back to the previous revision, which also starts the server (`helm history yuva -n yuva` lists them; add
+   a number to choose one):
+
+   ```sh
+   helm rollback yuva -n yuva
+   kubectl -n yuva rollout status deploy/yuva --timeout=10m
+   curl -s https://support.example.com/readyz     # {"status":"ok"}
+   ```
+
+   If Helm 4 reports a conflict on `.spec.replicas`, add `--force-conflicts` to `helm rollback`.
 
 ## Operator commands
 

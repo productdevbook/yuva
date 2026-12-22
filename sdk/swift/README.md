@@ -15,10 +15,33 @@ Update button opens the App Store; pass `onUpdate` to handle it yourself. Withou
 
 ## Push notifications
 
-Push stays with your app. Yuva sends a `message.created` webhook to your backend; when
-`data.contact.online` is false, your backend sends the push itself and puts the conversation's id
-(`data.message.conversation_id`) in the payload as `yuva_conversation_id`, a top-level key next to
-`aps`:
+Your app asks for permission and receives the pushes; the SDK has no notification code of its own.
+There are two ways to send the reply push. Use one: with both, a reply can notify twice.
+
+### Yuva sends the push
+
+In the panel, give the app channel your APNs token key (and your FCM service account if you also
+ship on Android) and turn its push setting on. Hand the SDK the device token:
+
+```swift
+func application(
+    _ application: UIApplication,
+    didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
+) {
+    Yuva.setPushToken(deviceToken)
+}
+```
+
+Call `registerForRemoteNotifications()` at every launch, so the SDK gets the token each time.
+`signOut()` removes the device; call it again once the next user is signed in. A client you drive
+yourself has the same call, `client.setPushToken(deviceToken)`.
+
+### Your backend sends the push
+
+Leave the push setting off and do not call `setPushToken`. Add a `message.created` webhook. When
+`data.message.direction` is `out`, `data.message.kind` is `message` and `data.contact.online` is
+`false`, push to the user in `data.contact.external_ids`, with the conversation's id
+(`data.message.conversation_id`) as `yuva_conversation_id`, a top-level key next to `aps`:
 
 ```json
 {
@@ -30,8 +53,10 @@ Push stays with your app. Yuva sends a `message.created` webhook to your backend
 }
 ```
 
-When the user taps it, pass the notification's `userInfo` to `Yuva.handleNotification` and open
-that conversation:
+### Opening the conversation
+
+Pushes from Yuva and from your backend carry the same key. When the user taps one, pass the
+notification's `userInfo` to `Yuva.handleNotification` and open that conversation:
 
 ```swift
 func userNotificationCenter(
@@ -44,3 +69,11 @@ func userNotificationCenter(
 ```
 
 `YuvaConversationsView(client:openConversationId:)` opens the thread when the binding is set.
+
+## Privacy manifest
+
+YuvaKit ships `PrivacyInfo.xcprivacy` in its resource bundle, and Xcode includes it in your app's privacy
+report. It declares no tracking, `UserDefaults` access with reason `CA92.1`, and this data, linked to
+the user and collected for app functionality: email address, customer support, other user content,
+photos or videos, user ID, device ID and other diagnostic data. If your identity token carries `name`,
+add Name to your app's own manifest and App Store answers. `YuvaAnalytics` has its own manifest.

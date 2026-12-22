@@ -8,17 +8,17 @@
     "#app/*": "./src/*"
   },
   "scripts": {
-    "dev": "bun run registry && hamur dev --host 127.0.0.1 --port 4321",
-    "build": "bun run registry && hamur generate && bun scripts/prune.ts",
+    "dev": "bun scripts/version.ts && bun run registry && hamur dev --host 127.0.0.1 --port 4321",
+    "build": "bun scripts/version.ts && bun run registry && hamur generate && bun scripts/prune.ts",
     "preview": "hamur preview --host 127.0.0.1 --port 4321",
-    "i18n": "lingui extract --clean && lingui compile --strict && bun scripts/i18n-check.ts",
+    "i18n": "bun scripts/version.ts && lingui extract --clean && lingui compile --strict && bun scripts/i18n-check.ts",
     "links": "bun scripts/check-links.ts",
     "check": "bun run format:check && bun run lint && bun run i18n && bun run build && bun run links",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "registry": "bun scripts/registry.ts",
-    "postinstall": "hamur typegen"
+    "postinstall": "bun scripts/version.ts && hamur typegen"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -51,7 +51,7 @@
     "shiki": "4.5.0",
     "tailwindcss": "4.3.5",
     "tw-animate-css": "^1.4.0",
-    "useyuva": "0.0.26",
+    "useyuva": "file:../sdk/js",
     "yaml": "^2.9.1"
   },
   "devDependencies": {

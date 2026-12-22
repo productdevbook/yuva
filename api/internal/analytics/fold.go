@@ -33,36 +33,34 @@ func (s *scope) foldedVisits(until time.Time) {
 }
 
 // openVisitors are the visitors of a folded day with a visit that ended after the fold's cut, whom
-// the fold does not hold in full, and among them those with such a visit begun by until, of whom it
-// holds nothing.
-func openVisitors(ctx context.Context, tx pgx.Tx, ws, property uuid.UUID, f fold) (open, mixed []int64, err error) {
+// the fold does not hold in full, and among them those without such a visit begun by until, whose
+// earlier visits it holds.
+func openVisitors(ctx context.Context, tx pgx.Tx, ws, property uuid.UUID, f fold) (open, held []int64, err error) {
 	rows, err := tx.Query(ctx, `SELECT visitor, bool_or(started_at <= $4) FROM analytics_visits
 		WHERE workspace_id = $1 AND property_id = $2 AND day = $3 AND ended_at > $5 GROUP BY visitor`, ws, property, f.day, f.until, cutOf(f.until))
 	if err != nil {
 		return nil, nil, err
 	}
 	defer rows.Close()
-	open, mixed = []int64{}, []int64{}
 	for rows.Next() {
 		var v int64
-		var m bool
-		if err := rows.Scan(&v, &m); err != nil {
+		var begun bool
+		if err := rows.Scan(&v, &begun); err != nil {
 			return nil, nil, err
 		}
 		open = append(open, v)
-		if m {
-			mixed = append(mixed, v)
+		if !begun {
+			held = append(held, v)
 		}
 	}
-	return open, mixed, rows.Err()
+	return open, held, rows.Err()
 }
 
-// ofVisitors narrows the scope to the visits of some visitors; with until, to those a fold up to
-// until holds, where mixed are the visitors of whom it holds nothing.
-func (s *scope) ofVisitors(visitors []int64, until *time.Time, mixed []int64) {
+// ofVisitors narrows the scope to the visits of some visitors; with until, to those begun by it.
+func (s *scope) ofVisitors(visitors []int64, until *time.Time) {
 	s.visitWhere = append(s.visitWhere, "v.visitor = ANY("+s.arg(visitors)+"::bigint[])")
 	if until != nil {
-		s.visitWhere = append(s.visitWhere, "v.started_at <= "+s.arg(*until), "NOT (v.visitor = ANY("+s.arg(mixed)+"::bigint[]))")
+		s.visitWhere = append(s.visitWhere, "v.started_at <= "+s.arg(*until))
 	}
 }
 

@@ -150,8 +150,15 @@ public struct YuvaInbox: Codable, Sendable {
     private let feedbackCategoryNames: [String]?
     private let feedbackCategoryItemList: [YuvaFeedbackCategoryItem]?
     private let askForRatingValue: Bool?
+    private let chat: ChatSettings?
+
+    private struct ChatSettings: Codable, Sendable {
+        let askEmailOffline: Bool?
+    }
 
     public var askForRating: Bool { askForRatingValue ?? false }
+
+    public var askEmailOffline: Bool { chat?.askEmailOffline ?? false }
 
     public var feedbackCategories: [YuvaFeedbackCategory] {
         (feedbackCategoryNames ?? []).compactMap(YuvaFeedbackCategory.init(rawValue:))
@@ -161,11 +168,21 @@ public struct YuvaInbox: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case id, name, branding, defaultLocale, timezone, mode, openNow, expectedReplyMinutes, presence, status, attachments
-        case appUpdate
+        case appUpdate, chat
         case feedbackCategoryNames = "feedbackCategories"
         case feedbackCategoryItemList = "feedbackCategoryItems"
         case askForRatingValue = "askForRating"
     }
+}
+
+public enum YuvaEmailConfirmationState: String, Codable, Sendable {
+    case sent, undeliverable, confirmed, limited
+}
+
+public struct YuvaEmailConfirmation: Codable, Sendable, Hashable {
+    public let email: String
+    public let state: YuvaEmailConfirmationState
+    public let expiresAt: Date?
 }
 
 public struct YuvaContact: Codable, Sendable {
@@ -173,7 +190,20 @@ public struct YuvaContact: Codable, Sendable {
     public let name: String
     public let email: String?
     public let typedEmail: String?
+    public let emailConfirmation: YuvaEmailConfirmation?
     public let identified: Bool
+
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        email = try container.decodeIfPresent(String.self, forKey: .email)
+        typedEmail = try container.decodeIfPresent(String.self, forKey: .typedEmail)
+        emailConfirmation = try? container.decodeIfPresent(YuvaEmailConfirmation.self, forKey: .emailConfirmation)
+        identified = try container.decode(Bool.self, forKey: .identified)
+    }
+
+    enum CodingKeys: String, CodingKey { case id, name, email, typedEmail, emailConfirmation, identified }
 }
 
 public struct YuvaSession: Codable, Sendable {
@@ -348,6 +378,7 @@ public enum YuvaEvent: Sendable {
     case typing(conversationId: String, typing: Bool, author: YuvaMessageAuthor)
     case presence(YuvaPresence)
     case inboxUpdated(YuvaInbox)
+    case contactUpdated(YuvaContact)
     case resyncRequired
     case connectionChanged(connected: Bool)
 }

@@ -81,6 +81,45 @@ internal object YuvaIcons {
         }
     }
 
+    val Photo: ImageVector by lazy {
+        outline("Photo") {
+            moveTo(6f, 4.5f)
+            horizontalLineToRelative(12f)
+            arcToRelative(2f, 2f, 0f, false, true, 2f, 2f)
+            verticalLineToRelative(11f)
+            arcToRelative(2f, 2f, 0f, false, true, -2f, 2f)
+            horizontalLineToRelative(-12f)
+            arcToRelative(2f, 2f, 0f, false, true, -2f, -2f)
+            verticalLineToRelative(-11f)
+            arcToRelative(2f, 2f, 0f, false, true, 2f, -2f)
+            close()
+            moveTo(4.5f, 17f)
+            lineTo(9.5f, 11.5f)
+            lineTo(13.5f, 16f)
+            lineTo(15.5f, 14f)
+            lineTo(19.5f, 18f)
+            moveTo(15.5f, 8.8f)
+            horizontalLineToRelative(0.01f)
+        }
+    }
+
+    val File: ImageVector by lazy {
+        outline("File") {
+            moveTo(13.5f, 3.5f)
+            horizontalLineTo(7.5f)
+            arcToRelative(2f, 2f, 0f, false, false, -2f, 2f)
+            verticalLineToRelative(13f)
+            arcToRelative(2f, 2f, 0f, false, false, 2f, 2f)
+            horizontalLineToRelative(9f)
+            arcToRelative(2f, 2f, 0f, false, false, 2f, -2f)
+            verticalLineTo(8.5f)
+            close()
+            moveTo(13.5f, 3.5f)
+            verticalLineToRelative(5f)
+            horizontalLineToRelative(5f)
+        }
+    }
+
     val Download: ImageVector by lazy {
         outline("Download") {
             moveTo(12f, 4f)

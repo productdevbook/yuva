@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Okunmadı</string>
     <string name="yuva_error_attachment_mismatch">Bir ekran görüntüsü görsel olarak okunamadı. Başka birini seçin.</string>
     <string name="yuva_error_attachment_too_large">Bir ekran görüntüsü çok büyük. Kaldırın ya da daha küçük birini seçin.</string>
-    <string name="yuva_error_attachment_type">Bu tür bir dosya gönderilemiyor. Bir fotoğraf ya da ekran görüntüsü seçin.</string>
+    <string name="yuva_error_attachment_type">Bu tür bir dosya gönderilemiyor.</string>
     <string name="yuva_error_generic">Bir şeyler ters gitti.</string>
     <string name="yuva_error_network">Bağlantı yok. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="yuva_error_retry">Tekrar dene</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">Uygulamanın bu sürümü artık desteklenmiyor. Devam etmek için güncelleyin.</string>
     <string name="yuva_update_action">Güncelle</string>
     <string name="yuva_update_later">Daha sonra</string>
+    <string name="yuva_email_ask">Şu anda müsait kimse yok. E-posta adresinizi bırakın, yanıtı oraya da gönderelim.</string>
+    <string name="yuva_email_label">E-posta adresi</string>
+    <string name="yuva_email_placeholder">siz@ornek.com</string>
+    <string name="yuva_email_save">Kaydet</string>
+    <string name="yuva_email_cancel">Vazgeç</string>
+    <string name="yuva_email_sent_title">Gelen kutunuzu kontrol edin</string>
+    <string name="yuva_email_sent">%1$s adresine bir bağlantı gönderdik. Yanıtların size e-postayla da ulaşması için bağlantıyı açın.</string>
+    <string name="yuva_email_change">Adresi değiştir</string>
+    <string name="yuva_email_resend">Tekrar gönder</string>
+    <string name="yuva_email_resent">Tekrar gönderdik.</string>
+    <string name="yuva_email_limited">Onay e-postası şu anda gönderilemedi. Daha sonra tekrar deneyin.</string>
+    <string name="yuva_email_undeliverable_title">%1$s adresine ulaşamadık</string>
+    <string name="yuva_email_undeliverable">Bu adres e-posta kabul etmiyor. Yazım hatası olup olmadığını kontrol edin.</string>
+    <string name="yuva_email_confirmed">Yanıtlar %1$s adresine de ulaşacak</string>
+    <string name="yuva_email_saved">Teşekkürler! %1$s adresini onayladığınızda, biz yanıt verirken orada değilseniz size e-posta göndereceğiz.</string>
+    <string name="yuva_email_invalid">Geçerli bir e-posta adresi girin.</string>
+    <string name="yuva_email_too_many">Çok fazla deneme. Biraz bekleyip tekrar deneyin.</string>
+    <string name="yuva_email_failed">E-posta adresiniz kaydedilemedi. Tekrar deneyin.</string>
+    <string name="yuva_thread_attach_files">Dosya ekle</string>
+    <string name="yuva_attach_photos">Fotoğraflar</string>
+    <string name="yuva_attach_files">Dosyalar</string>
+    <string name="yuva_attachment_remove">%1$s kaldır</string>
+    <string name="yuva_attachment_too_many">En fazla %1$d dosya ekleyebilirsiniz.</string>
+    <string name="yuva_feedback_attachment">Ek</string>
 </resources>

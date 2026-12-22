@@ -1,7 +1,8 @@
 # İşletim
 
 Bir Yuva sunucusunu güncelleme, yedekleme, geri yükleme ve izleme. Örnekler
-[kurulum rehberindeki](install.md) Compose kurulumunu kullanır ve onun dizininde çalıştırılır.
+[kurulum rehberindeki](install.md) Compose kurulumunu kullanır ve onun dizininde çalıştırılır; Helm
+chart'ı için [Kubernetes (Helm)](#kubernetes-helm) bölümüne bakın.
 
 ## 0.1.0 sürümüne yükseltme
 
@@ -155,6 +156,193 @@ docker compose start yuva
 ```
 
 Eski bir sürümden alınmış yedek, sunucu başlarken yeni sürüme taşınır.
+
+## Kubernetes (Helm)
+
+Aynı işler [Helm chart'ı](install.md#helm-ile-kubernetes) için; komutlar kurulum rehberindeki `yuva` adlı
+release, namespace ve Secret'a göre yazılmıştır. Sizinkiler farklıysa `-n yuva`, `deploy/yuva`, Secret'ın adı
+ve anahtarı (`secrets.existingSecret`, `secrets.keys`) ile `yuva-attachments` claim'ini
+(`persistence.attachments.existingClaim`) değiştirin.
+
+### Release'i güncelleme
+
+1. Kendi sürümünüzle yeni sürüm arasındaki her sürümün sürüm notlarını okuyun.
+2. Veritabanını ve ekleri [yedekleyin](#releasei-yedekleme).
+3. Kendi `values.yaml` dosyanızla güncelleyin. Dosyada `image.tag` ya da `image.digest` varsa onu da değiştirin:
+
+   ```sh
+   helm upgrade yuva oci://ghcr.io/productdevbook/charts/yuva --version 0.8.0 -n yuva -f values.yaml
+   kubectl -n yuva rollout status deploy/yuva --timeout=10m
+   ```
+
+Migration'ları, yeni pod başlamadan önce `migrate` init container'ı çalıştırır; `/readyz` `200` döndüğünde
+rollout biter. Bitmezse migration'ların çıktısını okuyun:
+
+```sh
+kubectl -n yuva logs deploy/yuva -c migrate
+```
+
+Ekler bir volume'daysa önce eski pod durur; yenisi hazır olana kadar Yuva'ya erişilemez.
+
+### Release'i yedekleme
+
+1. Veritabanını, `YUVA_DATABASE_URL` değerini Secret'tan okuyan geçici bir pod'dan dökün. Sunucunuzun ana
+   sürümündeki `postgres` imajını kullanın:
+
+   ```sh
+   kubectl -n yuva apply -f - <<'EOF'
+   apiVersion: v1
+   kind: Pod
+   metadata:
+     name: yuva-pgtools
+   spec:
+     restartPolicy: Never
+     containers:
+       - name: pgtools
+         image: postgres:18
+         command: [sleep, infinity]
+         env:
+           - name: YUVA_DATABASE_URL
+             valueFrom:
+               secretKeyRef:
+                 name: yuva
+                 key: YUVA_DATABASE_URL
+   EOF
+   kubectl -n yuva wait --for=condition=Ready pod/yuva-pgtools --timeout=5m
+   kubectl -n yuva exec yuva-pgtools -- sh -c 'pg_dump -Fc "$YUVA_DATABASE_URL"' > yuva-$(date +%F).dump
+   kubectl -n yuva delete pod yuva-pgtools --now
+   ```
+
+2. Ardından ekleri, sunucunun node'undaki geçici bir pod'dan arşivleyin; volume yalnızca tek bir node'a
+   bağlanabilir:
+
+   ```sh
+   NODE=$(kubectl -n yuva get pod -l app.kubernetes.io/instance=yuva -o jsonpath='{.items[0].spec.nodeName}')
+   kubectl -n yuva apply -f - <<EOF
+   apiVersion: v1
+   kind: Pod
+   metadata:
+     name: yuva-files
+   spec:
+     nodeName: $NODE
+     restartPolicy: Never
+     securityContext:
+       runAsUser: 65532
+       runAsGroup: 65532
+     containers:
+       - name: files
+         image: alpine
+         command: [sleep, infinity]
+         volumeMounts:
+           - name: attachments
+             mountPath: /data
+             readOnly: true
+     volumes:
+       - name: attachments
+         persistentVolumeClaim:
+           claimName: yuva-attachments
+   EOF
+   kubectl -n yuva wait --for=condition=Ready pod/yuva-files --timeout=5m
+   kubectl -n yuva exec yuva-files -- tar czf - -C /data --exclude ./lost+found . > yuva-attachments-$(date +%F).tgz
+   kubectl -n yuva delete pod yuva-files --now
+   ```
+
+   `storage.driver: s3` ile bu adımı atlayın: sağlayıcının sürümleme ya da çoğaltma özelliğini kullanın veya
+   bucket'ı `rclone sync` ile kopyalayın.
+
+3. `YUVA_MASTER_KEY` değerini ikisinden de ayrı saklayın ([Ana anahtar](install.md#ana-anahtar)). Bu değer
+   dökümde değil, Secret'tadır.
+
+Bir dosyayı yalnızca komutu hatasız bittiyse saklayın.
+
+### Release'i geri yükleme
+
+Secret'ta, yedeğin alındığı `YUVA_MASTER_KEY` değeri bulunmalıdır. Yeni bir cluster'da önce chart'ı bu değerle
+[kurun](install.md#helm-ile-kubernetes).
+
+1. Sunucuyu durdurun:
+
+   ```sh
+   kubectl -n yuva scale deploy/yuva --replicas=0
+   kubectl -n yuva wait --for=delete pod -l app.kubernetes.io/instance=yuva --timeout=2m
+   ```
+
+2. `yuva-pgtools` pod'unu yeniden başlatın ([yedekleme](#releasei-yedekleme) 1. adımındaki `apply` ve `wait`
+   komutları). Sonra veritabanını boşaltın (**içindeki her şey silinir**) ve dökümü geri yükleyin:
+
+   ```sh
+   kubectl -n yuva exec yuva-pgtools -- sh -c \
+     'psql -v ON_ERROR_STOP=1 -c "DROP SCHEMA public CASCADE" -c "CREATE SCHEMA public" "$YUVA_DATABASE_URL"'
+   kubectl -n yuva exec -i yuva-pgtools -- sh -c \
+     'pg_restore --no-owner -d "$YUVA_DATABASE_URL"' < yuva-2026-10-07.dump
+   kubectl -n yuva delete pod yuva-pgtools --now
+   ```
+
+   Veritabanı kullanıcısı veritabanının sahibi olmalıdır. Değilse yeni, boş bir veritabanı oluşturun, pod'u
+   başlatmadan önce URL'sini Secret'a yazın ve `psql` komutunu atlayın.
+
+3. Eklerin yerine arşivi koyun:
+
+   ```sh
+   kubectl -n yuva apply -f - <<'EOF'
+   apiVersion: v1
+   kind: Pod
+   metadata:
+     name: yuva-files
+   spec:
+     restartPolicy: Never
+     securityContext:
+       runAsUser: 65532
+       runAsGroup: 65532
+     containers:
+       - name: files
+         image: alpine
+         command: [sleep, infinity]
+         volumeMounts:
+           - name: attachments
+             mountPath: /data
+     volumes:
+       - name: attachments
+         persistentVolumeClaim:
+           claimName: yuva-attachments
+   EOF
+   kubectl -n yuva wait --for=condition=Ready pod/yuva-files --timeout=5m
+   kubectl -n yuva exec -i yuva-files -- sh -c \
+     'find /data -mindepth 1 -maxdepth 1 ! -name lost+found -exec rm -rf {} + && tar xzf - -C /data' \
+     < yuva-attachments-2026-10-07.tgz
+   kubectl -n yuva delete pod yuva-files --now
+   ```
+
+   `storage.driver: s3` ile bu adımı atlayın; eksik nesneleri sağlayıcının sürümlerinden ya da kopyanızdan geri
+   getirin.
+
+4. Sunucuyu başlatın; `replicaCount` değeriniz 1 değilse kendi değerinizi yazın:
+
+   ```sh
+   kubectl -n yuva scale deploy/yuva --replicas=1
+   kubectl -n yuva rollout status deploy/yuva --timeout=10m
+   curl -s https://support.example.com/readyz     # {"status":"ok"}
+   ```
+
+Eski bir sürümden alınmış yedeği `migrate` init container'ı yeni sürüme taşır.
+
+### Güncellemeyi geri alma
+
+`helm rollback` eski sürümü geri getirir ama migration'ları geri almaz; bu yüzden önce güncellemeden önceki
+yedeği geri yükleyin. O yedekten sonra gelen her şey kaybolur.
+
+1. [Release'i geri yükleme](#releasei-geri-yükleme) bölümünün 1-3. adımlarını izleyin. 4. adımı atlayın: yeni
+   sürümü başlatır ve veritabanını yeniden taşır.
+2. Önceki revizyona dönün; bu, sunucuyu da başlatır (`helm history yuva -n yuva` revizyonları listeler; birini
+   seçmek için numarasını ekleyin):
+
+   ```sh
+   helm rollback yuva -n yuva
+   kubectl -n yuva rollout status deploy/yuva --timeout=10m
+   curl -s https://support.example.com/readyz     # {"status":"ok"}
+   ```
+
+   Helm 4 `.spec.replicas` için çakışma bildirirse `helm rollback` komutuna `--force-conflicts` ekleyin.
 
 ## Operatör komutları
 

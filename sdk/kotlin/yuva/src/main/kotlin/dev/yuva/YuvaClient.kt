@@ -1,7 +1,10 @@
 package dev.yuva
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.net.Uri
 import android.os.SystemClock
+import java.io.File
 import java.io.IOException
 import java.time.Instant
 import java.util.Locale
@@ -78,6 +81,8 @@ class YuvaClient internal constructor(
     private val context: Context?,
     private val appId: String? = context?.packageName,
     clock: () -> Long = SystemClock::elapsedRealtime,
+    internal val files: AttachmentStore<Bitmap> =
+        AttachmentStore(context?.let { File(it.cacheDir, "yuva/${configuration.channelKey}") }),
 ) {
     constructor(context: Context, configuration: YuvaConfiguration, httpClient: OkHttpClient = OkHttpClient()) : this(
         configuration,
@@ -118,6 +123,7 @@ class YuvaClient internal constructor(
 
     init {
         PushRegistry.add(this)?.let(::setPushToken)
+        scope.launch { files.clearFormerLayout() }
         scope.launch {
             shared.subscriptionCount.map { it > 0 }.distinctUntilChanged().collect { active ->
                 if (active) startRealtime() else stopRealtime()
@@ -160,6 +166,7 @@ class YuvaClient internal constructor(
             session = null
             sessionLanguage = null
             lastEventId = 0
+            files.clear()
             store.save(StoredSession(pendingRevoke = pending))
             revoke(pending)
         }
@@ -235,7 +242,11 @@ class YuvaClient internal constructor(
     }
 
     suspend fun setContactEmail(email: String): YuvaContact =
-        request("PUT", "client/v1/contact/email", body = Body(mapOf("email" to email)))
+        request<YuvaContact>("PUT", "client/v1/contact/email", body = Body(mapOf("email" to email))).also(::updateSession)
+
+    private fun updateSession(contact: YuvaContact) {
+        session?.takeIf { it.contact.id == contact.id }?.let { session = it.copy(contact = contact) }
+    }
 
     suspend fun subscriptions(): List<YuvaSubscription> =
         request<YuvaPage<YuvaSubscription>>("GET", "client/v1/subscriptions").items
@@ -252,6 +263,23 @@ class YuvaClient internal constructor(
     }
 
     suspend fun attachment(id: String): ByteArray = requestRaw("GET", "client/v1/attachments/$id")
+
+    suspend fun upload(uri: Uri): YuvaUpload = withContext(Dispatchers.IO) {
+        PickedFile.of(appContext, uri).read(attachmentLimits)
+    }
+
+    internal val attachmentLimits: YuvaAttachmentLimits
+        get() {
+            val channel = session?.inbox?.attachments ?: YuvaAttachmentLimits()
+            return channel.copy(maxBytes = minOf(channel.maxBytes, configuration.maxAttachmentSize))
+        }
+
+    internal suspend fun download(item: YuvaAttachment): File? {
+        files.file(item)?.let { return it }
+        val generation = files.generation
+        val bytes = attachment(item.id)
+        return withContext(Dispatchers.IO) { files.write(bytes, item, generation) }
+    }
 
     suspend fun sendFeedback(
         feedback: YuvaFeedback,
@@ -353,11 +381,13 @@ class YuvaClient internal constructor(
 
     private fun apply(info: YuvaSession, newToken: String, subject: String?, stored: StoredSession) {
         if (token != newToken) lastEventId = 0
+        if (stored.isAnotherUser(subject)) files.clear()
         token = newToken
         session = info
         sessionLanguage = Locale.getDefault().toLanguageTag()
         updates.apply(info.inbox.appUpdate)
-        if (pushJob?.isActive != true) schedulePush()
+        // Unlocked, the registration job can read pushJob before it is assigned and register itself twice.
+        synchronized(pushLock) { if (pushJob?.isActive != true) schedulePush() }
         store.save(
             stored.copy(
                 token = newToken,
@@ -658,6 +688,11 @@ class YuvaClient internal constructor(
                 session = session?.copy(inbox = inbox)
                 updates.apply(inbox.appUpdate)
                 YuvaEvent.InboxUpdated(inbox)
+            }
+            "contact.updated" -> payload {
+                val contact = json.decodeFromJsonElement<YuvaContact>(it)
+                updateSession(contact)
+                YuvaEvent.ContactUpdated(contact)
             }
             else -> null
         }

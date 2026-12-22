@@ -211,7 +211,7 @@ func TestStatusIncidentLinks(t *testing.T) {
 	sp.agent.expectProblem(http.StatusNotFound, "not_found", "PUT", sp.path("/incidents/"+sp.api+"/conversations/"+mine), nil)
 
 	items := sp.agent.expect(http.StatusOK, "GET", sp.path("/incidents/"+inc+"/conversations"), nil).body["items"].([]any)
-	if len(items) != 1 || items[0].(map[string]any)["id"] != mine || items[0].(map[string]any)["status"] != "open" || items[0].(map[string]any)["linked_at"] == nil {
+	if len(items) != 1 || items[0].(map[string]any)["id"] != mine || items[0].(map[string]any)["status"] != "open" || items[0].(map[string]any)["linked_at"] == nil || items[0].(map[string]any)["number"] != conversationOf(sp.agent, mine)["number"] {
 		t.Fatalf("agent sees linked %v", items)
 	}
 	if items := sp.owner.expect(http.StatusOK, "GET", sp.path("/incidents/"+inc+"/conversations?limit=1"), nil); len(items.body["items"].([]any)) != 1 || items.str("next_cursor") == "" {

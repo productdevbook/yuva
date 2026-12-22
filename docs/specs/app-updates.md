@@ -1,5 +1,7 @@
 # App updates (M47)
 
+Status: released in `v0.8.0`, milestone M47 (M47.1–M47.4).
+
 An app that uses the Yuva SDK tells its users when a newer version is in the store, and can stop
 versions that are too old. The prompt is on by default.
 

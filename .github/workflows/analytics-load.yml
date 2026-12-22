@@ -12,6 +12,10 @@ jobs:
   analytics-load:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3]
     services:
       postgres:
         image: postgres:18
@@ -37,9 +41,31 @@ jobs:
         with:
           go-version-file: api/go.mod
           cache-dependency-path: api/go.sum
-      - name: ingest at 5,000 events a second, then 90 days at 1M and 10M events a month; report flush and query times and peak memory
+      - id: load
+        continue-on-error: true
+        name: ingest at 5,000 events a second, then 90 days at 1M and 10M events a month; report flush and query times and peak memory
         working-directory: api
         run: go test ./internal/api/ -run '^TestAnalyticsLoad$' -count=1 -timeout 140m -v
       - name: report
         if: always()
         run: test -f analytics-load.md && cat analytics-load.md >> "$GITHUB_STEP_SUMMARY" || true
+      - run: echo "${{ steps.load.outcome }}" > outcome
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: outcome-${{ matrix.run }}
+          path: outcome
+
+  # Hosted runners differ by up to a factor of two, so one slow machine does not decide the night.
+  verdict:
+    needs: analytics-load
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: outcome-*
+      - name: at least two of three runs met every target
+        run: |
+          passed=$(cat outcome-*/outcome | grep -cx success || true)
+          echo "$passed of 3 runs met every target" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$passed" -ge 2

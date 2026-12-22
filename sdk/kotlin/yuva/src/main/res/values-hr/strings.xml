@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Nepročitano</string>
     <string name="yuva_error_attachment_mismatch">Snimku zaslona nije bilo moguće pročitati kao sliku. Odaberite drugu.</string>
     <string name="yuva_error_attachment_too_large">Snimka zaslona je prevelika. Uklonite je ili odaberite manju.</string>
-    <string name="yuva_error_attachment_type">Ova vrsta datoteke ne može se poslati. Odaberite fotografiju ili snimku zaslona.</string>
+    <string name="yuva_error_attachment_type">Ova vrsta datoteke ne može se poslati.</string>
     <string name="yuva_error_generic">Nešto je pošlo po zlu.</string>
     <string name="yuva_error_network">Nema veze. Provjerite internet i pokušajte ponovno.</string>
     <string name="yuva_error_retry">Pokušaj ponovno</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">Ova verzija aplikacije više nije podržana. Ažurirajte je za nastavak.</string>
     <string name="yuva_update_action">Ažuriraj</string>
     <string name="yuva_update_later">Kasnije</string>
+    <string name="yuva_email_ask">Trenutačno nitko nije dostupan. Ostavite svoju e-adresu i odgovor ćemo poslati i tamo.</string>
+    <string name="yuva_email_label">E-adresa</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Spremi</string>
+    <string name="yuva_email_cancel">Odustani</string>
+    <string name="yuva_email_sent_title">Provjerite svoj sandučić</string>
+    <string name="yuva_email_sent">Poslali smo poveznicu na %1$s. Otvorite je kako bi vam odgovori stizali i e-poštom.</string>
+    <string name="yuva_email_change">Promijeni adresu</string>
+    <string name="yuva_email_resend">Pošalji ponovno</string>
+    <string name="yuva_email_resent">Poslali smo je ponovno.</string>
+    <string name="yuva_email_limited">Potvrdu trenutno nije moguće poslati. Pokušajte ponovno kasnije.</string>
+    <string name="yuva_email_undeliverable_title">Nismo mogli doprijeti do %1$s</string>
+    <string name="yuva_email_undeliverable">Ova adresa ne prima poštu. Provjerite ima li tipfelera.</string>
+    <string name="yuva_email_confirmed">Odgovori će stizati i na %1$s</string>
+    <string name="yuva_email_saved">Hvala! Kad potvrdite %1$s, poslat ćemo vam e-poruku ako vas više ne bude kad odgovorimo.</string>
+    <string name="yuva_email_invalid">Unesite ispravnu e-adresu.</string>
+    <string name="yuva_email_too_many">Previše pokušaja. Pričekajte trenutak i pokušajte ponovno.</string>
+    <string name="yuva_email_failed">Vašu e-adresu nije bilo moguće spremiti. Pokušajte ponovno.</string>
+    <string name="yuva_thread_attach_files">Priloži datoteke</string>
+    <string name="yuva_attach_photos">Fotografije</string>
+    <string name="yuva_attach_files">Datoteke</string>
+    <string name="yuva_attachment_remove">Ukloni %1$s</string>
+    <string name="yuva_attachment_too_many">Možete priložiti najviše %1$d datoteka.</string>
+    <string name="yuva_feedback_attachment">Privitak</string>
 </resources>
