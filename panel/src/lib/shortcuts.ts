@@ -77,6 +77,7 @@ export const SHORTCUTS = {
   quote: "Q",
   unsubscribe: "-",
   print: "=",
+  follow: "+",
 } as const
 
 export function keyLabel(k: string): string[] {

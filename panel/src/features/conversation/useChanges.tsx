@@ -4,6 +4,7 @@ import { toast } from "@/lib/toast"
 import { useConfirm } from "@/lib/confirm"
 import { useEnumText } from "@/lib/enums"
 import { useErrorText } from "@/lib/errors"
+import { useFollow } from "@/features/conversation/follow"
 import {
   useMoveConversation,
   useRedactMessage,
@@ -30,6 +31,8 @@ export function useChanges(c: Conversation, onNext?: () => void) {
   const redactor = useRedactMessage()
   const lists = useListActions()
   const star = useStar()
+  const follow = useFollow()
+  const following = c.follower_ids.includes(me)
   const pinned = usePinnedIds().has(c.id)
   const [confirm, dialog] = useConfirm()
   const mail = c.inbox_purpose === "mail"
@@ -57,6 +60,7 @@ export function useChanges(c: Conversation, onNext?: () => void) {
     dialog,
     pinned,
     starred: !!c.starred,
+    following,
     restoring: trasher.isPending,
     update: (body: ConversationUpdate) => {
       const undo = undoOf(body)
@@ -72,6 +76,7 @@ export function useChanges(c: Conversation, onNext?: () => void) {
     },
     pin: () => lists.pin(c.id, !pinned),
     star: () => star([c.id], !c.starred),
+    follow: () => follow(c.id, !following),
     unread: () => lists.markUnread(c.id),
     restore: () =>
       trasher
