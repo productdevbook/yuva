@@ -82,7 +82,7 @@ Eine Bedingung hat ein `field`, einen `operator` und den Vergleichswert: `values
 | `label` | `in`, `not_in` | `in`: hat eines der Labels. `not_in`: hat keines davon. |
 | `team` | `in`, `not_in`, `is_set`, `is_not_set` | Team-IDs. |
 | `assignee` | `is_set`, `is_not_set` | Ob ein Mitglied zugewiesen ist. |
-| `business_hours` | `equals` | `inside` oder `outside` der Geschäftszeiten des Posteingangs. Ein Posteingang ohne Zeiten ist immer innerhalb. |
+| `business_hours` | `equals` | `inside` oder `outside` der Geschäftszeiten des Posteingangs. Ein Posteingang ohne Zeiten ist immer innerhalb, außer an seinen [geschlossenen Tagen](sla.md#geschlossene-tage). |
 
 `equals` vergleicht exakt; `contains` ignoriert die Schreibweise. Bedingungen werden auf die Unterhaltung geprüft,
 wie sie beim Lauf der Regel ist; eine Regel sieht also, was frühere Regeln geändert haben.

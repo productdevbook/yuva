@@ -229,6 +229,14 @@ JOIN conversations c ON c.workspace_id = s.workspace_id AND c.id = s.conversatio
 WHERE s.workspace_id = @workspace_id AND c.inbox_id = @inbox_id AND s.dropped_at IS NULL
 ORDER BY s.conversation_id;
 
+-- name: ListInboxRunningSLAConversations :many
+-- Rows whose policy stopped applying count too: they keep the due times they had then.
+SELECT s.conversation_id FROM conversation_sla s
+JOIN conversations c ON c.workspace_id = s.workspace_id AND c.id = s.conversation_id
+WHERE s.workspace_id = @workspace_id AND c.inbox_id = @inbox_id
+  AND (s.first_reply_due_at IS NOT NULL OR s.next_reply_due_at IS NOT NULL OR s.resolution_due_at IS NOT NULL)
+ORDER BY s.conversation_id;
+
 -- name: ListInboxesByID :many
 SELECT * FROM inboxes WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]);
 

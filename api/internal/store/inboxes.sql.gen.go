@@ -539,6 +539,40 @@ func (q *Queries) ListInboxPurposes(ctx context.Context, arg ListInboxPurposesPa
 	return items, nil
 }
 
+const listInboxRunningSLAConversations = `-- name: ListInboxRunningSLAConversations :many
+SELECT s.conversation_id FROM conversation_sla s
+JOIN conversations c ON c.workspace_id = s.workspace_id AND c.id = s.conversation_id
+WHERE s.workspace_id = $1 AND c.inbox_id = $2
+  AND (s.first_reply_due_at IS NOT NULL OR s.next_reply_due_at IS NOT NULL OR s.resolution_due_at IS NOT NULL)
+ORDER BY s.conversation_id
+`
+
+type ListInboxRunningSLAConversationsParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+}
+
+// Rows whose policy stopped applying count too: they keep the due times they had then.
+func (q *Queries) ListInboxRunningSLAConversations(ctx context.Context, arg ListInboxRunningSLAConversationsParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listInboxRunningSLAConversations, arg.WorkspaceID, arg.InboxID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var conversation_id uuid.UUID
+		if err := rows.Scan(&conversation_id); err != nil {
+			return nil, err
+		}
+		items = append(items, conversation_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listInboxSLAConversations = `-- name: ListInboxSLAConversations :many
 SELECT s.conversation_id FROM conversation_sla s
 JOIN conversations c ON c.workspace_id = s.workspace_id AND c.id = s.conversation_id

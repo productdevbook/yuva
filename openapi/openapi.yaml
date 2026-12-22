@@ -95,9 +95,9 @@ tags:
   - name: sla
     description: |
       Service level policies: targets for the first reply, the next reply and the resolution of a
-      conversation, counted in the inbox's business hours (plain time when its hours are off). The
-      first enabled policy, in `position` order, whose conditions match a conversation applies to
-      it; `sla` on the conversation shows its targets, due time and state.
+      conversation, counted in the inbox's business hours (plain time when its hours are off; closed
+      days never count). The first enabled policy, in `position` order, whose conditions match a
+      conversation applies to it; `sla` on the conversation shows its targets, due time and state.
 
       - A first-reply target starts at the contact's first message, a next-reply target at a
         contact message that follows a reply, and the resolution target at the conversation's
@@ -3584,6 +3584,10 @@ paths:
         A personal mailbox is updated by its owner, whatever their role, and by owners and admins
         for its `name` and `product_inbox_id` only: any other field from them answers `409 personal_mailbox`; API keys
         and other members get `404`. Its `purpose` stays `mail` (`409 personal_mailbox`).
+
+        A change of `timezone` or `business_hours` recomputes the running SLA targets of the
+        inbox's conversations in the same request: each keeps the business time it had left, and
+        its new due time follows the new calendar. Targets already met or breached stay as they are.
 
         Scope: `inboxes:manage`.
       tags: [inboxes]
@@ -27808,9 +27812,38 @@ components:
           description: Local time, `HH:MM` or `24:00`; after `start`.
           pattern: "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$"
           examples: ["17:30"]
+    BusinessHoursClosure:
+      type: object
+      description: |
+        Whole days, in the inbox's timezone, on which it is closed whatever its weekly hours say. A
+        closure spans at most 366 days, a yearly one at most 31.
+      required: [from, to]
+      properties:
+        from:
+          type: string
+          format: date
+          description: The first closed day.
+          examples: ["2026-12-24"]
+        to:
+          type: string
+          format: date
+          description: The last closed day, not before `from`.
+          examples: ["2027-01-01"]
+        yearly:
+          type: boolean
+          description: |
+            Closed on these days every year, whatever year `from` and `to` name; 29 February counts
+            only in leap years. `false` when absent.
+        name:
+          type: string
+          maxLength: 100
+          description: For members only; never sent on `/client/v1`.
+          examples: ["Winter break"]
     BusinessHours:
       type: object
-      description: When `enabled` is false the inbox counts as always open.
+      description: |
+        When `enabled` is false the inbox counts as always open, except on its closed days
+        (`closures`).
       required: [enabled, intervals]
       properties:
         enabled:
@@ -27820,6 +27853,14 @@ components:
           maxItems: 50
           items:
             $ref: "#/components/schemas/BusinessHoursInterval"
+        closures:
+          type: array
+          maxItems: 100
+          description: |
+            Closed days. Always present in answers. Absent on write keeps the stored list; `[]`
+            clears it.
+          items:
+            $ref: "#/components/schemas/BusinessHoursClosure"
     InboxBranding:
       type: object
       properties:
@@ -36774,7 +36815,7 @@ components:
         - `label` (`in`: has any of the labels, `not_in`: has none of them), `team` (`in`, `not_in`
           with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
         - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
-          inbox without hours is always inside.
+          inbox without hours is always inside, except on its closed days.
         - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
           `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
           brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -42982,7 +43023,9 @@ components:
           $ref: "#/components/schemas/BusinessHours"
         open_now:
           type: boolean
-          description: Within business hours now (always true when they are not enabled).
+          description: |
+            Within business hours now and not on a closed day (always true when the hours are not
+            enabled and today is no closed day).
         expected_reply_minutes:
           type: integer
           format: int32

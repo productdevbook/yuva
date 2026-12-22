@@ -27,10 +27,10 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
 8. [New] A `bad` rating notifies the assignee, else the last member who replied.
 9. [Change] An SLA warning or breach with no assignee and no team goes to members chosen on the
    policy, else everyone with a grant on the inbox. Reason: `slaRecipients` returns nobody.
-10. [Change] Business hours get closed days. Reason: holiday calendars were left out of M28 for scope.
+10. [Exists] Business hours have closed days. Reason: holiday calendars were left out of M28 for scope.
     They are dates the team types, not a public-holiday database.
-11. [Change] Changing business hours, time zone or closures recomputes running SLA targets. Reason:
-    today only a policy change or a move to `mail` does, so due times keep the old calendar.
+11. [Exists] Changing business hours, time zone or closures recomputes running SLA targets. Reason:
+    before, only a policy change or a move to `mail` did, so due times kept the old calendar.
 12. [New] Saved replies and macros hold files; a sent message gets its own copy.
 13. [New] Split moves a customer message (and optionally what follows) to a new conversation. There is
     no undo other than merge [Exists].
@@ -148,16 +148,21 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
 
 ### 2.7 Closed days
 
-- [New] `BusinessHours.closures`: at most 100 of `{from: date, to: date, yearly: bool, name: string
+- [Exists] `BusinessHours.closures`: at most 100 of `{from: date, to: date, yearly: bool, name: string
   (0 to 100)}`. Absent on write keeps the stored list, so older clients do not erase it; `[]` clears.
 - Errors, all `400 validation_failed`: "closures[i].to must not be before from", "a closure spans at
   most 366 days", "a yearly closure spans at most 31 days".
 - Whole civil days in the inbox's time zone; yearly ignores the year (29 February only in leap years).
-- [Change] `enabled: false` means always open except on closures. Reason: a team without weekly hours
+- [Exists] `enabled: false` means always open except on closures. Reason: a team without weekly hours
   still has holidays.
 - [Exists] `open_now`, presence, automatic assignment and the `business_hours` condition use
-  `inboxOpen`; SLA uses `businessClock`. Both learn closures, as does M50's `opens_at` (whichever
-  lands second). `ClientInbox.business_hours` omits `name`.
+  `inboxOpen`; SLA uses `businessClock`. Both know closures (`closedDays` in
+  `api/internal/api/closures.go`); M50's `opens_at` will read the same. `ClientInbox.business_hours` omits
+  `name`.
+- As built (#271): `yearly` and `name` may be left out and are stored as `false` and `""`; answers always carry
+  `closures`. More errors, same code: "business_hours has more than 100 closures", "closures[i] needs from
+  and to", "closures[i].name must be at most 100 characters". A yearly closure over the end of February
+  closes 29 February too. When yearly closures cover every day the SLA counts plain time.
 
 ### 2.8 Saved files
 
@@ -293,7 +298,7 @@ Every new table has `workspace_id` and every query filters by it.
 - [Exists] **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
   PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
 - **sla recipients**: `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
-- **closures**: none; they live in `inboxes.business_hours` jsonb.
+- [Exists] **closures**: no table or migration; they live in `inboxes.business_hours` jsonb.
 - **saved files**: `saved_files (id, workspace_id, canned_reply_id, macro_id, storage_key unique,
   filename, content_type, size_bytes, created_at)`, exactly one owner.
 - **split**: `conversations.split_from_id`, `split_at` (set on both sides).
@@ -329,8 +334,10 @@ Every new table has `workspace_id` and every query filters by it.
 - Rating: queued from `rate`; a repeated rating of the same close replaces the unread item.
 - SLA: `NotifySLA` uses the order of decision 9; away members are skipped, paused ones not pushed
   [Exists]; each target still notifies once.
-- Reclock: in the inbox update's transaction, as the move to `mail` does today: remaining time with
-  the old calendar, new due time with the new one, new `sla_check` jobs; breached and met untouched.
+- [Exists] Reclock: in the inbox update's transaction, as the move to `mail` does: remaining time with
+  the old calendar, new due time with the new one, new `sla_check` jobs; breached and met untouched. As built
+  (#271): paused targets keep their remaining time, a due time already passed stays, a target warned once
+  is not warned again, and a row whose policy stopped applying keeps the time it had left when it was dropped.
 - Split: one transaction, locks as merge; `conversation.updated` (original), `conversation.created`
   (new), re-evaluated SLA for both. No target of the new one starts before `split_at`.
   [Change] `FindConversationByHeaders` prefers the `In-Reply-To` match over newer `References` ones,

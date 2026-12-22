@@ -28,7 +28,11 @@ var weekdayNames = [...]oas.Weekday{oas.Sun, oas.Mon, oas.Tue, oas.Wed, oas.Thu,
 
 func inboxOpen(in store.Inbox, now time.Time) bool {
 	var h oas.BusinessHours
-	if json.Unmarshal(in.BusinessHours, &h) != nil || !h.Enabled {
+	if json.Unmarshal(in.BusinessHours, &h) != nil {
+		return true
+	}
+	closed := closedDaysOf(h.Closures)
+	if !h.Enabled && closed.none() {
 		return true
 	}
 	loc, err := time.LoadLocation(in.Timezone)
@@ -36,6 +40,12 @@ func inboxOpen(in store.Inbox, now time.Time) bool {
 		loc = time.UTC
 	}
 	t := now.In(loc)
+	if closed.on(t.Date()) {
+		return false
+	}
+	if !h.Enabled {
+		return true
+	}
 	day, clock := weekdayNames[t.Weekday()], t.Format("15:04")
 	for _, iv := range h.Intervals {
 		if iv.Day == day && iv.Start <= clock && clock < iv.End {

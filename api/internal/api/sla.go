@@ -315,17 +315,33 @@ func (e *slaRun) retarget(p store.SlaPolicy) {
 // revive brings back a row whose policy stopped applying at dropped: the time from then on does
 // not count, so a target that ran keeps the business time it had left at the drop.
 func (e *slaRun) revive(dropped time.Time) {
+	e.freeze(e.clock, dropped)
+	e.row.DroppedAt = nil
+}
+
+// freeze turns due times into the business time that was left at at, counted by clock.
+func (e *slaRun) freeze(clock businessClock, at time.Time) {
 	for _, t := range slaTargets(e.row) {
 		if *t.due == nil {
 			continue
 		}
-		left := int32(e.clock.between(dropped, **t.due).Round(time.Second) / time.Second)
+		left := int32(clock.between(at, **t.due).Round(time.Second) / time.Second)
 		if *t.targetS != nil {
 			left = min(left, **t.targetS)
 		}
 		*t.remain, *t.due = &left, nil
 	}
-	e.row.DroppedAt = nil
+}
+
+// reclock moves the due times still ahead from the calendar was to the run's, keeping the business
+// time that is left. A target past its due time is a breach whose check has not run yet.
+func (e *slaRun) reclock(was businessClock) {
+	for _, t := range slaTargets(e.row) {
+		if *t.due == nil || *t.breached != nil || !(*t.due).After(e.now) {
+			continue
+		}
+		*t.due = dueTime(e.clock.add(e.now, was.between(e.now, **t.due)))
+	}
 }
 
 // catchUp aligns a revived row with the messages written while it was dropped: a contact still
@@ -385,13 +401,18 @@ func (e *slaRun) settle(status string) {
 	case e.row.PausedAt == nil:
 		e.row.PausedAt = &e.now
 	}
+	e.row.CheckAt = slaCheckAt(e.row)
+}
+
+// slaCheckAt is the earliest due time that can still breach.
+func slaCheckAt(r *store.ConversationSla) *time.Time {
 	var check *time.Time
-	for _, t := range slaTargets(e.row) {
+	for _, t := range slaTargets(r) {
 		if *t.due != nil && *t.breached == nil {
 			check = earliest(check, **t.due)
 		}
 	}
-	e.row.CheckAt = check
+	return check
 }
 
 func slaDue(r *store.ConversationSla) *time.Time {
@@ -676,6 +697,68 @@ func (s *Server) syncSLAConversations(ctx context.Context, q *store.Queries, ev 
 	return nil
 }
 
+// lockInboxSLA lists and locks, in id order, the inbox's conversations a change of the inbox
+// evaluates again: those a policy drives when all, and those with a due time when running.
+func lockInboxSLA(ctx context.Context, q *store.Queries, ws, inboxID uuid.UUID, all, running bool) (driven, due []uuid.UUID, err error) {
+	if all {
+		if driven, err = q.ListInboxSLAConversations(ctx, store.ListInboxSLAConversationsParams{WorkspaceID: ws, InboxID: inboxID}); err != nil {
+			return nil, nil, err
+		}
+	}
+	if running {
+		if due, err = q.ListInboxRunningSLAConversations(ctx, store.ListInboxRunningSLAConversationsParams{WorkspaceID: ws, InboxID: inboxID}); err != nil {
+			return nil, nil, err
+		}
+	}
+	ids := slices.Concat(driven, due)
+	slices.SortFunc(ids, func(a, b uuid.UUID) int { return a.Compare(b) })
+	return driven, due, lockSLAConversations(ctx, q, ws, slices.Compact(ids))
+}
+
+// reclockSLA moves the running targets of conversations locked by lockInboxSLA from the inbox's
+// calendar was to clock, in the transaction that changes the inbox. Paused, met and breached
+// targets stay.
+func (s *Server) reclockSLA(ctx context.Context, q *store.Queries, ev *eventBatch, ws uuid.UUID, ids []uuid.UUID, was, clock businessClock) error {
+	for _, id := range ids {
+		row, err := q.LockConversationSLA(ctx, store.LockConversationSLAParams{WorkspaceID: ws, ConversationID: id})
+		if store.IsNotFound(err) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		before := row
+		run := &slaRun{row: &row, clock: clock, now: s.now()}
+		if row.DroppedAt != nil {
+			run.freeze(was, *row.DroppedAt)
+			if err := q.SaveConversationSLA(ctx, saveSLAParams(row, run.now)); err != nil {
+				return err
+			}
+			continue
+		}
+		run.reclock(was)
+		if !slaShown(before, row) {
+			continue
+		}
+		row.CheckAt = slaCheckAt(&row)
+		if err := q.SaveConversationSLA(ctx, saveSLAParams(row, run.now)); err != nil {
+			return err
+		}
+		if err := q.SetConversationSLADue(ctx, store.SetConversationSLADueParams{WorkspaceID: ws, ID: id, DueAt: slaDue(&row)}); err != nil {
+			return err
+		}
+		queueSLAChecks(ev, before, row, true, run.now)
+		c, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: id})
+		if err != nil {
+			return err
+		}
+		if err := s.showSLA(ctx, q, ev, c, slaBody(row, run.now)); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // buildSLA starts a conversation's targets from its past: the resolution target at its creation
 // (or its import) unless it was ever closed, the reply targets from its public messages. No
 // target starts before the policy was created, so a new policy never breaches old conversations
@@ -829,13 +912,7 @@ func (s *Server) CheckSLA(ctx context.Context, a SLACheckArgs) error {
 		typ := eventSLAWarning
 		if !a.Warn {
 			typ = eventSLABreached
-			var check *time.Time
-			for _, t := range slaTargets(&row) {
-				if *t.due != nil && *t.breached == nil {
-					check = earliest(check, **t.due)
-				}
-			}
-			row.CheckAt = check
+			row.CheckAt = slaCheckAt(&row)
 			if err := q.SaveConversationSLA(ctx, saveSLAParams(row, now)); err != nil {
 				return err
 			}

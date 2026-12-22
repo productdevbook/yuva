@@ -81,7 +81,7 @@ A condition has a `field`, an `operator` and what to compare with: `values` for 
 | `label` | `in`, `not_in` | `in`: has any of the labels. `not_in`: has none of them. |
 | `team` | `in`, `not_in`, `is_set`, `is_not_set` | Team ids. |
 | `assignee` | `is_set`, `is_not_set` | Whether a member is assigned. |
-| `business_hours` | `equals` | `inside` or `outside` the inbox's business hours. An inbox without hours is always inside. |
+| `business_hours` | `equals` | `inside` or `outside` the inbox's business hours. An inbox without hours is always inside, except on its [closed days](sla.md#closed-days). |
 
 `equals` is exact; `contains` ignores case. Conditions are checked on the conversation as it is when the
 rule runs, so a rule sees what earlier rules changed.

@@ -80,7 +80,7 @@ Bir koşulun `field`, `operator` ve karşılaştırılacak değeri vardır: `in`
 | `label` | `in`, `not_in` | `in`: etiketlerden herhangi birine sahip. `not_in`: hiçbirine sahip değil. |
 | `team` | `in`, `not_in`, `is_set`, `is_not_set` | Ekip kimlikleri. |
 | `assignee` | `is_set`, `is_not_set` | Atanmış bir üye olup olmadığı. |
-| `business_hours` | `equals` | Gelen kutusunun mesai saatleri `inside` (içinde) ya da `outside` (dışında). Mesai saati olmayan gelen kutusu her zaman içindedir. |
+| `business_hours` | `equals` | Gelen kutusunun mesai saatleri `inside` (içinde) ya da `outside` (dışında). Mesai saati olmayan gelen kutusu, [kapalı günleri](sla.md#kapalı-günler) dışında her zaman içindedir. |
 
 `equals` birebir eşleşir; `contains` büyük/küçük harfe bakmaz. Koşullar konuşmanın kural çalıştığı andaki hâline
 göre denetlenir; yani bir kural, öncekilerin değiştirdiğini görür.

@@ -66,8 +66,41 @@ Kapatmadan sonra gelen kişi mesajı bir sonraki yanıt hedefi başlatır.
 ## 4. Mesai saatleri ve saat dilimleri
 
 Her hedef yalnızca gelen kutusunun açık olduğu süreyi, gelen kutusunun saat diliminde sayar (gelen
-kutusunun `timezone` ve `business_hours` alanları). Mesai saatleri kapalıysa ya da aralıksız açıksa her saat
-sayılır. Saat değişiklikleri işlenir: var olmayan bir duvar saati atlamanın sonuna kayar.
+kutusunun `timezone` ve `business_hours` alanları). Mesai saatleri kapalıysa ya da aralıksız açıksa kapalı
+günler dışında her saat sayılır. Saat değişiklikleri işlenir: var olmayan bir duvar saati atlamanın sonuna
+kayar.
+
+### Kapalı günler
+
+`business_hours.closures`, resmî tatiller gibi gelen kutusunun kapalı olduğu günleri listeler. Tarihleri
+siz yazarsınız; Yuva'da tatil takvimi yoktur.
+
+```sh
+curl -X PATCH https://support.example.com/v1/inboxes/$INBOX_ID \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"business_hours": {"enabled": true,
+       "intervals": [{"day": "mon", "start": "09:00", "end": "17:00"}],
+       "closures": [{"from": "2026-12-24", "to": "2027-01-01", "yearly": true, "name": "Winter break"},
+                    {"from": "2027-04-23", "to": "2027-04-23"}]}}'
+```
+
+| Alan | Anlamı |
+|---|---|
+| `from`, `to` | Kapalı olan ilk ve son gün; gelen kutusunun saat diliminde tam günler. Bir kapalılık en fazla 366 gün sürer. |
+| `yearly` | `true`, aynı günleri her yıl kapatır; en fazla 31 gün. 29 Şubat yalnızca artık yıllarda sayılır. |
+| `name` | En fazla 100 karakter, ekibiniz içindir. Müşterilere hiç gönderilmez. |
+
+Bir gelen kutusunda en fazla 100 kapalılık olur. Kayıtlı listeyi korumak için `closures` alanını göndermeyin;
+`[]` listeyi temizler. Kapalı günler haftalık saatler kapalıyken de geçerlidir. Bu günlerde SLA süresi
+işlemez, sohbet ekibi uzakta gösterir, otomatik atama bekler ve [kuralların](automation.md)
+`business_hours` koşulu `outside` olur.
+
+### Saatleri değiştirmek
+
+Saatlerdeki, saat dilimindeki ya da kapalı günlerdeki bir değişiklik çalışan her hedefin son tarihini taşır:
+hedef kalan mesai süresini korur ve bu süre şu andan itibaren yeni takvimle sayılır. Duraklatılmış hedefler
+kalan sürelerini korur; karşılanmış ya da aşılmış hedefler olduğu gibi kalır. Uyarısı gönderilmiş bir hedef
+için yeniden uyarı gönderilmez.
 
 ## 5. Duraklatma
 

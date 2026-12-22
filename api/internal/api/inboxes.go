@@ -54,6 +54,9 @@ func inboxBody(in store.Inbox) oas.Inbox {
 	if out.BusinessHours.Intervals == nil {
 		out.BusinessHours.Intervals = []oas.BusinessHoursInterval{}
 	}
+	if out.BusinessHours.Closures == nil {
+		out.BusinessHours.Closures = &[]oas.BusinessHoursClosure{}
+	}
 	return out
 }
 
@@ -232,7 +235,7 @@ func validBusinessHours(h oas.BusinessHours) error {
 			return errValidation("business_hours intervals need HH:MM start and a later end")
 		}
 	}
-	return nil
+	return validClosures(*h.Closures)
 }
 
 func validTimezone(tz string) error {
@@ -306,6 +309,9 @@ func (f *inboxFields) validate() error {
 	}
 	if f.hours.Intervals == nil {
 		f.hours.Intervals = []oas.BusinessHoursInterval{}
+	}
+	if f.hours.Closures == nil {
+		f.hours.Closures = &[]oas.BusinessHoursClosure{}
 	}
 	return validBusinessHours(f.hours)
 }
@@ -549,15 +555,9 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 	}
 	var out oas.Inbox
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		if b.Purpose != nil && *b.Purpose == oas.InboxPurposeMail {
-			// SLA writers hold their conversation before the inbox's share lock, so these go first.
-			early, err := q.ListInboxSLAConversations(ctx, store.ListInboxSLAConversationsParams{WorkspaceID: p.workspaceID, InboxID: req.InboxId})
-			if err != nil {
-				return err
-			}
-			if err := lockSLAConversations(ctx, q, p.workspaceID, early); err != nil {
-				return err
-			}
+		// SLA writers hold their conversation before the inbox's share lock, so these go first.
+		if _, _, err := lockInboxSLA(ctx, q, p.workspaceID, req.InboxId, b.Purpose != nil && *b.Purpose == oas.InboxPurposeMail, b.BusinessHours != nil || b.Timezone != nil); err != nil {
+			return err
 		}
 		if product != nil {
 			if err := productInbox(ctx, q, p, *product); err != nil {
@@ -611,7 +611,11 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			}
 		}
 		if b.BusinessHours != nil {
+			kept := f.hours.Closures
 			f.hours = *b.BusinessHours
+			if f.hours.Closures == nil {
+				f.hours.Closures = kept
+			}
 		}
 		ask := cur.AskForRating
 		if b.AskForRating != nil {
@@ -638,17 +642,15 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			belongsTo = nil
 		}
 		toMail := f.purpose == purposeMail && cur.Purpose != purposeMail
-		var unSLA []uuid.UUID
 		if toMail {
 			if err := mailBlockers(ctx, q, p.workspaceID, cur.ID); err != nil {
 				return err
 			}
-			if unSLA, err = q.ListInboxSLAConversations(ctx, store.ListInboxSLAConversationsParams{WorkspaceID: p.workspaceID, InboxID: cur.ID}); err != nil {
-				return err
-			}
-			if err := lockSLAConversations(ctx, q, p.workspaceID, unSLA); err != nil {
-				return err
-			}
+		}
+		was, clock := inboxClock(cur), inboxClock(store.Inbox{Timezone: f.timezone, BusinessHours: mustJSON(f.hours)})
+		unSLA, running, err := lockInboxSLA(ctx, q, p.workspaceID, cur.ID, toMail, !clock.same(was))
+		if err != nil {
+			return err
 		}
 		in, err := q.UpdateInbox(ctx, store.UpdateInboxParams{
 			WorkspaceID: p.workspaceID, ID: cur.ID, Name: f.name, Slug: f.slug, Description: f.description, Languages: f.languages,
@@ -687,6 +689,9 @@ func (s *Server) UpdateInbox(ctx context.Context, req oas.UpdateInboxRequestObje
 			if err := s.audit(ctx, q, p, oas.AuditInboxPurposeChanged, oas.AuditTargetInbox, in.ID, auditDetails{"from": cur.Purpose, "to": f.purpose}); err != nil {
 				return err
 			}
+		}
+		if err := s.reclockSLA(ctx, q, events, p.workspaceID, running, was, clock); err != nil {
+			return err
 		}
 		if err := s.syncSLAConversations(ctx, q, events, p.workspaceID, unSLA); err != nil {
 			return err

@@ -240,7 +240,7 @@ while it is on; a reopened conversation gets no new resolution target.
 - **Eligible members.** A member is eligible when all of these hold:
   - they have access to the inbox (`member_inbox_access`);
   - they have a fresh realtime connection (`presenceFresh`) and `availability = 'auto'`;
-  - the inbox is inside its business hours (`inboxOpen`);
+  - the inbox is inside its business hours and not on a closed day (`inboxOpen`);
   - they are under the cap;
   - for a team pool, they are a member of the team.
 - **Cap.** The cap counts the member's `open`, non-spam, untrashed conversations across the workspace. Manual assignment ignores the cap; the hand-off menu shows "over cap".
@@ -278,7 +278,7 @@ while it is on; a reopened conversation gets no new resolution target.
 **SLA policies (#140).**
 - **Policies.** `sla_policies (workspace_id, id, name, position, enabled, inbox_ids uuid[], channel_kinds text[], label_ids uuid[], priorities text[], first_reply_minutes, next_reply_minutes, resolution_minutes, warn_minutes default 15)`. An empty array matches anything; at least one target is required. The first enabled policy by `position` whose conditions match applies.
 - **Per-conversation state.** `conversation_sla (workspace_id, conversation_id PK, policy_id, assignee_id_at_outcome, team_id_at_outcome)`, plus for each target `t ∈ {first_reply, next_reply, resolution}`: `t_due_at`, `t_remaining_s` (business seconds left while paused), `t_met_at`, `t_breached_at`, `t_warned_at`, and `paused_at`. The list's `sla_due_at` is `least(open due times)`, stored on `conversations` (indexed `(workspace_id, sla_due_at) WHERE sla_due_at IS NOT NULL`) so the list sorts by `sort=sla_due`.
-- **Clocks.** Every target counts in the inbox's business hours and timezone, and in plain time when hours are off. The arithmetic is one Go function `addBusinessSeconds(inbox, from, secs)`.
+- **Clocks.** Every target counts in the inbox's business hours and timezone, and in plain time when hours are off; closed days (#271) never count. The arithmetic is one Go function `addBusinessSeconds(inbox, from, secs)`.
   - First reply: starts at the first contact message.
   - Next reply: starts at a contact message that follows a team reply.
   - Resolution: starts at creation.
@@ -484,6 +484,23 @@ team), and each id goes through the single change, so events, SLA policies and r
 unknown priority or a team of another workspace is `400 validation_failed` for the whole request; a team without
 the conversation's inbox lists that id in `failed` with `422 team_access`. Neither combines with `inbox_id` or `trashed`.
 
+**Closed days (M49, #271).** `inboxes.business_hours` holds `closures`: at most 100 of `{from, to, yearly, name}`, whole
+civil days in the inbox's timezone. They are dates the team types, not a public-holiday database, which would need
+upkeep for every country and still miss a company's own days. A write without `closures` keeps the stored list, so a
+client that does not know the field cannot erase it. `/client/v1` gets the days without `name`.
+
+- Weekly hours turned off mean always open except on closed days: a team without weekly hours still has holidays.
+- `inboxOpen` (`open_now`, presence, automatic assignment, the `business_hours` condition) and `businessClock` (SLA) read
+  the same `closedDays`. A yearly closure is kept by month and day and walked in a leap year, so one that spans the end
+  of February closes the 29th too. Yearly closures that together cover every day count as plain time in the SLA clock,
+  like hours without intervals: a target could never be due.
+- An inbox update that changes the calendar recomputes the running targets of its conversations in the same transaction:
+  the business time left on the old calendar is counted from now on the new one, and new `sla_check` jobs are queued;
+  the old ones no longer match the due time and do nothing. Met, breached and paused targets stay, and so does a due
+  time already passed, whose breach is about to be recorded. `warned_at` stays: each target warns once. Rows with
+  `dropped_at` get the time they had left as `remaining_s`, so the old due time is never read on the new calendar.
+- The conversations are locked before the inbox, the order SLA writers take.
+
 **Settings objects (M45 API, package K).** `Label.description`, `Inbox.description`, `Inbox.languages` and
 `Inbox.channel_counts` (email, chat, app, api; one grouped read). Canned replies, macros and custom
 fields take `inbox_ids`: empty means every inbox, the writer must see each one, lists take `inbox_id` for
@@ -516,7 +533,6 @@ never customer text, and writes nothing and runs no action.
 **Webhook and event types added:** `team.created`, `team.updated`, `team.deleted`, `conversation.sla_warning`, `conversation.sla_breached`, `automation.triggered` (endpoint action only).
 
 **Left out of M28:**
-- holiday calendars;
 - per-member business hours;
 - skills-based routing;
 - load weighting by channel;
