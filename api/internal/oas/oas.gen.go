@@ -24079,7 +24079,8 @@ type ListImport struct {
 	// importing, `added` and `created_contacts`. In a contact import `valid` counts new
 	// contacts, `existing` addresses that already belong to a contact, and `added` and
 	// `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-	// stay 0. `unknown_tags` counts names, not rows.
+	// stay 0. `unknown_tags` counts names, not rows. `not_tagged` counts rows that were imported
+	// without their tags, so they are in the other counts too.
 	Counts    ListImportCounts `json:"counts"`
 	CreatedAt time.Time        `json:"created_at"`
 
@@ -24134,7 +24135,9 @@ type ListImportColumn struct {
 	// it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
 	// added to new and existing contacts and none is removed; a name no tag has is ignored and
 	// counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
-	// contact attribute named by `attribute`; `skip` ignores the column.
+	// contact attribute named by `attribute`; `skip` ignores the column. A `tags` column needs the
+	// scope `contacts:write` when the import is made, mapped and started (`403 insufficient_scope`),
+	// and tags only the contacts that whoever starts it sees (`not_tagged` counts the others).
 	Field ListImportField `json:"field"`
 
 	// Header The column's name in the header row.
@@ -24153,7 +24156,9 @@ type ListImportColumnMapping struct {
 	// it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
 	// added to new and existing contacts and none is removed; a name no tag has is ignored and
 	// counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
-	// contact attribute named by `attribute`; `skip` ignores the column.
+	// contact attribute named by `attribute`; `skip` ignores the column. A `tags` column needs the
+	// scope `contacts:write` when the import is made, mapped and started (`403 insufficient_scope`),
+	// and tags only the contacts that whoever starts it sees (`not_tagged` counts the others).
 	Field ListImportField `json:"field"`
 	Index int32           `json:"index"`
 }
@@ -24173,7 +24178,8 @@ type ListImportConstant struct {
 // importing, `added` and `created_contacts`. In a contact import `valid` counts new
 // contacts, `existing` addresses that already belong to a contact, and `added` and
 // `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-// stay 0. `unknown_tags` counts names, not rows.
+// stay 0. `unknown_tags` counts names, not rows. `not_tagged` counts rows that were imported
+// without their tags, so they are in the other counts too.
 type ListImportCounts struct {
 	Added           int64 `json:"added"`
 	CreatedContacts int64 `json:"created_contacts"`
@@ -24185,7 +24191,11 @@ type ListImportCounts struct {
 
 	// NoMailDomain The address's domain has no MX, A or AAAA record, or a null MX.
 	NoMailDomain int64 `json:"no_mail_domain"`
-	OptedOut     int64 `json:"opted_out"`
+
+	// NotTagged Rows whose contact existed and is outside the inboxes of whoever started the import: like
+	// `POST /v1/contacts/tags`, the import puts no tags on it. Counted while importing.
+	NotTagged int64 `json:"not_tagged"`
+	OptedOut  int64 `json:"opted_out"`
 
 	// RoleAddress Such as `postmaster@`, `abuse@`, `noreply@`.
 	RoleAddress int64 `json:"role_address"`
@@ -24222,7 +24232,9 @@ type ListImportEventType string
 // it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
 // added to new and existing contacts and none is removed; a name no tag has is ignored and
 // counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
-// contact attribute named by `attribute`; `skip` ignores the column.
+// contact attribute named by `attribute`; `skip` ignores the column. A `tags` column needs the
+// scope `contacts:write` when the import is made, mapped and started (`403 insufficient_scope`),
+// and tags only the contacts that whoever starts it sees (`not_tagged` counts the others).
 type ListImportField string
 
 // ListImportLimits The server's limits on imports.
@@ -24272,7 +24284,8 @@ type ListImportProgress struct {
 	// importing, `added` and `created_contacts`. In a contact import `valid` counts new
 	// contacts, `existing` addresses that already belong to a contact, and `added` and
 	// `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-	// stay 0. `unknown_tags` counts names, not rows.
+	// stay 0. `unknown_tags` counts names, not rows. `not_tagged` counts rows that were imported
+	// without their tags, so they are in the other counts too.
 	Counts    ListImportCounts `json:"counts"`
 	Id        uuid.UUID        `json:"id"`
 	ListId    uuid.UUID        `json:"list_id"`

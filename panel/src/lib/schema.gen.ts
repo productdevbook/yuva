@@ -1012,7 +1012,7 @@ export interface paths {
          *     can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
          *     nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
          *     that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-         *     SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+         *     SLA target breached on a conversation of theirs, or on one without an assignee they are
          *     notified of (`sla_breached`), a scheduled message of
          *     theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
          *     (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
@@ -7871,7 +7871,8 @@ export interface paths {
          * @description A CSV file with one row per refused row of the file: `row` (the line the row starts on,
          *     the header being line 1), `email` as written in the file and `reason`: `invalid_email`,
          *     `no_mail_domain`, `role_address`, `duplicate`, `suppressed`, `opted_out` or `unsubscribed`.
-         *     Cells are quoted and formula-like values defused as in the consent export. Filled while
+         *     A row with `not_tagged` was imported, but its tags were left out: whoever started the import
+         *     does not see its contact. Cells are quoted and formula-like values defused as in the consent export. Filled while
          *     the import runs; `404` once it is 7 days past its end.
          *
          *     Scope: `lists:read`.
@@ -8520,7 +8521,9 @@ export interface paths {
          *     `409 invalid_state` once it finished); a change applies to the next mail, and
          *     `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
          *     change under which the mail still to go out would take more than 365 days. Changing
-         *     `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+         *     `timezone` never moves `scheduled_at`; once a one-off broadcast has started it cannot change until
+         *     its audience is complete (`409 invalid_state`), also while paused, since the audience's days are
+         *     counted in it. While the workspace's `broadcasts.require_signoff`
          *     is on, a scheduled one-off broadcast that has not started keeps what was approved:
          *     `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
          *
@@ -18601,8 +18604,9 @@ export interface components {
          * @description `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
          *     `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
          *     connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
-         *     does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
-         *     of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+         *     does not count. The mark stops no sending. The next mail that goes out, or a change of the SMTP
+         *     account, makes it `ok`; broadcasts, status notices and test mails neither count nor clear it, and
+         *     broadcasts have their own pause conditions. Each change sends `inbox.updated`; when it turns `failing`,
          *     owners and admins (for a personal mailbox its owner) get one e-mail from the server.
          */
         ChannelSending: {
@@ -18612,7 +18616,7 @@ export interface components {
              * @description The first failure of the row. Only while `failing`.
              */
             failing_since?: string;
-            /** @description The latest failure, in the mail server's words, at most 500 characters. Only while `failing`. */
+            /** @description The latest failure, in the mail server's words, at most 500 characters. Of the addresses in it only the sender's are whole; any other keeps its domain (`*@example.com`). Only while `failing`. */
             last_error?: string;
             /**
              * Format: date-time
@@ -24047,8 +24051,8 @@ export interface components {
              */
             warn_minutes: number;
             /**
-             * @description Members notified of a warning or breach while the conversation has neither an assignee nor
-             *     a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+             * @description Members notified of a warning or breach while the conversation has no assignee and no team
+             *     member with access to the inbox; empty means everyone with a grant on the inbox. A removed member is taken off it.
              */
             notify_member_ids: string[];
             /** Format: date-time */
@@ -24080,8 +24084,8 @@ export interface components {
             warn_minutes: number;
             /**
              * @description Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
-             *     breach while the conversation has neither an assignee nor a team; empty, the default, means
-             *     everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+             *     breach while the conversation has no assignee and no team member with access to the inbox;
+             *     empty, the default, means everyone with a grant on the inbox. One who cannot see the inbox is passed over.
              */
             notify_member_ids?: string[];
         };
@@ -27864,7 +27868,9 @@ export interface components {
          *     it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
          *     added to new and existing contacts and none is removed; a name no tag has is ignored and
          *     counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
-         *     contact attribute named by `attribute`; `skip` ignores the column.
+         *     contact attribute named by `attribute`; `skip` ignores the column. A `tags` column needs the
+         *     scope `contacts:write` when the import is made, mapped and started (`403 insufficient_scope`),
+         *     and tags only the contacts that whoever starts it sees (`not_tagged` counts the others).
          * @enum {string}
          */
         ListImportField: "email" | "name" | "first_name" | "last_name" | "locale" | "external_id" | "tags" | "attribute" | "skip";
@@ -27913,7 +27919,8 @@ export interface components {
          *     importing, `added` and `created_contacts`. In a contact import `valid` counts new
          *     contacts, `existing` addresses that already belong to a contact, and `added` and
          *     `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-         *     stay 0. `unknown_tags` counts names, not rows.
+         *     stay 0. `unknown_tags` counts names, not rows. `not_tagged` counts rows that were imported
+         *     without their tags, so they are in the other counts too.
          */
         ListImportCounts: {
             /** Format: int64 */
@@ -27956,6 +27963,12 @@ export interface components {
              *     validation and counted again when the import ends.
              */
             unknown_tags: number;
+            /**
+             * Format: int64
+             * @description Rows whose contact existed and is outside the inboxes of whoever started the import: like
+             *     `POST /v1/contacts/tags`, the import puts no tags on it. Counted while importing.
+             */
+            not_tagged: number;
         };
         ListImport: {
             /** Format: uuid */
@@ -28867,7 +28880,10 @@ export interface components {
             created_at: string;
             data: components["schemas"]["ClientConversation"];
         };
-        /** @description The conversation's status, a feedback's progress or `split_at` changed. */
+        /**
+         * @description The conversation's status, a feedback's progress or `split_at` changed. When a split moved
+         *     messages out of it, a `resync_required` frame comes just before.
+         */
         ClientConversationUpdatedEvent: {
             /** Format: int64 */
             id: number;
@@ -55856,9 +55872,10 @@ export interface operations {
                 /**
                  * @description The language of the texts in the frames (the greeting, category names, the update prompt).
                  *     A browser cannot set `Accept-Language` on a WebSocket, so this takes its place; the
-                 *     handshake's header is used when absent.
+                 *     handshake's header is used when absent. Any tag a browser reports is taken, extensions and
+                 *     capitals included; the texts are found by it and then by its parents.
                  */
-                locale?: components["schemas"]["LanguageTag"];
+                locale?: string;
             };
             header?: never;
             path?: never;

@@ -119,7 +119,9 @@ getrennt, etwa `vip; partner`. Groß- und Kleinschreibung spielt keine Rolle. Ne
 Tags und behalten ihre eigenen; eine leere Zelle entfernt nichts. Nur vorhandene Tags werden vergeben: Ein Name, den kein
 Tag hat, wird ignoriert, und `counts.unknown_tags` nennt, wie viele verschiedene Namen das waren. Legen Sie die fehlenden
 Tags vor dem Start des Imports an, werden auch sie vergeben. Ein Kontakt hat höchstens 20 Tags; sind sie erreicht, bleiben
-die übrigen Tags seiner Zeile weg. Im `mapping` ist das `field` der Spalte `tags`.
+die übrigen Tags seiner Zeile weg. Ein vorhandener Kontakt in Posteingängen, die der importierende Schlüssel nicht erreicht,
+bekommt keine, wie beim direkten Vergeben: `counts.not_tagged` zählt diese Zeilen, und die Datei der abgelehnten Zeilen
+führt sie als `not_tagged`. Im `mapping` ist das `field` der Spalte `tags`.
 
 ## 6. Ein einzelnes Attribut ändern
 

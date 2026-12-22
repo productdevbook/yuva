@@ -110,8 +110,8 @@ SELECT DISTINCT ON (s.contact_id)
     s.contact_id, s.email, s.list_id, c.name, c.attributes, c.blocked, c.locale,
     EXISTS (SELECT 1 FROM email_suppressions x WHERE x.workspace_id = s.workspace_id AND x.email = s.email AND x.scope <> 'confirmations')::bool AS suppressed,
     (count(*) OVER (PARTITION BY s.contact_id))::bigint AS subscriptions,
-    (broadcast_audience_matches_at(c.attributes, c.locale, $1::jsonb, $2::text[], $3::text, $4::timestamptz, $5::timestamptz)
-     AND broadcast_rules_match(c.workspace_id, c.id, c.created_at, c.last_active_at, $6::jsonb, $3::text, $4::timestamptz, $5::timestamptz))::bool AS matches
+    (broadcast_audience_matches_at(c.attributes, c.locale, $1::jsonb, $2::text[], $3::text, $4::timestamptz, $4::timestamptz)
+     AND broadcast_rules_match(c.workspace_id, c.id, c.created_at, c.last_active_at, $5::jsonb, $3::text, $4::timestamptz, $6::timestamptz))::bool AS matches
 FROM list_subscriptions s
 JOIN contacts c ON c.workspace_id = s.workspace_id AND c.id = s.contact_id
 WHERE s.workspace_id = $7 AND s.list_id = ANY($8::uuid[]) AND s.state = 'subscribed'
@@ -125,8 +125,8 @@ type BroadcastAudiencePageParams struct {
 	Locales     []string
 	Timezone    string
 	MeasuredAt  time.Time
-	Now         time.Time
 	Rules       []byte
+	Now         time.Time
 	WorkspaceID uuid.UUID
 	ListIds     []uuid.UUID
 	After       uuid.UUID
@@ -148,15 +148,16 @@ type BroadcastAudiencePageRow struct {
 
 // One mail per contact: the subscription of the first list in the broadcast's order. A contact
 // matches when every condition, every rule and one of the languages match; suppressed and blocked rows are
-// returned so they can be counted.
+// returned so they can be counted. An attribute's days end on the day measured from. What a contact did counts up to
+// now, so who was active after that day is never taken for inactive.
 func (q *Queries) BroadcastAudiencePage(ctx context.Context, arg BroadcastAudiencePageParams) ([]BroadcastAudiencePageRow, error) {
 	rows, err := q.db.Query(ctx, broadcastAudiencePage,
 		arg.Conditions,
 		arg.Locales,
 		arg.Timezone,
 		arg.MeasuredAt,
-		arg.Now,
 		arg.Rules,
+		arg.Now,
 		arg.WorkspaceID,
 		arg.ListIds,
 		arg.After,
@@ -2082,6 +2083,10 @@ UPDATE broadcast_deliveries d SET contact_id = $1
 WHERE d.workspace_id = $2 AND d.contact_id = $3
   AND NOT EXISTS (SELECT 1 FROM broadcast_deliveries o
                   WHERE o.workspace_id = d.workspace_id AND o.broadcast_id = d.broadcast_id AND o.contact_id = $1)
+  AND NOT (d.state = 'queued' AND EXISTS (
+      SELECT 1 FROM triggered_enrollments t
+      WHERE t.workspace_id = d.workspace_id AND t.broadcast_id = d.broadcast_id AND t.contact_id = $1
+        AND t.delivery_id IS DISTINCT FROM d.id))
 `
 
 type MoveContactBroadcastDeliveriesParams struct {
@@ -2091,7 +2096,8 @@ type MoveContactBroadcastDeliveriesParams struct {
 }
 
 // A merge moves the source's deliveries to the target. Where both were on a broadcast, the target's stays and
-// learns that the person was sent it and clicked.
+// learns that the person was sent it and clicked. A mail still queued moves only with its enrollment: it is dropped
+// where the target's own enrollment stays, waiting or removed.
 func (q *Queries) MoveContactBroadcastDeliveries(ctx context.Context, arg MoveContactBroadcastDeliveriesParams) error {
 	_, err := q.db.Exec(ctx, moveContactBroadcastDeliveries, arg.ToContact, arg.WorkspaceID, arg.FromContact)
 	return err

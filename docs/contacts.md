@@ -112,7 +112,9 @@ A `tags` column, here and when [importing subscribers](importing.md), holds name
 `;`, such as `vip; partner`. Upper and lower case do not matter. New and existing contacts get these tags and keep the
 ones they have; an empty cell removes nothing. Only existing tags are added: a name no tag has is ignored, and
 `counts.unknown_tags` says how many different names that were. Create the missing tags before you start the import, and
-they are added too. A contact has at most 20 tags: once it does, the rest of its row's tags are left out. In the `mapping`
+they are added too. A contact has at most 20 tags: once it does, the rest of its row's tags are left out. A
+contact that exists in inboxes the importing key does not reach gets none, as when you tag it directly: `counts.not_tagged`
+counts these rows, and the download of refused rows lists them as `not_tagged`. In the `mapping`
 the column's `field` is `tags`.
 
 ## 6. Change one attribute

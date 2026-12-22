@@ -107,6 +107,7 @@ hochgeladen, aber nie gestartet haben, wird nach 7 Tagen abgebrochen.
 | `suppressed` | Früher gebounct oder als Spam gemeldet. |
 | `opted_out` | Von allem abgemeldet oder um Löschung gebeten. |
 | `unsubscribed` | Von dieser Liste abgemeldet. |
+| `not_tagged` | Die Zeile wurde importiert, aber ohne ihre Tags: Wer den Import gestartet hat, sieht den Kontakt nicht. |
 
 Eine Datei, die kein Text ist, bekommt `415 not_csv`, eine über dem Größenlimit `413 file_too_large`. Eine
 Datei über dem Zeilenlimit schlägt fehl, und nichts wird eingetragen.
@@ -115,7 +116,8 @@ Datei über dem Zeilenlimit schlägt fehl, und nichts wird eingetragen.
 
 Für ein paar Personen auf einmal oder Anmeldungen, wie sie passieren, nehmen Sie
 [`POST /v1/lists/{listId}/subscriptions`](lists.md#5-abonnenten-aus-dem-backend-eintragen). Für eine Datei hat
-der Import dieselben Schritte über die API. Der Schlüssel braucht `lists:write`.
+der Import dieselben Schritte über die API. Der Schlüssel braucht `lists:write`
+und, wenn eine Spalte [Tags](contacts.md#9-tags) enthält, auch `contacts:write`.
 
 ```sh
 curl -X POST https://support.example.com/v1/lists/LIST-ID/imports \

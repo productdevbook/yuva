@@ -106,6 +106,7 @@ started is cancelled after 7 days.
 | `suppressed` | Bounced or reported as spam before. |
 | `opted_out` | Unsubscribed from everything or asked to be forgotten. |
 | `unsubscribed` | Unsubscribed from this list. |
+| `not_tagged` | The row was imported, but its tags were left out: whoever started the import does not see the contact. |
 
 A file that is not text answers `415 not_csv`, one over the size limit `413 file_too_large`. A file
 over the row limit fails and nothing is added.
@@ -114,7 +115,8 @@ over the row limit fails and nothing is added.
 
 For a few people at a time, or sign-ups as they happen, use
 [`POST /v1/lists/{listId}/subscriptions`](lists.md#5-add-subscribers-from-your-backend). For a file,
-the import has the same steps over the API. The key needs `lists:write`.
+the import has the same steps over the API. The key needs `lists:write`,
+and `contacts:write` too when a column holds [tags](contacts.md#9-tags).
 
 ```sh
 curl -X POST https://support.example.com/v1/lists/LIST-ID/imports \

@@ -111,7 +111,8 @@ yoktur; ilerlemeyi görmek için içe aktarmayı sorgulayın.
 boş bir hücre hiçbir etiketi kaldırmaz. Yalnızca var olan etiketler eklenir: hiçbir etikete ait olmayan bir ad yok sayılır
 ve `counts.unknown_tags` bunların kaç farklı ad olduğunu söyler. Eksik etiketleri içe aktarmayı başlatmadan önce
 oluşturursanız onlar da eklenir. Bir kişide en çok 20 etiket olur; bu sayıya ulaşınca satırdaki diğer etiketler dışarıda
-kalır. `mapping` içinde sütunun `field` değeri `tags` olur.
+kalır. İçe aktaran anahtarın erişmediği gelen kutularındaki var olan bir kişi, doğrudan etiketlerken olduğu gibi etiket almaz:
+`counts.not_tagged` bu satırları sayar ve reddedilen satırların dosyası onları `not_tagged` olarak listeler. `mapping` içinde sütunun `field` değeri `tags` olur.
 
 ## 6. Tek bir özniteliği değiştirme
 

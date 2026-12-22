@@ -68,6 +68,7 @@ var (
 	errBroadcastsDraftsOnly = problem(http.StatusForbidden, "broadcasts_by_keys_disabled", "this connection was approved to write drafts only; a member schedules or resumes the broadcast")
 	errBroadcastNotDraft    = problem(http.StatusConflict, "not_draft", "only a draft can be changed or scheduled")
 	errBroadcastActive      = problem(http.StatusConflict, "broadcast_active", "the broadcast is scheduled or sending; cancel it first")
+	errTimezoneKept         = problem(http.StatusConflict, "invalid_state", "the time zone stays as the broadcast started with until its audience is complete")
 	errBroadcastState       = problem(http.StatusConflict, "invalid_state", "the broadcast is not in a state that allows this")
 	errAlreadyStarted       = problem(http.StatusConflict, "already_started", "sending has started; pause or cancel it instead")
 	errSenderNotReady       = problem(http.StatusConflict, "sender_not_ready", "the broadcast's e-mail channel cannot send: choose one with an SMTP account and an address to send from")
@@ -1002,6 +1003,9 @@ func (s *Server) UpdateBroadcast(ctx context.Context, req oas.UpdateBroadcastReq
 			next, err := sendTimeUpdate(b, body)
 			if err != nil {
 				return err
+			}
+			if b.State != bcScheduled && !b.SnapshotDone && next.Timezone != b.Timezone {
+				return errTimezoneKept
 			}
 			pace := paceOf(b)
 			if body.Pace != nil {

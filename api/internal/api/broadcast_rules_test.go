@@ -759,3 +759,47 @@ func TestAttributeTriggerWithDateOp(t *testing.T) {
 		t.Fatal("a date from today did not enroll")
 	}
 }
+
+func TestBroadcastKeepsTheDayAndZoneItStartedWith(t *testing.T) {
+	t.Parallel()
+	h, bs := newBroadcastHarness(t, nil)
+	t0 := time.Date(2026, 10, 12, 23, 59, 0, 0, time.UTC)
+	setClock(h.clock, t0)
+	bt := newBroadcastTeam(t, h, bs)
+	bt.subscribeMany(t, "reader", 1001)
+	bt.exec(t, "UPDATE contacts SET created_at = $2, last_active_at = $2, attributes = '{\"due\": \"2026-10-12\"}' WHERE workspace_id = $1", bt.ws, t0.AddDate(0, 0, -2))
+	start := func(id string) {
+		t.Helper()
+		if _, err := h.srv.StartBroadcast(context.Background(), uuid.MustParse(bt.ws), uuid.MustParse(id), 0); err != nil {
+			t.Fatal(err)
+		}
+	}
+	due := bt.draft(t, map[string]any{"timezone": "UTC", "audience": bt.audience([]map[string]any{cond("due", "in_last_days", "7")}, nil)})
+	active := bt.draft(t, map[string]any{"timezone": "UTC", "audience": bt.audience(nil, []map[string]any{rule("last_active", "in_last_days", "7")})})
+	bt.schedule(t, due)
+	bt.schedule(t, active)
+	bt.exec(t, "UPDATE contacts SET attributes = '{\"due\": \"2026-10-13\"}' WHERE workspace_id = $1", bt.ws)
+	start(due)
+	start(active)
+	if b := bt.get(t, active); b["state"] != "preparing" || counts(b)["prepared"] != float64(1000) {
+		t.Fatalf("after the first page: %v %v", b["state"], b["counts"])
+	}
+
+	setClock(h.clock, t0.Add(2*time.Minute))
+	path := "/v1/broadcasts/" + due
+	bt.owner.expectProblem(http.StatusConflict, "invalid_state", "PATCH", path, map[string]any{"timezone": "Asia/Tokyo"})
+	bt.owner.expect(http.StatusOK, "POST", path+"/pause", nil)
+	bt.owner.expectProblem(http.StatusConflict, "invalid_state", "PATCH", path, map[string]any{"timezone": "Asia/Tokyo"})
+	bt.owner.expect(http.StatusOK, "PATCH", path, map[string]any{"timezone": "UTC", "pace": map[string]any{"per_hour": 5000}})
+	bt.owner.expect(http.StatusOK, "POST", path+"/resume", nil)
+	bt.exec(t, "UPDATE contacts SET last_active_at = $2 WHERE workspace_id = $1", bt.ws, h.clock.Now())
+	start(due)
+	start(active)
+	if got := deliveriesOf(t, bt.owner, due, ""); len(got) != 0 {
+		t.Fatalf("%d people whose day is tomorrow were taken after midnight", len(got))
+	}
+	if b := bt.get(t, active); counts(b)["recipients"] != float64(1001) {
+		t.Fatalf("active after midnight counts as inactive: %v %v", b["state"], b["counts"])
+	}
+	bt.owner.expect(http.StatusOK, "PATCH", "/v1/broadcasts/"+active, map[string]any{"timezone": "Asia/Tokyo"})
+}
