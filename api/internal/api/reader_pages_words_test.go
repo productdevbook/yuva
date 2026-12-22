@@ -216,6 +216,14 @@ func TestReaderPagesSpeakTheReadersLanguage(t *testing.T) {
 			}
 		}
 	}
+	everyone(new("fa"))
+	for _, name := range named {
+		page := get(name, at(pages[name], "pt-BR"), http.StatusOK)
+		checkReaderPage(t, name, "pt-BR", page)
+		if !strings.Contains(page, "?lang=pt-BR") {
+			t.Errorf("%s: ?lang= is lost where the contact's language has no words and the page would be in English", name)
+		}
+	}
 
 	everyone(new("fr"))
 	posts := map[string]url.Values{
