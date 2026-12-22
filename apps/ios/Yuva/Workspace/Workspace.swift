@@ -18,6 +18,8 @@ final class Workspace {
     @ObservationIgnored var isOnScreen = true
     /// What the lists showed last, so that a conversation opens with its name.
     @ObservationIgnored var known: [Conversation.ID: Conversation] = [:]
+    /// Signatures the server does not have yet, by inbox.
+    @ObservationIgnored var signatureDrafts: [Inbox.ID: String] = [:]
     @ObservationIgnored let outbox: Outbox
     @ObservationIgnored let cache: ConversationCache
     @ObservationIgnored private let session: Session
@@ -60,6 +62,9 @@ final class Workspace {
             throw error
         }
     }
+
+    /// What the server says about the person belongs to the list of workspaces too.
+    func show(_ me: Me) { accounts.show(me, of: account.id) }
 
     // MARK: Shared between the screens
 

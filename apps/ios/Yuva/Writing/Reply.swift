@@ -150,7 +150,7 @@ struct Outgoing: Codable, Hashable, Identifiable, Sendable {
     }
 }
 
-private struct MultipartForm {
+struct MultipartForm {
     let boundary: String
     private var body = Data()
 

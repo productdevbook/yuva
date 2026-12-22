@@ -142,11 +142,7 @@ final class ConversationCache: @unchecked Sendable {
             remove { $0.inboxId == inbox }
         case .reload:
             // The events that were missed may have named anything.
-            queue.async { [self] in
-                outdate { _ in true }
-                attachments.delete()
-                try? FileManager.default.removeItem(at: folder)
-            }
+            clear()
         default:
             break
         }
@@ -154,6 +150,20 @@ final class ConversationCache: @unchecked Sendable {
 
     /// Removes one conversation, also what an answer from before the event about it put back.
     func forget(_ id: Conversation.ID) { remove { $0.id == id } }
+
+    func clear() {
+        queue.async { [self] in
+            outdate { _ in true }
+            attachments.delete()
+            try? FileManager.default.removeItem(at: folder)
+        }
+    }
+
+    func size() async -> Int {
+        await withCheckedContinuation { result in
+            queue.async { [self] in result.resume(returning: FileManager.default.size(of: folder) + attachments.size) }
+        }
+    }
 
     /// Removes everything and keeps nothing more.
     func close() {

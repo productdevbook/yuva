@@ -14,7 +14,11 @@ final class Pushes {
         var patience = Duration.seconds(20)
     }
 
-    enum Registration { case registered, notOffered, failed }
+    enum Registration {
+        case registered, notOffered, failed, removed
+        /// The server sends a phone the pushes of one member of a workspace: another account registered it after this one.
+        case taken
+    }
 
     /// What a notification is about.
     struct Route: Hashable {
@@ -111,9 +115,15 @@ final class Pushes {
         if accounts.items.isEmpty {
             token = nil
             center.unregister()
+        } else {
+            // It may have had the pushes of this phone for another member of the same workspace.
+            registerAll()
         }
         showBadge()
     }
+
+    /// The member removed this device. It is registered again when the app comes to the front.
+    func removed(_ id: Account.ID) { registrations[id] = .removed }
 
     private func registerAll() {
         isOutdated = true
@@ -143,6 +153,10 @@ final class Pushes {
             guard accounts.change(of: id) == change else { return }
             try devices.devices.set(PushDevice(account: id, key: key), for: registered.id)
             registrations[id] = .registered
+            let account = accounts.account(id)
+            for other in accounts.items where other.id != id && other.server == account?.server && other.workspaceID == account?.workspaceID {
+                registrations[other.id] = .taken
+            }
             showBadge()
         } catch {
             guard accounts.change(of: id) == change else { return }
@@ -187,7 +201,13 @@ final class Pushes {
         let reply = Reply(text: text)
         guard !reply.isEmpty else { return }
         let id = outbox.add(reply, to: conversation, recipient: message.title, undo: 0)
-        guard let left = await outbox.outcome(of: id, within: dependencies.patience) else { return }
+        guard let left = await outbox.outcome(of: id, within: dependencies.patience) else {
+            // The outbox goes with the membership. Who signs out was told what that deletes.
+            if accounts.account(account) == nil, accounts.removed?.id == account {
+                await center.show(unsent(text, id: UUID().uuidString, title: String(localized: "Reply Not Sent"), about: "", nil))
+            }
+            return
+        }
         let title = left.state == .waiting ? String(localized: "Reply Not Sent Yet") : String(localized: "Reply Not Sent")
         await center.show(unsent(text, id: id, title: title, about: message.title, Route(account: account, conversation: conversation)))
         // It may have been sent while the notification was on its way to the screen.

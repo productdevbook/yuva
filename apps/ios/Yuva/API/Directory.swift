@@ -1,6 +1,7 @@
 import Foundation
 
 struct Inbox: Codable, Hashable, Identifiable, Sendable {
+    enum Mode: String, Tolerant { case live, async, unknown }
     enum Access: String, Tolerant { case owner, send, read, unknown }
 
     struct Mailbox: Codable, Hashable, Sendable {
@@ -11,6 +12,9 @@ struct Inbox: Codable, Hashable, Identifiable, Sendable {
     let name: String
     var ownerMemberId: String?
     var mailbox: Mailbox?
+    var mode: Mode?
+    /// What replies end with when the member has no signature of their own.
+    var signature: String?
 
     /// Owners and admins get other people's personal mailboxes listed without what is in them.
     var isReadable: Bool { mailbox == nil || mailbox?.access != nil }

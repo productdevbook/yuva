@@ -15,6 +15,7 @@ struct AttachmentFiles: Sendable {
 
     static func deleteAll() { try? FileManager.default.removeItem(at: root) }
     func delete() { try? FileManager.default.removeItem(at: folder) }
+    var size: Int { FileManager.default.size(of: folder) }
 
     func delete(of conversation: Conversation.ID) { try? FileManager.default.removeItem(at: place(conversation)) }
     func delete(of message: Message) { try? FileManager.default.removeItem(at: place(message)) }
@@ -38,5 +39,13 @@ struct AttachmentFiles: Sendable {
         let name = String(name.map { "/\\:".contains($0) ? "-" : $0 }).components(separatedBy: .controlCharacters).joined()
         let trimmed = String(name.drop { $0 == "." || $0 == " " }.suffix(120))
         return trimmed.isEmpty ? "file" : trimmed
+    }
+}
+
+extension FileManager {
+    /// The bytes of all files in a folder.
+    func size(of folder: URL) -> Int {
+        let files = enumerator(at: folder, includingPropertiesForKeys: [.fileSizeKey])?.allObjects as? [URL] ?? []
+        return files.reduce(0) { $0 + ((try? $1.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0) }
     }
 }

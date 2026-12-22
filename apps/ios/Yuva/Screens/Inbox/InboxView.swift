@@ -63,15 +63,13 @@ struct InboxView: View {
         .refreshable { await list.load() }
         .triage(workspace, sheet: $triage, snoozing: $snoozing, refusal: $refusal) { show($0) }
         .sheet(item: $sheet) { sheet in
-            NavigationStack {
-                switch sheet {
-                case .activity:
-                    ActivityView(workspace: workspace) { show($0) }
-                case .outbox:
-                    OutboxView(workspace: workspace) { show($0) }
-                case .account:
-                    if let account = accounts.account(workspace.account.id) { AccountView(account: account) }
-                }
+            switch sheet {
+            case .activity:
+                NavigationStack { ActivityView(workspace: workspace) { show($0) } }
+            case .outbox:
+                NavigationStack { OutboxView(workspace: workspace) { show($0) } }
+            case .account:
+                if let account = accounts.account(workspace.account.id) { SettingsView(account: account, workspace: workspace) }
             }
         }
         .onChange(of: conversation) { if conversation != nil { sheet = nil } }

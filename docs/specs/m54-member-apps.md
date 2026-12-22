@@ -36,7 +36,7 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   is written by hand for the operations they use, like the SDKs. Nothing from `apps/` moves to `sdk/`.
   As built: `apps/ios` and `apps/android` sign in and hold the workspaces (#369, #374), read their conversations live
   (#370, #375) and answer and sort them (#371, #376), and `apps/ios` shows their
-  pushes (#372); the rest of the screens is **[New]** where nothing else is said.
+  pushes (#372) and has the member's settings (#472); the rest of the screens is **[New]** where nothing else is said.
 - **[Exists]** iOS 27 (Swift 6.4, SwiftUI), Android 16+ (Compose, Material 3 Expressive), English,
   Turkish and German.
 
@@ -296,18 +296,26 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   delete or export.
 - **Contact** (iOS **[Exists]**, #371; Android **[Exists]**, #376)**:** details, earlier conversations, notes; edit name and attributes.
 - **Activity** (iOS **[Exists]**, #370; Android **[Exists]**, #375)**:** feed and mentions with read, snooze, done.
-- **Settings:** profile, availability, pause, quiet hours, event toggles, per-inbox overrides,
+- **Settings** (iOS **[Exists]**, #472)**:** profile, availability, pause, quiet hours, event toggles, per-inbox overrides,
   devices and signed-in apps, signature, language, cache size and clear, "Delete account" (opens the
   server's account page, as the stores require a path), sign out.
+  As built on iOS: it is what the account button opens. A change shows at once and goes back with the server's reason
+  when it is refused or there is no connection. Quiet hours and the events of an inbox are stored as a whole, so they are
+  read again before a change; a signature that was not saved stays in its editor. The first quiet hours send the device's time zone along, as the server
+  needs one. An app signs out only itself, so the other apps have a link to the panel's profile page; the job title is
+  changed in the panel too, as `UpdateMember` is not open to member apps. The language is the one of the panel and of
+  the server's messages; the app itself follows the device. Clearing the cache leaves the outbox and the drafts.
 - **Push** (iOS **[Exists]**, #372)**:** permission is asked after the first sign-in with a short reason; denied shows a row in
   Settings with a link to system settings. Tap opens the conversation in the right workspace. Quick
   reply sends with an `Idempotency-Key`; failure posts a local notification that keeps the text.
   A payload that cannot be decrypted shows the fallback text only.
-  As built on iOS: until there is a Settings screen the row is in the account sheet. The device is registered again
+  As built on iOS: the row is under Notifications in Settings. The device is registered again
   with the same key each time the app opens. "Reply" is offered only when the push quotes a customer, asks for the
   phone to be unlocked and goes through the outbox without the undo time; not sent after 20 seconds, the local
-  notification says so, and it goes away when the outbox has sent the reply. The badge adds the last known count of
-  every workspace.
+  notification says so, and it goes away when the outbox has sent the reply. A reply refused because the member was
+  removed is said too, without the customer's name. The badge adds the last known count of every workspace. Two members
+  of one workspace on a phone share its token, and the server keeps the last to register: the other account shows "Off"
+  and is registered again when that one signs out.
 - **Large screens** (iOS **[Exists]**, #370; Android **[Exists]**, #374 and #375, from 600 dp)**:** list and detail side by side on iPad, tablets and unfolded phones.
 
 ## Data on the device
