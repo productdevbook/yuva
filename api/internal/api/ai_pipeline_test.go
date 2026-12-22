@@ -30,6 +30,8 @@ func newStepAI() *stepAI { return &stepAI{Stub: ai.NewStub()} }
 func stepOf(req ai.Request) string {
 	props := req.Schema["properties"].(map[string]any)
 	switch {
+	case props["summary"] != nil:
+		return "summary"
 	case props["intent"] != nil:
 		return "understand"
 	case props["action"] != nil:

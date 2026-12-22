@@ -181,7 +181,13 @@ func (s *Server) splitConversation(ctx context.Context, q *store.Queries, events
 	if err := q.AddMergedParticipants(ctx, store.AddMergedParticipantsParams{WorkspaceID: ws, TargetID: c.ID, SourceIds: []uuid.UUID{src.ID}, Lim: maxParticipants}); err != nil {
 		return out, err
 	}
+	if err := s.forgetAITexts(ctx, q, events, p, src); err != nil {
+		return out, err
+	}
 	if err := moveSplitMessages(ctx, q, ws, src.ID, c.ID, moved, now); err != nil {
+		return out, err
+	}
+	if err := q.MoveSplitAiRuns(ctx, store.MoveSplitAiRunsParams{WorkspaceID: ws, SourceID: src.ID, TargetID: c.ID, MessageIds: moved}); err != nil {
 		return out, err
 	}
 	if err := q.MoveSplitLatestPage(ctx, store.MoveSplitLatestPageParams{WorkspaceID: ws, SourceID: src.ID, TargetID: c.ID}); err != nil {
@@ -189,6 +195,9 @@ func (s *Server) splitConversation(ctx context.Context, q *store.Queries, events
 	}
 	updated, err := q.MarkConversationSplit(ctx, store.MarkConversationSplitParams{WorkspaceID: ws, ID: src.ID, Now: now})
 	if err != nil {
+		return out, err
+	}
+	if updated, _, err = s.leaveHandling(ctx, q, events, p, updated, aiLeaving{}); err != nil {
 		return out, err
 	}
 	if c, err = q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: c.ID}); err != nil {
@@ -208,6 +217,18 @@ func (s *Server) splitConversation(ctx context.Context, q *store.Queries, events
 	events.conversation(realtime.ConversationCreated, c, out)
 	if err := s.writeEvent(ctx, q, events, p, c, oas.MessageEvent{Type: oas.SplitFrom, ConversationId: &src.ID}, now); err != nil {
 		return out, err
+	}
+	if aiHandles(src) || src.AiHeld {
+		// The moved message may be the one that waits, and nobody was told of it either.
+		if c, err = q.SetConversationAiState(ctx, store.SetConversationAiStateParams{WorkspaceID: ws, ID: c.ID, State: new(string(oas.AiHandling)), Since: &now}); err != nil {
+			return out, err
+		}
+		if c, _, err = s.leaveHandling(ctx, q, events, p, c, aiLeaving{}); err != nil {
+			return out, err
+		}
+		if out, err = oneConversation(ctx, q, c); err != nil {
+			return out, err
+		}
 	}
 	if err := s.splitSLA(ctx, q, events, updated, c.ID); err != nil {
 		return out, err

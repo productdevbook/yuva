@@ -3,7 +3,7 @@ WITH m AS (
     INSERT INTO messages (id, workspace_id, conversation_id, kind, direction, author_type, author_member_id,
                           author_contact_id, author_api_key_id, body, html, client_id, event, created_at, draft,
                           delivery_state, delivery_updated_at, via, mentions, help_cards, rule, forward,
-                          signature_html, signature_text, on_behalf_of_member_id, email_design_id, email_design_locale, format, draft_to)
+                          signature_html, signature_text, on_behalf_of_member_id, email_design_id, email_design_locale, format, draft_to, author_ai)
     VALUES (@id, @workspace_id, @conversation_id, @kind, @direction, @author_type, @author_member_id,
             @author_contact_id, sqlc.narg(author_api_key_id), @body, @html, @client_id, @event, @created_at, @draft,
             sqlc.narg(delivery_state),
@@ -11,7 +11,7 @@ WITH m AS (
             sqlc.narg(via), coalesce(sqlc.narg(mentions)::uuid[], '{}'), sqlc.narg(help_cards)::jsonb, sqlc.narg(rule)::jsonb,
             sqlc.narg(forward)::jsonb, sqlc.narg(signature_html), sqlc.narg(signature_text), sqlc.narg(on_behalf_of_member_id),
             sqlc.narg(email_design_id)::uuid, sqlc.narg(email_design_locale)::text,
-            coalesce(sqlc.narg(format)::text, 'text'), sqlc.narg(draft_to)::text)
+            coalesce(sqlc.narg(format)::text, 'text'), sqlc.narg(draft_to)::text, @author_ai::boolean)
     ON CONFLICT (workspace_id, conversation_id, client_id) DO NOTHING
     RETURNING *),
 seen AS (
@@ -21,9 +21,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -34,9 +34,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -52,9 +52,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -71,9 +71,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -118,9 +118,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -142,9 +142,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -159,9 +159,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -175,16 +175,23 @@ WITH m AS (
         delivery_state = sqlc.narg(delivery_state),
         delivery_updated_at = CASE WHEN sqlc.narg(delivery_state)::text IS NULL THEN NULL ELSE @now::timestamptz END,
         scheduled_at = NULL, scheduled_by = NULL, scheduled_cc = NULL, scheduled_bcc = NULL, scheduled_from = NULL, send_error = NULL,
-        draft_from = NULL, draft_to = NULL
+        draft_from = NULL, draft_to = NULL,
+        author_type = CASE WHEN NOT author_ai THEN author_type WHEN sqlc.narg(sent_by_api_key_id)::uuid IS NULL THEN 'member' ELSE 'bot' END,
+        author_member_id = CASE WHEN author_ai THEN sqlc.narg(sent_by_member_id)::uuid ELSE author_member_id END,
+        author_api_key_id = CASE WHEN author_ai THEN sqlc.narg(sent_by_api_key_id)::uuid ELSE author_api_key_id END,
+        via = CASE WHEN author_ai THEN sqlc.narg(sent_via)::text ELSE via END,
+        signature_html = CASE WHEN author_ai THEN sqlc.narg(signature_html)::text ELSE signature_html END,
+        signature_text = CASE WHEN author_ai THEN sqlc.narg(signature_text)::text ELSE signature_text END,
+        ai_draft = author_ai, author_ai = false
     WHERE messages.workspace_id = @workspace_id AND messages.id = @id AND draft
     RETURNING *)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -209,9 +216,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM messages m
 JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
@@ -229,6 +236,7 @@ WHERE m.workspace_id = @workspace_id AND m.draft AND c.trashed_at IS NULL
   AND (sqlc.narg(scheduled)::bool IS NULL OR (m.scheduled_at IS NOT NULL) = sqlc.narg(scheduled)::bool)
   AND (sqlc.narg(author_kind)::text IS NULL
        OR (sqlc.narg(author_kind)::text = 'bot' AND m.author_type = 'bot')
+       OR (sqlc.narg(author_kind)::text = 'ai' AND m.author_ai)
        OR (sqlc.narg(author_kind)::text = 'assistant' AND m.author_type = 'member' AND m.via IS NOT NULL)
        OR (sqlc.narg(author_kind)::text = 'member' AND m.author_type = 'member' AND m.via IS NULL))
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL
@@ -251,6 +259,7 @@ WHERE m.workspace_id = @workspace_id AND m.draft AND c.trashed_at IS NULL
   AND (sqlc.narg(scheduled)::bool IS NULL OR (m.scheduled_at IS NOT NULL) = sqlc.narg(scheduled)::bool)
   AND (sqlc.narg(author_kind)::text IS NULL
        OR (sqlc.narg(author_kind)::text = 'bot' AND m.author_type = 'bot')
+       OR (sqlc.narg(author_kind)::text = 'ai' AND m.author_ai)
        OR (sqlc.narg(author_kind)::text = 'assistant' AND m.author_type = 'member' AND m.via IS NOT NULL)
        OR (sqlc.narg(author_kind)::text = 'member' AND m.author_type = 'member' AND m.via IS NULL));
 
@@ -319,9 +328,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -425,9 +434,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -442,9 +451,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -460,9 +469,9 @@ SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_ty
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
        m.redacted_at, m.redacted_by_member_id, m.redacted_by_api_key_id, m.rule, m.forward, m.signature_html, m.signature_text, m.scheduled_at, m.send_error, m.draft_from, m.on_behalf_of_member_id,
-       m.email_design_id, m.email_design_locale, m.format, m.draft_to,
+       m.email_design_id, m.email_design_locale, m.format, m.draft_to, m.author_ai, m.ai_draft,
        coalesce((SELECT ed.name FROM email_designs ed WHERE ed.workspace_id = m.workspace_id AND ed.id = m.email_design_id), '')::text AS email_design_name,
-       coalesce(ak.bot_name, ak.name, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
+       coalesce(ak.bot_name, ak.name, CASE WHEN m.author_ai THEN ai_author_name(m.workspace_id, m.conversation_id) END, '')::text AS bot_name, coalesce(ak.bot_avatar_url, '')::text AS bot_avatar_url,
        coalesce(sk.bot_name, sk.name, '')::text AS sent_by_bot_name
 FROM m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id

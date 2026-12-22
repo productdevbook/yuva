@@ -17,6 +17,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
+	"github.com/productdevbook/yuva/api/internal/ai"
 	"github.com/productdevbook/yuva/api/internal/api"
 	"github.com/productdevbook/yuva/api/internal/store"
 )
@@ -112,7 +113,7 @@ func (h *harness) memberAppOn(member *client, workspace, clientID, device string
 
 // memberAppCalls are requests a member's session and member app answer with 2xx, in an order that
 // can be repeated.
-func memberAppCalls(tm team, person, conv, note, draft string) []struct {
+func memberAppCalls(tm team, person, conv, note, draft, run string) []struct {
 	op, method, path string
 	body             any
 } {
@@ -133,6 +134,8 @@ func memberAppCalls(tm team, person, conv, note, draft string) []struct {
 		{"StarConversation", "PUT", c + "/star", nil},
 		{"UnstarConversation", "DELETE", c + "/star", nil},
 		{"SetMemberTyping", "POST", c + "/typing", nil},
+		{"RequestAiDraft", "POST", c + "/ai-draft", nil},
+		{"SetAiRunVerdict", "PUT", "/v1/ai/runs/" + run + "/verdict", map[string]any{"verdict": "right"}},
 		{"UnscheduleMessage", "DELETE", "/v1/messages/" + draft + "/schedule", nil},
 		{"ListMentions", "GET", "/v1/me/mentions", nil},
 		{"MarkMentionSeen", "POST", "/v1/me/mentions/" + note + "/seen", nil},
@@ -210,6 +213,12 @@ var sessionOnlyCalls = map[string]string{
 	"SetAiConnection":             "PUT /v1/ai/connection",
 	"DeleteAiConnection":          "DELETE /v1/ai/connection",
 	"TestAiConnection":            "POST /v1/ai/connection/test",
+	"SetChannelAi":                "PUT /v1/channels/{channelId}/ai",
+	"CreateAiQuestion":            "POST /v1/inboxes/{inboxId}/ai/questions",
+	"UpdateAiQuestion":            "PATCH /v1/ai/questions/{questionId}",
+	"DeleteAiQuestion":            "DELETE /v1/ai/questions/{questionId}",
+	"GetAiQuestionRun":            "GET /v1/inboxes/{inboxId}/ai/questions/run",
+	"RunAiQuestions":              "POST /v1/inboxes/{inboxId}/ai/questions/run",
 	"GetSsoSettings":              "GET /v1/sso",
 	"UpdateSsoSettings":           "PATCH /v1/sso",
 	"SetSsoOidcProvider":          "PUT /v1/sso/oidc",
@@ -223,6 +232,27 @@ var sessionOnlyCalls = map[string]string{
 	"DenyOAuthRequest":            "POST /v1/oauth/requests/{oauthRequestId}/deny",
 	"ListOAuthGrants":             "GET /v1/oauth/grants",
 	"RevokeOAuthGrant":            "DELETE /v1/oauth/grants/{oauthGrantId}",
+}
+
+// aiRunOf sets the inbox's agent up, has the conversation's contact ask something and returns a run on it.
+func aiRunOf(tm team, conv string) string {
+	h := tm.owner.h
+	h.t.Helper()
+	h.connectAIRow(tm.ws, ai.OpenAI)
+	tm.aiDocument(tm.owner, "Refunds", "customers", "A refund takes five days.")
+	h.runAIIndex(tm.ws)
+	var run string
+	if err := h.st.Pool.QueryRow(context.Background(), `WITH m AS (
+		INSERT INTO messages (id, workspace_id, conversation_id, kind, direction, author_type, author_contact_id, body, created_at)
+		VALUES (gen_random_uuid(), $1, $2, 'message', 'in', 'contact', $3, 'Refund?', now()) RETURNING id)
+		INSERT INTO ai_runs (id, workspace_id, conversation_id, message_id, inbox_id, purpose, requested, mode, outcome, language,
+			passage_ids, given_ids, article_ids, document_ids, team_content, prompt_version, input_tokens, cache_read_tokens,
+			cache_write_tokens, output_tokens, cost_micros, ms, created_at)
+		SELECT gen_random_uuid(), $1, $2, m.id, $4, 'draft', false, 'drafts', 'answer', 'en', '{}', '{}', '{}', '{}', false, 1, 0, 0, 0, 0, 0, 0, now()
+		FROM m RETURNING id`, tm.ws, conv, tm.contact, tm.inbox).Scan(&run); err != nil {
+		h.t.Fatal(err)
+	}
+	return run
 }
 
 func TestMemberAppOperations(t *testing.T) {
@@ -261,7 +291,7 @@ func TestMemberAppOperations(t *testing.T) {
 	}
 	mcpOnly := with(h.oauthToken(tm.agent, tm.ws, "Assistant", testOrigin+"/mcp", scopes))
 
-	calls := memberAppCalls(tm, person, conv, note, draft)
+	calls := memberAppCalls(tm, person, conv, note, draft, aiRunOf(tm, conv))
 	app, session := api.MemberSessionOperations()
 	for _, op := range app {
 		if op != "SetMyAvatar" && op != "DeleteMyAvatar" && op != "RevokeMyApp" && !slices.ContainsFunc(calls, func(c struct {

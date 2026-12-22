@@ -631,7 +631,7 @@ func (s *Server) updateHelpArticle(ctx context.Context, q *store.Queries, ev *ev
 	if a.Visibility == helpPublic {
 		err = learnArticle(ctx, q, ev, c, a.ID)
 	} else {
-		err = forgetArticle(ctx, q, c, a.ID, nil)
+		err = s.forgetArticle(ctx, q, ev, c, a.ID, nil)
 	}
 	if err != nil {
 		return out, nil, err
@@ -690,7 +690,7 @@ func (s *Server) deleteHelpArticle(ctx context.Context, q *store.Queries, ev *ev
 			return err
 		}
 	}
-	if err := forgetArticle(ctx, q, c, a.ID, nil); err != nil {
+	if err := s.forgetArticle(ctx, q, ev, c, a.ID, nil); err != nil {
 		return err
 	}
 	if _, err := q.DeleteHelpArticle(ctx, store.DeleteHelpArticleParams{WorkspaceID: c.WorkspaceID, CenterID: c.ID, ID: a.ID}); err != nil {
@@ -836,7 +836,7 @@ func (s *Server) DeleteHelpArticleTranslation(ctx context.Context, req oas.Delet
 			if err := s.touchHelpCenter(ctx, q, c); err != nil {
 				return err
 			}
-			if err := forgetArticle(ctx, q, c, a.ID, &t.Locale); err != nil {
+			if err := s.forgetArticle(ctx, q, ev, c, a.ID, &t.Locale); err != nil {
 				return err
 			}
 		}
@@ -957,7 +957,7 @@ func (s *Server) unpublishHelpTranslation(ctx context.Context, q *store.Queries,
 		if err := s.touchHelpCenter(ctx, q, c); err != nil {
 			return oas.HelpArticleTranslation{}, err
 		}
-		if err := forgetArticle(ctx, q, c, a.ID, &t.Locale); err != nil {
+		if err := s.forgetArticle(ctx, q, ev, c, a.ID, &t.Locale); err != nil {
 			return oas.HelpArticleTranslation{}, err
 		}
 		addHelpUnpublished(ev, c, a, t.Locale, title)

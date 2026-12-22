@@ -45,6 +45,7 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 
 	"GetAi":             {oas.InboxesRead},
 	"GetInboxAi":        {oas.InboxesRead},
+	"ListAiRuns":        {oas.ConversationsRead},
 	"UpdateInboxAi":     {oas.InboxesManage},
 	"ListAiDocuments":   {oas.InboxesRead, oas.HelpRead},
 	"CreateAiDocument":  {oas.InboxesManage},
@@ -52,6 +53,8 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"UpdateAiDocument":  {oas.InboxesManage},
 	"DeleteAiDocument":  {oas.InboxesManage},
 	"SearchAiKnowledge": {oas.InboxesRead, oas.HelpRead},
+	"ListAiQuestions":   {oas.InboxesRead, oas.HelpRead},
+	"GetAiQuestion":     {oas.InboxesRead, oas.HelpRead},
 
 	"GetSlack":          {oas.InboxesRead},
 	"ListSlackChannels": {oas.InboxesRead},
@@ -573,6 +576,8 @@ var memberAppOperations = map[string][]oas.ApiKeyScope{
 	"UnstarConversation":     {oas.ConversationsRead},
 	"SetMemberTyping":        {oas.ConversationsRead},
 	"UnscheduleMessage":      {oas.MessagesWrite},
+	"RequestAiDraft":         {oas.ConversationsRead, oas.MessagesWrite},
+	"SetAiRunVerdict":        {oas.ConversationsRead},
 
 	"ListMentions":     {oas.ConversationsRead},
 	"MarkMentionSeen":  {oas.ConversationsRead},

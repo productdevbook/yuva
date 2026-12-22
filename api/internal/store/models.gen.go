@@ -22,6 +22,14 @@ type AiBudget struct {
 	DayStoppedAt      *time.Time
 }
 
+type AiChannel struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+	Mode        string
+	ClosedMode  *string
+	UpdatedAt   time.Time
+}
+
 type AiConnection struct {
 	WorkspaceID         uuid.UUID
 	Provider            string
@@ -70,6 +78,7 @@ type AiDocument struct {
 	CreatedByMemberID *uuid.UUID
 	CreatedAt         time.Time
 	UpdatedAt         time.Time
+	StorageKey        *string
 }
 
 type AiInbox struct {
@@ -107,6 +116,75 @@ type AiPassage struct {
 	Tokens       int32
 	SearchConfig string
 	Search       interface{}
+}
+
+type AiQuestion struct {
+	ID                  uuid.UUID
+	WorkspaceID         uuid.UUID
+	InboxID             uuid.UUID
+	Question            string
+	Locale              string
+	Expect              string
+	ExpectedArticleIds  []uuid.UUID
+	ExpectedDocumentIds []uuid.UUID
+	MessageID           *uuid.UUID
+	ReadMessageIds      []uuid.UUID
+	CreatedByMemberID   *uuid.UUID
+	CreatedAt           time.Time
+	UpdatedAt           time.Time
+	RunID               *uuid.UUID
+	RunAt               *time.Time
+	RunError            *string
+	Outcome             *string
+	Reason              *string
+	Answer              *string
+	Language            *string
+	ArticleIds          []uuid.UUID
+	DocumentIds         []uuid.UUID
+	Model               *string
+	CostMicros          int64
+	RanAt               *time.Time
+	Verdict             *string
+	VerdictByMemberID   *uuid.UUID
+	PreviousOutcome     *string
+	PreviousReason      *string
+	PreviousAnswer      *string
+	PreviousVerdict     *string
+	PreviousRanAt       *time.Time
+}
+
+type AiRun struct {
+	ID                  uuid.UUID
+	WorkspaceID         uuid.UUID
+	ConversationID      uuid.UUID
+	MessageID           uuid.UUID
+	InboxID             uuid.UUID
+	Purpose             string
+	Requested           bool
+	RequestedByMemberID *uuid.UUID
+	Mode                string
+	Outcome             string
+	Reason              *string
+	Language            string
+	ReplyMessageID      *uuid.UUID
+	PassageIds          []uuid.UUID
+	GivenIds            []uuid.UUID
+	ArticleIds          []uuid.UUID
+	DocumentIds         []uuid.UUID
+	TeamContent         bool
+	Model               *string
+	PromptVersion       int32
+	InputTokens         int64
+	CacheReadTokens     int64
+	CacheWriteTokens    int64
+	OutputTokens        int64
+	CostMicros          int64
+	Ms                  int64
+	DraftEditedAt       *time.Time
+	SourceWithdrawnAt   *time.Time
+	Verdict             *string
+	VerdictByMemberID   *uuid.UUID
+	CreatedAt           time.Time
 }
 
 type AiUsageDaily struct {
@@ -1163,6 +1241,13 @@ type Conversation struct {
 	SplitFromID           *uuid.UUID
 	SplitAt               *time.Time
 	ProactiveMessageID    *uuid.UUID
+	AiMessageID           *uuid.UUID
+	AiConsentAt           *time.Time
+	AiState               *string
+	AiReason              *string
+	AiSince               *time.Time
+	AiDeadline            *time.Time
+	AiHeld                bool
 }
 
 type ConversationCounter struct {
@@ -2178,6 +2263,8 @@ type Message struct {
 	Format             string
 	DraftTo            *string
 	FailureNotified    bool
+	AuthorAi           bool
+	AiDraft            bool
 }
 
 type MessageEmail struct {

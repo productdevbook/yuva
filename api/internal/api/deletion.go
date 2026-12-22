@@ -300,7 +300,11 @@ func (s *Server) PurgeWorkspace(ctx context.Context, workspaceID uuid.UUID, budg
 		if err != nil {
 			return err
 		}
-		keys := slices.Concat(uploads, parts, exports, bulk, saved)
+		documents, err := q.ListAiDocumentKeys(ctx, store.ListAiDocumentKeysParams{WorkspaceID: workspaceID})
+		if err != nil {
+			return err
+		}
+		keys := slices.Concat(uploads, parts, exports, bulk, saved, documents)
 		w, err := q.GetWorkspace(ctx, workspaceID)
 		if err != nil {
 			return err
@@ -406,7 +410,8 @@ func (s *Server) deleteMemberDrafts(ctx context.Context, tx pgx.Tx, q *store.Que
 // them: a write that adds to one holds it, so its events are committed before they are deleted
 // here, or it fails on the deleted conversation. Fan-out reads its event under a shared lock, so
 // the deliveries it writes are committed before the deliveries are deleted, or never written. The
-// exports that hold them go too; their files are returned for the caller to delete.
+// exports that hold them and the AI questions that may repeat them go too; the exports' files are
+// returned for the caller to delete.
 func forgetConversations(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, ids []uuid.UUID) ([]string, error) {
 	if len(ids) == 0 {
 		return nil, nil
@@ -418,6 +423,9 @@ func forgetConversations(ctx context.Context, q *store.Queries, workspaceID uuid
 		return nil, err
 	}
 	if err := q.DeleteConversationDeliveries(ctx, store.DeleteConversationDeliveriesParams{WorkspaceID: workspaceID, ConversationIds: ids}); err != nil {
+		return nil, err
+	}
+	if err := q.DeleteAiQuestionsOfConversations(ctx, store.DeleteAiQuestionsOfConversationsParams{WorkspaceID: workspaceID, ConversationIds: ids}); err != nil {
 		return nil, err
 	}
 	return dropConversationDataExports(ctx, q, workspaceID, ids)

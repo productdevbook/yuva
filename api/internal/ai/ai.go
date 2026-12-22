@@ -95,6 +95,8 @@ type Request struct {
 	MaxOutput int64
 	// CacheKey groups the calls that share a Stable text at OpenAI. Claude has no such field.
 	CacheKey string
+	// Think lets Claude's Economy think at low effort, as Stronger always does. Only the release test sets it.
+	Think bool
 }
 
 type Usage struct {

@@ -490,7 +490,7 @@ func (s *Server) DeleteHelpCenter(ctx context.Context, req oas.DeleteHelpCenterR
 			return err
 		}
 		inbox = c.InboxID
-		if err := forgetCenter(ctx, q, c); err != nil {
+		if err := s.forgetCenter(ctx, q, ev, c); err != nil {
 			return err
 		}
 		releaseOwnCloudflare(ev, helpOwn(c))

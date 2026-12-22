@@ -401,7 +401,10 @@ func (s *Server) addContactMessage(ctx context.Context, q *store.Queries, events
 		return msg, nil, err
 	}
 	events.conversation(realtime.MessageCreated, c, messageBody(msg, atts))
-	return msg, atts, nil
+	if err := tellOfHeldWith(ctx, q, events, c, msg.ID); err != nil {
+		return msg, nil, err
+	}
+	return msg, atts, s.claimAI(ctx, q, events, c, msg, cp.aiFlooded)
 }
 
 func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateClientConversationRequestObject) (oas.CreateClientConversationResponseObject, error) {
@@ -489,6 +492,9 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 		if len(rows) > 0 {
 			article, articleCenter, articleLocale = rawArticle, store.HelpCenter{WorkspaceID: cp.workspaceID, ID: rows[0].CenterID}, helpConversationLocale(rows)
 		}
+	}
+	if err := s.meterAIVisitor(ctx, &cp); err != nil {
+		return nil, err
 	}
 	stored, err := s.putUploads(ctx, in)
 	if err != nil {
@@ -701,6 +707,9 @@ func (s *Server) CreateClientMessage(ctx context.Context, req oas.CreateClientMe
 		return nil, err
 	}
 	page, title := visitorPage(cp, rawPage, rawTitle)
+	if err := s.meterAIVisitor(ctx, &cp); err != nil {
+		return nil, err
+	}
 	stored, err := s.putUploads(ctx, in)
 	if err != nil {
 		return nil, err

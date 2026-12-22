@@ -63,6 +63,14 @@ func (s *Server) setUpAI(ctx context.Context, q *store.Queries, ev *eventBatch, 
 func (s *Server) aiInboxOut(ctx context.Context, q *store.Queries, p principal, inboxID uuid.UUID) (oas.AiInbox, error) {
 	out := oas.AiInbox{
 		InboxId: inboxID, Name: aiAgentName, Model: oas.AiModelEconomy, HandoverTranslations: map[string]string{}, UseHelpCenter: true,
+		Channels: []oas.AiChannel{},
+	}
+	channels, err := q.ListAiChannels(ctx, store.ListAiChannelsParams{WorkspaceID: p.workspaceID, InboxID: inboxID})
+	if err != nil {
+		return out, err
+	}
+	for _, c := range channels {
+		out.Channels = append(out.Channels, oas.AiChannel{ChannelId: c.ChannelID, Mode: oas.AiMode(c.Mode), ClosedMode: (*oas.AiMode)(c.ClosedMode)})
 	}
 	a, err := q.GetAiInbox(ctx, store.GetAiInboxParams{WorkspaceID: p.workspaceID, InboxID: inboxID})
 	if store.IsNotFound(err) {
@@ -94,6 +102,13 @@ func (s *Server) aiInboxOut(ctx context.Context, q *store.Queries, p principal, 
 			out.Knowledge.CustomerPassages++
 			out.Knowledge.CustomerTokens += int64(k.Tokens)
 		}
+	}
+	if a.UseHelpCenter {
+		waiting, err := q.CountWaitingAiArticles(ctx, store.CountWaitingAiArticlesParams{WorkspaceID: p.workspaceID, InboxID: inboxID})
+		if err != nil {
+			return out, err
+		}
+		out.Knowledge.ArticlesWaiting = int32(waiting)
 	}
 	out.Knowledge.Documents, out.Knowledge.Articles, out.Knowledge.Passages = int32(documents), int32(len(articles)), int32(len(known))
 	return out, nil
@@ -215,7 +230,7 @@ func (s *Server) UpdateInboxAi(ctx context.Context, req oas.UpdateInboxAiRequest
 		case next.UseHelpCenter && !cur.UseHelpCenter:
 			ev.job(AIIndexInboxArgs{WorkspaceID: cur.WorkspaceID, InboxID: cur.InboxID}, nil)
 		case !next.UseHelpCenter && cur.UseHelpCenter:
-			if err := q.DeleteAiArticlePassages(ctx, store.DeleteAiArticlePassagesParams{WorkspaceID: cur.WorkspaceID, InboxID: cur.InboxID}); err != nil {
+			if err := s.forgetArticles(ctx, q, ev, cur.WorkspaceID, cur.InboxID); err != nil {
 				return err
 			}
 		}
@@ -226,4 +241,67 @@ func (s *Server) UpdateInboxAi(ctx context.Context, req oas.UpdateInboxAiRequest
 		return nil, err
 	}
 	return oas.UpdateInboxAi200JSONResponse(out), nil
+}
+
+func (s *Server) SetChannelAi(ctx context.Context, req oas.SetChannelAiRequestObject) (oas.SetChannelAiResponseObject, error) {
+	p := principalFrom(ctx)
+	if err := requireManager(p); err != nil {
+		return nil, err
+	}
+	next := store.AiChannel{Mode: string(req.Body.Mode), ClosedMode: (*string)(req.Body.ClosedMode)}
+	if !req.Body.Mode.Valid() {
+		return nil, errValidation("mode must be off or drafts")
+	}
+	if req.Body.ClosedMode != nil && !req.Body.ClosedMode.Valid() {
+		return nil, errValidation("closed_mode must be off or drafts")
+	}
+	if equalPtr(next.ClosedMode, &next.Mode) {
+		next.ClosedMode = nil
+	}
+	ch, err := s.visibleChannel(ctx, p, req.ChannelId)
+	if err != nil {
+		return nil, err
+	}
+	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, ev *eventBatch) error {
+		in, err := q.GetInbox(ctx, store.GetInboxParams{WorkspaceID: p.workspaceID, ID: ch.InboxID})
+		if err != nil {
+			return err
+		}
+		if in.Personal || in.Purpose == purposeMail {
+			return errAISupportOnly
+		}
+		if next.Mode != string(oas.AiModeOff) || next.ClosedMode != nil {
+			// Held so that a disconnect waits and turns this channel off too.
+			if _, err := q.ShareLockAiConnection(ctx, p.workspaceID); store.IsNotFound(err) {
+				return errAINotConnected
+			} else if err != nil {
+				return err
+			}
+			if _, err := s.setUpAI(ctx, q, ev, in); err != nil {
+				return err
+			}
+		}
+		cur, err := q.GetAiChannel(ctx, store.GetAiChannelParams{WorkspaceID: p.workspaceID, ChannelID: ch.ID})
+		if store.IsNotFound(err) {
+			cur, err = store.AiChannel{Mode: string(oas.AiModeOff)}, nil
+		}
+		if err != nil || cur.Mode == next.Mode && equalPtr(cur.ClosedMode, next.ClosedMode) {
+			return err
+		}
+		if _, err := q.SetAiChannel(ctx, store.SetAiChannelParams{
+			WorkspaceID: p.workspaceID, ChannelID: ch.ID, Mode: next.Mode, ClosedMode: next.ClosedMode, Now: s.now(),
+		}); err != nil {
+			return err
+		}
+		ev.job(AILetGoArgs{WorkspaceID: p.workspaceID}, nil)
+		details := auditDetails{"from": cur.Mode, "to": next.Mode}
+		if !equalPtr(cur.ClosedMode, next.ClosedMode) {
+			details["closed_from"], details["closed_to"] = cur.ClosedMode, next.ClosedMode
+		}
+		return s.audit(ctx, q, p, oas.AuditAiModeChanged, oas.AuditTargetChannel, ch.ID, details)
+	})
+	if err != nil {
+		return nil, err
+	}
+	return oas.SetChannelAi200JSONResponse{ChannelId: ch.ID, Mode: oas.AiMode(next.Mode), ClosedMode: (*oas.AiMode)(next.ClosedMode)}, nil
 }

@@ -677,7 +677,9 @@ func (c *mcpCall) changeLabels(ctx context.Context, in labelsIn, add bool) (mcpC
 	return out.Updated[0], nil
 }
 
-func mayDeliver(p principal) bool { return !p.draftsOnly && !(p.deliversAsBot() && !p.botsMaySend) }
+func mayDeliver(p principal) bool {
+	return p.ai || !p.draftsOnly && !(p.deliversAsBot() && !p.botsMaySend)
+}
 
 // deliveryRefused says why mayDeliver refused the caller.
 func deliveryRefused(p principal) *apiError {

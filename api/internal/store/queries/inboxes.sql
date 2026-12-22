@@ -221,6 +221,7 @@ SELECT
     EXISTS (SELECT 1 FROM roadmap_boards rb WHERE rb.workspace_id = @workspace_id AND rb.inbox_id = @inbox_id)::bool AS roadmap_board,
     EXISTS (SELECT 1 FROM changelogs cl WHERE cl.workspace_id = @workspace_id AND cl.inbox_id = @inbox_id)::bool AS whats_new,
     EXISTS (SELECT 1 FROM ai_documents d WHERE d.workspace_id = @workspace_id AND d.inbox_id = @inbox_id)::bool AS ai_document,
+    EXISTS (SELECT 1 FROM ai_questions aq WHERE aq.workspace_id = @workspace_id AND aq.inbox_id = @inbox_id)::bool AS ai_question,
     EXISTS (SELECT 1 FROM sla_policies p WHERE p.workspace_id = @workspace_id AND @inbox_id::uuid = ANY (p.inbox_ids))::bool AS sla_policy,
     EXISTS (SELECT 1 FROM inboxes m WHERE m.workspace_id = @workspace_id AND m.product_inbox_id = @inbox_id)::bool AS product_mail;
 

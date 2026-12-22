@@ -2,6 +2,8 @@ package api
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"net/http"
 	"strconv"
 	"strings"
@@ -33,10 +35,22 @@ func mayTellCustomers(p principal) error {
 	return requireManager(p)
 }
 
+// aiDocumentVersion tells apart everything an editor sees of a document. None of its texts holds a zero byte.
+func aiDocumentVersion(d store.AiDocument) string {
+	sum := sha256.Sum256([]byte(strings.Join([]string{d.Title, d.Locale, d.Audience, d.Body}, "\x00")))
+	return hex.EncodeToString(sum[:16])
+}
+
+func aiDocumentConflict(cur store.AiDocument) error {
+	e := problem(http.StatusConflict, "version_conflict", "the document was changed by someone else since")
+	e.Extra = map[string]any{"document": aiDocumentOut(cur)}
+	return e
+}
+
 func aiDocumentOut(d store.AiDocument) oas.AiDocument {
 	return oas.AiDocument{
 		Id: d.ID, InboxId: d.InboxID, Title: d.Title, Locale: d.Locale, Kind: oas.AiDocumentKind(d.Kind), Audience: oas.AiAudience(d.Audience),
-		State: oas.AiDocumentState(d.State), Body: &d.Body, Characters: int32(utf8.RuneCountInString(d.Body)),
+		State: oas.AiDocumentState(d.State), Body: &d.Body, Version: new(aiDocumentVersion(d)), Characters: int32(utf8.RuneCountInString(d.Body)),
 		CreatedByMemberId: d.CreatedByMemberID, CreatedAt: d.CreatedAt, UpdatedAt: d.UpdatedAt,
 	}
 }
@@ -241,6 +255,12 @@ func (s *Server) UpdateAiDocument(ctx context.Context, req oas.UpdateAiDocumentR
 			if err := mayTellCustomers(p); err != nil {
 				return err
 			}
+			if next.Audience != aiAudienceTeam && b.BaseVersion == nil {
+				return errValidation("base_version is required to open a document to customers")
+			}
+		}
+		if b.BaseVersion != nil && *b.BaseVersion != aiDocumentVersion(cur) {
+			return aiDocumentConflict(cur)
 		}
 		if reread {
 			next.State = aiDocumentWaiting
@@ -250,6 +270,11 @@ func (s *Server) UpdateAiDocument(ctx context.Context, req oas.UpdateAiDocumentR
 			WorkspaceID: cur.WorkspaceID, ID: cur.ID, Title: next.Title, Locale: next.Locale, Audience: next.Audience, Body: next.Body, State: next.State, Now: s.now(),
 		}); err != nil || !moved {
 			return err
+		}
+		if next.Audience == aiAudienceTeam {
+			if err := s.withdrawAISources(ctx, q, ev, cur.WorkspaceID, cur.InboxID, []uuid.UUID{cur.ID}); err != nil {
+				return err
+			}
 		}
 		if doc.State == aiDocumentWaiting {
 			// The passages still hold an older text, which nobody opened to the new audience.
@@ -277,9 +302,12 @@ func (s *Server) DeleteAiDocument(ctx context.Context, req oas.DeleteAiDocumentR
 	if err := requireManagerOrKey(p); err != nil {
 		return nil, err
 	}
-	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, _ *eventBatch) error {
+	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, ev *eventBatch) error {
 		d, err := lockAIDocument(ctx, q, p, req.DocumentId)
 		if err != nil {
+			return err
+		}
+		if err := s.withdrawAISources(ctx, q, ev, d.WorkspaceID, d.InboxID, []uuid.UUID{d.ID}); err != nil {
 			return err
 		}
 		if err := q.DeleteAiDocument(ctx, store.DeleteAiDocumentParams{WorkspaceID: d.WorkspaceID, ID: d.ID}); err != nil {

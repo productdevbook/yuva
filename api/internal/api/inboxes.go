@@ -791,6 +791,11 @@ func (s *Server) deleteInboxTx(ctx context.Context, q *store.Queries, events *ev
 		return nil, err
 	}
 	keys = append(keys, raw...)
+	documents, err := q.ListAiDocumentKeys(ctx, store.ListAiDocumentKeysParams{WorkspaceID: p.workspaceID, InboxID: &in.ID})
+	if err != nil {
+		return nil, err
+	}
+	keys = append(keys, documents...)
 	if t, err := inboxTenant(ctx, q, p.workspaceID, in.ID); err != nil {
 		return nil, err
 	} else if t != nil {

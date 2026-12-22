@@ -34,7 +34,7 @@ var (
 )
 
 func (p principal) seesAllInboxes() bool {
-	if p.rule != nil || p.auto {
+	if p.rule != nil || p.auto || p.ai {
 		return true
 	}
 	if p.limited {

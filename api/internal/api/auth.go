@@ -209,8 +209,16 @@ var operationAccess = map[string]access{
 
 	"UpdateAi":           accessMember,
 	"SetAiConnection":    accessMember,
+	"SetChannelAi":       accessMember,
+	"RequestAiDraft":     accessMember,
+	"SetAiRunVerdict":    accessMember,
 	"DeleteAiConnection": accessMember,
 	"TestAiConnection":   accessMember,
+	"CreateAiQuestion":   accessMember,
+	"UpdateAiQuestion":   accessMember,
+	"DeleteAiQuestion":   accessMember,
+	"GetAiQuestionRun":   accessMember,
+	"RunAiQuestions":     accessMember,
 
 	"GetSsoSettings":        accessMember,
 	"UpdateSsoSettings":     accessMember,
@@ -256,6 +264,8 @@ type principal struct {
 	rule *oas.AutomationRuleRef
 	// auto is set when automatic assignment acts: it sees every inbox and writes as the system.
 	auto bool
+	// ai is set when an inbox's AI agent acts: it sees every inbox and writes as a bot without a key.
+	ai bool
 	// mailbox is the personal mailbox whose own filter acts: the rule reads that mailbox.
 	mailbox uuid.UUID
 	// activeAt is the member's last_active_at as loaded with the principal.
@@ -365,8 +375,9 @@ func workspaceFromQuery(r *http.Request) error {
 	return nil
 }
 
-// unstoredOperations promise to store nothing, so no answer of theirs is kept for an Idempotency-Key.
-var unstoredOperations = map[string]bool{"TryAi": true}
+// unstoredOperations keep no answer for an Idempotency-Key: a try promises to store nothing, and a copy of a saved
+// question would outlive the redaction of the message it came from.
+var unstoredOperations = map[string]bool{"TryAi": true, "CreateAiQuestion": true, "UpdateAiQuestion": true}
 
 func (s *Server) authenticate(next oas.StrictHandlerFunc, operationID string) oas.StrictHandlerFunc {
 	return func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {

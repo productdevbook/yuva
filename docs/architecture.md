@@ -1022,6 +1022,17 @@ functions `draft_visible_to(draft, author_type, author_member_id, viewer)` and
 `conversation_visible_to(draft_of, viewer)` (migration 00134) hold the rule once; every query that
 lists messages, drafts or conversations calls them with the viewer's member id (null for a key),
 and later rules (delegates of a personal mailbox) add their own conditions next to them.
+A draft of the AI agent (M55) has the author `bot` with `ai: true` and no key (`messages.author_ai`) and is visible like a
+key's. Whoever sends it becomes its author, a member or, where bots may send, a key, because they read it and answer
+for it; the message keeps `ai_draft: true` on `/v1` only. A key's draft keeps its author. One draft of the agent waits
+in a conversation: a newer run discards it unless somebody edited it, and what the server discards is announced as
+`draft.deleted` with an empty body.
+A conversation the agent handles (`conversations.ai_state = 'handling'`) leaves it only through `leaveHandling`, in the
+transaction of whatever ends it. When a customer waits, that sends the notification held back until then, to
+everyone it concerns but the member who acted, and queues automatic assignment if nobody is assigned. If it
+left because it was snoozed, marked as spam or trashed, that waits (`ai_held`) until it is back. A handover also
+writes the event `ai_handed_over` with its reason and, in chat, a `system` message for the customer, which stops no SLA
+clock. The state is cleared when the conversation is closed.
 A conversation a member's new mail draft creates (`POST /v1/conversations/mail` with `draft: true`)
 carries `draft_of` = that member and is hidden from list, counts, search, home and `GET` (404) for
 everyone else, and from the contact on `/client/v1`. While `draft_of` is set, every event about it
@@ -6341,6 +6352,18 @@ they belong to no channel. (#136, migration 00095)
   and the customer agreed where the inbox asks for that. Links in an answer that are not in the passages given
   or a source article's own address, images and HTML are removed. `POST /v1/inboxes/{inboxId}/ai/try` stores
   no question and no answer, not even for an `Idempotency-Key`; only its cost is counted.
+- `claimAI` runs in the transaction that stores a customer's message and names it in `conversations.ai_message_id`; the
+  job answers it only while it is still named. No transaction is open during a call to the model. The draft and its
+  `ai_runs` row are stored in one transaction that locks `ai_inboxes` for share, then the conversation, and asks again
+  whether the draft is wanted, whether every message the prompt held still stands unredacted, and whether the passages
+  given are unchanged. The row is unique for a message and purpose, so a job run twice stores once. Runs hold ids,
+  counts and reasons, never text, go with the conversation and are kept 13 months.
+- Redacting a customer's message takes every draft and note the agent wrote after it in the conversation, edited drafts
+  included, with their copies in events, webhook deliveries, kept replies and Slack; drafts deleted before are found by
+  their events. A draft that was sent is a message and is redacted by hand. Moving a conversation or merging it into
+  another one discards its drafts; runs move with the messages they answered. Consent to the agent stays after a merge
+  only when every merged conversation with a customer's message had it. The keys in `ai_documents.storage_key` are
+  queued for `storage_delete` where the inbox or the workspace is deleted.
 
 ## Hosting for others later
 
@@ -6397,8 +6420,8 @@ they belong to no channel. (#136, migration 00095)
     they returned.
   - App updates (M47): the App Store sweep lists the `app` channels of every workspace that are due for a
     lookup; everything after it is scoped by the workspace of the channel.
-  - AI agent (M55): the sweep of failing connections lists the workspaces whose key is due for a test;
-    everything after it is scoped by the workspace.
+  - AI agent (M55): the sweep lists the workspaces whose key is due for a test and the handled conversations
+    that are past their deadline or may not be handled any longer; everything after it is scoped by the workspace.
   - The person-level identity tables `people`, `sessions`, `login_codes`, `passkeys`,
     `webauthn_ceremonies` and `push_subscriptions` (a browser's subscription follows the person
     into every workspace; the send job finds it by its id). A person signs in once and can be a member of several workspaces, so

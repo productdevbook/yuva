@@ -206,6 +206,14 @@ func (s *Server) completeIdempotency(ctx context.Context, st *idempotencyState, 
 		return
 	}
 	body, changed, err := s.scrubRedacted(ctx, s.st.Queries, c.workspaceID, rec.body.Bytes())
+	if err == nil {
+		if !changed {
+			body = rec.body.Bytes()
+		}
+		var gone bool
+		body, gone, err = scrubGoneAIDrafts(ctx, s.st.Queries, c.workspaceID, body)
+		changed = changed || gone
+	}
 	if err == nil && changed {
 		err = s.st.SetIdempotentReplyBody(ctx, store.SetIdempotentReplyBodyParams{
 			WorkspaceID: c.workspaceID, CallerType: c.callerType, CallerID: c.callerID, Key: st.key, Body: body,

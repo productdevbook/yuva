@@ -68,6 +68,8 @@ type AutomationRunArgs struct {
 	// Assign queues automatic assignment once the rules ran; Reopen as AutoAssignArgs.Reopen.
 	Assign bool `json:"assign,omitempty"`
 	Reopen bool `json:"reopen,omitempty"`
+	// AIMessageID is the claimed message the AI agent answers once the rules ran.
+	AIMessageID *uuid.UUID `json:"ai_message_id,omitempty"`
 }
 
 func (AutomationRunArgs) Kind() string { return "automation_run" }
@@ -180,7 +182,13 @@ func (s *Server) queueAutomations(ctx context.Context, tx pgx.Tx, q *store.Queri
 			}
 		}
 	}
-	if pools := assignTriggers(ev.items); len(pools) > 0 {
+	pools := assignTriggers(ev.items)
+	for _, id := range ev.aiLeft {
+		if !slices.ContainsFunc(pools, func(t assignTrigger) bool { return t.conversation == id }) {
+			pools = append(pools, assignTrigger{conversation: id})
+		}
+	}
+	if len(pools) > 0 {
 		enabled, err := q.AssignmentEnabled(ctx, workspaceID)
 		if err != nil {
 			return err
@@ -195,6 +203,19 @@ func (s *Server) queueAutomations(ctx context.Context, tx pgx.Tx, q *store.Queri
 			}
 			queued = append(queued, river.InsertManyParams{Args: AutoAssignArgs{WorkspaceID: workspaceID, ConversationID: t.conversation, Reopen: t.reopen}})
 		}
+	}
+	for _, claim := range ev.aiClaims {
+		last := -1
+		for i, r := range runs {
+			if r.ConversationID == claim.conversation {
+				last = i
+			}
+		}
+		if last >= 0 {
+			runs[last].AIMessageID = &claim.message
+			continue
+		}
+		queued = append(queued, s.aiAnswerJob(workspaceID, claim))
 	}
 	for _, r := range runs {
 		queued = append(queued, river.InsertManyParams{Args: r})
@@ -293,10 +314,20 @@ func (s *Server) assignAfterRules(ctx context.Context, a AutomationRunArgs) erro
 			}
 		}
 	}
-	if !a.Assign && !pooled {
+	assign := a.Assign || pooled
+	if !assign && a.AIMessageID == nil {
 		return nil
 	}
 	return s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
+		if a.AIMessageID != nil {
+			job := s.aiAnswerJob(a.WorkspaceID, aiClaim{conversation: a.ConversationID, message: *a.AIMessageID})
+			if _, err := s.jobs.InsertTx(ctx, tx, job.Args, job.InsertOpts); err != nil {
+				return err
+			}
+		}
+		if !assign {
+			return nil
+		}
 		if err := q.ReleaseForRules(ctx, store.ReleaseForRulesParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID}); err != nil {
 			return err
 		}

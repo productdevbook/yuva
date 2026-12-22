@@ -160,7 +160,7 @@ type startConversationOut struct {
 
 type listDraftsIn struct {
 	InboxID   *uuid.UUID `json:"inbox_id,omitempty"`
-	WrittenBy string     `json:"written_by,omitempty" jsonschema:"bot, assistant or member"`
+	WrittenBy string     `json:"written_by,omitempty" jsonschema:"bot, ai (Yuva's own AI agent), assistant or member"`
 	Cursor    string     `json:"cursor,omitempty"`
 	Limit     int32      `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
 }
@@ -554,7 +554,7 @@ var mcpContactTools = []mcpTool{
 		}),
 	defineTool("list_drafts", "List drafts waiting for review",
 		"Lists the unsent drafts in the inboxes you can see, newest first, with the conversation each belongs to. Send one with send_draft. Maps to GET /v1/drafts.",
-		readOnly, map[string][]any{"written_by": {"bot", "assistant", "member"}}, mcpTool{ops: []string{"ListDrafts"}},
+		readOnly, map[string][]any{"written_by": {"bot", "ai", "assistant", "member"}}, mcpTool{ops: []string{"ListDrafts"}},
 		func(ctx context.Context, c *mcpCall, in listDraftsIn) (mcpDraftPage, error) {
 			res, err := c.s.ListDrafts(ctx, oas.ListDraftsRequestObject{Params: oas.ListDraftsParams{
 				InboxId: in.InboxID, Author: optString[oas.DraftAuthorKind](in.WrittenBy), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),

@@ -328,9 +328,12 @@ func learnArticle(ctx context.Context, q *store.Queries, ev *eventBatch, c store
 }
 
 // forgetArticle removes what the agent knows of an article, or of one language of it, in the transaction
-// that takes it from the public. The caller holds the center.
-func forgetArticle(ctx context.Context, q *store.Queries, c store.HelpCenter, articleID uuid.UUID, locale *string) error {
+// that takes it from the public, and the drafts that were written from it. The caller holds the center.
+func (s *Server) forgetArticle(ctx context.Context, q *store.Queries, ev *eventBatch, c store.HelpCenter, articleID uuid.UUID, locale *string) error {
 	if _, ok, err := lockAIInbox(ctx, q, c.WorkspaceID, c.InboxID); err != nil || !ok {
+		return err
+	}
+	if err := s.withdrawAISources(ctx, q, ev, c.WorkspaceID, c.InboxID, []uuid.UUID{articleID}); err != nil {
 		return err
 	}
 	n, err := q.DeleteAiSourcePassages(ctx, store.DeleteAiSourcePassagesParams{WorkspaceID: c.WorkspaceID, InboxID: c.InboxID, ArticleID: &articleID, Locale: locale})
@@ -341,14 +344,24 @@ func forgetArticle(ctx context.Context, q *store.Queries, c store.HelpCenter, ar
 }
 
 // forgetCenter does it for every article, before the center is deleted.
-func forgetCenter(ctx context.Context, q *store.Queries, c store.HelpCenter) error {
+func (s *Server) forgetCenter(ctx context.Context, q *store.Queries, ev *eventBatch, c store.HelpCenter) error {
 	if _, ok, err := lockAIInbox(ctx, q, c.WorkspaceID, c.InboxID); err != nil || !ok {
 		return err
 	}
-	if err := q.DeleteAiArticlePassages(ctx, store.DeleteAiArticlePassagesParams{WorkspaceID: c.WorkspaceID, InboxID: c.InboxID}); err != nil {
+	if err := s.forgetArticles(ctx, q, ev, c.WorkspaceID, c.InboxID); err != nil {
 		return err
 	}
 	return q.DeleteAiContexts(ctx, store.DeleteAiContextsParams{WorkspaceID: c.WorkspaceID, InboxID: c.InboxID})
+}
+
+// forgetArticles removes the passages of every article of an inbox whose agent the caller holds.
+func (s *Server) forgetArticles(ctx context.Context, q *store.Queries, ev *eventBatch, ws, inboxID uuid.UUID) error {
+	ids, err := q.DeleteAiArticlePassages(ctx, store.DeleteAiArticlePassagesParams{WorkspaceID: ws, InboxID: inboxID})
+	if err != nil {
+		return err
+	}
+	slices.SortFunc(ids, func(a, b uuid.UUID) int { return slices.Compare(a[:], b[:]) })
+	return s.withdrawAISources(ctx, q, ev, ws, inboxID, slices.Compact(ids))
 }
 
 func aiIndexOpts() river.InsertOpts {

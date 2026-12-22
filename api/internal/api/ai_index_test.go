@@ -276,6 +276,35 @@ func TestAIIndexArticles(t *testing.T) {
 	}
 }
 
+func TestAICountsWaitingArticles(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ht := newHelpTeam(t, h, "en")
+	waiting := func(want float64) {
+		t.Helper()
+		k := ht.owner.expect(http.StatusOK, "GET", ht.aiPath(""), nil).body["knowledge"].(map[string]any)
+		if k["articles_waiting"] != want {
+			t.Fatalf("%v articles are waiting, want %v", k["articles_waiting"], want)
+		}
+	}
+	for _, body := range []string{"Open Settings.", "", " \n\n"} {
+		id, _ := ht.article(ht.owner, "en", "An article", body)
+		ht.publish(ht.owner, id, "en")
+	}
+	ht.article(ht.owner, "en", "A draft", "Nobody reads it yet.")
+	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{})
+	waiting(1)
+	h.runAIIndex(ht.ws)
+	waiting(0)
+	if n := ht.passages("true"); n != 1 {
+		t.Fatalf("%d passages, want 1", n)
+	}
+	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{"use_help_center": false})
+	waiting(0)
+	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{"use_help_center": true})
+	waiting(1)
+}
+
 func TestAIForgetsTeamOnlyArticles(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
@@ -443,7 +472,7 @@ func TestAIDocuments(t *testing.T) {
 	if body, _ := tm.aiContext(true, "whole"); !strings.Contains(body, "9 to 5") {
 		t.Errorf("a draft misses the team's text: %s", body)
 	}
-	o.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"audience": "customers", "body": "Open every day."})
+	o.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"audience": "customers", "body": "Open every day.", "base_version": tm.documentVersion(id)})
 	if tm.passages("true") != 0 {
 		t.Error("the old team text is told to customers until the new one is read")
 	}
@@ -462,7 +491,7 @@ func TestAIDocuments(t *testing.T) {
 	o.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"body": "SECRET-TEXT", "audience": "team"})
 	h.runAIIndex(tm.ws)
 	o.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"body": "Closed on Sunday."})
-	o.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"audience": "customers"})
+	o.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"audience": "customers", "base_version": tm.documentVersion(id)})
 	if tm.passages("audience = 'customers'") != 0 {
 		t.Error("a text nobody opened to customers is told to them until the new one is read")
 	}
@@ -509,6 +538,48 @@ func TestAIDocuments(t *testing.T) {
 	}
 }
 
+func (tm team) documentVersion(id string) string {
+	tm.owner.h.t.Helper()
+	return tm.owner.expect(http.StatusOK, "GET", "/v1/ai/documents/"+id, nil).str("version")
+}
+
+func TestAIDocumentVersion(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	id := tm.aiDocument(tm.owner, "Refunds", "team", "A refund takes five days.")
+	one := "/v1/ai/documents/" + id
+	seen := tm.documentVersion(id)
+	if seen == "" || items(tm.owner.expect(http.StatusOK, "GET", tm.aiPath("/documents"), nil))[0]["version"] != nil {
+		t.Errorf("version %q", seen)
+	}
+	h.runAIIndex(tm.ws)
+	if v := tm.documentVersion(id); v != seen {
+		t.Error("reading a document changed its version")
+	}
+	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "PATCH", one, map[string]any{"audience": "customers"})
+
+	first := tm.owner.expect(http.StatusOK, "PATCH", one, map[string]any{"body": "Our secret margin.", "base_version": seen})
+	if first.str("version") == seen || first.str("version") != tm.documentVersion(id) {
+		t.Errorf("version after an edit %s", first.raw)
+	}
+	for _, change := range []map[string]any{{"audience": "customers"}, {"body": "A refund takes nine days."}, {"title": "Money"}} {
+		change["base_version"] = seen
+		r := tm.owner.expect(http.StatusConflict, "PATCH", one, change)
+		if now, _ := r.body["document"].(map[string]any); r.str("code") != "version_conflict" || now["body"] != "Our secret margin." || now["version"] != first.str("version") {
+			t.Errorf("conflict %s", r.raw)
+		}
+	}
+	if d := tm.owner.expect(http.StatusOK, "GET", one, nil); d.str("body") != "Our secret margin." || d.str("audience") != "team" || d.str("title") != "Refunds" {
+		t.Errorf("a refused edit was saved: %s", d.raw)
+	}
+	opened := tm.owner.expect(http.StatusOK, "PATCH", one, map[string]any{"audience": "customers", "base_version": first.str("version")})
+	if opened.str("audience") != "customers" || opened.str("version") == first.str("version") {
+		t.Errorf("opened %s", opened.raw)
+	}
+	tm.owner.expect(http.StatusOK, "PATCH", one, map[string]any{"audience": "team"})
+}
+
 func TestAIWhoMayWrite(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)
@@ -549,7 +620,7 @@ func TestAIWhoMayWrite(t *testing.T) {
 		c.c.expectProblem(http.StatusForbidden, c.code, "DELETE", "/v1/ai/documents/"+open, nil)
 	}
 	grant.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+ofTeam, map[string]any{"body": "Ask Ayşe."})
-	publish.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+ofTeam, map[string]any{"audience": "customers"})
+	publish.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+ofTeam, map[string]any{"audience": "customers", "base_version": tm.documentVersion(ofTeam)})
 	manage.expect(http.StatusOK, "GET", "/v1/ai/documents/"+open, nil)
 	tm.agent.expect(http.StatusOK, "GET", docs, nil)
 

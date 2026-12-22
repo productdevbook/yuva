@@ -220,9 +220,9 @@ func (a stubAnswer) value(name string, schema map[string]any) any {
 					out = append(out, id)
 				}
 			}
-		case "concepts":
+		case "concepts", "forms":
 			for _, w := range a.words[:min(len(a.words), 8)] {
-				out = append(out, stubAnswer{question: w, text: w, words: []string{w}, yes: a.yes}.value("concepts", items))
+				out = append(out, stubAnswer{question: w, text: w, words: []string{w}, yes: a.yes}.value(name, items))
 			}
 		}
 		return out

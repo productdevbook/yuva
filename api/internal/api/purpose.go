@@ -87,7 +87,7 @@ func mailBlockers(ctx context.Context, q *store.Queries, workspaceID, inboxID uu
 	for _, b := range []struct {
 		on   bool
 		what string
-	}{{l.HelpCenter, "a help center"}, {l.StatusPage, "a status page"}, {l.RoadmapBoard, "a roadmap board"}, {l.WhatsNew, "a What's new"}, {l.AiDocument, "documents for its AI agent"}, {l.SlaPolicy, "an SLA policy naming it"}, {l.ProductMail, "mail inboxes belonging to it"}} {
+	}{{l.HelpCenter, "a help center"}, {l.StatusPage, "a status page"}, {l.RoadmapBoard, "a roadmap board"}, {l.WhatsNew, "a What's new"}, {l.AiDocument, "documents for its AI agent"}, {l.AiQuestion, "saved questions for its AI agent"}, {l.SlaPolicy, "an SLA policy naming it"}, {l.ProductMail, "mail inboxes belonging to it"}} {
 		if b.on {
 			blocks = append(blocks, b.what)
 		}

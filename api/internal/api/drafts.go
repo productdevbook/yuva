@@ -255,6 +255,11 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 		if err != nil {
 			return err
 		}
+		if cur.AuthorAi {
+			if err := q.MarkAiDraftEdited(ctx, store.MarkAiDraftEditedParams{WorkspaceID: p.workspaceID, MessageID: cur.ID, Now: s.now()}); err != nil {
+				return err
+			}
+		}
 		row := messageRow(m)
 		if designSet && designID != nil {
 			if _, err := usableDesign(ctx, q, c, *designID); err != nil {
@@ -656,6 +661,15 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			queued := deliveryQueued
 			arg.DeliveryState = &queued
 		}
+		if cur.AuthorAi && plan != nil && arg.SentByMemberID != nil {
+			r, err := s.messageSignature(ctx, q, p, c.InboxID)
+			if err != nil {
+				return err
+			}
+			if r.html != "" {
+				arg.SignatureHtml, arg.SignatureText = &r.html, &r.text
+			}
+		}
 		sent, err := q.SendDraft(ctx, arg)
 		if err != nil {
 			return err
@@ -668,6 +682,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			return err
 		}
 		if c, err = s.clearSnoozeReturned(ctx, q, events, c, now); err != nil {
+			return err
+		}
+		if c, _, err = s.leaveHandling(ctx, q, events, p, c, aiLeaving{}); err != nil {
 			return err
 		}
 		summary, err := s.dispatchOutgoing(ctx, q, events, p, c, plan, msg, now)
@@ -727,7 +744,7 @@ func (s *Server) ListDrafts(ctx context.Context, req oas.ListDraftsRequestObject
 	var kind *string
 	if prm.Author != nil {
 		if !prm.Author.Valid() {
-			return nil, errValidation("author must be bot, assistant or member")
+			return nil, errValidation("author must be bot, ai, assistant or member")
 		}
 		k := string(*prm.Author)
 		kind = &k

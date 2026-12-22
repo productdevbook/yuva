@@ -550,6 +550,13 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 	spam := dmarc == email.DMARCFail
 	automatic := m.MachineSent(sender, unanswerable)
 	rawSize := int64(len(raw))
+	flooded := false
+	if !auto && !automatic && !spam && !opts.noGreeting {
+		if flooded, err = s.aiFlooded(ctx, ws, ch.ChannelID, "ai:mail:"+ch.ChannelID.String(), limitAIMail); err != nil {
+			s.deleteObjects(ctx, stored)
+			return IngestResult{}, err
+		}
+	}
 
 	var res IngestResult
 	err = s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
@@ -670,6 +677,14 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 			}
 		}
 		res = IngestResult{Status: IngestStored, ConversationID: &conv.ID, MessageID: &msg.ID}
+		if err := tellOfHeldWith(ctx, q, events, conv, msg.ID); err != nil {
+			return err
+		}
+		if !auto && !automatic && !opts.noGreeting {
+			if err := s.claimAI(ctx, q, events, conv, messageRow(msg), flooded); err != nil {
+				return err
+			}
+		}
 		if auto || conv.Spam || !verified || opts.noGreeting {
 			return nil
 		}

@@ -134,6 +134,9 @@ func (s *Server) setTrashed(ctx context.Context, q *store.Queries, events *event
 	typ, action := realtime.ConversationTrashed, oas.AuditConversationTrashed
 	switch {
 	case trash && cur.TrashedAt == nil:
+		if _, _, err := s.leaveHandling(ctx, q, events, p, cur, aiLeaving{gone: true}); err != nil {
+			return oas.Conversation{}, err
+		}
 		arg := store.TrashConversationParams{WorkspaceID: p.workspaceID, ID: cur.ID, Now: now, At: s.dbAt()}
 		if p.isKey() {
 			arg.ApiKeyID = new(p.keyID)
@@ -152,6 +155,9 @@ func (s *Server) setTrashed(ctx context.Context, q *store.Queries, events *event
 		next, err = q.RestoreConversation(ctx, store.RestoreConversationParams{WorkspaceID: p.workspaceID, ID: cur.ID, Now: now, At: s.dbAt()})
 		if store.IsNotFound(err) {
 			return oas.Conversation{}, errTrashExpired
+		}
+		if err == nil {
+			next, err = s.tellOfHeld(ctx, q, events, next, p.memberRef())
 		}
 	default:
 		return oneConversation(ctx, q, cur)

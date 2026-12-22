@@ -40,6 +40,8 @@ type contactPrincipal struct {
 	attach      attachLimits
 	clientInfo  []byte
 	ownInfo     bool
+	// aiFlooded: too many messages came from the visitor's network for the AI agent to answer this one.
+	aiFlooded bool
 }
 
 const (

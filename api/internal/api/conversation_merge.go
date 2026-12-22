@@ -170,6 +170,17 @@ func (s *Server) mergeInto(ctx context.Context, q *store.Queries, events *eventB
 		return err
 	}
 	ws, tid := p.workspaceID, target.ID
+	for _, c := range from {
+		if err := discardAIDrafts(ctx, q, events, c.ID, target, true); err != nil {
+			return err
+		}
+	}
+	if err := q.SettleMergedAiConsent(ctx, store.SettleMergedAiConsentParams{WorkspaceID: ws, TargetID: tid, SourceIds: sources}); err != nil {
+		return err
+	}
+	if err := q.MoveMergedAiRuns(ctx, store.MoveMergedAiRunsParams{WorkspaceID: ws, TargetID: tid, SourceIds: sources}); err != nil {
+		return err
+	}
 	if _, err := q.MoveMergedMessages(ctx, store.MoveMergedMessagesParams{WorkspaceID: ws, TargetID: tid, SourceIds: sources}); err != nil {
 		return err
 	}
@@ -290,6 +301,9 @@ func (s *Server) mergeInto(ctx context.Context, q *store.Queries, events *eventB
 		if updated, err = q.ClearConversationAutomatic(ctx, store.ClearConversationAutomaticParams{WorkspaceID: ws, ID: tid, Now: now}); err != nil {
 			return err
 		}
+	}
+	if updated, err = s.mergeAI(ctx, q, events, p, updated, from); err != nil {
+		return err
 	}
 	for _, c := range from {
 		events.add(realtime.ConversationDeleted, new(c.InboxID), new(c.ID), oas.ConversationDeleted{Id: c.ID, InboxId: c.InboxID, ContactId: c.ContactID, MergedIntoId: new(tid)})
