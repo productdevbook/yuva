@@ -25337,6 +25337,11 @@ msgstr "இந்தச் சேவையகம் சொந்த டொமை
 msgid "This server does not send push notifications to browsers."
 msgstr "இந்தச் சேவையகம் உலாவிகளுக்குப் புஷ் அறிவிப்புகளை அனுப்புவதில்லை."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "இந்தச் சேவையகம் தொலைபேசிகளுக்குப் புஷ் அறிவிப்புகளை அனுப்புவதில்லை."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "இந்தச் சேவையகத்துக்கு முன்னனுப்பும் முகவரி இல்லை; எனவே அஞ்சல் MX மாற்றம் வழியாக Yuva-வை அடைகிறது."

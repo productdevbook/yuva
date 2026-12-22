@@ -25337,6 +25337,11 @@ msgstr "لا يقدم هذا الخادم نطاقات خاصة. اطلب من �
 msgid "This server does not send push notifications to browsers."
 msgstr "لا يرسل هذا الخادم إشعارات فورية إلى المتصفحات."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "لا يرسل هذا الخادم إشعارات فورية إلى الهواتف."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "ليس لهذا الخادم عنوان تحويل، لذا يصل البريد إلى Yuva عبر تغيير MX."

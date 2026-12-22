@@ -25337,6 +25337,11 @@ msgstr "Este servidor não oferece domínios próprios. Peça ao operador para a
 msgid "This server does not send push notifications to browsers."
 msgstr "Este servidor não envia notificações push para navegadores."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Este servidor não envia notificações push para telefones."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "Este servidor não tem endereço de encaminhamento, então o e-mail chega ao Yuva por uma mudança de MX."

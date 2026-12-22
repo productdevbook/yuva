@@ -25337,6 +25337,11 @@ msgstr "เซิร์ฟเวอร์นี้ไม่มีโดเมน
 msgid "This server does not send push notifications to browsers."
 msgstr "เซิร์ฟเวอร์นี้ไม่ส่งการแจ้งเตือนแบบพุชไปยังเบราว์เซอร์"
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "เซิร์ฟเวอร์นี้ไม่ส่งการแจ้งเตือนแบบพุชไปยังโทรศัพท์"
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "เซิร์ฟเวอร์นี้ไม่มีที่อยู่ส่งต่อ อีเมลจึงมาถึง Yuva ผ่านการเปลี่ยน MX"

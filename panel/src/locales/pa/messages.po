@@ -25337,6 +25337,11 @@ msgstr "ਇਹ ਸਰਵਰ ਆਪਣੇ ਡੋਮੇਨ ਨਹੀਂ ਦਿੰ�
 msgid "This server does not send push notifications to browsers."
 msgstr "ਇਹ ਸਰਵਰ ਬ੍ਰਾਊਜ਼ਰਾਂ ਨੂੰ ਪੁਸ਼ ਸੂਚਨਾਵਾਂ ਨਹੀਂ ਭੇਜਦਾ।"
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "ਇਹ ਸਰਵਰ ਫ਼ੋਨਾਂ ਨੂੰ ਪੁਸ਼ ਸੂਚਨਾਵਾਂ ਨਹੀਂ ਭੇਜਦਾ।"
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "ਇਸ ਸਰਵਰ ਦਾ ਕੋਈ ਫਾਰਵਰਡਿੰਗ ਪਤਾ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਮੇਲ MX ਬਦਲਾਅ ਰਾਹੀਂ Yuva ਤੱਕ ਪਹੁੰਚਦੀ ਹੈ।"

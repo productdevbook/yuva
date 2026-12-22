@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardRow, CardRows } from "@/components/SettingsCard"
 import { LockScreenPreview } from "@/features/settings/you/NotificationPreviews"
 import { useMemberDevices } from "@/features/settings/you/notificationQueries"
+import { isMissingPhone, newestError, phonesGetPush, withoutPhone } from "@/features/settings/you/phones"
 import { api, unwrap, useVersion, type MemberDevice } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { formatDateTime } from "@/lib/format"
@@ -46,7 +47,7 @@ function DeviceRow({
   name,
   text,
   current,
-  testing,
+  testDisabled,
   removing,
   onTest,
   onRemove,
@@ -54,7 +55,7 @@ function DeviceRow({
   name: string
   text: React.ReactNode
   current?: boolean
-  testing: boolean
+  testDisabled: boolean
   removing: boolean
   onTest: () => void
   onRemove: () => void
@@ -71,7 +72,7 @@ function DeviceRow({
               <Trans>This device</Trans>
             </Badge>
           )}
-          <Button variant="outline" size="sm" disabled={testing} onClick={onTest}>
+          <Button variant="outline" size="sm" disabled={testDisabled} onClick={onTest}>
             <Trans>Test</Trans>
           </Button>
           <Button variant="ghost" size="sm" aria-label={t`Remove ${name}`} disabled={removing} onClick={onRemove}>
@@ -87,7 +88,9 @@ export function PushDevices() {
   const { t } = useLingui()
   const qc = useQueryClient()
   const { workspaceId: ws } = useSession()
-  const appsPush = useVersion().data?.member_apps?.push
+  const version = useVersion().data
+  const appsPush = version?.member_apps?.push
+  const phonesOn = phonesGetPush(version)
   const phones = useMemberDevices()
   const support = pushSupport()
   const vapid = useVapidKey()
@@ -132,15 +135,26 @@ export function PushDevices() {
     toast(t`Test sent. It should arrive in a few seconds.`)
     setTimeout(() => void qc.invalidateQueries({ queryKey }), 4000)
   }
+  const dropPhone = (id: string) =>
+    qc.setQueryData<MemberDevice[]>(keys.myDevices(ws), (prev) => withoutPhone(prev, id))
   const removePhone = useMutation({
     mutationFn: (deviceId: string) =>
       unwrap(api.DELETE("/v1/me/devices/{deviceId}", { params: { path: { deviceId } } })),
+    onSuccess: (_, id) => dropPhone(id),
+    onError: (error, id) => {
+      if (isMissingPhone(error)) dropPhone(id)
+    },
     onSettled: () => qc.invalidateQueries({ queryKey: keys.myDevices(ws) }),
   })
   const testPhone = useMutation({
     mutationFn: (deviceId: string) =>
       unwrap(api.POST("/v1/me/devices/{deviceId}/test", { params: { path: { deviceId } } })),
     onSuccess: () => testSent(keys.myDevices(ws)),
+    onError: (error, id) => {
+      if (!isMissingPhone(error)) return
+      dropPhone(id)
+      void qc.invalidateQueries({ queryKey: keys.myDevices(ws) })
+    },
   })
   const [confirm, dialog] = useConfirm()
   const confirmRemove = (name: string, description: React.ReactNode, run: () => void) =>
@@ -158,7 +172,7 @@ export function PushDevices() {
             ? t`Notifications are blocked for this site. Allow them in your browser's site settings, then reload.`
             : ""
   const canTurnOn = !status && vapid.data && list.data && !mine
-  const error = turnOn.error ?? test.error ?? remove.error ?? testPhone.error ?? removePhone.error ?? vapid.error
+  const error = newestError([turnOn, test, remove, testPhone, removePhone]) ?? vapid.error
   const loading = phones.isPending || (support === "supported" && (vapid.isPending || list.isLoading))
   const listError = list.error ?? phones.error
   const count = (list.data?.length ?? 0) + (phones.data?.length ?? 0)
@@ -176,7 +190,7 @@ export function PushDevices() {
                 name={dn}
                 text={<DeliveryText device={s} />}
                 current={s.id === mine?.id}
-                testing={test.isPending}
+                testDisabled={test.isPending}
                 removing={remove.isPending}
                 onTest={() => test.mutate(s.id)}
                 onRemove={() =>
@@ -194,7 +208,7 @@ export function PushDevices() {
                   {PLATFORM[d.platform]} · <DeliveryText device={d} />
                 </>
               }
-              testing={testPhone.isPending}
+              testDisabled={testPhone.isPending || !phonesOn}
               removing={removePhone.isPending}
               onTest={() => testPhone.mutate(d.id)}
               onRemove={() =>
@@ -209,6 +223,11 @@ export function PushDevices() {
               }
             />
           ))}
+          {!phonesOn && !!phones.data?.length && (
+            <CardRow className="text-muted-foreground">
+              <Trans>This server does not send push notifications to phones.</Trans>
+            </CardRow>
+          )}
           {loading && <RowSkeletons count={1} />}
           {listError && (
             <ListError
@@ -232,7 +251,7 @@ export function PushDevices() {
           {dialog}
         </CardRows>
       }
-      preview={count > 0 && <LockScreenPreview />}
+      preview={(phonesOn ? count : (list.data?.length ?? 0)) > 0 && <LockScreenPreview />}
       foot={
         (status || canTurnOn) && (
           <>

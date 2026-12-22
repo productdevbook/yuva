@@ -25337,6 +25337,11 @@ msgstr "השרת הזה אינו מציע דומיינים עצמאיים. בק�
 msgid "This server does not send push notifications to browsers."
 msgstr "השרת הזה לא שולח התראות דחיפה לדפדפנים."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "השרת הזה לא שולח התראות דחיפה לטלפונים."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "לשרת הזה אין כתובת העברה, ולכן הדואר מגיע ל-Yuva דרך שינוי MX."

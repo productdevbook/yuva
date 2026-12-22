@@ -25337,6 +25337,11 @@ msgstr "Bu sunucu kendi alan adı sunmuyor. İşletmecisinden açmasını isteyi
 msgid "This server does not send push notifications to browsers."
 msgstr "Bu sunucu tarayıcılara anlık bildirim göndermiyor."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Bu sunucu telefonlara anlık bildirim göndermiyor."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "Bu sunucuda yönlendirme adresi yok; e-postalar Yuva'ya bir MX değişikliğiyle ulaşır."

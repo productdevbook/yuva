@@ -25337,6 +25337,11 @@ msgstr "Tento server nenabízí vlastní domény. Požádejte jeho provozovatele
 msgid "This server does not send push notifications to browsers."
 msgstr "Tento server neposílá push oznámení do prohlížečů."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Tento server neposílá push oznámení do telefonů."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "Tento server nemá adresu pro přeposílání, takže pošta dorazí do Yuvy změnou MX."

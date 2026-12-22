@@ -25337,6 +25337,11 @@ msgstr "Ta strežnik ne ponuja lastnih domen. Prosite njegovega upravljavca, naj
 msgid "This server does not send push notifications to browsers."
 msgstr "Ta strežnik ne pošilja potisnih obvestil brskalnikom."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Ta strežnik ne pošilja potisnih obvestil na telefone."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "Ta strežnik nima naslova za preusmeritev, zato pošta prispe v Yuvo prek spremembe MX."

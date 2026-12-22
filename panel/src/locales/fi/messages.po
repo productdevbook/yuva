@@ -25337,6 +25337,11 @@ msgstr "Tämä palvelin ei tarjoa omia verkkotunnuksia. Pyydä ylläpitäjää o
 msgid "This server does not send push notifications to browsers."
 msgstr "Tämä palvelin ei lähetä push-ilmoituksia selaimiin."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Tämä palvelin ei lähetä push-ilmoituksia puhelimiin."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "Tällä palvelimella ei ole ohjausosoitetta, joten posti saapuu Yuvaan MX-muutoksen kautta."

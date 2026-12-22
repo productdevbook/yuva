@@ -25337,6 +25337,11 @@ msgstr "이 서버는 자체 도메인을 제공하지 않습니다. 운영자�
 msgid "This server does not send push notifications to browsers."
 msgstr "이 서버는 브라우저로 푸시 알림을 보내지 않습니다."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "이 서버는 휴대전화로 푸시 알림을 보내지 않습니다."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "이 서버에는 전달 주소가 없어 메일은 MX 변경으로 Yuva에 도착합니다."

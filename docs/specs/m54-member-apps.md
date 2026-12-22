@@ -285,7 +285,8 @@ webhook: devices and grants are private to the person.
 - **[Exists]** Settings → Notifications lists member devices beside browsers (test, remove). As built: in the one
   push card, also where the browser cannot receive push or the server has no VAPID keys. Removing a phone lasts
   until its app is opened again, which registers it anew; the confirmation says so and points to signing the
-  app out under Profile.
+  app out under Profile. With app push off (`member_apps.push`) phones are listed and removable, not counted
+  as push targets, and Test is disabled.
 - **[Exists]** Settings → Profile (where the sessions are) and the account page list signed-in apps with
   "Sign out"; "Sign out everywhere else" says apps are signed out too, and shows also when only apps are
   signed in. Connected apps shows the device name and does not count member apps as assistants.

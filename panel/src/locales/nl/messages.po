@@ -25337,6 +25337,11 @@ msgstr "Deze server biedt geen eigen domeinen aan. Vraag de beheerder ze in te s
 msgid "This server does not send push notifications to browsers."
 msgstr "Deze server stuurt geen pushmeldingen naar browsers."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Deze server stuurt geen pushmeldingen naar telefoons."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "Deze server heeft geen doorstuuradres, dus de mail komt via een MX-wijziging bij Yuva."

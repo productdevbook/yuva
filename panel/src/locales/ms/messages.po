@@ -25337,6 +25337,11 @@ msgstr "Pelayan ini tidak menawarkan domain sendiri. Minta operatornya menghidup
 msgid "This server does not send push notifications to browsers."
 msgstr "Pelayan ini tidak menghantar pemberitahuan tolak kepada pelayar."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Pelayan ini tidak menghantar pemberitahuan tolak kepada telefon."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "Pelayan ini tiada alamat pemajuan, jadi mel sampai ke Yuva melalui perubahan MX."

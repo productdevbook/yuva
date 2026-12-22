@@ -25337,6 +25337,11 @@ msgstr "Ez a szerver nem kínál saját domaineket. Kérje az üzemeltetőt, hog
 msgid "This server does not send push notifications to browsers."
 msgstr "Ez a szerver nem küld push-értesítéseket böngészőknek."
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Ez a szerver nem küld push-értesítéseket telefonokra."
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "Ennek a szervernek nincs átirányítási címe, így a levelek MX-módosítással érkeznek a Yuvába."

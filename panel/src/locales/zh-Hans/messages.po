@@ -25337,6 +25337,11 @@ msgstr "此服务器不提供自有域名。请让其运营者开启。"
 msgid "This server does not send push notifications to browsers."
 msgstr "此服务器不向浏览器发送推送通知。"
 
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "此服务器不向手机发送推送通知。"
+
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
 msgstr "此服务器没有转发地址,因此邮件通过更改 MX 到达 Yuva。"
