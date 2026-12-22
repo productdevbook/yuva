@@ -323,17 +323,18 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 			return contactRow{}, err
 		}
 		if visitorContact.Compare(id) < 0 {
-			if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: *visitorContact}); err != nil && !store.IsNotFound(err) {
+			if _, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: *visitorContact}); err != nil && !store.IsNotFound(err) {
 				return contactRow{}, err
 			}
 		}
 	}
-	cur, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: id})
+	held, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: id})
 	if err != nil {
 		return contactRow{}, err
 	}
+	cur := store.LockContactRow(held)
 	if merge && visitorContact.Compare(id) > 0 {
-		if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: *visitorContact}); err != nil && !store.IsNotFound(err) {
+		if _, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: *visitorContact}); err != nil && !store.IsNotFound(err) {
 			return contactRow{}, err
 		}
 	}

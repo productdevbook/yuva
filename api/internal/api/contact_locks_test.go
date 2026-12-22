@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -112,5 +113,73 @@ func TestVisitorMergeLocksContactsInOrder(t *testing.T) {
 		if n := h.count("SELECT count(*) FROM contact_tag_assignments WHERE contact_id = $1 AND tag_id = $2", known.contactID, tag); n != 1 {
 			t.Fatalf("%s: the tag added during the merge is lost", tc.name)
 		}
+	}
+}
+
+// A sign-in with the same external id locks the contact and then adds the id.
+func TestFeedbackLocksTheContactBeforeItsExternalID(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	key := tm.apiKey(h)
+	email, sub := unique("ann")+"@example.org", unique("sub")
+	contact := tm.newContact(map[string]any{"name": "Ann", "emails": []string{email}})
+	tx := h.begin()
+	execTx(t, tx, "lock the contact", "SELECT 1 FROM contacts WHERE id = $1 FOR NO KEY UPDATE", contact)
+	done := behind(h, tx, func() response {
+		return key.do("POST", "/v1/feedback", map[string]any{
+			"inbox_id": tm.inbox, "category": "idea", "body": "Dark mode", "contact": map[string]any{"external_id": sub, "email": email},
+		})
+	})
+	execTx(t, tx, "set a timeout", "SET LOCAL lock_timeout = '300ms'")
+	execTx(t, tx, "the feedback holds the external id while it waits for the contact",
+		"INSERT INTO contact_external_ids (workspace_id, inbox_id, external_id, contact_id, created_at, source) VALUES ($1, $2, $3, $4, now(), 'token')", tm.ws, tm.inbox, sub, contact)
+	commitTx(t, tx)
+	r := <-done
+	if r.status != http.StatusCreated || r.body["contact"].(map[string]any)["id"] != contact {
+		t.Fatalf("feedback: %d %s", r.status, r.raw)
+	}
+}
+
+func TestFirstServerFeedbacksDoNotWaitForEachOthersInbox(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	key := tm.apiKey(h)
+	other := tm.newContact(map[string]any{"name": "Other"})
+	send := func() response {
+		return key.do("POST", "/v1/feedback", map[string]any{
+			"inbox_id": tm.inbox, "category": "idea", "body": "Dark mode", "contact": map[string]any{"external_id": unique("sub")},
+		})
+	}
+	tx := h.begin()
+	execTx(t, tx, "add another feedback's external id",
+		"INSERT INTO contact_external_ids (workspace_id, inbox_id, external_id, contact_id, created_at, source) VALUES ($1, $2, $3, $4, now(), 'api')", tm.ws, tm.inbox, unique("sub"), other)
+	first := make(chan response, 1)
+	go func() { first <- send() }()
+	select {
+	case r := <-first:
+		if r.status != http.StatusCreated {
+			t.Fatalf("feedback: %d %s", r.status, r.raw)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("a first feedback waits for the inbox that another one shares")
+	}
+	commitTx(t, tx)
+
+	again := newTeam(t, h)
+	key, tm = again.apiKey(h), again
+	const n = 8
+	all := make(chan response, n)
+	for range n {
+		go func() { all <- send() }()
+	}
+	for range n {
+		if r := <-all; r.status != http.StatusCreated {
+			t.Errorf("feedback: %d %s", r.status, r.raw)
+		}
+	}
+	if got := h.count("SELECT count(*) FROM channels WHERE workspace_id = $1 AND kind = 'api'", tm.ws); got != 1 {
+		t.Fatalf("%d api channels, want 1", got)
 	}
 }
