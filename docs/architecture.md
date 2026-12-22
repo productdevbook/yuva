@@ -1148,7 +1148,8 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   is made from the name as the panel does, with `-2`, `-3` … when taken; the identity secret is not
   returned), `create_chat_channel` (`CreateChannel` with kind `chat`; anonymous on and discussions
   `off` unless given), `update_chat_channel` (`GetChannel`, then `UpdateChannel` with the current
-  chat settings and the added and removed origins, anonymous, discussions and greeting changed),
+  chat settings and the added and removed origins, anonymous, discussions, greeting,
+  `reply_preview` and `reply_sound` changed),
   `create_app_channel` (`CreateChannel` with kind `app`; platforms both and anonymous off unless given),
   `update_app_channel` (`GetChannel`, then `UpdateChannel` with name, platforms and anonymous as given) and
   `get_install_snippet` (`GetChannel`; the code for `html`, `react`, `nextjs`, `nuxt`, `vue`,
@@ -2009,7 +2010,9 @@ inline thread inside a product's own panel.
 
 - A `chat` channel has a public key (not a secret; it is embedded in pages and can be rotated), the
   exact origins whose pages may use it, whether anonymous visitors may chat, whether to ask for an
-  e-mail address when nobody is available, a greeting and launcher overrides. `/client/v1` answers
+  e-mail address when nobody is available, a greeting, launcher overrides, and whether the widget may
+  preview a new reply (`reply_preview`, on by default) and play a sound for it (`reply_sound`, off by
+  default; both `false` to `app` channels; absent on an update keeps them, migration 00184). `/client/v1` answers
   browsers only from origins some chat channel allows (CORS) and then checks the session's own
   channel: a request for a chat channel must carry one of its origins, and one without an `Origin`
   header is refused. The server's own origin (`YUVA_PUBLIC_URL`) counts as allowed for every chat

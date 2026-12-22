@@ -58,6 +58,7 @@ func chatChannelBody(c store.ChatChannel) *oas.ChatChannel {
 		PublicKey: c.PublicKey, AllowAnonymous: c.AllowAnonymous, AskEmailOffline: c.AskEmailOffline,
 		Greeting: c.Greeting, AllowedOrigins: make([]oas.Origin, len(c.AllowedOrigins)),
 		Launcher: oas.ChatLauncher{Color: c.LauncherColor}, Discussions: oas.DiscussionMode(c.Discussions), AnnounceUpdates: c.AnnounceUpdates,
+		ReplyPreview: c.ReplyPreview, ReplySound: c.ReplySound,
 	}
 	for i, o := range c.AllowedOrigins {
 		out.AllowedOrigins[i] = oas.Origin(o)
@@ -119,14 +120,14 @@ func appChannelParams(workspaceID, channelID uuid.UUID, in *oas.AppChannelInput,
 func chatChannelParams(workspaceID, channelID uuid.UUID, in *oas.ChatChannelInput, cur *store.ChatChannel) (store.SaveChatChannelParams, error) {
 	out := store.SaveChatChannelParams{
 		WorkspaceID: workspaceID, ChannelID: channelID, AskEmailOffline: true, Platforms: []string{},
-		Discussions: string(oas.DiscussionModeModerated),
+		Discussions: string(oas.DiscussionModeModerated), ReplyPreview: true,
 	}
 	if cur != nil {
 		out.PublicKey = cur.PublicKey
 		if cur.Discussions != "" {
 			out.Discussions = cur.Discussions
 		}
-		out.AnnounceUpdates = cur.AnnounceUpdates
+		out.AnnounceUpdates, out.ReplyPreview, out.ReplySound = cur.AnnounceUpdates, cur.ReplyPreview, cur.ReplySound
 	} else {
 		out.PublicKey = newChatKey()
 	}
@@ -158,6 +159,12 @@ func chatChannelParams(workspaceID, channelID uuid.UUID, in *oas.ChatChannelInpu
 	}
 	if in.AnnounceUpdates != nil {
 		out.AnnounceUpdates = *in.AnnounceUpdates
+	}
+	if in.ReplyPreview != nil {
+		out.ReplyPreview = *in.ReplyPreview
+	}
+	if in.ReplySound != nil {
+		out.ReplySound = *in.ReplySound
 	}
 	if in.Greeting != nil {
 		g, err := trimmed(*in.Greeting, 0, 500, "chat.greeting")

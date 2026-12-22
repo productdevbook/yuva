@@ -11,7 +11,7 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
 1. **[Exists]** Contact scope stays: a contact session sees only its own conversations of one inbox;
    no channel gives the widget a new cookie or tracks a visitor. New browser state lives in the
    widget's own `localStorage` and `sessionStorage` keys.
-2. **[New]** Reply preview is on by default, reply sound off by default, both per chat channel. A
+2. **[Exists]** (the settings; the widget side is 4.3) Reply preview is on by default, reply sound off by default, both per chat channel. A
    sound that starts on existing sites after an upgrade would surprise the site's owner. The visitor
    can mute. No browser Notification permission is requested.
 3. **[New]** Pre-chat fields are asked and enforced by the widget. The server does not refuse a
@@ -45,11 +45,15 @@ token with `inboxes:manage`; agents get `403 forbidden`. `PATCH /v1/channels/{id
 `chat` as a whole **[Exists]**; every field added here **keeps its stored value when absent**, as
 `discussions` and `announce_updates` do, so older clients do not reset it.
 
-### 2.1 Notifications **[New]**
+### 2.1 Notifications **[Exists]**
 
 `ChatChannel`, `ChatChannelInput`, `ClientChatSettings`: `reply_preview` (boolean, default
 `true`), `reply_sound` (boolean, default `false`). Absent in `ClientChatSettings` (older server)
 means `false`.
+
+As built: migration 00184 (`chat_channels.reply_preview`, `reply_sound`). `ClientChatSettings` always sends both
+and answers `false` for both on an `app` channel, whose SDKs have neither, as it answers `discussions` `off`.
+Turning a setting on or off is sent to open widgets as `inbox.updated`. The MCP channel tools return both fields.
 
 ### 2.2 Pre-chat **[New]**
 

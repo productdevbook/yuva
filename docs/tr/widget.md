@@ -190,6 +190,8 @@ Pencere 47 dil konuşur: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, `pt-BR`
 | Karşılama mesajı (`greeting`) | İlk mesajdan önce gösterilir. |
 | Düğme (`launcher`) | `position` ve `color` (`#rrggbb`). |
 | Güncellemeleri duyur (`announce_updates`) | Varsayılan olarak kapalı. Okunmamış mesaj yokken başlatıcı, okunmamış [Yenilikler](whats-new.md#4-widget-içinde) kayıtlarının sayısını gösterir. |
+| Yanıt önizlemesi (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın önizlemesine izin verir. Widget ayarı alır ama henüz önizleme göstermez. |
+| Yanıt sesi (`reply_sound`) | Varsayılan olarak kapalı. Yeni yanıtta kısa bir sese izin verir. Widget ayarı alır ama henüz ses çalmaz. |
 
 API üzerinden: sahip ya da yönetici olarak, `kind: "chat"` ve bir `chat` nesnesiyle
 `POST /v1/inboxes/{inboxId}/channels`.

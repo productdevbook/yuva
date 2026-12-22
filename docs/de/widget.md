@@ -200,6 +200,8 @@ Das Widget spricht 47 Sprachen: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | Greeting (`greeting`) | Wird vor der ersten Nachricht angezeigt. |
 | Launcher (`launcher`) | `position` und `color` (`#rrggbb`). |
 | Updates ankündigen (`announce_updates`) | Standardmäßig aus. Der Launcher zeigt die Zahl ungelesener [Neuigkeiten](whats-new.md#4-im-widget)-Einträge, solange keine Nachrichten ungelesen sind. |
+| Antwortvorschau (`reply_preview`) | Standardmäßig an. Erlaubt eine Vorschau neuer Antworten über dem geschlossenen Launcher. Das Widget erhält die Einstellung, zeigt aber noch keine Vorschau. |
+| Antwortton (`reply_sound`) | Standardmäßig aus. Erlaubt einen kurzen Ton bei einer neuen Antwort. Das Widget erhält die Einstellung, spielt aber noch keinen Ton ab. |
 
 Über die API: `POST /v1/inboxes/{inboxId}/channels` mit `kind: "chat"` und einem `chat`-Objekt, als
 Inhaber oder Admin.

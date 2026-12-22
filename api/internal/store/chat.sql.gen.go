@@ -413,7 +413,7 @@ func (q *Queries) DeleteStaleConnections(ctx context.Context, arg DeleteStaleCon
 }
 
 const findChatChannelByKey = `-- name: FindChatChannelByKey :one
-SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, c.inbox_id, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
+SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, c.inbox_id, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
 JOIN channels c ON c.workspace_id = cc.workspace_id AND c.id = cc.channel_id
 JOIN workspaces w ON w.id = cc.workspace_id
 WHERE cc.public_key = $1 AND w.deleted_at IS NULL
@@ -432,6 +432,8 @@ type FindChatChannelByKeyRow struct {
 	Platforms          []string
 	Discussions        string
 	AnnounceUpdates    bool
+	ReplyPreview       bool
+	ReplySound         bool
 	InboxID            uuid.UUID
 	Kind               string
 	AttachmentMaxBytes *int64
@@ -456,6 +458,8 @@ func (q *Queries) FindChatChannelByKey(ctx context.Context, publicKey string) (F
 		&i.Platforms,
 		&i.Discussions,
 		&i.AnnounceUpdates,
+		&i.ReplyPreview,
+		&i.ReplySound,
 		&i.InboxID,
 		&i.Kind,
 		&i.AttachmentMaxBytes,
@@ -524,7 +528,7 @@ func (q *Queries) FindEmailConfirmationByHeaderAnyWorkspace(ctx context.Context,
 }
 
 const getChatChannel = `-- name: GetChatChannel :one
-SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates FROM chat_channels WHERE workspace_id = $1 AND channel_id = $2
+SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound FROM chat_channels WHERE workspace_id = $1 AND channel_id = $2
 `
 
 type GetChatChannelParams struct {
@@ -548,6 +552,8 @@ func (q *Queries) GetChatChannel(ctx context.Context, arg GetChatChannelParams) 
 		&i.Platforms,
 		&i.Discussions,
 		&i.AnnounceUpdates,
+		&i.ReplyPreview,
+		&i.ReplySound,
 	)
 	return i, err
 }
@@ -745,7 +751,7 @@ func (q *Queries) GetLatestPublicMessagePosition(ctx context.Context, arg GetLat
 }
 
 const getSessionChannel = `-- name: GetSessionChannel :one
-SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
+SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
 JOIN channels c ON c.workspace_id = cc.workspace_id AND c.id = cc.channel_id
 WHERE cc.workspace_id = $1 AND cc.channel_id = $2
 `
@@ -768,6 +774,8 @@ type GetSessionChannelRow struct {
 	Platforms          []string
 	Discussions        string
 	AnnounceUpdates    bool
+	ReplyPreview       bool
+	ReplySound         bool
 	Kind               string
 	AttachmentMaxBytes *int64
 	AttachmentTypes    []string
@@ -789,6 +797,8 @@ func (q *Queries) GetSessionChannel(ctx context.Context, arg GetSessionChannelPa
 		&i.Platforms,
 		&i.Discussions,
 		&i.AnnounceUpdates,
+		&i.ReplyPreview,
+		&i.ReplySound,
 		&i.Kind,
 		&i.AttachmentMaxBytes,
 		&i.AttachmentTypes,
@@ -1015,7 +1025,7 @@ func (q *Queries) ListAvailableMembers(ctx context.Context, arg ListAvailableMem
 }
 
 const listChatChannels = `-- name: ListChatChannels :many
-SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates FROM chat_channels WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
+SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound FROM chat_channels WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
 `
 
 type ListChatChannelsParams struct {
@@ -1045,6 +1055,8 @@ func (q *Queries) ListChatChannels(ctx context.Context, arg ListChatChannelsPara
 			&i.Platforms,
 			&i.Discussions,
 			&i.AnnounceUpdates,
+			&i.ReplyPreview,
+			&i.ReplySound,
 		); err != nil {
 			return nil, err
 		}
@@ -2157,15 +2169,18 @@ func (q *Queries) OpenConnection(ctx context.Context, arg OpenConnectionParams) 
 
 const saveChatChannel = `-- name: SaveChatChannel :one
 INSERT INTO chat_channels (workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline,
-                           greeting, launcher_position, launcher_color, platforms, discussions, announce_updates)
+                           greeting, launcher_position, launcher_color, platforms, discussions, announce_updates,
+                           reply_preview, reply_sound)
 VALUES ($1, $2, $3, $4, $5, $6,
-        $7, $8, $9, $10, $11, $12)
+        $7, $8, $9, $10, $11, $12,
+        $13, $14)
 ON CONFLICT (workspace_id, channel_id) DO UPDATE SET
     allowed_origins = excluded.allowed_origins, allow_anonymous = excluded.allow_anonymous,
     ask_email_offline = excluded.ask_email_offline, greeting = excluded.greeting,
     launcher_position = excluded.launcher_position, launcher_color = excluded.launcher_color,
-    platforms = excluded.platforms, discussions = excluded.discussions, announce_updates = excluded.announce_updates
-RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates
+    platforms = excluded.platforms, discussions = excluded.discussions, announce_updates = excluded.announce_updates,
+    reply_preview = excluded.reply_preview, reply_sound = excluded.reply_sound
+RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound
 `
 
 type SaveChatChannelParams struct {
@@ -2181,6 +2196,8 @@ type SaveChatChannelParams struct {
 	Platforms        []string
 	Discussions      string
 	AnnounceUpdates  bool
+	ReplyPreview     bool
+	ReplySound       bool
 }
 
 func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams) (ChatChannel, error) {
@@ -2197,6 +2214,8 @@ func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams
 		arg.Platforms,
 		arg.Discussions,
 		arg.AnnounceUpdates,
+		arg.ReplyPreview,
+		arg.ReplySound,
 	)
 	var i ChatChannel
 	err := row.Scan(
@@ -2212,6 +2231,8 @@ func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams
 		&i.Platforms,
 		&i.Discussions,
 		&i.AnnounceUpdates,
+		&i.ReplyPreview,
+		&i.ReplySound,
 	)
 	return i, err
 }
@@ -2254,7 +2275,7 @@ func (q *Queries) SeeContactSession(ctx context.Context, arg SeeContactSessionPa
 const setChatChannelKey = `-- name: SetChatChannelKey :one
 UPDATE chat_channels SET public_key = $1
 WHERE workspace_id = $2 AND channel_id = $3
-RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates
+RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound
 `
 
 type SetChatChannelKeyParams struct {
@@ -2279,6 +2300,8 @@ func (q *Queries) SetChatChannelKey(ctx context.Context, arg SetChatChannelKeyPa
 		&i.Platforms,
 		&i.Discussions,
 		&i.AnnounceUpdates,
+		&i.ReplyPreview,
+		&i.ReplySound,
 	)
 	return i, err
 }

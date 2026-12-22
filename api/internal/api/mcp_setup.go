@@ -63,6 +63,8 @@ type mcpChannel struct {
 	AllowAnonymous    *bool           `json:"allow_anonymous,omitempty" jsonschema:"visitors without an identity token may chat"`
 	Discussions       string          `json:"discussions,omitempty" jsonschema:"off, moderated or open: discussions on documentation pages"`
 	Greeting          string          `json:"greeting,omitempty" jsonschema:"shown before the first message; the inbox's greeting when empty"`
+	ReplyPreview      *bool           `json:"reply_preview,omitempty" jsonschema:"the closed chat widget may preview a new reply"`
+	ReplySound        *bool           `json:"reply_sound,omitempty" jsonschema:"the chat widget may play a sound for a new reply"`
 	Platforms         []string        `json:"platforms,omitempty" jsonschema:"ios and android, for an app channel"`
 	Updates           *oas.AppUpdates `json:"updates,omitempty" jsonschema:"an app channel's update prompt, the versions in the stores and the minimum versions"`
 	EmailAddress      string          `json:"email_address,omitempty" jsonschema:"the address an e-mail channel receives mail at"`
@@ -75,7 +77,7 @@ func channelOut(ch oas.Channel) mcpChannel {
 	out := mcpChannel{ID: ch.Id, InboxID: ch.InboxId, Kind: string(ch.Kind), Name: ch.Name, CreatedAt: ch.CreatedAt}
 	if c := ch.Chat; c != nil {
 		out.PublicKey, out.Discussions, out.Greeting = c.PublicKey, string(c.Discussions), c.Greeting
-		out.AllowAnonymous = &c.AllowAnonymous
+		out.AllowAnonymous, out.ReplyPreview, out.ReplySound = &c.AllowAnonymous, &c.ReplyPreview, &c.ReplySound
 		out.AllowedOrigins = make([]string, len(c.AllowedOrigins))
 		for i, o := range c.AllowedOrigins {
 			out.AllowedOrigins[i] = string(o)
@@ -120,6 +122,8 @@ type createChatChannelIn struct {
 	AllowAnonymous *bool     `json:"allow_anonymous,omitempty" jsonschema:"visitors without an identity token may chat; true when absent"`
 	Discussions    string    `json:"discussions,omitempty" jsonschema:"discussions on documentation pages; off when absent, moderated for a docs site"`
 	Greeting       string    `json:"greeting,omitempty" jsonschema:"shown before the first message; the inbox's greeting when empty"`
+	ReplyPreview   *bool     `json:"reply_preview,omitempty" jsonschema:"the closed widget may preview a new reply; true when absent"`
+	ReplySound     *bool     `json:"reply_sound,omitempty" jsonschema:"the widget may play a sound for a new reply; false when absent"`
 }
 
 type updateChatChannelIn struct {
@@ -129,6 +133,8 @@ type updateChatChannelIn struct {
 	AllowAnonymous *bool     `json:"allow_anonymous,omitempty" jsonschema:"visitors without an identity token may chat"`
 	Discussions    string    `json:"discussions,omitempty" jsonschema:"discussions on documentation pages"`
 	Greeting       *string   `json:"greeting,omitempty" jsonschema:"the new greeting; an empty string uses the inbox's greeting"`
+	ReplyPreview   *bool     `json:"reply_preview,omitempty" jsonschema:"the closed widget may preview a new reply"`
+	ReplySound     *bool     `json:"reply_sound,omitempty" jsonschema:"the widget may play a sound for a new reply"`
 }
 
 type createAppChannelIn struct {
@@ -561,6 +567,7 @@ func (c *mcpCall) updateChatChannel(ctx context.Context, in updateChatChannelIn)
 	chat := oas.ChatChannelInput{
 		AllowedOrigins: origins, AllowAnonymous: &cur.Chat.AllowAnonymous, AskEmailOffline: &cur.Chat.AskEmailOffline,
 		Discussions: &cur.Chat.Discussions, Greeting: &cur.Chat.Greeting, Launcher: &cur.Chat.Launcher, AnnounceUpdates: &cur.Chat.AnnounceUpdates,
+		ReplyPreview: in.ReplyPreview, ReplySound: in.ReplySound,
 	}
 	if in.AllowAnonymous != nil {
 		chat.AllowAnonymous = in.AllowAnonymous
@@ -627,7 +634,8 @@ var mcpSetupTools = []mcpTool{
 			for i, o := range in.Origins {
 				origins[i] = oas.Origin(o)
 			}
-			chat := oas.ChatChannelInput{AllowedOrigins: origins, AllowAnonymous: boolPtr(true), Discussions: new(oas.DiscussionModeOff)}
+			chat := oas.ChatChannelInput{AllowedOrigins: origins, AllowAnonymous: boolPtr(true), Discussions: new(oas.DiscussionModeOff),
+				ReplyPreview: in.ReplyPreview, ReplySound: in.ReplySound}
 			if in.AllowAnonymous != nil {
 				chat.AllowAnonymous = in.AllowAnonymous
 			}
@@ -646,7 +654,7 @@ var mcpSetupTools = []mcpTool{
 			return channelOut(oas.Channel(res.(oas.CreateChannel201JSONResponse))), nil
 		}),
 	defineTool("update_chat_channel", "Change a chat channel",
-		"Adds or removes allowed origins, turns anonymous visitors on or off, and sets the discussions mode or the greeting of a chat channel; what is not given stays as it is. Owners and admins only. Maps to PATCH /v1/channels/{id}.",
+		"Adds or removes allowed origins, turns anonymous visitors on or off, and sets the discussions mode, the greeting, the reply preview or the reply sound of a chat channel; what is not given stays as it is. Owners and admins only. Maps to PATCH /v1/channels/{id}.",
 		idempotent, map[string][]any{"discussions": discussionModes},
 		mcpTool{ops: []string{"GetChannel", "UpdateChannel"}, allow: mayManage, denied: errNotManager},
 		func(ctx context.Context, c *mcpCall, in updateChatChannelIn) (mcpChannel, error) {

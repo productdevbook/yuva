@@ -185,6 +185,8 @@ The widget speaks 47 languages: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | Greeting (`greeting`) | Shown before the first message. |
 | Launcher (`launcher`) | `position` and `color` (`#rrggbb`). |
 | Announce updates (`announce_updates`) | Off by default. The launcher shows the number of unread [What's new](whats-new.md#4-in-the-widget) entries while no messages are unread. |
+| Reply preview (`reply_preview`) | On by default. Allows a preview of a new reply above the closed launcher. The widget reads the setting, but does not show previews yet. |
+| Reply sound (`reply_sound`) | Off by default. Allows a short sound for a new reply. The widget reads the setting but does not play one yet. |
 
 Over the API: `POST /v1/inboxes/{inboxId}/channels` with `kind: "chat"` and a `chat` object, as an
 owner or admin.

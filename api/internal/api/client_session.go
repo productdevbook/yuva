@@ -96,6 +96,7 @@ func chatChannelOf(ch store.FindChatChannelByKeyRow) store.ChatChannel {
 		WorkspaceID: ch.WorkspaceID, ChannelID: ch.ChannelID, PublicKey: ch.PublicKey, AllowedOrigins: ch.AllowedOrigins,
 		AllowAnonymous: ch.AllowAnonymous, AskEmailOffline: ch.AskEmailOffline, Greeting: ch.Greeting,
 		LauncherPosition: ch.LauncherPosition, LauncherColor: ch.LauncherColor, Platforms: ch.Platforms, Discussions: ch.Discussions, AnnounceUpdates: ch.AnnounceUpdates,
+		ReplyPreview: ch.ReplyPreview, ReplySound: ch.ReplySound,
 	}
 }
 
@@ -513,13 +514,14 @@ func (s *Server) clientContactBody(ctx context.Context, q *store.Queries, c cont
 
 func (s *Server) clientInbox(ctx context.Context, q *store.Queries, in store.Inbox, chat store.ChatChannel, limits attachLimits) (oas.ClientInbox, error) {
 	b := inboxBody(in)
+	web := len(chat.AllowedOrigins) > 0
 	out := oas.ClientInbox{
 		Id: in.ID, Name: in.Name, Branding: b.Branding, DefaultLocale: in.DefaultLocale, Timezone: in.Timezone,
 		Mode: b.Mode, BusinessHours: b.BusinessHours, OpenNow: inboxOpen(in, s.now()),
 		Chat: oas.ClientChatSettings{
 			Greeting: chat.Greeting, LauncherPosition: oas.Right, LauncherColor: chat.LauncherColor,
 			AskEmailOffline: chat.AskEmailOffline, AllowAnonymous: chat.AllowAnonymous, Discussions: clientDiscussionMode(chat),
-			AnnounceUpdates: &chat.AnnounceUpdates,
+			AnnounceUpdates: &chat.AnnounceUpdates, ReplyPreview: boolPtr(web && chat.ReplyPreview), ReplySound: boolPtr(web && chat.ReplySound),
 		},
 		AskForRating: in.AskForRating,
 	}

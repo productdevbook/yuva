@@ -104,6 +104,118 @@ func (cs contactSession) start(body string) string {
 	return r.body["conversation"].(map[string]any)["id"].(string)
 }
 
+func TestChatReplyNotifications(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	other := newChatTeam(t, h, "live", true)
+	path := "/v1/channels/" + ct.channel
+	pair := func(chat any) string {
+		m := chat.(map[string]any)
+		return fmt.Sprint(m["reply_preview"], " ", m["reply_sound"])
+	}
+	check := func(when, want string) {
+		t.Helper()
+		member := pair(ct.owner.expect(http.StatusOK, "GET", path, nil).body["chat"])
+		c := h.client()
+		c.origin = ct.origin
+		client := pair(c.expect(http.StatusOK, "GET", "/client/v1/channels/"+ct.key, nil).body["chat"])
+		if member != want || client != want {
+			t.Fatalf("%s: member %s, client %s, want %s", when, member, client, want)
+		}
+	}
+	input := func(fields map[string]any) map[string]any {
+		chat := map[string]any{"allowed_origins": []string{ct.origin}, "allow_anonymous": true}
+		for k, v := range fields {
+			chat[k] = v
+		}
+		return map[string]any{"chat": chat}
+	}
+	check("default", "true false")
+
+	cs := ct.session(h, map[string]any{})
+	if got := pair(cs.body["inbox"].(map[string]any)["chat"]); got != "true false" {
+		t.Fatalf("session: %s", got)
+	}
+	ws, _, err := dialContact(h, cs.token, ct.origin, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ws.ready()
+	frame := func(want string) {
+		t.Helper()
+		m := ws.nextNot("presence")
+		var data map[string]any
+		if err := json.Unmarshal(m.Data, &data); err != nil || m.Type != "inbox.updated" {
+			t.Fatalf("frame %s: %s %v", m.Type, m.Data, err)
+		}
+		if got := pair(data["chat"]); got != want {
+			t.Fatalf("inbox.updated carries %s, want %s", got, want)
+		}
+	}
+
+	if got := pair(ct.owner.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hi there", "reply_preview": false, "reply_sound": true})).body["chat"]); got != "false true" {
+		t.Fatalf("PATCH answers %s", got)
+	}
+	frame("false true")
+	check("changed", "false true")
+
+	ct.owner.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hello"}))
+	frame("false true")
+	check("absent keeps", "false true")
+
+	key := h.client()
+	key.bearer = ct.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "setup", "scopes": []string{"inboxes:read", "inboxes:manage"}}).str("secret")
+	key.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hello", "reply_sound": false}))
+	frame("false false")
+	check("a key with inboxes:manage", "false false")
+
+	oauth := h.client()
+	oauth.bearer = h.oauthToken(ct.owner, ct.ws, "Claude Code", testOrigin, []string{"inboxes:read", "inboxes:manage"})
+	oauth.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hello", "reply_preview": true}))
+	frame("true false")
+	oauth.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Hello", "reply_preview": false}))
+	frame("false false")
+
+	mcp := h.mcpSession(h.oauthToken(ct.owner, ct.ws, "Claude Code", testOrigin+"/mcp", []string{"inboxes:read", "inboxes:manage"}))
+	up, errText := callTool(t, mcp, "update_chat_channel", map[string]any{"channel_id": ct.channel, "reply_sound": true})
+	if errText != "" || pair(up) != "false true" {
+		t.Fatalf("update_chat_channel: %v %s", up, errText)
+	}
+	frame("false true")
+	if up, errText = callTool(t, mcp, "update_chat_channel", map[string]any{"channel_id": ct.channel, "greeting": "Welcome"}); errText != "" || pair(up) != "false true" {
+		t.Fatalf("update_chat_channel without the fields: %v %s", up, errText)
+	}
+	frame("false true")
+	check("MCP", "false true")
+
+	if r := ct.agent.expect(http.StatusForbidden, "PATCH", path, input(map[string]any{"reply_sound": false})); r.str("code") != "forbidden" {
+		t.Fatalf("agent: %v", r.body)
+	}
+	if r := other.owner.expect(http.StatusNotFound, "PATCH", path, input(map[string]any{"reply_sound": false})); r.str("code") != "not_found" {
+		t.Fatalf("another workspace: %v", r.body)
+	}
+	check("refused writes", "false true")
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/members/"+ct.agentID, map[string]any{"role": "admin"})
+	ct.agent.expect(http.StatusOK, "PATCH", path, input(map[string]any{"greeting": "Welcome", "reply_preview": true}))
+	check("an admin", "true true")
+
+	for want, fields := range map[string]map[string]any{"true false": {}, "false true": {"reply_preview": false, "reply_sound": true}} {
+		args := map[string]any{"inbox_id": ct.chatInbox, "name": "Docs", "origins": []string{"https://docs.example"}}
+		for k, v := range fields {
+			args[k] = v
+		}
+		if ch, errText := callTool(t, mcp, "create_chat_channel", args); errText != "" || pair(ch) != want {
+			t.Fatalf("create_chat_channel with %v: %v %s", fields, ch, errText)
+		}
+	}
+
+	app := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{"kind": "app", "name": "App"})
+	if got := pair(h.client().expect(http.StatusOK, "GET", "/client/v1/channels/"+app.body["app"].(map[string]any)["public_key"].(string), nil).body["chat"]); got != "false false" {
+		t.Fatalf("an app channel: %s", got)
+	}
+}
+
 func TestIdentityTokenValidation(t *testing.T) {
 	h := newHarness(t)
 	ct := newChatTeam(t, h, "live", false)

@@ -37660,7 +37660,7 @@ components:
     ChatChannel:
       type: object
       description: Settings of a `chat` (web widget) channel.
-      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher, discussions, announce_updates]
+      required: [public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher, discussions, announce_updates, reply_preview, reply_sound]
       properties:
         public_key:
           type: string
@@ -37688,6 +37688,12 @@ components:
         announce_updates:
           type: boolean
           description: The widget's launcher shows the number of unread What's new entries while no messages are unread.
+        reply_preview:
+          type: boolean
+          description: The widget may preview a new reply above the launcher while the chat is closed.
+        reply_sound:
+          type: boolean
+          description: The widget may play a short sound for a new reply; the visitor can mute it.
     ChatChannelInput:
       type: object
       required: [allowed_origins]
@@ -37713,6 +37719,12 @@ components:
           $ref: "#/components/schemas/DiscussionMode"
           description: Defaults to `moderated`; on an update, absent keeps the current setting.
         announce_updates:
+          type: boolean
+          description: Defaults to false; on an update, absent keeps the current setting.
+        reply_preview:
+          type: boolean
+          description: Defaults to true; on an update, absent keeps the current setting.
+        reply_sound:
           type: boolean
           description: Defaults to false; on an update, absent keeps the current setting.
     AppPlatform:
@@ -42778,6 +42790,16 @@ components:
             Show the unread count of What's new entries on the launcher while there are no unread
             messages. The Home tile shows the count whatever this says. Servers sent it from the
             release that added What's new on; absent means `false`.
+        reply_preview:
+          type: boolean
+          description: |
+            Preview a new reply above the launcher while the chat is closed. Always `false` on `app`
+            channels; absent (an older server) means `false`.
+        reply_sound:
+          type: boolean
+          description: |
+            Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
+            channels; absent (an older server) means `false`.
     ClientInbox:
       type: object
       description: |
