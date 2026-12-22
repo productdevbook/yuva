@@ -267,14 +267,17 @@ Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yu
 |---|---|
 | İzin verilen kaynaklar (`allowed_origins`) | 1 ile 20 arası origin, birebir karşılaştırılır. |
 | Anonim ziyaretçiler (`allow_anonymous`) | Kimlik token'ı olmayan ziyaretçiler sohbet edebilir. |
-| E-posta adresi isteme (`ask_email_offline`) | Kimse müsait değilken adres ister. Okunmamış yanıtlar `YUVA_CHAT_EMAIL_DELAY` (varsayılan 5 dakika) sonra e-postayla gönderilir. Gelen kutusunda bir e-posta kanalı gerekir. |
+| Çevrimdışıyken e-posta adresi iste (`ask_email_offline`) | Kimse müsait değilken adres ister. Okunmamış yanıtlar `YUVA_CHAT_EMAIL_DELAY` (varsayılan 5 dakika) sonra e-postayla gönderilir. Gelen kutusunda bir e-posta kanalı gerekir. |
 | Karşılama mesajı (`greeting`) | İlk mesajdan önce gösterilir. |
 | Dile göre karşılama (`greeting_translations`) | Dil etiketine göre en çok 50 metin, örneğin `{"tr": "Merhaba", "pt-BR": "Olá"}`; diğer her dil `greeting` metnini görür, bu yüzden o da zorunlu olur. Tarayıcının dilleri sırasıyla belirler: varsayılan karşılamanın dilinde de bir metin ekleyin, yoksa listesinde `tr` de olan bir ziyaretçi onu görür. API ya da [MCP](mcp.md) üzerinden ayarlanır. |
 | Düğme (`launcher`) | `position` ve `color` (`#rrggbb`). |
 | Güncellemeleri duyur (`announce_updates`) | Varsayılan olarak kapalı. Okunmamış mesaj yokken başlatıcı, okunmamış [Yenilikler](whats-new.md#4-widget-içinde) kayıtlarının sayısını gösterir. |
-| Yanıt önizlemesi (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın önizlemesine izin verir. Widget ayarı alır ama henüz önizleme göstermez. |
-| Yanıt sesi (`reply_sound`) | Varsayılan olarak kapalı. Yeni yanıtta kısa bir sese izin verir. Widget ayarı alır ama henüz ses çalmaz. |
-| Sohbet öncesi form (`pre_chat`) | Varsayılan olarak kapalı. `name` ve `email` ayrı ayrı `off`, `optional` ya da `required` olur; `timing` ise `before_first_message` ya da `after_first_message`. Yalnızca anonim ziyaretçilere sorulur. Sunucu bu bilgiler olmadan gelen mesajı asla reddetmez. Widget ayarı alır ama formu henüz göstermez. |
+| Yeni yanıtların önizlemesini göster (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın önizlemesine izin verir. Widget ayarı alır ama henüz önizleme göstermez. |
+| Yeni yanıtlarda ses çal (`reply_sound`) | Varsayılan olarak kapalı. Yeni yanıtta kısa bir sese izin verir. Widget ayarı alır ama henüz ses çalmaz. |
+| Ad iste, E-posta iste, Ne zaman sorulsun (`pre_chat`) | Sohbet öncesi form; varsayılan olarak kapalı. `name` ve `email` ayrı ayrı `off`, `optional` ya da `required` olur; `timing` ise `before_first_message` ya da `after_first_message`. Yalnızca anonim ziyaretçilere sorulur. Yazılan adrese yanıt ulaşması için gelen kutusunda bir e-posta kanalı gerekir. Sunucu bu bilgiler olmadan gelen mesajı asla reddetmez. Widget ayarı alır ama formu henüz göstermez. |
+
+Panelde sahipler ve yöneticiler bu ayarları kanalın sayfasından, ürün ayarlarındaki Kanallar bölümünden
+değiştirir; dile göre karşılama henüz orada yoktur. Gelen kutusuna erişimi olan temsilciler aynı sayfayı salt okunur görür.
 
 API üzerinden: sahip ya da yönetici olarak, `kind: "chat"` ve bir `chat` nesnesiyle
 `POST /v1/inboxes/{inboxId}/channels`.

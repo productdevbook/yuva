@@ -1,6 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { api, unwrap, type NotificationEventsUpdate, type NotificationSettings } from "@/lib/api"
+import {
+  api,
+  unwrap,
+  type NotificationEventsUpdate,
+  type NotificationSettings,
+  type NotificationSettingsUpdate,
+} from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
@@ -13,8 +19,7 @@ export function useSaveSettings() {
   const qc = useQueryClient()
   const { workspaceId: ws } = useSession()
   return useMutation({
-    mutationFn: (body: { events?: NotificationEventsUpdate; email_delay_minutes?: number }) =>
-      unwrap(api.PATCH("/v1/me/notifications", { body })),
+    mutationFn: (body: NotificationSettingsUpdate) => unwrap(api.PATCH("/v1/me/notifications", { body })),
     onMutate: (body) => {
       const prev = qc.getQueryData<NotificationSettings>(keys.notifications(ws))
       if (prev) {
@@ -22,6 +27,8 @@ export function useSaveSettings() {
           ...prev,
           events: { ...prev.events, ...body.events },
           email_delay_minutes: body.email_delay_minutes ?? prev.email_delay_minutes,
+          follow_on_reply: body.follow_on_reply ?? prev.follow_on_reply,
+          follow_on_mention: body.follow_on_mention ?? prev.follow_on_mention,
         })
       }
       return prev

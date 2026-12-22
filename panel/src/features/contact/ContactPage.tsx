@@ -44,11 +44,16 @@ const MergeDialog = lazy(() => import("@/features/contact/MergeDialog").then((m)
 const EditPersonDialog = lazy(() =>
   import("@/features/contact/EditPersonDialog").then((m) => ({ default: m.EditPersonDialog }))
 )
+const DataExportDialog = lazy(() =>
+  import("@/features/contact/DataExportDialog").then((m) => ({ default: m.DataExportDialog }))
+)
 const DeletePersonDialog = lazy(() =>
   import("@/features/contact/DeletePersonDialog").then((m) => ({ default: m.DeletePersonDialog }))
 )
 
-function usePersonActions(contact: Contact, name: string, open: (what: "edit" | "merge" | "delete") => void) {
+type PersonDialog = "edit" | "merge" | "export" | "delete"
+
+export function usePersonActions(contact: Contact, name: string, open: (what: PersonDialog) => void) {
   const { t } = useLingui()
   const { canManage } = useSession()
   const errorText = useErrorText()
@@ -67,7 +72,12 @@ function usePersonActions(contact: Contact, name: string, open: (what: "edit" | 
     )
   const actions: PageAction[] = [
     { id: "person-edit", label: t`Edit`, keys: SHORTCUTS.expand, run: () => open("edit") },
-    ...(canManage ? [{ id: "person-merge", label: t`Merge with another`, run: () => open("merge") }] : []),
+    ...(canManage
+      ? [
+          { id: "person-merge", label: t`Merge with another`, run: () => open("merge") },
+          { id: "person-export", label: t`Export data`, run: () => open("export") },
+        ]
+      : []),
     {
       id: "person-copy",
       label: t`Copy the id`,
@@ -120,7 +130,7 @@ function Person({ contact, search }: { contact: Contact; search: string }) {
   const { navigate } = useRouter()
   const { params, set } = useAddress()
   const name = usePersonName()(contact)
-  const [dialog, setDialog] = useState<"edit" | "merge" | "delete" | null>(null)
+  const [dialog, setDialog] = useState<PersonDialog | null>(null)
   const write = `/inbox?new=conversation&contact=${contact.id}`
   const { actions, unblock } = usePersonActions(contact, name, setDialog)
   const visits = (useContactVisits(contact.id).data?.pages[0]?.items.length ?? 0) > 0
@@ -228,6 +238,7 @@ function Person({ contact, search }: { contact: Contact; search: string }) {
       <Suspense fallback={null}>
         {dialog === "edit" && <EditPersonDialog contact={contact} onClose={close} />}
         {dialog === "merge" && <MergeDialog target={contact} onClose={close} />}
+        {dialog === "export" && <DataExportDialog contactId={contact.id} onClose={close} />}
         {dialog === "delete" && <DeletePersonDialog id={contact.id} name={name} onClose={close} />}
       </Suspense>
     </Page>

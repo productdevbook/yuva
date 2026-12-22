@@ -118,7 +118,9 @@ export function useFeedHref() {
       return item.discussion.kind === "idea"
         ? `/board/ideas/${item.discussion.id}`
         : `/docs/discussions/${item.discussion.id}`
-    return item.conversation ? `/inbox/${item.conversation.id}` : null
+    if (!item.conversation) return null
+    const at = item.event === "reply_failed" && item.message_id ? `?m=${item.message_id}` : ""
+    return `/inbox/${item.conversation.id}${at}`
   }
 }
 

@@ -163,6 +163,7 @@ function updateLists(qc: QueryClient, ctx: LiveContext, c: Conversation, patch: 
     if (!base) continue
     const item: ConversationListItem = { ...base, ...c, ...patch }
     if (!c.sla) delete item.sla
+    item.snooze_returned_at = c.snooze_returned_at
     if ((f.sort === "sla_due" || f.sla_state?.length) && slaMark(base) !== slaMark(item)) {
       void qc.invalidateQueries({ queryKey: key, exact: true })
       continue
@@ -356,6 +357,14 @@ export function applyStar(qc: QueryClient, ws: string, id: string, starred: bool
     if (((key as QueryKey)[3] as ConversationFilters).starred) void qc.invalidateQueries({ queryKey: key, exact: true })
   }
   refreshCounts(qc, ws)
+}
+
+export function applyFollow(qc: QueryClient, { ws, memberId }: LiveContext, id: string, on: boolean) {
+  qc.setQueryData<Conversation>(keys.conversation(ws, id), (old) => {
+    if (!old || old.follower_ids.includes(memberId) === on) return old
+    const others = old.follower_ids.filter((x) => x !== memberId)
+    return { ...old, follower_ids: on ? [...others, memberId] : others }
+  })
 }
 
 export function applyPin(qc: QueryClient, ws: string, pin: ConversationPin) {

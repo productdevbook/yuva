@@ -409,8 +409,14 @@ and dark. Chat channel page, existing save cards:
 
 - **Visitors** card: "Ask for name" and "Ask for e-mail" (Off, Optional, Required), "When to ask", next to
   anonymous and offline e-mail. A note when the inbox has no e-mail channel: `Add an e-mail channel so
-  replies can reach this address.` **[New]**
-- **Notifications** card: "Show a preview of new replies", "Play a sound for new replies". **[New]**
+  replies can reach this address.` **[Exists]**
+- **Notifications** card: "Show a preview of new replies", "Play a sound for new replies". **[Exists]**
+  - As built (#313): both cards use checkboxes, as `settings-forms.md` asks inside a form with a Save button. "When to
+    ask" is disabled while neither field is asked. The note shows while either e-mail setting asks for an address. A
+    `400` that names a field of the card shows at that field in the server's words; one that names a field of another
+    card shows in the foot of the card that was saved. Agents could not open a channel's page before: they now open a
+    chat channel's page from the inbox's channel list and see all its chat cards read only, without the install code,
+    the sites seen, attachments and removal.
 - **Greeting translations**: under the greeting on the channel and on the inbox's chat tab, a language
   row per translation, add and remove. **[New]**
 - **Proactive messages** section: list with name, pages, delay, on/off, conversations started; drag or

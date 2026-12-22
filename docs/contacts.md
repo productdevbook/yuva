@@ -201,6 +201,11 @@ Owners, admins and keys not limited to inboxes may do this, with `contacts:read`
 `403 forbidden`. The [audit log](operations.md#audit-log) records `contact.data_export_created` and, for each download,
 `contact.data_downloaded`. Assistants cannot do it through [MCP](mcp.md).
 
+In the panel, owners and admins open the person and choose **Export data** under **More actions**, then whether to
+**Include internal notes** and **Include attachments**. You can close the dialog while the file is prepared; open it
+again to download the file, see when it expires or delete it. If the files are too large, press **Export without
+attachments** there.
+
 ## 9. Tags
 
 Tags describe people, for example `vip` or `partner`. They belong to the whole workspace and are separate from

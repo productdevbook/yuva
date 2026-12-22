@@ -276,14 +276,17 @@ lauschen; auf `yuva-unread` lauschen Sie am Element selbst.
 |---|---|
 | Allowed origins (`allowed_origins`) | 1 bis 20 Origins, exakt verglichen. |
 | Anonymous visitors (`allow_anonymous`) | Besucher ohne Identitäts-Token dürfen chatten. |
-| Ask for e-mail (`ask_email_offline`) | Fragt nach einer Adresse, wenn niemand erreichbar ist. Ungelesene Antworten werden nach `YUVA_CHAT_EMAIL_DELAY` (Standard 5 Minuten) per E-Mail geschickt. Braucht einen E-Mail-Kanal im Posteingang. |
+| Offline nach einer E-Mail-Adresse fragen (`ask_email_offline`) | Fragt nach einer Adresse, wenn niemand erreichbar ist. Ungelesene Antworten werden nach `YUVA_CHAT_EMAIL_DELAY` (Standard 5 Minuten) per E-Mail geschickt. Braucht einen E-Mail-Kanal im Posteingang. |
 | Greeting (`greeting`) | Wird vor der ersten Nachricht angezeigt. |
 | Begrüßung je Sprache (`greeting_translations`) | Bis zu 50 Texte je Sprach-Tag, etwa `{"tr": "Merhaba", "pt-BR": "Olá"}`; alle anderen Sprachen sehen `greeting`, das dann Pflicht ist. Die Sprachen des Browsers entscheiden, in ihrer Reihenfolge: Fügen Sie auch einen Text in der Sprache der Standardbegrüßung hinzu, sonst bekommt ein Besucher, der auch `tr` angibt, diesen. Über die API oder [MCP](mcp.md) einstellbar. |
 | Launcher (`launcher`) | `position` und `color` (`#rrggbb`). |
 | Updates ankündigen (`announce_updates`) | Standardmäßig aus. Der Launcher zeigt die Zahl ungelesener [Neuigkeiten](whats-new.md#4-im-widget)-Einträge, solange keine Nachrichten ungelesen sind. |
-| Antwortvorschau (`reply_preview`) | Standardmäßig an. Erlaubt eine Vorschau neuer Antworten über dem geschlossenen Launcher. Das Widget erhält die Einstellung, zeigt aber noch keine Vorschau. |
-| Antwortton (`reply_sound`) | Standardmäßig aus. Erlaubt einen kurzen Ton bei einer neuen Antwort. Das Widget erhält die Einstellung, spielt aber noch keinen Ton ab. |
-| Formular vor dem Chat (`pre_chat`) | Standardmäßig aus. `name` und `email` sind jeweils `off`, `optional` oder `required`; `timing` ist `before_first_message` oder `after_first_message`. Fragt nur anonyme Besucher. Der Server lehnt eine Nachricht ohne diese Angaben nie ab. Das Widget erhält die Einstellung, zeigt das Formular aber noch nicht. |
+| Vorschau neuer Antworten anzeigen (`reply_preview`) | Standardmäßig an. Erlaubt eine Vorschau neuer Antworten über dem geschlossenen Launcher. Das Widget erhält die Einstellung, zeigt aber noch keine Vorschau. |
+| Ton bei neuen Antworten abspielen (`reply_sound`) | Standardmäßig aus. Erlaubt einen kurzen Ton bei einer neuen Antwort. Das Widget erhält die Einstellung, spielt aber noch keinen Ton ab. |
+| Nach Namen fragen, Nach E-Mail fragen, Wann gefragt wird (`pre_chat`) | Das Formular vor dem Chat, standardmäßig aus. `name` und `email` sind jeweils `off`, `optional` oder `required`; `timing` ist `before_first_message` oder `after_first_message`. Fragt nur anonyme Besucher. Antworten erreichen eine eingegebene Adresse nur, wenn der Posteingang einen E-Mail-Kanal hat. Der Server lehnt eine Nachricht ohne diese Angaben nie ab. Das Widget erhält die Einstellung, zeigt das Formular aber noch nicht. |
+
+Im Panel ändern Inhaber und Admins diese Einstellungen auf der Seite des Kanals, unter Kanäle in den Einstellungen
+des Produkts; die Begrüßung je Sprache fehlt dort noch. Agenten mit Zugriff auf den Posteingang sehen dieselbe Seite schreibgeschützt.
 
 Über die API: `POST /v1/inboxes/{inboxId}/channels` mit `kind: "chat"` und einem `chat`-Objekt, als
 Inhaber oder Admin.

@@ -212,6 +212,11 @@ Owner, Admins und Schlüssel ohne Posteingangsbeschränkung dürfen das, mit `co
 Agenten erhalten `403 forbidden`. Das [Audit-Log](operations.md#audit-log) erfasst `contact.data_export_created` und für
 jeden Download `contact.data_downloaded`. Assistenten können es nicht über [MCP](mcp.md).
 
+Im Panel öffnen Owner und Admins die Person, wählen unter **Weitere Aktionen** den Punkt **Daten exportieren** und dann,
+ob sie **Interne Notizen einschließen** und **Anhänge einschließen** möchten. Sie können den Dialog schließen, während die
+Datei vorbereitet wird; öffnen Sie ihn wieder, um sie herunterzuladen, das Ablaufdatum zu sehen oder sie zu löschen. Sind
+die Dateien zu groß, klicken Sie dort auf **Ohne Anhänge exportieren**.
+
 ## 9. Tags
 
 Tags beschreiben Personen, zum Beispiel `vip` oder `partner`. Sie gehören dem ganzen Workspace und sind von den Labels

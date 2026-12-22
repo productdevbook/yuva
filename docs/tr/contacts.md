@@ -204,6 +204,11 @@ yapabilir; temsilciler `403 forbidden` alır. [Denetim günlüğü](operations.m
 `contact.data_export_created` ve her indirme için `contact.data_downloaded` kaydeder. Asistanlar bunu [MCP](mcp.md)
 üzerinden yapamaz.
 
+Panelde sahipler ve yöneticiler kişiyi açıp **Diğer işlemler** altında **Verileri dışa aktar** seçeneğini, ardından
+**Dahili notları dahil et** ve **Ekleri dahil et** kutularını seçer. Dosya hazırlanırken pencereyi kapatabilirsiniz;
+dosyayı indirmek, ne zaman silineceğini görmek ya da silmek için yeniden açın. Dosyalar çok büyükse orada **Ekler
+olmadan dışa aktar** düğmesine basın.
+
 ## 9. Etiketler
 
 Etiketler kişileri anlatır, örneğin `vip` ya da `partner`. Bütün çalışma alanına aittirler ve tek bir konuşmayı anlatan

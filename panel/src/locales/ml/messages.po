@@ -1313,6 +1313,10 @@ msgid "{name} copied"
 msgstr "{name} പകർത്തി"
 
 #: src/features/settings/products/HoursTab.tsx
+msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
+msgstr "{name} അടച്ച ദിവസങ്ങളിലൊഴികെ തുറന്നതായി കണക്കാക്കുന്നു; അപ്പോൾ ചാറ്റ് വിൻഡോ നിങ്ങൾ ലഭ്യമല്ലെന്ന് പറയുകയും ഓട്ടോമാറ്റിക് ഏൽപ്പിക്കൽ കാത്തിരിക്കുകയും ചെയ്യും."
+
+#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} താഴെയുള്ള സമയങ്ങളിൽ മാത്രം ({zone}) തുറന്നതായി കണക്കാക്കുന്നു; അതിന് പുറത്ത് ചാറ്റ് വിൻഡോ നിങ്ങൾ ലഭ്യമല്ലെന്ന് പറയുകയും ഓട്ടോമാറ്റിക് ഏൽപ്പിക്കൽ കാത്തിരിക്കുകയും ചെയ്യും."
 
@@ -2795,6 +2799,10 @@ msgstr "ഒരു വർക്ക്‌സ്‌പേസിൽ പരമാവ�
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "ഒരു വർക്ക്സ്പേസ് നിങ്ങളുടെ ടീമിനെയും ഇൻബോക്സുകളെയും സംഭാഷണങ്ങളെയും ഉൾക്കൊള്ളുന്നു. നിങ്ങൾ അതിന്റെ ഉടമയാണ്, പിന്നീട് മറ്റുള്ളവരെ ക്ഷണിക്കാം."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "ഈ വ്യക്തിയെക്കുറിച്ച് നിങ്ങളുടെ പക്കലുള്ളതെല്ലാം അടങ്ങിയ ZIP ഫയൽ."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2899,6 +2907,7 @@ msgstr "ഞാൻ പിന്തുടരുന്ന സംഭാഷണത്�
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "ചേർക്കുക"
@@ -3030,6 +3039,10 @@ msgstr "ഫയലിലെ എല്ലാവർക്കും ഒരുപോ�
 msgid "Add an e-mail address"
 msgstr "ഒരു ഇ-മെയിൽ വിലാസം ചേർക്കുക"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Add an e-mail channel so replies can reach this address."
+msgstr "മറുപടികൾ ഈ വിലാസത്തിൽ എത്താൻ ഒരു ഇ-മെയിൽ ചാനൽ ചേർക്കുക."
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3061,6 +3074,10 @@ msgstr "ചാനൽ ചേർക്കുക"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "നിങ്ങളുടെ വെബ്സൈറ്റിൽ ചാറ്റ് ചേർക്കുക"
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Add closed days"
+msgstr "അടച്ച ദിവസങ്ങൾ ചേർക്കുക"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3379,6 +3396,10 @@ msgstr "പുതിയ ഫോർവേഡിംഗ് വിലാസത്ത�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "ലയിപ്പിച്ച ശേഷം"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "After the first message"
+msgstr "ആദ്യ സന്ദേശത്തിന് ശേഷം"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4279,6 +4300,10 @@ msgstr "മാക്രോ ഉപയോഗിച്ച് സന്ദേശം 
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നതുപോലെ പ്രയോഗിക്കുന്നു; ഈ ബ്രൗസറിൽ മാത്രം സൂക്ഷിക്കുന്നു."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "Applies at once; earlier conversations stay as they are."
+msgstr "ഉടൻ പ്രാബല്യത്തിൽ വരും; മുമ്പത്തെ സംഭാഷണങ്ങൾ അതേപടി തുടരും."
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "നിങ്ങളുടെ എല്ലാ വർക്ക്സ്പേസുകളിലും എല്ലാ ഉപകരണങ്ങളിലും, സൈൻ ഇൻ, അറിയിപ്പ് ഇ-മെയിലുകളിലും ബാധകം."
@@ -4433,7 +4458,7 @@ msgstr "അടച്ച ശേഷം റേറ്റിംഗ് ചോദിക
 msgid "Ask for a sign-off"
 msgstr "അംഗീകാരം ചോദിക്കുക"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ഓഫ്‌ലൈൻ ആയിരിക്കുമ്പോൾ ഇമെയിൽ വിലാസം ചോദിക്കുക"
 
@@ -4445,6 +4470,14 @@ msgstr "അംഗീകാരം ആവശ്യപ്പെടുക"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "മാറ്റങ്ങൾ ആവശ്യപ്പെടുക"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for e-mail"
+msgstr "ഇമെയിൽ ചോദിക്കുക"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Ask for name"
+msgstr "പേര് ചോദിക്കുക"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4668,6 +4701,10 @@ msgstr "പരമാവധി 10 വിലാസങ്ങൾ; നിങ്ങൾ
 msgid "At most 100 characters."
 msgstr "പരമാവധി 100 അക്ഷരങ്ങൾ."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
+msgstr "പരമാവധി 100 അടച്ച ദിവസങ്ങളോ കാലയളവുകളോ. പൊതു അവധികൾ തനിയെ ചേർക്കപ്പെടില്ല."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "പരമാവധി 20 വിഭാഗങ്ങൾ; നീക്കം ചെയ്ത വിഭാഗത്തിലെ ഫീഡ്ബാക്ക് സേവ് ചെയ്യുമ്പോൾ മറ്റുള്ളവ എന്നതിലേക്ക് മാറും."
@@ -4680,9 +4717,17 @@ msgstr "പരമാവധി 20 നിബന്ധനകൾ."
 msgid "At most 200 characters."
 msgstr "പരമാവധി 200 അക്ഷരങ്ങൾ."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 31 days when they repeat every year."
+msgstr "എല്ലാ വർഷവും ആവർത്തിക്കുമ്പോൾ പരമാവധി 31 ദിവസം."
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "പരമാവധി 320 അക്ഷരങ്ങൾ; മറ്റൊരു ചാനൽ സ്വീകരിക്കുന്ന വിലാസം തിരഞ്ഞെടുക്കാനാകില്ല."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "At most 366 days at once."
+msgstr "ഒരു തവണ പരമാവധി 366 ദിവസം."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4693,6 +4738,10 @@ msgstr "പരമാവധി 50 ഫീൽഡുകൾ. ഇല്ലാതാക
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "പരമാവധി 50 ഫീൽഡുകൾ. ഇല്ലാതാക്കിയ ഫീൽഡിന്റെ മൂല്യങ്ങൾ കോൺടാക്റ്റുകൾ സാധാരണ ആട്രിബ്യൂട്ടുകളായി നിലനിർത്തുന്നു."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "At most 50 members; one without access to the inbox is passed over."
+msgstr "പരമാവധി 50 അംഗങ്ങൾ; ഇൻബോക്സിലേക്ക് ആക്സസ് ഇല്ലാത്ത അംഗത്തെ ഒഴിവാക്കും."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4847,7 +4896,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "തിരികെ"
 
-#: src/features/notifications/FeedRows.tsx
+#: src/components/ReturnedMark.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "സ്നൂസിൽ നിന്ന് തിരിച്ചെത്തി"
@@ -4927,6 +4976,10 @@ msgstr "മുമ്പ് {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "ലക്ഷ്യം തീരുന്നതിന് മുമ്പ് ഒരു മുന്നറിയിപ്പും ലംഘിക്കുമ്പോൾ ഒരു അറിയിപ്പും പോകുന്നു: ഏൽപ്പിച്ച അംഗത്തിന്, ആരെയും ഏൽപ്പിച്ചിട്ടില്ലെങ്കിൽ അവരുടെ ടീമിന്."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "Before the first message"
+msgstr "ആദ്യ സന്ദേശത്തിന് മുമ്പ്"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5042,6 +5095,7 @@ msgstr "ബോട്ടിന്റെ ചിത്രം"
 msgid "Both"
 msgstr "രണ്ടും"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "രണ്ട് ദിവസവും മുഴുവനായി കണക്കാക്കും, {zoneName} സമയമേഖലയിൽ."
@@ -5722,6 +5776,7 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "ഫോർവേഡിംഗ് വിലാസം മുകളിലുള്ളതുതന്നെയാണെന്ന് പരിശോധിക്കുക."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "മുകളിലെ ഫീൽഡുകൾ പരിശോധിക്കുക."
 
@@ -5955,6 +6010,7 @@ msgstr "{date}-ന് ക്ലോക്കുകൾ മാറുന്നു; �
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6003,6 +6059,10 @@ msgstr "വിൻഡോ അടയ്ക്കുക"
 msgid "Closed"
 msgstr "അടച്ചു"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
+msgstr "ഓഫീസ് സമയം എന്തായാലും ദിവസം മുഴുവൻ അടച്ചിരിക്കും, ഉദാഹരണത്തിന് പൊതു അവധികൾ; മറുപടി സമയ ലക്ഷ്യങ്ങൾ കാത്തിരിക്കും."
+
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "മറുപടിക്ക് മുമ്പ് അടച്ചു"
@@ -6024,6 +6084,10 @@ msgstr "അടച്ച സംഭാഷണങ്ങൾ <0>{0} ദിവസം</0
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "അടച്ച സംഭാഷണങ്ങൾ ആരെങ്കിലും ഇല്ലാതാക്കുന്നതുവരെ സൂക്ഷിക്കുന്നു."
+
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Closed days"
+msgstr "അടച്ച ദിവസങ്ങൾ"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -7095,6 +7159,7 @@ msgstr "പ്രതിനിധികൾ"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7111,6 +7176,7 @@ msgstr "പ്രതിനിധികൾ"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7132,6 +7198,7 @@ msgstr "{0} ഇല്ലാതാക്കണോ?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7409,6 +7476,7 @@ msgstr "{name}-ലെ നിങ്ങളുടെ സ്വകാര്യ മ�
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7847,6 +7915,10 @@ msgstr "നിലച്ചു"
 msgid "Down since {since}"
 msgstr "{since} മുതൽ പ്രവർത്തനരഹിതം"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "ഡൗൺലോഡ്"
+
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -8159,6 +8231,10 @@ msgstr "ഓരോ വരിയും സന്ദേശത്തിന്റെ 
 msgid "Each sender gets the message once per absence."
 msgstr "ഓരോ അയച്ചയാൾക്കും ഒരു അസാന്നിധ്യത്തിൽ ഒരു തവണ സന്ദേശം ലഭിക്കും."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Each visitor can mute the sound."
+msgstr "ഓരോ സന്ദർശകനും ശബ്ദം നിശ്ശബ്ദമാക്കാം."
+
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "ഓരോന്നും അതിന്റെ എല്ലാ സന്ദേശങ്ങളോടും കുറിപ്പുകളോടും കൂടി"
@@ -8201,6 +8277,7 @@ msgstr "മുമ്പത്തെ ത്രെഡ്"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8217,6 +8294,7 @@ msgstr "{0} എഡിറ്റ് ചെയ്യുക"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} എഡിറ്റ് ചെയ്യുക"
 
@@ -8567,6 +8645,10 @@ msgstr "എല്ലാ ഘട്ടവും വിജയിച്ചു."
 msgid "Every type"
 msgstr "എല്ലാ തരവും"
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "Every year"
+msgstr "എല്ലാ വർഷവും"
+
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8682,10 +8764,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends} കാലഹരണപ്പെട്ടു"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "കാലാവധി: {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "കാലഹരണം"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "കയറ്റുമതി"
@@ -8698,6 +8785,11 @@ msgstr "എല്ലാ പൊരുത്തങ്ങളും കയറ്റ�
 msgid "Export all matching"
 msgstr "എല്ലാ പൊരുത്തങ്ങളും കയറ്റുമതി ചെയ്യുക"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "ഡാറ്റ കയറ്റുമതി ചെയ്യുക"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8706,6 +8798,10 @@ msgstr "എക്സ്പോർട്ട് ഫയൽ"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr ".zip ഫയലായി ഒരിക്കൽ എക്സ്പോർട്ട് ചെയ്യുക. തയ്യാറാകുമ്പോൾ Google നിങ്ങൾക്ക് ഒരു ലിങ്ക് മെയിൽ ചെയ്യും; വലിയ മെയിൽബോക്സിന് ഒരു ദിവസമോ അതിലധികമോ എടുക്കാം."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "അറ്റാച്ച്മെന്റുകളില്ലാതെ കയറ്റുമതി ചെയ്യുക"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8724,6 +8820,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -8973,6 +9070,7 @@ msgstr "സജീവമായ അലേർട്ടുകൾ മോണിറ്�
 msgid "First {shown} shown"
 msgstr "ആദ്യത്തെ {shown} കാണിക്കുന്നു"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "ആദ്യ ദിവസം"
@@ -9084,6 +9182,15 @@ msgstr "തിരഞ്ഞെടുക്കാത്തതോ ഒരിക്�
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml ഫയലുകളുടെ ഫോൾഡറുകൾ, Maildir അല്ലെങ്കിൽ Proton Mail-ന്റെ എക്സ്പോർട്ട്: ഫോൾഡർ ഒരു .zip-ൽ ആക്കി അപ്‌ലോഡ് ചെയ്യുക. അതിന്റെ ഫോൾഡറുകൾ ലേബലുകളാകും."
 
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Follow"
+msgstr "പിന്തുടരുക"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "Follow conversations automatically"
+msgstr "സംഭാഷണങ്ങൾ സ്വയമേവ പിന്തുടരുക"
+
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "റീഡയറക്ടുകൾ പിന്തുടരുക"
@@ -9096,8 +9203,17 @@ msgstr "സിസ്റ്റം രൂപം പിന്തുടരുക"
 msgid "Followed conversations"
 msgstr "പിന്തുടരുന്ന സംഭാഷണങ്ങൾ"
 
+#: src/features/conversation/details/Followers.tsx
+msgid "Followers"
+msgstr "പിന്തുടരുന്നവർ"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
+msgid "Following"
+msgstr "പിന്തുടരുന്നു"
+
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
 msgid "Following"
 msgstr "പിന്തുടരുന്നു"
 
@@ -9571,7 +9687,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "അഭിവാദ്യം"
@@ -9789,7 +9905,7 @@ msgstr "സഹായകം"
 msgid "Hi! Ask us anything."
 msgstr "ഹായ്! ഞങ്ങളോട് എന്തും ചോദിക്കൂ."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Hi! How can we help?"
 msgstr "ഹായ്! ഞങ്ങൾക്ക് എങ്ങനെ സഹായിക്കാം?"
 
@@ -10029,6 +10145,10 @@ msgstr "അവർ എങ്ങനെ പോയി"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "മെയിൽ എങ്ങനെ അയയ്ക്കാം"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "How visitors notice a reply while the chat window is closed."
+msgstr "ചാറ്റ് വിൻഡോ അടച്ചിരിക്കുമ്പോൾ സന്ദർശകർ മറുപടി എങ്ങനെ ശ്രദ്ധിക്കുന്നു."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10522,9 +10642,14 @@ msgstr "ഇൻബോക്സുകൾ 80 അക്ഷരങ്ങളിൽ ക�
 msgid "Incident"
 msgstr "സംഭവം"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "അറ്റാച്ച്മെന്റുകൾ ഉൾപ്പെടുത്തുക"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "ആന്തരിക കുറിപ്പുകൾ ഉൾപ്പെടുത്തുക"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -10940,6 +11065,10 @@ msgstr "അതിലെ വാചകവും ഫയലുകളും എന്
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "ഇതിന്റെ മൂല്യങ്ങൾ എല്ലാ സംഭാഷണങ്ങളിൽ നിന്നും പശ്ചാത്തലത്തിൽ മായ്ക്കപ്പെടും. ഇത് പഴയപടിയാക്കാനാകില്ല."
 
+#: src/features/settings/rules/ConditionRow.tsx
+msgid "jane@example.com or example.com"
+msgstr "jane@example.com അല്ലെങ്കിൽ example.com"
+
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -11272,6 +11401,7 @@ msgstr "അവസാനം പരിശോധിച്ചത് {checked}; പ�
 msgid "Last checked {last}."
 msgstr "അവസാന പരിശോധന {last}."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "അവസാന ദിവസം"
@@ -12843,6 +12973,7 @@ msgstr "എന്റെ ടിക്കറ്റ് ഇ-മെയിൽ എത�
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13447,6 +13578,10 @@ msgstr "പരിശോധനകളില്ല"
 msgid "No checks in this range yet."
 msgstr "ഈ ശ്രേണിയിൽ ഇതുവരെ പരിശോധനകളില്ല."
 
+#: src/features/settings/products/ClosedDays.tsx
+msgid "No closed days"
+msgstr "അടച്ച ദിവസങ്ങളില്ല"
+
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "ഇതുവരെ കമ്പനികളില്ല"
@@ -13975,6 +14110,10 @@ msgstr "ഈ മെയിൽബോക്സ് മറ്റാരും വായ
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "മറ്റാരും ഇത് കാണുന്നില്ല."
+
+#: src/features/conversation/details/Followers.tsx
+msgid "Nobody follows this conversation"
+msgstr "ആരും ഈ സംഭാഷണം പിന്തുടരുന്നില്ല"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14567,6 +14706,7 @@ msgstr "അറിയിപ്പ് ക്രമീകരണങ്ങൾ"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "അറിയിപ്പുകൾ"
 
@@ -14615,6 +14755,11 @@ msgstr "അംഗത്തെ അറിയിക്കുക"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "സബ്സ്ക്രൈബർമാരെ അറിയിക്കുക"
+
+#: src/features/settings/inbox/PolicyCards.tsx
+#: src/features/settings/inbox/PolicyPage.tsx
+msgid "Notify when unassigned"
+msgstr "ചുമതലക്കാരൻ ഇല്ലാത്തപ്പോൾ അറിയിക്കുക"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14671,6 +14816,7 @@ msgstr "ഓഫ്"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -14952,6 +15098,10 @@ msgstr "ഉടമയ്ക്ക് മാത്രമേ ഉടമയെ ക്
 msgid "Only an owner can make someone an owner."
 msgstr "ഉടമയ്ക്ക് മാത്രമേ ഒരാളെ ഉടമയാക്കാനാകൂ."
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Only anonymous visitors are asked, and only for what is not known yet."
+msgstr "അജ്ഞാത സന്ദർശകരോട് മാത്രം, ഇതുവരെ അറിയാത്തത് മാത്രം ചോദിക്കുന്നു."
+
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "ആളുകളായി മാത്രം, ലിസ്റ്റിൽ ചേർക്കാതെ"
@@ -15157,6 +15307,7 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "നിങ്ങളുടെ ടീം മാത്രം കാണുന്നു, പ്രസിദ്ധീകരിക്കുന്നതുവരെ ഒരു ഘടകത്തെയും മാറ്റില്ല."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "നിങ്ങളുടെ ടീമിന് മാത്രം കാണാം."
 
@@ -15479,6 +15630,7 @@ msgstr "ഐച്ഛികം"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16314,6 +16466,7 @@ msgstr "ഇറക്കുമതി ചെയ്യേണ്ട ഫയൽ തി
 msgid "Pick the file, or drop it here"
 msgstr "ഫയൽ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ഇവിടെ ഇടുക"
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "ആദ്യ ദിവസവും അവസാന ദിവസവും തിരഞ്ഞെടുക്കുക."
@@ -16420,6 +16573,10 @@ msgstr "പ്ലാറ്റ്ഫോം"
 msgid "Platforms"
 msgstr "പ്ലാറ്റ്ഫോമുകൾ"
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Play a sound for new replies"
+msgstr "പുതിയ മറുപടികൾക്ക് ശബ്ദം പ്ലേ ചെയ്യുക"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "ശബ്ദം പ്ലേ ചെയ്യുക"
@@ -16501,6 +16658,7 @@ msgstr "മുൻഗണനകൾ"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "മുൻഗണന: പ്രൊവൈഡർ സർട്ടിഫിക്കറ്റ് മാറ്റുമ്പോൾ Yuva അത് വീണ്ടും വായിക്കും."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "തയ്യാറാക്കുന്നു"
@@ -17955,6 +18113,10 @@ msgstr "അഭ്യർത്ഥന ബോഡി"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFields.tsx
+msgid "Required"
+msgstr "നിർബന്ധം"
+
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Required to close"
@@ -18658,6 +18820,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "തിരയുക"
 
@@ -19764,6 +19927,10 @@ msgstr "കാണിക്കുക"
 msgid "Show a message when a newer version is out"
 msgstr "പുതിയ പതിപ്പ് വരുമ്പോൾ സന്ദേശം കാണിക്കുക"
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Show a preview of new replies"
+msgstr "പുതിയ മറുപടികളുടെ പ്രിവ്യൂ കാണിക്കുക"
+
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "പ്രവർത്തനം കാണിക്കുക"
@@ -19917,7 +20084,7 @@ msgstr "മിക്ക ഇൻബോക്സുകളിലും വിഷയ�
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "സംഭാഷണത്തിന്റെ തുടക്കത്തിൽ കാണിക്കുന്നു; പരമാവധി 500 അക്ഷരം. ഒരു ചാറ്റ് ചാനലിന് സ്വന്തമായി ഉണ്ടാകാം."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "ആദ്യ സന്ദേശത്തിന് മുമ്പ് കാണിക്കുന്നു. ശൂന്യമാണെങ്കിൽ ഉൽപ്പന്നത്തിന്റെ അഭിവാദനം."
 
@@ -21989,6 +22156,10 @@ msgstr "നിങ്ങൾ തിരഞ്ഞെടുത്ത ഇവന്റ�
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "ചെക്ക്ബോക്സിന്റെയോ ഒപ്പിന്റെയോ അരികിൽ അവർ കണ്ട കൃത്യമായ വാക്കുകൾ."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "സെർവറിൽ എക്സ്പോർട്ട് പരാജയപ്പെട്ടു."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "എക്സ്പോർട്ട് ഫയൽ"
@@ -22038,6 +22209,7 @@ msgstr "ഫയൽ 20 MB-യിൽ കൂടുതലാണ്. ചെറിയ �
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "ഫയൽ ഈ സെർവർ ഒരു എക്സ്പോർട്ട് ഫയലിന് സ്വീകരിക്കുന്നതിനേക്കാൾ വലുതാണ്. എക്സ്പോർട്ട് വിഭജിക്കുക, അല്ലെങ്കിൽ സെർവറിന്റെ ഓപ്പറേറ്ററോട് ചോദിക്കുക."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "ഫയൽ വളരെ വലുതാണ്."
@@ -22050,10 +22222,18 @@ msgstr "ഫയൽ നിരസിച്ചു."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "ഫയലിന്റെ ഭാഗങ്ങൾ ഇല്ലാതാക്കി. അപ്‌ലോഡ് ചെയ്യാൻ തിരുത്തിയ ഫയൽ തിരഞ്ഞെടുക്കുക."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "ഫയലുകൾ എല്ലാവർക്കും ഇല്ലാതായി."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "ഫയലുകൾ ഒരു ഇമെയിലിന്റെ പരിധിയായ {max}-നേക്കാൾ വലുതാണ്. അയയ്ക്കാൻ ചിലത് നീക്കുക."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "ഫയലുകൾ വളരെ വലുതാണ്. അറ്റാച്ച്മെന്റുകളില്ലാതെ കയറ്റുമതി ചെയ്യുക."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22258,6 +22438,7 @@ msgstr "അവസാന പരിശോധനയുടെ ടെസ്റ്റ�
 msgid "The last day has already passed."
 msgstr "അവസാന ദിവസം കഴിഞ്ഞുപോയി."
 
+#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "അവസാന ദിവസം ആദ്യ ദിവസത്തിന് മുമ്പാണ്."
@@ -23387,6 +23568,7 @@ msgstr "ഇത് പഴയപടിയാക്കാനാകില്ല; സ
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "ഇത് പഴയപടിയാക്കാനാകില്ല."
 
@@ -23546,6 +23728,10 @@ msgstr "ഈ ആദ്യ മെയിലിൽ അൺസബ്സ്ക്രൈ
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "ഈ ലക്ഷ്യം ഒരു ഫണലിന്റെ ഘട്ടമാണ്. ആദ്യം അതിനെ ഫണലിൽ നിന്ന് എടുക്കുക, അല്ലെങ്കിൽ ഫണൽ ഇല്ലാതാക്കുക."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "This greeting has translations, so it cannot be empty."
+msgstr "ഈ അഭിവാദ്യത്തിന് വിവർത്തനങ്ങളുണ്ട്, അതിനാൽ ഇത് ശൂന്യമാക്കാനാവില്ല."
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -23991,6 +24177,10 @@ msgstr "നിങ്ങളുടെ ടീമിന്റെ മെയിൽ മ
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "അവസാന സന്ദേശം ഈ തീയതിയിലോ അതിന് ശേഷമോ ഉള്ള ത്രെഡുകൾ"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "ഈ വർക്ക്സ്പേസിൽ ഇതിനകം മൂന്ന് എക്സ്പോർട്ടുകൾ പ്രവർത്തിക്കുന്നു. ഒന്ന് തീരുമ്പോൾ വീണ്ടും ശ്രമിക്കുക."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -24963,7 +25153,7 @@ msgstr "മറ്റൊരു വിലാസം ഉപയോഗിക്കു�
 msgid "Use at most 200 characters."
 msgstr "പരമാവധി 200 അക്ഷരങ്ങൾ ഉപയോഗിക്കുക."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "Use at most 500 characters."
 msgstr "പരമാവധി 500 അക്ഷരങ്ങൾ ഉപയോഗിക്കുക."
 
@@ -25662,6 +25852,10 @@ msgstr "നിങ്ങളുടെ ആപ്പുകളിൽ നിന്ന�
 msgid "What people wrote"
 msgstr "ആളുകൾ എഴുതിയത്"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "What reaches you from them is set under “{label}”."
+msgstr "അവയിൽ നിന്ന് നിങ്ങൾക്ക് എന്ത് ലഭിക്കണമെന്ന് “{label}” എന്നതിൽ സജ്ജമാക്കാം."
+
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "വായനക്കാർ എന്ത് തിരയുന്നു"
@@ -25815,6 +26009,10 @@ msgstr "അവർ എപ്പോൾ സമ്മതിച്ചു?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "ചർച്ചകൾ വീണ്ടും തുറക്കുമ്പോൾ, നിങ്ങൾക്ക് അതേ ബട്ടൺ ഉപയോഗിച്ച് ബന്ധിപ്പിക്കാം."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When I reply or write a note"
+msgstr "ഞാൻ മറുപടി നൽകുമ്പോഴോ കുറിപ്പ് എഴുതുമ്പോഴോ"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "ഇത് നിർബന്ധമാകുമ്പോൾ, ഉൾപ്പെട്ട അംഗങ്ങൾ വീണ്ടും സൈൻ ഇൻ ചെയ്യുകയും അവരുടെ ബന്ധിപ്പിച്ച ആപ്പുകൾ വീണ്ടും അംഗീകരിക്കുകയും ചെയ്യുന്നു."
@@ -25828,7 +26026,7 @@ msgstr "നിലച്ചാൽ"
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "ഞാൻ അംഗമായ ടീമിന് അത് നൽകുകയും ആർക്കും നിയോഗിക്കാതിരിക്കുകയും ചെയ്യുമ്പോൾ."
 
-#: src/features/settings/products/ChatSettings.tsx
+#: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "ആരും ലഭ്യമല്ലാത്തപ്പോൾ, മറുപടി എവിടേക്ക് അയയ്ക്കണമെന്ന് വിൻഡോ ചോദിക്കുന്നു."
 
@@ -25868,6 +26066,10 @@ msgstr "മറ്റാരെങ്കിലും അത് നിങ്ങൾ�
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When someone mentions me in a note"
+msgstr "ആരെങ്കിലും ഒരു കുറിപ്പിൽ എന്നെ പരാമർശിക്കുമ്പോൾ"
+
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "ആരെങ്കിലും ആദ്യമായി സൈൻ ഇൻ ചെയ്യുമ്പോഴോ ഒരു ലിസ്റ്റിൽ ചേരുമ്പോഴോ ഒരു നിബന്ധനയ്ക്ക് യോജിക്കാൻ തുടങ്ങുമ്പോഴോ, നിങ്ങൾ തിരഞ്ഞെടുത്ത കാലതാമസത്തിന് ശേഷം അവർക്ക് ഒരു ഇ-മെയിൽ പോകുന്നു."
@@ -25887,6 +26089,10 @@ msgstr "എനിക്ക് നൽകിയ സംഭാഷണത്തിന�
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "അവരുടെ സമയമാകുമ്പോൾ, നിബന്ധനകൾ വീണ്ടും പരിശോധിക്കുകയും ഇനി യോജിക്കാത്തവരെ ഒഴിവാക്കുകയും ചെയ്യുന്നു. നിങ്ങൾ നീക്കം ചെയ്യുന്നവർക്ക് ഈ ഇ-മെയിൽ ഒരിക്കലും ലഭിക്കില്ല."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When to ask"
+msgstr "എപ്പോൾ ചോദിക്കണം"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26043,6 +26249,10 @@ msgstr "ആർക്ക് എത്ര തുറന്ന സംഭാഷണങ
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "ഏറ്റവും കൂടുതൽ കാത്തിരുന്നയാൾ മുകളിൽ; ടീം ഏറ്റവും ഒടുവിൽ മറുപടി നൽകിയ സംഭാഷണങ്ങൾ താഴെ. നീങ്ങാൻ {next} {previous}, തുറക്കാൻ {enter}."
 
+#: src/features/settings/inbox/PolicyCards.tsx
+msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
+msgstr "സംഭാഷണത്തിന് ചുമതലക്കാരനോ ടീമോ ഇല്ലാത്തപ്പോൾ ലക്ഷ്യത്തിന്റെ സമയപരിധി അടുത്തെന്നോ കഴിഞ്ഞെന്നോ ആരാണ് അറിയുക."
+
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "ഇത് ആർക്കുള്ളതാണ്?"
@@ -26127,9 +26337,14 @@ msgstr "ഒരു തുറന്ന സംഭാഷണത്തോടൊപ്�
 msgid "With an open conversation · {waiting}"
 msgstr "തുറന്ന സംഭാഷണമുള്ളത് · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "അറ്റാച്ച്മെന്റുകളോടെ"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "ആന്തരിക കുറിപ്പുകളോടെ"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26138,6 +26353,10 @@ msgstr "അതിന്റെ സെഷനുകളും സന്ദർശക 
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "ഇൻബോക്സോ ചാനലോ തിരഞ്ഞെടുത്തില്ലെങ്കിൽ, അത് എല്ലാത്തിലും ബാധകമാകും."
+
+#: src/features/settings/inbox/policyForm.tsx
+msgid "With nobody picked, everyone with access to the inbox is notified."
+msgstr "ആരെയും തിരഞ്ഞെടുത്തില്ലെങ്കിൽ ഇൻബോക്സിലേക്ക് ആക്സസ് ഉള്ള എല്ലാവരെയും അറിയിക്കും."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26205,6 +26424,7 @@ msgstr "സ്വന്തം വിഷയമില്ലാത്തതിന�
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "അജ്ഞാത സന്ദർശകർ ഇല്ലെങ്കിൽ, ഐഡന്റിറ്റി ടോക്കൺ ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്ത ഉപയോക്താക്കൾക്ക് മാത്രമേ എഴുതാനാകൂ."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "അറ്റാച്ച്മെന്റുകളില്ലാതെ"
@@ -26320,6 +26540,10 @@ msgstr "പകരം ഒരു ചാറ്റിലോ ആപ്പിലോ �
 msgid "Write in Markdown…"
 msgstr "Markdown-ൽ എഴുതുക…"
 
+#: src/features/settings/rules/ruleError.ts
+msgid "Write it without spaces or commas."
+msgstr "ഇടവും കോമയും ഇല്ലാതെ എഴുതുക."
+
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "സന്ദേശങ്ങളും ഡ്രാഫ്റ്റുകളും എഴുതുക"
@@ -26410,6 +26634,7 @@ msgstr "അതെ, ഡോക്സിൽ"
 msgid "Yesterday"
 msgstr "ഇന്നലെ"
 
+#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26465,6 +26690,10 @@ msgid "You are not in a workspace yet"
 msgstr "നിങ്ങൾ ഇതുവരെ ഒരു വർക്ക്സ്പേസിൽ ഇല്ല"
 
 #: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here of messages, replies and notes because you follow this conversation."
+msgstr "നിങ്ങൾ ഈ സംഭാഷണം പിന്തുടരുന്നതിനാൽ ഇവിടത്തെ സന്ദേശങ്ങളും മറുപടികളും കുറിപ്പുകളും നിങ്ങളെ അറിയിക്കും."
+
+#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "ആരെങ്കിലും നിങ്ങളെ പരാമർശിക്കുമ്പോഴോ നിങ്ങൾക്ക് നൽകുമ്പോഴോ ഇവിടെ നിങ്ങളെ അറിയിക്കും."
 
@@ -26503,6 +26732,10 @@ msgstr "നിങ്ങൾക്ക് ഈ ടാബ് അടച്ച് ആ�
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "നിങ്ങൾക്ക് ഈ വിൻഡോ അടച്ച് {host}-ലേക്ക് മടങ്ങാം."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "നിങ്ങൾക്ക് ഇത് അടയ്ക്കാം; ഫയൽ 7 ദിവസം ഉണ്ടാകും."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26568,6 +26801,10 @@ msgstr "നിങ്ങൾ മുമ്പ് ഈ ബ്രൗസറിൽ ന�
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "നിങ്ങൾ ഒരു ചർച്ചയും പിന്തുടരുന്നില്ല. നിങ്ങൾ ആരംഭിക്കുന്നതോ മറുപടി നൽകുന്നതോ ആയവ നിങ്ങൾ പിന്തുടരുന്നു."
 
+#: src/features/conversation/follow.ts
+msgid "You follow this conversation"
+msgstr "നിങ്ങൾ ഈ സംഭാഷണം പിന്തുടരുന്നു"
+
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "നിങ്ങൾക്ക് പുതിയ സീക്രട്ട് ഒരിക്കൽ ലഭിക്കും. 24 മണിക്കൂർ ഓരോ ഡെലിവറിയിലും രണ്ട് സിഗ്നേച്ചറുകൾ ഉണ്ടാകും, ഒന്ന് പുതിയ സീക്രട്ടും ഒന്ന് പഴയതും ഉപയോഗിച്ച്, അതിനാൽ ഇവന്റുകൾ നഷ്ടപ്പെടാതെ നിങ്ങളുടെ റിസീവർ അപ്ഡേറ്റ് ചെയ്യാം."
@@ -26627,6 +26864,10 @@ msgstr "നിങ്ങൾ {name} വിട്ടു"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "അതിന്റെ സംഭാഷണങ്ങളിലേക്കുള്ള ആക്സസ് ഉടൻ നഷ്ടപ്പെടുകയും അവിടെയുള്ള നിങ്ങളുടെ സ്വകാര്യ ഡ്രാഫ്റ്റുകൾ ഇല്ലാതാക്കുകയും ചെയ്യും. ആരെങ്കിലും വീണ്ടും ക്ഷണിച്ചാൽ മാത്രമേ മടങ്ങാനാകൂ."
+
+#: src/features/conversation/follow.ts
+msgid "You no longer follow this conversation"
+msgstr "നിങ്ങൾ ഇനി ഈ സംഭാഷണം പിന്തുടരുന്നില്ല"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"
