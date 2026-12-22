@@ -8771,10 +8771,12 @@ paths:
         behalf of the conversation's contact and is allowed with an API key only. Messages and notes
         posted with an API key have a `bot` author unless they are `in`.
 
-        An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-        e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-        automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-        `reopen: false` with each: the status stays as it is.
+        `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+        it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+        event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+        keeps the message as history: the status stays and the AI agent never takes it for the question.
+        Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+        `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 
         Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
         workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -24931,6 +24933,10 @@ paths:
         provider turns every channel `off`. Conversations the agent is handling go to the team when it no
         longer answers by itself. Owners and admins with a member session.
         Recorded as `ai.mode_changed`.
+
+        `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+        `other_languages` stores the inbox's setting together with the modes: both or neither
+        (recorded as `ai.settings_changed` when it changes).
       tags: [ai]
       parameters:
         - $ref: "#/components/parameters/WorkspaceHeader"
@@ -35740,8 +35746,9 @@ components:
         reopen:
           type: boolean
           description: |
-            `in` messages only (`400 validation_failed` otherwise); absent means `true`. `false` keeps the
-            message as history: the conversation's status stays and the AI agent does not answer it.
+            `in` messages only (`400 validation_failed` otherwise). `true` reopens the conversation; `false`
+            keeps the message as history: the status stays and the AI agent does not answer it. Absent, the
+            message reopens only in a channel where the AI agent answers by itself (AI mode `automatic`).
         saved_file_ids:
           type: array
           maxItems: 10
@@ -36119,7 +36126,7 @@ components:
           type: boolean
         reopen:
           type: boolean
-          description: "`false` keeps an `in` message as history; see `MessageCreate`."
+          description: "`true` reopens the conversation with an `in` message, `false` keeps it as history; see `MessageCreate`."
         signature:
           type: boolean
           description: "`false` sends an e-mailed reply without the author's signature; see `MessageCreate`."
@@ -56232,6 +56239,25 @@ components:
         closed_mode:
           $ref: "#/components/schemas/AiMode"
           description: Outside the inbox's business hours; as `mode` when absent.
+        seen:
+          $ref: "#/components/schemas/AiChannelModes"
+          description: |
+            The channel's modes the caller read before. When they are others now, nothing changes
+            (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+        other_languages:
+          type: boolean
+          description: |
+            Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+            inbox. Absent, it stays as it is.
+    AiChannelModes:
+      type: object
+      required: [mode]
+      properties:
+        mode:
+          $ref: "#/components/schemas/AiMode"
+        closed_mode:
+          $ref: "#/components/schemas/AiMode"
+          description: Absent when it is as `mode`, as in `AiChannel`.
     AiChannel:
       type: object
       required: [channel_id, mode]

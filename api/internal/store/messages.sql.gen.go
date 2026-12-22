@@ -462,7 +462,7 @@ WITH m AS (
     INSERT INTO messages (id, workspace_id, conversation_id, kind, direction, author_type, author_member_id,
                           author_contact_id, author_api_key_id, body, html, client_id, event, created_at, draft,
                           delivery_state, delivery_updated_at, via, mentions, help_cards, rule, forward,
-                          signature_html, signature_text, on_behalf_of_member_id, email_design_id, email_design_locale, format, draft_to, author_ai)
+                          signature_html, signature_text, on_behalf_of_member_id, email_design_id, email_design_locale, format, draft_to, author_ai, history)
     VALUES ($1, $2, $3, $4, $5, $6, $7,
             $8, $9, $10, $11, $12, $13, $14, $15,
             $16,
@@ -470,9 +470,9 @@ WITH m AS (
             $17, coalesce($18::uuid[], '{}'), $19::jsonb, $20::jsonb,
             $21::jsonb, $22, $23, $24,
             $25::uuid, $26::text,
-            coalesce($27::text, 'text'), $28::text, $29::boolean)
+            coalesce($27::text, 'text'), $28::text, $29::boolean, $30::boolean)
     ON CONFLICT (workspace_id, conversation_id, client_id) DO NOTHING
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft),
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft, history),
 seen AS (
     UPDATE contacts SET last_active_at = greatest(coalesce(contacts.last_active_at, m.created_at), m.created_at)
     FROM m WHERE contacts.workspace_id = m.workspace_id AND contacts.id = m.author_contact_id)
@@ -519,6 +519,7 @@ type CreateMessageParams struct {
 	Format             *string
 	DraftTo            *string
 	AuthorAi           bool
+	History            bool
 }
 
 type CreateMessageRow struct {
@@ -602,6 +603,7 @@ func (q *Queries) CreateMessage(ctx context.Context, arg CreateMessageParams) (C
 		arg.Format,
 		arg.DraftTo,
 		arg.AuthorAi,
+		arg.History,
 	)
 	var i CreateMessageRow
 	err := row.Scan(
@@ -2233,7 +2235,7 @@ WITH m AS (
         delivery_error = CASE WHEN delivery_state = 'queued' THEN 'removed before it was sent' ELSE delivery_error END,
         delivery_updated_at = CASE WHEN delivery_state = 'queued' THEN $1::timestamptz ELSE delivery_updated_at END
     WHERE messages.workspace_id = $4 AND messages.id = $5 AND messages.redacted_at IS NULL
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft, history)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
@@ -2403,7 +2405,7 @@ const rescheduleDraft = `-- name: RescheduleDraft :one
 WITH m AS (
     UPDATE messages SET scheduled_at = $1::timestamptz, scheduled_by = $2::uuid, send_error = NULL
     WHERE messages.workspace_id = $3 AND messages.id = $4 AND draft
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft, history)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
@@ -2542,7 +2544,7 @@ WITH m AS (
         draft_to = coalesce($6::text, draft_to),
         send_error = NULL
     WHERE messages.workspace_id = $7 AND messages.id = $8 AND draft
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft, history)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
@@ -2732,7 +2734,7 @@ WITH m AS (
         signature_text = CASE WHEN author_ai THEN $7::text ELSE signature_text END,
         ai_draft = author_ai, author_ai = false
     WHERE messages.workspace_id = $8 AND messages.id = $9 AND draft
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft, history)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
@@ -2932,7 +2934,7 @@ const setMessageDelivery = `-- name: SetMessageDelivery :one
 WITH m AS (
     UPDATE messages SET delivery_state = $1::text, delivery_error = $2, delivery_updated_at = $3::timestamptz
     WHERE messages.workspace_id = $4 AND messages.id = $5
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft, history)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
@@ -3107,7 +3109,7 @@ WITH m AS (
     UPDATE messages SET scheduled_at = NULL, scheduled_by = NULL, scheduled_cc = NULL, scheduled_bcc = NULL, scheduled_from = NULL,
         send_error = $1::jsonb
     WHERE messages.workspace_id = $2 AND messages.id = $3 AND draft
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft, history)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,
@@ -3276,7 +3278,7 @@ const updateDraft = `-- name: UpdateDraft :one
 WITH m AS (
     UPDATE messages SET body = $1, html = $2, format = $3
     WHERE messages.workspace_id = $4 AND messages.id = $5 AND draft
-    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft)
+    RETURNING id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, author_contact_id, body, html, client_id, event, search, created_at, delivery_state, delivery_error, delivery_updated_at, author_api_key_id, draft, sent_by_member_id, sent_by_api_key_id, via, sent_via, mentions, imported_at, imported_author, help_cards, redacted_at, redacted_by_member_id, redacted_by_api_key_id, rule, forward, signature_html, signature_text, scheduled_at, scheduled_by, scheduled_cc, scheduled_bcc, scheduled_from, send_error, on_behalf_of_member_id, email_design_id, email_design_locale, draft_from, format, draft_to, failure_notified, author_ai, ai_draft, history)
 SELECT m.id, m.workspace_id, m.conversation_id, m.kind, m.direction, m.author_type, m.author_member_id,
        m.author_contact_id, m.body, m.html, m.client_id, m.event, m.created_at, m.delivery_state, m.delivery_error,
        m.delivery_updated_at, m.author_api_key_id, m.draft, m.sent_by_member_id, m.sent_by_api_key_id, m.via, m.sent_via, m.mentions, m.imported_at, m.imported_author, m.help_cards,

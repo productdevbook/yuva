@@ -280,7 +280,7 @@ GROUP BY d.article_id;
 WITH asked AS (
     SELECT q.created_at, q.id FROM messages q
     WHERE q.workspace_id = @workspace_id AND q.conversation_id = @conversation_id AND q.kind = 'message' AND q.direction = 'in'
-      AND NOT q.draft AND q.redacted_at IS NULL AND q.body ~ '\S'
+      AND NOT q.draft AND NOT q.history AND q.redacted_at IS NULL AND q.body ~ '\S'
     ORDER BY q.created_at DESC, q.id DESC LIMIT 1
 )
 SELECT m.id, (m.direction = 'out')::boolean AS team, left(m.body, @chars::integer)::text AS body
@@ -349,6 +349,9 @@ WHERE workspace_id = @workspace_id AND (mode <> 'off' OR closed_mode <> 'off');
 -- name: ShareLockAiConnection :one
 SELECT * FROM ai_connections WHERE workspace_id = $1 FOR SHARE;
 
+-- name: LockAiChannel :one
+SELECT * FROM ai_channels WHERE workspace_id = @workspace_id AND channel_id = @channel_id FOR UPDATE;
+
 -- name: ShareLockAiChannel :exec
 SELECT 1 FROM ai_channels WHERE workspace_id = @workspace_id AND channel_id = @channel_id FOR SHARE;
 
@@ -376,7 +379,7 @@ UPDATE conversations SET ai_held = false WHERE workspace_id = @workspace_id AND 
 -- answer left the conversation pending.
 -- name: LastWaitingMessage :one
 SELECT m.id FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
-WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'in'
+WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'in' AND NOT m.history
   AND c.status IN ('open', 'pending') AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
   AND m.created_at > coalesce((
       SELECT max(r.created_at) FROM messages r

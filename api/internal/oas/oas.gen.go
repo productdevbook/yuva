@@ -10384,6 +10384,28 @@ type AiChannelInput struct {
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
+
+	// OtherLanguages Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+	// inbox. Absent, it stays as it is.
+	OtherLanguages *bool `json:"other_languages,omitempty"`
+
+	// Seen The channel's modes the caller read before. When they are others now, nothing changes
+	// (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+	Seen *AiChannelModes `json:"seen,omitempty"`
+}
+
+// AiChannelModes defines model for AiChannelModes.
+type AiChannelModes struct {
+	// ClosedMode Absent when it is as `mode`, as in `AiChannel`.
+	ClosedMode *AiMode `json:"closed_mode,omitempty"`
+
+	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
+	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//
+	// More modes are added over time.
+	Mode AiMode `json:"mode"`
 }
 
 // AiConnection Absent when no key is connected. It is `failing` once the provider refuses the key, the
@@ -26047,8 +26069,9 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
-	// Reopen `in` messages only (`400 validation_failed` otherwise); absent means `true`. `false` keeps the
-	// message as history: the conversation's status stays and the AI agent does not answer it.
+	// Reopen `in` messages only (`400 validation_failed` otherwise). `true` reopens the conversation; `false`
+	// keeps the message as history: the status stays and the AI agent does not answer it. Absent, the
+	// message reopens only in a channel where the AI agent answers by itself (AI mode `automatic`).
 	Reopen *bool `json:"reopen,omitempty"`
 
 	// SavedFileIds Files of canned replies and macros the caller sees (`files`), copied onto the message;
@@ -26110,7 +26133,7 @@ type MessageCreateMultipart struct {
 	// Mentions Notes only; repeat the field once per member id.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
-	// Reopen `false` keeps an `in` message as history; see `MessageCreate`.
+	// Reopen `true` reopens the conversation with an `in` message, `false` keeps it as history; see `MessageCreate`.
 	Reopen *bool `json:"reopen,omitempty"`
 
 	// SavedFileIds Repeat the field once per saved file id.

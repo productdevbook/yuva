@@ -535,7 +535,8 @@ func (s *Server) aiFailedRunWanted(ctx context.Context, q *store.Queries, d aiDr
 }
 
 // aiKnowledgeStands says whether every passage given is still there with the same text and audience and, when all
-// of the knowledge was given, whether the built text is still the current one.
+// of the knowledge was given for a text that goes out, whether the built text is still the current one. A change of the
+// agent's settings drops the built text, but takes no withheld text from the team.
 func aiKnowledgeStands(ctx context.Context, q *store.Queries, run aiRun, res aiResult) (bool, error) {
 	ids := make([]uuid.UUID, len(res.given))
 	for i, r := range res.given {
@@ -554,7 +555,7 @@ func aiKnowledgeStands(ctx context.Context, q *store.Queries, run aiRun, res aiR
 			return false, nil
 		}
 	}
-	if !res.whole {
+	if !res.whole || res.text == "" {
 		return true, nil
 	}
 	reach := aiReach{workspaceID: run.inbox.WorkspaceID, inboxID: run.inbox.ID, teamToo: run.teamToo}

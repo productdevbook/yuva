@@ -2283,6 +2283,7 @@ type Message struct {
 	FailureNotified    bool
 	AuthorAi           bool
 	AiDraft            bool
+	History            bool
 }
 
 type MessageEmail struct {

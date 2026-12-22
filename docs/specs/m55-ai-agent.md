@@ -367,9 +367,11 @@ and every conversation that holds a message it may repeat must pass the gate of 
   run with that reason, and the older draft stays.
 - Mail that a migration's sync found in the old mailbox starts nothing, like imported history.
 
-An `in` message of an API key reopens the conversation like one by chat or mail, so its answer or handover finds it open.
-With `reopen: false` it is history: the status stays and `claimAI` is not asked. A server that copies old messages into
-Yuva sends that.
+In a channel whose `mode` or `closed_mode` is `automatic`, an `in` message of an API key reopens the conversation like one
+by chat or mail, so its answer or handover finds it open. Elsewhere the status stays, as before there was an AI agent, so
+no integration changes. `reopen` in the request decides over both. With `false` the message is history
+(`messages.history`, migration 00225): the status stays, `claimAI` is not asked, and it is neither the newest question of
+any run nor a message that waits at a handover. Before the question it is context like any other message.
 
 As built (Y-411): `aiMayAnswer` holds the rules of automatic mode as well. In a handled conversation, whatever stops the
 AI is a handover with its reason, written with the message, or before the slot when it shows later: a file only, a limit,
@@ -440,7 +442,7 @@ conversation, the same transaction hands over; when somebody else ended the stat
 and in that transaction with the connection, the agent and the channel locked for share, everything that allowed the
 answer is read again: the connection and its key (`provider`), the mode and the consent (`turned_off`), the languages
 (`language`) and the budget (`budget`). A difference hands over with that reason, and a text already written stays as a
-draft. A redaction of the
+draft, whatever the reason, as long as the passages it rests on are still there: only the team reads it. A redaction of the
 message during the run hands over (`unsure`). A run that starts after the deadline makes no call and hands over
 (`provider`), as the sweep would.
 
@@ -728,7 +730,8 @@ As built (Y-410): `ai_handover.go`, migrations 00222 and 00223.
 - The summary counts the customer's messages the model may read. It costs up to 400 output tokens, is an `ai_runs` row
   with the purpose `summary`, one for each last message, and a failed one leaves a run without a note.
 - The notification of a handover stands for everything that waits: when its message was redacted before it went out, push,
-  Slack and e-mail tell of the newest message left, or show "…" when none is.
+  Slack and e-mail tell of the newest message left, or show "…" when none is. The check of the e-mail is one job for each
+  member and conversation, whatever queued it, and a mail goes out only if no other was recorded since it was prepared.
 - The timeline event carries the reason as `ai_reason`; the client API shows neither the event nor the reason.
 
 ## 7. Effects on what exists
@@ -917,7 +920,7 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | `POST /v1/ai/connection/test`, `DELETE /v1/ai/connection` **[Exists]** | panel | `200 Ai`, `204` |
 | `PATCH /v1/ai` **[Exists]** `{monthly_budget_usd}` | panel | `200 Ai` |
 | `GET`, `PATCH /v1/inboxes/{inboxId}/ai` **[Exists]** | read, manage | `AiInbox` with knowledge counts, channels and, for owners and admins in the panel, `measured`: for each model with 50 texts sent as an `answer` or more, their number and average cost (handovers, questions back and greetings do not count); `name`, `model` and `use_help_center` by manage; all that customers get to see or that steers answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`, `ask_consent`, `other_languages`) panel only |
-| `PUT /v1/channels/{channelId}/ai` **[Exists]** `{mode, closed_mode?}` | panel | `200` |
+| `PUT /v1/channels/{channelId}/ai` **[Exists]** `{mode, closed_mode?, seen?: {mode, closed_mode?}, other_languages?}`; `seen` are the modes the caller read, `other_languages` the inbox's setting, stored with the modes or not at all | panel | `200` |
 | `GET`, `POST /v1/inboxes/{inboxId}/ai/documents` (JSON text **[Exists]**, multipart file **[New]**) | read, manage; for `customers` see 3.2 | page; `201 AiDocument` |
 | `GET`, `PATCH`, `DELETE /v1/ai/documents/{id}` **[Exists]**; `GET .../file`; `POST .../retry` **[New]** | read, manage; for `customers` see 3.2 | |
 | `POST /v1/ai/documents/{id}/confirm` | panel | `to_review` becomes `ready` |
@@ -942,6 +945,7 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | 400 `ai_no_credit` | `the key works but the account has no credit or reached its spend limit` |
 | 409 `ai_not_connected` | `connect Claude or OpenAI first` |
 | 409 `ai_no_knowledge` **[Exists]** | `publish an article or add a document before the AI can answer` |
+| 409 `ai_mode_changed` **[Exists]** | `somebody changed what the AI does in this channel; look at it again` |
 | 409 `ai_consent_missing` **[Exists]** | `the customer has not agreed to the AI agent yet` |
 | 409 `ai_draft_edited` **[Exists]** | `a draft of the AI agent that somebody edited waits to be sent` |
 | 409 `confirm_cost_mismatch` **[Exists]** | `the run is expected to cost more than confirm_cost_usd` |
@@ -1136,10 +1140,13 @@ answer, `3` Wrong answer. A run that ends without a draft sends no event, so the
 every 2 seconds after a request and every 5 seconds after a customer's message in a channel with drafts, for 3 minutes at
 most. The line above the reply box also tells that the budget is spent or the key fails; before a request, a spent budget
 is known only to owners and admins. "Use this reply" puts the draft under what the member already wrote; only the
-untouched text of an earlier draft is replaced. The marks stay while the text is in the reply box, and a warning appears
-when its draft was discarded or sent meanwhile. A draft from before the customer's last message says so, and the reason
-the newer run made none stands beside it. Replies by rules do not count as answers. Sources are linked where they are now;
-one the member may not see has neither title nor link.
+untouched text of an earlier draft is replaced. In e-mail the reply box then saves its text as the member's own draft, as
+it saves anything typed: the agent's draft stays as it was, and only this member sees the edits. Sending puts the text on
+the screen into the agent's draft and sends that, or, with the signature switched off, sends the member's own draft; the
+other one is deleted. The marks stay while the text is in the reply box, and a warning appears when its draft was
+discarded or sent meanwhile; until the member decides, the saved draft is kept without that text. A draft from before the
+customer's last message says so, and the reason the newer run made none stands beside it. Replies by rules do not count
+as answers. Sources are linked where they are now; one the member may not see has neither title nor link.
 
 ## 12. Tests
 

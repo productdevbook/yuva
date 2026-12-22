@@ -10430,6 +10430,28 @@ type AiChannelInput struct {
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
+
+	// OtherLanguages Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+	// inbox. Absent, it stays as it is.
+	OtherLanguages *bool `json:"other_languages,omitempty"`
+
+	// Seen The channel's modes the caller read before. When they are others now, nothing changes
+	// (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+	Seen *AiChannelModes `json:"seen,omitempty"`
+}
+
+// AiChannelModes defines model for AiChannelModes.
+type AiChannelModes struct {
+	// ClosedMode Absent when it is as `mode`, as in `AiChannel`.
+	ClosedMode *AiMode `json:"closed_mode,omitempty"`
+
+	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
+	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//
+	// More modes are added over time.
+	Mode AiMode `json:"mode"`
 }
 
 // AiConnection Absent when no key is connected. It is `failing` once the provider refuses the key, the
@@ -26093,8 +26115,9 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
-	// Reopen `in` messages only (`400 validation_failed` otherwise); absent means `true`. `false` keeps the
-	// message as history: the conversation's status stays and the AI agent does not answer it.
+	// Reopen `in` messages only (`400 validation_failed` otherwise). `true` reopens the conversation; `false`
+	// keeps the message as history: the status stays and the AI agent does not answer it. Absent, the
+	// message reopens only in a channel where the AI agent answers by itself (AI mode `automatic`).
 	Reopen *bool `json:"reopen,omitempty"`
 
 	// SavedFileIds Files of canned replies and macros the caller sees (`files`), copied onto the message;
@@ -26156,7 +26179,7 @@ type MessageCreateMultipart struct {
 	// Mentions Notes only; repeat the field once per member id.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
-	// Reopen `false` keeps an `in` message as history; see `MessageCreate`.
+	// Reopen `true` reopens the conversation with an `in` message, `false` keeps it as history; see `MessageCreate`.
 	Reopen *bool `json:"reopen,omitempty"`
 
 	// SavedFileIds Repeat the field once per saved file id.
@@ -49442,6 +49465,10 @@ type ClientInterface interface {
 	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
 	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /v1/channels/{channelId}/ai (the `SetChannelAi` operationId).
@@ -49468,6 +49495,10 @@ type ClientInterface interface {
 	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
+	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -51592,10 +51623,12 @@ type ClientInterface interface {
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
 	//
-	// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-	// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-	// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-	// `reopen: false` with each: the status stays as it is.
+	// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+	// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+	// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+	// keeps the message as history: the status stays and the AI agent never takes it for the question.
+	// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+	// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -51783,10 +51816,12 @@ type ClientInterface interface {
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
 	//
-	// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-	// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-	// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-	// `reopen: false` with each: the status stays as it is.
+	// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+	// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+	// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+	// keeps the message as history: the status stays and the AI agent never takes it for the question.
+	// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+	// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -67780,6 +67815,10 @@ func (c *Client) UpdateChannel(ctx context.Context, channelId ChannelId, params 
 // longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
 //
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /v1/channels/{channelId}/ai (the `SetChannelAi` operationId).
@@ -67816,6 +67855,10 @@ func (c *Client) SetChannelAiWithBody(ctx context.Context, channelId ChannelId, 
 // provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 // longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
+//
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -71060,10 +71103,12 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
 //
-// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-// `reopen: false` with each: the status stays as it is.
+// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+// keeps the message as history: the status stays and the AI agent never takes it for the question.
+// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 //
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -71261,10 +71306,12 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
 //
-// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-// `reopen: false` with each: the status stays as it is.
+// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+// keeps the message as history: the status stays and the AI agent never takes it for the question.
+// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 //
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -133221,6 +133268,10 @@ type ClientWithResponsesInterface interface {
 	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
 	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /v1/channels/{channelId}/ai (the `SetChannelAi` operationId).
@@ -133247,6 +133298,10 @@ type ClientWithResponsesInterface interface {
 	// provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 	// longer answers by itself. Owners and admins with a member session.
 	// Recorded as `ai.mode_changed`.
+	//
+	// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+	// `other_languages` stores the inbox's setting together with the modes: both or neither
+	// (recorded as `ai.settings_changed` when it changes).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -135479,10 +135534,12 @@ type ClientWithResponsesInterface interface {
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
 	//
-	// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-	// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-	// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-	// `reopen: false` with each: the status stays as it is.
+	// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+	// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+	// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+	// keeps the message as history: the status stays and the AI agent never takes it for the question.
+	// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+	// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -135670,10 +135727,12 @@ type ClientWithResponsesInterface interface {
 	// behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 	// posted with an API key have a `bot` author unless they are `in`.
 	//
-	// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-	// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-	// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-	// `reopen: false` with each: the status stays as it is.
+	// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+	// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+	// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+	// keeps the message as history: the status stays and the AI agent never takes it for the question.
+	// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+	// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 	//
 	// Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 	// workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -197340,6 +197399,10 @@ func (c *ClientWithResponses) UpdateChannelWithResponse(ctx context.Context, cha
 // longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
 //
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /v1/channels/{channelId}/ai (the `SetChannelAi` operationId).
@@ -197372,6 +197435,10 @@ func (c *ClientWithResponses) SetChannelAiWithBodyWithResponse(ctx context.Conte
 // provider turns every channel `off`. Conversations the agent is handling go to the team when it no
 // longer answers by itself. Owners and admins with a member session.
 // Recorded as `ai.mode_changed`.
+//
+// `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+// `other_languages` stores the inbox's setting together with the modes: both or neither
+// (recorded as `ai.settings_changed` when it changes).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -200276,10 +200343,12 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
 //
-// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-// `reopen: false` with each: the status stays as it is.
+// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+// keeps the message as history: the status stays and the AI agent never takes it for the question.
+// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 //
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -200473,10 +200542,12 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // behalf of the conversation's contact and is allowed with an API key only. Messages and notes
 // posted with an API key have a `bot` author unless they are `in`.
 //
-// An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-// e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-// automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-// `reopen: false` with each: the status stays as it is.
+// `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+// it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+// event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+// keeps the message as history: the status stays and the AI agent never takes it for the question.
+// Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+// `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
 //
 // Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
 // workspace's `bots_may_send` is off, a key's outgoing message must be a draft

@@ -5114,10 +5114,12 @@ export interface paths {
          *     behalf of the conversation's contact and is allowed with an API key only. Messages and notes
          *     posted with an API key have a `bot` author unless they are `in`.
          *
-         *     An `in` message reopens a closed, pending or snoozed conversation, as a message by chat, app or
-         *     e-mail does: `conversation.updated`, a `status_changed` timeline event, the rules of that trigger,
-         *     automatic assignment and the next-reply target follow. When copying old messages into Yuva, send
-         *     `reopen: false` with each: the status stays as it is.
+         *     `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+         *     it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+         *     event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+         *     keeps the message as history: the status stays and the AI agent never takes it for the question.
+         *     Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+         *     `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
          *
          *     Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
          *     workspace's `bots_may_send` is off, a key's outgoing message must be a draft
@@ -15067,6 +15069,10 @@ export interface paths {
          *     provider turns every channel `off`. Conversations the agent is handling go to the team when it no
          *     longer answers by itself. Owners and admins with a member session.
          *     Recorded as `ai.mode_changed`.
+         *
+         *     `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+         *     `other_languages` stores the inbox's setting together with the modes: both or neither
+         *     (recorded as `ai.settings_changed` when it changes).
          */
         put: operations["setChannelAi"];
         post?: never;
@@ -22067,8 +22073,9 @@ export interface components {
             /** @description Stores an outgoing message as a draft instead of delivering it. */
             draft?: boolean;
             /**
-             * @description `in` messages only (`400 validation_failed` otherwise); absent means `true`. `false` keeps the
-             *     message as history: the conversation's status stays and the AI agent does not answer it.
+             * @description `in` messages only (`400 validation_failed` otherwise). `true` reopens the conversation; `false`
+             *     keeps the message as history: the status stays and the AI agent does not answer it. Absent, the
+             *     message reopens only in a channel where the AI agent answers by itself (AI mode `automatic`).
              */
             reopen?: boolean;
             /**
@@ -22294,7 +22301,7 @@ export interface components {
             html?: string;
             client_id?: string;
             draft?: boolean;
-            /** @description `false` keeps an `in` message as history; see `MessageCreate`. */
+            /** @description `true` reopens the conversation with an `in` message, `false` keeps it as history; see `MessageCreate`. */
             reopen?: boolean;
             /** @description `false` sends an e-mailed reply without the author's signature; see `MessageCreate`. */
             signature?: boolean;
@@ -35696,6 +35703,21 @@ export interface components {
         AiChannelInput: {
             mode: components["schemas"]["AiMode"];
             /** @description Outside the inbox's business hours; as `mode` when absent. */
+            closed_mode?: components["schemas"]["AiMode"];
+            /**
+             * @description The channel's modes the caller read before. When they are others now, nothing changes
+             *     (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+             */
+            seen?: components["schemas"]["AiChannelModes"];
+            /**
+             * @description Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+             *     inbox. Absent, it stays as it is.
+             */
+            other_languages?: boolean;
+        };
+        AiChannelModes: {
+            mode: components["schemas"]["AiMode"];
+            /** @description Absent when it is as `mode`, as in `AiChannel`. */
             closed_mode?: components["schemas"]["AiMode"];
         };
         AiChannel: {

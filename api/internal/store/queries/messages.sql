@@ -3,7 +3,7 @@ WITH m AS (
     INSERT INTO messages (id, workspace_id, conversation_id, kind, direction, author_type, author_member_id,
                           author_contact_id, author_api_key_id, body, html, client_id, event, created_at, draft,
                           delivery_state, delivery_updated_at, via, mentions, help_cards, rule, forward,
-                          signature_html, signature_text, on_behalf_of_member_id, email_design_id, email_design_locale, format, draft_to, author_ai)
+                          signature_html, signature_text, on_behalf_of_member_id, email_design_id, email_design_locale, format, draft_to, author_ai, history)
     VALUES (@id, @workspace_id, @conversation_id, @kind, @direction, @author_type, @author_member_id,
             @author_contact_id, sqlc.narg(author_api_key_id), @body, @html, @client_id, @event, @created_at, @draft,
             sqlc.narg(delivery_state),
@@ -11,7 +11,7 @@ WITH m AS (
             sqlc.narg(via), coalesce(sqlc.narg(mentions)::uuid[], '{}'), sqlc.narg(help_cards)::jsonb, sqlc.narg(rule)::jsonb,
             sqlc.narg(forward)::jsonb, sqlc.narg(signature_html), sqlc.narg(signature_text), sqlc.narg(on_behalf_of_member_id),
             sqlc.narg(email_design_id)::uuid, sqlc.narg(email_design_locale)::text,
-            coalesce(sqlc.narg(format)::text, 'text'), sqlc.narg(draft_to)::text, @author_ai::boolean)
+            coalesce(sqlc.narg(format)::text, 'text'), sqlc.narg(draft_to)::text, @author_ai::boolean, @history::boolean)
     ON CONFLICT (workspace_id, conversation_id, client_id) DO NOTHING
     RETURNING *),
 seen AS (

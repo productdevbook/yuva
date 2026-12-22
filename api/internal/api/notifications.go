@@ -707,14 +707,16 @@ func (s *Server) Notify(ctx context.Context, a NotifyArgs) error {
 					return err
 				}
 				args := s.pushArgs(&ws, payload, in, c)
-				args.MessageID = &m.ID
+				if m.RedactedAt == nil {
+					args.MessageID = &m.ID
+				}
 				jobs = append(jobs, pushJobs(targets, args)...)
 			}
 		}
 		if ch.Email {
 			at := now.Add(time.Duration(emailDelayMinutes(r.NotificationEmailDelay)) * time.Minute)
 			jobs = append(jobs, river.InsertManyParams{
-				Args:       NotificationEmailArgs{WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, Handover: a.Handover},
+				Args:       NotificationEmailArgs{WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID},
 				InsertOpts: notificationEmailOpts(at),
 			})
 		}
@@ -810,7 +812,6 @@ type NotificationEmailArgs struct {
 	WorkspaceID    uuid.UUID `json:"workspace_id"`
 	MemberID       uuid.UUID `json:"member_id"`
 	ConversationID uuid.UUID `json:"conversation_id"`
-	Handover       bool      `json:"handover,omitempty"`
 }
 
 func (NotificationEmailArgs) Kind() string { return "notification_email" }
@@ -939,7 +940,8 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 	if err != nil {
 		return nil, err
 	}
-	if a.Handover && !mentionsOnly && len(items) == 0 {
+	handedOver := c.AiState != nil && !aiHandles(c) && c.AiSince != nil
+	if handedOver && !mentionsOnly && len(items) == 0 {
 		waits, err := aiWaits(ctx, s.st.Queries, c)
 		if err != nil {
 			return nil, err
@@ -949,7 +951,7 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 			if err != nil {
 				return nil, err
 			}
-			if tells && m.CreatedAt.After(after) {
+			if tells && m.CreatedAt.After(after) && !m.CreatedAt.After(*c.AiSince) {
 				items = append(items, store.ListNotifiableMessagesRow{ID: m.ID, Kind: m.Kind, Body: m.Body, AuthorType: m.AuthorType, CreatedAt: m.CreatedAt})
 			}
 		}
@@ -1057,10 +1059,14 @@ func (s *Server) SendNotificationEmail(ctx context.Context, a NotificationEmailA
 		return nil, err
 	}
 	msg.To = r.Email
-	if err := s.st.RecordNotificationEmail(ctx, store.RecordNotificationEmailParams{
-		WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, Now: now, Through: through, FailedThrough: failedThrough,
-	}); err != nil {
+	recorded, err := s.st.RecordNotificationEmail(ctx, store.RecordNotificationEmailParams{
+		WorkspaceID: ws, MemberID: r.ID, ConversationID: c.ID, Now: now, Through: through, FailedThrough: failedThrough, Seen: last.SentAt,
+	})
+	if err != nil {
 		return nil, err
+	}
+	if recorded == 0 {
+		return &now, nil
 	}
 	if err := s.mailer.Send(ctx, msg); err != nil {
 		s.log.WarnContext(ctx, "notification e-mail", slog.Any("error", err))
