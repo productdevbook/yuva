@@ -46,7 +46,7 @@ function Stepper({ step, m }: { step: StepKey; m?: Migration }) {
   const steps = shownSteps(m)
   const at = steps.indexOf(step)
   return (
-    <nav aria-label={t`Import steps`} className="overflow-x-auto border-b px-4">
+    <nav aria-label={t`Import steps`} className="relative overflow-x-auto border-b px-4">
       <ol className="mx-auto flex w-max items-center gap-2 py-2.5 text-sm">
         {steps.map((s, i) => {
           const done = i < at

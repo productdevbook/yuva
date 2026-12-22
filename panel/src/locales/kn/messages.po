@@ -3504,6 +3504,7 @@ msgstr "ಹೊಸ ಫಾರ್ವರ್ಡ್ ವಿಳಾಸದ ನಂತರ, �
 msgid "After merging"
 msgstr "ವಿಲೀನದ ನಂತರ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "ಮೊದಲ ಸಂದೇಶದ ನಂತರ"
@@ -3772,6 +3773,7 @@ msgstr "ಮತ್ತೆ ಅನುಮತಿಸಿ"
 msgid "Allow anonymous users"
 msgstr "ಅನಾಮಧೇಯ ಬಳಕೆದಾರರಿಗೆ ಅನುಮತಿಸಿ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "ಅನಾಮಧೇಯ ಸಂದರ್ಶಕರಿಗೆ ಅನುಮತಿಸಿ"
@@ -4622,6 +4624,7 @@ msgstr "ಮುಚ್ಚಿದ ನಂತರ ರೇಟಿಂಗ್ ಕೇಳಿ"
 msgid "Ask for a sign-off"
 msgstr "ಅನುಮೋದನೆ ಕೇಳಿ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ಆಫ್‌ಲೈನ್ ಇದ್ದಾಗ ಇಮೇಲ್ ವಿಳಾಸ ಕೇಳಿ"
@@ -4635,10 +4638,12 @@ msgstr "ಅನುಮೋದನೆ ಕೇಳಿ"
 msgid "Ask for changes"
 msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಕೇಳಿ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "ಇಮೇಲ್ ಕೇಳಿ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "ಹೆಸರು ಕೇಳಿ"
@@ -5139,6 +5144,7 @@ msgstr "ಕೆಲಸ ಯಶಸ್ವಿಯಾದಾಗ ಮಾತ್ರ ಸಂಕ
 msgid "before {0}"
 msgstr "{0} ಮೊದಲು"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "ಮೊದಲ ಸಂದೇಶದ ಮೊದಲು"
@@ -5286,10 +5292,12 @@ msgstr "ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ಬಾಟ್�
 msgid "Bots may send"
 msgstr "ಬಾಟ್‌ಗಳು ಕಳುಹಿಸಬಹುದು"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "ಕೆಳಗೆ ಎಡ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "ಕೆಳಗೆ ಬಲ"
@@ -8139,6 +8147,7 @@ msgstr "ಡಾಕ್ಸ್"
 msgid "Docs site"
 msgstr "ದಸ್ತಾವೇಜು ಸೈಟ್"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "ದಸ್ತಾವೇಜು ಚರ್ಚೆಗಳು"
@@ -10086,6 +10095,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10202,7 @@ msgid "handle"
 msgstr "ಹ್ಯಾಂಡಲ್"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "ಹ್ಯಾಂಡಲ್"
 
@@ -12048,10 +12059,12 @@ msgstr "ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ"
 msgid "Latest page"
 msgstr "ಕೊನೆಯ ಪುಟ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "ಲಾಂಚರ್ ಬಣ್ಣ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "ಲಾಂಚರ್ ಸ್ಥಾನ"
@@ -13262,6 +13275,7 @@ msgstr "ಮೊಬೈಲ್ ಆ್ಯಪ್"
 msgid "Model"
 msgstr "ಮಾದರಿ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "ಮಾಡರೇಟ್ ಮಾಡಲಾಗಿದೆ"
@@ -14049,6 +14063,7 @@ msgstr "ಮುಂದೆ, ಅವರು ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕ�
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "ಇಲ್ಲ"
@@ -15294,6 +15309,7 @@ msgstr "ಉತ್ತರಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ"
 msgid "Nothing to pick from yet."
 msgstr "ಆರಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15486,11 @@ msgstr "ಆಫ್"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15581,7 @@ msgstr "ಹಳೆಯದು ಮೊದಲು"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16065,7 @@ msgstr "ತೆರೆದಿದೆ"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16353,7 @@ msgstr "ಐಚ್ಛಿಕ"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,6 +16578,8 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "ಹಂಚಿದ ಮ್ಯಾಕ್ರೋಗಳನ್ನು ಮಾಲೀಕರು ಮತ್ತು ನಿರ್ವಾಹಕರು ಬದಲಾಯಿಸುತ್ತಾರೆ. ನೀವು ಅದನ್ನು ಯಾವುದೇ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಬಳಸಬಹುದು."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
@@ -17343,6 +17366,7 @@ msgstr "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್"
 msgid "Platforms"
 msgstr "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳು"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "ಹೊಸ ಉತ್ತರಗಳಿಗೆ ಧ್ವನಿ ಪ್ಲೇ ಮಾಡಿ"
@@ -18939,6 +18963,7 @@ msgstr "ವಿನಂತಿಯ ಮುಖ್ಯಭಾಗ"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "ಕಡ್ಡಾಯ"
@@ -20708,6 +20733,7 @@ msgstr "ಟೆನೆಂಟ್ ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ�
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20853,7 @@ msgstr "ತೋರಿಸಿ"
 msgid "Show a message when a newer version is out"
 msgstr "ಹೊಸ ಆವೃತ್ತಿ ಬಂದಾಗ ಸಂದೇಶ ತೋರಿಸಿ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "ಹೊಸ ಉತ್ತರಗಳ ಮುನ್ನೋಟ ತೋರಿಸಿ"
@@ -20928,6 +20955,7 @@ msgstr "ದಿನಗಳನ್ನು ತೋರಿಸಿ"
 msgid "Show the name next to the logo"
 msgstr "ಲೋಗೋದ ಪಕ್ಕದಲ್ಲಿ ಹೆಸರು ತೋರಿಸಿ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "ಚಾಟ್ ಬಟನ್‌ನಲ್ಲಿ ಹೊಸ ಅಪ್‌ಡೇಟ್‌ಗಳ ಸಂಖ್ಯೆಯನ್ನು ತೋರಿಸಿ"
@@ -26803,6 +26831,7 @@ msgstr "ದಿನಕ್ಕೆ ಸಂದರ್ಶಕರು"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "ಸಂದರ್ಶಕರು ನಿಮ್ಮ ಬ್ಯಾಕೆಂಡ್‌ನ ಐಡೆಂಟಿಟಿ ಟೋಕನ್ ಇಲ್ಲದೆ ಚಾಟ್ ಮಾಡಬಹುದು."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "ಸಂದರ್ಶಕರು ಸಂಭಾಷಣೆಯನ್ನು ತಮಗೇ ಇಮೇಲ್ ಮಾಡಬಹುದು"
@@ -27129,6 +27158,7 @@ msgstr "ಈ ಉತ್ಪನ್ನದ ವೆಬ್‌ಹುಕ್‌ಗಳು"
 msgid "Website"
 msgstr "ವೆಬ್‌ಸೈಟ್"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27544,7 @@ msgstr "ನನಗೆ ನಿಯೋಜಿಸಿದ ಸಂಭಾಷಣೆಯ ಸ್
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "ಅವರ ಸಮಯ ಬಂದಾಗ, ಷರತ್ತುಗಳನ್ನು ಮತ್ತೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಇನ್ನು ಹೊಂದದವರನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗುತ್ತದೆ. ನೀವು ತೆಗೆದವರಿಗೆ ಈ ಇ-ಮೇಲ್ ಎಂದಿಗೂ ಹೋಗುವುದಿಲ್ಲ."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "ಯಾವಾಗ ಕೇಳಬೇಕು"
@@ -28092,6 +28123,7 @@ msgstr "ಬರೆದರು: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ಹೌದು"

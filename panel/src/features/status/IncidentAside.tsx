@@ -22,7 +22,7 @@ function SeenBy({ m }: { m: StatusMonitor }) {
       <h2 className="font-medium">
         <Trans>Seen by the monitor</Trans>
       </h2>
-      <Link to={at(`/status/monitors/${m.page_id}/${m.id}`)} className="underline underline-offset-4">
+      <Link to={at(`/status-pages/${m.page_id}/monitors/${m.id}`)} className="underline underline-offset-4">
         {m.name}
       </Link>
       <p className="text-muted-foreground">

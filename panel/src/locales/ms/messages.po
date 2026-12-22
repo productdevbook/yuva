@@ -3504,6 +3504,7 @@ msgstr "Selepas alamat pemajuan baharu, mel ke alamat lama ditolak."
 msgid "After merging"
 msgstr "Selepas penggabungan"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "Selepas mesej pertama"
@@ -3772,6 +3773,7 @@ msgstr "Benarkan semula"
 msgid "Allow anonymous users"
 msgstr "Benarkan pengguna tanpa nama"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "Benarkan pelawat tanpa nama"
@@ -4622,6 +4624,7 @@ msgstr "Minta penilaian selepas menutup"
 msgid "Ask for a sign-off"
 msgstr "Minta kelulusan"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Minta alamat e-mel apabila luar talian"
@@ -4635,10 +4638,12 @@ msgstr "Minta kelulusan"
 msgid "Ask for changes"
 msgstr "Minta perubahan"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "Minta e-mel"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "Minta nama"
@@ -5139,6 +5144,7 @@ msgstr "Hanya menghantar isyarat apabila tugas berjaya."
 msgid "before {0}"
 msgstr "sebelum {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Sebelum mesej pertama"
@@ -5286,10 +5292,12 @@ msgstr "Bot tidak dibenarkan menghantar dalam ruang kerja ini, dan balasan ini t
 msgid "Bots may send"
 msgstr "Bot boleh menghantar"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "Bawah kiri"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "Bawah kanan"
@@ -8139,6 +8147,7 @@ msgstr "Dokumen"
 msgid "Docs site"
 msgstr "Tapak dokumen"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "Perbincangan dokumentasi"
@@ -10086,6 +10095,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10202,7 @@ msgid "handle"
 msgstr "pengendali"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "Pengendali"
 
@@ -12048,10 +12059,12 @@ msgstr "Aktiviti terkini"
 msgid "Latest page"
 msgstr "Halaman terakhir"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "Warna pelancar"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "Kedudukan pelancar"
@@ -13262,6 +13275,7 @@ msgstr "Apl mudah alih"
 msgid "Model"
 msgstr "Model"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Disederhanakan"
@@ -14049,6 +14063,7 @@ msgstr "Seterusnya, pilih ke mana mereka pergi."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Tidak"
@@ -15294,6 +15309,7 @@ msgstr "Belum ada bahan untuk menjawab"
 msgid "Nothing to pick from yet."
 msgstr "Belum ada apa-apa untuk dipilih."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15486,11 @@ msgstr "mati"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15581,7 @@ msgstr "Yang terlama dahulu"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16065,7 @@ msgstr "buka"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16353,7 @@ msgstr "pilihan"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,6 +16578,8 @@ msgstr "pemilik/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Pemilik dan pentadbir mengubah makro kongsi. Anda boleh menggunakannya dalam mana-mana perbualan."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
@@ -17343,6 +17366,7 @@ msgstr "Platform"
 msgid "Platforms"
 msgstr "Platform"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "Mainkan bunyi untuk balasan baharu"
@@ -18939,6 +18963,7 @@ msgstr "Badan permintaan"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "Wajib"
@@ -20708,6 +20733,7 @@ msgstr "Menyediakan penyewa…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20853,7 @@ msgstr "Tunjuk"
 msgid "Show a message when a newer version is out"
 msgstr "Tunjukkan mesej apabila ada versi lebih baharu"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Tunjukkan pratonton balasan baharu"
@@ -20928,6 +20955,7 @@ msgstr "Tunjuk hari"
 msgid "Show the name next to the logo"
 msgstr "Tunjukkan nama di sebelah logo"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "Tunjukkan bilangan kemas kini baharu pada butang sembang"
@@ -26803,6 +26831,7 @@ msgstr "Pelawat sehari"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Pelawat boleh bersembang tanpa token identiti daripada bahagian belakang anda."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "Pelawat boleh mengemel perbualan kepada diri sendiri"
@@ -27129,6 +27158,7 @@ msgstr "Webhook untuk produk ini"
 msgid "Website"
 msgstr "Laman web"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27544,7 @@ msgstr "Apabila penangguhan perbualan yang ditugaskan kepada saya tamat, atau pe
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Apabila tiba masanya, syarat disemak semula dan sesiapa yang tidak lagi sepadan dilangkau. Seseorang yang anda buang tidak pernah mendapat e-mel ini."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "Bila hendak bertanya"
@@ -28092,6 +28123,7 @@ msgstr "Menulis: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Ya"

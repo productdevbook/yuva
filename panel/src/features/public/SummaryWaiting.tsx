@@ -62,7 +62,7 @@ export function SummaryWaiting({ data }: { data: ReturnType<typeof useSummary> }
           <Where inbox={page.inbox_id}>{page.name}</Where>
         </>
       ),
-      to: `/status/incidents/${page.id}/${incident.id}`,
+      to: `/status-pages/${page.id}/incidents/${incident.id}`,
       action: <Trans>Write an update</Trans>,
     })
   for (const e of data.failed) {

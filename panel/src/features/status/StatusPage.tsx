@@ -154,7 +154,7 @@ function Status({ page }: { page: Entity }) {
           page={page}
           kind={telling}
           onClose={() => setTelling(undefined)}
-          onDone={(i) => go(`/status/incidents/${page.id}/${i.id}`)}
+          onDone={(i) => go(`/status-pages/${page.id}/incidents/${i.id}`)}
         />
       )}
       {watching && <MonitorForm pageId={page.id} onClose={() => setWatching(false)} onToken={setToken} />}

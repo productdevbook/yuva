@@ -3504,6 +3504,7 @@ msgstr "కొత్త ఫార్వర్డింగ్ చిరునా�
 msgid "After merging"
 msgstr "విలీనం తర్వాత"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "మొదటి సందేశం తర్వాత"
@@ -3772,6 +3773,7 @@ msgstr "మళ్లీ అనుమతించండి"
 msgid "Allow anonymous users"
 msgstr "అజ్ఞాత వినియోగదారులను అనుమతించండి"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "అజ్ఞాత సందర్శకులను అనుమతించండి"
@@ -4622,6 +4624,7 @@ msgstr "మూసివేసిన తర్వాత రేటింగ్ అ
 msgid "Ask for a sign-off"
 msgstr "ఆమోదం కోరండి"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ఆఫ్‌లైన్‌లో ఉన్నప్పుడు ఇమెయిల్ చిరునామా అడగండి"
@@ -4635,10 +4638,12 @@ msgstr "ఆమోదం అడగండి"
 msgid "Ask for changes"
 msgstr "మార్పులు కోరండి"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "ఇమెయిల్ అడగండి"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "పేరు అడగండి"
@@ -5139,6 +5144,7 @@ msgstr "పని విజయవంతమైనప్పుడు మాత్�
 msgid "before {0}"
 msgstr "ముందు {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "మొదటి సందేశానికి ముందు"
@@ -5286,10 +5292,12 @@ msgstr "ఈ వర్క్‌స్పేస్‌లో బాట్‌లక�
 msgid "Bots may send"
 msgstr "బాట్‌లు పంపవచ్చు"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "కింద ఎడమ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "కింద కుడి"
@@ -8139,6 +8147,7 @@ msgstr "డాక్స్"
 msgid "Docs site"
 msgstr "డాక్స్ సైట్"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "డాక్యుమెంటేషన్ చర్చలు"
@@ -10086,6 +10095,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10202,7 @@ msgid "handle"
 msgstr "హ్యాండిల్"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "హ్యాండిల్"
 
@@ -12048,10 +12059,12 @@ msgstr "తాజా కార్యకలాపం"
 msgid "Latest page"
 msgstr "చివరి పేజీ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "లాంచర్ రంగు"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "లాంచర్ స్థానం"
@@ -13262,6 +13275,7 @@ msgstr "మొబైల్ యాప్"
 msgid "Model"
 msgstr "మోడల్"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "మోడరేట్ చేయబడింది"
@@ -14049,6 +14063,7 @@ msgstr "తర్వాత, అవి ఎక్కడికి వెళ్ల�
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "కాదు"
@@ -15294,6 +15309,7 @@ msgstr "సమాధానం ఇవ్వడానికి ఇంకా ఏమ
 msgid "Nothing to pick from yet."
 msgstr "ఎంచుకోవడానికి ఇంకా ఏమీ లేదు."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15486,11 @@ msgstr "ఆఫ్"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15581,7 @@ msgstr "పాతవి ముందు"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16065,7 @@ msgstr "తెరిచినవి"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16353,7 @@ msgstr "ఐచ్ఛికం"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,6 +16578,8 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "షేర్డ్ మాక్రోలను యజమానులు మరియు అడ్మిన్‌లు మారుస్తారు. మీరు దీన్ని ఏ సంభాషణలోనైనా ఉపయోగించవచ్చు."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
@@ -17343,6 +17366,7 @@ msgstr "ప్లాట్‌ఫామ్"
 msgid "Platforms"
 msgstr "ప్లాట్‌ఫామ్‌లు"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "కొత్త జవాబులకు శబ్దం ప్లే చేయండి"
@@ -18939,6 +18963,7 @@ msgstr "అభ్యర్థన బాడీ"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "తప్పనిసరి"
@@ -20708,6 +20733,7 @@ msgstr "టెనెంట్‌ను సెటప్ చేస్తోంద�
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20853,7 @@ msgstr "చూపండి"
 msgid "Show a message when a newer version is out"
 msgstr "కొత్త వెర్షన్ వచ్చినప్పుడు సందేశం చూపించు"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "కొత్త జవాబుల ప్రివ్యూ చూపండి"
@@ -20928,6 +20955,7 @@ msgstr "రోజులను చూపండి"
 msgid "Show the name next to the logo"
 msgstr "లోగో పక్కన పేరు చూపండి"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "చాట్ బటన్‌పై కొత్త అప్‌డేట్‌ల సంఖ్యను చూపండి"
@@ -26803,6 +26831,7 @@ msgstr "రోజుకు సందర్శకులు"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "సందర్శకులు మీ బ్యాకెండ్ ఐడెంటిటీ టోకెన్ లేకుండా చాట్ చేయవచ్చు."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "సందర్శకులు సంభాషణను తమకు తాము ఇమెయిల్ చేసుకోవచ్చు"
@@ -27129,6 +27158,7 @@ msgstr "ఈ ఉత్పత్తి వెబ్‌హుక్‌లు"
 msgid "Website"
 msgstr "వెబ్‌సైట్"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27544,7 @@ msgstr "నాకు కేటాయించిన సంభాషణ స్న
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "వారి సమయం వచ్చినప్పుడు, షరతులు మళ్లీ తనిఖీ చేయబడతాయి మరియు ఇకపై సరిపోలనివారు దాటవేయబడతారు. మీరు తీసివేసినవారికి ఈ ఇ-మెయిల్ ఎప్పుడూ రాదు."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "ఎప్పుడు అడగాలి"
@@ -28092,6 +28123,7 @@ msgstr "రాశారు: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "అవును"

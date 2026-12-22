@@ -48,7 +48,7 @@ export function RecentNotices({ page }: { page: StatusPage }) {
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <Link
-                    to={at(`/status/incidents/${page.id}/${x.incident_id}`)}
+                    to={at(`/status-pages/${page.id}/incidents/${x.incident_id}`)}
                     dir="auto"
                     className="truncate font-medium hover:underline"
                   >

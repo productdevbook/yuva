@@ -3504,6 +3504,7 @@ msgstr "設定新的轉發地址後，發往舊地址的郵件會被拒收。"
 msgid "After merging"
 msgstr "合併後"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "第一條訊息之後"
@@ -3772,6 +3773,7 @@ msgstr "重新允許"
 msgid "Allow anonymous users"
 msgstr "允許匿名使用者"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "允許匿名訪客"
@@ -4622,6 +4624,7 @@ msgstr "關閉後請求評分"
 msgid "Ask for a sign-off"
 msgstr "要求簽核"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "離線時請求電子郵件地址"
@@ -4635,10 +4638,12 @@ msgstr "要求稽覈"
 msgid "Ask for changes"
 msgstr "要求修改"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "詢問電子郵件"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "詢問姓名"
@@ -5139,6 +5144,7 @@ msgstr "僅在工作成功時傳送心跳訊號。"
 msgid "before {0}"
 msgstr "此前 {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "第一條訊息之前"
@@ -5286,10 +5292,12 @@ msgstr "此工作區不允許機器人傳送,且這則回覆不是由擁有者�
 msgid "Bots may send"
 msgstr "允許機器人傳送"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "左下"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "右下"
@@ -8139,6 +8147,7 @@ msgstr "文件"
 msgid "Docs site"
 msgstr "文件站點"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "文件討論"
@@ -10086,6 +10095,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10202,7 @@ msgid "handle"
 msgstr "標識"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "標識"
 
@@ -12048,10 +12059,12 @@ msgstr "最新活動"
 msgid "Latest page"
 msgstr "最近頁面"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "啟動按鈕顏色"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "啟動按鈕位置"
@@ -13262,6 +13275,7 @@ msgstr "移動應用程式"
 msgid "Model"
 msgstr "模型"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "需稽覈"
@@ -14049,6 +14063,7 @@ msgstr "接下來選擇它們去哪裡。"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "否"
@@ -15294,6 +15309,7 @@ msgstr "還沒有可用來回答的內容"
 msgid "Nothing to pick from yet."
 msgstr "目前沒有可選的內容。"
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15486,11 @@ msgstr "關"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15581,7 @@ msgstr "最早的在前"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16065,7 @@ msgstr "未處理"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16353,7 @@ msgstr "可選"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,6 +16578,8 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "所有者和管理員可更改共享巨集。你可以在任何對話中使用它。"
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
@@ -17343,6 +17366,7 @@ msgstr "平臺"
 msgid "Platforms"
 msgstr "平臺"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "收到新回覆時播放聲音"
@@ -18939,6 +18963,7 @@ msgstr "請求正文"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "必填"
@@ -20708,6 +20733,7 @@ msgstr "正在設定租戶…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20853,7 @@ msgstr "顯示"
 msgid "Show a message when a newer version is out"
 msgstr "有較新的版本時顯示訊息"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "顯示新回覆的預覽"
@@ -20928,6 +20955,7 @@ msgstr "顯示每一天"
 msgid "Show the name next to the logo"
 msgstr "在 Logo 旁顯示名稱"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "在聊天按鈕上顯示新動態數量"
@@ -26803,6 +26831,7 @@ msgstr "每日訪客"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "訪客無需來自你後端的身份權杖即可聊天。"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "訪客可以將對話以電子郵件寄給自己"
@@ -27129,6 +27158,7 @@ msgstr "此產品的 Webhook"
 msgid "Website"
 msgstr "網站"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27544,7 @@ msgstr "當指派給我的對話，或由我推遲且無人指派的對話推遲
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "到時間後會再次檢查條件，不再符合的人會被跳過。你移除的人絕不會收到這封郵件。"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "何時詢問"
@@ -28092,6 +28123,7 @@ msgstr "寫道：{title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "是"

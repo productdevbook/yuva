@@ -3504,6 +3504,7 @@ msgstr "אחרי כתובת העברה חדשה, דואר לכתובת הישנ�
 msgid "After merging"
 msgstr "אחרי המיזוג"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "אחרי ההודעה הראשונה"
@@ -3772,6 +3773,7 @@ msgstr "לאפשר שוב"
 msgid "Allow anonymous users"
 msgstr "אפשר למשתמשים אנונימיים"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "אפשר למבקרים אנונימיים"
@@ -4622,6 +4624,7 @@ msgstr "בקשת דירוג אחרי סגירה"
 msgid "Ask for a sign-off"
 msgstr "בקשת אישור"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "בקשת כתובת אימייל במצב לא מקוון"
@@ -4635,10 +4638,12 @@ msgstr "בקשת אישור"
 msgid "Ask for changes"
 msgstr "בקשת שינויים"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "בקשת אימייל"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "בקשת שם"
@@ -5139,6 +5144,7 @@ msgstr "שולח אות רק כשהמשימה הצליחה."
 msgid "before {0}"
 msgstr "לפני {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "לפני ההודעה הראשונה"
@@ -5286,10 +5292,12 @@ msgstr "בוטים אינם רשאים לשלוח בסביבת העבודה הז
 msgid "Bots may send"
 msgstr "מותר לבוטים לשלוח"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "למטה משמאל"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "למטה מימין"
@@ -8139,6 +8147,7 @@ msgstr "תיעוד"
 msgid "Docs site"
 msgstr "אתר תיעוד"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "דיוני תיעוד"
@@ -10086,6 +10095,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10202,7 @@ msgid "handle"
 msgstr "כינוי"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "כינוי"
 
@@ -12048,10 +12059,12 @@ msgstr "הפעילות האחרונה"
 msgid "Latest page"
 msgstr "הדף האחרון"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "צבע כפתור הפתיחה"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "מיקום כפתור הפתיחה"
@@ -13262,6 +13275,7 @@ msgstr "אפליקציית מובייל"
 msgid "Model"
 msgstr "מודל"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "בפיקוח"
@@ -14049,6 +14063,7 @@ msgstr "בשלב הבא, בחר לאן הם הולכים."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "לא"
@@ -15294,6 +15309,7 @@ msgstr "עדיין אין ממה לענות"
 msgid "Nothing to pick from yet."
 msgstr "עדיין אין מה לבחור."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15486,11 @@ msgstr "כבוי"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15581,7 @@ msgstr "הישן ביותר קודם"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16065,7 @@ msgstr "פתוחות"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16353,7 @@ msgstr "אופציונלי"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,6 +16578,8 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "בעלים ומנהלים משנים מאקרו משותפים. אפשר להשתמש בו בכל שיחה."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
@@ -17343,6 +17366,7 @@ msgstr "פלטפורמה"
 msgid "Platforms"
 msgstr "פלטפורמות"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "השמעת צליל בתשובות חדשות"
@@ -18939,6 +18963,7 @@ msgstr "גוף הבקשה"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "חובה"
@@ -20708,6 +20733,7 @@ msgstr "מגדיר את הדייר…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20853,7 @@ msgstr "הצגה"
 msgid "Show a message when a newer version is out"
 msgstr "הצגת הודעה כשיוצאת גרסה חדשה יותר"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "הצגת תצוגה מקדימה של תשובות חדשות"
@@ -20928,6 +20955,7 @@ msgstr "הצגת הימים"
 msgid "Show the name next to the logo"
 msgstr "הצגת השם לצד הלוגו"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "הצגת מספר החידושים בכפתור הצ׳אט"
@@ -26803,6 +26831,7 @@ msgstr "מבקרים ביום"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "מבקרים יכולים לשוחח בלי אסימון זהות מצד השרת שלך."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "מבקרים יכולים לשלוח לעצמם את השיחה באימייל"
@@ -27129,6 +27158,7 @@ msgstr "Webhooks של המוצר הזה"
 msgid "Website"
 msgstr "אתר"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27544,7 @@ msgstr "כשמסתיים הנודניק של שיחה שהוקצתה אליי, �
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "כשמגיע זמנם, התנאים נבדקים שוב ומי שכבר לא מתאים מדולג. מי שתסירו לעולם לא יקבל את הדוא״ל הזה."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "מתי לשאול"
@@ -28092,6 +28123,7 @@ msgstr "כתב: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "כן"

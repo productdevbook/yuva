@@ -3,7 +3,7 @@ import { AlarmClockIcon } from "lucide-react"
 import { Link } from "@hamur/adapter-react"
 
 import type { InboxAddress } from "@/features/inbox/address"
-import { useCounts } from "@/features/inbox/queries"
+import { useListCounts } from "@/features/inbox/queries"
 import type { ConversationListItem } from "@/lib/api"
 import { formatDuration, formatWait } from "@/lib/format"
 import { slaState, useMinute } from "@/lib/sla"
@@ -50,7 +50,7 @@ export function QueueStats({ address, rows }: { address: InboxAddress; rows: Con
   const policies = useSlaPolicies().data
   const channels = useChannelMap()
   const contactName = useContactName()
-  const counts = useCounts(undefined, null, address.product).data
+  const counts = useListCounts(address).data
   const { href } = address
   const state = (c: ConversationListItem) =>
     c.sla

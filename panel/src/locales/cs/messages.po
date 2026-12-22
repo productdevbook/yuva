@@ -3504,6 +3504,7 @@ msgstr "Po zadání nové přeposílací adresy se pošta na starou odmítá."
 msgid "After merging"
 msgstr "Po sloučení"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "Po první zprávě"
@@ -3772,6 +3773,7 @@ msgstr "Povolit znovu"
 msgid "Allow anonymous users"
 msgstr "Povolit anonymní uživatele"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "Povolit anonymní návštěvníky"
@@ -4622,6 +4624,7 @@ msgstr "Požádat o hodnocení po uzavření"
 msgid "Ask for a sign-off"
 msgstr "Požádat o schválení"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Žádat o e-mailovou adresu, když jste offline"
@@ -4635,10 +4638,12 @@ msgstr "Požádat o schválení"
 msgid "Ask for changes"
 msgstr "Požádat o změny"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "Žádat o e-mail"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "Žádat o jméno"
@@ -5139,6 +5144,7 @@ msgstr "Pošle signál, jen když úloha uspěla."
 msgid "before {0}"
 msgstr "před {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Před první zprávou"
@@ -5286,10 +5292,12 @@ msgstr "Boti v tomto pracovním prostoru nesmějí odesílat a tuto odpověď ne
 msgid "Bots may send"
 msgstr "Boti smějí odesílat"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "Vlevo dole"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "Vpravo dole"
@@ -8139,6 +8147,7 @@ msgstr "Docs"
 msgid "Docs site"
 msgstr "Web s dokumentací"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "Diskuze k dokumentaci"
@@ -10086,6 +10095,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10202,7 @@ msgid "handle"
 msgstr "zkrácený název"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "Zkrácený název"
 
@@ -12048,10 +12059,12 @@ msgstr "Nejnovější aktivita"
 msgid "Latest page"
 msgstr "Poslední stránka"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "Barva tlačítka chatu"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "Umístění tlačítka chatu"
@@ -13262,6 +13275,7 @@ msgstr "Mobilní aplikace"
 msgid "Model"
 msgstr "Model"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Moderováno"
@@ -14049,6 +14063,7 @@ msgstr "Dále vyberte, kam půjdou."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Ne"
@@ -15294,6 +15309,7 @@ msgstr "Zatím není z čeho odpovídat"
 msgid "Nothing to pick from yet."
 msgstr "Zatím není z čeho vybírat."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15486,11 @@ msgstr "vypnuto"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15581,7 @@ msgstr "Nejstarší první"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16065,7 @@ msgstr "otevřeno"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16353,7 @@ msgstr "nepovinné"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,6 +16578,8 @@ msgstr "vlastník/repozitář"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Sdílená makra mění vlastníci a správci. Můžete je použít v jakékoli konverzaci."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
@@ -17343,6 +17366,7 @@ msgstr "Platforma"
 msgid "Platforms"
 msgstr "Platformy"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "Přehrát zvuk při nové odpovědi"
@@ -18939,6 +18963,7 @@ msgstr "Tělo požadavku"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "Povinné"
@@ -20708,6 +20733,7 @@ msgstr "Nastavuje se tenant…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20853,7 @@ msgstr "Zobrazit"
 msgid "Show a message when a newer version is out"
 msgstr "Zobrazit zprávu, když vyjde novější verze"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Zobrazit náhled nových odpovědí"
@@ -20928,6 +20955,7 @@ msgstr "Zobrazit dny"
 msgid "Show the name next to the logo"
 msgstr "Zobrazit název vedle loga"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "Zobrazovat počet novinek na tlačítku chatu"
@@ -26803,6 +26831,7 @@ msgstr "Návštěvníků denně"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Návštěvníci mohou chatovat bez tokenu identity z vašeho backendu."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "Návštěvníci si mohou poslat konverzaci e-mailem"
@@ -27129,6 +27158,7 @@ msgstr "Webhooky tohoto produktu"
 msgid "Website"
 msgstr "Web"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27544,7 @@ msgstr "Když skončí odložení konverzace přiřazené mně, nebo konverzace,
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Když na někoho přijde řada, podmínky se znovu zkontrolují a ten, kdo už nevyhovuje, se přeskočí. Kdo je odebrán, tento e-mail nikdy nedostane."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "Kdy se ptát"
@@ -28092,6 +28123,7 @@ msgstr "Napsáno: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Ano"

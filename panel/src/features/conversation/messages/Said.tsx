@@ -127,7 +127,10 @@ export function Said({
           </span>
         </div>
         {text && (
-          <div dir="auto" className="px-4 py-3 text-[15px] leading-relaxed whitespace-pre-wrap max-md:pt-1">
+          <div
+            dir="auto"
+            className="px-4 py-3 text-[15px] leading-relaxed wrap-anywhere whitespace-pre-wrap max-md:pt-1"
+          >
             {text}
           </div>
         )}

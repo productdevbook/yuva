@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Switch } from "@/components/ui/switch"
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { useOpener } from "@/hooks/use-opener"
 import { foldText } from "@/lib/highlight"
 import { currentActions } from "@/lib/pageActions"
 import { setSingleKeys, useSingleKeys } from "@/lib/singleKeys"
@@ -106,6 +107,7 @@ function Keys({ row }: { row: Row }) {
 
 export function ShortcutSheet({ onClose }: { onClose: () => void }) {
   const { t } = useLingui()
+  const opener = useOpener()
   const [text, setText] = useState("")
   const single = useSingleKeys()
   const words = foldText(text.trim()).split(/\s+/).filter(Boolean)
@@ -121,6 +123,7 @@ export function ShortcutSheet({ onClose }: { onClose: () => void }) {
   return (
     <Sheet open onOpenChange={(open) => !open && onClose()}>
       <SheetContent
+        {...opener}
         showCloseButton={false}
         className="w-full! gap-0 p-0 data-[side=right]:sm:max-w-[min(72rem,calc(100vw-4rem))]"
       >

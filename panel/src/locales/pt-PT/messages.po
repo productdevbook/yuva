@@ -3504,6 +3504,7 @@ msgstr "Depois de um novo endereço de reencaminhamento, os e-mails para o antig
 msgid "After merging"
 msgstr "Depois de unir"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "Depois da primeira mensagem"
@@ -3772,6 +3773,7 @@ msgstr "Permitir novamente"
 msgid "Allow anonymous users"
 msgstr "Permitir utilizadores anônimos"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "Permitir visitantes anônimos"
@@ -4622,6 +4624,7 @@ msgstr "Pedir uma avaliação depois de fechar"
 msgid "Ask for a sign-off"
 msgstr "Pedir uma aprovação"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Pedir um e-mail quando estiver offline"
@@ -4635,10 +4638,12 @@ msgstr "Pedir aprovação"
 msgid "Ask for changes"
 msgstr "Pedir alterações"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "Pedir o e-mail"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "Pedir o nome"
@@ -5139,6 +5144,7 @@ msgstr "Só envia o sinal quando a tarefa teve êxito."
 msgid "before {0}"
 msgstr "antes {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Antes da primeira mensagem"
@@ -5286,10 +5292,12 @@ msgstr "Os bots não podem enviar neste espaço de trabalho, e esta resposta nã
 msgid "Bots may send"
 msgstr "Bots podem enviar"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "Embaixo à esquerda"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "Embaixo à direita"
@@ -8139,6 +8147,7 @@ msgstr "Docs"
 msgid "Docs site"
 msgstr "Site de documentação"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "Discussões da documentação"
@@ -10086,6 +10095,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10202,7 @@ msgid "handle"
 msgstr "identificador"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "Identificador"
 
@@ -12048,10 +12059,12 @@ msgstr "Atividade mais recente"
 msgid "Latest page"
 msgstr "Última página"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "Cor do iniciador"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "Posição do iniciador"
@@ -13262,6 +13275,7 @@ msgstr "App para telemóvel"
 msgid "Model"
 msgstr "Modelo"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Moderado"
@@ -14049,6 +14063,7 @@ msgstr "Em seguida, escolha para onde eles vão."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Não"
@@ -15294,6 +15309,7 @@ msgstr "Ainda não há com que responder"
 msgid "Nothing to pick from yet."
 msgstr "Ainda não há nada para escolher."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15486,11 @@ msgstr "desativado"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15581,7 @@ msgstr "Mais antigas primeiro"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16065,7 @@ msgstr "aberta"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16353,7 @@ msgstr "opcional"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,6 +16578,8 @@ msgstr "proprietário/repositório"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Proprietários e administradores alteram macros partilhadas. Pode usá-la em qualquer conversa."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
@@ -17343,6 +17366,7 @@ msgstr "Plataforma"
 msgid "Platforms"
 msgstr "Plataformas"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "Reproduzir um som para novas respostas"
@@ -18939,6 +18963,7 @@ msgstr "Corpo do pedido"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "Obrigatório"
@@ -20708,6 +20733,7 @@ msgstr "A configurar o tenant…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20853,7 @@ msgstr "Mostrar"
 msgid "Show a message when a newer version is out"
 msgstr "Mostrar uma mensagem quando sai uma versão mais recente"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Mostrar uma pré-visualização das novas respostas"
@@ -20928,6 +20955,7 @@ msgstr "Mostrar os dias"
 msgid "Show the name next to the logo"
 msgstr "Mostrar o nome ao lado do logotipo"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "Mostrar o número de novidades no botão do chat"
@@ -26803,6 +26831,7 @@ msgstr "Visitantes por dia"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Os visitantes podem conversar sem um token de identidade do seu backend."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "Os visitantes podem enviar a conversa para o próprio e-mail"
@@ -27129,6 +27158,7 @@ msgstr "Webhooks deste produto"
 msgid "Website"
 msgstr "Site"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27544,7 @@ msgstr "Quando termina o adiamento de uma conversa atribuída a mim, ou de uma q
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Quando chega a vez de cada um, as condições são verificadas de novo e quem já não corresponde é ignorado. Quem remover nunca recebe este e-mail."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "Quando perguntar"
@@ -28092,6 +28123,7 @@ msgstr "Escreveu: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Sim"

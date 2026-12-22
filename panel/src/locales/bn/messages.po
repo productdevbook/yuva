@@ -3504,6 +3504,7 @@ msgstr "নতুন ফরোয়ার্ডিং ঠিকানা দে
 msgid "After merging"
 msgstr "মার্জের পর"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "প্রথম বার্তার পরে"
@@ -3772,6 +3773,7 @@ msgstr "আবার অনুমতি দিন"
 msgid "Allow anonymous users"
 msgstr "বেনামি ব্যবহারকারীদের অনুমতি দিন"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "বেনামি ভিজিটরদের অনুমতি দিন"
@@ -4622,6 +4624,7 @@ msgstr "বন্ধ করার পরে রেটিং চান"
 msgid "Ask for a sign-off"
 msgstr "অনুমোদন চান"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "অফলাইনে থাকলে ই-মেইল ঠিকানা চান"
@@ -4635,10 +4638,12 @@ msgstr "অনুমোদন চান"
 msgid "Ask for changes"
 msgstr "পরিবর্তন চান"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "ই-মেইল চান"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "নাম চান"
@@ -5139,6 +5144,7 @@ msgstr "কাজ সফল হলে তবেই সংকেত পাঠা�
 msgid "before {0}"
 msgstr "{0}-এর আগে"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "প্রথম বার্তার আগে"
@@ -5286,10 +5292,12 @@ msgstr "এই ওয়ার্কস্পেসে বটদের পাঠ
 msgid "Bots may send"
 msgstr "বট পাঠাতে পারে"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "নিচে বামে"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "নিচে ডানে"
@@ -8139,6 +8147,7 @@ msgstr "ডক্স"
 msgid "Docs site"
 msgstr "ডকস সাইট"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "ডকুমেন্টেশন আলোচনা"
@@ -10086,6 +10095,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10202,7 @@ msgid "handle"
 msgstr "হ্যান্ডেল"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "হ্যান্ডেল"
 
@@ -12048,10 +12059,12 @@ msgstr "সাম্প্রতিক কার্যকলাপ"
 msgid "Latest page"
 msgstr "সর্বশেষ পেজ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "লঞ্চারের রং"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "লঞ্চারের অবস্থান"
@@ -13262,6 +13275,7 @@ msgstr "মোবাইল অ্যাপ"
 msgid "Model"
 msgstr "মডেল"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "মডারেটেড"
@@ -14049,6 +14063,7 @@ msgstr "এরপর, তারা কোথায় যাবে বেছে 
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "না"
@@ -15294,6 +15309,7 @@ msgstr "উত্তর দেওয়ার মতো এখনও কিছ�
 msgid "Nothing to pick from yet."
 msgstr "বেছে নেওয়ার মতো এখনও কিছু নেই।"
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15486,11 @@ msgstr "বন্ধ"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15581,7 @@ msgstr "পুরনো আগে"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16065,7 @@ msgstr "খোলা"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16353,7 @@ msgstr "ঐচ্ছিক"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,6 +16578,8 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "শেয়ার করা ম্যাক্রো মালিক ও অ্যাডমিনরা পরিবর্তন করেন। আপনি এটি যেকোনো কথোপকথনে ব্যবহার করতে পারেন।"
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
@@ -17343,6 +17366,7 @@ msgstr "প্ল্যাটফর্ম"
 msgid "Platforms"
 msgstr "প্ল্যাটফর্ম"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "নতুন উত্তর এলে শব্দ বাজান"
@@ -18939,6 +18963,7 @@ msgstr "অনুরোধের বডি"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "আবশ্যক"
@@ -20708,6 +20733,7 @@ msgstr "টেন্যান্ট সেট আপ হচ্ছে…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20853,7 @@ msgstr "দেখান"
 msgid "Show a message when a newer version is out"
 msgstr "নতুন সংস্করণ এলে বার্তা দেখান"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "নতুন উত্তরের প্রিভিউ দেখান"
@@ -20928,6 +20955,7 @@ msgstr "দিনগুলি দেখান"
 msgid "Show the name next to the logo"
 msgstr "লোগোর পাশে নাম দেখান"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "চ্যাট বোতামে নতুন আপডেটের সংখ্যা দেখান"
@@ -26803,6 +26831,7 @@ msgstr "দিনে ভিজিটর"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "ভিজিটররা আপনার ব্যাকএন্ডের আইডেন্টিটি টোকেন ছাড়াই চ্যাট করতে পারে।"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "দর্শকরা কথোপকথনটি নিজেদের ই-মেইলে পাঠাতে পারেন"
@@ -27129,6 +27158,7 @@ msgstr "এই প্রোডাক্টের ওয়েবহুক"
 msgid "Website"
 msgstr "ওয়েবসাইট"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27544,7 @@ msgstr "যখন আমাকে বরাদ্দ করা কথোপক�
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "তাদের সময় হলে শর্ত আবার যাচাই করা হয় এবং যে আর মেলে না তাকে বাদ দেওয়া হয়। আপনি যাকে সরান সে এই ইমেইল কখনও পায় না।"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "কখন জিজ্ঞাসা করা হবে"
@@ -28092,6 +28123,7 @@ msgstr "লিখেছেন: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "হ্যাঁ"
