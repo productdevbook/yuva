@@ -2303,6 +2303,7 @@ type Message struct {
 	FailureNotified    bool
 	AuthorAi           bool
 	AiDraft            bool
+	AiDraftID          *uuid.UUID
 }
 
 type MessageEmail struct {

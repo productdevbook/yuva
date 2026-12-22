@@ -1320,6 +1320,10 @@ msgstr "{n} περιμένουν τον πελάτη"
 msgid "{name} · no longer exists"
 msgstr "{name} · δεν υπάρχει πια"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "Ο χρήστης {name} έστειλε ήδη απάντηση από αυτό το πρόχειρο της ΤΝ."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "Το {name} θεωρείται πάντα ανοιχτό· το παράθυρο συνομιλίας δεν δείχνει ποτέ ότι είστε μακριά."
@@ -2704,6 +2708,10 @@ msgstr "Μια απάντηση που γράφει το {client} περιμέν
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Μια απάντηση δεν μπόρεσε να παραδοθεί"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Έχει ήδη σταλεί απάντηση από αυτό το πρόχειρο της ΤΝ."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24907,6 +24915,10 @@ msgstr "Σε αυτή τη διεύθυνση δεν γίνεται παράδο
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Αυτή η διεύθυνση διαγράφηκε από τη λίστα. Μόνο το ίδιο το άτομο μπορεί να επιστρέψει: επιλέξτε «Αποστολή e-mail επιβεβαίωσης» για να το ρωτήσετε."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Αυτό το πρόχειρο της ΤΝ απορρίφθηκε ή αντικαταστάθηκε."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Αυτό σας αφαιρεί επίσης από κάθε χώρο εργασίας στον οποίο ανήκετε. Οι αναρτήσεις σας παραμένουν, εμφανιζόμενες ως από διαγραμμένο αναγνώστη."
@@ -28800,6 +28812,11 @@ msgstr "Η ομάδα σας συνδέεται στο Yuva μέσω του πα
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Κρίση της ομάδας σας"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Το κείμενό σας διατηρήθηκε. Πατήστε ξανά αποστολή για να σταλεί ως δική σας απάντηση."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
