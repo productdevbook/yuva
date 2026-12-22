@@ -6119,7 +6119,6 @@ msgstr "ID พื้นที่ทำงาน Claude"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "เปิดตัวตรวจสอบ"
 msgid "Open the note"
 msgstr "เปิดบันทึก"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "เปิดการสนทนาที่เก่าที่สุด"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "ค้นหาตามชื่อหรืออีเมล"
 msgid "Search by name or e-mail address"
 msgstr "ค้นหาด้วยชื่อหรือที่อยู่อีเมล"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "ค้นหาด้วยชื่อ อีเมล หรือ id"
 
@@ -19874,7 +19877,6 @@ msgstr "ค้นหามาโคร"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "ค้นหาบุคคล"
@@ -20036,10 +20038,6 @@ msgstr "เลือก {label}"
 msgid "Select {name}"
 msgstr "เลือก {name}"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "เลือก {person}"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "เลือก {text}"
@@ -20083,10 +20081,6 @@ msgstr "เลือกได้สูงสุด {max} คนเพื่อ�
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "เลือกการสนทนา"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "เลือกทุกคนที่แสดง"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "เรียง"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "เรียงตามคอลัมน์นี้"
 

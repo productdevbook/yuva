@@ -1,11 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { DownloadIcon, PlusIcon, UploadIcon, UsersIcon } from "lucide-react"
+import { DownloadIcon, PlusIcon, UploadIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
-import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
 import { ListError } from "@/components/ListError"
+import { ListEmpty, ListFrame, ListSearch, ListTable, ListTools } from "@/components/List"
 import { Page } from "@/components/Page"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { Button } from "@/components/ui/button"
@@ -19,7 +19,6 @@ import { filtersOf } from "@/features/contact/views"
 import { PeopleBulk } from "@/features/contact/PeopleBulk"
 import { ActiveFilters, PeopleFilter } from "@/features/contact/PeopleFilter"
 import { PeopleNav, usePeopleNames } from "@/features/contact/PeopleNav"
-import { PeopleSearch } from "@/features/contact/PeopleSearch"
 import { PeopleTable } from "@/features/contact/PeopleTable"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { useListCursor } from "@/features/inbox/listCursor"
@@ -117,6 +116,22 @@ export function ContactsPage() {
         : []),
     ],
   })
+  const tools = listing && (
+    <>
+      <ListTools>
+        <ListSearch
+          input={input}
+          label={t`Search people`}
+          placeholder={t`Search by name, e-mail or id`}
+          value={directory.q}
+          onChange={(q) => set({ q })}
+          onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
+        />
+        <PeopleFilter directory={directory} />
+      </ListTools>
+      <ActiveFilters directory={directory} />
+    </>
+  )
   return (
     <Page
       title={t`People`}
@@ -187,65 +202,62 @@ export function ContactsPage() {
       }
     >
       {tab === "all" && !directory.narrowed && <DuplicatesBanner pairs={pairs} to={at({ tab: "duplicates" })} />}
-      {listing &&
-        (selection.count > 0 ? (
-          <PeopleBulk people={people} selection={selection} />
-        ) : (
-          <div className="flex flex-wrap items-center gap-2">
-            <PeopleSearch
-              input={input}
-              value={directory.q}
-              onChange={(q) => set({ q })}
-              onKey={(key) => (key === "Enter" ? openCursor() : moveCursor(key === "ArrowDown" ? 1 : -1))}
-            />
-            <PeopleFilter directory={directory} />
-          </div>
-        ))}
-      {listing && <ActiveFilters directory={directory} />}
+      {!listing && tools}
       {tab === "duplicates" ? (
         <Suspense fallback={<RowSkeletons count={4} />}>
           <Duplicates />
         </Suspense>
-      ) : query.error && !query.data ? (
-        <ListError error={directory.refused?.detail ?? query.error} onRetry={() => void query.refetch()} />
-      ) : query.isPending ? (
-        <RowSkeletons />
       ) : tab === "companies" ? (
-        <Suspense fallback={<RowSkeletons count={4} />}>
-          <Companies directory={directory} search={search} />
-        </Suspense>
-      ) : people.length > 0 ? (
-        <section>
-          <PeopleTable
-            head={<PeopleHead directory={directory} at={at} />}
-            foot={<PeopleFoot directory={directory} total={total} />}
-            people={people}
-            cursorId={cursorId}
-            selection={canManage ? selection : undefined}
-            search={search}
-            sort={directory.recent ? "last_seen" : "created"}
-            onSort={
-              directory.q
-                ? undefined
-                : (next) => set({ sort: next === "last_seen" ? next : "", ...(tab === "recent" ? { tab: "" } : {}) })
-            }
-          />
-        </section>
-      ) : directory.narrowed ? (
-        <EmptyPage
-          title={<Trans>Nobody found</Trans>}
-          action={
-            <Button variant="outline" onClick={directory.clear}>
-              <Trans>Clear the filters</Trans>
-            </Button>
-          }
-        />
+        query.error && !query.data ? (
+          <ListError error={directory.refused?.detail ?? query.error} onRetry={() => void query.refetch()} />
+        ) : query.isPending ? (
+          <RowSkeletons />
+        ) : (
+          <Suspense fallback={<RowSkeletons count={4} />}>
+            <Companies directory={directory} search={search} />
+          </Suspense>
+        )
       ) : (
-        <EmptyPage
-          icon={<UsersIcon />}
-          title={<Trans>Nobody here yet</Trans>}
-          text={<Trans>Everyone who writes to you, or signs in where your chat runs, appears here.</Trans>}
-        />
+        <ListFrame>
+          <PeopleHead directory={directory} at={at} />
+          {tools}
+          {query.error && !query.data ? (
+            <div className="border-t p-4">
+              <ListError error={directory.refused?.detail ?? query.error} onRetry={() => void query.refetch()} />
+            </div>
+          ) : query.isPending ? (
+            <ListTable label={t`People`} columns={[]} rows={[]} rowKey={String} loading />
+          ) : people.length > 0 ? (
+            <PeopleTable
+              foot={<PeopleFoot directory={directory} total={total} />}
+              bulk={canManage && <PeopleBulk people={people} selection={selection} />}
+              people={people}
+              cursorId={cursorId}
+              selection={canManage ? selection : undefined}
+              search={search}
+              sort={directory.recent ? "last_seen" : "created"}
+              onSort={
+                directory.q
+                  ? undefined
+                  : (next) => set({ sort: next === "last_seen" ? next : "", ...(tab === "recent" ? { tab: "" } : {}) })
+              }
+            />
+          ) : directory.narrowed ? (
+            <ListEmpty
+              title={<Trans>Nobody found</Trans>}
+              action={
+                <Button variant="outline" onClick={directory.clear}>
+                  <Trans>Clear the filters</Trans>
+                </Button>
+              }
+            />
+          ) : (
+            <ListEmpty
+              title={<Trans>Nobody here yet</Trans>}
+              text={<Trans>Everyone who writes to you, or signs in where your chat runs, appears here.</Trans>}
+            />
+          )}
+        </ListFrame>
       )}
       {tab === "companies" && <MoreButton query={query} />}
       {listing && people.length > 0 && (

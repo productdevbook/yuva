@@ -3,7 +3,7 @@ import { BanIcon, DownloadIcon, GitMergeIcon, TagIcon, TagsIcon, Trash2Icon } fr
 import { Suspense, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
-import { SelectionBar } from "@/components/SelectionBar"
+import { ListBulk } from "@/components/List"
 import { Button } from "@/components/ui/button"
 import { mergeLink } from "@/features/contact/pairs"
 import { MAX_EXPORT_IDS as max, useExportPeople } from "@/features/contact/peopleQueries"
@@ -57,7 +57,7 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
       }
     )
   return (
-    <SelectionBar selection={selection}>
+    <ListBulk selection={selection}>
       <Button
         variant="outline"
         size="sm"
@@ -124,6 +124,6 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
           />
         </Suspense>
       )}
-    </SelectionBar>
+    </ListBulk>
   )
 }

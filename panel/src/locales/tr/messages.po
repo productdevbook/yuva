@@ -6119,7 +6119,6 @@ msgstr "Claude çalışma alanı kimliği"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "Monitörü aç"
 msgid "Open the note"
 msgstr "Notu aç"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "En eski konuşmayı açın"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "Ada ya da e-postaya göre ara"
 msgid "Search by name or e-mail address"
 msgstr "Ada veya e-posta adresine göre arayın"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Ad, e-posta veya kimlikle arayın"
 
@@ -19874,7 +19877,6 @@ msgstr "Makrolarda ara"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Kişilerde ara"
@@ -20036,10 +20038,6 @@ msgstr "Seç: {label}"
 msgid "Select {name}"
 msgstr "{name} öğesini seç"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "{person} kişisini seç"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "Seç: {text}"
@@ -20083,10 +20081,6 @@ msgstr "Dışa aktarmak için en fazla {max} kişi seçin"
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "Görüşme seç"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "Görünen herkesi seç"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "Sırala"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "Bu sütuna göre sırala"
 

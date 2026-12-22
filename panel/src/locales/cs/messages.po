@@ -6119,7 +6119,6 @@ msgstr "ID pracovního prostoru Claude"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "Otevřít monitor"
 msgid "Open the note"
 msgstr "Otevřít poznámku"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "Otevřít nejstarší konverzaci"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "Hledat podle jména nebo e-mailu"
 msgid "Search by name or e-mail address"
 msgstr "Hledat podle jména nebo e-mailové adresy"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Hledat podle jména, e-mailu nebo ID"
 
@@ -19874,7 +19877,6 @@ msgstr "Hledat makra"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Hledat osoby"
@@ -20036,10 +20038,6 @@ msgstr "Vybrat {label}"
 msgid "Select {name}"
 msgstr "Vybrat: {name}"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "Vybrat {person}"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "Vybrat {text}"
@@ -20083,10 +20081,6 @@ msgstr "Pro export vyberte nejvýše {max} osob"
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "Vybrat konverzace"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "Vybrat všechny zobrazené osoby"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "Řadit"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "Seřadit podle tohoto sloupce"
 

@@ -6119,7 +6119,6 @@ msgstr "ID delovnega prostora Claude"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "Odpri monitor"
 msgid "Open the note"
 msgstr "Odpri opombo"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "Odpri najstarejši pogovor"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "Iskanje po imenu ali e-naslovu"
 msgid "Search by name or e-mail address"
 msgstr "Išči po imenu ali e-poštnem naslovu"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Išči po imenu, e-pošti ali ID-ju"
 
@@ -19874,7 +19877,6 @@ msgstr "Iskanje makrov"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Išči osebe"
@@ -20036,10 +20038,6 @@ msgstr "Izberi {label}"
 msgid "Select {name}"
 msgstr "Izberi: {name}"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "Izberi {person}"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "Izberi {text}"
@@ -20083,10 +20081,6 @@ msgstr "Izberite največ {max} oseb, da jih izvozite"
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "Izberi pogovore"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "Izberi vse prikazane"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "Razvrsti"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "Razvrsti po tem stolpcu"
 

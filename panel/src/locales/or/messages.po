@@ -6119,7 +6119,6 @@ msgstr "Claude ୱାର୍କସ୍ପେସ୍ ID"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "ମନିଟର ଖୋଲନ୍ତୁ"
 msgid "Open the note"
 msgstr "ନୋଟ୍ ଖୋଲନ୍ତୁ"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "ସବୁଠାରୁ ପୁରୁଣା କଥାବାର୍ତ୍ତା ଖୋଲନ୍ତୁ"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "ନାମ ବା ଇ-ମେଲ୍ ଦ୍ୱାରା ଖୋଜନ୍ତ�
 msgid "Search by name or e-mail address"
 msgstr "ନାମ କିମ୍ବା ଇ-ମେଲ୍ ଠିକଣା ଦ୍ୱାରା ଖୋଜନ୍ତୁ"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "ନାମ, ଇ-ମେଲ୍ କିମ୍ବା id ଦ୍ୱାରା ଖୋଜନ୍ତୁ"
 
@@ -19874,7 +19877,6 @@ msgstr "ମାକ୍ରୋ ଖୋଜନ୍ତୁ"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "ଲୋକ ଖୋଜନ୍ତୁ"
@@ -20036,10 +20038,6 @@ msgstr "{label} ବାଛନ୍ତୁ"
 msgid "Select {name}"
 msgstr "{name} ବାଛନ୍ତୁ"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "{person} ଚୟନ କରନ୍ତୁ"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "{text} ବାଛନ୍ତୁ"
@@ -20083,10 +20081,6 @@ msgstr "ଏକ୍ସପୋର୍ଟ କରିବାକୁ ସର୍ବାଧି�
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "ବାର୍ତ୍ତାଳାପ ଚୟନ କରନ୍ତୁ"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "ଦେଖାଯାଇଥିବା ସମସ୍ତ ଲୋକଙ୍କୁ ଚୟନ କରନ୍ତୁ"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "କ୍ରମ"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "ଏହି ସ୍ତମ୍ଭ ଅନୁସାରେ ସର୍ଟ କରନ୍ତୁ"
 

@@ -68,7 +68,7 @@ export function ListHead({
           <IconButton
             label={t`Search conversations`}
             size="icon"
-            className="size-10 md:hidden"
+            className="size-10 @3xl:hidden"
             aria-pressed={open}
             onClick={() => setSearching((s) => !s)}
           >
@@ -76,7 +76,7 @@ export function ListHead({
           </IconButton>
         )}
         {search && (
-          <span className="md:hidden">
+          <span className="@3xl:hidden">
             <FilterMenu
               address={address}
               button={
@@ -100,7 +100,7 @@ export function ListHead({
             <Button
               variant="ghost"
               size="icon"
-              className="max-md:size-10"
+              className="@max-3xl:size-10"
               aria-label={t`View options`}
               title={t`View options`}
             >
@@ -113,7 +113,7 @@ export function ListHead({
           </Suspense>
         </MenuButton>
         {action ?? (
-          <Button onClick={write} className="max-md:hidden">
+          <Button onClick={write} className="@max-3xl:hidden">
             <PlusIcon data-icon="inline-start" />
             <Trans>New conversation</Trans>
           </Button>
@@ -123,7 +123,7 @@ export function ListHead({
       <InboxChips address={address} views={views} />
       {stats}
       {search && (
-        <div className={cn(!open && "max-md:hidden")}>
+        <div className={cn(!open && "@max-3xl:hidden")}>
           <Search
             address={address}
             autoFocus={searching}

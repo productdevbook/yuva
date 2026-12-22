@@ -6119,7 +6119,6 @@ msgstr "ID del espacio de trabajo de Claude"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "Abrir el monitor"
 msgid "Open the note"
 msgstr "Abrir la nota"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "Abrir la conversación más antigua"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "Buscar por nombre o correo"
 msgid "Search by name or e-mail address"
 msgstr "Buscar por nombre o dirección de correo"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Buscar por nombre, correo o id"
 
@@ -19874,7 +19877,6 @@ msgstr "Buscar macros"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Buscar personas"
@@ -20036,10 +20038,6 @@ msgstr "Seleccionar {label}"
 msgid "Select {name}"
 msgstr "Seleccionar {name}"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "Seleccionar a {person}"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "Seleccionar {text}"
@@ -20083,10 +20081,6 @@ msgstr "Selecciona como máximo {max} personas para exportarlas"
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "Seleccionar conversaciones"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "Seleccionar a todos los mostrados"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "Ordenar"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "Ordenar por esta columna"
 

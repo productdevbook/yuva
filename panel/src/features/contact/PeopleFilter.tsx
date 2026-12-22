@@ -79,7 +79,7 @@ function TagFilters({ ids, onChange }: { ids: string[]; onChange: (ids: string[]
 export function ActiveFilters({ directory: { value, set, filters, matching } }: { directory: Directory }) {
   const names = useFilterNames()
   return (
-    <div className="flex flex-wrap gap-2 empty:hidden">
+    <div className="flex flex-wrap items-center gap-2 border-b px-4 py-2 empty:hidden max-sm:px-3">
       <ScopeChip />
       {filters.map((f) => {
         const remove = () => set({ [f]: "" })

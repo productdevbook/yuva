@@ -13,6 +13,7 @@ import { useListName } from "@/features/inbox/viewNames"
 import { useViewActions } from "@/features/inbox/views/useViewActions"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useLatest } from "@/hooks/use-latest"
+import { useMediaQuery } from "@/hooks/use-media-query"
 import { autoOpen, useAutoOpened } from "@/lib/autoOpen"
 import { lazy } from "@/lib/lazy"
 import { useViewing } from "@/lib/realtime"
@@ -34,6 +35,7 @@ export function InboxPage() {
   const { id, view, href, params } = address
   const views = useViewActions(address)
   const [folded, setFolded] = useNavFolded()
+  const wide = useMediaQuery("(min-width: 1280px)")
   const [selecting, setSelecting] = useState(false)
   const rows = useRef<string[]>([])
   const [ids, setIds] = useState<string[]>([])
@@ -87,28 +89,42 @@ export function InboxPage() {
         : view === "suggested"
           ? SuggestedDrafts
           : ConversationList
+  const pane = wide && !!id && !composing
   if (opened)
     return (
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <Suspense fallback={null}>
-          {composing ? (
-            <NewMail key={params.get("draft") ?? "new"} address={address} onClose={toList} />
-          ) : (
-            id && (
-              <ConversationView
-                key={id}
-                id={id}
-                active={!selecting}
-                back={href()}
-                place={listName}
-                list={listPlace}
-                onNext={next}
-                onReturn={() => here.current && void navigate(href({}, id))}
-                onLeave={toList}
-              />
-            )
-          )}
-        </Suspense>
+      <div className="flex min-h-0 min-w-0 flex-1">
+        {pane && (
+          <section
+            aria-label={t`Conversations`}
+            className="@container flex w-[380px] shrink-0 flex-col gap-4 overflow-y-auto border-e bg-ground p-4"
+          >
+            <Suspense fallback={null}>
+              <List key={view} address={address} views={views} split onRows={onRows} onSelecting={setSelecting} />
+            </Suspense>
+          </section>
+        )}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <Suspense fallback={null}>
+            {composing ? (
+              <NewMail key={params.get("draft") ?? "new"} address={address} onClose={toList} />
+            ) : (
+              id && (
+                <ConversationView
+                  key={id}
+                  id={id}
+                  active={!selecting}
+                  back={href()}
+                  place={listName}
+                  list={listPlace}
+                  onNext={next}
+                  onReturn={() => here.current && void navigate(href({}, id))}
+                  onLeave={toList}
+                />
+              )
+            )}
+          </Suspense>
+        </div>
+        {pane && views.dialogs}
       </div>
     )
   const unfold = folded && (
@@ -125,7 +141,7 @@ export function InboxPage() {
       )}
       <section
         aria-label={t`Conversations`}
-        className="mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-4 p-4 pb-28 md:p-6 lg:pb-8"
+        className="@container mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-4 p-4 pb-28 md:p-6 lg:pb-8"
       >
         <AwayNotices address={address} />
         <Suspense fallback={null}>

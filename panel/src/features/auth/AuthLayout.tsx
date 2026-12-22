@@ -23,29 +23,28 @@ export function AuthLayout({
   children?: React.ReactNode
 }) {
   return (
-    <div className="flex min-h-svh flex-col bg-band">
+    <div className="flex min-h-svh flex-col bg-ground">
       <AuthBar context={context} />
-      <main className="flex flex-1 flex-col items-center justify-center px-4 py-8 sm:py-12">
-        <section
-          className={cn(
-            "flex w-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-xs",
-            wide ? "max-w-lg" : "max-w-sm"
-          )}
-        >
-          <div className="flex flex-col gap-5 p-5 sm:p-6">
+      <main className="flex flex-1 flex-col items-center justify-center px-4 py-12">
+        <section className={cn("flex w-full flex-col", wide ? "max-w-[520px]" : "max-w-[400px]")}>
+          <div className="mb-6 flex items-center gap-2 text-base font-semibold">
+            <span aria-hidden className="grid size-8 place-items-center rounded-lg bg-brand text-white">
+              Y
+            </span>
+            Yuva
+          </div>
+          <div className="flex flex-col gap-4">
             {icon}
-            <header className="flex flex-col gap-1.5">
-              <h1 className="text-xl leading-snug font-medium text-balance">{title}</h1>
-              {description && <div className="text-[15px] text-muted-foreground">{description}</div>}
+            <header className="flex flex-col gap-2">
+              <h1 className="text-2xl leading-8 font-semibold text-balance">{title}</h1>
+              {description && <div className="text-ink-quiet">{description}</div>}
             </header>
             {children}
           </div>
-          {band && <div className="flex flex-col gap-3 border-t bg-band p-5 sm:px-6">{band}</div>}
-          {actions && (
-            <div className="flex flex-wrap items-center justify-end gap-2 border-t px-5 py-4 sm:px-6">{actions}</div>
-          )}
+          {band && <div className="mt-6 flex flex-col gap-3 rounded-xl border bg-card p-4">{band}</div>}
+          {actions && <div className="mt-6 flex flex-wrap items-center justify-end gap-2">{actions}</div>}
           {footer && (
-            <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t px-3 py-2 text-sm [&>span]:px-2">
+            <footer className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t pt-3 text-[13px] text-ink-quiet [&>span]:px-2">
               {footer}
             </footer>
           )}

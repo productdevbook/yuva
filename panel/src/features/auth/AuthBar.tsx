@@ -18,10 +18,8 @@ export function AuthBar({ context }: { context?: React.ReactNode }) {
   useTheme()
   const dark = isDark()
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4">
-      <img src="/favicon.svg" alt="" className="size-6" />
-      <span className="font-semibold">Yuva</span>
-      {context && <span className="ms-1 min-w-0 truncate text-sm text-muted-foreground">{context}</span>}
+    <header className="flex h-14 shrink-0 items-center gap-2 px-4">
+      {context && <span className="min-w-0 truncate text-[13px] text-ink-quiet">{context}</span>}
       <div className="ms-auto flex shrink-0 items-center gap-1">
         <MenuButton
           align="end"

@@ -6119,7 +6119,6 @@ msgstr "Claude ورک اسپیس ID"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "مانیٹر کھولیں"
 msgid "Open the note"
 msgstr "نوٹ کھولیں"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "سب سے پرانی گفتگو کھولیں"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "نام یا ای میل سے تلاش کریں"
 msgid "Search by name or e-mail address"
 msgstr "نام یا ای میل پتے سے تلاش کریں"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "نام، ای میل یا آئی ڈی سے تلاش کریں"
 
@@ -19874,7 +19877,6 @@ msgstr "میکروز تلاش کریں"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "لوگوں کو تلاش کریں"
@@ -20036,10 +20038,6 @@ msgstr "{label} منتخب کریں"
 msgid "Select {name}"
 msgstr "{name} منتخب کریں"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "{person} منتخب کریں"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "{text} منتخب کریں"
@@ -20083,10 +20081,6 @@ msgstr "برآمد کرنے کے لیے زیادہ سے زیادہ {max} افر�
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "گفتگوئیں منتخب کریں"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "دکھائے گئے تمام لوگوں کو منتخب کریں"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "ترتیب"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "اس کالم کے لحاظ سے ترتیب دیں"
 

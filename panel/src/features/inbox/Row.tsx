@@ -61,7 +61,7 @@ export function RowProduct({ inboxId }: { inboxId: string }) {
   return (
     <>
       <Dot />
-      <span className="flex min-w-0 items-center gap-1.5 md:shrink-0">
+      <span className="flex min-w-0 items-center gap-1.5 @3xl:shrink-0">
         <ProductMark inbox={inbox} size="xs" />
         <span className="truncate">{inbox.name}</span>
       </span>
@@ -121,7 +121,7 @@ export function Row({
         className={cn(
           "flex items-start gap-2.5 pe-4 outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
           compact ? "py-1.5" : "py-3",
-          pick ? (phone ? "ps-4 md:ps-11" : "ps-11") : "ps-4",
+          pick ? (phone ? "ps-4 @3xl:ps-11" : "ps-11") : "ps-4",
           (cursor || current) && "bg-muted/70"
         )}
       >
@@ -132,36 +132,36 @@ export function Row({
         />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           {phone && (
-            <span className="flex min-w-0 items-center gap-1.5 text-sm md:hidden">
+            <span className="flex min-w-0 items-center gap-1.5 text-sm @3xl:hidden">
               <span className="flex min-w-0 flex-1 items-center gap-1.5">{top}</span>
             </span>
           )}
-          <span className="flex min-w-0 items-center gap-x-1.5 gap-y-1 md:flex-wrap">
+          <span className="flex min-w-0 items-center gap-x-1.5 gap-y-1 @3xl:flex-wrap">
             <span className={cn("min-w-0 truncate text-[15px] leading-6", unread && "font-medium text-foreground")}>
               {title}
             </span>
-            {tags && <span className={cn("contents", phone && "max-md:hidden")}>{tags}</span>}
+            {tags && <span className={cn("contents", phone && "@max-3xl:hidden")}>{tags}</span>}
           </span>
           <span
             className={cn(
               "flex min-w-0 items-center gap-x-1.5 text-[13px] text-muted-foreground",
-              phone && "max-md:hidden"
+              phone && "@max-3xl:hidden"
             )}
           >
             {sub}
           </span>
           {phone && (
-            <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground md:hidden">
+            <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground @3xl:hidden">
               {phoneSub}
             </span>
           )}
         </span>
         {end && (
-          <span className={cn("flex shrink-0 items-center gap-2 self-center", phone && "max-md:hidden")}>{end}</span>
+          <span className={cn("flex shrink-0 items-center gap-2 self-center", phone && "@max-3xl:hidden")}>{end}</span>
         )}
       </Link>
       {pick && (
-        <div className={cn("absolute start-4 flex", compact ? "top-2.5" : "top-4", phone && "max-md:hidden")}>
+        <div className={cn("absolute start-4 flex", compact ? "top-2.5" : "top-4", phone && "@max-3xl:hidden")}>
           <Checkbox
             checked={pick.checked}
             aria-label={t`Select ${label}`}

@@ -6119,7 +6119,6 @@ msgstr "Claude ವರ್ಕ್‌ಸ್ಪೇಸ್ ID"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "ಮಾನಿಟರ್ ತೆರೆಯಿರಿ"
 msgid "Open the note"
 msgstr "ಟಿಪ್ಪಣಿ ತೆರೆಯಿರಿ"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "ಅತ್ಯಂತ ಹಳೆಯ ಸಂಭಾಷಣೆ ತೆರೆಯಿರಿ"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "ಹೆಸರು ಅಥವಾ ಇ-ಮೇಲ್‌ನಿಂದ ಹುಡ�
 msgid "Search by name or e-mail address"
 msgstr "ಹೆಸರು ಅಥವಾ ಇಮೇಲ್ ವಿಳಾಸದ ಮೂಲಕ ಹುಡುಕಿ"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "ಹೆಸರು, ಇಮೇಲ್ ಅಥವಾ ಐಡಿ ಮೂಲಕ ಹುಡುಕಿ"
 
@@ -19874,7 +19877,6 @@ msgstr "ಮ್ಯಾಕ್ರೋಗಳನ್ನು ಹುಡುಕಿ"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "ಜನರನ್ನು ಹುಡುಕಿ"
@@ -20036,10 +20038,6 @@ msgstr "{label} ಆಯ್ಕೆಮಾಡಿ"
 msgid "Select {name}"
 msgstr "{name} ಆಯ್ಕೆಮಾಡಿ"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "{person} ಆಯ್ಕೆಮಾಡಿ"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "{text} ಆಯ್ಕೆಮಾಡಿ"
@@ -20083,10 +20081,6 @@ msgstr "ರಫ್ತು ಮಾಡಲು ಗರಿಷ್ಠ {max} ಜನರನ್
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "ಸಂಭಾಷಣೆಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "ತೋರಿಸಿರುವ ಎಲ್ಲರನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "ವಿಂಗಡಿಸಿ"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "ಈ ಕಾಲಮ್ ಮೂಲಕ ವಿಂಗಡಿಸಿ"
 

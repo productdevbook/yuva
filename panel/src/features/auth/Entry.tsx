@@ -3,10 +3,11 @@ import { ChevronRightIcon } from "lucide-react"
 import { useRouter } from "@hamur/adapter-react"
 
 import { Button } from "@/components/ui/button"
-import { Item, ItemActions, ItemContent, ItemGroup } from "@/components/ui/item"
+import { WorkspaceMark } from "@/app/WorkspaceMenu"
 import { AuthLayout } from "@/features/auth/AuthLayout"
 import type { Me } from "@/lib/api"
 import { useSignOut } from "@/lib/session"
+import { useEnumText } from "@/lib/enums"
 
 export function SignOutButton() {
   const signOut = useSignOut()
@@ -35,26 +36,26 @@ export function NoWorkspace({ email }: { email: string }) {
 }
 
 export function WorkspacePicker({ me, onChoose }: { me: Me; onChoose: (id: string) => void }) {
+  const { role } = useEnumText()
   return (
     <AuthLayout title={<Trans>Choose a workspace</Trans>} footer={<SignOutButton />}>
-      <ItemGroup>
+      <div className="flex flex-col overflow-hidden rounded-xl border bg-card">
         {me.memberships.map((m) => (
-          <Item
+          <button
             key={m.workspace.id}
-            variant="outline"
-            size="sm"
-            className="text-start"
-            render={<button type="button" onClick={() => onChoose(m.workspace.id)} />}
+            type="button"
+            onClick={() => onChoose(m.workspace.id)}
+            className="flex min-h-16 items-center gap-3 border-t px-4 py-3 text-start outline-none first:border-t-0 hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
-            <ItemContent className="min-w-0">
-              <span className="truncate font-medium">{m.workspace.name}</span>
-            </ItemContent>
-            <ItemActions>
-              <ChevronRightIcon className="size-4 rtl:rotate-180" />
-            </ItemActions>
-          </Item>
+            <WorkspaceMark name={m.workspace.name} logo={m.workspace.logo_url} className="size-10 text-base" />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate font-semibold">{m.workspace.name}</span>
+              <span className="truncate text-[13px] text-ink-quiet">{role[m.role]}</span>
+            </span>
+            <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-icon-quiet rtl:rotate-180" />
+          </button>
         ))}
-      </ItemGroup>
+      </div>
     </AuthLayout>
   )
 }

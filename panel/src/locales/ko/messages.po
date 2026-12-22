@@ -6119,7 +6119,6 @@ msgstr "Claude 워크스페이스 ID"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "모니터 열기"
 msgid "Open the note"
 msgstr "메모 열기"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "가장 오래된 대화 열기"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "이름이나 이메일로 검색"
 msgid "Search by name or e-mail address"
 msgstr "이름 또는 이메일 주소로 검색"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "이름, 이메일, ID로 검색"
 
@@ -19874,7 +19877,6 @@ msgstr "매크로 검색"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "사람 검색"
@@ -20036,10 +20038,6 @@ msgstr "{label} 선택"
 msgid "Select {name}"
 msgstr "{name} 선택"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "{person} 선택"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "{text} 선택"
@@ -20083,10 +20081,6 @@ msgstr "내보내려면 사람을 최대 {max}명까지 선택하세요"
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "대화 선택"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "표시된 모든 사람 선택"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "정렬"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "이 열 기준으로 정렬"
 

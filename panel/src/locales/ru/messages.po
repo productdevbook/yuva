@@ -6119,7 +6119,6 @@ msgstr "ID рабочего пространства Claude"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "Открыть монитор"
 msgid "Open the note"
 msgstr "Открыть заметку"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "Открыть самый старый разговор"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "Поиск по имени или e-mail"
 msgid "Search by name or e-mail address"
 msgstr "Поиск по имени или адресу e-mail"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Поиск по имени, e-mail или ID"
 
@@ -19874,7 +19877,6 @@ msgstr "Поиск макросов"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Искать людей"
@@ -20036,10 +20038,6 @@ msgstr "Выбрать {label}"
 msgid "Select {name}"
 msgstr "Выбрать: {name}"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "Выбрать {person}"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "Выбрать {text}"
@@ -20083,10 +20081,6 @@ msgstr "Выберите не более {max} человек, чтобы экс
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "Выбрать диалоги"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "Выбрать всех показанных"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "Сортировка"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "Сортировать по этому столбцу"
 

@@ -6119,7 +6119,6 @@ msgstr "Claude वर्कस्पेस ID"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "मॉनिटर खोलें"
 msgid "Open the note"
 msgstr "नोट खोलें"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "सबसे पुरानी बातचीत खोलें"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "नाम या ईमेल से खोजें"
 msgid "Search by name or e-mail address"
 msgstr "नाम या ईमेल पते से खोजें"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "नाम, ईमेल या आईडी से खोजें"
 
@@ -19874,7 +19877,6 @@ msgstr "मैक्रो खोजें"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "लोगों को खोजें"
@@ -20036,10 +20038,6 @@ msgstr "{label} चुनें"
 msgid "Select {name}"
 msgstr "{name} चुनें"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "{person} चुनें"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "{text} चुनें"
@@ -20083,10 +20081,6 @@ msgstr "एक्सपोर्ट करने के लिए ज़्य�
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "बातचीत चुनें"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "दिख रहे सभी लोगों को चुनें"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "क्रमबद्ध करें"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "इस कॉलम से क्रमबद्ध करें"
 

@@ -6119,7 +6119,6 @@ msgstr "Claude 工作区 ID"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "打开监控"
 msgid "Open the note"
 msgstr "打开备注"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "打开最早的对话"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "按姓名或邮箱搜索"
 msgid "Search by name or e-mail address"
 msgstr "按姓名或邮箱地址搜索"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "按姓名、邮箱或 ID 搜索"
 
@@ -19874,7 +19877,6 @@ msgstr "搜索宏"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "搜索人员"
@@ -20036,10 +20038,6 @@ msgstr "选择{label}"
 msgid "Select {name}"
 msgstr "选择 {name}"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "选择 {person}"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "选择{text}"
@@ -20083,10 +20081,6 @@ msgstr "最多选择 {max} 个联系人进行导出"
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "选择对话"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "选择显示的所有人"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "排序"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "按此列排序"
 

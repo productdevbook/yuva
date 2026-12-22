@@ -6119,7 +6119,6 @@ msgstr "Claude-työtilan tunnus"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "Avaa seuranta"
 msgid "Open the note"
 msgstr "Avaa muistiinpano"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "Avaa vanhin keskustelu"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "Hae nimellä tai sähköpostilla"
 msgid "Search by name or e-mail address"
 msgstr "Hae nimellä tai sähköpostiosoitteella"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Hae nimellä, sähköpostilla tai tunnuksella"
 
@@ -19874,7 +19877,6 @@ msgstr "Hae makroja"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Hae henkilöitä"
@@ -20036,10 +20038,6 @@ msgstr "Valitse {label}"
 msgid "Select {name}"
 msgstr "Valitse {name}"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "Valitse {person}"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "Valitse {text}"
@@ -20083,10 +20081,6 @@ msgstr "Valitse enintään {max} henkilöä viedäksesi heidät"
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "Valitse keskusteluja"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "Valitse kaikki näytetyt henkilöt"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "Lajittele"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "Lajittele tämän sarakkeen mukaan"
 

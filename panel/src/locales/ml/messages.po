@@ -6119,7 +6119,6 @@ msgstr "Claude വർക്ക്സ്പേസ് ID"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "മോണിറ്റർ തുറക്കുക"
 msgid "Open the note"
 msgstr "കുറിപ്പ് തുറക്കുക"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "ഏറ്റവും പഴയ സംഭാഷണം തുറക്കുക"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "പേരോ ഇ-മെയിലോ ഉപയോഗിച്ച് ത�
 msgid "Search by name or e-mail address"
 msgstr "പേരോ ഇ-മെയിൽ വിലാസമോ ഉപയോഗിച്ച് തിരയുക"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "പേര്, ഇ-മെയിൽ അല്ലെങ്കിൽ ഐഡി ഉപയോഗിച്ച് തിരയുക"
 
@@ -19874,7 +19877,6 @@ msgstr "മാക്രോകൾ തിരയുക"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "ആളുകളെ തിരയുക"
@@ -20036,10 +20038,6 @@ msgstr "{label} തിരഞ്ഞെടുക്കുക"
 msgid "Select {name}"
 msgstr "{name} തിരഞ്ഞെടുക്കുക"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "{person} തിരഞ്ഞെടുക്കുക"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "{text} തിരഞ്ഞെടുക്കുക"
@@ -20083,10 +20081,6 @@ msgstr "കയറ്റുമതി ചെയ്യാൻ പരമാവധി 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "സംഭാഷണങ്ങൾ തിരഞ്ഞെടുക്കുക"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "കാണിച്ചിരിക്കുന്ന എല്ലാവരെയും തിരഞ്ഞെടുക്കുക"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "അടുക്കുക"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "ഈ കോളം അനുസരിച്ച് ക്രമീകരിക്കുക"
 

@@ -6119,7 +6119,6 @@ msgstr "Claude ওয়ার্কস্পেস ID"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "মনিটর খুলুন"
 msgid "Open the note"
 msgstr "নোট খুলুন"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "সবচেয়ে পুরোনো কথোপকথন খুলুন"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "নাম বা ইমেইল দিয়ে খুঁজুন"
 msgid "Search by name or e-mail address"
 msgstr "নাম বা ইমেল ঠিকানা দিয়ে খুঁজুন"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "নাম, ইমেল বা আইডি দিয়ে খুঁজুন"
 
@@ -19874,7 +19877,6 @@ msgstr "ম্যাক্রো খুঁজুন"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "লোক খুঁজুন"
@@ -20036,10 +20038,6 @@ msgstr "{label} বেছে নিন"
 msgid "Select {name}"
 msgstr "{name} নির্বাচন করুন"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "{person} বেছে নিন"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "{text} বেছে নিন"
@@ -20083,10 +20081,6 @@ msgstr "এক্সপোর্ট করতে সর্বোচ্চ {max} 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "কথোপকথন বেছে নিন"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "দেখানো সবাইকে বেছে নিন"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "সাজান"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "এই কলাম অনুযায়ী সাজান"
 

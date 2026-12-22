@@ -6119,7 +6119,6 @@ msgstr "ID робочого простору Claude"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "Відкрити монітор"
 msgid "Open the note"
 msgstr "Відкрити нотатку"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "Відкрити найстарішу розмову"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "Пошук за ім’ям або e-mail"
 msgid "Search by name or e-mail address"
 msgstr "Шукати за іменем або адресою електронної пошти"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Шукати за іменем, поштою або ідентифікатором"
 
@@ -19874,7 +19877,6 @@ msgstr "Пошук макросів"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Шукати людей"
@@ -20036,10 +20038,6 @@ msgstr "Вибрати {label}"
 msgid "Select {name}"
 msgstr "Вибрати: {name}"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "Вибрати {person}"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "Вибрати {text}"
@@ -20083,10 +20081,6 @@ msgstr "Виберіть не більше {max} людей, щоб експор
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "Вибрати розмови"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "Вибрати всіх показаних"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "Сортування"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "Сортувати за цим стовпцем"
 

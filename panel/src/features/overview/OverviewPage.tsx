@@ -1,7 +1,9 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { InboxIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 
 import { EmptyPage } from "@/components/EmptyPage"
+import { LinkButton } from "@/components/LinkButton"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Page } from "@/components/Page"
 import { SetupProgress, Upcoming } from "@/features/overview/Aside"
@@ -90,6 +92,7 @@ export function OverviewPage() {
   const error = (!home.data && home.error) || (!products && inboxes.error)
   const loaded = home.data && products ? parts(home.data, products) : undefined
   const count = products?.length ?? 0
+  const oldest = home.data?.inbox.waiting_conversations[0]
   return (
     <Page
       title={t`Overview`}
@@ -105,11 +108,19 @@ export function OverviewPage() {
         </span>
       }
       actions={
-        loaded?.aside && (
-          <span className="max-sm:hidden">
-            <PeriodPicker value={days} onChange={setDays} />
-          </span>
-        )
+        <>
+          {loaded?.aside && (
+            <span className="max-sm:hidden">
+              <PeriodPicker value={days} onChange={setDays} />
+            </span>
+          )}
+          {oldest && (
+            <LinkButton to={`/inbox/${oldest.id}`}>
+              <InboxIcon data-icon="inline-start" />
+              <Trans>Open the oldest conversation</Trans>
+            </LinkButton>
+          )}
+        </>
       }
       aside={loaded?.aside}
     >

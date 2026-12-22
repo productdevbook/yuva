@@ -170,18 +170,29 @@ export function Page({
   ) : (
     children
   )
-  const counted = count === undefined ? note : i18n.number(count)
+  const short = typeof note === "number" || (typeof note === "string" && note.length <= 12)
+  const counted = count === undefined ? (short ? note : undefined) : i18n.number(count)
+  const quiet = !short && note ? note : undefined
+  const line =
+    quiet && (meta ?? sub) ? (
+      <>
+        <span>{quiet}</span>
+        {meta ?? sub}
+      </>
+    ) : (
+      (meta ?? sub ?? quiet)
+    )
   const head = (
     <div className="flex flex-col">
       {back && !crumbs && <div className="mb-1">{back}</div>}
       <PageHead
-        title={crumbs?.name ?? heading}
+        title={crumbs ? (named ?? title) : heading}
         count={crumbs ? undefined : counted}
         badges={crumbs?.badges}
         trail={crumbs?.trail}
         menu={crumbs?.menu}
         actions={actions}
-        sub={meta ?? sub}
+        sub={line}
         hideTitleOnPhone={!titleOnPhone}
       />
       {nav && <div className="mt-4">{nav}</div>}

@@ -6119,7 +6119,6 @@ msgstr "Claude-munkaterület azonosítója"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "Figyelő megnyitása"
 msgid "Open the note"
 msgstr "Jegyzet megnyitása"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "A legrégebbi beszélgetés megnyitása"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "Keresés név vagy e-mail szerint"
 msgid "Search by name or e-mail address"
 msgstr "Keresés név vagy e-mail-cím alapján"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Keresés név, e-mail vagy azonosító alapján"
 
@@ -19874,7 +19877,6 @@ msgstr "Makrók keresése"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Személyek keresése"
@@ -20036,10 +20038,6 @@ msgstr "{label} kijelölése"
 msgid "Select {name}"
 msgstr "{name} kijelölése"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "{person} kijelölése"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "{text} kijelölése"
@@ -20083,10 +20081,6 @@ msgstr "Az exportáláshoz legfeljebb {max} személyt jelölj ki"
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "Beszélgetések kijelölése"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "Az összes megjelenített személy kijelölése"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "Rendezés"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "Rendezés ezen oszlop szerint"
 

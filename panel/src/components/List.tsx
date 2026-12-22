@@ -405,29 +405,33 @@ export function ListFoot({
   return (
     <div className="flex min-h-12 items-center gap-2 border-t px-4 text-ink-quiet">
       <span className="min-w-0 truncate">{range}</span>
-      {paged && (
+      {(paged || page) && (
         <span className="ms-auto flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="icon-sm"
-            className="max-sm:size-11"
-            aria-label={t`Previous page`}
-            disabled={!onPrev}
-            onClick={onPrev}
-          >
-            <ChevronLeftIcon className="rtl:rotate-180" />
-          </Button>
+          {paged && (
+            <Button
+              variant="outline"
+              size="icon-sm"
+              className="max-sm:size-11"
+              aria-label={t`Previous page`}
+              disabled={!onPrev}
+              onClick={onPrev}
+            >
+              <ChevronLeftIcon className="rtl:rotate-180" />
+            </Button>
+          )}
           {page && <span className="text-[13px] tabular-nums">{page}</span>}
-          <Button
-            variant="outline"
-            size="icon-sm"
-            className="max-sm:size-11"
-            aria-label={t`Next page`}
-            disabled={!onNext}
-            onClick={onNext}
-          >
-            <ChevronRightIcon className="rtl:rotate-180" />
-          </Button>
+          {paged && (
+            <Button
+              variant="outline"
+              size="icon-sm"
+              className="max-sm:size-11"
+              aria-label={t`Next page`}
+              disabled={!onNext}
+              onClick={onNext}
+            >
+              <ChevronRightIcon className="rtl:rotate-180" />
+            </Button>
+          )}
         </span>
       )}
     </div>

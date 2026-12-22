@@ -6119,7 +6119,6 @@ msgstr "Claude वर्कस्पेस ID"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16305,6 +16304,10 @@ msgstr "मॉनिटर उघडा"
 msgid "Open the note"
 msgstr "नोट उघडा"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "सर्वात जुने संभाषण उघडा"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19773,8 +19776,8 @@ msgstr "नाव किंवा ईमेलने शोधा"
 msgid "Search by name or e-mail address"
 msgstr "नाव किंवा ईमेल पत्त्याने शोधा"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "नाव, ईमेल किंवा आयडीने शोधा"
 
@@ -19874,7 +19877,6 @@ msgstr "मॅक्रो शोधा"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "लोक शोधा"
@@ -20036,10 +20038,6 @@ msgstr "{label} निवडा"
 msgid "Select {name}"
 msgstr "{name} निवडा"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "{person} निवडा"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "{text} निवडा"
@@ -20083,10 +20081,6 @@ msgstr "एक्स्पोर्ट करण्यासाठी जास�
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "संभाषणे निवडा"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "दाखवलेल्या सर्वांना निवडा"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21780,7 +21774,6 @@ msgstr "क्रमवारी"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "या स्तंभानुसार क्रमवारी लावा"
 

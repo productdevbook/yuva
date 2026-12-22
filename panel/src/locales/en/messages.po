@@ -6113,7 +6113,6 @@ msgstr "Claude workspace ID"
 
 #: src/components/List.tsx
 #: src/components/SearchField.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
@@ -16299,6 +16298,10 @@ msgstr "Open the monitor"
 msgid "Open the note"
 msgstr "Open the note"
 
+#: src/features/overview/OverviewPage.tsx
+msgid "Open the oldest conversation"
+msgstr "Open the oldest conversation"
+
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
 msgid "Open the page"
@@ -19767,8 +19770,8 @@ msgstr "Search by name or e-mail"
 msgid "Search by name or e-mail address"
 msgstr "Search by name or e-mail address"
 
+#: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Search by name, e-mail or id"
 
@@ -19868,7 +19871,6 @@ msgstr "Search macros"
 
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
-#: src/features/contact/PeopleSearch.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Search people"
@@ -20030,10 +20032,6 @@ msgstr "Select {label}"
 msgid "Select {name}"
 msgstr "Select {name}"
 
-#: src/features/contact/PeopleTable.tsx
-msgid "Select {person}"
-msgstr "Select {person}"
-
 #: src/features/notifications/FeedRows.tsx
 msgid "Select {text}"
 msgstr "Select {text}"
@@ -20077,10 +20075,6 @@ msgstr "Select at most {max} people to export them"
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
 msgstr "Select conversations"
-
-#: src/features/contact/PeopleTable.tsx
-msgid "Select everyone shown"
-msgstr "Select everyone shown"
 
 #: src/features/contact/PeopleBulk.tsx
 msgid "Select exactly two people to merge them"
@@ -21774,7 +21768,6 @@ msgstr "Sort"
 
 #: src/components/DataTable.tsx
 #: src/components/List.tsx
-#: src/features/contact/PeopleTable.tsx
 msgid "Sort by this column"
 msgstr "Sort by this column"
 
