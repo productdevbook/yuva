@@ -1028,6 +1028,7 @@ msgstr "Định dạng"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
 msgstr "Từ"
 
@@ -2431,6 +2432,7 @@ msgstr "Số lần trang được đánh giá là không hữu ích."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
 msgstr "Đến"
 

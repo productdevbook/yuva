@@ -1028,8 +1028,9 @@ msgstr "Muoto"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
-msgstr "Lähettäjä"
+msgstr "Alkaa"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
@@ -2431,8 +2432,9 @@ msgstr "Kuinka monta kertaa sivu arvioitiin ei hyödylliseksi."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "Vastaanottaja"
+msgstr "Päättyy"
 
 #: src/features/analytics/text.ts
 msgid "Today"

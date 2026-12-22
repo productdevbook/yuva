@@ -47,7 +47,7 @@ export function ExportDialog({ list, onClose }: { list: MailingList; onClose: ()
     >
       <Field>
         <FieldLabel htmlFor="export-since">
-          <Trans>From (optional)</Trans>
+          <Trans context="date range">From (optional)</Trans>
         </FieldLabel>
         <Input id="export-since" type="date" value={since} onChange={(e) => setSince(e.target.value)} />
         {!status && (

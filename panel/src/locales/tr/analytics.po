@@ -1028,6 +1028,7 @@ msgstr "Biçim"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
 msgstr "Başlangıç"
 
@@ -2431,6 +2432,7 @@ msgstr "Sayfanın yararlı değil olarak değerlendirilme sayısı."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
 msgstr "Bitiş"
 

@@ -1028,6 +1028,7 @@ msgstr "Format"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
 msgstr "Od"
 
@@ -2431,8 +2432,9 @@ msgstr "Koliko je puta stranica ocijenjena nekorisnom."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "Prima"
+msgstr "Do"
 
 #: src/features/analytics/text.ts
 msgid "Today"

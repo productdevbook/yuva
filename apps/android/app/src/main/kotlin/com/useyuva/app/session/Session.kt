@@ -5,17 +5,14 @@ import com.useyuva.app.api.ApiClient
 import com.useyuva.app.api.ApiException
 import com.useyuva.app.api.ApiRequest
 import com.useyuva.app.api.Server
+import com.useyuva.app.api.Socket
 import com.useyuva.app.api.Transport
+import com.useyuva.app.api.neverLeft
 import com.useyuva.app.signin.Grant
 import com.useyuva.app.signin.OAuthClient
 import com.useyuva.app.signin.OAuthFailure
 import java.io.IOException
-import java.net.ConnectException
-import java.net.NoRouteToHostException
-import java.net.UnknownHostException
 import java.time.Instant
-import javax.net.ssl.SSLHandshakeException
-import javax.net.ssl.SSLPeerUnverifiedException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -64,14 +61,18 @@ class Session(
     private var lastInLine: Job? = null
     private var closed = false
 
-    suspend fun <T> send(request: ApiRequest<T>): T = withContext(serial) {
+    suspend fun <T> send(request: ApiRequest<T>): T = authorized { api.send(request, it) }
+
+    suspend fun connect(request: ApiRequest<*>): Socket = authorized { api.connect(request, it) }
+
+    private suspend fun <T> authorized(call: suspend (String) -> T): T = withContext(serial) {
         var tokens = current()
         if (tokens.expiresAt - clock.now().toEpochMilli() < EARLY.inWholeMilliseconds) tokens = refreshed(tokens)
         try {
-            api.send(request, tokens.access)
+            call(tokens.access)
         } catch (error: ApiException) {
             if (error.status != 401) throw error
-            api.send(request, refreshed(tokens).access)
+            call(refreshed(tokens).access)
         }
     }
 
@@ -225,9 +226,7 @@ class Session(
         val SAVE_PAUSES = listOf(100.milliseconds, 500.milliseconds)
 
         fun answerMayBeLost(error: Exception): Boolean = when (error) {
-            is UnknownHostException, is ConnectException, is NoRouteToHostException,
-            is SSLHandshakeException, is SSLPeerUnverifiedException -> false
-            is IOException -> true
+            is IOException -> !error.neverLeft
             is ApiException -> error.status >= 500 || error.status == 200
             else -> false
         }

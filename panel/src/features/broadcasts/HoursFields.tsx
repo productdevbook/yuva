@@ -108,7 +108,7 @@ export function HoursFields({
           <div className="grid grid-cols-2 gap-4">
             <Field data-invalid={bad || undefined}>
               <FieldLabel htmlFor="hours-start">
-                <Trans>From</Trans>
+                <Trans context="date range">From</Trans>
               </FieldLabel>
               <Input
                 id="hours-start"

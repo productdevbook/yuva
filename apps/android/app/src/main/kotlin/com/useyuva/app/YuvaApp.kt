@@ -24,6 +24,8 @@ class YuvaApp : Application() {
                 tokens = secrets("tokens"),
                 revocations = secrets("revocations"),
                 file = AccountFile(File(noBackupFilesDir, "accounts.json")),
+                attachments = File(cacheDir, "attachments"),
+                data = File(noBackupFilesDir, "data"),
                 scope = scope,
                 backgroundTime = ServiceBackgroundTime(this),
             ),

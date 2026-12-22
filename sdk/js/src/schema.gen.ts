@@ -14727,9 +14727,10 @@ export interface paths {
         /**
          * Live events for a contact (WebSocket)
          * @description Upgrades to a WebSocket that streams the events of the contact's own conversations in the
-         *     session's inbox. Authenticate with the session token, either as the `token` query
-         *     parameter or as a WebSocket subprotocol: offer `yuva` and `yuva.token.<token>`
-         *     (`new WebSocket(url, ["yuva", "yuva.token." + token])`); the server selects `yuva`.
+         *     session's inbox. Authenticate with the session token as a WebSocket subprotocol: offer
+         *     `yuva` and `yuva.token.<token>`
+         *     (`new WebSocket(url, ["yuva", "yuva.token." + token])`); the server selects `yuva`. A token
+         *     in the URL would end up in logs, so `?token=` is refused with `401`.
          *     Cookies are not used. A browser's `Origin` must be one of the channel's allowed origins.
          *
          *     Every server message is one JSON text frame matching `ClientRealtimeMessage`. Stored events
@@ -57473,8 +57474,6 @@ export interface operations {
     clientRealtime: {
         parameters: {
             query?: {
-                /** @description The contact session token, when it is not sent as a subprotocol. */
-                token?: string;
                 /** @description Replay the events after this one before streaming live ones. */
                 last_event_id?: number;
                 /**
