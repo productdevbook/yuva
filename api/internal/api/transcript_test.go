@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -428,6 +429,79 @@ func TestConfirmedTranscriptRunTwiceSendsOne(t *testing.T) {
 	}
 	if n := h.count("SELECT count(*) FROM messages WHERE conversation_id = $1 AND event ->> 'type' = 'transcript_sent'", conv); n != 1 {
 		t.Fatalf("%d events", n)
+	}
+}
+
+func TestConfirmedTranscriptOfAConversationMergedMeanwhile(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ct.mailChannel()
+	cs := ct.session(h, map[string]any{})
+	from, to := cs.start("first question"), cs.start("second question")
+	typed := unique("visitor") + "@example.com"
+	cs.expect(http.StatusAccepted, "POST", "/client/v1/conversations/"+from+"/transcript", map[string]any{"email": typed})
+	confirmTypedEmail(t, h, confirmLink(t, h.mail.wait(t, typed, 1)[0].Text))
+	queued := h.jobs("confirmed_transcript", ct.ws)
+	if len(queued) != 1 {
+		t.Fatalf("%d jobs", len(queued))
+	}
+	var a api.ConfirmedTranscriptArgs
+	if err := json.Unmarshal(queued[0].args, &a); err != nil {
+		t.Fatal(err)
+	}
+	h.dropJob(queued[0].id)
+	tx := h.begin()
+	execTx(t, tx, "hold the conversation", "SELECT 1 FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE", ct.ws, from)
+	var queueErr error
+	done := behind(h, tx, func() response {
+		queueErr = h.srv.QueueConfirmedTranscript(context.Background(), a)
+		return response{}
+	})
+	execTx(t, tx, "redirect", "INSERT INTO conversation_redirects (from_id, workspace_id, to_id, created_at) VALUES ($2, $1, $3, now())", ct.ws, from, to)
+	execTx(t, tx, "take the source away", "DELETE FROM conversations WHERE workspace_id = $1 AND id = $2", ct.ws, from)
+	commitTx(t, tx)
+	if <-done; queueErr != nil {
+		t.Fatal(queueErr)
+	}
+	if n := h.runTranscripts(ct.ws); n != 1 {
+		t.Fatalf("%d transcripts", n)
+	}
+	if sent, m := h.lastTranscript(); !slices.Equal(sent.to, []string{typed}) || !strings.Contains(m.Text, "second question") {
+		t.Fatalf("to %v: %s", sent.to, m.Text)
+	}
+}
+
+func TestTranscriptJobRunTwiceMailsOnce(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ct.mailChannel()
+	for _, relay := range []string{"", "relay-id@mail.example.com"} {
+		h.smtp.mu.Lock()
+		h.smtp.relay = relay
+		h.smtp.mu.Unlock()
+		cs := verified(ct, h, unique("visitor")+"@example.com", "Ada")
+		conv := cs.start("a question")
+		cs.expect(http.StatusAccepted, "POST", "/client/v1/conversations/"+conv+"/transcript", map[string]any{})
+		queued := h.jobs("transcript_mail", ct.ws)
+		if len(queued) != 1 {
+			t.Fatalf("%d jobs", len(queued))
+		}
+		var a api.TranscriptArgs
+		if err := json.Unmarshal(queued[0].args, &a); err != nil {
+			t.Fatal(err)
+		}
+		before := h.smtp.count()
+		for range 2 {
+			if err := h.srv.SendTranscript(t.Context(), a, false); err != nil {
+				t.Fatal(err)
+			}
+		}
+		h.dropJob(queued[0].id)
+		if n := h.smtp.count() - before; n != 1 {
+			t.Errorf("relay id %q: %d mails", relay, n)
+		}
 	}
 }
 

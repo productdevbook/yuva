@@ -113,6 +113,8 @@ type aiWork struct {
 	parent context.Context
 	began  time.Time
 	res    aiResult
+	// titles is the hash of the titles in step A's prompt while it is asked.
+	titles string
 	// quoted are the passages in the prompts from step B on.
 	quoted []uuid.UUID
 }
@@ -210,12 +212,14 @@ func (w *aiWork) find(ctx context.Context, known []store.ReadAiPassagesRow) (fou
 		return nil, "", err
 	}
 	var a aiUnderstood
+	w.titles = titles.Hash
 	if err := w.call(ctx, oas.AiStepUnderstand, ai.Request{
 		Model: ai.Economy, Stable: aiUnderstandRules + titles.Body, Input: w.situation.line() + aiTurnLines(w.turns),
 		Schema: aiUnderstandSchema, MaxOutput: aiUnderstandOutput,
 	}, &a); err != nil {
 		return nil, "", err
 	}
+	w.titles = ""
 	w.understood(a.Language, a.Question)
 	switch {
 	case a.Intent == aiPerson:
@@ -522,9 +526,16 @@ func (w *aiWork) knownAddresses(ctx context.Context, given []store.ReadAiPassage
 	return known, err
 }
 
-// stillKnown ends the run when a passage it quotes was changed, withdrawn or taken from its readers since it
-// was read: a model gets nothing the agent may no longer know.
+// stillKnown ends the run when a passage or the titles it quotes were changed, withdrawn or taken from their readers
+// since they were read: a model gets nothing the agent may no longer know.
 func (w *aiWork) stillKnown(ctx context.Context) error {
+	if w.titles != "" {
+		titles, err := w.s.aiContext(ctx, w.conn, w.reach(), aiContextTitles)
+		if err == nil && titles.Hash != w.titles {
+			return aiStop(oas.AiHandoverUnsure)
+		}
+		return err
+	}
 	if len(w.quoted) == 0 {
 		return nil
 	}

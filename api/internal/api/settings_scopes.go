@@ -141,6 +141,24 @@ func appliesIn(ids []uuid.UUID, inbox uuid.UUID) bool {
 	return len(ids) == 0 || slices.Contains(ids, inbox)
 }
 
+// keepUnseen adds to checked inbox_ids those of cur the writer does not see. cur is of a row locked for the write, so
+// a deleted inbox is stripped from it before or after.
+func keepUnseen(ids, cur []uuid.UUID, seen map[uuid.UUID]bool) ([]uuid.UUID, error) {
+	if seen == nil {
+		return ids, nil
+	}
+	out := slices.Clone(ids)
+	for _, id := range cur {
+		if !seen[id] && !slices.Contains(ids, id) {
+			out = append(out, id)
+		}
+	}
+	if len(out) > maxScopedInboxes {
+		return nil, errValidation("inbox_ids holds at most 100 inboxes")
+	}
+	return sortedIDs(out), nil
+}
+
 // scopedInboxes checks the inbox_ids a writer sends: inboxes it sees, locked until the write
 // commits so a deleted inbox either fails it or is stripped afterwards. The ids of cur the writer
 // does not see are kept, unless their inbox is gone.

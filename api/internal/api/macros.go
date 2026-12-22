@@ -284,64 +284,67 @@ func (s *Server) CreateMacro(ctx context.Context, req oas.CreateMacroRequestObje
 
 func (s *Server) UpdateMacro(ctx context.Context, req oas.UpdateMacroRequestObject) (oas.UpdateMacroResponseObject, error) {
 	p := principalFrom(ctx)
-	m, seen, err := macroFor(ctx, s.st.Queries, p, req.MacroId)
-	if err != nil {
-		return nil, err
-	}
-	if err := mayWriteMacro(p, m.OwnerMemberID != nil); err != nil {
+	if _, err := s.macroFilesOwner(ctx, s.st.Queries, p, req.MacroId); err != nil {
 		return nil, err
 	}
 	b := req.Body
-	if b.Name != nil {
-		m.Name = *b.Name
-	}
-	if b.Shortcut != nil {
-		m.Shortcut = *b.Shortcut
-	}
-	if b.Body.IsSpecified() {
-		m.Body = nil
-		if !b.Body.IsNull() {
-			m.Body = new(b.Body.MustGet())
-		}
-	}
-	if b.Position != nil {
-		m.Position = *b.Position
-	}
-	if err := validMacroFields(&m); err != nil {
-		return nil, err
-	}
-	if b.Body.IsSpecified() && m.Body != nil {
-		if err := checkVariables(*m.Body, "body"); err != nil {
-			return nil, err
-		}
-	}
-	actions := macroActions(m)
-	if b.Actions != nil {
-		actions = *b.Actions
-	}
-	if m.Body == nil && emptyActions(actions) {
-		return nil, errValidation("a macro needs a body, actions or both")
-	}
 	var out store.Macro
+	var seen map[uuid.UUID]bool
 	var files map[uuid.UUID][]oas.SavedFile
-	err = s.st.InTx(ctx, func(q *store.Queries) error {
-		stored := m.Actions
+	err := s.st.InTx(ctx, func(q *store.Queries) error {
 		if b.Actions != nil {
-			if err := s.validMacroActions(ctx, q, p.workspaceID, &actions); err != nil {
+			if err := s.validMacroActions(ctx, q, p.workspaceID, b.Actions); err != nil {
 				return err
 			}
-			stored = mustJSON(actions)
 		}
 		var ids []uuid.UUID
 		if b.InboxIds != nil {
 			var err error
-			if ids, err = scopedInboxes(ctx, q, p, *b.InboxIds, m.InboxIds); err != nil {
+			if ids, err = scopedInboxes(ctx, q, p, *b.InboxIds, nil); err != nil {
 				return err
 			}
 		}
-		var err error
+		m, sees, err := lockMacroToWrite(ctx, q, p, req.MacroId)
+		if err != nil {
+			return err
+		}
+		seen = sees
+		if ids != nil {
+			if ids, err = keepUnseen(ids, m.InboxIds, seen); err != nil {
+				return err
+			}
+		}
+		if b.Name != nil {
+			m.Name = *b.Name
+		}
+		if b.Shortcut != nil {
+			m.Shortcut = *b.Shortcut
+		}
+		if b.Body.IsSpecified() {
+			m.Body = nil
+			if !b.Body.IsNull() {
+				m.Body = new(b.Body.MustGet())
+			}
+		}
+		if b.Position != nil {
+			m.Position = *b.Position
+		}
+		if err := validMacroFields(&m); err != nil {
+			return err
+		}
+		if b.Body.IsSpecified() && m.Body != nil {
+			if err := checkVariables(*m.Body, "body"); err != nil {
+				return err
+			}
+		}
+		if b.Actions != nil {
+			m.Actions = mustJSON(*b.Actions)
+		}
+		if m.Body == nil && emptyActions(macroActions(m)) {
+			return errValidation("a macro needs a body, actions or both")
+		}
 		if out, err = q.UpdateMacro(ctx, store.UpdateMacroParams{
-			WorkspaceID: p.workspaceID, ID: m.ID, Name: m.Name, Shortcut: m.Shortcut, Body: m.Body, InboxIds: ids, Actions: stored,
+			WorkspaceID: p.workspaceID, ID: m.ID, Name: m.Name, Shortcut: m.Shortcut, Body: m.Body, InboxIds: ids, Actions: m.Actions,
 			Position: m.Position, Now: s.now(),
 		}); err != nil {
 			return err
@@ -361,20 +364,29 @@ func (s *Server) UpdateMacro(ctx context.Context, req oas.UpdateMacroRequestObje
 	return oas.UpdateMacro200JSONResponse(macroBody(out, seen, files[out.ID])), nil
 }
 
+// lockMacroToWrite locks a macro and only then reads what the caller may do with it.
+func lockMacroToWrite(ctx context.Context, q *store.Queries, p principal, id uuid.UUID) (store.Macro, map[uuid.UUID]bool, error) {
+	_, err := q.LockMacro(ctx, store.LockMacroParams{WorkspaceID: p.workspaceID, ID: id})
+	if store.IsNotFound(err) {
+		return store.Macro{}, nil, errMacroGone
+	}
+	if err != nil {
+		return store.Macro{}, nil, err
+	}
+	m, seen, err := macroFor(ctx, q, p, id)
+	if err != nil {
+		return m, nil, err
+	}
+	return m, seen, mayWriteMacro(p, m.OwnerMemberID != nil)
+}
+
 func (s *Server) DeleteMacro(ctx context.Context, req oas.DeleteMacroRequestObject) (oas.DeleteMacroResponseObject, error) {
 	p := principalFrom(ctx)
-	m, _, err := macroFor(ctx, s.st.Queries, p, req.MacroId)
-	if err != nil {
+	if _, err := s.macroFilesOwner(ctx, s.st.Queries, p, req.MacroId); err != nil {
 		return nil, err
 	}
-	if err := mayWriteMacro(p, m.OwnerMemberID != nil); err != nil {
-		return nil, err
-	}
-	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
-		_, err := q.LockMacro(ctx, store.LockMacroParams{WorkspaceID: p.workspaceID, ID: m.ID})
-		if store.IsNotFound(err) {
-			return errMacroGone
-		}
+	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		m, _, err := lockMacroToWrite(ctx, q, p, req.MacroId)
 		if err != nil {
 			return err
 		}
