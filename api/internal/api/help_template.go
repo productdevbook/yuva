@@ -40,8 +40,8 @@ mark{background:var(--wash);color:inherit;border-radius:3px;padding:0 2px}
 .prose a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
 .prose img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
 .prose blockquote{margin-inline:0;padding:4px 16px;border-inline-start:3px solid var(--strong);color:var(--soft)}
-.prose code{display:inline;font-size:.9em;padding:2px 5px;word-break:normal;white-space:normal}
-.prose pre{margin:0;padding:14px 16px;overflow:auto;background:var(--deep);border:1px solid var(--rule);border-radius:8px}
+.prose code{direction:ltr;unicode-bidi:isolate;display:inline;font-size:.9em;padding:2px 5px;word-break:normal;white-space:normal}
+.prose pre{direction:ltr;text-align:left;margin:0;padding:14px 16px;overflow:auto;background:var(--deep);border:1px solid var(--rule);border-radius:8px}
 .prose pre code{display:block;padding:0;border:0;background:none;font-size:13px;white-space:pre;word-break:normal;overflow-wrap:normal}
 .prose table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
 .prose th,.prose td{border:1px solid var(--rule);padding:8px 12px;text-align:start}
@@ -50,7 +50,8 @@ mark{background:var(--wash);color:inherit;border-radius:3px;padding:0 2px}
 .helpful{padding:24px 40px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-top:1px solid var(--rule)}
 .helpful form{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .helpful .btn.alt{background:var(--paper);color:var(--ink);border:1px solid var(--strong)}
-.helpful form.comment{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:8px;max-width:560px}
+.helpful form.comment{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:8px}
+.helpful form.comment>*{max-width:560px}
 .comment label{font-size:14px;font-weight:600}
 .comment textarea,.comment input{font:15px Geist,ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--strong);border-radius:8px;padding:10px 14px;min-width:0}
 .comment textarea{resize:vertical}

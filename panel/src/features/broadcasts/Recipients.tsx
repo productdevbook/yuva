@@ -133,21 +133,23 @@ export function Recipients({ b }: { b: Broadcast }) {
           <Trans>Download CSV</Trans>
         </Button>
       </div>
-      <ErrorAlert error={deliveries.error} />
-      <DataTable
-        label={t`Recipients`}
-        columns={columns}
-        rows={rows}
-        rowKey={(d) => d.id}
-        loading={deliveries.isPending}
-        empty={
-          show !== ALL || q || locale ? (
-            <Trans>Nobody matches.</Trans>
-          ) : (
-            <Trans>Nobody is on the list of recipients yet.</Trans>
-          )
-        }
-      />
+      <ErrorAlert error={deliveries.error} onRetry={() => void deliveries.refetch()} />
+      {(deliveries.data || deliveries.isPending) && (
+        <DataTable
+          label={t`Recipients`}
+          columns={columns}
+          rows={rows}
+          rowKey={(d) => d.id}
+          loading={deliveries.isPending}
+          empty={
+            show !== ALL || q || locale ? (
+              <Trans>Nobody matches.</Trans>
+            ) : (
+              <Trans>Nobody is on the list of recipients yet.</Trans>
+            )
+          }
+        />
+      )}
       <MoreButton query={deliveries} />
     </>
   )

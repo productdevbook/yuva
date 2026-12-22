@@ -532,7 +532,7 @@ func (s *Server) statusView(snap *statusSnap, view string) statusPageView {
 		lang = snap.lang
 	}
 	v := statusPageView{W: w, Lang: lang, Dir: publicDirection(lang), View: view, Name: pg.Name, Description: pg.Description, Home: snap.link(""),
-		HistoryURL: snap.link("/history"), FeedURL: snap.url("/feed.atom"), BadgeURL: snap.url("/badge.svg"),
+		HistoryURL: snap.link("/history"), FeedURL: snap.url("/feed.atom"), BadgeURL: snap.link("/badge.svg"),
 		JSONURL: s.auth.PublicURL + clientStatusPrefix + pg.Slug, State: w.States[state], StateClass: state,
 		Headline: w.Headlines[state], Updated: snap.at(snap.now), Script: template.JS(statusScript),
 		FontSans: snap.url(publicFontPath("Geist")), FontMono: snap.url(publicFontPath("GeistMono")),

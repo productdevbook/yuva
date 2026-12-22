@@ -25,6 +25,7 @@ jobs:
       sdk_swift: ${{ steps.parts.outputs.sdk_swift }}
       sdk_kotlin: ${{ steps.parts.outputs.sdk_kotlin }}
       apps_ios: ${{ steps.parts.outputs.apps_ios }}
+      apps_android: ${{ steps.parts.outputs.apps_android }}
       helm: ${{ steps.parts.outputs.helm }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -63,6 +64,7 @@ jobs:
           part sdk_swift '^sdk/swift/|^Package\.(swift|resolved)$'
           part sdk_kotlin '^sdk/kotlin/|^jitpack\.yml$'
           part apps_ios '^apps/ios/|^api/internal/api/testdata/device_push\.json$'
+          part apps_android '^apps/android/'
           part helm '^deploy/helm/'
 
   versions:
@@ -333,6 +335,19 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - working-directory: apps/ios
         run: xcodebuild -project Yuva.xcodeproj -scheme Yuva -destination "platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2" test
+
+  apps-android:
+    needs: changes
+    if: needs.changes.outputs.apps_android == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - working-directory: apps/android
+        run: ./gradlew --console=plain check :app:assembleDebug :app:assembleDebugAndroidTest
 
   helm:
     needs: changes

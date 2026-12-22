@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { FieldGroup } from "@/components/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { useReturnFocus } from "@/hooks/use-return-focus"
 import { useConfirm } from "@/lib/confirm"
 import { useErrorText } from "@/lib/errors"
 import { toast } from "@/lib/toast"
@@ -44,8 +45,10 @@ export function EditorRow({
   children: React.ReactNode
 }) {
   useUnsaved(changed)
+  const form = useReturnFocus()
   return (
     <form
+      ref={form}
       className="flex min-w-0 flex-col border-t bg-primary/[0.03]"
       noValidate
       onSubmit={(e) => {

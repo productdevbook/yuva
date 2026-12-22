@@ -35,7 +35,14 @@ const open = { id: "c1", kind: "conversation", subject: "Billing", status: "open
 async function show(
   ai: ClientInbox["ai"],
   conversation?: Partial<ClientConversation>,
-  { chat: settings = {}, ...more }: { chat?: object; updateContact?: () => Promise<object> } = {}
+  {
+    chat: settings = {},
+    ...more
+  }: {
+    chat?: object
+    updateContact?: () => Promise<object>
+    sendMessage?: (id: string, input: Sent) => Promise<object>
+  } = {}
 ) {
   const { YuvaChat } = await registryModule("components/yuva-chat.tsx")
   const sent: Sent[] = []
@@ -322,4 +329,44 @@ test("the choice cannot change while the details of the first message are saved"
     await settle()
   })
   expect(sent[0]).toMatchObject({ body: "Hello", ai_consent: true })
+})
+
+test("every message that failed in the shadcn chat shows its own state and keeps its place", async () => {
+  const posts: Sent[] = []
+  let offline = true
+  await show(
+    undefined,
+    {},
+    {
+      sendMessage: async (_, input) => {
+        posts.push(input)
+        if (offline) throw new ApiError(0, "network")
+        return {
+          id: `s${posts.length}`,
+          conversation_id: "c1",
+          direction: "in",
+          author: { type: "contact" },
+          attachments: [],
+          body: input.body,
+          client_id: input.client_id,
+          created_at: new Date(Date.now() + 60_000).toISOString(),
+        }
+      },
+    }
+  )
+  const texts = () => container.textContent!.match(/lost [AB]|Not sent|Try again/g)
+  await send("lost A")
+  await send("lost B")
+  expect(texts()).toEqual(["lost A", "Not sent", "Try again", "lost B", "Not sent", "Try again"])
+  await click("Try again")
+  expect(posts[2]!.body).toBe("lost A")
+  expect(texts()).toEqual(["lost A", "Not sent", "Try again", "lost B", "Not sent", "Try again"])
+  offline = false
+  await click("Try again")
+  expect(texts()).toEqual(["lost A", "lost B", "Not sent", "Try again"])
+  await click("Try again")
+  expect(texts()).toEqual(["lost A", "lost B"])
+  expect(posts.map((post) => post.body)).toEqual(["lost A", "lost B", "lost A", "lost A", "lost B"])
+  expect(posts[3]!.client_id).toBe(posts[0]!.client_id)
+  expect(posts[4]!.client_id).toBe(posts[1]!.client_id)
 })
