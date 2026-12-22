@@ -89,7 +89,7 @@ notifications. A job that calls a server chosen by a workspace or another servic
 |---|---|---|
 | `default` | 10 | Assignment, automation, SLA checks, notifications, snooze wake-ups, webhook fan-out, retention and the rest that only reads and writes the database. |
 | `webhooks` | 10 | Webhook deliveries. |
-| `outbound` | 10 | Web Push, app push (APNs and FCM), Slack posts and issue-tracker sync. |
+| `outbound` | 10 | Web Push, member app push (through the relay), app push (APNs and FCM), Slack posts and issue-tracker sync. |
 | `email` | 10 | Mail sent through a workspace's SMTP account: replies, list mail and deliverability checks. |
 | `imports` | 2 | Help center imports. |
 

@@ -94,7 +94,7 @@ fest, und es gibt nichts einzustellen.
 |---|---|---|
 | `default` | 10 | Zuweisung, Automatisierung, SLA-Prüfungen, Benachrichtigungen, Snooze-Aufwecken, Webhook-Fan-out, Aufbewahrung und alles, was nur die Datenbank liest und schreibt. |
 | `webhooks` | 10 | Webhook-Zustellungen. |
-| `outbound` | 10 | Web Push, App-Push (APNs und FCM), Slack-Beiträge und Issue-Tracker-Sync. |
+| `outbound` | 10 | Web Push, Push an Mitglieds-Apps (über das Relay), App-Push (APNs und FCM), Slack-Beiträge und Issue-Tracker-Sync. |
 | `email` | 10 | E-Mails über das SMTP-Konto eines Workspace: Antworten, Listen-E-Mails und Zustellbarkeitsprüfungen. |
 | `imports` | 2 | Importe von Help Centern. |
 
