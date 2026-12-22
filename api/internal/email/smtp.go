@@ -80,7 +80,7 @@ func senderRefused(err error, from string) bool {
 }
 
 func namesAddress(text, addr string) bool {
-	for _, w := range strings.FieldsFunc(text, func(r rune) bool { return unicode.IsSpace(r) || strings.ContainsRune("<>()[],;:", r) }) {
+	for _, w := range strings.FieldsFunc(text, func(r rune) bool { return unicode.IsSpace(r) || strings.ContainsRune("<>()[],;:\"'", r) }) {
 		if strings.EqualFold(strings.TrimRight(w, "."), addr) {
 			return true
 		}
