@@ -185,8 +185,8 @@ forwards. Message text is copied as it was written, so an address or a name quot
 archive before you hand it over.
 
 An export is kept for 7 days, then deleted with its file. It goes earlier when the contact is deleted or merged into
-another, when one of their messages is redacted, or when one of their conversations is deleted for good; make a new
-one then. A workspace runs three at a time: a fourth gets `429 rate_limited` with `Retry-After`. Downloading before it is done
+another, when one of their messages is redacted, when someone else who wrote in one of their conversations is deleted,
+or when one of their conversations is deleted for good; make a new one then. A workspace runs three at a time: a fourth gets `429 rate_limited` with `Retry-After`. Downloading before it is done
 is `409 export_not_ready`. An archive over 2 GiB fails with `error` `too_large`; export again without attachments.
 
 Owners, admins and keys not limited to inboxes may do this, with `contacts:read` and `conversations:read`; agents get

@@ -193,8 +193,8 @@ Unterhaltungen und Weiterleitungen. Nachrichtentext wird so kopiert, wie er gesc
 oder ein Name bleibt also stehen: Lesen Sie das Archiv, bevor Sie es herausgeben.
 
 Ein Export bleibt 7 Tage und wird dann mit seiner Datei gelöscht. Er verschwindet früher, wenn der Kontakt gelöscht oder
-in einen anderen zusammengeführt wird, wenn der Inhalt einer seiner Nachrichten entfernt oder eine seiner Unterhaltungen
-endgültig gelöscht wird; erstellen Sie dann einen neuen. Ein Workspace führt drei zugleich aus: Der vierte erhält
+in einen anderen zusammengeführt wird, wenn der Inhalt einer seiner Nachrichten entfernt, eine andere Person, die in
+einer seiner Unterhaltungen geschrieben hat, gelöscht oder eine seiner Unterhaltungen endgültig gelöscht wird; erstellen Sie dann einen neuen. Ein Workspace führt drei zugleich aus: Der vierte erhält
 `429 rate_limited` mit `Retry-After`. Ein Download vor dem Ende ergibt `409 export_not_ready`. Ein Archiv über 2 GiB
 schlägt mit `error` `too_large` fehl; exportieren Sie dann ohne Anhänge.
 

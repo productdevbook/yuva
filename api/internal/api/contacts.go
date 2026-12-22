@@ -1081,6 +1081,14 @@ func (s *Server) deleteContact(ctx context.Context, p principal, id uuid.UUID) e
 			return err
 		}
 		keys = append(keys, exports...)
+		joined, err := q.ListOthersConversationIDsWithMessagesOf(ctx, store.ListOthersConversationIDsWithMessagesOfParams{WorkspaceID: p.workspaceID, ContactID: id})
+		if err != nil {
+			return err
+		}
+		if exports, err = dropConversationDataExports(ctx, q, p.workspaceID, joined); err != nil {
+			return err
+		}
+		keys = append(keys, exports...)
 		if err := dropContactDataExports(ctx, q, events, p.workspaceID, id); err != nil {
 			return err
 		}

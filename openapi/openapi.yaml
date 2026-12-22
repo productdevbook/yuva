@@ -6322,8 +6322,8 @@ paths:
         personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
 
         The export and its file are deleted at once when the contact is deleted or merged into
-        another, when a message in one of the conversations it covers is redacted, and when one of
-        those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+        another, when a message in one of the conversations it covers is redacted, when someone else
+        who wrote in one of them is deleted, and when one of those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
         `too_large`; ask again without attachments. A workspace runs at most three exports at a time
         (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
         through MCP.

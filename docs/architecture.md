@@ -5820,7 +5820,8 @@ they belong to no channel. (#136, migration 00095)
   copied as written, and tags are in `contact.json` by name. Table `contact_data_exports`, kept 7 days, then the retention job deletes row and
   file. Contact deletion, a merge (the source's), redacting a message and deleting a conversation for good
   delete the exports of the conversation's contact and of everyone who wrote in it, in the same
-  transaction; workspace deletion deletes all. The row is the export's right to exist: a job that
+  transaction; a contact's deletion counts for other people's conversations they wrote in too, since their
+  messages there go with them; workspace deletion deletes all. The row is the export's right to exist: a job that
   finishes after its row went deletes the file it wrote, and a job starts reading only after the
   redactions and deletions in progress commit (advisory lock per workspace, shared by those, exclusive
   for the job's start). `contact_id` is set to null, not cascaded, when some other path deletes the

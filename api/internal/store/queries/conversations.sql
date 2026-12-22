@@ -538,6 +538,11 @@ RETURNING *;
 -- name: ListContactConversationIDsAll :many
 SELECT id FROM conversations WHERE workspace_id = @workspace_id AND contact_id = @contact_id;
 
+-- name: ListOthersConversationIDsWithMessagesOf :many
+SELECT DISTINCT m.conversation_id FROM messages m
+JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+WHERE m.workspace_id = @workspace_id AND m.author_contact_id = sqlc.arg(contact_id)::uuid AND c.contact_id <> sqlc.arg(contact_id)::uuid;
+
 -- name: ListInboxConversationIDs :many
 SELECT id FROM conversations WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id;
 

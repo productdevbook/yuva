@@ -113,8 +113,9 @@ Tags: [New], [Change] (with the reason), [Exists].
   storage key, error, created_by, times, `expires_at`). Job `contact_data_export` (unique by args, 3 attempts,
   1 h timeout), file written to a temp file, capped at 2 GiB (`too_large`), stored under
   `contact-exports/<workspace>/<id>.zip`. Kept 7 days; the retention job deletes row and file. Deleting the
-  contact, redacting one of their messages, deleting one of their conversations for good, merging it
-  away (source) or deleting the workspace deletes its exports and files.
+  contact, or someone else who wrote in one of their conversations, redacting one of their messages,
+  deleting one of their conversations for good, merging it away (source) or deleting the workspace
+  deletes its exports and files.
 - [Exists] Audit: `contact.data_export_created` (details `include_internal_notes`), `contact.data_downloaded` on each
   download. No realtime event or webhook; the panel polls every 3 s while queued or running.
 - [New] Panel, person page action "Export data" (hidden from agents): dialog with the two checkboxes; states:

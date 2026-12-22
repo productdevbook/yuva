@@ -185,7 +185,8 @@ sayar. Mesaj metni yazıldığı gibi kopyalanır; bir mesajın içinde alıntı
 arşivi okuyun.
 
 Dışa aktarma 7 gün tutulur, sonra dosyasıyla silinir. Kişi silinirse ya da başka biriyle birleştirilirse, mesajlarından
-birinin içeriği kaldırılırsa ya da konuşmalarından biri kalıcı olarak silinirse daha erken gider; o zaman yenisini oluşturun. Bir
+birinin içeriği kaldırılırsa, konuşmalarından birinde yazmış başka bir kişi silinirse ya da konuşmalarından biri kalıcı
+olarak silinirse daha erken gider; o zaman yenisini oluşturun. Bir
 çalışma alanı aynı anda üç tane çalıştırır: dördüncüsü `Retry-After` ile `429 rate_limited` alır. Bitmeden indirmek
 `409 export_not_ready` verir. 2 GiB'ı aşan arşiv `error` `too_large` ile başarısız olur; ekler olmadan yeniden dışa aktarın.
 

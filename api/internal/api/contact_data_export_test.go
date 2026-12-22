@@ -543,6 +543,61 @@ func TestContactDataExportGoesWithItsContent(t *testing.T) {
 	}
 }
 
+func TestContactDataExportGoesWithAnotherWriter(t *testing.T) {
+	t.Parallel()
+	hook := &putHook{}
+	h := newHarnessWith(t, func(d *api.Deps) {
+		hook.Storage = d.Storage
+		d.Storage = hook
+	})
+	tm := newTeam(t, h)
+	key := tm.apiKey(h)
+	untouched := tm.newContact(map[string]any{"name": "Untouched"})
+	_, untouchedFile := finishedExport(h, tm.owner, tm.ws, untouched, nil)
+	conv := tm.conversation(tm.owner)
+	writer := func(text string) string {
+		t.Helper()
+		id := tm.newContact(map[string]any{"name": "Writer"})
+		msg := post(key, conv, map[string]any{"kind": "message", "direction": "in", "body": text})
+		if _, err := h.st.Pool.Exec(context.Background(), "UPDATE messages SET author_contact_id = $2 WHERE id = $1", msg, id); err != nil {
+			t.Fatal(err)
+		}
+		return id
+	}
+	gone := func(what, id, file string) {
+		t.Helper()
+		h.runStorageDeletes(tm.ws)
+		if n := h.count("SELECT count(*) FROM contact_data_exports WHERE id = $1", id); n != 0 || file == "" || h.stored(file) {
+			t.Fatalf("%s: %d rows, file %q", what, n, file)
+		}
+		if !h.stored(untouchedFile) {
+			t.Fatalf("%s took another contact's export", what)
+		}
+	}
+
+	first, second := writer("My card is 1234"), writer("My card is 5678")
+	id, file := finishedExport(h, tm.owner, tm.ws, tm.contact, nil)
+	if a := openExport(t, tm.owner, tm.contact, id); len(a.has("1234")) == 0 {
+		t.Fatal("the export does not hold the other writer's message")
+	}
+	tm.owner.expect(http.StatusNoContent, "DELETE", "/v1/contacts/"+first, nil)
+	gone("deleting someone who wrote there", id, file)
+
+	id, file = requestExport(tm.owner, tm.contact, nil), ""
+	hook.before = func(key string) {
+		file = key
+		tm.owner.expect(http.StatusOK, "POST", "/v1/contacts/delete", map[string]any{"ids": []string{second}, "confirm_count": 1})
+	}
+	runContactExport(h, tm.ws, id)
+	hook.before = nil
+	gone("deleting someone who wrote there while the export runs", id, file)
+
+	id, _ = finishedExport(h, tm.owner, tm.ws, tm.contact, nil)
+	if a := openExport(t, tm.owner, tm.contact, id); len(a.has("1234")) != 0 || len(a.has("5678")) != 0 {
+		t.Fatal("a new export holds a deleted contact's message")
+	}
+}
+
 type putHook struct {
 	storage.Storage
 	before func(key string)
