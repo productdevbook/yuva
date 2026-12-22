@@ -138,6 +138,32 @@ func (m *Message) ReplyToAddress() (string, bool) {
 	return m.replyTo[0].Email, m.replyTo[0].Email != ""
 }
 
+// OnlyBetween reports mail one person wrote to us alone: To or Cc names us, To, Cc and Bcc name nobody but us and the sender, and
+// the answer is asked for at the sender's address. A header that cannot be read, or comes twice, may name somebody.
+func (m *Message) OnlyBetween(sender string, ours func(string) bool) bool {
+	if m.headerValues == nil || m.FromList() {
+		return false
+	}
+	named := false
+	for _, h := range []struct {
+		key  string
+		list []Address
+	}{{"To", m.To}, {"Cc", m.Cc}, {"Bcc", nil}, {"Reply-To", m.replyTo}} {
+		values := m.headerValues(h.key)
+		if len(values) > 1 || len(values) == 1 && len(h.list) == 0 {
+			return false
+		}
+		for _, a := range h.list {
+			us := h.key != "Reply-To" && ours(a.Email)
+			if !us && !strings.EqualFold(a.Email, sender) {
+				return false
+			}
+			named = named || us
+		}
+	}
+	return named
+}
+
 func addresses(env *enmime.Envelope, key string) []Address {
 	list, err := env.AddressList(key)
 	if err != nil {

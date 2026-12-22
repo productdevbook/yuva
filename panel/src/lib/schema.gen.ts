@@ -15135,9 +15135,15 @@ export interface paths {
          *     limit or cannot work, it hands over: the customer reads that a person answers, and the team is
          *     notified. A text its own check refused is kept as a draft.
          *
+         *     In an `email` channel with `automatic` it answers by itself only mail that passed DMARC and that
+         *     one person wrote to this channel alone, at most once an hour for each contact, counted with the
+         *     replies of rules, and 3 times in a conversation. All other mail gets a draft, as with `drafts`.
+         *     The channel's automatic greeting waits while the agent has the mail and is sent only when it
+         *     hands over before anybody wrote; there is no other notice by e-mail.
+         *
          *     Any mode but `off` sets up the inbox's agent when there is none. `409 ai_not_connected` without
          *     a key and `409 purpose_mismatch` for a channel of a mail inbox or a personal mailbox. `automatic`
-         *     is `400` for an `email` channel, `409 ai_no_knowledge` while the agent knows nothing that
+         *     is `409 ai_no_knowledge` while the agent knows nothing that
          *     customers may be told and `409 ai_paused` while the provider refuses the key. Disconnecting the
          *     provider turns every channel `off`. Conversations the agent is handling go to the team when it no
          *     longer answers by itself. Owners and admins with a member session.
@@ -36051,7 +36057,8 @@ export interface components {
          * @description - `off`: nothing; no text of a customer leaves the server for the agent.
          *     - `drafts`: a draft for every question that waits; a member sends it.
          *     - `automatic`: the agent answers customers by itself and hands over to the team when it is
-         *       unsure or asked for a person. For `chat`, `app` and `api` channels.
+         *       unsure or asked for a person. In `email` channels it answers only mail whose sender is
+         *       proven; other mail gets a draft.
          *
          *     More modes are added over time.
          * @enum {string}

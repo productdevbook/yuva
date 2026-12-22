@@ -140,6 +140,26 @@ func (q *Queries) AiAnswerLanguage(ctx context.Context, arg AiAnswerLanguagePara
 	return language, err
 }
 
+const aiAnsweredSince = `-- name: AiAnsweredSince :one
+SELECT EXISTS (
+    SELECT 1 FROM messages WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'message' AND direction = 'out'
+      AND NOT draft AND author_ai AND created_at > $3::timestamptz
+) AS answered
+`
+
+type AiAnsweredSinceParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	Since          time.Time
+}
+
+func (q *Queries) AiAnsweredSince(ctx context.Context, arg AiAnsweredSinceParams) (bool, error) {
+	row := q.db.QueryRow(ctx, aiAnsweredSince, arg.WorkspaceID, arg.ConversationID, arg.Since)
+	var answered bool
+	err := row.Scan(&answered)
+	return answered, err
+}
+
 const aiArticleViews = `-- name: AiArticleViews :many
 SELECT d.article_id, sum(d.views)::bigint AS views FROM help_article_daily d
 JOIN help_centers c ON c.workspace_id = d.workspace_id AND c.id = d.center_id
@@ -217,6 +237,64 @@ func (q *Queries) AiDraftSent(ctx context.Context, arg AiDraftSentParams) (bool,
 	var sent bool
 	err := row.Scan(&sent)
 	return sent, err
+}
+
+const aiHeldGreeting = `-- name: AiHeldGreeting :one
+SELECT (count(*) FILTER (WHERE direction = 'out') = 0 AND count(*) FILTER (WHERE direction = 'in' AND created_at <= $1::timestamptz) = 1)::boolean AS held
+FROM messages WHERE workspace_id = $2 AND conversation_id = $3 AND kind = 'message' AND NOT draft
+`
+
+type AiHeldGreetingParams struct {
+	Since          time.Time
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+// AiHeldGreeting says whether the channel's greeting waited for the agent: it took the conversation with the first message
+// of the customer, and nobody wrote to them yet.
+func (q *Queries) AiHeldGreeting(ctx context.Context, arg AiHeldGreetingParams) (bool, error) {
+	row := q.db.QueryRow(ctx, aiHeldGreeting, arg.Since, arg.WorkspaceID, arg.ConversationID)
+	var held bool
+	err := row.Scan(&held)
+	return held, err
+}
+
+const aiMailStanding = `-- name: AiMailStanding :one
+SELECT (
+    SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+    WHERE c.workspace_id = $1 AND c.contact_id = $2 AND c.channel_kind = 'email' AND c.updated_at > $3::timestamptz
+      AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft AND (m.author_ai OR m.rule IS NOT NULL) AND m.created_at > $3::timestamptz
+)::int AS recent, (
+    SELECT count(*) FROM messages m
+    WHERE m.workspace_id = $1 AND m.conversation_id = $4 AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
+      AND m.author_ai
+)::int AS answers
+`
+
+type AiMailStandingParams struct {
+	WorkspaceID    uuid.UUID
+	ContactID      uuid.UUID
+	Since          time.Time
+	ConversationID uuid.UUID
+}
+
+type AiMailStandingRow struct {
+	Recent  int32
+	Answers int32
+}
+
+// AiMailStanding is what decides whether one more mail may go out by itself. recent counts the replies of rules and of the
+// agent to the contact in every e-mail conversation, answers the agent's in this one, whenever they were.
+func (q *Queries) AiMailStanding(ctx context.Context, arg AiMailStandingParams) (AiMailStandingRow, error) {
+	row := q.db.QueryRow(ctx, aiMailStanding,
+		arg.WorkspaceID,
+		arg.ContactID,
+		arg.Since,
+		arg.ConversationID,
+	)
+	var i AiMailStandingRow
+	err := row.Scan(&i.Recent, &i.Answers)
+	return i, err
 }
 
 const aiMessageAnswered = `-- name: AiMessageAnswered :one
@@ -356,6 +434,27 @@ func (q *Queries) AiThankedSinceClose(ctx context.Context, arg AiThankedSinceClo
 	var thanked bool
 	err := row.Scan(&thanked)
 	return thanked, err
+}
+
+const automaticReplyAfter = `-- name: AutomaticReplyAfter :one
+SELECT EXISTS (
+    SELECT 1 FROM messages q JOIN messages r ON r.workspace_id = q.workspace_id AND r.conversation_id = q.conversation_id
+    WHERE q.workspace_id = $1 AND q.id = $2 AND r.kind = 'message' AND r.direction = 'out' AND NOT r.draft
+      AND (r.author_type = 'system' OR r.rule IS NOT NULL) AND r.created_at >= q.created_at
+) AS replied
+`
+
+type AutomaticReplyAfterParams struct {
+	WorkspaceID uuid.UUID
+	MessageID   uuid.UUID
+}
+
+// AutomaticReplyAfter says whether the server or a rule already wrote to the customer after a message.
+func (q *Queries) AutomaticReplyAfter(ctx context.Context, arg AutomaticReplyAfterParams) (bool, error) {
+	row := q.db.QueryRow(ctx, automaticReplyAfter, arg.WorkspaceID, arg.MessageID)
+	var replied bool
+	err := row.Scan(&replied)
+	return replied, err
 }
 
 const claimAiFailingNotice = `-- name: ClaimAiFailingNotice :execrows
@@ -2916,6 +3015,21 @@ func (q *Queries) LockAiInbox(ctx context.Context, arg LockAiInboxParams) (AiInb
 		&i.UpdatedAt,
 	)
 	return i, err
+}
+
+const lockAiMail = `-- name: LockAiMail :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_ai_mail:' || $1::uuid::text || ':' || $2::uuid::text, 0))
+`
+
+type LockAiMailParams struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+}
+
+// One automatic answer of the agent by mail at a time for a contact, in all of their conversations.
+func (q *Queries) LockAiMail(ctx context.Context, arg LockAiMailParams) error {
+	_, err := q.db.Exec(ctx, lockAiMail, arg.WorkspaceID, arg.ContactID)
+	return err
 }
 
 const lockAiQuestion = `-- name: LockAiQuestion :one

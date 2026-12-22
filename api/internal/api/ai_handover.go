@@ -10,6 +10,7 @@ import (
 	"github.com/riverqueue/river"
 
 	"github.com/productdevbook/yuva/api/internal/ai"
+	"github.com/productdevbook/yuva/api/internal/email"
 	"github.com/productdevbook/yuva/api/internal/jobs"
 	"github.com/productdevbook/yuva/api/internal/oas"
 	"github.com/productdevbook/yuva/api/internal/realtime"
@@ -206,17 +207,44 @@ func (s *Server) handOver(ctx context.Context, q *store.Queries, ev *eventBatch,
 	if err != nil || waits == nil {
 		return nil, err
 	}
-	if err := s.noticeOfHandover(ctx, q, ev, left, language); err != nil {
+	if aiByMail(c) {
+		err = s.greetAfterAI(ctx, q, ev, left, *waits, *c.AiSince)
+	} else {
+		err = s.noticeOfHandover(ctx, q, ev, left, language)
+	}
+	if err != nil {
 		return nil, err
 	}
 	ev.job(AISummaryArgs{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, MessageID: *waits}, nil)
 	return waits, nil
 }
 
+// greetAfterAI sends the channel's greeting that waited while the agent had the mail, taken at since, when it goes to the
+// team without anybody having written to the customer. waits is the mail it answers.
+func (s *Server) greetAfterAI(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, waits uuid.UUID, since time.Time) error {
+	held, err := q.AiHeldGreeting(ctx, store.AiHeldGreetingParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Since: since})
+	if err != nil || !held || c.ChannelID == nil {
+		return err
+	}
+	ch, err := q.GetIngestChannel(ctx, store.GetIngestChannelParams{WorkspaceID: c.WorkspaceID, ChannelID: *c.ChannelID})
+	if err != nil || !ch.AutoReplyEnabled {
+		return unlessNotFound(err)
+	}
+	m, err := q.GetMessageEmail(ctx, store.GetMessageEmailParams{WorkspaceID: c.WorkspaceID, MessageID: waits})
+	if err != nil || m.Auto || m.Dmarc != email.DMARCPass {
+		return unlessNotFound(err)
+	}
+	ct, err := q.GetContact(ctx, store.GetContactParams{WorkspaceID: c.WorkspaceID, ID: c.ContactID})
+	if err != nil || ct.Blocked {
+		return unlessNotFound(err)
+	}
+	return s.autoReply(ctx, q, ev, store.FindEmailChannelByAddressRow(ch), c, c.ContactID, s.now())
+}
+
 // noticeOfHandover is written by the system, so the customer still waits for an answer. Nothing goes out by e-mail,
 // where the person's answer is the next mail.
 func (s *Server) noticeOfHandover(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, language string) error {
-	if c.ChannelKind == nil || *c.ChannelKind == string(oas.ChannelKindEmail) {
+	if c.ChannelKind == nil {
 		return nil
 	}
 	in, err := q.GetInbox(ctx, store.GetInboxParams{WorkspaceID: c.WorkspaceID, ID: c.InboxID})

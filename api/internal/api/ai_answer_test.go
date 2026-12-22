@@ -358,7 +358,6 @@ func TestAIDraftMail(t *testing.T) {
 	et.connectAI()
 	et.aiDocument(et.owner, "Refunds", "customers", "A refund takes five days.")
 	h.runAIIndex(et.ws)
-	et.owner.expectProblem(http.StatusBadRequest, "validation_failed", "PUT", "/v1/channels/"+et.channel+"/ai", map[string]any{"mode": "automatic"})
 	et.aiMode(et.channel, "drafts")
 	mail := func(from, body string, headers map[string]string) string {
 		t.Helper()

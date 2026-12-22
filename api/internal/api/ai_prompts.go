@@ -12,7 +12,7 @@ import (
 )
 
 // aiPromptVersion goes up with every change of the rules, the schemas or the form of the input below.
-const aiPromptVersion = 1
+const aiPromptVersion = 2
 
 const (
 	aiUnderstandOutput     = 800
@@ -161,6 +161,11 @@ var (
 )
 
 const aiQuestionNote = "The customer's last message is a question or a problem, not only a greeting or thanks.\n"
+
+const (
+	aiMailNote      = "This is an e-mail and gets one answer. Choose \"answer\" only when the text answers every question in the customer's last messages, otherwise \"hand_over\".\n"
+	aiMailCheckNote = "This is an e-mail with one answer: \"answers\" is true only when the text answers every question of all \"customer\" lines.\n"
+)
 
 type aiSummarized struct {
 	Summary string `json:"summary"`

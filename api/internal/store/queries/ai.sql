@@ -778,6 +778,43 @@ SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.works
 WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
   AND m.author_ai AND (c.closed_at IS NULL OR m.created_at > c.closed_at);
 
+-- One automatic answer of the agent by mail at a time for a contact, in all of their conversations.
+-- name: LockAiMail :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_ai_mail:' || sqlc.arg(workspace_id)::uuid::text || ':' || sqlc.arg(contact_id)::uuid::text, 0));
+
+-- AiMailStanding is what decides whether one more mail may go out by itself. recent counts the replies of rules and of the
+-- agent to the contact in every e-mail conversation, answers the agent's in this one, whenever they were.
+-- name: AiMailStanding :one
+SELECT (
+    SELECT count(*) FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
+    WHERE c.workspace_id = @workspace_id AND c.contact_id = @contact_id AND c.channel_kind = 'email' AND c.updated_at > @since::timestamptz
+      AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft AND (m.author_ai OR m.rule IS NOT NULL) AND m.created_at > @since::timestamptz
+)::int AS recent, (
+    SELECT count(*) FROM messages m
+    WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND m.kind = 'message' AND m.direction = 'out' AND NOT m.draft
+      AND m.author_ai
+)::int AS answers;
+
+-- name: AiAnsweredSince :one
+SELECT EXISTS (
+    SELECT 1 FROM messages WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind = 'message' AND direction = 'out'
+      AND NOT draft AND author_ai AND created_at > @since::timestamptz
+) AS answered;
+
+-- AutomaticReplyAfter says whether the server or a rule already wrote to the customer after a message.
+-- name: AutomaticReplyAfter :one
+SELECT EXISTS (
+    SELECT 1 FROM messages q JOIN messages r ON r.workspace_id = q.workspace_id AND r.conversation_id = q.conversation_id
+    WHERE q.workspace_id = @workspace_id AND q.id = @message_id AND r.kind = 'message' AND r.direction = 'out' AND NOT r.draft
+      AND (r.author_type = 'system' OR r.rule IS NOT NULL) AND r.created_at >= q.created_at
+) AS replied;
+
+-- AiHeldGreeting says whether the channel's greeting waited for the agent: it took the conversation with the first message
+-- of the customer, and nobody wrote to them yet.
+-- name: AiHeldGreeting :one
+SELECT (count(*) FILTER (WHERE direction = 'out') = 0 AND count(*) FILTER (WHERE direction = 'in' AND created_at <= @since::timestamptz) = 1)::boolean AS held
+FROM messages WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND kind = 'message' AND NOT draft;
+
 -- Whether the customer read an answer of the agent in the conversation before.
 -- name: AiSpokeBefore :one
 SELECT EXISTS (

@@ -9,6 +9,7 @@ import (
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/ai"
+	"github.com/productdevbook/yuva/api/internal/email"
 	"github.com/productdevbook/yuva/api/internal/oas"
 	"github.com/productdevbook/yuva/api/internal/realtime"
 	"github.com/productdevbook/yuva/api/internal/store"
@@ -61,9 +62,28 @@ func (s *Server) aiWithheld(ctx context.Context, q *store.Queries, d aiDraft, c 
 	return oas.AiHandoverBudget, nil
 }
 
-// sendAIAnswer ends an automatic run whose row is written in the locked conversation: with its text to the customer,
-// or with the team told.
-func (s *Server) sendAIAnswer(ctx context.Context, q *store.Queries, ev *eventBatch, d aiDraft, c store.Conversation, in store.Inbox, res aiResult) ([]oas.MessageCard, error) {
+// planAIMail plans the answer to the claimed mail, to its sender alone. It is nil when it cannot be sent so.
+func (s *Server) planAIMail(ctx context.Context, q *store.Queries, c store.Conversation, message uuid.UUID) (*emailPlan, error) {
+	asked, err := q.GetMessageEmail(ctx, store.GetMessageEmailParams{WorkspaceID: c.WorkspaceID, MessageID: message})
+	if err != nil {
+		return nil, unlessNotFound(err)
+	}
+	plan, err := s.planEmail(ctx, q, c)
+	var refused *apiError
+	if errors.As(err, &refused) {
+		return nil, nil
+	}
+	if err != nil || plan == nil || plan.to != asked.FromAddress || len(plan.recipients()) != 1 || len(plan.cc)+len(plan.bcc) > 0 {
+		return nil, err
+	}
+	plan.auto, plan.inReplyTo = true, &asked.HeaderMessageID
+	plan.references = email.TrimReferences(append(slices.Clone(asked.ReferencesIds), asked.HeaderMessageID))
+	return plan, nil
+}
+
+// sendAIAnswer ends an automatic run whose row is written in the locked conversation: with its text to the customer, by
+// mail with plan, or with the team told.
+func (s *Server) sendAIAnswer(ctx context.Context, q *store.Queries, ev *eventBatch, d aiDraft, c store.Conversation, in store.Inbox, res aiResult, plan *emailPlan) ([]oas.MessageCard, error) {
 	agent := principal{workspaceID: d.workspaceID, ai: true}
 	switch res.outcome {
 	case oas.AiOutcomeHandOver:
@@ -74,7 +94,14 @@ func (s *Server) sendAIAnswer(ctx context.Context, q *store.Queries, ev *eventBa
 		}
 		_, err := s.handOver(ctx, q, ev, c, res.reason, res.language)
 		return nil, err
-	case oas.AiOutcomeThanks:
+	case oas.AiOutcomeGreeting, oas.AiOutcomeThanks:
+		if aiByMail(c) {
+			_, _, err := s.leaveHandling(ctx, q, ev, agent, c, aiLeaving{})
+			return nil, err
+		}
+		if res.outcome == oas.AiOutcomeGreeting {
+			break
+		}
 		again, err := q.AiThankedSinceClose(ctx, store.AiThankedSinceCloseParams{WorkspaceID: d.workspaceID, ConversationID: c.ID, RunID: d.run})
 		if err != nil {
 			return nil, err
@@ -93,7 +120,12 @@ func (s *Server) sendAIAnswer(ctx context.Context, q *store.Queries, ev *eventBa
 		text = aiFirstSentence(res.language, in.Name) + "\n\n" + text
 	}
 	now := s.now()
-	arg := store.CreateMessageParams{Body: text, CreatedAt: now}
+	arg := store.CreateMessageParams{CreatedAt: now}
+	if plan != nil {
+		text += "\n\n" + aiFooterIn(res.language)
+		arg.DeliveryState = new(deliveryQueued)
+	}
+	arg.Body = text
 	var cards []oas.MessageCard
 	if res.outcome == oas.AiOutcomeAnswer {
 		if cards, err = s.aiCards(ctx, q, c, res.sources); err != nil {
@@ -107,7 +139,8 @@ func (s *Server) sendAIAnswer(ctx context.Context, q *store.Queries, ev *eventBa
 	if err != nil {
 		return nil, err
 	}
-	if _, err := s.dispatchOutgoing(ctx, q, ev, agent, c, nil, msg, now); err != nil {
+	summary, err := s.dispatchOutgoing(ctx, q, ev, agent, c, plan, msg, now)
+	if err != nil {
 		return nil, err
 	}
 	if err := q.TouchConversation(ctx, store.TouchConversationParams{WorkspaceID: d.workspaceID, ID: c.ID, Now: now, IsMessage: true}); err != nil {
@@ -116,7 +149,7 @@ func (s *Server) sendAIAnswer(ctx context.Context, q *store.Queries, ev *eventBa
 	if err := s.addUsage(ctx, q, d.workspaceID, 0, 1, 0); err != nil {
 		return nil, err
 	}
-	ev.conversation(realtime.MessageCreated, c, messageBody(msg, nil))
+	ev.conversation(realtime.MessageCreated, c, withEmail(messageBody(msg, nil), summary))
 	return cards, s.waitForCustomer(ctx, q, ev, agent, c, now)
 }
 

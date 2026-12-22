@@ -50,6 +50,7 @@ var (
 	errRuleReplyBlocked = problem(http.StatusConflict, "auto_reply", "the contact is blocked")
 	errRuleReplySpam    = problem(http.StatusConflict, "auto_reply", "the conversation is spam")
 	errRuleReplyTooSoon = problem(http.StatusConflict, "auto_reply", "a rule already replied in this conversation within the hour")
+	errRuleReplyAfterAI = problem(http.StatusConflict, "auto_reply", "the AI agent already replied in this conversation within the hour, or the channel's greeting answered the mail it took")
 	errRuleReplyTooMany = problem(http.StatusConflict, "auto_reply", "rules already replied three times in this conversation within a day")
 	errRuleCannedBot    = problem(http.StatusForbidden, "bot_sending_disabled", "the canned reply was last saved by an API key or a connected app, or before this was recorded, and the workspace does not let bots deliver messages")
 )
@@ -1166,6 +1167,11 @@ func (s *Server) ruleReplyAllowed(ctx context.Context, q *store.Queries, w store
 	if err != nil {
 		return err
 	}
+	if aiByMail(c) {
+		if err := ruleReplyAfterAI(ctx, q, c, a, m.ID, now); err != nil {
+			return err
+		}
+	}
 	if n.Hour > 0 {
 		return errRuleReplyTooSoon
 	}
@@ -1188,6 +1194,31 @@ func (s *Server) ruleReplyAllowed(ctx context.Context, q *store.Queries, w store
 		return err
 	}
 	return nil
+}
+
+// ruleReplyAfterAI keeps a rule from being the second automatic mail where the agent took one: an hour after its answer,
+// and for a mail the channel's greeting answered when the agent handed over.
+func ruleReplyAfterAI(ctx context.Context, q *store.Queries, c store.Conversation, a AutomationRunArgs, message uuid.UUID, now time.Time) error {
+	spoke, err := q.AiAnsweredSince(ctx, store.AiAnsweredSinceParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Since: now.Add(-ruleReplyEvery)})
+	if err != nil {
+		return err
+	}
+	if spoke {
+		return errRuleReplyAfterAI
+	}
+	if c.AiState == nil {
+		return nil
+	}
+	switch oas.AutomationTrigger(a.Trigger) {
+	case oas.AutomationTriggerConversationCreated, oas.AutomationTriggerMessageReceived, oas.AutomationTriggerMailReceived, oas.AutomationTriggerAiHandedOver:
+	default:
+		return nil
+	}
+	replied, err := q.AutomaticReplyAfter(ctx, store.AutomaticReplyAfterParams{WorkspaceID: c.WorkspaceID, MessageID: message})
+	if err == nil && replied {
+		err = errRuleReplyAfterAI
+	}
+	return err
 }
 
 // savedByManager reports a member who is an owner or admin now; keys, connected apps, removed

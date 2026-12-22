@@ -681,14 +681,20 @@ func (s *Server) ingestToChannel(ctx context.Context, ch store.FindEmailChannelB
 			return err
 		}
 		if !auto && !automatic && !opts.noGreeting {
-			if conv, err = s.claimAI(ctx, q, events, conv, messageRow(msg), aiArrival{flooded: flooded, mail: true}); err != nil {
+			how := aiArrival{flooded: flooded, mail: true}
+			if verified && !unverified && !forwardThread && conv.ContactID == contact.ID && m.OnlyBetween(sender, channelAddress(ch, recipient)) {
+				if how.proven, err = aloneInConversation(ctx, q, conv, sender); err != nil {
+					return err
+				}
+			}
+			if conv, err = s.claimAI(ctx, q, events, conv, messageRow(msg), how); err != nil {
 				return err
 			}
 		}
 		if auto || conv.Spam || !verified || opts.noGreeting {
 			return nil
 		}
-		if isNew && ch.AutoReplyEnabled {
+		if isNew && ch.AutoReplyEnabled && !aiHandles(conv) {
 			if err := s.autoReply(ctx, q, events, ch, conv, contact.ID, now); err != nil {
 				return err
 			}
