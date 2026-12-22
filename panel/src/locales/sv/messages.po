@@ -27122,3 +27122,7 @@ msgstr "För konversationer som tilldelats mig, eller där jag svarade sist och 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Ett annat team"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Stängde av webhooken till {host}: {reason}"

@@ -27122,3 +27122,7 @@ msgstr "Per a les converses que tinc assignades, o aquelles on he respost l’ú
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Un altre equip"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Ha desactivat el webhook cap a {host}: {reason}"

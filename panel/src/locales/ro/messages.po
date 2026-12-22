@@ -27122,3 +27122,7 @@ msgstr "Pentru conversațiile atribuite mie sau cele în care am răspuns ultimu
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Altă echipă"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "A dezactivat webhook-ul către {host}: {reason}"

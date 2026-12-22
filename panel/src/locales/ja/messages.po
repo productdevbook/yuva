@@ -27122,3 +27122,7 @@ msgstr "自分に割り当てられた会話、または担当者がおらず自
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "別のチーム"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host} への Webhook を無効にしました: {reason}"

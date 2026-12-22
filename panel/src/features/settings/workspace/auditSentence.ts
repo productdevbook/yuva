@@ -44,7 +44,7 @@ export const AUDIT_GROUPS: Record<AuditGroup, AuditAction[]> = {
     "issue_integration.disconnected",
     "issue_integration.secret_rotated",
   ],
-  webhooks: ["webhook.created", "webhook.updated", "webhook.deleted", "webhook.secret_rotated"],
+  webhooks: ["webhook.created", "webhook.updated", "webhook.deleted", "webhook.disabled", "webhook.secret_rotated"],
   mail: [
     "channel.credentials_changed",
     "channel.minimum_version_changed",
@@ -206,6 +206,10 @@ export function useAuditSentence() {
         return t`Changed the webhook to ${host}`
       case "webhook.deleted":
         return t`Deleted the webhook to ${host}`
+      case "webhook.disabled": {
+        const reason = str(d.reason) ?? dash
+        return t`Disabled the webhook to ${host}: ${reason}`
+      }
       case "webhook.secret_rotated":
         return t`Rotated the signing secret of a webhook`
       case "channel.credentials_changed":

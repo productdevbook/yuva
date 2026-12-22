@@ -27122,3 +27122,7 @@ msgstr "สำหรับการสนทนาที่มอบหมาย
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "ทีมอื่น"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "ปิดใช้ webhook ไปยัง {host}: {reason}"

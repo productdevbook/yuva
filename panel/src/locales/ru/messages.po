@@ -27122,3 +27122,7 @@ msgstr "Для назначенных мне диалогов или тех, г�
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Другая команда"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Отключил(а) вебхук на {host}: {reason}"

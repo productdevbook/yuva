@@ -27122,3 +27122,7 @@ msgstr "எனக்கு ஒதுக்கப்பட்ட உரையா�
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "மற்றொரு குழு"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host}-க்கான வெப்ஹுக்கை அணைத்தது: {reason}"

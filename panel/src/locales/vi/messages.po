@@ -27122,3 +27122,7 @@ msgstr "Cho các cuộc trò chuyện được giao cho tôi, hoặc tôi trả 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Nhóm khác"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Đã tắt webhook tới {host}: {reason}"

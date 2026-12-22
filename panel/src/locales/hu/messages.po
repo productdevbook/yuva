@@ -27122,3 +27122,7 @@ msgstr "A nekem kiosztott beszélgetésekhez, vagy ahol én válaszoltam utoljá
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Másik csapat"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Kikapcsolta a webhookot ehhez: {host}. {reason}"

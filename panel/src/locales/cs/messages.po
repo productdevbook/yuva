@@ -27122,3 +27122,7 @@ msgstr "U konverzací přiřazených mně nebo těch, kde jsem odpověděl(a) ja
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Jiný tým"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Vypnul(a) webhook na {host}: {reason}"

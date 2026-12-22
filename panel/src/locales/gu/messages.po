@@ -27122,3 +27122,7 @@ msgstr "મને સોંપાયેલી વાતચીત માટે, �
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "બીજી ટીમ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host} નું વેબહૂક બંધ કર્યું: {reason}"

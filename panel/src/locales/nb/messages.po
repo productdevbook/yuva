@@ -27122,3 +27122,7 @@ msgstr "For samtaler tildelt meg, eller der jeg svarte sist og ingen er tildelt.
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Et annet team"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Slo av webhooken til {host}: {reason}"

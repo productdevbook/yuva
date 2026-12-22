@@ -27122,3 +27122,7 @@ msgstr "לשיחות שהוקצו לי, או לשיחות שבהן עניתי א
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "צוות אחר"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "השבית/ה את ה-webhook אל {host}: {reason}"

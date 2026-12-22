@@ -27122,3 +27122,7 @@ msgstr "Para las conversaciones asignadas a mí, o aquellas cuya última respues
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Otro equipo"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Desactivó el webhook de {host}: {reason}"

@@ -27122,3 +27122,7 @@ msgstr "Minulle osoitetuille keskusteluille tai niille, joihin vastasin viimeksi
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Toinen tiimi"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Poisti osoitteen {host} webhookin käytöstä: {reason}"

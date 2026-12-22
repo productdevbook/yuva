@@ -27122,3 +27122,7 @@ msgstr "Untuk percakapan yang ditugaskan kepada saya, atau yang terakhir saya ba
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "Tim lain"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "Menonaktifkan webhook ke {host}: {reason}"

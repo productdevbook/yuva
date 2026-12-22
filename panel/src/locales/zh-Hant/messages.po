@@ -27122,3 +27122,7 @@ msgstr "針對指派給我的對話，或由我最後回覆且無人指派的對
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "另一個團隊"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "停用了指向 {host} 的 Webhook：{reason}"

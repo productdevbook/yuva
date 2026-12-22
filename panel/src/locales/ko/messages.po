@@ -27122,3 +27122,7 @@ msgstr "나에게 배정된 대화 또는 담당자가 없고 내가 마지막�
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
 msgstr "다른 팀"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Disabled the webhook to {host}: {reason}"
+msgstr "{host}(으)로 가는 웹훅을 비활성화했습니다: {reason}"
