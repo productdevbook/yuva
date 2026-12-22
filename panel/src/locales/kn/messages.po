@@ -1324,6 +1324,10 @@ msgstr "{n} ಗ್ರಾಹಕರಿಗಾಗಿ ಕಾಯುತ್ತಿವೆ"
 msgid "{name} · no longer exists"
 msgstr "{name} · ಈಗ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} ಈ AI ಡ್ರಾಫ್ಟ್‌ನಿಂದ ಈಗಾಗಲೇ ಉತ್ತರ ಕಳುಹಿಸಿದ್ದಾರೆ."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} ಯಾವಾಗಲೂ ತೆರೆದಿದೆ ಎಂದು ಎಣಿಸಲಾಗುತ್ತದೆ; ಚಾಟ್ ವಿಂಡೋ ನೀವು ದೂರದಲ್ಲಿದ್ದೀರಿ ಎಂದು ಎಂದಿಗೂ ಹೇಳುವುದಿಲ್ಲ."
@@ -2708,6 +2712,10 @@ msgstr "{client} ಬರೆಯುವ ಉತ್ತರ ಸಂಭಾಷಣೆಯಲ�
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "ಒಂದು ಉತ್ತರವನ್ನು ತಲುಪಿಸಲಾಗಲಿಲ್ಲ"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "ಈ AI ಡ್ರಾಫ್ಟ್‌ನಿಂದ ಈಗಾಗಲೇ ಉತ್ತರ ಕಳುಹಿಸಲಾಗಿದೆ."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24995,6 +25003,10 @@ msgstr "ಈ ವಿಳಾಸಕ್ಕೆ ತಲುಪಿಸಲಾಗದು. ಸ�
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "ಈ ವಿಳಾಸ ಈ ಪಟ್ಟಿಯಿಂದ ಚಂದಾದಾರಿಕೆ ರದ್ದುಪಡಿಸಿದೆ. ವ್ಯಕ್ತಿ ಮಾತ್ರ ಮರಳಬಹುದು: ಅವರನ್ನು ಕೇಳಲು “ಅವರಿಗೆ ದೃಢೀಕರಣ ಮೇಲ್ ಮಾಡಿ” ಆರಿಸಿ."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "ಈ AI ಡ್ರಾಫ್ಟ್ ಅನ್ನು ತ್ಯಜಿಸಲಾಗಿದೆ ಅಥವಾ ಬದಲಾಯಿಸಲಾಗಿದೆ."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "ಇದು ನೀವು ಸೇರಿದ ಪ್ರತಿ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಿಂದಲೂ ನಿಮ್ಮನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ. ನಿಮ್ಮ ಪೋಸ್ಟ್‌ಗಳು ಉಳಿಯುತ್ತವೆ, ಅಳಿಸಿದ ಓದುಗರಿಂದ ಎಂದು ತೋರಿಸಲಾಗುತ್ತದೆ."
@@ -28914,6 +28926,11 @@ msgstr "ನಿಮ್ಮ ತಂಡ ನಿಮ್ಮ ಕಂಪನಿಯ ಗುರ�
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "ನಿಮ್ಮ ತಂಡದ ಅಭಿಪ್ರಾಯ"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "ನಿಮ್ಮ ಪಠ್ಯ ಉಳಿದಿದೆ. ಅದನ್ನು ನಿಮ್ಮದೇ ಉತ್ತರವಾಗಿ ಕಳುಹಿಸಲು ಮತ್ತೆ ಕಳುಹಿಸಿ."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

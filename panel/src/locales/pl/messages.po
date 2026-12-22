@@ -1324,6 +1324,10 @@ msgstr "{n} czeka na klienta"
 msgid "{name} · no longer exists"
 msgstr "{name} · już nie istnieje"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} wysłał(a) już odpowiedź z tej wersji roboczej AI."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} zawsze jest liczone jako otwarte; okno czatu nigdy nie pokazuje, że Cię nie ma."
@@ -2708,6 +2712,10 @@ msgstr "Odpowiedź, którą pisze {client}, czeka w rozmowie tak"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Nie udało się dostarczyć odpowiedzi"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Odpowiedź z tej wersji roboczej AI została już wysłana."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24995,6 +25003,10 @@ msgstr "Na ten adres nie można dostarczać. Wyczyść go w szczegółach kontak
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Ten adres wypisał się z tej listy. Tylko ta osoba może wrócić: wybierz „Wyślij im potwierdzenie”, aby ją zapytać."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Ta wersja robocza AI została odrzucona lub zastąpiona."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "To usuwa Cię także ze wszystkich obszarów roboczych, do których należysz. Twoje wpisy zostają, pokazane jako od usuniętego czytelnika."
@@ -28914,6 +28926,11 @@ msgstr "Twój zespół loguje się do Yuva przez dostawcę tożsamości Twojej f
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Ocena Twojego zespołu"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Twój tekst został zachowany. Wyślij ponownie, aby poszedł jako Twoja własna odpowiedź."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

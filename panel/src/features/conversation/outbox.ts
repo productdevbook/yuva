@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react"
 
-import { joined, type Taken } from "@/features/conversation/ai/taken"
+import { isLost, type Source } from "@/features/conversation/ai/source"
+import { asOwn, joined, type Taken } from "@/features/conversation/ai/taken"
 import type { HelpPick } from "@/features/conversation/composer/fields"
 import { pickKey, type DesignPick } from "@/features/conversation/design"
 import { readDraft, touchDraft, useDraftKey, writeDraft } from "@/features/conversation/drafts"
@@ -17,6 +18,7 @@ export type SendRequest = {
   close: boolean
   suggestion?: Message
   taken?: Taken[]
+  source?: Source
   articles?: HelpPick[]
   macro?: MacroPick
   format?: MessageFormat
@@ -28,7 +30,7 @@ export type SendRequest = {
   fromAddress?: string
   draftFrom?: string
   draftTo?: string
-  draft?: { id: string; fresh: boolean; kept: Attachment[] }
+  draft?: { id: string; fresh: boolean; kept: Attachment[]; source: string }
   sendAt?: Date
   design?: DesignPick
 }
@@ -44,7 +46,7 @@ export function draftToSend({ files, savedFiles, articles, macro, sendAt, sugges
   return draft?.fresh ? draft.id : undefined
 }
 
-type SendFailure = { error: unknown; designed: boolean }
+type SendFailure = { error: unknown; designed: boolean; source?: Source }
 
 const failures = new Map<string, SendFailure>()
 const failureListeners = new Set<() => void>()
@@ -72,6 +74,11 @@ export function useSendFailure(conversationId: string) {
   )
 }
 
+export function failSend(key: string, req: SendRequest, error: unknown): SendRequest {
+  setFailure(key, { error, designed: !!req.design, source: req.source })
+  return isLost(error) ? asOwn(req) : req
+}
+
 export function restoreDraftOf(key: string, req: SendRequest) {
   const now = readDraft(key)
   writeDraft(key, {
@@ -96,6 +103,7 @@ export function restoreDraftOf(key: string, req: SendRequest) {
       design: pickKey(req.design),
       from: req.draftFrom ?? "",
       to: req.draftTo ?? "",
+      source: req.draft.source,
       kept: req.draft.kept,
     })
   touchDraft(key)
@@ -149,16 +157,18 @@ export function inLine(key: string, run: () => Promise<unknown>) {
 }
 
 const outbox = new Map<string, ReturnType<typeof setTimeout>>()
-const runners = new Map<string, () => Promise<unknown>>()
+type Runner = (leaving: boolean) => Promise<unknown>
 
-export function hold(key: string, run: () => Promise<unknown>) {
+const runners = new Map<string, Runner>()
+
+export function hold(key: string, run: Runner) {
   runners.set(key, run)
   outbox.set(
     key,
     setTimeout(() => {
       outbox.delete(key)
       runners.delete(key)
-      void track(run())
+      void track(run(false))
     }, UNDO_MS)
   )
 }
@@ -172,11 +182,11 @@ export function cancel(key: string) {
   return true
 }
 
-function flushOutbox() {
+function flushOutbox(leaving = false) {
   const waits = runners.size > 0
   for (const [key, run] of runners) {
     cancel(key)
-    void track(run())
+    void track(run(leaving))
   }
   return waits
 }
@@ -189,7 +199,7 @@ export function prepare(send: Promise<void>) {
 }
 
 memberStore({
-  flush: flushOutbox,
+  flush: () => flushOutbox(),
   clear: () => {
     outbox.forEach((timer) => clearTimeout(timer))
     for (const kept of [outbox, runners, lines, pending, failures]) kept.clear()
@@ -198,7 +208,7 @@ memberStore({
 
 window.addEventListener("beforeunload", (e) => {
   if (outbox.size === 0 && preparing.size === 0) return
-  flushOutbox()
+  flushOutbox(true)
   e.preventDefault()
 })
 

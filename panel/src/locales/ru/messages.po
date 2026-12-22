@@ -1324,6 +1324,10 @@ msgstr "Ждут клиента: {n}"
 msgid "{name} · no longer exists"
 msgstr "{name} · больше не существует"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} уже отправил(а) ответ из этого черновика ИИ."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} всегда считается открытым; окно чата никогда не сообщает, что вас нет на месте."
@@ -2708,6 +2712,10 @@ msgstr "Ответ, который пишет {client}, ждёт в разгов
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Ответ не удалось доставить"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Ответ из этого черновика ИИ уже отправлен."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24995,6 +25003,10 @@ msgstr "На этот адрес нельзя доставить. Очистит
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Этот адрес отписался от этого списка. Вернуться может только сам человек: выберите «Отправить им письмо с подтверждением», чтобы спросить его."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Этот черновик ИИ удалён или заменён."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Это также удаляет вас из каждого рабочего пространства, в котором вы состоите. Ваши сообщения остаются, как от удалённого читателя."
@@ -28914,6 +28926,11 @@ msgstr "Ваша команда входит в Yuva через поставщи
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Оценка вашей команды"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Ваш текст сохранён. Отправьте ещё раз, чтобы он ушёл как ваш собственный ответ."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

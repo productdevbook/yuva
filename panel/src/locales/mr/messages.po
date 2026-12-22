@@ -1324,6 +1324,10 @@ msgstr "{n} ग्राहकाची वाट पाहत आहेत"
 msgid "{name} · no longer exists"
 msgstr "{name} · आता अस्तित्वात नाही"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} यांनी या AI ड्राफ्टमधून आधीच उत्तर पाठवले आहे."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} नेहमी खुले मानले जाते; चॅट विंडो तुम्ही दूर आहात असे कधीही सांगत नाही."
@@ -2708,6 +2712,10 @@ msgstr "{client} लिहितो ते उत्तर संभाषणा
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "उत्तर पोहोचवता आले नाही"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "या AI ड्राफ्टमधून आधीच एक उत्तर पाठवले गेले आहे."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24995,6 +25003,10 @@ msgstr "हा पत्ता डिलिव्हर होऊ शकत न�
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "या पत्त्याने या लिस्टवरून अनसबस्क्राइब केले. फक्त ती व्यक्ती परत येऊ शकते: त्यांना विचारण्यासाठी “त्यांना पुष्टी मेल करा” निवडा."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "हा AI ड्राफ्ट काढून टाकला किंवा बदलला गेला."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "हे तुम्हाला तुमच्या प्रत्येक वर्कस्पेसमधूनही काढते. तुमच्या पोस्ट राहतात, हटवलेल्या वाचकाच्या म्हणून दिसतात."
@@ -28914,6 +28926,11 @@ msgstr "तुमची टीम तुमच्या कंपनीच्य
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "तुमच्या टीमचे मत"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "तुमचा मजकूर जपून ठेवला आहे. तो स्वतःचे उत्तर म्हणून पाठवण्यासाठी पुन्हा पाठवा."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

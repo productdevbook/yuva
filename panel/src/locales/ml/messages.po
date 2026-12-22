@@ -1324,6 +1324,10 @@ msgstr "{n} ഉപഭോക്താവിനായി കാത്തിരി�
 msgid "{name} · no longer exists"
 msgstr "{name} · ഇപ്പോൾ നിലവിലില്ല"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} ഈ AI ഡ്രാഫ്റ്റിൽ നിന്ന് ഇതിനകം മറുപടി അയച്ചു."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} എപ്പോഴും തുറന്നതായി കണക്കാക്കുന്നു; ചാറ്റ് വിൻഡോ നിങ്ങൾ ലഭ്യമല്ലെന്ന് ഒരിക്കലും പറയില്ല."
@@ -2708,6 +2712,10 @@ msgstr "{client} എഴുതുന്ന മറുപടി സംഭാഷണ�
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "ഒരു മറുപടി എത്തിക്കാനായില്ല"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "ഈ AI ഡ്രാഫ്റ്റിൽ നിന്ന് ഇതിനകം ഒരു മറുപടി അയച്ചു."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24995,6 +25003,10 @@ msgstr "ഈ വിലാസത്തിലേക്ക് എത്തിക്�
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "ഈ വിലാസം ഈ ലിസ്റ്റിൽ നിന്ന് അൺസബ്സ്ക്രൈബ് ചെയ്തു. വ്യക്തിക്ക് മാത്രമേ തിരിച്ചുവരാൻ കഴിയൂ: അവരോട് ചോദിക്കാൻ “അവർക്ക് ഒരു സ്ഥിരീകരണം മെയിൽ ചെയ്യുക” തിരഞ്ഞെടുക്കുക."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "ഈ AI ഡ്രാഫ്റ്റ് ഉപേക്ഷിക്കുകയോ മാറ്റിസ്ഥാപിക്കുകയോ ചെയ്തു."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "ഇത് നിങ്ങൾ ഉൾപ്പെട്ട എല്ലാ വർക്ക്സ്പേസിൽ നിന്നും നിങ്ങളെ നീക്കം ചെയ്യുന്നു. നിങ്ങളുടെ പോസ്റ്റുകൾ നിലനിൽക്കും, ഇല്ലാതാക്കിയ വായനക്കാരനിൽ നിന്നുള്ളതായി കാണിക്കും."
@@ -28914,6 +28926,11 @@ msgstr "നിങ്ങളുടെ ടീം നിങ്ങളുടെ കമ
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "നിങ്ങളുടെ ടീമിന്റെ വിലയിരുത്തൽ"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "നിങ്ങളുടെ വാചകം സൂക്ഷിച്ചിട്ടുണ്ട്. സ്വന്തം മറുപടിയായി അയയ്ക്കാൻ വീണ്ടും അയയ്ക്കുക."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

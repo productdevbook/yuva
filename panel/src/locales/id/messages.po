@@ -1324,6 +1324,10 @@ msgstr "{n} menunggu pelanggan"
 msgid "{name} · no longer exists"
 msgstr "{name} · sudah tidak ada"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} sudah mengirim balasan dari draf AI ini."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} selalu dihitung buka; jendela chat tidak pernah menyatakan Anda sedang pergi."
@@ -2708,6 +2712,10 @@ msgstr "Balasan yang ditulis {client} menunggu di percakapan seperti ini"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Balasan tidak dapat dikirimkan"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Balasan dari draf AI ini sudah dikirim."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24995,6 +25003,10 @@ msgstr "Alamat ini tidak dapat dikirimi. Hapus di detail kontak, atau kirim bala
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Alamat ini berhenti berlangganan dari milis ini. Hanya orangnya yang dapat kembali: pilih “Kirimi mereka konfirmasi” untuk menanyai mereka."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Draf AI ini dibuang atau diganti."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Ini juga menghapus Anda dari setiap ruang kerja tempat Anda tergabung. Kiriman Anda tetap ada, ditampilkan sebagai dari pembaca yang dihapus."
@@ -28914,6 +28926,11 @@ msgstr "Tim Anda masuk ke Yuva lewat penyedia identitas perusahaan Anda."
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Penilaian tim Anda"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Teks Anda tetap tersimpan. Kirim lagi untuk mengirimnya sebagai balasan Anda sendiri."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

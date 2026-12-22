@@ -1324,6 +1324,10 @@ msgstr "{n} čeká na zákazníka"
 msgid "{name} · no longer exists"
 msgstr "{name} · už neexistuje"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} už z tohoto konceptu AI odpověď odeslal(a)."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} se vždy počítá jako otevřeno; chatovací okno nikdy neuvádí, že jste pryč."
@@ -2708,6 +2712,10 @@ msgstr "Odpověď, kterou napíše {client}, čeká v konverzaci takto"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Odpověď se nepodařilo doručit"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Z tohoto konceptu AI už byla odpověď odeslána."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24995,6 +25003,10 @@ msgstr "Na tuto adresu nelze doručovat. Vymažte ji v podrobnostech kontaktu, n
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Tato adresa se odhlásila z této skupiny. Vrátit se může jen sama osoba: zvolte „Poslat jim potvrzení“, abyste se jí zeptali."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Tento koncept AI byl zahozen nebo nahrazen."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Tím vás také odebereme ze všech pracovních prostorů, do kterých patříte. Vaše příspěvky zůstanou, zobrazené jako od smazaného čtenáře."
@@ -28914,6 +28926,11 @@ msgstr "Váš tým se do Yuva přihlašuje přes poskytovatele identity vaší f
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Hodnocení vašeho týmu"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Váš text zůstal zachován. Odešlete ho znovu jako vlastní odpověď."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

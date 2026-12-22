@@ -1324,6 +1324,10 @@ msgstr "{n} 個等待客戶回覆"
 msgid "{name} · no longer exists"
 msgstr "{name} · 已不存在"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} 已經用這份 AI 草稿傳送了回覆。"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name}始終視為線上；聊天視窗不會顯示你不在。"
@@ -2708,6 +2712,10 @@ msgstr "{client} 寫的回覆會這樣等待在對話中"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "回覆無法送達時"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "已經有人用這份 AI 草稿傳送了回覆。"
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24995,6 +25003,10 @@ msgstr "此地址無法投遞。請在聯絡人詳情中清除它,或將回覆�
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "此地址已退訂此列表。只有本人才能回來:選擇「給他們發確認郵件」來詢問他們。"
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "這份 AI 草稿已被捨棄或取代。"
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "這也會把你從所屬的所有工作區中移除。你的帖子會保留,顯示為已刪除讀者釋出。"
@@ -28914,6 +28926,11 @@ msgstr "你的團隊透過公司的身份提供商登入 Yuva。"
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "團隊的評價"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "你的文字已保留。再次傳送即可作為你自己的回覆發出。"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

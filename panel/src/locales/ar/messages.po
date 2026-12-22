@@ -1324,6 +1324,10 @@ msgstr "{n} بانتظار العميل"
 msgid "{name} · no longer exists"
 msgstr "{name} · لم يعد موجودًا"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "أرسل {name} بالفعل ردًا من مسودة الذكاء الاصطناعي هذه."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "يُحتسب {name} مفتوحًا دائمًا؛ ولا تقول نافذة الدردشة إنك غائب أبدًا."
@@ -2708,6 +2712,10 @@ msgstr "هكذا ينتظر رد يكتبه {client} في المحادثة"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "تعذّر تسليم ردّ"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "أُرسل بالفعل رد من مسودة الذكاء الاصطناعي هذه."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24995,6 +25003,10 @@ msgstr "هذا العنوان غير قابل للتسليم. امسحه في ت
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "ألغى هذا العنوان اشتراكه من هذه القائمة. لا يستطيع العودة إلا الشخص نفسه: اختر «أرسل لهم بريد تأكيد» لسؤاله."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "تم تجاهل مسودة الذكاء الاصطناعي هذه أو استبدالها."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "يزيلك هذا أيضًا من كل مساحة عمل تنتمي إليها. تبقى منشوراتك، وتظهر كأنها من قارئ محذوف."
@@ -28914,6 +28926,11 @@ msgstr "يسجّل فريقك الدخول إلى Yuva عبر مزوّد هوي�
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "تقييم فريقك"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "نصك محفوظ. أرسله مرة أخرى ليُرسل كردك الخاص."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

@@ -1324,6 +1324,10 @@ msgstr "{n} așteaptă clientul"
 msgid "{name} · no longer exists"
 msgstr "{name} · nu mai există"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} a trimis deja un răspuns din această ciornă AI."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} contează mereu ca deschis; fereastra de chat nu spune niciodată că ești plecat."
@@ -2708,6 +2712,10 @@ msgstr "Un răspuns scris de {client} așteaptă în conversație astfel"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Un răspuns nu a putut fi livrat"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Un răspuns din această ciornă AI a fost deja trimis."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24995,6 +25003,10 @@ msgstr "La această adresă nu se poate livra. Șterge-o în detaliile contactul
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Această adresă s-a dezabonat de la această listă. Doar persoana se poate întoarce: alege „Trimite-le o confirmare” ca să o întrebi."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Această ciornă AI a fost ștearsă sau înlocuită."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Asta te elimină și din fiecare spațiu de lucru din care faci parte. Postările tale rămân, afișate ca fiind de la un cititor șters."
@@ -28914,6 +28926,11 @@ msgstr "Echipa ta se conectează la Yuva prin furnizorul de identitate al compan
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Părerea echipei tale"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Textul tău este păstrat. Trimite din nou ca să plece ca răspuns al tău."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
