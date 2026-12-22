@@ -895,6 +895,113 @@ describe("<yuva-chat> realtime", () => {
       }
     })
 
+    describe("theme and place", () => {
+      const device = (
+        globalThis as unknown as { happyDOM: { settings: { device: { prefersColorScheme: "light" | "dark" } } } }
+      ).happyDOM.settings.device
+
+      const insets = { top: 47, right: 10, bottom: 34, left: 8 }
+      const screen = { width: 1000, height: 700 }
+      const pixels = (node: Element, property: string): number =>
+        new Function(
+          `return ${getComputedStyle(node)
+            .getPropertyValue(property)
+            .replace(/env\(safe-area-inset-(\w+), 0px\)/g, (_, side: keyof typeof insets) => `${insets[side]}px`)
+            .replaceAll("100dvh", `${screen.height}px`)
+            .replaceAll("100vw", `${screen.width}px`)
+            .replaceAll("min(", "Math.min(")
+            .replaceAll("calc(", "(")
+            .replaceAll("px", "")}`
+        )() as number
+      const top = (element: YuvaChatElement) =>
+        screen.height -
+        pixels(element, "bottom") -
+        pixels(panel(element), "bottom") -
+        pixels(panel(element), "block-size")
+
+      afterEach(() => {
+        device.prefersColorScheme = "light"
+      })
+
+      test("theme forces light or dark on the launcher, the panel and its apps, and changes live", async () => {
+        const element = await opened()
+        await element.openApp("help")
+        await until(() => find(element, ".hrow") !== null)
+        const row = find(element, ".hrow")!
+        const style = (node: Element, property: string) => getComputedStyle(node).getPropertyValue(property)
+        const shown = () => [
+          style(launcher(element)!, "box-shadow"),
+          style(panel(element), "background-color"),
+          style(row, "color"),
+        ]
+        const light = ["0 12px 40px rgb(15 23 42 / 0.18)", "#ffffff", "#0b0b0f"]
+        const dark = ["0 12px 40px rgb(0 0 0 / 0.5)", "#09090b", "#fafafa"]
+        const scheme = () => getComputedStyle(element).getPropertyValue("color-scheme")
+
+        expect(shown()).toEqual(light)
+        element.setAttribute("theme", "dark")
+        expect(shown()).toEqual(dark)
+        expect(scheme()).toBe("dark")
+
+        device.prefersColorScheme = "dark"
+        element.setAttribute("theme", "light")
+        expect(shown()).toEqual(light)
+        expect(scheme()).toBe("light")
+        element.setAttribute("theme", "auto")
+        expect(shown()).toEqual(dark)
+        element.removeAttribute("theme")
+        expect(shown()).toEqual(dark)
+        expect(find(element, ".hrow")).toBe(row)
+      })
+
+      test("offsets move the launcher from its side and keep the panel in the viewport", async () => {
+        const element = await opened()
+        expect(pixels(element, "bottom")).toBe(20 + insets.bottom)
+        expect(pixels(element, "right")).toBe(20 + insets.right)
+        expect(top(element)).toBe(20 + insets.top)
+
+        element.style.setProperty("--yuva-offset-x", "32px")
+        element.style.setProperty("--yuva-offset-y", "96px")
+        expect(pixels(element, "bottom")).toBe(96 + insets.bottom)
+        expect(pixels(element, "right")).toBe(32 + insets.right)
+        expect(top(element)).toBe(20 + insets.top)
+        element.setAttribute("launcher", "hidden")
+        expect(top(element)).toBe(20 + insets.top)
+
+        element.setAttribute("position", "left")
+        expect(getComputedStyle(element).getPropertyValue("right")).toBe("auto")
+        expect(pixels(element, "left")).toBe(32 + insets.left)
+
+        expect(pixels(panel(element), "inline-size")).toBe(400)
+        element.style.setProperty("--yuva-offset-x", "700px")
+        expect(pixels(panel(element), "inline-size")).toBe(1000 - 700 - 20 - insets.left - insets.right)
+      })
+
+      test("offsets leave the embedded layout in place", async () => {
+        serve()
+        const element = chat({ layout: "embedded" })
+        await until(() => find(element, ".home") !== null)
+        element.style.setProperty("--yuva-offset-y", "96px")
+        expect(getComputedStyle(element).getPropertyValue("position")).toBe("relative")
+        expect(getComputedStyle(element).getPropertyValue("inset")).toBe("auto")
+      })
+
+      test("offsets leave the full-screen phone panel in place", async () => {
+        const wide = window.innerWidth
+        try {
+          const element = await opened()
+          element.style.setProperty("--yuva-offset-y", "96px")
+          browser.happyDOM.setViewport({ width: 400 })
+          const phone = getComputedStyle(panel(element))
+          expect(phone.getPropertyValue("position")).toBe("fixed")
+          expect(phone.getPropertyValue("inset")).toMatch(/^0(px)?$/)
+          expect(phone.getPropertyValue("padding-block")).toContain("env(safe-area-inset-bottom, 0px)")
+        } finally {
+          browser.happyDOM.setViewport({ width: wide })
+        }
+      })
+    })
+
     test("nothing takes focus on page load", async () => {
       serve()
       const field = document.createElement("input")

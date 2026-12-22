@@ -26,6 +26,24 @@ import {
   type ClientInfo,
 } from "./types"
 
+const dark = `
+    --yuva-bg: #09090b;
+    --yuva-deep: #121216;
+    --yuva-fg: #fafafa;
+    --yuva-muted: #a1a1aa;
+    --yuva-faint: #8a8a93;
+    --yuva-border: #1f1f23;
+    --yuva-strong: #3a3a41;
+    --yuva-ok: #4ade80;
+    --yuva-warn: #facc15;
+    --yuva-info: #60a5fa;
+    --yuva-danger: #f87171;
+    --yuva-brand: color-mix(in srgb, var(--yuva-accent) 60%, #ffffff);
+    --yuva-wash: color-mix(in srgb, var(--yuva-accent) 18%, var(--yuva-bg));
+    --yuva-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+`
+
 const styles = `
 :host {
   --yuva-accent: #2563eb;
@@ -46,36 +64,22 @@ const styles = `
   --yuva-shadow: 0 12px 40px rgb(15 23 42 / 0.18);
   --yuva-font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --yuva-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --yuva-bottom: calc(var(--yuva-offset-y, 20px) + env(safe-area-inset-bottom, 0px));
   color-scheme: light;
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: var(--yuva-bottom);
+  right: calc(var(--yuva-offset-x, 20px) + env(safe-area-inset-right, 0px));
   z-index: 2147483000;
   font-family: var(--yuva-font);
   font-size: 14px;
   line-height: 1.45;
   color: var(--yuva-fg);
 }
-:host([position="left"]) { right: auto; left: 20px; }
+:host([position="left"]) { right: auto; left: calc(var(--yuva-offset-x, 20px) + env(safe-area-inset-left, 0px)); }
 :host([launcher="hidden"]) { --yuva-above: 0px; }
+:host([theme="dark"]) {${dark}}
 @media (prefers-color-scheme: dark) {
-  :host {
-    --yuva-bg: #09090b;
-    --yuva-deep: #121216;
-    --yuva-fg: #fafafa;
-    --yuva-muted: #a1a1aa;
-    --yuva-faint: #8a8a93;
-    --yuva-border: #1f1f23;
-    --yuva-strong: #3a3a41;
-    --yuva-ok: #4ade80;
-    --yuva-warn: #facc15;
-    --yuva-info: #60a5fa;
-    --yuva-danger: #f87171;
-    --yuva-brand: color-mix(in srgb, var(--yuva-accent) 60%, #ffffff);
-    --yuva-wash: color-mix(in srgb, var(--yuva-accent) 18%, var(--yuva-bg));
-    --yuva-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
-    color-scheme: dark;
-  }
+  :host(:not([theme="light"])) {${dark}}
 }
 :host([layout="embedded"]) {
   position: relative;
@@ -131,8 +135,8 @@ const styles = `
   position: absolute;
   bottom: var(--yuva-above, 72px);
   right: 0;
-  inline-size: min(400px, calc(100vw - 32px));
-  block-size: min(720px, calc(100vh - 40px - var(--yuva-above, 72px)));
+  inline-size: min(400px, calc(100vw - 20px - var(--yuva-offset-x, 20px) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  block-size: min(720px, calc(100dvh - 20px - env(safe-area-inset-top, 0px) - var(--yuva-bottom) - var(--yuva-above, 72px)));
   box-shadow: var(--yuva-shadow);
 }
 :host([position="left"]:not([layout="embedded"])) .panel { right: auto; left: 0; }
@@ -142,6 +146,7 @@ const styles = `
     inset: 0;
     inline-size: auto;
     block-size: auto;
+    padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
     border: 0;
     border-radius: 0;
   }

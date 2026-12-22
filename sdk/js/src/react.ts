@@ -17,7 +17,7 @@ import type { ClientChangelog, ClientConversation, ClientHelp, ClientMessage, Cl
 import type { Help, IdentityTokenSource, MessageInput, YuvaClient } from "./client/client"
 import type { DiscussionDetailEvent, DiscussionPostDetail, PageFeedbackDetail, PageRatingDetail } from "./docs"
 import type { YuvaChatElement } from "./element"
-import type { ChatConversationDetail, ComposeOptions, LauncherMode, Layout } from "./types"
+import type { ChatConversationDetail, ComposeOptions, LauncherMode, Layout, Theme } from "./types"
 import type { SubscribeDetail, SubscribeErrorDetail } from "./subscribe"
 import type { ReaderProfile } from "./client/api"
 import type { Analytics, AnalyticsMethods, AnalyticsOptions } from "./analytics"
@@ -435,17 +435,20 @@ function useYuvaElement(
     void loader.current()
   }, [])
 
-  const attributes = JSON.stringify({
-    server,
-    locale,
-    dir,
-    ...extra,
-    "identity-token": typeof identityToken === "string" ? identityToken : undefined,
-    channel,
-  })
+  const attributes = JSON.stringify(
+    {
+      server,
+      locale,
+      dir,
+      ...extra,
+      "identity-token": typeof identityToken === "string" ? identityToken : undefined,
+      channel,
+    },
+    (_, value: unknown) => value ?? null
+  )
   useEffect(() => {
     if (!element) return
-    for (const [name, value] of Object.entries(JSON.parse(attributes) as Record<string, string | undefined>)) {
+    for (const [name, value] of Object.entries(JSON.parse(attributes) as Record<string, string | null>)) {
       if (value) element.setAttribute(name, value)
       else element.removeAttribute(name)
     }
@@ -532,6 +535,7 @@ export function YuvaSubscribe({ onSubscribe, onError, ...props }: YuvaSubscribeP
 export interface YuvaChatProps extends Omit<YuvaDocsProps, "page" | "pageTitle"> {
   layout?: Layout
   launcher?: LauncherMode
+  theme?: Theme
   open?: boolean
   onOpen?: () => void
   onClose?: () => void
@@ -574,7 +578,13 @@ export const YuvaChat = forwardRef<YuvaChatHandle, YuvaChatProps>(function YuvaC
     () => import("./chat"),
     props,
     // The element starts as soon as `layout` or `open` is set, so the channel is set before them.
-    { channel: props.channel, layout: props.layout, launcher: props.launcher, open: props.open ? "true" : undefined },
+    {
+      channel: props.channel,
+      layout: props.layout,
+      launcher: props.launcher,
+      theme: props.theme,
+      open: props.open ? "true" : undefined,
+    },
     {
       "yuva-open": onOpen,
       "yuva-close": onClose,

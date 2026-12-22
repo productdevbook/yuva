@@ -1,7 +1,14 @@
 import { defineComponent, h, onMounted, ref, watch, type PropType } from "vue"
 import { useRuntimeConfig } from "#imports"
 import type { YuvaChatElement } from "../../element"
-import type { ChatConversationDetail, ComposeOptions, IdentityTokenSource, LauncherMode, Layout } from "../../types"
+import type {
+  ChatConversationDetail,
+  ComposeOptions,
+  IdentityTokenSource,
+  LauncherMode,
+  Layout,
+  Theme,
+} from "../../types"
 import type { DiscussionDetailEvent, DiscussionPostDetail, PageFeedbackDetail, PageRatingDetail } from "../../docs"
 import type { ReaderProfile } from "../../client/api"
 import type { SubscribeDetail, SubscribeErrorDetail } from "../../subscribe"
@@ -22,6 +29,7 @@ const chatProps = {
   ...shared,
   layout: String as PropType<Layout>,
   launcher: String as PropType<LauncherMode>,
+  theme: String as PropType<Theme>,
   open: Boolean,
 }
 
@@ -167,7 +175,7 @@ const chatComponent = defineComponent({
       "yuva-chat",
       () => import("../../chat"),
       props,
-      (p) => ({ layout: p.layout, launcher: p.launcher, open: p.open || undefined }),
+      (p) => ({ layout: p.layout, launcher: p.launcher, theme: p.theme, open: p.open || undefined }),
       {
         onYuvaUnread: detail<{ count: number }>((d) => emit("unread", d)),
         onYuvaOpen: () => emit("open"),

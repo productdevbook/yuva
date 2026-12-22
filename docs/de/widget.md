@@ -76,6 +76,33 @@ Die Ereignisse sind `onOpen`, `onClose`, `onUnread`, `onConversationStarted` und
 `<YuvaChat launcher="hidden" />` `@open`, `@close`, `@unread`, `@conversation-started` und `@message-sent`. In
 beiden hat ein Ref `open()`, `close()`, `compose()` und `element`, das `<yuva-chat>` selbst.
 
+## 5. Design und Position
+
+Der Chat folgt der hellen oder dunklen Einstellung des Besuchers. Hat Ihre Website einen eigenen Umschalter, setzen
+Sie `theme` auf `light`, `dark` oder `auto` (Standard). Das gilt für den Launcher, das Panel und seine Apps und
+ändert sich auch bei geöffneter Seite:
+
+```js
+document.querySelector("yuva-chat").setAttribute("theme", "dark");
+```
+
+In React und Nuxt ist es die Prop `theme`.
+
+Zwei CSS Custom Properties rücken Launcher und Panel von der Ecke weg, etwa über einen Cookie-Hinweis:
+
+```css
+yuva-chat {
+  --yuva-offset-x: 24px;
+  --yuva-offset-y: 88px;
+}
+```
+
+`--yuva-offset-x` ist der Abstand von der Seite, an der der Launcher sitzt, `--yuva-offset-y` der von unten. Beide
+sind standardmäßig `20px` und brauchen eine Einheit, auch bei null (`0px`). Das Panel wird kleiner, damit es auf dem
+Bildschirm bleibt. Auf Telefonen kommen die sicheren Bereiche um Notch und Home-Indikator hinzu, wenn das
+Viewport-Meta-Tag Ihrer Seite `viewport-fit=cover` enthält. Das Layout `embedded` und das bildschirmfüllende Panel
+auf Bildschirmen bis 480 px Breite nutzen die Abstände nicht.
+
 ## Was Besucher sehen
 
 Das Panel öffnet mit einem Startbildschirm: wer erreichbar ist, die letzte Unterhaltung zum
@@ -113,8 +140,8 @@ Ist niemand erreichbar und fragt der Kanal nach einer E-Mail-Adresse, bittet die
 Nach dem Speichern sagt sie, dass ein Bestätigungslink verschickt wurde (mit Adresse ändern und
 Erneut senden), fragt erneut, wenn die Adresse unzustellbar war oder der Link nach 24 Stunden
 ablief, und zeigt nach der Bestätigung eine unauffällige Zeile. Das Panel folgt
-`prefers-color-scheme`, nutzt die Launcher-Farbe des Kanals als Akzent und die Geist-Schrift der
-Seite, falls vorhanden, sonst die Systemschrift.
+`prefers-color-scheme`, sofern Sie kein [`theme`](#5-design-und-position) setzen, nutzt die Launcher-Farbe des
+Kanals als Akzent und die Geist-Schrift der Seite, falls vorhanden, sonst die Systemschrift.
 
 Antworten gehen an eine eingegebene Adresse erst per E-Mail, nachdem der Besucher sie bestätigt hat: Jeder kann
 jede Adresse eingeben, also geht vorher nichts außer dem Bestätigungslink an sie. Bestätigungslinks sind
@@ -209,6 +236,7 @@ Panel zeigt es im Setup als „Chat auf Ihrer Website geladen“ und bietet an, 
 | `server` | URL des Yuva-Servers. Standard ist die Herkunft von `yuva.js`. |
 | `layout` | `launcher` (Standard) oder `embedded` für einen Verlauf in Ihrer Seite; geben Sie ihm eine Höhe. |
 | `launcher` | `hidden`: kein schwebender Launcher; öffnen Sie den Chat mit den Methoden unten. |
+| `theme` | `light`, `dark` oder `auto` (Standard, die Einstellung des Besuchers). Ändert sich live. |
 | `locale` | Eine der [47 Sprachen](#sprachen), etwa `en`, `tr`, `de`, `pt-BR` oder `ar`. Standard ist die Sprache des Browsers; eine Sprache, die Yuva nicht hat, fällt auf Englisch zurück. |
 | `dir` | `ltr` oder `rtl`. Standard ist die Schreibrichtung der Sprache. |
 | `identity-token` | Ein Token als String; `setIdentityToken` ist meist besser. |

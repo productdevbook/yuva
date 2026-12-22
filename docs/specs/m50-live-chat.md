@@ -291,12 +291,18 @@ new conversation showing the text as the team's bubble; sending passes `proactiv
 session, contact or request before the visitor sends. Before showing, settings older than 5 minutes are
 fetched again.
 
-### 4.8 Theme and place **[New]**
+### 4.8 Theme and place **[Exists]**
 
 `theme="light|dark|auto"` (default `auto`, changes live) on `<yuva-chat>`, covering launcher, bubble,
 panel and in-panel apps. CSS custom properties `--yuva-offset-x` and `--yuva-offset-y` (default
 `20px`) on `yuva-chat` move launcher and panel; the panel's height shrinks to stay in the viewport.
 Safe-area insets are added.
+
+As built: both are CSS only, so a theme change redraws nothing and keeps focus and typed text; any other `theme`
+value acts as `auto`. `--yuva-offset-x` counts from the launcher's side, and the panel's width shrinks as well as its
+height (`100dvh`, so a mobile browser's toolbar is left out). The offsets need a unit, also `0px`. The embedded
+layout and the full-screen panel at 480 px and narrower ignore them; the full-screen panel pads its top and bottom by
+the safe area. The bubbles of 4.3 and 4.7 do not exist yet: placed inside the element, they take both from it.
 
 ### 4.9 Drag and drop **[New]**
 
@@ -320,8 +326,8 @@ navigates to the file while the pointer is over the panel.
   layout. A conversation's first message fires both `yuva-conversation-started` and `yuva-message-sent`, as does the
   Feedback app; a message is reported once, by the tab that sent it, when the server has it.
 - **[Exists]** `<YuvaChat>` in `useyuva/react` and `useyuva/nuxt`: `launcher`, the events, and `open`, `close`,
-  `compose` through a ref (also `element`). **[New]** Both take `theme` with 4.8. As built: a `channel` set after the
-  element is on the page starts the chat as one present from the beginning does.
+  `compose` through a ref (also `element`). Both take `theme` (4.8). As built: a prop that becomes
+  undefined removes its attribute, and a `channel` set after the element is on the page starts the chat as one present from the beginning does.
 - **[New]** headless: `client.updateContact({name?, email?})`, `sendMessage` sends the current page
   unless `clientInfo: false` or `page_url: null`, `startConversation` takes `proactive_message_id`,
   `createYuvaClient({locale})`.

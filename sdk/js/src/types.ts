@@ -10,6 +10,8 @@ export type Layout = "launcher" | "embedded"
 
 export type LauncherMode = "hidden"
 
+export type Theme = "light" | "dark" | "auto"
+
 export interface ComposeOptions {
   text?: string
 }

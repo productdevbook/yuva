@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, mock, test } from "bun:test"
-import { createApp, h, ref, type App } from "vue"
+import { createApp, h, nextTick, ref, type App } from "vue"
 import type { YuvaChat as YuvaChatComponent } from "../src/nuxt/runtime/components"
+import type { Theme } from "../src/types"
 
 void mock.module("#imports", () => ({
   useRuntimeConfig: () => ({ public: { yuva: { channel: "pk_nuxt", server: "http://yuva.test" } } }),
@@ -17,6 +18,23 @@ afterEach(() => {
   app?.unmount()
   document.body.replaceChildren()
   globalThis.fetch = realFetch
+})
+
+test("Nuxt <YuvaChat> passes the theme and its changes", async () => {
+  const { YuvaChat } = await import("../src/nuxt/runtime/components")
+  const theme = ref<Theme | undefined>("dark")
+  const container = document.createElement("div")
+  document.body.append(container)
+  app = createApp({ render: () => h(YuvaChat, { theme: theme.value }) })
+  app.mount(container)
+  const element = container.querySelector("yuva-chat")!
+  expect(element.getAttribute("theme")).toBe("dark")
+  theme.value = "light"
+  await nextTick()
+  expect(element.getAttribute("theme")).toBe("light")
+  theme.value = undefined
+  await nextTick()
+  expect(element.hasAttribute("theme")).toBe(false)
 })
 
 test("Nuxt <YuvaChat> passes the launcher, emits the events and exposes open, close and compose", async () => {

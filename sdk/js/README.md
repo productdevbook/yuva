@@ -372,7 +372,7 @@ function Thread({ id }: { id: string }) {
 follow realtime events. Start a new conversation with `client.startConversation()`.
 
 `<YuvaChat>` renders the `<yuva-chat>` element and needs no provider. Props are the attributes in camelCase
-(`channel`, `server`, `layout`, `launcher`, `open`, `locale`, `dir`, `identityToken`), events are `onOpen`,
+(`channel`, `server`, `layout`, `launcher`, `theme`, `open`, `locale`, `dir`, `identityToken`), events are `onOpen`,
 `onClose`, `onUnread`, `onConversationStarted` and `onMessageSent`:
 
 ```tsx

@@ -62,6 +62,15 @@ test("<YuvaChat> passes the launcher and opens, composes and closes through its 
   ])
 })
 
+test("<YuvaChat> passes the theme and its changes", async () => {
+  const chat = await render({ theme: "dark" })
+  expect(chat.element!.getAttribute("theme")).toBe("dark")
+  await render({ theme: "light" })
+  expect(chat.element!.getAttribute("theme")).toBe("light")
+  await render({})
+  expect(chat.element!.hasAttribute("theme")).toBe(false)
+})
+
 test("<YuvaChat> mounted again starts with its channel", async () => {
   await render({})
   const requested: string[] = []

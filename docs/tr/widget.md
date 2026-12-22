@@ -75,6 +75,32 @@ Olayları `onOpen`, `onClose`, `onUnread`, `onConversationStarted` ve `onMessage
 olaylarını yayar. İkisinde de ref üzerinde `open()`, `close()`, `compose()` ve `<yuva-chat>` öğesinin kendisi
 olan `element` bulunur.
 
+## 5. Tema ve konum
+
+Sohbet, ziyaretçinin açık ya da koyu ayarını izler. Sitenizin kendi anahtarı varsa `theme` niteliğini `light`,
+`dark` ya da `auto` (varsayılan) yapın. Yüzen düğmeyi, paneli ve içindeki uygulamaları kapsar, sayfa açıkken de
+değişir:
+
+```js
+document.querySelector("yuva-chat").setAttribute("theme", "dark");
+```
+
+React ve Nuxt'ta bu, `theme` prop'udur.
+
+İki CSS özel özelliği yüzen düğmeyi ve paneli köşeden uzaklaştırır; örneğin bir çerez çubuğunun üstüne:
+
+```css
+yuva-chat {
+  --yuva-offset-x: 24px;
+  --yuva-offset-y: 88px;
+}
+```
+
+`--yuva-offset-x` düğmenin bulunduğu kenara, `--yuva-offset-y` alt kenara olan uzaklıktır. İkisi de varsayılan olarak
+`20px`'tir ve sıfır için bile birim ister (`0px`). Panel ekranda kalmak için küçülür. Telefonlarda çentik ve ana ekran
+göstergesi çevresindeki güvenli alanlar, sayfanızın viewport meta etiketinde `viewport-fit=cover` varsa eklenir.
+`embedded` düzeni ve 480 px'e kadar genişlikteki ekranlarda tam ekran açılan panel bu uzaklıkları kullanmaz.
+
 ## Ziyaretçi neler görür
 
 Panel bir ana ekranla açılır: kimlerin çevrimiçi olduğu, devam edilecek son konuşma ve yeni mesaj
@@ -109,7 +135,8 @@ panel açıkken canlı güncellenir.
 Kimse çevrimiçi değilse ve kanal e-posta adresi istiyorsa konuşma bir adres ister. Ziyaretçi adresi
 kaydedince konuşma onay bağlantısının gönderildiğini söyler (Adresi değiştir ve Tekrar gönder ile),
 adres geri döndüğünde ya da bağlantı 24 saat sonra geçersiz olduğunda yeniden adres ister, onaylanınca
-sessiz bir satır gösterir. Panel `prefers-color-scheme` değerini izler, vurgu rengi olarak kanalın
+sessiz bir satır gösterir. Panel, [`theme`](#5-tema-ve-konum) vermediyseniz
+`prefers-color-scheme` değerini izler, vurgu rengi olarak kanalın
 başlatıcı rengini kullanır; sayfada Geist yazı tipi varsa onu, yoksa sistem yazı tipini kullanır.
 
 Yanıtlar, yazılan bir adrese yalnızca ziyaretçi onayladıktan sonra e-postayla gider: herkes herhangi bir adresi
@@ -200,6 +227,7 @@ olarak gösterir ve reddedilen bir origin'i izin verilene çevirmeyi önerir.
 | `server` | Yuva sunucusunun adresi. Varsayılan, `yuva.js`'nin yüklendiği yer. |
 | `layout` | `launcher` (varsayılan) ya da sayfanızın içinde bir akış için `embedded`; ona bir yükseklik verin. |
 | `launcher` | `hidden`: yüzen düğme yoktur; sohbeti aşağıdaki metotlarla açın. |
+| `theme` | `light`, `dark` ya da `auto` (varsayılan, ziyaretçinin ayarı). Canlı değişir. |
 | `locale` | [47 dilden](#diller) biri; örneğin `en`, `tr`, `de`, `pt-BR` ya da `ar`. Varsayılan tarayıcının dili; Yuva'da olmayan bir dil İngilizceye döner. |
 | `dir` | `ltr` ya da `rtl`. Varsayılan, dilin yazım yönü. |
 | `identity-token` | Bir token metni; genellikle `setIdentityToken` daha iyidir. |
