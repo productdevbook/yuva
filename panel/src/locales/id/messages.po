@@ -11561,6 +11561,10 @@ msgstr "Berhenti selamanya. Yang sudah diimpor tetap ada, dan kredensial kotak s
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Berhenti selamanya. Yang sudah diimpor tetap ada, dan token Yuva dihapus. Tidak ada yang berubah di {provider}."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Perangkat ini tidak menerima notifikasi sampai aplikasinya dibuka lagi. Untuk menghentikannya secara permanen, keluarkan aplikasi dari Profil."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Berhenti sebentar lagi. Pelanggan yang sudah ditambahkan tetap ada di milis."
@@ -14275,6 +14279,10 @@ msgstr "Belum ada siaran dari kotak masuk ini yang dikirim dengan pelacakan klik
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Belum ada siaran massal"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Belum ada browser atau ponsel yang menerima notifikasi push."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18497,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "Hapus {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Hapus {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Hapus {dn}?"
 
@@ -18530,6 +18536,7 @@ msgstr "Hapus {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Hapus {name}"
 
@@ -18540,6 +18547,7 @@ msgstr "Hapus {name} dari ruang kerja?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Hapus {name}?"
 
@@ -25475,6 +25483,15 @@ msgstr "Server ini tidak menawarkan impor dari jenis kotak surat ini."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Server ini tidak menawarkan domain sendiri. Minta operatornya untuk mengaktifkannya."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Server ini tidak mengirim notifikasi push ke browser."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Server ini tidak mengirim notifikasi push ke ponsel."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

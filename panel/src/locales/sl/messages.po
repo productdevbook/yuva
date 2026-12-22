@@ -11561,6 +11561,10 @@ msgstr "Ustavi se za vedno. Kar je bilo uvoženo, ostane, poverilnice nabiralnik
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Ustavi se za vedno. Kar je bilo uvoženo, ostane, žeton Yuve pa se izbriše. V {provider} se nič ne spremeni."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Obvestil ne bo prejemal, dokler aplikacije spet ne odprete. Če jih želite ustaviti za vedno, aplikacijo odjavite pod Profil."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Ustavi se v trenutku. Naročniki, ki jih je že dodal, ostanejo na seznamu."
@@ -14275,6 +14279,10 @@ msgstr "Iz tega nabiralnika še ni bilo poslano nobeno množično sporočilo s s
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Še ni množičnih sporočil"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Noben brskalnik ali telefon še ne prejema potisnih obvestil."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18497,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "Odstranim {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Odstrani {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Odstraniti {dn}?"
 
@@ -18530,6 +18536,7 @@ msgstr "Odstrani {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Odstrani {name}"
 
@@ -18540,6 +18547,7 @@ msgstr "Odstranim {name} iz delovnega prostora?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Odstranim uporabnika {name}?"
 
@@ -25475,6 +25483,15 @@ msgstr "Ta strežnik ne ponuja uvoza iz te vrste nabiralnika."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Ta strežnik ne ponuja lastnih domen. Prosite njegovega upravljavca, naj jih vklopi."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Ta strežnik ne pošilja potisnih obvestil brskalnikom."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Ta strežnik ne pošilja potisnih obvestil na telefone."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

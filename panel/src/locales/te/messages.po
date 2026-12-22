@@ -11561,6 +11561,10 @@ msgstr "ఇది శాశ్వతంగా ఆగుతుంది. ది�
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "ఇది శాశ్వతంగా ఆగుతుంది. దిగుమతి చేసినది ఉంటుంది, Yuva టోకెన్ తొలగించబడుతుంది. {provider} లో ఏదీ మారదు."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "యాప్‌ను మళ్లీ తెరిచే వరకు దీనికి నోటిఫికేషన్‌లు రావు. శాశ్వతంగా ఆపడానికి, ప్రొఫైల్‌లో యాప్‌ను సైన్ అవుట్ చేయండి."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "ఇది కొద్దిసేపట్లో ఆగుతుంది. అది ఇప్పటికే జోడించిన సబ్‌స్క్రైబర్‌లు లిస్ట్‌లో ఉంటారు."
@@ -14275,6 +14279,10 @@ msgstr "ఈ ఇన్‌బాక్స్ నుండి ఇంకా ఏ బ�
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "ఇంకా బ్రాడ్‌కాస్ట్‌లు లేవు"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "ఇంకా ఏ బ్రౌజర్‌కూ, ఫోన్‌కూ పుష్ నోటిఫికేషన్‌లు రావు."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18497,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "{0} తీసివేయాలా?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "{dn}ను తీసివేయండి"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "{dn}ను తీసివేయాలా?"
 
@@ -18530,6 +18536,7 @@ msgstr "{first}ను తీసివేయండి…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "{name} ను తొలగించండి"
 
@@ -18540,6 +18547,7 @@ msgstr "{name}ను వర్క్‌స్పేస్ నుండి తీ
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "{name} ను తొలగించాలా?"
 
@@ -25475,6 +25483,15 @@ msgstr "ఈ సర్వర్ ఈ రకమైన మెయిల్‌బా�
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "ఈ సర్వర్ సొంత డొమైన్‌లను అందించదు. దాని ఆపరేటర్‌ను ఆన్ చేయమని అడగండి."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "ఈ సర్వర్ బ్రౌజర్‌లకు పుష్ నోటిఫికేషన్‌లు పంపదు."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "ఈ సర్వర్ ఫోన్‌లకు పుష్ నోటిఫికేషన్‌లు పంపదు."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

@@ -11561,6 +11561,10 @@ msgstr "Zastaví sa natrvalo. Čo bolo importované, zostáva, a prihlasovacie �
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Zastaví sa natrvalo. Čo bolo importované, zostáva, a token Yuvy sa odstráni. V {provider} sa nič nemení."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Oznámenia nebude dostávať, kým sa aplikácia znova neotvorí. Ak ich chcete vypnúť natrvalo, odhláste aplikáciu v časti Profil."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Zastaví sa o chvíľu. Odberatelia, ktorých už pridala, zostanú v zozname."
@@ -14275,6 +14279,10 @@ msgstr "Z tejto schránky ešte nebola odoslaná žiadna hromadná správa so sl
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Zatiaľ žiadne hromadné správy"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Zatiaľ žiadny prehliadač ani telefón nedostáva push oznámenia."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18497,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "Odstrániť {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Odstrániť {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Odstrániť {dn}?"
 
@@ -18530,6 +18536,7 @@ msgstr "Odstrániť {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Odstrániť {name}"
 
@@ -18540,6 +18547,7 @@ msgstr "Odstrániť {name} z pracovného priestoru?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Odstrániť používateľa {name}?"
 
@@ -25475,6 +25483,15 @@ msgstr "Tento server nenúka import z tohto druhu schránky."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Tento server neponúka vlastné domény. Požiadajte jeho prevádzkovateľa o zapnutie."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Tento server neposiela push oznámenia do prehliadačov."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Tento server neposiela push oznámenia do telefónov."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

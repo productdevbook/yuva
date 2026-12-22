@@ -11561,6 +11561,10 @@ msgstr "يتوقف نهائيًا. يبقى ما استُورد وتُحذف ب�
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "يتوقف نهائيًا. يبقى ما استُورد ويُحذف رمز Yuva. لا يتغير شيء في {provider}."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "سيتوقف عن تلقي الإشعارات إلى أن يُفتح التطبيق من جديد. لإيقافها نهائيًا، سجّل خروج التطبيق من صفحة «الملف الشخصي»."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "يتوقف خلال لحظة. يبقى المشتركون الذين أضافهم في القائمة."
@@ -14275,6 +14279,10 @@ msgstr "لم تُرسل بعد أي رسالة جماعية من صندوق ال
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "لا رسائل جماعية بعد"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "لا يتلقى أي متصفح أو هاتف الإشعارات الفورية بعد."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18497,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "إزالة {0}؟"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "إزالة {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "إزالة {dn}؟"
 
@@ -18530,6 +18536,7 @@ msgstr "إزالة {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "إزالة {name}"
 
@@ -18540,6 +18547,7 @@ msgstr "إزالة {name} من مساحة العمل؟"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "إزالة {name}؟"
 
@@ -25475,6 +25483,15 @@ msgstr "لا يتيح هذا الخادم الاستيراد من هذا الن�
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "لا يقدم هذا الخادم نطاقات خاصة. اطلب من المشغّل تشغيلها."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "لا يرسل هذا الخادم إشعارات فورية إلى المتصفحات."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "لا يرسل هذا الخادم إشعارات فورية إلى الهواتف."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

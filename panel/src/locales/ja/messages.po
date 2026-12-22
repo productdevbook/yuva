@@ -11561,6 +11561,10 @@ msgstr "完全に停止します。インポート済みのデータは残り、
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "完全に停止します。インポート済みのデータは残り、Yuva のトークンは削除されます。{provider} には何も変更はありません。"
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "アプリをもう一度開くまで通知は届きません。完全に止めるには、「プロフィール」でアプリをサインアウトしてください。"
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "まもなく停止します。すでに追加された登録者はリストに残ります。"
@@ -14275,6 +14279,10 @@ msgstr "この受信トレイからクリックの追跡ありで送信された
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "一斉配信はまだありません"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "プッシュ通知を受け取るブラウザーやスマートフォンはまだありません。"
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18497,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "{0} を削除しますか？"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "{dn} を削除"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "{dn} を削除しますか？"
 
@@ -18530,6 +18536,7 @@ msgstr "{first} を削除…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "{name} を削除"
 
@@ -18540,6 +18547,7 @@ msgstr "{name} をワークスペースから削除しますか?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "{name} を削除しますか?"
 
@@ -25475,6 +25483,15 @@ msgstr "このサーバーは、この種類のメールボックスからのイ
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "このサーバーでは独自ドメインを利用できません。管理者に有効にするよう依頼してください。"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "このサーバーはブラウザーへのプッシュ通知を送信しません。"
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "このサーバーはスマートフォンへのプッシュ通知を送信しません。"
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

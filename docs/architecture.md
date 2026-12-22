@@ -3023,7 +3023,8 @@ message and the conversation again, without a lock, and drops the push when the 
 another conversation, the conversation is trashed, deleted or merged away, or the member cannot read the inbox it
 is in now. Redaction deletes the jobs that quote the message. Whatever revokes a
 grant deletes its device in the same transaction; a registration locks the member's grants first, so neither
-misses the other.
+misses the other. Settings, Notifications in the panel lists the member's devices beside their browsers, to test
+or remove; a removed one is back when its app next registers.
 
 The push goes to a relay, because APNs and FCM accept only the publisher of the store app: `YUVA_PUSH_RELAY`
 (`https://push.useyuva.com`, or `off`), checked like a webhook address and always `https`. The relay sees the

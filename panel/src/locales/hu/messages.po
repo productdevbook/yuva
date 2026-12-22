@@ -11561,6 +11561,10 @@ msgstr "Véglegesen leáll. Ami importálódott, megmarad, és a postafiók hite
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Véglegesen leáll. Ami importálódott, megmarad, és a Yuva tokenje törlődik. A(z) {provider} szolgáltatásban semmi sem változik."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Nem kap értesítéseket, amíg az alkalmazást újra meg nem nyitják. A végleges leállításhoz jelentkeztesse ki az alkalmazást a Profil oldalon."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Egy pillanat alatt leáll. A már hozzáadott feliratkozók a listán maradnak."
@@ -14275,6 +14279,10 @@ msgstr "Ebből a postaládából még nem ment ki tömeges levél kattintásköv
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Még nincs tömeges levél"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Még egyetlen böngésző vagy telefon sem kap push-értesítéseket."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18497,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "Eltávolítja: {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "{dn} eltávolítása"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Eltávolítod: {dn}?"
 
@@ -18530,6 +18536,7 @@ msgstr "{first} eltávolítása…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "{name} eltávolítása"
 
@@ -18540,6 +18547,7 @@ msgstr "Eltávolítod {name} nevű tagot a munkaterületről?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Eltávolítod: {name}?"
 
@@ -25475,6 +25483,15 @@ msgstr "Ez a szerver nem kínál importot az ilyen típusú postafiókból."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Ez a szerver nem kínál saját domaineket. Kérje az üzemeltetőt, hogy kapcsolja be."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Ez a szerver nem küld push-értesítéseket böngészőknek."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Ez a szerver nem küld push-értesítéseket telefonokra."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

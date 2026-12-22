@@ -11561,6 +11561,10 @@ msgstr "Kalıcı olarak durur. Aktarılanlar kalır, posta kutusunun erişim bil
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Taşıma tamamen durur. Aktarılanlar kalır ve Yuva'nın belirteci silinir. {provider} tarafında hiçbir şey değişmez."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Uygulama yeniden açılana kadar bildirim almaz. Tamamen durdurmak için Profil sayfasından uygulamanın oturumunu kapat."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Birkaç saniye içinde durur. Şimdiye kadar eklenen aboneler listede kalır."
@@ -14275,6 +14279,10 @@ msgstr "Bu gelen kutusundan henüz tıklama sayımıyla bülten gönderilmedi, b
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Henüz bülten yok"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Henüz hiçbir tarayıcı veya telefon anlık bildirim almıyor."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18497,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "{0} kaldırılsın mı?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Kaldır: {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "{dn} kaldırılsın mı?"
 
@@ -18530,6 +18536,7 @@ msgstr "{first} adlı üyeyi çıkar…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Kaldır: {name}"
 
@@ -18540,6 +18547,7 @@ msgstr "{name} çalışma alanından çıkarılsın mı?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "{name} kaldırılsın mı?"
 
@@ -25475,6 +25483,15 @@ msgstr "Bu sunucu bu tür bir posta kutusundan içe aktarma sunmuyor."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Bu sunucu kendi alan adı sunmuyor. İşletmecisinden açmasını isteyin."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Bu sunucu tarayıcılara anlık bildirim göndermiyor."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Bu sunucu telefonlara anlık bildirim göndermiyor."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

@@ -11561,6 +11561,10 @@ msgstr "Se oprește definitiv. Ce a fost importat rămâne, iar credențialele c
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Se oprește definitiv. Ce a fost importat rămâne, iar tokenul Yuva este șters. Nimic nu se schimbă în {provider}."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Nu va primi notificări până când aplicația nu este deschisă din nou. Pentru a le opri definitiv, deconectați aplicația din Profil."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Se oprește într-o clipă. Abonații pe care i-a adăugat deja rămân pe listă."
@@ -14275,6 +14279,10 @@ msgstr "Niciun mesaj în masă al acestei căsuțe nu a fost trimis încă cu ur
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Încă nu există mesaje în masă"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Niciun browser sau telefon nu primește încă notificări push."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18497,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "Elimini {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Elimină {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Elimini {dn}?"
 
@@ -18530,6 +18536,7 @@ msgstr "Elimină {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Elimină {name}"
 
@@ -18540,6 +18547,7 @@ msgstr "Elimini pe {name} din spațiul de lucru?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Elimini pe {name}?"
 
@@ -25475,6 +25483,15 @@ msgstr "Acest server nu oferă importuri dintr-un astfel de tip de căsuță."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Acest server nu oferă domenii proprii. Roagă operatorul să le activeze."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Acest server nu trimite notificări push către browsere."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Acest server nu trimite notificări push către telefoane."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

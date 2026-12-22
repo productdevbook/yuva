@@ -11561,6 +11561,10 @@ msgstr "یہ ہمیشہ کے لیے رک جاتا ہے۔ جو درآمد ہوا 
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "یہ ہمیشہ کے لیے رک جاتا ہے۔ جو درآمد ہوا رہتا ہے، اور Yuva کا ٹوکن حذف ہو جاتا ہے۔ {provider} میں کچھ نہیں بدلتا۔"
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "ایپ دوبارہ کھلنے تک اسے اطلاعات نہیں ملیں گی۔ ہمیشہ کے لیے روکنے کو پروفائل میں ایپ کو سائن آؤٹ کریں۔"
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "یہ لمحے بھر میں رک جاتا ہے۔ جو سبسکرائبرز یہ پہلے شامل کر چکا وہ لسٹ میں رہتے ہیں۔"
@@ -14275,6 +14279,10 @@ msgstr "اس ان باکس کا کوئی براڈکاسٹ ابھی تک کلکس
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "ابھی کوئی براڈکاسٹ نہیں"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "ابھی کوئی براؤزر یا فون پش اطلاعات وصول نہیں کرتا۔"
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18497,12 +18505,10 @@ msgid "Remove {0}?"
 msgstr "{0} ہٹائیں؟"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "{dn} ہٹائیں"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "{dn} ہٹائیں؟"
 
@@ -18530,6 +18536,7 @@ msgstr "{first} ہٹائیں…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "{name} ہٹائیں"
 
@@ -18540,6 +18547,7 @@ msgstr "{name} کو ورک اسپیس سے ہٹائیں؟"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "{name} کو ہٹائیں؟"
 
@@ -25475,6 +25483,15 @@ msgstr "یہ سرور اس قسم کے میل باکس سے درآمد پیش ن
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "یہ سرور اپنے ڈومین فراہم نہیں کرتا۔ اس کے آپریٹر سے اسے آن کرنے کو کہیں۔"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "یہ سرور براؤزرز کو پش اطلاعات نہیں بھیجتا۔"
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "یہ سرور فونز کو پش اطلاعات نہیں بھیجتا۔"
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
