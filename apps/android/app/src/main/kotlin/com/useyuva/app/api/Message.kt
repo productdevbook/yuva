@@ -161,6 +161,9 @@ data class Message(
 
     /** Shown as its sender wrote it, over the full width, instead of in a bubble. */
     val isLetter get() = html != null && email != null && redactedAt == null
+
+    /** Whether changing the text changes all of a draft: HTML that was written beside it would stay as it was. */
+    val isEditable get() = draft && (html == null || format == "markdown")
     val isOurs get() = kind == Kind.NOTE || kind == Kind.FORWARD || direction == Direction.OUT
 }
 

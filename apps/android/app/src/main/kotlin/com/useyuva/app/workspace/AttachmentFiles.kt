@@ -17,6 +17,14 @@ class AttachmentFiles(private val folder: File) {
     }
 
     @Synchronized
+    fun delete(attachments: List<Attachment>) = attachments.forEach { File(folder, it.id).deleteRecursively() }
+
+    @Synchronized
+    fun deleteAll() {
+        folder.deleteRecursively()
+    }
+
+    @Synchronized
     fun close() {
         isClosed = true
         folder.deleteRecursively()

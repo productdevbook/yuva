@@ -8,12 +8,16 @@ import com.useyuva.app.accounts.Accounts
 import com.useyuva.app.api.ApiException
 import com.useyuva.app.api.ApiRequest
 import com.useyuva.app.api.Author
+import com.useyuva.app.api.Conversation
 import com.useyuva.app.api.ConversationCounts
 import com.useyuva.app.api.Directory
+import com.useyuva.app.api.Inbox
+import com.useyuva.app.api.Member
 import com.useyuva.app.api.Requests
 import com.useyuva.app.api.Socket
 import com.useyuva.app.session.Clock
 import com.useyuva.app.session.Session
+import com.useyuva.app.writing.Outbox
 import java.io.IOException
 import kotlin.math.min
 import kotlin.math.pow
@@ -29,6 +33,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.JsonObject
 
 /**
  * One workspace in use: its requests, its live connection and what its screens share. Used on one thread, the main
@@ -38,7 +43,8 @@ class Workspace(
     val account: Account,
     private val session: Session,
     private val accounts: Accounts,
-    val files: AttachmentFiles,
+    val outbox: Outbox,
+    val cache: ConversationCache,
     /** Outlives every screen, so that a change the member asked for is not stopped by leaving one. */
     val scope: CoroutineScope,
     private val clock: Clock,
@@ -72,6 +78,10 @@ class Workspace(
     private var position: Long? = null
     private var viewing: String? = null
 
+    init {
+        outbox.onSent = { tell(RealtimeEvent.Written(it)) }
+    }
+
     /** The open conversation. It stays the same one when its screen is made again. */
     fun timeline(id: String): Timeline = open?.takeIf { it.id == id }
         ?: Timeline(id, conversations.items.firstOrNull { it.id == id }, this).also { open = it }
@@ -86,6 +96,7 @@ class Workspace(
     // Shared between the screens
 
     suspend fun loadDirectory() {
+        if (directory.inboxes.isEmpty()) cache.directory()?.let { if (directory.inboxes.isEmpty()) directory = it }
         quietly {
             coroutineScope {
                 val inboxes = async { send(Requests.inboxes).items }
@@ -94,7 +105,10 @@ class Workspace(
                 val labels = async { send(Requests.labels).items }
                 Directory(inboxes.await(), members.await(), teams.await(), labels.await())
             }
-        }?.let { directory = it }
+        }?.let {
+            directory = it
+            cache.save(it)
+        }
     }
 
     suspend fun loadCounts() {
@@ -113,7 +127,10 @@ class Workspace(
 
     // Live
 
+    /** Tells the screens about something, whether the server sent it or this device did it. */
     fun tell(event: RealtimeEvent) {
+        cache.apply(event)
+        if (event is RealtimeEvent.Written) outbox.confirm(event.message)
         told.tryEmit(event)
     }
 
@@ -131,6 +148,7 @@ class Workspace(
     /** Stays connected until it is cancelled or the sign-in is over. */
     suspend fun stayLive() {
         var failures = 0
+        if (position == null) position = cache.position()
         while (true) {
             try {
                 val open = session.connect(Requests.realtime(position))
@@ -155,6 +173,7 @@ class Workspace(
                 if (error is ApiException && error.status == 403) accounts.refresh(account.id)
                 if (error !is IOException && error !is ApiException) throw error
             } finally {
+                position?.let(cache::save)
                 viewers = emptyMap()
                 typists = emptyMap()
             }
@@ -171,6 +190,7 @@ class Workspace(
                 position = maxOf(position ?: 0, event.position)
                 connection = Connection.Live
                 viewing?.let { socket?.send(viewingFrame(it)) }
+                outbox.start()
                 // What happened between loading a screen and this moment was sent to nobody.
                 if (isFirst) {
                     tell(RealtimeEvent.Reload)
@@ -194,6 +214,7 @@ class Workspace(
             else -> Unit
         }
         tell(frame.event)
+        if (frame.event is RealtimeEvent.Ready) position?.let(cache::save)
     }
 
     private fun show(event: RealtimeEvent.Typing) {
@@ -217,8 +238,23 @@ class Workspace(
 
     // Changes
 
+    suspend fun change(conversation: String, fields: JsonObject) = tell(RealtimeEvent.Changed(send(Requests.update(conversation, fields))))
+
+    suspend fun setStarred(starred: Boolean, conversation: Conversation) {
+        send(Requests.star(conversation.id, starred))
+        tell(RealtimeEvent.Changed(conversation.copy(starred = starred)))
+    }
+
     suspend fun setUnread(unread: Boolean, conversation: String) =
         tell(RealtimeEvent.Read(send(if (unread) Requests.markUnread(conversation) else Requests.markRead(conversation, null))))
+
+    /** Those who can see an inbox. Nobody but its owner learns who else sees a personal mailbox. */
+    suspend fun members(inbox: Inbox): List<Member> {
+        val listed = send(Requests.inboxMembers(inbox.id)).items
+        if (inbox.mailbox != null) return listed
+        val ids = listed.map { it.id }.toSet()
+        return directory.members.filter { it.seesEveryInbox || it.id in ids }
+    }
 
     companion object {
         private val TYPING = 6.seconds

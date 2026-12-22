@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -24,6 +25,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -151,6 +154,11 @@ fun Switcher(options: List<String>, selected: Int, modifier: Modifier = Modifier
 }
 
 @Composable
+fun Menu(isOpen: Boolean, onClose: () -> Unit, content: @Composable ColumnScope.() -> Unit) = DropdownMenu(
+    isOpen, onClose, shape = MaterialTheme.shapes.large, containerColor = MaterialTheme.colorScheme.surfaceContainerHigh, content = content,
+)
+
+@Composable
 fun MenuItem(text: String, icon: ImageVector, isDanger: Boolean = false, trailing: ImageVector? = null, onClick: () -> Unit) {
     val color = if (isDanger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
     DropdownMenuItem(
@@ -250,7 +258,7 @@ fun Notice(title: String, text: String, onClose: () -> Unit) = AlertDialog(
 )
 
 @Composable
-fun SignOutDialog(workspace: String, onClose: () -> Unit, onSignOut: () -> Unit) = AlertDialog(
+fun SignOutDialog(workspace: String, unsent: Int, onClose: () -> Unit, onSignOut: () -> Unit) = AlertDialog(
     onDismissRequest = onClose,
     confirmButton = {
         DangerButton(stringResource(R.string.sign_out)) {
@@ -260,5 +268,7 @@ fun SignOutDialog(workspace: String, onClose: () -> Unit, onSignOut: () -> Unit)
     },
     dismissButton = { TextButton(onClose, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.cancel)) } },
     title = { Text(stringResource(R.string.sign_out_title)) },
-    text = { Text(stringResource(R.string.sign_out_text, workspace)) },
+    text = {
+        Text(if (unsent > 0) pluralStringResource(R.plurals.sign_out_unsent, unsent, unsent) else stringResource(R.string.sign_out_text, workspace))
+    },
 )

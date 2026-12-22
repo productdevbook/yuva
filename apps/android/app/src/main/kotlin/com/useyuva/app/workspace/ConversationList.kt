@@ -89,6 +89,14 @@ class ConversationList(private val workspace: Workspace) {
         val mine = ++generation
         isLoading = true
         launch { workspace.loadCounts() }
+        if (updatedAt == null && filter.search.isEmpty()) {
+            val kept = workspace.cache.list(filter)
+            if (mine != generation) return@coroutineScope
+            if (kept != null) {
+                items = kept.items
+                updatedAt = kept.updatedAt
+            }
+        }
         try {
             val loaded = mutableListOf<Conversation>()
             var cursor: String? = null
@@ -101,7 +109,9 @@ class ConversationList(private val workspace: Workspace) {
             items = loaded.distinctBy { it.id }
             nextCursor = cursor
             failure = null
-            updatedAt = Instant.now()
+            val now = Instant.now()
+            updatedAt = now
+            if (filter.search.isEmpty()) workspace.cache.save(ConversationCache.KeptList(filter, items, now))
         } catch (error: Exception) {
             val why = Failure.of(error)
             if (mine == generation) failure = why

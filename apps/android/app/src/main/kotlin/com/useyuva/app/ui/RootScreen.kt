@@ -75,8 +75,12 @@ fun RootScreen(accounts: Accounts, signIn: SignIn) {
 
     OpenBrowser(signIn)
     LifecycleStartEffect(accounts) {
+        accounts.sendWaiting()
         val refresh = scope.launch { accounts.refreshAll() }
-        onStopOrDispose { refresh.cancel() }
+        onStopOrDispose {
+            refresh.cancel()
+            accounts.saveDrafts()
+        }
     }
     LaunchedEffect(signIn.isDone) {
         if (!signIn.isDone) return@LaunchedEffect
@@ -134,7 +138,7 @@ private fun OpenBrowser(signIn: SignIn) {
 }
 
 /** What is opened from the inbox of a workspace. */
-enum class Page { Activity, Account }
+enum class Page { Activity, Account, Outbox }
 
 /** Where the member is in the open workspace. */
 private data class Place(val workspace: String?, val page: Page? = null, val conversation: String? = null) {
@@ -180,8 +184,9 @@ private fun Workspaces(accounts: Accounts, signIn: SignIn, onAddServer: () -> Un
         accounts, signIn,
         onAddServer = onAddServer,
         onSignOut = { signingOut = it },
-        onRemove = { scope.launch { accounts.signOut(it.id) } },
+        onRemove = { if (accounts.unsent(it.id) > 0) signingOut = it else scope.launch { accounts.signOut(it.id) } },
         onPlace = { saved = it },
+        onLeave = { if (saved.conversation == it) saved = saved.copy(conversation = null) },
     )
     val routes = rememberSaveableStateHolder()
 
@@ -219,7 +224,7 @@ private fun Workspaces(accounts: Accounts, signIn: SignIn, onAddServer: () -> Un
     }
 
     signingOut?.let { account ->
-        SignOutDialog(account.workspaceName, onClose = { signingOut = null }) { scope.launch { accounts.signOut(account.id) } }
+        SignOutDialog(account.workspaceName, accounts.unsent(account.id), onClose = { signingOut = null }) { scope.launch { accounts.signOut(account.id) } }
     }
 }
 
@@ -249,6 +254,7 @@ private class Screens(
     private val onSignOut: (Account) -> Unit,
     private val onRemove: (Account) -> Unit,
     private val onPlace: (Place) -> Unit,
+    private val onLeave: (String) -> Unit,
 ) {
     fun closePage(place: Place) = onPlace(place.copy(page = null))
 
@@ -281,6 +287,7 @@ private class Screens(
         when (page) {
             Page.Activity -> workspace?.let { open -> ActivityScreen(open, close) { onPlace(place.copy(conversation = it)) } }
             Page.Account -> AccountScreen(account, accounts, close) { onSignOut(account) }
+            Page.Outbox -> workspace?.let { open -> OutboxScreen(open.outbox, close) { onPlace(place.copy(conversation = it)) } }
         }
     }
 
@@ -290,6 +297,7 @@ private class Screens(
         ThreadScreen(
             workspace, conversation,
             onBack = if (isAlone) ({ onPlace(place.copy(conversation = null)) }) else null,
+            onLeave = { onLeave(conversation) },
             onOpen = { onPlace(place.copy(conversation = it)) },
         )
     }

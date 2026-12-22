@@ -1,7 +1,12 @@
 package com.useyuva.app.api
 
 import java.io.IOException
+import java.net.ConnectException
+import java.net.NoRouteToHostException
+import java.net.UnknownHostException
 import java.time.Duration
+import javax.net.ssl.SSLHandshakeException
+import javax.net.ssl.SSLPeerUnverifiedException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.Dispatchers
@@ -23,6 +28,17 @@ interface Transport {
     suspend fun send(request: Request): Answer
     suspend fun connect(request: Request): Socket
 }
+
+/**
+ * Whether the server cannot have seen the request. A request the client repeated by itself carries what happened to it
+ * before.
+ */
+val IOException.neverLeft: Boolean
+    get() = when (this) {
+        is UnknownHostException, is ConnectException, is NoRouteToHostException,
+        is SSLHandshakeException, is SSLPeerUnverifiedException -> suppressed.all { it is IOException && it.neverLeft }
+        else -> false
+    }
 
 class HttpTransport : Transport {
     private val client = OkHttpClient.Builder()

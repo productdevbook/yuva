@@ -112,6 +112,30 @@ fun MessageRow(message: Message, starts: Boolean, ends: Boolean, context: Thread
         }
         AttachmentList(message.listed, context.workspace, context.pictures, context.changes, alignment)
         if (ends || state != null) Footer(message, state)
+        Actions(message, context)
+    }
+}
+
+/** What the member can do about a message that did not go out. */
+@Composable
+private fun Actions(message: Message, context: ThreadContext) {
+    val timeline = context.timeline
+    var isEditing by rememberSaveable { mutableStateOf(false) }
+    if (isEditing) DraftEditor(message, context) { isEditing = false }
+    if (message.redactedAt != null) return
+    val isMine = message.author.memberId == context.workspace.account.memberId && message.kind == Message.Kind.MESSAGE
+    Row {
+        when {
+            message.delivery?.state == Message.Delivery.State.FAILED ->
+                SmallButton(stringResource(R.string.try_again)) { context.changes.run { timeline.retry(message) } }
+            !message.draft || !isMine -> Unit
+            message.scheduledAt != null ->
+                SmallButton(stringResource(R.string.do_not_send)) { context.changes.run { timeline.unschedule(message) } }
+            else -> {
+                SmallButton(stringResource(R.string.send)) { context.changes.run { timeline.sendDraft(message) } }
+                if (message.isEditable) SmallButton(stringResource(R.string.edit)) { isEditing = true }
+            }
+        }
     }
 }
 

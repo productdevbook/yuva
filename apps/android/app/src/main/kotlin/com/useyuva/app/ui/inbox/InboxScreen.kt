@@ -26,7 +26,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -68,16 +67,19 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.useyuva.app.R
-import com.useyuva.app.ui.Changes
 import com.useyuva.app.ui.FailureMessage
 import com.useyuva.app.ui.Icons
 import com.useyuva.app.ui.Loading
+import com.useyuva.app.ui.Menu
 import com.useyuva.app.ui.MoreRow
+import com.useyuva.app.ui.OutboxNotice
 import com.useyuva.app.ui.Page
 import com.useyuva.app.ui.StaleNote
 import com.useyuva.app.ui.StateMessage
+import com.useyuva.app.ui.Triage
 import com.useyuva.app.ui.formatted
 import com.useyuva.app.ui.rememberChanges
+import com.useyuva.app.ui.rememberTriage
 import com.useyuva.app.workspace.ConversationList
 import com.useyuva.app.workspace.ConversationList.View
 import com.useyuva.app.workspace.Workspace
@@ -94,7 +96,7 @@ fun InboxScreen(
     onPage: (Page) -> Unit,
 ) {
     val list = workspace.conversations
-    val changes = rememberChanges(workspace)
+    val triage = rememberTriage(workspace, rememberChanges(workspace), onOpen)
     var isSearching by rememberSaveable { mutableStateOf(list.filter.search.isNotEmpty()) }
     val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val color = MaterialTheme.colorScheme.surfaceContainer
@@ -128,9 +130,10 @@ fun InboxScreen(
                     )
                 }
                 Filters(workspace, showsViews = !isSearching)
+                OutboxNotice(workspace.outbox) { onPage(Page.Outbox) }
             }
         },
-    ) { insets -> Conversations(workspace, selected, insets, changes, onOpen) }
+    ) { insets -> Conversations(workspace, selected, insets, triage, onOpen) }
 }
 
 @Composable
@@ -233,7 +236,7 @@ private fun InboxChip(inboxes: List<Pair<String, String>>, chosen: String?, onCh
             leadingIcon = { Icon(Icons.Tray, null, Modifier.size(FilterChipDefaults.IconSize)) },
             trailingIcon = { Icon(Icons.Down, null, Modifier.size(FilterChipDefaults.IconSize)) },
         )
-        DropdownMenu(isOpen, { isOpen = false }, shape = MaterialTheme.shapes.large) {
+        Menu(isOpen, { isOpen = false }) {
             (listOf(null to all) + inboxes).forEach { (id, name) ->
                 DropdownMenuItem(
                     text = { Text(name, fontWeight = if (id == chosen) FontWeight.SemiBold else null) },
@@ -249,7 +252,7 @@ private fun InboxChip(inboxes: List<Pair<String, String>>, chosen: String?, onCh
 }
 
 @Composable
-private fun Conversations(workspace: Workspace, selected: String?, insets: PaddingValues, changes: Changes, onOpen: (String) -> Unit) {
+private fun Conversations(workspace: Workspace, selected: String?, insets: PaddingValues, triage: Triage, onOpen: (String) -> Unit) {
     val list = workspace.conversations
     val scope = rememberCoroutineScope()
     val direction = LocalLayoutDirection.current
@@ -287,7 +290,7 @@ private fun Conversations(workspace: Workspace, selected: String?, insets: Paddi
             list.failure?.let { item(key = "stale") { StaleNote(it, list.updatedAt) } }
             itemsIndexed(list.items, key = { _, item -> item.id }) { index, item ->
                 ConversationRow(
-                    item, workspace, list.filter, item.id == selected, index, list.items.size, changes, { onOpen(item.id) },
+                    item, workspace, list.filter, item.id == selected, index, list.items.size, triage, { onOpen(item.id) },
                     Modifier.animateItem(),
                 )
             }

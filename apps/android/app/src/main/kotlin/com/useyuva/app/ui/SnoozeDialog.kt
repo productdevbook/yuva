@@ -3,6 +3,7 @@ package com.useyuva.app.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -27,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.useyuva.app.R
 import com.useyuva.app.workspace.SnoozeChoice
 import java.time.Instant
@@ -113,7 +115,7 @@ fun TimeDialog(title: String, confirm: String, onClose: () -> Unit, onChoose: (I
                 ) { Text(stringResource(R.string.action_continue)) }
             },
             dismissButton = { TextButton(onClose, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.cancel)) } },
-        ) { DatePicker(date, title = null, showModeToggle = false) }
+        ) { DatePicker(date, title = { Text(title, Modifier.padding(start = 24.dp, top = 24.dp)) }, showModeToggle = false) }
     } else {
         val at = chosen.atTime(time.hour, time.minute).atZone(ZoneId.systemDefault()).toInstant()
         TimePickerDialog(

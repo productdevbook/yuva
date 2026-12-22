@@ -315,14 +315,14 @@ class ReadingTest {
 
     @Test
     fun aDownloadThatEndsAfterTheSignOutIsNotKept() = test {
-        val files = workspace.files
+        val cache = workspace.cache
         val attachment = Attachment("f1", "a.pdf", "application/pdf", 1, null, false)
-        val kept = files.keep(attachment, ByteArray(1))
+        val kept = cache.keep(attachment, ByteArray(1))
         assertTrue(kept.exists())
         accounts.signOut(workspace.account.id)
         assertFalse(kept.exists())
         try {
-            files.keep(attachment, ByteArray(1))
+            cache.keep(attachment, ByteArray(1))
             fail("expected a refusal")
         } catch (_: IOException) {
             assertFalse(kept.exists())

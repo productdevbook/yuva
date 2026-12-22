@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -120,14 +119,14 @@ private fun ActivityMenu(activity: Activity, changes: Changes) {
     var isOpen by remember { mutableStateOf(false) }
     Box {
         IconButton({ isOpen = true }) { Icon(Icons.More, stringResource(R.string.more_options)) }
-        DropdownMenu(isOpen, { isOpen = false }, shape = MaterialTheme.shapes.large) {
+        Menu(isOpen, { isOpen = false }) {
             if (activity.hasUnread) {
                 MenuItem(stringResource(R.string.mark_all_read), Icons.MailRead) {
                     isOpen = false
                     changes.run { activity.markAllRead() }
                 }
             }
-            if (activity.shown.isMentions) return@DropdownMenu
+            if (activity.shown.isMentions) return@Menu
             if (activity.hasUnread) HorizontalDivider()
             listOf(
                 Triple(FeedItem.State.INBOX, R.string.feed_new, Icons.Bell),
@@ -275,7 +274,7 @@ private fun ActivityRow(
             onLongClick = menu?.let { { showsMenu = true } },
             contentPadding = ItemPadding,
         ) { Text(title, fontWeight = if (isUnread) FontWeight.SemiBold else null) }
-        DropdownMenu(showsMenu, { showsMenu = false }, shape = MaterialTheme.shapes.large) { menu?.invoke { showsMenu = false } }
+        Menu(showsMenu, { showsMenu = false }) { menu?.invoke { showsMenu = false } }
     }
 }
 

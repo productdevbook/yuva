@@ -48,6 +48,16 @@ sealed interface RealtimeEvent {
     data object DirectoryChanged : RealtimeEvent
     data object Other : RealtimeEvent
 
+    /** Whether it changes what is kept of a conversation. */
+    fun concerns(id: String): Boolean = when (this) {
+        is Changed -> conversation.id == id
+        is Written -> message.conversationId == id
+        is DraftGone -> message.conversationId == id
+        is ContactRead -> conversation == id
+        is ContactChanged -> true
+        else -> false
+    }
+
     class Frame(val event: RealtimeEvent, val position: Long?)
 
     companion object {

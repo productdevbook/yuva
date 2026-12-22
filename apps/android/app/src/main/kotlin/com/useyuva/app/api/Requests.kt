@@ -2,6 +2,7 @@ package com.useyuva.app.api
 
 import java.time.Instant
 import java.time.temporal.ChronoUnit
+import java.util.UUID
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -11,7 +12,9 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 
-fun json(vararg fields: Pair<String, JsonElement>): RequestBody = JsonObject(mapOf(*fields)).body()
+fun fields(vararg fields: Pair<String, JsonElement>) = JsonObject(mapOf(*fields))
+
+fun json(vararg fields: Pair<String, JsonElement>): RequestBody = fields(*fields).body()
 
 fun JsonObject.body(): RequestBody = toString().toByteArray().toRequestBody("application/json".toMediaType())
 
@@ -61,11 +64,55 @@ object Requests {
     fun markUnread(id: String) =
         ApiRequest("/v1/conversations/$id/unread", "POST", body = json(), read = ConversationRead.serializer().reader())
 
+    fun update(id: String, fields: JsonObject) =
+        ApiRequest("/v1/conversations/$id", "PATCH", body = fields.body(), read = Conversation.serializer().reader())
+
+    fun star(id: String, on: Boolean) = ApiRequest("/v1/conversations/$id/star", if (on) "PUT" else "DELETE", body = json(), read = nothing)
+
+    fun inboxMembers(inbox: String) = ApiRequest("/v1/inboxes/$inbox/members", Page.serializer(Member.serializer()))
+
     fun fullEmail(message: String) = ApiRequest("/v1/messages/$message/email", FullEmail.serializer())
 
     fun attachment(id: String) = ApiRequest("/v1/attachments/$id", read = { it })
 
+    // Writing
+
+    val signatures = ApiRequest("/v1/me/signatures", Page.serializer(MemberSignature.serializer()))
+
+    fun cannedReplies(inbox: String) =
+        ApiRequest("/v1/canned-replies", query = mapOf("inbox_id" to inbox), read = Page.serializer(CannedReply.serializer()).reader())
+
+    fun typing(id: String, on: Boolean) =
+        ApiRequest("/v1/conversations/$id/typing", "POST", body = json("typing" to JsonPrimitive(on)), read = nothing)
+
+    fun retry(message: String) = once("/v1/messages/$message/retry")
+
+    fun sendDraft(message: String) = once("/v1/messages/$message/send")
+
+    private fun once(path: String) = ApiRequest(
+        path, "POST", body = json(), headers = mapOf("Idempotency-Key" to UUID.randomUUID().toString()), read = Message.serializer().reader(),
+    )
+
+    fun editDraft(message: String, text: String) =
+        ApiRequest("/v1/messages/$message", "PATCH", body = json("body" to JsonPrimitive(text)), read = Message.serializer().reader())
+
+    fun unschedule(message: String) = ApiRequest("/v1/messages/$message/schedule", "DELETE", read = Message.serializer().reader())
+
+    // Contacts
+
     fun contact(id: String) = ApiRequest("/v1/contacts/$id", Contact.serializer())
+
+    fun updateContact(id: String, fields: JsonObject) =
+        ApiRequest("/v1/contacts/$id", "PATCH", body = fields.body(), read = Contact.serializer().reader())
+
+    fun contactNotes(id: String, cursor: String?, limit: Int) = page("/v1/contacts/$id/notes", ContactNote.serializer(), cursor, limit)
+
+    fun addContactNote(id: String, text: String) =
+        ApiRequest("/v1/contacts/$id/notes", "POST", body = json("body" to JsonPrimitive(text)), read = ContactNote.serializer().reader())
+
+    fun deleteContactNote(contact: String, note: String) = ApiRequest("/v1/contacts/$contact/notes/$note", "DELETE", read = nothing)
+
+    // Live
 
     fun realtime(after: Long?) = ApiRequest(
         "/v1/realtime", query = if (after == null) emptyMap() else mapOf("last_event_id" to after.toString()), read = nothing,

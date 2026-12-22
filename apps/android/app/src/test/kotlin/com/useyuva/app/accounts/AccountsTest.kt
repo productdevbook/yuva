@@ -54,7 +54,11 @@ class AccountsTest {
     private fun test(body: suspend () -> Unit) = runBlocking { withContext(main) { body() } }
 
     private fun accounts() =
-        Accounts(Accounts.Dependencies(yuva, tokens, revocations, AccountFile(file), File(folder.root, "attachments"), scope, clock.session))
+        Accounts(
+            Accounts.Dependencies(
+                yuva, tokens, revocations, AccountFile(file), File(folder.root, "attachments"), File(folder.root, "data"), scope, clock.session,
+            ),
+        )
 
     private suspend fun Accounts.signIn(member: String = "m1") {
         val request = begin("support.example.com", null, "Pixel")

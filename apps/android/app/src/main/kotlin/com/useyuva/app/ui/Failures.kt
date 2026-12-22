@@ -30,6 +30,7 @@ fun Failure.message(): String = when (this) {
     Failure.Offline -> stringResource(R.string.offline_text)
     Failure.NotFound -> stringResource(R.string.not_here)
     is Failure.Refused -> detail ?: stringResource(R.string.try_in_a_moment)
+    is Failure.TooLarge -> stringResource(R.string.too_large, name)
 }
 
 private val Failure.icon get() = if (this == Failure.Offline) Icons.Offline else Icons.Error

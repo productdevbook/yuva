@@ -100,7 +100,7 @@ private fun AttachmentView(attachment: Attachment, workspace: Workspace, picture
         changes.run {
             try {
                 val data = workspace.send(Requests.attachment(attachment.id))
-                context.show(withContext(Dispatchers.IO) { workspace.files.keep(attachment, data) }, attachment)
+                context.show(workspace.cache.keep(attachment, data), attachment)
             } finally {
                 isLoading = false
             }

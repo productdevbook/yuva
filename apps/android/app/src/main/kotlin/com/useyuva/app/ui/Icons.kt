@@ -67,6 +67,21 @@ object Icons {
     val MailUnread = icon("MailUnread", "M14 6H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M4.5 8.5L12 13l3.5-2M19 5v.01")
     val Tray = icon("Tray", "M4 14l2.3-8h11.4L20 14v5H4zM4 14h4.5l1.5 2.5h4l1.5-2.5H20")
 
+    val Send = icon("Send", "M12 19V5M5.5 11.5L12 5l6.5 6.5")
+    val Camera = icon("Camera", "M5 7h3l1.5-2.5h5L16 7h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM12 9.5a3.3 3.3 0 1 0 0 6.6a3.3 3.3 0 1 0 0-6.6z")
+    val Folder = icon("Folder", "M5 5h4.5l2 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z")
+    val Canned = icon("Canned", BUBBLE + "M8 9.5h8M8 13h5")
+    val Edit = icon("Edit", "M4.5 19.5l1-4.5L15.5 5a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L9 18.5zM13.5 7l3.5 3.5")
+    val Tag = icon("Tag", "M4 5.5A1.5 1.5 0 0 1 5.5 4H12l8 8-7.5 7.5L4 11.5zM8.5 8.5v.01")
+    val Flag = icon("Flag", "M6 21V4.5M6 5h11.5l-2.5 4 2.5 4H6")
+    val Pending = icon("Pending", "M6.5 4h11M6.5 20h11M8 4c0 4.5 2 5.5 4 8-2 2.5-4 3.5-4 8M16 4c0 4.5-2 5.5-4 8 2 2.5 4 3.5 4 8")
+    val Hand = icon("Hand", "M8 12.5V6.7a1.4 1.4 0 0 1 2.8 0V11M10.8 11V5.2a1.4 1.4 0 0 1 2.8 0V11M13.6 11V6.7a1.4 1.4 0 0 1 2.8 0V14c0 4-2 6.5-5 6.5-2.5 0-3.8-1.2-5-3.4l-2-3.6a1.4 1.4 0 0 1 2.3-1.5L8 13.8")
+    val PersonAdd = icon("PersonAdd", "M10 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM2.5 20c.8-3.6 3.8-5 7.5-5s6.7 1.4 7.5 5M19 7v6M16 10h6")
+    val PersonOff = icon("PersonOff", "M9.2 5.1A4 4 0 1 1 15 10.6M4.5 20c.8-3.6 3.8-5 7.5-5 1.5 0 2.8.2 4 .7M4 4l16 16")
+    val Shield = icon("Shield", "M12 3.5l7 2.5v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9.5 9.5l5 5M14.5 9.5l-5 5")
+    val ShieldCheck = icon("ShieldCheck", "M12 3.5l7 2.5v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM8.8 12l2.3 2.3 4.2-4.3")
+    val Outbox = icon("Outbox", "M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 15V4M7.5 8L12 3.5 16.5 8")
+
     private const val STAR = "M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"
     private const val BUBBLE = "M6 5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.5 3.5V17H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"
 

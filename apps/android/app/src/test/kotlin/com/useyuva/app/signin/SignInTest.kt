@@ -41,7 +41,7 @@ class SignInTest {
 
     private fun app(): App {
         val file = AccountFile(File(folder.root, "accounts.json"))
-        val accounts = Accounts(Accounts.Dependencies(yuva, tokens, MemoryStore(), file, File(folder.root, "attachments"), scope))
+        val accounts = Accounts(Accounts.Dependencies(yuva, tokens, MemoryStore(), file, File(folder.root, "attachments"), File(folder.root, "data"), scope))
         return App(accounts, SignIn(accounts, pending, scope) { "Pixel" })
     }
 

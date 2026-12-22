@@ -46,6 +46,7 @@ class Desk(private val folder: File, private val clock: Clock = TestClock().sess
     val yuva = FakeYuva()
     private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
     val scope = CoroutineScope(SupervisorJob() + main)
+    val data = File(folder, "data")
     private val tokens = MemoryStore()
     private val revocations = MemoryStore()
     lateinit var accounts: Accounts
@@ -53,9 +54,15 @@ class Desk(private val folder: File, private val clock: Clock = TestClock().sess
 
     fun open(): Accounts = Accounts(
         Accounts.Dependencies(
-            yuva, tokens, revocations, AccountFile(File(folder, "accounts.json")), File(folder, "attachments"), scope, clock,
+            yuva, tokens, revocations, AccountFile(File(folder, "accounts.json")), File(folder, "attachments"), data, scope, clock,
         ),
     )
+
+    /** The workspace after the app was stopped and opened again. */
+    fun reopened(): Workspace {
+        accounts = open()
+        return checkNotNull(accounts.workspace(workspace.account.id)).also { workspace = it }
+    }
 
     fun run(body: suspend Desk.() -> Unit) = try {
         runBlocking {

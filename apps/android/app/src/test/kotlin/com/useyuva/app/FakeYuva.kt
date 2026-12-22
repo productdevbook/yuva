@@ -17,6 +17,7 @@ import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.time.Duration
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.getOrElse
 import kotlinx.coroutines.delay
@@ -24,6 +25,7 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.yield
 import kotlinx.serialization.json.JsonElement
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import okio.Buffer
 
 /** A Yuva server as the app sees it: sign-in, one-time refresh tokens with the 60-second repeat, /v1/me and sign-out. */
@@ -103,7 +105,8 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
         val values = if (path.startsWith("/oauth/")) OAuthClient.parameters("form:/?${request.text}") else emptyMap()
         synchronized(this) {
             sent += Sent(path, values)
-            requests += request
+            // As it was sent: the files in it may be gone later.
+            requests += request.newBuilder().method(request.method, request.body?.let { request.text.toRequestBody() }).build()
         }
         return when (path) {
             "/v1/version" -> Answer(200, versionBody)
@@ -258,6 +261,9 @@ class TestClock {
             yield()
         },
     )
+
+    /** Its pauses last until they are interrupted. */
+    val still = Clock(now = { now }, pause = { awaitCancellation() })
 }
 
 suspend fun until(condition: suspend () -> Boolean) = withTimeout(10_000) { while (!condition()) delay(5) }

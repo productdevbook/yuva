@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.useyuva.app.api.ApiException
+import com.useyuva.app.api.ApiRequest
 import com.useyuva.app.api.Conversation
 import com.useyuva.app.api.FullEmail
 import com.useyuva.app.api.Inbox
@@ -63,10 +64,33 @@ class Timeline(val id: String, known: Conversation?, val workspace: Workspace) {
             state = State.Ready
             failure = null
             updatedAt = Instant.now()
+            messages.forEach(workspace.outbox::confirm)
             loadContact()
+            keep()
         } catch (error: Exception) {
             fail(error)
         }
+    }
+
+    /** Shows what was kept on this device until the server answers. */
+    private suspend fun loadKept() {
+        if (state != State.Loading) return
+        val kept = workspace.cache.thread(id)
+        if (kept == null || state != State.Loading) return
+        conversation = conversation?.updated(kept.conversation) ?: kept.conversation
+        contact = contact ?: kept.contact
+        messages = kept.messages
+        earlier = kept.earlier
+        updatedAt = kept.updatedAt
+        state = State.Ready
+    }
+
+    private fun keep() {
+        val conversation = conversation
+        if (state != State.Ready || conversation == null) return
+        // Its last message is among the messages, and is removed there when it is redacted.
+        val kept = conversation.copy(lastMessage = null)
+        workspace.cache.save(ConversationCache.KeptThread(kept, contact, messages, earlier, updatedAt ?: Instant.now()))
     }
 
     private fun show(page: Page<Message>) {
@@ -128,10 +152,12 @@ class Timeline(val id: String, known: Conversation?, val workspace: Workspace) {
         workspace.view(id)
         try {
             workspace.events.onSubscription {
+                loadKept()
                 load()
                 markRead()
             }.collect {
                 apply(it)
+                if (it.concerns(id)) keep()
                 markRead()
             }
         } finally {
@@ -182,6 +208,20 @@ class Timeline(val id: String, known: Conversation?, val workspace: Workspace) {
             isReading = false
         }
     }
+
+    // Changes
+
+    /** Sends once more what could not be delivered. */
+    suspend fun retry(message: Message) = tell(Requests.retry(message.id))
+
+    suspend fun sendDraft(message: Message) = tell(Requests.sendDraft(message.id))
+
+    suspend fun unschedule(message: Message) = tell(Requests.unschedule(message.id))
+
+    /** Changes the text only: the draft keeps its recipients, sender, design and files. */
+    suspend fun edit(draft: Message, text: String) = tell(Requests.editDraft(draft.id, text))
+
+    private suspend fun tell(request: ApiRequest<Message>) = workspace.tell(RealtimeEvent.Written(workspace.send(request)))
 
     suspend fun fullEmail(message: Message): FullEmail = workspace.send(Requests.fullEmail(message.id))
 

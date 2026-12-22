@@ -28,7 +28,9 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -37,7 +39,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.useyuva.app.R
 import com.useyuva.app.api.Author
-import com.useyuva.app.ui.Changes
+import com.useyuva.app.api.Conversation
 import com.useyuva.app.ui.FailureMessage
 import com.useyuva.app.ui.Icons
 import com.useyuva.app.ui.Loading
@@ -45,16 +47,21 @@ import com.useyuva.app.ui.MainButton
 import com.useyuva.app.ui.MoreRow
 import com.useyuva.app.ui.StaleNote
 import com.useyuva.app.ui.StateMessage
+import com.useyuva.app.ui.Triage
+import com.useyuva.app.ui.TriageMenu
 import com.useyuva.app.ui.inbox.displayName
 import com.useyuva.app.ui.rememberChanges
+import com.useyuva.app.ui.rememberTriage
 import com.useyuva.app.workspace.Timeline
 import com.useyuva.app.workspace.Workspace
+import com.useyuva.app.writing.Composer
 
-/** One conversation. [onOpen] shows another in its place. */
+/** One conversation. [onOpen] shows another in its place, [onLeave] none. */
 @Composable
-fun ThreadScreen(workspace: Workspace, id: String, onBack: (() -> Unit)?, onOpen: (String) -> Unit) {
+fun ThreadScreen(workspace: Workspace, id: String, onBack: (() -> Unit)?, onLeave: () -> Unit, onOpen: (String) -> Unit) {
     val timeline = remember(workspace, id) { workspace.timeline(id) }
     val changes = rememberChanges(workspace)
+    val triage = rememberTriage(workspace, changes, onOpen)
     val color = MaterialTheme.colorScheme.surfaceContainer
     LaunchedEffect(timeline) { timeline.run() }
     Scaffold(
@@ -70,6 +77,10 @@ fun ThreadScreen(workspace: Workspace, id: String, onBack: (() -> Unit)?, onOpen
                     if (subject.isNotEmpty()) Text(subject, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 },
                 navigationIcon = { onBack?.let { IconButton(it) { Icon(Icons.Back, stringResource(R.string.back)) } } },
+                actions = {
+                    val conversation = timeline.conversation
+                    if (timeline.state == Timeline.State.Ready && conversation != null) Actions(conversation, triage, onLeave)
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = color, scrolledContainerColor = color),
             )
         },
@@ -78,8 +89,24 @@ fun ThreadScreen(workspace: Workspace, id: String, onBack: (() -> Unit)?, onOpen
             Timeline.State.Loading -> Loading(Modifier.padding(insets))
             is Timeline.State.Failed -> FailureMessage(state.failure, Modifier.padding(insets), timeline::load)
             is Timeline.State.Gone -> Gone(state.mergedInto, Modifier.padding(insets), onOpen)
-            Timeline.State.Ready -> Thread(timeline, changes, Modifier.padding(insets))
+            Timeline.State.Ready -> Thread(timeline, triage, Modifier.padding(insets))
         }
+    }
+}
+
+@Composable
+private fun Actions(conversation: Conversation, triage: Triage, onLeave: () -> Unit) {
+    var isOpen by remember { mutableStateOf(false) }
+    if (triage.canChange(conversation)) {
+        if (conversation.status == Conversation.Status.CLOSED) {
+            IconButton({ triage.setStatus(conversation, "open") }) { Icon(Icons.Tray, stringResource(R.string.reopen)) }
+        } else {
+            IconButton({ triage.setStatus(conversation, "closed") }) { Icon(Icons.Check, stringResource(R.string.close)) }
+        }
+    }
+    Box {
+        IconButton({ isOpen = true }) { Icon(Icons.More, stringResource(R.string.actions)) }
+        TriageMenu(isOpen, { isOpen = false }, conversation, triage, onLeave)
     }
 }
 
@@ -96,8 +123,16 @@ private fun Gone(mergedInto: String?, modifier: Modifier, onOpen: (String) -> Un
 }
 
 @Composable
-private fun Thread(timeline: Timeline, changes: Changes, modifier: Modifier) {
+private fun Thread(timeline: Timeline, triage: Triage, modifier: Modifier) {
     val workspace = timeline.workspace
+    val changes = triage.changes
+    val composer = remember(timeline) { Composer(timeline) }
+    val list = rememberLazyListState()
+    // What the server stored is in the thread already, whether its answer came or not.
+    val stored = remember(timeline.messages) { timeline.messages.mapNotNull { it.clientId }.toSet() }
+    val waiting = workspace.outbox.items(timeline.id).filter { it.id !in stored }
+    val newest = waiting.lastOrNull()?.id
+    LaunchedEffect(newest) { if (newest != null) list.animateScrollToItem(0) }
     val context = remember(timeline, changes) { ThreadContext(timeline, Pictures(workspace), changes) }
     val rows = remember(timeline.messages) { ThreadRow.of(timeline.messages).asReversed() }
     Column(modifier.fillMaxSize()) {
@@ -105,7 +140,7 @@ private fun Thread(timeline: Timeline, changes: Changes, modifier: Modifier) {
         // From the end upwards: what is read stays where it is when letters get their height or the keyboard opens.
         LazyColumn(
             Modifier.weight(1f).fillMaxWidth(),
-            rememberLazyListState(),
+            list,
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
             reverseLayout = true,
         ) {
@@ -119,6 +154,7 @@ private fun Thread(timeline: Timeline, changes: Changes, modifier: Modifier) {
                 }
                 Centered(Modifier.animateItem()) { StatusLine(Icons.Dots, stringResource(R.string.typing, name)) }
             }
+            items(waiting.asReversed(), key = { "outgoing ${it.id}" }) { Centered(Modifier.animateItem()) { OutgoingRow(it, workspace.outbox) } }
             items(rows, key = { it.key }, contentType = { it::class }) { row ->
                 Centered(Modifier.animateItem(fadeOutSpec = null)) {
                     when (row) {
@@ -130,7 +166,10 @@ private fun Thread(timeline: Timeline, changes: Changes, modifier: Modifier) {
             }
             timeline.earlier?.let { item(key = "earlier") { MoreRow(it, timeline.failure, timeline::loadEarlier) } }
         }
-        Status(timeline)
+        val conversation = timeline.conversation
+        val canChange = conversation != null && triage.canChange(conversation)
+        Status(timeline, onTake = if (canChange) ({ triage.take(conversation) }) else null)
+        if (canChange) Centered { ComposerView(composer, changes) }
     }
 }
 
@@ -141,12 +180,17 @@ private fun Centered(modifier: Modifier = Modifier, content: @Composable () -> U
 
 /** Who else is here and who answers. */
 @Composable
-private fun Status(timeline: Timeline) {
+private fun Status(timeline: Timeline, onTake: (() -> Unit)?) {
     val viewers = timeline.workspace.viewers(timeline.id)
     val isHandling = timeline.conversation?.isAgentHandling == true
     Centered(Modifier.animateContentSize()) {
         Column(Modifier.padding(horizontal = 16.dp)) {
-            if (isHandling) StatusLine(Icons.Sparkles, stringResource(R.string.agent_answering), isActive = true)
+            if (isHandling) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { StatusLine(Icons.Sparkles, stringResource(R.string.agent_answering), isActive = true) }
+                    onTake?.let { SmallButton(stringResource(R.string.take_over), onClick = it) }
+                }
+            }
             if (viewers.isNotEmpty()) StatusLine(Icons.Eye, stringResource(R.string.also_here, viewers.joined()))
         }
     }

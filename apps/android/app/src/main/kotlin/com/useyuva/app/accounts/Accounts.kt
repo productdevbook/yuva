@@ -29,7 +29,9 @@ import com.useyuva.app.signin.SignInError
 import com.useyuva.app.signin.SignInException
 import com.useyuva.app.signin.SignInRequest
 import com.useyuva.app.workspace.AttachmentFiles
+import com.useyuva.app.workspace.ConversationCache
 import com.useyuva.app.workspace.Workspace
+import com.useyuva.app.writing.Outbox
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
@@ -47,6 +49,8 @@ class Accounts(private val dependencies: Dependencies) {
         val file: AccountFile,
         /** Holds files that were opened, until the app starts again. */
         val attachments: File,
+        /** Holds what is kept of each account: what it did not send yet and what it read lately. */
+        val data: File,
         /** Outlives every screen: what the server has begun is finished in it. */
         val scope: CoroutineScope,
         val clock: Clock = Clock(),
@@ -79,6 +83,7 @@ class Accounts(private val dependencies: Dependencies) {
     // One for each account for as long as the app runs, also after a sign-out: see Session.
     private val sessions = mutableMapOf<String, Session>()
     private val workspaces = mutableMapOf<String, Workspace>()
+    private val outboxes = mutableMapOf<String, Outbox>()
 
     // Counts the times an account was signed in, signed out or removed, so that an answer from before is not applied.
     private val changes = mutableMapOf<String, Int>()
@@ -98,6 +103,8 @@ class Accounts(private val dependencies: Dependencies) {
             dependencies.tokens.keys().filter { it !in known }.forEach {
                 revocations.take(it, Account.server(it), dependencies.tokens)
             }
+            val used = known.map { it.sha256() }.toSet()
+            dependencies.data.listFiles().orEmpty().filter { it.name !in used }.forEach { it.deleteRecursively() }
         } catch (error: Exception) {
             Log.e(TAG, "Accounts were not loaded: ${error.message}")
         }
@@ -109,16 +116,41 @@ class Accounts(private val dependencies: Dependencies) {
     fun account(id: String?): Account? = items.firstOrNull { it.id == id }
 
     /** What the screens of one signed-in workspace work with. */
-    fun workspace(id: String): Workspace? = workspaces[id] ?: account(id)?.let {
-        Workspace(it, session(id, it.server), this, files(id), dependencies.scope, dependencies.clock)
+    fun workspace(id: String): Workspace? = workspaces[id] ?: outbox(id)?.let { outbox ->
+        val account = account(id) ?: return null
+        val attachments = AttachmentFiles(File(dependencies.attachments, id.sha256()))
+        val cache = ConversationCache(cacheFolder(id), attachments, dependencies.scope, dependencies.clock.now())
+        Workspace(account, session(id, account.server), this, outbox, cache, dependencies.scope, dependencies.clock)
     }?.also { workspaces[id] = it }
 
-    private fun files(id: String) = AttachmentFiles(File(dependencies.attachments, id.sha256()))
+    /** What the member wrote in one workspace and the server does not have yet. */
+    fun outbox(id: String): Outbox? = outboxes[id] ?: account(id)?.let { account ->
+        Outbox(File(data(id), "outbox"), dependencies.clock, dependencies.scope, dependencies.backgroundTime) { request ->
+            try {
+                session(id, account.server).send(request)
+            } catch (error: Exception) {
+                // Not in the outbox's own work, which ends with the account.
+                if (concernsTheSignIn(error)) inScope { handle(error, id) }
+                throw error
+            }
+        }
+    }?.also { outboxes[id] = it }
 
-    /** Nothing of it is written to the device from now on, not even what is still on its way. */
+    fun unsent(id: String): Int = outbox(id)?.unsent ?: 0
+
+    private fun data(id: String) = File(dependencies.data, id.sha256())
+    private fun cacheFolder(id: String) = File(data(id), "cache")
+
+    /** Nothing of what was read is written to the device from now on, not even what is still on its way. */
     private fun close(id: String) {
-        workspaces.remove(id)?.files?.close()
+        workspaces.remove(id)?.cache?.close()
+        cacheFolder(id).deleteRecursively()
     }
+
+    fun sendWaiting() = items.filter { it.state == Account.State.Active }.forEach { outbox(it.id)?.start() }
+
+    /** Writes down what is being written, before the app may be stopped. */
+    fun saveDrafts() = outboxes.values.forEach { it.save() }
 
     /** Sends the requests of one workspace. */
     fun session(id: String): Session? = sessions[id] ?: account(id)?.let { session(id, it.server) }
@@ -183,6 +215,7 @@ class Accounts(private val dependencies: Dependencies) {
         items = if (account(account.id) == null) items + account else items.map { if (it.id == account.id) account else it }
         selected = account.id
         save()
+        outbox(account.id)?.start()
         return replaced
     }
 
@@ -208,6 +241,8 @@ class Accounts(private val dependencies: Dependencies) {
     private fun forget(id: String) {
         items = items.filter { it.id != id }
         close(id)
+        outboxes.remove(id)?.clear()
+        data(id).deleteRecursively()
         changed(id)
         troubles -= id
         if (selected == id) selected = null
@@ -260,6 +295,7 @@ class Accounts(private val dependencies: Dependencies) {
                 items = items.map { if (it.id == id) current else it }
                 troubles -= id
                 save()
+                outbox(id)?.start()
             },
             onFailure = { handle(it, id) },
         )
