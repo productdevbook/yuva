@@ -25,6 +25,14 @@ func TestAIPromptsHoldNothingElse(t *testing.T) {
 	narrowed := ct.aiDocument(ct.owner, "Refund limits", "customers", "Refund NARROWED-TEXT")
 	second.aiDocument(second.owner, "Refunds elsewhere", "customers", "Refund OTHER-INBOX-TEXT")
 	other.aiDocument(other.owner, "Refunds of others", "customers", "Refund OTHER-WORKSPACE-TEXT")
+	ht := helpTeam{team: ct.team, h: h, center: ct.owner.expect(http.StatusCreated, "POST", "/v1/help-centers", map[string]any{
+		"inbox_id": ct.inbox, "name": "Help", "slug": unique("help"), "locales": []string{"en"}, "default_locale": "en",
+	}).str("id")}
+	for use, body := range map[string]string{"default": "Refund TEAM-ARTICLE-TEXT", "answers": "Refund MARKED-ARTICLE-TEXT", "never": "Refund UNUSED-ARTICLE-TEXT"} {
+		id := ct.owner.expect(http.StatusCreated, "POST", ht.path("/articles"), map[string]any{"locale": "en", "title": "Refund article " + use, "body": body, "visibility": "internal"}).str("id")
+		ht.publish(ct.owner, id, "en")
+		ct.owner.expect(http.StatusOK, "PATCH", ht.path("/articles/"+id), map[string]any{"ai_use": use})
+	}
 	h.runAIIndex(ct.ws)
 	h.runAIIndex(other.ws)
 
@@ -90,13 +98,13 @@ func TestAIPromptsHoldNothingElse(t *testing.T) {
 	fake.mu.Unlock()
 
 	all := prompts(fake)
-	for _, want := range []string{"KNOWN-TEXT", "[card number]", "[e-mail]", "[IBAN]", "Which order is it?", "platform ios"} {
+	for _, want := range []string{"KNOWN-TEXT", "MARKED-ARTICLE-TEXT", "[card number]", "[e-mail]", "[IBAN]", "Which order is it?", "platform ios"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("no prompt holds %q", want)
 		}
 	}
 	for _, never := range []string{
-		"TEAM-ONLY-TEXT", "Refund margins", "WITHDRAWN-TEXT", "NARROWED-TEXT", "OTHER-INBOX-TEXT", "OTHER-WORKSPACE-TEXT",
+		"TEAM-ONLY-TEXT", "Refund margins", "TEAM-ARTICLE-TEXT", "Refund article default", "UNUSED-ARTICLE-TEXT", "Refund article never", "WITHDRAWN-TEXT", "NARROWED-TEXT", "OTHER-INBOX-TEXT", "OTHER-WORKSPACE-TEXT",
 		"Zeynep", "zeynep", "user-77", "4111", "TR33", "DEVICE-MODEL", "PAGE-ADDRESS", "PAGE-TITLE", "INTERNAL-NOTE", "REDACTED-TEXT", "DRAFT-TEXT",
 		"LATER-REPLY", "OTHER-CONVERSATION", "SUBJECT-LINE", ct.ws, conv, cs.contactID,
 	} {
@@ -110,8 +118,71 @@ func TestAIPromptsHoldNothingElse(t *testing.T) {
 		t.Fatalf("a draft: %+v, %v", got, err)
 	}
 	reqs := fake.requests()
-	if last := reqs[len(reqs)-1]; stepOf(last) != "answer" || !strings.Contains(last.Stable+last.Input, "TEAM-ONLY-TEXT") {
+	last := reqs[len(reqs)-1]
+	if text := last.Stable + last.Input; stepOf(last) != "answer" || !strings.Contains(text, "TEAM-ONLY-TEXT") || !strings.Contains(text, "TEAM-ARTICLE-TEXT") {
 		t.Error("a draft does not use what the team may read, or is checked")
+	} else if strings.Contains(text, "UNUSED-ARTICLE-TEXT") {
+		t.Error("a draft uses an article the agent may not use")
+	}
+}
+
+func TestAISaysTeamOnlyArticlesWithoutLink(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h := stepHarness(t, fake)
+	ht := newHelpTeam(t, h)
+	ht.connectAI()
+	ht.owner.expect(http.StatusOK, "PATCH", "/v1/help-centers/"+ht.center, map[string]any{"published": true})
+	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{})
+	id, _ := ht.article(ht.owner, "en", "Refund limits", "Refunds over 100 euros take a week.")
+	url := ht.publish(ht.owner, id, "en").str("url")
+	h.runAIIndex(ht.ws)
+	fake.script(func(step string, _ ai.Request) (any, error) {
+		if step == "check" {
+			return checkPasses, nil
+		}
+		return answers("A week, see "+url, "1"), nil
+	})
+	ask := map[string]any{"question": "How long does my refund take?"}
+	if r := ht.try(ask); url == "" || !strings.Contains(r.str("text"), url) {
+		t.Fatalf("the public article's address %q: %s", url, r.raw)
+	}
+	ht.owner.expect(http.StatusOK, "PATCH", ht.path("/articles/"+id), map[string]any{"visibility": "internal", "ai_use": "answers"})
+	if r := ht.try(ask); r.body["outcome"] != "answer" || !strings.Contains(r.str("text"), "A week") || strings.Contains(r.str("text"), url) {
+		t.Errorf("the marked team-only article: %s", r.raw)
+	}
+	ht.owner.expect(http.StatusOK, "PATCH", ht.path("/articles/"+id), map[string]any{"ai_use": "default"})
+	ht.owner.expectProblem(http.StatusConflict, "ai_no_knowledge", "POST", ht.aiPath("/try"), ask)
+}
+
+func TestAIDraftFromTeamOnlyArticle(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h := stepHarness(t, fake)
+	ct := newChatTeam(t, h, "async", true)
+	ct.inbox = ct.chatInbox
+	ct.connectAI()
+	ct.aiMode(ct.channel, "drafts")
+	ht := helpTeam{team: ct.team, h: h, center: ct.owner.expect(http.StatusCreated, "POST", "/v1/help-centers", map[string]any{
+		"inbox_id": ct.inbox, "name": "Help", "slug": unique("help"), "locales": []string{"en"}, "default_locale": "en",
+	}).str("id")}
+	id := ct.owner.expect(http.StatusCreated, "POST", ht.path("/articles"), map[string]any{"locale": "en", "title": "Refund limits", "body": "A refund takes a week.", "visibility": "internal"}).str("id")
+	ht.publish(ct.owner, id, "en")
+	h.runAIIndex(ct.ws)
+	for use, team := range map[string]bool{"default": true, "answers": false} {
+		ct.owner.expect(http.StatusOK, "PATCH", ht.path("/articles/"+id), map[string]any{"ai_use": use})
+		conv := ct.session(h, map[string]any{}).start("When is my refund coming?")
+		h.runAIDrafts(ct.ws)
+		runs := aiRuns(ct.agent, conv)
+		if len(aiDrafts(ct.agent, conv)) != 1 || len(runs) != 1 || runs[0]["uses_team_content"] != team || runs[0]["sources"].([]any)[0].(map[string]any)["article_id"] != id {
+			t.Errorf("%s: runs %v", use, runs)
+		}
+		ct.owner.expect(http.StatusOK, "PATCH", ht.path("/articles/"+id), map[string]any{"ai_use": "never"})
+		if n := len(aiDrafts(ct.agent, conv)); n != 0 {
+			t.Errorf("%s: %d drafts of an article no longer used", use, n)
+		}
+		ct.owner.expect(http.StatusOK, "PATCH", ht.path("/articles/"+id), map[string]any{"ai_use": "default"})
+		h.runAIIndex(ct.ws)
 	}
 }
 
