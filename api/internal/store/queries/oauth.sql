@@ -100,7 +100,7 @@ VALUES (@workspace_id, @id, @grant_id, @code_hash, @redirect_uri, @redirect_uri_
 
 -- name: LockOAuthCode :one
 SELECT oc.workspace_id, oc.id, oc.grant_id, oc.redirect_uri, oc.redirect_uri_sent, oc.code_challenge, oc.expires_at, oc.used_at,
-       g.scopes, g.resource, g.member_id, cl.client_id AS client_key
+       g.scopes, g.resource, g.member_id, g.sso_settings_id, g.created_at AS granted_at, cl.client_id AS client_key
 FROM oauth_codes oc
 JOIN oauth_grants g ON g.workspace_id = oc.workspace_id AND g.id = oc.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -122,7 +122,8 @@ WHERE (g.workspace_id, g.id) IN (SELECT t.workspace_id, t.grant_id FROM oauth_to
 FOR NO KEY UPDATE OF g;
 
 -- name: LockOAuthRefreshToken :one
-SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, t.successor_id, g.scopes, g.resource, g.member_id, cl.client_id AS client_key
+SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, t.successor_id, g.scopes, g.resource, g.member_id,
+       g.sso_settings_id, g.created_at AS granted_at, cl.client_id AS client_key
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -135,12 +136,18 @@ UPDATE oauth_tokens SET used_at = @now::timestamptz WHERE workspace_id = @worksp
 -- name: SetOAuthTokenSuccessor :exec
 UPDATE oauth_tokens SET successor_id = @successor_id::uuid WHERE workspace_id = @workspace_id AND id = @id;
 
--- name: DeleteUnusedTokenPair :execrows
--- An unused refresh token and the access token issued with it, in the same instant.
-DELETE FROM oauth_tokens t USING oauth_tokens s
-WHERE s.workspace_id = @workspace_id AND s.id = @refresh_id AND s.used_at IS NULL
-  AND t.workspace_id = s.workspace_id AND t.grant_id = s.grant_id
-  AND (t.id = s.id OR (t.kind = 'access' AND t.created_at = s.created_at));
+-- name: ReplaceUnusedTokenPair :one
+-- Spends an unused refresh token without a successor, so presenting it later is reuse, and deletes the
+-- access token issued with it, in the same instant.
+WITH spent AS (
+    UPDATE oauth_tokens u SET used_at = @now::timestamptz
+    WHERE u.workspace_id = @workspace_id AND u.id = @refresh_id AND u.used_at IS NULL
+    RETURNING u.workspace_id, u.grant_id, u.created_at
+), gone AS (
+    DELETE FROM oauth_tokens t USING spent s
+    WHERE t.workspace_id = s.workspace_id AND t.grant_id = s.grant_id AND t.kind = 'access' AND t.created_at = s.created_at
+)
+SELECT EXISTS (SELECT 1 FROM spent);
 
 -- name: GetOAuthTokenByHash :one
 SELECT t.workspace_id, t.id, t.grant_id, t.kind, cl.client_id AS client_key

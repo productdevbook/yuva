@@ -13,8 +13,10 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
 - **[Change]** M10 was "later, not scheduled". It is scheduled as M54.
 - **[Exists]** A first-party `/v1` token may call a fixed list of member operations (#364).
   Credentials, members, invites, API keys, SSO, consent and workspace deletion stay session-only.
-- **[Exists]** The two official apps are built-in clients, on by default (#364): self-hosters
-  configure nothing.
+- **[Change]** The two official apps are built-in clients (#364), off by default until the panel's consent
+  page shows the device name and the warning (#368). Another app on the phone can claim `yuva://` and start
+  the flow itself with the public client id; PKCE does not stop that, only the member reading that page does.
+  #368 turns `YUVA_MEMBER_APPS` on by default in the same change; then self-hosters configure nothing.
 - **[Exists]** First-party grants are per device (#365): signing out on a phone, or a refresh race there,
   leaves the tablet signed in.
 - **[Exists]** A first-party app writes no `via` (#364), so a reply from a member's phone does not read
@@ -43,7 +45,7 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   inserted by migration `member_app_clients` with `oauth_clients.kind = 'builtin'` and redirect
   `yuva://oauth/callback`. `oauthClient` accepts `builtin` like `registered`;
   `DeleteUnusedOAuthClients` skips it.
-- **[Exists]** `YUVA_MEMBER_APPS` (`on` default, `off`). Off: authorize with a built-in id answers
+- **[Exists]** `YUVA_MEMBER_APPS` (`off` default until #368, then `on`). Off: authorize with a built-in id answers
   `invalid_client: member apps are turned off on this server`, their tokens get
   `403 member_apps_disabled` ("member apps are turned off on this server"). As built: `/oauth/token`
   answers the same `invalid_client` without spending the refresh token, and approving a request that was
@@ -58,10 +60,13 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   and `workspace_id` (preselects; ignored if the person is not a member). Both are kept on
   `oauth_requests` and returned by `GET /v1/oauth/requests/{id}`. As built: `workspace_id` is returned
   only to a member of it, and a malformed value of either is `invalid_request` on the redirect.
-- **[Exists]** For a built-in client the server ignores `scope` (and the approval's `scopes`) and grants
+- **[Exists]** For a built-in client the server ignores `scope` and asks for
   `memberAppScopes`: `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`,
   `notes:write`, `contacts:read`, `contacts:write`, `inboxes:read`. None is a manager
-  scope, so a phone token never holds owner or admin configuration rights.
+  scope, so a phone token never holds owner or admin configuration rights. As built: the approval must name
+  all of them; one left out is `400 validation_failed` "the Yuva app cannot work without messages:write; allow
+  everything it asks for, or deny the request". The app is the member's inbox and has no screens for part of
+  it, so a partial set is refused instead of granted, and never widened behind the member's back.
 - **[Exists]** Approving a first-party request with `drafts_only` or `inbox_ids` answers
   `400 validation_failed` "a member app signs in as you; it cannot be limited to inboxes or to
   drafts". The app acts with the member's role and inbox access, nothing more.
@@ -71,7 +76,7 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
 A first-party token (`resource` = public URL, not drafts-only, not inbox-limited) may call the
 operations in `operationScopes` under its scopes, plus `memberAppOperations` (both **[Exists]**, but for the
 device operations). As built: the conversation and activity operations need `conversations:read` and
-`UnscheduleMessage` needs `messages:write`, so a listed client cannot read past the scopes chosen at consent;
+`UnscheduleMessage`, `SetMySignature` and `DeleteMySignature` need `messages:write`, so a listed client cannot read past the scopes chosen at consent;
 the built-in clients hold both. `send_at` works as in a session, on `UpdateMessage` with `drafts:send` too,
 and the member's drafts show their `bcc`.
 
@@ -83,7 +88,8 @@ and the member's drafts show their `bcc`.
 - Settings: `GetNotificationSettings`, `UpdateNotificationSettings`, `SetInboxNotifications`,
   `DeleteInboxNotifications`, `ListMySignatures`, `SetMySignature`, `DeleteMySignature`,
   `ListMyAddresses`.
-- Signed-in apps: `ListMyApps`, `RevokeMyApp` (#365).
+- Signed-in apps: `ListMyApps`, `RevokeMyApp` (#365). A listed client signs out only itself (`403
+  member_session_required` for another app): its consent names no such right.
 - **[New]** Devices: the `/v1/me/devices` operations below.
 
 The principal of such a token carries the person id and the grant's SSO settings, so the existing
@@ -103,12 +109,18 @@ as the member (`callerMember`), so a retry after signing in again does not send 
   push), omitted when the apps are off or the panel is not served. An app refuses a server without it: "This server does not accept
   the Yuva app. Ask its administrator to update Yuva or to turn member apps on."
 - **[Exists]** First-party refresh tokens live 90 days (rolling), not 30: an agent who is on leave
-  stays signed in. Others are unchanged (#365).
+  stays signed in. Others are unchanged (#365). As built: a grant approved through
+  single sign-on ends 30 days after its approval, as long as a session made that way lasts, whatever is
+  refreshed: Yuva does not ask the provider again in between, so a person disabled only there is out by then.
+  Its last tokens end with it and a refresh is `invalid_grant`.
 - **[Exists]** First-party only: reusing a refresh token within 60 seconds of its use, while its
-  successor is unused, deletes the successor pair and issues a new one, so one lost response on a mobile
+  successor is unused, replaces the successor pair and issues a new one, so one lost response on a mobile
   network, or the notification extension refreshing beside the app, does not sign the member out. Later
   reuse still revokes (#365). As built: the window runs from the first use, however often it is repeated,
-  and a repeat with another `resource` is `invalid_target` and changes nothing.
+  and a repeat with another `resource` is `invalid_target` and changes nothing. The replaced access token stops
+  working and the replaced refresh token counts as spent without a successor: presenting it, even within the
+  60 seconds, is reuse and revokes the grant, so a stolen token replayed in the window is found out by the
+  phone's next refresh. The app and its extension must refresh one at a time.
 - **[Exists]** Migration `member_app_grants`: `oauth_grants.per_device`, `device_name`;
   `oauth_tokens.successor_id` (`oauth_requests.device_name` and `workspace_hint` came with
   `member_app_clients`); the unique index
@@ -262,7 +274,8 @@ webhook: devices and grants are private to the person.
 ## Panel
 
 - **[Change]** Consent for a first-party client: title "Sign in to the Yuva app", device name,
-  workspace (preselected), no scope, product or drafts-only controls, the warning above.
+  workspace (preselected), no scope, product or drafts-only controls, the warning above. It approves with
+  every scope the workspace offers, and `YUVA_MEMBER_APPS` becomes `on` by default with it.
 - **[Change]** Settings → Notifications lists member devices beside browsers (test, remove).
   Settings → Sessions and the account page list signed-in apps with "Sign out". Connected apps shows
   the device name.

@@ -641,22 +641,22 @@ A call without the needed scope answers `403 insufficient_scope`.
 ### Member apps
 
 A member app signs in as a member and acts as them: with their role and inboxes, and nothing it writes says
-`via`. Yuva's own iOS and Android apps are member apps on every server, with no setup;
-[`YUVA_MEMBER_APPS=off`](configuration.md#server) turns them away. The operator can list others in
+`via`. Yuva's own iOS and Android apps are built-in member apps; they can sign in once the operator
+sets [`YUVA_MEMBER_APPS=on`](configuration.md#server). The operator can list others in
 [`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#server).
 
 | Rule | Detail |
 |---|---|
 | Can the apps sign in? | `GET /v1/version` has `member_apps` (`api`, the contract version, and `push`) while the apps are on and the panel is served. |
-| Built-in clients | `yuva_client_ios` and `yuva_client_android`, redirect `yuva://oauth/callback`. Whatever `scope` asks, they get `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` and `inboxes:read`. A listed client keeps the scopes chosen at consent. |
+| Built-in clients | `yuva_client_ios` and `yuva_client_android`, redirect `yuva://oauth/callback`. Whatever `scope` asks, they get `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` and `inboxes:read`. They cannot work with fewer: an approval that leaves one out is refused with `400 validation_failed`. A listed client keeps the scopes chosen at consent. |
 | `GET /oauth/authorize` | Also takes `device_name` (1 to 100 characters, shown on the consent page) and `workspace_id` (preselected there; ignored when the person is not a member of it). |
 | No limits | An approval with `drafts_only` or `inbox_ids` is refused with `400 validation_failed`. |
 | Token response | Also has `workspace_id` and `member_id`: the membership in `GET /v1/me` the token acts as. A token works in that workspace only; another one in `Yuva-Workspace` answers `403 workspace_mismatch`. |
-| More than a key | The signed-in person (`GET` and `PATCH /v1/me`, avatars, workspace logos), read and unread, pin, star, typing, scheduling, moving and cancelling a send (`send_at`), mentions, the notification feed, notification settings and signatures, listing the member's own addresses, and the person's [signed-in apps](#sign-in-sessions). What shows conversations needs `conversations:read`. |
+| More than a key | The signed-in person (`GET` and `PATCH /v1/me`, avatars, workspace logos), read and unread, pin, star, typing, scheduling, moving and cancelling a send (`send_at`), mentions, the notification feed, notification settings and signatures, listing the member's own addresses, and the person's [signed-in apps](#sign-in-sessions). What shows conversations needs `conversations:read`, changing a signature `messages:write`. A listed client signs out only itself. |
 | Never | Members, invites, API keys, single sign-on, passkeys, sessions, other connected apps and deleting the account or workspace: `403 member_session_required`. |
-| Single sign-on | An app approved from a single sign-on session sees only that workspace in `GET /v1/me` and cannot change what belongs to the person everywhere (`403 sso_session_scope`). |
+| Single sign-on | An app approved from a single sign-on session sees only that workspace in `GET /v1/me` and cannot change what belongs to the person everywhere (`403 sso_session_scope`). It stays signed in for 30 days after the approval, as such a session does; then a refresh answers `400 invalid_grant` and the person signs in through the provider again. |
 | One grant per device | Each sign-in is its own grant, named by `device_name`: revoking one leaves the member's other devices signed in. A member has at most 20 in a workspace; the next one signs the least recently used out. The person is e-mailed about each new one. |
-| Refresh tokens | Valid 90 days, renewed with every refresh (30 days for other clients). When the answer was lost, the same refresh token may be sent again within 60 seconds while its successor is unused: the app gets a new pair and the lost one stops working. Any later reuse answers `400 invalid_grant` and signs the device out. |
+| Refresh tokens | Valid 90 days, renewed with every refresh (30 days for other clients). When the answer was lost, the same refresh token may be sent again within 60 seconds while its successor is unused: the app gets a new pair and the lost one stops working. Any later reuse, or using the lost refresh token after all, answers `400 invalid_grant` and signs the device out, so refresh one request at a time. |
 | `Idempotency-Key` | Belongs to the member, not the grant, so a retry after signing in again does not send twice. |
 
 ### Sign-in sessions

@@ -132,6 +132,9 @@ func (s *Server) RevokeMyApp(ctx context.Context, req oas.RevokeMyAppRequestObje
 			return errOAuthGrantGone
 		}
 		g := grants[i]
+		if p.isGrant() && !p.builtin && g.ID != p.grantID {
+			return errMemberAppOwnGrant
+		}
 		by := principal{workspaceID: g.WorkspaceID, memberID: g.MemberID}
 		if p.isGrant() && p.workspaceID == g.WorkspaceID {
 			by = p

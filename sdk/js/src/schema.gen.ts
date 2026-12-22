@@ -532,8 +532,8 @@ export interface paths {
          * Sign a member app out
          * @description Signs one of the signed-in person's member apps out: its tokens stop working at once and its
          *     live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
-         *     member session or a member app's token, which may sign itself out. An app that is not the
-         *     person's, is signed out already or, for a session or app made through single sign-on, is in
+         *     member session or a member app's token, which may sign itself out; an app the operator lists
+         *     signs out only itself (`403 member_session_required`). An app that is not the person's, is signed out already or, for a session or app made through single sign-on, is in
          *     another workspace is `404 not_found`. API keys and other connected apps get
          *     `403 member_session_required`.
          */
@@ -818,13 +818,15 @@ export interface paths {
         /**
          * Set your signature for one inbox
          * @description Replaces the member's own signature for the inbox; it wins over the inbox's default. Replies
-         *     stored before keep the signature they were written with. Member sessions and member apps only.
+         *     stored before keep the signature they were written with. Member sessions and member apps only,
+         *     an app with `messages:write`.
          */
         put: operations["setMySignature"];
         post?: never;
         /**
          * Remove your signature for one inbox
-         * @description The member signs with the inbox's default again. Member sessions and member apps only.
+         * @description The member signs with the inbox's default again. Member sessions and member apps only, an app
+         *     with `messages:write`.
          */
         delete: operations["deleteMySignature"];
         options?: never;
@@ -10297,7 +10299,8 @@ export interface paths {
          *     (see `OAuthApproval`). With `inbox_ids` the client sees only those inboxes; an inbox not
          *     offered in that workspace, or a scope a limited grant cannot hold, is refused
          *     (`400 validation_failed`). A `first_party` request takes neither (`400 validation_failed`).
-         *     A built-in client is granted its fixed scopes whatever `scopes` names, and is refused with
+         *     A built-in client cannot work with less than its fixed scopes: `scopes` must name every one
+         *     offered (`400 validation_failed` names a missing one). It is refused with
          *     `403 member_apps_disabled` while member apps are turned off.
          */
         post: operations["approveOAuthRequest"];
@@ -15461,8 +15464,10 @@ export interface paths {
          *     `refresh_token` and `client_id`). Every refresh returns a new refresh token; the old one is
          *     spent, and presenting a spent one revokes the grant (`invalid_grant`). A member app that lost
          *     the answer may present the spent token again within 60 seconds, while its successor is unused:
-         *     it gets a new pair and the lost one stops working. A code used twice
-         *     also revokes the grant. A built-in client is answered `invalid_client` while member apps are
+         *     it gets a new pair and the lost one stops working, and presenting the lost refresh token
+         *     revokes the grant. A code used twice also revokes the grant. A member app approved through
+         *     single sign-on is refused (`invalid_grant`) 30 days after its approval, as long as a session
+         *     made that way lasts, and signs in again. A built-in client is answered `invalid_client` while member apps are
          *     turned off. Answers carry `Cache-Control: no-store`.
          */
         post: operations["oauthToken"];
@@ -32460,7 +32465,7 @@ export interface components {
             locale_cookie_domain?: string;
             /** @description Present only while analytics is on. */
             analytics_scripts?: components["schemas"]["AnalyticsScripts"];
-            /** @description Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`. */
+            /** @description Present only while Yuva's own apps can sign in, so only with `YUVA_MEMBER_APPS=on` and not with `YUVA_PANEL=off`. */
             member_apps?: components["schemas"]["MemberAppsSupport"];
         };
         /** @description What this server offers Yuva's own iOS and Android apps. */

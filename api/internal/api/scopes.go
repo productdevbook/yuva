@@ -547,8 +547,8 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"UnlinkIdeaIssue":          {oas.IssuesWrite, oas.ConversationsRead},
 }
 
-// memberAppScopes are what a built-in client is granted, whatever it asks for: no manager scope, so a
-// phone's token never holds configuration rights.
+// memberAppScopes are what a built-in client asks for and is granted, all or nothing: no manager scope, so
+// a phone's token never holds configuration rights.
 var memberAppScopes = []oas.ApiKeyScope{
 	oas.ConversationsRead, oas.ConversationsWrite, oas.MessagesWrite, oas.MessagesRedact, oas.DraftsSend, oas.NotesWrite,
 	oas.ContactsRead, oas.ContactsWrite, oas.InboxesRead,
@@ -588,8 +588,8 @@ var memberAppOperations = map[string][]oas.ApiKeyScope{
 	"SetInboxNotifications":      nil,
 	"DeleteInboxNotifications":   nil,
 	"ListMySignatures":           nil,
-	"SetMySignature":             nil,
-	"DeleteMySignature":          nil,
+	"SetMySignature":             {oas.MessagesWrite},
+	"DeleteMySignature":          {oas.MessagesWrite},
 	"ListMyAddresses":            nil,
 
 	"ListMyApps":  nil,

@@ -374,27 +374,6 @@ func (q *Queries) DeleteUnusedOAuthClients(ctx context.Context, before time.Time
 	return result.RowsAffected(), nil
 }
 
-const deleteUnusedTokenPair = `-- name: DeleteUnusedTokenPair :execrows
-DELETE FROM oauth_tokens t USING oauth_tokens s
-WHERE s.workspace_id = $1 AND s.id = $2 AND s.used_at IS NULL
-  AND t.workspace_id = s.workspace_id AND t.grant_id = s.grant_id
-  AND (t.id = s.id OR (t.kind = 'access' AND t.created_at = s.created_at))
-`
-
-type DeleteUnusedTokenPairParams struct {
-	WorkspaceID uuid.UUID
-	RefreshID   uuid.UUID
-}
-
-// An unused refresh token and the access token issued with it, in the same instant.
-func (q *Queries) DeleteUnusedTokenPair(ctx context.Context, arg DeleteUnusedTokenPairParams) (int64, error) {
-	result, err := q.db.Exec(ctx, deleteUnusedTokenPair, arg.WorkspaceID, arg.RefreshID)
-	if err != nil {
-		return 0, err
-	}
-	return result.RowsAffected(), nil
-}
-
 const getOAuthAccess = `-- name: GetOAuthAccess :one
 SELECT t.expires_at, g.workspace_id, g.id AS grant_id, g.scopes, g.resource, g.sso_settings_id, g.drafts_only, g.inbox_limited, m.id AS member_id, m.person_id, m.role,
        m.last_active_at, cl.name AS client_name, cl.client_id AS client_key, w.bots_may_send, w.broadcasts_by_keys
@@ -884,7 +863,7 @@ func (q *Queries) LockDeviceGrants(ctx context.Context, memberID uuid.UUID) erro
 
 const lockOAuthCode = `-- name: LockOAuthCode :one
 SELECT oc.workspace_id, oc.id, oc.grant_id, oc.redirect_uri, oc.redirect_uri_sent, oc.code_challenge, oc.expires_at, oc.used_at,
-       g.scopes, g.resource, g.member_id, cl.client_id AS client_key
+       g.scopes, g.resource, g.member_id, g.sso_settings_id, g.created_at AS granted_at, cl.client_id AS client_key
 FROM oauth_codes oc
 JOIN oauth_grants g ON g.workspace_id = oc.workspace_id AND g.id = oc.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -904,6 +883,8 @@ type LockOAuthCodeRow struct {
 	Scopes          []string
 	Resource        string
 	MemberID        uuid.UUID
+	SsoSettingsID   *uuid.UUID
+	GrantedAt       time.Time
 	ClientKey       string
 }
 
@@ -922,6 +903,8 @@ func (q *Queries) LockOAuthCode(ctx context.Context, codeHash []byte) (LockOAuth
 		&i.Scopes,
 		&i.Resource,
 		&i.MemberID,
+		&i.SsoSettingsID,
+		&i.GrantedAt,
 		&i.ClientKey,
 	)
 	return i, err
@@ -941,7 +924,8 @@ func (q *Queries) LockOAuthRefreshGrant(ctx context.Context, tokenHash []byte) e
 }
 
 const lockOAuthRefreshToken = `-- name: LockOAuthRefreshToken :one
-SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, t.successor_id, g.scopes, g.resource, g.member_id, cl.client_id AS client_key
+SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, t.successor_id, g.scopes, g.resource, g.member_id,
+       g.sso_settings_id, g.created_at AS granted_at, cl.client_id AS client_key
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -950,16 +934,18 @@ FOR UPDATE OF t
 `
 
 type LockOAuthRefreshTokenRow struct {
-	WorkspaceID uuid.UUID
-	ID          uuid.UUID
-	GrantID     uuid.UUID
-	ExpiresAt   time.Time
-	UsedAt      *time.Time
-	SuccessorID *uuid.UUID
-	Scopes      []string
-	Resource    string
-	MemberID    uuid.UUID
-	ClientKey   string
+	WorkspaceID   uuid.UUID
+	ID            uuid.UUID
+	GrantID       uuid.UUID
+	ExpiresAt     time.Time
+	UsedAt        *time.Time
+	SuccessorID   *uuid.UUID
+	Scopes        []string
+	Resource      string
+	MemberID      uuid.UUID
+	SsoSettingsID *uuid.UUID
+	GrantedAt     time.Time
+	ClientKey     string
 }
 
 func (q *Queries) LockOAuthRefreshToken(ctx context.Context, tokenHash []byte) (LockOAuthRefreshTokenRow, error) {
@@ -975,6 +961,8 @@ func (q *Queries) LockOAuthRefreshToken(ctx context.Context, tokenHash []byte) (
 		&i.Scopes,
 		&i.Resource,
 		&i.MemberID,
+		&i.SsoSettingsID,
+		&i.GrantedAt,
 		&i.ClientKey,
 	)
 	return i, err
@@ -1008,6 +996,33 @@ type MarkOAuthTokenUsedParams struct {
 func (q *Queries) MarkOAuthTokenUsed(ctx context.Context, arg MarkOAuthTokenUsedParams) error {
 	_, err := q.db.Exec(ctx, markOAuthTokenUsed, arg.Now, arg.WorkspaceID, arg.ID)
 	return err
+}
+
+const replaceUnusedTokenPair = `-- name: ReplaceUnusedTokenPair :one
+WITH spent AS (
+    UPDATE oauth_tokens u SET used_at = $1::timestamptz
+    WHERE u.workspace_id = $2 AND u.id = $3 AND u.used_at IS NULL
+    RETURNING u.workspace_id, u.grant_id, u.created_at
+), gone AS (
+    DELETE FROM oauth_tokens t USING spent s
+    WHERE t.workspace_id = s.workspace_id AND t.grant_id = s.grant_id AND t.kind = 'access' AND t.created_at = s.created_at
+)
+SELECT EXISTS (SELECT 1 FROM spent)
+`
+
+type ReplaceUnusedTokenPairParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	RefreshID   uuid.UUID
+}
+
+// Spends an unused refresh token without a successor, so presenting it later is reuse, and deletes the
+// access token issued with it, in the same instant.
+func (q *Queries) ReplaceUnusedTokenPair(ctx context.Context, arg ReplaceUnusedTokenPairParams) (bool, error) {
+	row := q.db.QueryRow(ctx, replaceUnusedTokenPair, arg.Now, arg.WorkspaceID, arg.RefreshID)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
 }
 
 const revokeDeadDeviceGrants = `-- name: RevokeDeadDeviceGrants :execrows

@@ -196,7 +196,6 @@ func TestMemberAppRefreshGrace(t *testing.T) {
 	h.withToken(again).expect(http.StatusOK, "GET", "/v1/me", nil)
 	h.withToken(lost).expectProblem(http.StatusUnauthorized, "unauthenticated", "GET", "/v1/me", nil)
 	first.expect(http.StatusOK, "GET", "/v1/me", nil)
-	refused(iosClient, refreshOf(lost), "not valid")
 	h.clock.Advance(29 * time.Second)
 	again = granted(iosClient, refreshOf(tok))
 	h.clock.Advance(2 * time.Second)
@@ -210,6 +209,17 @@ func TestMemberAppRefreshGrace(t *testing.T) {
 	after := granted(iosClient, refreshOf(next))
 	refused(iosClient, refreshOf(tok), "the grant is revoked")
 	h.withToken(after).expectProblem(http.StatusUnauthorized, "unauthenticated", "GET", "/v1/me", nil)
+
+	_, tok = h.memberApp(tm.agent, tm.ws, iosClient)
+	stolen := refreshOf(tok)
+	phone := granted(iosClient, stolen)
+	h.clock.Advance(30 * time.Second)
+	thief := granted(iosClient, stolen)
+	h.clock.Advance(time.Hour)
+	thief = granted(iosClient, refreshOf(thief))
+	refused(iosClient, refreshOf(phone), "the grant is revoked")
+	h.withToken(thief).expectProblem(http.StatusUnauthorized, "unauthenticated", "GET", "/v1/me", nil)
+	refused(iosClient, refreshOf(thief), "not valid")
 
 	_, tok = h.memberApp(tm.agent, tm.ws, iosClient)
 	h.clock.Advance(89 * 24 * time.Hour)
@@ -436,6 +446,48 @@ func TestMyAppsThroughSingleSignOn(t *testing.T) {
 	}
 }
 
+func TestMemberAppThroughSingleSignOnEndsLikeASession(t *testing.T) {
+	h := newHarness(t)
+	email := unique("ada") + "@example.com"
+	w := h.bootstrap(email, unique("w"))
+	ws := w.WorkspaceID.String()
+	code := h.client()
+	code.signIn(email)
+	_, free := h.memberApp(code, ws, iosClient)
+	settings := uuid.New()
+	if _, err := h.st.Pool.Exec(context.Background(), "INSERT INTO sso_settings (id, workspace_id, created_at, updated_at) VALUES ($1, $2, now(), now())", settings, ws); err != nil {
+		t.Fatal(err)
+	}
+	sso := ssoSessionFor(t, h, email, w.WorkspaceID)
+	if _, err := h.st.Pool.Exec(context.Background(), "UPDATE sessions SET sso_settings_id = $1 WHERE sso_workspace_id = $2", settings, ws); err != nil {
+		t.Fatal(err)
+	}
+	_, tok := h.memberApp(sso, ws, iosClient)
+	refresh := func(token string) map[string]any {
+		t.Helper()
+		status, body := h.refresh(iosClient, token)
+		if status != http.StatusOK {
+			t.Fatalf("refresh: %d %v", status, body)
+		}
+		return body
+	}
+	h.clock.Advance(20 * 24 * time.Hour)
+	tok, free = refresh(refreshOf(tok)), refresh(refreshOf(free))
+	h.clock.Advance(10*24*time.Hour - 30*time.Minute)
+	tok = refresh(refreshOf(tok))
+	if in := tok["expires_in"].(float64); in > 1800 || in < 1700 {
+		t.Errorf("the last access token lives %v seconds", in)
+	}
+	h.withToken(tok).expect(http.StatusOK, "GET", "/v1/me", nil)
+	h.clock.Advance(31 * time.Minute)
+	h.withToken(tok).expectProblem(http.StatusUnauthorized, "token_expired", "GET", "/v1/me", nil)
+	if status, body := h.refresh(iosClient, refreshOf(tok)); status != http.StatusBadRequest || body["error"] != "invalid_grant" ||
+		body["error_description"] != "the single sign-on sign-in has ended; sign in again" {
+		t.Errorf("refresh past the limit: %d %v", status, body)
+	}
+	h.withToken(refresh(refreshOf(free))).expect(http.StatusOK, "GET", "/v1/me", nil)
+}
+
 func TestMemberAppConnectedMail(t *testing.T) {
 	h := newHarness(t)
 	tm := newTeam(t, h)
@@ -464,7 +516,7 @@ func TestDeadDeviceGrantsAreRevoked(t *testing.T) {
 	h.memberAppOn(tm.agent, tm.ws, iosClient, "Signed in")
 	id := h.memberRequest(iosClient, map[string]string{"device_name": "Never came back"})
 	tm.agent.expect(http.StatusOK, "POST", "/v1/oauth/requests/"+id+"/approve",
-		map[string]any{"workspace_id": tm.ws, "scopes": []string{"conversations:read"}})
+		map[string]any{"workspace_id": tm.ws, "scopes": strings.Fields(memberScopes)})
 	h.oauthToken(tm.agent, tm.ws, "Assistant", testOrigin+"/mcp", []string{"conversations:read"})
 	workspace := uuid.MustParse(tm.ws)
 	sweep := func(after time.Duration) int64 {
@@ -563,7 +615,7 @@ func TestSigningOutEverywhereMeetsAnApproval(t *testing.T) {
 	tx, run = h.heldDeviceLocks(ctx, member)
 	defer tx.Rollback(ctx)
 	done = run(func() response {
-		return stolen.do("POST", "/v1/oauth/requests/"+id+"/approve", map[string]any{"workspace_id": a.WorkspaceID, "scopes": []string{"conversations:read"}})
+		return stolen.do("POST", "/v1/oauth/requests/"+id+"/approve", map[string]any{"workspace_id": a.WorkspaceID, "scopes": strings.Fields(memberScopes)})
 	})
 	if _, err := tx.Exec(ctx, "DELETE FROM sessions WHERE person_id = $1", a.PersonID); err != nil {
 		t.Fatal(err)

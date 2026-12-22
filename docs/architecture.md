@@ -1228,13 +1228,16 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   (next), and a token never changes `bots_may_send`.
 - **Member apps (#364).** `yuva_client_ios` and `yuva_client_android` are built-in clients
   (`oauth_clients.kind = 'builtin'`, migration 00208, redirect `yuva://oauth/callback`), so a server needs no
-  setup and the cleanup of unused clients keeps them. `YUVA_MEMBER_APPS=off` refuses them at authorize, approval
+  setup but `YUVA_MEMBER_APPS=on` and the cleanup of unused clients keeps them. The switch is off by default
+  until the consent page names the device and warns (#368): another app can claim the scheme and pose as
+  Yuva's, and only that page tells the member. Off refuses them at authorize, approval
   and the token endpoint and answers their tokens `403 member_apps_disabled`; a refused refresh token is not
-  spent. They are granted `memberAppScopes` whatever they ask, none of them a manager scope: a phone's token
-  never holds configuration rights. A listed client keeps the scopes chosen at consent. A `<YUVA_PUBLIC_URL>`
+  spent. They ask for `memberAppScopes` whatever `scope` says, none of them a manager scope: a phone's token
+  never holds configuration rights. An approval that leaves one out is `400`, since the app cannot work with
+  part of them and the server grants no more than was allowed. A listed client keeps the scopes chosen at consent. A `<YUVA_PUBLIC_URL>`
   token of either acts as the member like a session (`principal.memberApp`): it also calls
   `memberAppOperations` (the person, read state, pin, star, typing, unscheduling, mentions, the feed, notification settings,
-  signatures, the list of own addresses, the person's member apps), those that show conversations with `conversations:read`, and its
+  signatures, the list of own addresses, the person's member apps), those that show conversations with `conversations:read`, signature changes with `messages:write`, and its
   `Idempotency-Key`s are claimed as the member. Credentials, members, invites, SSO, sessions, consent and
   deleting the account or workspace stay with sessions. It carries the grant's single sign-on settings, so a
   grant approved from such a session is held to its workspace as the session is. Approving a member app with
@@ -1248,11 +1251,14 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   revokes the least recently used (serialized per member by an advisory lock). Each mails the person
   `member_app_connected` (en, tr, de) with a link to their devices. `GET /v1/me/apps` lists the person's
   first-party grants in every workspace, `DELETE /v1/me/apps/{grantId}` revokes one; both take a member
-  session or a member app's token, and a single sign-on caller sees only its workspace. A device grant stays
+  session or a member app's token (a listed client revokes only its own grant), and a single sign-on caller sees only its workspace. A device grant stays
   in that list when the operator no longer lists its client. `DELETE /v1/me/sessions` and removing a passkey
   revoke them all, with one `oauth_grant.revoked` in each workspace: they take the lock of each of the person's
   memberships, by workspace id, before they read the grants, and an approval checks under its lock that the
-  approving session still exists, so neither misses the other. The hourly event cleanup revokes device
+  approving session still exists, so neither misses the other. A refresh token sent again within 60 seconds
+  replaces its unused successor: the successor is marked used without a successor of its own, so presenting it
+  is reuse and revokes the grant. A device grant made through single sign-on ends `sessionTTL` (30 days) after
+  its approval, as such a session does; the provider is not asked again before. The hourly event cleanup revokes device
   grants older than an hour with no unexpired refresh token.
 - Any other grant is one member, one workspace and one client; approving the same client again in that
   workspace replaces the grant's scopes and resource, and its live tokens follow. The 600 requests a

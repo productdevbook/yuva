@@ -668,22 +668,23 @@ Ein Aufruf ohne den nötigen Scope antwortet mit `403 insufficient_scope`.
 ### Mitglieds-Apps
 
 Eine Mitglieds-App meldet sich als Mitglied an und handelt als dieses: mit seiner Rolle und seinen Posteingängen,
-und nichts, was sie schreibt, trägt `via`. Yuvas eigene iOS- und Android-Apps sind auf jedem Server ohne
-Einrichtung Mitglieds-Apps; [`YUVA_MEMBER_APPS=off`](configuration.md#server) weist sie ab. Weitere kann der
+und nichts, was sie schreibt, trägt `via`. Yuvas eigene iOS- und Android-Apps sind eingebaute
+Mitglieds-Apps; anmelden können sie sich, sobald der Operator
+[`YUVA_MEMBER_APPS=on`](configuration.md#server) setzt. Weitere kann der
 Operator in [`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#server) listen.
 
 | Regel | Detail |
 |---|---|
 | Können sich die Apps anmelden? | `GET /v1/version` enthält `member_apps` (`api`, die Vertragsversion, und `push`), solange die Apps an sind und das Panel ausgeliefert wird. |
-| Eingebaute Clients | `yuva_client_ios` und `yuva_client_android`, Weiterleitung `yuva://oauth/callback`. Was auch immer `scope` anfordert, sie bekommen `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` und `inboxes:read`. Ein gelisteter Client behält die bei der Zustimmung gewählten Scopes. |
+| Eingebaute Clients | `yuva_client_ios` und `yuva_client_android`, Weiterleitung `yuva://oauth/callback`. Was auch immer `scope` anfordert, sie bekommen `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` und `inboxes:read`. Mit weniger funktionieren sie nicht: Eine Zustimmung, die einen auslässt, wird mit `400 validation_failed` abgelehnt. Ein gelisteter Client behält die bei der Zustimmung gewählten Scopes. |
 | `GET /oauth/authorize` | Nimmt auch `device_name` (1 bis 100 Zeichen, auf der Zustimmungsseite gezeigt) und `workspace_id` (dort vorausgewählt; ignoriert, wenn die Person kein Mitglied ist). |
 | Keine Grenzen | Eine Zustimmung mit `drafts_only` oder `inbox_ids` wird mit `400 validation_failed` abgelehnt. |
 | Token-Antwort | Enthält auch `workspace_id` und `member_id`: die Mitgliedschaft in `GET /v1/me`, als die das Token handelt. Ein Token gilt nur in diesem Workspace; ein anderer in `Yuva-Workspace` ergibt `403 workspace_mismatch`. |
-| Mehr als ein Schlüssel | Die angemeldete Person (`GET` und `PATCH /v1/me`, Avatare, Workspace-Logos), gelesen und ungelesen, Anheften, Stern, Tippanzeige, Versand planen, verschieben und abbrechen (`send_at`), Erwähnungen, der Benachrichtigungs-Feed, Benachrichtigungseinstellungen und Signaturen das Auflisten der eigenen Adressen sowie die [angemeldeten Apps](#anmeldesitzungen) der Person. Was Unterhaltungen zeigt, braucht `conversations:read`. |
+| Mehr als ein Schlüssel | Die angemeldete Person (`GET` und `PATCH /v1/me`, Avatare, Workspace-Logos), gelesen und ungelesen, Anheften, Stern, Tippanzeige, Versand planen, verschieben und abbrechen (`send_at`), Erwähnungen, der Benachrichtigungs-Feed, Benachrichtigungseinstellungen und Signaturen das Auflisten der eigenen Adressen sowie die [angemeldeten Apps](#anmeldesitzungen) der Person. Was Unterhaltungen zeigt, braucht `conversations:read`, das Ändern einer Signatur `messages:write`. Ein gelisteter Client meldet nur sich selbst ab. |
 | Nie | Mitglieder, Einladungen, API-Schlüssel, Single Sign-on, Passkeys, Sitzungen, andere verbundene Apps und das Löschen des Kontos oder Workspace: `403 member_session_required`. |
-| Single Sign-on | Eine aus einer Single-Sign-on-Sitzung freigegebene App sieht in `GET /v1/me` nur diesen Workspace und kann nichts ändern, was der Person überall gehört (`403 sso_session_scope`). |
+| Single Sign-on | Eine aus einer Single-Sign-on-Sitzung freigegebene App sieht in `GET /v1/me` nur diesen Workspace und kann nichts ändern, was der Person überall gehört (`403 sso_session_scope`). Sie bleibt wie eine solche Sitzung 30 Tage nach der Zustimmung angemeldet; danach ergibt eine Erneuerung `400 invalid_grant`, und die Person meldet sich erneut über den Anbieter an. |
 | Eine Freigabe je Gerät | Jede Anmeldung ist eine eigene Freigabe mit dem Namen aus `device_name`: Wird eine widerrufen, bleiben die anderen Geräte des Mitglieds angemeldet. Ein Mitglied hat höchstens 20 je Workspace; die nächste meldet das am längsten nicht benutzte Gerät ab. Über jede neue wird die Person per E-Mail informiert. |
-| Refresh-Tokens | 90 Tage gültig, mit jeder Erneuerung verlängert (30 Tage bei anderen Clients). Ging die Antwort verloren, darf dasselbe Refresh-Token innerhalb von 60 Sekunden noch einmal gesendet werden, solange sein Nachfolger unbenutzt ist: Die App bekommt ein neues Paar, das verlorene gilt nicht mehr. Jede spätere Wiederverwendung ergibt `400 invalid_grant` und meldet das Gerät ab. |
+| Refresh-Tokens | 90 Tage gültig, mit jeder Erneuerung verlängert (30 Tage bei anderen Clients). Ging die Antwort verloren, darf dasselbe Refresh-Token innerhalb von 60 Sekunden noch einmal gesendet werden, solange sein Nachfolger unbenutzt ist: Die App bekommt ein neues Paar, das verlorene gilt nicht mehr. Jede spätere Wiederverwendung, auch die des verlorenen Refresh-Tokens, ergibt `400 invalid_grant` und meldet das Gerät ab; erneuern Sie daher nie parallel. |
 | `Idempotency-Key` | Gehört dem Mitglied, nicht der Freigabe: Ein erneuter Versuch nach einer neuen Anmeldung sendet nicht zweimal. |
 
 ### Anmeldesitzungen

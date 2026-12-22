@@ -96,7 +96,7 @@ func (h *harness) memberAppOn(member *client, workspace, clientID, device string
 	}
 	id := h.memberRequest(clientID, extra)
 	approved := member.expect(http.StatusOK, "POST", "/v1/oauth/requests/"+id+"/approve",
-		map[string]any{"workspace_id": workspace, "scopes": []string{"conversations:read"}})
+		map[string]any{"workspace_id": workspace, "scopes": strings.Fields(memberScopes)})
 	back, _ := url.Parse(approved.str("redirect_url"))
 	status, tok := h.tokenCall(url.Values{
 		"grant_type": {"authorization_code"}, "code": {back.Query().Get("code")}, "code_verifier": {memberVerifier},
@@ -353,6 +353,27 @@ func TestListedAppKeepsItsScopesOnMemberOperations(t *testing.T) {
 	c.expectProblem(http.StatusForbidden, "insufficient_scope", "POST", "/v1/conversations/"+conv+"/read", nil)
 }
 
+func TestListedAppNeitherSignsMailNorSignsPhonesOut(t *testing.T) {
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	h.memberAppOn(tm.owner, tm.ws, iosClient, "Phone")
+	reader, writer := h.client(), h.client()
+	reader.bearer = h.oauthToken(tm.owner, tm.ws, "Reader app", testOrigin, []string{"conversations:read"})
+	writer.bearer = h.oauthToken(tm.owner, tm.ws, "Writer app", testOrigin, []string{"conversations:read", "messages:write"})
+	signature := "/v1/me/signatures/" + tm.inbox
+	writer.expect(http.StatusOK, "PUT", signature, map[string]any{"body": "Mine"})
+	reader.expectProblem(http.StatusForbidden, "insufficient_scope", "PUT", signature, map[string]any{"body": "Not mine"})
+	reader.expectProblem(http.StatusForbidden, "insufficient_scope", "DELETE", signature, nil)
+
+	apps := myApps(tm.owner)
+	phone, own := appOn(t, apps, "Phone")["id"].(string), appOn(t, apps, "Reader app")["id"].(string)
+	reader.expectProblem(http.StatusForbidden, "member_session_required", "DELETE", "/v1/me/apps/"+phone, nil)
+	reader.expectProblem(http.StatusNotFound, "not_found", "DELETE", "/v1/me/apps/"+uuid.New().String(), nil)
+	appOn(t, myApps(tm.owner), "Phone")
+	reader.expect(http.StatusNoContent, "DELETE", "/v1/me/apps/"+own, nil)
+	reader.expectProblem(http.StatusUnauthorized, "unauthenticated", "GET", "/v1/me", nil)
+}
+
 func TestMemberAppSignIn(t *testing.T) {
 	h := newHarness(t)
 	tm := newTeam(t, h)
@@ -395,6 +416,19 @@ func TestMemberAppSignIn(t *testing.T) {
 		if r := tm.owner.expect(http.StatusBadRequest, "POST", "/v1/oauth/requests/"+id+"/approve", body); r.str("code") != "validation_failed" || r.str("detail") != narrowed {
 			t.Errorf("approve with %v: %s", extra, r.raw)
 		}
+	}
+
+	for _, left := range strings.Fields(memberScopes) {
+		some := slices.DeleteFunc(strings.Fields(memberScopes), func(sc string) bool { return sc == left })
+		r := tm.owner.expect(http.StatusBadRequest, "POST", "/v1/oauth/requests/"+id+"/approve", map[string]any{"workspace_id": tm.ws, "scopes": some})
+		if r.str("code") != "validation_failed" || r.str("detail") != "the Yuva app cannot work without "+left+"; allow everything it asks for, or deny the request" {
+			t.Errorf("approve without %s: %s", left, r.raw)
+		}
+	}
+	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", "/v1/oauth/requests/"+id+"/approve",
+		map[string]any{"workspace_id": tm.ws, "scopes": append(strings.Fields(memberScopes), "workspace:manage")})
+	if n := h.count("SELECT count(*) FROM oauth_grants WHERE workspace_id = $1", tm.ws); n != 0 {
+		t.Fatalf("%d grants after refused approvals", n)
 	}
 
 	ios, tok := h.memberApp(tm.agent, tm.ws, iosClient)

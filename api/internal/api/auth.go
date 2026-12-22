@@ -246,6 +246,7 @@ type principal struct {
 	via        string
 	mcpOnly    bool
 	firstParty bool
+	builtin    bool
 	// draftsOnly is set for a grant approved to write drafts only: it never delivers.
 	draftsOnly  bool
 	ssoSettings *uuid.UUID
