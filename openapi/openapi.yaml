@@ -43609,6 +43609,14 @@ components:
           description: |
             Within business hours now and not on a closed day (always true when the hours are not
             enabled and today is no closed day).
+        opens_at:
+          type: string
+          format: date-time
+          description: |
+            While `open_now` is false: when the weekly hours open next, in UTC, closed days skipped.
+            Absent while open, when the hours are not enabled or have no intervals, when no opening
+            comes within two years, and from servers older than this field. No frame is sent when the
+            inbox opens: read the settings again at this time.
         expected_reply_minutes:
           type: integer
           format: int32

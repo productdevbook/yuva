@@ -114,6 +114,27 @@ func wallTime(y int, m time.Month, d, mins int, loc *time.Location) time.Time {
 	return t
 }
 
+// wallTimes is wallTime with the second instant of a wall time that a clock change repeats.
+func wallTimes(y int, m time.Month, d, mins int, loc *time.Location) []time.Time {
+	t := wallTime(y, m, d, mins, loc)
+	out := []time.Time{t}
+	_, offset := t.Zone()
+	start, end := t.ZoneBounds()
+	if !start.IsZero() {
+		_, before := start.Add(-time.Second).Zone()
+		if o := t.Add(time.Duration(offset-before) * time.Second); o.Before(start) {
+			out = append(out, o)
+		}
+	}
+	if !end.IsZero() {
+		_, after := end.Zone()
+		if o := t.Add(time.Duration(offset-after) * time.Second); !o.Before(end) {
+			out = append(out, o)
+		}
+	}
+	return out
+}
+
 // spans calls fn with each open span of the civil days from the one holding from onwards, as
 // absolute instants, until fn returns false. Days are counted on the calendar, not by adding
 // hours, so a day whose midnight does not exist is neither skipped nor counted twice.

@@ -193,6 +193,22 @@ sie wird mit der Konversation gelöscht; beim Zusammenführen bleibt die neuere.
 wenn sich die Adresse ändert, nicht bei einer weiteren Nachricht von derselben Seite. `/client/v1` liefert sie nie. Das
 Widget und `createYuvaClient()` senden die Seite beim Start einer Konversation, noch nicht mit späteren Nachrichten.
 
+### Wann das Team zurück ist
+
+Die Einstellungen des Posteingangs (`GET /client/v1/channels/{key}`, die Sitzung und der Frame `inbox.updated`) enthalten
+`open_now` und, solange es `false` ist, `opens_at`: den nächsten Beginn der wöchentlichen Geschäftszeiten in UTC.
+Geschlossene Tage und Zeitumstellungen in der Zeitzone des Posteingangs sind schon berücksichtigt; zeigen Sie den Zeitpunkt
+in Zeitzone und Sprache des Besuchers:
+
+```json
+{"open_now": false, "opens_at": "2027-04-26T06:00:00Z"}
+```
+
+`opens_at` fehlt, solange der Posteingang geöffnet ist, wenn die wöchentlichen Zeiten aus sind (auch an einem geschlossenen
+Tag) oder keine Intervalle haben, wenn er innerhalb von zwei Jahren nicht öffnet, und bei älteren Servern: Sagen Sie dann
+nur, dass gerade niemand da ist. Beginn und Ende der Geschäftszeiten senden nichts; lesen Sie die Einstellungen um
+`opens_at` neu.
+
 ### Auf eine proaktive Nachricht antworten
 
 `chat.proactive_messages` in den Einstellungen des Posteingangs (`GET /client/v1/channels/{key}`, die Sitzung und der

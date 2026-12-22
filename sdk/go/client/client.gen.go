@@ -15735,6 +15735,12 @@ type ClientInbox struct {
 	// enabled and today is no closed day).
 	OpenNow bool `json:"open_now"`
 
+	// OpensAt While `open_now` is false: when the weekly hours open next, in UTC, closed days skipped.
+	// Absent while open, when the hours are not enabled or have no intervals, when no opening
+	// comes within two years, and from servers older than this field. No frame is sent when the
+	// inbox opens: read the settings again at this time.
+	OpensAt *time.Time `json:"opens_at,omitempty"`
+
 	// Presence Who can answer now, in a `live` inbox.
 	Presence *ClientPresence `json:"presence,omitempty"`
 

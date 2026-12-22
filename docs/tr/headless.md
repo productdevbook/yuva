@@ -188,6 +188,20 @@ silinir; birleştirme daha yeni olanı tutar. `conversation.updated` adres deği
 başka bir mesajda gönderilmez. `/client/v1` onu hiçbir zaman döndürmez. Widget ve `createYuvaClient()` sayfayı konuşma
 başlarken gönderir, sonraki mesajlarla henüz göndermez.
 
+### Ekip ne zaman dönüyor
+
+Gelen kutusu ayarları (`GET /client/v1/channels/{key}`, oturum ve `inbox.updated` çerçevesi) `open_now` alanını ve o
+`false` iken `opens_at` alanını taşır: haftalık çalışma saatlerinin bir sonraki başlangıcı, UTC olarak. Kapalı günler ve gelen
+kutusunun saat dilimindeki saat değişiklikleri hesaba katılmıştır; ziyaretçinin kendi saat dilimi ve dilinde gösterin:
+
+```json
+{"open_now": false, "opens_at": "2027-04-26T06:00:00Z"}
+```
+
+Gelen kutusu açıkken, haftalık saatler kapalıyken (kapalı bir günde de) ya da hiç aralık içermiyorken, iki yıl içinde bir
+açılış yokken ve eski sunucularda `opens_at` bulunmaz: o zaman yalnızca şu anda kimsenin olmadığını söyleyin. Çalışma
+saatleri başladığında ya da bittiğinde hiçbir şey gönderilmez; ayarları `opens_at` anında yeniden okuyun.
+
 ### Proaktif bir mesajı yanıtlama
 
 Gelen kutusu ayarlarındaki `chat.proactive_messages` (`GET /client/v1/channels/{key}`, oturum ve `inbox.updated`

@@ -19,9 +19,9 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
    page URL never refuses a conversation today.
 4. **[Exists]** A name typed by a visitor fills the contact's name only while it is empty or still the
    visitor's own earlier text. A name a member or an identity token gave is never overwritten.
-5. **[New]** The next opening time is computed by the server (`opens_at`), once, for every client,
-   so daylight saving is handled in one place. It skips the closed days of M49 (`BusinessHours.closures`),
-   whichever of the two lands second adds that.
+5. **[Exists]** (the server side; the widget side is 4.5) The next opening time is computed by the server (`opens_at`),
+   once, for every client, so daylight saving is handled in one place. It skips the closed days of M49
+   (`BusinessHours.closures`).
 6. **[Exists]** (the server side; the widget and the SDKs do not send their own locale yet) The greeting is per
    language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
    default.
@@ -107,12 +107,18 @@ that contact the visitor's name only when it has none and the token has none. An
 `ClientChatSettings` and a name answers `403`, while `email` follows `ask_email_offline`. The MCP channel tools
 return `pre_chat` and take it whole.
 
-### 2.3 Next opening **[New]**
+### 2.3 Next opening **[Exists]**
 
 `ClientInbox.opens_at` (date-time, UTC): present only when `open_now` is false and business hours are
 enabled with at least one interval. It is the first interval start after now in the inbox's timezone
-that is not on a closed day (M49), searched to 8 days past the end of the current closure; absent
-otherwise (also with hours disabled during a closure). No schema change.
+that is not on a closed day (M49), searched for two years; absent otherwise (also with hours disabled during a
+closure). No schema change.
+
+As built: `nextOpening` in `api/internal/api/presence.go`. **[Change]** The search does not stop 8 days past the end of the
+current closure: on the evening before a two-week closure, or when a closed day falls on the only open weekday, the field
+would be absent although the opening is known. Two years outlast the longest closure (366 days). A start that the spring
+clock change skips counts from the moment the clock jumps, and one that the autumn change repeats is the first of the
+two still ahead, as `open_now` reads them. No `inbox.updated` is sent when only the time has passed.
 
 ### 2.4 Greeting per language **[Exists]**
 

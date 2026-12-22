@@ -529,6 +529,9 @@ client that does not know the field cannot erase it. `/client/v1` gets the days 
   the same `closedDays`. A yearly closure is kept by month and day and walked in a leap year, so one that spans the end
   of February closes the 29th too. Yearly closures that together cover every day count as plain time in the SLA clock,
   like hours without intervals: a target could never be due.
+- `ClientInbox.opens_at` (M50, #300) is the next start of the weekly hours after now, computed on read by `nextOpening` from the
+  same intervals and closed days and checked with `inboxOpen`, so clients need no time zone rules. It looks two years
+  ahead, past any closure on the way, and is absent when the inbox is open, has no weekly hours or never opens.
 - An inbox update that changes the calendar recomputes the running targets of its conversations in the same transaction:
   the business time left on the old calendar is counted from now on the new one, and new `sla_check` jobs are queued;
   the old ones no longer match the due time and do nothing. Met, breached and paused targets stay, and so does a due

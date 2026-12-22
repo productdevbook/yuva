@@ -169,7 +169,7 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
   still has holidays.
 - [Exists] `open_now`, presence, automatic assignment and the `business_hours` condition use
   `inboxOpen`; SLA uses `businessClock`. Both know closures (`closedDays` in
-  `api/internal/api/closures.go`); M50's `opens_at` will read the same. `ClientInbox.business_hours` omits
+  `api/internal/api/closures.go`); M50's `opens_at` reads the same. `ClientInbox.business_hours` omits
   `name`.
 - As built (#271): `yearly` and `name` may be left out and are stored as `false` and `""`; answers always carry
   `closures`. More errors, same code: "business_hours has more than 100 closures", "closures[i] needs from

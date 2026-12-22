@@ -27527,6 +27527,14 @@ export interface components {
              */
             open_now: boolean;
             /**
+             * Format: date-time
+             * @description While `open_now` is false: when the weekly hours open next, in UTC, closed days skipped.
+             *     Absent while open, when the hours are not enabled or have no intervals, when no opening
+             *     comes within two years, and from servers older than this field. No frame is sent when the
+             *     inbox opens: read the settings again at this time.
+             */
+            opens_at?: string;
+            /**
              * Format: int32
              * @description `async` inboxes only; absent when not set.
              */

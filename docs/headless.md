@@ -185,6 +185,20 @@ keeps the newer one. `conversation.updated` is sent when the address changes, no
 page. `/client/v1` never returns it. The widget and `createYuvaClient()` send the page when a conversation starts, not
 with later messages yet.
 
+### When the team is back
+
+The inbox settings (`GET /client/v1/channels/{key}`, the session and the `inbox.updated` frame) carry `open_now` and,
+while it is `false`, `opens_at`: when the weekly business hours open next, in UTC. Closed days and clock changes in the
+inbox's time zone are already counted, so show it in the visitor's own time zone and language:
+
+```json
+{"open_now": false, "opens_at": "2027-04-26T06:00:00Z"}
+```
+
+`opens_at` is absent while the inbox is open, when weekly hours are off (also on a closed day) or have no intervals, when no
+opening comes within two years, and from older servers: then only say that nobody is there. Nothing is sent when the hours
+begin or end, so read the settings again at `opens_at`.
+
 ### Answering a proactive message
 
 `chat.proactive_messages` of the inbox settings (`GET /client/v1/channels/{key}`, the session and the `inbox.updated`
