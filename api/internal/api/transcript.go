@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"crypto/sha256"
 	"errors"
 	"log/slog"
 	"net/http"
@@ -270,7 +271,14 @@ func (s *Server) QueueConfirmedTranscript(ctx context.Context, a ConfirmedTransc
 				return err
 			}
 		}
-		return s.queueTranscript(ctx, q, events, c, confirmed.Email, contactEvent(c.ContactID))
+		msg := contactEvent(c.ContactID)
+		// The job may run again after it committed; its event has the same id each time.
+		sum := sha256.Sum256(slices.Concat(a.ConfirmationID[:], a.ConversationID[:]))
+		msg.ID = uuid.UUID(sum[:len(msg.ID)])
+		if _, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: ws, ID: msg.ID}); err == nil || !store.IsNotFound(err) {
+			return err
+		}
+		return s.queueTranscript(ctx, q, events, c, confirmed.Email, msg)
 	})
 	var refused *apiError
 	if errors.As(err, &refused) {
@@ -355,7 +363,10 @@ func (s *Server) queueTranscript(ctx context.Context, q *store.Queries, events *
 		return err
 	}
 	plan.auto, plan.subject, plan.inReplyTo, plan.references = true, "", nil, nil
-	msg.ID, msg.WorkspaceID, msg.ConversationID, msg.Kind, msg.CreatedAt = newID(), c.WorkspaceID, c.ID, string(oas.MessageKindEvent), s.now()
+	if msg.ID == uuid.Nil() {
+		msg.ID = newID()
+	}
+	msg.WorkspaceID, msg.ConversationID, msg.Kind, msg.CreatedAt = c.WorkspaceID, c.ID, string(oas.MessageKindEvent), s.now()
 	msg.Event = mustJSON(oas.MessageEvent{Type: oas.TranscriptSent, Email: new(oas.Email(to))})
 	row, err := q.CreateMessage(ctx, msg)
 	if err != nil {

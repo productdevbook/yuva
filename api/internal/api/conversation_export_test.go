@@ -655,6 +655,39 @@ func TestConversationExportWithoutItsJobIsFailed(t *testing.T) {
 	openConversationExport(t, tm.owner, tm.ws, id)
 }
 
+func TestConversationExportStopsReadingAMovedConversation(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	conv := tm.conversation(tm.owner)
+	post(tm.apiKey(h), conv, map[string]any{"kind": "message", "direction": "in", "body": "Hello"})
+	second := tm.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Second", "slug": unique("second")}).body["inbox"].(map[string]any)["id"].(string)
+	arg := store.ListMessagesToExportParams{
+		WorkspaceID: uuid.MustParse(tm.ws), InboxIds: []uuid.UUID{uuid.MustParse(tm.inbox)}, ConversationID: uuid.MustParse(conv), Kinds: []string{"message"}, Lim: 10,
+	}
+	read := func(what string, want bool) {
+		t.Helper()
+		if rows, err := h.st.ListMessagesToExport(t.Context(), arg); err != nil || (len(rows) > 0) != want {
+			t.Fatalf("%s: %d messages, %v", what, len(rows), err)
+		}
+	}
+	set := func(sql string, args ...any) {
+		t.Helper()
+		if _, err := h.st.Pool.Exec(t.Context(), "UPDATE conversations SET "+sql+" WHERE id = $1", append([]any{conv}, args...)...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	read("in its inbox", true)
+	set("spam = true")
+	read("spam", false)
+	set("spam = false, trashed_at = now()")
+	read("in the trash", false)
+	set("trashed_at = NULL, channel_id = NULL, inbox_id = $2", second)
+	read("moved away", false)
+	arg.InboxIds = nil
+	read("an export of every inbox", true)
+}
+
 func TestConversationExportReadsNoPersonalMail(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)

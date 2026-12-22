@@ -113,6 +113,8 @@ type aiWork struct {
 	parent context.Context
 	began  time.Time
 	res    aiResult
+	// quoted are the passages in the prompts from step B on.
+	quoted []uuid.UUID
 }
 
 func (w *aiWork) reach() aiReach {
@@ -167,6 +169,9 @@ func (w *aiWork) run(ctx context.Context) error {
 	}
 	if err != nil {
 		return err
+	}
+	for _, r := range given {
+		w.quoted = append(w.quoted, r.ID)
 	}
 	out, err := w.write(ctx, stable, given, question)
 	if err != nil {
@@ -517,6 +522,22 @@ func (w *aiWork) knownAddresses(ctx context.Context, given []store.ReadAiPassage
 	return known, err
 }
 
+// stillKnown ends the run when a passage it quotes was changed, withdrawn or taken from its readers since it
+// was read: a model gets nothing the agent may no longer know.
+func (w *aiWork) stillKnown(ctx context.Context) error {
+	if len(w.quoted) == 0 {
+		return nil
+	}
+	n, err := w.s.st.CountAiPassages(ctx, store.CountAiPassagesParams{
+		WorkspaceID: w.inbox.WorkspaceID, InboxID: w.inbox.ID, Ids: w.quoted, CustomersOnly: !w.teamToo,
+	})
+	if err == nil && n != int64(len(w.quoted)) {
+		w.res.sources = nil
+		return aiStop(oas.AiHandoverUnsure)
+	}
+	return err
+}
+
 // call makes a step's call to the model behind the gate, and again where that can help. What it cannot get is an
 // aiStop.
 func (w *aiWork) call(ctx context.Context, step oas.AiStepStep, req ai.Request, out any) error {
@@ -532,6 +553,9 @@ func (w *aiWork) call(ctx context.Context, step oas.AiStepStep, req ai.Request, 
 			if err := w.gate(ctx); err != nil {
 				return err
 			}
+		}
+		if err := w.stillKnown(ctx); err != nil {
+			return err
 		}
 		began := time.Now()
 		res, micros, err := w.s.completeAI(ctx, aiCall{workspaceID: w.inbox.WorkspaceID, inboxID: &w.inbox.ID, purpose: w.purpose, customer: w.customer}, w.conn, req)

@@ -135,6 +135,7 @@ LEFT JOIN people p ON p.id = mb.person_id
 LEFT JOIN contacts ct ON ct.workspace_id = m.workspace_id AND ct.id = m.author_contact_id
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
 WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AND NOT i.personal AND m.kind = ANY(@kinds::text[]) AND NOT m.draft
+  AND NOT c.spam AND c.trashed_at IS NULL AND (sqlc.narg(inbox_ids)::uuid[] IS NULL OR c.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[]))
   AND (sqlc.narg(after_at)::timestamptz IS NULL OR (m.created_at, m.id) > (sqlc.narg(after_at)::timestamptz, sqlc.narg(after_id)::uuid))
 ORDER BY m.created_at, m.id
 LIMIT @lim;
