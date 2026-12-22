@@ -111,6 +111,15 @@ export function readingCost(err: unknown): ReadingCost | undefined {
   return pages !== undefined && usd !== undefined ? { pages, usd } : undefined
 }
 
+export const uploadFields = (
+  replaced: AiDocument | undefined,
+  { locale, ...added }: Omit<TextFields, "body">,
+  confirmed?: number
+): Record<string, string> => ({
+  ...(replaced ? { base_version: replaced.version ?? "" } : { ...added, ...(locale && { locale }) }),
+  ...(confirmed !== undefined && { confirm_cost_usd: String(confirmed) }),
+})
+
 export const titleOf = (filename: string) =>
   [
     ...filename

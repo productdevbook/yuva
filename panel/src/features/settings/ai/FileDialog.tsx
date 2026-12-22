@@ -9,7 +9,7 @@ import { FieldGroup } from "@/components/ui/field"
 import { Progress } from "@/components/ui/progress"
 import { LinkForm } from "@/features/linking/LinkForm"
 import { AudienceField } from "@/features/settings/ai/AudienceField"
-import { changedDocument, readingCost, titleOf, type ReadingCost } from "@/features/settings/ai/changes"
+import { changedDocument, readingCost, titleOf, uploadFields, type ReadingCost } from "@/features/settings/ai/changes"
 import { CostForm } from "@/features/settings/ai/CostForm"
 import { ToldText } from "@/features/settings/ai/DocumentState"
 import { useAi, useAiDocumentMutations } from "@/features/settings/ai/queries"
@@ -135,10 +135,7 @@ export function FileDialog({
         file,
         signal: ctl.signal,
         onProgress: setSent,
-        fields: {
-          ...(!replaces && { title: title.trim(), audience, ...(locale && { locale }) }),
-          ...(confirmed !== undefined && { confirm_cost_usd: String(confirmed) }),
-        },
+        fields: uploadFields(base, { title: title.trim(), audience, locale }, confirmed),
       },
       {
         onSuccess: onClose,

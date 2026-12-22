@@ -20,6 +20,7 @@ const {
   titleOf,
   toldOf,
   toldOfArticle,
+  uploadFields,
 } = await import("@/features/settings/ai/changes")
 const { ApiError } = await import("@/lib/api")
 
@@ -135,4 +136,13 @@ test("only the version of the text that was on screen can be confirmed", () => {
   assert.equal(mayConfirm(pdf as never, "1"), false)
   assert.equal(mayConfirm({ ...pdf, version: undefined } as never, undefined), false)
   assert.equal(mayConfirm({ ...pdf, reviewed_at: "2026-12-22T10:00:00Z" } as never, "2"), false)
+})
+
+test("a replacing file carries the version that was on screen, a new one its title and audience", () => {
+  const added = { title: "Prices", audience: "team", locale: "" } as const
+  assert.deepEqual(uploadFields({ version: "7" } as never, added, 0.02), {
+    base_version: "7",
+    confirm_cost_usd: "0.02",
+  })
+  assert.deepEqual(uploadFields(undefined, added), { title: "Prices", audience: "team" })
 })
