@@ -1122,11 +1122,12 @@ As built (Y-412), `ai_client.go`:
   endpoints that list it; `message_id` is the customer's message that waits, absent when none does.
   `sdk/go/webhook` has it. AI answers are `message.created` and drafts `draft.created` **[Exists]** with
   `author.ai`. Realtime only: `ai.updated` for settings, documents, budget.
-- **[New]** MCP: `get_ai_agent`, `search_ai_knowledge` (needs `help:read` too), `get_ai_report` (read),
+- **[Exists]** MCP (`mcp_ai.go`): `get_ai_agent`, `search_ai_knowledge` (needs `help:read` too), `get_ai_report` (read),
   `save_ai_text` (a typed document, always `team` with no `audience` input; a member opens it to customers in the
   panel). Reason: a customer's message that tricks an assistant must not plant an answer for every customer. No tool
   for the key, budget, modes, tries or saved questions. `search_conversations` takes the new filters. Architecture's
-  rule that customer text comes only as `customer_content` holds **[Exists]**.
+  rule that customer text comes only as `customer_content` holds **[Exists]**. As built (Y-420): `save_ai_text` also changes a typed text for
+  the team; one open to customers is refused to every caller, a key with `help:publish` included, with the document locked.
 
 ## 11. Panel
 
