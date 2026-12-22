@@ -54,6 +54,7 @@ msgstr "Adjunta fitxers"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Adjunt"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Rendiment degradat"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Descarta"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Més de l'equip"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Silencia el so de les respostes"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Conversa nova"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Resposta nova"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

@@ -54,6 +54,7 @@ msgstr "Bifoga filer"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Bilaga"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Försämrad prestanda"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Stäng"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Mer från teamet"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Stäng av ljud för svar"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Ny konversation"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Nytt svar"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

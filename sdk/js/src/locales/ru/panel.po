@@ -54,6 +54,7 @@ msgstr "Прикрепить файлы"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Вложение"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Сниженная производительность"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Закрыть"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Ещё от команды"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Отключить звук ответов"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Новый диалог"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Новый ответ"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

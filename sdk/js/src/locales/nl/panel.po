@@ -54,6 +54,7 @@ msgstr "Bestanden bijvoegen"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Bijlage"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Verminderde prestaties"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Sluiten"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Meer van het team"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Geluid voor antwoorden dempen"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Nieuw gesprek"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Nieuw antwoord"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

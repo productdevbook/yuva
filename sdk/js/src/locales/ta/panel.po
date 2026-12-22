@@ -54,6 +54,7 @@ msgstr "கோப்புகளை இணை"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "இணைப்பு"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "செயல்திறன் குறைந்துள்ளது"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "மூடு"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "குழுவிடமிருந்து மேலும்"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "பதில் ஒலியை முடக்கு"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "புதிய உரையாடல்"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "புதிய பதில்"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

@@ -54,6 +54,7 @@ msgstr "Dosya ekle"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Ek"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Performans düştü"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Kapat"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Ekipten daha fazlası"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Yanıt sesini kapat"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Yeni konuşma"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Yeni yanıt"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

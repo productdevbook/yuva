@@ -54,6 +54,7 @@ msgstr "فائلیں منسلک کریں"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "منسلکہ"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "کارکردگی متاثر ہے"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "بند کریں"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "ٹیم کی طرف سے مزید"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "جواب کی آواز بند کریں"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "نئی گفتگو"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "نیا جواب"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

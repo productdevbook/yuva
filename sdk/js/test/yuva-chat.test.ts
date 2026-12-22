@@ -1698,6 +1698,350 @@ describe("<yuva-chat> realtime", () => {
     })
   })
 
+  describe("replies while away", () => {
+    const key = "yuva:pk_test:replies"
+    const conversation = (id: string, unread = false, last = "m1"): ClientConversation => ({
+      id,
+      kind: "conversation",
+      subject: id,
+      status: "open",
+      unread,
+      can_rate: false,
+      created_at: at,
+      last_message: { id: last, author_type: "member", text: "Earlier", created_at: at },
+      last_message_at: at,
+    })
+    const minute = (n: number) => `2026-10-13T10:${String(n).padStart(2, "0")}:00Z`
+    const reply = (id: string, body: string, n: number, more: Partial<ClientMessage> = {}): ClientMessage => ({
+      ...message(id, body, "member"),
+      created_at: minute(n),
+      ...more,
+    })
+    const withChat = (chat: Partial<ClientInbox["chat"]>): ClientInbox => ({
+      ...inbox,
+      chat: { ...inbox.chat, reply_preview: true, ...chat },
+    })
+    const latest: Record<string, ClientMessage> = {}
+    let read: string[] = []
+
+    function serve(conversations: ClientConversation[], current = withChat({})): void {
+      read = []
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, current)
+        if (route === "GET /client/v1/session") return reply(200, { ...session, token: undefined, inbox: current })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: conversations })
+        const id = route.split("/")[4]!
+        if (route.endsWith("/messages")) return reply(200, { items: latest[id] ? [latest[id]] : [] })
+        if (route.endsWith("/read")) {
+          read.push(id)
+          return reply(200, {})
+        }
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      localStorage.setItem(
+        "yuva:pk_test",
+        JSON.stringify({ visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } })
+      )
+    }
+
+    const settled = (ms = 40) => new Promise((resolve) => setTimeout(resolve, ms))
+    async function tab(attributes: Record<string, string> = {}): Promise<[YuvaChatElement, FakeSocket]> {
+      const before = sockets.length
+      const element = mount({ channel: "pk_test", server: "http://yuva.test", locale: "en", ...attributes })
+      for (let i = 0; i < 200 && sockets.length === before; i++) await settled(10)
+      await settled()
+      return [element, sockets.at(-1)!]
+    }
+    const receive = (socket: FakeSocket, data: ClientMessage, type: "message.created" | "message.redacted") =>
+      socket.receive({ id: 1, type, conversation_id: data.conversation_id, created_at: data.created_at, data })
+    const arrive = (socket: FakeSocket, data: ClientMessage) => receive(socket, data, "message.created")
+    const bubble = (element: YuvaChatElement) => shadow(element).querySelector<HTMLElement>(".reply:not([hidden])")
+    const text = (element: YuvaChatElement) =>
+      [".reply-name", ".reply-text"].map((part) => bubble(element)?.querySelector(part)?.textContent)
+    const dismiss = (element: YuvaChatElement) =>
+      bubble(element)!.querySelector<HTMLButtonElement>('button[aria-label="Dismiss"]')!
+    const elsewhere = (state: "dismissed" | "read", when: string) => {
+      const value = JSON.stringify({ marks: { c1: { at: when, state } } })
+      localStorage.setItem(key, value)
+      window.dispatchEvent(new StorageEvent("storage", { key, newValue: value }))
+    }
+    const show = (state: "visible" | "hidden") => {
+      Object.defineProperty(document, "visibilityState", { value: state, configurable: true })
+      document.dispatchEvent(new Event("visibilitychange"))
+    }
+
+    afterEach(() => {
+      document.body.replaceChildren()
+      Reflect.deleteProperty(document, "visibilityState")
+      for (const id of Object.keys(latest)) delete latest[id]
+    })
+
+    test("previews the newest reply before the launcher without taking focus, and says it politely", async () => {
+      serve([conversation("c1"), conversation("c2")])
+      const outside = document.createElement("input")
+      document.body.append(outside)
+      outside.focus()
+      const [element, socket] = await tab()
+      expect(bubble(element)).toBeNull()
+
+      arrive(socket, reply("m2", "Your **refund** is\n\non its way", 1))
+      await until(() => bubble(element) !== null)
+      expect(text(element)).toEqual(["Ada", "Your refund is on its way"])
+      const live = shadow(element).querySelector('.sr[aria-live="polite"]')!
+      expect(live.closest(".panel")).toBeNull()
+      expect(live.textContent).toBe("Ada: Your refund is on its way")
+      expect(document.activeElement).toBe(outside)
+      const before = bubble(element)!.compareDocumentPosition(launcher(element)!)
+      expect(before & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+
+      arrive(
+        socket,
+        reply("m3", "", 2, {
+          conversation_id: "c2",
+          author: { type: "bot" },
+          attachments: [{ id: "f1", filename: "a.pdf", content_type: "application/pdf", size: 1, inline: false }],
+        })
+      )
+      await until(() => text(element)[1] === "Attachment")
+      expect(text(element)).toEqual(["Support", "Attachment"])
+      expect(shadow(element).querySelectorAll(".reply")).toHaveLength(1)
+    })
+
+    test("opens the conversation of the reply", async () => {
+      serve([conversation("c1"), conversation("c2")])
+      const [element, socket] = await tab()
+      latest.c2 = reply("m2", "About your order", 1, { conversation_id: "c2" })
+      arrive(socket, latest.c2)
+      await until(() => bubble(element) !== null)
+      bubble(element)!.querySelector<HTMLButtonElement>(".reply-open")!.click()
+      await until(() => panel(element).querySelector(".bubble:not(.greeting)") !== null)
+      expect(element.isOpen).toBe(true)
+      expect(panel(element).querySelector(".bubble:not(.greeting)")?.textContent).toBe("About your order")
+      expect(shadow(element).activeElement).toBe(panel(element).querySelector("textarea"))
+      expect(bubble(element)).toBeNull()
+      await until(() => read.length > 0)
+      expect(read).toEqual(["c2"])
+      element.close()
+      await settled()
+      expect(bubble(element)).toBeNull()
+    })
+
+    test("a dismissal hands focus to the launcher and holds until the next reply", async () => {
+      serve([conversation("c1")])
+      const [element, socket] = await tab()
+      arrive(socket, reply("m2", "First", 1))
+      await until(() => bubble(element) !== null)
+      dismiss(element).focus()
+      dismiss(element).click()
+      expect(bubble(element)).toBeNull()
+      expect(shadow(element).activeElement).toBe(launcher(element))
+      expect(element.unread).toBe(1)
+      arrive(socket, reply("m3", "Second", 2))
+      await until(() => bubble(element) !== null)
+      expect(text(element)[1]).toBe("Second")
+    })
+
+    test("a reply that is removed, or read or dismissed in another tab, hides", async () => {
+      serve([conversation("c1")])
+      const [element, socket] = await tab()
+      arrive(socket, reply("m2", "One", 1))
+      await until(() => bubble(element) !== null)
+      receive(socket, reply("m2", "", 1, { redacted: true }), "message.redacted")
+      expect(bubble(element)).toBeNull()
+
+      arrive(socket, reply("m3", "Two", 2))
+      await until(() => bubble(element) !== null)
+      elsewhere("dismissed", minute(2))
+      expect(bubble(element)).toBeNull()
+      expect(element.unread).toBe(1)
+
+      arrive(socket, reply("m4", "Three", 3))
+      await until(() => bubble(element) !== null)
+      elsewhere("read", minute(2))
+      expect(bubble(element)).not.toBeNull()
+      elsewhere("read", minute(3))
+      expect(bubble(element)).toBeNull()
+      expect(element.unread).toBe(0)
+
+      arrive(socket, reply("m5", "Four", 4))
+      await until(() => bubble(element) !== null)
+      socket.receive({
+        id: 9,
+        type: "conversation.removed",
+        conversation_id: "c1",
+        created_at: minute(5),
+        data: { id: "c1" },
+      })
+      expect(bubble(element)).toBeNull()
+    })
+
+    test("a page load previews an unread conversation once", async () => {
+      serve([conversation("c1", true)])
+      latest.c1 = reply("m1", "While you were gone", 0)
+      let [element] = await tab()
+      await until(() => bubble(element) !== null)
+      expect(text(element)).toEqual(["Ada", "While you were gone"])
+      element.remove()
+      ;[element] = await tab()
+      await settled()
+      expect(element.unread).toBe(1)
+      expect(bubble(element)).toBeNull()
+    })
+
+    test("shows no preview when it is off, the launcher is hidden or the chat is open", async () => {
+      serve([conversation("c1")], withChat({ reply_preview: false }))
+      let [element, socket] = await tab()
+      arrive(socket, reply("m2", "Hello", 1))
+      await settled()
+      expect(element.unread).toBe(1)
+      expect(bubble(element)).toBeNull()
+      element.remove()
+
+      serve([conversation("c1")])
+      ;[element, socket] = await tab({ launcher: "hidden" })
+      arrive(socket, reply("m2", "Hello", 1))
+      await settled()
+      expect(bubble(element)).toBeNull()
+      element.remove()
+      ;[element, socket] = await tab()
+      await element.open()
+      arrive(socket, reply("m2", "Hello", 1))
+      await settled()
+      expect(bubble(element)).toBeNull()
+    })
+
+    test("counts unread conversations in the title of a hidden page and keeps the page's own title", async () => {
+      document.title = "Pricing"
+      serve([conversation("c1"), conversation("c2")])
+      const [element, socket] = await tab()
+      arrive(socket, reply("m2", "One", 1))
+      expect(document.title).toBe("Pricing")
+      show("hidden")
+      expect(document.title).toBe("(1) Pricing")
+      arrive(socket, reply("m3", "Two", 2, { conversation_id: "c2" }))
+      expect(document.title).toBe("(2) Pricing")
+      elsewhere("read", minute(1))
+      expect(document.title).toBe("(1) Pricing")
+      show("visible")
+      expect(document.title).toBe("Pricing")
+
+      show("hidden")
+      document.title = "Checkout"
+      show("visible")
+      expect(document.title).toBe("Checkout")
+      show("hidden")
+      expect(document.title).toBe("(1) Checkout")
+      element.remove()
+      await settled()
+      expect(document.title).toBe("Checkout")
+    })
+
+    describe("sound", () => {
+      let played = 0
+      const real = globalThis.AudioContext
+      class FakeAudio {
+        state = "suspended"
+        currentTime = 0
+        destination = {}
+        resume = async () => void (this.state = "running")
+        suspend = async () => void (this.state = "suspended")
+        close = async () => void (this.state = "closed")
+        #node() {
+          const param = { setValueAtTime() {}, exponentialRampToValueAtTime() {} }
+          const node = {
+            frequency: param,
+            gain: param,
+            onended: null as (() => void) | null,
+            connect: (next: unknown) => next,
+            start: () => played++,
+            stop: () => queueMicrotask(() => node.onended?.()),
+          }
+          return node
+        }
+        createOscillator = () => this.#node()
+        createGain = () => this.#node()
+      }
+      const rung = () => settled(600)
+      const press = () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "a" }))
+
+      beforeEach(() => {
+        played = 0
+        globalThis.AudioContext = FakeAudio as unknown as typeof AudioContext
+      })
+      afterEach(() => {
+        globalThis.AudioContext = real
+      })
+
+      test("plays once per message across tabs, and only after a key or pointer event", async () => {
+        serve([conversation("c1")], withChat({ reply_sound: true }))
+        const [, first] = await tab()
+        const [, second] = await tab()
+        const both = (data: ClientMessage) => [first, second].forEach((socket) => arrive(socket, data))
+        both(reply("m2", "One", 1))
+        await rung()
+        expect(played).toBe(0)
+        press()
+        both(reply("m3", "Two", 2))
+        await rung()
+        expect(played).toBe(1)
+        both(reply("m4", "Three", 3))
+        await rung()
+        expect(played).toBe(2)
+      })
+
+      test("stays silent while a tab shows the open chat, and plays when that page is hidden", async () => {
+        serve([conversation("c1")], withChat({ reply_sound: true }))
+        const [open, first] = await tab()
+        await open.open()
+        ;(shadow(open).activeElement as HTMLElement).blur()
+        const [, second] = await tab()
+        press()
+        for (const socket of [first, second]) arrive(socket, reply("m2", "One", 1))
+        await rung()
+        expect(played).toBe(0)
+        show("hidden")
+        arrive(first, reply("m3", "Two", 2))
+        await rung()
+        expect(played).toBe(1)
+      })
+
+      test("the Home header mutes it, and that is remembered", async () => {
+        serve([conversation("c1")], withChat({ reply_sound: true }))
+        const mute = (element: YuvaChatElement) =>
+          panel(element).querySelector<HTMLButtonElement>('.header button[aria-label="Mute reply sound"]')
+        let [element, socket] = await tab()
+        await element.open()
+        await until(() => mute(element) !== null)
+        expect(mute(element)!.getAttribute("aria-pressed")).toBe("false")
+        mute(element)!.click()
+        expect(mute(element)!.getAttribute("aria-pressed")).toBe("true")
+        element.remove()
+        sessionStorage.clear()
+        ;[element, socket] = await tab()
+        press()
+        arrive(socket, reply("m2", "One", 1))
+        await rung()
+        expect(played).toBe(0)
+        await element.open()
+        await until(() => mute(element) !== null)
+        expect(mute(element)!.getAttribute("aria-pressed")).toBe("true")
+        await element.signOut()
+        expect(JSON.parse(localStorage.getItem(key)!)).toEqual({ muted: true })
+        element.remove()
+
+        serve([conversation("c1")])
+        ;[element] = await tab()
+        await element.open()
+        await until(() => panel(element).querySelector(".home") !== null)
+        expect(mute(element)).toBeNull()
+      })
+    })
+  })
+
   describe("suggested articles", () => {
     const withHelp: ClientInbox = {
       ...inbox,

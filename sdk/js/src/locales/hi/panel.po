@@ -54,6 +54,7 @@ msgstr "फ़ाइलें जोड़ें"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "अटैचमेंट"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "प्रदर्शन में गिरावट"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "खारिज करें"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "टीम की ओर से और"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "जवाब की ध्वनि म्यूट करें"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "नई बातचीत"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "नया जवाब"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

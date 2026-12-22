@@ -54,6 +54,7 @@ msgstr "ફાઇલો જોડો"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "જોડાણ"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "પ્રદર્શન ઘટ્યું છે"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "બંધ કરો"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "ટીમ તરફથી વધુ"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "જવાબનો અવાજ મ્યૂટ કરો"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "નવી વાતચીત"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "નવો જવાબ"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

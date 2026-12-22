@@ -54,6 +54,7 @@ msgstr "Vedhæft filer"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Vedhæftet fil"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Nedsat ydeevne"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Afvis"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Mere fra teamet"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Slå lyd for svar fra"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Ny samtale"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Nyt svar"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

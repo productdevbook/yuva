@@ -54,6 +54,7 @@ msgstr "ਫ਼ਾਈਲਾਂ ਜੋੜੋ"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "ਅਟੈਚਮੈਂਟ"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "ਕਾਰਗੁਜ਼ਾਰੀ ਘਟੀ ਹੈ"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "ਬੰਦ ਕਰੋ"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "ਟੀਮ ਵੱਲੋਂ ਹੋਰ"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "ਜਵਾਬ ਦੀ ਆਵਾਜ਼ ਮਿਊਟ ਕਰੋ"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "ਨਵੀਂ ਗੱਲਬਾਤ"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "ਨਵਾਂ ਜਵਾਬ"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

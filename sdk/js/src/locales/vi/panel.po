@@ -54,6 +54,7 @@ msgstr "Đính kèm tệp"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Tệp đính kèm"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Hiệu suất suy giảm"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Đóng"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Thêm từ đội ngũ"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Tắt âm báo trả lời"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Cuộc trò chuyện mới"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Trả lời mới"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

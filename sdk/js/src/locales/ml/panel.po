@@ -54,6 +54,7 @@ msgstr "ഫയലുകൾ അറ്റാച്ച് ചെയ്യുക"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "അറ്റാച്ച്മെന്റ്"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "പ്രകടനം കുറഞ്ഞു"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "ഒഴിവാക്കുക"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "ടീമിൽ നിന്ന് കൂടുതൽ"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "മറുപടിയുടെ ശബ്ദം നിശബ്ദമാക്കുക"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "പുതിയ സംഭാഷണം"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "പുതിയ മറുപടി"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

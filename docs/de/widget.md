@@ -163,8 +163,29 @@ Angehängte Dateien bleiben nicht erhalten. Gibt es eine Unterhaltung oder App n
 Startansicht. Bei angemeldeten Nutzern wartet das, bis die Seite das Identitäts-Token geliefert hat. Das Layout
 `embedded` stellt Ansicht und Text wieder her.
 
+## Antworten bei geschlossenem Chat
+
+Eine neue Antwort eines Mitglieds oder Bots erreicht auch Besucher, die gerade nicht auf den Chat schauen:
+
+- **Vorschau.** Über dem geschlossenen Launcher zeigt eine kleine Sprechblase, wer geschrieben hat, und zwei Zeilen
+  des Texts („Anhang“, wenn es keinen gibt), immer nur die neueste Antwort. Ein Klick öffnet diese Unterhaltung; der
+  Besucher kann die Vorschau schließen. Sie verschwindet, wenn die Antwort gelesen, geschlossen oder entfernt wird,
+  auch in einem anderen Tab. Nach dem Laden einer Seite erscheint sie für eine Unterhaltung, deren ungelesene Antwort
+  noch nicht gezeigt oder geschlossen wurde. Mit `launcher="hidden"` und im Layout `embedded` gibt es keine Vorschau.
+- **Seitentitel.** Solange der Tab im Hintergrund ist, beginnt der Titel mit der Zahl ungelesener Unterhaltungen:
+  `(2) Preise`. Er wird zurückgesetzt, wenn der Besucher zurückkehrt oder sie gelesen hat; ein Titel, den Ihre Seite
+  inzwischen setzt, bleibt.
+- **Ton.** Aus, bis Sie [Antwortton](#kanaleinstellungen) einschalten. Ein kurzer Ton erklingt, wenn der Chat
+  geschlossen oder der Tab im Hintergrund ist, einmal pro Antwort, egal wie viele Tabs offen sind. Browser erlauben das
+  erst, nachdem der Besucher auf der Seite geklickt oder getippt hat. Eine Schaltfläche im Kopf der Startansicht
+  schaltet ihn stumm, und der Browser merkt sich das.
+
+Das Widget fragt nie nach der Benachrichtigungsberechtigung des Browsers.
+
 ## Tastatur und Screenreader
 
+- Die Vorschau einer Antwort kommt in der Tab-Reihenfolge vor dem Launcher, wird einmal zurückhaltend angesagt und
+  nimmt nie den Fokus. `Escape` schließt sie.
 - Wird das Fenster über den Launcher, `open()` oder `openApp()` geöffnet, wandert der Fokus hinein: in einer
   Unterhaltung in das Nachrichtenfeld, sonst auf die Überschrift der Ansicht oder ihr erstes Bedienelement. Jede
   neue Ansicht macht es ebenso; eine neue Nachricht oder eine geänderte Einstellung lässt den Fokus, wo er ist.
@@ -186,6 +207,7 @@ Alles gehört zum Origin Ihrer Seite.
 |---|---|
 | `yuva:<channel>` | Das Sitzungs-Token mit Ablauf, die anonyme Besucher-ID und der Zustand des Launchers. |
 | `yuva:<channel>:tab` (`sessionStorage`) | Ob das Fenster offen ist, seine Ansicht, der nicht gesendete Text jeder Unterhaltung (je bis zu 65.536 Zeichen), ob Artikelvorschläge geschlossen wurden, und das `sub` des Identitäts-Tokens. Ohne `sessionStorage` wird nichts wiederhergestellt. |
+| `yuva:<channel>:replies` | Für bis zu 50 Unterhaltungen die Zeit der letzten gezeigten, geschlossenen oder gelesenen Antwort, die Zeit der letzten Antwort mit Ton und ob der Besucher den Ton stummgeschaltet hat. Kein Nachrichtentext. |
 | `yuva:reader:<server> <channel>` | Das Leser-Token, nachdem sich ein Leser auf einer Dokumentationsseite angemeldet hat. |
 
 Die Token sind zufällige Zeichenfolgen, die Yuva nur als Hash speichert und jederzeit beenden kann. Da
@@ -193,7 +215,7 @@ der Speicher zu Ihrem Origin gehört, kann ein in Ihre Seite eingeschleustes Skr
 als dieser Besucher handeln, bis das Token abläuft oder beendet wird. Was Sie tun können:
 
 - **Abmelden.** `signOut()` beendet die Sitzung auf dem Server und entfernt sie aus dem Speicher;
-  Besucher-ID und Launcher-Zustand bleiben. Auch die offene Ansicht, nicht gesendeter Text und angehängte
+  Besucher-ID, Launcher-Zustand und ein stummgeschalteter Ton bleiben. Auch die offene Ansicht, nicht gesendeter Text und angehängte
   Dateien werden gelöscht, ebenso durch das Identitäts-Token eines anderen Nutzers. `readerSignOut()` beendet das Leser-Token und
   leert dessen Schlüssel. Rufen Sie beide auf, wenn sich Ihr Nutzer aus Ihrer App abmeldet.
 - **Identitäts-Token nutzen** für angemeldete Nutzer. Ein von Ihrem Backend signiertes
@@ -281,8 +303,8 @@ lauschen; auf `yuva-unread` lauschen Sie am Element selbst.
 | Begrüßung je Sprache (`greeting_translations`) | Bis zu 50 Texte je Sprach-Tag, etwa `{"tr": "Merhaba", "pt-BR": "Olá"}`; alle anderen Sprachen sehen `greeting`, das dann Pflicht ist. Die Sprachen des Browsers entscheiden, in ihrer Reihenfolge: Fügen Sie auch einen Text in der Sprache der Standardbegrüßung hinzu, sonst bekommt ein Besucher, der auch `tr` angibt, diesen. Über die API oder [MCP](mcp.md) einstellbar. |
 | Launcher (`launcher`) | `position` und `color` (`#rrggbb`). |
 | Updates ankündigen (`announce_updates`) | Standardmäßig aus. Der Launcher zeigt die Zahl ungelesener [Neuigkeiten](whats-new.md#4-im-widget)-Einträge, solange keine Nachrichten ungelesen sind. |
-| Antwortvorschau (`reply_preview`) | Standardmäßig an. Erlaubt eine Vorschau neuer Antworten über dem geschlossenen Launcher. Das Widget erhält die Einstellung, zeigt aber noch keine Vorschau. |
-| Antwortton (`reply_sound`) | Standardmäßig aus. Erlaubt einen kurzen Ton bei einer neuen Antwort. Das Widget erhält die Einstellung, spielt aber noch keinen Ton ab. |
+| Antwortvorschau (`reply_preview`) | Standardmäßig an. Zeigt eine [Vorschau](#antworten-bei-geschlossenem-chat) neuer Antworten über dem geschlossenen Launcher. |
+| Antwortton (`reply_sound`) | Standardmäßig aus. Spielt bei einer neuen Antwort einen kurzen [Ton](#antworten-bei-geschlossenem-chat), den der Besucher stummschalten kann. |
 | Formular vor dem Chat (`pre_chat`) | Standardmäßig aus. `name` und `email` sind jeweils `off`, `optional` oder `required`; `timing` ist `before_first_message` oder `after_first_message`. Fragt nur anonyme Besucher. Der Server lehnt eine Nachricht ohne diese Angaben nie ab. Das Widget erhält die Einstellung, zeigt das Formular aber noch nicht. |
 
 Über die API: `POST /v1/inboxes/{inboxId}/channels` mit `kind: "chat"` und einem `chat`-Objekt, als

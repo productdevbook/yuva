@@ -54,6 +54,7 @@ msgstr "ఫైళ్లను జోడించండి"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "జోడింపు"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "పనితీరు తగ్గింది"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "మూసివేయండి"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "టీమ్ నుండి మరిన్ని"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "సమాధాన ధ్వనిని మ్యూట్ చేయండి"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "కొత్త సంభాషణ"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "కొత్త సమాధానం"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

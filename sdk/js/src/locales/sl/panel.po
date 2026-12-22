@@ -54,6 +54,7 @@ msgstr "Priloži datoteke"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Priloga"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Zmanjšana zmogljivost"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Opusti"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Več od ekipe"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Utišaj zvok odgovorov"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Nov pogovor"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Nov odgovor"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

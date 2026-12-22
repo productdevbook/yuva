@@ -54,6 +54,7 @@ msgstr "Joindre des fichiers"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Pièce jointe"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Performances dégradées"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Ignorer"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Plus de l'équipe"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Couper le son des réponses"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Nouvelle conversation"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Nouvelle réponse"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

@@ -54,6 +54,7 @@ msgstr "파일 첨부"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "첨부 파일"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "성능 저하"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "닫기"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "팀의 더 많은 소식"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "답장 알림음 끄기"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "새 대화"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "새 답장"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

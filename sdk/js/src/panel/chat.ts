@@ -54,8 +54,10 @@ import { canCapture, captureScreen } from "./capture"
 import { countUpdates } from "../updates"
 import { appTitle, buildHome } from "./home"
 import { icons } from "./icons"
+import { Replies } from "./replies"
 import { styles } from "./styles"
 import { richText } from "./text"
+import { dropTitleCount, setTitleCount } from "./title"
 
 declare const YUVA_CHAT_APPS: string | undefined
 declare const YUVA_PANEL_LOCALES: string | undefined
@@ -201,6 +203,7 @@ export class Chat implements PanelController {
   #scrollThread: string | null | undefined
   #atEnd = true
   #focus: FocusKeeper
+  #replies: Replies
 
   constructor(host: PanelHost) {
     this.#host = host
@@ -215,6 +218,19 @@ export class Chat implements PanelController {
       channel: channel ?? "",
       identityToken: () => host.identityToken(),
       clientInfo: clientInfo && { app_locale: locale, ...clientInfo },
+    })
+    this.#replies = new Replies({
+      host,
+      channel: this.#client.channel,
+      t: (descriptor) => this.#t(descriptor),
+      inbox: () => this.#inbox,
+      unread: (id) => this.#conversations.get(id)?.unread ?? false,
+      open: (id) => {
+        this.#resuming = false
+        void this.#openThread(id)
+        void host.open()
+      },
+      changed: () => this.#syncReplies(),
     })
     this.#client.on("event", (message) => this.#event(message))
     this.#client.on("connection", ({ state, attempt }) => {
@@ -321,10 +337,12 @@ export class Chat implements PanelController {
       this.#emailKey = ""
       this.#rateKey = ""
       this.#renderAll()
+      this.#replies.draw()
     })
   }
 
   opened(focus: boolean): void {
+    this.#replies.hide()
     if (focus) this.#focus.arrive()
     this.#save(focus)
     if (this.#phase === "error") {
@@ -386,6 +404,7 @@ export class Chat implements PanelController {
     const signingOut = this.#client.signOut()
     this.#reset()
     this.#forget()
+    this.#replies.forget()
     await signingOut
     if (this.#host.isOpen()) void this.#start()
     else this.#render()
@@ -396,6 +415,8 @@ export class Chat implements PanelController {
     this.#run++
     this.#sub = undefined
     this.#client.reset()
+    this.#replies.destroy()
+    dropTitleCount(this)
     this.#stopTyping()
     this.#dropSuggestions()
     this.#closeApp()
@@ -437,7 +458,7 @@ export class Chat implements PanelController {
     this.#emailKey = ""
     this.#connectedBefore = false
     this.#missed = 0
-    this.#host.setUnread(0)
+    this.#syncUnread()
     this.#updates = 0
     this.#updatesKey = ""
     this.#inboxAt = 0
@@ -622,6 +643,7 @@ export class Chat implements PanelController {
       this.#scrollToEnd()
       this.#markRead()
       this.#resume()
+      void this.#previewWaiting()
     })().catch((error: unknown) => {
       if (run !== this.#run) return this.#starting ?? undefined
       this.#starting = null
@@ -660,6 +682,7 @@ export class Chat implements PanelController {
     const { channel } = this.#host.config()
     this.#inbox = inbox
     this.#syncAttach()
+    this.#replies.inboxChanged()
     const launcher = launcherOf(inbox)
     this.#host.setLauncher(launcher)
     if (!channel) return
@@ -795,6 +818,23 @@ export class Chat implements PanelController {
       await this.#loadMessages(current)
     }
     this.#render()
+    void this.#previewWaiting()
+  }
+
+  async #previewWaiting(): Promise<void> {
+    const waiting = this.#sorted().find((conversation) => this.#replies.waiting(conversation))
+    if (!waiting) return
+    const run = this.#run
+    const page = await this.#client.listMessages(waiting.id, { order: "desc", limit: 1 }).catch(() => null)
+    const latest = page?.items[0]
+    if (latest && run === this.#run) await this.#replies.preview(latest)
+  }
+
+  #syncReplies(): void {
+    const read = [...this.#conversations.values()].filter((c) => c.unread && this.#replies.readElsewhere(c))
+    for (const conversation of read) this.#conversations.set(conversation.id, { ...conversation, unread: false })
+    if (read.length > 0) this.#syncUnread()
+    if (this.#phase === "ready") this.#render()
   }
 
   async #loadMessages(id: string, older = false): Promise<void> {
@@ -939,6 +979,7 @@ export class Chat implements PanelController {
         .then((c) => {
           this.#conversations.set(c.id, c)
           this.#syncUnread()
+          if (created) this.#replies.arrived(message)
           this.#render()
         })
         .catch(() => undefined)
@@ -974,6 +1015,8 @@ export class Chat implements PanelController {
     }
     this.#syncUnread()
     this.#markRead()
+    if (created) this.#replies.arrived(message)
+    else this.#replies.updated(message)
   }
 
   #report(pending: Pending, conversationId: string): void {
@@ -991,6 +1034,8 @@ export class Chat implements PanelController {
     let count = 0
     for (const conversation of this.#conversations.values()) if (conversation.unread) count++
     this.#host.setUnread(count)
+    if (!this.#destroyed) setTitleCount(this, count)
+    this.#replies.sync()
   }
 
   #visibleThread(): string | null {
@@ -1004,11 +1049,14 @@ export class Chat implements PanelController {
     if (!id || !conversation?.unread) return
     this.#conversations.set(id, { ...conversation, unread: false })
     this.#syncUnread()
-    void this.#client.markRead(id).catch(() => {
-      const current = this.#conversations.get(id)
-      if (current) this.#conversations.set(id, { ...current, unread: true })
-      this.#syncUnread()
-    })
+    void this.#client.markRead(id).then(
+      () => this.#replies.markRead(conversation),
+      () => {
+        const current = this.#conversations.get(id)
+        if (current) this.#conversations.set(id, { ...current, unread: true })
+        this.#syncUnread()
+      }
+    )
   }
 
   #addFiles(files: File[]): void {
@@ -1559,6 +1607,14 @@ export class Chat implements PanelController {
       } else mark.textContent = (inbox?.name || "Y").slice(0, 1)
       brand.append(mark, el("h2", "title", inbox?.name || this.#t(msg`Messages`)))
       children.push(brand)
+      if (inbox?.chat.reply_sound) {
+        const { muted } = this.#replies
+        const mute = iconButton(muted ? icons.bellOff : icons.bell, this.#t(msg`Mute reply sound`), () =>
+          this.#replies.mute(!this.#replies.muted)
+        )
+        mute.setAttribute("aria-pressed", String(muted))
+        children.push(mute)
+      }
     } else {
       this.#header.className = "header"
       const back = () => (view.kind === "app" ? this.#leaveApp() : this.#go({ kind: "home" }))

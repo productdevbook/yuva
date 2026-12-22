@@ -54,6 +54,7 @@ msgstr "Lampirkan fail"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Lampiran"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Prestasi merosot"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Tutup"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Lagi daripada pasukan"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Redamkan bunyi balasan"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Perbualan baharu"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Balasan baharu"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

@@ -54,6 +54,7 @@ msgstr "צירוף קבצים"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "קובץ מצורף"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "ביצועים ירודים"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "סגירה"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "עוד מהצוות"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "השתקת צליל התשובות"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "שיחה חדשה"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "תשובה חדשה"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

@@ -54,6 +54,7 @@ msgstr "ফাইল সংযুক্ত করুন"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "সংযুক্তি"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "কার্যক্ষমতা কমেছে"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "বন্ধ করুন"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "টিমের আরও কিছু"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "উত্তরের শব্দ বন্ধ করুন"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "নতুন কথোপকথন"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "নতুন উত্তর"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

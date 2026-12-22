@@ -54,6 +54,7 @@ msgstr "Pripojiť súbory"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Príloha"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Znížený výkon"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Zavrieť"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Viac od tímu"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Stlmiť zvuk odpovedí"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Nová konverzácia"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Nová odpoveď"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

@@ -54,6 +54,7 @@ msgstr "ಫೈಲ್‌ಗಳನ್ನು ಲಗತ್ತಿಸಿ"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "ಲಗತ್ತು"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "ಕಾರ್ಯಕ್ಷಮತೆ ಕುಸಿದಿದೆ"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "ವಜಾಗೊಳಿಸಿ"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "ತಂಡದಿಂದ ಇನ್ನಷ್ಟು"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "ಉತ್ತರದ ಧ್ವನಿಯನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "ಹೊಸ ಸಂಭಾಷಣೆ"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "ಹೊಸ ಉತ್ತರ"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

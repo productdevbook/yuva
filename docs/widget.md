@@ -154,8 +154,27 @@ panel is open again on the same screen, and text typed but not sent is back in i
 are not kept. A conversation or app that is no longer there opens Home instead. For signed-in users this waits
 until the page has given the identity token. The `embedded` layout restores the screen and the text.
 
+## Replies while the chat is closed
+
+A new reply from a member or a bot reaches a visitor who is not looking at the chat:
+
+- **Preview.** Above the closed launcher a small bubble shows who wrote and two lines of the text ("Attachment"
+  when there is none), only the newest reply. A click opens that conversation; the visitor can dismiss it. It goes
+  away when the reply is read, dismissed or removed, also in another tab. After a page load, one conversation with an
+  unread reply that was not yet previewed or dismissed shows it. With `launcher="hidden"` and in the `embedded`
+  layout there is no preview.
+- **Page title.** While the tab is in the background, the title starts with the number of unread conversations,
+  `(2) Pricing`. It goes back when the visitor returns or has read them; a title your page sets meanwhile stays.
+- **Sound.** Off until you turn on [Reply sound](#channel-settings). A short tone plays when the chat is closed or the
+  tab is in the background, once per reply however many tabs are open. Browsers allow it only after the visitor has
+  clicked or typed on the page. A button in the header of the chat's Home mutes it, and the browser remembers that.
+
+The widget never asks for the browser's notification permission.
+
 ## Keyboard and screen readers
 
+- The preview of a reply comes before the launcher in the tab order, is announced politely once and never takes
+  focus. `Escape` on it dismisses it.
 - Opening the panel with the launcher, `open()` or `openApp()` moves focus into it: to the message field in a
   conversation, else to the screen's heading or its first control. Every new screen does the same, and a new
   message or a changed setting leaves focus where it is.
@@ -176,14 +195,15 @@ to your page's origin.
 |---|---|
 | `yuva:<channel>` | The session token and its expiry, the anonymous visitor id and the launcher state. |
 | `yuva:<channel>:tab` (`sessionStorage`) | Whether the panel is open, its screen, the unsent text of each conversation (up to 65,536 characters each), whether article suggestions were dismissed and the identity token's `sub`. Without `sessionStorage` nothing is restored. |
+| `yuva:<channel>:replies` | The time of the last reply previewed, dismissed or read for up to 50 conversations, the time of the last reply that played a sound, and whether the visitor muted it. No message text. |
 | `yuva:reader:<server> <channel>` | The reader token, after a reader signs in on a documentation page. |
 
 The tokens are random strings that Yuva stores only hashed and can end at any time. Because the
 storage belongs to your origin, a script injected into your page (XSS) can read them and act as that
 visitor until the token expires or is ended. What you can do:
 
-- **Sign out.** `signOut()` ends the session on the server and removes it from storage; the visitor id
-  and launcher state stay. It also clears the open screen, unsent text and attached files, as another
+- **Sign out.** `signOut()` ends the session on the server and removes it from storage; the visitor id,
+  launcher state and muted sound stay. It also clears the open screen, unsent text and attached files, as another
   user's identity token does. `readerSignOut()` ends the reader token and clears its key. Call them when
   your user signs out of your app.
 - **Use identity tokens** for signed-in users. A [short-lived token](identity.md) signed by your
@@ -266,8 +286,8 @@ for that one on the element.
 | Greeting by language (`greeting_translations`) | Up to 50 texts by language tag, such as `{"tr": "Merhaba", "pt-BR": "Olá"}`; every other language sees `greeting`, which is then required. The browser's languages decide, in their order: add a text in the default greeting's language too, or a visitor who also lists `tr` gets that one. Set over the API or [MCP](mcp.md). |
 | Launcher (`launcher`) | `position` and `color` (`#rrggbb`). |
 | Announce updates (`announce_updates`) | Off by default. The launcher shows the number of unread [What's new](whats-new.md#4-in-the-widget) entries while no messages are unread. |
-| Reply preview (`reply_preview`) | On by default. Allows a preview of a new reply above the closed launcher. The widget reads the setting, but does not show previews yet. |
-| Reply sound (`reply_sound`) | Off by default. Allows a short sound for a new reply. The widget reads the setting but does not play one yet. |
+| Reply preview (`reply_preview`) | On by default. Shows a [preview](#replies-while-the-chat-is-closed) of a new reply above the closed launcher. |
+| Reply sound (`reply_sound`) | Off by default. Plays a short [sound](#replies-while-the-chat-is-closed) for a new reply, which the visitor can mute. |
 | Pre-chat form (`pre_chat`) | Off by default. `name` and `email` are each `off`, `optional` or `required`; `timing` is `before_first_message` or `after_first_message`. Asks anonymous visitors only. The server never refuses a message without these details. The widget reads the setting but does not show the form yet. |
 
 Over the API: `POST /v1/inboxes/{inboxId}/channels` with `kind: "chat"` and a `chat` object, as an

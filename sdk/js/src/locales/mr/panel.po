@@ -54,6 +54,7 @@ msgstr "फाइल्स जोडा"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "संलग्नक"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "कामगिरी घटली आहे"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "बंद करा"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "टीमकडून आणखी"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "उत्तराचा आवाज म्यूट करा"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "नवीन संभाषण"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "नवीन उत्तर"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

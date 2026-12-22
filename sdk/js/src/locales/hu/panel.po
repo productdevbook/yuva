@@ -54,6 +54,7 @@ msgstr "Fájlok csatolása"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Melléklet"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Csökkent teljesítmény"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Elvetés"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Továbbiak a csapattól"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Válaszok hangjának némítása"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Új beszélgetés"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Új válasz"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

@@ -54,6 +54,7 @@ msgstr "ଫାଇଲ୍ ସଂଲଗ୍ନ କରନ୍ତୁ"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "ସଂଲଗ୍ନକ"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "କାର୍ଯ୍ୟକ୍ଷମତା କମିଛି"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "ବନ୍ଦ କରନ୍ତୁ"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "ଟିମ୍ ଠାରୁ ଅଧିକ"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "ଉତ୍ତରର ଶବ୍ଦ ମ୍ୟୁଟ୍ କରନ୍ତୁ"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "ନୂଆ କଥାବାର୍ତ୍ତା"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "ନୂଆ ଉତ୍ତର"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

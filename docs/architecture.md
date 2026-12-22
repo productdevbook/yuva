@@ -2080,6 +2080,12 @@ inline thread inside a product's own panel.
   load. At 480 px and narrower the open panel is modal and holds `Tab`.
 - The open state, screen and unsent text live in `sessionStorage` (`yuva:<channel>:tab`) with the identity
   subject, so the chat survives a page load in the same tab; `signOut()` or another subject clears them.
+- A member's or bot's reply while the chat is closed shows as one preview bubble above the launcher (`reply_preview`,
+  its own chunk `/widget/yuva-chat-bubble-<hash>.js`), counts in the page title while the document is hidden, and plays
+  a generated tone (`reply_sound`) after a pointer or key event, once per message across tabs (Web Locks where the
+  browser has them). What was previewed, dismissed or read, the last tone and the visitor's mute live in
+  `localStorage` (`yuva:<channel>:replies`); its `storage` event is how another tab learns that a conversation was
+  read, since the server sends a contact no event for its own reads. No Notification permission is asked for.
 - While the first message of a new conversation is typed (12 characters, 600 ms pause), the widget sends its first
   200 characters to the help search without `final`, so drafts stay out of the search report, and shows up to three
   articles above the composer. It needs no session; an opened article is sent as `help_article_id`.

@@ -54,6 +54,7 @@ msgstr "Dateien anhängen"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Anhang"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Eingeschränkte Leistung"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Schließen"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Mehr vom Team"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Antwortton stummschalten"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Neue Unterhaltung"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Neue Antwort"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

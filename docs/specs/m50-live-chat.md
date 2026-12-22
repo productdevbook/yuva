@@ -11,7 +11,7 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
 1. **[Exists]** Contact scope stays: a contact session sees only its own conversations of one inbox;
    no channel gives the widget a new cookie or tracks a visitor. New browser state lives in the
    widget's own `localStorage` and `sessionStorage` keys.
-2. **[Exists]** (the settings; the widget side is 4.3) Reply preview is on by default, reply sound off by default, both per chat channel. A
+2. **[Exists]** Reply preview is on by default, reply sound off by default, both per chat channel. A
    sound that starts on existing sites after an upgrade would surprise the site's owner. The visitor
    can mute. No browser Notification permission is requested.
 3. **[Exists]** (the server side; the widget side is 4.4) Pre-chat fields are asked and enforced by the widget. The server does not refuse a
@@ -263,7 +263,7 @@ restored from the back/forward cache reads the state again and drops its attache
 sets `open`, so it does not open the launcher on the next page. An app reopens on its first screen. When a conversation is removed while it is
 open, its text moves to the new conversation if that has none.
 
-### 4.3 Replies while away **[New]**
+### 4.3 Replies while away **[Exists]**
 
 A new reply is a `message.created` from a `member` or `bot`.
 
@@ -279,6 +279,14 @@ A new reply is a `message.created` from a `member` or `bot`.
   is hidden, only after a pointer or key event on the page, once per message across tabs. No audio file.
 - **Mute**: a toggle in the Home header when `reply_sound` is on, `aria-pressed`, remembered in
   `localStorage`.
+
+As built: one key, `yuva:<channel>:replies`, holds the mute, the last tone's message time and, for up to 50
+conversations, the newest message previewed, dismissed or read. A reply counts as previewed only once the page was
+visible with its bubble; opening the panel ends the preview, and it does not come back on closing. After a page load
+the message is fetched, because the conversation list has no author name. Reading in one tab also clears the badge
+and the title's count in the others. A tab whose open chat is on screen takes the reply, so no other tab
+rings for it. The title counts in every layout. `Escape` on the bubble dismisses it. The mute stays after
+`signOut()`. The tone also works for the `embedded` layout while its page is hidden.
 
 ### 4.4 Pre-chat **[New]**
 
@@ -338,7 +346,7 @@ As built: both are CSS only, so a theme change redraws nothing and keeps focus a
 value acts as `auto`. `--yuva-offset-x` counts from the launcher's side, and the panel's width shrinks as well as its
 height (`100dvh`, so a mobile browser's toolbar is left out). The offsets need a unit, also `0px`. The embedded
 layout and the full-screen panel at 480 px and narrower ignore them; the full-screen panel pads its top and bottom by
-the safe area. The bubbles of 4.3 and 4.7 do not exist yet: placed inside the element, they take both from it.
+the safe area. The bubble of 4.3 takes both from the element it sits in, as the one of 4.7 will.
 
 ### 4.9 Drag and drop **[Exists]**
 
@@ -361,7 +369,7 @@ note, "You can attach up to 10 files.", is new and also shows for picked and pas
 - **[Exists]** attribute `launcher="hidden"`: no launcher, preview or proactive bubble; `open()` and the
   rest work. Title and sound still follow the settings. As built: it changes live, the panel takes the launcher's
   place at the bottom, and closing gives focus back to the element that had it when a method opened the panel.
-  4.3 and 4.7 read the attribute for the bubbles they add.
+  4.3 reads the attribute for its bubble, 4.7 will for its own.
 - **[Exists]** `yuva-open`, `yuva-unread`, `yuva-close`, `yuva-conversation-started` `{conversationId}`,
   `yuva-message-sent` `{conversationId}`; no message content, all bubbling and composed except `yuva-unread`,
   which stays on the element. As built: `yuva-close` follows only a `yuva-open`, and neither fires for the embedded

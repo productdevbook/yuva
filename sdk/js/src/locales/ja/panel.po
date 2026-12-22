@@ -54,6 +54,7 @@ msgstr "ファイルを添付"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "添付ファイル"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "パフォーマンス低下"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "チームからのお知らせ"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "返信の通知音をミュート"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "新しい会話"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "新しい返信"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

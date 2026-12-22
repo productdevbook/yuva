@@ -54,6 +54,7 @@ msgstr "Επισύναψη αρχείων"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Συνημμένο"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Μειωμένες επιδόσεις"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Παράβλεψη"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Περισσότερα από την ομάδα"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Σίγαση ήχου απαντήσεων"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Νέα συνομιλία"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Νέα απάντηση"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

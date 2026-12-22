@@ -54,6 +54,7 @@ msgstr "Atașează fișiere"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Atașament"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Performanță redusă"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Închide"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Mai multe de la echipă"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Dezactivează sunetul răspunsurilor"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Conversație nouă"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Răspuns nou"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

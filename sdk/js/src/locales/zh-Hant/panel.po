@@ -54,6 +54,7 @@ msgstr "新增附件"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "附件"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "效能下降"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "關閉"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "團隊的更多內容"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "將回覆提示音靜音"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "新對話"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "新回覆"
 
 #: src/panel/home.ts
 msgid "News by e-mail"

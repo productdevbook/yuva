@@ -54,6 +54,7 @@ msgstr "Allega file"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Allegato"
 
@@ -131,6 +132,7 @@ msgid "Degraded performance"
 msgstr "Prestazioni ridotte"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Ignora"
 
@@ -223,8 +225,16 @@ msgid "More from the team"
 msgstr "Altro dal team"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Disattiva il suono delle risposte"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Nuova conversazione"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Nuova risposta"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
