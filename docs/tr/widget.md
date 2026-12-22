@@ -108,7 +108,8 @@ yazma düğmesi. Konuşmada gün ayırıcıları, "katıldı" ve "kapatıldı" s
 (yükleniyor, başarısız ve gönderildi), yazıyor göstergesi, ekibin okuduğu son mesajın altında "Görüldü"
 ve ziyaretçi yukarı kaydırdığında okunmamış sayısını gösteren "en sona git" düğmesi bulunur. Mesaj
 kutusu dosyaları, yapıştırılan görselleri ve tarayıcı izin veriyorsa sayfanın ekran görüntüsünü kabul
-eder.
+eder. Dosyalar açık bir konuşmanın üzerine sürüklenerek de eklenebilir; konuşma bu sırada "Eklemek için dosyaları
+bırakın" yazısını gösterir. Bir mesaja en fazla 10 dosya eklenir.
 
 Ana ekran ayrıca aynı panelin içinde uygulamalar açar; her biri yalnızca kanalda ihtiyaç duyduğu
 şey varsa görünür ve ilk kullanımda yüklenir. **Geri bildirim** bir kategori, metin ve dosyaları
@@ -272,5 +273,6 @@ API üzerinden: sahip ya da yönetici olarak, `kind: "chat"` ve bir `chat` nesne
 
 Bir sohbet kanalı, `attachments` ile sunucunun [ek sınırlarını](configuration.md#ekler-ve-depolama) da daraltabilir.
 Widget bunları okur: çok büyük ya da başka türde bir dosyayı yüklemeden önce bir notla reddeder, dosya seçiciyi
-izinli türlerle sınırlar ve hiçbir tür izinli değilse ek düğmesini ile ekran görüntüsü seçiciyi gizler. Sahipler
-ve yöneticiler bunları panelde kanalın ayarlarındaki Ekler bölümünden belirler.
+izinli türlerle sınırlar ve hiçbir tür izinli değilse ek düğmesini ile ekran görüntüsü seçiciyi gizler. Sürüklenip
+bırakılan dosyalar da aynı kurallara uyar; hiçbir tür izinli değilse hiçbir şey eklenmez. Sahipler ve
+yöneticiler bunları panelde kanalın ayarlarındaki Ekler bölümünden belirler.

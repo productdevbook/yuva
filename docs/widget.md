@@ -105,7 +105,8 @@ The panel opens on a home screen: who is available, the latest conversation to c
 to write a message. A conversation shows day separators, "joined" and "closed" lines, attachment
 cards (uploading, failed and sent), a typing indicator, "Seen" under the last message the team has
 read, and a jump-to-latest button with the unread count when a visitor has scrolled up. The composer
-takes files, pasted images and, where the browser allows it, a screenshot of the page.
+takes files, pasted images and, where the browser allows it, a screenshot of the page. Files can also be dragged onto
+an open conversation, which then shows "Drop files to attach". A message holds up to 10 files.
 
 Home also opens apps inside the same panel, each only when the channel has what it needs, and loads
 them on first use. **Feedback** sends a category, text and files as a feedback conversation that
@@ -267,4 +268,4 @@ owner or admin.
 A chat channel can also narrow the server's [attachment limits](configuration.md#attachments-and-storage) with
 `attachments`. The widget reads them: it refuses a file that is too large or of another type with a note before uploading it,
 restricts the file picker to the allowed types, and hides the attach button and the screenshot picker when no
-type is allowed. Channel owners and admins set them in the panel under the channel's settings, Attachments.
+type is allowed. Dropped files follow the same rules; when no type is allowed, nothing is added. Channel owners and admins set them in the panel under the channel's settings, Attachments.

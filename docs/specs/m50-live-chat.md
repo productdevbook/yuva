@@ -304,11 +304,17 @@ height (`100dvh`, so a mobile browser's toolbar is left out). The offsets need a
 layout and the full-screen panel at 480 px and narrower ignore them; the full-screen panel pads its top and bottom by
 the safe area. The bubbles of 4.3 and 4.7 do not exist yet: placed inside the element, they take both from it.
 
-### 4.9 Drag and drop **[New]**
+### 4.9 Drag and drop **[Exists]**
 
 Dragging files over a thread shows "Drop files to attach"; dropping does what the picker does, with the
 same size, type and count notes. Channels without attachments show nothing, and the browser never
 navigates to the file while the pointer is over the panel.
+
+As built: the whole panel is the target while a thread is open; on Home, in the lists and in the apps a dropped file is
+refused, and dragged text is left to the browser. The picker cut a selection at 10 files without a word, so the count
+note, "You can attach up to 10 files.", is new and also shows for picked and pasted files. The shadcn composer
+(`yuva-chat-composer`) had no count limit and now has the same one. It takes drops on itself, or on the element its
+`dropArea` ref names; the `yuva-chat` block passes its whole panel, and the hint covers the composer.
 
 ## 5. SDK surface
 
@@ -331,7 +337,7 @@ navigates to the file while the pointer is over the panel.
 - **[New]** headless: `client.updateContact({name?, email?})`, `sendMessage` sends the current page
   unless `clientInfo: false` or `page_url: null`, `startConversation` takes `proactive_message_id`,
   `createYuvaClient({locale})`.
-- **[New]** shadcn blocks: pre-chat form, away line, file drop. No preview, sound or proactive bubble
+- **[New]** shadcn blocks: pre-chat form, away line; file drop **[Exists]** (4.9). No preview, sound or proactive bubble
   there: the host owns its page.
 - **[Change]** Swift and Kotlin send their locale (greeting language). They get no pre-chat form.
 - Every new string is in all widget catalogs. `yuva.js` grows by at most 3 KB gzip; the bubble and its

@@ -135,6 +135,10 @@ msgid "Dismiss"
 msgstr "Lukk"
 
 #: src/panel/chat.ts
+msgid "Drop files to attach"
+msgstr "Slipp filene for å legge dem ved"
+
+#: src/panel/chat.ts
 msgid "E-mail address"
 msgstr "E-postadresse"
 
@@ -439,6 +443,10 @@ msgstr "Nytt"
 #: src/panel/chat.ts
 msgid "Write a message…"
 msgstr "Skriv en melding…"
+
+#: src/panel/chat.ts
+msgid "You can attach up to {maxFiles} files."
+msgstr "Du kan legge ved opptil {maxFiles} filer."
 
 #: src/panel/chat.ts
 msgid "You seem to be offline."

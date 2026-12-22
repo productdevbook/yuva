@@ -111,7 +111,8 @@ Zeilen wie "ist beigetreten" und "geschlossen", Anhangskarten (wird hochgeladen,
 gesendet), eine Tippanzeige, "Gelesen" unter der letzten vom Team gelesenen Nachricht und eine
 Schaltfläche "Zur neuesten Nachricht" mit der Zahl ungelesener Nachrichten, wenn ein Besucher nach
 oben gescrollt hat. Das Eingabefeld nimmt Dateien, eingefügte Bilder und, wo der Browser es erlaubt,
-einen Screenshot der Seite entgegen.
+einen Screenshot der Seite entgegen. Dateien lassen sich auch auf eine offene Unterhaltung ziehen, die dann "Dateien
+zum Anhängen ablegen" anzeigt. Eine Nachricht fasst bis zu 10 Dateien.
 
 Der Startbildschirm öffnet außerdem Apps im selben Panel, jede nur, wenn der Kanal hat, was sie
 braucht, und lädt sie erst bei der ersten Nutzung. **Feedback** sendet eine Kategorie, Text und
@@ -282,4 +283,5 @@ Inhaber oder Admin.
 Ein Chat-Kanal kann mit `attachments` auch die [Datei-Grenzen](configuration.md#dateien-und-speicher) des Servers
 einengen. Das Widget liest sie: Es lehnt eine zu große oder falsche Datei vor dem Upload mit einem Hinweis ab, beschränkt
 die Dateiauswahl auf die erlaubten Typen und blendet die Anhang-Schaltfläche und die Screenshot-Auswahl aus,
-wenn kein Typ erlaubt ist. Inhaber und Admins stellen sie im Panel in den Einstellungen des Kanals unter Anhänge ein.
+wenn kein Typ erlaubt ist. Für abgelegte Dateien gelten dieselben Regeln; ist kein Typ erlaubt, wird nichts
+hinzugefügt. Inhaber und Admins stellen sie im Panel in den Einstellungen des Kanals unter Anhänge ein.

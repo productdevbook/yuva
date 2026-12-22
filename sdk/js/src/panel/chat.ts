@@ -196,6 +196,7 @@ export class Chat implements PanelController {
   #jump = el("button", "jump")
   #hint = el("span", "hintkey")
   #live = el("div", "sr")
+  #drop = el("div", "drop")
   #scrollThread: string | null | undefined
   #atEnd = true
   #focus: FocusKeeper
@@ -300,6 +301,11 @@ export class Chat implements PanelController {
     this.#rateComment.maxLength = 2000
     this.#rateComment.dir = "auto"
 
+    this.#drop.hidden = true
+    host.panel.addEventListener("dragenter", this.#onDrag)
+    host.panel.addEventListener("dragover", this.#onDrag)
+    host.panel.addEventListener("dragleave", this.#onDragLeave)
+    host.panel.addEventListener("drop", this.#onDrop)
     document.addEventListener("visibilitychange", this.#onVisible)
     window.addEventListener("online", this.#onVisible)
     window.addEventListener("pageshow", this.#onPageShow)
@@ -366,6 +372,7 @@ export class Chat implements PanelController {
 
   closed(): void {
     this.#stopTyping()
+    this.#drop.hidden = true
     this.#save()
   }
 
@@ -391,6 +398,10 @@ export class Chat implements PanelController {
     this.#dropSuggestions()
     this.#closeApp()
     if (this.#emailTimer) clearTimeout(this.#emailTimer)
+    this.#host.panel.removeEventListener("dragenter", this.#onDrag)
+    this.#host.panel.removeEventListener("dragover", this.#onDrag)
+    this.#host.panel.removeEventListener("dragleave", this.#onDragLeave)
+    this.#host.panel.removeEventListener("drop", this.#onDrop)
     document.removeEventListener("visibilitychange", this.#onVisible)
     window.removeEventListener("online", this.#onVisible)
     window.removeEventListener("pageshow", this.#onPageShow)
@@ -1008,12 +1019,37 @@ export class Chat implements PanelController {
           return !problem
         })
       : files
+    if (this.#files.length + accepted.length > maxFiles) note ||= this.#t(msg`You can attach up to ${maxFiles} files.`)
     this.#fileNote.textContent = note
     this.#fileNote.hidden = !note
     this.#files = [...this.#files, ...accepted].slice(0, maxFiles)
     this.#renderChips()
     this.#syncSend()
     this.#textarea.focus()
+  }
+
+  #takesFiles(): boolean {
+    return this.#phase === "ready" && this.#view?.kind === "thread" && !this.#attachButton.hidden
+  }
+
+  #onDrag = (event: DragEvent) => {
+    if (!event.dataTransfer?.types.includes("Files")) return
+    event.preventDefault()
+    const takes = this.#takesFiles()
+    event.dataTransfer.dropEffect = takes ? "copy" : "none"
+    this.#drop.hidden = !takes
+  }
+
+  #onDragLeave = (event: DragEvent) => {
+    if (!this.#host.panel.contains(event.relatedTarget as Node | null)) this.#drop.hidden = true
+  }
+
+  #onDrop = (event: DragEvent) => {
+    if (!event.dataTransfer?.types.includes("Files")) return
+    event.preventDefault()
+    this.#drop.hidden = true
+    const files = Array.from(event.dataTransfer.files)
+    if (files.length > 0 && this.#takesFiles()) this.#addFiles(files)
   }
 
   async #capture(): Promise<void> {
@@ -1352,6 +1388,8 @@ export class Chat implements PanelController {
     this.#shotButton.title = this.#t(msg`Take a screenshot`)
     this.#sendButton.setAttribute("aria-label", this.#t(msg`Send`))
     this.#sendButton.title = this.#t(msg`Send`)
+    this.#drop.innerHTML = icons.attach
+    this.#drop.append(this.#t(msg`Drop files to attach`))
     this.#hint.replaceChildren(el("kbd", "", this.#t(msg`Enter`)), this.#t(msg`to send`))
     this.#emailInput.placeholder = this.#t(msg`you@example.com`)
     this.#emailInput.setAttribute("aria-label", this.#t(msg`E-mail address`))
@@ -1441,7 +1479,7 @@ export class Chat implements PanelController {
     const panel = this.#host.panel
     if (panel.childElementCount === 0) {
       const fallback = addStyles(panel.getRootNode(), styles)
-      panel.append(...(fallback ? [fallback] : []), this.#header, this.#banner, this.#body, this.#live)
+      panel.append(...(fallback ? [fallback] : []), this.#header, this.#banner, this.#body, this.#live, this.#drop)
       this.#header.id = "yuva-title"
       panel.setAttribute("aria-labelledby", "yuva-title")
     }

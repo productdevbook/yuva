@@ -1898,5 +1898,83 @@ describe("<yuva-chat> realtime", () => {
       const element = await composer({ ...inbox, attachments: { max_bytes: 1024, types: [] } })
       expect(attachButton(element).hidden).toBe(true)
     })
+
+    const image = (name: string) => new File(["x"], name, { type: "image/png" })
+    const drag = (
+      element: YuvaChatElement,
+      type: string,
+      { files = [], types = ["Files"], to = null }: { files?: File[]; types?: string[]; to?: Element | null } = {}
+    ) => {
+      const event = new Event(type, { bubbles: true, cancelable: true, composed: true })
+      const dataTransfer = { files, types, dropEffect: "" }
+      Object.assign(event, { dataTransfer, relatedTarget: to })
+      const target = panel(element).querySelector(".body")!.firstElementChild!
+      target.dispatchEvent(event)
+      return { prevented: event.defaultPrevented, effect: dataTransfer.dropEffect }
+    }
+    const overlay = (element: YuvaChatElement) => panel(element).querySelector<HTMLElement>(".drop")!
+    const chips = (element: YuvaChatElement) =>
+      [...panel(element).querySelectorAll(".chip b")].map((name) => name.textContent)
+
+    test("shows where to drop files and attaches them like the picker", async () => {
+      const element = await composer(inbox)
+      expect(overlay(element).hidden).toBe(true)
+      expect(drag(element, "dragenter")).toEqual({ prevented: true, effect: "copy" })
+      expect(drag(element, "dragover")).toEqual({ prevented: true, effect: "copy" })
+      expect(overlay(element).hidden).toBe(false)
+      expect(overlay(element).textContent).toBe("Drop files to attach")
+
+      drag(element, "dragleave", { to: panel(element).querySelector("textarea") })
+      expect(overlay(element).hidden).toBe(false)
+      drag(element, "dragleave")
+      expect(overlay(element).hidden).toBe(true)
+
+      drag(element, "dragover")
+      const files = [image("ok.png"), new File(["x"], "run.exe", { type: "application/x-msdownload" })]
+      expect(drag(element, "drop", { files }).prevented).toBe(true)
+      expect(overlay(element).hidden).toBe(true)
+      expect(chips(element)).toEqual(["ok.png"])
+      expect(panel(element).querySelector(".error")?.textContent).toBe("run.exe is not an accepted file type.")
+
+      drag(element, "drop", { files: [new File([new Uint8Array(3 * 1024 * 1024)], "huge.png", { type: "image/png" })] })
+      expect(chips(element)).toEqual(["ok.png"])
+      expect(panel(element).querySelector(".error")?.textContent).toBe("huge.png is too large. The limit is 2 MB.")
+    })
+
+    test("keeps ten files and says so", async () => {
+      const element = await composer(inbox)
+      const note = panel(element).querySelector<HTMLElement>(".error")!
+      const names = Array.from({ length: 12 }, (_, index) => `${index + 1}.png`)
+      drag(element, "drop", { files: names.slice(0, 10).map(image) })
+      expect(chips(element)).toHaveLength(10)
+      expect(note.hidden).toBe(true)
+      drag(element, "drop", { files: names.slice(10).map(image) })
+      expect(chips(element)).toEqual(names.slice(0, 10))
+      expect(note.hidden).toBe(false)
+      expect(note.textContent).toBe("You can attach up to 10 files.")
+    })
+
+    test("adds nothing and does not let the browser open the file when no type is allowed", async () => {
+      const element = await composer({ ...inbox, attachments: { max_bytes: 1024, types: [] } })
+      expect(drag(element, "dragover")).toEqual({ prevented: true, effect: "none" })
+      expect(overlay(element).hidden).toBe(true)
+      expect(drag(element, "drop", { files: [image("ok.png")] }).prevented).toBe(true)
+      expect(chips(element)).toEqual([])
+      expect(panel(element).querySelector<HTMLElement>(".error")!.hidden).toBe(true)
+    })
+
+    test("takes no files outside a thread and leaves dragged text to the browser", async () => {
+      const element = await composer(inbox)
+      expect(drag(element, "dragover", { types: ["text/plain"] })).toEqual({ prevented: false, effect: "" })
+      expect(drag(element, "drop", { types: ["text/plain"] }).prevented).toBe(false)
+      expect(overlay(element).hidden).toBe(true)
+
+      panel(element).querySelector<HTMLButtonElement>('button[aria-label="Back"]')!.click()
+      await until(() => panel(element).querySelector(".home .primary") !== null)
+      expect(drag(element, "dragover")).toEqual({ prevented: true, effect: "none" })
+      expect(overlay(element).hidden).toBe(true)
+      expect(drag(element, "drop", { files: [image("ok.png")] }).prevented).toBe(true)
+      expect(chips(element)).toEqual([])
+    })
   })
 })
