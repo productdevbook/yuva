@@ -557,3 +557,103 @@ func TestMemberAppsTurnedOff(t *testing.T) {
 		t.Errorf("version without the panel: %s", v.raw)
 	}
 }
+
+func TestMemberAppSchedulesASend(t *testing.T) {
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	conv := et.conversation(et.owner)
+	ios, _ := h.memberApp(et.owner, et.ws, iosClient)
+	listed := func(name string, scopes ...string) *client {
+		c := h.client()
+		c.bearer = h.oauthToken(et.owner, et.ws, name, testOrigin, scopes)
+		return c
+	}
+	narrow := listed("Narrow app", "conversations:read", "messages:write")
+	at := func(d time.Duration) string {
+		return h.clock.Now().Add(d).UTC().Truncate(time.Second).Format(time.RFC3339)
+	}
+	scheduled := func(c *client) []string {
+		var out []string
+		for _, it := range c.expect(http.StatusOK, "GET", "/v1/drafts?mine=true&scheduled=true", nil).body["items"].([]any) {
+			out = append(out, mustMarshal(it))
+		}
+		return out
+	}
+
+	path := "/v1/conversations/" + conv + "/messages"
+	first := ios.expect(http.StatusCreated, "POST", path, map[string]any{"kind": "message", "body": "Tomorrow", "send_at": at(time.Hour)})
+	id := first.str("id")
+	if first.body["draft"] != true || !sameInstant(first.body["scheduled_at"], h.clock.Now().Add(time.Hour).Truncate(time.Second)) || first.body["author"].(map[string]any)["via"] != nil {
+		t.Fatalf("scheduled: %s", first.raw)
+	}
+	if r := et.owner.expect(http.StatusOK, "PATCH", "/v1/messages/"+id, map[string]any{"send_at": at(2 * time.Hour)}); r.body["scheduled_at"] == nil {
+		t.Fatalf("the session moves the app's schedule: %s", r.raw)
+	}
+	if r := ios.expect(http.StatusOK, "PATCH", "/v1/messages/"+id, map[string]any{"send_at": at(3 * time.Hour)}); !sameInstant(r.body["scheduled_at"], h.clock.Now().Add(3*time.Hour).Truncate(time.Second)) {
+		t.Fatalf("moved: %s", r.raw)
+	}
+	ios.expectProblem(http.StatusBadRequest, "invalid_send_at", "PATCH", "/v1/messages/"+id, map[string]any{"send_at": at(time.Second)})
+	if n := len(scheduled(ios)); n != 1 {
+		t.Fatalf("%d scheduled drafts", n)
+	}
+	if r := ios.expect(http.StatusOK, "DELETE", "/v1/messages/"+id+"/schedule", nil); r.body["draft"] != true || r.body["scheduled_at"] != nil {
+		t.Fatalf("cancelled: %s", r.raw)
+	}
+	if n := len(scheduled(ios)); n != 0 {
+		t.Fatalf("%d scheduled drafts after cancelling", n)
+	}
+	if r := ios.expect(http.StatusOK, "POST", "/v1/messages/"+id+"/send", map[string]any{"send_at": at(time.Hour)}); r.body["scheduled_at"] == nil {
+		t.Fatalf("scheduled through send: %s", r.raw)
+	}
+	ios.expect(http.StatusOK, "DELETE", "/v1/messages/"+id+"/schedule", nil)
+	mail := ios.expect(http.StatusCreated, "POST", "/v1/conversations/mail", map[string]any{
+		"inbox_id": et.inbox, "to": []string{"dora@example.com"}, "subject": "Plan", "body": "Soon", "send_at": at(time.Hour)})
+	if mail.body["message"].(map[string]any)["scheduled_at"] == nil {
+		t.Fatalf("new mail: %s", mail.raw)
+	}
+
+	if r := narrow.expect(http.StatusForbidden, "PATCH", "/v1/messages/"+id, map[string]any{"send_at": at(time.Hour)}); r.str("code") != "insufficient_scope" || r.body["scope"] != "drafts:send" {
+		t.Fatalf("PATCH without drafts:send: %s", r.raw)
+	}
+	et.owner.expect(http.StatusOK, "PATCH", "/v1/workspace", map[string]any{"bots_may_send": true})
+	assistant := listed("Assistant", strings.Fields(memberScopes)...)
+	h.firstParty.Clear()
+	key := h.client()
+	key.bearer = et.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "Bot", "scopes": strings.Fields(memberScopes)}).str("secret")
+	for name, c := range map[string]*client{"assistant": assistant, "key": key} {
+		for _, call := range [][2]string{{"POST", path}, {"PATCH", "/v1/messages/" + id}, {"POST", "/v1/messages/" + id + "/send"}} {
+			body := map[string]any{"send_at": at(time.Hour)}
+			if call[1] == path {
+				body["kind"], body["body"] = "message", "Later"
+			}
+			if r := c.do(call[0], call[1], body); r.status != http.StatusBadRequest || r.str("detail") != "send_at needs a member session or a member app" {
+				t.Errorf("%s %s %s: %d %s", name, call[0], call[1], r.status, r.raw)
+			}
+		}
+	}
+	if r := et.owner.expect(http.StatusOK, "GET", "/v1/drafts?mine=true&conversation_id="+conv, nil); strings.Contains(string(r.raw), "scheduled_at") {
+		t.Errorf("a refused call scheduled the draft: %s", r.raw)
+	}
+}
+
+func TestMemberAppSeesItsDraftsBcc(t *testing.T) {
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	ios, _ := h.memberApp(et.owner, et.ws, iosClient)
+	assistant := h.client()
+	assistant.bearer = h.oauthToken(et.owner, et.ws, "Assistant", testOrigin, strings.Fields(memberScopes))
+	h.firstParty.Clear()
+	mail := et.owner.expect(http.StatusCreated, "POST", "/v1/conversations/mail", map[string]any{
+		"inbox_id": et.inbox, "to": []string{"dora@example.com"}, "bcc": []string{"boss@example.com"}, "subject": "Plan", "body": "Not yet", "draft": true})
+	conv := mail.body["conversation"].(map[string]any)["id"].(string)
+	id := mail.body["message"].(map[string]any)["id"].(string)
+	bcc := func(m map[string]any) string { return mustMarshal(m["recipients"].(map[string]any)["bcc"]) }
+	for want, c := range map[string]*client{`["boss@example.com"]`: ios, `[]`: assistant} {
+		if got := bcc(messages(c, conv)[0]); got != want {
+			t.Errorf("message list: bcc %s, want %s", got, want)
+		}
+		if r := c.expect(http.StatusOK, "PATCH", "/v1/messages/"+id, map[string]any{"body": "Edited"}); bcc(r.body) != want {
+			t.Errorf("edit: %s, want bcc %s", r.raw, want)
+		}
+	}
+}

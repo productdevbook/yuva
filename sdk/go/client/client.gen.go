@@ -16683,7 +16683,7 @@ type ComposeMail struct {
 	Html    *string   `json:"html,omitempty"`
 	InboxId uuid.UUID `json:"inbox_id"`
 
-	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
+	// SendAt Member sessions and member apps only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -19259,7 +19259,7 @@ type DraftPage struct {
 // DraftRecipients The To, Cc and Bcc a new mail draft (`POST /v1/conversations/mail` with `draft: true`) is
 // stored with, changed with `PATCH /v1/messages/{id}`. Only on composed drafts, and only in
 // answers to `/v1` requests: never in events or webhooks. `bcc` is empty for API keys other
-// than the one that wrote the draft and for OAuth tokens.
+// than the one that wrote the draft and for OAuth tokens other than a member app's.
 type DraftRecipients struct {
 	Bcc []Email `json:"bcc"`
 	Cc  []Email `json:"cc"`
@@ -24203,7 +24203,7 @@ type Message struct {
 	// Recipients The To, Cc and Bcc a new mail draft (`POST /v1/conversations/mail` with `draft: true`) is
 	// stored with, changed with `PATCH /v1/messages/{id}`. Only on composed drafts, and only in
 	// answers to `/v1` requests: never in events or webhooks. `bcc` is empty for API keys other
-	// than the one that wrote the draft and for OAuth tokens.
+	// than the one that wrote the draft and for OAuth tokens other than a member app's.
 	Recipients *DraftRecipients `json:"recipients,omitempty"`
 
 	// RedactedAt When its content was removed (`POST /v1/messages/{id}/redact`); absent otherwise. A
@@ -24336,7 +24336,7 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
-	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
+	// SendAt Member sessions and member apps only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -24710,7 +24710,7 @@ type MessageSend struct {
 	// in the conversation's inbox answers `409 macro_inbox`.
 	MacroId *uuid.UUID `json:"macro_id,omitempty"`
 
-	// SendAt Member sessions only: schedule the draft instead of sending it now, at least 1 minute
+	// SendAt Member sessions and member apps only: schedule the draft instead of sending it now, at least 1 minute
 	// and at most 366 days ahead (`400 invalid_send_at`); `to`, `cc`, `bcc` and `from_address` are
 	// kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
 	SendAt *time.Time `json:"send_at,omitempty"`
@@ -24776,7 +24776,7 @@ type MessageUpdate struct {
 	// Html Sanitized before it is stored; `null` removes it.
 	Html nullable.Nullable[string] `json:"html,omitempty"`
 
-	// SendAt Member sessions only: schedule the draft or move its time, at least 1 minute and at
+	// SendAt Member sessions and member apps only: schedule the draft or move its time, at least 1 minute and at
 	// most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -48144,7 +48144,7 @@ type ClientInterface interface {
 	// anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 	// sending emits `conversation.created` before `message.created`.
 	//
-	// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+	// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 	// `POST /v1/messages/{id}/send` with `send_at` describes.
 	//
 	// `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -48239,7 +48239,7 @@ type ClientInterface interface {
 	// anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 	// sending emits `conversation.created` before `message.created`.
 	//
-	// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+	// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 	// `POST /v1/messages/{id}/send` with `send_at` describes.
 	//
 	// `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -48835,7 +48835,7 @@ type ClientInterface interface {
 	// draft is seen only by its author; one written with an API key by every member who sees the
 	// conversation.
 	//
-	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+	// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 	// `POST /v1/messages/{id}/send`.
 	//
@@ -49016,7 +49016,7 @@ type ClientInterface interface {
 	// draft is seen only by its author; one written with an API key by every member who sees the
 	// conversation.
 	//
-	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+	// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 	// `POST /v1/messages/{id}/send`.
 	//
@@ -53502,7 +53502,7 @@ type ClientInterface interface {
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+	// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
 	// `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -53515,7 +53515,7 @@ type ClientInterface interface {
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
-	// Scope: `messages:write`.
+	// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -53527,7 +53527,7 @@ type ClientInterface interface {
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+	// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
 	// `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -53540,7 +53540,7 @@ type ClientInterface interface {
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
-	// Scope: `messages:write`.
+	// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -53691,7 +53691,7 @@ type ClientInterface interface {
 	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
-	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+	// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 	// can still change, gets
@@ -53747,7 +53747,7 @@ type ClientInterface interface {
 	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
-	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+	// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 	// can still change, gets
@@ -66079,7 +66079,7 @@ func (c *Client) DeleteConversations(ctx context.Context, params *DeleteConversa
 // anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 // sending emits `conversation.created` before `message.created`.
 //
-// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 // `POST /v1/messages/{id}/send` with `send_at` describes.
 //
 // `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -66184,7 +66184,7 @@ func (c *Client) ComposeMailWithBody(ctx context.Context, params *ComposeMailPar
 // anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 // sending emits `conversation.created` before `message.created`.
 //
-// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 // `POST /v1/messages/{id}/send` with `send_at` describes.
 //
 // `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -67010,7 +67010,7 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // draft is seen only by its author; one written with an API key by every member who sees the
 // conversation.
 //
-// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 // with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 // `POST /v1/messages/{id}/send`.
 //
@@ -67201,7 +67201,7 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // draft is seen only by its author; one written with an API key by every member who sees the
 // conversation.
 //
-// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 // with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 // `POST /v1/messages/{id}/send`.
 //
@@ -74647,7 +74647,7 @@ func (c *Client) DeleteMessage(ctx context.Context, messageId MessageId, params 
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 // once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 // a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
 // `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -74660,7 +74660,7 @@ func (c *Client) DeleteMessage(ctx context.Context, messageId MessageId, params 
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
 //
-// Scope: `messages:write`.
+// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -74682,7 +74682,7 @@ func (c *Client) UpdateMessageWithBody(ctx context.Context, messageId MessageId,
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 // once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 // a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
 // `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -74695,7 +74695,7 @@ func (c *Client) UpdateMessageWithBody(ctx context.Context, messageId MessageId,
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
 //
-// Scope: `messages:write`.
+// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -74916,7 +74916,7 @@ func (c *Client) UnscheduleMessage(ctx context.Context, messageId MessageId, par
 // is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
-// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 // `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 // can still change, gets
@@ -74982,7 +74982,7 @@ func (c *Client) SendMessageWithBody(ctx context.Context, messageId MessageId, p
 // is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
-// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 // `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 // can still change, gets
@@ -126822,7 +126822,7 @@ type ClientWithResponsesInterface interface {
 	// anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 	// sending emits `conversation.created` before `message.created`.
 	//
-	// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+	// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 	// `POST /v1/messages/{id}/send` with `send_at` describes.
 	//
 	// `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -126917,7 +126917,7 @@ type ClientWithResponsesInterface interface {
 	// anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 	// sending emits `conversation.created` before `message.created`.
 	//
-	// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+	// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 	// `POST /v1/messages/{id}/send` with `send_at` describes.
 	//
 	// `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -127529,7 +127529,7 @@ type ClientWithResponsesInterface interface {
 	// draft is seen only by its author; one written with an API key by every member who sees the
 	// conversation.
 	//
-	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+	// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 	// `POST /v1/messages/{id}/send`.
 	//
@@ -127710,7 +127710,7 @@ type ClientWithResponsesInterface interface {
 	// draft is seen only by its author; one written with an API key by every member who sees the
 	// conversation.
 	//
-	// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+	// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 	// with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 	// `POST /v1/messages/{id}/send`.
 	//
@@ -132466,7 +132466,7 @@ type ClientWithResponsesInterface interface {
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+	// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
 	// `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -132479,7 +132479,7 @@ type ClientWithResponsesInterface interface {
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
-	// Scope: `messages:write`.
+	// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -132491,7 +132491,7 @@ type ClientWithResponsesInterface interface {
 	// Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 	// once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 	// a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-	// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+	// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 	// draft answers `409 not_a_draft`; another member's draft answers `404`.
 	//
 	// `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -132504,7 +132504,7 @@ type ClientWithResponsesInterface interface {
 	// In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 	// index, from 0; a picture no longer named is sent as an ordinary file.
 	//
-	// Scope: `messages:write`.
+	// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -132667,7 +132667,7 @@ type ClientWithResponsesInterface interface {
 	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
-	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+	// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 	// can still change, gets
@@ -132723,7 +132723,7 @@ type ClientWithResponsesInterface interface {
 	// is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 	// and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 	//
-	// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+	// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 	// sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 	// `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 	// can still change, gets
@@ -187296,7 +187296,7 @@ func (c *ClientWithResponses) DeleteConversationsWithResponse(ctx context.Contex
 // anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 // sending emits `conversation.created` before `message.created`.
 //
-// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 // `POST /v1/messages/{id}/send` with `send_at` describes.
 //
 // `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -187397,7 +187397,7 @@ func (c *ClientWithResponses) ComposeMailWithBodyWithResponse(ctx context.Contex
 // anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
 // sending emits `conversation.created` before `message.created`.
 //
-// `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+// `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
 // `POST /v1/messages/{id}/send` with `send_at` describes.
 //
 // `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -188147,7 +188147,7 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // draft is seen only by its author; one written with an API key by every member who sees the
 // conversation.
 //
-// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 // with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 // `POST /v1/messages/{id}/send`.
 //
@@ -188334,7 +188334,7 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // draft is seen only by its author; one written with an API key by every member who sees the
 // conversation.
 //
-// `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+// `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
 // with its `to`, `cc`, `bcc` and `from_address` kept for then; see
 // `POST /v1/messages/{id}/send`.
 //
@@ -194866,7 +194866,7 @@ func (c *ClientWithResponses) DeleteMessageWithResponse(ctx context.Context, mes
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 // once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 // a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
 // `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -194879,7 +194879,7 @@ func (c *ClientWithResponses) DeleteMessageWithResponse(ctx context.Context, mes
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
 //
-// Scope: `messages:write`.
+// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -194897,7 +194897,7 @@ func (c *ClientWithResponses) UpdateMessageWithBodyWithResponse(ctx context.Cont
 // Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
 // once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
 // a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-// `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+// `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
 // draft answers `409 not_a_draft`; another member's draft answers `404`.
 //
 // `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -194910,7 +194910,7 @@ func (c *ClientWithResponses) UpdateMessageWithBodyWithResponse(ctx context.Cont
 // In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
 // index, from 0; a picture no longer named is sent as an ordinary file.
 //
-// Scope: `messages:write`.
+// Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -195115,7 +195115,7 @@ func (c *ClientWithResponses) UnscheduleMessageWithResponse(ctx context.Context,
 // is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
-// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 // `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 // can still change, gets
@@ -195177,7 +195177,7 @@ func (c *ClientWithResponses) SendMessageWithBodyWithResponse(ctx context.Contex
 // is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
 // and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
 //
-// `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+// `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
 // sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
 // `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
 // can still change, gets

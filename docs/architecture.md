@@ -978,7 +978,7 @@ addresses, conversations, messages, notes, tags, subscriptions, sessions, delive
 recipients are contacts like any others and are seen workspace-wide, as contacts are (Team mail);
 the draft itself, its subject, body and that it exists stay its author's. Its stored lists
 come back as `recipients` on the message in `/v1` answers only, never in events, with `bcc` empty
-for API keys other than the draft's author and for OAuth tokens. A draft is
+for API keys other than the draft's author and for OAuth tokens other than a member app's. A draft is
 discarded with `DELETE /v1/messages/{id}`; both answer `409 not_a_draft` for anything else.
 `POST /v1/messages/{id}/send` delivers it: the message becomes a normal outgoing message with the
 send time as its time, `sent_by` the member who sent it, and the draft author kept as author.
@@ -997,7 +997,7 @@ panel); `total` counts the matches over all pages for a badge. Keys and tokens c
 (a sent draft keeps its id), plus `conversation.updated`, `conversation.moved` and
 `inbox_access.changed`.
 
-**Send later.** A member session (keys and tokens get 400; MCP has no tool for it) passes `send_at`
+**Send later.** A member session or a member app (keys and other tokens get 400; MCP has no tool for it) passes `send_at`
 (RFC 3339, at least 1 minute and at most 366 days ahead, else `400 invalid_send_at`) on a new
 message, a new mail or `POST /v1/messages/{id}/send`. A scheduled message is the member's own draft
 with `scheduled_at` and `scheduled_by`; the Cc, Bcc and `from_address` given for its send are kept

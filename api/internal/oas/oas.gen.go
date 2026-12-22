@@ -16637,7 +16637,7 @@ type ComposeMail struct {
 	Html    *string   `json:"html,omitempty"`
 	InboxId uuid.UUID `json:"inbox_id"`
 
-	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
+	// SendAt Member sessions and member apps only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -19213,7 +19213,7 @@ type DraftPage struct {
 // DraftRecipients The To, Cc and Bcc a new mail draft (`POST /v1/conversations/mail` with `draft: true`) is
 // stored with, changed with `PATCH /v1/messages/{id}`. Only on composed drafts, and only in
 // answers to `/v1` requests: never in events or webhooks. `bcc` is empty for API keys other
-// than the one that wrote the draft and for OAuth tokens.
+// than the one that wrote the draft and for OAuth tokens other than a member app's.
 type DraftRecipients struct {
 	Bcc []Email `json:"bcc"`
 	Cc  []Email `json:"cc"`
@@ -24157,7 +24157,7 @@ type Message struct {
 	// Recipients The To, Cc and Bcc a new mail draft (`POST /v1/conversations/mail` with `draft: true`) is
 	// stored with, changed with `PATCH /v1/messages/{id}`. Only on composed drafts, and only in
 	// answers to `/v1` requests: never in events or webhooks. `bcc` is empty for API keys other
-	// than the one that wrote the draft and for OAuth tokens.
+	// than the one that wrote the draft and for OAuth tokens other than a member app's.
 	Recipients *DraftRecipients `json:"recipients,omitempty"`
 
 	// RedactedAt When its content was removed (`POST /v1/messages/{id}/redact`); absent otherwise. A
@@ -24290,7 +24290,7 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
-	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
+	// SendAt Member sessions and member apps only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -24664,7 +24664,7 @@ type MessageSend struct {
 	// in the conversation's inbox answers `409 macro_inbox`.
 	MacroId *uuid.UUID `json:"macro_id,omitempty"`
 
-	// SendAt Member sessions only: schedule the draft instead of sending it now, at least 1 minute
+	// SendAt Member sessions and member apps only: schedule the draft instead of sending it now, at least 1 minute
 	// and at most 366 days ahead (`400 invalid_send_at`); `to`, `cc`, `bcc` and `from_address` are
 	// kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
 	SendAt *time.Time `json:"send_at,omitempty"`
@@ -24730,7 +24730,7 @@ type MessageUpdate struct {
 	// Html Sanitized before it is stored; `null` removes it.
 	Html nullable.Nullable[string] `json:"html,omitempty"`
 
-	// SendAt Member sessions only: schedule the draft or move its time, at least 1 minute and at
+	// SendAt Member sessions and member apps only: schedule the draft or move its time, at least 1 minute and at
 	// most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 

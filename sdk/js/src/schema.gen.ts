@@ -4067,7 +4067,7 @@ export interface paths {
          *     anyone else (`404`), and no `conversation.created` is emitted, until the draft is sent;
          *     sending emits `conversation.created` before `message.created`.
          *
-         *     `send_at` (member sessions only) stores the mail as a draft that is sent at that time, as
+         *     `send_at` (member sessions and member apps only) stores the mail as a draft that is sent at that time, as
          *     `POST /v1/messages/{id}/send` with `send_at` describes.
          *
          *     `design_id` and `design_locale` send the mail in an e-mail design as on `createMessage`,
@@ -5003,7 +5003,7 @@ export interface paths {
          *     draft is seen only by its author; one written with an API key by every member who sees the
          *     conversation.
          *
-         *     `send_at` (member sessions only) stores the message as a draft that is sent at that time,
+         *     `send_at` (member sessions and member apps only) stores the message as a draft that is sent at that time,
          *     with its `to`, `cc`, `bcc` and `from_address` kept for then; see
          *     `POST /v1/messages/{id}/send`.
          *
@@ -5660,7 +5660,7 @@ export interface paths {
          * @description Changes a draft's text, its e-mail design (`design_id`, `design_locale`, checked and rendered
          *     once as on `createMessage`, nothing kept of the render), its `format`, a reply draft's `to`,
          *     a new mail draft's `to`, `cc`, `bcc` and `subject`, or with
-         *     `send_at` (member sessions only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
+         *     `send_at` (member sessions and member apps only) schedules it or moves its time; emits `draft.updated`. It works while the draft is scheduled. Anything that is not a
          *     draft answers `409 not_a_draft`; another member's draft answers `404`.
          *
          *     `from_address` is the address the draft keeps and goes `From` when it is sent
@@ -5673,7 +5673,7 @@ export interface paths {
          *     In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
          *     index, from 0; a picture no longer named is sent as an ordinary file.
          *
-         *     Scope: `messages:write`.
+         *     Scope: `messages:write`; with `send_at` a member app also needs `drafts:send`.
          */
         patch: operations["updateMessage"];
         trace?: never;
@@ -5723,7 +5723,7 @@ export interface paths {
          *     is refused nothing changes. They need `conversations:write` for API keys and OAuth tokens
          *     and are refused with `send_at` and on a `forward` draft (`400 validation_failed`).
          *
-         *     `send_at` (member sessions only; API keys and connected apps `400`) schedules instead of
+         *     `send_at` (member sessions and member apps only; API keys and other connected apps `400`) schedules instead of
          *     sending: the member's own draft keeps the `cc` and `bcc` given here and takes the `to` and
          *     `from_address` given here as its `draft_to_address` and `draft_from_address`, which `PATCH`
          *     can still change, gets
@@ -20887,7 +20887,7 @@ export interface components {
          * @description The To, Cc and Bcc a new mail draft (`POST /v1/conversations/mail` with `draft: true`) is
          *     stored with, changed with `PATCH /v1/messages/{id}`. Only on composed drafts, and only in
          *     answers to `/v1` requests: never in events or webhooks. `bcc` is empty for API keys other
-         *     than the one that wrote the draft and for OAuth tokens.
+         *     than the one that wrote the draft and for OAuth tokens other than a member app's.
          */
         DraftRecipients: {
             to: components["schemas"]["Email"][];
@@ -21119,7 +21119,7 @@ export interface components {
             from_address?: components["schemas"]["Email"];
             /**
              * Format: date-time
-             * @description Member sessions only: store as a draft and send it at this time, at least 1 minute and
+             * @description Member sessions and member apps only: store as a draft and send it at this time, at least 1 minute and
              *     at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
              */
             send_at?: string;
@@ -21182,7 +21182,7 @@ export interface components {
             from_address?: components["schemas"]["Email"];
             /**
              * Format: date-time
-             * @description Member sessions only: schedule the draft instead of sending it now, at least 1 minute
+             * @description Member sessions and member apps only: schedule the draft instead of sending it now, at least 1 minute
              *     and at most 366 days ahead (`400 invalid_send_at`); `to`, `cc`, `bcc` and `from_address` are
              *     kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
              */
@@ -21233,7 +21233,7 @@ export interface components {
             from_address?: components["schemas"]["Email"];
             /**
              * Format: date-time
-             * @description Member sessions only: store as a draft and send it at this time, at least 1 minute and
+             * @description Member sessions and member apps only: store as a draft and send it at this time, at least 1 minute and
              *     at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
              */
             send_at?: string;
@@ -21324,7 +21324,7 @@ export interface components {
             html?: string | null;
             /**
              * Format: date-time
-             * @description Member sessions only: schedule the draft or move its time, at least 1 minute and at
+             * @description Member sessions and member apps only: schedule the draft or move its time, at least 1 minute and at
              *     most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
              */
             send_at?: string;

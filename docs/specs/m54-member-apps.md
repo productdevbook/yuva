@@ -72,7 +72,8 @@ A first-party token (`resource` = public URL, not drafts-only, not inbox-limited
 operations in `operationScopes` under its scopes, plus `memberAppOperations` (both **[Exists]**, but for the
 device operations). As built: the conversation and activity operations need `conversations:read` and
 `UnscheduleMessage` needs `messages:write`, so a listed client cannot read past the scopes chosen at consent;
-the built-in clients hold both.
+the built-in clients hold both. `send_at` works as in a session, on `UpdateMessage` with `drafts:send` too,
+and the member's drafts show their `bcc`.
 
 - Person: `GetMe`, `UpdateMe`, `SetMyAvatar`, `DeleteMyAvatar`, `GetPersonAvatar`, `GetWorkspaceLogo`.
 - Conversations: `MarkConversationRead`, `MarkConversationUnread`, `Pin`/`UnpinConversation`,
