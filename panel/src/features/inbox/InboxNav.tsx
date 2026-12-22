@@ -170,15 +170,17 @@ export function InboxNav({
   return (
     <div className="flex min-h-full flex-col gap-3">
       <SideNav label={t`Inbox`} groups={top} current={current} />
-      <Button
-        variant="ghost"
-        size="sm"
-        className="-mt-2 justify-start px-2 font-normal text-muted-foreground"
-        onClick={views.add}
-      >
-        <PlusIcon data-icon="inline-start" />
-        <Trans>Save as view</Trans>
-      </Button>
+      {views.add && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="-mt-2 justify-start px-2 font-normal text-muted-foreground"
+          onClick={views.add}
+        >
+          <PlusIcon data-icon="inline-start" />
+          <Trans>Save as view</Trans>
+        </Button>
+      )}
       <div className="border-t pt-3">
         <SideNav label={t`Mail`} groups={[mail]} current={current} />
       </div>

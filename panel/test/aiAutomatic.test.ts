@@ -171,8 +171,8 @@ test("a saved question counts as expected only when rule, source and member agre
 })
 
 test("the measured average is told for the same thousand conversations as the range", () => {
-  const measured = [{ model: "economy", answers: 64, average_cost_usd: 0.002 }] as const
-  assert.deepEqual(measuredCost({ measured: [...measured] }, "economy"), { cost: 6, answers: 64 })
-  assert.equal(measuredCost({ measured: [...measured] }, "stronger"), undefined)
-  assert.equal(measuredCost({}, "economy"), undefined)
+  const measured = [{ model: "small", answers: 64, average_cost_usd: 0.002 }] as const
+  assert.deepEqual(measuredCost({ measured: [...measured] }, "small"), { cost: 6, answers: 64 })
+  assert.equal(measuredCost({ measured: [...measured] }, "large"), undefined)
+  assert.equal(measuredCost({}, "small"), undefined)
 })

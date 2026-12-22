@@ -50,7 +50,7 @@ export function useModelOptions(inbox: Inbox, agent: AiInbox) {
     const model = models?.find((m) => m.choice === value)?.id ?? ""
     const cost = ai && conversationsCost(ai, agent, value, inbox.default_locale)
     const [low, high] = cost ? range(cost) : []
-    const measured = measuredCost(agent, value)
+    const measured = measuredCost(agent, model)
     const average = measured && exact(measured.cost)
     const answers = measured && i18n.number(measured.answers)
     const usable = !connection || connection.models.includes(value)

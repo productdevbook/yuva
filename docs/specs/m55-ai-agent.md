@@ -1127,7 +1127,7 @@ other reports.
 
 As built (Y-414): Take over is the shortcut `M` and assigns the conversation to the member. The bar after a handover goes
 once a person or a key has replied, and the reason leaves the row when the conversation is no longer open. The view is
-listed while a provider is connected and has no count.
+listed while a provider is connected, has no count and cannot be saved as a view.
 
 As built (Y-405): "Why this answer" is on the pending draft and on a message that began as one ("From an AI draft"), as
 long as its run is kept. "Wrong answer" is a toggle; taking it back stores `right`. "Draft with AI" is offered once the

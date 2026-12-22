@@ -1,3 +1,4 @@
+import { isOff } from "@/features/settings/ai/savedQuestions"
 import { cleanGreetings } from "@/features/settings/products/greetings"
 import {
   ApiError,
@@ -54,10 +55,9 @@ export function answerModel({ connection, providers }: Pick<Ai, "connection" | "
   return providers.find((p) => p.provider === connection?.provider)?.models.find((m) => m.choice === usable)
 }
 
-export function questionResults(questions: Pick<AiQuestion, "last">[]) {
-  const results = questions.flatMap(({ last }) => last ?? [])
-  const good = results.filter((r) => r.as_expected && r.source_as_expected !== false && r.verdict !== "wrong")
-  return { ran: results.length, good: good.length, waiting: questions.length - results.length }
+export function questionResults(questions: AiQuestion[]) {
+  const ran = questions.filter((q) => q.last)
+  return { ran: ran.length, good: ran.filter((q) => !isOff(q)).length, waiting: questions.length - ran.length }
 }
 
 export const drafts = (channels: AiChannel[], channelId: string) =>

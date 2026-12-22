@@ -27,8 +27,8 @@ function call(p: AiModelPrices, cached: number, input: number, output: number) {
   return { cold: cached * p.cache_write + rest, warm: cached * p.cache_read + rest }
 }
 
-export function measuredCost({ measured }: Pick<AiInbox, "measured">, model: AiModelChoice) {
-  const found = measured?.find((m) => m.model === model)
+export function measuredCost({ measured }: Pick<AiInbox, "measured">, modelId: string) {
+  const found = measured?.find((m) => m.model === modelId)
   return found && { cost: found.average_cost_usd * ANSWERS * THOUSAND, answers: found.answers }
 }
 
