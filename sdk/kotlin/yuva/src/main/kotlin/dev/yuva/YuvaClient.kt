@@ -226,8 +226,8 @@ class YuvaClient internal constructor(
         body: String,
         subject: String? = null,
         attachments: List<YuvaUpload> = emptyList(),
-        helpArticleId: String? = null,
         clientId: String = UUID.randomUUID().toString(),
+        helpArticleId: String? = null,
     ): YuvaConversationStarted = request(
         "POST",
         "client/v1/conversations",

@@ -308,6 +308,9 @@ class HelpTest {
 
         client.startConversation("hi", helpArticleId = "a2")
         assertEquals("a2", server.accepted.last().helpArticleId)
+        client.startConversation("again", null, emptyList(), "my-own-id")
+        assertEquals("my-own-id", server.accepted.last().clientId)
+        assertNull(server.accepted.last().helpArticleId)
     }
 
     @Test
