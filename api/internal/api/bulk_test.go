@@ -306,10 +306,14 @@ func conversationBulk(t *testing.T, r response, updated []string, failed map[str
 	if len(fs) != len(failed) {
 		t.Fatalf("failed %d, want %d: %s", len(fs), len(failed), r.raw)
 	}
+	seen := map[string]bool{}
 	for _, f := range fs {
-		if m := f.(map[string]any); failed[m["id"].(string)] != m["code"] {
+		m := f.(map[string]any)
+		id := m["id"].(string)
+		if failed[id] != m["code"] || seen[id] {
 			t.Fatalf("failed %v, want %v: %s", m, failed, r.raw)
 		}
+		seen[id] = true
 	}
 }
 
