@@ -4,7 +4,6 @@ import { XIcon } from "lucide-react"
 import { Choices } from "@/components/Choices"
 import { IconButton } from "@/components/IconButton"
 import { PickSelect } from "@/components/PickSelect"
-import { FieldError } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { ManyField } from "@/features/settings/inputs"
 import { blankCondition, type CondDraft } from "@/features/settings/rules/draft"
@@ -42,13 +41,11 @@ function useOptions(field: AutomationConditionField): Options {
 export function ConditionRow({
   c,
   fields,
-  error,
   onChange,
   onRemove,
 }: {
   c: CondDraft
   fields: AutomationConditionField[]
-  error?: string
   onChange: (next: CondDraft) => void
   onRemove: () => void
 }) {
@@ -64,13 +61,6 @@ export function ConditionRow({
     business_hours: Object.entries(text.inside),
   }
   const two = pair[c.field]
-  const errorId = `condition-${c.id}-error`
-  const placeholder =
-    c.field === "contact_email" && c.operator === "equals"
-      ? t`jane@example.com or example.com`
-      : c.field === "contact_email" || MAIL_FIELDS.includes(c.field)
-        ? t`At least 3 characters`
-        : t`Text`
   return (
     <li className="flex flex-col gap-2 border-b pb-3">
       <div className="flex items-center gap-2">
@@ -131,16 +121,13 @@ export function ConditionRow({
         shape === "value" && (
           <Input
             aria-label={t`Text`}
-            placeholder={placeholder}
+            placeholder={MAIL_FIELDS.includes(c.field) ? t`At least 3 characters` : t`Text`}
             maxLength={500}
-            aria-invalid={!!error || undefined}
-            aria-describedby={error ? errorId : undefined}
             value={c.value}
             onChange={(e) => onChange({ ...c, value: e.target.value })}
           />
         )
       )}
-      {error && <FieldError id={errorId}>{error}</FieldError>}
     </li>
   )
 }

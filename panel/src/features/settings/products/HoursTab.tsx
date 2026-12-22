@@ -6,7 +6,6 @@ import { CheckLine } from "@/components/SettingsBlocks"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { ZoneInput } from "@/features/broadcasts/ZoneInput"
-import { ClosedDays } from "@/features/settings/products/ClosedDays"
 import { FieldRow } from "@/features/settings/inputs"
 import { problems, type DayHours } from "@/features/settings/products/draft"
 import { ProductCard, type CardDraft } from "@/features/settings/products/ProductCard"
@@ -77,11 +76,6 @@ export function HoursCards({ draft }: { draft: CardDraft }) {
             {name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and
             automatic assignment waits.
           </Trans>
-        ) : inbox.business_hours.closures?.length ? (
-          <Trans>
-            {name} counts as open except on its closed days; then the chat window says you are away and automatic
-            assignment waits.
-          </Trans>
         ) : (
           <Trans>{name} always counts as open; the chat window never says you are away.</Trans>
         )}
@@ -127,7 +121,6 @@ export function HoursCards({ draft }: { draft: CardDraft }) {
           </div>
         )}
       </ProductCard>
-      <ClosedDays inbox={inbox} zoneName={zone} locked={locked} />
       <ProductCard
         draft={draft}
         keys={["zone"]}

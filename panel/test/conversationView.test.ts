@@ -30,8 +30,6 @@ const conversation = {
   priority: "none",
   labels: [],
   fields: {},
-  follower_ids: ["mb_2", "mb_1"],
-  snooze_returned_at: at,
   created_at: at,
   updated_at: at,
   last_message_at: at,
@@ -42,7 +40,6 @@ test("a loaded conversation renders its title on a direct load", async () => {
   const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
   qc.setQueryData(["ws", ws, "conversation", conversation.id], conversation)
   qc.setQueryData(["ws", ws, "inboxes"], [])
-  qc.setQueryData(["ws", ws, "members"], [{ id: "mb_2", name: "Ana Su", email: "ana@example.com", role: "agent" }])
   const noop = () => {}
   const view = () =>
     h(
@@ -71,5 +68,4 @@ test("a loaded conversation renders its title on a direct load", async () => {
   assert.match(html, /Order went missing/)
   const text = html.replace(/<!-- -->/g, "")
   assert.equal(text.match(/#1234/g)?.length, 2)
-  assert.equal(text.match(/Back from snooze/g)?.length, 2)
 })

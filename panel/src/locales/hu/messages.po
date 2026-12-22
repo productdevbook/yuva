@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} választ vár"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} rosszra értékelt egy beszélgetést"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} írt egy beszélgetésben, amelyet követsz"
 
@@ -699,10 +695,6 @@ msgstr "{contact} beszélgetése visszatért az elhalasztásból"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} beszélgetését hozzád rendelték"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} beszélgetését a csapatodhoz rendelték"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1313,10 +1305,6 @@ msgid "{name} copied"
 msgstr "{name} másolva"
 
 #: src/features/settings/products/HoursTab.tsx
-msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
-msgstr "A(z) {name} nyitottnak számít, kivéve a zárva tartó napokon; ilyenkor a csevegőablak jelzi, hogy nem vagy elérhető, az automatikus hozzárendelés pedig vár."
-
-#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "A(z) {name} csak az alábbi órákban számít nyitottnak ({zone}); azon kívül a csevegőablak jelzi, hogy nem vagy elérhető, az automatikus hozzárendelés pedig vár."
 
@@ -1885,10 +1873,6 @@ msgstr "{who} arra kér, hogy hagyd jóvá ezt a tömeges levelet. A jóváhagy�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} hozzád rendelte {contact} beszélgetését"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} a csapatodhoz rendelte {contact} beszélgetését"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} lezárta: „{title}”"
@@ -2223,17 +2207,9 @@ msgstr "Egy beszélgetés abba a csapatba számít, amelyikhez éppen hozzá van
 msgid "A conversation is assigned to me"
 msgstr "Egy beszélgetést hozzám rendeltek"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Egy beszélgetést a csapatomhoz rendeltek"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Egy beszélgetés inaktív"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Egy beszélgetés rossz értékelést kap"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -2799,10 +2775,6 @@ msgstr "Egy munkaterület legfeljebb 100 SLA-szabályt tartalmazhat. Előbb tör
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "A munkaterület a csapatodat, a postafiókokat és a beszélgetéseket tartalmazza. Te vagy a tulajdonosa, és később meghívhatsz másokat."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "A ZIP file with everything you hold about this person."
-msgstr "ZIP-fájl mindennel, amit erről a személyről tároltok."
-
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2907,7 +2879,6 @@ msgstr "Tevékenység egy beszélgetésben, amelyet követek"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Hozzáadás"
@@ -3039,10 +3010,6 @@ msgstr "Adj hozzá egy olyan attribútumot, amely a fájlban mindenkinél ugyana
 msgid "Add an e-mail address"
 msgstr "E-mail-cím hozzáadása"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Add an e-mail channel so replies can reach this address."
-msgstr "Adjon hozzá e-mail-csatornát, hogy a válaszok eljussanak erre a címre."
-
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3074,10 +3041,6 @@ msgstr "Csatorna hozzáadása"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Csevegés hozzáadása a weboldaladhoz"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Add closed days"
-msgstr "Zárva tartó napok hozzáadása"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3396,10 +3359,6 @@ msgstr "Új továbbítási cím után a régire küldött levelet elutasítjuk."
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Az összevonás után"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "After the first message"
-msgstr "Az első üzenet után"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4070,10 +4029,6 @@ msgstr "Egy másik állapotoldal már használja ezt a címet."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Egy másik állapotoldal már ellenőrizte ezt a domaint. Egy nevet csak egy oldal tarthat."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Másik csapat"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Másik csapatcím"
@@ -4300,10 +4255,6 @@ msgstr "A beszélgetésre érvényesül, amikor a makróval üzenetet küldenek;
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "Úgy érvényesül, ahogy kiválasztod; csak ebben a böngészőben van tárolva."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "Applies at once; earlier conversations stay as they are."
-msgstr "Azonnal érvényes; a korábbi beszélgetések változatlanok maradnak."
-
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "Minden munkaterületeden és minden eszközödön érvényes, valamint a bejelentkezési és értesítő e-mailekre is."
@@ -4458,7 +4409,7 @@ msgstr "Értékelés kérése lezárás után"
 msgid "Ask for a sign-off"
 msgstr "Jóváhagyás kérése"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "E-mail-cím kérése, ha offline"
 
@@ -4470,14 +4421,6 @@ msgstr "Jóváhagyás kérése"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Módosítás kérése"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for e-mail"
-msgstr "E-mail-cím kérése"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for name"
-msgstr "Név kérése"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4622,10 +4565,6 @@ msgstr "Önhöz rendelve"
 msgid "Assigned to you automatically"
 msgstr "Automatikusan Önhöz rendelve"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "A csapatához rendelve"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4701,10 +4640,6 @@ msgstr "Legfeljebb 10 cím; jelenleg {count} van."
 msgid "At most 100 characters."
 msgstr "Legfeljebb 100 karakter."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
-msgstr "Legfeljebb 100 zárva tartó nap vagy időszak. Az ünnepnapok nem kerülnek be automatikusan."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Legfeljebb 20 kategória; az eltávolított kategóriában lévő visszajelzések mentéskor az Egyéb kategóriába kerülnek."
@@ -4717,17 +4652,9 @@ msgstr "Legfeljebb 20 feltétel."
 msgid "At most 200 characters."
 msgstr "Legfeljebb 200 karakter."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 31 days when they repeat every year."
-msgstr "Legfeljebb 31 nap, ha minden évben ismétlődik."
-
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Legfeljebb 320 karakter; olyan cím nem választható, amelyet egy másik csatorna fogad."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 366 days at once."
-msgstr "Egyszerre legfeljebb 366 nap."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4738,10 +4665,6 @@ msgstr "Legfeljebb 50 mező. A törölt mező értékei minden beszélgetésből
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Legfeljebb 50 mező. A kontaktok a törölt mező értékeit egyszerű attribútumként megtartják."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "At most 50 members; one without access to the inbox is passed over."
-msgstr "Legfeljebb 50 tag; akinek nincs hozzáférése a postaládához, kimarad."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4896,7 +4819,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Vissza"
 
-#: src/components/ReturnedMark.tsx
+#: src/features/notifications/FeedRows.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Visszatért az elhalasztásból"
@@ -4940,7 +4863,6 @@ msgstr "Rossz"
 msgid "Bad only"
 msgstr "Csak a rosszak"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Rossz értékelések"
@@ -4976,10 +4898,6 @@ msgstr "{0} előtt"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Mielőtt egy cél lejár, figyelmeztetés megy ki, megsértésekor pedig értesítés: a hozzárendelt tagnak, vagy a csapatának, ha senki sincs hozzárendelve."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Before the first message"
-msgstr "Az első üzenet előtt"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5095,7 +5013,6 @@ msgstr "A bot képe"
 msgid "Both"
 msgstr "Mindkettő"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Mindkét nap teljes egészében számít, a(z) {zoneName} időzónában."
@@ -5776,7 +5693,6 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Ellenőrizd, hogy az átirányítási cím pontosan a fenti."
 
 #: src/components/SettingsCard.tsx
-#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Ellenőrizd a fenti mezőket."
 
@@ -6010,7 +5926,6 @@ msgstr "Az óraátállítás {date} napján van; az órák helyi idő szerint {s
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6059,10 +5974,6 @@ msgstr "Ablak bezárása"
 msgid "Closed"
 msgstr "Lezárva"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
-msgstr "A munkaidőtől függetlenül egész nap zárva, például ünnepnapokon; a válaszidőcélok várnak."
-
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Válasz előtt lezárva"
@@ -6084,10 +5995,6 @@ msgstr "A lezárt beszélgetéseket <0>{0} napig</0> őrizzük."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "A lezárt beszélgetéseket addig őrizzük, amíg valaki nem törli őket."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed days"
-msgstr "Zárva tartó napok"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -6449,10 +6356,6 @@ msgstr "Kontakt"
 #: src/features/settings/rules/text.ts
 msgid "Contact attribute"
 msgstr "Kapcsolattartó attribútuma"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kapcsolattartó e-mail-címe"
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
@@ -6915,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Elemzési exportot hozott létre"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Exportot hozott létre egy névjegy adatairól"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Létrehozta"
@@ -6934,10 +6833,6 @@ msgstr "Létrehozta a(z) {name} API-kulcsot"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Létrehozta a(z) {name} automatizálási szabályt"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Létrehozta a(z) {name} névjegycímkét"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7159,7 +7054,6 @@ msgstr "Meghatalmazottak"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7176,7 +7070,6 @@ msgstr "Meghatalmazottak"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7198,7 +7091,6 @@ msgstr "Törlöd ezt: {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7476,7 +7368,6 @@ msgstr "Törlöd a személyes postafiókjaidat itt: {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7556,10 +7447,6 @@ msgstr "Törölt csapat"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
 msgstr "Törölte a(z) {name} automatizálási szabályt"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Törölte a(z) {name} névjegycímkét"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
@@ -7697,10 +7584,6 @@ msgstr "Közvetlen"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, nem kötelező"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Kikapcsolta a webhookot ehhez: {host}. {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7915,10 +7798,6 @@ msgstr "Leállt"
 msgid "Down since {since}"
 msgstr "Leállva ekkortól: {since}"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Download"
-msgstr "Letöltés"
-
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -7942,10 +7821,6 @@ msgstr "Eredeti e-mail letöltése (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Kihagyott sorok letöltése"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Letöltötte egy névjegy adatainak exportját"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8231,10 +8106,6 @@ msgstr "Minden sor az üzenet előnézetét mutatja"
 msgid "Each sender gets the message once per absence."
 msgstr "Minden feladó távollétenként egyszer kapja meg az üzenetet."
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Each visitor can mute the sound."
-msgstr "Minden látogató elnémíthatja a hangot."
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Mindegyik az összes üzenetével és jegyzetével"
@@ -8277,7 +8148,6 @@ msgstr "Korábbi szál"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8294,7 +8164,6 @@ msgstr "{0} szerkesztése"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} szerkesztése"
 
@@ -8645,10 +8514,6 @@ msgstr "Minden lépés átment."
 msgid "Every type"
 msgstr "Minden típus"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Every year"
-msgstr "Minden évben"
-
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8764,15 +8629,10 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Lejárt: {ends}"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Expires {expires}"
-msgstr "Lejár: {expires}"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Lejárat"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Exportálás"
@@ -8785,11 +8645,6 @@ msgstr "Az összes találat exportálása (CSV)"
 msgid "Export all matching"
 msgstr "Az összes találat exportálása"
 
-#: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export data"
-msgstr "Adatok exportálása"
-
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8798,10 +8653,6 @@ msgstr "Exportfájl"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Exportáld egyszer .zip fájlként. A Google e-mailben küld egy linket, amikor kész; nagy postafióknál ez egy napig vagy tovább is tarthat."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export without attachments"
-msgstr "Exportálás melléklet nélkül"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8820,7 +8671,6 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -9070,7 +8920,6 @@ msgstr "A kiváltott riasztások leállítják a figyelőt, a megoldottak helyre
 msgid "First {shown} shown"
 msgstr "Az első {shown} látható"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Első nap"
@@ -9182,15 +9031,6 @@ msgstr "Nem kiválasztott vagy soha nem olvasott mappák"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml fájlokat tartalmazó mappák, Maildir vagy a Proton Mail exportja: tedd a mappát egy .zip-be, és töltsd fel. A mappáiból címkék lesznek."
 
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Follow"
-msgstr "Követés"
-
-#: src/features/settings/you/FollowCard.tsx
-msgid "Follow conversations automatically"
-msgstr "Beszélgetések automatikus követése"
-
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Átirányítások követése"
@@ -9203,19 +9043,10 @@ msgstr "A rendszer megjelenését követi"
 msgid "Followed conversations"
 msgstr "Követett beszélgetések"
 
-#: src/features/conversation/details/Followers.tsx
-msgid "Followers"
-msgstr "Követők"
-
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 msgid "Following"
 msgstr "Követve"
-
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Following"
-msgstr "Követed"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Footer"
@@ -9271,10 +9102,6 @@ msgstr "Nagyon nagy postafiókhoz, vagy olyanhoz, amelybe a Yuva nem tud bejelen
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "A hozzám rendelt beszélgetésekhez, vagy a csapatomhoz, ha senki sincs hozzárendelve."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "A nekem kiosztott beszélgetésekhez, vagy ahol én válaszoltam utoljára, és senki sincs hozzárendelve."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -9687,7 +9514,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Üdvözlés"
@@ -9905,7 +9732,7 @@ msgstr "Hasznos"
 msgid "Hi! Ask us anything."
 msgstr "Szia! Kérdezz tőlünk bármit."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Hi! How can we help?"
 msgstr "Szia! Miben segíthetünk?"
 
@@ -10145,10 +9972,6 @@ msgstr "Hogyan távoztak"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Hogyan küldd el a leveleket"
-
-#: src/features/settings/products/ChatSettings.tsx
-msgid "How visitors notice a reply while the chat window is closed."
-msgstr "Hogyan veszik észre a látogatók a választ, amikor a csevegőablak zárva van."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10642,14 +10465,9 @@ msgstr "A postafiókok levágják a 80 karakternél hosszabb tárgyakat."
 msgid "Incident"
 msgstr "Incidens"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Mellékletekkel együtt"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Include internal notes"
-msgstr "Belső jegyzetekkel együtt"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -11065,10 +10883,6 @@ msgstr "A szövege és a fájljai véglegesen törlődnek, a beszélgetésben pe
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Az értékei a háttérben törlődnek minden beszélgetésből. Ez nem vonható vissza."
 
-#: src/features/settings/rules/ConditionRow.tsx
-msgid "jane@example.com or example.com"
-msgstr "jane@example.com vagy example.com"
-
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -11401,7 +11215,6 @@ msgstr "Utoljára ellenőrizve: {checked}; az új rekord megjelenése eltarthat 
 msgid "Last checked {last}."
 msgstr "Utolsó ellenőrzés: {last}."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Utolsó nap"
@@ -12973,7 +12786,6 @@ msgstr "Nem érkezett meg a jegyemet tartalmazó e-mail; mikor fog?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13578,10 +13390,6 @@ msgstr "Nincs ellenőrzés"
 msgid "No checks in this range yet."
 msgstr "Ebben a tartományban még nincs ellenőrzés."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "No closed days"
-msgstr "Nincsenek zárva tartó napok"
-
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "Még nincsenek cégek"
@@ -14110,10 +13918,6 @@ msgstr "Ezt a postafiókot senki más nem olvassa."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Senki más nem látja."
-
-#: src/features/conversation/details/Followers.tsx
-msgid "Nobody follows this conversation"
-msgstr "Senki sem követi ezt a beszélgetést"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14706,7 +14510,6 @@ msgstr "Értesítési beállítások"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
-#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Értesítések"
 
@@ -14755,11 +14558,6 @@ msgstr "Tag értesítése"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Feliratkozók értesítése"
-
-#: src/features/settings/inbox/PolicyCards.tsx
-#: src/features/settings/inbox/PolicyPage.tsx
-msgid "Notify when unassigned"
-msgstr "Értesítés, ha nincs felelős"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14816,7 +14614,6 @@ msgstr "ki"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15098,10 +14895,6 @@ msgstr "Tulajdonost csak tulajdonos hívhat meg."
 msgid "Only an owner can make someone an owner."
 msgstr "Tulajdonossá csak tulajdonos tehet valakit."
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Only anonymous visitors are asked, and only for what is not known yet."
-msgstr "Csak a névtelen látogatókat kérdezi, és csak arról, ami még nem ismert."
-
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Csak személyekként, listához adás nélkül"
@@ -15307,7 +15100,6 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Csak a csapatod látja, és addig nem módosít egy összetevőt sem, amíg közzé nem teszed."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Csak a csapatod látja."
 
@@ -15630,7 +15422,6 @@ msgstr "nem kötelező"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16466,7 +16257,6 @@ msgstr "Válaszd ki az importálandó fájlt."
 msgid "Pick the file, or drop it here"
 msgstr "Válaszd ki a fájlt, vagy ejtsd ide"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Válaszd ki az első és az utolsó napot."
@@ -16573,10 +16363,6 @@ msgstr "Platform"
 msgid "Platforms"
 msgstr "Platformok"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Play a sound for new replies"
-msgstr "Hang lejátszása új válaszoknál"
-
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "Hang lejátszása"
@@ -16658,7 +16444,6 @@ msgstr "Beállítások"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Előnyben részesített: a Yuva újra beolvassa, amikor a szolgáltató lecseréli a tanúsítványát."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Előkészítés"
@@ -18113,10 +17898,6 @@ msgstr "Kérés törzse"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Required"
-msgstr "Kötelező"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Required to close"
@@ -18820,7 +18601,6 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Keresés"
 
@@ -19927,10 +19707,6 @@ msgstr "Megjelenítés"
 msgid "Show a message when a newer version is out"
 msgstr "Üzenet megjelenítése, ha újabb verzió jelent meg"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Show a preview of new replies"
-msgstr "Új válaszok előnézetének megjelenítése"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "Tevékenység megjelenítése"
@@ -20084,7 +19860,7 @@ msgstr "A legtöbb postafiókban a tárgy után jelenik meg. Üresen a dizájn s
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "A beszélgetés elején jelenik meg; legfeljebb 500 karakter. Egy csevegőcsatornának lehet sajátja."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Az első üzenet előtt jelenik meg. Üresen a termék üdvözlése érvényes."
 
@@ -20851,21 +20627,9 @@ msgstr "Az SPF átmegy a(z) {spfDomain} domainre, nem a(z) {from} küldési doma
 msgid "SPF passes for {spfDomain}."
 msgstr "Az SPF átmegy a(z) {spfDomain} domainre."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Egy beszélgetés szét lett választva"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Bontás"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Másik beszélgetésből leválasztva"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Üzenetek új beszélgetésbe leválasztva"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21540,7 +21304,6 @@ msgstr "TCP-ellenőrzés"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -22156,10 +21919,6 @@ msgstr "A kiválasztott események ide mennek, amint bekövetkeznek."
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "A pontos szavak, amelyeket a jelölőnégyzet vagy az aláírás mellett láttak."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The export failed on the server."
-msgstr "Az export a szerveren meghiúsult."
-
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Az exportfájl"
@@ -22209,7 +21968,6 @@ msgstr "A fájl nagyobb, mint 20 MB. Oszd fel kisebb fájlokra."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "A fájl nagyobb, mint amit ez a szerver egy exportfájlnál elfogad. Oszd fel az exportot, vagy kérdezd a szerver üzemeltetőjét."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "A fájl túl nagy."
@@ -22222,18 +21980,10 @@ msgstr "A fájlt elutasították."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "A fájl részeit törölték. Válassz egy javított fájlt a feltöltéshez."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are gone for everyone."
-msgstr "A fájlok mindenki számára törlődtek."
-
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "A fájlok nagyobbak, mint az egy levélben elküldhető {max}. Távolíts el néhányat a küldéshez."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are too large. Export without attachments."
-msgstr "A fájlok túl nagyok. Exportálj melléklet nélkül."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22438,7 +22188,6 @@ msgstr "Az utolsó ellenőrzés tesztlevele nem jött vissza 10 percen belül. E
 msgid "The last day has already passed."
 msgstr "Az utolsó nap már elmúlt."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Az utolsó nap az első előtt van."
@@ -23568,7 +23317,6 @@ msgstr "Ez nem vonható vissza; megerősítéshez írd be: „{name}”."
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Ez nem vonható vissza."
 
@@ -23728,10 +23476,6 @@ msgstr "Ez az első levél leiratkozási hivatkozást tartalmaz."
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Ez a cél egy tölcsér lépése. Előbb vedd ki a tölcsérből, vagy töröld a tölcsért."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "This greeting has translations, so it cannot be empty."
-msgstr "Ennek az üdvözlésnek vannak fordításai, ezért nem lehet üres."
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -24177,10 +23921,6 @@ msgstr "Csak a csapatod leveleit tartalmazó szálak"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Szálak, amelyek utolsó üzenete ezen a napon vagy utána van"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Three exports are already running in this workspace. Try again when one finishes."
-msgstr "Ebben a munkaterületben már három export fut. Próbáld újra, ha egy befejeződik."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -25153,7 +24893,7 @@ msgstr "Másik cím használata"
 msgid "Use at most 200 characters."
 msgstr "Legfeljebb 200 karaktert használj."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Use at most 500 characters."
 msgstr "Legfeljebb 500 karaktert használj."
 
@@ -25852,10 +25592,6 @@ msgstr "Mit választhatnak az emberek, amikor visszajelzést küldenek az alkalm
 msgid "What people wrote"
 msgstr "Amit az emberek írtak"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "What reaches you from them is set under “{label}”."
-msgstr "Hogy ezekből mi jut el hozzád, azt itt állíthatod be: „{label}”."
-
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "Mit keresnek az olvasók"
@@ -26009,10 +25745,6 @@ msgstr "Mikor egyeztek bele?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "Amikor a megbeszélések újra megnyílnak, ugyanazzal a gombbal csatlakozhatsz."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When I reply or write a note"
-msgstr "Amikor válaszolok vagy jegyzetet írok"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "Amikor kötelezővé válik, az érintett tagok újra bejelentkeznek, és újra jóváhagyják a csatlakoztatott alkalmazásaikat."
@@ -26022,11 +25754,7 @@ msgstr "Amikor kötelezővé válik, az érintett tagok újra bejelentkeznek, é
 msgid "When it goes down"
 msgstr "Leálláskor"
 
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Amikor egy olyan csapat kapja meg, amelynek tagja vagyok, és senki sincs hozzárendelve."
-
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Ha senki sem érhető el, az ablak megkérdezi, hová küldje a választ."
 
@@ -26066,10 +25794,6 @@ msgstr "Amikor valaki más hozzád rendeli."
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When someone mentions me in a note"
-msgstr "Amikor valaki megemlít egy jegyzetben"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "Amikor valaki először bejelentkezik, csatlakozik egy listához, vagy elkezd megfelelni egy feltételnek, az általad választott késleltetés után egy e-mailt kap."
@@ -26089,10 +25813,6 @@ msgstr "Amikor véget ér egy hozzám rendelt beszélgetés elhalasztása, vagy 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Amikor valaki sorra kerül, a feltételeket újra ellenőrizzük, és aki már nem felel meg, azt kihagyjuk. Akit eltávolítasz, az sosem kapja meg ezt az e-mailt."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "When to ask"
-msgstr "Mikor kérdezzen"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26249,10 +25969,6 @@ msgstr "Kinek hány nyitott beszélgetése van"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Legfelül az áll, aki a legrégebben vár; a csapat által utoljára megválaszolt beszélgetések alul vannak. {next} {previous} a mozgáshoz, {enter} a megnyitáshoz."
 
-#: src/features/settings/inbox/PolicyCards.tsx
-msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
-msgstr "Ki értesül arról, hogy egy cél határideje közeleg vagy elmúlt, amíg a beszélgetésnek sem felelőse, sem csapata nincs."
-
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Kinek szól?"
@@ -26337,14 +26053,9 @@ msgstr "Nyitott beszélgetéssel"
 msgid "With an open conversation · {waiting}"
 msgstr "Nyitott beszélgetéssel · {waiting}"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "mellékletekkel"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "with internal notes"
-msgstr "belső jegyzetekkel"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26353,10 +26064,6 @@ msgstr "A munkameneteivel és látogatóazonosítóival együtt. A csatlakoztato
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Ha nincs kiválasztva postafiók vagy csatorna, mindegyikben érvényes."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "With nobody picked, everyone with access to the inbox is notified."
-msgstr "Ha senkit sem választasz, mindenki értesítést kap, aki hozzáfér a postaládához."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26424,7 +26131,6 @@ msgstr "Saját tárgy nélkül ezek a(z) {base} tárgyat kapják: {languages}."
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Névtelen látogatók nélkül csak az identitástokennel bejelentkezett felhasználók írhatnak."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "melléklet nélkül"
@@ -26540,10 +26246,6 @@ msgstr "Írj inkább csevegésben vagy alkalmazásban"
 msgid "Write in Markdown…"
 msgstr "Írj Markdownban…"
 
-#: src/features/settings/rules/ruleError.ts
-msgid "Write it without spaces or commas."
-msgstr "Írd szóköz és vessző nélkül."
-
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "Üzenetek és piszkozatok írása"
@@ -26634,7 +26336,6 @@ msgstr "igen, a dokumentációban"
 msgid "Yesterday"
 msgstr "Tegnap"
 
-#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26690,10 +26391,6 @@ msgid "You are not in a workspace yet"
 msgstr "Még nem vagy munkaterületen"
 
 #: src/features/conversation/details/Notifications.tsx
-msgid "You are notified here of messages, replies and notes because you follow this conversation."
-msgstr "Itt értesítést kapsz az üzenetekről, válaszokról és jegyzetekről, mert követed ezt a beszélgetést."
-
-#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "Itt értesítést kapsz, ha valaki megemlít, vagy hozzád rendeli."
 
@@ -26732,10 +26429,6 @@ msgstr "Bezárhatod ezt a lapot, és visszatérhetsz az alkalmazáshoz."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Bezárhatod ezt az ablakot, és visszatérhetsz ide: {host}."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "You can close this; the file stays for 7 days."
-msgstr "Ezt bezárhatod; a fájl 7 napig megmarad."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26801,10 +26494,6 @@ msgstr "Ehhez a webhelyhez már csatlakoztál ebből a böngészőből; az ablak
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "Egyetlen vitát sem követsz. Azokat követed, amelyeket elindítasz vagy amelyekben válaszolsz."
 
-#: src/features/conversation/follow.ts
-msgid "You follow this conversation"
-msgstr "Követed ezt a beszélgetést"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "Az új titkot egyszer kapod meg. 24 órán át minden kézbesítés két aláírást visel, egyet az újjal és egyet a régi titokkal, így események elvesztése nélkül frissítheted a fogadódat."
@@ -26864,10 +26553,6 @@ msgstr "Kiléptél innen: {name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "Azonnal elveszted a hozzáférést a beszélgetéseihez, és az ottani privát piszkozataid törlődnek. Csak akkor térhetsz vissza, ha valaki újra meghív."
-
-#: src/features/conversation/follow.ts
-msgid "You no longer follow this conversation"
-msgstr "Már nem követed ezt a beszélgetést"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

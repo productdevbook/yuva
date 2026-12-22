@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದ್ದಾರೆ"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ಅವರು ಸಂಭಾಷಣೆಗೆ ಕೆಟ್ಟ ರೇಟಿಂಗ್ ನೀಡಿದ್ದಾರೆ"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} ನೀವು ಅನುಸರಿಸುವ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಬರೆದಿದ್ದಾರೆ"
 
@@ -699,10 +695,6 @@ msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆ ಸ್ನೂಜ್‌ನಿಂ
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1313,10 +1305,6 @@ msgid "{name} copied"
 msgstr "{name} ನಕಲಿಸಲಾಗಿದೆ"
 
 #: src/features/settings/products/HoursTab.tsx
-msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
-msgstr "{name} ಮುಚ್ಚಿದ ದಿನಗಳನ್ನು ಹೊರತುಪಡಿಸಿ ತೆರೆದಿದೆ ಎಂದು ಎಣಿಸಲಾಗುತ್ತದೆ; ಆಗ ಚಾಟ್ ವಿಂಡೋ ನೀವು ದೂರದಲ್ಲಿದ್ದೀರಿ ಎಂದು ಹೇಳುತ್ತದೆ ಮತ್ತು ಸ್ವಯಂಚಾಲಿತ ನಿಯೋಜನೆ ಕಾಯುತ್ತದೆ."
-
-#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} ಕೆಳಗಿನ ಗಂಟೆಗಳಲ್ಲಿ ({zone}) ಮಾತ್ರ ತೆರೆದಿದೆ ಎಂದು ಎಣಿಸಲಾಗುತ್ತದೆ; ಅವುಗಳ ಹೊರಗೆ ಚಾಟ್ ವಿಂಡೋ ನೀವು ದೂರದಲ್ಲಿದ್ದೀರಿ ಎಂದು ಹೇಳುತ್ತದೆ ಮತ್ತು ಸ್ವಯಂಚಾಲಿತ ನಿಯೋಜನೆ ಕಾಯುತ್ತದೆ."
 
@@ -1885,10 +1873,6 @@ msgstr "ಈ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ಅನ್ನು ಅನುಮ
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} ಅವರು {contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮಗೆ ನಿಯೋಜಿಸಿದ್ದಾರೆ"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} ಅವರು {contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಿದ್ದಾರೆ"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} “{title}” ಅನ್ನು ಮುಚ್ಚಿದರು"
@@ -2223,17 +2207,9 @@ msgstr "ಸಂಭಾಷಣೆ ಈಗ ಯಾವ ತಂಡಕ್ಕೆ ನೀಡ�
 msgid "A conversation is assigned to me"
 msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ನನಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ನನ್ನ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "ಸಂಭಾಷಣೆ ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "ಒಂದು ಸಂಭಾಷಣೆಗೆ ಕೆಟ್ಟ ರೇಟಿಂಗ್ ಬಂದಿದೆ"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -2799,10 +2775,6 @@ msgstr "ಒಂದು ಕಾರ್ಯಕ್ಷೇತ್ರದಲ್ಲಿ ಗರ�
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "ವರ್ಕ್‌ಸ್ಪೇಸ್ ನಿಮ್ಮ ತಂಡ, ಇನ್‌ಬಾಕ್ಸ್‌ಗಳು ಮತ್ತು ಸಂಭಾಷಣೆಗಳನ್ನು ಹೊಂದಿರುತ್ತದೆ. ನೀವು ಅದರ ಮಾಲೀಕರು ಮತ್ತು ನಂತರ ಇತರರನ್ನು ಆಹ್ವಾನಿಸಬಹುದು."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "A ZIP file with everything you hold about this person."
-msgstr "ಈ ವ್ಯಕ್ತಿಯ ಬಗ್ಗೆ ನೀವು ಹೊಂದಿರುವ ಎಲ್ಲವನ್ನೂ ಒಳಗೊಂಡ ZIP ಫೈಲ್."
-
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2907,7 +2879,6 @@ msgstr "ನಾನು ಅನುಸರಿಸುವ ಸಂಭಾಷಣೆಯಲ್�
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "ಸೇರಿಸಿ"
@@ -3039,10 +3010,6 @@ msgstr "ಫೈಲ್‌ನಲ್ಲಿರುವ ಎಲ್ಲರಿಗೂ ಒಂ�
 msgid "Add an e-mail address"
 msgstr "ಇಮೇಲ್ ವಿಳಾಸ ಸೇರಿಸಿ"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Add an e-mail channel so replies can reach this address."
-msgstr "ಉತ್ತರಗಳು ಈ ವಿಳಾಸವನ್ನು ತಲುಪಲು ಇ-ಮೇಲ್ ಚಾನಲ್ ಸೇರಿಸಿ."
-
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3074,10 +3041,6 @@ msgstr "ಚಾನೆಲ್ ಸೇರಿಸಿ"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "ನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಚಾಟ್ ಸೇರಿಸಿ"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Add closed days"
-msgstr "ಮುಚ್ಚಿದ ದಿನಗಳನ್ನು ಸೇರಿಸಿ"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3396,10 +3359,6 @@ msgstr "ಹೊಸ ಫಾರ್ವರ್ಡ್ ವಿಳಾಸದ ನಂತರ, �
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "ವಿಲೀನದ ನಂತರ"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "After the first message"
-msgstr "ಮೊದಲ ಸಂದೇಶದ ನಂತರ"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4070,10 +4029,6 @@ msgstr "ಇನ್ನೊಂದು ಸ್ಥಿತಿ ಪುಟ ಈಗಾಗಲೇ
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "ಇನ್ನೊಂದು ಸ್ಥಿತಿ ಪುಟ ಈಗಾಗಲೇ ಈ ಡೊಮೇನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿದೆ. ಒಂದು ಹೆಸರನ್ನು ಒಂದೇ ಪುಟ ಹಿಡಿದಿಡಬಹುದು."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "ಇನ್ನೊಂದು ತಂಡ"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "ತಂಡದ ಇನ್ನೊಂದು ವಿಳಾಸ"
@@ -4300,10 +4255,6 @@ msgstr "ಮ್ಯಾಕ್ರೋದೊಂದಿಗೆ ಸಂದೇಶ ಕಳು�
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "ನೀವು ಆಯ್ಕೆ ಮಾಡಿದಂತೆ ಅನ್ವಯಿಸುತ್ತದೆ; ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "Applies at once; earlier conversations stay as they are."
-msgstr "ತಕ್ಷಣ ಅನ್ವಯಿಸುತ್ತದೆ; ಹಿಂದಿನ ಸಂಭಾಷಣೆಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ."
-
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "ನಿಮ್ಮ ಎಲ್ಲಾ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ಗಳಲ್ಲಿ ಮತ್ತು ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ, ಹಾಗೂ ಸೈನ್ ಇನ್ ಮತ್ತು ಅಧಿಸೂಚನೆ ಇ-ಮೇಲ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ."
@@ -4458,7 +4409,7 @@ msgstr "ಮುಚ್ಚಿದ ನಂತರ ರೇಟಿಂಗ್ ಕೇಳಿ"
 msgid "Ask for a sign-off"
 msgstr "ಅನುಮೋದನೆ ಕೇಳಿ"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ಆಫ್‌ಲೈನ್ ಇದ್ದಾಗ ಇಮೇಲ್ ವಿಳಾಸ ಕೇಳಿ"
 
@@ -4470,14 +4421,6 @@ msgstr "ಅನುಮೋದನೆ ಕೇಳಿ"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಕೇಳಿ"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for e-mail"
-msgstr "ಇಮೇಲ್ ಕೇಳಿ"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for name"
-msgstr "ಹೆಸರು ಕೇಳಿ"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4622,10 +4565,6 @@ msgstr "ನಿಮಗೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 msgid "Assigned to you automatically"
 msgstr "ನಿಮಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿಯೋಜಿಸಲಾಗಿದೆ"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4701,10 +4640,6 @@ msgstr "ಗರಿಷ್ಠ 10 ವಿಳಾಸಗಳು; ನಿಮ್ಮಲ್ಲ
 msgid "At most 100 characters."
 msgstr "ಗರಿಷ್ಠ 100 ಅಕ್ಷರಗಳು."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
-msgstr "ಗರಿಷ್ಠ 100 ಮುಚ್ಚಿದ ದಿನಗಳು ಅಥವಾ ಅವಧಿಗಳು. ಸಾರ್ವಜನಿಕ ರಜೆಗಳು ತಾವಾಗಿಯೇ ಸೇರುವುದಿಲ್ಲ."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "ಗರಿಷ್ಠ 20 ವರ್ಗಗಳು; ತೆಗೆದ ವರ್ಗದ ಪ್ರತಿಕ್ರಿಯೆ ಉಳಿಸಿದಾಗ ಇತರೆ ಗೆ ಹೋಗುತ್ತದೆ."
@@ -4717,17 +4652,9 @@ msgstr "ಗರಿಷ್ಠ 20 ಷರತ್ತುಗಳು."
 msgid "At most 200 characters."
 msgstr "ಗರಿಷ್ಠ 200 ಅಕ್ಷರಗಳು."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 31 days when they repeat every year."
-msgstr "ಪ್ರತಿ ವರ್ಷ ಪುನರಾವರ್ತನೆಯಾದರೆ ಗರಿಷ್ಠ 31 ದಿನಗಳು."
-
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "ಗರಿಷ್ಠ 320 ಅಕ್ಷರಗಳು; ಇನ್ನೊಂದು ಚಾನಲ್ ಸ್ವೀಕರಿಸುವ ವಿಳಾಸವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 366 days at once."
-msgstr "ಒಮ್ಮೆಗೆ ಗರಿಷ್ಠ 366 ದಿನಗಳು."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4738,10 +4665,6 @@ msgstr "ಗರಿಷ್ಠ 50 ಕ್ಷೇತ್ರಗಳು. ಅಳಿಸಿದ
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "ಗರಿಷ್ಠ 50 ಕ್ಷೇತ್ರಗಳು. ಸಂಪರ್ಕಗಳು ಅಳಿಸಿದ ಕ್ಷೇತ್ರದ ಮೌಲ್ಯಗಳನ್ನು ಸಾಮಾನ್ಯ ಗುಣಲಕ್ಷಣಗಳಾಗಿ ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "At most 50 members; one without access to the inbox is passed over."
-msgstr "ಗರಿಷ್ಠ 50 ಸದಸ್ಯರು; ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಪ್ರವೇಶವಿಲ್ಲದ ಸದಸ್ಯರನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗುತ್ತದೆ."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4896,7 +4819,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "ಹಿಂದೆ"
 
-#: src/components/ReturnedMark.tsx
+#: src/features/notifications/FeedRows.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "ಸ್ನೂಜ್‌ನಿಂದ ಮರಳಿದೆ"
@@ -4940,7 +4863,6 @@ msgstr "ಕೆಟ್ಟದು"
 msgid "Bad only"
 msgstr "ಕೆಟ್ಟವು ಮಾತ್ರ"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "ಕೆಟ್ಟ ರೇಟಿಂಗ್‌ಗಳು"
@@ -4976,10 +4898,6 @@ msgstr "{0} ಮೊದಲು"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "ಗುರಿ ಮುಗಿಯುವ ಮೊದಲು ಎಚ್ಚರಿಕೆ ಹೋಗುತ್ತದೆ, ಉಲ್ಲಂಘನೆಯಾದಾಗ ಸೂಚನೆ ಹೋಗುತ್ತದೆ: ನಿಯೋಜಿತ ಸದಸ್ಯರಿಗೆ, ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದರೆ ಅವರ ತಂಡಕ್ಕೆ."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Before the first message"
-msgstr "ಮೊದಲ ಸಂದೇಶದ ಮೊದಲು"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5095,7 +5013,6 @@ msgstr "ಬಾಟ್ ಚಿತ್ರ"
 msgid "Both"
 msgstr "ಎರಡೂ"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "ಎರಡೂ ದಿನಗಳು ಪೂರ್ಣವಾಗಿ ಲೆಕ್ಕಕ್ಕೆ ಬರುತ್ತವೆ, {zoneName} ಸಮಯ ವಲಯದಲ್ಲಿ."
@@ -5776,7 +5693,6 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "ಫಾರ್ವರ್ಡಿಂಗ್ ವಿಳಾಸ ಮೇಲಿನದೇ ಆಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
 
 #: src/components/SettingsCard.tsx
-#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "ಮೇಲಿನ ಕ್ಷೇತ್ರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
 
@@ -6010,7 +5926,6 @@ msgstr "{date} ರಂದು ಗಡಿಯಾರಗಳು ಬದಲಾಗುತ್
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6059,10 +5974,6 @@ msgstr "ವಿಂಡೋ ಮುಚ್ಚಿ"
 msgid "Closed"
 msgstr "ಮುಚ್ಚಲಾಗಿದೆ"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
-msgstr "ಕಚೇರಿ ಸಮಯ ಏನೇ ಇದ್ದರೂ ಇಡೀ ದಿನ ಮುಚ್ಚಿರುತ್ತದೆ, ಉದಾಹರಣೆಗೆ ಸಾರ್ವಜನಿಕ ರಜೆಗಳು; ಉತ್ತರ ಸಮಯದ ಗುರಿಗಳು ಕಾಯುತ್ತವೆ."
-
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "ಉತ್ತರಕ್ಕೂ ಮೊದಲು ಮುಚ್ಚಲಾಗಿದೆ"
@@ -6084,10 +5995,6 @@ msgstr "ಮುಚ್ಚಿದ ಸಂಭಾಷಣೆಗಳನ್ನು <0>{0} ದ
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "ಮುಚ್ಚಿದ ಸಂಭಾಷಣೆಗಳನ್ನು ಯಾರಾದರೂ ಅಳಿಸುವವರೆಗೆ ಇರಿಸಲಾಗುತ್ತದೆ."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed days"
-msgstr "ಮುಚ್ಚಿದ ದಿನಗಳು"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -6449,10 +6356,6 @@ msgstr "ಸಂಪರ್ಕ"
 #: src/features/settings/rules/text.ts
 msgid "Contact attribute"
 msgstr "ಸಂಪರ್ಕದ ಗುಣಲಕ್ಷಣ"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "ಸಂಪರ್ಕದ ಇಮೇಲ್"
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
@@ -6915,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "ವಿಶ್ಲೇಷಣೆ ರಫ್ತು ರಚಿಸಿದರು"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ಒಂದು ಸಂಪರ್ಕದ ಡೇಟಾದ ರಫ್ತು ರಚಿಸಿದರು"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "ರಚಿಸಿದವರು"
@@ -6934,10 +6833,6 @@ msgstr "API ಕೀ {name} ರಚಿಸಿದರು"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "ಸ್ವಯಂಚಾಲನ ನಿಯಮ {name} ಅನ್ನು ರಚಿಸಿದರು"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "ಸಂಪರ್ಕ ಟ್ಯಾಗ್ {name} ರಚಿಸಿದರು"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7159,7 +7054,6 @@ msgstr "ಪ್ರತಿನಿಧಿಗಳು"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7176,7 +7070,6 @@ msgstr "ಪ್ರತಿನಿಧಿಗಳು"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7198,7 +7091,6 @@ msgstr "{0} ಅಳಿಸಬೇಕೇ?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7476,7 +7368,6 @@ msgstr "{name} ನಲ್ಲಿರುವ ನಿಮ್ಮ ವೈಯಕ್ತಿಕ
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7556,10 +7447,6 @@ msgstr "ಅಳಿಸಿದ ತಂಡ"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
 msgstr "ಸ್ವಯಂಚಾಲನ ನಿಯಮ {name} ಅನ್ನು ಅಳಿಸಿದರು"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "ಸಂಪರ್ಕ ಟ್ಯಾಗ್ {name} ಅಳಿಸಿದರು"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
@@ -7697,10 +7584,6 @@ msgstr "ನೇರ"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, ಐಚ್ಛಿಕ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} ನ ವೆಬ್‌ಹುಕ್ ಆಫ್ ಮಾಡಿದೆ: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7915,10 +7798,6 @@ msgstr "ಸ್ಥಗಿತ"
 msgid "Down since {since}"
 msgstr "{since} ರಿಂದ ಸ್ಥಗಿತ"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Download"
-msgstr "ಡೌನ್‌ಲೋಡ್"
-
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -7942,10 +7821,6 @@ msgstr "ಮೂಲ ಇಮೇಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (.eml
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "ಬಿಟ್ಟ ಸಾಲುಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ಒಂದು ಸಂಪರ್ಕದ ಡೇಟಾದ ರಫ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದರು"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8231,10 +8106,6 @@ msgstr "ಪ್ರತಿ ಸಾಲು ಸಂದೇಶದ ಪೂರ್ವವೀಕ
 msgid "Each sender gets the message once per absence."
 msgstr "ಪ್ರತಿ ಕಳುಹಿಸುವವರಿಗೆ ಒಂದು ಗೈರುಹಾಜರಿಗೆ ಒಮ್ಮೆ ಸಂದೇಶ ಸಿಗುತ್ತದೆ."
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Each visitor can mute the sound."
-msgstr "ಪ್ರತಿ ಸಂದರ್ಶಕರೂ ಧ್ವನಿಯನ್ನು ಮ್ಯೂಟ್ ಮಾಡಬಹುದು."
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "ಪ್ರತಿಯೊಂದೂ ಅದರ ಎಲ್ಲಾ ಸಂದೇಶಗಳು ಮತ್ತು ಟಿಪ್ಪಣಿಗಳೊಂದಿಗೆ"
@@ -8277,7 +8148,6 @@ msgstr "ಹಿಂದಿನ ಥ್ರೆಡ್"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8294,7 +8164,6 @@ msgstr "{0} ಸಂಪಾದಿಸಿ"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} ಸಂಪಾದಿಸಿ"
 
@@ -8645,10 +8514,6 @@ msgstr "ಪ್ರತಿ ಹಂತವೂ ಪಾಸ್ ಆಗಿದೆ."
 msgid "Every type"
 msgstr "ಪ್ರತಿ ಪ್ರಕಾರ"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Every year"
-msgstr "ಪ್ರತಿ ವರ್ಷ"
-
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8764,15 +8629,10 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends} ಅವಧಿ ಮುಗಿಯಿತು"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Expires {expires}"
-msgstr "ಅವಧಿ ಮುಗಿಯುವುದು: {expires}"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "ಅವಧಿ ಮುಕ್ತಾಯ"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "ರಫ್ತು"
@@ -8785,11 +8645,6 @@ msgstr "ಎಲ್ಲಾ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ರಫ್�
 msgid "Export all matching"
 msgstr "ಎಲ್ಲಾ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ರಫ್ತು ಮಾಡಿ"
 
-#: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export data"
-msgstr "ಡೇಟಾ ರಫ್ತು ಮಾಡಿ"
-
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8798,10 +8653,6 @@ msgstr "ರಫ್ತು ಫೈಲ್"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr ".zip ಫೈಲ್ ಆಗಿ ಒಮ್ಮೆ ರಫ್ತು ಮಾಡಿ. ಅದು ಸಿದ್ಧವಾದಾಗ Google ನಿಮಗೆ ಲಿಂಕ್ ಮೇಲ್ ಮಾಡುತ್ತದೆ; ದೊಡ್ಡ ಮೇಲ್‌ಬಾಕ್ಸ್‌ಗೆ ಅದು ಒಂದು ದಿನ ಅಥವಾ ಹೆಚ್ಚು ತೆಗೆದುಕೊಳ್ಳಬಹುದು."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export without attachments"
-msgstr "ಲಗತ್ತುಗಳಿಲ್ಲದೆ ರಫ್ತು ಮಾಡಿ"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8820,7 +8671,6 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -9070,7 +8920,6 @@ msgstr "ಸಕ್ರಿಯ ಎಚ್ಚರಿಕೆಗಳು ಮಾನಿಟರ�
 msgid "First {shown} shown"
 msgstr "ಮೊದಲ {shown} ತೋರಿಸಲಾಗಿದೆ"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "ಮೊದಲ ದಿನ"
@@ -9182,15 +9031,6 @@ msgstr "ಆರಿಸದ ಅಥವಾ ಎಂದಿಗೂ ಓದದ ಫೋಲ್�
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml ಫೈಲ್‌ಗಳು, Maildir ಅಥವಾ Proton Mail ನ ರಫ್ತಿನ ಫೋಲ್ಡರ್‌ಗಳು: ಫೋಲ್ಡರ್ ಅನ್ನು .zip ನಲ್ಲಿ ಹಾಕಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಅದರ ಫೋಲ್ಡರ್‌ಗಳು ಲೇಬಲ್‌ಗಳಾಗುತ್ತವೆ."
 
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Follow"
-msgstr "ಅನುಸರಿಸಿ"
-
-#: src/features/settings/you/FollowCard.tsx
-msgid "Follow conversations automatically"
-msgstr "ಸಂಭಾಷಣೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅನುಸರಿಸಿ"
-
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "ರೀಡೈರೆಕ್ಟ್‌ಗಳನ್ನು ಅನುಸರಿಸಿ"
@@ -9203,19 +9043,10 @@ msgstr "ಸಿಸ್ಟಮ್ ಗೋಚರತೆಯನ್ನು ಅನುಸರ�
 msgid "Followed conversations"
 msgstr "ಅನುಸರಿಸುವ ಸಂಭಾಷಣೆಗಳು"
 
-#: src/features/conversation/details/Followers.tsx
-msgid "Followers"
-msgstr "ಅನುಸರಿಸುವವರು"
-
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 msgid "Following"
 msgstr "ಅನುಸರಿಸುತ್ತಿದ್ದಾರೆ"
-
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Following"
-msgstr "ಅನುಸರಿಸುತ್ತಿದ್ದೀರಿ"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Footer"
@@ -9271,10 +9102,6 @@ msgstr "ಬಹಳ ದೊಡ್ಡ ಮೇಲ್‌ಬಾಕ್ಸ್‌ಗೆ, �
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "ನನಗೆ ನಿಯೋಜಿಸಿದ ಸಂಭಾಷಣೆಗಳಿಗೆ, ಅಥವಾ ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದಾಗ ನನ್ನ ತಂಡಕ್ಕೆ."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "ನನಗೆ ನಿಯೋಜಿಸಲಾದ ಸಂಭಾಷಣೆಗಳಿಗೆ, ಅಥವಾ ನಾನು ಕೊನೆಯದಾಗಿ ಉತ್ತರಿಸಿದ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದ ಸಂಭಾಷಣೆಗಳಿಗೆ."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -9687,7 +9514,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "ಶುಭಾಶಯ"
@@ -9905,7 +9732,7 @@ msgstr "ಸಹಾಯಕ"
 msgid "Hi! Ask us anything."
 msgstr "ನಮಸ್ಕಾರ! ನಮ್ಮನ್ನು ಏನು ಬೇಕಾದರೂ ಕೇಳಿ."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Hi! How can we help?"
 msgstr "ನಮಸ್ಕಾರ! ನಾವು ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?"
 
@@ -10145,10 +9972,6 @@ msgstr "ಅವರು ಹೇಗೆ ಹೊರಟರು"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "ಮೇಲ್ ಅನ್ನು ಹೇಗೆ ಕಳುಹಿಸುವುದು"
-
-#: src/features/settings/products/ChatSettings.tsx
-msgid "How visitors notice a reply while the chat window is closed."
-msgstr "ಚಾಟ್ ವಿಂಡೋ ಮುಚ್ಚಿರುವಾಗ ಸಂದರ್ಶಕರು ಉತ್ತರವನ್ನು ಹೇಗೆ ಗಮನಿಸುತ್ತಾರೆ."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10642,14 +10465,9 @@ msgstr "ಇನ್‌ಬಾಕ್ಸ್‌ಗಳು 80 ಅಕ್ಷರಗಳಿ�
 msgid "Incident"
 msgstr "ಘಟನೆ"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "ಲಗತ್ತುಗಳನ್ನು ಸೇರಿಸಿ"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Include internal notes"
-msgstr "ಆಂತರಿಕ ಟಿಪ್ಪಣಿಗಳನ್ನು ಸೇರಿಸಿ"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -11065,10 +10883,6 @@ msgstr "ಅದರ ಪಠ್ಯ ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "ಅದರ ಮೌಲ್ಯಗಳನ್ನು ಪ್ರತಿ ಸಂಭಾಷಣೆಯಿಂದ, ಹಿನ್ನೆಲೆಯಲ್ಲಿ ತೆರವುಗೊಳಿಸಲಾಗುತ್ತದೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
 
-#: src/features/settings/rules/ConditionRow.tsx
-msgid "jane@example.com or example.com"
-msgstr "jane@example.com ಅಥವಾ example.com"
-
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -11401,7 +11215,6 @@ msgstr "ಕೊನೆಯ ಪರಿಶೀಲನೆ {checked}; ಹೊಸ ದಾಖ�
 msgid "Last checked {last}."
 msgstr "ಕೊನೆಯ ಪರಿಶೀಲನೆ {last}."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "ಕೊನೆಯ ದಿನ"
@@ -12973,7 +12786,6 @@ msgstr "ನನ್ನ ಟಿಕೆಟ್ ಇ-ಮೇಲ್ ಬರಲಿಲ್ಲ; 
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13578,10 +13390,6 @@ msgstr "ಪರಿಶೀಲನೆಗಳಿಲ್ಲ"
 msgid "No checks in this range yet."
 msgstr "ಈ ಶ್ರೇಣಿಯಲ್ಲಿ ಇನ್ನೂ ಪರಿಶೀಲನೆಗಳಿಲ್ಲ."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "No closed days"
-msgstr "ಮುಚ್ಚಿದ ದಿನಗಳಿಲ್ಲ"
-
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "ಇನ್ನೂ ಕಂಪನಿಗಳಿಲ್ಲ"
@@ -14110,10 +13918,6 @@ msgstr "ಈ ಮೇಲ್‌ಬಾಕ್ಸ್ ಅನ್ನು ಬೇರೆ ಯ�
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "ಬೇರೆ ಯಾರೂ ಇದನ್ನು ನೋಡುವುದಿಲ್ಲ."
-
-#: src/features/conversation/details/Followers.tsx
-msgid "Nobody follows this conversation"
-msgstr "ಈ ಸಂಭಾಷಣೆಯನ್ನು ಯಾರೂ ಅನುಸರಿಸುತ್ತಿಲ್ಲ"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14706,7 +14510,6 @@ msgstr "ಅಧಿಸೂಚನೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
-#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "ಅಧಿಸೂಚನೆಗಳು"
 
@@ -14755,11 +14558,6 @@ msgstr "ಸದಸ್ಯರಿಗೆ ತಿಳಿಸಿ"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "ಚಂದಾದಾರರಿಗೆ ಸೂಚಿಸಿ"
-
-#: src/features/settings/inbox/PolicyCards.tsx
-#: src/features/settings/inbox/PolicyPage.tsx
-msgid "Notify when unassigned"
-msgstr "ಜವಾಬ್ದಾರರು ಇಲ್ಲದಿದ್ದಾಗ ತಿಳಿಸಿ"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14816,7 +14614,6 @@ msgstr "ಆಫ್"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15098,10 +14895,6 @@ msgstr "ಮಾಲೀಕರನ್ನು ಮಾಲೀಕರು ಮಾತ್ರ ಆ
 msgid "Only an owner can make someone an owner."
 msgstr "ಯಾರನ್ನಾದರೂ ಮಾಲೀಕರನ್ನಾಗಿ ಮಾಲೀಕರು ಮಾತ್ರ ಮಾಡಬಹುದು."
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Only anonymous visitors are asked, and only for what is not known yet."
-msgstr "ಅನಾಮಧೇಯ ಸಂದರ್ಶಕರನ್ನು ಮಾತ್ರ, ಮತ್ತು ಇನ್ನೂ ತಿಳಿಯದಿರುವುದನ್ನು ಮಾತ್ರ ಕೇಳಲಾಗುತ್ತದೆ."
-
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "ಜನರಾಗಿ ಮಾತ್ರ, ಪಟ್ಟಿಗೆ ಸೇರಿಸದೆ"
@@ -15307,7 +15100,6 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "ನಿಮ್ಮ ತಂಡ ಮಾತ್ರ ಇದನ್ನು ನೋಡುತ್ತದೆ, ಮತ್ತು ನೀವು ಪ್ರಕಟಿಸುವವರೆಗೆ ಇದು ಯಾವ ಘಟಕವನ್ನೂ ಬದಲಾಯಿಸುವುದಿಲ್ಲ."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "ನಿಮ್ಮ ತಂಡಕ್ಕೆ ಮಾತ್ರ ಕಾಣುತ್ತದೆ."
 
@@ -15630,7 +15422,6 @@ msgstr "ಐಚ್ಛಿಕ"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16466,7 +16257,6 @@ msgstr "ಆಮದು ಮಾಡಬೇಕಾದ ಫೈಲ್ ಆರಿಸಿ."
 msgid "Pick the file, or drop it here"
 msgstr "ಫೈಲ್ ಆರಿಸಿ, ಅಥವಾ ಇಲ್ಲಿ ಬಿಡಿ"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "ಮೊದಲ ಮತ್ತು ಕೊನೆಯ ದಿನವನ್ನು ಆಯ್ಕೆಮಾಡಿ."
@@ -16573,10 +16363,6 @@ msgstr "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್"
 msgid "Platforms"
 msgstr "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ಗಳು"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Play a sound for new replies"
-msgstr "ಹೊಸ ಉತ್ತರಗಳಿಗೆ ಧ್ವನಿ ಪ್ಲೇ ಮಾಡಿ"
-
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "ಧ್ವನಿ ಪ್ಲೇ ಮಾಡಿ"
@@ -16658,7 +16444,6 @@ msgstr "ಆದ್ಯತೆಗಳು"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "ಆದ್ಯತೆ: ಪೂರೈಕೆದಾರರು ತಮ್ಮ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಬದಲಾಯಿಸಿದಾಗ Yuva ಅದನ್ನು ಮತ್ತೆ ಓದುತ್ತದೆ."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ"
@@ -18113,10 +17898,6 @@ msgstr "ವಿನಂತಿಯ ಮುಖ್ಯಭಾಗ"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Required"
-msgstr "ಕಡ್ಡಾಯ"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Required to close"
@@ -18820,7 +18601,6 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "ಹುಡುಕಿ"
 
@@ -19927,10 +19707,6 @@ msgstr "ತೋರಿಸಿ"
 msgid "Show a message when a newer version is out"
 msgstr "ಹೊಸ ಆವೃತ್ತಿ ಬಂದಾಗ ಸಂದೇಶ ತೋರಿಸಿ"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Show a preview of new replies"
-msgstr "ಹೊಸ ಉತ್ತರಗಳ ಮುನ್ನೋಟ ತೋರಿಸಿ"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "ಚಟುವಟಿಕೆ ತೋರಿಸಿ"
@@ -20084,7 +19860,7 @@ msgstr "ಹೆಚ್ಚಿನ ಇನ್‌ಬಾಕ್ಸ್‌ಗಳಲ್ಲ�
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "ಸಂಭಾಷಣೆಯ ಆರಂಭದಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ; ಗರಿಷ್ಠ 500 ಅಕ್ಷರಗಳು. ಚಾಟ್ ಚಾನಲ್‌ಗೆ ಸ್ವಂತದ್ದು ಇರಬಹುದು."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "ಮೊದಲ ಸಂದೇಶದ ಮೊದಲು ತೋರಿಸಲಾಗುತ್ತದೆ. ಖಾಲಿ ಇದ್ದರೆ ಉತ್ಪನ್ನದ ಶುಭಾಶಯ."
 
@@ -20851,21 +20627,9 @@ msgstr "{spfDomain} ಗೆ SPF ಪಾಸ್ ಆಗುತ್ತದೆ, ಕಳು�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} ಗೆ SPF ಪಾಸ್ ಆಗುತ್ತದೆ."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ವಿಭಜಿಸಲಾಗಿದೆ"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "ಇದರ ಪ್ರಕಾರ ವಿಭಜಿಸಿ"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "ಬೇರೊಂದು ಸಂಭಾಷಣೆಯಿಂದ ಬೇರ್ಪಡಿಸಲಾಗಿದೆ"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "ಸಂದೇಶಗಳನ್ನು ಹೊಸ ಸಂಭಾಷಣೆಗೆ ಬೇರ್ಪಡಿಸಲಾಗಿದೆ"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21540,7 +21304,6 @@ msgstr "TCP ಪರಿಶೀಲನೆ"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -22156,10 +21919,6 @@ msgstr "ನೀವು ಆರಿಸಿದ ಈವೆಂಟ್‌ಗಳು ನಡೆ
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "ಚೆಕ್‌ಬಾಕ್ಸ್ ಅಥವಾ ಸಹಿ ಪಕ್ಕದಲ್ಲಿ ಅವರು ಕಂಡ ನಿಖರ ಪದಗಳು."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The export failed on the server."
-msgstr "ಸರ್ವರ್‌ನಲ್ಲಿ ರಫ್ತು ವಿಫಲವಾಯಿತು."
-
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "ರಫ್ತು ಫೈಲ್"
@@ -22209,7 +21968,6 @@ msgstr "ಫೈಲ್ 20 MB ಗಿಂತ ದೊಡ್ಡದಾಗಿದೆ. ಅ�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "ಫೈಲ್ ಈ ಸರ್ವರ್ ಒಂದು ರಫ್ತು ಫೈಲ್‌ಗೆ ತೆಗೆದುಕೊಳ್ಳುವುದಕ್ಕಿಂತ ದೊಡ್ಡದಾಗಿದೆ. ರಫ್ತನ್ನು ವಿಭಜಿಸಿ, ಅಥವಾ ಸರ್ವರ್‌ನ ನಿರ್ವಾಹಕರನ್ನು ಕೇಳಿ."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದು."
@@ -22222,18 +21980,10 @@ msgstr "ಫೈಲ್ ಅನ್ನು ನಿರಾಕರಿಸಲಾಯಿತು.
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "ಫೈಲ್‌ನ ಭಾಗಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ. ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಸರಿಪಡಿಸಿದ ಫೈಲ್ ಆರಿಸಿ."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are gone for everyone."
-msgstr "ಫೈಲ್‌ಗಳು ಎಲ್ಲರಿಗೂ ಇಲ್ಲವಾಗಿವೆ."
-
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "ಫೈಲ್‌ಗಳು ಒಂದು ಇಮೇಲ್‌ನ ಮಿತಿಯಾದ {max} ಗಿಂತ ದೊಡ್ಡದಾಗಿವೆ. ಕಳುಹಿಸಲು ಕೆಲವನ್ನು ತೆಗೆಯಿರಿ."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are too large. Export without attachments."
-msgstr "ಫೈಲ್‌ಗಳು ತುಂಬಾ ದೊಡ್ಡದಾಗಿವೆ. ಲಗತ್ತುಗಳಿಲ್ಲದೆ ರಫ್ತು ಮಾಡಿ."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22438,7 +22188,6 @@ msgstr "ಕೊನೆಯ ಪರಿಶೀಲನೆಯ ಪರೀಕ್ಷಾ ಮೇ
 msgid "The last day has already passed."
 msgstr "ಕೊನೆಯ ದಿನ ಈಗಾಗಲೇ ಕಳೆದಿದೆ."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "ಕೊನೆಯ ದಿನವು ಮೊದಲ ದಿನಕ್ಕಿಂತ ಮುಂಚೆ ಇದೆ."
@@ -23568,7 +23317,6 @@ msgstr "ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯ�
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
 
@@ -23728,10 +23476,6 @@ msgstr "ಈ ಮೊದಲ ಮೇಲ್‌ನಲ್ಲಿ ಚಂದಾದಾರಿ
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "ಈ ಗುರಿ ಫನೆಲ್‌ನ ಒಂದು ಹಂತ. ಮೊದಲು ಅದನ್ನು ಫನೆಲ್‌ನಿಂದ ತೆಗೆಯಿರಿ, ಅಥವಾ ಫನೆಲ್ ಅಳಿಸಿ."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "This greeting has translations, so it cannot be empty."
-msgstr "ಈ ಶುಭಾಶಯಕ್ಕೆ ಅನುವಾದಗಳಿವೆ, ಆದ್ದರಿಂದ ಇದು ಖಾಲಿ ಇರುವಂತಿಲ್ಲ."
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -24177,10 +23921,6 @@ msgstr "ನಿಮ್ಮ ತಂಡದ ಮೇಲ್ ಮಾತ್ರ ಇರುವ �
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "ಕೊನೆಯ ಸಂದೇಶ ಈ ದಿನಾಂಕದಂದು ಅಥವಾ ನಂತರ ಇರುವ ಥ್ರೆಡ್‌ಗಳು"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Three exports are already running in this workspace. Try again when one finishes."
-msgstr "ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಮೂರು ರಫ್ತುಗಳು ಚಲಿಸುತ್ತಿವೆ. ಒಂದು ಮುಗಿದಾಗ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -25153,7 +24893,7 @@ msgstr "ಬೇರೆ ವಿಳಾಸ ಬಳಸಿ"
 msgid "Use at most 200 characters."
 msgstr "ಗರಿಷ್ಠ 200 ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Use at most 500 characters."
 msgstr "ಗರಿಷ್ಠ 500 ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ."
 
@@ -25852,10 +25592,6 @@ msgstr "ನಿಮ್ಮ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಪುಟಗ
 msgid "What people wrote"
 msgstr "ಜನರು ಬರೆದದ್ದು"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "What reaches you from them is set under “{label}”."
-msgstr "ಅವುಗಳಿಂದ ನಿಮಗೆ ಏನು ತಲುಪಬೇಕು ಎಂಬುದನ್ನು “{label}” ಅಡಿಯಲ್ಲಿ ಹೊಂದಿಸಲಾಗುತ್ತದೆ."
-
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "ಓದುಗರು ಏನು ಹುಡುಕುತ್ತಾರೆ"
@@ -26009,10 +25745,6 @@ msgstr "ಅವರು ಯಾವಾಗ ಒಪ್ಪಿದರು?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "ಚರ್ಚೆಗಳು ಮತ್ತೆ ತೆರೆದಾಗ, ಅದೇ ಬಟನ್‌ನಿಂದ ಸಂಪರ್ಕಿಸಬಹುದು."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When I reply or write a note"
-msgstr "ನಾನು ಉತ್ತರಿಸಿದಾಗ ಅಥವಾ ಟಿಪ್ಪಣಿ ಬರೆದಾಗ"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "ಅದು ಕಡ್ಡಾಯವಾದಾಗ, ಒಳಪಟ್ಟ ಸದಸ್ಯರು ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ ತಮ್ಮ ಸಂಪರ್ಕಿತ ಆ್ಯಪ್‌ಗಳನ್ನು ಮತ್ತೆ ಅನುಮೋದಿಸುತ್ತಾರೆ."
@@ -26022,11 +25754,7 @@ msgstr "ಅದು ಕಡ್ಡಾಯವಾದಾಗ, ಒಳಪಟ್ಟ ಸದ�
 msgid "When it goes down"
 msgstr "ಸ್ಥಗಿತಗೊಂಡಾಗ"
 
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "ನಾನಿರುವ ತಂಡಕ್ಕೆ ಅದನ್ನು ನೀಡಿದಾಗ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದಾಗ."
-
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "ಯಾರೂ ಲಭ್ಯರಿಲ್ಲದಿದ್ದಾಗ, ಉತ್ತರವನ್ನು ಎಲ್ಲಿಗೆ ಕಳುಹಿಸಬೇಕೆಂದು ವಿಂಡೋ ಕೇಳುತ್ತದೆ."
 
@@ -26066,10 +25794,6 @@ msgstr "ಬೇರೆ ಯಾರಾದರೂ ಅದನ್ನು ನಿಮಗೆ �
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When someone mentions me in a note"
-msgstr "ಯಾರಾದರೂ ಟಿಪ್ಪಣಿಯಲ್ಲಿ ನನ್ನನ್ನು ಉಲ್ಲೇಖಿಸಿದಾಗ"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "ಯಾರಾದರೂ ಮೊದಲ ಬಾರಿ ಸೈನ್ ಇನ್ ಮಾಡಿದಾಗ, ಪಟ್ಟಿಗೆ ಸೇರಿದಾಗ ಅಥವಾ ಷರತ್ತಿಗೆ ಹೊಂದಲು ಪ್ರಾರಂಭಿಸಿದಾಗ, ನೀವು ಆರಿಸಿದ ವಿಳಂಬದ ನಂತರ ಅವರಿಗೆ ಒಂದು ಇ-ಮೇಲ್ ಹೋಗುತ್ತದೆ."
@@ -26089,10 +25813,6 @@ msgstr "ನನಗೆ ನಿಯೋಜಿಸಿದ ಸಂಭಾಷಣೆಯ ಸ್
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "ಅವರ ಸಮಯ ಬಂದಾಗ, ಷರತ್ತುಗಳನ್ನು ಮತ್ತೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಇನ್ನು ಹೊಂದದವರನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗುತ್ತದೆ. ನೀವು ತೆಗೆದವರಿಗೆ ಈ ಇ-ಮೇಲ್ ಎಂದಿಗೂ ಹೋಗುವುದಿಲ್ಲ."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "When to ask"
-msgstr "ಯಾವಾಗ ಕೇಳಬೇಕು"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26249,10 +25969,6 @@ msgstr "ಯಾರ ಬಳಿ ಎಷ್ಟು ತೆರೆದ ಸಂಭಾಷಣ�
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "ಹೆಚ್ಚು ಕಾಲ ಕಾದವರು ಮೇಲೆ; ತಂಡ ಕೊನೆಯದಾಗಿ ಉತ್ತರಿಸಿದ ಸಂಭಾಷಣೆಗಳು ಕೆಳಗೆ. ಸರಿಸಲು {next} {previous}, ತೆರೆಯಲು {enter}."
 
-#: src/features/settings/inbox/PolicyCards.tsx
-msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
-msgstr "ಸಂಭಾಷಣೆಗೆ ಜವಾಬ್ದಾರರೂ ತಂಡವೂ ಇಲ್ಲದಿದ್ದಾಗ ಗುರಿಯ ಗಡುವು ಹತ್ತಿರವಾಗಿದೆ ಅಥವಾ ತಪ್ಪಿದೆ ಎಂದು ಯಾರಿಗೆ ತಿಳಿಯುತ್ತದೆ."
-
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "ಇದು ಯಾರಿಗೆ?"
@@ -26337,14 +26053,9 @@ msgstr "ತೆರೆದ ಸಂಭಾಷಣೆಯೊಂದಿಗೆ"
 msgid "With an open conversation · {waiting}"
 msgstr "ತೆರೆದ ಸಂಭಾಷಣೆಯೊಂದಿಗೆ · {waiting}"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "ಲಗತ್ತುಗಳೊಂದಿಗೆ"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "with internal notes"
-msgstr "ಆಂತರಿಕ ಟಿಪ್ಪಣಿಗಳೊಂದಿಗೆ"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26353,10 +26064,6 @@ msgstr "ಅದರ ಸೆಷನ್‌ಗಳು ಮತ್ತು ಸಂದರ್ಶ
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "ಯಾವ ಇನ್‌ಬಾಕ್ಸ್ ಅಥವಾ ಚಾನಲ್ ಆಯ್ಕೆ ಮಾಡದಿದ್ದರೆ, ಅದು ಎಲ್ಲದರಲ್ಲಿ ಅನ್ವಯಿಸುತ್ತದೆ."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "With nobody picked, everyone with access to the inbox is notified."
-msgstr "ಯಾರನ್ನೂ ಆಯ್ಕೆ ಮಾಡದಿದ್ದರೆ ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ ಪ್ರವೇಶವಿರುವ ಎಲ್ಲರಿಗೂ ತಿಳಿಸಲಾಗುತ್ತದೆ."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26424,7 +26131,6 @@ msgstr "ಸ್ವಂತ ವಿಷಯವಿಲ್ಲದ ಕಾರಣ ಇವುಗ
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "ಅನಾಮಧೇಯ ಸಂದರ್ಶಕರಿಲ್ಲದಿದ್ದರೆ, ಗುರುತಿನ ಟೋಕನ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಆದ ಬಳಕೆದಾರರು ಮಾತ್ರ ಬರೆಯಬಹುದು."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "ಲಗತ್ತುಗಳಿಲ್ಲದೆ"
@@ -26540,10 +26246,6 @@ msgstr "ಬದಲಿಗೆ ಚಾಟ್ ಅಥವಾ ಆ್ಯಪ್‌ನಲ್
 msgid "Write in Markdown…"
 msgstr "Markdown ನಲ್ಲಿ ಬರೆಯಿರಿ…"
 
-#: src/features/settings/rules/ruleError.ts
-msgid "Write it without spaces or commas."
-msgstr "ಖಾಲಿ ಜಾಗ ಅಥವಾ ಅಲ್ಪವಿರಾಮವಿಲ್ಲದೆ ಬರೆಯಿರಿ."
-
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "ಸಂದೇಶಗಳು ಮತ್ತು ಡ್ರಾಫ್ಟ್‌ಗಳನ್ನು ಬರೆಯಿರಿ"
@@ -26634,7 +26336,6 @@ msgstr "ಹೌದು, ದಸ್ತಾವೇಜುಗಳಲ್ಲಿ"
 msgid "Yesterday"
 msgstr "ನಿನ್ನೆ"
 
-#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26690,10 +26391,6 @@ msgid "You are not in a workspace yet"
 msgstr "ನೀವು ಇನ್ನೂ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿಲ್ಲ"
 
 #: src/features/conversation/details/Notifications.tsx
-msgid "You are notified here of messages, replies and notes because you follow this conversation."
-msgstr "ನೀವು ಈ ಸಂಭಾಷಣೆಯನ್ನು ಅನುಸರಿಸುವುದರಿಂದ ಇಲ್ಲಿನ ಸಂದೇಶಗಳು, ಉತ್ತರಗಳು ಮತ್ತು ಟಿಪ್ಪಣಿಗಳ ಬಗ್ಗೆ ನಿಮಗೆ ಸೂಚನೆ ಸಿಗುತ್ತದೆ."
-
-#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "ಯಾರಾದರೂ ನಿಮ್ಮನ್ನು ಉಲ್ಲೇಖಿಸಿದಾಗ ಅಥವಾ ನಿಮಗೆ ನಿಯೋಜಿಸಿದಾಗ ನಿಮಗೆ ಇಲ್ಲಿ ಸೂಚನೆ ಸಿಗುತ್ತದೆ."
 
@@ -26732,10 +26429,6 @@ msgstr "ನೀವು ಈ ಟ್ಯಾಬ್ ಮುಚ್ಚಿ ಆ್ಯಪ್�
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "ನೀವು ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಿ {host} ಗೆ ಹಿಂತಿರುಗಬಹುದು."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "You can close this; the file stays for 7 days."
-msgstr "ನೀವು ಇದನ್ನು ಮುಚ್ಚಬಹುದು; ಫೈಲ್ 7 ದಿನ ಇರುತ್ತದೆ."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26801,10 +26494,6 @@ msgstr "ನೀವು ಈ ಬ್ರೌಸರ್‌ನಿಂದ ಈ ಸೈಟ್�
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "ನೀವು ಯಾವ ಚರ್ಚೆಯನ್ನೂ ಅನುಸರಿಸುತ್ತಿಲ್ಲ. ನೀವು ಆರಂಭಿಸುವ ಅಥವಾ ಉತ್ತರಿಸುವ ಚರ್ಚೆಗಳನ್ನು ಅನುಸರಿಸುತ್ತೀರಿ."
 
-#: src/features/conversation/follow.ts
-msgid "You follow this conversation"
-msgstr "ನೀವು ಈ ಸಂಭಾಷಣೆಯನ್ನು ಅನುಸರಿಸುತ್ತಿದ್ದೀರಿ"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "ನಿಮಗೆ ಹೊಸ ಸೀಕ್ರೆಟ್ ಒಮ್ಮೆ ಸಿಗುತ್ತದೆ. 24 ಗಂಟೆಗಳ ಕಾಲ ಪ್ರತಿ ವಿತರಣೆಯಲ್ಲಿ ಎರಡು ಸಿಗ್ನೇಚರ್‌ಗಳಿರುತ್ತವೆ, ಒಂದು ಹೊಸ ಮತ್ತು ಒಂದು ಹಳೆಯ ಸೀಕ್ರೆಟ್‌ನಿಂದ, ಹಾಗಾಗಿ ನೀವು ಈವೆಂಟ್‌ಗಳನ್ನು ಕಳೆದುಕೊಳ್ಳದೆ ನಿಮ್ಮ ರಿಸೀವರ್ ಅನ್ನು ನವೀಕರಿಸಬಹುದು."
@@ -26864,10 +26553,6 @@ msgstr "ನೀವು {name} ಬಿಟ್ಟಿದ್ದೀರಿ"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "ಅದರ ಸಂಭಾಷಣೆಗಳ ಪ್ರವೇಶ ತಕ್ಷಣ ಕಳೆದುಹೋಗುತ್ತದೆ ಮತ್ತು ಅಲ್ಲಿನ ನಿಮ್ಮ ಖಾಸಗಿ ಡ್ರಾಫ್ಟ್‌ಗಳನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ. ಯಾರಾದರೂ ಮತ್ತೆ ಆಹ್ವಾನಿಸಿದಾಗ ಮಾತ್ರ ಮರಳಬಹುದು."
-
-#: src/features/conversation/follow.ts
-msgid "You no longer follow this conversation"
-msgstr "ನೀವು ಇನ್ನು ಈ ಸಂಭಾಷಣೆಯನ್ನು ಅನುಸರಿಸುತ್ತಿಲ್ಲ"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

@@ -10,7 +10,6 @@ export type PageAction = {
   run: () => void
   destructive?: boolean
   quiet?: boolean
-  checked?: boolean
 }
 
 export type ActionGroup = { title: string; actions: PageAction[] }

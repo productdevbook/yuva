@@ -6,15 +6,11 @@ import { RadioList } from "@/components/SettingsBlocks"
 import { TextField } from "@/features/settings/inputs"
 import {
   checkTargets,
-  MAX_NOTIFIED,
-  NotifyFields,
-  NotifyLimit,
   ScopeFields,
   scopeBody,
   scopeOf,
   TargetsFields,
   targetsOf,
-  useCurrentMembers,
   type Scope,
 } from "@/features/settings/inbox/policyForm"
 import { useChange } from "@/features/settings/queries"
@@ -129,42 +125,6 @@ export function ScopeCard({ policy }: { policy: SlaPolicy }) {
       onSave={() => patch.mutate(scopeBody(value))}
     >
       <ScopeFields value={value} onChange={setValue} />
-    </SaveCard>
-  )
-}
-
-export function NotifyCard({ policy }: { policy: SlaPolicy }) {
-  const [picked, setPicked] = useState(policy.notify_member_ids)
-  const current = useCurrentMembers()
-  const patch = usePatch(policy)
-  const value = current(picked)
-  const saved = current(policy.notify_member_ids)
-  const changed = value.toSorted().join() !== saved.toSorted().join()
-  return (
-    <SaveCard
-      title={<Trans>Notify when unassigned</Trans>}
-      text={
-        <Trans>
-          Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team.
-        </Trans>
-      }
-      note={<NotifyLimit />}
-      changed={changed}
-      ready={value.length <= MAX_NOTIFIED}
-      saving={patch.isPending}
-      error={patch.error}
-      onCancel={() => setPicked(policy.notify_member_ids)}
-      onSave={() => patch.mutate({ notify_member_ids: value })}
-    >
-      <NotifyFields
-        label={
-          <span className="sr-only">
-            <Trans>Notify when unassigned</Trans>
-          </span>
-        }
-        value={value}
-        onChange={setPicked}
-      />
     </SaveCard>
   )
 }

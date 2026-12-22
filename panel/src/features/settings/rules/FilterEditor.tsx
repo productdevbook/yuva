@@ -6,10 +6,9 @@ import { Input } from "@/components/ui/input"
 import { useChange } from "@/features/settings/queries"
 import { fromRule, isComplete, sanitize, toBody, type Draft } from "@/features/settings/rules/draft"
 import { isPersonal } from "@/features/settings/rules/mail"
-import { useRuleError } from "@/features/settings/rules/ruleError"
 import { ActionFields, ConditionFields } from "@/features/settings/rules/RuleParts"
 import { useAutomationText } from "@/features/settings/rules/text"
-import { api, unwrap, type AutomationRule, type Inbox, type MailFilterSuggestion } from "@/lib/api"
+import { api, ApiError, unwrap, type AutomationRule, type Inbox, type MailFilterSuggestion } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { TryPast } from "@/features/settings/rules/TryPast"
@@ -43,6 +42,7 @@ export function FilterEditor({
     trigger: "mail_received",
   }))
   const draft = sanitize(raw, inbox)
+  const set = (patch: Partial<Draft>) => setRaw(sanitize({ ...draft, ...patch }, inbox))
   const body = toBody(draft)
   const saved = rule ? JSON.stringify(toBody(fromRule(rule))) : ""
   const changed = !rule || JSON.stringify(body) !== saved
@@ -67,11 +67,7 @@ export function FilterEditor({
       ),
     keys.automationRules(ws)
   )
-  const { issue, error, clear } = useRuleError(save)
-  const set = (patch: Partial<Draft>) => {
-    clear()
-    setRaw(sanitize({ ...draft, ...patch }, inbox))
-  }
+  const error = save.error instanceof ApiError && save.error.status === 400 ? save.error.detail : save.error
   const name = rule?.name ?? ""
   return (
     <EditorRow
@@ -114,7 +110,7 @@ export function FilterEditor({
         </p>
       </Line>
       <Line label={<Trans>If</Trans>}>
-        <ConditionFields draft={draft} set={set} inbox={inbox} issue={issue} />
+        <ConditionFields draft={draft} set={set} inbox={inbox} />
         <p className="text-xs text-muted-foreground">
           <Trans>All must match; at most 20 conditions; text from 3 to 200 characters.</Trans>
         </p>

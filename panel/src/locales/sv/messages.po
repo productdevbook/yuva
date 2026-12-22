@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} väntar på svar"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} gav en konversation dåligt betyg"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} skrev i en konversation du följer"
 
@@ -699,10 +695,6 @@ msgstr "{contact}s konversation är tillbaka från snooze"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact}s konversation tilldelades dig"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact}s konversation tilldelades ditt team"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1313,10 +1305,6 @@ msgid "{name} copied"
 msgstr "{name} kopierad"
 
 #: src/features/settings/products/HoursTab.tsx
-msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
-msgstr "{name} räknas som öppen utom på stängda dagar; då säger chattfönstret att du är borta och automatisk tilldelning väntar."
-
-#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} räknas som öppen bara under tiderna nedan ({zone}); utanför dem säger chattfönstret att du är borta och automatisk tilldelning väntar."
 
@@ -1885,10 +1873,6 @@ msgstr "{who} ber dig godkänna det här utskicket. När du godkänner det schem
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} tilldelade dig {contact}s konversation"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} tilldelade ditt team {contact}s konversation"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} stängde ”{title}”"
@@ -2223,17 +2207,9 @@ msgstr "En konversation räknas för det team den tilldelas just nu. En medlem k
 msgid "A conversation is assigned to me"
 msgstr "En konversation tilldelas mig"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "En konversation tilldelas mitt team"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "En konversation är inaktiv"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "En konversation får dåligt betyg"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -2799,10 +2775,6 @@ msgstr "En arbetsyta har högst 100 SLA-policyer. Ta bort en först."
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "En arbetsyta innehåller ditt team, brevlådor och konversationer. Du är ägare och kan bjuda in andra senare."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "A ZIP file with everything you hold about this person."
-msgstr "En ZIP-fil med allt ni har om den här personen."
-
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2907,7 +2879,6 @@ msgstr "Aktivitet i en konversation jag följer"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Lägg till"
@@ -3039,10 +3010,6 @@ msgstr "Lägg till ett attribut som är detsamma för alla i filen, till exempel
 msgid "Add an e-mail address"
 msgstr "Lägg till en e-postadress"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Add an e-mail channel so replies can reach this address."
-msgstr "Lägg till en e-postkanal så att svar kan nå den här adressen."
-
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3074,10 +3041,6 @@ msgstr "Lägg till kanal"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Lägg till chatt på din webbplats"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Add closed days"
-msgstr "Lägg till stängda dagar"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3396,10 +3359,6 @@ msgstr "Efter en ny vidarebefordringsadress avvisas e-post till den gamla."
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Efter sammanslagningen"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "After the first message"
-msgstr "Efter det första meddelandet"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4070,10 +4029,6 @@ msgstr "En annan statussida använder redan den här adressen."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "En annan statussida har redan verifierat den här domänen. Bara en sida kan hålla ett namn."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Ett annat team"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "En annan teamadress"
@@ -4300,10 +4255,6 @@ msgstr "Tillämpas på konversationen när ett meddelande skickas med makrot; ag
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "Gäller som du väljer; sparas bara i den här webbläsaren."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "Applies at once; earlier conversations stay as they are."
-msgstr "Gäller direkt; tidigare konversationer förblir som de är."
-
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "Gäller i alla dina arbetsytor och på alla dina enheter, och för inloggnings- och aviseringsmejl."
@@ -4458,7 +4409,7 @@ msgstr "Be om ett betyg efter stängning"
 msgid "Ask for a sign-off"
 msgstr "Be om ett godkännande"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Be om en e-postadress när ingen är online"
 
@@ -4470,14 +4421,6 @@ msgstr "Be om godkännande"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Be om ändringar"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for e-mail"
-msgstr "Be om e-post"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for name"
-msgstr "Be om namn"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4622,10 +4565,6 @@ msgstr "Tilldelad dig"
 msgid "Assigned to you automatically"
 msgstr "Tilldelad dig automatiskt"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Tilldelad ditt team"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4701,10 +4640,6 @@ msgstr "Högst 10 adresser; du har {count} nu."
 msgid "At most 100 characters."
 msgstr "Högst 100 tecken."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
-msgstr "Högst 100 stängda dagar eller perioder. Helgdagar fylls inte i automatiskt."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "Högst 20 kategorier; feedback i en borttagen kategori flyttas till Övrigt när du sparar."
@@ -4717,17 +4652,9 @@ msgstr "Högst 20 villkor."
 msgid "At most 200 characters."
 msgstr "Högst 200 tecken."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 31 days when they repeat every year."
-msgstr "Högst 31 dagar när de upprepas varje år."
-
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "Högst 320 tecken; en adress som en annan kanal tar emot kan inte väljas."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 366 days at once."
-msgstr "Högst 366 dagar åt gången."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4738,10 +4665,6 @@ msgstr "Högst 50 fält. Värdena i ett raderat fält rensas från varje konvers
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Högst 50 fält. Kontakter behåller värdena i ett raderat fält som vanliga attribut."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "At most 50 members; one without access to the inbox is passed over."
-msgstr "Högst 50 medlemmar; den som saknar åtkomst till inkorgen hoppas över."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4896,7 +4819,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Tillbaka"
 
-#: src/components/ReturnedMark.tsx
+#: src/features/notifications/FeedRows.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Tillbaka från snooze"
@@ -4940,7 +4863,6 @@ msgstr "Dåligt"
 msgid "Bad only"
 msgstr "Bara dåliga"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Dåliga betyg"
@@ -4976,10 +4898,6 @@ msgstr "före {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Innan ett mål löper ut skickas en varning, och när det överskrids en avisering: till den tilldelade medlemmen, eller till dennes team när ingen är tilldelad."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Before the first message"
-msgstr "Före det första meddelandet"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5095,7 +5013,6 @@ msgstr "Botens bild"
 msgid "Both"
 msgstr "Båda"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "Båda dagarna räknas helt, i tidszonen {zoneName}."
@@ -5776,7 +5693,6 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Kontrollera att vidarebefordringsadressen är exakt den ovan."
 
 #: src/components/SettingsCard.tsx
-#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Kontrollera fälten ovan."
 
@@ -6010,7 +5926,6 @@ msgstr "Klockorna ändras den {date}; tiderna förblir {start}–{end} lokal tid
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6059,10 +5974,6 @@ msgstr "Stäng fönstret"
 msgid "Closed"
 msgstr "Stängd"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
-msgstr "Stängt hela dagen oavsett kontorstider, till exempel på helgdagar; målen för svarstid väntar."
-
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Stängd före ett svar"
@@ -6084,10 +5995,6 @@ msgstr "Stängda konversationer sparas i <0>{0} dagar</0>."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Stängda konversationer sparas tills någon raderar dem."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed days"
-msgstr "Stängda dagar"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -6449,10 +6356,6 @@ msgstr "Kontakt"
 #: src/features/settings/rules/text.ts
 msgid "Contact attribute"
 msgstr "Kontaktattribut"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kontaktens e-post"
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
@@ -6915,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Skapade en analysexport"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Skapade en export av en kontakts uppgifter"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Skapad av"
@@ -6934,10 +6833,6 @@ msgstr "Skapade API-nyckeln {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Skapade automatiseringsregeln {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Skapade kontakttaggen {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7159,7 +7054,6 @@ msgstr "Ombud"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7176,7 +7070,6 @@ msgstr "Ombud"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7198,7 +7091,6 @@ msgstr "Radera {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7476,7 +7368,6 @@ msgstr "Radera dina personliga brevlådor i {name}?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7556,10 +7447,6 @@ msgstr "Raderat team"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
 msgstr "Tog bort automatiseringsregeln {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Raderade kontakttaggen {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
@@ -7697,10 +7584,6 @@ msgstr "Direkt"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Katalog-ID (tenant), valfritt"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "Stängde av webhooken till {host}: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7915,10 +7798,6 @@ msgstr "Nere"
 msgid "Down since {since}"
 msgstr "Nere sedan {since}"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Download"
-msgstr "Ladda ner"
-
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -7942,10 +7821,6 @@ msgstr "Ladda ner originalmejlet (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Ladda ner de utelämnade raderna"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Laddade ner en export av en kontakts uppgifter"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8231,10 +8106,6 @@ msgstr "Varje rad visar en förhandsvisning av meddelandet"
 msgid "Each sender gets the message once per absence."
 msgstr "Varje avsändare får meddelandet en gång per frånvaro."
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Each visitor can mute the sound."
-msgstr "Varje besökare kan stänga av ljudet."
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Var och en med alla sina meddelanden och anteckningar"
@@ -8277,7 +8148,6 @@ msgstr "Tidigare tråd"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8294,7 +8164,6 @@ msgstr "Redigera {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Redigera {name}"
 
@@ -8645,10 +8514,6 @@ msgstr "Alla steg godkändes."
 msgid "Every type"
 msgstr "Alla typer"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Every year"
-msgstr "Varje år"
-
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8764,15 +8629,10 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Gick ut {ends}"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Expires {expires}"
-msgstr "Går ut {expires}"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Utgång"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Exportera"
@@ -8785,11 +8645,6 @@ msgstr "Exportera alla träffar (CSV)"
 msgid "Export all matching"
 msgstr "Exportera alla träffar"
 
-#: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export data"
-msgstr "Exportera data"
-
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8798,10 +8653,6 @@ msgstr "Exportfil"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Exportera en gång som en .zip-fil. Google mejlar dig en länk när den är klar; för en stor brevlåda kan det ta en dag eller mer."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export without attachments"
-msgstr "Exportera utan bilagor"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8820,7 +8671,6 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -9070,7 +8920,6 @@ msgstr "Utlösta larm fäller monitorn, lösta återställer den."
 msgid "First {shown} shown"
 msgstr "De första {shown} visas"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "Första dagen"
@@ -9182,15 +9031,6 @@ msgstr "Mappar som inte valts eller aldrig lästs"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr "Mappar med .eml-filer, en Maildir eller Proton Mails export: lägg mappen i en .zip och ladda upp den. Dess mappar blir etiketter."
 
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Follow"
-msgstr "Följ"
-
-#: src/features/settings/you/FollowCard.tsx
-msgid "Follow conversations automatically"
-msgstr "Följ konversationer automatiskt"
-
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Följ omdirigeringar"
@@ -9203,17 +9043,8 @@ msgstr "Följ systemets utseende"
 msgid "Followed conversations"
 msgstr "Konversationer du följer"
 
-#: src/features/conversation/details/Followers.tsx
-msgid "Followers"
-msgstr "Följare"
-
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
-msgid "Following"
-msgstr "Följer"
-
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
 msgid "Following"
 msgstr "Följer"
 
@@ -9271,10 +9102,6 @@ msgstr "För en mycket stor brevlåda, eller en som Yuva inte kan logga in på: 
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "För konversationer som är tilldelade mig, eller mitt team när ingen är tilldelad."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "För konversationer som tilldelats mig, eller där jag svarade sist och ingen är tilldelad."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -9687,7 +9514,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Hälsning"
@@ -9905,7 +9732,7 @@ msgstr "Till hjälp"
 msgid "Hi! Ask us anything."
 msgstr "Hej! Fråga oss vad som helst."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Hi! How can we help?"
 msgstr "Hej! Hur kan vi hjälpa till?"
 
@@ -10145,10 +9972,6 @@ msgstr "Hur de lämnade"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "Hur du skickar e-posten"
-
-#: src/features/settings/products/ChatSettings.tsx
-msgid "How visitors notice a reply while the chat window is closed."
-msgstr "Hur besökare märker ett svar när chattfönstret är stängt."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10642,14 +10465,9 @@ msgstr "Inkorgar kapar ämnesrader som är längre än 80 tecken."
 msgid "Incident"
 msgstr "Incident"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Ta med bilagor"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Include internal notes"
-msgstr "Ta med interna anteckningar"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -11065,10 +10883,6 @@ msgstr "Texten och filerna raderas för gott, och konversationen visar att du to
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Dess värden rensas från varje konversation, i bakgrunden. Det går inte att ångra."
 
-#: src/features/settings/rules/ConditionRow.tsx
-msgid "jane@example.com or example.com"
-msgstr "jane@example.com eller example.com"
-
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -11401,7 +11215,6 @@ msgstr "Senast kontrollerad {checked}; en ny post kan ta en stund att visas."
 msgid "Last checked {last}."
 msgstr "Senast kontrollerad {last}."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Sista dagen"
@@ -12973,7 +12786,6 @@ msgstr "Mitt biljettmejl kom inte fram; när kommer det?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13578,10 +13390,6 @@ msgstr "Inga kontroller"
 msgid "No checks in this range yet."
 msgstr "Inga kontroller i det här intervallet ännu."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "No closed days"
-msgstr "Inga stängda dagar"
-
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "Inga företag ännu"
@@ -14110,10 +13918,6 @@ msgstr "Ingen annan läser den här brevlådan."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Ingen annan ser det."
-
-#: src/features/conversation/details/Followers.tsx
-msgid "Nobody follows this conversation"
-msgstr "Ingen följer den här konversationen"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14706,7 +14510,6 @@ msgstr "Aviseringsinställningar"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
-#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Aviseringar"
 
@@ -14755,11 +14558,6 @@ msgstr "Avisera en medlem"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Meddela prenumeranter"
-
-#: src/features/settings/inbox/PolicyCards.tsx
-#: src/features/settings/inbox/PolicyPage.tsx
-msgid "Notify when unassigned"
-msgstr "Meddela när ingen är ansvarig"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14816,7 +14614,6 @@ msgstr "av"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15098,10 +14895,6 @@ msgstr "Bara en ägare kan bjuda in en ägare."
 msgid "Only an owner can make someone an owner."
 msgstr "Bara en ägare kan göra någon till ägare."
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Only anonymous visitors are asked, and only for what is not known yet."
-msgstr "Bara anonyma besökare tillfrågas, och bara om det som inte redan är känt."
-
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Bara som personer, utan att lägga till dem i en lista"
@@ -15307,7 +15100,6 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Bara ditt team ser det, och det ändrar ingen komponent förrän du publicerar det."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Bara ditt team ser den."
 
@@ -15630,7 +15422,6 @@ msgstr "valfritt"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16466,7 +16257,6 @@ msgstr "Välj filen som ska importeras."
 msgid "Pick the file, or drop it here"
 msgstr "Välj filen, eller släpp den här"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "Välj den första och den sista dagen."
@@ -16573,10 +16363,6 @@ msgstr "Plattform"
 msgid "Platforms"
 msgstr "Plattformar"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Play a sound for new replies"
-msgstr "Spela ett ljud vid nya svar"
-
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "Spela upp ljudet"
@@ -16658,7 +16444,6 @@ msgstr "Inställningar"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Att föredra: Yuva läser den igen när leverantören byter certifikat."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Förbereder"
@@ -18113,10 +17898,6 @@ msgstr "Förfrågans innehåll"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Required"
-msgstr "Obligatoriskt"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Required to close"
@@ -18820,7 +18601,6 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Sök"
 
@@ -19927,10 +19707,6 @@ msgstr "Visa"
 msgid "Show a message when a newer version is out"
 msgstr "Visa ett meddelande när en nyare version finns"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Show a preview of new replies"
-msgstr "Visa en förhandsvisning av nya svar"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "Visa aktivitet"
@@ -20084,7 +19860,7 @@ msgstr "Visas efter ämnesraden i de flesta inkorgar. Tomt använder designens e
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Visas i början av en konversation; högst 500 tecken. En chattkanal kan ha en egen."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "Visas före det första meddelandet. Produktens hälsning när den är tom."
 
@@ -20851,21 +20627,9 @@ msgstr "SPF godkänns för {spfDomain}, inte för avsändardomänen {from}, så 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF godkänns för {spfDomain}."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "En konversation delades upp"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Dela upp efter"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Utbruten från en annan konversation"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Meddelanden utbrutna till en ny konversation"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21540,7 +21304,6 @@ msgstr "TCP-kontroll"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -22156,10 +21919,6 @@ msgstr "De händelser du väljer skickas till den här adressen när de inträff
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "De exakta orden de såg bredvid kryssrutan eller signaturen."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The export failed on the server."
-msgstr "Exporten misslyckades på servern."
-
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Exportfilen"
@@ -22209,7 +21968,6 @@ msgstr "Filen är större än 20 MB. Dela den i mindre filer."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Filen är större än vad den här servern tar emot för en exportfil. Dela exporten, eller fråga serverns operatör."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Filen är för stor."
@@ -22222,18 +21980,10 @@ msgstr "Filen avvisades."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Filens delar raderades. Välj en korrigerad fil att ladda upp."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are gone for everyone."
-msgstr "Filerna är borta för alla."
-
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Filerna är större än de {max} som ett mejl kan innehålla. Ta bort några för att skicka det."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are too large. Export without attachments."
-msgstr "Filerna är för stora. Exportera utan bilagor."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22438,7 +22188,6 @@ msgstr "Testmejlet från den senaste kontrollen kom inte tillbaka inom 10 minute
 msgid "The last day has already passed."
 msgstr "Den sista dagen har redan passerat."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Den sista dagen är före den första."
@@ -23568,7 +23317,6 @@ msgstr "Det går inte att ångra; du skriver ”{name}” för att bekräfta."
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Det går inte att ångra."
 
@@ -23728,10 +23476,6 @@ msgstr "Det här första mejlet har en avanmälningslänk."
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Det här målet är ett steg i en tratt. Ta först bort det från tratten, eller radera tratten."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "This greeting has translations, so it cannot be empty."
-msgstr "Den här hälsningen har översättningar, så den kan inte vara tom."
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -24177,10 +23921,6 @@ msgstr "Trådar med bara ditt teams e-post"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Trådar vars sista meddelande är på eller efter"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Three exports are already running in this workspace. Try again when one finishes."
-msgstr "Tre exporter pågår redan i den här arbetsytan. Försök igen när en är klar."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -25153,7 +24893,7 @@ msgstr "Använd en annan adress"
 msgid "Use at most 200 characters."
 msgstr "Använd högst 200 tecken."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Use at most 500 characters."
 msgstr "Använd högst 500 tecken."
 
@@ -25852,10 +25592,6 @@ msgstr "Vad folk kan välja när de skickar feedback från dina appar och sidor"
 msgid "What people wrote"
 msgstr "Vad folk skrev"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "What reaches you from them is set under “{label}”."
-msgstr "Vad du får från dem ställer du in under ”{label}”."
-
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "Vad läsare söker efter"
@@ -26009,10 +25745,6 @@ msgstr "När gick de med på det?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "När diskussioner öppnas igen kan du ansluta med samma knapp."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When I reply or write a note"
-msgstr "När jag svarar eller skriver en anteckning"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "När den blir obligatorisk loggar berörda medlemmar in igen och godkänner sina anslutna appar igen."
@@ -26022,11 +25754,7 @@ msgstr "När den blir obligatorisk loggar berörda medlemmar in igen och godkän
 msgid "When it goes down"
 msgstr "När den fälls"
 
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "När den ges till ett team jag är med i och ingen är tilldelad."
-
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "När ingen är tillgänglig frågar fönstret vart svaret ska skickas."
 
@@ -26066,10 +25794,6 @@ msgstr "När någon annan tilldelar den till dig."
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When someone mentions me in a note"
-msgstr "När någon nämner mig i en anteckning"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "När någon loggar in för första gången, går med i en lista eller börjar matcha ett villkor går ett e-postmeddelande till dem efter den fördröjning du väljer."
@@ -26089,10 +25813,6 @@ msgstr "När snoozen tar slut för en konversation som är tilldelad mig, eller 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "När deras tid kommer kontrolleras villkoren igen och den som inte längre matchar hoppas över. Någon du tar bort får aldrig det här e-postmeddelandet."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "When to ask"
-msgstr "När frågan ställs"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26249,10 +25969,6 @@ msgstr "Vem som har hur många öppna konversationer"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "Den som väntat längst ligger överst; konversationer som teamet svarade på senast ligger nederst. {next} {previous} för att flytta, {enter} för att öppna."
 
-#: src/features/settings/inbox/PolicyCards.tsx
-msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
-msgstr "Vilka som får veta att ett mål snart förfaller eller har missats medan konversationen varken har en ansvarig eller ett team."
-
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Vem är det för?"
@@ -26337,14 +26053,9 @@ msgstr "Med en öppen konversation"
 msgid "With an open conversation · {waiting}"
 msgstr "Med en öppen konversation · {waiting}"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "med bilagor"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "with internal notes"
-msgstr "med interna anteckningar"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26353,10 +26064,6 @@ msgstr "Med dess sessioner och besökar-id:n. Anslutna appar får webhooken cont
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Utan vald brevlåda och kanal gäller den i alla."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "With nobody picked, everyone with access to the inbox is notified."
-msgstr "Om ingen är vald meddelas alla med åtkomst till inkorgen."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26424,7 +26131,6 @@ msgstr "Utan egen ämnesrad får de här ämnesraden på {base}: {languages}."
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Utan anonyma besökare kan bara användare som är inloggade med en identitetstoken skriva."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "utan bilagor"
@@ -26540,10 +26246,6 @@ msgstr "Skriv i en chatt eller app i stället"
 msgid "Write in Markdown…"
 msgstr "Skriv i Markdown…"
 
-#: src/features/settings/rules/ruleError.ts
-msgid "Write it without spaces or commas."
-msgstr "Skriv det utan mellanslag och kommatecken."
-
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "Skriva meddelanden och utkast"
@@ -26634,7 +26336,6 @@ msgstr "ja, i dokumentationen"
 msgid "Yesterday"
 msgstr "Igår"
 
-#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26690,10 +26391,6 @@ msgid "You are not in a workspace yet"
 msgstr "Du är ännu inte i en arbetsyta"
 
 #: src/features/conversation/details/Notifications.tsx
-msgid "You are notified here of messages, replies and notes because you follow this conversation."
-msgstr "Du får notiser om meddelanden, svar och anteckningar här eftersom du följer konversationen."
-
-#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "Du får en notis här när någon nämner dig eller tilldelar dig den."
 
@@ -26732,10 +26429,6 @@ msgstr "Du kan stänga den här fliken och gå tillbaka till appen."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Du kan stänga det här fönstret och gå tillbaka till {host}."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "You can close this; the file stays for 7 days."
-msgstr "Du kan stänga det här; filen finns kvar i 7 dagar."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26801,10 +26494,6 @@ msgstr "Du har anslutit till den här webbplatsen från den här webbläsaren ti
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "Du följer inga diskussioner. Du följer de du startar eller svarar i."
 
-#: src/features/conversation/follow.ts
-msgid "You follow this conversation"
-msgstr "Du följer den här konversationen"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "Du får en ny hemlighet en gång. I 24 timmar bär varje leverans två signaturer, en med den nya och en med den gamla hemligheten, så att du kan uppdatera din mottagare utan att förlora händelser."
@@ -26864,10 +26553,6 @@ msgstr "Du lämnade {name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "Du förlorar åtkomsten till dess konversationer direkt och dina privata utkast där raderas. Du kan komma tillbaka först när någon bjuder in dig igen."
-
-#: src/features/conversation/follow.ts
-msgid "You no longer follow this conversation"
-msgstr "Du följer inte längre den här konversationen"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

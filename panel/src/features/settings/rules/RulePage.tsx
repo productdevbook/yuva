@@ -13,7 +13,6 @@ import { useChange } from "@/features/settings/queries"
 import { isComplete, toBody } from "@/features/settings/rules/draft"
 import { isPersonal } from "@/features/settings/rules/mail"
 import { useAutomationRules } from "@/features/settings/rules/queries"
-import { useRuleError } from "@/features/settings/rules/ruleError"
 import { ActionFields, ConditionFields, useRuleInbox, WhenFields } from "@/features/settings/rules/RuleParts"
 import { RunsCard } from "@/features/settings/rules/RunsCard"
 import { useAutomationText } from "@/features/settings/rules/text"
@@ -26,6 +25,7 @@ import { useSession } from "@/lib/session"
 import { LastRun } from "@/features/settings/rules/RunFigures"
 import { canTry, TryPast } from "@/features/settings/rules/TryPast"
 import {
+  apiError,
   useDraft,
   NameCard,
   WhenCard,
@@ -152,21 +152,9 @@ function NewRule() {
   const { t } = useLingui()
   const { navigate, replace } = useRouter()
   const { workspaceId: ws } = useSession()
-  const form = useDraft(null)
-  const body = toBody(form.draft)
+  const d = useDraft(null)
+  const body = toBody(d.draft)
   const save = useChange(() => unwrap(api.POST("/v1/automation-rules", { body })), keys.automationRules(ws))
-  const { issue, error, clear } = useRuleError(save)
-  const d: typeof form = {
-    ...form,
-    set: (p) => {
-      clear()
-      form.set(p)
-    },
-    onInbox: (inboxId) => {
-      clear()
-      form.onInbox(inboxId)
-    },
-  }
   return (
     <SettingsPage part="automation" back={{ label: t`Rules`, to: LIST }} title={t`New rule`}>
       <CardStack>
@@ -176,7 +164,7 @@ function NewRule() {
           changed
           ready={isComplete(d.draft, isPersonal(d.inbox))}
           saving={save.isPending}
-          error={error}
+          error={apiError(save.error)}
           submit={<Trans>Create rule</Trans>}
           preview={
             canTry(d.draft.trigger, d.draft.inboxId) && (
@@ -201,7 +189,7 @@ function NewRule() {
             <span className="text-sm font-medium">
               <Trans>If all of these match</Trans>
             </span>
-            <ConditionFields {...d} issue={issue} />
+            <ConditionFields {...d} />
           </div>
           <div className="flex flex-col gap-2">
             <span className="text-sm font-medium">

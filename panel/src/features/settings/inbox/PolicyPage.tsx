@@ -9,14 +9,11 @@ import { Badge } from "@/components/ui/badge"
 import { TextField } from "@/features/settings/inputs"
 import {
   checkTargets,
-  MAX_NOTIFIED,
-  NotifyFields,
   ScopeFields,
   scopeBody,
   scopeOf,
   TargetsFields,
   targetsOf,
-  useCurrentMembers,
   usePolicyText,
 } from "@/features/settings/inbox/policyForm"
 import { Loaded } from "@/features/settings/Loaded"
@@ -29,14 +26,7 @@ import { keys } from "@/lib/keys"
 import { useConfirm } from "@/lib/confirm"
 import { useSession } from "@/lib/session"
 import { useSlaPolicies } from "@/lib/workspace"
-import {
-  useScopeText,
-  NameCard,
-  TargetsCard,
-  ScopeCard,
-  NotifyCard,
-  EnabledCard,
-} from "@/features/settings/inbox/PolicyCards"
+import { useScopeText, NameCard, TargetsCard, ScopeCard, EnabledCard } from "@/features/settings/inbox/PolicyCards"
 
 const LIST = "/settings/sla"
 
@@ -105,7 +95,6 @@ function Editor({ policy, place }: { policy: SlaPolicy; place: number }) {
         <NameCard policy={policy} />
         <TargetsCard policy={policy} />
         <ScopeCard policy={policy} />
-        <NotifyCard policy={policy} />
         <EnabledCard policy={policy} />
         <DangerCard
           title={<Trans>Delete the policy</Trans>}
@@ -129,8 +118,6 @@ function NewPolicy() {
   const [name, setName] = useState("")
   const [targets, setTargets] = useState(() => targetsOf())
   const [scope, setScope] = useState(() => scopeOf())
-  const [picked, setPicked] = useState<string[]>([])
-  const notified = useCurrentMembers()(picked)
   const c = checkTargets(targets)
   const save = useChange(
     () =>
@@ -144,7 +131,6 @@ function NewPolicy() {
             next_reply_minutes: c.next,
             resolution_minutes: c.resolution,
             warn_minutes: c.warn,
-            notify_member_ids: notified,
           },
         })
       ),
@@ -158,7 +144,7 @@ function NewPolicy() {
           title={<Trans>New policy</Trans>}
           text={<Trans>It is added at the end of the list; move it up to apply it before others.</Trans>}
           changed
-          ready={!!name.trim() && c.ok && notified.length <= MAX_NOTIFIED}
+          ready={!!name.trim() && c.ok}
           saving={save.isPending}
           error={save.error}
           submit={<Trans>Create policy</Trans>}
@@ -177,7 +163,6 @@ function NewPolicy() {
           />
           <TargetsFields value={targets} onChange={setTargets} />
           <ScopeFields value={scope} onChange={setScope} />
-          <NotifyFields label={<Trans>Notify when unassigned</Trans>} value={notified} onChange={setPicked} />
         </SaveCard>
       </CardStack>
     </SettingsPage>
