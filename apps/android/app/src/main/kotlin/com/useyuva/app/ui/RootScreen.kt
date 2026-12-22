@@ -62,6 +62,7 @@ import com.useyuva.app.push.Pushes
 import com.useyuva.app.push.Route as NoticeRoute
 import com.useyuva.app.signin.SignIn
 import com.useyuva.app.ui.inbox.InboxScreen
+import com.useyuva.app.ui.settings.SettingsScreen
 import com.useyuva.app.ui.thread.ThreadScreen
 import com.useyuva.app.workspace.Workspace
 import kotlin.coroutines.cancellation.CancellationException
@@ -143,7 +144,7 @@ private fun OpenBrowser(signIn: SignIn) {
 }
 
 /** What is opened from the inbox of a workspace. */
-enum class Page { Activity, Account, Outbox }
+enum class Page { Activity, Settings, Outbox }
 
 /** Where the member is in the open workspace. */
 private data class Place(val workspace: String?, val page: Page? = null, val conversation: String? = null) {
@@ -213,8 +214,8 @@ private fun Workspaces(accounts: Accounts, signIn: SignIn, pushes: Pushes, onAdd
                 place.page?.let { add(Route.Opened(id, it)) }
                 place.conversation?.let { add(Route.Thread(id, it)) }
             }
-            OnePane(
-                stack,
+            PageStack(
+                stack, Route::depth,
                 onBack = {
                     when {
                         place.conversation != null -> saved = place.copy(conversation = null)
@@ -299,7 +300,7 @@ private class Screens(
         val close = { closePage(place) }
         when (page) {
             Page.Activity -> workspace?.let { open -> ActivityScreen(open, close) { onPlace(place.copy(conversation = it)) } }
-            Page.Account -> AccountScreen(account, accounts, pushes, close) { onSignOut(account) }
+            Page.Settings -> workspace?.let { open -> SettingsScreen(account, open, pushes, close) { onSignOut(account) } }
             Page.Outbox -> workspace?.let { open -> OutboxScreen(open.outbox, close) { onPlace(place.copy(conversation = it)) } }
         }
     }
@@ -366,7 +367,7 @@ private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: 
 
 /** The last of the stack over the others. The back gesture moves between them under the finger. */
 @Composable
-private fun OnePane(stack: List<Route>, onBack: () -> Unit, content: @Composable (Route) -> Unit) {
+fun <T : Any> PageStack(stack: List<T>, depth: (T) -> Int, onBack: () -> Unit, content: @Composable (T) -> Unit) {
     val scope = rememberCoroutineScope()
     val top = stack.last()
     val shown = remember { SeekableTransitionState(top) }
@@ -385,7 +386,7 @@ private fun OnePane(stack: List<Route>, onBack: () -> Unit, content: @Composable
     rememberTransition(shown).AnimatedContent(
         Modifier.fillMaxSize(),
         transitionSpec = {
-            val way = if (targetState.depth >= initialState.depth) towards else -towards
+            val way = if (depth(targetState) >= depth(initialState)) towards else -towards
             (slideInHorizontally { it / 4 * way } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 * way } + fadeOut())
         },
     ) { content(it) }

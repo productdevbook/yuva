@@ -9,6 +9,7 @@ import com.useyuva.app.api.Message
 import com.useyuva.app.api.ServerTime
 import com.useyuva.app.api.decodeOrNull
 import com.useyuva.app.sha256
+import com.useyuva.app.size
 import com.useyuva.app.writeAtomically
 import java.io.File
 import java.io.IOException
@@ -138,16 +139,21 @@ class ConversationCache(
             is RealtimeEvent.ContactGone -> remove { it.contactId == event.contact }
             is RealtimeEvent.InboxAccess -> if (!event.granted) remove { it.inboxId == event.inbox }
             // The events that were missed may have named anything.
-            RealtimeEvent.Reload -> {
-                outdate { true }
-                enqueue {
-                    attachments.deleteAll()
-                    folder.deleteRecursively()
-                }
-            }
+            RealtimeEvent.Reload -> clear()
             else -> Unit
         }
     }
+
+    fun clear() {
+        outdate { true }
+        enqueue {
+            attachments.deleteAll()
+            folder.deleteRecursively()
+        }
+    }
+
+    /** The bytes of everything that is kept. */
+    suspend fun size(): Long = withContext(queue) { synchronized(this@ConversationCache) { folder.size() + attachments.size() } }
 
     /** Removes everything and keeps nothing more. */
     @Synchronized

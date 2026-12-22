@@ -251,6 +251,16 @@ class PushTest {
     }
 
     @Test
+    fun aRemovedDeviceComesBackWithTheApp() = test {
+        val pushes = registered()
+        val id = accounts.items.single().id
+        pushes.removed(id)
+        assertEquals(Registration.Removed, pushes.registrations[id])
+        pushes.update()
+        until { pushes.registrations[id] == Registration.Registered }
+    }
+
+    @Test
     fun aNewTokenIsToldAgainUntilTheServerHasIt() = test {
         val pushes = registered()
         service.token = "new-token"

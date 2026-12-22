@@ -12,6 +12,7 @@ import com.useyuva.app.api.Conversation
 import com.useyuva.app.api.ConversationCounts
 import com.useyuva.app.api.Directory
 import com.useyuva.app.api.Inbox
+import com.useyuva.app.api.Me
 import com.useyuva.app.api.Member
 import com.useyuva.app.api.Requests
 import com.useyuva.app.api.Socket
@@ -67,6 +68,7 @@ class Workspace(
 
     val conversations = ConversationList(this)
     val activity = Activity(this)
+    val settings = MemberSettings(this)
     private var open: Timeline? = null
 
     private val told = MutableSharedFlow<RealtimeEvent>(extraBufferCapacity = Int.MAX_VALUE)
@@ -91,6 +93,11 @@ class Workspace(
     } catch (error: Exception) {
         if (Accounts.concernsTheSignIn(error)) accounts.handle(error, account.id)
         throw error
+    }
+
+    /** The list of workspaces shows the member's new name too. */
+    fun show(me: Me) {
+        accounts.show(me, account.id)
     }
 
     // Shared between the screens

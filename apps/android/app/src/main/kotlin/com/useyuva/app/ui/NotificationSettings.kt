@@ -8,16 +8,13 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -59,7 +56,7 @@ fun NotificationReason(pushes: Pushes) {
 
 /** Whether a workspace can notify, and the way to change it. */
 @Composable
-fun NotificationSection(account: Account, pushes: Pushes) {
+fun permissionTile(account: Account, pushes: Pushes): Tile {
     val context = LocalContext.current
     val ask = rememberLauncherForActivityResult(RequestPermission()) { pushes.asked() }
     val registration = pushes.registrations[account.id]
@@ -67,34 +64,23 @@ fun NotificationSection(account: Account, pushes: Pushes) {
         !pushes.isOffered -> R.string.notify_unavailable to stringResource(R.string.notify_not_built)
         pushes.permission == Pushes.Permission.NotAsked -> R.string.notify_turn_on to null
         pushes.permission == Pushes.Permission.Denied -> R.string.notify_off to stringResource(R.string.notify_denied)
-        registration == Pushes.Registration.Registered -> R.string.notify_on to null
-        registration == Pushes.Registration.Elsewhere -> R.string.notify_off to stringResource(R.string.notify_elsewhere)
-        registration == Pushes.Registration.NotOffered ->
-            R.string.notify_unavailable to stringResource(R.string.notify_not_offered, account.server.name)
-        registration == Pushes.Registration.Failed -> R.string.notify_failed to stringResource(R.string.notify_failed_text)
-        else -> R.string.notify_turning_on to null
-    }
-    val shapes = ListItemDefaults.segmentedShapes(0, 1)
-    val onClick: (() -> Unit)? = when {
-        !pushes.isOffered -> null
-        pushes.permission == Pushes.Permission.NotAsked -> ({ ask.launch(Manifest.permission.POST_NOTIFICATIONS) })
-        else -> ({ context.openNotificationSettings() })
-    }
-    val supporting = @Composable { Text(listOfNotNull(stringResource(state), hint).joinToString("\n")) }
-    val icon = @Composable { Icon(Icons.Bell, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
-    val label = @Composable { Text(stringResource(R.string.notifications)) }
-    Column(Modifier.padding(top = 24.dp)) {
-        if (onClick == null) {
-            SegmentedListItem(
-                shapes = shapes, colors = tileColors(), leadingContent = icon, supportingContent = supporting, contentPadding = ItemPadding, content = label,
-            )
-        } else {
-            SegmentedListItem(
-                onClick = onClick, shapes = shapes, colors = tileColors(), leadingContent = icon, supportingContent = supporting,
-                contentPadding = ItemPadding, content = label,
-            )
+        else -> when (registration) {
+            Pushes.Registration.Registered -> R.string.notify_on to null
+            Pushes.Registration.Elsewhere -> R.string.notify_off to stringResource(R.string.notify_elsewhere)
+            Pushes.Registration.NotOffered -> R.string.notify_unavailable to stringResource(R.string.notify_not_offered, account.server.name)
+            Pushes.Registration.Failed -> R.string.notify_failed to stringResource(R.string.notify_failed_text)
+            Pushes.Registration.Removed -> R.string.notify_removed to stringResource(R.string.notify_removed_text)
+            null -> R.string.notify_turning_on to null
         }
     }
+    return Tile(
+        stringResource(R.string.push_notifications), listOfNotNull(stringResource(state), hint).joinToString("\n"), Icons.Bell,
+        onClick = when {
+            !pushes.isOffered -> null
+            pushes.permission == Pushes.Permission.NotAsked -> ({ ask.launch(Manifest.permission.POST_NOTIFICATIONS) })
+            else -> ({ context.openNotificationSettings() })
+        },
+    )
 }
 
 private fun Context.openNotificationSettings() =

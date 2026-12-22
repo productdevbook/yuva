@@ -10,6 +10,8 @@ sealed interface Failure {
     data object NotFound : Failure
     data class Refused(val detail: String?) : Failure
 
+    data object PushOff : Failure
+
     /** A file is more than one message can hold. */
     data class TooLarge(val name: String) : Failure
 

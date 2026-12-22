@@ -41,7 +41,7 @@ class Pushes(private val accounts: Accounts, private val dependencies: Dependenc
     enum class Permission { NotAsked, Denied, Allowed }
 
     /** With [Elsewhere] the pushes of the workspace go to another of its members, who is signed in here too. */
-    enum class Registration { Registered, Elsewhere, NotOffered, Failed }
+    enum class Registration { Registered, Elsewhere, NotOffered, Failed, Removed }
 
     private val service = dependencies.service
     private val notifications = dependencies.notifications
@@ -136,6 +136,11 @@ class Pushes(private val accounts: Accounts, private val dependencies: Dependenc
         notifications.cancel { it.startsWith("$id ") }
         replying.values.filter { it.account == id }.forEach(::close)
         if (signedIn().isEmpty() || Registration.Elsewhere in registrations.values) registerAll()
+    }
+
+    /** The member removed this device. It is registered again when the app comes to the front. */
+    fun removed(id: String) {
+        registrations += id to Registration.Removed
     }
 
     /** Registers with a new token. False when it has to be tried again. */

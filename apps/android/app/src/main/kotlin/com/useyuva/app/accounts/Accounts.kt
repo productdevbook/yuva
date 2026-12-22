@@ -310,15 +310,21 @@ class Accounts(private val dependencies: Dependencies) {
         if (changes[id] != change || account(id) == null) return
         result.fold(
             onSuccess = { me ->
-                val current = Account.from(account.server, account.memberId, me, dependencies.clock.now())
-                    ?: return leave(id)
-                items = items.map { if (it.id == id) current else it }
-                troubles -= id
-                save()
+                if (!show(me, id)) return leave(id)
                 outbox(id)?.start()
             },
             onFailure = { handle(it, id) },
         )
+    }
+
+    /** Says whether the person is still a member. */
+    fun show(me: Me, id: String): Boolean {
+        val old = account(id)?.takeIf { it.state != Account.State.SignedOut } ?: return true
+        val current = Account.from(old.server, old.memberId, me, dependencies.clock.now()) ?: return false
+        items = items.map { if (it.id == id) current else it }
+        troubles -= id
+        save()
+        return true
     }
 
     /** Every screen of a workspace hands its failed requests here; the state they mean applies to that workspace only. */

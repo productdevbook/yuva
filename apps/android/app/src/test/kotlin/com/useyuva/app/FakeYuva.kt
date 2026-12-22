@@ -63,6 +63,7 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
     @Volatile private var refused = 0
     @Volatile var refreshStatus = 200
     @Volatile var appsOff = false
+    @Volatile var person = person()
     @Volatile var meProblem: Pair<Int, String>? = null
     @Volatile var refreshDelay = Duration.ZERO
     @Volatile var meDelay = Duration.ZERO
@@ -119,7 +120,7 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
                 synchronized(this) { grants.removeAll { it.refresh == values["token"] || values["token"] in it.used } }
                 Answer(200, "")
             }
-            "/v1/me" -> me(request).also { delay(meDelay) }
+            "/v1/me" -> (if (request.method == "GET") me(request) else workspace(request)).also { delay(meDelay) }
             else -> workspace(request)
         }
     }
@@ -190,8 +191,10 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
         val memberships = members.joinToString(",") {
             """{"workspace":{"id":"${it.workspace}","name":"${it.name}"},"member_id":"${it.id}","role":"auditor","unread":${it.unread}}"""
         }
-        return Answer(200, """{"person":{"id":"p1","email":"ada@example.com","name":"Ada"},"memberships":[$memberships]}""")
+        return Answer(200, """{"person":$person,"memberships":[$memberships]}""")
     }
+
+    fun person(name: String = "Ada", extra: String = "") = """{"id":"p1","email":"ada@example.com","name":"$name"$extra}"""
 
     private fun answer(grant: Grant) = Answer(
         200,

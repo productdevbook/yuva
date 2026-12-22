@@ -4,7 +4,21 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class Inbox(val id: String, val name: String, val mailbox: Mailbox? = null) {
+data class Inbox(
+    val id: String,
+    val name: String,
+    val mailbox: Mailbox? = null,
+    val mode: Mode = Mode.UNKNOWN,
+    /** What replies end with when the member has no signature of their own. */
+    val signature: String = "",
+) {
+    @Serializable
+    enum class Mode {
+        @SerialName("live") LIVE,
+        @SerialName("async") ASYNC,
+        @SerialName("unknown") UNKNOWN,
+    }
+
     @Serializable
     enum class Access {
         @SerialName("owner") OWNER,
