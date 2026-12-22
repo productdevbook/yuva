@@ -497,7 +497,7 @@ public actor YuvaClient {
         if stored.isAnotherUser(subject) {
             files.clear()
             helpRatings = [:]
-            outboxRuntime.aiChoice = nil
+            changeOutboxUser()
             clearUnread()
         }
         adoptOutbox(subject)

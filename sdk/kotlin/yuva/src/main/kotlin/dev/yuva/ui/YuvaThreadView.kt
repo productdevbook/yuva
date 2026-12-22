@@ -78,11 +78,13 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -182,6 +184,7 @@ internal class ThreadState(
     conversationId: String?,
     private val scope: CoroutineScope,
     private var helpArticleId: String? = null,
+    private val chosen: MutableState<Pair<AiChoice, String>?> = mutableStateOf(null),
 ) {
     val email = EmailCapture(client, scope)
     var conversationId by mutableStateOf(conversationId)
@@ -190,8 +193,8 @@ internal class ThreadState(
     var inbox by mutableStateOf<YuvaInbox?>(null)
     var memberReadAt by mutableStateOf<Instant?>(null)
     var typingAuthor by mutableStateOf<YuvaMessageAuthor?>(null)
-    var aiChoice by mutableStateOf(client.outboxQueue.aiChoice)
-        private set
+    val aiChoice: AiChoice?
+        get() = chosen.value?.takeIf { it.second == client.outboxQueue.userKey }?.first
     private var askingPerson by mutableStateOf(false)
     var connected by mutableStateOf(true)
     var loading by mutableStateOf(conversationId != null)
@@ -286,6 +289,7 @@ internal class ThreadState(
                     removed = true
                 }
                 is YuvaEvent.ConversationUpdated -> if (event.conversationId == conversationId) {
+                    event.aiHandling?.let { conversation = conversation?.copy(aiHandling = it) }
                     conversation = runCatching { client.conversation(event.conversationId) }.getOrNull()
                         ?.withFeedbackProgress(event.feedbackProgress) ?: conversation
                 }
@@ -324,6 +328,7 @@ internal class ThreadState(
                 }
                 is YuvaEvent.OutboxChanged -> {
                     withdrawDraft()
+                    if (aiChoice == null) chosen.value = null
                     if (event.conversationId == conversationId) syncOutbox()
                 }
                 is YuvaEvent.ResyncRequired -> load(refresh = true)
@@ -355,8 +360,7 @@ internal class ThreadState(
         get() = conversation?.aiHandling == true && !askingPerson && items.none { it.askPerson }
 
     fun choose(choice: AiChoice) {
-        client.outboxQueue.aiChoice = choice
-        aiChoice = choice
+        chosen.value = choice to client.outboxQueue.userKey
     }
 
     suspend fun askPerson(body: String): Exception? {
@@ -410,7 +414,7 @@ internal class ThreadState(
         val body = text.trim()
         if (body.isEmpty() && uploads.isEmpty()) return null
         stopTyping()
-        val choice = if (conversationId == null) client.outboxQueue.aiChoice else null
+        val choice = if (aiIntro?.askConsent == true) aiChoice else null
         return enqueue(body, uploads, askPerson = choice == AiChoice.PERSON, aiConsent = choice == AiChoice.AGENT)
     }
 
@@ -486,7 +490,7 @@ internal class ThreadState(
         val id = delivery.message.conversationId
         if (id == conversationId) return
         conversationId = id
-        aiChoice = null
+        chosen.value = null
         helpArticleId = null
         items.removeAll { it.message != null && it.message.conversationId != id }
         olderCursor = null
@@ -643,7 +647,8 @@ private fun ThreadContent(
     YuvaUpdatePrompt(client)
     val scope = rememberCoroutineScope()
     val links = LocalUriHandler.current
-    val state = remember(client, conversationId) { ThreadState(client, conversationId, scope, helpArticleId) }
+    val chosen = rememberSaveable(client, conversationId) { mutableStateOf<Pair<AiChoice, String>?>(null) }
+    val state = remember(client, conversationId) { ThreadState(client, conversationId, scope, helpArticleId, chosen) }
     val context = LocalContext.current
     val uploads = remember { mutableStateListOf<YuvaUpload>() }
     val listState = rememberLazyListState()

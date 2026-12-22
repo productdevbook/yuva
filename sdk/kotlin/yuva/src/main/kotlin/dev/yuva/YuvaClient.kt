@@ -625,7 +625,7 @@ class YuvaClient internal constructor(
         if (stored.isAnotherUser(subject)) {
             files.clear()
             helpRatings.clear()
-            outboxQueue.aiChoice = null
+            outboxQueue.changeUser()
             unread.clear()
         }
         outboxQueue.adopt(subject)

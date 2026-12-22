@@ -1242,8 +1242,9 @@ As built (Y-406): `api/cmd/ai-release-test`, its work in `api/internal/ai/eval`,
   card, `askPerson()`. Older app versions keep working: they treat `bot` as the team and show its typing
   **[Exists]**, and the first sentence says it is an AI.
   As built (Y-415): the outbox keeps `askPerson` and `aiConsent` with a message, so a retry asks for the same. The
-  consent choice lives in memory until the first message is delivered or the user signs out; a message without a choice
-  carries neither field. The line and the card stand in the conversation above the composer, so the largest text sizes
+  consent choice belongs to the composer it was made in, until its first message is delivered or the user signs out; a
+  later message that waits with the first one keeps its choice, also after a restart, and a merge drops the consent of the
+  messages it moves. A message without a choice carries neither field. The line and the card stand in the conversation above the composer, so the largest text sizes
   can scroll them.
 - No text streaming: step C needs the whole answer, and answers are short.
 

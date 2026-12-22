@@ -26,7 +26,8 @@ final class ThreadModel {
     var inbox: YuvaInbox?
     var memberReadAt: Date?
     var typingAuthor: YuvaMessageAuthor?
-    var aiChoice: AiChoice?
+    private(set) var aiChoice: AiChoice?
+    private var choiceUser = 0
     private var askingPerson = false
     var connected = true
     var loading = false
@@ -65,11 +66,11 @@ final class ThreadModel {
         defer { loading = false }
         await syncOutbox()
         loading = items.isEmpty && conversationId != nil
-        aiChoice = conversationId == nil ? await client.aiChoice : nil
         do {
             let refreshed = refresh ? (try? await client.refreshSession()) : nil
             let session = if let refreshed { refreshed } else { try await client.start() }
             withdrawDraft(await client.outboxGeneration)
+            withdrawChoice(await client.outboxUser)
             inbox = session.inbox
             email.update(session.contact)
             unloaded = false
@@ -133,8 +134,10 @@ final class ThreadModel {
                 ratingChoice = nil
                 items = []
                 removed = true
-            case .conversationUpdated(let id, _, _, _, let progress, _):
-                if id == conversationId, let updated = try? await client.conversation(id: id) {
+            case .conversationUpdated(let id, _, _, _, let progress, let aiHandling):
+                guard id == conversationId else { continue }
+                if let aiHandling { conversation?.aiHandling = aiHandling }
+                if let updated = try? await client.conversation(id: id) {
                     conversation = updated.settingFeedbackProgress(progress)
                 }
             case .read(let id, let readAt):
@@ -170,6 +173,7 @@ final class ThreadModel {
                 if unloaded { await load() } else { await syncOutbox() }
             case .outboxChanged(let id):
                 withdrawDraft(await client.outboxGeneration)
+                withdrawChoice(await client.outboxUser)
                 if id == conversationId { await syncOutbox() }
             case .resyncRequired:
                 await load(refresh: true)
@@ -193,9 +197,12 @@ final class ThreadModel {
         conversation?.aiHandling == true && !askingPerson && !items.contains(where: \.askPerson)
     }
 
-    func choose(_ choice: AiChoice) async {
-        aiChoice = choice
-        await client.chooseAi(choice)
+    func choose(_ choice: AiChoice) { aiChoice = choice }
+
+    private func withdrawChoice(_ user: Int) {
+        guard user != choiceUser else { return }
+        choiceUser = user
+        aiChoice = nil
     }
 
     func askPerson() async -> String? {
@@ -241,7 +248,8 @@ final class ThreadModel {
         let body = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !body.isEmpty || !uploads.isEmpty else { return nil }
         stopTyping()
-        let choice = conversationId == nil ? await client.aiChoice : nil
+        let shown = aiIntro?.askConsent == true ? aiChoice : nil
+        let choice = await client.outboxUser == choiceUser ? shown : nil
         return await enqueue(body, uploads: uploads, askPerson: choice == .person, aiConsent: choice == .agent)
     }
 
@@ -511,7 +519,7 @@ public struct YuvaThreadView: View {
                     if let ai = model.aiIntro {
                         AiIntro(ai: ai, choice: model.aiChoice) { choice in
                             writing = true
-                            Task { await model.choose(choice) }
+                            model.choose(choice)
                         }
                     }
                     ForEach(ThreadLayout.rows(model.items)) { row in

@@ -107,7 +107,9 @@ internal data class OutboxIndex(
         val draft = drafts[lane]
         val others = drafts - lane
         return copy(
-            messages = messages.map { if (it.conversationId == from) it.copy(conversationId = target) else it },
+            messages = messages.map {
+                if (it.conversationId != from) it else it.copy(conversationId = target, aiConsent = from == null && it.aiConsent)
+            },
             drafts = if (draft == null || target in others) others else others + (target to draft),
         )
     }
@@ -229,7 +231,8 @@ internal class OutboxQueue(
     @Volatile var generation = 0
         private set
 
-    @Volatile var aiChoice: AiChoice? = null
+    @Volatile var userKey: String = UUID.randomUUID().toString()
+        private set
 
     private val subject: String? get() = user.let { if (it == null) storedSubject() else it.subject }
 
@@ -247,15 +250,21 @@ internal class OutboxQueue(
     ): YuvaOutboxMessage {
         val allowed = limits()
         attachments.firstNotNullOfOrNull(allowed::refusal)?.let { throw it.error }
+        val target = conversationId ?: follows?.let { delivered[it] }?.message?.conversationId
+        val first = if (target == null && !askPerson && !aiConsent) {
+            store.read().messages.firstOrNull { it.conversationId == null }
+        } else {
+            null
+        }
         val entry = OutboxEntry(
             clientId = UUID.randomUUID().toString(),
-            conversationId = conversationId ?: follows?.let { delivered[it] }?.message?.conversationId,
+            conversationId = target,
             body = body,
             helpArticleId = helpArticleId,
             files = attachments.map { OutboxEntry.StoredFile(it.filename, it.contentType, it.data.size.toLong()) },
             createdAt = Instant.now(),
-            askPerson = askPerson,
-            aiConsent = aiConsent,
+            askPerson = askPerson || first?.askPerson == true,
+            aiConsent = aiConsent || first?.aiConsent == true,
         )
         store.add(entry, attachments, subject)
         changed(entry.conversationId)
@@ -358,9 +367,15 @@ internal class OutboxQueue(
         generation++
         sending.clear()
         delivered.clear()
-        aiChoice = null
         store.clear()
-        conversations.forEach(changed)
+        (conversations - null).forEach(changed)
+        changeUser()
+    }
+
+    @Synchronized
+    fun changeUser() {
+        userKey = UUID.randomUUID().toString()
+        changed(null)
     }
 
     private fun stop(lane: String) {
@@ -475,7 +490,6 @@ internal class OutboxQueue(
         val from = entry.conversationId
         val target = delivery.message.conversationId
         delivered[entry.clientId] = delivery
-        if (from == null) aiChoice = null
         store.update(subject) { index ->
             val left = index.copy(messages = index.messages.filter { it.clientId != entry.clientId })
             if (target == from) left else left.move(from, target)

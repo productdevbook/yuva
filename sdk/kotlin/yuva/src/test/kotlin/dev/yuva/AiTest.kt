@@ -177,11 +177,10 @@ class AiTest {
         ).forEach { (choice, flag, other) ->
             val before = server.attempts.size
             withContext(ui) {
-                ThreadState(client, null, scope).run {
-                    choose(AiChoice.entries.first { it != choice })
-                    choose(choice)
-                }
                 val thread = ThreadState(client, null, scope)
+                thread.load()
+                thread.choose(choice)
+                ThreadState(client, null, scope).choose(AiChoice.entries.first { it != choice })
                 thread.load()
                 assertEquals(choice, thread.aiChoice)
                 assertNull(thread.send("hi", emptyList()))
@@ -191,7 +190,6 @@ class AiTest {
                 }
                 server.attempts.last().let { assertTrue(it.has(flag) && !it.has(other)) }
                 assertNull(thread.aiChoice)
-                assertNull(client.outboxQueue.aiChoice)
 
                 assertNull(thread.send("more", emptyList()))
                 until { server.attempts.size == before + 2 }
@@ -214,12 +212,86 @@ class AiTest {
     }
 
     @Test
+    fun aChoiceInOneComposerIsNotSentFromAnother() = runBlocking {
+        server.inboxExtra = asks
+        val client = client()
+        withContext(ui) {
+            val thread = ThreadState(client, null, scope)
+            thread.load()
+            ThreadState(client, null, scope).run {
+                load()
+                choose(AiChoice.AGENT)
+            }
+            assertNull(thread.aiChoice)
+            assertNull(thread.send("hi", emptyList()))
+        }
+        until { server.attempts.size == 1 }
+        server.attempts.single().let { assertFalse(it.has("ask_person") || it.has("ai_consent")) }
+    }
+
+    @Test
     fun signingOutForgetsTheChoice() = runBlocking {
+        server.inboxExtra = asks
+        val client = client()
+        withContext(ui) {
+            val thread = ThreadState(client, null, scope)
+            thread.load()
+            thread.choose(AiChoice.AGENT)
+            client.signOut()
+            assertNull(thread.aiChoice)
+            assertNull(thread.send("hi", emptyList()))
+        }
+        until { server.attempts.size == 1 }
+        assertFalse(server.attempts.single().has("ai_consent"))
+    }
+
+    @Test
+    fun afterARestartALaterMessageKeepsTheChoiceOfTheFirst() = runBlocking {
+        server.inboxExtra = asks
+        for ((choice, flag) in listOf(AiChoice.AGENT to "ai_consent", AiChoice.PERSON to "ask_person")) {
+            val root = folder.newFolder()
+            val accepted = server.accepted.size
+            server.refuse(400, "validation_failed")
+            withContext(ui) {
+                val first = ThreadState(client(server, MemoryStore(), outbox = root), null, scope)
+                first.load()
+                first.choose(choice)
+                assertNull(first.send("one", emptyList()))
+                until {
+                    first.syncOutbox()
+                    first.items.lastOrNull()?.state == DeliveryState.FAILED
+                }
+                val restarted = ThreadState(client(server, MemoryStore(), outbox = root), null, scope)
+                restarted.load()
+                assertEquals(listOf("one"), restarted.items.map { it.body })
+                assertNull(restarted.send("two", emptyList()))
+                until { server.accepted.size == accepted + 1 }
+            }
+            server.accepted.last().let { assertTrue(it.body == "two" && it.has(flag)) }
+        }
+    }
+
+    @Test
+    fun consentStaysBehindWhenAConversationIsMerged() = runBlocking {
         val client = client()
         client.start()
-        client.outboxQueue.aiChoice = AiChoice.AGENT
-        client.signOut()
-        assertNull(client.outboxQueue.aiChoice)
+        server.refuse(400, "validation_failed")
+        val sent = client.outbox.send("c2", "hi", aiConsent = true)
+        until { client.outbox.pending("c2").firstOrNull()?.state == YuvaOutboxState.FAILED }
+        assertTrue(server.attempts.last().has("ai_consent"))
+        client.handle("""{"type":"conversation.removed","data":{"id":"c2","merged_into_id":"c1"}}""")
+        client.outbox.retry(sent.clientId)
+        until { server.accepted.map { it.conversationId } == listOf("c1") }
+        assertFalse(server.attempts.last().has("ai_consent"))
+    }
+
+    @Test
+    fun aNewConversationKeepsTheConsentOfItsWaitingMessages() {
+        val entry = OutboxEntry(clientId = "a", body = "hi", createdAt = Instant.now(), aiConsent = true)
+        val created = OutboxIndex(messages = listOf(entry)).move(null, "c2")
+        assertEquals("c2" to true, created.messages.single().let { it.conversationId to it.aiConsent })
+        val merged = created.move("c2", "c1")
+        assertEquals("c1" to false, merged.messages.single().let { it.conversationId to it.aiConsent })
     }
 
     @Test
@@ -278,6 +350,20 @@ class AiTest {
                 """{"type":"typing","data":{"conversation_id":"c1","typing":true,"author":{"type":"bot","ai":true,"name":"Luna"}}}""",
             )
             until { thread.typingAuthor?.ai == true }
+            listening.cancel()
+        }
+    }
+
+    @Test
+    fun theButtonGoesWhenTheRefreshAfterAHandoverFails() = runBlocking {
+        val client = client()
+        withContext(ui) {
+            val thread = started(client)
+            assertTrue(thread.canAskPerson)
+            val listening = scope.launch(start = CoroutineStart.UNDISPATCHED) { thread.listen() }
+            server.reply("GET /client/v1/conversations/c1", 500, "")
+            client.handle("""{"type":"conversation.updated","data":{"id":"c1","status":"open","ai_handling":false}}""")
+            until { !thread.canAskPerson }
             listening.cancel()
         }
     }

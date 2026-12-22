@@ -97,6 +97,7 @@ struct OutboxIndex: Codable, Sendable {
     mutating func move(from: String?, to target: String) {
         for position in messages.indices where messages[position].conversationId == from {
             messages[position].conversationId = target
+            if from != nil { messages[position].aiConsent = nil }
         }
         if let draft = drafts.removeValue(forKey: from ?? ""), drafts[target] == nil { drafts[target] = draft }
     }
@@ -234,7 +235,7 @@ struct OutboxRuntime {
     var attempts: [String: Int] = [:]
     var sending: Set<String> = []
     var delivered: [String: OutboxDelivery] = [:]
-    var aiChoice: AiChoice?
+    var user = 0
 
     mutating func stop(_ lane: String) {
         workers.removeValue(forKey: lane)?.cancel()
@@ -303,9 +304,12 @@ extension YuvaClient {
         let limits = attachmentLimits
         if let refusal = attachments.lazy.compactMap(limits.refusal(for:)).first { throw refusal.error }
         let joined = follows.flatMap { outboxRuntime.delivered[$0]?.message.conversationId }
+        let target = conversationId ?? joined
+        let first = target == nil && !askPerson && !aiConsent
+            ? outboxStore.read().messages.first { $0.conversationId == nil } : nil
         let entry = OutboxEntry(
-            clientId: UUID().uuidString, conversationId: conversationId ?? joined, body: body, helpArticleId: helpArticleId,
-            askPerson: askPerson ? true : nil, aiConsent: aiConsent ? true : nil,
+            clientId: UUID().uuidString, conversationId: target, body: body, helpArticleId: helpArticleId,
+            askPerson: askPerson ? true : first?.askPerson, aiConsent: aiConsent ? true : first?.aiConsent,
             files: attachments.map { .init(filename: $0.filename, contentType: $0.contentType, size: $0.data.count) },
             createdAt: Date())
         try outboxStore.add(entry, uploads: attachments, owner: outboxSubject)
@@ -341,9 +345,12 @@ extension YuvaClient {
             askPerson: entry.askPerson == true, createdAt: entry.createdAt)
     }
 
-    var aiChoice: AiChoice? { outboxRuntime.aiChoice }
+    var outboxUser: Int { outboxRuntime.user }
 
-    func chooseAi(_ choice: AiChoice) { outboxRuntime.aiChoice = choice }
+    func changeOutboxUser() {
+        outboxRuntime.user += 1
+        broadcast(.outboxChanged(conversationId: nil))
+    }
 
     func retryWaiting(_ clientId: String) {
         guard let entry = outboxStore.read().messages.first(where: { $0.clientId == clientId }) else { return }
@@ -385,9 +392,9 @@ extension YuvaClient {
         outboxRuntime.generation += 1
         outboxRuntime.sending = []
         outboxRuntime.delivered = [:]
-        outboxRuntime.aiChoice = nil
         outboxStore.clear()
-        for id in changed { broadcast(.outboxChanged(conversationId: id)) }
+        for id in changed where id != nil { broadcast(.outboxChanged(conversationId: id)) }
+        changeOutboxUser()
     }
 
     func adoptOutbox(_ subject: String?) {
@@ -475,7 +482,6 @@ extension YuvaClient {
     private func finish(_ entry: OutboxEntry, _ delivery: OutboxDelivery) throws {
         let target = delivery.message.conversationId
         outboxRuntime.delivered[entry.clientId] = delivery
-        if entry.conversationId == nil { outboxRuntime.aiChoice = nil }
         try outboxStore.update(owner: outboxSubject) { index in
             index.messages.removeAll { $0.clientId == entry.clientId }
             if target != entry.conversationId { index.move(from: entry.conversationId, to: target) }

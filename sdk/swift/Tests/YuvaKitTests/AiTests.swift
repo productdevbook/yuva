@@ -137,17 +137,17 @@ import Testing
         let client = client()
         let former = ThreadModel(client: client, conversationId: nil)
         await former.load()
-        await former.choose(choice == .agent ? .person : .agent)
-        await former.choose(choice)
 
         let model = ThreadModel(client: client, conversationId: nil)
+        await model.load()
+        model.choose(choice)
+        former.choose(choice == .agent ? .person : .agent)
         await model.load()
         #expect(model.aiChoice == choice)
         #expect(await model.send("hi", uploads: []) == nil)
         #expect(await until { await model.syncOutbox(); return model.conversationId == "new1" })
         #expect(has(sent, posts.last) && !has(other, posts.last))
         #expect(model.aiChoice == nil)
-        #expect(await client.aiChoice == nil)
 
         #expect(await model.send("more", uploads: []) == nil)
         #expect(await until { self.posts.count == 2 })
@@ -164,12 +164,75 @@ import Testing
         #expect(!has("ai_consent", posts.last) && !has("ask_person", posts.last))
     }
 
+    @Test func aChoiceInOneComposerIsNotSentFromAnother() async throws {
+        server.inboxExtra = Self.asks
+        let client = client()
+        let model = ThreadModel(client: client, conversationId: nil)
+        await model.load()
+        let other = ThreadModel(client: client, conversationId: nil)
+        await other.load()
+        other.choose(.agent)
+        #expect(model.aiChoice == nil)
+        #expect(await model.send("hi", uploads: []) == nil)
+        #expect(await until { self.posts.count == 1 })
+        #expect(!has("ai_consent", posts.last) && !has("ask_person", posts.last))
+    }
+
     @Test func signingOutForgetsTheChoice() async throws {
+        server.inboxExtra = Self.asks
+        let client = client()
+        let model = ThreadModel(client: client, conversationId: nil)
+        await model.load()
+        model.choose(.agent)
+        await client.signOut()
+        #expect(await model.send("hi", uploads: []) == nil)
+        #expect(await until { self.posts.count == 1 })
+        #expect(!has("ai_consent", posts.last))
+        await model.load()
+        #expect(model.aiChoice == nil)
+    }
+
+    @Test(arguments: [(AiChoice.agent, "ai_consent"), (.person, "ask_person")])
+    func afterARestartALaterMessageKeepsTheChoiceOfTheFirst(choice: AiChoice, flag: String) async throws {
+        server.inboxExtra = Self.asks
+        server.refuse(400, "validation_failed")
+        let first = ThreadModel(client: client(), conversationId: nil)
+        await first.load()
+        first.choose(choice)
+        #expect(await first.send("one", uploads: []) == nil)
+        #expect(await until { await first.syncOutbox(); return first.items.last?.state == .failed })
+
+        let restarted = ThreadModel(client: client(), conversationId: nil)
+        await restarted.load()
+        #expect(restarted.items.map(\.body) == ["one"])
+        #expect(await restarted.send("two", uploads: []) == nil)
+        #expect(await until { self.server.accepted.map(\.body) == ["two"] })
+        #expect(has(flag, posts.last))
+    }
+
+    @Test func consentStaysBehindWhenAConversationIsMerged() async throws {
         let client = client()
         try await client.start()
-        await client.chooseAi(.agent)
-        await client.signOut()
-        #expect(await client.aiChoice == nil)
+        server.refuse(400, "validation_failed")
+        let sent = try await client.outbox.send(conversationId: "c2", body: "hi", aiConsent: true)
+        #expect(await until { await client.outbox.pending(conversationId: "c2").first?.state == .failed })
+        #expect(has("ai_consent", posts.last))
+        _ = await client.handle(Data(#"{"type":"conversation.removed","data":{"id":"c2","merged_into_id":"c1"}}"#.utf8))
+        await client.outbox.retry(clientId: sent.clientId)
+        #expect(await until { self.server.accepted.map(\.conversationId) == ["c1"] })
+        #expect(!has("ai_consent", posts.last))
+    }
+
+    @Test func aNewConversationKeepsTheConsentOfItsWaitingMessages() {
+        let entry = OutboxEntry(
+            clientId: "a", conversationId: nil, body: "hi", helpArticleId: nil, askPerson: nil, aiConsent: true, files: [],
+            createdAt: Date())
+        var index = OutboxIndex()
+        index.messages = [entry]
+        index.move(from: nil, to: "c2")
+        #expect(index.messages.first?.conversationId == "c2" && index.messages.first?.aiConsent == true)
+        index.move(from: "c2", to: "c1")
+        #expect(index.messages.first?.conversationId == "c1" && index.messages.first?.aiConsent == nil)
     }
 
     @Test func askingForAPersonIsSentOnceAndKeepsTheText() async throws {
@@ -224,6 +287,19 @@ import Testing
         let typing = #"{"type":"typing","data":{"conversation_id":"c1","typing":true,"author":{"type":"bot","ai":true,"name":"Luna"}}}"#
         _ = await client.handle(Data(typing.utf8))
         #expect(await until { model.typingAuthor?.ai == true })
+    }
+
+    @Test func theButtonGoesWhenTheRefreshAfterAHandoverFails() async throws {
+        let client = client()
+        let model = await started(client)
+        #expect(model.canAskPerson)
+        let listening = Task { await model.listen() }
+        defer { listening.cancel() }
+        #expect(await until { await !client.subscribers.isEmpty })
+        server.reply("GET /client/v1/conversations/c1", 500)
+        _ = await client.handle(
+            Data(#"{"type":"conversation.updated","data":{"id":"c1","status":"open","ai_handling":false}}"#.utf8))
+        #expect(await until { !model.canAskPerson })
     }
 
     @Test func theEventSaysWhoAnswers() async throws {
