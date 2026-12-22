@@ -26,7 +26,7 @@ tracked. Minutes are 1 to 525600. `warn_minutes` is 0 to 1440 (15 by default; `0
 | `inbox_ids`, `channel_kinds`, `label_ids`, `priorities` | Conditions. All must hold; inside a list any entry matches; an empty list matches anything. `channel_kinds` are `email`, `chat`, `app` and `api`. |
 | `first_reply_minutes`, `next_reply_minutes`, `resolution_minutes` | The targets, in business minutes. |
 | `warn_minutes` | How long before a due time the warning is sent. |
-| `notify_member_ids` | Up to 50 members who are [notified](#member-notifications) while a conversation has neither an assignee nor a team. Empty by default: everyone with a grant on the inbox. A member who leaves the workspace is taken off the list. |
+| `notify_member_ids` | Up to 50 members who are [notified](#member-notifications) while a conversation has no assignee and no team member with access to the inbox. Empty by default: everyone with a grant on the inbox. A member who leaves the workspace is taken off the list. |
 
 `PATCH /v1/sla-policies/{slaPolicyId}` changes what you send; `null` stops tracking a target, and one must
 remain. A workspace holds at most 100 policies (`403 sla_policy_limit`).

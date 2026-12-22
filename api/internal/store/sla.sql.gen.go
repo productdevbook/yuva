@@ -460,6 +460,42 @@ func (q *Queries) ListSLAPolicies(ctx context.Context, workspaceID uuid.UUID) ([
 	return items, nil
 }
 
+const listStatusChanges = `-- name: ListStatusChanges :many
+SELECT created_at, (event->>'status')::text AS status FROM messages
+WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'event' AND event->>'type' = 'status_changed' AND event->>'status' IS NOT NULL
+ORDER BY created_at, id
+`
+
+type ListStatusChangesParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+type ListStatusChangesRow struct {
+	CreatedAt time.Time
+	Status    string
+}
+
+func (q *Queries) ListStatusChanges(ctx context.Context, arg ListStatusChangesParams) ([]ListStatusChangesRow, error) {
+	rows, err := q.db.Query(ctx, listStatusChanges, arg.WorkspaceID, arg.ConversationID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListStatusChangesRow
+	for rows.Next() {
+		var i ListStatusChangesRow
+		if err := rows.Scan(&i.CreatedAt, &i.Status); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const lockConversationSLA = `-- name: LockConversationSLA :one
 SELECT workspace_id, conversation_id, policy_id, match_key, dropped_at, warn_minutes, awaiting_reply, paused_at, check_at, first_reply_target_s, first_reply_started_at, first_reply_due_at, first_reply_remaining_s, first_reply_met_at, first_reply_breached_at, first_reply_warned_at, next_reply_target_s, next_reply_started_at, next_reply_due_at, next_reply_remaining_s, next_reply_met_at, next_reply_breached_at, next_reply_warned_at, resolution_target_s, resolution_started_at, resolution_due_at, resolution_remaining_s, resolution_met_at, resolution_breached_at, resolution_warned_at, created_at, updated_at FROM conversation_sla WHERE workspace_id = $1 AND conversation_id = $2 FOR UPDATE
 `

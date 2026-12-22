@@ -2289,6 +2289,86 @@ func (q *Queries) LockConversation(ctx context.Context, arg LockConversationPara
 	return i, err
 }
 
+const lockConversationForRead = `-- name: LockConversationForRead :one
+SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id FROM conversations WHERE workspace_id = $1 AND id = $2 FOR NO KEY UPDATE
+`
+
+type LockConversationForReadParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+// Taken before a read position is looked up, so a split or merge cannot move that message meanwhile;
+// messages being added are not kept waiting.
+func (q *Queries) LockConversationForRead(ctx context.Context, arg LockConversationForReadParams) (Conversation, error) {
+	row := q.db.QueryRow(ctx, lockConversationForRead, arg.WorkspaceID, arg.ID)
+	var i Conversation
+	err := row.Scan(
+		&i.ID,
+		&i.WorkspaceID,
+		&i.InboxID,
+		&i.ContactID,
+		&i.ChannelID,
+		&i.Subject,
+		&i.Status,
+		&i.SnoozeUntil,
+		&i.Priority,
+		&i.AssigneeID,
+		&i.LastMessageAt,
+		&i.LastActivityAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Spam,
+		&i.EmailToken,
+		&i.RelatedConversationID,
+		&i.ContinuityThrough,
+		&i.ContinuitySentAt,
+		&i.Kind,
+		&i.Feedback,
+		&i.EmailAddress,
+		&i.ClosedAt,
+		&i.Rating,
+		&i.RatingComment,
+		&i.RatedAt,
+		&i.RatingRequestedAt,
+		&i.LastReadByContactAt,
+		&i.PageUrl,
+		&i.PageTitle,
+		&i.ChannelKind,
+		&i.BroadcastID,
+		&i.MigrationID,
+		&i.ImportedAt,
+		&i.FeedbackProgress,
+		&i.HelpArticleID,
+		&i.TrashedAt,
+		&i.TrashedByMemberID,
+		&i.TrashedByApiKeyID,
+		&i.PushThrough,
+		&i.PushSentAt,
+		&i.TeamID,
+		&i.Fields,
+		&i.SlaDueAt,
+		&i.SnoozeRuleID,
+		&i.AssignWaitingSince,
+		&i.AssignAfterRules,
+		&i.DraftOf,
+		&i.ClientInfo,
+		&i.ClientInfoAt,
+		&i.SpamSender,
+		&i.Automatic,
+		&i.Number,
+		&i.SnoozedByMemberID,
+		&i.SnoozeReturnedAt,
+		&i.LatestPageUrl,
+		&i.LatestPageTitle,
+		&i.LatestPageAt,
+		&i.SplitFromID,
+		&i.SplitAt,
+		&i.ProactiveMessageID,
+	)
+	return i, err
+}
+
 const lockConversationIDs = `-- name: LockConversationIDs :many
 SELECT id FROM conversations WHERE workspace_id = $1 AND id = ANY($2::uuid[]) ORDER BY id FOR UPDATE
 `
@@ -2336,7 +2416,8 @@ type LockSpamSenderParams struct {
 	ContactID   uuid.UUID
 }
 
-// Taken before any conversation lock by a change that marks or lifts a sender as spam.
+// Taken before any conversation lock by a change that marks or lifts a sender as spam, and by a merge
+// before it locks its contacts.
 func (q *Queries) LockSpamSender(ctx context.Context, arg LockSpamSenderParams) error {
 	_, err := q.db.Exec(ctx, lockSpamSender, arg.WorkspaceID, arg.ContactID)
 	return err
@@ -3009,8 +3090,9 @@ type ShareLockSpamSenderParams struct {
 	ContactID   uuid.UUID
 }
 
-// Taken by incoming mail before it finds or starts a conversation, so a sender marked as spam at
-// the same time either sees the new conversation or is seen by the mail.
+// Taken by whatever a contact writes into a conversation (mail, a message, a rating) before it locks
+// the conversation: a merge then waits for the message or is waited for with nothing locked, and a
+// sender marked as spam at the same time either sees the new conversation or is seen by the mail.
 func (q *Queries) ShareLockSpamSender(ctx context.Context, arg ShareLockSpamSenderParams) error {
 	_, err := q.db.Exec(ctx, shareLockSpamSender, arg.WorkspaceID, arg.ContactID)
 	return err
@@ -3148,6 +3230,35 @@ func (q *Queries) TrashEmptyExists(ctx context.Context, arg TrashEmptyExistsPara
 	var exists bool
 	err := row.Scan(&exists)
 	return exists, err
+}
+
+const tryLockConversations = `-- name: TryLockConversations :many
+SELECT id FROM conversations WHERE workspace_id = $1 AND id = ANY($2::uuid[]) ORDER BY id FOR UPDATE SKIP LOCKED
+`
+
+type TryLockConversationsParams struct {
+	WorkspaceID uuid.UUID
+	Ids         []uuid.UUID
+}
+
+func (q *Queries) TryLockConversations(ctx context.Context, arg TryLockConversationsParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, tryLockConversations, arg.WorkspaceID, arg.Ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const updateConversation = `-- name: UpdateConversation :one

@@ -656,6 +656,29 @@ func TestProactiveAnswerWaitsForTheInboxFirst(t *testing.T) {
 	}
 }
 
+// Deleting the message lets its conversations go; deleting the inbox or the channel locks those first and the chat channel last.
+func TestProactiveDeleteWaitsForTheInboxAndChannelFirst(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	path := "/v1/channels/" + ct.channel + "/proactive-messages"
+	for _, held := range []struct{ what, lock, id string }{
+		{"inbox", "SELECT 1 FROM inboxes WHERE workspace_id = $1 AND id = $2 FOR UPDATE", ct.chatInbox},
+		{"channel", "SELECT 1 FROM channels WHERE workspace_id = $1 AND id = $2 FOR UPDATE", ct.channel},
+	} {
+		id := ct.owner.expect(http.StatusCreated, "POST", path, proactive(nil)).str("id")
+		tx := h.begin()
+		execTx(t, tx, "hold the "+held.what, held.lock, ct.ws, held.id)
+		done := behind(h, tx, func() response { return ct.owner.do("DELETE", path+"/"+id, nil) })
+		execTx(t, tx, "the deletion holds the chat channel while it waits for the "+held.what,
+			"SELECT 1 FROM chat_channels WHERE workspace_id = $1 AND channel_id = $2 FOR UPDATE NOWAIT", ct.ws, ct.channel)
+		commitTx(t, tx)
+		if r := <-done; r.status != http.StatusNoContent {
+			t.Fatalf("delete behind the %s: %d %s", held.what, r.status, r.raw)
+		}
+	}
+}
+
 func TestProactiveMessageNotifiesAsNewConversation(t *testing.T) {
 	t.Parallel()
 	h, fake := pushHarness(t)

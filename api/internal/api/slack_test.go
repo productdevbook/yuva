@@ -42,6 +42,7 @@ type fakeSlack struct {
 	team  string
 
 	updateRetryAfter int
+	posting          func()
 	users            map[string]string
 }
 
@@ -97,7 +98,11 @@ func newFakeSlack(t *testing.T) *fakeSlack {
 			f.mu.Lock()
 			f.ts++
 			ts := fmt.Sprintf("1700000000.%06d", f.ts)
+			posting := f.posting
 			f.mu.Unlock()
+			if posting != nil {
+				posting()
+			}
 			answer(map[string]any{"ts": ts, "channel": r.PostForm.Get("channel")})
 		case "chat.update":
 			f.mu.Lock()

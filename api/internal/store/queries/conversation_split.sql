@@ -122,6 +122,11 @@ FROM p WHERE r.workspace_id = @workspace_id AND r.conversation_id = @source_id;
 DELETE FROM contact_reads r
 WHERE r.workspace_id = @workspace_id AND r.conversation_id = @source_id AND r.last_read_message_id = ANY(@message_ids::uuid[]);
 
+-- name: SetSplitContactReadAt :exec
+UPDATE conversations c SET last_read_by_contact_at = (
+    SELECT r.last_read_at FROM contact_reads r WHERE r.workspace_id = c.workspace_id AND r.conversation_id = c.id)
+WHERE c.workspace_id = @workspace_id AND c.id = @source_id AND c.last_read_by_contact_at IS NOT NULL;
+
 -- The latest page goes with the message that brought it, the first one from the contact since it was
 -- set; the original then goes back to the page it started on.
 -- name: MoveSplitLatestPage :exec

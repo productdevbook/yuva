@@ -208,3 +208,310 @@ func TestContactMergeLetsAMessageBeingSentFinish(t *testing.T) {
 		t.Fatalf("the conversation is of %s, want %s", got, target)
 	}
 }
+
+func TestContactMergeKeepsRowsAddedMeanwhile(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	list := ct.owner.expect(http.StatusCreated, "POST", "/v1/lists", map[string]any{"inbox_id": ct.chatInbox, "name": "News"}).str("id")
+	elsewhere := ct.session(h, map[string]any{}).start("someone else's")
+	signedIn := ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1"})}).contactID
+	named := ct.newContact(map[string]any{"name": "Kept"})
+	for _, tc := range []struct {
+		name, target string
+		status       int
+		merge        func(visitor contactSession) response
+	}{
+		{"by a member", named, http.StatusOK, func(v contactSession) response {
+			return ct.owner.do("POST", "/v1/contacts/"+named+"/merge", map[string]any{"source_id": v.contactID})
+		}},
+		{"at sign-in", signedIn, http.StatusCreated, func(v contactSession) response {
+			return ct.sessionStatus(h, ct.origin, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1"}), "visitor_id": v.visitor})
+		}},
+	} {
+		redirected := ct.session(h, map[string]any{}).start("a draft given to the visitor")
+		for _, row := range []struct {
+			table, insert, column string
+			more                  []any
+		}{
+			{"contact_notes", "INSERT INTO contact_notes (id, workspace_id, contact_id, body, created_at) VALUES (gen_random_uuid(), $1, $2, 'late', now())", "contact_id", nil},
+			{"contact_emails", "INSERT INTO contact_emails (workspace_id, contact_id, email, position) VALUES ($1, $2, $3, 0)", "contact_id", []any{unique("late") + "@example.org"}},
+			{"contact_tag_assignments", "INSERT INTO contact_tag_assignments (workspace_id, contact_id, tag_id) VALUES ($1, $2, $3)", "contact_id", []any{ct.newTag(unique("tag"))}},
+			{"push_devices", "INSERT INTO push_devices (id, workspace_id, contact_id, channel_id, platform, token, app_id, created_at, updated_at) VALUES (gen_random_uuid(), $1, $2, $3, 'ios', $4, 'app', now(), now())", "contact_id", []any{ct.channel, unique("token")}},
+			{"list_subscriptions", "INSERT INTO list_subscriptions (id, workspace_id, contact_id, list_id, email, state, source, created_at, updated_at) VALUES (gen_random_uuid(), $1, $2, $3, $4, 'pending', 'form', now(), now())", "contact_id", []any{list, unique("sub") + "@example.org"}},
+			{"spam_senders", "INSERT INTO spam_senders (workspace_id, contact_id, inbox_id, created_at) VALUES ($1, $2, $3, now())", "contact_id", []any{ct.chatInbox}},
+			{"out_of_office_replies", "INSERT INTO out_of_office_replies (workspace_id, contact_id, inbox_id, sent_at) VALUES ($1, $2, $3, now())", "contact_id", []any{ct.chatInbox}},
+			{"inbox_mail_optouts", "INSERT INTO inbox_mail_optouts (workspace_id, contact_id, inbox_id, source, created_at) VALUES ($1, $2, $3, 'triggered', now())", "contact_id", []any{ct.chatInbox}},
+			{"conversations", "UPDATE conversations SET contact_id = $2 WHERE workspace_id = $1 AND id = $3", "id = '" + redirected + "' AND contact_id", []any{redirected}},
+			{"messages", "INSERT INTO messages (id, workspace_id, author_contact_id, conversation_id, kind, direction, author_type, body, created_at) VALUES (gen_random_uuid(), $1, $2, $3, 'message', 'in', 'contact', 'late', now())", "body = 'late' AND author_contact_id", []any{elsewhere}},
+		} {
+			visitor := ct.session(h, map[string]any{})
+			visitor.start("before the merge")
+			tx := h.begin()
+			execTx(t, tx, row.table, row.insert, append([]any{ct.ws, visitor.contactID}, row.more...)...)
+			done := behind(h, tx, func() response { return tc.merge(visitor) })
+			commitTx(t, tx)
+			if r := <-done; r.status != tc.status {
+				t.Fatalf("%s, %s: %d %s", tc.name, row.table, r.status, r.raw)
+			}
+			if n := h.count("SELECT count(*) FROM "+row.table+" WHERE workspace_id = $1 AND "+row.column+" = $2", ct.ws, tc.target); n != 1 {
+				t.Errorf("%s: the target has %d rows of %s added during the merge, want 1", tc.name, n, row.table)
+			}
+		}
+	}
+}
+
+func TestMessagesDuringMergesAndSignIns(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	const senders, each = 4, 4
+	for round := range 12 {
+		visitor := ct.session(h, map[string]any{"client_info": map[string]any{"app_version": "1.0"}})
+		convs := make([]string, senders)
+		for i := range convs {
+			convs[i] = visitor.start("first")
+		}
+		merge, status := func() response {
+			return ct.sessionStatus(h, ct.origin, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1"}), "visitor_id": visitor.visitor})
+		}, http.StatusCreated
+		target := ""
+		if round%2 == 0 {
+			target = ct.newContact(map[string]any{"name": "Kept"})
+			merge, status = func() response {
+				return ct.owner.do("POST", "/v1/contacts/"+target+"/merge", map[string]any{"source_id": visitor.contactID})
+			}, http.StatusOK
+		} else {
+			target = ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1"})}).contactID
+		}
+		sent := make(chan response, senders*each)
+		for _, conv := range convs {
+			go func() {
+				for range each {
+					sent <- visitor.do("POST", "/client/v1/conversations/"+conv+"/messages", map[string]any{"body": "during", "client_id": unique("c")})
+				}
+			}()
+		}
+		first := <-sent
+		done := make(chan response, 1)
+		go func() { done <- merge() }()
+		for i := range senders * each {
+			r := first
+			if i > 0 {
+				r = <-sent
+			}
+			switch r.status {
+			case http.StatusCreated:
+				if n := h.count("SELECT count(*) FROM messages WHERE id = $1", r.str("id")); n != 1 {
+					t.Errorf("round %d: a stored message is lost", round)
+				}
+			case http.StatusUnauthorized, http.StatusNotFound:
+			default:
+				t.Errorf("round %d: message %d %s", round, r.status, r.raw)
+			}
+		}
+		if r := <-done; r.status != status {
+			t.Errorf("round %d: merge %d %s", round, r.status, r.raw)
+		}
+		if n := h.count("SELECT count(*) FROM messages m JOIN conversations c ON c.id = m.conversation_id WHERE c.id = ANY($1::uuid[]) AND (m.author_contact_id <> $2 OR c.contact_id <> $2)", convs, target); n != 0 {
+			t.Errorf("round %d: %d messages stayed behind", round, n)
+		}
+	}
+}
+
+const (
+	mergeLock        = "SELECT pg_advisory_xact_lock(hashtextextended('yuva_spam_sender:' || $1::uuid::text || ':' || $2::uuid::text, 0))"
+	lockConversation = "SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE NOWAIT"
+	lockDiscussion   = "SELECT 1 FROM discussions WHERE id = $1 FOR UPDATE NOWAIT"
+)
+
+func TestWritersWaitForAMergeWithNothingLocked(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	key := ct.apiKey(h)
+	source := ct.session(h, map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "u-1", "name": "Cem"})})
+	conv := source.start("rate me")
+	thread := func(site *client) (string, string) {
+		r := site.expect(http.StatusCreated, "POST", "/client/v1/discussions", map[string]any{"page_url": ct.origin + "/faq", "title": "A question", "body": "Why?"})
+		ct.owner.expect(http.StatusOK, "PATCH", "/v1/discussion-posts/"+r.str("opening_post_id"), map[string]any{"state": "published"})
+		return r.str("id"), r.str("opening_post_id")
+	}
+	own, ownPost := thread(source.client)
+	ada := newReader(h, ct, "Ada")
+	other, otherPost := thread(ada.site)
+	adaContact := items(ct.owner.expect(http.StatusOK, "GET", "/v1/contacts?q="+ada.email, nil))[0]["id"].(string)
+	bob := newReader(h, ct, "Bob")
+	bobContact := ct.newContact(map[string]any{"name": "Bob", "emails": []string{bob.email}})
+	for _, tc := range []struct {
+		name, contact, lock, id string
+		do                      func() response
+	}{
+		{"rating", source.contactID, lockConversation, conv, func() response {
+			return source.do("POST", "/client/v1/conversations/"+conv+"/rating", map[string]any{"rating": "good"})
+		}},
+		{"a customer's message posted with a key", source.contactID, lockConversation, conv, func() response {
+			return key.do("POST", "/v1/conversations/"+conv+"/messages", map[string]any{"kind": "message", "direction": "in", "body": "by phone"})
+		}},
+		{"reply", source.contactID, lockDiscussion, other, func() response {
+			return source.do("POST", "/client/v1/discussions/"+other+"/posts", map[string]any{"body": "Because."})
+		}},
+		{"vote", source.contactID, lockDiscussion, other, func() response {
+			return source.do("PUT", "/client/v1/discussion-posts/"+otherPost+"/vote", nil)
+		}},
+		{"edit", source.contactID, lockDiscussion, own, func() response {
+			return source.do("PATCH", "/client/v1/discussion-posts/"+ownPost, map[string]any{"body": "Why not?"})
+		}},
+		{"a reader's reply", adaContact, lockDiscussion, own, func() response {
+			return ada.site.do("POST", "/client/v1/discussions/"+own+"/posts", map[string]any{"body": "Because."})
+		}},
+		{"a reader's first reply", bobContact, lockDiscussion, own, func() response {
+			return bob.site.do("POST", "/client/v1/discussions/"+own+"/posts", map[string]any{"body": "Because."})
+		}},
+		{"marking a post as spam", adaContact, lockDiscussion, other, func() response {
+			return ct.owner.do("POST", "/v1/discussion-posts/"+otherPost+"/spam", nil)
+		}},
+		{"deleting the reader's account", bobContact, "SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE NOWAIT", bobContact, func() response {
+			return bob.do("DELETE", "/v1/me", map[string]any{"email": bob.email})
+		}},
+		{"deleting the contact", source.contactID, "SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE NOWAIT", source.contactID, func() response {
+			return ct.owner.do("DELETE", "/v1/contacts/"+source.contactID, nil)
+		}},
+	} {
+		tx := h.begin()
+		execTx(t, tx, "hold the merge lock", mergeLock, ct.ws, tc.contact)
+		done := behind(h, tx, tc.do)
+		execTx(t, tx, tc.name+" holds a row while it waits", tc.lock, tc.id)
+		commitTx(t, tx)
+		if r := <-done; r.status >= http.StatusBadRequest && r.str("code") != "rating_unavailable" {
+			t.Fatalf("%s: %d %s", tc.name, r.status, r.raw)
+		}
+	}
+}
+
+func TestReaderReplyFollowsTheirMergedContact(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ada := newReader(h, ct, "Ada")
+	th := ada.site.expect(http.StatusCreated, "POST", "/client/v1/discussions", map[string]any{"page_url": ct.origin + "/faq", "title": "A question", "body": "Why?"})
+	from := items(ct.owner.expect(http.StatusOK, "GET", "/v1/contacts?q="+ada.email, nil))[0]["id"].(string)
+	target := ct.newContact(map[string]any{"name": "Kept"})
+	tx := h.begin()
+	execTx(t, tx, "lock the thread", "SELECT 1 FROM discussions WHERE id = $1 FOR UPDATE", th.str("id"))
+	merged := behind(h, tx, func() response {
+		return ct.owner.do("POST", "/v1/contacts/"+target+"/merge", map[string]any{"source_id": from})
+	})
+	replied := make(chan response, 1)
+	go func() {
+		replied <- ada.site.do("POST", "/client/v1/discussions/"+th.str("id")+"/posts", map[string]any{"body": "Anyone?"})
+	}()
+	time.Sleep(200 * time.Millisecond)
+	commitTx(t, tx)
+	if r := <-merged; r.status != http.StatusOK {
+		t.Fatalf("merge: %d %s", r.status, r.raw)
+	}
+	if r := <-replied; r.status != http.StatusCreated {
+		t.Fatalf("reply: %d %s", r.status, r.raw)
+	}
+	if n := h.count("SELECT count(*) FROM discussion_posts WHERE workspace_id = $1 AND author_contact_id = $2", ct.ws, target); n != 2 {
+		t.Fatalf("%d posts are by the merged contact, want 2", n)
+	}
+}
+
+// A member's reply locks the discussion and then, through a trigger, its board; linking feedback to
+// an idea locks the idea and then the conversation.
+func TestContactMergeAndDeletionWaitForADiscussionFirst(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	rt := newRoadmapTeam(t, h, true)
+	idea := rt.idea(rt.owner, "Dark mode")
+	opening := rt.owner.expect(http.StatusOK, "GET", "/v1/discussions/"+idea, nil).body["discussion"].(map[string]any)["opening_post_id"].(string)
+	for _, tc := range []struct {
+		name string
+		do   func(contact, target string) response
+	}{
+		{"merge", func(contact, target string) response {
+			return rt.owner.do("POST", "/v1/contacts/"+target+"/merge", map[string]any{"source_id": contact})
+		}},
+		{"deletion", func(contact, _ string) response { return rt.owner.do("DELETE", "/v1/contacts/"+contact, nil) }},
+	} {
+		source, target := rt.member(h, unique("u")), rt.member(h, unique("u"))
+		conv := source.start("hello")
+		for _, cs := range []contactSession{source, target} {
+			cs.expect(http.StatusOK, "PUT", "/client/v1/discussion-posts/"+opening+"/vote", nil)
+			cs.expect(http.StatusCreated, "POST", "/client/v1/discussions/"+idea+"/posts", map[string]any{"body": "Please."})
+		}
+		tx := h.begin()
+		execTx(t, tx, "lock the idea", "SELECT 1 FROM discussions WHERE id = $1 FOR UPDATE", idea)
+		done := behind(h, tx, func() response { return tc.do(source.contactID, target.contactID) })
+		execTx(t, tx, tc.name+" holds the board", "SELECT 1 FROM roadmap_boards WHERE id = $1 FOR UPDATE NOWAIT", rt.board)
+		execTx(t, tx, tc.name+" holds a conversation", lockConversation, conv)
+		execTx(t, tx, tc.name+" keeps a vote's foreign key from its contact", "SELECT 1 FROM contacts WHERE id = $1 FOR KEY SHARE NOWAIT", source.contactID)
+		commitTx(t, tx)
+		if r := <-done; r.status >= http.StatusBadRequest {
+			t.Fatalf("%s: %d %s", tc.name, r.status, r.raw)
+		}
+	}
+}
+
+func TestDraftRecipientsWaitForAMergeWithNothingLocked(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	r := et.owner.expect(http.StatusCreated, "POST", "/v1/conversations/mail", map[string]any{
+		"inbox_id": et.inbox, "to": []string{unique("a") + "@example.org"}, "subject": "Hello", "body": "Hi", "draft": true,
+	})
+	conv := r.body["conversation"].(map[string]any)
+	id := r.body["message"].(map[string]any)["id"].(string)
+	tx := h.begin()
+	execTx(t, tx, "hold the merge lock", mergeLock, et.ws, conv["contact_id"])
+	done := behind(h, tx, func() response {
+		return et.owner.do("PATCH", "/v1/messages/"+id, map[string]any{"to": []string{unique("b") + "@example.org"}})
+	})
+	execTx(t, tx, "the draft holds its conversation while it waits", lockConversation, conv["id"])
+	commitTx(t, tx)
+	if r := <-done; r.status != http.StatusOK {
+		t.Fatalf("draft: %d %s", r.status, r.raw)
+	}
+}
+
+func TestConfirmationLinkWaitsForItsContactFirst(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	typed := unique("typed") + "@example.com"
+	cs, _ := typeEmail(t, h, ct, typed)
+	token := confirmLink(t, h.mail.wait(t, typed, 1)[0].Text)
+	tx := h.begin()
+	execTx(t, tx, "lock the contact", "SELECT 1 FROM contacts WHERE id = $1 FOR UPDATE", cs.contactID)
+	done := behind(h, tx, func() response {
+		status, _ := confirmStatus(t, h, "POST", token)
+		return response{status: status}
+	})
+	execTx(t, tx, "the link holds its confirmation while it waits", "SELECT 1 FROM email_confirmations WHERE contact_id = $1 FOR UPDATE NOWAIT", cs.contactID)
+	execTx(t, tx, "delete the contact", "DELETE FROM contacts WHERE id = $1", cs.contactID)
+	commitTx(t, tx)
+	if r := <-done; r.status != http.StatusNotFound {
+		t.Fatalf("a link of a contact that is gone: %d", r.status)
+	}
+}
+
+func TestSplitWaitsForAMergeWithNothingLocked(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	source := ct.session(h, map[string]any{})
+	conv := source.start("first")
+	second := source.expect(http.StatusCreated, "POST", "/client/v1/conversations/"+conv+"/messages", map[string]any{"body": "second", "client_id": unique("c")}).str("id")
+	tx := h.begin()
+	execTx(t, tx, "hold the merge lock", mergeLock, ct.ws, source.contactID)
+	done := behind(h, tx, func() response {
+		return ct.owner.do("POST", "/v1/conversations/"+conv+"/split", map[string]any{"message_id": second})
+	})
+	execTx(t, tx, "the split holds its conversation while it waits", lockConversation, conv)
+	commitTx(t, tx)
+	if r := <-done; r.status != http.StatusCreated {
+		t.Fatalf("split: %d %s", r.status, r.raw)
+	}
+}

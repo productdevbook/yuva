@@ -103,10 +103,15 @@ func ratedBad(t oas.EventType, r *oas.Rating) bool {
 	return t == oas.Rated && r != nil && *r == oas.Bad
 }
 
+// latestRating tells whether m, a rated event, is of the conversation's current rating.
+func latestRating(c store.Conversation, m store.GetMessageRow) bool {
+	return c.RatedAt != nil && c.RatedAt.Equal(m.CreatedAt)
+}
+
 // ratedBadMember is who hears of a bad rating while it is the conversation's latest: the assignee, else
 // the last member who replied; whoever cannot see the inbox is passed over.
 func (s *Server) ratedBadMember(ctx context.Context, m store.GetMessageRow, c store.Conversation) ([]uuid.UUID, error) {
-	if c.RatedAt == nil || !c.RatedAt.Equal(m.CreatedAt) {
+	if !latestRating(c, m) {
 		return nil, nil
 	}
 	candidates, err := s.st.ListNotificationCandidates(ctx, store.ListNotificationCandidatesParams{WorkspaceID: c.WorkspaceID, InboxID: c.InboxID})
@@ -137,6 +142,9 @@ func (s *Server) RateClientConversation(ctx context.Context, req oas.RateClientC
 	}
 	var updated store.Conversation
 	err := s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: cp.workspaceID, ContactID: cp.contactID}); err != nil {
+			return err
+		}
 		c, err := clientConversation(ctx, q, cp, req.ConversationId, true)
 		if err != nil {
 			return err

@@ -181,6 +181,36 @@ func TestTeamHearsLaterMessages(t *testing.T) {
 	tn.run(nil, []string{"message_in_my_conversation"}, nil)
 }
 
+func TestTeamHearsLaterMessagesByDefault(t *testing.T) {
+	t.Parallel()
+	tn := newTeamNotify(t)
+	off := map[string]any{"events": map[string]any{"message_in_unassigned_conversation": map[string]any{"push": false, "email": false}}}
+	on := map[string]any{"events": map[string]any{"message_in_unassigned_conversation": map[string]any{"push": true, "email": false}}}
+	conv := tn.quiet()
+	tn.write(tn.h, conv, "nobody has it")
+	tn.run(unassigned, nil, nil)
+	tn.assign(tn.key, conv, map[string]any{"team_id": tn.billing})
+	tn.run(nil, toTeam, toTeam)
+	tn.write(tn.h, conv, "the team has it")
+	tn.run(nil, unassigned, unassigned)
+
+	tn.agent.expect(http.StatusOK, "PATCH", "/v1/me/notifications", off)
+	tn.mate.expect(http.StatusOK, "PUT", "/v1/me/notifications/inboxes/"+tn.live, off)
+	tn.write(tn.h, conv, "both turned it off")
+	tn.run(nil, nil, nil)
+	tn.agent.expect(http.StatusOK, "PUT", "/v1/me/notifications/inboxes/"+tn.live, on)
+	tn.write(tn.h, conv, "the agent wants it from this inbox")
+	tn.run(nil, unassigned, nil)
+
+	empty := tn.newTeamOf("Empty", nil, []string{tn.live})
+	alone := tn.quiet()
+	tn.agent.expect(http.StatusNoContent, "DELETE", "/v1/me/notifications/inboxes/"+tn.live, nil)
+	tn.mate.expect(http.StatusNoContent, "DELETE", "/v1/me/notifications/inboxes/"+tn.live, nil)
+	tn.assign(tn.owner, alone, map[string]any{"team_id": empty})
+	tn.write(tn.h, alone, "anyone?")
+	tn.run(unassigned, nil, nil)
+}
+
 func TestTeamAssignedAway(t *testing.T) {
 	t.Parallel()
 	tn := newTeamNotify(t)

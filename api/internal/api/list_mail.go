@@ -224,7 +224,7 @@ func (s *Server) SendListMail(ctx context.Context, a ListMailArgs, lastAttempt b
 	sendCtx, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
 	err = s.sender.Send(sendCtx, cfg, from, []string{sub.Email}, raw)
-	s.noteSend(ctx, ch, err)
+	s.noteSend(ctx, ch, err, from)
 	if err != nil {
 		if email.IsPermanent(err) || lastAttempt {
 			return skip(err.Error())

@@ -956,7 +956,7 @@ export interface paths {
          *     can see now: a conversation assigned to them by someone else (`assigned_to_me`) or, while
          *     nobody is assigned, to a team of theirs (`assigned_to_my_team`), a note
          *     that mentions them (`mentioned`), an answer to a forward they sent (`forward_answer`), an
-         *     SLA target breached on a conversation of theirs, or on one without an assignee or team they are
+         *     SLA target breached on a conversation of theirs, or on one without an assignee they are
          *     notified of (`sla_breached`), a scheduled message of
          *     theirs that failed (`scheduled_send_failed`), an e-mail a mail filter forwarded to them
          *     (`mail_forwarded`), a conversation whose snooze ended (`snooze_returned`), activity in a
@@ -18398,8 +18398,9 @@ export interface components {
          * @description `email` channels: whether mail goes out through the channel's SMTP account (`email.smtp`). It is
          *     `failing` after 3 attempts in a row failed for the account over at least 15 minutes: no
          *     connection, a TLS or sign-in failure, or a refused sender address. A refused recipient or message
-         *     does not count, and broadcast sending pauses on its own. The next mail that goes out, or a change
-         *     of the SMTP account, makes it `ok`. Each change sends `inbox.updated`; when it turns `failing`,
+         *     does not count. The mark stops no sending. The next mail that goes out, or a change of the SMTP
+         *     account, makes it `ok`; broadcasts, status notices and test mails neither count nor clear it, and
+         *     broadcasts have their own pause conditions. Each change sends `inbox.updated`; when it turns `failing`,
          *     owners and admins (for a personal mailbox its owner) get one e-mail from the server.
          */
         ChannelSending: {
@@ -18409,7 +18410,7 @@ export interface components {
              * @description The first failure of the row. Only while `failing`.
              */
             failing_since?: string;
-            /** @description The latest failure, in the mail server's words, at most 500 characters. Only while `failing`. */
+            /** @description The latest failure, in the mail server's words, at most 500 characters. Of the addresses in it only the sender's are whole; any other keeps its domain (`*@example.com`). Only while `failing`. */
             last_error?: string;
             /**
              * Format: date-time
@@ -23844,8 +23845,8 @@ export interface components {
              */
             warn_minutes: number;
             /**
-             * @description Members notified of a warning or breach while the conversation has neither an assignee nor
-             *     a team; empty means everyone with a grant on the inbox. A removed member is taken off it.
+             * @description Members notified of a warning or breach while the conversation has no assignee and no team
+             *     member with access to the inbox; empty means everyone with a grant on the inbox. A removed member is taken off it.
              */
             notify_member_ids: string[];
             /** Format: date-time */
@@ -23877,8 +23878,8 @@ export interface components {
             warn_minutes: number;
             /**
              * @description Members of the workspace (`400 validation_failed` otherwise) to notify of a warning or
-             *     breach while the conversation has neither an assignee nor a team; empty, the default, means
-             *     everyone with a grant on the inbox. One who cannot see the inbox is passed over.
+             *     breach while the conversation has no assignee and no team member with access to the inbox;
+             *     empty, the default, means everyone with a grant on the inbox. One who cannot see the inbox is passed over.
              */
             notify_member_ids?: string[];
         };
@@ -28555,7 +28556,10 @@ export interface components {
             created_at: string;
             data: components["schemas"]["ClientConversation"];
         };
-        /** @description The conversation's status, a feedback's progress or `split_at` changed. */
+        /**
+         * @description The conversation's status, a feedback's progress or `split_at` changed. When a split moved
+         *     messages out of it, a `resync_required` frame comes just before.
+         */
         ClientConversationUpdatedEvent: {
             /** Format: int64 */
             id: number;
@@ -55293,9 +55297,10 @@ export interface operations {
                 /**
                  * @description The language of the texts in the frames (the greeting, category names, the update prompt).
                  *     A browser cannot set `Accept-Language` on a WebSocket, so this takes its place; the
-                 *     handshake's header is used when absent.
+                 *     handshake's header is used when absent. Any tag a browser reports is taken, extensions and
+                 *     capitals included; the texts are found by it and then by its parents.
                  */
-                locale?: components["schemas"]["LanguageTag"];
+                locale?: string;
             };
             header?: never;
             path?: never;

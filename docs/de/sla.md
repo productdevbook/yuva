@@ -29,7 +29,7 @@ wird nicht verfolgt. Minuten liegen zwischen 1 und 525600. `warn_minutes` liegt 
 | `inbox_ids`, `channel_kinds`, `label_ids`, `priorities` | Bedingungen. Alle müssen zutreffen; innerhalb einer Liste passt jeder Eintrag; eine leere Liste passt auf alles. `channel_kinds` sind `email`, `chat`, `app` und `api`. |
 | `first_reply_minutes`, `next_reply_minutes`, `resolution_minutes` | Die Ziele in Geschäftsminuten. |
 | `warn_minutes` | Wie lange vor der Fälligkeit die Warnung gesendet wird. |
-| `notify_member_ids` | Bis zu 50 Mitglieder, die [benachrichtigt](#mitglieder-benachrichtigungen) werden, solange eine Unterhaltung weder ein zugewiesenes Mitglied noch ein Team hat. Standard leer: alle, denen der Posteingang freigegeben ist. Wer den Arbeitsbereich verlässt, fällt aus der Liste. |
+| `notify_member_ids` | Bis zu 50 Mitglieder, die [benachrichtigt](#mitglieder-benachrichtigungen) werden, solange eine Unterhaltung weder ein zugewiesenes Mitglied noch ein Teammitglied mit Zugriff auf den Posteingang hat. Standard leer: alle, denen der Posteingang freigegeben ist. Wer den Arbeitsbereich verlässt, fällt aus der Liste. |
 
 `PATCH /v1/sla-policies/{slaPolicyId}` ändert, was Sie senden; `null` beendet die Verfolgung eines Ziels,
 und eines muss bleiben. Ein Arbeitsbereich enthält höchstens 100 Richtlinien (`403 sla_policy_limit`).
