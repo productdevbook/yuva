@@ -161,8 +161,9 @@ A public board is at `/roadmap/{slug}` on your server:
 The page reads complete without JavaScript. With it, Vote and Suggest an idea open the widget's Roadmap
 app at that idea. A private board, an unknown address, and a pending or hidden idea answer a plain `404`.
 Pages set a canonical link, Open Graph tags and structured data, are cached for a minute (a vote count may
-lag that long) and answer 120 requests a minute per address. Page words exist in English, Turkish and
-German; the page uses the inbox's language and `?lang=` picks another.
+lag that long) and answer 120 requests a minute per address. Page words exist in the
+widget's [47 languages](widget.md#languages): the page uses the inbox's language, the select at the top
+(`?lang=`) picks another, and links on the page keep it. The chat on the page uses the same language.
 
 ## In the web widget
 

@@ -131,7 +131,9 @@ Hauptsprache um. Eine Umleitung nach Browsersprache gibt es nicht.
 
 Eine Seite listet nur Einträge mit veröffentlichter Übersetzung in der Sprache ihrer Adresse. Entwürfe,
 geplante und zurückgezogene Einträge, unbekannte Sprachen und unveröffentlichte Changelogs antworten mit einem
-schlichten `404`. Die Seiten tragen Canonical- und `hreflang`-Links, Open-Graph-Tags mit dem Bild des Eintrags
+schlichten `404`. Die Wörter der Seite selbst gibt es in den [47 Sprachen](widget.md#sprachen) des Widgets,
+nach der Sprache der Adresse; eine Sprache außerhalb der Liste zeigt Englisch, linksläufige Sprachen werden von
+rechts nach links gesetzt. Die Seiten tragen Canonical- und `hreflang`-Links, Open-Graph-Tags mit dem Bild des Eintrags
 und strukturierte Daten für Suchmaschinen. Sie werden eine Minute lang zwischengespeichert und auf 120 Anfragen
 pro Minute und Adresse begrenzt.
 

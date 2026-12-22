@@ -153,7 +153,7 @@ code{display:block;max-width:100%;font-family:"Geist Mono",ui-monospace,monospac
 `
 
 var statusTemplate = template.Must(template.New("status").Parse(`<!doctype html>
-<html lang="{{.W.Lang}}" dir="{{.Dir}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{{.Lang}}" dir="{{.Dir}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Name}} – {{if .Incident}}{{.Incident.Title}}{{else if eq .View "history"}}{{.W.History}}{{else}}{{.Headline}}{{end}}</title>
 <link rel="alternate" type="application/atom+xml" href="{{.FeedURL}}" title="{{.W.Feed}}">
 <link rel="preload" href="{{.FontSans}}" as="font" type="font/woff2" crossorigin>
@@ -180,7 +180,7 @@ var statusTemplate = template.Must(template.New("status").Parse(`<!doctype html>
 <a class="brandmark" href="{{.Home}}">{{if .Logo}}{{if .LogoDark}}<picture><source media="(prefers-color-scheme: dark)" srcset="{{.LogoDark}}">{{end}}<img src="{{.Logo}}" alt="{{if not .ShowName}}{{.Name}}{{end}}">{{if .LogoDark}}</picture>{{end}}{{end}}{{if .ShowName}}<span class="name">{{.Name}}</span>{{end}}<span class="label">{{.W.Status}}</span></a>
 <nav class="top">{{if ne .View "page"}}<a href="{{.Home}}"><span class="fl">←</span> {{.W.Back}}</a>{{end}}{{if ne .View "history"}}<a href="{{.HistoryURL}}">{{.W.History}}</a>{{end}}{{if and (eq .View "page") .ShowFollow}}<a href="#follow">{{.W.Follow}}</a>{{end}}
 {{if .Site}}<a href="{{.Site}}" rel="noopener">{{.W.Site}}</a>{{end}}{{if .Support}}<a href="{{.Support}}" rel="noopener">{{.W.Support}}</a>{{end}}
-{{if and .Self (gt (len .Langs) 1)}}<form class="lang" method="get" action="{{.Self}}">{{range .Keep}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}<label><span class="sr">{{.W.Language}}</span><svg class="globe" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c1.8 1.8 2.6 3.9 2.6 6.3S9.8 12.5 8 14.3M8 1.7C6.2 3.5 5.4 5.6 5.4 8s.8 4.5 2.6 6.3"/></svg><select name="lang" data-lang>{{range .Langs}}<option value="{{.Code}}" lang="{{.Code}}"{{if .On}} selected{{end}}>{{.Name}}</option>{{end}}</select><svg class="chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></label><button class="go" type="submit">{{.W.Apply}}</button></form>{{end}}
+` + languageSelect("W") + `
 </nav></div></header>
 <main>
 {{if .Incident}}{{with .Incident}}

@@ -273,7 +273,7 @@ func (s *Server) changelogItemFrom(c store.Changelog, locale string, number int3
 func (s *Server) changelogBaseView(c store.Changelog, in store.Inbox, locale, view string) *changelogPageView {
 	sw := statusWordsFor(locale)
 	v := &changelogPageView{
-		W: changelogWordsFor(locale), SW: sw, Lang: locale, Dir: sw.direction(), View: view, Name: c.Name, OGLocale: strings.ReplaceAll(locale, "-", "_"),
+		W: changelogWordsFor(locale), SW: sw, Lang: locale, Dir: publicDirection(locale), View: view, Name: c.Name, OGLocale: strings.ReplaceAll(locale, "-", "_"),
 		OGType: "website", FontSans: s.changelogURL(c, publicFontPath("Geist")), FontMono: s.changelogURL(c, publicFontPath("GeistMono")),
 		Home: s.changelogURL(c, "/"+locale+"/"), FeedURL: s.changelogURL(c, "/"+locale+"/feed.atom"), Mark: yuvaMark, YuvaSite: yuvaSite,
 		Script: template.JS(changelogScript), Logo: inboxLogo(in),

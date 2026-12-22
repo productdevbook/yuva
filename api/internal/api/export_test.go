@@ -227,3 +227,34 @@ func (s *Server) SuppressWithoutSource(ctx context.Context, ws uuid.UUID, bounce
 		})
 	})
 }
+
+func PublicLanguage(tag string) (string, bool) { return publicLanguage(tag) }
+
+func PublicDirection(tag string) string { return publicDirection(tag) }
+
+func StatusLanguageOf(tag string) (string, bool) {
+	w, ok := statusLanguage(tag)
+	return w.Lang, ok
+}
+
+func HelpLanguageName(tag string) string { return helpLanguageName(tag) }
+
+func PublicLanguageCodes() []string {
+	out := make([]string, len(homeLocales))
+	for i, l := range homeLocales {
+		out[i] = l.Code
+	}
+	return out
+}
+
+func PublicWordTables() map[string]map[string]any {
+	return map[string]map[string]any{"help": anyWords(helpLanguages), "changelog": anyWords(changelogLanguages), "roadmap": anyWords(roadmapLanguages), "status": anyWords(statusLanguages)}
+}
+
+func anyWords[W any](in map[string]W) map[string]any {
+	out := make(map[string]any, len(in))
+	for code, w := range in {
+		out[code] = w
+	}
+	return out
+}

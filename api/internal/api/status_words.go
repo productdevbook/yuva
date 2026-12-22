@@ -21,7 +21,7 @@ type statusWords struct {
 	DateUnits                                    [3]string
 	Months                                       [12]string
 
-	Name, Dir, Status, Language, Apply, Follow               string
+	Name, Status, Language, Apply, Follow                    string
 	UptimeDays, AffectedNow, AffectedNone, AffectedOne       string
 	AffectedMany, JustNow, MinutesAgo, HoursAgo              string
 	IncidentKind, Since, Until, ImpactOf                     string
@@ -158,7 +158,6 @@ var statusLanguages = map[string]statusWords{
 	"ar": {
 		Lang:               "ar",
 		Name:               "العربية",
-		Dir:                "rtl",
 		States:             map[string]string{stOperational: "يعمل", stDegraded: "أداء متدهور", stPartialOutage: "انقطاع جزئي", stMajorOutage: "انقطاع كبير", stMaintenance: "قيد الصيانة"},
 		Headlines:          map[string]string{stOperational: "جميع الأنظمة تعمل", stDegraded: "بعض الأنظمة بطيئة", stPartialOutage: "بعض الأنظمة متوقفة", stMajorOutage: "انقطاع كبير", stMaintenance: "الصيانة جارية"},
 		IncidentStates:     map[string]string{incInvestigating: "قيد التحقيق", incIdentified: "تم تحديد السبب", incMonitoring: "قيد المراقبة", incResolved: "تم الحل", incScheduled: "مجدول", incInProgress: "قيد التنفيذ", incCompleted: "اكتمل"},
@@ -1335,7 +1334,6 @@ var statusLanguages = map[string]statusWords{
 	"he": {
 		Lang:               "he",
 		Name:               "עברית",
-		Dir:                "rtl",
 		States:             map[string]string{stOperational: "פעיל", stDegraded: "ביצועים ירודים", stPartialOutage: "השבתה חלקית", stMajorOutage: "השבתה רחבה", stMaintenance: "בתחזוקה"},
 		Headlines:          map[string]string{stOperational: "כל המערכות פועלות", stDegraded: "חלק מהמערכות איטיות", stPartialOutage: "חלק מהמערכות מושבתות", stMajorOutage: "השבתה רחבה", stMaintenance: "תחזוקה מתבצעת"},
 		IncidentStates:     map[string]string{incInvestigating: "בבדיקה", incIdentified: "הסיבה זוהתה", incMonitoring: "במעקב", incResolved: "נפתר", incScheduled: "מתוזמן", incInProgress: "בתהליך", incCompleted: "הושלם"},
@@ -1999,7 +1997,7 @@ var statusLanguages = map[string]statusWords{
 		Embed:              "埋め込み",
 		EmbedText:          "ご自身のサイトの中に表示します。",
 		TimesIn:            "時刻はお使いのタイムゾーン (%s) で表示されます。",
-		Powered:            "Powered by Yuva",
+		Powered:            "Yuva で運営",
 		Started:            "開始",
 		Ended:              "終了",
 		Ongoing:            "継続中",
@@ -2196,7 +2194,7 @@ var statusLanguages = map[string]statusWords{
 		Embed:              "삽입",
 		EmbedText:          "내 사이트 안에 표시합니다.",
 		TimesIn:            "시간은 사용자의 시간대(%s) 기준입니다.",
-		Powered:            "Powered by Yuva",
+		Powered:            "Yuva 제공",
 		Started:            "시작",
 		Ended:              "종료",
 		Ongoing:            "진행 중",
@@ -4082,7 +4080,6 @@ var statusLanguages = map[string]statusWords{
 	"ur": {
 		Lang:               "ur",
 		Name:               "اردو",
-		Dir:                "rtl",
 		States:             map[string]string{stOperational: "چل رہا ہے", stDegraded: "کارکردگی متاثر ہے", stPartialOutage: "جزوی رکاوٹ", stMajorOutage: "بڑی رکاوٹ", stMaintenance: "دیکھ بھال جاری ہے"},
 		Headlines:          map[string]string{stOperational: "تمام سسٹم کام کر رہے ہیں", stDegraded: "کچھ سسٹم سست ہیں", stPartialOutage: "کچھ سسٹم بند ہیں", stMajorOutage: "بڑی رکاوٹ", stMaintenance: "دیکھ بھال جاری ہے"},
 		IncidentStates:     map[string]string{incInvestigating: "جانچ جاری ہے", incIdentified: "وجہ کی نشاندہی ہو گئی", incMonitoring: "نگرانی جاری ہے", incResolved: "حل ہو گیا", incScheduled: "طے شدہ", incInProgress: "جاری ہے", incCompleted: "مکمل"},
@@ -4481,27 +4478,11 @@ func statusWordsFor(locale string) statusWords {
 	return w
 }
 
-// statusLanguage finds the catalogue for a language tag, exactly or by its base language; false
-// when there is none and English is used.
+// statusLanguage finds the catalogue for a language tag as publicLanguage does; false when there is
+// none and English is used.
 func statusLanguage(locale string) (statusWords, bool) {
-	tag := strings.ToLower(strings.ReplaceAll(locale, "_", "-"))
-	for code, w := range statusLanguages {
-		if strings.ToLower(code) == tag {
-			return w, true
-		}
-	}
-	base, _, _ := strings.Cut(tag, "-")
-	if w, ok := statusLanguages[base]; ok {
-		return w, true
-	}
-	return statusLanguages["en"], false
-}
-
-func (w statusWords) direction() string {
-	if w.Dir == "" {
-		return "ltr"
-	}
-	return w.Dir
+	code, ok := publicLanguage(locale)
+	return statusLanguages[code], ok
 }
 
 func (w statusWords) cjk() bool { return w.DateUnits[0] != "" }

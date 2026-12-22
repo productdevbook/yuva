@@ -21,7 +21,7 @@ and change pages; agents with access to the inbox work with components and incid
 | Logo (`logo_url`), accent colour (`accent_color`) | An `https` image and a colour such as `#2563eb`. |
 | Dark mode logo (`logo_dark_url`) | Optional. An `https` image shown instead of the logo when the visitor's system is in dark mode, such as a light version of a dark logo. Used only together with a logo. |
 | Site link (`site_url`), support link (`support_url`) | Your product, and an `http(s)` or `mailto:` link where customers get help. |
-| Language (`locale`) | `en`, `tr` or `de`; the page's words follow it. Other languages show English. |
+| Language (`locale`) | One of the widget's [47 languages](widget.md#languages); the page's words follow it, and visitors can pick another. `zh` shows `zh-Hans`, `zh-TW` `zh-Hant`, `pt` `pt-BR`, `no` and `nn` `nb`; a language not in the list shows English. |
 | Time zone (`timezone`) | The zone of the day bars. Visitors see times in their own zone. |
 | Days of history (`history_days`) | 7 to 90, default 90. |
 | Show uptime (`show_uptime`) | A percentage next to each component. On by default. |

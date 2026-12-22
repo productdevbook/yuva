@@ -29013,7 +29013,15 @@ export interface components {
             accent_color?: components["schemas"]["StatusColor"];
             site_url?: string;
             support_url?: string;
-            /** @description The language of the page's words (`en`, `tr`, `de`; others show English). */
+            /**
+             * @description The language of the page's words, one of 47: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`,
+             *     `es-MX`, `pt-BR`, `pt-PT`, `it`, `nl`, `sv`, `da`, `nb`, `fi`, `pl`, `cs`, `sk`, `sl`,
+             *     `hr`, `hu`, `ro`, `ca`, `ja`, `ko`, `zh-Hans`, `zh-Hant`, `ru`, `uk`, `el`, `id`, `ms`,
+             *     `ar`, `he`, `ur`, `hi`, `bn`, `mr`, `pa`, `gu`, `or`, `kn`, `ml`, `ta`, `te`, `th`,
+             *     `vi`. `zh`, `zh-CN` and `zh-SG` show `zh-Hans`; `zh-TW`, `zh-HK` and `zh-MO` `zh-Hant`;
+             *     `pt` `pt-BR`; `no` and `nn` `nb`; another region its base language; other languages
+             *     English.
+             */
             locale: string;
             /** @description The zone of the day bars, and of times for visitors whose browser runs no script. */
             timezone: string;

@@ -28821,7 +28821,13 @@ type StatusPage struct {
 	Id          uuid.UUID `json:"id"`
 	InboxId     uuid.UUID `json:"inbox_id"`
 
-	// Locale The language of the page's words (`en`, `tr`, `de`; others show English).
+	// Locale The language of the page's words, one of 47: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`,
+	// `es-MX`, `pt-BR`, `pt-PT`, `it`, `nl`, `sv`, `da`, `nb`, `fi`, `pl`, `cs`, `sk`, `sl`,
+	// `hr`, `hu`, `ro`, `ca`, `ja`, `ko`, `zh-Hans`, `zh-Hant`, `ru`, `uk`, `el`, `id`, `ms`,
+	// `ar`, `he`, `ur`, `hi`, `bn`, `mr`, `pa`, `gu`, `or`, `kn`, `ml`, `ta`, `te`, `th`,
+	// `vi`. `zh`, `zh-CN` and `zh-SG` show `zh-Hans`; `zh-TW`, `zh-HK` and `zh-MO` `zh-Hant`;
+	// `pt` `pt-BR`; `no` and `nn` `nb`; another region its base language; other languages
+	// English.
 	Locale string `json:"locale"`
 
 	// LogoDarkUrl The logo shown instead of `logo_url` when the visitor's system is in dark mode. Used only

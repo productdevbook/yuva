@@ -21,7 +21,7 @@ Admins an und ändern sie; Agents mit Zugriff auf den Posteingang arbeiten mit K
 | Logo (`logo_url`), Akzentfarbe (`accent_color`) | Ein `https`-Bild und eine Farbe wie `#2563eb`. |
 | Logo für den dunklen Modus (`logo_dark_url`) | Optional. Ein `https`-Bild, das statt des Logos erscheint, wenn das System der Besucher im dunklen Modus ist, etwa eine helle Fassung eines dunklen Logos. Wird nur zusammen mit einem Logo verwendet. |
 | Website-Link (`site_url`), Support-Link (`support_url`) | Ihr Produkt und ein `http(s)`- oder `mailto:`-Link, unter dem Kunden Hilfe bekommen. |
-| Sprache (`locale`) | `en`, `tr` oder `de`; die Wörter der Seite folgen ihr. Andere Sprachen zeigen Englisch. |
+| Sprache (`locale`) | Eine der [47 Sprachen](widget.md#sprachen) des Widgets; die Wörter der Seite folgen ihr, Besucher können eine andere wählen. `zh` zeigt `zh-Hans`, `zh-TW` `zh-Hant`, `pt` `pt-BR`, `no` und `nn` `nb`; eine Sprache außerhalb der Liste zeigt Englisch. |
 | Zeitzone (`timezone`) | Die Zone der Tagesbalken. Besucher sehen Zeiten in ihrer eigenen Zone. |
 | Tage Verlauf (`history_days`) | 7 bis 90, Standard 90. |
 | Verfügbarkeit anzeigen (`show_uptime`) | Ein Prozentwert neben jeder Komponente. Standardmäßig an. |

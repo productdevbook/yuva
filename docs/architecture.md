@@ -4109,8 +4109,9 @@ incident before a customer writes, and the conversations an outage brings are an
     updates as rows and how each affected component fared (worst state and time off operational).
   - The history page lists every month of the page's `history_days`, newest first, with the month's
     uptime and a day strip, and `?filter=incidents` or `?filter=maintenance` keeps one kind.
-  - Words come in the page's locale from the server's catalogue (`status_words.go`; en, tr and de
-    are complete, a language is one map entry with its name and direction). `?lang=<code>` picks
+  - Words come in the page's locale from the server's catalogue (`status_words.go`, all 47
+    languages of the widget; `publicLanguage` resolves a tag exactly, by alias such as `zh-TW` or
+    `no`, then by base language, else English). `?lang=<code>` picks
     another catalogue language for that visitor, links on the page carry it, and an unknown code
     shows the page's locale; the language select submits a GET form (the script submits it on
     change). Times are shown in the visitor's zone through `<time>` with the page's zone as fallback.
@@ -4622,9 +4623,10 @@ and the searches that found nothing say which article to write next.
   request.
 - **Languages.** The panel's help screens have their own Lingui catalog, `help`, in every panel
   language; the widget's Help app uses the existing `apps` catalog. Server pages have a word map per
-  language like status pages, complete in en, tr and de, with English as the fallback. The widget
-  picks its locale from the center's `locales` (exact, then base language, else the default); a page
-  uses the locale in its path.
+  language like status pages, complete in all 47 languages of the widget; content in another language
+  gets English words, and the direction always follows the content's language. E-mails stay en, tr and
+  de. The widget picks its locale from the center's `locales` (exact, then base language, else the
+  default); a page uses the locale in its path.
 - **Caching.** An in-process cache per center, view, locale, id and query, keyed on `changed_at` with
   a 5 minute TTL and a cap of 5,000 entries. Pages: `public, max-age=60, stale-while-revalidate=300,
   stale-if-error=86400` with an `ETag`; client JSON `public, max-age=60`; reactions and clicks
@@ -4865,8 +4867,8 @@ posts, votes, follows, moderation, reader accounts, rendering and notifications 
     `roadmap`.
 - **Languages.**
   - Ideas are written by readers in any language and are not translated.
-  - Stage names and page words come from the server's page word map shared with help pages, complete in
-    en, tr and de with English as fallback. `?lang=` and the locale rules are those of status pages.
+  - Stage names and page words come from the server's page word map, complete in all
+    47 languages of the widget. `?lang=` and the locale rules are those of status pages.
   - The panel's roadmap screens have their own Lingui catalog, `roadmap`, in every panel language.
   - The widget's Roadmap app uses the `apps` catalog.
 - **Panel.**
@@ -4940,8 +4942,9 @@ posts, votes, follows, moderation, reader accounts, rendering and notifications 
   - **Moving feedback.** Moving a conversation to another inbox unlinks it from its idea, since a
     board belongs to one inbox; its progress stays.
 - **As built (step 3).** `/roadmap/{slug}` and `/roadmap/{slug}/ideas/{id}` use the status page shell with
-  the roadmap word map (`roadmap_words.go`, en, tr, de, English fallback). The page's language is the
-  inbox's, `?lang=` picks another. Routes are always registered and answer the plain `404` when
+  the roadmap word map (`roadmap_words.go`, 47 languages, English for others). The page's language is the
+  inbox's, `?lang=` picks another from the status page's select and stays on the page's links.
+  Routes are always registered and answer the plain `404` when
   `YUVA_ROADMAP=off`. A private board, an unknown slug and a former slug of a private board answer
   the same `404`; an unpublished idea, one of another board and a bad id too. Pages are cached per
   board, view, idea and language on `changed_at` for 60 seconds and rate limited to 120 a minute
@@ -5160,8 +5163,8 @@ appear in help search. Writing, rendering and translating are M20's.
     `whats_new`.
 - **Languages.** Translations exist only in the changelog's locales, following M20's pattern. The widget
   picks its locale from `locales` (exact, then base language, else the default), and a page uses the
-  locale in its path. Labels and page words come from the server's page word map shared with help pages,
-  complete in en, tr and de with English as fallback. The panel's screens have their own Lingui catalog,
+  locale in its path. Labels and page words come from the server's page word map, complete in
+  all 47 languages of the widget. The panel's screens have their own Lingui catalog,
   `changelog`, in every panel language. The widget's app uses the `apps` catalog. The broadcast takes
   the template's words in the entry's locale.
 - **Panel.**
@@ -5242,7 +5245,7 @@ appear in help search. Writing, rendering and translating are M20's.
   - **Client.** `ClientChangelog.latest_published_at` is absent for a changelog without entries. Client
     answers carry `Cache-Control: public, max-age=60`; there is no in-process cache for them.
 - **As built (step 3).** `/changelog/{slug}` uses the status page shell with its own word map
-  (`changelog_words.go`, en, tr, de, English fallback). A page shows only the entries that have a published
+  (`changelog_words.go`, 47 languages, English for others). A page shows only the entries that have a published
   translation in the locale of its path; there is no fallback to the default locale on pages (the client API
   has one). `/changelog/{slug}` answers `302` to `/{default_locale}/`; `?label=` filters and `?before=`
   (a cursor) pages, 20 entries a page. Unpublished changelogs, drafts, scheduled entries, locales outside

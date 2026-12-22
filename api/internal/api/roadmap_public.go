@@ -7,6 +7,7 @@ import (
 	"html/template"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"slices"
 	"strings"
 	"time"
@@ -71,16 +72,33 @@ type roadmapPageView struct {
 	Name, Logo                  string
 	Accent                      template.CSS
 	FontSans, FontMono          string
-	Home, H1, Lead              string
+	Home, Self, H1, Lead        string
 	Crumbs                      []helpCrumb
 	Columns                     []roadmapColumn
 	Idea                        *roadmapIdeaView
 	Suggest                     bool
-	Langs                       []helpLangLink
+	Langs                       []langView
+	Keep                        []keepView
 	Chat                        *helpChatView
 	Mark                        template.HTML
 	YuvaSite                    string
 	Script                      template.JS
+	base, lang                  string
+}
+
+// link is a page address carrying the visitor's language when they picked one.
+func (v *roadmapPageView) link(path string, query ...string) string {
+	q := url.Values{}
+	for i := 0; i+1 < len(query); i += 2 {
+		q.Set(query[i], query[i+1])
+	}
+	if v.lang != "" {
+		q.Set("lang", v.lang)
+	}
+	if len(q) == 0 {
+		return v.base + path
+	}
+	return v.base + path + "?" + q.Encode()
 }
 
 func (s *Server) routeRoadmap(mux *http.ServeMux) {
@@ -190,17 +208,17 @@ func (s *Server) serveRoadmap(w http.ResponseWriter, r *http.Request) {
 		writeProblem(w, errInternal)
 		return
 	}
-	locale := in.DefaultLocale
+	locale, lang := in.DefaultLocale, ""
 	if code := r.URL.Query().Get("lang"); code != "" {
-		if sw, ok := statusLanguage(code); ok {
-			locale = sw.Lang
+		if sw, ok := statusLanguage(code); ok && sw.Lang != statusWordsFor(in.DefaultLocale).Lang {
+			locale, lang = sw.Lang, sw.Lang
 		}
 	}
-	key := b.ID.String() + "|" + rt.view + "|" + rt.idea.String() + "|" + rt.stage + "|" + statusWordsFor(locale).Lang
+	key := b.ID.String() + "|" + rt.view + "|" + rt.idea.String() + "|" + rt.stage + "|" + in.DefaultLocale + "|" + lang
 	now := s.now()
 	e, hit := s.roadmapCache.get(key, b.ChangedAt, now)
 	if !hit {
-		body, err := s.roadmapBody(ctx, b, in, rt, locale, !s.noWidget)
+		body, err := s.roadmapBody(ctx, b, in, rt, lang, !s.noWidget)
 		if err == errRoadmapGone {
 			roadmapGone(w, locale)
 			return
@@ -225,8 +243,8 @@ func inboxLogo(in store.Inbox) string {
 	return ""
 }
 
-func (s *Server) roadmapBody(ctx context.Context, b store.RoadmapBoard, in store.Inbox, rt roadmapRoute, locale string, chat bool) ([]byte, error) {
-	v, err := s.roadmapBaseView(ctx, b, in, locale, rt.view, chat)
+func (s *Server) roadmapBody(ctx context.Context, b store.RoadmapBoard, in store.Inbox, rt roadmapRoute, lang string, chat bool) ([]byte, error) {
+	v, err := s.roadmapBaseView(ctx, b, in, lang, rt.view, chat)
 	if err != nil {
 		return nil, err
 	}
@@ -248,18 +266,19 @@ func (s *Server) roadmapBody(ctx context.Context, b store.RoadmapBoard, in store
 	return buf.Bytes(), nil
 }
 
-func (s *Server) roadmapLangHref(b store.RoadmapBoard, path, code string) string {
-	return s.roadmapURL(b) + path + "?lang=" + code
-}
-
-func (s *Server) roadmapBaseView(ctx context.Context, b store.RoadmapBoard, in store.Inbox, locale, view string, chat bool) (*roadmapPageView, error) {
+func (s *Server) roadmapBaseView(ctx context.Context, b store.RoadmapBoard, in store.Inbox, lang, view string, chat bool) (*roadmapPageView, error) {
+	locale := in.DefaultLocale
+	if lang != "" {
+		locale = lang
+	}
 	sw := statusWordsFor(locale)
 	v := &roadmapPageView{
-		W: roadmapWordsFor(locale), SW: sw, Lang: sw.Lang, Dir: sw.direction(), View: view, Name: b.Name, OGLocale: strings.ReplaceAll(sw.Lang, "-", "_"),
+		W: roadmapWordsFor(locale), SW: sw, Lang: locale, Dir: publicDirection(locale), View: view, Name: b.Name, OGLocale: strings.ReplaceAll(locale, "-", "_"),
 		OGType: "website", FontSans: s.roadmapURL(b) + publicFontPath("Geist"), FontMono: s.roadmapURL(b) + publicFontPath("GeistMono"),
-		Home: s.roadmapURL(b), Mark: yuvaMark, YuvaSite: yuvaSite, Script: template.JS(roadmapScript), Logo: inboxLogo(in),
-		Suggest: b.Suggestions != string(oas.RoadmapSuggestionsOff),
+		Self: "?", Langs: languageViews(sw.Lang), Mark: yuvaMark, YuvaSite: yuvaSite, Script: template.JS(roadmapScript), Logo: inboxLogo(in),
+		Suggest: b.Suggestions != string(oas.RoadmapSuggestionsOff), base: s.roadmapURL(b), lang: lang,
 	}
+	v.Home = v.link("")
 	var br oas.InboxBranding
 	if json.Unmarshal(in.Branding, &br) == nil && br.Color != nil && colorPattern.MatchString(*br.Color) {
 		v.Accent = template.CSS(*br.Color)
@@ -270,27 +289,24 @@ func (s *Server) roadmapBaseView(ctx context.Context, b store.RoadmapBoard, in s
 			return nil, err
 		}
 		if err == nil {
-			v.Chat = &helpChatView{Script: s.auth.PublicURL + "/yuva.js", Server: s.auth.PublicURL, Key: ch.PublicKey}
+			v.Chat = &helpChatView{Script: s.auth.PublicURL + "/yuva.js", Server: s.auth.PublicURL, Key: ch.PublicKey, Locale: sw.Lang}
 		}
-	}
-	for _, code := range []string{"en", "tr", "de"} {
-		v.Langs = append(v.Langs, helpLangLink{Code: code, Label: helpLanguageName(code), Href: "?lang=" + code, On: code == sw.Lang})
 	}
 	return v, nil
 }
 
-func (s *Server) roadmapCards(w roadmapWords, sw statusWords, rows []store.ListPublicIdeasRow, b store.RoadmapBoard) []roadmapCard {
+func (v *roadmapPageView) cards(rows []store.ListPublicIdeasRow) []roadmapCard {
 	out := make([]roadmapCard, len(rows))
 	for i, r := range rows {
 		c := roadmapCard{
-			Title: r.Title, URL: s.roadmapURL(b) + "/ideas/" + r.ID.String(), Excerpt: postExcerpt(r.Body),
-			Votes: w.votes(r.VoteCount), Comments: w.comments(r.ReplyCount), DateLabel: w.stageOn(r.Stage),
+			Title: r.Title, URL: v.link("/ideas/" + r.ID.String()), Excerpt: postExcerpt(r.Body),
+			Votes: v.W.votes(r.VoteCount), Comments: v.W.comments(r.ReplyCount), DateLabel: v.W.stageOn(r.Stage),
 		}
 		at := r.CreatedAt
 		if r.StageChangedAt != nil {
 			at = *r.StageChangedAt
 		}
-		c.Date = timeView{ISO: at.UTC().Format(time.RFC3339), Text: sw.day(at.UTC())}
+		c.Date = timeView{ISO: at.UTC().Format(time.RFC3339), Text: v.SW.day(at.UTC())}
 		out[i] = c
 	}
 	return out
@@ -300,20 +316,20 @@ func (s *Server) roadmapHomeView(ctx context.Context, b store.RoadmapBoard, v *r
 	v.H1, v.Lead = b.Name, b.Description
 	v.Title, v.OGTitle = b.Name+" – "+v.W.Roadmap, b.Name
 	v.Description = helpDescription(b.Description, b.Name+" – "+v.W.Roadmap)
-	v.Canonical = v.Home
+	v.Canonical = v.base
 	since := s.now().AddDate(0, 0, -roadmapShippedDays)
 	for _, stage := range roadmapStages {
 		arg := store.ListPublicIdeasParams{WorkspaceID: b.WorkspaceID, BoardID: &b.ID, Stage: stage, Lim: roadmapColumnShown}
 		col := roadmapColumn{Name: v.W.stage(stage)}
 		if stage == stageShipped {
 			arg.Since = &since
-			col.More, col.MoreLabel = v.Home+"?stage=shipped", v.W.AllShipped
+			col.More, col.MoreLabel = v.link("", "stage", stageShipped), v.W.AllShipped
 		}
 		rows, err := s.st.ListPublicIdeas(ctx, arg)
 		if err != nil {
 			return err
 		}
-		col.Cards = s.roadmapCards(v.W, v.SW, rows, b)
+		col.Cards = v.cards(rows)
 		v.Columns = append(v.Columns, col)
 	}
 	return nil
@@ -327,10 +343,11 @@ func (s *Server) roadmapStageView(ctx context.Context, b store.RoadmapBoard, v *
 	v.H1 = v.W.AllShipped
 	v.Title, v.OGTitle = v.W.AllShipped+" – "+b.Name, v.W.AllShipped
 	v.Description = helpDescription("", b.Name+" – "+v.W.AllShipped)
-	v.Canonical = v.Home + "?stage=shipped"
+	v.Canonical = v.base + "?stage=shipped"
+	v.Keep = []keepView{{Name: "stage", Value: stage}}
 	v.Crumbs = []helpCrumb{{Name: v.W.Home, URL: v.Home}, {Name: v.W.Shipped}}
-	v.Columns = []roadmapColumn{{Cards: s.roadmapCards(v.W, v.SW, rows, b)}}
-	v.JSONLD = jsonLD(breadcrumbLD(v.Crumbs[:1], v.W.AllShipped, v.Canonical))
+	v.Columns = []roadmapColumn{{Cards: v.cards(rows)}}
+	v.JSONLD = jsonLD(breadcrumbLD([]helpCrumb{{Name: v.W.Home, URL: v.base}}, v.W.AllShipped, v.Canonical))
 	return nil
 }
 
@@ -377,12 +394,12 @@ func (s *Server) roadmapIdeaView(ctx context.Context, b store.RoadmapBoard, v *r
 	v.Idea = iv
 	v.H1 = d.Title
 	v.OGType = "article"
-	canonical := v.Home + "/ideas/" + d.ID.String()
+	canonical := v.base + "/ideas/" + d.ID.String()
 	v.Canonical = canonical
 	v.Title, v.OGTitle = d.Title+" – "+b.Name, d.Title
 	v.Description = helpDescription(postExcerpt(op.Body), d.Title+" – "+b.Name)
 	v.Crumbs = []helpCrumb{{Name: v.W.Home, URL: v.Home}, {Name: d.Title}}
-	v.JSONLD = jsonLD(breadcrumbLD(v.Crumbs[:1], d.Title, canonical))
+	v.JSONLD = jsonLD(breadcrumbLD([]helpCrumb{{Name: v.W.Home, URL: v.base}}, d.Title, canonical))
 	return nil
 }
 
@@ -424,14 +441,14 @@ func (s *Server) PreviewRoadmapBoard(ctx context.Context, req oas.PreviewRoadmap
 	if err != nil {
 		return nil, err
 	}
-	locale := in.DefaultLocale
+	var lang string
 	if prm.Locale != nil {
 		if err := validHelpLocale(*prm.Locale, "locale"); err != nil {
 			return nil, err
 		}
-		locale = *prm.Locale
+		lang = *prm.Locale
 	}
-	body, err := s.roadmapBody(ctx, b, in, rt, locale, false)
+	body, err := s.roadmapBody(ctx, b, in, rt, lang, false)
 	if err == errRoadmapGone {
 		return nil, problem(http.StatusNotFound, "not_found", "no such published idea on this board")
 	}

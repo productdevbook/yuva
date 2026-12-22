@@ -28,13 +28,13 @@ func TestStatusLanguagesCoverEveryLocale(t *testing.T) {
 		if w.Lang != l.Code {
 			t.Errorf("%s: Lang is %q", l.Code, w.Lang)
 		}
-		if (w.Dir == "rtl") != l.RTL {
-			t.Errorf("%s: Dir %q does not match RTL=%v", l.Code, w.Dir, l.RTL)
+		if dir := publicDirection(l.Code); (dir == "rtl") != l.RTL {
+			t.Errorf("%s: direction %q does not match RTL=%v", l.Code, dir, l.RTL)
 		}
 		wv, ev := reflect.ValueOf(w), reflect.ValueOf(en)
 		for i := range wv.NumField() {
 			name := wv.Type().Field(i).Name
-			if name == "Dir" || name == "DateUnits" {
+			if name == "DateUnits" {
 				continue
 			}
 			switch f := wv.Field(i); f.Kind() {
