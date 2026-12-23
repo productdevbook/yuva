@@ -222,10 +222,8 @@ msgstr "{0, plural, other {# 个列表}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# 封邮件}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -613,14 +611,6 @@ msgstr "{author},发送者 {by}"
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "每 1,000 个对话 {average}，按此处 {answers} 条回答实测"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, other {# 位客服不在任何团队中，看不到任何收件箱。}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, other {# 个收件箱不在任何团队中}}"
-
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
 msgstr "{blocks, plural, other {# 项待修复}}"
@@ -920,10 +910,6 @@ msgstr "{files, plural, other {# 个文件}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first}在自己的账户中添加地址；你只需审批等待审批的地址。"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first}在自己的账户中更改姓名和邮箱。"
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} 将在 {when} 回来"
@@ -943,10 +929,6 @@ msgstr "{first} 立即失去访问权限；其会话变为未分配，回复和�
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} 给对话点了 <0/>"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} 能看到这些团队的收件箱。"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -2966,6 +2948,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "操作"
 
@@ -3689,7 +3672,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 msgid "All"
 msgstr "全部"
 
@@ -3788,7 +3770,6 @@ msgstr "所有人"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "所有产品"
@@ -4028,10 +4009,6 @@ msgstr "API 密钥"
 #: src/features/settings/rules/authorText.ts
 msgid "An API key"
 msgstr "API 密钥"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "API 密钥或助手最后保存了此规则；在所有者或管理员保存规则之前，其回复会被暂扣。"
 
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
@@ -5787,7 +5764,6 @@ msgstr "证书"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -7027,10 +7003,6 @@ msgstr "正在复制 {percent}%"
 msgid "Copying {provider}"
 msgstr "正在复制 {provider}"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "重新连接后，复制会从停止处继续。"
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -8087,6 +8059,7 @@ msgstr "浏览器设置中已屏蔽此站点的桌面通知,因此只会播放�
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "详情"
@@ -8471,10 +8444,6 @@ msgstr "草稿,从不导入"
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "拖动手柄可移动筛选器，也可使用其菜单；开关会立即启用或停用。最多 100 个筛选器。"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "拖动手柄可移动行，也可使用其菜单；停用的策略会被跳过。最多 100 个。"
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
@@ -8946,10 +8915,6 @@ msgstr "适用于所有产品的端点也会收到{name}中发生的事件。"
 msgid "Ends"
 msgstr "结束"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "{ends}结束"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "{until}结束"
@@ -9071,10 +9036,6 @@ msgstr "每 {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "此联系人的所有地址均无法送达。"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "每位客服都至少在一个团队中。"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "自 {failingSince} 起每次尝试都失败；如果未修复，Yuva 会在 24 小时后停用该端点。"
@@ -9115,10 +9076,6 @@ msgstr "导入的每个对话都已关闭。"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "所有收件箱"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "每个收件箱至少对一个团队开放"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -10774,10 +10731,6 @@ msgstr "想法"
 msgid "Identified"
 msgstr "已确认"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "身份提供商：{provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "身份密钥"
@@ -12032,7 +11985,6 @@ msgid "Last 7 days"
 msgstr "最近 7 天"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "最近活跃"
 
@@ -13815,7 +13767,6 @@ msgstr "需要审批"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "需要处理"
 
@@ -14616,10 +14567,6 @@ msgstr "没有找到 {domain} 的邮件服务器。请在下面选择你的服�
 msgid "No matches"
 msgstr "无匹配项"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "没有匹配的成员。"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "还没有消息"
@@ -14681,10 +14628,6 @@ msgstr "还没有主动消息"
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "无产品"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "没有匹配的产品。"
 
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
@@ -15231,7 +15174,6 @@ msgid "Not sent"
 msgstr "未发送"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -15482,10 +15424,6 @@ msgstr "没有匹配此搜索的内容。"
 msgid "Nothing matches your search here."
 msgstr "这里没有符合你搜索的内容。"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "目前没有需要处理的事项。"
-
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
 msgstr "在客户同意之前，对话中的任何内容都不会发送给提供商。"
@@ -15649,7 +15587,6 @@ msgid "now"
 msgstr "现在"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "现在"
@@ -16297,7 +16234,6 @@ msgstr "未处理"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -16416,7 +16352,6 @@ msgid "Open in Reports"
 msgstr "在报告中打开"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "在收件箱中打开"
 
@@ -16630,10 +16565,6 @@ msgstr "或"
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "或者将发往此地址的邮件转发到 Yuva 仓库 edge/ 中的 Cloudflare Email Worker，或转发到任何会将每封邮件以 YUVA_INGRESS_SECRET 签名后 POST 到此服务器 ingress URL 的邮件服务器："
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "或在 API 密钥设置中允许机器人发送。"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
@@ -19448,7 +19379,6 @@ msgid "Review it"
 msgstr "去审核"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "查看回复"
 
@@ -20037,10 +19967,6 @@ msgstr "搜索依据"
 msgid "Search by company name or domain"
 msgstr "按公司名称或域名搜索"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "按姓名或邮箱搜索"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "按姓名或邮箱地址搜索"
@@ -20118,10 +20044,6 @@ msgstr "在此对话中搜索"
 msgid "Search incidents"
 msgstr "搜索事件"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "搜索邀请"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "搜索密钥"
@@ -20154,7 +20076,6 @@ msgid "Search people, actions or settings"
 msgstr "搜索人员、操作或设置"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "搜索产品"
 
@@ -20165,10 +20086,6 @@ msgstr "搜索公开页面"
 #: src/features/broadcasts/Recipients.tsx
 msgid "Search recipients"
 msgstr "搜索收件人"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "搜索规则"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
@@ -20185,10 +20102,6 @@ msgstr "搜索订阅者"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "搜索标记"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "搜索团队"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
@@ -20254,7 +20167,6 @@ msgid "See subscribers"
 msgstr "查看订阅者"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "查看日志"
 
@@ -20607,6 +20519,7 @@ msgid "sender address or name"
 msgstr "发件人地址或姓名"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "发件地址"
 
@@ -21049,7 +20962,6 @@ msgstr "正在设置租户…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21060,11 +20972,6 @@ msgstr "设置"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "设置(JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0} 的设置"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21157,7 +21064,6 @@ msgstr "缩短搜索内容或移除一个筛选条件。"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Show"
 msgstr "显示"
 
@@ -21324,10 +21230,6 @@ msgstr "显示在面板中。"
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "深色模式下显示此 Logo，以替代普通 Logo。"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "在签名中显示于 {first} 的名字旁。"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -23844,10 +23746,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "该导入不再等待开始。请查看其状态。"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "{stoppedName}的导入已停止"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "你开始的导入会显示在这里。"
 
@@ -24435,11 +24333,6 @@ msgstr "回复“{0}”未送达客户"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "该回复仅在这些收件箱的对话中提供；留空则在所有收件箱中提供。"
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "“{0}”的回复未发出"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "你显示的回复时间可以保证。"
@@ -24479,11 +24372,6 @@ msgstr "在你的所有工作区中相同；客户也能看到。"
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "每行相同的值"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "预设回复“{0}”最后由 API 密钥或助手保存；在所有者或管理员保存之前会被暂扣。"
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."
@@ -27359,10 +27247,6 @@ msgstr "等待审批"
 msgid "Waiting for an available teammate since {since}"
 msgstr "自 {since} 起等待空闲的同事"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "在等邀请吗？请打开邮件中的链接；无需创建工作区。"
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
@@ -27888,10 +27772,6 @@ msgstr "关闭时，Esc、Enter、方向键和带修饰键的快捷键仍可使�
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "开启时，拥有“安排并发送群发”权限的人可安排群发；关闭时，他们只能撰写草稿和发送测试。"
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "导入完成后，其访问信息会被删除，已导入的会话保留。"
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"
@@ -28688,10 +28568,6 @@ msgstr "你不再能看到它"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "你不能通过此渠道使用该地址发送。"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "你可以在个人资料中更改姓名。"
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

@@ -23,32 +23,20 @@ export function AuthLayout({
   children?: React.ReactNode
 }) {
   return (
-    <div className="flex min-h-svh flex-col bg-ground">
+    <div className="y-auth">
       <AuthBar context={context} />
-      <main className="flex flex-1 flex-col items-center justify-center px-4 py-12">
-        <section className={cn("flex w-full flex-col", wide ? "max-w-[520px]" : "max-w-[400px]")}>
-          <div className="mb-6 flex items-center gap-2 text-base font-semibold">
-            <span aria-hidden className="grid size-8 place-items-center rounded-lg bg-brand text-white">
-              Y
-            </span>
-            Yuva
-          </div>
-          <div className="flex flex-col gap-4">
-            {icon}
-            <header className="flex flex-col gap-2">
-              <h1 className="text-2xl leading-8 font-semibold text-balance">{title}</h1>
-              {description && <div className="text-ink-quiet">{description}</div>}
-            </header>
-            {children}
-          </div>
-          {band && <div className="mt-6 flex flex-col gap-3 rounded-xl border bg-card p-4">{band}</div>}
-          {actions && <div className="mt-6 flex flex-wrap items-center justify-end gap-2">{actions}</div>}
-          {footer && (
-            <footer className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[13px] text-ink-quiet">
-              {footer}
-            </footer>
-          )}
-        </section>
+      <main className={cn("y-box", wide && "max-w-[520px]")}>
+        <div className="y-logo">
+          <i aria-hidden>Y</i>
+          Yuva
+        </div>
+        {icon && <div className="mb-4">{icon}</div>}
+        <h1 className="text-balance">{title}</h1>
+        {description && <div className="y-q y-mt8">{description}</div>}
+        {children && <div className="y-mt16 flex flex-col gap-4">{children}</div>}
+        {band && <div className="y-cd y-cb y-mt16 flex flex-col gap-3">{band}</div>}
+        {actions && <div className="y-row y-wrap y-mt16 justify-end">{actions}</div>}
+        {footer && <footer className="y-row y-wrap y-mt16 justify-between y-s13 y-q">{footer}</footer>}
       </main>
     </div>
   )

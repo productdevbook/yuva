@@ -222,10 +222,8 @@ msgstr "{0, plural, other {리스트 #개}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {메일 #통}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -613,14 +611,6 @@ msgstr "{author}, 보낸 사람 {by}"
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "대화 1,000건당 {average}, 이곳의 답변 {answers}건으로 측정"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, other {상담원 #명이 어떤 팀에도 속해 있지 않아 받은 편지함이 보이지 않습니다.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, other {받은 편지함 #개가 어떤 팀에도 속해 있지 않습니다}}"
-
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
 msgstr "{blocks, plural, other {수정할 항목 #개}}"
@@ -920,10 +910,6 @@ msgstr "{files, plural, other {파일 #개}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first}님은 자신의 계정에서 주소를 추가하며, 승인 대기 중인 주소만 승인하면 됩니다."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first}님은 자신의 계정에서 이름과 이메일을 변경합니다."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first}님은 {when}에 돌아옵니다"
@@ -943,10 +929,6 @@ msgstr "{first} 님은 즉시 접근 권한을 잃습니다. 대화는 미배정
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first}님이 대화를 <0/>로 평가했습니다"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} 님은 이 팀들의 받은 편지함을 봅니다."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -2966,6 +2948,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "동작"
 
@@ -3689,7 +3672,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 msgid "All"
 msgstr "전체"
 
@@ -3788,7 +3770,6 @@ msgstr "모든 사람"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "모든 제품"
@@ -4028,10 +4009,6 @@ msgstr "API 키"
 #: src/features/settings/rules/authorText.ts
 msgid "An API key"
 msgstr "API 키"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "API 키 또는 에이전트가 이 규칙을 마지막으로 저장했으므로 소유자나 관리자가 규칙을 저장할 때까지 답장이 보류됩니다."
 
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
@@ -5787,7 +5764,6 @@ msgstr "인증서"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -7027,10 +7003,6 @@ msgstr "복사 중 {percent}%"
 msgid "Copying {provider}"
 msgstr "{provider} 복사 중"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "다시 연결되면 중단된 지점부터 복사를 이어 갑니다."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -8087,6 +8059,7 @@ msgstr "브라우저 설정에서 이 사이트의 데스크톱 알림이 차단
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "상세"
@@ -8471,10 +8444,6 @@ msgstr "초안(가져오지 않음)"
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "핸들로 필터를 끌어 놓거나 메뉴를 사용하세요. 스위치로 즉시 켜고 끌 수 있습니다. 필터는 최대 100개입니다."
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "핸들로 행을 끌어 놓거나 메뉴를 사용하세요. 꺼진 정책은 건너뜁니다. 최대 100개입니다."
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
@@ -8946,10 +8915,6 @@ msgstr "모든 제품용 엔드포인트도 {name}에서 일어나는 일을 받
 msgid "Ends"
 msgstr "종료"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "{ends} 종료"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "{until}에 종료"
@@ -9071,10 +9036,6 @@ msgstr "{span}마다"
 msgid "Every address of this contact is undeliverable."
 msgstr "이 연락처의 모든 주소로 전달할 수 없습니다."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "모든 상담원이 최소 한 팀에 속해 있습니다."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "{failingSince}부터 모든 시도가 실패했습니다. 해결되지 않으면 Yuva가 24시간 후 엔드포인트를 끕니다."
@@ -9115,10 +9076,6 @@ msgstr "가져온 모든 대화가 종료되었습니다."
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "모든 받은 편지함"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "모든 받은 편지함이 최소 한 팀에 공개되어 있습니다"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -10774,10 +10731,6 @@ msgstr "아이디어"
 msgid "Identified"
 msgstr "원인 파악됨"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "ID 제공업체: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "ID 시크릿"
@@ -12032,7 +11985,6 @@ msgid "Last 7 days"
 msgstr "최근 7일"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "마지막 활동"
 
@@ -13815,7 +13767,6 @@ msgstr "승인 필요"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "확인 필요"
 
@@ -14616,10 +14567,6 @@ msgstr "{domain}의 메일 서버를 찾지 못했습니다. 아래에서 제공
 msgid "No matches"
 msgstr "일치하는 항목 없음"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "일치하는 멤버가 없습니다."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "아직 메시지가 없습니다"
@@ -14681,10 +14628,6 @@ msgstr "아직 선제 메시지가 없습니다"
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "제품 없음"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "일치하는 제품이 없습니다."
 
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
@@ -15231,7 +15174,6 @@ msgid "Not sent"
 msgstr "발송 안 됨"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -15482,10 +15424,6 @@ msgstr "이 검색과 일치하는 항목이 없습니다."
 msgid "Nothing matches your search here."
 msgstr "검색과 일치하는 항목이 여기에 없습니다."
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "지금은 확인이 필요한 항목이 없습니다."
-
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
 msgstr "고객이 동의하기 전까지 대화 내용은 제공업체로 전혀 전송되지 않습니다."
@@ -15649,7 +15587,6 @@ msgid "now"
 msgstr "지금"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "지금"
@@ -16297,7 +16234,6 @@ msgstr "열림"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -16416,7 +16352,6 @@ msgid "Open in Reports"
 msgstr "보고서에서 열기"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "받은 편지함에서 열기"
 
@@ -16630,10 +16565,6 @@ msgstr "또는"
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "또는 이 주소의 메일을 Yuva 저장소 edge/의 Cloudflare Email Worker로 전달하거나, 각 메시지를 YUVA_INGRESS_SECRET으로 서명하여 이 서버의 수신 URL로 보내는 메일 서버로 전달하세요."
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "또는 API 키 설정에서 봇의 발송을 허용하세요."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
@@ -19448,7 +19379,6 @@ msgid "Review it"
 msgstr "검토하기"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "답장 검토"
 
@@ -20037,10 +19967,6 @@ msgstr "검색 기준"
 msgid "Search by company name or domain"
 msgstr "회사 이름이나 도메인으로 검색"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "이름이나 이메일로 검색"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "이름 또는 이메일 주소로 검색"
@@ -20118,10 +20044,6 @@ msgstr "이 대화에서 검색"
 msgid "Search incidents"
 msgstr "인시던트 검색"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "초대 검색"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "키 검색"
@@ -20154,7 +20076,6 @@ msgid "Search people, actions or settings"
 msgstr "사람, 작업 또는 설정 검색"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "제품 검색"
 
@@ -20165,10 +20086,6 @@ msgstr "공개 페이지 검색"
 #: src/features/broadcasts/Recipients.tsx
 msgid "Search recipients"
 msgstr "수신자 검색"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "규칙 검색"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
@@ -20185,10 +20102,6 @@ msgstr "구독자 검색"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "태그 검색"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "팀 검색"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
@@ -20254,7 +20167,6 @@ msgid "See subscribers"
 msgstr "구독자 보기"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "로그 보기"
 
@@ -20607,6 +20519,7 @@ msgid "sender address or name"
 msgstr "보낸 사람 주소 또는 이름"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "발신 주소"
 
@@ -21049,7 +20962,6 @@ msgstr "테넌트를 설정하는 중…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21060,11 +20972,6 @@ msgstr "설정"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "설정(JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0} 설정"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21157,7 +21064,6 @@ msgstr "검색어를 줄이거나 필터를 하나 지우세요."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Show"
 msgstr "보기"
 
@@ -21324,10 +21230,6 @@ msgstr "패널에 표시됩니다."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "다크 모드에서 로고 대신 표시됩니다."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "서명에서 {first} 님의 이름 옆에 표시됩니다."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -23844,10 +23746,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "가져오기가 더 이상 시작을 기다리고 있지 않습니다. 상태를 확인하세요."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "{stoppedName} 가져오기가 중지되었습니다"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "시작한 가져오기가 여기에 표시됩니다."
 
@@ -24435,11 +24333,6 @@ msgstr "“{0}” 답장이 고객에게 전달되지 않고 있습니다"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "이 답장은 이 받은 편지함의 대화에서만 제공됩니다. 비워 두면 모든 받은 편지함에서 제공됩니다."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "“{0}”의 답장이 발송되지 않고 있습니다"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "표시된 답장 시간이 유지됩니다."
@@ -24479,11 +24372,6 @@ msgstr "모든 워크스페이스에서 같으며 고객에게도 보입니다."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "모든 행에 같은 값"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "저장된 답장 “{0}”을(를) API 키 또는 에이전트가 마지막으로 저장했으므로 소유자나 관리자가 저장할 때까지 보류됩니다."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."
@@ -27359,10 +27247,6 @@ msgstr "승인 대기 중"
 msgid "Waiting for an available teammate since {since}"
 msgstr "{since}부터 가능한 팀원을 기다리는 중"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "초대를 기다리고 있나요? 이메일의 링크를 여세요. 워크스페이스를 만들 필요가 없습니다."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
@@ -27888,10 +27772,6 @@ msgstr "끄면 Esc, Enter, 화살표 키, 수정 키가 있는 단축키는 계�
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "켜면 “일괄 발송 예약 및 발송” 권한이 있는 사람이 예약할 수 있고, 끄면 초안 작성과 테스트 발송만 할 수 있습니다."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "가져오기가 끝나면 접근 정보는 삭제되고 가져온 대화는 남습니다."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"
@@ -28688,10 +28568,6 @@ msgstr "더 이상 볼 수 없습니다"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "이 채널에서는 이 주소로 보낼 수 없습니다."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "이름은 프로필에서 변경합니다."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

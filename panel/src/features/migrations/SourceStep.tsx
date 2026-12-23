@@ -9,7 +9,6 @@ import { RowSkeletons } from "@/components/RowSkeletons"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Detection } from "@/features/migrations/Detection"
 import { Frame } from "@/features/migrations/Frame"
 import {
@@ -22,7 +21,6 @@ import {
 import { isHelpdesk } from "@/features/migrations/text"
 import { FieldRow } from "@/features/settings/inputs"
 import type { Migration, MigrationDetection, MigrationPreset, MigrationPresetId } from "@/lib/api"
-import { cn } from "@/lib/utils"
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -39,36 +37,46 @@ function Presets({
   value: MigrationPresetId | null
   onPick: (id: MigrationPresetId) => void
 }) {
+  const open = items.filter((p) => p.available)
+  const current = open.find((p) => p.id === value)?.id ?? null
+  const focusable = current ?? open[0]?.id
+  const move = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]
+    if (!step || open.length === 0) return
+    e.preventDefault()
+    const at = open.findIndex((p) => p.id === (e.target as HTMLElement).dataset.preset)
+    const next = open[(at + step + open.length) % open.length]
+    onPick(next.id)
+    e.currentTarget.querySelector<HTMLElement>(`[data-preset="${next.id}"]`)?.focus()
+  }
   return (
-    <section className="flex flex-col gap-2">
-      <h3 className="text-[13px] font-semibold text-ink-quiet">{label}</h3>
-      <RadioGroup
-        aria-label={label}
-        value={value && items.some((p) => p.id === value) ? value : null}
-        onValueChange={(next) => next && onPick(next as MigrationPresetId)}
-        className="grid gap-2"
-      >
+    <section>
+      <h3 className="y-s13 y-q y-b6 mb-2">{label}</h3>
+      <div role="radiogroup" aria-label={label} className="y-srcg" onKeyDown={move}>
         {items.map((p) => (
-          <label
+          <button
             key={p.id}
-            htmlFor={`preset-${p.id}`}
-            className={cn(
-              "flex items-start gap-3 rounded-lg border p-3 has-data-checked:border-primary has-data-checked:bg-primary/5",
-              p.available ? "cursor-pointer hover:border-line-strong" : "opacity-60"
-            )}
+            type="button"
+            role="radio"
+            data-preset={p.id}
+            aria-checked={p.id === current}
+            disabled={!p.available}
+            tabIndex={p.id === focusable ? 0 : -1}
+            className="y-opt disabled:cursor-default disabled:opacity-60"
+            onClick={() => onPick(p.id)}
           >
-            <RadioGroupItem id={`preset-${p.id}`} value={p.id} disabled={!p.available} className="mt-0.5" />
-            <span className="flex min-w-0 flex-col">
-              <span className="font-medium">{p.name}</span>
+            <span className="y-rad" />
+            <span className="y-col">
+              <span className="y-b5">{p.name}</span>
               {!p.available && (
-                <span className="text-[13px] text-ink-quiet">
+                <span className="y-s13 y-q">
                   {p.id === "microsoft" ? <Trans>Not offered on this server</Trans> : <Trans>Coming later</Trans>}
                 </span>
               )}
             </span>
-          </label>
+          </button>
         ))}
-      </RadioGroup>
+      </div>
     </section>
   )
 }
@@ -148,7 +156,7 @@ export function SourceStep({ migration, inboxId }: { migration?: Migration; inbo
     >
       <form
         id="migration-source"
-        className="flex flex-col gap-6"
+        className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault()
           if (chosen) go()

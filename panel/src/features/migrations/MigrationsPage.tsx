@@ -1,19 +1,17 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { PauseIcon, PlayIcon } from "lucide-react"
+import { PauseIcon, PlayIcon, PlusIcon } from "lucide-react"
 import { Link } from "@hamur/adapter-react"
 
-import { Box } from "@/components/Box"
 import { EmptyPage } from "@/components/EmptyPage"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
+import { ListEmpty } from "@/components/List"
 import { ListError } from "@/components/ListError"
 import { PageTabs } from "@/components/PageTabs"
 import { Pill } from "@/components/Pill"
 import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
-import { AttentionCard } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
-import { Progress as Bar } from "@/components/ui/progress"
 import { useNumber } from "@/features/broadcasts/numbers"
 import { StateAnnouncement, StatePill, WaitingLine } from "@/features/migrations/parts"
 import { OutLink, Note } from "@/features/settings/Note"
@@ -28,7 +26,6 @@ import type { Migration } from "@/lib/api"
 import { formatDate, formatDuration } from "@/lib/format"
 import { productOf, useProducts } from "@/lib/products"
 import { useSession } from "@/lib/session"
-import { cn } from "@/lib/utils"
 import { memberName, useMemberMap } from "@/lib/workspace"
 
 const FINISHED: Migration["state"][] = ["completed", "cancelled", "removed"]
@@ -63,13 +60,13 @@ function Progress({ m }: { m: Migration }) {
   const imported = num(c.imported)
   const rate = num(m.rate_per_minute ?? 0)
   const left = m.seconds_left ? formatDuration(m.seconds_left, i18n.locale) : ""
-  if (m.state === "needs_attention" && m.state_reason) return <p className="text-[13px] text-late">{m.state_reason}</p>
+  if (m.state === "needs_attention" && m.state_reason) return <p className="y-s13 y-tn-ba">{m.state_reason}</p>
   if (c.total <= 0) return isWaiting(m) ? <WaitingLine m={m} /> : null
   const finished = FINISHED.includes(m.state) || m.state === "syncing"
   return (
-    <div className="flex flex-col gap-2">
-      <p className="flex flex-wrap items-baseline gap-x-2 text-[13px] tabular-nums">
-        <b className="font-semibold">
+    <>
+      <div className="y-row y-wrap y-s13">
+        <b className="y-b6">
           {finished ? (
             desk ? (
               <Trans>{imported} conversations imported</Trans>
@@ -89,7 +86,7 @@ function Progress({ m }: { m: Migration }) {
         {isWaiting(m) ? (
           <WaitingLine m={m} />
         ) : m.state === "copying" && (m.rate_per_minute ?? 0) > 0 ? (
-          <span className="text-ink-quiet">
+          <span className="y-q">
             {left ? (
               <Trans>
                 {rate} a minute · about {left} left
@@ -99,20 +96,22 @@ function Progress({ m }: { m: Migration }) {
             )}
           </span>
         ) : m.state === "paused" ? (
-          <span className="text-ink-quiet">
+          <span className="y-q">
             <Trans>Waits until you resume</Trans>
           </span>
         ) : null}
-      </p>
-      <Bar
-        value={percentOf(m)}
-        className={cn(
-          "[&_[data-slot=progress-track]]:h-2",
-          m.state === "completed" && "[&_[data-slot=progress-indicator]]:bg-good"
-        )}
+      </div>
+      <div
+        className="y-bar y-mt8"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percentOf(m)}
         aria-label={desk ? t`Conversations copied` : t`Messages copied`}
-      />
-    </div>
+      >
+        <i style={{ width: `${percentOf(m)}%` }} />
+      </div>
+    </>
   )
 }
 
@@ -141,20 +140,25 @@ function ImportCard({ m }: { m: Migration }) {
     creator ? memberName(creator) : m.via,
   ].filter(Boolean)
   return (
-    <Box
-      label={m.source_address}
-      title={
-        <span className="flex min-w-0 items-center gap-2">
-          {product && <ProductMark inbox={product.inbox} size="sm" />}
-          <Link to={`/migrations/${m.id}`} className="truncate outline-none hover:underline focus-visible:underline">
-            {preset} · {m.source_address}
-          </Link>
-        </span>
-      }
-      actions={<StatePill m={m} />}
-      foot={
-        <span className="ms-auto flex flex-wrap items-center gap-2">
-          <ErrorAlert error={pause.error ?? resume.error ?? retry.error ?? ask.error} />
+    <section className="y-cd" aria-label={m.source_address}>
+      <div className="y-ch">
+        <h2 className="min-w-0">
+          <span className="y-row">
+            {product && <ProductMark inbox={product.inbox} size="sm" />}
+            <Link to={`/migrations/${m.id}`} className="y-el hover:underline">
+              {preset} · {m.source_address}
+            </Link>
+          </span>
+        </h2>
+        <StatePill m={m} />
+      </div>
+      <div className="px-4 pt-2 pb-4">
+        <Progress m={m} />
+        <p className="y-s13 y-q y-mt8">{facts.join(" · ")}</p>
+      </div>
+      <div className="y-cf flex-wrap">
+        <ErrorAlert error={pause.error ?? resume.error ?? retry.error ?? ask.error} />
+        <span className="y-ac flex-wrap">
           {reconnect && (
             <LinkButton size="sm" to={`/migrations/${m.id}/connect`}>
               {m.preset === "microsoft" ? <Trans>Sign in again</Trans> : <Trans>Reconnect</Trans>}
@@ -202,15 +206,10 @@ function ImportCard({ m }: { m: Migration }) {
               can("delete") && { label: t`Delete`, run: ask.remove, destructive: true },
             ]}
           />
-          {ask.dialog}
         </span>
-      }
-    >
-      <div className="flex flex-col gap-2 px-4 pt-3 pb-4">
-        <Progress m={m} />
-        <p className="text-[13px] text-ink-quiet">{facts.join(" · ")}</p>
+        {ask.dialog}
       </div>
-    </Box>
+    </section>
   )
 }
 
@@ -223,11 +222,10 @@ export default function MigrationsPage() {
   const asked = params.get("show")
   const show = asked === "active" || asked === "finished" ? asked : "all"
   const items = all.filter((m) => show === "all" || (show === "finished") === FINISHED.includes(m.state))
-  const stopped = all.find((m) => m.state === "needs_attention")
-  const stoppedName = stopped?.source_address
   return (
     <SettingsPage
       part="migrations"
+      page="Migrations"
       wide
       intro={
         <Trans>
@@ -238,6 +236,7 @@ export default function MigrationsPage() {
       actions={
         canManage && (
           <LinkButton to="/migrations/new">
+            <PlusIcon data-icon="inline-start" />
             <Trans>New import</Trans>
           </LinkButton>
         )
@@ -245,28 +244,6 @@ export default function MigrationsPage() {
     >
       <StateAnnouncement items={all} />
       <Result />
-      {stopped && (
-        <AttentionCard
-          title={<Trans>The import of {stoppedName} stopped</Trans>}
-          text={stopped.state_reason}
-          note={
-            needsReconnect(stopped) ? (
-              <Trans>Copying continues where it stopped once it is connected again.</Trans>
-            ) : undefined
-          }
-          action={
-            needsReconnect(stopped) ? (
-              <LinkButton variant="outline" size="sm" to={`/migrations/${stopped.id}/connect`}>
-                {stopped.preset === "microsoft" ? <Trans>Sign in again</Trans> : <Trans>Reconnect</Trans>}
-              </LinkButton>
-            ) : (
-              <LinkButton variant="outline" size="sm" to={`/migrations/${stopped.id}`}>
-                <Trans>Open</Trans>
-              </LinkButton>
-            )
-          }
-        />
-      )}
       {list.error && all.length === 0 ? (
         <ListError error={list.error} onRetry={() => void list.refetch()} />
       ) : list.isPending ? (
@@ -308,22 +285,15 @@ export default function MigrationsPage() {
             ].map((tab) => ({ ...tab, count: <Pill>{i18n.number(tab.count)}</Pill> }))}
           />
           {items.length === 0 ? (
-            <Box>
-              <div className="flex flex-col items-center gap-2 px-4 py-12 text-center">
-                <h3 className="text-base font-semibold">
-                  <Trans>No imports in this tab</Trans>
-                </h3>
-                <p className="max-w-[420px] text-ink-quiet">
-                  <Trans>The imports you start show here.</Trans>
-                </p>
-              </div>
-            </Box>
+            <section className="y-cd">
+              <ListEmpty
+                title={<Trans>No imports in this tab</Trans>}
+                text={<Trans>The imports you start show here.</Trans>}
+              />
+            </section>
           ) : (
             items.map((m) => <ImportCard key={m.id} m={m} />)
           )}
-          <p className="text-[13px] text-ink-quiet">
-            <Trans>When one finishes, its access details are deleted and the imported conversations stay.</Trans>
-          </p>
           {list.hasNextPage && (
             <Button
               variant="outline"

@@ -2,8 +2,8 @@ import { Trans, useLingui } from "@lingui/react/macro"
 
 import { PickSelect } from "@/components/PickSelect"
 import { SettingCard, SettingRow } from "@/components/SettingRow"
-import { Segments } from "@/components/SettingsBlocks"
-import { Switch } from "@/components/ui/switch"
+import { Seg } from "@/components/Seg"
+import { Toggle } from "@/components/Toggle"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { locales, type Locale } from "@/i18n"
 import { setDensity, useDensity, type Density } from "@/lib/density"
@@ -25,7 +25,7 @@ export function AppearancePage() {
         <SettingRow
           name={<Trans>Theme</Trans>}
           value={
-            <Segments<Theme>
+            <Seg<Theme>
               label={t`Theme`}
               value={theme}
               options={[
@@ -41,7 +41,7 @@ export function AppearancePage() {
         <SettingRow
           name={<Trans>E-mail view</Trans>}
           value={
-            <Segments<EmailView>
+            <Seg<EmailView>
               label={t`E-mail view`}
               value={view}
               options={[
@@ -70,7 +70,7 @@ export function AppearancePage() {
         <SettingRow
           name={<Trans>Density</Trans>}
           value={
-            <Segments<Density>
+            <Seg<Density>
               label={t`Density`}
               value={density}
               options={[
@@ -90,9 +90,7 @@ export function AppearancePage() {
         />
         <SettingRow
           name={<Trans>Single-key shortcuts</Trans>}
-          value={
-            <Switch aria-label={t`Single-key shortcuts`} checked={single} onCheckedChange={(on) => setSingleKeys(on)} />
-          }
+          value={<Toggle label={t`Single-key shortcuts`} checked={single} onChange={setSingleKeys} />}
           hint={<Trans>When off, Esc, Enter, the arrow keys and shortcuts with a modifier still work.</Trans>}
         />
       </SettingCard>

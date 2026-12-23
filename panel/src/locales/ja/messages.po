@@ -222,10 +222,8 @@ msgstr "{0, plural, other {# 件のリスト}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# 通のメール}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -613,14 +611,6 @@ msgstr "{author}、送信者: {by}"
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "会話 1,000 件あたり {average}（この受信トレイの回答 {answers} 件の実測）"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, other {チームに所属せず、受信トレイが見えないエージェントが # 人います。}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, other {チームに属していない受信トレイが # 件あります}}"
-
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
 msgstr "{blocks, plural, other {修正が必要な箇所 # 件}}"
@@ -920,10 +910,6 @@ msgstr "{files, plural, other {# 個のファイル}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} さんは自分のアカウントでアドレスを追加します。あなたは承認待ちのものだけを承認します。"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} さんは自分のアカウントで名前とメールアドレスを変更します。"
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} は {when} に戻ります"
@@ -943,10 +929,6 @@ msgstr "{first} はすぐにアクセスできなくなります。会話は未�
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} が会話を <0/> と評価しました"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} はこれらのチームの受信トレイを見られます。"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -2966,6 +2948,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "アクション"
 
@@ -3689,7 +3672,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 msgid "All"
 msgstr "すべて"
 
@@ -3788,7 +3770,6 @@ msgstr "すべての人"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "すべてのプロダクト"
@@ -4028,10 +4009,6 @@ msgstr "API キー"
 #: src/features/settings/rules/authorText.ts
 msgid "An API key"
 msgstr "API キー"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "最後にこのルールを保存したのは API キーまたはエージェントのため、オーナーまたは管理者がルールを保存するまで返信は保留されます。"
 
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
@@ -5787,7 +5764,6 @@ msgstr "証明書"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -7027,10 +7003,6 @@ msgstr "コピー中 {percent}%"
 msgid "Copying {provider}"
 msgstr "{provider} をコピー中"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "再接続されると、中断した位置からコピーを再開します。"
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -8087,6 +8059,7 @@ msgstr "このサイトのデスクトップ通知はブラウザーの設定で
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "詳細"
@@ -8471,10 +8444,6 @@ msgstr "ドラフト(インポート対象外)"
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "ハンドルをドラッグするかメニューを使って並べ替えます。スイッチでオンとオフがすぐに切り替わります。フィルターは最大 100 件です。"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "ハンドルをドラッグするかメニューを使って並べ替えます。オフのポリシーはスキップされます。最大 100 件です。"
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
@@ -8946,10 +8915,6 @@ msgstr "全製品向けのエンドポイントは、{name} で起きたこと�
 msgid "Ends"
 msgstr "終了"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "{ends} に終了"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "{until} に終了"
@@ -9071,10 +9036,6 @@ msgstr "{span}ごと"
 msgid "Every address of this contact is undeliverable."
 msgstr "この連絡先のすべてのアドレスに配信できません。"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "すべてのエージェントが少なくとも 1 つのチームに所属しています。"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "{failingSince} からすべての試行が失敗しています。修正されない場合、24 時間後に Yuva がエンドポイントをオフにします。"
@@ -9115,10 +9076,6 @@ msgstr "インポートしたすべての会話が完了済みです。"
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "すべての受信トレイ"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "すべての受信トレイが少なくとも 1 つのチームに公開されています"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -10774,10 +10731,6 @@ msgstr "アイデア"
 msgid "Identified"
 msgstr "原因特定済み"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "ID プロバイダー：{provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "アイデンティティシークレット"
@@ -12032,7 +11985,6 @@ msgid "Last 7 days"
 msgstr "過去 7 日間"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "最終アクティブ"
 
@@ -13815,7 +13767,6 @@ msgstr "承認が必要"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "要確認"
 
@@ -14616,10 +14567,6 @@ msgstr "{domain} のメールサーバーが見つかりませんでした。下
 msgid "No matches"
 msgstr "一致なし"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "一致するメンバーはいません。"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "メッセージはまだありません"
@@ -14681,10 +14628,6 @@ msgstr "プロアクティブメッセージはまだありません"
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "製品なし"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "一致する製品はありません。"
 
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
@@ -15231,7 +15174,6 @@ msgid "Not sent"
 msgstr "未送信"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -15482,10 +15424,6 @@ msgstr "この検索に一致するものはありません。"
 msgid "Nothing matches your search here."
 msgstr "検索に一致するものはありません。"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "現在、対応が必要なものはありません。"
-
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
 msgstr "顧客が同意するまで、会話の内容はプロバイダーに一切送信されません。"
@@ -15649,7 +15587,6 @@ msgid "now"
 msgstr "今"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "今"
@@ -16297,7 +16234,6 @@ msgstr "未解決"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -16416,7 +16352,6 @@ msgid "Open in Reports"
 msgstr "レポートで開く"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "受信トレイで開く"
 
@@ -16630,10 +16565,6 @@ msgstr "または"
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "または、このアドレス宛のメールを Yuva リポジトリの edge/ にある Cloudflare Email Worker、もしくは各メッセージを YUVA_INGRESS_SECRET で署名してこのサーバーの ingress URL に POST する任意のメールサーバーへ転送してください："
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "または、API キーの設定でボットの送信を許可してください。"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
@@ -19448,7 +19379,6 @@ msgid "Review it"
 msgstr "レビューする"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "返信を確認"
 
@@ -20037,10 +19967,6 @@ msgstr "検索条件"
 msgid "Search by company name or domain"
 msgstr "会社名またはドメインで検索"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "名前またはメールで検索"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "名前またはメールアドレスで検索"
@@ -20118,10 +20044,6 @@ msgstr "この会話内を検索"
 msgid "Search incidents"
 msgstr "インシデントを検索"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "招待を検索"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "キーを検索"
@@ -20154,7 +20076,6 @@ msgid "Search people, actions or settings"
 msgstr "人、操作、設定を検索"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "製品を検索"
 
@@ -20165,10 +20086,6 @@ msgstr "公開ページを検索"
 #: src/features/broadcasts/Recipients.tsx
 msgid "Search recipients"
 msgstr "宛先を検索"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "ルールを検索"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
@@ -20185,10 +20102,6 @@ msgstr "登録者を検索"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "タグを検索"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "チームを検索"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
@@ -20254,7 +20167,6 @@ msgid "See subscribers"
 msgstr "購読者を表示"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "ログを見る"
 
@@ -20607,6 +20519,7 @@ msgid "sender address or name"
 msgstr "送信者のアドレスまたは名前"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "送信元アドレス"
 
@@ -21049,7 +20962,6 @@ msgstr "テナントを設定中…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21060,11 +20972,6 @@ msgstr "設定"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "設定(JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0} の設定"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21157,7 +21064,6 @@ msgstr "検索を短くするか、フィルターを外してください。"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Show"
 msgstr "表示"
 
@@ -21324,10 +21230,6 @@ msgstr "パネルに表示されます。"
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "ダークモードではロゴの代わりに表示されます。"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "署名で {first} の名前の横に表示されます。"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -23844,10 +23746,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "インポートは開始待ちではなくなりました。状態を確認してください。"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "{stoppedName} のインポートが停止しました"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "開始したインポートがここに表示されます。"
 
@@ -24435,11 +24333,6 @@ msgstr "返信「{0}」がお客様に届いていません"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "返信は、これらの受信トレイの会話でのみ提案されます。空欄の場合はすべての受信トレイが対象です。"
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "「{0}」の返信が送信されていません"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "表示されている返信時間は維持されています。"
@@ -24479,11 +24372,6 @@ msgstr "すべてのワークスペースで共通で、顧客にも表示され
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "すべての行で同じ値"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "定型返信「{0}」は最後に API キーまたはエージェントが保存したため、オーナーまたは管理者が保存するまで保留されます。"
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."
@@ -27359,10 +27247,6 @@ msgstr "承認待ち"
 msgid "Waiting for an available teammate since {since}"
 msgstr "{since}から対応できるチームメイトを待っています"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "招待をお待ちですか？メール内のリンクを開いてください。ワークスペースを作成する必要はありません。"
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
@@ -27888,10 +27772,6 @@ msgstr "オフの場合でも、Esc、Enter、矢印キー、修飾キー付き�
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "オンの場合、「一斉配信の予約と送信」権限を持つ人が予約できます。オフの場合は、下書きの作成とテスト送信のみ行えます。"
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "インポートが終わるとアクセス情報は削除され、インポートした会話は残ります。"
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"
@@ -28688,10 +28568,6 @@ msgstr "もう表示できません"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "このチャンネルではこのアドレスから送信できません。"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "名前はプロフィールで変更できます。"
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

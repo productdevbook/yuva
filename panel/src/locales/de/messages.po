@@ -222,10 +222,8 @@ msgstr "{0, plural, one {# Liste} other {# Listen}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# Mail} other {# Mails}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -613,14 +611,6 @@ msgstr "{author}, gesendet von {by}"
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "{average} für 1.000 Unterhaltungen, gemessen an {answers} Antworten hier"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, one {# Agent ist in keinem Team und sieht kein Postfach.} other {# Agenten sind in keinem Team und sehen kein Postfach.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, one {# Postfach ist in keinem Team} other {# Postfächer sind in keinem Team}}"
-
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
 msgstr "{blocks, plural, one {# zu beheben} other {# zu beheben}}"
@@ -920,10 +910,6 @@ msgstr "{files, plural, one {# Datei} other {# Dateien}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} fügt Adressen im eigenen Konto hinzu; Sie geben nur die frei, die auf Freigabe warten."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} ändert Name und E-Mail im eigenen Konto."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} kommt zurück {when}"
@@ -943,10 +929,6 @@ msgstr "{first} verliert sofort den Zugriff; die Unterhaltungen werden nicht meh
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} hat die Unterhaltung mit <0/> bewertet"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} sieht die Postfächer dieser Teams."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -2966,6 +2948,7 @@ msgstr "ACS-URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -3689,7 +3672,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 msgid "All"
 msgstr "Alle"
 
@@ -3788,7 +3770,6 @@ msgstr "Alle Personen"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "Alle Produkte"
@@ -4028,10 +4009,6 @@ msgstr "ein API-Schlüssel"
 #: src/features/settings/rules/authorText.ts
 msgid "An API key"
 msgstr "Ein API-Schlüssel"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Ein API-Schlüssel oder ein Agent hat diese Regel zuletzt gespeichert; ihre Antwort wird zurückgehalten, bis ein Inhaber oder Admin die Regel speichert."
 
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
@@ -5787,7 +5764,6 @@ msgstr "Zertifikat"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -7027,10 +7003,6 @@ msgstr "{percent} % kopiert"
 msgid "Copying {provider}"
 msgstr "{provider} wird kopiert"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "Das Kopieren wird dort fortgesetzt, wo es aufgehört hat, sobald wieder eine Verbindung besteht."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -8087,6 +8059,7 @@ msgstr "Desktop-Benachrichtigungen sind für diese Website in den Browser-Einste
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "Details"
@@ -8471,10 +8444,6 @@ msgstr "Entwürfe, nie importiert"
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "Ziehen Sie einen Filter am Griff oder nutzen Sie sein Menü; der Schalter aktiviert oder deaktiviert ihn sofort. Höchstens 100 Filter."
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "Ziehen Sie eine Zeile am Griff oder nutzen Sie ihr Menü; eine deaktivierte Richtlinie wird übersprungen. Höchstens 100."
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
@@ -8946,10 +8915,6 @@ msgstr "Endpunkte für alle Produkte empfangen auch, was in {name} passiert."
 msgid "Ends"
 msgstr "Ende"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "Endet {ends}"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "endet {until}"
@@ -9071,10 +9036,6 @@ msgstr "Alle {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "Jede Adresse dieses Kontakts ist nicht zustellbar."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "jeder Agent ist in mindestens einem Team."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "Jeder Versuch ist seit {failingSince} fehlgeschlagen; wird das nicht behoben, schaltet Yuva den Endpunkt nach 24 Stunden ab."
@@ -9115,10 +9076,6 @@ msgstr "Jede importierte Unterhaltung ist geschlossen."
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "Jedes Postfach"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "Jedes Postfach ist für mindestens ein Team offen"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -10774,10 +10731,6 @@ msgstr "Ideen"
 msgid "Identified"
 msgstr "Identifiziert"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "Identitätsanbieter: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "Identity Secret"
@@ -12032,7 +11985,6 @@ msgid "Last 7 days"
 msgstr "Letzte 7 Tage"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Zuletzt aktiv"
 
@@ -13815,7 +13767,6 @@ msgstr "Braucht Freigabe"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "Braucht Aufmerksamkeit"
 
@@ -14616,10 +14567,6 @@ msgstr "Für {domain} wurde kein Mailserver gefunden. Wählen Sie unten Ihren An
 msgid "No matches"
 msgstr "Keine Treffer"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "Kein Mitglied passt."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Noch keine Nachrichten"
@@ -14681,10 +14628,6 @@ msgstr "Noch keine proaktiven Nachrichten"
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Kein Produkt"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "Kein Produkt passt."
 
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
@@ -15231,7 +15174,6 @@ msgid "Not sent"
 msgstr "Nicht gesendet"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -15482,10 +15424,6 @@ msgstr "Nichts passt zu dieser Suche."
 msgid "Nothing matches your search here."
 msgstr "Nichts passt hier zu Ihrer Suche."
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "Im Moment braucht nichts Aufmerksamkeit."
-
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
 msgstr "Nichts aus einer Unterhaltung geht an den Anbieter, bevor der Kunde zugestimmt hat."
@@ -15649,7 +15587,6 @@ msgid "now"
 msgstr "jetzt"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "Jetzt"
@@ -16297,7 +16234,6 @@ msgstr "offen"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -16416,7 +16352,6 @@ msgid "Open in Reports"
 msgstr "In Berichten öffnen"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "Im Postfach öffnen"
 
@@ -16630,10 +16565,6 @@ msgstr "oder"
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Oder leiten Sie Mail für diese Adresse an den Cloudflare-E-Mail-Worker in edge/ des Yuva-Repositorys weiter oder an einen beliebigen Mailserver, der jede Nachricht, mit YUVA_INGRESS_SECRET signiert, an die Ingress-URL dieses Servers sendet:"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Oder lassen Sie Bots in den Einstellungen des API-Schlüssels senden."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
@@ -19448,7 +19379,6 @@ msgid "Review it"
 msgstr "Prüfen"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Antwort prüfen"
 
@@ -20037,10 +19967,6 @@ msgstr "Suchen nach"
 msgid "Search by company name or domain"
 msgstr "Nach Unternehmensname oder Domain suchen"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "Nach Name oder E-Mail suchen"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "Nach Name oder E-Mail-Adresse suchen"
@@ -20118,10 +20044,6 @@ msgstr "In dieser Unterhaltung suchen"
 msgid "Search incidents"
 msgstr "Vorfälle suchen"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "Einladungen durchsuchen"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "Schlüssel durchsuchen"
@@ -20154,7 +20076,6 @@ msgid "Search people, actions or settings"
 msgstr "Personen, Aktionen oder Einstellungen suchen"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "Produkte durchsuchen"
 
@@ -20165,10 +20086,6 @@ msgstr "Öffentliche Seiten durchsuchen"
 #: src/features/broadcasts/Recipients.tsx
 msgid "Search recipients"
 msgstr "Empfänger suchen"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Regeln durchsuchen"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
@@ -20185,10 +20102,6 @@ msgstr "Abonnenten suchen"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "Tags suchen"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "Teams durchsuchen"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
@@ -20254,7 +20167,6 @@ msgid "See subscribers"
 msgstr "Abonnenten ansehen"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Protokoll ansehen"
 
@@ -20607,6 +20519,7 @@ msgid "sender address or name"
 msgstr "Adresse oder Name des Absenders"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "Absenderadressen"
 
@@ -21049,7 +20962,6 @@ msgstr "Tenant wird eingerichtet …"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21060,11 +20972,6 @@ msgstr "Einstellungen"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "Einstellungen (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "Einstellungen von {0}"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21157,7 +21064,6 @@ msgstr "Kürzen Sie die Suche oder entfernen Sie einen Filter."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Show"
 msgstr "Anzeigen"
 
@@ -21324,10 +21230,6 @@ msgstr "Im Panel angezeigt."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "Wird im dunklen Modus statt des Logos gezeigt."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "Erscheint in Signaturen neben dem Namen von {first}."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -23844,10 +23746,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "Der Import wartet nicht mehr auf den Start. Sehen Sie sich seinen Zustand an."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "Der Import von {stoppedName} wurde gestoppt"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "Die Importe, die Sie starten, erscheinen hier."
 
@@ -24435,11 +24333,6 @@ msgstr "Die Antwort „{0}“ erreicht die Kunden nicht"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Die Antwort wird nur in Unterhaltungen dieser Postfächer angeboten; leer gelassen, in allen."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Die Antwort von „{0}“ geht nicht raus"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Die angezeigte Antwortzeit wird eingehalten."
@@ -24479,11 +24372,6 @@ msgstr "In all Ihren Workspaces gleich; auch Kunden sehen ihn."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Derselbe Wert in jeder Zeile"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Die gespeicherte Antwort „{0}“ wurde zuletzt von einem API-Schlüssel oder einem Agenten gespeichert; sie wird zurückgehalten, bis ein Inhaber oder Admin sie speichert."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."
@@ -27359,10 +27247,6 @@ msgstr "Wartet auf eine Freigabe"
 msgid "Waiting for an available teammate since {since}"
 msgstr "Wartet seit {since} auf ein verfügbares Teammitglied"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "Warten Sie auf eine Einladung? Öffnen Sie den Link in der E-Mail; Sie müssen keinen Workspace erstellen."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
@@ -27888,10 +27772,6 @@ msgstr "Ausgeschaltet funktionieren Esc, Enter, die Pfeiltasten und Kürzel mit 
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "Eingeschaltet planen Personen mit der Berechtigung „Broadcasts planen und senden“ sie; ausgeschaltet schreiben sie nur Entwürfe und senden Tests."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "Ist ein Import fertig, werden seine Zugangsdaten gelöscht; die importierten Gespräche bleiben."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"
@@ -28688,10 +28568,6 @@ msgstr "Sie können es nicht mehr sehen"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "Du kannst über diesen Kanal nicht von dieser Adresse senden."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "Ihren Namen ändern Sie in Ihrem Profil."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

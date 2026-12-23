@@ -7,15 +7,12 @@ import { Link } from "@hamur/adapter-react"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
 import { ListEmpty } from "@/components/List"
-import { SettingCard } from "@/components/SettingRow"
-import { SortRow, SortRows } from "@/components/SortRows"
-import { Badge } from "@/components/ui/badge"
+import { Pill } from "@/components/Pill"
 import { useHome } from "@/features/overview/queries"
 import { usePolicyText } from "@/features/settings/inbox/policyForm"
 import { Loaded } from "@/features/settings/Loaded"
 import { RowMenu, useMoveActions } from "@/features/settings/RowMenu"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import { useIsMobile } from "@/hooks/use-mobile"
 import { api, joinArrays, unwrap } from "@/lib/api"
 import { formatDuration } from "@/lib/format"
 import { keys } from "@/lib/keys"
@@ -28,7 +25,7 @@ import { addDays, browserZone, localParts } from "@/lib/zones"
 type Sla = components["schemas"]["ReportSla"]
 
 const LIMIT = 100
-const COLUMNS = "24px 24px minmax(0,2fr) repeat(3,minmax(72px,1fr)) minmax(96px,1fr) 32px"
+const COLUMNS = "40px minmax(0,2fr) 110px 110px 110px 150px 32px"
 
 function tally(sla?: Sla) {
   if (!sla) return undefined
@@ -56,11 +53,11 @@ function useWeek() {
 function Share({ sla }: { sla?: Sla }) {
   const { i18n } = useLingui()
   const t7 = tally(sla)
-  if (!t7 || t7.met + t7.missed === 0) return <span className="text-ink-quiet">–</span>
+  if (!t7 || t7.met + t7.missed === 0) return <span className="y-q">–</span>
   const share = new Intl.NumberFormat(i18n.locale, { style: "percent" }).format(t7.met / (t7.met + t7.missed))
   const missed = new Intl.NumberFormat(i18n.locale).format(t7.missed)
   return (
-    <span className="tabular-nums">
+    <span>
       <Trans>
         {share} · {missed} missed
       </Trans>
@@ -75,47 +72,48 @@ function Figures({ sla }: { sla?: Sla }) {
   const num = new Intl.NumberFormat(i18n.locale)
   const over = home?.inbox.sla_breached
   return (
-    <div className="grid grid-cols-2 overflow-hidden rounded-xl border bg-card [&>*+*]:border-s">
-      <div className="flex flex-col p-4">
-        <span className="text-[13px] text-ink-quiet">
-          <Trans>On time, 7 days</Trans>
-        </span>
-        <span className="text-2xl leading-8 font-semibold tabular-nums">
-          {t7 && t7.met + t7.missed > 0
-            ? new Intl.NumberFormat(i18n.locale, { style: "percent" }).format(t7.met / (t7.met + t7.missed))
-            : "–"}
-        </span>
-        <span className="text-[13px] text-ink-quiet">
-          {t7 && t7.met + t7.missed > 0 ? (
-            <Trans>
-              {num.format(t7.met)} on time, {num.format(t7.missed)} missed
-            </Trans>
-          ) : (
-            <Trans>No targets ended in these days.</Trans>
+    <section className="y-cd">
+      <div className="y-figs" style={{ "--n": 2 } as React.CSSProperties}>
+        <div className="y-fig">
+          <p className="y-lb">
+            <Trans>On time, 7 days</Trans>
+          </p>
+          <p className="y-v">
+            {t7 && t7.met + t7.missed > 0
+              ? new Intl.NumberFormat(i18n.locale, { style: "percent" }).format(t7.met / (t7.met + t7.missed))
+              : "–"}
+          </p>
+          <p className="y-cmp">
+            {t7 && t7.met + t7.missed > 0 ? (
+              <Trans>
+                {num.format(t7.met)} on time, {num.format(t7.missed)} missed
+              </Trans>
+            ) : (
+              <Trans>No targets ended in these days.</Trans>
+            )}
+          </p>
+        </div>
+        <div className="y-fig">
+          <p className="y-lb">
+            <Trans>Over target now</Trans>
+          </p>
+          <p className="y-v">{over === undefined ? "–" : num.format(over)}</p>
+          {!!over && (
+            <p className="y-cmp">
+              <Link to="/inbox?view=all&sla_state=breached" className="y-lk">
+                <Trans>See in the inbox</Trans>
+              </Link>
+            </p>
           )}
-        </span>
+        </div>
       </div>
-      <div className="flex flex-col p-4">
-        <span className="text-[13px] text-ink-quiet">
-          <Trans>Over target now</Trans>
-        </span>
-        <span className="text-2xl leading-8 font-semibold tabular-nums">
-          {over === undefined ? "–" : num.format(over)}
-        </span>
-        {!!over && (
-          <Link to="/inbox?view=all&sla_state=breached" className="text-[13px] font-medium text-link hover:underline">
-            <Trans>See in the inbox</Trans>
-          </Link>
-        )}
-      </div>
-    </div>
+    </section>
   )
 }
 
 export function SlaPage() {
   const { t, i18n } = useLingui()
   const qc = useQueryClient()
-  const narrow = useIsMobile()
   const { workspaceId: ws } = useSession()
   const policies = useSlaPolicies()
   const text = usePolicyText()
@@ -132,11 +130,11 @@ export function SlaPage() {
       <Trans>Add policy</Trans>
     </LinkButton>
   )
-  const time = (minutes?: number) =>
-    minutes === undefined ? <span className="text-ink-quiet">–</span> : formatDuration(minutes * 60, i18n.locale)
+  const time = (minutes?: number) => (minutes === undefined ? "–" : formatDuration(minutes * 60, i18n.locale))
   return (
     <SettingsPage
       part="sla"
+      page="Sla"
       wide
       intro={
         <Trans>
@@ -151,7 +149,7 @@ export function SlaPage() {
           const rows = data.toSorted((a, b) => a.position - b.position)
           const ids = rows.map((x) => x.id)
           return (
-            <SettingCard label={t`Policies`}>
+            <section className="y-cd" aria-label={t`Policies`}>
               {rows.length === 0 ? (
                 <ListEmpty
                   title={<Trans>No policies yet</Trans>}
@@ -159,113 +157,89 @@ export function SlaPage() {
                   action={add}
                 />
               ) : (
-                !narrow && (
-                  <div
-                    className="grid min-h-9 items-center gap-3 px-4 text-xs font-medium text-ink-quiet"
-                    style={{ gridTemplateColumns: COLUMNS }}
-                  >
-                    <span />
-                    <span>
+                <div className="y-tb" role="table" style={{ "--cols": COLUMNS } as React.CSSProperties}>
+                  <div className="y-tr y-hd" role="row">
+                    <div className="y-c" role="columnheader">
                       <Trans>Order</Trans>
-                    </span>
-                    <span>
+                    </div>
+                    <div className="y-c" role="columnheader">
                       <Trans>Policy</Trans>
-                    </span>
-                    <span className="text-end">
+                    </div>
+                    <div className="y-c y-num" role="columnheader">
                       <Trans>First reply</Trans>
-                    </span>
-                    <span className="text-end">
+                    </div>
+                    <div className="y-c y-num" role="columnheader">
                       <Trans>Next reply</Trans>
-                    </span>
-                    <span className="text-end">
+                    </div>
+                    <div className="y-c y-num" role="columnheader">
                       <Trans>Resolution</Trans>
-                    </span>
-                    <span className="text-end">
+                    </div>
+                    <div className="y-c y-num" role="columnheader">
                       <Trans>7 days</Trans>
-                    </span>
-                    <span />
+                    </div>
+                    <div className="y-c" role="columnheader">
+                      <span className="y-vh">
+                        <Trans>Actions</Trans>
+                      </span>
+                    </div>
                   </div>
-                )
-              )}
-              <SortRows ids={ids} onOrder={order.mutate}>
-                {rows.map((p, n) => (
-                  <SortRow
-                    key={p.id}
-                    id={p.id}
-                    ids={ids}
-                    name={p.name}
-                    onOrder={order.mutate}
-                    disabled={order.isPending}
-                  >
-                    {(handle) => {
-                      const name = (
-                        <Link to={`/settings/sla/${p.id}`} className="flex min-w-0 flex-col py-2 hover:underline">
-                          <span
-                            className={cn("flex items-center gap-2 font-medium", !p.enabled && "text-ink-quiet")}
+                  {rows.map((p, n) => {
+                    return (
+                      <div key={p.id} className="y-tr y-cl relative" role="row">
+                        <div className="y-c y-ph-hide" role="cell">
+                          {n + 1}
+                        </div>
+                        <div className="y-c y-k1" role="cell">
+                          <Link
+                            to={`/settings/sla/${p.id}`}
+                            className={cn("y-b5 after:absolute after:inset-0", !p.enabled && "y-q")}
                             dir="auto"
                           >
-                            <span className="truncate">{p.name}</span>
-                            {!p.enabled && (
-                              <Badge variant="outline">
-                                <Trans>Off</Trans>
-                              </Badge>
-                            )}
-                          </span>
-                          <span className="text-[13px] text-ink-quiet">{text(p)}</span>
-                        </Link>
-                      )
-                      const menu = (
-                        <RowMenu
-                          name={p.name}
-                          actions={moves(
-                            rows.map((x) => x.id),
-                            p.id,
-                            order.mutate,
-                            order.isPending
+                            {p.name}
+                          </Link>
+                          {!p.enabled && (
+                            <Pill className="ms-2">
+                              <Trans>Off</Trans>
+                            </Pill>
                           )}
-                        />
-                      )
-                      const share = <Share sla={week?.groups?.find((g) => g.key === p.id)?.totals.sla} />
-                      return narrow ? (
-                        <div className="flex min-h-14 items-center gap-2 ps-4 pe-2">
-                          {handle}
-                          <div className="flex min-w-0 flex-1 flex-col">
-                            {name}
-                            <span className="pb-2 text-[13px]">{share}</span>
-                          </div>
-                          {menu}
+                          <br />
+                          <span className="y-s13 y-q">{text(p)}</span>
                         </div>
-                      ) : (
-                        <div className="grid min-h-14 items-center gap-3 px-4" style={{ gridTemplateColumns: COLUMNS }}>
-                          {handle}
-                          <span className="text-ink-quiet tabular-nums">{n + 1}</span>
-                          {name}
-                          <span className="text-end tabular-nums">{time(p.first_reply_minutes)}</span>
-                          <span className="text-end tabular-nums">{time(p.next_reply_minutes)}</span>
-                          <span className="text-end tabular-nums">{time(p.resolution_minutes)}</span>
-                          <span className="text-end">{share}</span>
-                          {menu}
+                        <div className="y-c y-num y-end" role="cell">
+                          {time(p.first_reply_minutes)}
                         </div>
-                      )
-                    }}
-                  </SortRow>
-                ))}
-              </SortRows>
+                        <div className="y-c y-num y-sm" role="cell">
+                          {time(p.next_reply_minutes)}
+                        </div>
+                        <div className="y-c y-num y-ph-hide" role="cell">
+                          {time(p.resolution_minutes)}
+                        </div>
+                        <div className="y-c y-num y-ph-hide" role="cell">
+                          <Share sla={week?.groups?.find((g) => g.key === p.id)?.totals.sla} />
+                        </div>
+                        <div
+                          className="y-c relative max-sm:col-start-2 max-sm:row-start-2 max-sm:justify-self-end"
+                          role="cell"
+                        >
+                          <RowMenu name={p.name} actions={moves(ids, p.id, order.mutate, order.isPending)} />
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
               {order.error ? (
                 <div className="px-4 py-3">
                   <ErrorAlert error={order.error} />
                 </div>
               ) : null}
-            </SettingCard>
+              <div className="y-cf y-s13 y-q">
+                <Trans>Time outside business hours is not counted.</Trans>
+              </div>
+            </section>
           )
         }}
       </Loaded>
-      <p className="text-[13px] text-ink-quiet">
-        <Trans>Time outside business hours is not counted.</Trans>{" "}
-        {count > 1 && (
-          <Trans>Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100.</Trans>
-        )}
-      </p>
     </SettingsPage>
   )
 }

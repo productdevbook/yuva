@@ -1,6 +1,7 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
 import { TriangleAlertIcon } from "lucide-react"
 
+import { Pill } from "@/components/Pill"
 import { AttentionCard } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { useAutomationText } from "@/features/settings/rules/text"
@@ -34,16 +35,16 @@ export function RunLine({ rule }: { rule: AutomationRule }) {
   const runs = rule.runs
   if (!runs || (runs.applied_30d === 0 && runs.failed_30d === 0)) return null
   return (
-    <span className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-ink-quiet tabular-nums">
+    <p className="y-s12 y-q y-mt4 y-row y-wrap gap-1">
       <Plural value={runs.applied_30d} one="# applied in 30 days" other="# applied in 30 days" />
       {runs.last_run_at && <span>· {formatRelative(runs.last_run_at, i18n.locale)}</span>}
       {runs.failed_30d > 0 && (
-        <Badge variant="outline" className="ms-1 border-warn/40 text-warn">
-          <TriangleAlertIcon />
+        <Pill tone="warn">
+          <TriangleAlertIcon aria-hidden />
           <Plural value={runs.failed_30d} one="# failed" other="# failed" />
-        </Badge>
+        </Pill>
       )}
-    </span>
+    </p>
   )
 }
 

@@ -1,9 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { CheckIcon } from "lucide-react"
-import { Fragment, useEffect, useRef } from "react"
+import { useEffect, useRef } from "react"
 import { Link } from "@hamur/adapter-react"
 
-import { PageHead, pageFrame } from "@/components/Page"
+import { Trail } from "@/components/Page"
 import { FrameSide } from "@/features/migrations/FrameSide"
 import { StateBadge } from "@/features/migrations/parts"
 import { isFile, reachable, SETUP_STEPS, STEPS, type StepKey } from "@/features/migrations/steps"
@@ -37,45 +36,28 @@ function Stepper({ step, m }: { step: StepKey; m?: Migration }) {
   const steps = shownSteps(step, m)
   const at = steps.indexOf(step)
   return (
-    <nav aria-label={t`Import steps`} className="relative -mx-1 overflow-x-auto px-1 [scrollbar-width:none]">
-      <ol className="flex w-max flex-wrap items-center gap-2 py-1 text-[13px] text-ink-quiet">
-        {steps.map((s, i) => {
-          const done = i < at
-          const open = !!m && s !== step && reachable(s, m)
-          const body = (
-            <>
-              <span
-                className={cn(
-                  "grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] border-line-strong text-xs tabular-nums",
-                  done && "border-good bg-good text-white",
-                  i === at && "border-brand text-brand"
-                )}
-              >
-                {done ? <CheckIcon className="size-3" /> : i + 1}
-              </span>
-              <span className={cn(i !== at && "sr-only")}>{name[s]}</span>
-            </>
-          )
-          return (
-            <Fragment key={s}>
-              {i > 0 && <li aria-hidden className="w-6 border-t border-line-strong" />}
-              <li
-                aria-current={i === at ? "step" : undefined}
-                className={cn("flex items-center", i === at && "font-semibold text-ink")}
-              >
-                {open ? (
-                  <Link to={`/migrations/${m.id}/${s}`} className="flex items-center gap-2 rounded-sm hover:text-ink">
-                    {body}
-                  </Link>
-                ) : (
-                  <span className="flex items-center gap-2">{body}</span>
-                )}
-              </li>
-            </Fragment>
-          )
-        })}
-      </ol>
-    </nav>
+    <ol className="y-stp" aria-label={t`Import steps`}>
+      {steps.map((s, i) => {
+        const open = !!m && s !== step && reachable(s, m)
+        const body = (
+          <>
+            <b>{i + 1}</b>
+            <span>{name[s]}</span>
+          </>
+        )
+        return (
+          <li key={s} className={cn(i < at && "y-dn")} aria-current={i === at ? "step" : undefined}>
+            {open ? (
+              <Link to={`/migrations/${m.id}/${s}`} className="flex items-center gap-2 hover:text-ink">
+                {body}
+              </Link>
+            ) : (
+              body
+            )}
+          </li>
+        )
+      })}
+    </ol>
   )
 }
 
@@ -103,33 +85,29 @@ export function Frame({
   }, [step])
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className={cn(pageFrame, "gap-4")}>
-        <PageHead
-          title={m?.source_address ?? t`New import`}
-          badges={m && <StateBadge m={m} />}
-          trail={[{ label: <Trans>Imports</Trans>, to: "/settings/migrations" }]}
-        />
-        <Stepper step={step} m={m} />
-        <div
-          className={cn("grid w-full items-start gap-6", m ? "lg:grid-cols-[minmax(0,720px)_296px]" : "max-w-[720px]")}
-        >
-          <div className="flex min-w-0 flex-col gap-4">
-            <section aria-label={name[step]} className="overflow-hidden rounded-xl border bg-card">
-              <div className="flex flex-col gap-5 p-4">
-                <header className="flex flex-col gap-1">
-                  <h2 ref={heading} tabIndex={-1} className="text-base leading-[22px] font-semibold outline-none">
+      <div className="y-mn" data-page="MigrationNew">
+        <div className={cn(m ? "grid w-full items-start gap-6 lg:grid-cols-[minmax(0,720px)_296px]" : "y-flow")}>
+          <div className="min-w-0">
+            <Trail trail={[{ label: <Trans>Imports</Trans>, to: "/settings/migrations" }]} />
+            <h1 className="y-row y-wrap y-b6 mb-4" dir="auto">
+              {m?.source_address ?? t`New import`}
+              {m && <StateBadge m={m} />}
+            </h1>
+            <Stepper step={step} m={m} />
+            <section aria-label={name[step]} className="y-cd">
+              <div className="y-cb flex flex-col gap-4">
+                <header>
+                  <h2 ref={heading} tabIndex={-1} className="y-b6 y-s16 outline-none">
                     {title}
                   </h2>
-                  {text && <p className="text-[13px] text-ink-quiet">{text}</p>}
+                  {text && <p className="y-q y-s13 y-mt4">{text}</p>}
                 </header>
                 {children}
               </div>
-              {foot && (
-                <footer className="flex min-h-12 flex-wrap items-center gap-2 border-t px-4 py-2">{foot}</footer>
-              )}
+              {foot && <div className="y-cf flex-wrap py-2">{foot}</div>}
             </section>
             {m && (
-              <p className="text-[13px] text-ink-quiet">
+              <p className="y-s13 y-q y-mt12">
                 <Trans>You can close this page; the import goes on from where it is in the Imports list.</Trans>
               </p>
             )}

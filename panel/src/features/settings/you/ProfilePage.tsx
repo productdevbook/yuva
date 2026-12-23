@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro"
+import { LogOutIcon } from "lucide-react"
 import { useState } from "react"
 import { Link, useRouter } from "@hamur/adapter-react"
 
@@ -142,8 +143,9 @@ export function ProfilePage() {
           }
         />
       </SettingCard>
-      <div>
+      <div className="y-row">
         <Button variant="outline" onClick={() => void signOut().then(() => replace("/sign-in", { block: false }))}>
+          <LogOutIcon aria-hidden className="y-i" size={16} />
           <Trans>Sign out</Trans>
         </Button>
       </div>

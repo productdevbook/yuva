@@ -4,11 +4,10 @@ import { useState } from "react"
 import { Link } from "@hamur/adapter-react"
 
 import { PickSelect } from "@/components/PickSelect"
-import { Badge } from "@/components/ui/badge"
+import { Pill } from "@/components/Pill"
 import { Button } from "@/components/ui/button"
 import { ListEmpty } from "@/components/List"
 import { SettingCard, SettingLine } from "@/components/SettingRow"
-import { SearchRows } from "@/components/SettingsCard"
 import { RadioList } from "@/components/SettingsBlocks"
 import { LinkForm } from "@/features/linking/LinkForm"
 import { TextField } from "@/features/settings/inputs"
@@ -132,7 +131,6 @@ function InviteRow({ invite }: { invite: Invite }) {
   const { t, i18n } = useLingui()
   const text = useEnumText()
   const { workspaceId: ws } = useSession()
-  const members = useMembers().data ?? []
   const send = useSendInvite()
   const withdraw = useChange(
     () => unwrap(api.DELETE("/v1/invites/{inviteId}", { params: { path: { inviteId: invite.id } } })),
@@ -140,33 +138,23 @@ function InviteRow({ invite }: { invite: Invite }) {
   )
   const now = useNow(60_000)
   const expired = new Date(invite.expires_at).getTime() < now
-  const by = members.find((m) => m.id === invite.invited_by)
   const email = invite.email
   const ends = formatDate(invite.expires_at, i18n.locale)
   return (
     <SettingLine
       lead={
-        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-tint text-brand-ink">
-          <MailIcon className="size-4" />
+        <span aria-hidden className="y-av">
+          <MailIcon className="y-i" size={16} />
         </span>
       }
       title={<bdi>{email}</bdi>}
-      text={[
-        text.role[invite.role],
-        locales[invite.locale],
-        ...(by ? [memberName(by)] : []),
-        formatDate(invite.created_at, i18n.locale),
-      ].join(" · ")}
+      text={[text.role[invite.role], formatDate(invite.created_at, i18n.locale)].join(" · ")}
       end={
         <>
-          {expired ? (
-            <Badge variant="destructive">
+          {expired && (
+            <Pill tone="bad">
               <Trans>Expired {ends}</Trans>
-            </Badge>
-          ) : (
-            <span className="text-muted-foreground max-sm:hidden">
-              <Trans>Ends {ends}</Trans>
-            </span>
+            </Pill>
           )}
           <Button
             variant="ghost"
@@ -213,6 +201,7 @@ export function InvitesPage() {
   return (
     <SettingsPage
       part="invites"
+      page="Team"
       title={t`Team`}
       wide
       intro={<Trans>The people who work in {name} and their teams.</Trans>}
@@ -229,9 +218,7 @@ export function InvitesPage() {
                 action={<InviteButton variant="outline" />}
               />
             ) : (
-              <SearchRows items={rows} text={(i) => i.email} label={t`Search invites`}>
-                {(shown) => shown.map((i) => <InviteRow key={i.id} invite={i} />)}
-              </SearchRows>
+              rows.map((i) => <InviteRow key={i.id} invite={i} />)
             )}
           </SettingCard>
         )}

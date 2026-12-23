@@ -6,13 +6,11 @@ import { Link, useRoute } from "@hamur/adapter-react"
 
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
-import { FactsPane } from "@/components/Page"
 import { PersonAvatar } from "@/components/PersonAvatar"
-import { ChangeButton, SettingCard, SettingRow, OpenCount } from "@/components/SettingRow"
+import { OpenCount } from "@/components/SettingRow"
 import { CheckList, RadioList } from "@/components/SettingsBlocks"
 import { Pill } from "@/components/Pill"
 import { ProductMark } from "@/components/ProductMark"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useConversations, useCounts } from "@/features/inbox/queries"
 import { LinkForm } from "@/features/linking/LinkForm"
@@ -20,7 +18,7 @@ import { TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import { MemberAddresses } from "@/features/settings/team/MemberAddresses"
+import { MemberAddresses, useMemberAddresses } from "@/features/settings/team/MemberAddresses"
 import { RemoveMember } from "@/features/settings/team/RemoveMember"
 import { useMemberStatus, useRoleHint } from "@/features/settings/team/useMemberStatus"
 import { api, unwrap, type Member, type Role } from "@/lib/api"
@@ -192,19 +190,19 @@ function Figures({ m }: { m: Member }) {
     ],
   ]
   return (
-    <section className="overflow-hidden rounded-xl border bg-card">
-      <div className="grid grid-cols-4 max-sm:grid-cols-2 [&>*]:border-line max-sm:[&>*:nth-child(n+3)]:border-t sm:[&>*+*]:border-s max-sm:[&>*:nth-child(even)]:border-s">
+    <section className="y-cd">
+      <div className="y-figs" style={{ "--n": 4 } as React.CSSProperties}>
         {figures.map(([label, value], i) => (
-          <div key={i} className="flex flex-col p-4">
-            <span className="text-[13px] text-ink-quiet">{label}</span>
-            <span className="text-2xl leading-8 font-semibold tabular-nums" aria-busy={!v}>
+          <div key={i} className="y-fig">
+            <p className="y-lb">{label}</p>
+            <p className="y-v" aria-busy={!v}>
               {value}
-            </span>
+            </p>
           </div>
         ))}
       </div>
-      <div className="flex min-h-11 items-center border-t px-4">
-        <Link to={`/reports?member=${m.id}`} className="text-[13px] font-medium text-link hover:underline">
+      <div className="y-cf">
+        <Link to={`/reports?member=${m.id}`} className="y-lk y-s13">
           <Trans>Compare in the support report</Trans>
         </Link>
       </div>
@@ -212,7 +210,7 @@ function Figures({ m }: { m: Member }) {
   )
 }
 
-type Editing = "title" | "role" | "teams" | "remove" | null
+type Editing = "title" | "role" | "teams" | "addresses" | "remove" | null
 
 function AssignedConversations({ m, open }: { m: Member; open?: number }) {
   const { t } = useLingui()
@@ -221,34 +219,32 @@ function AssignedConversations({ m, open }: { m: Member; open?: number }) {
   const list = useConversations({ assignee: m.id, status: ["open", "pending", "snoozed"] })
   const items = list.data?.pages.flatMap((p) => p.items) ?? []
   return (
-    <SettingCard
-      title={<Trans>Assigned conversations</Trans>}
-      count={open !== undefined && <OpenCount n={open} />}
-      action={
-        <LinkButton to={`/inbox?assignee=${m.id}`} variant="ghost" size="sm">
-          <Trans>Open in the inbox</Trans>
-        </LinkButton>
-      }
-    >
+    <section className="y-cd">
+      <div className="y-ch">
+        <h2>
+          <Trans>Assigned conversations</Trans>
+        </h2>
+        {open !== undefined && (
+          <Link to={`/inbox?assignee=${m.id}`} className="y-n hover:underline">
+            <OpenCount n={open} />
+          </Link>
+        )}
+      </div>
       {items.slice(0, 10).map((c) => (
-        <Link
-          key={c.id}
-          to={`/inbox/${c.id}`}
-          className="flex min-h-[52px] items-center gap-3 px-4 py-2 outline-none hover:bg-muted/60 focus-visible:bg-muted/60"
-        >
+        <Link key={c.id} to={`/inbox/${c.id}`} className="y-li">
           <ProductMark inbox={productOf(products, c.inbox_id)?.inbox} size="xs" />
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate font-medium" dir="auto">
+          <span className="y-grow y-col">
+            <span className="y-t y-el" dir="auto">
               {c.contact.name || c.contact.email || t`Unknown sender`}
             </span>
-            <span className="truncate text-[13px] leading-[18px] text-ink-quiet" dir="auto">
+            <span className="y-sub y-el" dir="auto">
               {c.subject || t`No subject`}
             </span>
           </span>
           <Pill tone={c.status === "open" ? "info" : "neutral"}>{text.statusOf(c.status, c.kind)}</Pill>
         </Link>
       ))}
-    </SettingCard>
+    </section>
   )
 }
 
@@ -266,83 +262,50 @@ function MemberDetail({ m, editing, setEditing }: { m: Member; editing: Editing;
   const mine = teams.filter((x) => x.member_ids.includes(m.id))
   const close = () => setEditing(null)
   return (
-    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_316px] max-xl:lg:grid-cols-[minmax(0,1fr)_280px]">
-      <div className="flex min-w-0 flex-col gap-4">
+    <div className="y-rec">
+      <div className="y-stack">
         <Figures m={m} />
         <AssignedConversations m={m} open={open} />
-        {canManage && (
-          <SettingCard label={t`Member`}>
-            <SettingRow
-              name={<Trans>Job title</Trans>}
-              value={m.title ? <bdi>{m.title}</bdi> : <span className="text-ink-quiet">{t`Not set`}</span>}
-              hint={<Trans>Shown next to {first}’s name in signatures.</Trans>}
-              action={
-                <ChangeButton onClick={() => setEditing("title")}>
-                  <Trans>Change</Trans>
-                </ChangeButton>
-              }
-            />
-            {teams.length > 0 && (
-              <SettingRow
-                name={<Trans>Teams</Trans>}
-                value={
-                  mine.length ? (
-                    mine.map((x) => x.name).join(", ")
-                  ) : (
-                    <span className="text-ink-quiet">{t`No team`}</span>
-                  )
-                }
-                hint={<Trans>{first} sees the inboxes of these teams.</Trans>}
-                action={
-                  <ChangeButton onClick={() => setEditing("teams")}>
-                    <Trans>Change</Trans>
-                  </ChangeButton>
-                }
-              />
-            )}
-          </SettingCard>
-        )}
-        {canManage && <MemberAddresses member={m} />}
       </div>
-      <FactsPane className="max-lg:order-first">
-        <div className="flex flex-col gap-2">
-          <h2 className="font-semibold">
+      <aside className="y-side y-cd" aria-label={t`Details`}>
+        <div className="y-sec">
+          <h3>
             <Trans>Membership</Trans>
-          </h2>
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 [&_dd]:text-end [&_dt]:text-ink-quiet">
+          </h3>
+          <dl className="y-fa">
             <dt>{t`Role`}</dt>
             <dd>{text.role[m.role]}</dd>
             {m.title && (
               <>
                 <dt>{t`Job title`}</dt>
-                <dd className="break-words">
+                <dd>
                   <bdi>{m.title}</bdi>
                 </dd>
               </>
             )}
             <dt>{t`Teams`}</dt>
-            <dd className="break-words">{mine.length ? mine.map((x) => x.name).join(", ") : t`No team`}</dd>
+            <dd>{mine.length ? mine.map((x) => x.name).join(", ") : t`No team`}</dd>
             <dt>{t`Joined`}</dt>
             <dd>{formatDate(m.created_at, i18n.locale)}</dd>
           </dl>
         </div>
-        <div className="flex flex-col gap-1">
-          <h2 className="font-semibold">
+        <div className="y-sec">
+          <h3>
             <Trans>What can the role do?</Trans>
-          </h2>
-          <p className="text-[13px]">
+          </h3>
+          <p className="y-s13 px-4 pb-4">
             {hint[m.role]}{" "}
-            <Link to="/settings/roles" className="font-medium text-link hover:underline">
+            <Link to="/settings/roles" className="y-lk">
               <Trans>All roles</Trans>
             </Link>
           </p>
         </div>
         {canManage && (
-          <div className="flex flex-col items-start gap-2">
-            <h2 className="font-semibold">
+          <div className="y-sec">
+            <h3>
               <Trans>Danger zone</Trans>
-            </h2>
-            <p className="text-[13px] text-ink-quiet">
+            </h3>
+            <p className={removable ? "y-s13 y-q px-4 pb-2" : "y-s13 y-q px-4 pb-4"}>
               {you ? (
                 <Trans>You cannot remove yourself.</Trans>
               ) : m.role === "owner" ? (
@@ -354,25 +317,17 @@ function MemberDetail({ m, editing, setEditing }: { m: Member; editing: Editing;
               )}
             </p>
             {removable && (
-              <Button variant="outline" onClick={() => setEditing("remove")}>
+              <Button variant="outline" className="mx-4 mb-4" onClick={() => setEditing("remove")}>
                 <Trans>Remove from workspace…</Trans>
               </Button>
             )}
           </div>
         )}
-        {!canManage && (
-          <p className="text-[13px] text-ink-quiet">
-            {you ? (
-              <Trans>You change your name in your profile.</Trans>
-            ) : (
-              <Trans>{first} changes the name and e-mail in their own account.</Trans>
-            )}
-          </p>
-        )}
-      </FactsPane>
+      </aside>
       {editing === "title" && <TitleDialog m={m} onClose={close} />}
       {editing === "role" && <RoleDialog m={m} onClose={close} />}
       {editing === "teams" && <TeamsDialog m={m} onClose={close} />}
+      {editing === "addresses" && <MemberAddresses member={m} onClose={close} />}
       {editing === "remove" && <RemoveMember member={m} onClose={close} />}
     </div>
   )
@@ -398,19 +353,21 @@ export function MemberPage() {
   const name = m ? m.name || m.email : undefined
   const you = m?.id === membership.member_id
   const roleLocked = !m || you || (m.role === "owner" && !isOwner)
-  const removable = !!m && canManage && !you && m.role !== "owner"
+  const teams = useTeams().data ?? []
+  const addresses = useMemberAddresses(memberId, canManage).data ?? []
   const online = m && (m.online ? t`Online now` : m.last_active_at ? formatRelative(m.last_active_at, i18n.locale) : "")
   return (
     <SettingsPage
       part="members"
+      page="Member"
       wide
       back={{ label: <Trans>Team</Trans>, to: "/team" }}
       title={name ?? <Trans>Member</Trans>}
       icon={m && <PersonAvatar name={name ?? ""} src={m.avatar_url} online={m.online && m.availability === "auto"} />}
-      meta={m && <Badge variant="secondary">{text.role[m.role]}</Badge>}
+      meta={m && <Pill>{text.role[m.role]}</Pill>}
       intro={
         m && (
-          <span className="flex flex-wrap gap-x-1">
+          <span className="y-row y-wrap gap-1">
             <bdi>{m.email}</bdi>
             {online && <span>· {m.availability === "away" ? status(m).text : online}</span>}
           </span>
@@ -459,8 +416,14 @@ export function MemberPage() {
         )
       }
       menu={
-        removable
-          ? [{ label: <Trans>Remove from workspace…</Trans>, danger: true, onSelect: () => setEditing("remove") }]
+        m && canManage
+          ? [
+              { label: t`Job title`, onSelect: () => setEditing("title") },
+              ...(teams.length > 0 ? [{ label: t`Teams`, onSelect: () => setEditing("teams") }] : []),
+              ...(addresses.length > 0
+                ? [{ label: t`Sender addresses`, onSelect: () => setEditing("addresses") }]
+                : []),
+            ]
           : undefined
       }
     >

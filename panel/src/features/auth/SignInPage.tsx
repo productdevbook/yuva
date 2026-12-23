@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ExternalLinkIcon, ShieldCheckIcon } from "lucide-react"
+import { ExternalLinkIcon } from "lucide-react"
 import { useState } from "react"
 import { Navigate } from "@hamur/adapter-react"
 
@@ -16,14 +16,6 @@ import { api, unwrap, useSignup, type Me } from "@/lib/api"
 import { safeNext } from "@/lib/next"
 import { meKey, useMe } from "@/lib/session"
 import { startSso } from "@/lib/sso"
-
-function hostOf(url: string) {
-  try {
-    return new URL(url).host
-  } catch {
-    return url
-  }
-}
 
 export function SignInPage({ reader }: { reader?: { title: React.ReactNode; description: React.ReactNode } }) {
   const me = useMe()
@@ -69,18 +61,17 @@ export function SignInPage({ reader }: { reader?: { title: React.ReactNode; desc
   const address = <span className="font-medium break-words text-foreground">{email}</span>
   const again = (label: React.ReactNode) => (
     <>
-      <Button variant="link" size="sm" className="h-auto px-0 text-[13px] text-link" onClick={restart}>
+      <button type="button" className="y-lk y-s13" onClick={restart}>
         <Trans>Change address</Trans>
-      </Button>
-      <Button
-        variant="link"
-        size="sm"
-        className="h-auto px-0 text-[13px] text-link"
+      </button>
+      <button
+        type="button"
+        className="y-lk y-s13 disabled:opacity-50"
         disabled={request.isPending}
         onClick={() => request.mutate()}
       >
         {label}
-      </Button>
+      </button>
     </>
   )
 
@@ -95,7 +86,6 @@ export function SignInPage({ reader }: { reader?: { title: React.ReactNode; desc
       </AuthLayout>
     )
   if (step === "sso" && sso) {
-    const provider = hostOf(sso.url)
     return (
       <AuthLayout
         title={<Trans>Sign in with your organisation</Trans>}
@@ -109,22 +99,13 @@ export function SignInPage({ reader }: { reader?: { title: React.ReactNode; desc
         footer={again(<Trans>Use a code instead</Trans>)}
       >
         <div className="flex flex-col gap-4">
-          <div className="flex items-start gap-3 rounded-lg border bg-band p-3 text-sm">
-            <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-            <div className="flex min-w-0 flex-col">
-              <span className="font-medium break-words">{email}</span>
-              <span className="break-words text-muted-foreground">
-                <Trans>Identity provider: {provider}</Trans>
-              </span>
-            </div>
-          </div>
           <ErrorAlert error={request.error} />
-          <Button size="lg" autoFocus onClick={() => window.location.assign(sso.url)}>
+          <Button size="lg" className="y-lg w-full" autoFocus onClick={() => window.location.assign(sso.url)}>
             <Trans>Continue with your organisation's sign-in</Trans>
             <ExternalLinkIcon data-icon="inline-end" />
           </Button>
           {sso.required && (
-            <p className="text-xs text-muted-foreground">
+            <p className="y-s12 y-q">
               <Trans>
                 If you sign in with a code, your organisation's workspace does not open; your other workspaces do.
               </Trans>

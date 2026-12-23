@@ -205,7 +205,7 @@ export function LabelsPage() {
                 {shown.map((l) => (
                   <SettingLine
                     key={l.id}
-                    lead={<span aria-hidden className="size-4 shrink-0 rounded-sm" style={{ background: l.color }} />}
+                    lead={<span aria-hidden className="y-pm y-s16" style={{ background: l.color }} />}
                     title={l.name}
                     text={
                       <>

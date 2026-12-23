@@ -222,10 +222,8 @@ msgstr "{0, plural, other {# senarai}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# mel}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -613,14 +611,6 @@ msgstr "{author}, dihantar oleh {by}"
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "{average} untuk 1,000 perbualan, diukur daripada {answers} jawapan di sini"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, other {# ejen tiada dalam mana-mana pasukan dan tidak melihat peti masuk.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, other {# peti masuk tiada dalam mana-mana pasukan}}"
-
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
 msgstr "{blocks, plural, other {# untuk dibaiki}}"
@@ -920,10 +910,6 @@ msgstr "{files, plural, other {# fail}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} menambah alamat dalam akaun sendiri; anda hanya meluluskan yang menunggu kelulusan."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} menukar nama dan e-mel dalam akaun sendiri."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} kembali {when}"
@@ -943,10 +929,6 @@ msgstr "{first} terus kehilangan akses; perbualannya menjadi tidak ditugaskan, b
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} menilai perbualan <0/>"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} melihat peti masuk pasukan ini."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -2966,6 +2948,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "Tindakan"
 
@@ -3689,7 +3672,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 msgid "All"
 msgstr "Semua"
 
@@ -3788,7 +3770,6 @@ msgstr "Semua orang"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "Semua produk"
@@ -4028,10 +4009,6 @@ msgstr "kunci API"
 #: src/features/settings/rules/authorText.ts
 msgid "An API key"
 msgstr "Kunci API"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Kunci API atau ejen menyimpan peraturan ini yang terakhir; balasannya ditahan sehingga pemilik atau pentadbir menyimpan peraturan."
 
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
@@ -5787,7 +5764,6 @@ msgstr "Sijil"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -7027,10 +7003,6 @@ msgstr "Menyalin {percent}%"
 msgid "Copying {provider}"
 msgstr "Menyalin {provider}"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "Penyalinan diteruskan dari tempat ia berhenti setelah disambungkan semula."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -8087,6 +8059,7 @@ msgstr "Pemberitahuan desktop disekat untuk tapak ini dalam tetapan pelayar, jad
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "Butiran"
@@ -8471,10 +8444,6 @@ msgstr "Draf, tidak pernah diimport"
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "Seret penapis pada pemegangnya, atau guna menunya; suis menghidupkan atau mematikannya serta-merta. Paling banyak 100 penapis."
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "Seret baris pada pemegangnya, atau guna menunya; dasar yang dimatikan dilangkau. Paling banyak 100."
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
@@ -8946,10 +8915,6 @@ msgstr "Titik akhir untuk semua produk juga menerima apa yang berlaku dalam {nam
 msgid "Ends"
 msgstr "Tamat"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "Tamat {ends}"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "tamat {until}"
@@ -9071,10 +9036,6 @@ msgstr "Setiap {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "Setiap alamat kenalan ini tidak dapat dihantar."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "setiap ejen berada dalam sekurang-kurangnya satu pasukan."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "Setiap percubaan gagal sejak {failingSince}; jika tidak dibetulkan, Yuva mematikan titik akhir selepas 24 jam."
@@ -9115,10 +9076,6 @@ msgstr "Setiap perbualan diimport ditutup."
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "Setiap peti masuk"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "Setiap peti masuk terbuka kepada sekurang-kurangnya satu pasukan"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -10774,10 +10731,6 @@ msgstr "Idea"
 msgid "Identified"
 msgstr "Dikenal pasti"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "Penyedia identiti: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "Rahsia identiti"
@@ -12032,7 +11985,6 @@ msgid "Last 7 days"
 msgstr "7 hari lepas"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Aktif terakhir"
 
@@ -13815,7 +13767,6 @@ msgstr "Memerlukan kelulusan"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "Perlu perhatian"
 
@@ -14616,10 +14567,6 @@ msgstr "Tiada pelayan mel ditemui untuk {domain}. Pilih penyedia anda di bawah, 
 msgid "No matches"
 msgstr "Tiada padanan"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "Tiada ahli yang sepadan."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Belum ada mesej"
@@ -14681,10 +14628,6 @@ msgstr "Belum ada mesej proaktif"
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Tiada produk"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "Tiada produk yang sepadan."
 
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
@@ -15231,7 +15174,6 @@ msgid "Not sent"
 msgstr "Tidak dihantar"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -15482,10 +15424,6 @@ msgstr "Tiada apa yang sepadan dengan carian ini."
 msgid "Nothing matches your search here."
 msgstr "Tiada apa sepadan dengan carian anda di sini."
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "Buat masa ini tiada apa yang memerlukan perhatian."
-
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
 msgstr "Tiada apa-apa daripada perbualan dihantar kepada penyedia sehingga pelanggannya bersetuju."
@@ -15649,7 +15587,6 @@ msgid "now"
 msgstr "sekarang"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "Sekarang"
@@ -16297,7 +16234,6 @@ msgstr "buka"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -16416,7 +16352,6 @@ msgid "Open in Reports"
 msgstr "Buka dalam Laporan"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "Buka dalam peti masuk"
 
@@ -16630,10 +16565,6 @@ msgstr "atau"
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Atau majukan mel untuk alamat ini ke Cloudflare Email Worker dalam edge/ repositori Yuva, atau ke mana-mana pelayan mel yang menghantar setiap mesej ke URL ingress pelayan ini, ditandatangani dengan YUVA_INGRESS_SECRET:"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Atau benarkan bot menghantar dalam tetapan kunci API."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
@@ -19448,7 +19379,6 @@ msgid "Review it"
 msgstr "Semak"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Semak balasan"
 
@@ -20037,10 +19967,6 @@ msgstr "Cari mengikut"
 msgid "Search by company name or domain"
 msgstr "Cari mengikut nama syarikat atau domain"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "Cari mengikut nama atau e-mel"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "Cari mengikut nama atau alamat e-mel"
@@ -20118,10 +20044,6 @@ msgstr "Cari dalam perbualan ini"
 msgid "Search incidents"
 msgstr "Cari insiden"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "Cari jemputan"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "Cari kunci"
@@ -20154,7 +20076,6 @@ msgid "Search people, actions or settings"
 msgstr "Cari orang, tindakan atau tetapan"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "Cari produk"
 
@@ -20165,10 +20086,6 @@ msgstr "Cari halaman awam"
 #: src/features/broadcasts/Recipients.tsx
 msgid "Search recipients"
 msgstr "Cari penerima"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Cari peraturan"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
@@ -20185,10 +20102,6 @@ msgstr "Cari pelanggan"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "Cari tag"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "Cari pasukan"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
@@ -20254,7 +20167,6 @@ msgid "See subscribers"
 msgstr "Lihat pelanggan"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Lihat log"
 
@@ -20607,6 +20519,7 @@ msgid "sender address or name"
 msgstr "alamat atau nama penghantar"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "Alamat penghantar"
 
@@ -21049,7 +20962,6 @@ msgstr "Menyediakan penyewa…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21060,11 +20972,6 @@ msgstr "Tetapan"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "Tetapan (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "Tetapan {0}"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21157,7 +21064,6 @@ msgstr "Pendekkan carian atau buang satu penapis."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Show"
 msgstr "Tunjuk"
 
@@ -21324,10 +21230,6 @@ msgstr "Ditunjukkan dalam panel."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "Dipaparkan menggantikan logo dalam mod gelap."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "Dipaparkan di samping nama {first} dalam tandatangan."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -23844,10 +23746,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "Import tidak lagi menunggu untuk bermula. Lihat keadaannya."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "Import {stoppedName} berhenti"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "Import yang anda mulakan dipaparkan di sini."
 
@@ -24435,11 +24333,6 @@ msgstr "Balasan “{0}” tidak sampai kepada pelanggan"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Balasan hanya ditawarkan dalam perbualan peti masuk ini; jika kosong, dalam semuanya."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Balasan “{0}” tidak dihantar"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Masa balasan yang anda tunjukkan kekal."
@@ -24479,11 +24372,6 @@ msgstr "Sama di semua ruang kerja anda; pelanggan juga melihatnya."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Nilai yang sama pada setiap baris"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Balasan tersimpan “{0}” terakhir disimpan oleh kunci API atau ejen; ia ditahan sehingga pemilik atau pentadbir menyimpannya."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."
@@ -27359,10 +27247,6 @@ msgstr "Menunggu kelulusan"
 msgid "Waiting for an available teammate since {since}"
 msgstr "Menunggu rakan sekerja yang tersedia sejak {since}"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "Menunggu jemputan? Buka pautan dalam e-mel; anda tidak perlu mencipta ruang kerja."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
@@ -27888,10 +27772,6 @@ msgstr "Apabila dimatikan, Esc, Enter, kekunci anak panah dan pintasan dengan pe
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "Apabila dihidupkan, mereka yang mempunyai kebenaran “Jadual dan hantar siaran” menjadualkannya; apabila dimatikan, mereka hanya menulis draf dan menghantar ujian."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "Apabila import selesai, butiran aksesnya dipadam dan perbualan yang diimport kekal."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"
@@ -28688,10 +28568,6 @@ msgstr "Anda tidak dapat melihatnya lagi"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "Anda tidak boleh menghantar dari alamat ini melalui saluran ini."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "Anda menukar nama dalam profil anda."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

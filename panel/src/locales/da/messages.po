@@ -222,10 +222,8 @@ msgstr "{0, plural, one {# liste} other {# lister}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# mail} other {# mails}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -613,14 +611,6 @@ msgstr "{author}, sendt af {by}"
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "{average} for 1.000 samtaler, målt på {answers} svar her"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, one {# agent er ikke i noget team og ser ingen postkasse.} other {# agenter er ikke i noget team og ser ingen postkasse.}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, one {# postkasse er ikke i noget team} other {# postkasser er ikke i noget team}}"
-
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
 msgstr "{blocks, plural, one {# skal rettes} other {# skal rettes}}"
@@ -920,10 +910,6 @@ msgstr "{files, plural, one {# fil} other {# filer}}"
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} tilføjer adresser i sin egen konto; du godkender kun dem, der venter på godkendelse."
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} ændrer navn og e-mail i sin egen konto."
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} vender tilbage {when}"
@@ -943,10 +929,6 @@ msgstr "{first} mister adgangen med det samme; samtalerne bliver utildelte, svar
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} vurderede samtalen <0/>"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} ser disse teams indbakker."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -2966,6 +2948,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "Handlinger"
 
@@ -3689,7 +3672,6 @@ msgstr "Alex Morgan"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 msgid "All"
 msgstr "Alle"
 
@@ -3788,7 +3770,6 @@ msgstr "Alle personer"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "Alle produkter"
@@ -4028,10 +4009,6 @@ msgstr "en API-nøgle"
 #: src/features/settings/rules/authorText.ts
 msgid "An API key"
 msgstr "En API-nøgle"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "En API-nøgle eller en agent gemte sidst denne regel; dens svar holdes tilbage, indtil en ejer eller administrator gemmer reglen."
 
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
@@ -5787,7 +5764,6 @@ msgstr "Certifikat"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -7027,10 +7003,6 @@ msgstr "Kopierer {percent} %"
 msgid "Copying {provider}"
 msgstr "Kopierer {provider}"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "Kopieringen fortsætter, hvor den stoppede, når der igen er forbindelse."
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -8087,6 +8059,7 @@ msgstr "Skrivebordsnotifikationer er blokeret for dette websted i browserens ind
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "Detaljer"
@@ -8471,10 +8444,6 @@ msgstr "Kladder, aldrig importeret"
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "Træk et filter i dets håndtag, eller brug dets menu; kontakten slår det til eller fra med det samme. Højst 100 filtre."
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "Træk en række i dens håndtag, eller brug dens menu; en deaktiveret politik springes over. Højst 100."
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
@@ -8946,10 +8915,6 @@ msgstr "Endepunkter for alle produkter modtager også, hvad der sker i {name}."
 msgid "Ends"
 msgstr "Slut"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "Slutter {ends}"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "slutter {until}"
@@ -9071,10 +9036,6 @@ msgstr "Hver {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "Alle denne kontakts adresser kan ikke leveres til."
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "hver agent er i mindst ét team."
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "Ethvert forsøg er mislykkedes siden {failingSince}; hvis det ikke rettes, slår Yuva endepunktet fra efter 24 timer."
@@ -9115,10 +9076,6 @@ msgstr "Alle importerede samtaler er lukkede."
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "Hver postkasse"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "Hver postkasse er åben for mindst ét team"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -10774,10 +10731,6 @@ msgstr "Idéer"
 msgid "Identified"
 msgstr "Identificeret"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "Identitetsudbyder: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "Identitetshemmelighed"
@@ -12032,7 +11985,6 @@ msgid "Last 7 days"
 msgstr "Seneste 7 dage"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Sidst aktiv"
 
@@ -13815,7 +13767,6 @@ msgstr "Kræver godkendelse"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "Kræver opmærksomhed"
 
@@ -14616,10 +14567,6 @@ msgstr "Der blev ikke fundet nogen mailserver for {domain}. Vælg din udbyder ne
 msgid "No matches"
 msgstr "Ingen match"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "Intet medlem matcher."
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "Ingen beskeder endnu"
@@ -14681,10 +14628,6 @@ msgstr "Ingen proaktive beskeder endnu"
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Intet produkt"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "Intet produkt matcher."
 
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
@@ -15231,7 +15174,6 @@ msgid "Not sent"
 msgstr "Ikke sendt"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -15482,10 +15424,6 @@ msgstr "Intet matcher denne søgning."
 msgid "Nothing matches your search here."
 msgstr "Intet matcher din søgning her."
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "Intet kræver opmærksomhed lige nu."
-
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
 msgstr "Intet fra en samtale går til udbyderen, før kunden har sagt ja."
@@ -15649,7 +15587,6 @@ msgid "now"
 msgstr "nu"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "Nu"
@@ -16297,7 +16234,6 @@ msgstr "åben"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -16416,7 +16352,6 @@ msgid "Open in Reports"
 msgstr "Åbn i Rapporter"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "Åbn i postkassen"
 
@@ -16630,10 +16565,6 @@ msgstr "eller"
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Eller videresend mail til denne adresse til Cloudflare Email Worker i edge/ i Yuva-repositoryet eller til en vilkårlig mailserver, der poster hver besked, signeret med YUVA_INGRESS_SECRET, til denne servers ingress-URL:"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Eller lad bots sende i API-nøglens indstillinger."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
@@ -19448,7 +19379,6 @@ msgid "Review it"
 msgstr "Gennemgå den"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Gennemgå svaret"
 
@@ -20037,10 +19967,6 @@ msgstr "Søg efter"
 msgid "Search by company name or domain"
 msgstr "Søg efter virksomhedsnavn eller domæne"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "Søg efter navn eller e-mail"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "Søg efter navn eller e-mailadresse"
@@ -20118,10 +20044,6 @@ msgstr "Søg i denne samtale"
 msgid "Search incidents"
 msgstr "Søg i hændelser"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "Søg i invitationer"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "Søg i nøgler"
@@ -20154,7 +20076,6 @@ msgid "Search people, actions or settings"
 msgstr "Søg efter personer, handlinger eller indstillinger"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "Søg i produkter"
 
@@ -20165,10 +20086,6 @@ msgstr "Søg i offentlige sider"
 #: src/features/broadcasts/Recipients.tsx
 msgid "Search recipients"
 msgstr "Søg i modtagere"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Søg i regler"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
@@ -20185,10 +20102,6 @@ msgstr "Søg i abonnenter"
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "Søg i tags"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "Søg i teams"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
@@ -20254,7 +20167,6 @@ msgid "See subscribers"
 msgstr "Se abonnenter"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Se loggen"
 
@@ -20607,6 +20519,7 @@ msgid "sender address or name"
 msgstr "afsenderens adresse eller navn"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "Afsenderadresser"
 
@@ -21049,7 +20962,6 @@ msgstr "Opsætter tenanten…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21060,11 +20972,6 @@ msgstr "Indstillinger"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "Indstillinger (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "Indstillinger for {0}"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21157,7 +21064,6 @@ msgstr "Gør søgningen kortere, eller fjern et filter."
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Show"
 msgstr "Vis"
 
@@ -21324,10 +21230,6 @@ msgstr "Vises i panelet."
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "Vises i stedet for logoet i mørk tilstand."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "Vises ved siden af {first}s navn i signaturer."
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -23844,10 +23746,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "Importen venter ikke længere på at starte. Se dens tilstand."
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "Importen af {stoppedName} stoppede"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "De importer, du starter, vises her."
 
@@ -24435,11 +24333,6 @@ msgstr "Svaret “{0}” når ikke kunderne"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Svaret tilbydes kun i samtaler i disse postkasser; lades det tomt, i alle."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Svaret fra “{0}” sendes ikke"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Den viste svartid holder."
@@ -24479,11 +24372,6 @@ msgstr "Det samme i alle dine arbejdsområder; kunderne ser det også."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Den samme værdi på hver række"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Det færdige svar “{0}” blev sidst gemt af en API-nøgle eller en agent; det holdes tilbage, indtil en ejer eller administrator gemmer det."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."
@@ -27359,10 +27247,6 @@ msgstr "Venter på en godkendelse"
 msgid "Waiting for an available teammate since {since}"
 msgstr "Venter på en ledig kollega siden {since}"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "Venter du på en invitation? Åbn linket i e-mailen; du behøver ikke oprette et arbejdsområde."
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
@@ -27888,10 +27772,6 @@ msgstr "Slået fra virker Esc, Enter, piletasterne og genveje med en modifikator
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "Slået til planlægger personer med tilladelsen “Planlæg og send udsendelser” dem; slået fra skriver de kun kladder og sender tests."
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "Når en import er færdig, slettes adgangsoplysningerne, og de importerede samtaler bliver."
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"
@@ -28688,10 +28568,6 @@ msgstr "Du kan ikke længere se den"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "Du kan ikke sende fra denne adresse via denne kanal."
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "Du ændrer dit navn i din profil."
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"

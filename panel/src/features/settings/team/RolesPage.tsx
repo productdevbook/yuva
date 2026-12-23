@@ -1,4 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { Fragment } from "react"
+
 import { LinkButton } from "@/components/LinkButton"
 import { SettingCard } from "@/components/SettingRow"
 import { SettingsPage } from "@/features/settings/SettingsPage"
@@ -10,47 +12,27 @@ const ORDER: Role[] = ["agent", "admin", "owner"]
 
 type Line = [label: React.ReactNode, roles: Role[]]
 
-function Can({ yes, label }: { yes: boolean; label: string }) {
-  return (
-    <span aria-label={label}>
-      <span aria-hidden>{yes ? "✓" : "–"}</span>
-    </span>
-  )
-}
-
 function Matrix({ title, lines }: { title: React.ReactNode; lines: Line[] }) {
   const { t } = useLingui()
   const text = useEnumText()
-  const cols = "minmax(0,1fr) repeat(3,88px)"
   return (
     <SettingCard title={title}>
-      <div role="table" aria-label={typeof title === "string" ? title : undefined}>
-        <div
-          role="row"
-          className="grid min-h-9 items-center px-4 text-xs font-semibold text-ink-quiet max-sm:px-2"
-          style={{ gridTemplateColumns: cols }}
-        >
-          <span role="columnheader">{t`Permission`}</span>
-          {ORDER.map((r) => (
-            <span key={r} role="columnheader">
-              {text.role[r]}
-            </span>
-          ))}
-        </div>
+      <div className="y-mtx" style={{ gridTemplateColumns: "minmax(0,1fr) 88px 88px 88px" }}>
+        <span className="y-hd">{t`Permission`}</span>
+        {ORDER.map((r) => (
+          <span key={r} className="y-hd">
+            {text.role[r]}
+          </span>
+        ))}
         {lines.map(([label, roles], i) => (
-          <div
-            key={i}
-            role="row"
-            className="grid min-h-12 items-center border-t px-4 py-2 max-sm:px-2"
-            style={{ gridTemplateColumns: cols }}
-          >
-            <span role="cell">{label}</span>
+          <Fragment key={i}>
+            <span>{label}</span>
             {ORDER.map((r) => (
-              <span key={r} role="cell" className="flex items-center">
-                <Can yes={roles.includes(r)} label={roles.includes(r) ? t`Yes` : t`No`} />
+              <span key={r} aria-label={`${text.role[r]}: ${roles.includes(r) ? t`Yes` : t`No`}`}>
+                <span aria-hidden>{roles.includes(r) ? "✓" : "–"}</span>
               </span>
             ))}
-          </div>
+          </Fragment>
         ))}
       </div>
     </SettingCard>
@@ -67,6 +49,7 @@ export function RolesPage() {
   return (
     <SettingsPage
       part="roles"
+      page="Roles"
       wide
       intro={<Trans>Yuva has three roles; every member has one. Owners and admins change roles.</Trans>}
       actions={
@@ -75,22 +58,22 @@ export function RolesPage() {
         </LinkButton>
       }
     >
-      <div className="grid grid-cols-3 overflow-hidden rounded-xl border bg-card max-sm:grid-cols-1 sm:[&>*+*]:border-s max-sm:[&>*+*]:border-t">
-        {ORDER.map((r) => {
-          const who = members?.filter((m) => m.role === r) ?? []
-          return (
-            <div key={r} className="flex min-w-0 flex-col p-4">
-              <span className="text-[13px] text-ink-quiet">{text.role[r]}</span>
-              <span className="text-2xl leading-8 font-semibold tabular-nums">
-                {members ? new Intl.NumberFormat(i18n.locale).format(who.length) : "–"}
-              </span>
-              <span className="truncate text-[13px] text-ink-quiet">
-                {members && (who.length ? who.map((m) => m.name || m.email).join(", ") : t`Nobody`)}
-              </span>
-            </div>
-          )
-        })}
-      </div>
+      <section className="y-cd">
+        <div className="y-figs" style={{ "--n": 3 } as React.CSSProperties}>
+          {ORDER.map((r) => {
+            const who = members?.filter((m) => m.role === r) ?? []
+            return (
+              <div key={r} className="y-fig">
+                <p className="y-lb">{text.role[r]}</p>
+                <p className="y-v">{members ? new Intl.NumberFormat(i18n.locale).format(who.length) : "–"}</p>
+                <p className="y-cmp y-el">
+                  {members && (who.length ? who.map((m) => m.name || m.email).join(", ") : t`Nobody`)}
+                </p>
+              </div>
+            )
+          })}
+        </div>
+      </section>
       <Matrix
         title={t`Inbox`}
         lines={[

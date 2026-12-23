@@ -222,10 +222,8 @@ msgstr "{0, plural, one {# টি তালিকা} other {# টি তাল�
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# টি মেইল} other {# টি মেইল}}"
 
-#. placeholder {0}: shown.length
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{0, plural, one {# member} other {# members}}"
@@ -613,14 +611,6 @@ msgstr "{author}, {by}-এর পাঠানো"
 msgid "{average} for 1,000 conversations, measured over {answers} answers here"
 msgstr "1,000 কথোপকথনে {average}, এখানকার {answers}টি উত্তর থেকে মাপা"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
-msgstr "{bareAgents, plural, one {# জন এজেন্ট কোনো টিমে নেই এবং কোনো ইনবক্স দেখতে পান না।} other {# জন এজেন্ট কোনো টিমে নেই এবং কোনো ইনবক্স দেখতে পান না।}}"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "{bareInboxes, plural, one {# inbox is in no team} other {# inboxes are in no team}}"
-msgstr "{bareInboxes, plural, one {# টি ইনবক্স কোনো টিমে নেই} other {# টি ইনবক্স কোনো টিমে নেই}}"
-
 #: src/features/broadcasts/DraftParts.tsx
 msgid "{blocks, plural, one {# to fix} other {# to fix}}"
 msgstr "{blocks, plural, one {# টি ঠিক করার আছে} other {# টি ঠিক করার আছে}}"
@@ -920,10 +910,6 @@ msgstr "{files, plural, one {# টি ফাইল} other {# টি ফাইল
 msgid "{first} adds addresses in their own account; you only approve those waiting for approval."
 msgstr "{first} নিজের অ্যাকাউন্টে ঠিকানা যোগ করেন; আপনি শুধু অনুমোদনের অপেক্ষায় থাকাগুলো অনুমোদন করেন।"
 
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} changes the name and e-mail in their own account."
-msgstr "{first} নিজের অ্যাকাউন্টে নাম ও ইমেইল বদলান।"
-
 #: src/features/conversation/actions.ts
 msgid "{first} comes back {when}"
 msgstr "{first} {when} ফিরে আসে"
@@ -943,10 +929,6 @@ msgstr "{first} সঙ্গে সঙ্গে অ্যাক্সেস হ�
 #: src/features/conversation/messages/lines.tsx
 msgid "{first} rated the conversation <0/>"
 msgstr "{first} কথোপকথনকে <0/> রেটিং দিয়েছেন"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "{first} sees the inboxes of these teams."
-msgstr "{first} এই টিমগুলোর ইনবক্স দেখেন।"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "{from} has an SPF record. Whether it passes is known once the test mail is read."
@@ -2966,6 +2948,7 @@ msgstr "ACS URL"
 #: src/app/CommandMenu.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/settings/inbox/MacroActions.tsx
+#: src/features/settings/inbox/SlaPage.tsx
 msgid "Actions"
 msgstr "অ্যাকশন"
 
@@ -3689,7 +3672,6 @@ msgstr "অ্যালেক্স মরগান"
 #: src/features/reports/ReportFilters.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
-#: src/features/settings/team/MembersPage.tsx
 msgid "All"
 msgstr "সব"
 
@@ -3788,7 +3770,6 @@ msgstr "সব ব্যক্তি"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "All products"
 msgstr "সব পণ্য"
@@ -4028,10 +4009,6 @@ msgstr "একটি API কী"
 #: src/features/settings/rules/authorText.ts
 msgid "An API key"
 msgstr "একটি API কী"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "একটি API কী বা এজেন্ট সবশেষে এই নিয়মটি সংরক্ষণ করেছে; মালিক বা অ্যাডমিন নিয়মটি সংরক্ষণ না করা পর্যন্ত এর উত্তর আটকে থাকে।"
 
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
@@ -5787,7 +5764,6 @@ msgstr "সার্টিফিকেট"
 
 #: src/features/inbox/AwayNotices.tsx
 #: src/features/oauth/ScopeList.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/settings/you/ProfileCards.tsx
@@ -7027,10 +7003,6 @@ msgstr "{percent}% কপি হয়েছে"
 msgid "Copying {provider}"
 msgstr "{provider} কপি হচ্ছে"
 
-#: src/features/migrations/MigrationsPage.tsx
-msgid "Copying continues where it stopped once it is connected again."
-msgstr "আবার সংযুক্ত হলে কপি যেখানে থেমেছিল সেখান থেকে চলবে।"
-
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/CostForm.tsx
 #: src/features/settings/ai/Knowledge.tsx
@@ -8087,6 +8059,7 @@ msgstr "ব্রাউজারের সেটিংসে এই সাইট
 #: src/features/conversation/details/Panel.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/team/MemberPage.tsx
 #: src/features/status/Checks.tsx
 msgid "Details"
 msgstr "বিবরণ"
@@ -8471,10 +8444,6 @@ msgstr "ড্রাফট, কখনও ইমপোর্ট হয়নি"
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Drag a filter by its handle, or use its menu; the switch turns it on or off at once. At most 100 filters."
 msgstr "হ্যান্ডেল ধরে ফিল্টার টানুন, বা এর মেনু ব্যবহার করুন; সুইচ সঙ্গে সঙ্গে এটি চালু বা বন্ধ করে। সর্বোচ্চ 100টি ফিল্টার।"
-
-#: src/features/settings/inbox/SlaPage.tsx
-msgid "Drag a row by its handle, or use its menu; a policy that is off is skipped. At most 100."
-msgstr "হ্যান্ডেল ধরে সারি টানুন, বা এর মেনু ব্যবহার করুন; বন্ধ থাকা নীতি এড়িয়ে যাওয়া হয়। সর্বোচ্চ 100টি।"
 
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
@@ -8946,10 +8915,6 @@ msgstr "সব পণ্যের এন্ডপয়েন্ট {name}-এ �
 msgid "Ends"
 msgstr "শেষ"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Ends {ends}"
-msgstr "শেষ {ends}"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "ends {until}"
 msgstr "শেষ {until}"
@@ -9071,10 +9036,6 @@ msgstr "প্রতি {span}"
 msgid "Every address of this contact is undeliverable."
 msgstr "এই কন্টাক্টের প্রতিটি ঠিকানা ডেলিভারি অযোগ্য।"
 
-#: src/features/settings/team/TeamsPage.tsx
-msgid "every agent is in at least one team."
-msgstr "প্রতিটি এজেন্ট অন্তত একটি টিমে আছেন।"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "Every attempt has failed since {failingSince}; if it is not fixed, Yuva turns the endpoint off after 24 hours."
 msgstr "{failingSince} থেকে প্রতিটি চেষ্টা ব্যর্থ হয়েছে; ঠিক না হলে 24 ঘণ্টা পর Yuva এন্ডপয়েন্ট বন্ধ করে দেবে।"
@@ -9115,10 +9076,6 @@ msgstr "প্রতিটি ইমপোর্ট করা কথোপকথ
 #: src/features/settings/rules/RuleParts.tsx
 msgid "Every inbox"
 msgstr "প্রতিটি ইনবক্স"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Every inbox is open to at least one team"
-msgstr "প্রতিটি ইনবক্স অন্তত একটি টিমের জন্য খোলা"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Every language. Add one to keep only contacts who use it; Turkish also keeps Turkish (Türkiye)."
@@ -10774,10 +10731,6 @@ msgstr "আইডিয়া"
 msgid "Identified"
 msgstr "কারণ চিহ্নিত হয়েছে"
 
-#: src/features/auth/SignInPage.tsx
-msgid "Identity provider: {provider}"
-msgstr "আইডেন্টিটি প্রোভাইডার: {provider}"
-
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Identity secret"
 msgstr "আইডেন্টিটি সিক্রেট"
@@ -12032,7 +11985,6 @@ msgid "Last 7 days"
 msgstr "গত 7 দিন"
 
 #: src/features/broadcasts/audience.ts
-#: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "শেষ সক্রিয়"
 
@@ -13815,7 +13767,6 @@ msgstr "অনুমোদন দরকার"
 #: src/features/migrations/CopyStep.tsx
 #: src/features/migrations/text.ts
 #: src/features/public/OwnDomain.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Needs attention"
 msgstr "মনোযোগ দরকার"
 
@@ -14616,10 +14567,6 @@ msgstr "{domain}-এর জন্য কোনো মেইল সার্ভ�
 msgid "No matches"
 msgstr "কোনো মিল নেই"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "No member matches."
-msgstr "কোনো সদস্য মেলেনি।"
-
 #: src/features/inbox/ConversationRow.tsx
 msgid "No messages yet"
 msgstr "এখনও কোনো বার্তা নেই"
@@ -14681,10 +14628,6 @@ msgstr "এখনও কোনো প্রোঅ্যাকটিভ বার
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "কোনো পণ্য নেই"
-
-#: src/features/settings/products/ProductsPage.tsx
-msgid "No product matches."
-msgstr "কোনো পণ্য মেলেনি।"
 
 #: src/components/GrantProducts.tsx
 msgid "No products left, this app sees nothing."
@@ -15231,7 +15174,6 @@ msgid "Not sent"
 msgstr "পাঠানো হয়নি"
 
 #: src/features/fields/FieldSelect.tsx
-#: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfileCards.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Not set"
@@ -15482,10 +15424,6 @@ msgstr "এই অনুসন্ধানে কিছু মেলেনি।
 msgid "Nothing matches your search here."
 msgstr "আপনার অনুসন্ধানের সঙ্গে এখানে কিছু মেলে না।"
 
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Nothing needs attention right now."
-msgstr "এই মুহূর্তে কিছুতেই মনোযোগ দরকার নেই।"
-
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Nothing of a conversation goes to the provider until its customer has agreed."
 msgstr "গ্রাহক সম্মতি না দেওয়া পর্যন্ত কথোপকথনের কিছুই প্রদানকারীর কাছে যায় না।"
@@ -15649,7 +15587,6 @@ msgid "now"
 msgstr "এখন"
 
 #: src/features/broadcasts/ReviewDialog.tsx
-#: src/features/settings/team/MembersPage.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Now"
 msgstr "এখন"
@@ -16297,7 +16234,6 @@ msgstr "খোলা"
 #: src/features/docs/DocsBottom.tsx
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/inbox/StatusTabs.tsx
-#: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
@@ -16416,7 +16352,6 @@ msgid "Open in Reports"
 msgstr "রিপোর্টে খুলুন"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/settings/team/MemberPage.tsx
 msgid "Open in the inbox"
 msgstr "ইনবক্সে খুলুন"
 
@@ -16630,10 +16565,6 @@ msgstr "বা"
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "অথবা এই ঠিকানার মেল Yuva রিপোজিটরির edge/ ফোল্ডারের Cloudflare Email Worker-এ ফরোয়ার্ড করুন, কিংবা এমন যেকোনো মেইল সার্ভারে, যা প্রতিটি বার্তা YUVA_INGRESS_SECRET দিয়ে স্বাক্ষর করে এই সার্ভারের ingress URL-এ পোস্ট করে:"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "অথবা API কী সেটিংসে বটদের পাঠাতে দিন।"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
@@ -19448,7 +19379,6 @@ msgid "Review it"
 msgstr "এটি পর্যালোচনা করুন"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "উত্তর পর্যালোচনা করুন"
 
@@ -20037,10 +19967,6 @@ msgstr "এর ভিত্তিতে খুঁজুন"
 msgid "Search by company name or domain"
 msgstr "কোম্পানির নাম বা ডোমেইন দিয়ে খুঁজুন"
 
-#: src/features/settings/team/MembersPage.tsx
-msgid "Search by name or e-mail"
-msgstr "নাম বা ইমেইল দিয়ে খুঁজুন"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Search by name or e-mail address"
 msgstr "নাম বা ইমেল ঠিকানা দিয়ে খুঁজুন"
@@ -20118,10 +20044,6 @@ msgstr "এই কথোপকথনে অনুসন্ধান করুন
 msgid "Search incidents"
 msgstr "ঘটনা খুঁজুন"
 
-#: src/features/settings/team/InvitesPage.tsx
-msgid "Search invites"
-msgstr "আমন্ত্রণ খুঁজুন"
-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Search keys"
 msgstr "কী খুঁজুন"
@@ -20154,7 +20076,6 @@ msgid "Search people, actions or settings"
 msgstr "মানুষ, কাজ বা সেটিংস অনুসন্ধান করুন"
 
 #: src/app/ProductItems.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Search products"
 msgstr "পণ্য খুঁজুন"
 
@@ -20165,10 +20086,6 @@ msgstr "পাবলিক পেজ খুঁজুন"
 #: src/features/broadcasts/Recipients.tsx
 msgid "Search recipients"
 msgstr "প্রাপক অনুসন্ধান করুন"
-
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "নিয়ম খুঁজুন"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
@@ -20185,10 +20102,6 @@ msgstr "সাবস্ক্রাইবার অনুসন্ধান ক�
 #: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Search tags"
 msgstr "ট্যাগ খুঁজুন"
-
-#: src/features/settings/team/TeamsPage.tsx
-msgid "Search teams"
-msgstr "টিম খুঁজুন"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Search title, text or shortcut"
@@ -20254,7 +20167,6 @@ msgid "See subscribers"
 msgstr "সাবস্ক্রাইবার দেখুন"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "লগ দেখুন"
 
@@ -20607,6 +20519,7 @@ msgid "sender address or name"
 msgstr "প্রেরকের ঠিকানা বা নাম"
 
 #: src/features/settings/team/MemberAddresses.tsx
+#: src/features/settings/team/MemberPage.tsx
 msgid "Sender addresses"
 msgstr "প্রেরকের ঠিকানা"
 
@@ -21049,7 +20962,6 @@ msgstr "টেন্যান্ট সেট আপ হচ্ছে…"
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ProductsPage.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
 #: src/features/status/Reach.tsx
@@ -21060,11 +20972,6 @@ msgstr "সেটিংস"
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Settings (JSON)"
 msgstr "সেটিংস (JSON)"
-
-#. placeholder {0}: inbox.name
-#: src/features/settings/products/ProductsPage.tsx
-msgid "Settings of {0}"
-msgstr "{0}-এর সেটিংস"
 
 #: src/app/places.ts
 #: src/app/WorkspaceItems.tsx
@@ -21157,7 +21064,6 @@ msgstr "সার্চ ছোট করুন বা একটি ফিল্�
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/settings/products/ProductsPage.tsx
 msgid "Show"
 msgstr "দেখান"
 
@@ -21324,10 +21230,6 @@ msgstr "প্যানেলে দেখা যায়।"
 #: src/features/status/StatusSettings.tsx
 msgid "Shown instead of the logo in dark mode."
 msgstr "ডার্ক মোডে লোগোর বদলে এটি দেখানো হয়।"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "Shown next to {first}’s name in signatures."
-msgstr "স্বাক্ষরে {first}-এর নামের পাশে দেখায়।"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Shown next to the name in signatures. Up to 100 characters; leave it empty for none."
@@ -23844,10 +23746,6 @@ msgid "The import is no longer waiting to start. Look at its state."
 msgstr "ইমপোর্ট আর শুরুর অপেক্ষায় নেই। এর অবস্থা দেখুন।"
 
 #: src/features/migrations/MigrationsPage.tsx
-msgid "The import of {stoppedName} stopped"
-msgstr "{stoppedName}-এর ইমপোর্ট থেমে গেছে"
-
-#: src/features/migrations/MigrationsPage.tsx
 msgid "The imports you start show here."
 msgstr "আপনার শুরু করা ইমপোর্ট এখানে দেখা যায়।"
 
@@ -24435,11 +24333,6 @@ msgstr "“{0}” উত্তর গ্রাহকদের কাছে প�
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "উত্তরটি শুধু এই ইনবক্সগুলোর কথোপকথনে দেওয়া হয়; ফাঁকা থাকলে সবগুলোতে।"
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "“{0}”-এর উত্তর যাচ্ছে না"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "আপনার দেখানো উত্তরের সময় বজায় আছে।"
@@ -24479,11 +24372,6 @@ msgstr "আপনার সব ওয়ার্কস্পেসে একই
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "প্রতিটি সারিতে একই মান"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "“{0}” সংরক্ষিত উত্তরটি সর্বশেষ একটি API কী বা এজেন্ট সংরক্ষণ করেছে; মালিক বা অ্যাডমিন সংরক্ষণ না করা পর্যন্ত এটি আটকে আছে।"
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."
@@ -27359,10 +27247,6 @@ msgstr "অনুমোদনের অপেক্ষায়"
 msgid "Waiting for an available teammate since {since}"
 msgstr "{since} থেকে উপলব্ধ সহকর্মীর অপেক্ষায়"
 
-#: src/features/auth/CreateWorkspace.tsx
-msgid "Waiting for an invitation? Open the link in the e-mail; you do not need to create a workspace."
-msgstr "আমন্ত্রণের অপেক্ষায়? ইমেইলের লিংকটি খুলুন; ওয়ার্কস্পেস তৈরি করতে হবে না।"
-
 #: src/features/account/AccountLists.tsx
 #: src/features/discussions/DiscussionState.tsx
 #: src/features/docs/DocsPage.tsx
@@ -27888,10 +27772,6 @@ msgstr "বন্ধ থাকলেও Esc, Enter, অ্যারো কী �
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only write drafts and send tests."
 msgstr "চালু থাকলে “ব্রডকাস্ট শিডিউল ও পাঠান” অনুমতি থাকা ব্যক্তিরা সেগুলো শিডিউল করেন; বন্ধ থাকলে তারা শুধু ড্রাফট লেখেন ও টেস্ট পাঠান।"
-
-#: src/features/migrations/MigrationsPage.tsx
-msgid "When one finishes, its access details are deleted and the imported conversations stay."
-msgstr "ইমপোর্ট শেষ হলে এর প্রবেশের তথ্য মুছে যায়, ইমপোর্ট করা কথোপকথন থেকে যায়।"
 
 #: src/features/conversation/header/SnoozeItems.tsx
 msgid "When should it come back?"
@@ -28688,10 +28568,6 @@ msgstr "আপনি আর এটি দেখতে পাবেন না"
 #: src/lib/errors.ts
 msgid "You cannot send from this address through this channel."
 msgstr "এই চ্যানেল দিয়ে আপনি এই ঠিকানা থেকে পাঠাতে পারবেন না।"
-
-#: src/features/settings/team/MemberPage.tsx
-msgid "You change your name in your profile."
-msgstr "আপনি প্রোফাইলে আপনার নাম বদলান।"
 
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "You connected it on {since}"
