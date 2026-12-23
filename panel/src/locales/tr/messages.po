@@ -1412,10 +1412,6 @@ msgstr "{name} erişimi hemen kaybeder. Kendisine atanmış konuşmalarin atamas
 msgid "{name} may not reach this server"
 msgstr "{name} bu sunucuya ulaşamayabilir"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} sizden bahsetti"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} yalnızca e-posta alıyor"
@@ -2869,7 +2865,6 @@ msgstr "Bir ekip silindi"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Bir ekip arkadaşı"
 
@@ -3714,7 +3709,6 @@ msgstr "Deniz Arslan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "Tüm kişiler"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "Otomatik atama"
 msgid "Automatic mail"
 msgstr "Otomatik postalar"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "Otomatik postalar: {mailbox}"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "Kampanya etiketleri"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "Makro seçildiğinde yazma alanını doldurur; temsilci göndermeden ön
 msgid "Filter"
 msgstr "Filtre"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "Filtreler"
@@ -10146,10 +10134,6 @@ msgstr "Engellenmiş kişilerden"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "Kişinin sonraki her mesajından yanıta kadar."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "Her bölümden, en acil olan önce"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Zoho Mail'de Ayarlar › Posta hesapları › IMAP erişimi'ni açın ve IMAP'i etkinleştirin."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "Bültenler"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "Bültenler, otomatik postalar ve spam asla yanıtlanmaz."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "Sonraki {rest} konuşma"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "Sonraki deneme"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Claude bağlayıcılarını aç"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "Konuşmayı aç"
@@ -16866,7 +16843,6 @@ msgstr "Sıralama"
 msgid "Order number"
 msgstr "Sipariş numarası"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "Diğer içe aktarmalar"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "Başka bir MCP istemcisi"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "Diğer işler"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "Zaman içinde"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "Bekleyen davetler"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "Proaktif mesajlar"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "{title} seç"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "Tümünü seç"
 
@@ -25251,10 +25219,6 @@ msgstr "Testi geçemeyen ve her zaman ekibe giden diller: {failed}."
 msgid "These first"
 msgstr "Önce bunlar"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "Önce bunlar · en uzun bekleyenler"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "Bu birleştirme alanlarının yedek metni yok ve bazı alıcılarda boş kalacak:"
@@ -26805,7 +26769,6 @@ msgstr "Kilit açıldı"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "Adsız kişi"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "Doğrulama bekleniyor"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "Ekibiniz"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "Ekibiniz taslağı gözden geçirir. Bir üye yayınlayana kadar müşteriler hiçbir şey görmez."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "Ekibiniz bunu panelin üst kısmında görür"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "Bu adı ve rengi ekibiniz panelde, müşterileriniz sohbet penceresinde görür."
@@ -29393,10 +29351,6 @@ msgstr "Metniniz duruyor. Kendi yanıtınız olarak göndermek için yeniden gö
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "Web siteniz"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "Çalışma alanınız"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

@@ -1412,10 +1412,6 @@ msgstr "{name} はすぐにアクセスできなくなります。割り当て�
 msgid "{name} may not reach this server"
 msgstr "{name} はこのサーバーに接続できない可能性があります"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} さんがあなたをメンションしました"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} はメールの受信のみです"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "チームメンバー"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "すべての人"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "自動割り当て"
 msgid "Automatic mail"
 msgstr "自動送信メール"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "{mailbox}の自動送信メール"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "キャンペーンタグ"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "マクロを選ぶと作成画面に入力されます。エージェン
 msgid "Filter"
 msgstr "フィルター"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "フィルター"
@@ -10146,10 +10134,6 @@ msgstr "ブロックした連絡先から"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "連絡先からの以降のメッセージから返信まで。"
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "すべての部分から、緊急度の高い順"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Zoho Mail で、設定 › メールアカウント › IMAP アクセス を開き、IMAP をオンにします。"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "ニュースレター"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "ニュースレター、自動メール、迷惑メールには返信しません。"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "次の {rest} 件の会話"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "次回の試行"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Claude コネクタを開く"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "会話を開く"
@@ -16866,7 +16843,6 @@ msgstr "順序"
 msgid "Order number"
 msgstr "注文番号"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "その他のインポート"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "その他の MCP クライアント"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "その他の作業"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "経時変化"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "保留中の招待"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "プロアクティブメッセージ"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "{title} を選択"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "すべて選択"
 
@@ -25251,10 +25219,6 @@ msgstr "合格しなかったため、常にチームに引き継がれる言語
 msgid "These first"
 msgstr "優先して表示"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "これらを先に · 待機が長い順"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "これらの差し込み項目には代替値がなく、一部の宛先では空になります:"
@@ -26805,7 +26769,6 @@ msgstr "ロックを解除しました"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "名前のない連絡先"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "検証を待機中"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "あなたのチーム"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "チームが下書きを確認します。メンバーが公開するまで、顧客には何も表示されません。"
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "パネルの上部でチームに表示されます"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "チームにはパネルで、お客様にはチャットウィンドウで、この名前と色が表示されます。"
@@ -29393,10 +29351,6 @@ msgstr "入力した文章は残っています。もう一度送信すると、
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "あなたのウェブサイト"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "あなたのワークスペース"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

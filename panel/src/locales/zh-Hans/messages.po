@@ -1412,10 +1412,6 @@ msgstr "{name} 将立即失去访问权限。其已分配的对话将变为未�
 msgid "{name} may not reach this server"
 msgstr "{name}可能无法访问此服务器"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name}提到了你"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name}仅接收邮件"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "团队成员"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "所有人"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "自动分配"
 msgid "Automatic mail"
 msgstr "自动邮件"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "{mailbox} 中的自动邮件"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "活动标签"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "选择该宏时会填入编辑框；客服可在发送前修改。"
 msgid "Filter"
 msgstr "筛选"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "筛选器"
@@ -10146,10 +10134,6 @@ msgstr "来自已屏蔽的联系人"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "从联系人的每条后续消息到回复。"
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "来自所有部分，最紧急的在前"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "在 Zoho Mail 中,打开“设置 › 邮件账户 › IMAP 访问”并开启 IMAP。"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "新闻简报"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "绝不回复新闻简报、自动邮件和垃圾邮件。"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "接下来的 {rest} 个对话"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "下次尝试"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "打开 Claude 连接器"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "打开对话"
@@ -16866,7 +16843,6 @@ msgstr "顺序"
 msgid "Order number"
 msgstr "订单号"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "其他导入"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "其他 MCP 客户端"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "其他工作"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "随时间变化"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "待处理的邀请"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "主动消息"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "选择 {title}"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "全选"
 
@@ -25251,10 +25219,6 @@ msgstr "以下语言未通过，始终移交给团队：{failed}。"
 msgid "These first"
 msgstr "优先显示"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "这些优先 · 等待最久"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "这些合并字段没有备用值,对部分收件人会显示为空:"
@@ -26805,7 +26769,6 @@ msgstr "已解锁"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "未命名联系人"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "等待验证"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "你的团队"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "团队会审核草稿。在成员发布之前,客户不会看到任何内容。"
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "你的团队在面板顶部看到此内容"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "你的团队在面板中看到此名称和颜色，你的客户在聊天窗口中看到。"
@@ -29393,10 +29351,6 @@ msgstr "你的文字已保留。再次发送即可作为你自己的回复发出
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "你的网站"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "你的工作区"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

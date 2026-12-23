@@ -1412,10 +1412,6 @@ msgstr "{name} מאבד גישה מיד. השיחות המוקצות שלו יה
 msgid "{name} may not reach this server"
 msgstr "{name} אולי לא יגיע לשרת הזה"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} תייג אותך"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} מקבל דואר בלבד"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "חבר צוות"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "כל האנשים"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "הקצאה אוטומטית"
 msgid "Automatic mail"
 msgstr "דואר אוטומטי"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "דואר אוטומטי ב-{mailbox}"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "תגיות קמפיין"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "ממלא את העורך כשבוחרים את המאקרו; הנציג 
 msgid "Filter"
 msgstr "סינון"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "מסננים"
@@ -10146,10 +10134,6 @@ msgstr "מאנשי קשר חסומים"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "מכל הודעה מאוחרת יותר של איש הקשר ועד התגובה."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "מכל חלק, הדחוף ביותר קודם"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "ב-Zoho Mail, פתח Settings › Mail accounts › IMAP access והפעל IMAP."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "ניוזלטרים"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "לעולם לא נשלח מענה לניוזלטרים, לדואר אוטומטי ולספאם."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "{rest} השיחות הבאות"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "הניסיון הבא"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "פתיחת מחברי Claude"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "פתיחת השיחה"
@@ -16866,7 +16843,6 @@ msgstr "סדר"
 msgid "Order number"
 msgstr "מספר הזמנה"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "ייבואים אחרים"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "לקוח MCP אחר"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "עבודה אחרת"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "לאורך זמן"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "הזמנות ממתינות"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "הודעות יזומות"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "בחירת {title}"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "בחירת הכול"
 
@@ -25251,10 +25219,6 @@ msgstr "אלה לא עברו ותמיד מועברות לצוות: {failed}."
 msgid "These first"
 msgstr "אלה קודם"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "אלה קודם · ממתינים הכי הרבה זמן"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "לשדות המיזוג האלה אין ערך חלופי והם יהיו ריקים אצל חלק מהנמענים:"
@@ -26805,7 +26769,6 @@ msgstr "הנעילה בוטלה"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "איש קשר ללא שם"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "ממתין לאימות"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "הצוות שלך"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "הצוות שלך בודק את הטיוטה. הלקוחות לא רואים דבר עד שחבר צוות מפרסם אותה."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "הצוות שלכם רואה את זה בראש הלוח"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "הצוות שלכם רואה את השם והצבע האלה בלוח, והלקוחות שלכם בחלון הצ׳אט."
@@ -29393,10 +29351,6 @@ msgstr "הטקסט שלך נשמר. שליחה נוספת תשלח אותו כת
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "האתר שלך"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "סביבת העבודה שלכם"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

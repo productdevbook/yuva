@@ -1412,10 +1412,6 @@ msgstr "{name} одразу втрачає доступ. Призначені й
 msgid "{name} may not reach this server"
 msgstr "{name} може не достукатися до цього сервера"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} згадав(-ла) вас"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} лише отримує пошту"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Колега"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "Усі люди"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "Автоматичне призначення"
 msgid "Automatic mail"
 msgstr "Автоматичні листи"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "Автоматичні листи: {mailbox}"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "Мітки кампанії"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "Заповнює редактор під час вибору макро�
 msgid "Filter"
 msgstr "Фільтр"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "Фільтри"
@@ -10146,10 +10134,6 @@ msgstr "Від заблокованих контактів"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "Від кожного наступного повідомлення контакту до відповіді."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "З усіх частин, найтерміновіші першими"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "У Zoho Mail відкрийте «Налаштування › Поштові облікові записи › Доступ IMAP» і ввімкніть IMAP."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "Розсилки"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "На розсилки, автоматичні листи та спам відповідь не надсилається ніколи."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "Наступні розмови: {rest}"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "Наступна спроба"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Відкрити конектори Claude"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "Відкрити розмову"
@@ -16866,7 +16843,6 @@ msgstr "Порядок"
 msgid "Order number"
 msgstr "Номер замовлення"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "Інші імпорти"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "Інший клієнт MCP"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "Інша робота"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "За часом"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "Очікувані запрошення"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "Проактивні повідомлення"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "Вибрати {title}"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "Вибрати все"
 
@@ -25251,10 +25219,6 @@ msgstr "Ці мови не пройшли тест і завжди переда�
 msgid "These first"
 msgstr "Спершу ці"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "Спочатку ці · чекають найдовше"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "У цих полів злиття немає запасного значення, і в деяких отримувачів вони були б порожніми:"
@@ -26805,7 +26769,6 @@ msgstr "Розблоковано"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "Контакт без імені"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "Очікування перевірки"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "Ваша команда"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "Ваша команда перевіряє чернетку. Клієнти нічого не бачать, доки учасник її не опублікує."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "Це ваша команда бачить угорі панелі"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "Цю назву та колір бачить ваша команда на панелі, а клієнти — у вікні чату."
@@ -29393,10 +29351,6 @@ msgstr "Ваш текст збережено. Надішліть ще раз, щ
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "Ваш сайт"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "Ваш робочий простір"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

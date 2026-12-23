@@ -1412,10 +1412,6 @@ msgstr "{name} menettää pääsyn heti. Hänelle osoitetut keskustelut jäävä
 msgid "{name} may not reach this server"
 msgstr "{name} ei ehkä tavoita tätä palvelinta"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} mainitsi sinut"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} vain vastaanottaa viestejä"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Tiimiläinen"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "Kaikki henkilöt"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "Automaattinen määritys"
 msgid "Automatic mail"
 msgstr "Automaattinen posti"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "Automaattinen posti: {mailbox}"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "Kampanjatunnisteet"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "Täyttää kirjoituskentän, kun makro valitaan; agentti voi muuttaa sit
 msgid "Filter"
 msgstr "Suodatin"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "Suodattimet"
@@ -10146,10 +10134,6 @@ msgstr "Estetyiltä kontakteilta"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "Yhteyshenkilön jokaisesta myöhemmästä viestistä vastaukseen."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "Kaikista osista, kiireellisin ensin"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Avaa Zoho Mailissa Settings › Mail accounts › IMAP access ja ota IMAP käyttöön."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "Uutiskirjeet"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "Uutiskirjeisiin, automaattisiin viesteihin ja roskapostiin ei koskaan vastata."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "Seuraavat {rest} keskustelua"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "Seuraava yritys"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Avaa Claude-liittimet"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "Avaa keskustelu"
@@ -16866,7 +16843,6 @@ msgstr "Järjestys"
 msgid "Order number"
 msgstr "Tilausnumero"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "Muut tuonnit"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "Muu MCP-asiakas"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "Muu työ"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "Ajan myötä"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "Odottavat kutsut"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "Ennakoivat viestit"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "Valitse {title}"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "Valitse kaikki"
 
@@ -25251,10 +25219,6 @@ msgstr "Nämä eivät läpäisseet testiä ja menevät aina tiimille: {failed}."
 msgid "These first"
 msgstr "Nämä ensin"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "Nämä ensin · pisimpään odottaneet"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "Näillä yhdistämiskentillä ei ole varaarvoa, ja ne olisivat tyhjiä joillekin vastaanottajille:"
@@ -26805,7 +26769,6 @@ msgstr "Lukitus avattu"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "Nimetön kontakti"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "Odotetaan vahvistusta"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "Tiimisi"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "Tiimisi tarkistaa luonnoksen. Asiakkaat eivät näe mitään, ennen kuin jäsen julkaisee sen."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "Tiimisi näkee tämän paneelin yläreunassa"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "Tiimisi näkee tämän nimen ja värin paneelissa, asiakkaasi chat-ikkunassa."
@@ -29393,10 +29351,6 @@ msgstr "Tekstisi on tallessa. Lähetä uudelleen, niin se lähtee omana vastauks
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "Verkkosivustosi"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "Työtilasi"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

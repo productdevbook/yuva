@@ -1412,10 +1412,6 @@ msgstr "Ο/Η {name} χάνει αμέσως την πρόσβαση. Οι συ�
 msgid "{name} may not reach this server"
 msgstr "Το {name} ίσως δεν φτάνει σε αυτόν τον διακομιστή"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "Ο/Η {name} σας ανέφερε"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "Το {name} μόνο λαμβάνει αλληλογραφία"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Ένας συνάδελφος"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "Όλα τα άτομα"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "Αυτόματη ανάθεση"
 msgid "Automatic mail"
 msgstr "Αυτόματα email"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "Αυτόματα email: {mailbox}"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "Ετικέτες καμπάνιας"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "Γεμίζει τον επεξεργαστή όταν επιλεγεί �
 msgid "Filter"
 msgstr "Φίλτρο"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "Φίλτρα"
@@ -10146,10 +10134,6 @@ msgstr "Από αποκλεισμένες επαφές"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "Από κάθε επόμενο μήνυμα της επαφής έως την απάντηση."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "Από όλα τα τμήματα, πρώτα τα πιο επείγοντα"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Στο Zoho Mail, ανοίξτε Ρυθμίσεις › Λογαριασμοί αλληλογραφίας › Πρόσβαση IMAP και ενεργοποιήστε το IMAP."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "Ενημερωτικά δελτία"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "Τα ενημερωτικά δελτία, τα αυτόματα e-mail και τα ανεπιθύμητα δεν απαντώνται ποτέ."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "Επόμενες {rest} συνομιλίες"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "Επόμενη προσπάθεια"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Άνοιγμα συνδέσμων του Claude"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "Άνοιγμα συνομιλίας"
@@ -16866,7 +16843,6 @@ msgstr "Σειρά"
 msgid "Order number"
 msgstr "Αριθμός παραγγελίας"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "Άλλες εισαγωγές"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "Άλλος πελάτης MCP"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "Άλλη εργασία"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "Με την πάροδο του χρόνου"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "Εκκρεμείς προσκλήσεις"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "Προληπτικά μηνύματα"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "Επιλογή του {title}"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "Επιλογή όλων"
 
@@ -25251,10 +25219,6 @@ msgstr "Αυτές δεν πέρασαν και πηγαίνουν πάντα σ
 msgid "These first"
 msgstr "Αυτά πρώτα"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "Αυτά πρώτα · περιμένουν περισσότερο"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "Αυτά τα πεδία συγχώνευσης δεν έχουν εφεδρική τιμή και θα ήταν κενά για ορισμένους παραλήπτες:"
@@ -26805,7 +26769,6 @@ msgstr "Ξεκλειδώθηκε"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "Επαφή χωρίς όνομα"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "Αναμονή για επικύρωση"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "Η ομάδα σας"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "Η ομάδα σας ελέγχει το πρόχειρο. Οι πελάτες δεν βλέπουν τίποτα μέχρι να το δημοσιεύσει ένα μέλος."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "Η ομάδα σας το βλέπει στο πάνω μέρος του πίνακα"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "Η ομάδα σας βλέπει αυτό το όνομα και χρώμα στον πίνακα, οι πελάτες σας στο παράθυρο συνομιλίας."
@@ -29393,10 +29351,6 @@ msgstr "Το κείμενό σας διατηρήθηκε. Πατήστε ξαν
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "Ο ιστότοπός σας"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "Ο χώρος εργασίας σας"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

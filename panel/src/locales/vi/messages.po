@@ -1412,10 +1412,6 @@ msgstr "{name} mất quyền truy cập ngay lập tức. Các cuộc trò chuy�
 msgid "{name} may not reach this server"
 msgstr "{name} có thể không truy cập được máy chủ này"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} đã nhắc đến bạn"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} chỉ nhận thư"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Một đồng nghiệp"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "Tất cả mọi người"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "Giao việc tự động"
 msgid "Automatic mail"
 msgstr "Thư tự động"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "Thư tự động trong {mailbox}"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "Thẻ chiến dịch"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "Điền vào ô soạn thảo khi chọn macro; nhân viên hỗ trợ c
 msgid "Filter"
 msgstr "Bộ lọc"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "Bộ lọc"
@@ -10146,10 +10134,6 @@ msgstr "Từ các liên hệ bị chặn"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "Từ mỗi tin nhắn sau đó của liên hệ đến khi phản hồi."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "Từ mọi phần, mục khẩn cấp nhất lên đầu"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Trong Zoho Mail, mở Settings › Mail accounts › IMAP access và bật IMAP."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "Bản tin"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "Bản tin, thư tự động và thư rác không bao giờ được trả lời."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "{rest} cuộc trò chuyện tiếp theo"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "Lần thử tiếp theo"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Mở Claude connectors"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "Mở cuộc trò chuyện"
@@ -16866,7 +16843,6 @@ msgstr "Thứ tự"
 msgid "Order number"
 msgstr "Mã đơn hàng"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "Các lần nhập khác"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "Client MCP khác"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "Công việc khác"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "Theo thời gian"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "Lời mời đang chờ"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "Tin nhắn chủ động"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "Chọn {title}"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "Chọn tất cả"
 
@@ -25251,10 +25219,6 @@ msgstr "Những ngôn ngữ này không đạt và luôn được chuyển cho n
 msgid "These first"
 msgstr "Những mục này trước"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "Những mục này trước · chờ lâu nhất"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "Các trường hợp nhất này không có giá trị dự phòng và sẽ trống với một số người nhận:"
@@ -26805,7 +26769,6 @@ msgstr "Đã mở khóa"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "Liên hệ chưa đặt tên"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "Đang chờ xác thực"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "Nhóm của bạn"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "Nhóm của bạn xem lại bản nháp. Khách hàng không thấy gì cho đến khi một thành viên xuất bản."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "Nhóm của bạn thấy nội dung này ở đầu bảng điều khiển"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "Nhóm của bạn thấy tên và màu này trong bảng điều khiển, khách hàng thấy trong cửa sổ chat."
@@ -29393,10 +29351,6 @@ msgstr "Nội dung của bạn vẫn được giữ. Hãy gửi lại để gử
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "Trang web của bạn"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "Không gian làm việc của bạn"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

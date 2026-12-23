@@ -1412,10 +1412,6 @@ msgstr "{name} azonnal elveszíti a hozzáférését. A hozzárendelt beszélget
 msgid "{name} may not reach this server"
 msgstr "A(z) {name} lehet, hogy nem éri el ezt a kiszolgálót"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} megemlített téged"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "A(z) {name} csak fogad levelet"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Egy csapattag"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "Minden személy"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "Automatikus hozzárendelés"
 msgid "Automatic mail"
 msgstr "Automatikus levelek"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "Automatikus levelek: {mailbox}"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "Kampánycímkék"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "A makró kiválasztásakor kitölti a szerkesztőt; az ügynök küldés
 msgid "Filter"
 msgstr "Szűrő"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "Szűrők"
@@ -10146,10 +10134,6 @@ msgstr "Letiltott kontaktoktól"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "A névjegy minden további üzenetétől a válaszig."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "Minden részből, a legsürgősebb elöl"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "A Zoho Mailben nyisd meg a Settings › Mail accounts › IMAP access részt, és kapcsold be az IMAP-ot."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "Hírlevelek"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "Hírlevélre, automatikus levélre és spamre soha nem megy válasz."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "Következő {rest} beszélgetés"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "Következő kísérlet"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Claude-összekötők megnyitása"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "Beszélgetés megnyitása"
@@ -16866,7 +16843,6 @@ msgstr "Sorrend"
 msgid "Order number"
 msgstr "Rendelésszám"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "Egyéb importok"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "Másik MCP-kliens"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "Egyéb munka"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "Időben"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "Függőben lévő meghívók"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "Proaktív üzenetek"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "{title} kijelölése"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "Összes kijelölése"
 
@@ -25251,10 +25219,6 @@ msgstr "Ezek nem mentek át, és mindig a csapathoz kerülnek: {failed}."
 msgid "These first"
 msgstr "Ezek elöl"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "Ezek elöl · a legrégebben várók"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "Ezeknek az egyesítési mezőknek nincs tartalék értéke, és néhány címzettnél üresek lennének:"
@@ -26805,7 +26769,6 @@ msgstr "Feloldva"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "Névtelen kontakt"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "Várakozás az érvényesítésre"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "A csapatod"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "A csapatod átnézi a piszkozatot. Az ügyfelek semmit sem látnak, amíg egy tag közzé nem teszi."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "A csapatod ezt a panel tetején látja"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "A csapatod ezt a nevet és színt a panelben látja, az ügyfeleid a csevegőablakban."
@@ -29393,10 +29351,6 @@ msgstr "A szövege megmaradt. Küldje el újra, hogy saját válaszaként menjen
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "A webhelyed"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "A munkaterületed"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

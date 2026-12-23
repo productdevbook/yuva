@@ -1412,10 +1412,6 @@ msgstr "{name} mister tilgangen med en gang. Tildelte samtaler blir utildelt og 
 msgid "{name} may not reach this server"
 msgstr "{name} når kanskje ikke denne serveren"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} nevnte deg"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} mottar bare e-post"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "En kollega"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "Alle personer"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "Automatisk tildeling"
 msgid "Automatic mail"
 msgstr "Automatisk e-post"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "Automatisk e-post i {mailbox}"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "Kampanjemerker"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "Fyller svarfeltet når makroen velges; agenten kan endre det før sendin
 msgid "Filter"
 msgstr "Filter"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "Filtre"
@@ -10146,10 +10134,6 @@ msgstr "Fra blokkerte kontakter"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "Fra hver senere melding fra kontakten til svaret."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "Fra alle deler, de mest hastende først"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "I Zoho Mail, åpne Innstillinger › E-postkontoer › IMAP-tilgang og slå på IMAP."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "Nyhetsbrev"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "Nyhetsbrev, automatisk e-post og spam blir aldri besvart."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "Neste {rest} samtaler"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "Neste forsøk"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Åpne Claude-connectors"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "Åpne samtalen"
@@ -16866,7 +16843,6 @@ msgstr "Rekkefølge"
 msgid "Order number"
 msgstr "Ordrenummer"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "Andre importer"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "Annen MCP-klient"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "Annet arbeid"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "Over tid"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "Ventende invitasjoner"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "Proaktive meldinger"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "Velg {title}"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "Velg alle"
 
@@ -25251,10 +25219,6 @@ msgstr "Disse besto ikke og går alltid til teamet: {failed}."
 msgid "These first"
 msgstr "Disse først"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "Disse først · ventet lengst"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "Disse flettefeltene har ingen reserveverdi og ville vært tomme for noen mottakere:"
@@ -26805,7 +26769,6 @@ msgstr "Låst opp"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "Kontakt uten navn"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "Venter på validering"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "Teamet ditt"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "Teamet ditt gjennomgår utkastet. Kundene ser ingenting før et medlem publiserer det."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "Teamet ditt ser dette øverst i panelet"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "Teamet ditt ser dette navnet og denne fargen i panelet, kundene dine i chatvinduet."
@@ -29393,10 +29351,6 @@ msgstr "Teksten din er beholdt. Send på nytt for å sende den som ditt eget sva
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "Nettstedet ditt"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "Arbeidsområdet ditt"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

@@ -1412,10 +1412,6 @@ msgstr "{name}-ന്റെ ആക്സസ് ഉടൻ നഷ്ടപ്പ�
 msgid "{name} may not reach this server"
 msgstr "{name}-ന് ഈ സെർവറിൽ എത്താൻ കഴിഞ്ഞേക്കില്ല"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} നിങ്ങളെ പരാമർശിച്ചു"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} മെയിൽ സ്വീകരിക്കുക മാത്രം ചെയ്യുന്നു"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "ഒരു ടീം അംഗം"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "എല്ലാ ആളുകളും"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "സ്വയമേവയുള്ള അസൈൻമെന്റ്"
 msgid "Automatic mail"
 msgstr "ഓട്ടോമാറ്റിക് മെയിൽ"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "{mailbox} എന്നതിലെ ഓട്ടോമാറ്റിക് മെയിൽ"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "കാമ്പെയ്ൻ ടാഗുകൾ"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "മാക്രോ തിരഞ്ഞെടുക്കുമ്പോ�
 msgid "Filter"
 msgstr "ഫിൽട്ടർ"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "ഫിൽട്ടറുകൾ"
@@ -10146,10 +10134,6 @@ msgstr "തടഞ്ഞ കോൺടാക്റ്റുകളിൽ നിന�
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "കോൺടാക്റ്റിന്റെ ഓരോ തുടർന്നുള്ള സന്ദേശത്തിൽ നിന്ന് മറുപടി വരെ."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "എല്ലാ ഭാഗങ്ങളിൽ നിന്നും, ഏറ്റവും അടിയന്തരമായത് ആദ്യം"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Zoho Mail-ൽ Settings › Mail accounts › IMAP access തുറന്ന് IMAP ഓണാക്കുക."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "ന്യൂസ്ലെറ്ററുകൾ"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "ന്യൂസ്‌ലെറ്ററുകൾക്കും ഓട്ടോമാറ്റിക് മെയിലിനും സ്പാമിനും ഒരിക്കലും മറുപടി നൽകില്ല."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "അടുത്ത {rest} സംഭാഷണങ്ങൾ"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "അടുത്ത ശ്രമം"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Claude connectors തുറക്കുക"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "സംഭാഷണം തുറക്കുക"
@@ -16866,7 +16843,6 @@ msgstr "ക്രമം"
 msgid "Order number"
 msgstr "ഓർഡർ നമ്പർ"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "മറ്റ് ഇറക്കുമതികൾ"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "മറ്റൊരു MCP ക്ലയന്റ്"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "മറ്റ് ജോലി"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "കാലക്രമത്തിൽ"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "തീർച്ചപ്പെടുത്താത്ത ക്ഷണ�
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "മുൻകൂർ സന്ദേശങ്ങൾ"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "{title} തിരഞ്ഞെടുക്കുക"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "എല്ലാം തിരഞ്ഞെടുക്കുക"
 
@@ -25251,10 +25219,6 @@ msgstr "ഇവ വിജയിച്ചില്ല, എപ്പോഴും �
 msgid "These first"
 msgstr "ഇവ ആദ്യം"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "ഇവ ആദ്യം · ഏറ്റവും കൂടുതൽ കാത്തിരിക്കുന്നത്"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "ഈ മെർജ് ഫീൽഡുകൾക്ക് ഫാൾബാക്ക് ഇല്ല, ചില സ്വീകർത്താക്കൾക്ക് ശൂന്യമായിരിക്കും:"
@@ -26805,7 +26769,6 @@ msgstr "അൺലോക്ക് ചെയ്തു"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "പേരില്ലാത്ത കോൺടാക്റ്റ്"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "സാധൂകരണത്തിനായി കാത്തിരിക്കുന്നു"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "നിങ്ങളുടെ ടീം"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "നിങ്ങളുടെ ടീം ഡ്രാഫ്റ്റ് അവലോകനം ചെയ്യുന്നു. ഒരു അംഗം പ്രസിദ്ധീകരിക്കുന്നതുവരെ ഉപഭോക്താക്കൾ ഒന്നും കാണില്ല."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "നിങ്ങളുടെ ടീം പാനലിന്റെ മുകളിൽ ഇത് കാണുന്നു"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "നിങ്ങളുടെ ടീം പാനലിൽ ഈ പേരും നിറവും കാണുന്നു, ഉപഭോക്താക്കൾ ചാറ്റ് വിൻഡോയിൽ."
@@ -29393,10 +29351,6 @@ msgstr "നിങ്ങളുടെ വാചകം സൂക്ഷിച്ച�
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "നിങ്ങളുടെ വെബ്സൈറ്റ്"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "നിങ്ങളുടെ വർക്ക്സ്പേസ്"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

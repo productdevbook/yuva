@@ -1412,10 +1412,6 @@ msgstr "{name}님은 즉시 접근 권한을 잃습니다. 배정된 대화는 �
 msgid "{name} may not reach this server"
 msgstr "{name}이(가) 이 서버에 접근하지 못할 수 있습니다"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name}님이 나를 멘션했습니다"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name}은(는) 메일 수신만 가능합니다"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "팀원"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "모든 사람"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "자동 배정"
 msgid "Automatic mail"
 msgstr "자동 발송 메일"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "{mailbox}의 자동 발송 메일"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "캠페인 태그"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "매크로를 선택하면 작성 창이 채워지며, 상담원이 발�
 msgid "Filter"
 msgstr "필터"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "필터"
@@ -10146,10 +10134,6 @@ msgstr "차단된 연락처에서"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "연락처의 이후 메시지마다 답변까지."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "모든 부분에서 가장 급한 순서로"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Zoho Mail에서 설정 › 메일 계정 › IMAP 접근을 열고 IMAP을 켜세요."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "뉴스레터"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "뉴스레터, 자동 메일, 스팸에는 절대 답장하지 않습니다."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "다음 대화 {rest}개"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "다음 시도"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Claude 커넥터 열기"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "대화 열기"
@@ -16866,7 +16843,6 @@ msgstr "순서"
 msgid "Order number"
 msgstr "주문 번호"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "기타 가져오기"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "다른 MCP 클라이언트"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "기타 작업"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "시간 경과"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "대기 중인 초대"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "선제 메시지"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "{title} 선택"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "모두 선택"
 
@@ -25251,10 +25219,6 @@ msgstr "통과하지 못해 항상 팀으로 넘어가는 언어: {failed}."
 msgid "These first"
 msgstr "먼저 표시"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "먼저 표시 · 가장 오래 기다린 순"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "이 병합 필드에는 대체값이 없어 일부 수신자에게 비어 보입니다:"
@@ -26805,7 +26769,6 @@ msgstr "잠금을 해제했습니다"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "이름 없는 연락처"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "검증 대기 중"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "내 팀"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "팀이 초안을 검토합니다. 멤버가 게시하기 전까지 고객에게는 아무것도 보이지 않습니다."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "팀에게 패널 상단에 이렇게 표시됩니다"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "팀에게는 패널에서, 고객에게는 채팅 창에서 이 이름과 색상이 표시됩니다."
@@ -29393,10 +29351,6 @@ msgstr "작성한 글은 그대로 있습니다. 다시 보내면 본인의 답�
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "내 웹사이트"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "내 워크스페이스"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

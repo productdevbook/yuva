@@ -1412,10 +1412,6 @@ msgstr "{name} pierde accesul imediat. Conversațiile atribuite lui devin neatri
 msgid "{name} may not reach this server"
 msgstr "{name} poate să nu ajungă la acest server"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} te-a menționat"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} doar primește e-mailuri"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Un coleg de echipă"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "Toate persoanele"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "Atribuire automată"
 msgid "Automatic mail"
 msgstr "E-mailuri automate"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "E-mailuri automate în {mailbox}"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "Etichete de campanie"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "Completează editorul când este aleasă macroul; agentul îl poate schi
 msgid "Filter"
 msgstr "Filtru"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "Filtre"
@@ -10146,10 +10134,6 @@ msgstr "De la contacte blocate"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "De la fiecare mesaj ulterior al contactului până la răspuns."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "Din toate părțile, cele mai urgente primele"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "În Zoho Mail, deschide Settings › Mail accounts › IMAP access și activează IMAP."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "Buletine informative"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "Buletinele informative, e-mailurile automate și spamul nu primesc niciodată răspuns."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "Următoarele {rest} conversații"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "Următoarea încercare"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Deschide conectorii Claude"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "Deschide conversația"
@@ -16866,7 +16843,6 @@ msgstr "Ordine"
 msgid "Order number"
 msgstr "Număr de comandă"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "Alte importuri"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "Alt client MCP"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "Altă muncă"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "În timp"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "Invitații în așteptare"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "Mesaje proactive"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "Selectează {title}"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "Selectează tot"
 
@@ -25251,10 +25219,6 @@ msgstr "Acestea nu au trecut și ajung mereu la echipă: {failed}."
 msgid "These first"
 msgstr "Acestea primele"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "Acestea primele · așteaptă cel mai mult"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "Aceste câmpuri de îmbinare nu au valoare de rezervă și ar fi goale pentru unii destinatari:"
@@ -26805,7 +26769,6 @@ msgstr "Deblocat"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "Contact fără nume"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "Se așteaptă validarea"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "Echipa ta"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "Echipa ta verifică ciorna. Clienții nu văd nimic până când un membru o publică."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "Echipa ta vede asta în partea de sus a panoului"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "Echipa ta vede acest nume și această culoare în panou, clienții tăi în fereastra de chat."
@@ -29393,10 +29351,6 @@ msgstr "Textul tău este păstrat. Trimite din nou ca să plece ca răspuns al t
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "Site-ul tău"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "Spațiul tău de lucru"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

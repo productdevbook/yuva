@@ -1412,10 +1412,6 @@ msgstr "{name} உடனடியாக அணுகலை இழக்கிற
 msgid "{name} may not reach this server"
 msgstr "{name} இந்த சேவையகத்தை அடையாமல் போகலாம்"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} உங்களைக் குறிப்பிட்டார்"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} அஞ்சலை மட்டுமே பெறுகிறது"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "ஒரு குழு உறுப்பினர்"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "அனைத்து நபர்கள்"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "தானியங்கி ஒதுக்கீடு"
 msgid "Automatic mail"
 msgstr "தானியங்கி அஞ்சல்"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "{mailbox} இல் தானியங்கி அஞ்சல்"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "பிரசாரக் குறிச்சொற்கள்"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "மேக்ரோ தேர்ந்தெடுக்கப்பட�
 msgid "Filter"
 msgstr "வடிப்பான்"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "வடிகட்டிகள்"
@@ -10146,10 +10134,6 @@ msgstr "தடுக்கப்பட்ட தொடர்புகளிட�
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "தொடர்பின் ஒவ்வொரு அடுத்த செய்தியிலிருந்து பதில் வரை."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "ஒவ்வொரு பகுதியிலிருந்தும், மிகவும் அவசரமானது முதலில்"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Zoho Mail-இல் Settings › Mail accounts › IMAP access திறந்து IMAP-ஐ இயக்குங்கள்."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "செய்திமடல்கள்"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "செய்திமடல்கள், தானியங்கி அஞ்சல்கள், ஸ்பேம் ஆகியவற்றுக்கு ஒருபோதும் பதிலளிக்கப்படாது."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "அடுத்த {rest} உரையாடல்கள்"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "அடுத்த முயற்சி"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Claude இணைப்பிகளைத் திற"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "உரையாடலைத் திற"
@@ -16866,7 +16843,6 @@ msgstr "வரிசை"
 msgid "Order number"
 msgstr "ஆர்டர் எண்"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "பிற இறக்குமதிகள்"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "பிற MCP கிளையன்ட்"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "பிற வேலை"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "காலப்போக்கில்"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "நிலுவையில் உள்ள அழைப்புகள�
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "முன்முயற்சி செய்திகள்"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "{title} ஐத் தேர்ந்தெடு"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "அனைத்தையும் தேர்ந்தெடு"
 
@@ -25251,10 +25219,6 @@ msgstr "இவை தேர்ச்சி பெறவில்லை, எப�
 msgid "These first"
 msgstr "இவை முதலில்"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "இவை முதலில் · அதிக நேரம் காத்திருப்பவை"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "இந்த இணைப்புப் புலங்களுக்கு மாற்று மதிப்பு இல்லை; சில பெறுநர்களுக்குக் காலியாக இருக்கும்:"
@@ -26805,7 +26769,6 @@ msgstr "திறக்கப்பட்டது"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "பெயரில்லாத தொடர்பு"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "சரிபார்ப்புக்காகக் காத்திருக்கிறது"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "உங்கள் குழு"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "உங்கள் குழு வரைவை மதிப்பாய்வு செய்கிறது. உறுப்பினர் வெளியிடும் வரை வாடிக்கையாளர்கள் எதையும் பார்க்க மாட்டார்கள்."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "உங்கள் குழு இதைப் பேனலின் மேலே காணும்"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "உங்கள் குழு இந்தப் பெயரையும் நிறத்தையும் பேனலில், உங்கள் வாடிக்கையாளர்கள் அரட்டை சாளரத்தில் காண்பர்."
@@ -29393,10 +29351,6 @@ msgstr "உங்கள் உரை அப்படியே உள்ளது
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "உங்கள் இணையதளம்"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "உங்கள் பணியிடம்"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

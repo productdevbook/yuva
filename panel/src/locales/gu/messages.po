@@ -1412,10 +1412,6 @@ msgstr "{name} ની ઍક્સેસ તરત જ જતી રહે છ�
 msgid "{name} may not reach this server"
 msgstr "{name} આ સર્વર સુધી પહોંચી ન શકે"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name}એ તમારો ઉલ્લેખ કર્યો"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} ફક્ત મેઇલ મેળવે છે"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "એક ટીમમેટ"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "બધા લોકો"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "સ્વચાલિત સોંપણી"
 msgid "Automatic mail"
 msgstr "ઑટોમેટિક મેઇલ"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "{mailbox}માં ઑટોમેટિક મેઇલ"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "ઝુંબેશ ટૅગ"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "મૅક્રો પસંદ થાય ત્યારે કમ્�
 msgid "Filter"
 msgstr "ફિલ્ટર"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "ફિલ્ટર"
@@ -10146,10 +10134,6 @@ msgstr "અવરોધિત સંપર્કો તરફથી"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "સંપર્કના દરેક પછીના સંદેશથી જવાબ સુધી."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "દરેક ભાગમાંથી, સૌથી તાત્કાલિક પહેલા"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "Zoho Mail માં Settings › Mail accounts › IMAP access ખોલો અને IMAP ચાલુ કરો."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "ન્યૂઝલેટર"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "ન્યૂઝલેટર, સ્વચાલિત મેઇલ અને સ્પામનો ક્યારેય જવાબ અપાતો નથી."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "આગળની {rest} વાતચીતો"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "આગલો પ્રયાસ"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Claude કનેક્ટર ખોલો"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "વાતચીત ખોલો"
@@ -16866,7 +16843,6 @@ msgstr "ક્રમ"
 msgid "Order number"
 msgstr "ઑર્ડર નંબર"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "અન્ય ઇમ્પોર્ટ"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "અન્ય MCP ક્લાયન્ટ"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "અન્ય કામ"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "સમય સાથે"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "બાકી આમંત્રણો"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "પ્રોએક્ટિવ સંદેશા"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "{title} પસંદ કરો"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "બધું પસંદ કરો"
 
@@ -25251,10 +25219,6 @@ msgstr "આ પાસ થઈ નથી અને હંમેશાં ટીમ
 msgid "These first"
 msgstr "આ પહેલાં"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "આ પહેલા · સૌથી લાંબી રાહ"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "આ મર્જ ફીલ્ડનો ફૉલબૅક નથી અને કેટલાક પ્રાપ્તકર્તાઓ માટે ખાલી રહેશે:"
@@ -26805,7 +26769,6 @@ msgstr "અનલૉક કર્યું"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "નામ વિનાનો સંપર્ક"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "ચકાસણીની રાહ"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "તમારી ટીમ"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "તમારી ટીમ ડ્રાફ્ટની સમીક્ષા કરે છે. સભ્ય પ્રકાશિત ન કરે ત્યાં સુધી ગ્રાહકોને કંઈ દેખાતું નથી."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "તમારી ટીમ પૅનલની ટોચ પર આ જુએ છે"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "તમારી ટીમ પૅનલમાં આ નામ અને રંગ જુએ છે, તમારા ગ્રાહકો ચૅટ વિન્ડોમાં."
@@ -29393,10 +29351,6 @@ msgstr "તમારું લખાણ સચવાયું છે. તેન�
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "તમારી વેબસાઇટ"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "તમારું વર્કસ્પેસ"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"

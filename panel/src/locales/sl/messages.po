@@ -1412,10 +1412,6 @@ msgstr "{name} takoj izgubi dostop. Njegovi dodeljeni pogovori postanejo nedodel
 msgid "{name} may not reach this server"
 msgstr "{name} morda ne more doseči tega strežnika"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "{name} mentioned you"
-msgstr "{name} vas je omenil(a)"
-
 #: src/features/settings/products/ProductChannels.tsx
 msgid "{name} only receives mail"
 msgstr "{name} samo prejema pošto"
@@ -2869,7 +2865,6 @@ msgstr "A team was deleted"
 #: src/features/conversation/header/useWatchers.ts
 #: src/features/conversation/useColleagues.ts
 #: src/features/overview/Asked.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "A teammate"
 msgstr "Član ekipe"
 
@@ -3714,7 +3709,6 @@ msgstr "Alex Morgan"
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/docs/DocsPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/filters/FilterItems.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/notifications/FeedToolbar.tsx
@@ -3819,9 +3813,6 @@ msgstr "Vse osebe"
 #: src/app/CommandMenu.tsx
 #: src/app/ProductItems.tsx
 #: src/app/WorkspaceItems.tsx
-#: src/features/auth/FocusField.tsx
-#: src/features/inbox/BandFilters.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/ProductItems.tsx
 #: src/features/oauth/ProductScope.tsx
 #: src/features/reports/GroupTable.tsx
@@ -5153,7 +5144,6 @@ msgstr "Samodejna dodelitev"
 msgid "Automatic mail"
 msgstr "Samodejna pošta"
 
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/viewNames.ts
 msgid "Automatic mail in {mailbox}"
 msgstr "Samodejna pošta: {mailbox}"
@@ -5668,7 +5658,6 @@ msgid "Campaign tags"
 msgstr "Oznake kampanje"
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/Campaigns.tsx
 #: src/features/overview/Sections.tsx
 msgid "Campaigns"
@@ -9633,7 +9622,6 @@ msgstr "Izpolni urejevalnik, ko je makro izbran; agent ga lahko spremeni pred po
 msgid "Filter"
 msgstr "Filter"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 msgid "Filters"
 msgstr "Filtri"
@@ -10146,10 +10134,6 @@ msgstr "Od blokiranih stikov"
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From each later contact message to the reply."
 msgstr "Od vsakega poznejšega sporočila stika do odgovora."
-
-#: src/features/overview/WaitingNow.tsx
-msgid "From every part, the most urgent first"
-msgstr "Iz vseh delov, najnujnejše najprej"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "From the contact's first message to the first public reply."
@@ -11271,10 +11255,8 @@ msgid "In Zoho Mail, open Settings › Mail accounts › IMAP access and turn IM
 msgstr "V Zoho Mail odprite Settings › Mail accounts › IMAP access in vklopite IMAP."
 
 #: src/app/places.ts
-#: src/features/auth/FocusField.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/NewConversation.tsx
-#: src/features/inbox/InboxChips.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/migrations/MapTarget.tsx
@@ -14314,10 +14296,6 @@ msgstr "Novice"
 msgid "Newsletters, automatic mail and spam are never answered."
 msgstr "Na novice, samodejno in neželeno pošto se nikoli ne odgovori."
 
-#: src/features/overview/WaitingNow.tsx
-msgid "Next {rest} conversations"
-msgstr "Naslednji pogovori: {rest}"
-
 #: src/features/settings/connections/Deliveries.tsx
 msgid "Next attempt"
 msgstr "Naslednji poskus"
@@ -16560,7 +16538,6 @@ msgid "Open Claude connectors"
 msgstr "Odpri povezovalnike Claude"
 
 #: src/features/inbox/EmptyList.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
 msgstr "Odpri pogovor"
@@ -16866,7 +16843,6 @@ msgstr "Vrstni red"
 msgid "Order number"
 msgstr "Številka naročila"
 
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Ordering"
@@ -16912,10 +16888,6 @@ msgstr "Drugi uvozi"
 #: src/features/settings/connections/assistants.ts
 msgid "Other MCP client"
 msgstr "Drug odjemalec MCP"
-
-#: src/features/overview/OtherWork.tsx
-msgid "Other work"
-msgstr "Drugo delo"
 
 #: src/features/contact/Companies.tsx
 msgid "Otherwise the domain of their work e-mail address."
@@ -16997,7 +16969,6 @@ msgstr "Skozi čas"
 
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/overview/OverviewPage.tsx
 #: src/features/reports/SupportTabs.tsx
 msgid "Overview"
@@ -17334,7 +17305,6 @@ msgstr "Čakajoča povabila"
 #: src/app/CommandMenu.tsx
 #: src/app/places.ts
 #: src/app/TabBar.tsx
-#: src/features/auth/FocusField.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/ReportParts.tsx
 #: src/features/contact/Companies.tsx
@@ -18068,7 +18038,6 @@ msgstr "Proaktivna sporočila"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/docs/ConnectSite.tsx
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/BandFilters.tsx
 #: src/features/inbox/ListHead.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/product/ProductPage.tsx
@@ -20553,7 +20522,6 @@ msgid "Select {title}"
 msgstr "Izberi {title}"
 
 #: src/features/inbox/bulk/BulkBar.tsx
-#: src/features/inbox/ListBand.tsx
 msgid "Select all"
 msgstr "Izberi vse"
 
@@ -25251,10 +25219,6 @@ msgstr "Ti niso prestali preizkusa in gredo vedno k ekipi: {failed}."
 msgid "These first"
 msgstr "Te najprej"
 
-#: src/features/overview/WaitingNow.tsx
-msgid "These first · waiting the longest"
-msgstr "Najprej ti · čakajo najdlje"
-
 #: src/features/broadcasts/AudienceSummary.tsx
 msgid "These merge fields have no fallback and would be empty for some recipients:"
 msgstr "Ta polja za združevanje nimajo nadomestne vrednosti in bi bila za nekatere prejemnike prazna:"
@@ -26805,7 +26769,6 @@ msgstr "Odklenjeno"
 #: src/features/overview/Sections.tsx
 #: src/features/overview/Todo.tsx
 #: src/features/overview/WaitingCard.tsx
-#: src/features/overview/WaitingNow.tsx
 msgid "Unnamed contact"
 msgstr "Stik brez imena"
 
@@ -27736,7 +27699,6 @@ msgid "Waiting for validation"
 msgstr "Čakanje na preverjanje"
 
 #: src/features/overview/Todo.tsx
-#: src/features/overview/WaitingNow.tsx
 #: src/features/public/SummaryWaiting.tsx
 #: src/features/status/Waiting.tsx
 msgid "Waiting for you"
@@ -29369,10 +29331,6 @@ msgstr "Vaša ekipa"
 msgid "Your team reviews the draft. Customers see nothing until a member publishes it."
 msgstr "Vaša ekipa pregleda osnutek. Stranke ne vidijo ničesar, dokler ga član ne objavi."
 
-#: src/features/auth/FocusField.tsx
-msgid "Your team sees this at the top of the panel"
-msgstr "To vaša ekipa vidi na vrhu plošče"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Your team sees this name and colour in the panel, your customers in the chat window."
 msgstr "To ime in barvo vidi vaša ekipa na plošči, stranke pa v oknu klepeta."
@@ -29393,10 +29351,6 @@ msgstr "Vaše besedilo je ohranjeno. Pošljite znova, da gre kot vaš lastni odg
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
 msgstr "Vaše spletno mesto"
-
-#: src/features/auth/FocusField.tsx
-msgid "Your workspace"
-msgstr "Vaš delovni prostor"
 
 #: src/app/WorkspaceItems.tsx
 msgid "Your workspaces"
