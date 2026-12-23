@@ -3,6 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { FigureBars, type FigureBar } from "@/components/FigureBars"
 import { FigureCard, type Figure } from "@/components/FigureCard"
 import { beforeIn, useBucketNames } from "@/features/reports/bucket"
+import { Delta } from "@/features/reports/Delta"
 import { createdSince, dayStart, daysBetween, useRecentConversations, useReport } from "@/features/reports/data"
 import { ratingShare, slaCounts, slaShare } from "@/features/reports/figures"
 import type { ReportPeriod } from "@/features/reports/period"
@@ -12,7 +13,7 @@ import type { ReportValues } from "@/lib/api"
 import { formatDateTime, formatSpan } from "@/lib/format"
 import { openBucket } from "@/lib/openBucket"
 
-const KEYS = ["opened", "closed", "replies", "first", "resolution", "sla", "rating"] as const
+const KEYS = ["opened", "closed", "replies", "first", "resolution", "reopened", "sla", "rating"] as const
 type Key = (typeof KEYS)[number]
 
 export function DataNote({ built, open }: { built?: string; open: boolean }) {
@@ -80,15 +81,22 @@ export function SupportFigures({ period }: { period: ReportPeriod }) {
   const picked: Key = asked === "conversations" ? "opened" : (KEYS.find((k) => k === asked) ?? "opened")
   const defs: Record<
     Key,
-    { label: string; get: (v?: ReportValues) => number | undefined; show: (n?: number) => string }
+    {
+      label: string
+      get: (v?: ReportValues) => number | undefined
+      show: (n?: number) => string
+      goodDown?: boolean
+      points?: boolean
+    }
   > = {
     opened: { label: t`Came in`, get: (v) => v && (v.opened ?? 0), show: count },
     closed: { label: t`Finished`, get: (v) => v && (v.closed ?? 0), show: count },
     replies: { label: t`Replies`, get: (v) => v && (v.replies ?? 0), show: count },
-    first: { label: t`First reply, median`, get: (v) => v?.first_reply_median_seconds, show: span },
-    resolution: { label: t`Resolved in`, get: (v) => v?.resolution_median_seconds, show: span },
-    sla: { label: t`SLA met`, get: slaShare, show: share },
-    rating: { label: t`Satisfied`, get: ratingShare, show: share },
+    first: { label: t`First reply, median`, get: (v) => v?.first_reply_median_seconds, show: span, goodDown: true },
+    resolution: { label: t`Resolved in`, get: (v) => v?.resolution_median_seconds, show: span, goodDown: true },
+    reopened: { label: t`Reopened`, get: (v) => v && (v.reopened ?? 0), show: count, goodDown: true },
+    sla: { label: t`SLA met`, get: slaShare, show: share, points: true },
+    rating: { label: t`Satisfied`, get: ratingShare, show: share, points: true },
   }
   const earlier = (k: Key) => {
     const v = defs[k].get(was)
@@ -99,11 +107,16 @@ export function SupportFigures({ period }: { period: ReportPeriod }) {
     opened: earlier("opened"),
     closed: earlier("closed"),
     replies: earlier("replies"),
-    first:
-      now?.first_reply_p90_seconds === undefined
-        ? earlier("first")
-        : t`slowest 10%: ${span(now.first_reply_p90_seconds)}`,
+    first: (
+      <>
+        {earlier("first")}
+        {now?.first_reply_p90_seconds !== undefined && (
+          <span className="block">{t`slowest 10%: ${span(now.first_reply_p90_seconds)}`}</span>
+        )}
+      </>
+    ),
     resolution: earlier("resolution"),
+    reopened: earlier("reopened"),
     sla:
       sla.met + sla.breached > 0 &&
       t`breached ${number.format(sla.breached)} times, before ${number.format(slaCounts(was).breached)}`,
@@ -116,6 +129,9 @@ export function SupportFigures({ period }: { period: ReportPeriod }) {
     label: defs[k].label,
     value: defs[k].show(defs[k].get(now)),
     note: notes[k],
+    delta: (
+      <Delta now={defs[k].get(now)} before={defs[k].get(was)} goodDown={defs[k].goodDown} points={defs[k].points} />
+    ),
   }))
   const hourly = preset === "today" && picked === "opened"
   const names = useBucketNames(query.granularity)

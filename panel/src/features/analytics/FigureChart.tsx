@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { StickyNoteIcon } from "lucide-react"
 import { Suspense, useState } from "react"
 
+import { Change } from "@/components/Change"
 import { Choices } from "@/components/Choices"
 import { FigureBars } from "@/components/FigureBars"
 import { FigureCard } from "@/components/FigureCard"
@@ -83,7 +84,16 @@ export function FigureChart({
     <>
       <FigureCard
         label={label}
-        figures={stats.map((s) => ({ key: s.key, label: s.label, value: s.value, note: s.note, help: s.help }))}
+        figures={stats.map((s) => ({
+          key: s.key,
+          label: s.label,
+          value: s.value,
+          note: s.note,
+          help: s.help,
+          delta: s.change !== undefined && (
+            <Change value={Math.round(s.change * 100) / 100} goodDown={s.goodDown} title={s.changeNote} />
+          ),
+        }))}
         picked={picked}
         onPick={stats.some((s) => s.onPick) ? (k) => stats.find((s) => s.key === k)?.onPick?.() : undefined}
         loading={loading}

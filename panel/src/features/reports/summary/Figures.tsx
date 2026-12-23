@@ -3,6 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { FigureBars, type FigureBar } from "@/components/FigureBars"
 import { FigureCard, type Figure } from "@/components/FigureCard"
 import { beforeIn, useBucketNames } from "@/features/reports/bucket"
+import { Delta } from "@/features/reports/Delta"
 import { daysBetween } from "@/features/reports/data"
 import { ratingShare, slaCounts, slaShare } from "@/features/reports/figures"
 import type { ReportPeriod } from "@/features/reports/period"
@@ -29,12 +30,18 @@ export function SummaryFigures({ s, period }: { s: Summary; period: ReportPeriod
   const picked: Key = shown.find((k) => k === asked) ?? shown[0]!
   const defs: Record<
     Exclude<Key, "visitors">,
-    { label: string; get: (v?: ReportValues) => number | undefined; show: (n?: number) => string }
+    {
+      label: string
+      get: (v?: ReportValues) => number | undefined
+      show: (n?: number) => string
+      goodDown?: boolean
+      points?: boolean
+    }
   > = {
     opened: { label: t`Came in`, get: (v) => v && (v.opened ?? 0), show: count },
-    first: { label: t`First reply, median`, get: (v) => v?.first_reply_median_seconds, show: span },
-    sla: { label: t`SLA met`, get: slaShare, show: share },
-    rating: { label: t`Satisfied`, get: ratingShare, show: share },
+    first: { label: t`First reply, median`, get: (v) => v?.first_reply_median_seconds, show: span, goodDown: true },
+    sla: { label: t`SLA met`, get: slaShare, show: share, points: true },
+    rating: { label: t`Satisfied`, get: ratingShare, show: share, points: true },
   }
   const sla = slaCounts(now)
   const figures: Figure[] = shown.map((k) =>
@@ -44,21 +51,38 @@ export function SummaryFigures({ s, period }: { s: Summary; period: ReportPeriod
           label: t`Visitors`,
           value: s.visitors ? number.format(s.visitors.now) : "—",
           note: s.visitors?.before !== undefined && beforeIn(days, number.format(s.visitors.before)),
+          delta: <Delta now={s.visitors?.now} before={s.visitors?.before} />,
         }
       : {
           key: k,
           label: defs[k].label,
           value: defs[k].show(defs[k].get(now)),
           note:
-            k === "opened"
-              ? before && beforeIn(days, count(before.opened ?? 0))
-              : k === "first"
-                ? now?.first_reply_p90_seconds !== undefined && t`slowest 10%: ${span(now.first_reply_p90_seconds)}`
-                : k === "sla"
-                  ? sla.met + sla.breached > 0 &&
-                    t`breached ${number.format(sla.breached)} times, before ${number.format(slaCounts(before).breached)}`
-                  : ratingShare(now) !== undefined &&
-                    t`${number.format(now?.ratings?.good ?? 0)} good, ${number.format(now?.ratings?.bad ?? 0)} bad`,
+            k === "opened" ? (
+              before && beforeIn(days, count(before.opened ?? 0))
+            ) : k === "first" ? (
+              <>
+                {before?.first_reply_median_seconds !== undefined &&
+                  beforeIn(days, span(before.first_reply_median_seconds))}
+                {now?.first_reply_p90_seconds !== undefined && (
+                  <span className="block">{t`slowest 10%: ${span(now.first_reply_p90_seconds)}`}</span>
+                )}
+              </>
+            ) : k === "sla" ? (
+              sla.met + sla.breached > 0 &&
+              t`breached ${number.format(sla.breached)} times, before ${number.format(slaCounts(before).breached)}`
+            ) : (
+              ratingShare(now) !== undefined &&
+              t`${number.format(now?.ratings?.good ?? 0)} good, ${number.format(now?.ratings?.bad ?? 0)} bad`
+            ),
+          delta: (
+            <Delta
+              now={defs[k].get(now)}
+              before={defs[k].get(before)}
+              goodDown={defs[k].goodDown}
+              points={defs[k].points}
+            />
+          ),
         }
   )
   const names = useBucketNames(grain)

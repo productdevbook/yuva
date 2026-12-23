@@ -18787,6 +18787,7 @@ msgid "Reopen"
 msgstr "पुन्हा उघडा"
 
 #: src/features/inbox/SwipeRow.tsx
+#: src/features/reports/SupportFigures.tsx
 msgid "Reopened"
 msgstr "पुन्हा उघडले"
 
