@@ -4059,10 +4059,6 @@ msgstr "kunci API"
 msgid "An API key"
 msgstr "Kunci API"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Kunci API atau agen yang terakhir menyimpan aturan ini; balasannya ditahan sampai pemilik atau admin menyimpan aturannya."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "Kunci API atau asisten"
@@ -16799,10 +16795,6 @@ msgstr "atau"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Atau teruskan e-mail untuk alamat ini ke Cloudflare Email Worker di edge/ pada repositori Yuva, atau ke server e-mail apa pun yang mengirim setiap pesan lewat POST ke URL ingress server ini, ditandatangani dengan YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Atau izinkan bot mengirim di pengaturan kunci API."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Tinjau"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Tinjau balasan"
 
@@ -20362,10 +20353,6 @@ msgstr "Cari halaman publik"
 msgid "Search recipients"
 msgstr "Cari penerima"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Cari aturan"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Cari pengirim"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Lihat pelanggan"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Lihat log"
 
@@ -24653,11 +24639,6 @@ msgstr "Balasan “{0}” tidak sampai ke pelanggan"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Balasan hanya ditawarkan di percakapan kotak masuk ini; jika dikosongkan, di semuanya."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Balasan “{0}” tidak terkirim"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Waktu balasan yang Anda tampilkan terpenuhi."
@@ -24697,11 +24678,6 @@ msgstr "Sama di semua ruang kerja Anda; pelanggan juga melihatnya."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Nilai yang sama di setiap baris"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Balasan tersimpan “{0}” terakhir disimpan oleh kunci API atau agen; ditahan sampai pemilik atau admin menyimpannya."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

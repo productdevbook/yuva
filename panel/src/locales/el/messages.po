@@ -4059,10 +4059,6 @@ msgstr "ένα κλειδί API"
 msgid "An API key"
 msgstr "Ένα κλειδί API"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Αυτόν τον κανόνα τον αποθήκευσε τελευταίο ένα κλειδί API ή ένας πράκτορας· η απάντησή του κρατιέται μέχρι να τον αποθηκεύσει ιδιοκτήτης ή διαχειριστής."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "Ένα κλειδί API ή βοηθός"
@@ -16799,10 +16795,6 @@ msgstr "ή"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Ή προωθήστε την αλληλογραφία για αυτή τη διεύθυνση στο Cloudflare Email Worker στο edge/ του αποθετηρίου Yuva, ή σε οποιονδήποτε διακομιστή αλληλογραφίας που στέλνει κάθε μήνυμα στο URL εισόδου αυτού του διακομιστή, υπογεγραμμένο με το YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Ή αφήστε τα bots να στέλνουν στις ρυθμίσεις του κλειδιού API."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Έλεγχος"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Έλεγχος της απάντησης"
 
@@ -20362,10 +20353,6 @@ msgstr "Αναζήτηση δημόσιων σελίδων"
 msgid "Search recipients"
 msgstr "Αναζήτηση παραληπτών"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Αναζήτηση κανόνων"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Αναζήτηση αποστολέων"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Προβολή συνδρομητών"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Προβολή του αρχείου καταγραφής"
 
@@ -24653,11 +24639,6 @@ msgstr "Η απάντηση «{0}» δεν φτάνει στους πελάτε�
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Η απάντηση προσφέρεται μόνο στις συνομιλίες αυτών των εισερχομένων· αν μείνει κενή, σε όλα."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Η απάντηση «{0}» δεν φεύγει"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Ο χρόνος απάντησης που δείχνετε ισχύει."
@@ -24697,11 +24678,6 @@ msgstr "Ίδιο σε όλους τους χώρους εργασίας σας·
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Η ίδια τιμή σε κάθε γραμμή"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Την αποθηκευμένη απάντηση «{0}» την αποθήκευσε τελευταίο ένα κλειδί API ή ένας πράκτορας· κρατιέται μέχρι να την αποθηκεύσει ιδιοκτήτης ή διαχειριστής."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

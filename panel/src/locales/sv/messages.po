@@ -4059,10 +4059,6 @@ msgstr "en API-nyckel"
 msgid "An API key"
 msgstr "En API-nyckel"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "En API-nyckel eller en agent sparade den här regeln senast; dess svar hålls tills en ägare eller admin sparar regeln."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "En API-nyckel eller assistent"
@@ -16799,10 +16795,6 @@ msgstr "eller"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Eller vidarebefordra e-post för den här adressen till Cloudflare Email Worker i edge/ i Yuva-repot, eller till en valfri e-postserver som postar varje meddelande till den här serverns ingress-URL, signerat med YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Eller låt botar skicka i API-nyckelns inställningar."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Granska det"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Granska svaret"
 
@@ -20362,10 +20353,6 @@ msgstr "Sök bland offentliga sidor"
 msgid "Search recipients"
 msgstr "Sök mottagare"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Sök bland regler"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Sök bland avsändare"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Se prenumeranter"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Se loggen"
 
@@ -24653,11 +24639,6 @@ msgstr "Svaret ”{0}” når inte kunderna"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Svaret erbjuds bara i de här brevlådornas konversationer; lämnas det tomt gäller alla."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Svaret på ”{0}” skickas inte"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Svarstiden du visar håller."
@@ -24697,11 +24678,6 @@ msgstr "Samma i alla dina arbetsytor; kunderna ser det också."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Samma värde på varje rad"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Det sparade svaret ”{0}” sparades senast av en API-nyckel eller en agent; det hålls tills en ägare eller admin sparar det."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

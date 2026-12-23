@@ -102,6 +102,7 @@ function Editor({ rule, place }: { rule: AutomationRule; place: number }) {
   return (
     <SettingsPage
       part="automation"
+      page="Rules"
       back={{ label: t`Rules`, to: LIST }}
       title={rule.name}
       meta={
@@ -168,7 +169,7 @@ function NewRule() {
     },
   }
   return (
-    <SettingsPage part="automation" back={{ label: t`Rules`, to: LIST }} title={t`New rule`}>
+    <SettingsPage part="automation" page="Rules" back={{ label: t`Rules`, to: LIST }} title={t`New rule`}>
       <CardStack>
         <SaveCard
           title={<Trans>New rule</Trans>}
@@ -229,7 +230,7 @@ export function RulePage() {
   const at = rows.findIndex((r) => r.id === ruleId)
   if (at < 0)
     return (
-      <SettingsPage part="automation" back={{ label: t`Rules`, to: LIST }}>
+      <SettingsPage part="automation" page="Rules" back={{ label: t`Rules`, to: LIST }}>
         <Loaded query={rules}>
           {() => (
             <Note>

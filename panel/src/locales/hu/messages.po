@@ -4059,10 +4059,6 @@ msgstr "egy API-kulcs"
 msgid "An API key"
 msgstr "Egy API-kulcs"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Ezt a szabályt legutóbb egy API-kulcs vagy egy ügynök mentette; a válasza vissza van tartva, amíg egy tulajdonos vagy admin el nem menti a szabályt."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "Egy API-kulcs vagy asszisztens"
@@ -16799,10 +16795,6 @@ msgstr "vagy"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Vagy továbbítsd az ennek a címnek szóló leveleket a Yuva-tárolóban az edge/ mappában lévő Cloudflare Email Workernek, vagy bármely levelezőkiszolgálónak, amely minden üzenetet a YUVA_INGRESS_SECRET-tel aláírva elküld ennek a kiszolgálónak a beérkezési URL-jére:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Vagy engedd a botoknak a küldést az API-kulcs beállításaiban."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Áttekintés"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "A válasz átnézése"
 
@@ -20362,10 +20353,6 @@ msgstr "Nyilvános oldalak keresése"
 msgid "Search recipients"
 msgstr "Címzettek keresése"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Szabályok keresése"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Feladók keresése"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Feliratkozók megtekintése"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Napló megtekintése"
 
@@ -24653,11 +24639,6 @@ msgstr "A(z) „{0}” válasz nem jut el az ügyfelekhez"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "A válasz csak ezeknek a postafiókoknak a beszélgetéseiben érhető el; üresen mindegyikben."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "A(z) „{0}” válasza nem megy ki"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "A megjelenített válaszidő tartható."
@@ -24697,11 +24678,6 @@ msgstr "Minden munkaterületén ugyanaz; az ügyfelek is látják."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Ugyanaz az érték minden sorban"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "A(z) „{0}” mentett választ legutóbb egy API-kulcs vagy egy ügynök mentette; addig vissza van tartva, amíg egy tulajdonos vagy admin el nem menti."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

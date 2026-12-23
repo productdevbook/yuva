@@ -4059,10 +4059,6 @@ msgstr "ஒரு API விசை"
 msgid "An API key"
 msgstr "ஒரு API விசை"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "API விசை அல்லது முகவர் இந்த விதியை இறுதியாகச் சேமித்தது; உரிமையாளர் அல்லது நிர்வாகி விதியைச் சேமிக்கும் வரை அதன் பதில் நிறுத்தி வைக்கப்படும்."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "ஒரு API விசை அல்லது உதவியாளர்"
@@ -16799,10 +16795,6 @@ msgstr "அல்லது"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "அல்லது இந்த முகவரிக்கான அஞ்சலை Yuva களஞ்சியத்தின் edge/ இல் உள்ள Cloudflare Email Worker க்கு, அல்லது ஒவ்வொரு செய்தியையும் YUVA_INGRESS_SECRET ஆல் கையொப்பமிட்டு இந்தச் சேவையகத்தின் ingress URL க்கு அனுப்பும் எந்த அஞ்சல் சேவையகத்துக்கும் முன்னனுப்பவும்:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "அல்லது API விசை அமைப்புகளில் போட்களை அனுப்ப அனுமதிக்கவும்."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "இதை மதிப்பாய்வு செய்"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "பதிலை மதிப்பாய்வு செய்"
 
@@ -20362,10 +20353,6 @@ msgstr "பொதுப் பக்கங்களைத் தேடு"
 msgid "Search recipients"
 msgstr "பெறுநர்களைத் தேடு"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "விதிகளைத் தேடு"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "அனுப்புநர்களைத் தேடு"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "சந்தாதாரர்களைக் காண்க"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "பதிவைக் காண்க"
 
@@ -24653,11 +24639,6 @@ msgstr "“{0}” பதில் வாடிக்கையாளர்கள�
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "பதில் இந்த இன்பாக்ஸ்களின் உரையாடல்களில் மட்டுமே வழங்கப்படும்; காலியாக விட்டால் அனைத்திலும்."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "“{0}” இன் பதில் செல்லவில்லை"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "நீங்கள் காட்டும் பதில் நேரம் நிலைக்கிறது."
@@ -24697,11 +24678,6 @@ msgstr "உங்கள் அனைத்துப் பணியிடங்�
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "ஒவ்வொரு வரிசையிலும் ஒரே மதிப்பு"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "“{0}” சேமித்த பதில் கடைசியாக API விசை அல்லது முகவரால் சேமிக்கப்பட்டது; உரிமையாளர் அல்லது நிர்வாகி சேமிக்கும் வரை அது நிறுத்தி வைக்கப்படும்."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

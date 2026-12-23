@@ -4059,10 +4059,6 @@ msgstr "API ključ"
 msgid "An API key"
 msgstr "API ključ"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "To je pravilo zadnji spremio API ključ ili agent; njegov se odgovor zadržava dok vlasnik ili administrator ne spremi pravilo."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "API ključ ili asistent"
@@ -16799,10 +16795,6 @@ msgstr "ili"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Ili prosljeđujte poštu za ovu adresu na Cloudflare Email Worker iz edge/ Yuvina repozitorija ili na bilo koji poštanski poslužitelj koji svaku poruku šalje na ingress URL ovog poslužitelja, potpisanu s YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Ili dopustite botovima slanje u postavkama API ključa."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Pregledaj"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Pregledaj odgovor"
 
@@ -20362,10 +20353,6 @@ msgstr "Traži javne stranice"
 msgid "Search recipients"
 msgstr "Traži primatelje"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Traži pravila"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Traži pošiljatelje"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Pogledaj pretplatnike"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Pogledaj zapisnik"
 
@@ -24653,11 +24639,6 @@ msgstr "Odgovor „{0}“ ne stiže do klijenata"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Odgovor se nudi samo u razgovorima ovih pretinaca; ako je prazno, u svima."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Odgovor „{0}“ se ne šalje"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Vrijeme odgovora koje prikazujete drži se."
@@ -24697,11 +24678,6 @@ msgstr "Isto u svim vašim radnim prostorima; vide ga i klijenti."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Ista vrijednost u svakom retku"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Spremljeni odgovor „{0}“ zadnji je spremio API ključ ili agent; zadržan je dok ga vlasnik ili administrator ne spremi."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

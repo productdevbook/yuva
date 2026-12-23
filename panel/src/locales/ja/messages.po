@@ -4059,10 +4059,6 @@ msgstr "API キー"
 msgid "An API key"
 msgstr "API キー"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "最後にこのルールを保存したのは API キーまたはエージェントのため、オーナーまたは管理者がルールを保存するまで返信は保留されます。"
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "API キーまたはアシスタント"
@@ -16799,10 +16795,6 @@ msgstr "または"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "または、このアドレス宛のメールを Yuva リポジトリの edge/ にある Cloudflare Email Worker、もしくは各メッセージを YUVA_INGRESS_SECRET で署名してこのサーバーの ingress URL に POST する任意のメールサーバーへ転送してください："
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "または、API キーの設定でボットの送信を許可してください。"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "レビューする"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "返信を確認"
 
@@ -20362,10 +20353,6 @@ msgstr "公開ページを検索"
 msgid "Search recipients"
 msgstr "宛先を検索"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "ルールを検索"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "送信者を検索"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "購読者を表示"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "ログを見る"
 
@@ -24653,11 +24639,6 @@ msgstr "返信「{0}」がお客様に届いていません"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "返信は、これらの受信トレイの会話でのみ提案されます。空欄の場合はすべての受信トレイが対象です。"
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "「{0}」の返信が送信されていません"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "表示されている返信時間は維持されています。"
@@ -24697,11 +24678,6 @@ msgstr "すべてのワークスペースで共通で、顧客にも表示され
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "すべての行で同じ値"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "定型返信「{0}」は最後に API キーまたはエージェントが保存したため、オーナーまたは管理者が保存するまで保留されます。"
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

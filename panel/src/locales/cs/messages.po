@@ -4059,10 +4059,6 @@ msgstr "klíč API"
 msgid "An API key"
 msgstr "Klíč API"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Toto pravidlo naposledy uložil klíč API nebo agent; jeho odpověď je zadržena, dokud pravidlo neuloží vlastník nebo správce."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "Klíč API nebo asistent"
@@ -16799,10 +16795,6 @@ msgstr "nebo"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Nebo přeposílejte poštu pro tuto adresu do Cloudflare Email Workeru v edge/ repozitáře Yuva, nebo na jakýkoli poštovní server, který každou zprávu odešle na URL příjmu tohoto serveru, podepsanou pomocí YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Nebo nechte boty odesílat v nastavení klíče API."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Zkontrolovat"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Zkontrolovat odpověď"
 
@@ -20362,10 +20353,6 @@ msgstr "Hledat veřejné stránky"
 msgid "Search recipients"
 msgstr "Hledat příjemce"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Hledat pravidla"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Hledat odesílatele"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Zobrazit odběratele"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Zobrazit protokol"
 
@@ -24653,11 +24639,6 @@ msgstr "Odpověď „{0}“ se k zákazníkům nedostává"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Odpověď se nabízí jen v konverzacích těchto schránek; pokud zůstane prázdné, ve všech."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Odpověď „{0}“ neodchází"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Zobrazená doba odpovědi platí."
@@ -24697,11 +24678,6 @@ msgstr "Stejné ve všech vašich pracovních prostorech; vidí ho i zákazníci
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Stejná hodnota v každém řádku"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Uloženou odpověď „{0}“ naposledy uložil klíč API nebo agent; je zadržena, dokud ji neuloží vlastník nebo správce."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

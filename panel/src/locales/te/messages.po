@@ -4059,10 +4059,6 @@ msgstr "ఒక API కీ"
 msgid "An API key"
 msgstr "ఒక API కీ"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "API కీ లేదా ఏజెంట్ ఈ నియమాన్ని చివరగా సేవ్ చేశారు; యజమాని లేదా అడ్మిన్ నియమాన్ని సేవ్ చేసే వరకు దాని జవాబు నిలిపివేయబడుతుంది."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "ఒక API కీ లేదా అసిస్టెంట్"
@@ -16799,10 +16795,6 @@ msgstr "లేదా"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "లేదా ఈ చిరునామాకు మెయిల్‌ను Yuva రిపోజిటరీలోని edge/లో ఉన్న Cloudflare Email Workerకు, లేదా ప్రతి సందేశాన్ని YUVA_INGRESS_SECRETతో సంతకం చేసి ఈ సర్వర్ ingress URLకు పోస్ట్ చేసే ఏదైనా మెయిల్ సర్వర్‌కు ఫార్వర్డ్ చేయండి:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "లేదా API కీ సెట్టింగ్‌లలో బాట్‌లను పంపనివ్వండి."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "దీనిని సమీక్షించండి"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "జవాబును సమీక్షించండి"
 
@@ -20362,10 +20353,6 @@ msgstr "పబ్లిక్ పేజీలను శోధించండి"
 msgid "Search recipients"
 msgstr "గ్రహీతలను శోధించండి"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "నియమాలను శోధించండి"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "పంపినవారిని శోధించండి"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "సబ్‌స్క్రైబర్‌లను చూడండి"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "లాగ్‌ను చూడండి"
 
@@ -24653,11 +24639,6 @@ msgstr "“{0}” జవాబు కస్టమర్‌లకు చేరడ
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "జవాబు ఈ ఇన్‌బాక్స్‌ల సంభాషణలలో మాత్రమే అందించబడుతుంది; ఖాళీగా వదిలితే అన్నింటిలో."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "“{0}” జవాబు వెళ్లడం లేదు"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "మీరు చూపే జవాబు సమయం నిలబడుతోంది."
@@ -24697,11 +24678,6 @@ msgstr "మీ అన్ని వర్క్‌స్పేస్‌లలో 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "ప్రతి అడ్డు వరుసలో ఒకే విలువ"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "“{0}” సేవ్ చేసిన జవాబును చివరగా API కీ లేదా ఏజెంట్ సేవ్ చేశారు; యజమాని లేదా అడ్మిన్ సేవ్ చేసే వరకు అది నిలిపివేయబడుతుంది."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

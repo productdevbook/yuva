@@ -4059,10 +4059,6 @@ msgstr "bir API anahtarı"
 msgid "An API key"
 msgstr "Bir API anahtarı"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Bu kuralı en son bir API anahtarı ya da bir temsilci kaydetti; bir sahip ya da yönetici kuralı kaydedene kadar yanıtı bekletilir."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "Bir API anahtarı ya da asistan"
@@ -16799,10 +16795,6 @@ msgstr "veya"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Ya da bu adrese gelen e-postaları Yuva deposundaki edge/ klasöründe bulunan Cloudflare Email Worker'a veya her mesajı YUVA_INGRESS_SECRET ile imzalayıp bu sunucunun ingress URL'sine gönderen herhangi bir e-posta sunucusuna yönlendirin:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Ya da API anahtarı ayarlarında botların göndermesine izin verin."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Ya da meta veriyi yapıştırın"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Gözden geçir"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Yanıtı gözden geçir"
 
@@ -20362,10 +20353,6 @@ msgstr "Herkese açık sayfalarda ara"
 msgid "Search recipients"
 msgstr "Alıcılarda ara"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Kurallarda ara"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Gönderenlerde ara"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Aboneleri gör"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Kaydı gör"
 
@@ -24653,11 +24639,6 @@ msgstr "“{0}” yanıtı müşterilere ulaşmıyor"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Yanıt yalnızca bu gelen kutularının konuşmalarında sunulur; boş bırakılırsa tümünde."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "“{0}” kuralının yanıtı gönderilmiyor"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Gösterdiğiniz yanıt süresi tutuyor."
@@ -24697,11 +24678,6 @@ msgstr "Tüm çalışma alanlarınızda aynıdır; müşteriler de görür."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Her satırda aynı değer"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "“{0}” kayıtlı yanıtını en son bir API anahtarı ya da bir temsilci kaydetti; bir sahip ya da yönetici kaydedene kadar bekletilir."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

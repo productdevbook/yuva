@@ -4059,10 +4059,6 @@ msgstr "مفتاح API"
 msgid "An API key"
 msgstr "مفتاح API"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "حفظ مفتاح API أو وكيل هذه القاعدة آخر مرة؛ ويُحتجز ردها حتى يحفظ مالك أو مشرف القاعدة."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "مفتاح API أو مساعد"
@@ -16799,10 +16795,6 @@ msgstr "أو"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "أو أعد توجيه بريد هذا العنوان إلى Cloudflare Email Worker في edge/ بمستودع Yuva، أو إلى أي خادم بريد يرسل كل رسالة إلى عنوان ingress لهذا الخادم موقّعةً بـ YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "أو اسمح للبوتات بالإرسال في إعدادات مفتاح API."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "راجعها"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "مراجعة الرد"
 
@@ -20362,10 +20353,6 @@ msgstr "البحث في الصفحات العامة"
 msgid "Search recipients"
 msgstr "البحث في المستلمين"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "البحث في القواعد"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "البحث في المرسلين"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "عرض المشتركين"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "عرض السجل"
 
@@ -24653,11 +24639,6 @@ msgstr "الرد “{0}” لا يصل إلى العملاء"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "يُعرض الرد في محادثات صناديق الوارد هذه فقط؛ وإن تُرك فارغًا ففي كلها."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "رد “{0}” لا يُرسل"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "وقت الرد الذي تعرضه محقَّق."
@@ -24697,11 +24678,6 @@ msgstr "هو نفسه في كل مساحات عملك؛ ويراه العملا�
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "القيمة نفسها في كل صف"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "آخر من حفظ الرد المحفوظ “{0}” مفتاح API أو وكيل؛ وهو محتجز حتى يحفظه مالك أو مشرف."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

@@ -4059,10 +4059,6 @@ msgstr "API 키"
 msgid "An API key"
 msgstr "API 키"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "API 키 또는 에이전트가 이 규칙을 마지막으로 저장했으므로 소유자나 관리자가 규칙을 저장할 때까지 답장이 보류됩니다."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "API 키 또는 어시스턴트"
@@ -16799,10 +16795,6 @@ msgstr "또는"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "또는 이 주소의 메일을 Yuva 저장소 edge/의 Cloudflare Email Worker로 전달하거나, 각 메시지를 YUVA_INGRESS_SECRET으로 서명하여 이 서버의 수신 URL로 보내는 메일 서버로 전달하세요."
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "또는 API 키 설정에서 봇의 발송을 허용하세요."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "검토하기"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "답장 검토"
 
@@ -20362,10 +20353,6 @@ msgstr "공개 페이지 검색"
 msgid "Search recipients"
 msgstr "수신자 검색"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "규칙 검색"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "발신자 검색"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "구독자 보기"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "로그 보기"
 
@@ -24653,11 +24639,6 @@ msgstr "“{0}” 답장이 고객에게 전달되지 않고 있습니다"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "이 답장은 이 받은 편지함의 대화에서만 제공됩니다. 비워 두면 모든 받은 편지함에서 제공됩니다."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "“{0}”의 답장이 발송되지 않고 있습니다"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "표시된 답장 시간이 유지됩니다."
@@ -24697,11 +24678,6 @@ msgstr "모든 워크스페이스에서 같으며 고객에게도 보입니다."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "모든 행에 같은 값"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "저장된 답장 “{0}”을(를) API 키 또는 에이전트가 마지막으로 저장했으므로 소유자나 관리자가 저장할 때까지 보류됩니다."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

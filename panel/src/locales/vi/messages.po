@@ -4059,10 +4059,6 @@ msgstr "một khóa API"
 msgid "An API key"
 msgstr "Một khóa API"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Một khóa API hoặc nhân viên hỗ trợ đã lưu quy tắc này gần nhất; câu trả lời của nó bị giữ lại cho đến khi chủ sở hữu hoặc quản trị viên lưu quy tắc."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "Một khóa API hoặc trợ lý"
@@ -16799,10 +16795,6 @@ msgstr "hoặc"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Hoặc chuyển tiếp thư của địa chỉ này đến Cloudflare Email Worker trong edge/ của kho mã Yuva, hoặc đến bất kỳ máy chủ thư nào đăng từng tin nhắn lên URL ingress của máy chủ này, ký bằng YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Hoặc cho phép bot gửi trong cài đặt khóa API."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Xem lại"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Xem lại câu trả lời"
 
@@ -20362,10 +20353,6 @@ msgstr "Tìm trang công khai"
 msgid "Search recipients"
 msgstr "Tìm người nhận"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Tìm quy tắc"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Tìm người gửi"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Xem người đăng ký"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Xem nhật ký"
 
@@ -24653,11 +24639,6 @@ msgstr "Câu trả lời “{0}” không đến được khách hàng"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Câu trả lời chỉ được đề xuất trong các cuộc trò chuyện của những hộp thư này; để trống thì áp dụng cho tất cả."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Câu trả lời của “{0}” không được gửi đi"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Thời gian trả lời bạn hiển thị được đảm bảo."
@@ -24697,11 +24678,6 @@ msgstr "Giống nhau trong mọi không gian làm việc của bạn; khách hà
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Cùng một giá trị ở mọi dòng"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Câu trả lời đã lưu “{0}” được lưu lần cuối bởi một khóa API hoặc một trợ lý; nó bị giữ lại cho đến khi chủ sở hữu hoặc quản trị viên lưu."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

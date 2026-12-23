@@ -4059,10 +4059,6 @@ msgstr "een API-sleutel"
 msgid "An API key"
 msgstr "Een API-sleutel"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Een API-sleutel of een agent heeft deze regel het laatst opgeslagen; het antwoord wordt vastgehouden tot een eigenaar of beheerder de regel opslaat."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "Een API-sleutel of assistent"
@@ -16799,10 +16795,6 @@ msgstr "of"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Of stuur mail voor dit adres door naar de Cloudflare Email Worker in edge/ van de Yuva-repository, of naar een willekeurige mailserver die elk bericht, ondertekend met YUVA_INGRESS_SECRET, naar de ingress-URL van deze server post:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Of laat bots verzenden in de instellingen van de API-sleutel."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Controleren"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Het antwoord nakijken"
 
@@ -20362,10 +20353,6 @@ msgstr "Openbare pagina's zoeken"
 msgid "Search recipients"
 msgstr "Ontvangers zoeken"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Regels zoeken"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Afzenders zoeken"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Abonnees bekijken"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Het logboek bekijken"
 
@@ -24653,11 +24639,6 @@ msgstr "Het antwoord “{0}” bereikt klanten niet"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Het antwoord wordt alleen aangeboden in gesprekken van deze mailboxen; leeg gelaten, in alle."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Het antwoord van “{0}” gaat niet uit"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "De antwoordtijd die je toont, wordt gehaald."
@@ -24697,11 +24678,6 @@ msgstr "Hetzelfde in al je werkruimtes; klanten zien het ook."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Dezelfde waarde op elke rij"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Het standaardantwoord “{0}” is het laatst opgeslagen door een API-sleutel of een agent; het wordt vastgehouden tot een eigenaar of beheerder het opslaat."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

@@ -7,12 +7,10 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { LinkButton } from "@/components/LinkButton"
 import { ListEmpty } from "@/components/List"
 import { SettingCard } from "@/components/SettingRow"
-import { AttentionCard, CardStack, SearchRows } from "@/components/SettingsCard"
-import { Badge } from "@/components/ui/badge"
-import { Switch } from "@/components/ui/switch"
+import { Pill } from "@/components/Pill"
+import { Toggle } from "@/components/Toggle"
 import { Loaded } from "@/features/settings/Loaded"
 import { useChange } from "@/features/settings/queries"
-import { SortRow, SortRows } from "@/components/SortRows"
 import { RowMenu, useMoveActions } from "@/features/settings/RowMenu"
 import { useAuthorityCheck, useAutomationRules } from "@/features/settings/rules/queries"
 import { LIMIT, useAutomationText } from "@/features/settings/rules/text"
@@ -22,7 +20,7 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 import { cn } from "@/lib/utils"
 import { useCannedReplies, useInboxes } from "@/lib/workspace"
-import { FailingCard, failing, RunLine } from "@/features/settings/rules/RunFigures"
+import { RunLine } from "@/features/settings/rules/RunFigures"
 import { RuleDrawer } from "@/features/settings/rules/RuleDrawer"
 import { useDrawer } from "@/features/public/useDrawer"
 
@@ -75,6 +73,7 @@ export function RulesPage() {
   return (
     <SettingsPage
       part="automation"
+      page="Rules"
       wide
       intro={
         <Trans>
@@ -88,128 +87,59 @@ export function RulesPage() {
         {(data) => {
           const rows = data.toSorted((a, b) => a.position - b.position)
           const ids = rows.map((x) => x.id)
-          const held = rows.find((r) => authority.problem(r, replies))
-          const problem = held && authority.problem(held, replies)
-          const failed = failing(rows)[0]
           return (
-            <CardStack>
-              {held && problem && (
-                <AttentionCard
-                  title={<Trans>The reply of “{held.name}” is not going out</Trans>}
-                  text={
-                    problem.reply ? (
-                      <Trans>
-                        The saved reply “{problem.reply.title}” was last saved by an API key or an agent; it is held
-                        until an owner or admin saves it.
-                      </Trans>
-                    ) : (
-                      <Trans>
-                        An API key or an agent saved this rule last; its reply is held until an owner or admin saves the
-                        rule.
-                      </Trans>
-                    )
-                  }
-                  note={<Trans>Or let bots send in the API key settings.</Trans>}
-                  action={
-                    <LinkButton
-                      variant="outline"
-                      size="sm"
-                      className="max-sm:h-10"
-                      to={problem.reply ? "/settings/canned-replies" : `${LIST}/${held.id}`}
-                    >
-                      <Trans>Review the reply</Trans>
-                    </LinkButton>
-                  }
+            <SettingCard label={t`Rules`}>
+              {rows.length === 0 && (
+                <ListEmpty
+                  title={<Trans>No rules yet</Trans>}
+                  text={<Trans>Rules label, assign, reply or call a webhook when a conversation changes.</Trans>}
+                  action={add}
                 />
               )}
-              {failed && (
-                <FailingCard
-                  rule={failed}
-                  action={
-                    <LinkButton variant="outline" size="sm" className="max-sm:h-10" to={`${LIST}/${failed.id}#runs`}>
-                      <Trans>See the log</Trans>
-                    </LinkButton>
-                  }
-                />
-              )}
-              <SettingCard label={t`Rules`}>
-                {rows.length === 0 && (
-                  <ListEmpty
-                    title={<Trans>No rules yet</Trans>}
-                    text={<Trans>Rules label, assign, reply or call a webhook when a conversation changes.</Trans>}
-                    action={add}
-                  />
-                )}
-                <SortRows ids={ids} onOrder={order.mutate}>
-                  <SearchRows items={rows} text={(r) => r.name} label={t`Search rules`}>
-                    {(shown) =>
-                      shown.map((r) => {
-                        const { name } = r
-                        const stuck = !!authority.problem(r, replies)
-                        return (
-                          <SortRow
-                            key={r.id}
-                            id={r.id}
-                            ids={ids}
-                            name={name}
-                            onOrder={order.mutate}
-                            disabled={order.isPending}
-                          >
-                            {(handle) => (
-                              <div className="flex min-h-[52px] items-start gap-2 py-2 pe-2 ps-4">
-                                <span className="flex min-h-10 items-center">{handle}</span>
-                                <Link to={drawer.to(r.id)} className="flex min-w-0 flex-1 items-start gap-3 py-2">
-                                  <span className="flex min-w-0 flex-1 flex-col">
-                                    <span
-                                      className={cn("truncate font-semibold", !r.enabled && "text-muted-foreground")}
-                                      dir="auto"
-                                    >
-                                      {name}
-                                    </span>
-                                    <span className="mt-1 text-[13px] leading-[18px]">{summary(r)}</span>
-                                    <RunLine rule={r} />
-                                  </span>
-                                  {stuck && (
-                                    <Badge variant="outline" className="border-warn/40 text-warn">
-                                      <TriangleAlertIcon />
-                                      <Trans>Reply held</Trans>
-                                    </Badge>
-                                  )}
-                                </Link>
-                                <Switch
-                                  className="mt-2.5"
-                                  aria-label={t`On: ${name}`}
-                                  checked={r.enabled}
-                                  disabled={toggle.isPending}
-                                  onCheckedChange={(enabled) => toggle.mutate({ id: r.id, enabled })}
-                                />
-                                <RowMenu
-                                  name={name}
-                                  actions={[
-                                    { label: t`Recent runs`, run: () => void navigate(`${LIST}/${r.id}#runs`) },
-                                    ...moves(
-                                      rows.map((x) => x.id),
-                                      r.id,
-                                      order.mutate,
-                                      order.isPending
-                                    ),
-                                  ]}
-                                />
-                              </div>
-                            )}
-                          </SortRow>
-                        )
-                      })
-                    }
-                  </SearchRows>
-                </SortRows>
-                {toggle.error || order.error ? (
-                  <div className="px-4 py-3">
-                    <ErrorAlert error={toggle.error ?? order.error} />
+              {rows.map((r) => {
+                const { name } = r
+                const stuck = !!authority.problem(r, replies)
+                return (
+                  <div key={r.id} className="y-li items-start p-4">
+                    <span className="y-grow">
+                      <Link
+                        to={drawer.to(r.id)}
+                        className={cn("y-t y-b6 hover:underline", !r.enabled && "y-q")}
+                        dir="auto"
+                      >
+                        {name}
+                      </Link>
+                      <p className="y-s13 y-mt4">{summary(r)}</p>
+                      <RunLine rule={r} />
+                      {stuck && (
+                        <Pill tone="warn" className="y-mt4">
+                          <TriangleAlertIcon aria-hidden />
+                          <Trans>Reply held</Trans>
+                        </Pill>
+                      )}
+                    </span>
+                    <Toggle
+                      label={t`On: ${name}`}
+                      checked={r.enabled}
+                      disabled={toggle.isPending}
+                      onChange={(enabled) => toggle.mutate({ id: r.id, enabled })}
+                    />
+                    <RowMenu
+                      name={name}
+                      actions={[
+                        { label: t`Recent runs`, run: () => void navigate(`${LIST}/${r.id}#runs`) },
+                        ...moves(ids, r.id, order.mutate, order.isPending),
+                      ]}
+                    />
                   </div>
-                ) : null}
-              </SettingCard>
-            </CardStack>
+                )
+              })}
+              {toggle.error || order.error ? (
+                <div className="px-4 py-3">
+                  <ErrorAlert error={toggle.error ?? order.error} />
+                </div>
+              ) : null}
+            </SettingCard>
           )
         }}
       </Loaded>

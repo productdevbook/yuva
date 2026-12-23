@@ -4059,10 +4059,6 @@ msgstr "o cheie API"
 msgid "An API key"
 msgstr "O cheie API"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "O cheie API sau un agent a salvat această regulă ultimul; răspunsul ei este reținut până când un proprietar sau administrator salvează regula."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "O cheie API sau un asistent"
@@ -16799,10 +16795,6 @@ msgstr "sau"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Sau redirecționează e-mailurile acestei adrese către Cloudflare Email Worker din edge/ al depozitului Yuva sau către orice server de e-mail care trimite fiecare mesaj prin POST la adresa de ingress a acestui server, semnat cu YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Sau lasă boții să trimită în setările cheii API."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Revizuiește-l"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Verifică răspunsul"
 
@@ -20362,10 +20353,6 @@ msgstr "Caută pagini publice"
 msgid "Search recipients"
 msgstr "Caută destinatari"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Caută reguli"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Caută expeditori"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Vezi abonații"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Vezi jurnalul"
 
@@ -24653,11 +24639,6 @@ msgstr "Răspunsul „{0}” nu ajunge la clienți"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Răspunsul este oferit doar în conversațiile acestor căsuțe; dacă e gol, în toate."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Răspunsul lui „{0}” nu pleacă"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Timpul de răspuns pe care îl afișezi este respectat."
@@ -24697,11 +24678,6 @@ msgstr "La fel în toate spațiile dvs. de lucru; îl văd și clienții."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Aceeași valoare pe fiecare rând"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Răspunsul salvat „{0}” a fost salvat ultima dată de o cheie API sau de un agent; este reținut până când un proprietar sau administrator îl salvează."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

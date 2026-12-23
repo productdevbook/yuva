@@ -4059,10 +4059,6 @@ msgstr "API 密钥"
 msgid "An API key"
 msgstr "API 密钥"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "API 密钥或助手最后保存了此规则；在所有者或管理员保存规则之前，其回复会被暂扣。"
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "API 密钥或助手"
@@ -16799,10 +16795,6 @@ msgstr "或"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "或者将发往此地址的邮件转发到 Yuva 仓库 edge/ 中的 Cloudflare Email Worker，或转发到任何会将每封邮件以 YUVA_INGRESS_SECRET 签名后 POST 到此服务器 ingress URL 的邮件服务器："
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "或在 API 密钥设置中允许机器人发送。"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "去审核"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "查看回复"
 
@@ -20362,10 +20353,6 @@ msgstr "搜索公开页面"
 msgid "Search recipients"
 msgstr "搜索收件人"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "搜索规则"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "搜索发件人"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "查看订阅者"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "查看日志"
 
@@ -24653,11 +24639,6 @@ msgstr "回复“{0}”未送达客户"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "该回复仅在这些收件箱的对话中提供；留空则在所有收件箱中提供。"
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "“{0}”的回复未发出"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "你显示的回复时间可以保证。"
@@ -24697,11 +24678,6 @@ msgstr "在你的所有工作区中相同；客户也能看到。"
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "每行相同的值"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "预设回复“{0}”最后由 API 密钥或助手保存；在所有者或管理员保存之前会被暂扣。"
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

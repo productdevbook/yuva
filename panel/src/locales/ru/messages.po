@@ -4059,10 +4059,6 @@ msgstr "ключ API"
 msgid "An API key"
 msgstr "Ключ API"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Это правило последним сохранил ключ API или агент; его ответ удерживается, пока владелец или администратор не сохранит правило."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "Ключ API или ассистент"
@@ -16799,10 +16795,6 @@ msgstr "или"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Или перенаправляйте почту для этого адреса на Cloudflare Email Worker из edge/ репозитория Yuva либо на любой почтовый сервер, который отправляет каждое сообщение на URL приёма этого сервера, подписанное YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Или разрешите ботам отправлять в настройках ключа API."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Проверить"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Проверьте ответ"
 
@@ -20362,10 +20353,6 @@ msgstr "Поиск публичных страниц"
 msgid "Search recipients"
 msgstr "Поиск получателей"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Поиск правил"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Поиск отправителей"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Смотреть подписчиков"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Смотреть журнал"
 
@@ -24653,11 +24639,6 @@ msgstr "Ответ «{0}» не доходит до клиентов"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Ответ предлагается только в разговорах этих входящих; если пусто — во всех."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Ответ «{0}» не отправляется"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Показываемое вами время ответа соблюдается."
@@ -24697,11 +24678,6 @@ msgstr "Одинаково во всех ваших рабочих простр�
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Одно значение для каждой строки"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Сохранённый ответ «{0}» последним сохранил ключ API или агент; он удерживается, пока владелец или администратор не сохранит его."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

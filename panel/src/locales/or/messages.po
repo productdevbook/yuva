@@ -4059,10 +4059,6 @@ msgstr "ଏକ API କି"
 msgid "An API key"
 msgstr "ଏକ API କୀ"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "ଏକ API କୀ କିମ୍ବା ଏଜେଣ୍ଟ ଏହି ନିୟମ ଶେଷରେ ସେଭ୍ କରିଛି; ମାଲିକ କିମ୍ବା ଆଡମିନ୍ ନିୟମ ସେଭ୍ ନକରିବା ଯାଏ ଏହାର ଉତ୍ତର ଧରି ରଖାଯାଏ।"
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "ଏକ API କୀ କିମ୍ବା ସହାୟକ"
@@ -16799,10 +16795,6 @@ msgstr "କିମ୍ବା"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "କିମ୍ବା ଏହି ଠିକଣାର ମେଲ୍ Yuva ରିପୋଜିଟୋରୀର edge/ରେ ଥିବା Cloudflare Email Workerକୁ, କିମ୍ବା YUVA_INGRESS_SECRET ସହ ସାଇନ୍ କରି ପ୍ରତ୍ୟେକ ବାର୍ତ୍ତାକୁ ଏହି ସର୍ଭରର ingress URLକୁ ପୋଷ୍ଟ କରୁଥିବା ଯେକୌଣସି ମେଲ୍ ସର୍ଭରକୁ ଫରୱାର୍ଡ କରନ୍ତୁ:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "କିମ୍ବା API କୀ ସେଟିଂସ୍‌ରେ ବଟ୍‌ଙ୍କୁ ପଠାଇବାକୁ ଦିଅନ୍ତୁ।"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "ଏହାକୁ ସମୀକ୍ଷା କରନ୍ତୁ"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "ଉତ୍ତର ସମୀକ୍ଷା କରନ୍ତୁ"
 
@@ -20362,10 +20353,6 @@ msgstr "ସାର୍ବଜନୀନ ପୃଷ୍ଠା ଖୋଜନ୍ତୁ"
 msgid "Search recipients"
 msgstr "ପ୍ରାପକ ସନ୍ଧାନ କରନ୍ତୁ"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "ନିୟମ ଖୋଜନ୍ତୁ"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "ପ୍ରେରକ ଖୋଜନ୍ତୁ"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "ସବ୍ସ୍କ୍ରାଇବର୍ ଦେଖନ୍ତୁ"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "ଲଗ୍ ଦେଖନ୍ତୁ"
 
@@ -24653,11 +24639,6 @@ msgstr "“{0}” ଉତ୍ତର ଗ୍ରାହକଙ୍କ ପାଖରେ �
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "ଉତ୍ତର କେବଳ ଏହି ଇନବକ୍ସର ବାର୍ତ୍ତାଳାପରେ ଦିଆଯାଏ; ଖାଲି ଛାଡ଼ିଲେ, ସମସ୍ତରେ।"
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "“{0}”ର ଉତ୍ତର ଯାଉନାହିଁ"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "ଆପଣ ଦେଖାଉଥିବା ଉତ୍ତର ସମୟ ପାଳିତ ହୁଏ।"
@@ -24697,11 +24678,6 @@ msgstr "ଆପଣଙ୍କ ସମସ୍ତ ୱାର୍କସ୍ପେସରେ 
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "ପ୍ରତ୍ୟେକ ଧାଡ଼ିରେ ସମାନ ମୂଲ୍ୟ"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "“{0}” ସେଭ୍ ହୋଇଥିବା ଉତ୍ତର ଶେଷରେ ଏକ API କୀ କିମ୍ବା ଏଜେଣ୍ଟ ସେଭ୍ କରିଥିଲେ; ମାଲିକ ବା ଆଡମିନ୍ ସେଭ୍ ନକରିବା ଯାଏ ଏହା ଧରି ରଖାଯାଏ।"
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

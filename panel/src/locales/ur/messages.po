@@ -4059,10 +4059,6 @@ msgstr "ایک API کلید"
 msgid "An API key"
 msgstr "ایک API کلید"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "API کی یا ایجنٹ نے یہ اصول آخری بار محفوظ کیا؛ اس کا جواب اس وقت تک روکا رہتا ہے جب تک مالک یا ایڈمن اصول محفوظ نہ کرے۔"
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "ایک API کلید یا اسسٹنٹ"
@@ -16799,10 +16795,6 @@ msgstr "یا"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "یا اس ایڈریس کی میل کو Yuva ریپوزٹری کے edge/ میں موجود Cloudflare Email Worker کو، یا کسی بھی میل سرور کو فارورڈ کریں جو ہر پیغام کو اس سرور کے ingress URL پر YUVA_INGRESS_SECRET سے دستخط کر کے پوسٹ کرے:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "یا API کی کی ترتیبات میں بوٹس کو بھیجنے دیں۔"
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "اس کا جائزہ لیں"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "جواب کا جائزہ لیں"
 
@@ -20362,10 +20353,6 @@ msgstr "عوامی صفحات تلاش کریں"
 msgid "Search recipients"
 msgstr "وصول کنندگان تلاش کریں"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "اصول تلاش کریں"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "بھیجنے والے تلاش کریں"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "سبسکرائبرز دیکھیں"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "لاگ دیکھیں"
 
@@ -24653,11 +24639,6 @@ msgstr "جواب “{0}” صارفین تک نہیں پہنچ رہا"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "جواب صرف ان ان باکسز کی گفتگوؤں میں پیش کیا جاتا ہے؛ خالی ہو تو سب میں۔"
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "“{0}” کا جواب نہیں جا رہا"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "آپ کا دکھایا گیا جواب کا وقت برقرار ہے۔"
@@ -24697,11 +24678,6 @@ msgstr "آپ کی تمام ورک اسپیسز میں ایک جیسا؛ گاہک
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "ہر قطار میں ایک ہی ویلیو"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "محفوظ شدہ جواب “{0}” آخری بار API کی یا ایجنٹ نے محفوظ کیا؛ یہ اس وقت تک روکا ہے جب تک مالک یا ایڈمن اسے محفوظ نہ کرے۔"
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

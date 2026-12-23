@@ -4059,10 +4059,6 @@ msgstr "klucz API"
 msgid "An API key"
 msgstr "Klucz API"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "Tę zasadę jako ostatni zapisał klucz API lub agent; jej odpowiedź jest wstrzymana, dopóki właściciel lub administrator nie zapisze zasady."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "Klucz API lub asystent"
@@ -16799,10 +16795,6 @@ msgstr "lub"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Albo przekieruj pocztę dla tego adresu do Cloudflare Email Worker w edge/ repozytorium Yuva lub do dowolnego serwera pocztowego, który wysyła każdą wiadomość na adres ingress tego serwera, podpisaną za pomocą YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Albo pozwól botom wysyłać w ustawieniach klucza API."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Przejrzyj"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Sprawdź odpowiedź"
 
@@ -20362,10 +20353,6 @@ msgstr "Szukaj stron publicznych"
 msgid "Search recipients"
 msgstr "Szukaj odbiorców"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Szukaj reguł"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Szukaj nadawców"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Zobacz subskrybentów"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Zobacz dziennik"
 
@@ -24653,11 +24639,6 @@ msgstr "Odpowiedź „{0}” nie dociera do klientów"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Odpowiedź jest oferowana tylko w rozmowach tych skrzynek; gdy puste, we wszystkich."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Odpowiedź „{0}” nie wychodzi"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Pokazywany czas odpowiedzi jest dotrzymywany."
@@ -24697,11 +24678,6 @@ msgstr "Takie samo we wszystkich twoich obszarach roboczych; klienci też je wid
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Ta sama wartość w każdym wierszu"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "Zapisaną odpowiedź „{0}” jako ostatni zapisał klucz API lub agent; jest wstrzymana, dopóki właściciel lub administrator jej nie zapisze."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."

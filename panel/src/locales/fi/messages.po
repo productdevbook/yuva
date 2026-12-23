@@ -4059,10 +4059,6 @@ msgstr "API-avain"
 msgid "An API key"
 msgstr "API-avain"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "An API key or an agent saved this rule last; its reply is held until an owner or admin saves the rule."
-msgstr "API-avain tai agentti tallensi tämän säännön viimeksi; sen vastaus pidätetään, kunnes omistaja tai ylläpitäjä tallentaa säännön."
-
 #: src/features/broadcasts/Details.tsx
 msgid "An API key or assistant"
 msgstr "API-avain tai avustaja"
@@ -16799,10 +16795,6 @@ msgstr "tai"
 msgid "Or forward mail for this address to the Cloudflare Email Worker in edge/ of the Yuva repository, or to any mail server that posts each message to this server's ingress URL, signed with YUVA_INGRESS_SECRET:"
 msgstr "Tai ohjaa tämän osoitteen posti Cloudflare Email Workeriin Yuva-repositorion hakemistossa edge/ tai mihin tahansa postipalvelimeen, joka lähettää jokaisen viestin tämän palvelimen ingress-URL:iin allekirjoitettuna avaimella YUVA_INGRESS_SECRET:"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Or let bots send in the API key settings."
-msgstr "Tai salli bottien lähettää API-avaimen asetuksissa."
-
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Or paste the metadata"
 msgstr "Or paste the metadata"
@@ -19643,7 +19635,6 @@ msgid "Review it"
 msgstr "Tarkista se"
 
 #: src/features/linked/LinkedConversations.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "Review the reply"
 msgstr "Tarkista vastaus"
 
@@ -20362,10 +20353,6 @@ msgstr "Hae julkisia sivuja"
 msgid "Search recipients"
 msgstr "Hae vastaanottajia"
 
-#: src/features/settings/rules/RulesPage.tsx
-msgid "Search rules"
-msgstr "Hae sääntöjä"
-
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Search senders"
 msgstr "Hae lähettäjiä"
@@ -20450,7 +20437,6 @@ msgid "See subscribers"
 msgstr "Näytä tilaajat"
 
 #: src/features/settings/rules/MailFiltersPage.tsx
-#: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Näytä loki"
 
@@ -24653,11 +24639,6 @@ msgstr "Vastaus ”{0}” ei tavoita asiakkaita"
 msgid "The reply is offered only in these inboxes' conversations; left empty, in all of them."
 msgstr "Vastaus tarjotaan vain näiden postilaatikoiden keskusteluissa; tyhjänä kaikissa."
 
-#. placeholder {0}: held.name
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The reply of “{0}” is not going out"
-msgstr "Vastaus ”{0}” ei lähde"
-
 #: src/features/settings/products/ReplyTimeStat.tsx
 msgid "The reply time you show holds."
 msgstr "Näyttämäsi vastausaika pitää."
@@ -24697,11 +24678,6 @@ msgstr "Sama kaikissa työtiloissasi; asiakkaat näkevät sen myös."
 #: src/features/broadcasts/lists/import/Columns.tsx
 msgid "The same value on every row"
 msgstr "Sama arvo jokaisella rivillä"
-
-#. placeholder {0}: problem.reply.title
-#: src/features/settings/rules/RulesPage.tsx
-msgid "The saved reply “{0}” was last saved by an API key or an agent; it is held until an owner or admin saves it."
-msgstr "API-avain tai agentti tallensi tallennetun vastauksen ”{0}” viimeksi; se pidätetään, kunnes omistaja tai ylläpitäjä tallentaa sen."
 
 #: src/features/migrations/MapStep.tsx
 msgid "The scan found no agents."
