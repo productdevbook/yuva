@@ -89,14 +89,21 @@ export default function ChannelsSection({ ctx, locale }: { ctx: Ctx; locale: Loc
                   alt={t.webAlt}
                   widths={[720, 1080, 1440]}
                   sizes="(max-width: 720px) 100vw, 480px"
+                  lazy={false}
                 />
               </figure>
               <figure className="iphone dim">
                 <span data-for="inst" data-when={`${web} swift`}>
-                  <Shot light={shot.ios.thread.light} alt={t.iosAlt} widths={[390, 585]} sizes="230px" />
+                  <Shot light={shot.ios.thread.light} alt={t.iosAlt} widths={[390, 585]} sizes="230px" lazy={false} />
                 </span>
                 <span data-for="inst" data-when="kotlin" hidden>
-                  <Shot light={shot.android.thread.light} alt={t.androidAlt} widths={[390, 585]} sizes="230px" />
+                  <Shot
+                    light={shot.android.thread.light}
+                    alt={t.androidAlt}
+                    widths={[390, 585]}
+                    sizes="230px"
+                    lazy={false}
+                  />
                 </span>
               </figure>
             </div>
